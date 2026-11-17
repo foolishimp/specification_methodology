@@ -45,14 +45,19 @@ This product adds:
 
 1. **Set up.** The user sets up a governed product: a workspace with a method
    release selected and the method's graph in place.
-2. **Build.** The framework traverses the graph one step at a time. It finds
-   the vectors that may run next, starts the agent on one, runs the checks that
-   vector declares, and records its decision in the event log.
-3. **Resume.** The framework continues a run that stopped.
-4. **Show.** The user can see where the work stands.
+2. **Build.** The specification of a governed product says what that product
+   should be. The rest of the workspace is what it is so far. The framework
+   traverses the graph one step at a time until the two agree. For each step it
+   finds the vectors that may run next, starts the agent on one, runs the
+   checks that vector declares, and records its decision in the event log.
+3. **Change.** The user changes the specification. It then describes a state
+   the workspace is not yet in, and the framework builds the difference.
+4. **Resume.** The framework continues a run that stopped.
+5. **Show.** The user can see where the work stands.
 
 One agent works in one workspace, one step at a time. One person uses the
-product, on their own machine.
+product, on their own machine. The framework does not depend on which LLM
+agent does the work.
 
 ## How this product reads the method
 
