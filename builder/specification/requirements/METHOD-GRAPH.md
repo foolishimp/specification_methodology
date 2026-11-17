@@ -1,7 +1,7 @@
 # The method's graph
 
 **Family**: REQ-METHOD-*
-**Status**: Active
+**Status**: Deferred
 **Category**: Capability
 
 These requirements cover the graph the product comes with: the method's own
@@ -9,9 +9,10 @@ work expressed as a graph.
 
 ### REQ-METHOD-001 The product comes with the method's graph
 
-The product comes with one graph for software work under the method. Its nodes
-are the intent, the product definition, the requirements, the design, the code
-and the tests, in the method's order.
+The product comes with one graph for software work under the method. It covers
+the method's order: from what the user asks for, through the intent, the
+product definition, the requirements and the design, to code that passes its
+tests.
 
 Acceptance:
 
@@ -20,54 +21,41 @@ Acceptance:
 
 From: product definition, "Product boundary"; intent, purpose.
 
-### REQ-METHOD-002 What is wanted is agreed before it is designed
+### REQ-METHOD-002 The user says what is wanted in a request
 
-The vectors that produce the intent, the product definition and the
-requirements each end in a decision by the user. No vector that produces a
-design runs before the user has accepted the requirements, and no vector that
-produces code runs before the design's checks pass.
+The user says what is wanted by writing a request in the workspace. A request
+is a given asset. The first vector of the method's graph reads it.
 
 Acceptance:
 
-- A build of a new governed product waits for the user at each of these points.
+- Scenario S1 starts from a request of one paragraph and nothing else.
+
+From: product definition, the terms "User" and "Request"; intent, purpose,
+"specification, ticketing, design and outcome-driven development".
+
+### REQ-METHOD-003 What is wanted is agreed before it is designed
+
+The vectors that produce the intent, the product definition and the
+requirements each end in a decision by the user. No vector that produces a
+design runs before the user has accepted the requirements.
+
+Acceptance:
+
+- A run of a new governed product waits for the user at each of the three.
 
 From: intent, purpose, "what is wanted is written down and agreed before it is
 designed, and designed before it is built."
 
-### REQ-METHOD-003 A request is recorded before work starts on it
+### REQ-METHOD-004 The code's author is not the only judge of the code
 
-What the user asks for is recorded as a ticket in the workspace before a step
-runs for it.
-
-Acceptance:
-
-- For every build that changed the workspace, the workspace holds a ticket that
-  states what was asked.
-
-From: intent, purpose, "specification, ticketing, design and outcome-driven
-development".
-
-### REQ-METHOD-004 The graph checks that each asset comes from the one before
-
-The checks of the method's graph include these: each requirement names the part
-of the product definition it comes from; each design decision names the
-requirements it serves; the code passes the tests that the requirements and the
-design call for.
+The tests are written from the accepted requirements in a vector of their own,
+before the vector that produces the code. The last vector of the graph ends in
+a decision by the user, who accepts the built product against the requirements.
 
 Acceptance:
 
-- A requirement with no source, a design decision with no requirement, or a
-  failing test leaves its vector open.
+- The vector that produces the code does not run before the tests exist.
+- A run does not end as done before the user's last decision is recorded.
 
-From: intent, purpose.
-
-### REQ-METHOD-005 The method's graph is a graph like any other
-
-The method's graph is written in the graph language and held to REQ-GRAPH. It
-is what set-up puts in place by default. It is not built into the framework.
-
-Acceptance:
-
-- REQ-GRAPH-004 holds for it.
-
-From: intent, model, "The graph carries the method."
+From: intent, purpose, "have an LLM agent build it reliably"; REQ-BUILD-006,
+"The agent's own report is not a check."

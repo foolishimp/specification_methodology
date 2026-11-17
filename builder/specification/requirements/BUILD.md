@@ -1,21 +1,21 @@
 # Build
 
 **Family**: REQ-BUILD-*
-**Status**: Active
+**Status**: Deferred
 **Category**: Capability
 
 These requirements decompose "Build" in
-[the product definition](../PRODUCT.md#what-the-product-does).
+[the product definition](../PRODUCT.md#what-the-product-does). A run is one
+execution of a build, from its start until it ends.
 
-### REQ-BUILD-001 The user starts a build
+### REQ-BUILD-001 The user starts a run
 
-The user starts a build of a governed product by naming its workspace. The
-build runs until the workspace is what its specification says it should be, or
-until it ends in one of the other ways REQ-BUILD-008 lists.
+The user starts a run by naming the workspace. A run goes on until it ends in
+one of the ways REQ-BUILD-009 lists.
 
 Acceptance:
 
-- A build starts with no input but the workspace.
+- A run starts with no input but the workspace.
 
 From: product definition, "Build".
 
@@ -42,8 +42,7 @@ while another is running.
 
 Acceptance:
 
-- A second build asked for on a workspace where a build is running is refused
-  or waits. Two agents never work in one workspace at once.
+- A second run asked for on a workspace where a run is under way is refused.
 
 From: product definition, "One agent works in one workspace, one step at a
 time."
@@ -51,17 +50,29 @@ time."
 ### REQ-BUILD-004 The graph decides which vector runs next
 
 Where more than one vector may run next, the framework takes them in the order
-the graph declares. Where the graph gives the choice to a judgement, that
-judgement is itself a step.
+the graph declares.
 
 Acceptance:
 
-- Given the same graph, the same workspace and the same results of earlier
-  steps, the framework runs the same vector next.
+- Given the same graph and the same workspace, the framework runs the same
+  vector next.
 
-From: intent, guard rail 1; intent, model, "The graph carries the method."
+From: intent, guard rail 1; intent, model, "The graph fixes where the agent can
+be in the work and where it can go next."
 
-### REQ-BUILD-005 The checks decide whether a vector is closed
+### REQ-BUILD-005 The framework calls no language model
+
+The framework's own code calls no language model. The only use of one is the
+agent, started on a step the graph declares.
+
+Acceptance:
+
+- With the agent replaced by a program that only writes fixed files, a run
+  completes without any call to a language model.
+
+From: intent, guard rail 1.
+
+### REQ-BUILD-006 The checks decide whether a vector is closed
 
 When the agent returns, the framework runs the checks the vector declares
 against the workspace as it is now. The vector is closed only if they pass. The
@@ -76,51 +87,68 @@ Acceptance:
 From: product definition, "Build" and "How this product reads the method";
 intent, guard rails 3 and 4.
 
-### REQ-BUILD-006 A step that does not close
+### REQ-BUILD-007 A step that does not close
 
 Where the checks do not pass, the framework records that and may run the step
-again over the workspace as it stands. It changes nothing in the workspace
-itself. After the number of attempts the graph allows for the vector, the build
-stops.
+again over the workspace as it stands. It changes no asset. No vector is
+attempted more often in one run than the graph allows. When the attempts are
+used up, the run stops.
 
 Acceptance:
 
-- After a step that did not close, the workspace is exactly as the agent left
-  it.
-- No vector is attempted more often than the graph allows.
+- A file the agent wrote in a step that did not close is still there,
+  unchanged, when the run stops.
+- The event log shows no vector attempted more often in one run than the graph
+  allows.
 
 From: product definition, "How this product reads the method"; intent, guard
 rails 2 and 7.
 
-### REQ-BUILD-007 Decisions that belong to a person
+### REQ-BUILD-008 Decisions that belong to a person
 
 Where a vector declares a decision that belongs to a person, the framework asks
 the user and waits. The answer is recorded in the workspace, where the vector's
-checks read it, and the event log notes that it was given. The framework does
-not take an agent's answer in place of the user's.
+checks read it. An answer is tied to the exact content it was given on: when
+that content changes, the answer no longer stands. The framework does not take
+the answer of the agent doing the step in place of the user's.
 
 Acceptance:
 
-- The build does not pass such a vector unless the workspace records the
-  user's answer.
+- A run does not pass such a vector unless the workspace records the user's
+  answer.
+- An accepted asset is changed. The next run asks the user again.
 
-From: product definition, the term "User".
+From: product definition, the term "User"; intent, purpose, "what is wanted is
+written down and agreed before it is designed"; intent, guard rails 3 and 4.
 
-### REQ-BUILD-008 How a build ends
+### REQ-BUILD-009 How a run ends
 
-A build ends in exactly one of three ways:
+A run ends in exactly one of four ways:
 
 1. the workspace is what its specification says it should be;
-2. the build is waiting for the user;
-3. the build has stopped, and it states the vector, the check that did not pass
-   and what the user can do next.
+2. the run is waiting for the user;
+3. the run has stopped, and it states the vector and the reason: a check that
+   did not pass, an agent that failed, or attempts used up;
+4. the run was refused before any step, and it states why.
 
-It never reports the first while a vector is open.
+It never reports the first while a vector is open. Each is shown to the user in
+plain words, with what the user can do next.
 
 Acceptance:
 
-- The build reports the first only when every vector's checks pass on the
+- A run reports the first only when every vector's checks pass on the
   workspace as it is.
-- Each of the three is shown to the user in plain words.
 
 From: product definition, "Build"; intent, outcomes.
+
+### REQ-BUILD-010 The workspace's history belongs to the user and the agent
+
+The workspace is kept under git. The framework never reverts, resets or rolls
+back anything in it.
+
+Acceptance:
+
+- After any run, every commit that was in the workspace's history before the
+  run is still there.
+
+From: intent, guard rails 2 and 7.

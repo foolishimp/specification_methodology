@@ -1,50 +1,51 @@
 # Resume
 
 **Family**: REQ-RESUME-*
-**Status**: Active
+**Status**: Deferred
 **Category**: Capability
 
 These requirements decompose "Resume" in
 [the product definition](../PRODUCT.md#what-the-product-does).
 
-### REQ-RESUME-001 A stopped build is resumed by starting a build
+### REQ-RESUME-001 An interrupted run is resumed by starting a run
 
-After a build stops for any reason, including loss of power, the user starts a
-build again and it continues. The user is asked for no reset, clean-up or
-repair.
+After a run is interrupted, for instance by loss of power, the user starts a
+run again and it goes on. The user is asked for no reset, clean-up or repair.
 
 Acceptance:
 
 - The framework and the agent are killed in the middle of a step. The user
-  starts a build, and the product is built.
+  starts a run, and the product is built.
 
 From: intent, outcome "A run that stops is resumed from the workspace as it
 stands, without a reset."
 
 ### REQ-RESUME-002 Work left partly written is kept
 
-Files the agent had written when the build stopped stay in the workspace. The
-vector's checks judge them as they stand. The framework does not discard them.
+Files the agent had written when the run was interrupted stay in the workspace.
+The vector's checks judge them as they stand. The framework does not discard
+them.
 
 Acceptance:
 
 - A step is interrupted after its asset was complete in the workspace. The
-  resumed build runs the checks and closes the vector without starting the
-  agent on it again.
+  next run runs the checks and closes the vector, and the event log shows the
+  agent was not started on it again.
 
 From: intent, guard rails 2 and 3.
 
-### REQ-RESUME-003 A build can be resumed without the event log
+### REQ-RESUME-003 A run can go on without the event log
 
-Where the event log is missing or cannot be read, the framework works out where
-the work stands from the graph and the workspace alone, by running the checks.
-It then starts a new log.
+Where the event log is missing, has lost entries or cannot be read in part, the
+framework works out where the work stands from the graph and the workspace
+alone, by running the checks. It goes on adding to the log that is there, or
+starts one where there is none.
 
 Acceptance:
 
-- The event log of a half-built product is deleted. The user starts a build.
-  The product is built, and no step runs for a vector whose checks already
-  pass.
+- The event log of a half-built product is deleted. The user starts a run. The
+  product is built, and the new log shows the agent started on no vector whose
+  checks already passed.
 
 From: intent, guard rail 3, "Where a record and the workspace disagree, the
 workspace is right."
