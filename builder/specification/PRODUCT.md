@@ -5,8 +5,7 @@
 Identity: `urn:stdo:product-definition:stdo-builder`.
 Bounded context: `urn:stdo-builder:bounded-context:governed-construction`.
 
-STDO Builder is the runtime that the method's outcome-driven development
-profile calls for: the part that governs how a declared graph is traversed. It
+STDO Builder is the governance framework the [Intent](INTENT.md) describes. It
 comes with the method's own work expressed as a graph, and with the means to
 set a product up under it.
 
@@ -30,9 +29,14 @@ This product adds:
 
 - **Governed product.** A product set up under the method. Its files live in
   one workspace.
-- **Asset.** A declared, typed part of the workspace, such as the requirements,
-  the design or the code.
+- **Asset.** A declared part of the workspace, such as the requirements, the
+  design or the code.
 - **Step.** One traversal of one vector by the agent.
+- **Check.** A test that a vector declares and the framework runs against the
+  workspace. It uses no language model, and it gives the same result on the
+  same workspace. What it finds is written in the workspace.
+- **Request.** What the user writes in the workspace to say what is wanted.
+- **Run.** One execution of a build, from its start until it ends.
 - **Higher-order graph function.** A graph function that composes other graph
   functions.
 - **Graph language.** The notation in which graphs and graph functions are
@@ -51,8 +55,9 @@ This product adds:
    traverses the graph one step at a time until the two agree. For each step it
    finds the vectors that may run next, starts the agent on one, runs the
    checks that vector declares, and records its decision in the event log.
-3. **Change.** The user changes the specification. It then describes a state
-   the workspace is not yet in, and the framework builds the difference.
+3. **Change.** The user changes the specification or another asset. Where the
+   workspace is then not what its specification says it should be, the
+   framework builds the difference.
 4. **Resume.** The framework continues a run that stopped.
 5. **Show.** The user can see where the work stands.
 
@@ -62,18 +67,14 @@ agent does the work.
 
 ## How this product reads the method
 
-Where the method's wording admits more than one reading, this product takes
-these:
+This product uses the graph terms of the method's outcome-driven development
+standard, from its section 5, and nothing else from that standard. The rest of
+it describes a runtime by name and makes a ledger the judge of the work.
+Neither binds this product. The intent's guard rails govern, and in
+particular:
 
-- Where the profile names its runtime, this product's framework is meant.
-- "An immutable ledger and event log record the admitted work": the record is
-  the event log in the workspace. It names files in the workspace and holds
-  none of their content.
-- "Current state is a projection over constructive history": this is the
-  framework's own state, meaning where the traversal stands. The state of the
-  work is the workspace as it is now.
-- "Prove the vector closed": a vector is closed when its checks pass against
-  the workspace as it is now. The event records that decision; it is not the
-  proof.
-- "Retry and correction control": the framework may run a step again over the
-  workspace as it stands. It never rolls the workspace back.
+- A vector is closed when its checks pass against the workspace as it is now.
+  The event log records that decision; it is not the proof.
+- The event log names files in the workspace and holds none of their content.
+- The framework may run a step again over the workspace as it stands. It never
+  rolls the workspace back.

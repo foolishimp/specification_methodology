@@ -8,9 +8,9 @@ Scope: all work on the product whose definition is
 
 Work follows the method release selected in the
 [definition file](../stdo_builder.json). The method's default flow for software
-work (`standards/SDLC_DEFAULTS.md`) is selected. No optional profile is
-adopted: there is no coordinating agent and no standing arrangement of workers
-and reviewers.
+work (`standards/SDLC_DEFAULTS.md`) is selected. The method's optional
+arrangement of an Executive with workers and reviewers is not adopted: there is
+no coordinating agent and no standing arrangement of workers and reviewers.
 
 ## Roles
 

@@ -37,10 +37,6 @@
       {
         "basis": "#/constitution/stdo/basis",
         "uri": "standards/REFERENCE_FRAME.md"
-      },
-      {
-        "basis": "#/constitution/stdo/basis",
-        "uri": "standards/ODD.md"
       }
     ],
     "agent_bootstrap": {
@@ -67,10 +63,7 @@
       {
         "uri": "./specification/PRODUCT.md#how-this-product-reads-the-method",
         "overrides": [
-          "stdo://releases/v3.1.0-rc.2/standards/ODD.md#foundation-to-law",
-          "stdo://releases/v3.1.0-rc.2/standards/ODD.md#traversal",
-          "stdo://releases/v3.1.0-rc.2/standards/ODD.md#abg",
-          "stdo://releases/v3.1.0-rc.2/standards/ODD.md#115-current-state-is-a-projection-over-constructive-history"
+          "stdo://releases/v3.1.0-rc.2/standards/ODD.md"
         ],
         "authority": [
           "./specification/INTENT.md#guard-rails"
