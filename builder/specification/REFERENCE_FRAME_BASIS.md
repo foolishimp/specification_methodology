@@ -1,0 +1,46 @@
+# Reference-frame basis
+
+Identity: `urn:stdo-builder:frame-basis:1`.
+Scope: all work on the product whose definition is
+`urn:stdo:product-definition:stdo-builder`.
+
+## Method
+
+Work follows the method release selected in the
+[definition file](../stdo_builder.json). The method's default flow for software
+work (`standards/SDLC_DEFAULTS.md`) is selected. No optional profile is
+adopted: there is no coordinating agent and no standing arrangement of workers
+and reviewers.
+
+## Roles
+
+| Role | Does | Does not |
+|---|---|---|
+| Product owner | Writes or approves every sentence of the intent and the product definition. Accepts requirements and designs. Decides each loan. Makes the human decisions a step calls for. | |
+| Writer | One at a time. Writes within the territory a task names, inside `builder/` only. | Change the intent or the product definition. Accept its own work. |
+| Reviewer | Reads a finished piece of work that it did not write, at the end of a phase. States what it tested the meaning against. | Repair what it reviews. Stand in for the product owner's acceptance. |
+
+## Acceptance
+
+A specification page is accepted only by the product owner's own statement. A
+review is advice to the product owner. A check of form is reported as a check
+of form.
+
+A request to plan or to close work gives no licence to change the goals, the
+intent or the product definition. A writer who finds that a task needs such a
+change says so first and stops.
+
+## Work records
+
+Tickets are kept under `.ai-workspace/tickets/` and commentary under
+`.ai-workspace/comments/<author>/`. Commentary is not law.
+
+## Not yet covered
+
+Release, installation and qualification of the product have no frame yet. They
+are added when the first build is done.
+
+## What makes this page stale
+
+A change to the intent, to the product definition or to the selected method
+release. The page is then read again against them before further work.

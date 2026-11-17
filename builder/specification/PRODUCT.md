@@ -12,7 +12,8 @@ set a product up under it.
 
 The purpose, the model and the guard rails are stated in the
 [Intent](INTENT.md) and are not restated here. The method release is selected
-in the [definition file](../stdo_builder.json).
+in the [definition file](../stdo_builder.json). How work on the product is done
+and accepted is in the [reference-frame basis](REFERENCE_FRAME_BASIS.md).
 
 ## Terms
 
