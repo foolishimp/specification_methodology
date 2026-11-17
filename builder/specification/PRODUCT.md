@@ -1,75 +1,58 @@
 # STDO Builder
 
-## Product Position
-
-STDO Builder is a governance framework over an LLM agent. One person uses it to
-set up a product under the method and to have the agent build that product
-reliably.
+## Product boundary
 
 Identity: `urn:stdo:product-definition:stdo-builder`.
 Bounded context: `urn:stdo-builder:bounded-context:governed-construction`.
 
-The method's outcome-driven development profile describes a product as a
-declared graph, and names a runtime that governs how the graph is traversed.
-STDO Builder is that runtime, together with the method's own work expressed as
-a graph and the means to set a product up under it.
+STDO Builder is the runtime that the method's outcome-driven development
+profile calls for: the part that governs how a declared graph is traversed. It
+comes with the method's own work expressed as a graph, and with the means to
+set a product up under it.
 
-## Product Terms
+The purpose, the model and the guard rails are stated in the
+[Intent](INTENT.md) and are not restated here. The method release is selected
+in the [definition file](../stdo_builder.json).
 
-- **Method.** The selected release of specification, ticketing, design and
-  outcome-driven development that a governed product is built under.
+## Terms
+
+Workspace, agent, framework and event log have the meanings the Intent's model
+gives them.
+
+Graph, node, vector, graph function and traversal have the meanings the
+method's outcome-driven development standard gives them in its section 5. In
+plain words: a node names an asset and the state it must be in; a vector is an
+allowed transition between nodes; a graph function is a named program that
+carries out a vector.
+
+This product adds:
+
 - **Governed product.** A product set up under the method. Its files live in
   one workspace.
-- **Workspace.** The folder that holds a governed product. It is mutable, and
-  it is the truth about the work.
 - **Asset.** A declared, typed part of the workspace, such as the requirements,
   the design or the code.
-- **Graph.** Nodes and vectors. A node names an asset and the state it must be
-  in. A vector is an allowed transition between nodes. It declares the assets
-  it needs, the asset it produces, and the checks that decide whether it is
-  done.
-- **Step.** One traversal of one vector.
-- **Agent.** The LLM agent. It does the work of a step. How it does that work
-  is its own.
-- **Framework.** The deterministic part. It finds the vectors that may run
-  next, starts the agent on one step, runs the vector's checks against the
-  workspace, and records what it decided.
-- **Graph function.** A named program that realises a vector.
+- **Step.** One traversal of one vector by the agent.
 - **Higher-order graph function.** A graph function that composes other graph
   functions.
 - **Graph language.** The notation in which graphs and graph functions are
   written and published.
 - **Registry.** The published list of graph functions the framework may run.
-- **Event log.** The framework's record of its own events. It is kept in the
-  workspace and is only added to.
 - **User.** The person who sets up a governed product and says what is to be
   built or changed. Where the graph calls for a human decision, the user makes
   it.
 
-## Goal Model
+## What the product does
 
-Goals name the current wave of work and are kept in `GOALS.md`. A goal orients
-work; it is not a requirement.
+1. **Set up.** The user sets up a governed product: a workspace with a method
+   release selected and the method's graph in place.
+2. **Build.** The framework traverses the graph one step at a time. It finds
+   the vectors that may run next, starts the agent on one, runs the checks that
+   vector declares, and records its decision in the event log.
+3. **Resume.** The framework continues a run that stopped.
+4. **Show.** The user can see where the work stands.
 
-## Product End State
-
-A person who is not a software engineer changes the specification of an
-existing governed product, and the framework has the agent build that change
-reliably. The governance does not depend on which agent does the work.
-
-## Current Product Definition
-
-1. **Set up.** The user sets up a governed product: a workspace with the method
-   selected and the method's graph in place.
-2. **Build.** The framework traverses the graph one step at a time. For each
-   step it gives the agent references into the workspace. When the agent
-   returns, the framework runs the vector's checks against the workspace as it
-   is now.
-3. **Resume.** A run that stops is resumed from the workspace as it stands.
-4. **Show.** The user can see where the work stands, from the workspace and the
-   event log.
-
-One agent works in one workspace, one step at a time.
+One agent works in one workspace, one step at a time. One person uses the
+product, on their own machine.
 
 ## How this product reads the method
 
