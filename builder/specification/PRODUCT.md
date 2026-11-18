@@ -22,8 +22,8 @@ gives them.
 Graph, node, vector, graph function and traversal have the meanings the
 method's outcome-driven development standard gives them in its section 5. In
 plain words: a node names an asset and the state it must be in; a vector is an
-allowed transition between nodes; a graph function is a named program that
-carries out a vector.
+allowed transition between nodes; a graph function is a named, declared way of
+carrying out a vector.
 
 This product adds:
 
@@ -32,8 +32,9 @@ This product adds:
 - **Asset.** A declared part of the workspace, such as the requirements, the
   design or the code.
 - **Ticket.** The record of one piece of work the user asks for: a new product,
-  or a change to one. It is the method's ticket. It says what is wanted and at
-  which node of the graph the work enters.
+  or a change to one. It says what is wanted and, once its first step is done,
+  at which node of the graph the work enters. It lies in one of the method's
+  three ticket lanes: waiting, in work or done.
 - **Session.** One start of the agent, from its start to its return. A session
   knows of earlier sessions only what is in the workspace.
 - **Step.** One attempt at one vector: a session that does the vector's work,
@@ -52,7 +53,7 @@ This product adds:
   functions.
 - **Graph language.** The notation in which graphs and graph functions are
   written and published.
-- **Registry.** The published list of graph functions the framework may run.
+- **Registry.** The published list of graph functions the framework may use.
 - **User.** The person who sets up a governed product and says what is to be
   built or changed. Where the graph calls for a human decision, the user makes
   it.
