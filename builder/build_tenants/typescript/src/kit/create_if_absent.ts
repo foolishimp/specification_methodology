@@ -1,7 +1,9 @@
 /**
  * Create if absent: a file is written only where there is none; otherwise it
  * is reported and left as it is. Done twice, it changes nothing the second
- * time.
+ * time. The file appears whole: it is written beside its place, in a folder
+ * of its own, and linked into place, which the file system does only where
+ * nothing is; so no reader ever finds it half written.
  *
  * @carries C15
  */
@@ -21,11 +23,16 @@ export const createIfAbsent = (file: string, text: string): Effect.Effect<"writt
   Effect.gen(function*() {
     const fs = yield* FileSystem.FileSystem
     if (yield* fs.exists(file)) return "there" as const
-    yield* fs.makeDirectory(folderOf(file), { recursive: true })
-    return yield* fs.writeFileString(file, text, { flag: "wx" }).pipe(
+    const folder = folderOf(file)
+    const name = file.slice(file.lastIndexOf("/") + 1)
+    yield* fs.makeDirectory(folder, { recursive: true })
+    const beside = yield* fs.makeTempDirectory({ directory: folder, prefix: `.${name}.` })
+    return yield* fs.writeFileString(`${beside}/${name}`, text).pipe(
+      Effect.flatMap(() => fs.link(`${beside}/${name}`, file)),
       Effect.as("written" as const),
       Effect.catch((error) =>
         fs.exists(file).pipe(Effect.flatMap((there) => (there ? Effect.succeed("there" as const) : Effect.fail(error))))
-      )
+      ),
+      Effect.ensuring(fs.remove(beside, { recursive: true, force: true }).pipe(Effect.ignore))
     )
   }).pipe(Effect.mapError((e) => new CreateRefused(file, e.message)))
