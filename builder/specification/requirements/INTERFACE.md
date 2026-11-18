@@ -18,16 +18,20 @@ library can be instanced in four ways:
 - as a service with an API;
 - built directly into an application of the user's own.
 
-The product comes with the first three. All four give the same commands, take
+The product comes with the first three: the command-line program first, and
+the other two after the first build (goals, "First build"). All four give the same commands, take
 the same inputs and return the same results. None holds a rule of the product:
 each passes the command to the library and gives back what it returns. The
 library is published with the product and documented for use.
 
 Acceptance:
 
-- Each command, given in each of the four ways on the same workspace, gives the
-  same result.
-- Scenario S1 ends as it should when driven wholly in any one of the four ways.
+- For the first build: scenario S1 ends as it should driven from the command
+  line, and the command-line program's code holds nothing but the passing of
+  commands to the library.
+- Each command, given in each way the product then offers on the same
+  workspace, gives the same result.
+- Adding the second and the third way changes no line of the library.
 - The code of the first three holds no check, no decision and no step of a run.
 - A small application that holds the library and nothing else of the product
   sets a product up and starts a run.
