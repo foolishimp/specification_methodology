@@ -135,3 +135,13 @@ names its commit and the test that reproduces it.
   and the evaluator disputing shell tracing cases. The brief says nothing
   about how much detail fits the size of the work. For the product owner.
   The workspace is kept at the session's scratch folder, `live/hello`.
+- The product owner ruled on eleven matters and accepted the recommendation
+  on each; they are written into the requirements and the design page at
+  `72135463c`. The framework commits exactly the content it judged and
+  follows no link in a path (QA-01). After a trespass no run starts until the
+  user accepts the files as they stand. A brief names small work and says the
+  asset covers what the ticket asks and no more. The clock is entry C16, six
+  helpers are named, and the stream module and the process global are
+  allowed in the modules listed. The requirements and the design page are
+  accepted. A hard stop is a break of a guard rail, and no phase closes with
+  severity 1 or 2 open. One worker is building these.
