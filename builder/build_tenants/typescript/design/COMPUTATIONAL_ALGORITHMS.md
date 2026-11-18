@@ -88,6 +88,23 @@ application that embeds the library does not need Effect.
 | The framework's own time for a step, up to 10 seconds | C4: a check is not run again on content it has already judged |
 | A brief of up to 100 lines | It holds references only (C2 gives which changed) |
 
+## 5. How the set is enforced
+
+A rule on a page stops no agent. Each of these is a check the build runs,
+with no language model, and a failing one leaves the code step open.
+
+| Check | What it refuses |
+|---|---|
+| Every source module names the entries of section 1 it carries out, and the business algorithm or flow it serves | A module that names none, or names one that is not in the set |
+| Imports are limited to the product's own modules and the parts of Effect in section 3 | Any other library, and any part of Effect that is not listed |
+| The algorithms of the requirements import nothing of Effect | An effect inside an algorithm |
+| A flow's type names only the services of section 3 | A flow that does anything the requirements' table of effects does not allow. The compiler refuses it |
+| Each algorithm is tested by its value, worked out by hand (REQ-VERIFY-004) | A module that carries the right name and computes something else |
+
+What these do not catch: a module that names the right entry, passes its
+tests and still does more than the entry says. That is left to the evaluation
+of the code, by a session that did not write it.
+
 ## Not on this page
 
 - The method's graph written out as data.
