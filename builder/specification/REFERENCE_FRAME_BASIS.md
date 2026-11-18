@@ -31,6 +31,7 @@ A build is correct when it returns what each algorithm returns.
 | Role | Does | Does not |
 |---|---|---|
 | Product owner | Writes or approves every sentence of the intent and the product definition. Accepts requirements and designs. Decides each loan. Makes the human decisions a step calls for. | |
+| Executive | Coordinates the work and answers to the product owner for its compliance: with the requirements, with the prescribed set of computational algorithms and with the layers of the design. Has a reviewer check compliance at the end of each phase, and takes back a verdict and the exceptions only. | Write or review the work itself. Accept on the product owner's behalf. |
 | Writer | One at a time. Writes within the territory a task names, inside `builder/` only. | Change the intent or the product definition. Accept its own work. |
 | Reviewer | Reads a finished piece of work that it did not write, at the end of a phase. States what it tested the meaning against. | Repair what it reviews. Stand in for the product owner's acceptance. |
 
