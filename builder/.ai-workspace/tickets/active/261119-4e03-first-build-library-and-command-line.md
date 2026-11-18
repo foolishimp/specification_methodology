@@ -123,3 +123,15 @@ names its commit and the test that reproduces it.
   exactly the content it judged, built from its own identities, and follows
   no link in any part of a path. QA-01 stays open, so the ticket's acceptance
   is not met.
+- Phase 4, scenario S1 with a live agent (Opus 5.5, each session capped at 2
+  US dollars), on a one-paragraph ticket for a hello program: it did not end
+  as S1 says. Three runs in 28 minutes. The ticket was placed, the intent,
+  product definition and requirements were written and accepted, and the run
+  then stopped at the design step: the evaluating session said no twice and
+  the three attempts were used. The framework did what the requirements say:
+  it stopped, held the ticket up, named the findings, and `show` reports it.
+  The cause is in the sessions' work, not in the flow: 211 lines of
+  requirements and 337 lines of design for a two-line script, with the author
+  and the evaluator disputing shell tracing cases. The brief says nothing
+  about how much detail fits the size of the work. For the product owner.
+  The workspace is kept at the session's scratch folder, `live/hello`.
