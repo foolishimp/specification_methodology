@@ -99,7 +99,12 @@ export const gather = (ws: Workspace, here: Here): Flow<Gathered, Fault> =>
       const fields = fieldsOf(written)
       if (fields.get("simplest") !== "yes") {
         const enters = fields.get("enters")
-        ticket = { path: here.ticket, identity: tree.identities.get(here.ticket) ?? "", ...(enters === undefined ? {} : { enters }) }
+        ticket = {
+          path: here.ticket,
+          identity: tree.identities.get(here.ticket) ?? "",
+          ...(enters === undefined ? {} : { enters }),
+          ...(fields.get("small") === "yes" ? { small: true as const } : {})
+        }
       }
     }
 

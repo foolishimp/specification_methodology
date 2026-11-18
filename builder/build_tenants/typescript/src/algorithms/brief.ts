@@ -3,15 +3,20 @@
  * working session is told what the vector needs and must produce, what must be
  * true of the result, the checks, which needed assets changed, where what the
  * checks last found is kept, and the branch's ticket. An evaluating session is
- * told what to judge, against what, and where to write.
+ * told what to judge, against what, and where to write. Both are told whether
+ * the ticket was confirmed as small work: placed as small, with the user's
+ * answer of yes on the placing standing (REQ-FLOW-004). For small work they
+ * are told that the asset is to cover what the ticket asks and no more, and
+ * that it is judged on that alone.
  *
- * @uses C2 C5 C6
+ * @uses C2 C4 C5 C6
  * @is REQ-ALG-007
  */
 import type { Vector } from "../graph/terms.js"
-import { nodesOf } from "../graph/walk.js"
+import { nodesOf, vectorsOf } from "../graph/walk.js"
 import { factsOf, TICKET, type Snapshot } from "./facts.js"
 import { changed } from "./open.js"
+import { standing } from "./passes.js"
 import type { WellFormed } from "./well_formed.js"
 
 export interface Asset {
@@ -23,6 +28,8 @@ export interface Asset {
 export interface WorkBrief {
   readonly kind: "work"
   readonly vector: string
+  /** The ticket was confirmed as small work. */
+  readonly small: boolean
   readonly produce: Asset
   readonly needs: readonly Asset[]
   readonly result: readonly string[]
@@ -38,6 +45,8 @@ export interface WorkBrief {
 export interface EvaluationBrief {
   readonly kind: "evaluation"
   readonly vector: string
+  /** The ticket was confirmed as small work. */
+  readonly small: boolean
   readonly judge: Asset
   readonly against: readonly Asset[]
   readonly findings: string
@@ -55,12 +64,16 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
     return isChanged ? { name, place, changed: true } : { name, place }
   }
   const produced = vector.first === true ? TICKET : (vector.produces ?? TICKET)
+  // Confirmed as small work: placed as small, and the user's answer of yes on the placing stands.
+  const placing = vectorsOf(graph.graph, graph.registry).find((v) => v.first === true)
+  const small = ticket?.small === true && placing !== undefined && standing(factsOf(snapshot, placing.name).answer, placing, snapshot)?.says === "yes"
   if (kind === "evaluation") {
     const evaluation = vector.evaluation
     if (evaluation === undefined) return undefined
     return {
       kind,
       vector: vector.name,
+      small,
       judge: assetOf(produced),
       against: evaluation.against.map((name) => assetOf(name)),
       findings: evaluation.findings,
@@ -72,6 +85,7 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
   const work: WorkBrief = {
     kind,
     vector: vector.name,
+    small,
     produce: assetOf(produced),
     needs: vector.needs.map((name) => assetOf(name, differs.has(name))),
     result: vector.result,
@@ -83,12 +97,18 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
   return work
 }
 
+/** What a brief says of small work: whether the ticket was confirmed as such, and for small work what the asset is to cover. */
+export const SMALL = "work: confirmed as small work. The asset is to cover what the ticket asks and no more, and it is judged on that alone."
+export const NOT_SMALL = "work: not confirmed as small work."
+
 /** The brief as the lines a session reads. */
 export function lines(b: Brief): readonly string[] {
   const asset = (a: Asset): string => `${a.name} at ${a.place}${a.changed === true ? " (changed)" : ""}`
+  const small = b.small ? SMALL : NOT_SMALL
   if (b.kind === "evaluation") {
     return [
       `vector: ${b.vector}`,
+      small,
       `judge: ${asset(b.judge)}`,
       ...b.against.map((a) => `against: ${asset(a)}`),
       `findings: ${b.findings}`,
@@ -97,6 +117,7 @@ export function lines(b: Brief): readonly string[] {
   }
   return [
     `vector: ${b.vector}`,
+    small,
     `produce: ${asset(b.produce)}`,
     ...b.needs.map((a) => `need: ${asset(a)}`),
     ...b.result.map((r) => `result: ${r}`),

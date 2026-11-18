@@ -3,7 +3,7 @@
   "requirement": "REQ-ALG-007",
   "cases": [
     {
-      "covers": ["REQ-ALG-007 law 1", "REQ-ALG-007 law 2", "REQ-ALG-007 law 3", "REQ-ALG-007 acceptance 1"],
+      "covers": ["REQ-ALG-007 law 1", "REQ-ALG-007 law 2", "REQ-ALG-007 law 3", "REQ-ALG-007 acceptance 2"],
       "says": "The brief for the code step of the first ticket: names, paths, the graph's statements of the result and the checks; no line of any asset, one ticket, and nothing on how to work.",
       "given": {
         "fixture": "method",
@@ -19,6 +19,7 @@
         "brief": {
           "kind": "work",
           "vector": "write-code",
+          "small": false,
           "produce": { "name": "code", "place": "build_tenants/main/code" },
           "needs": [
             { "name": "requirements", "place": "specification/requirements" },
@@ -32,6 +33,7 @@
         },
         "lines": [
           "vector: write-code",
+          "work: not confirmed as small work.",
           "produce: code at build_tenants/main/code",
           "need: requirements at specification/requirements",
           "need: design at build_tenants/main/design",
@@ -47,7 +49,7 @@
       }
     },
     {
-      "covers": ["REQ-ALG-007 law 4", "REQ-ALG-007 acceptance 1"],
+      "covers": ["REQ-ALG-007 law 4", "REQ-ALG-007 acceptance 2"],
       "says": "The same step, ten tickets later, on larger assets: the brief is no longer, line for line.",
       "given": {
         "fixture": "method",
@@ -62,6 +64,7 @@
       "expect": {
         "lines": [
           "vector: write-code",
+          "work: not confirmed as small work.",
           "produce: code at build_tenants/main/code",
           "need: requirements at specification/requirements",
           "need: design at build_tenants/main/design",
@@ -92,6 +95,7 @@
       "expect": {
         "lines": [
           "vector: write-design",
+          "work: not confirmed as small work.",
           "produce: design at build_tenants/main/design",
           "need: requirements at specification/requirements (changed)",
           "result: The design says how each requirement that is not deferred is met, and names it.",
@@ -121,6 +125,7 @@
       "expect": {
         "lines": [
           "vector: write-requirements",
+          "work: not confirmed as small work.",
           "produce: requirements at specification/requirements",
           "need: intent at specification/INTENT.md",
           "need: product at specification/PRODUCT.md",
@@ -145,6 +150,7 @@
         "brief": {
           "kind": "evaluation",
           "vector": "write-code",
+          "small": false,
           "judge": { "name": "code", "place": "build_tenants/main/code" },
           "against": [{ "name": "requirements", "place": "specification/requirements" }],
           "findings": "build_tenants/main/evaluations/code/findings.md",
@@ -170,6 +176,7 @@
       "expect": {
         "lines": [
           "vector: place-ticket",
+          "work: not confirmed as small work.",
           "produce: the ticket at tickets/active/261119-a.md",
           "result: The ticket says its kind (kind), its class of change (class), the node at which the work enters (enters) and whether it is small work, whose whole specification the user can accept in one decision (small: yes or no); or that it cannot be placed, and why.",
           "result: Every word the user wrote in the ticket is unchanged.",
@@ -181,6 +188,88 @@
           "ticket: tickets/active/261119-a.md"
         ]
       }
+    },
+    {
+      "covers": [],
+      "says": "A ticket placed as small work, the user's answer of yes on the placing standing: the working brief names the work as small and says the asset covers what the ticket asks and no more.",
+      "given": {
+        "fixture": "method",
+        "vector": "write-requirements",
+        "kind": "work",
+        "snapshot": {
+          "identities": {},
+          "ticket": { "path": "tickets/active/261119-a.md", "identity": "t1", "enters": "requirements", "small": true },
+          "vectors": { "place-ticket": { "answer": { "says": "yes", "on": { "the ticket": "t1" }, "at": ".stdo-builder/answers/place-ticket.json" } } }
+        }
+      },
+      "expect": {
+        "lines": [
+          "vector: write-requirements",
+          "work: confirmed as small work. The asset is to cover what the ticket asks and no more, and it is judged on that alone.",
+          "produce: requirements at specification/requirements",
+          "need: intent at specification/INTENT.md",
+          "need: product at specification/PRODUCT.md",
+          "result: Each requirement has a name of the form REQ-<FAMILY>-<NUMBER> and says what the product must do.",
+          "result: A requirement that is put off says Deferred in its own section.",
+          "check: the requirements are there",
+          "ticket: tickets/active/261119-a.md"
+        ]
+      }
+    },
+    {
+      "covers": [],
+      "says": "So does the evaluating brief of the same ticket.",
+      "given": {
+        "fixture": "method",
+        "vector": "write-code",
+        "kind": "evaluation",
+        "snapshot": {
+          "identities": {},
+          "ticket": { "path": "tickets/active/261119-a.md", "identity": "t1", "enters": "requirements", "small": true },
+          "vectors": { "place-ticket": { "answer": { "says": "yes", "on": { "the ticket": "t1" }, "at": ".stdo-builder/answers/place-ticket.json" } } }
+        }
+      },
+      "expect": {
+        "lines": [
+          "vector: write-code",
+          "work: confirmed as small work. The asset is to cover what the ticket asks and no more, and it is judged on that alone.",
+          "judge: code at build_tenants/main/code",
+          "against: requirements at specification/requirements",
+          "findings: build_tenants/main/evaluations/code/findings.md",
+          "verdict: build_tenants/main/evaluations/code/verdict.json"
+        ]
+      }
+    },
+    {
+      "covers": [],
+      "says": "A ticket placed as small whose placing answer no longer stands for the ticket as it is: the work is not confirmed as small.",
+      "given": {
+        "fixture": "method",
+        "vector": "write-code",
+        "kind": "evaluation",
+        "snapshot": {
+          "identities": {},
+          "ticket": { "path": "tickets/active/261119-a.md", "identity": "t2", "enters": "requirements", "small": true },
+          "vectors": { "place-ticket": { "answer": { "says": "yes", "on": { "the ticket": "t1" }, "at": ".stdo-builder/answers/place-ticket.json" } } }
+        }
+      },
+      "expect": {
+        "lines": [
+          "vector: write-code",
+          "work: not confirmed as small work.",
+          "judge: code at build_tenants/main/code",
+          "against: requirements at specification/requirements",
+          "findings: build_tenants/main/evaluations/code/findings.md",
+          "verdict: build_tenants/main/evaluations/code/verdict.json"
+        ]
+      }
+    }
+  ],
+  "elsewhere": [
+    {
+      "covers": ["REQ-ALG-007 acceptance 1"],
+      "in": "s1.scenario.test.ts",
+      "says": "Every brief S1 writes once the placing is confirmed names the work as small and says the asset covers what the ticket asks and no more; the test reads the briefs in the ticket's checkout."
     }
   ]
 }

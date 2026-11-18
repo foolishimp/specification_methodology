@@ -7,6 +7,7 @@
  * @is REQ-VERIFY-002 REQ-INTERFACE-001 REQ-FLOW-002 REQ-FLOW-003
  */
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
+import { readdirSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 import { build, clean, gated, methodGraph, onMain, S1_ASKED, S1_ASSETS, S1_TICKET, s1ToRequirements, temporary, testsPass, until, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
 
@@ -97,6 +98,21 @@ describe("S1 Set up and build the smallest product", () => {
     expect(ws.git(["show", `main:.ai-workspace/tickets/completed/${ticket}.md`])).toContain(S1_TICKET)
     expect(await ws.gitSays(["merge-base", "--is-ancestor", `stdo/${ticket}`, "main"])).toBe(0)
     expect(ws.git(["rev-list", "--merges", "main"]).trim().split("\n")).toHaveLength(1)
+  })
+
+  it("REQ-ALG-007 acceptance 1: every brief once the placing is confirmed names the work as small and says the asset covers what the ticket asks and no more", () => {
+    const folder = ws.checkout(ticket, ".stdo-builder", "local", "briefs")
+    const briefs = readdirSync(folder).filter((f) => f.endsWith(".md")).sort()
+    const graph = methodGraph()
+    const sessions = graph.graph.vectors.flatMap((v) => [`${v.name}.work.md`, ...(v.evaluation === undefined ? [] : [`${v.name}.evaluation.md`])]).sort()
+    expect(briefs).toEqual(sessions)
+    const small = "work: confirmed as small work. The asset is to cover what the ticket asks and no more, and it is judged on that alone."
+    for (const b of briefs) {
+      const said = readFileSync(join(folder, b), "utf8").split("\n")
+      // The placing's own brief comes before the user has confirmed the placing: it can say only that the work is not yet confirmed as small.
+      if (b === "place-ticket.work.md") expect(said, b).toContain("work: not confirmed as small work.")
+      else expect(said, b).toContain(small)
+    }
   })
 
   it("the event log names every step", () => {

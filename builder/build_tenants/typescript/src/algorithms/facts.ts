@@ -46,6 +46,8 @@ export interface BranchTicket {
   readonly identity: string
   /** The node at which the work enters, once the ticket is placed. */
   readonly enters?: string
+  /** The ticket is placed as small work, whose whole specification the user can accept in one decision. */
+  readonly small?: true
 }
 
 /** One checkout as it is now. */

@@ -71,7 +71,12 @@ function snapshotOf(j: J): Snapshot {
     identities: new Map(Object.entries(j.identities ?? {})),
     ticket: j.ticket === "simplest"
       ? "simplest"
-      : { path: j.ticket.path, identity: j.ticket.identity, ...(j.ticket.enters === undefined ? {} : { enters: j.ticket.enters }) },
+      : {
+        path: j.ticket.path,
+        identity: j.ticket.identity,
+        ...(j.ticket.enters === undefined ? {} : { enters: j.ticket.enters }),
+        ...(j.ticket.small === true ? { small: true as const } : {})
+      },
     vectors: new Map(Object.entries(j.vectors ?? {}).map(([n, f]) => [n, factsOf(f)]))
   }
 }
