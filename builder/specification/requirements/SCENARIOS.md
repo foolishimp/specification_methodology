@@ -108,7 +108,8 @@ REQ-VERIFY says how a scenario is run and judged.
 - The user: deletes the code, starts a run and answers each question.
 - At the end: the code is there again and passes the tests that passed before.
   No session was started on a vector above the code. The user was asked only
-  to accept the built product.
+  to accept the built product. The run wrote the simplest ticket, which lies in
+  the done lane.
 
 ## S10 Two agents
 

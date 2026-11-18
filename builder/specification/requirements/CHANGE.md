@@ -9,17 +9,24 @@ These requirements decompose "Ask" and "Change" in
 
 ### REQ-CHANGE-001 The user asks for work in a ticket
 
-The user asks for work by writing a ticket in their own words, as a file in the
-waiting lane: a new product, or a change to one. Nothing else is asked of them
-to start. The user may instead change an asset directly, and the framework then
-builds from what it finds. In neither case is the framework given a list of
-what changed.
+A ticket is a work order: it says how the workspace is to be amended. The user
+writes one in their own words, as a file in the waiting lane: a new product, or
+a change to one. Nothing else is asked of them to start.
+
+The simplest ticket asks only that the workspace be built to the specification
+as it stands. A run started when no ticket waits or is in work is that ticket,
+and the framework writes it in the lane for tickets in work. It names no
+change, so nothing is settled or confirmed for it: its work is every vector
+that is open. A user who has changed an asset by hand starts a run, and that is
+the ticket. In no case is the framework given a list of what changed.
 
 Acceptance:
 
 - Scenario S1 starts from a ticket of one paragraph and nothing else.
-- A change made by hand to an asset is built with no input other than the
-  changed workspace.
+- A change made by hand to an asset is built under the simplest ticket, with
+  no input other than the changed workspace.
+- A run started on a workspace with no ticket and nothing open ends with the
+  work done and starts no session.
 
 From: product definition, "Ask"; intent, outcome 5.
 
@@ -58,8 +65,9 @@ anything else is built for the ticket. A ticket for a new product enters at the
 top. The framework adds a confirmed ticket to what the vector at its node
 needs: that opens the vector, and the ticket reaches its session as any needed
 asset does. Vectors above that node are not run for the ticket. Going back
-above it is the user's decision alone. Under a graph that declares no first
-vector for a ticket, tickets are not taken up, and the framework says so.
+above it is the user's decision alone. The simplest ticket has no first step
+(REQ-CHANGE-001). Under a graph that declares no first vector for a ticket, no
+other ticket is taken up, and the framework says so.
 
 Acceptance:
 
