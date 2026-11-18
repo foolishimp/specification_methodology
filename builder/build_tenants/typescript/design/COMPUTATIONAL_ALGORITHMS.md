@@ -59,14 +59,26 @@ adds it to the set or does not. This section names no stack.
 The algorithms of the requirements are plain functions: they use nothing of
 Effect. Only the flows are Effect programs.
 
-## 3. The parts of Effect that are used
+## 3. One implementation of each, and the rest composed from it
+
+The code has four layers. Each imports only from the layers above it in this
+table.
+
+| Layer | Holds | Rule |
+|---|---|---|
+| The kit | One module for each entry of section 1 | Exactly one implementation of each entry. Where git or Effect already supplies it, the module is the one place that wraps it. A kit module knows nothing of tickets, vectors or graphs |
+| The algorithms | One module for each algorithm of the requirements | Composed from the kit. It implements no entry of section 1 itself |
+| The flows | One module for each flow of the requirements | Composed from the algorithms, the kit and the services |
+| The programs | The command-line program, and later the others | Pass commands to the library's public surface, and nothing else |
+
+## 4. The parts of Effect that are used
 
 Effect is pinned to one exact release of version 4.
 
 | Part | Used for |
 |---|---|
 | The effect type, with typed failures | Each flow. A failure of a session, a check that cannot run and a file git cannot merge are distinct types |
-| Services and layers | One service for each kind of effect the requirements allow (REQ-FLOW-001): sessions, checks, files, git, the event log, the hold, the user's questions. A flow can use no other |
+| Services and layers | One service for each kind of effect the requirements allow (REQ-FLOW-001): sessions, checks, files, git, the event log, the hold, the user's questions. A flow can use no other. Each service is carried out by kit modules |
 | A second layer for sessions | The stand-in agent of the scenarios, with no change to a flow |
 | The schema module | C14: the graph, the registry, the settings, the tickets' fields, verdicts and answers |
 | The platform modules for files and processes | C12 and the file service |
@@ -78,7 +90,7 @@ the rest. A part is added here before it is used.
 The library's public surface is plain functions that return promises. An
 application that embeds the library does not need Effect.
 
-## 4. How the parameters are met
+## 5. How the parameters are met
 
 | Parameter | Met by |
 |---|---|
@@ -88,17 +100,19 @@ application that embeds the library does not need Effect.
 | The framework's own time for a step, up to 10 seconds | C4: a check is not run again on content it has already judged |
 | A brief of up to 100 lines | It holds references only (C2 gives which changed) |
 
-## 5. How the set is enforced
+## 6. How the set is enforced
 
 A rule on a page stops no agent. Each of these is a check the build runs,
 with no language model, and a failing one leaves the code step open.
 
 | Check | What it refuses |
 |---|---|
-| Every source module names the entries of section 1 it carries out, and the business algorithm or flow it serves | A module that names none, or names one that is not in the set |
-| Imports are limited to the product's own modules and the parts of Effect in section 3 | Any other library, and any part of Effect that is not listed |
+| Each entry of section 1 is carried out by exactly one module, in the kit | A second implementation of an entry, anywhere |
+| Every other module names the entries it uses and the algorithm or flow of the requirements it is | A module that names none, or names one that is not in the set |
+| Each layer imports only from the layers above it in section 3 | An algorithm that reaches past the kit, and a program that holds logic of its own |
+| Imports are limited to the product's own modules and the parts of Effect in section 4 | Any other library, and any part of Effect that is not listed |
 | The algorithms of the requirements import nothing of Effect | An effect inside an algorithm |
-| A flow's type names only the services of section 3 | A flow that does anything the requirements' table of effects does not allow. The compiler refuses it |
+| A flow's type names only the services of section 4 | A flow that does anything the requirements' table of effects does not allow. The compiler refuses it |
 | Each algorithm is tested by its value, worked out by hand (REQ-VERIFY-004) | A module that carries the right name and computes something else |
 
 What these do not catch: a module that names the right entry, passes its
