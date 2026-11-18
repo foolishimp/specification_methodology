@@ -213,7 +213,8 @@ describe("C13 three-way merge", () => {
     expect(clash).toEqual({ merged: "conflict", files: ["a.txt"] })
     expect(readFileSync(join(f, "a.txt"), "utf8")).toContain("<<<<<<<")
     expect(await on(Lines.linesNamed(f, "stdo"))).toEqual(["stdo/t"])
-  })
+    // Six commits, each built from what was read (D54), and two merges: about a second alone, more beside the scenarios.
+  }, 30_000)
   it("works on the folder it is given, whatever the caller's git variables point at", async () => {
     const f = folder()
     const elsewhere = join(folder(), "elsewhere.git")

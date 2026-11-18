@@ -95,7 +95,12 @@ product owner's acceptance, not law.
 - D47: accepted.
 - D52: accepted; the clock it named is now C16 (D59).
 - D53: accepted; the commit of judged content and the paths read with no link followed are D54 and D55.
-- N1 to N6: accepted as the named helpers H1 to H6 (D60).
+- N1: accepted as H1, place containment (D60).
+- N2: accepted as H2, order by name (D60).
+- N3: accepted as H3, the white-space test (D60).
+- N4: accepted as H4, pattern search (D60).
+- N5: accepted as H5, field lines (D60).
+- N6: accepted as H6, placing a path in a command (D60).
 - E1: accepted; section 4 lists the stream module, in C12 alone.
 - E2: accepted; section 4 lists the process global, in C11 and the program.
 
