@@ -110,8 +110,12 @@ const session = (ws: Workspace, here: Here, ticket: string, v: Vector, kind: "wo
     const sessions = yield* Sessions
     const named = sessions.agentOf(agent.name)
     yield* note(ws.root, { event: "session started", ticket, vector: v.name, kind, agent: named, path: briefFile })
+    const files = yield* Files
+    const verdict = kind === "evaluation" && v.evaluation !== undefined ? at(here.folder, v.evaluation.verdict) : undefined
     const before = yield* heldNow(ws, here)
+    const stampBefore = verdict === undefined ? undefined : yield* files.stamp(verdict)
     const end = yield* sessions.start({ vector: v.name, kind, checkout: here.folder, brief: b, briefPath: at(here.folder, briefFile), agent, minutes: v.minutes ?? 60 })
+    const stampAfter = verdict === undefined ? undefined : yield* files.stamp(verdict)
     const after = yield* heldNow(ws, here, before)
     if (end.ended === "failed") {
       yield* note(ws.root, { event: "session failed", ticket, vector: v.name, kind, agent: named, seconds: end.seconds, why: end.why })
@@ -124,7 +128,12 @@ const session = (ws: Workspace, here: Here, ticket: string, v: Vector, kind: "wo
       main: trespass({ ...asked, side: "main", start: before.main, end: after.main })
     }
     if (trespassed.checkout.length > 0 || trespassed.main.length > 0) return { trespassed } as const
-    return end.ended === "failed" ? ({ failed: end.why } as const) : ({ returned: true } as const)
+    if (end.ended === "failed") return { failed: end.why } as const
+    // The session wrote its verdict where the file is there now and is not the one that was there at its start, by content or by its writing (N7).
+    const place = v.evaluation?.verdict
+    const wrote = place !== undefined && stampAfter !== undefined &&
+      (stampBefore === undefined || after.checkout.get(place) !== before.checkout.get(place) || stampAfter.written !== stampBefore.written || stampAfter.node !== stampBefore.node)
+    return { returned: true, wroteVerdict: wrote } as const
   })
 
 const commitStep = (ws: Workspace, here: Here, ticket: string, v: Vector, how: string): Flow<void, Fault> =>
@@ -195,13 +204,18 @@ export const step = (ws: Workspace, here: Here, ticket: string, v: Vector): Flow
         const said = trespassWords(ticket, ran.trespassed)
         return { step: "stopped", why: `the evaluating session of ${v.name} changed protected files: ${said.says}`, files: said.files } satisfies StepEnd
       }
-      const judged = yield* gather(ws, here)
-      const on: Record<string, string> = {}
-      for (const key of standingKeys(v, judged.snapshot)) {
-        const id = identityNow(key, judged.snapshot)
-        if (id !== undefined) on[key] = id
+      // A verdict stands only for content this session judged: where it wrote none, the one that was there keeps the identities it was given on.
+      if (ran.wroteVerdict) {
+        const judged = yield* gather(ws, here)
+        const on: Record<string, string> = {}
+        for (const key of standingKeys(v, judged.snapshot)) {
+          const id = identityNow(key, judged.snapshot)
+          if (id !== undefined) on[key] = id
+        }
+        yield* (yield* Files).write(at(here.folder, givenPath(v.name)), write(GivenShape, { verdict: v.evaluation.verdict, on }))
+      } else {
+        yield* note(ws.root, { event: "verdict not written", ticket, vector: v.name, path: v.evaluation.verdict, why: "the evaluating session wrote no verdict, so none stands for the content as it is now" })
       }
-      yield* (yield* Files).write(at(here.folder, givenPath(v.name)), write(GivenShape, { verdict: v.evaluation.verdict, on }))
     }
 
     const last = yield* gather(ws, here)
