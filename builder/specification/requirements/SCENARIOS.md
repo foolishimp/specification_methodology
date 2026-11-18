@@ -62,9 +62,9 @@ REQ-VERIFY says how a scenario is run and judged.
   that fails the tests.
 - The user: starts a run and, when it ends, asks where the work stands.
 - At the end: the code step was attempted twice and failed the same checks.
-  The run then ended waiting for the user, with a second ticket active on the
-  same branch as the first. It says which vector could not close, which check did not pass
-  and where the repair should enter, and the answer names the same. The file
+  The run then ended as stopped, and said which vector could not close and
+  which check did not pass. No session wrote a ticket. The ticket is still
+  active, and the framework gives its state as held up. The file
   the stand-in wrote is still there, unchanged.
 
 ## S6 A second graph, the registry and an inner workflow

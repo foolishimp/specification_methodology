@@ -14,7 +14,7 @@ is a first figure of the author's, for the product owner to set.
 |---|---|---|
 | Address spaces the framework runs in | 1 | It is not distributed: no part of it runs anywhere else |
 | Users of one workspace | 1 | |
-| Active tickets | as the settings file says; 3 where it says nothing | Counted on main. A ticket written because a vector could not close is not counted |
+| Active tickets | as the settings file says; 3 where it says nothing | Counted on main |
 | Runs under way on one ticket | 1 | |
 | Sessions at work on one ticket | 1 | At any moment |
 | Characters of content identity in a ticket's name | 4 | |

@@ -43,7 +43,6 @@ From: product definition, the terms "Graph function", "Graph language" and
   the decision is asked, where it has one;
 - the condition under which it applies, where it has one, as a check on the
   workspace;
-- the vector that runs when it cannot close, where there is one;
 - whether it is the first vector for a ticket. A graph has at most one, and
   the place of its asset carries the ticket's name.
 

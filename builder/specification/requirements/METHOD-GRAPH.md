@@ -92,19 +92,3 @@ Acceptance:
 
 From: product definition, "Build", "until the two agree"; the method's rule
 that requirements are traced into the design, the tests and the code.
-
-### REQ-METHOD-006 A vector that cannot close leaves a ticket
-
-Where a vector cannot close, the method's graph has a session write a ticket
-for it: what could not be closed, what the checks found, and where the repair
-should enter the graph, which may be above the vector that failed. The
-framework takes that ticket up at once, on the same branch (REQ-FLOW-004).
-The run waits for the user to confirm it, as any other, and the work goes on
-from its node.
-
-Acceptance:
-
-- Scenario S5 ends as it should.
-
-From: product definition, "Ask", "Work that cannot be closed comes back to the
-user as a ticket."

@@ -193,12 +193,6 @@ identity of its first text (REQ-PARAM-001), and a few words: `261118-a3f9-export
 product's command for a new ticket gives the name. A file the user puts in the
 backlog under another name is given one when it is pulled.
 
-The tickets of a branch are the ticket it was opened for and any ticket
-written on it because a vector could not close (REQ-METHOD-006). The framework
-moves such a ticket to the active lane on that branch at once. It is part of
-the work of the ticket the branch was opened for: it is not pulled from the
-board, and it is placed, confirmed and built there and merged with the branch.
-
 What the user may do on main, at any time. A run under way on the ticket
 learns of it when main is next taken in (REQ-FLOW-008):
 
@@ -217,8 +211,7 @@ learns of it when main is next taken in (REQ-FLOW-008):
 Laws:
 
 - The active tickets are limited in number, by a limit the user sets
-  (REQ-PARAM-001). A ticket written because a vector could not close is not
-  counted.
+  (REQ-PARAM-001).
 - The lane a ticket lies in is the only status kept. The finer state is worked
   out (REQ-ALG-014).
 - A branch moves no ticket but its own.
@@ -276,9 +269,10 @@ Where the step does not close:
   stands, while `progress` says yes and the attempts the graph allows are not
   used up. A new run counts afresh.
 - The session failed. The step is made again, within the same attempts.
-- When no further attempt is made, the vector the graph declares for one that
-  cannot close runs, once. The ticket it writes is taken up on the same branch
-  (REQ-FLOW-004). Where the graph declares none, the run ends as stopped.
+- When no further attempt is made, the run ends as stopped. It names the
+  vector, the checks that said no and where their results are. The ticket
+  stays active. The user may edit it to give direction, start a run again, or
+  withdraw it (REQ-FLOW-004).
 
 Laws:
 

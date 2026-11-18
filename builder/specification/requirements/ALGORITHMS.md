@@ -51,9 +51,8 @@ From: intent, guard rail 1.
 ### REQ-ALG-003 `applies : {vector, workspace} → yes or no`
 
 Yes when the vector declares no condition, or its condition holds. A condition
-is a check on the workspace. A vector the graph declares only for when another
-cannot close applies only then (REQ-FLOW-005). A vector that does not apply is
-neither open nor closed, and takes no part in a run.
+is a check on the workspace. A vector that does not apply is neither open nor
+closed, and takes no part in a run.
 
 From: product definition, "Build".
 
@@ -84,16 +83,16 @@ The framework keeps two records for a vector, in the workspace
 (REQ-FLOW-001). Its check results, each time `passes` is asked: each check by
 name, its result, and where its output is kept. Its closing, when the vector
 closes: each asset the vector then needed and the one it produced, by path,
-each with its content identity, and each ticket it was closed for.
+each with its content identity, and the ticket it was closed for.
 
 A vector that applies is closed when it has a closing that names two things:
 exactly the assets the vector now needs and produces, each with its present
-identity; and every active ticket of the branch that is confirmed at the
-vector's node, with its present identity. Otherwise it is open. The vector at
+identity; and the branch's ticket, where it is confirmed at the vector's
+node, with its present identity. Otherwise it is open. The vector at
 a node is the one that produces that node's asset.
 
-`changed` is the set of needed assets, and of such tickets, that the closing
-does not name or names with another identity. Where there is no closing, it is
+`changed` is the set of needed assets, with that ticket, that the closing does
+not name or names with another identity. Where there is no closing, it is
 empty.
 
 The product definition says a vector is closed when its checks pass on the
@@ -127,10 +126,10 @@ Of the vectors that apply and are open, those whose needed assets are each
 given or produced by a vector that is closed may run. `next` is the first of
 them in the order the graph declares.
 
-The first vector for a ticket stands once for each ticket of the branch
-(REQ-FLOW-004), apart from the simplest ticket. It needs that ticket's file
-and produces that ticket's entry record, in a place that carries the ticket's
-name. While one of them is open it is `next`, before any other vector.
+The first vector for a ticket (REQ-FLOW-004) needs the branch's ticket and
+produces its entry record, in a place that carries the ticket's name. While it
+is open it is `next`, before any other vector. It takes no part for the
+simplest ticket.
 
 Laws:
 
@@ -141,8 +140,6 @@ Acceptance:
 
 - For a ticket confirmed at the code, on a built product, `next` never returns
   a vector that produces the specification or the design.
-- With two tickets on one branch, confirming one leaves the other's
-  confirmation as it was.
 
 From: intent, guard rail 1 and outcome 2; intent, model, "The graph fixes where
 the agent can be in the work and where it can go next."
@@ -161,7 +158,7 @@ verdict are to be written.
 Laws:
 
 - Everything is given by name or by path. A brief holds no line of an asset.
-- Of tickets, it names only those of the branch, and those of a collision.
+- Of tickets, it names only the branch's own, and those of a collision.
 - A brief says nothing on how the session is to do its work.
 - Its size is bounded (REQ-PARAM-001), whatever the size of the assets, the
   length of the event log or the number of earlier steps.
