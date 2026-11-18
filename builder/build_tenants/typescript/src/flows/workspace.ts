@@ -42,7 +42,6 @@ export const PLACES = {
   holds: `${LOCAL}/holds`,
   index: `${LOCAL}/identity.index`,
   checkouts: `${LOCAL}/checkouts`,
-  attributes: `${LOCAL}/merge.attributes`,
   agentFiles: ["AGENTS.md", "CLAUDE.md"],
   lanes: {
     backlog: ".ai-workspace/tickets/backlog",
@@ -160,12 +159,12 @@ export const placesOf = (ws: Workspace): ReadonlyMap<string, string> => new Map(
 /**
  * The framework's own files that git ignores, in a checkout and in main's
  * folder, as `trespass` protects them: what the checks found, the briefs, the
- * question, the holds and the merge's attributes. The event log is protected
+ * question and the holds. The event log is protected
  * as only added to (D44). Git's index of identities and the checkouts are left
  * out: the first is rewritten by every reading of identities, `show`'s too;
  * the second are other branches' folders.
  */
-export const LOCAL_OWN = [PLACES.found, PLACES.briefs, PLACES.question, PLACES.holds, PLACES.attributes] as const
+export const LOCAL_OWN = [PLACES.found, PLACES.briefs, PLACES.question, PLACES.holds] as const
 
 /** The places `trespass` protects that are the framework's and the method's, not the graph's. */
 export const frameworkPlaces = (ws: Workspace): FrameworkPlaces => ({

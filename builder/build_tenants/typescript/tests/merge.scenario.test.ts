@@ -10,7 +10,8 @@
  * Another: the user writes, by hand on main, the requirements the ticket's
  * branch has also written. Git cannot merge them; the run stops naming the
  * file and the checkout, and the next run stops again without committing
- * anything. Once the user resolves the file in the checkout, the run goes on.
+ * anything. Once the user resolves the file in the checkout, the run goes on,
+ * whether they wrote it anew or kept the branch's side.
  *
  * @uses C14 C5 C6 C7
  * @is REQ-VERIFY-002 REQ-FLOW-004 REQ-FLOW-008
@@ -32,6 +33,7 @@ const markers = (ws: Workspace): string => {
 
 let edited: { ws: Workspace; ticket: string; ran: Said; log: LogEntry[] }
 let conflict: { ws: Workspace; ticket: string; first: Said; second: Said; third: Said; commits: string[] }
+let kept: typeof conflict
 
 beforeAll(async () => {
   const cli = build()
@@ -48,7 +50,7 @@ beforeAll(async () => {
     const ran = await ws.run(S1_FIXTURES)
     return { ws, ticket, ran, log: ws.log().slice(from) }
   }
-  const two = async () => {
+  const two = async (resolve: "anew" | "ours") => {
     const ws = new Workspace(cli)
     const { ticket } = await s1ToRequirements(ws, S1_FIXTURES)
     write(ws.path("specification", "requirements", "HELLO.md"), "# Hello, by hand\n\nWritten on main by the user.\n")
@@ -59,12 +61,14 @@ beforeAll(async () => {
     const second = await ws.run(S1_FIXTURES)
     const commits = [tip, ws.git(["rev-parse", `stdo/${ticket}`]).trim()]
     const checkout = ws.checkout(ticket)
-    write(ws.checkout(ticket, "specification", "requirements", "HELLO.md"), "# Hello\n\nREQ-HELLO-001: run with no arguments, the program prints hello, world and exits with code 0.\n")
+    // The user resolves the file and stages it, without a commit: written anew, or kept as the branch has it.
+    if (resolve === "anew") write(ws.checkout(ticket, "specification", "requirements", "HELLO.md"), "# Hello\n\nREQ-HELLO-001: run with no arguments, the program prints hello, world and exits with code 0.\n")
+    else execFileSync("git", ["-C", checkout, "checkout", "--ours", "specification/requirements/HELLO.md"], { env: ws.env })
     execFileSync("git", ["-C", checkout, "add", "specification/requirements/HELLO.md"], { env: ws.env })
     const third = await ws.run(S1_FIXTURES)
     return { ws, ticket, first, second, third, commits }
   }
-  ;[edited, conflict] = await Promise.all([one(), two()])
+  ;[edited, conflict, kept] = await Promise.all([one(), two("anew"), two("ours")])
 }, 240_000)
 
 afterAll(clean)
@@ -103,5 +107,12 @@ describe("QA-04 a file git cannot merge", () => {
     expect(conflict.third.out).not.toContain("could not merge")
     expect(conflict.third.out).not.toContain("not resolved")
     expect(markers(conflict.ws)).toBe("")
+  })
+
+  it("goes on too where the user kept the branch's side, so nothing differs from the branch but the merge itself", async () => {
+    expect(kept.third.out).not.toContain("could not merge")
+    expect(kept.third.out).not.toContain("would not take main")
+    expect(await kept.ws.gitSays(["merge-base", "--is-ancestor", "main", `stdo/${kept.ticket}`])).toBe(0)
+    expect(markers(kept.ws)).toBe("")
   })
 })

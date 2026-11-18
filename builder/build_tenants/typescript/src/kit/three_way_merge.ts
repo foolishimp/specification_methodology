@@ -104,6 +104,8 @@ export const unresolved = (folder: string, paths?: readonly string[]): Effect.Ef
  * Commits what changed in the checkout, or only at `paths`, with `message`.
  * Gives the new commit, or undefined when nothing changed. A merge git could
  * not make is never committed: where `unresolved` names a file, nothing is.
+ * A merge in progress whose files are resolved is committed, even where they
+ * were resolved to what the line already held.
  */
 export const commit = (folder: string, message: string, paths?: readonly string[]): Effect.Effect<string | undefined, LineRefused, Spawner> =>
   Effect.gen(function*() {
@@ -112,7 +114,8 @@ export const commit = (folder: string, message: string, paths?: readonly string[
     if (left.length > 0) return yield* Effect.fail(new LineRefused(folder, "commit", `git could not merge ${left.join(", ")}, and the merge is not resolved`))
     yield* must(folder, ["add", "-A", ...only])
     const staged = yield* git(folder, ["diff", "--cached", "--quiet", ...only])
-    if (staged.code === 0) return undefined
+    const merging = paths === undefined && (yield* tipOf(folder, "MERGE_HEAD")) !== undefined
+    if (staged.code === 0 && !merging) return undefined
     yield* must(folder, ["commit", "-q", "--no-verify", "-m", message, ...only])
     return (yield* must(folder, ["rev-parse", "HEAD"])).trim()
   })
