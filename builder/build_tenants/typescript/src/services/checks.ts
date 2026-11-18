@@ -31,7 +31,10 @@ export interface Site {
   readonly checkout: string
   /** The checkout of main, by its absolute path: where main's copy of the ticket is read. */
   readonly main: string
+  /** The identities of the assets and the ticket, by content (C1). */
   readonly tree: Identities
+  /** The root of the whole checkout from git's index of identities, a key of the memo alone; where there is none, nothing is kept (D53). */
+  readonly workspace?: string
   /** The place of the asset the vector produces; for the first vector, the ticket's path. */
   readonly asset?: string
   /** The path of the branch's ticket, where there is one. */
@@ -165,13 +168,15 @@ export const checksLive: Layer.Layer<Checks, never, Files | ChildProcessSpawner.
         : run.kind === "ticket_field" ? [run.field, run.is ?? "", run.is_not ?? ""]
         : run.kind === "traced" ? [run.pattern, run.from, run.into, run.deferred]
         : []
-      return [site.tree.root, site.asset ?? "", site.ticket ?? "", check.name, run.kind, ...parts]
+      return [site.workspace ?? "", site.tree.root, site.asset ?? "", site.ticket ?? "", check.name, run.kind, ...parts]
     }
 
     return Checks.of({
       run: (check, site) => {
         // What main holds of the ticket lies outside the checkout's identities, so that check is never kept.
         if (check.run.kind === "ticket_kept") return fresh(check, site)
+        // Without the whole checkout's root, a file outside the assets that a command reads could have changed unseen.
+        if (site.workspace === undefined) return fresh(check, site)
         const key = keyOf(check, site)
         const got = kept.lookup(key)
         if (got !== undefined) return Effect.succeed(got)

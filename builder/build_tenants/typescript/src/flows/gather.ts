@@ -1,7 +1,8 @@
 /**
  * Gathering the facts of one checkout as it is now, for the algorithms: the
- * content identity of each asset (C1, through the git service), the branch's
- * ticket, and for each vector its checks, its condition, the condition of its
+ * content identity of each asset (C1, through the git service), read from the
+ * files the disk holds at its place and from nothing git keeps (D53), the
+ * branch's ticket, and for each vector its checks, its condition, the condition of its
  * decision, its verdict and its answer with the identities each was given on.
  * The flows decide nothing here; they hand the snapshot to the algorithms.
  * Nothing is taken from the event log (guard rail 3).
@@ -53,12 +54,32 @@ export interface Gathered {
   readonly ran: ReadonlyMap<string, readonly (readonly [string, Ran])[]>
 }
 
-/** The identities of a checkout, files git ignores left out. */
-export const treeOf = (folder: string): Flow<Identities, Fault> =>
+/**
+ * The identities of the assets and of the branch's ticket, by content alone
+ * (C1, D53): of every file the disk holds at an asset's place, except a file
+ * git is set to ignore, which is no part of an asset (REQ-ALG-001), and a
+ * folder named .git, which git never holds; and of each folder above one.
+ */
+export const assetsOf = (ws: Workspace, here: Here): Flow<Identities, Fault> =>
   Effect.gen(function*() {
-    const files = yield* Files
-    yield* files.makeFolder(at(folder, PLACES.index.slice(0, PLACES.index.lastIndexOf("/"))))
-    return yield* (yield* Git).identities(folder, at(folder, PLACES.index))
+    const git = yield* Git
+    const places = nodes(ws).map((n) => n.place)
+    const ignored = new Set(yield* git.ignored(here.folder, places))
+    const leftOut = (path: string): boolean => {
+      const steps = path.split("/")
+      if (steps.includes(".git") || ignored.has(path)) return true
+      for (let i = 1; i < steps.length; i++) if (ignored.has(`${steps.slice(0, i).join("/")}/`)) return true
+      return false
+    }
+    const found = yield* (yield* Files).found(here.folder, here.ticket === undefined ? places : [...places, here.ticket])
+    return yield* git.identities(here.folder, found.filter((f) => f.path === here.ticket || !leftOut(f.path)))
+  })
+
+/** The root of the whole checkout from git's index of identities, which follows what changed: a key of the checks' memo, and nothing else (D53). */
+const memoRootOf = (folder: string): Flow<string | undefined> =>
+  Effect.gen(function*() {
+    const made = yield* (yield* Files).makeFolder(at(folder, PLACES.index.slice(0, PLACES.index.lastIndexOf("/")))).pipe(Effect.as(true), Effect.orElseSucceed(() => false))
+    return made ? yield* (yield* Git).rootOf(folder, at(folder, PLACES.index)) : undefined
   })
 
 const givenOf = (answer: { readonly says: "yes" | "no"; readonly on: Readonly<Record<string, string>> }, where: string): Given => ({
@@ -72,7 +93,8 @@ export const gather = (ws: Workspace, here: Here): Flow<Gathered, Fault> =>
     const files = yield* Files
     const checks = yield* Checks
     const questions = yield* Questions
-    const tree = yield* treeOf(here.folder)
+    const tree = yield* assetsOf(ws, here)
+    const memoRoot = yield* memoRootOf(here.folder)
     const identities = new Map<string, string>()
     for (const node of nodes(ws)) {
       const id = identity(node, tree.identities)
@@ -100,6 +122,7 @@ export const gather = (ws: Workspace, here: Here): Flow<Gathered, Fault> =>
         checkout: here.folder,
         main: ws.root,
         tree,
+        ...(memoRoot === undefined ? {} : { workspace: memoRoot }),
         ...(asset === undefined ? {} : { asset }),
         ...(here.ticket === undefined ? {} : { ticket: here.ticket }),
         ...(here.onMain === undefined ? {} : { ticketOnMain: here.onMain }),

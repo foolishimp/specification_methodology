@@ -4,11 +4,15 @@
  * and moves a ticket from lane to lane. It is carried out by the platform's
  * file module and by create if absent (C15). It never deletes a file.
  *
+ * It finds what the disk holds below a place by reading its folders, so that
+ * content identities (C1) are of every file there: no rule of git's leaves a
+ * file out and no link is followed (D53).
+ *
  * Set-up's one write outside the workspace, installing and verifying the
  * method release (REQ-FLOW-002 step 2), is the method's own release manager,
  * started through the supervised child (C12).
  *
- * @uses C15 C12
+ * @uses C15 C12 C1
  * @is REQ-FLOW-001 REQ-FLOW-002 REQ-INTERFACE-002
  */
 import * as Context from "effect/Context"
@@ -16,6 +20,7 @@ import * as Effect from "effect/Effect"
 import * as FileSystem from "effect/FileSystem"
 import * as Layer from "effect/Layer"
 import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner"
+import type { Found } from "../kit/content_addressing.js"
 import { createIfAbsent } from "../kit/create_if_absent.js"
 import { supervise } from "../kit/supervised_child.js"
 
@@ -45,6 +50,8 @@ export class Files extends Context.Service<Files, {
   readonly write: (path: string, text: string) => Effect.Effect<void, FileRefused>
   /** Writes a file only where there is none (C15). */
   readonly create: (path: string, text: string) => Effect.Effect<"written" | "there", FileRefused>
+  /** Every path the disk holds below each place, relative to the folder: none is left out and no link is followed. */
+  readonly found: (folder: string, places: readonly string[]) => Effect.Effect<readonly Found[]>
   /** The names in a folder, sorted; none where there is no folder. */
   readonly list: (folder: string) => Effect.Effect<readonly string[]>
   readonly exists: (path: string) => Effect.Effect<boolean>
@@ -59,6 +66,9 @@ export class Files extends Context.Service<Files, {
 }>()("stdo-builder/Files") {}
 
 const folderOf = (file: string): string => file.slice(0, Math.max(0, file.lastIndexOf("/")))
+
+/** Nothing is there: no such path, or a part of it is no folder. */
+const absent = (e: { readonly reason: { readonly _tag: string } }): boolean => e.reason._tag === "NotFound" || e.reason._tag === "BadResource"
 
 export const filesLive: Layer.Layer<Files, never, FileSystem.FileSystem | ChildProcessSpawner.ChildProcessSpawner> = Layer.effect(
   Files,
@@ -87,6 +97,40 @@ export const filesLive: Layer.Layer<Files, never, FileSystem.FileSystem | ChildP
           Effect.mapError((e) => new FileRefused(path, e.why)),
           Effect.provideService(FileSystem.FileSystem, fs)
         ),
+      found: (folder, places) =>
+        Effect.gen(function*() {
+          const out: Found[] = []
+          const seen = new Set<string>()
+          const look: { readonly path: string; readonly type?: FileSystem.File.Type }[] = places.map((path) => ({ path }))
+          for (let next = look.pop(); next !== undefined; next = look.pop()) {
+            const { path } = next
+            if (seen.has(path)) continue
+            seen.add(path)
+            const at = `${folder}/${path}`
+            let type = next.type
+            let executable = false
+            if (type === undefined || type === "File" || type === "Unknown") {
+              const info = yield* fs.lstat(at).pipe(Effect.map((i) => i as FileSystem.File.Info | "absent" | "unreadable"), Effect.catch((e) => Effect.succeed(absent(e) ? "absent" as const : "unreadable" as const)))
+              if (info === "absent") continue
+              if (info === "unreadable") {
+                out.push({ path, kind: "unreadable" })
+                continue
+              }
+              type = info.type
+              executable = (info.mode & 0o100) !== 0
+            }
+            if (type === "File") out.push({ path, kind: "file", executable })
+            else if (type === "SymbolicLink") {
+              const target = yield* fs.readLink(at).pipe(Effect.orElseSucceed(() => undefined))
+              out.push(target === undefined ? { path, kind: "unreadable" } : { path, kind: "link", target })
+            } else if (type === "Directory") {
+              const entries = yield* fs.readDirectoryEntries(at).pipe(Effect.orElseSucceed(() => undefined))
+              if (entries === undefined) out.push({ path, kind: "unreadable" })
+              else for (const e of entries) look.push({ path: `${path}/${e.name}`, type: e.type })
+            } else out.push({ path, kind: "other" })
+          }
+          return out
+        }),
       list: (folder) => fs.readDirectory(folder).pipe(Effect.map((names) => [...names].sort()), Effect.orElseSucceed(() => [])),
       exists: (path) => fs.exists(path).pipe(Effect.orElseSucceed(() => false)),
       move: (from, to) =>

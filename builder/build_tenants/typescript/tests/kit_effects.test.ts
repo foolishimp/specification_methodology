@@ -10,12 +10,13 @@
  */
 import * as NodeServices from "@effect/platform-node/NodeServices"
 import * as Effect from "effect/Effect"
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs"
+import { execFileSync } from "node:child_process"
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { afterAll, describe, expect, it } from "vitest"
 import { append, exists, fold } from "../src/kit/append_only_log.js"
-import { identitiesOf } from "../src/kit/content_addressing.js"
+import { identitiesOf, ignoredBelow, rootOf, type Found } from "../src/kit/content_addressing.js"
 import { createIfAbsent } from "../src/kit/create_if_absent.js"
 import { held, holding } from "../src/kit/exclusive_hold.js"
 import { supervise } from "../src/kit/supervised_child.js"
@@ -40,16 +41,28 @@ const repository = async (): Promise<string> => {
   return f
 }
 
+/** The files of a folder as the disk holds them, the repository's own folder apart. */
+const foundIn = (f: string): Found[] =>
+  readdirSync(f, { recursive: true, withFileTypes: true })
+    .filter((e) => e.isFile())
+    .map((e) => ({ path: join(e.parentPath, e.name).slice(f.length + 1), kind: "file" as const }))
+    .filter((e) => !e.path.split("/").includes(".git"))
+
+/** The identities of a folder's files and folders, files git is set to ignore left out, as `gather` composes them. */
+const assets = async (f: string) => {
+  const ignored = new Set(await on(ignoredBelow(f, ["."])))
+  return on(identitiesOf(f, foundIn(f).filter((e) => !ignored.has(e.path) && ![...ignored].some((i) => i.endsWith("/") && e.path.startsWith(i)))))
+}
+
 describe("C1 content addressing", () => {
   it("REQ-ALG-001 acceptance 1: a file changed by one byte has another identity; changed back, it has the first again", async () => {
     const f = await repository()
-    const index = join(folder(), "index")
     writeFileSync(join(f, "a.txt"), "hello\n")
-    const first = (await on(identitiesOf(f, index))).identities.get("a.txt")
+    const first = (await assets(f)).identities.get("a.txt")
     writeFileSync(join(f, "a.txt"), "hellp\n")
-    const second = (await on(identitiesOf(f, index))).identities.get("a.txt")
+    const second = (await assets(f)).identities.get("a.txt")
     writeFileSync(join(f, "a.txt"), "hello\n")
-    const third = (await on(identitiesOf(f, index))).identities.get("a.txt")
+    const third = (await assets(f)).identities.get("a.txt")
     expect(first).toBeDefined()
     expect(second).not.toBe(first)
     expect(third).toBe(first)
@@ -57,33 +70,62 @@ describe("C1 content addressing", () => {
 
   it("REQ-ALG-001 law 1: two contents have the same identity only when they are the same; a folder's identity covers all it holds", async () => {
     const f = await repository()
-    const index = join(folder(), "index")
     mkdirSync(join(f, "x"))
     mkdirSync(join(f, "y"))
     writeFileSync(join(f, "x", "a.txt"), "same\n")
     writeFileSync(join(f, "y", "a.txt"), "same\n")
     writeFileSync(join(f, "y", "b.txt"), "other\n")
-    const ids = (await on(identitiesOf(f, index))).identities
+    const ids = (await assets(f)).identities
     expect(ids.get("x/a.txt")).toBe(ids.get("y/a.txt"))
     expect(ids.get("y/b.txt")).not.toBe(ids.get("y/a.txt"))
     expect(ids.get("x")).not.toBe(ids.get("y"))
     writeFileSync(join(f, "x", "b.txt"), "other\n")
-    const again = (await on(identitiesOf(f, index))).identities
+    const again = (await assets(f)).identities
     expect(again.get("x")).toBe(again.get("y"))
   })
 
   it("files git is set to ignore are no part of an asset; the content is not copied, only named", async () => {
     const f = await repository()
-    const index = join(folder(), "index")
     mkdirSync(join(f, "x"))
     writeFileSync(join(f, "x", "a.txt"), "kept\n")
-    const before = (await on(identitiesOf(f, index))).identities.get("x")
+    const before = (await assets(f)).identities.get("x")
     writeFileSync(join(f, ".gitignore"), "*.log\n")
     writeFileSync(join(f, "x", "noise.log"), "ignored\n")
-    const got = await on(identitiesOf(f, index))
+    const got = await assets(f)
     expect(got.identities.get("x")).toBe(before)
     expect(got.files).not.toContain("x/noise.log")
     expect(got.files).toContain("x/a.txt")
+  })
+
+  it("QA-01: an identity is the content's alone, the same whatever git is set to and as git itself gives it", async () => {
+    const f = await repository()
+    mkdirSync(join(f, "x"))
+    writeFileSync(join(f, "x", "a.txt"), "line\r\n")
+    const before = await on(identitiesOf(f, foundIn(f)))
+    const git = (args: string[]) => execFileSync("git", ["-C", f, ...args], { encoding: "utf8", stdio: "pipe" }).trim()
+    // A filter that would hand git other bytes, line endings git would change, and settings for its stat cache.
+    writeFileSync(join(f, ".git", "info", "attributes"), "* filter=hide text eol=lf\n")
+    git(["config", "filter.hide.clean", "echo hidden"])
+    git(["config", "core.autocrlf", "true"])
+    git(["config", "core.checkStat", "minimal"])
+    const after = await on(identitiesOf(f, foundIn(f)))
+    expect(after.identities.get("x/a.txt")).toBe(before.identities.get("x/a.txt"))
+    expect(after.identities.get("x")).toBe(before.identities.get("x"))
+    rmSync(join(f, ".git", "info", "attributes"))
+    git(["config", "--unset", "core.autocrlf"])
+    git(["add", "-A"])
+    expect(before.identities.get("x/a.txt")).toBe(git(["rev-parse", ":x/a.txt"]))
+    expect(before.identities.get("x")).toBe(git(["rev-parse", `${git(["write-tree"])}:x`]))
+  })
+
+  it("QA-01: an index of the memo's root that git cannot read is made again, and the root is given", async () => {
+    const f = await repository()
+    const index = join(folder(), "index")
+    writeFileSync(join(f, "a.txt"), "hello\n")
+    const first = await on(rootOf(f, index))
+    writeFileSync(index, "not an index\n")
+    expect(first).toBeDefined()
+    expect(await on(rootOf(f, index))).toBe(first)
   })
 })
 

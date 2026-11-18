@@ -12,7 +12,7 @@ import * as Context from "effect/Context"
 import * as Effect from "effect/Effect"
 import * as Layer from "effect/Layer"
 import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner"
-import { identitiesOf, identitiesOfIgnored, identityOfText, type Identities, type IdentityMap } from "../kit/content_addressing.js"
+import { identitiesOf, identitiesOfFiles, identityOfText, ignoredBelow, rootOf, type Found, type Identities, type IdentityMap } from "../kit/content_addressing.js"
 import * as Lines from "../kit/three_way_merge.js"
 
 /** Git could not do what the framework asked, and why. */
@@ -21,15 +21,19 @@ export class GitRefused {
   constructor(readonly folder: string, readonly why: string) {}
 }
 
-export type { Identities }
+export type { Found, Identities }
 export type Merged = Lines.Merged
 
 export class Git extends Context.Service<Git, {
-  /** The identity of every file and folder of a checkout as it is now. `index` lies where git ignores it. */
-  readonly identities: (folder: string, index: string) => Effect.Effect<Identities, GitRefused>
+  /** The identity of each file found and of each folder above one, by content alone (D53). */
+  readonly identities: (folder: string, found: readonly Found[]) => Effect.Effect<Identities, GitRefused>
+  /** The identity of each file found, by content alone; no folder's. */
+  readonly fileIdentities: (folder: string, found: readonly Found[]) => Effect.Effect<IdentityMap, GitRefused>
   readonly identityOfText: (folder: string, text: string | Uint8Array) => Effect.Effect<string, GitRefused>
-  /** The identity of every file git ignores below the places named, by path relative to the folder. */
-  readonly ignoredIdentities: (folder: string, places: readonly string[]) => Effect.Effect<IdentityMap, GitRefused>
+  /** The paths below the places git is set to ignore and the repository does not hold; a folder ignored whole ends in "/". */
+  readonly ignored: (folder: string, places: readonly string[]) => Effect.Effect<readonly string[], GitRefused>
+  /** The root of a whole checkout, files git ignores left out, from git's index at `index`: a key of the checks' memo, and nothing else; none where git cannot give it. */
+  readonly rootOf: (folder: string, index: string) => Effect.Effect<string | undefined>
   readonly isRepository: (folder: string) => Effect.Effect<boolean, GitRefused>
   readonly makeRepository: (folder: string, line: string) => Effect.Effect<void, GitRefused>
   readonly currentLine: (folder: string) => Effect.Effect<string, GitRefused>
@@ -54,9 +58,11 @@ export const gitLive: Layer.Layer<Git, never, ChildProcessSpawner.ChildProcessSp
     const lift = <A>(e: Effect.Effect<A, { readonly folder: string; readonly why: string }, ChildProcessSpawner.ChildProcessSpawner>) =>
       e.pipe(Effect.mapError((r) => new GitRefused(r.folder, r.why)), Effect.provideContext(context))
     return Git.of({
-      identities: (folder, index) => lift(identitiesOf(folder, index)),
+      identities: (folder, found) => lift(identitiesOf(folder, found)),
+      fileIdentities: (folder, found) => lift(identitiesOfFiles(folder, found)),
       identityOfText: (folder, text) => lift(identityOfText(folder, text)),
-      ignoredIdentities: (folder, places) => lift(identitiesOfIgnored(folder, places)),
+      ignored: (folder, places) => lift(ignoredBelow(folder, places)),
+      rootOf: (folder, index) => rootOf(folder, index).pipe(Effect.provideContext(context)),
       isRepository: (folder) => lift(Lines.isRepository(folder)),
       makeRepository: (folder, line) => lift(Lines.makeRepository(folder, line)),
       currentLine: (folder) => lift(Lines.currentLine(folder)),

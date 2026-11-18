@@ -32,12 +32,11 @@ import { Git } from "../services/git.js"
 import { Questions } from "../services/questions.js"
 import { Sessions } from "../services/sessions.js"
 import type { Flow } from "../services/services.js"
-import type { Identities } from "../kit/content_addressing.js"
 import { write } from "../kit/lossless_encoding.js"
 import { note } from "./events.js"
-import { gather, treeOf, type Gathered, type Here } from "./gather.js"
+import { gather, type Gathered, type Here } from "./gather.js"
 import { questionFor } from "./question.js"
-import { agentFor, at, checkoutPlace, foundPath, frameworkPlaces, givenPath, GivenShape, LOCAL_OWN, PLACES, seenFrom, type Fault, type Workspace } from "./workspace.js"
+import { agentFor, at, checkoutPlace, foundPath, frameworkPlaces, givenPath, GivenShape, PLACES, seenFrom, watchedPlaces, type Fault, type Workspace } from "./workspace.js"
 
 export type StepEnd =
   | { readonly step: "closed" }
@@ -46,9 +45,6 @@ export type StepEnd =
   | { readonly step: "failed"; readonly why: string }
   | { readonly step: "asks"; readonly question: string }
   | { readonly step: "stopped"; readonly why: string; readonly files?: readonly string[] }
-
-/** The files of a checkout and their identities, folders left out. */
-const filesOf = (tree: Identities): Map<string, string> => new Map(tree.files.map((f) => [f, tree.identities.get(f) ?? ""]))
 
 /** The identities `trespass` compares, in the ticket's checkout and in main's own folder, at a session's start or at its return. */
 interface Held {
@@ -59,21 +55,25 @@ interface Held {
 }
 
 /**
- * The identities of the files in both folders, those git ignores among the
- * framework's own included (C1). The event log is only added to, by this run
- * and by any other (REQ-FLOW-007), so at the return it is judged by what it
- * held at the start: those bytes must still be its first.
+ * The identity of every file in the places `trespass` can protect, in both
+ * folders, by content alone (C1, D53): the files are found on the disk, those
+ * git ignores too, and nothing git keeps or is told enters an identity. The
+ * event log is only added to, by this run and by any other (REQ-FLOW-007), so
+ * at the return it is judged by what it held at the start: those bytes must
+ * still be its first.
  */
 const heldNow = (ws: Workspace, here: Here, start?: Held): Flow<Held, Fault> =>
   Effect.gen(function*() {
     const git = yield* Git
-    const checkout = new Map([...filesOf(yield* treeOf(here.folder)), ...(yield* git.ignoredIdentities(here.folder, LOCAL_OWN))])
-    if (here.folder === ws.root) return { checkout, main: new Map() }
-    const main = new Map([...filesOf(yield* treeOf(ws.root)), ...(yield* git.ignoredIdentities(ws.root, LOCAL_OWN))])
-    const log = yield* (yield* Files).readBytes(at(ws.root, PLACES.log))
+    const files = yield* Files
+    const watched = watchedPlaces(ws)
+    const identitiesIn = (folder: string) => files.found(folder, watched).pipe(Effect.flatMap((found) => git.fileIdentities(folder, found)), Effect.map((m) => new Map(m)))
+    const checkout = yield* identitiesIn(here.folder)
+    const main = here.folder === ws.root ? checkout : yield* identitiesIn(ws.root)
+    const log = yield* files.readBytes(at(ws.root, PLACES.log))
     const bytes = start === undefined ? log?.length : start.logBytes
     if (log !== undefined && bytes !== undefined && log.length >= bytes) main.set(PLACES.log, yield* git.identityOfText(ws.root, log.subarray(0, bytes)))
-    return { checkout, main, ...(bytes === undefined ? {} : { logBytes: bytes }) }
+    return { checkout, main: here.folder === ws.root ? new Map() : main, ...(bytes === undefined ? {} : { logBytes: bytes }) }
   })
 
 /** The protected files a session changed: in the ticket's checkout, and in main's own folder. */

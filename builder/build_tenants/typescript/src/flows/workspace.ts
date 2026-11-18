@@ -161,8 +161,8 @@ export const placesOf = (ws: Workspace): ReadonlyMap<string, string> => new Map(
  * folder, as `trespass` protects them: what the checks found, the briefs, the
  * question and the holds. The event log is protected
  * as only added to (D44). Git's index of identities and the checkouts are left
- * out: the first is rewritten by every reading of identities, `show`'s too;
- * the second are other branches' folders.
+ * out: the first is rewritten by every reading of the checks' memo key and
+ * decides nothing else (D53); the second are other branches' folders.
  */
 export const LOCAL_OWN = [PLACES.found, PLACES.briefs, PLACES.question, PLACES.holds] as const
 
@@ -176,6 +176,22 @@ export const frameworkPlaces = (ws: Workspace): FrameworkPlaces => ({
   own: [PLACES.given, PLACES.ignore, PLACES.frame, PLACES.log, ...LOCAL_OWN],
   lanes: Object.values(PLACES.lanes)
 })
+
+/**
+ * The places whose files a trespass snapshot holds, found on the disk: every
+ * place `trespass` can protect, which the graph or the definition file names.
+ * The event log is left out; it is judged by the bytes it held at the start.
+ */
+export const watchedPlaces = (ws: Workspace): readonly string[] => {
+  const p = frameworkPlaces(ws)
+  return [
+    p.definition, p.settings, p.graph, p.registry, p.answers,
+    ...p.own.filter((place) => place !== PLACES.log),
+    ...p.lanes,
+    ...nodes(ws).map((n) => n.place),
+    ...vectors(ws).flatMap((v) => (v.evaluation === undefined ? [] : [v.evaluation.verdict]))
+  ]
+}
 
 // ---- The board
 
