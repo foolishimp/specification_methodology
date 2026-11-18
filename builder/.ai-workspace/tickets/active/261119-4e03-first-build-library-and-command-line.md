@@ -53,3 +53,14 @@ One line for each phase, as it closes.
   four small things were needed that are not in the prescribed set (place
   containment, ordering by name, a white-space test, pattern search), listed
   in `build_tenants/typescript/design/DECISIONS.md`.
+- Phase 2 closed at `65cf7958d`: the rest of the kit, the seven services, the
+  flows REQ-FLOW-001 to 008, the stand-in agent, the library and the
+  command-line program. Scenario S1 passes through the command line with the
+  stand-in agent, each of its six end lines asserted; S2, S3, S5, S7 and S9
+  pass too. Type check, 256 tests and the compliance checks (65 modules) pass,
+  run again by the Executive. For the product owner: two parts used that are
+  not on the design page's list (Effect's stream module to read a child's
+  output; Node's process global), and three more small things outside the
+  prescribed set (reading a ticket's fields, placing the brief in the agent's
+  command, and the pattern search now built). Not built: S4, S6, S8, S10, the
+  release and install, the run limits and measurements of the parameters.
