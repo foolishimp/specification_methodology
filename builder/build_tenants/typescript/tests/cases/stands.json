@@ -17,6 +17,7 @@
               "vectors": {
                 "place-ticket": {
                   "checks": { "the ticket says its kind": "yes", "the ticket says its class": "yes", "the ticket says where it enters": "yes", "the ticket says whether it is small": "yes", "the user's words are kept": "yes" },
+                  "entry": "yes",
                   "answer": { "says": "yes", "on": { "the ticket": "t1" } }
                 },
                 "write-intent": { "checks": { "the intent is there": "yes" }, "asks": "no" },
@@ -112,6 +113,7 @@
               "vectors": {
                 "place-ticket": {
                   "checks": { "the ticket says its kind": "yes", "the ticket says its class": "yes", "the ticket says where it enters": "yes", "the ticket says whether it is small": "yes", "the user's words are kept": "yes" },
+                  "entry": "yes",
                   "answer": { "says": "yes", "on": { "the ticket": "t1" } }
                 },
                 "write-intent": { "checks": { "the intent is there": "yes" }, "asks": "no" },
@@ -193,6 +195,7 @@
               "vectors": {
                 "place-ticket": {
                   "checks": { "the ticket says its kind": "yes", "the ticket says its class": "yes", "the ticket says where it enters": "yes", "the ticket says whether it is small": "yes", "the user's words are kept": "yes" },
+                  "entry": "yes",
                   "answer": { "says": "yes", "on": { "the ticket": "t4" } }
                 },
                 "write-intent": { "checks": { "the intent is there": "yes" }, "asks": "no" },

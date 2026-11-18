@@ -9,7 +9,7 @@
 import { memo } from "../kit/memo.js"
 import { all, type Tri } from "../kit/three_valued.js"
 import type { Vector } from "../graph/terms.js"
-import { factsOf, TICKET, type Given, type Snapshot } from "./facts.js"
+import { factsOf, TICKET, type CheckResult, type Given, type Snapshot } from "./facts.js"
 
 export interface Outcome {
   /** A declared check, the evaluation's verdict, the user's answer, or the vector's condition. */
@@ -27,6 +27,18 @@ export interface Passes {
 /** The vector is the one the branch's ticket enters by: it produces the node the ticket names. */
 export function isEntry(vector: Vector, snapshot: Snapshot): boolean {
   return snapshot.ticket !== "simplest" && vector.produces !== undefined && vector.produces === snapshot.ticket.enters
+}
+
+/** The outcome the first vector has besides its declared checks: a ticket enters only by a vector that declares an evaluation or a decision (REQ-FLOW-004). */
+export const ENTERS = "the ticket enters by a vector that declares an evaluation or a decision"
+
+/** Whether the node a ticket names to enter at is produced by a vector that declares an evaluation or a decision, and if not, why. */
+export function entryOf(vectors: readonly Vector[], enters: string | undefined): CheckResult {
+  if (enters === undefined) return { result: "no", found: "the ticket names no node at which the work enters" }
+  const by = vectors.find((v) => v.produces === enters)
+  if (by === undefined) return { result: "no", found: `no vector of the graph produces ${enters}` }
+  if (by.evaluation === undefined && by.decision === undefined) return { result: "no", found: `${by.name}, which produces ${enters}, declares neither an evaluation nor a decision` }
+  return { result: "yes" }
 }
 
 /** The identity of an asset by node name, or of the branch's ticket under TICKET, now. */
@@ -87,6 +99,14 @@ export function passes(vector: Vector, snapshot: Snapshot): Passes {
       ? { source: "check", name: check.name, result: got.result }
       : { source: "check", name: check.name, result: got.result, found: got.found }
   })
+  if (vector.first === true && snapshot.ticket !== "simplest") {
+    const got = facts.entry
+    outcomes.push(
+      got === undefined
+        ? { source: "check", name: ENTERS, result: "cannot", found: "not run on the content as it is now" }
+        : { source: "check", name: ENTERS, result: got.result, ...(got.found === undefined ? {} : { found: got.found }) }
+    )
+  }
   if (vector.evaluation !== undefined) {
     outcomes.push(judged("verdict", standing(facts.verdict, vector, snapshot), vector.evaluation.verdict))
   }

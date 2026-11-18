@@ -16,6 +16,7 @@ import type { Vector } from "../graph/terms.js"
 import { takesPart } from "../algorithms/applies.js"
 import type { Given, Snapshot, VectorFacts } from "../algorithms/facts.js"
 import { identity } from "../algorithms/identity.js"
+import { entryOf } from "../algorithms/passes.js"
 import { Checks, type Ran, type Site } from "../services/checks.js"
 import { Files } from "../services/files.js"
 import { Git } from "../services/git.js"
@@ -103,7 +104,8 @@ export const gather = (ws: Workspace, here: Here): Flow<Gathered, Fault> =>
         ...(asks === undefined ? {} : { asks }),
         ...(verdict === undefined ? {} : { verdict }),
         ...(answer === undefined ? {} : { answer: givenOf(answer, answerPath(v.name)) }),
-        ...(found === undefined ? {} : { found })
+        ...(found === undefined ? {} : { found }),
+        ...(v.first === true && ticket !== "simplest" ? { entry: entryOf(vectors(ws), ticket.enters) } : {})
       })
     }
     return { snapshot: { identities, ticket, vectors: facts }, tree, ran }

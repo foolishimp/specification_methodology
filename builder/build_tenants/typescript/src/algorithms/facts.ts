@@ -37,6 +37,8 @@ export interface VectorFacts {
   readonly answer?: Given
   /** Where what the checks last found is kept. */
   readonly found?: string
+  /** For the first vector: whether the ticket enters by a vector that declares an evaluation or a decision (`entryOf`). */
+  readonly entry?: CheckResult
 }
 
 export interface BranchTicket {

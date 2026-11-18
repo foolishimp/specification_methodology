@@ -273,6 +273,7 @@
           "vectors": {
             "place-ticket": {
               "checks": { "the ticket says its kind": "yes", "the ticket says its class": "yes", "the ticket says where it enters": "yes", "the ticket says whether it is small": "yes", "the user's words are kept": "yes" },
+              "entry": "yes",
               "answer": { "says": "yes", "on": { "the ticket": "t1" } }
             }
           }
@@ -286,6 +287,7 @@
           { "source": "check", "name": "the ticket says where it enters", "result": "yes" },
           { "source": "check", "name": "the ticket says whether it is small", "result": "yes" },
           { "source": "check", "name": "the user's words are kept", "result": "yes" },
+          { "source": "check", "name": "the ticket enters by a vector that declares an evaluation or a decision", "result": "yes" },
           { "source": "answer", "name": "answer", "result": "no" }
         ]
       }

@@ -20,7 +20,7 @@ import type { Board, Given, LogEntry, Snapshot, VectorFacts } from "../src/algor
 import { identity } from "../src/algorithms/identity.js"
 import { next } from "../src/algorithms/next.js"
 import { changed, open } from "../src/algorithms/open.js"
-import { passes, type Outcome } from "../src/algorithms/passes.js"
+import { ENTERS, entryOf, passes, type Outcome } from "../src/algorithms/passes.js"
 import { progress } from "../src/algorithms/progress.js"
 import { logStep, startOfLog, stands, type TicketView } from "../src/algorithms/stands.js"
 import { take_up } from "../src/algorithms/take_up.js"
@@ -59,6 +59,7 @@ function factsOf(j: J): VectorFacts {
     checks: new Map(Object.entries(j.checks ?? {}).map(([n, r]: [string, J]) => [n, typeof r === "string" ? { result: r } : r])),
     ...(j.condition === undefined ? {} : { condition: j.condition }),
     ...(j.asks === undefined ? {} : { asks: j.asks }),
+    ...(j.entry === undefined ? {} : { entry: typeof j.entry === "string" ? { result: j.entry } : j.entry }),
     ...(verdict === undefined ? {} : { verdict }),
     ...(answer === undefined ? {} : { answer }),
     ...(j.found === undefined ? {} : { found: j.found })
@@ -258,6 +259,33 @@ for (const { file, data } of files) {
     }
   })
 }
+
+describe("QA-03 a ticket enters only by a vector that declares an evaluation or a decision (REQ-FLOW-004)", () => {
+  const method = vectorsOf(fixture("method").graph, fixture("method").registry)
+  it("the node a vector with a decision or an evaluation produces: yes", () => {
+    expect(entryOf(method, "intent")).toEqual({ result: "yes" })
+    expect(entryOf(method, "design")).toEqual({ result: "yes" })
+  })
+  it("a node the graph does not have, or none: no, and why", () => {
+    expect(entryOf(method, "specification")).toEqual({ result: "no", found: "no vector of the graph produces specification" })
+    expect(entryOf(method, undefined)).toEqual({ result: "no", found: "the ticket names no node at which the work enters" })
+  })
+  it("a vector that declares neither: no", () => {
+    const bare = { ...vectorOf(fixture("method"), "write-design"), evaluation: undefined, decision: undefined } as unknown as Vector
+    expect(entryOf([bare], "design")).toEqual({ result: "no", found: "write-design, which produces design, declares neither an evaluation nor a decision" })
+  })
+  it("the placing vector does not pass while its entry does not, though every declared check and the answer do", () => {
+    const v = vectorOf(fixture("method"), "place-ticket")
+    const facts: VectorFacts = {
+      checks: new Map(v.checks.map((c) => [c.name, { result: "yes" }])),
+      entry: entryOf(method, "specification"),
+      answer: { says: "yes", on: new Map([["the ticket", "t1"]]) }
+    }
+    const got = passes(v, { identities: new Map(), ticket: { path: "tickets/active/261119-a.md", identity: "t1", enters: "specification" }, vectors: new Map([["place-ticket", facts]]) })
+    expect(got.result).toBe("no")
+    expect(got.outcomes.filter((o) => o.result !== "yes")).toEqual([{ source: "check", name: ENTERS, result: "no", found: "no vector of the graph produces specification" }])
+  })
+})
 
 describe("every law and acceptance line of the algorithms has a case or a named skip", () => {
   const spec = text("..", "..", "specification", "requirements", "ALGORITHMS.md").split("\n")
