@@ -36,7 +36,34 @@ const tree = {
   "src/services/services.ts": '/**\n * @uses C2\n * @is REQ-FLOW-001\n */\nimport { a } from "../kit/a.js"\nexport type Services = Files | Git\nexport const x = a\n',
   "src/library/lib.ts":
     '/**\n * @uses C2\n * @is REQ-INTERFACE-001\n */\nimport { a } from "../kit/a.js"\nimport * as Effect from "effect/Effect"\nexport const run = (): Effect.Effect<number> => Effect.succeed(a)\n',
-  "tests/t.test.ts": '/**\n * @uses C2\n * @is REQ-VERIFY-004\n */\nimport { a } from "../src/kit/a.js"\nimport pad from "left-pad"\nexport const t = [a, pad]\n'
+  "tests/t.test.ts": '/**\n * @uses C2\n * @is REQ-VERIFY-004\n */\nimport { a } from "../src/kit/a.js"\nimport pad from "left-pad"\nexport const t = [a, pad]\n',
+
+  // The first review's planted breaks (QA-11), one for one, on the same tree.
+  "src/kit/child.ts": "/** @carries C12 */\nexport const supervise = (child: { command: string; args?: string[] }) => child\n",
+  // 1. A hash made by hand in a flow.
+  "src/flows/hash.ts":
+    '/**\n * @uses C2\n * @is REQ-FLOW-003\n */\nimport { a } from "../kit/a.js"\nexport const hash = (s: string): number => {\n  let h = a\n  for (let i = 0; i < s.length; i++) h = (h << 5) - h + s.charCodeAt(i)\n  return h\n}\n',
+  // 2. A map difference made by hand in an algorithm: not caught (the script's header says so).
+  "src/algorithms/diff.ts":
+    '/**\n * @uses C2\n * @is REQ-ALG-005\n */\nimport { a } from "../kit/a.js"\nexport const removed = (x: Map<string, string>, y: Map<string, string>) => [...x.keys()].filter((k) => !y.has(k) && a > 0)\n',
+  // 3. A service that starts git through C12, the name in backticks.
+  "src/services/gitlike.ts":
+    '/**\n * @uses C12\n * @is REQ-FLOW-001\n */\nimport { supervise } from "../kit/child.js"\nexport const status = () => supervise({ command: `git`, args: ["status"] })\n',
+  // 4. An algorithm that starts a process through C12.
+  "src/algorithms/spawn.ts":
+    '/**\n * @uses C12\n * @is REQ-ALG-001\n */\nimport { supervise } from "../kit/child.js"\nexport const go = () => supervise({ command: "ls" })\n',
+  // 5. A flow that calls fetch.
+  "src/flows/net.ts":
+    '/**\n * @uses C2\n * @is REQ-FLOW-003\n */\nimport * as Effect from "effect/Effect"\nimport { a } from "../kit/a.js"\nimport type { Flow } from "../services/services.js"\nexport const get = (url: string): Flow<number> => Effect.promise(() => fetch(url).then(() => a))\n',
+  // 6. A rule in the program.
+  "src/programs/rule.ts":
+    '/**\n * @uses C2\n * @is REQ-INTERFACE-001\n */\nimport * as Library from "../library/lib.js"\nexport const go = (words: string) => {\n  if (words.length > 200) return Library.run()\n  return words === "yes" ? Library.run() : undefined\n}\n',
+  // The program of this tenant, as it is, holds none of these.
+  "src/programs/fine.ts":
+    '/**\n * @uses C2\n * @is REQ-INTERFACE-001\n */\nimport * as Effect from "effect/Effect"\nimport * as Library from "../library/lib.js"\nconst given = (value: string): string | undefined => (value === "" ? undefined : value)\nconst say = (said: () => Promise<{ words: string; exitCode: number }>) =>\n  Effect.promise(said).pipe(Effect.flatMap((s) => Effect.sync(() => {\n    console.log(s.words)\n    process.exitCode = s.exitCode\n  })))\nexport const fine = (t: string) => say(() => Library.run(given(t)))\n',
+  // Comments and strings name nothing: these are no break.
+  "src/flows/words.ts":
+    '/**\n * @uses C2\n * @is REQ-FLOW-003\n */\nimport { a } from "../kit/a.js"\n// fetch("x") and "git" in a comment\nexport const words = `git could not merge ${a}, and fetch is a word`\n'
 }
 
 const root = mkdtempSync(join(tmpdir(), "compliance-"))
@@ -100,6 +127,25 @@ describe("the design's checks (section 6)", () => {
   })
   it("the algorithms import nothing of Effect", () => {
     says('src/algorithms/identity.ts:6, an algorithm imports "effect/Effect": the algorithms import nothing of Effect')
+  })
+  it("the first review's planted breaks: five of six are refused", () => {
+    says("src/flows/hash.ts:8, computes a hash by hand; content identities are C1's")
+    says("src/services/gitlike.ts:6, names the program git; only C1 and C13 start git")
+    says("src/services/gitlike.ts:5, imports the code of C12, which only C1, C13, services/checks.ts, services/files.ts, services/sessions.ts may run")
+    says("src/algorithms/spawn.ts:5, imports the code of C12, which only C1, C13, services/checks.ts, services/files.ts, services/sessions.ts may run")
+    says("src/flows/net.ts:8, uses the global fetch, which no module of the product uses")
+    says('src/programs/rule.ts:7, a program holds "if": it passes commands to the library and decides nothing')
+    says("src/programs/rule.ts:7, a program holds a number: the library gives the exit code")
+    says("src/programs/rule.ts:8, a program compares a value: only an input left empty, or not given, is told apart")
+    // A map difference made by hand cannot be caught: the script's header says so.
+    expect(lines.some((l) => l.startsWith("src/algorithms/diff.ts"))).toBe(false)
+  })
+  it("a program like this tenant's, and names in comments and in words, are no break", () => {
+    expect(lines.filter((l) => l.startsWith("src/programs/fine.ts") && !l.includes("imports from"))).toEqual([])
+    expect(lines.filter((l) => l.startsWith("src/flows/words.ts"))).toEqual([])
+  })
+  it("the globals of the platform are used only by the modules that own them", () => {
+    says("src/flows/net.ts:8, uses the global fetch, which no module of the product uses")
   })
   it("data is read and written by the module of C14 alone", () => {
     says("src/graph/g.ts:7, reads or writes data outside the module of C14")

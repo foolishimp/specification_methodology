@@ -12,6 +12,14 @@
 //   kit:        @carries C<n>               (exactly one entry of the set)
 //   elsewhere:  @uses C<n> C<m> ...         (the entries it uses)
 //               @is REQ-<FAMILY>-<NNN> ...  (the requirements it is)
+//
+// The rules read each module's code with its comments, strings and patterns
+// blanked, and its strings apart. What they cannot catch: a second
+// implementation written by hand from plain code, such as a map difference
+// made with two loops in an algorithm, or a hash without the calls named
+// below; a program's name put together from pieces, such as "g" + "it". The
+// rules hold the names, imports and calls that a reader can see; they do not
+// read what code means.
 
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
 import { dirname, join, relative, resolve } from "node:path"
@@ -74,6 +82,36 @@ const LAYER_EFFECT = {
   programs: ["effect/Effect", "effect/cli", "@effect/platform-node/NodeServices", "@effect/platform-node/NodeRuntime"]
 }
 
+// The globals of the platform and the modules that own each: an entry of the
+// kit by its name, a layer, or a module by its path below src/. A global not
+// listed may be used anywhere; one listed with no owner is used nowhere.
+const GLOBALS = new Map([
+  ["process", ["C11", "programs"]], // the holder's process, the exit code (E2)
+  ["console", ["programs"]], // the words the program prints
+  ["TextEncoder", ["C12"]], // a child's input as bytes
+  ["URL", ["library"]], // a workspace given by its file: URI
+  ["Date", ["flows/events.ts", "flows/ticket.ts", "flows/run.ts", "services/sessions.ts", "services/stand_in.ts"]], // the clock: when an entry, a ticket, a run, a session
+  ...["fetch", "require", "Buffer", "globalThis", "eval", "Function", "setTimeout", "setInterval", "setImmediate", "queueMicrotask", "crypto",
+    "performance", "XMLHttpRequest", "WebSocket", "Deno", "Bun", "__dirname", "__filename", "Math.random", "TextDecoder", "Intl"].map((n) => [n, []])
+])
+
+// The entries of the kit with effects, and the modules that may run their code
+// (section 2): each is wrapped by one service; C12 is also run by the entries
+// that start git, and C15 by the hold.
+const BOUND = {
+  C1: ["services/git.ts"],
+  C10: ["services/log.ts"],
+  C11: ["services/hold.ts"],
+  C12: ["C1", "C13", "services/checks.ts", "services/files.ts", "services/sessions.ts"],
+  C13: ["services/git.ts"],
+  C15: ["C11", "services/files.ts"]
+}
+
+// What a program may call: the library, the command-line module and the
+// runtime by their namespaces, the console, and its own two helpers.
+const PROGRAM_NAMESPACES = new Set(["Library", "Command", "Argument", "Flag", "Effect", "NodeRuntime", "NodeServices", "console"])
+const PROGRAM_CALLS = new Set(["given", "say"])
+
 // The services of section 4, one for each kind of effect of REQ-FLOW-001.
 const SERVICES = ["Sessions", "Checks", "Files", "Git", "EventLog", "Hold", "Questions"]
 const isEffect = (spec) => spec === "effect" || spec.startsWith("effect/") || spec.startsWith("@effect/")
@@ -130,9 +168,118 @@ function headerOf(text) {
 function importsOf(text) {
   const found = []
   for (const re of [/\bfrom\s+["']([^"']+)["']/g, /\bimport\s*\(\s*["']([^"']+)["']\s*\)/g, /^\s*import\s+["']([^"']+)["']/gm]) {
-    for (const m of text.matchAll(re)) found.push({ spec: m[1], line: lineOf(text, m.index) })
+    for (const m of text.matchAll(re)) {
+      // A statement that imports types alone brings no code of the module it names.
+      const start = text.lastIndexOf("\n", m.index) + 1
+      const statement = text.slice(text.lastIndexOf("import", m.index) >= start ? text.lastIndexOf("import", m.index) : start, m.index)
+      const braces = /^import\s*\{([^}]*)\}/.exec(statement)
+      const typeOnly = /^import\s+type\b/.test(statement) ||
+        (braces !== null && braces[1].split(",").map((n) => n.trim()).filter((n) => n !== "").every((n) => n.startsWith("type ")))
+      found.push({ spec: m[1], line: lineOf(text, m.index), typeOnly })
+    }
   }
   return found
+}
+
+// A module's code with its comments blanked, and the text of its strings,
+// template strings and patterns blanked too, each kept apart with its line.
+// Blanking keeps every line where it is. The code inside a template's `${...}`
+// stays code.
+const KEYWORDS_BEFORE_PATTERN = new Set(["return", "typeof", "case", "do", "else", "in", "of", "new", "delete", "void", "throw", "instanceof", "yield", "await"])
+function scan(text) {
+  const code = text.split("")
+  const strings = []
+  const blank = (from, to) => {
+    for (let k = from; k < to; k++) if (code[k] !== "\n") code[k] = " "
+  }
+  const templates = []
+  let i = 0
+  let lastCode = ""
+  let lastWord = ""
+  const string = (open) => {
+    const from = i + 1
+    i++
+    while (i < text.length && text[i] !== open && text[i] !== "\n") i += text[i] === "\\" ? 2 : 1
+    strings.push({ value: text.slice(from, i), line: lineOf(text, from) })
+    blank(from, i)
+    i++
+  }
+  const template = () => {
+    const from = i
+    while (i < text.length && text[i] !== "`" && !(text[i] === "$" && text[i + 1] === "{")) i += text[i] === "\\" ? 2 : 1
+    strings.push({ value: text.slice(from, i), line: lineOf(text, from) })
+    blank(from, i)
+    if (text[i] === "`") {
+      i++
+      return
+    }
+    i += 2
+    templates.push(0)
+  }
+  while (i < text.length) {
+    const c = text[i]
+    const d = text[i + 1]
+    if (c === "/" && d === "/") {
+      const end = text.indexOf("\n", i)
+      const to = end === -1 ? text.length : end
+      blank(i, to)
+      i = to
+    } else if (c === "/" && d === "*") {
+      const end = text.indexOf("*/", i + 2)
+      const to = end === -1 ? text.length : end + 2
+      blank(i, to)
+      i = to
+    } else if (c === "'" || c === '"') {
+      string(c)
+      lastCode = c
+    } else if (c === "`") {
+      i++
+      template()
+      lastCode = "`"
+    } else if (c === "/" && (lastCode === "" || "(,=:[!&|?{};+-*%<>~^".includes(lastCode) || KEYWORDS_BEFORE_PATTERN.has(lastWord))) {
+      const from = i + 1
+      i++
+      let inClass = false
+      while (i < text.length && text[i] !== "\n" && (inClass || text[i] !== "/")) {
+        if (text[i] === "\\") i++
+        else if (text[i] === "[") inClass = true
+        else if (text[i] === "]") inClass = false
+        i++
+      }
+      strings.push({ value: text.slice(from, i), line: lineOf(text, from), pattern: true })
+      blank(from, i)
+      i++
+      lastCode = "/"
+    } else {
+      if (templates.length > 0) {
+        if (c === "{") templates[templates.length - 1]++
+        else if (c === "}") {
+          if (templates[templates.length - 1] === 0) {
+            templates.pop()
+            i++
+            template()
+            lastCode = "`"
+            continue
+          }
+          templates[templates.length - 1]--
+        }
+      }
+      if (/[A-Za-z0-9_$]/.test(c)) {
+        let j = i
+        while (j < text.length && /[A-Za-z0-9_$]/.test(text[j])) j++
+        lastWord = text.slice(i, j)
+        lastCode = text[j - 1]
+        i = j
+        continue
+      }
+      if (!/\s/.test(c)) {
+        lastCode = c
+        lastWord = ""
+      }
+      i++
+    }
+  }
+  return { code: code.join(""), strings }
 }
 
 const srcDir = join(root, "src")
@@ -144,7 +291,7 @@ const layerOf = (file) => {
 const modules = new Map()
 for (const file of [...filesUnder(srcDir), ...filesUnder(join(root, "tests"))]) {
   const text = readFileSync(file, "utf8")
-  modules.set(file, { text, header: headerOf(text), imports: importsOf(text), layer: layerOf(file) })
+  modules.set(file, { text, header: headerOf(text), imports: importsOf(text), layer: layerOf(file), ...scan(text) })
 }
 
 const resolveImport = (file, spec) => {
@@ -268,13 +415,63 @@ for (const [file, m] of modules) {
     }
   }
 
-  // Only C12 starts a process, and only C1 and C13 start git.
+  // Only C12 starts a process, and only C1 and C13 start git: no other module
+  // names the program git in a string, a template string included.
   if (!inTests) {
     const entry = h?.carries?.[0]
-    m.text.split("\n").forEach((text, i) => {
-      if (/^\s*(\*|\/\/)/.test(text)) return
-      if (/["']git["']/.test(text) && entry !== "C1" && entry !== "C13") fail(file, i + 1, "names the program git; only C1 and C13 start git")
+    for (const str of m.strings) {
+      if (!str.pattern && /^\s*(\S*\/)?git\s*$/.test(str.value) && entry !== "C1" && entry !== "C13") fail(file, str.line, "names the program git; only C1 and C13 start git")
+    }
+    m.code.split("\n").forEach((text, i) => {
       if (/\bChildProcess\.make\b|\.spawn\(/.test(text) && entry !== "C12") fail(file, i + 1, "starts a process; only C12 starts one")
+      // An identity is computed by C1 alone: none is made by hand from characters and shifts.
+      if (/\bcharCodeAt\b|\bcodePointAt\b|\bMath\.imul\b|<<|>>>/.test(text) && entry !== "C1") fail(file, i + 1, "computes a hash by hand; content identities are C1's")
+    })
+  }
+
+  // The globals of the platform, each in the modules that own it alone.
+  if (!inTests) {
+    const owner = m.layer === "kit" ? h?.carries?.[0] : relative(srcDir, file).split(/[\\/]/).join("/")
+    m.code.split("\n").forEach((text, i) => {
+      for (const [name, owners] of GLOBALS) {
+        const at = new RegExp(`(?<![\\w$.])${name.replace(".", "\\.")}(?![\\w$])`).exec(text)
+        if (at === null || owners.includes(owner) || owners.includes(m.layer)) continue
+        fail(file, i + 1, owners.length === 0
+          ? `uses the global ${name}, which no module of the product uses`
+          : `uses the global ${name}, which only ${owners.join(", ")} may use`)
+      }
+    })
+  }
+
+  // The code of an entry with effects is run only by the modules the bind
+  // table gives it to; its types are read anywhere.
+  if (!inTests) {
+    const self = m.layer === "kit" ? h?.carries?.[0] : relative(srcDir, file).split(/[\\/]/).join("/")
+    for (const { spec, line, typeOnly } of m.imports) {
+      const target = resolveImport(file, spec)
+      const entry = target === undefined ? undefined : entryOf(target)
+      const users = entry === undefined ? undefined : BOUND[entry]
+      if (users === undefined || typeOnly || users.includes(self)) continue
+      fail(file, line, `imports the code of ${entry}, which only ${users.join(", ")} may run`)
+    }
+  }
+
+  // A program passes commands and their inputs to the library, and prints and
+  // exits with what the library gives back: no decision, no loop, no number.
+  if (m.layer === "programs") {
+    m.code.split("\n").forEach((text, i) => {
+      const keyword = /\b(if|else|for|while|do|switch|case|try|catch|throw|class|function|new)\b/.exec(text)
+      if (keyword !== null) fail(file, i + 1, `a program holds "${keyword[1]}": it passes commands to the library and decides nothing`)
+      for (const c of text.matchAll(/(!==|===|!=|==|<=|>=)\s*(\S+)/g)) {
+        if (c[2] !== '""' && !/^undefined\b/.test(c[2])) fail(file, i + 1, "a program compares a value: only an input left empty, or not given, is told apart")
+      }
+      if (/(?<![\w$."])\d/.test(text)) fail(file, i + 1, "a program holds a number: the library gives the exit code")
+      for (const call of text.matchAll(/(?<![\w$])([A-Za-z_$][\w$]*)\s*\(/g)) {
+        const before = text.slice(0, call.index)
+        const object = /([A-Za-z_$][\w$]*)\.$/.exec(before)?.[1]
+        const ok = object === undefined ? PROGRAM_CALLS.has(call[1]) : call[1] === "pipe" || PROGRAM_NAMESPACES.has(object)
+        if (!ok && !/\)\s*\.$/.test(before)) fail(file, i + 1, `a program calls ${object === undefined ? "" : `${object}.`}${call[1]}: it calls the library and the command-line module, and nothing else`)
+      }
     })
   }
 
@@ -302,8 +499,8 @@ for (const [file, m] of modules) {
 
   // The encoding's calls are made by the module of C14 alone.
   if (!inTests && h?.carries?.[0] !== "C14") {
-    m.text.split("\n").forEach((text, i) => {
-      if (!/^\s*(\*|\/\/)/.test(text) && ENCODING_CALL.test(text)) fail(file, i + 1, "reads or writes data outside the module of C14")
+    m.code.split("\n").forEach((text, i) => {
+      if (ENCODING_CALL.test(text)) fail(file, i + 1, "reads or writes data outside the module of C14")
     })
   }
 }
@@ -337,7 +534,7 @@ if (modules.has(servicesFile)) {
 const KIT_LAW_ONLY = {
   isEmpty: "C2's law that two equal maps differ in nothing, shown by tests/kit.test.ts"
 }
-const productText = new Map([...modules].filter(([, m]) => m.layer !== undefined).map(([f, m]) => [f, m.text.replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*/g, "")]))
+const productText = new Map([...modules].filter(([, m]) => m.layer !== undefined).map(([f, m]) => [f, m.code]))
 for (const [file, m] of modules) {
   if (m.layer !== "kit") continue
   for (const d of m.text.matchAll(/^export (?:function (\w+)|const (\w+)\s*=\s*(?:<[^=]*>\s*)?\()/gm)) {
