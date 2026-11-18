@@ -147,8 +147,8 @@ REQ-VERIFY says how a scenario is run and judged.
   ticket and starts a run.
 - At the end: after the no, the ticket was placed again and its entry record
   answers the reason. After the edit, the user was asked to confirm again, and
-  the requirements were judged again, against the edited ticket. After the ticket was deleted, the run was
+  the requirements were built again. After the ticket was deleted, the run was
   refused with nothing to build. Main is as S1 left it, apart from the board.
   The ticket's branch is still there. At each point, asked where the work
-  stands, the framework gave the ticket's state: to be placed, waiting for
-  the user, in build, withdrawn.
+  stands, the framework gave the ticket's state: in the backlog, waiting for
+  the user, withdrawn.

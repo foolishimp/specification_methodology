@@ -115,6 +115,33 @@ New defaults, each mine, for the owner's ruling:
 | Withdrawing is deleting the ticket's file. Moving it back to the backlog only puts it back in the queue | The backlog is where the framework pulls from |
 | Backlog order is the order of names, which is the order written. The user picks another by naming it when starting a run | The simplest rule I could state |
 
+## The review of the ticket board
+
+A second fresh reviewer (Claude Opus, same vendor) read the draft at
+`cb73970b1`. Verdict: **No.** 11 findings. Its file is
+`builder/.ai-workspace/comments/opus/20261118_REVIEW_specification_round_four.md`.
+This rework is not reviewed.
+
+| Finding | What was wrong | Done |
+|---|---|---|
+| 1, 2 | Verdicts were never committed, and a vector counted as closed only with check results that a new checkout does not have | Closings, verdicts and answers are records under git. Check results play no part in whether a vector is closed. Where both sides of a merge wrote a record, it is removed and the vector is judged again |
+| 3 | Work not yet committed stopped git from taking main in | The framework commits at the end of every step and at the start of a run |
+| 4 | A ticket entering at a step that has an evaluation built nothing | A ticket of the branch always starts a working session at its step |
+| 5 | An edited ticket was not confirmed again; one state could never be seen | An answer stands for the asset and for everything its step needs. Scenario S12 corrected |
+| 6 | The step that writes a repair ticket counted as unfinished work | It applies only when another step cannot close |
+| 7 | A ticket withdrawn during its run was still merged | The board is read each time main is taken in |
+| 8 | Tickets stayed inputs of their step for ever | Only active tickets count |
+| 9, 10, 11 | Smaller: inputs of five algorithms, two rules stated twice, the two senses of "findings", a missing command | Fixed |
+
+Three points of finding 8 touch the accepted product definition, and are the
+owner's:
+
+| The page says | The draft says | My reading |
+|---|---|---|
+| "Each is built on a branch of its own" | A repair ticket is built on the branch of the ticket it repairs | It is part of that ticket's work and is not pulled from the board |
+| "A vector is closed when its checks pass against the workspace as it is now" | Between full checks the framework chooses work from a record of what it closed | Every check is still run before any work is called done, and a failing one removes the record |
+| "runs within a single address space" | Two runs at once are two processes | Each run is one address space, and runs share nothing but the workspace |
+
 ## Not done
 
 - **The loans.** The owner set the boundary for the graph language on 18

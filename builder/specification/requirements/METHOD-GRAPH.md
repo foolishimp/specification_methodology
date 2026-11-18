@@ -27,8 +27,7 @@ From: product definition, "Product boundary"; intent, purpose.
 The method's graph declares the first vector for a ticket (REQ-FLOW-004). Its
 session writes what the method requires a ticket to say of the change: its
 kind, its class, and the node at which it enters, which is the method's
-re-entry point. No status is written in a ticket: the lane it lies in is its
-status.
+re-entry point.
 
 Acceptance:
 
@@ -42,8 +41,9 @@ ticketing, design and outcome-driven development".
 
 The vectors that produce the intent, the product definition and the
 requirements each end in a decision by the user. For work confirmed as small
-(REQ-FLOW-004), the user is asked once, after the requirements are written,
-to accept all three. No vector that produces a design runs before the user has
+(REQ-FLOW-004), the decisions on the intent and the product definition are
+not asked: the user is asked once, after the requirements are written, and
+that answer is given on all three. No vector that produces a design runs before the user has
 accepted the requirements.
 
 Acceptance:

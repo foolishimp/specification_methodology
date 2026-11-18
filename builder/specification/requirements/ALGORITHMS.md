@@ -34,7 +34,8 @@ From: product definition, the term "Content identity"; intent, guard rail 5.
 Yes when all of these hold: every asset a vector needs is produced by another
 vector or declared as given; no asset's place lies inside another's; every
 check says what runs it; every graph function named is in the registry; every
-term is one the graph language has (REQ-GRAPH-001).
+term is one the graph language has (REQ-GRAPH-001); at most one vector is the
+first vector for a ticket.
 
 Laws:
 
@@ -42,7 +43,7 @@ Laws:
 
 Acceptance:
 
-- A graph that fails any one of the five is refused, with the reason, before a
+- A graph that fails any one of the six is refused, with the reason, before a
   step runs.
 
 From: intent, guard rail 1.
@@ -50,8 +51,9 @@ From: intent, guard rail 1.
 ### REQ-ALG-003 `applies : {vector, workspace} → yes or no`
 
 Yes when the vector declares no condition, or its condition holds. A condition
-is a check on the workspace. A vector that does not apply is neither open nor
-closed, and takes no part in a run.
+is a check on the workspace. A vector the graph declares only for when another
+cannot close applies only then (REQ-FLOW-005). A vector that does not apply is
+neither open nor closed, and takes no part in a run.
 
 From: product definition, "Build".
 
@@ -63,9 +65,9 @@ Laws:
 
 - No session's own report is a check.
 - A check may read the verdict of an evaluation, or the user's answer. Each
-  stands only for the content identities it was given on: for a verdict, those
-  of the asset judged and of the assets it was judged against. On changed
-  content it counts as absent.
+  stands only for the content identities it was given on: those of the
+  vector's asset and of every asset the vector needs. On changed content it
+  counts as absent.
 - Who or what wrote an asset makes no difference.
 
 Acceptance:
@@ -78,33 +80,43 @@ rail 3.
 
 ### REQ-ALG-005 `open : {vector, workspace} → yes or no`
 
-The framework writes two things for a vector (REQ-FLOW-001). Its findings,
-each time `passes` is asked: each check by name, its result, and where its
-output is. Its closing, when the vector closes: each asset the vector then
-needed and the one it produced, by path, each with its content identity.
+The framework keeps two records for a vector, in the workspace
+(REQ-FLOW-001). Its check results, each time `passes` is asked: each check by
+name, its result, and where its output is kept. Its closing, when the vector
+closes: each asset the vector then needed and the one it produced, by path,
+each with its content identity, and each ticket it was closed for.
 
-A vector that applies is closed when it has a closing, the closing names
+A vector that applies is closed when it has a closing that names two things:
 exactly the assets the vector now needs and produces, each with its present
-identity, and its latest findings say yes. Otherwise it is open.
+identity; and every active ticket of the branch that is confirmed at the
+vector's node, with its present identity. Otherwise it is open. The vector at
+a node is the one that produces that node's asset.
 
-`changed` is the set of needed assets that the closing does not name, or names
-with another identity. Where there is no closing, it is empty. Where a merge
-brings two closings for one vector, neither stands.
+`changed` is the set of needed assets, and of such tickets, that the closing
+does not name or names with another identity. Where there is no closing, it is
+empty.
+
+The product definition says a vector is closed when its checks pass on the
+workspace as it is now. `open` is how the framework chooses work without
+running every check before every step. `done` runs them all, and where it
+finds that the checks of a closed vector say no, the framework removes that
+closing (REQ-FLOW-003).
 
 Laws:
 
-- A closing or findings can make a vector open. They never make the work done:
-  `done` runs every check (REQ-ALG-011).
+- A closing can make a vector open. It never makes the work done
+  (REQ-ALG-011).
 - A changed asset opens the vector, whatever its checks would say.
-- The event log plays no part.
+- Check results and the event log play no part.
+- A ticket that is done plays no part.
 
 Acceptance:
 
 - After a requirement of a built product is changed, the vectors that depend
   on it are open, without the framework being told what changed.
-- With every closing and all findings deleted, every vector is open, and the
-  next run closes each again without starting a working session
-  (REQ-FLOW-005).
+- In a checkout just opened from main, every vector closed on main is closed.
+- With every closing deleted, every vector is open, and the next run closes
+  each again without starting a working session (REQ-FLOW-005).
 
 From: product definition, "Change" and "How this product reads the method";
 intent, guard rail 3.
@@ -118,12 +130,7 @@ them in the order the graph declares.
 The first vector for a ticket stands once for each ticket of the branch
 (REQ-FLOW-004), apart from the simplest ticket. It needs that ticket's file
 and produces that ticket's entry record, in a place that carries the ticket's
-name. While one of them is open it is `next`, before any other vector. A
-ticket confirmed at a node is a needed asset of the vector at that node, by
-its name, in whichever lane it lies.
-
-A vector the graph declares only for when another cannot close is never `next`
-(REQ-FLOW-005).
+name. While one of them is open it is `next`, before any other vector.
 
 Laws:
 
@@ -145,7 +152,7 @@ the agent can be in the work and where it can go next."
 What a session is given for a step. For a working session: what the vector
 needs and must produce, what the graph declares must be true of the result,
 the checks that will be run, the paths of the needed assets, which of them are
-`changed`, and where the latest findings are. For an asset that collided
+`changed`, and where the latest check results are. For an asset that collided
 (REQ-ALG-013): the commit that holds main's content of it, the commit that
 holds the branch's, and the tickets on each side. For an evaluating session: the
 asset to judge, the assets to judge it against, and where its findings and
@@ -183,7 +190,7 @@ Laws:
 From: product definition, "neither writes the other's"; intent, guard rail 7
 and outcome 2.
 
-### REQ-ALG-009 `progress : {findings of the last attempt, findings of this one} → yes or no`
+### REQ-ALG-009 `progress : {check results of the last attempt, check results of this one} → yes or no`
 
 Yes when fewer checks fail now than failed before. The first attempt in a run
 counts as progress.
@@ -191,7 +198,7 @@ counts as progress.
 From: the product owner, 7 October 2026: "its really dependent if its getting
 into churn or making incremental progress".
 
-### REQ-ALG-010 `take_up : {board, tickets a run holds, graph, main} → a ticket, the simplest ticket, or none`
+### REQ-ALG-010 `take_up : {board, tickets a run holds, the ticket the user names, graph, main} → a ticket, the simplest ticket, or none`
 
 The board is the three ticket lanes as main has them: backlog, active and
 done. In order:
@@ -245,8 +252,8 @@ In the graph's own names. The board, and for each ticket on it its `state`
 that are closed, the vector `next` gives, and anything waiting for the user.
 For a ticket, active or done: every asset it changed and how many lines of
 each. For an active ticket that is the difference between main and its branch;
-for a done one, what its merge brought to main. Where the latest findings of a
-vector say no: the vector and where the findings are. From the event log: how
+for a done one, what its merge brought to main. Where the latest check results
+of a vector say no: the vector and where the results are. From the event log: how
 the last run on each ticket ended and why, the sessions and attempts so far,
 how long each took and what the agent reported each cost.
 
@@ -267,7 +274,7 @@ Acceptance:
 
 From: product definition, "Show"; intent, outcome 5.
 
-### REQ-ALG-013 `collides : {branch, main} → assets`
+### REQ-ALG-013 `collides : {branch, main, graph} → assets`
 
 The assets whose content changed on the branch since it last held all of main,
 and also changed on main since then. Git gives both sets.
@@ -276,8 +283,8 @@ Laws:
 
 - It says nothing on which side is right.
 - Once main is taken into the branch, the vector that produces a collided
-  asset is open there: the closings the two sides wrote for it do not stand
-  (REQ-ALG-005).
+  asset is open there: the records the two sides wrote for it do not stand
+  (REQ-FLOW-001).
 
 Acceptance:
 
@@ -296,15 +303,14 @@ The first of these that holds:
 | In the backlog | Its file lies in the backlog on main |
 | Done | Its file lies in the done lane on main, brought there by its merge |
 | Withdrawn | It has a branch that is not merged, and is not on the board |
-| To be placed | Its first vector is open, and no question is open |
 | Waiting for the user | A vector declares a decision, no answer stands and every other check of it passes |
-| Held up | The latest findings of the vector `next` gives say no |
+| To be placed | Its first vector is open |
+| Held up | The latest check results of the vector `next` gives say no |
 | In build | `next` gives a vector |
 | To be merged | `next` gives none |
 
 Laws:
 
-- A state is worked out each time it is asked for. It is written nowhere, and
-  no status is written in a ticket.
+- A state is worked out each time it is asked for. It is written nowhere.
 
 From: the product owner, 18 November 2026: "the ticket becomes multi state".

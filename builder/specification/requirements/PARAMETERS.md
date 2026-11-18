@@ -25,7 +25,7 @@ is a first figure of the author's, for the product owner to set.
 
 Acceptance:
 
-- A run is one process.
+- A run is one process, and runs share nothing but the workspace.
 - Every figure below holds at every size in this table.
 
 From: product definition, "The framework runs within a single address space";
