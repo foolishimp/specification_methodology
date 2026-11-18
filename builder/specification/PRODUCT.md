@@ -85,15 +85,17 @@ session is a new one. The agent writes the product's assets and the framework
 writes its own files; neither writes the other's. The framework's own work for
 a step is small and does not grow with the history of the work.
 
-One person uses the product, on their own machine. The framework trusts that
-machine: it does not guard its own records against the user. The framework does
+The framework runs within a single address space and is not distributed. Its
+workspace is named by a URI: it may be on a mounted file system, or reached
+through a service that gives access to one. The framework trusts the place it
+runs in: it does not guard its own records against the user. The framework does
 not depend on which LLM agent does the work, and a vector's work and its
 evaluation may be given to different agents.
 
 The product is one library, and its user reaches it in three ways: from a
 command line, as tools an agent calls over the Model Context Protocol (the
-protocol by which an agent calls a tool), and as calls a program on the user's
-machine makes. Each of the three gives every command, and does nothing the
+protocol by which an agent calls a tool), and as calls a program makes to the
+library. Each of the three gives every command, and does nothing the
 library does not. The library is published with the product, so the user can
 build it into an application of their own.
 
