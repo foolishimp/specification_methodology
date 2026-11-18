@@ -11,11 +11,11 @@ it takes from the session's return.
 
 For a step the framework gives the session the vector's contract and the paths
 of the assets the vector needs. The contract is what the vector needs, what it
-must produce, the constraints the graph declares for it and the checks that
-will be run. For a change, the session is also told which assets changed. For
-another attempt, it is told where the findings of the last one are. All of
-this is given by name or path. The framework gives a session no content of an
-asset.
+must produce, what the graph declares must be true of the result, and the
+checks that will be run. For a change, the session is also told which assets
+changed. For another attempt, it is told where the findings of the last one
+are. All of this is given by name or path. The framework gives a session no
+content of an asset.
 
 Acceptance:
 
@@ -37,17 +37,16 @@ do its work.
 Acceptance:
 
 - A session's working folder is the workspace itself, never a copy.
-- What a session is given holds nothing beyond REQ-AGENT-001.
 - No session is continued from an earlier one.
 
 From: product definition, the term "Session"; intent, guard rails 2, 4 and 7.
 
 ### REQ-AGENT-003 The agent is a setting, vector by vector
 
-Which LLM agent does a vector's work, and which does its evaluation, are
-settings of the governed product, kept in the workspace. They may differ from
-one vector to another. Changing them needs no change to the graph, the registry
-or the framework.
+Which LLM agent does a vector's work, and which makes its evaluation, are
+settings in the definition file (REQ-SETUP-002). They may differ from one
+vector to another. Changing them needs no change to the graph, the registry or
+the framework.
 
 Acceptance:
 
@@ -56,34 +55,29 @@ Acceptance:
 From: product definition, "a vector's work and its evaluation may be given to
 different agents."
 
-### REQ-AGENT-004 A session that fails
-
-A session that cannot be started, that stops without returning, or that runs
-longer than the graph allows for the vector, is a step that did not close.
-REQ-BUILD-007 then applies.
-
-Acceptance:
-
-- Each of the three cases ends the step and is named as the reason if the run
-  stops.
-
-From: intent, guard rails 3 and 7.
-
 ### REQ-AGENT-005 Two writers
 
-A working session writes the asset its vector produces. An evaluating session
-writes its findings and its verdict. The framework writes the event log, the
-user's answers and what checks find, and moves a ticket when it takes it up or
-completes it. Where a session has changed anything else, the step does not
-close and the run ends as stopped, naming the files. The framework does not put
-them back.
+A working session writes the asset its vector produces, and an evaluating
+session its findings and its verdict. Only the framework writes the event log,
+the user's answers and what checks find. A session may not change another
+vector's asset, a ticket that was already there, the definition file, the
+governing graph, the registry or anything the framework wrote. Elsewhere in the
+workspace it does as it needs.
+
+The framework takes the content identity of each of those when a session
+starts and again when it returns, and keeps no copy of any. Where one has
+changed, the step does not close and the run ends as stopped, naming the
+files. A change made by hand while a session is at work is treated the same:
+the framework cannot tell who made it. The framework does not put a file back.
+The next run builds from the workspace as it then is.
 
 Acceptance:
 
 - Scenario S7 ends as it should.
 - An evaluating session that changes the asset it judges leaves the vector
   open.
+- A session that writes files in places the graph and the definition file do
+  not name does not stop the run.
 
-From: product definition, "The agent writes the product's assets and the
-framework writes its own files; neither writes the other's"; intent, outcome
-"The agent takes no step the graph does not allow."
+From: product definition, "neither writes the other's"; intent, guard rail 7
+and outcome 2.

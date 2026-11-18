@@ -22,42 +22,51 @@ Acceptance:
 
 From: product definition, "Product boundary"; intent, purpose.
 
-### REQ-METHOD-002 A ticket is the method's ticket
+### REQ-METHOD-002 The ticket's life is declared in the method's graph
 
-A ticket is one file, in the place the definition file names for tickets. It
-holds what the method requires of a ticket. Of that, the user writes only what
-is wanted; the first vector of the method's graph settles the rest, as
-REQ-CHANGE-003 says.
+The method's graph declares the ticket as an asset the user gives, in the place
+the definition file names. It declares the ticket's life: the first vector,
+which settles the rest of what the method requires of a ticket
+(REQ-CHANGE-003); the vectors that need it; that one ticket is in work at a
+time, the oldest first; and when it is done (REQ-CHANGE-006). The framework's
+code holds no rule about tickets.
 
 Acceptance:
 
-- After the first step for a ticket, the ticket holds every field the method
-  requires.
+- After the first step for a ticket, the workspace holds every field the
+  method requires of a ticket.
+- A second ticket written while one is in work waits, and is built after it.
 
-From: product definition, the term "Ticket"; intent, purpose, "specification,
-ticketing, design and outcome-driven development".
+From: product definition, the term "Ticket"; intent, model, "The graph carries
+the method."
 
 ### REQ-METHOD-003 What is wanted is agreed before it is designed
 
 The vectors that produce the intent, the product definition and the
-requirements each end in a decision by the user. No vector that produces a
-design runs before the user has accepted the requirements.
+requirements each end in a decision by the user. For work confirmed as small
+(REQ-CHANGE-003), the three are written and accepted together, in one decision.
+No vector that produces a design runs before the user has accepted the
+requirements.
 
 Acceptance:
 
-- A run of a new governed product waits for the user at each of the three.
+- A run of a new governed product that is not small work waits for the user at
+  each of the three.
+- Scenario S1 asks the user three times: to confirm the ticket, to accept the
+  specification and to accept the built product.
 
 From: intent, purpose, "what is wanted is written down and agreed before it is
-designed, and designed before it is built."
+designed, and designed before it is built"; product definition, "Ask".
 
 ### REQ-METHOD-004 The author of an asset is never its only judge
 
 The tests are written from the accepted requirements, in a vector of their own,
 before the vector that produces the code. They exercise the product from end to
-end, as a user of it would. The design is evaluated against the accepted
-requirements, and the built product is evaluated against them again. The last
-vector ends in a decision by the user, who accepts the built product against
-the requirements.
+end, as a user of it would. The design, the tests and the built product are
+each evaluated against the accepted requirements. For work confirmed as small,
+the three are evaluated together, when the product is built. The last vector
+ends in a decision by the user, who accepts the built product against the
+requirements.
 
 Acceptance:
 
@@ -84,3 +93,18 @@ Acceptance:
 
 From: product definition, "Build", "until the two agree"; the method's rule
 that requirements are traced into the design, the tests and the code.
+
+### REQ-METHOD-006 A vector that cannot close leaves a ticket
+
+Where a vector cannot close, the method's graph has a session write a ticket
+for it: what could not be closed, what the checks found, and where the repair
+should enter the graph, which may be above the vector that failed. That ticket
+is taken up ahead of any that wait. The run waits for the user to confirm it,
+as any other, and the work goes on from its node.
+
+Acceptance:
+
+- Scenario S5 ends as it should.
+
+From: product definition, "Ask", "Work that cannot be closed comes back to the
+user as a ticket."

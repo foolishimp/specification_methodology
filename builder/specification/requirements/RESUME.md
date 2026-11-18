@@ -14,11 +14,9 @@ run again and it goes on. The user is asked for no reset, clean-up or repair.
 
 Acceptance:
 
-- The framework and the session are killed in the middle of a step. The user
-  starts a run, and the product is built.
+- Scenario S2 ends as it should.
 
-From: intent, outcome "A run that stops is resumed from the workspace as it
-stands, without a reset."
+From: intent, outcome 4.
 
 ### REQ-RESUME-002 Work left partly written is kept
 
@@ -33,22 +31,14 @@ Acceptance:
 
 From: intent, guard rails 2 and 3.
 
-### REQ-RESUME-003 A run can go on without the event log
+### REQ-RESUME-003 A run goes on without the event log
 
-Where the event log is missing, has lost entries or cannot be read in part, the
-framework works out where the work stands from the graph and the workspace
-alone, by running the checks. It takes what it finds as its starting point and
-tells the user that it could not compare what was built with what it was built
-from. It goes on adding to the log that is there, or starts one where there is
-none.
+Resuming reads the workspace and not the event log. Where the log is missing or
+cannot be read, the run goes on as it otherwise would and says that the log was
+not found. It adds to the log that is there, or starts one where there is none.
 
 Acceptance:
 
-- The event log of a half-built product is deleted. The user starts a run. The
-  product is built. The new log shows no session started on a vector whose
-  checks already passed, and the user was asked for no decision the workspace
-  already records.
-- The run says that the log was missing.
+- Scenario S3 ends as it should.
 
-From: intent, guard rail 3, "Where a record and the workspace disagree, the
-workspace is right."
+From: intent, guard rail 3.
