@@ -51,14 +51,15 @@ export function writeLine<S extends Schema.Codec<unknown, unknown, never, never>
 
 /**
  * The field lines of a text: each line of the form `- name: value` or
- * `name: value`, where the name is a word. The first line for a name gives its
- * value. Every other line is the text's own and is read as nothing.
+ * `name: value`, where the name is a word. The last line for a name gives its
+ * value, so a ticket placed again reads as its last placing. Every other line
+ * is the text's own and is read as nothing.
  */
 export function fieldsOf(written: string): ReadonlyMap<string, string> {
   const fields = new Map<string, string>()
   for (const line of written.split("\n")) {
     const m = /^(?:- )?([a-z_]+): *(.*?)\s*$/.exec(line)
-    if (m?.[1] !== undefined && !fields.has(m[1])) fields.set(m[1], m[2] ?? "")
+    if (m?.[1] !== undefined) fields.set(m[1], m[2] ?? "")
   }
   return fields
 }

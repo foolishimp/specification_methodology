@@ -8,7 +8,7 @@ import { describe, expect, it } from "vitest"
 import { falls, goesOn, within } from "../src/kit/bounded_loop.js"
 import { firstReady, onCycles } from "../src/kit/dependency_order.js"
 import { firstMatch } from "../src/kit/first_match.js"
-import { count, list, literal, oneOf, optional, read, record, text, write } from "../src/kit/lossless_encoding.js"
+import { count, fieldsOf, list, literal, oneOf, optional, read, record, text, write } from "../src/kit/lossless_encoding.js"
 import { difference, isEmpty, paths } from "../src/kit/map_difference.js"
 import { memo } from "../src/kit/memo.js"
 import { definitionOf, resolve } from "../src/kit/name_resolution.js"
@@ -205,6 +205,11 @@ describe("C14 lossless encoding", () => {
     const value = { name: "x \"quoted\" é", kind: "b" as const, tags: ["p", "q"], times: 2 }
     const got = read(shape, write(shape, value))
     expect(got).toEqual({ value })
+  })
+  it("QA-10: a ticket placed again gives the fields of its last placing", () => {
+    const placedTwice = "Hello is a command.\n\n- kind: feature\n- small: yes\n\n- kind: feature\n- small: no\n"
+    expect(fieldsOf(placedTwice).get("small")).toBe("no")
+    expect(fieldsOf(placedTwice).get("kind")).toBe("feature")
   })
   it("law: one value has one written form", () => {
     const one = write(shape, { name: "x", kind: "a", tags: [], times: 1 })

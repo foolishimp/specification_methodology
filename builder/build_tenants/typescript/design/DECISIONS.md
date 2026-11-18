@@ -88,7 +88,7 @@ product owner's acceptance, not law.
 - N2. Ordering names by their characters, for "the first by name": a minimum in `take_up` (REQ-ALG-010).
 - N3. Testing a name for white space: one regular-expression test in `src/graph/terms.ts` (D9).
 - N4. The `traced` check finds names by a regular expression over the text of the places, in the checks service (REQ-METHOD-005). Pattern search is not in the set.
-- N5. A ticket's fields are read as lines `- field: value`, the first of each name, by `fieldsOf` in C14 (REQ-FLOW-004).
+- N5. A ticket's fields are read as lines `- field: value`, the last of each name, by `fieldsOf` in C14, so a ticket placed again after a no reads as its last placing (REQ-FLOW-004; QA-10).
 - N6. The agent's command gets the brief's path by replacing `{brief}`, or by adding it at the end: one substitution in the sessions service (REQ-ALG-007).
 
 ## Not built
