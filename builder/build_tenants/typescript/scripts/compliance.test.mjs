@@ -22,6 +22,8 @@ const tree = {
   "src/graph/g.ts":
     '/**\n * @uses C2\n * @is REQ-GRAPH-001\n */\nimport { a } from "../kit/a.js"\nimport { i } from "../algorithms/identity.js"\nexport const g = JSON.parse("1") + a + i\n',
   "src/graph/h.ts": '/**\n * @uses C3\n * @is REQ-GRAPH-002\n */\nimport { a } from "../kit/a.js"\nexport const h = a\n',
+  "src/graph/k.ts":
+    '/**\n * @uses C2\n * @is REQ-GRAPH-003\n */\nimport { a } from "../kit/a.js"\nimport { Effect } from "effect"\nimport * as Http from "@effect/platform-node/NodeHttpServer"\nexport const k = [a, Effect, Http]\n',
   "src/algorithms/identity.ts":
     '/**\n * @uses C2\n * @is REQ-ALG-001\n */\nimport { a } from "../kit/a.js"\nimport * as Effect from "effect/Effect"\nimport pad from "left-pad"\nexport const i = [a, Effect, pad]\n',
   "src/algorithms/next.ts": "export const n = 1\n",
@@ -68,6 +70,8 @@ describe("the design's checks (section 6)", () => {
     says(
       'src/kit/e.ts:2, the module of C3 imports "effect/Effect"; of the kit built so far only C14 uses Effect, and only its schema module'
     )
+    says('src/graph/k.ts:6, imports "effect", which is not a part of Effect in section 4')
+    says('src/graph/k.ts:7, imports "@effect/platform-node/NodeHttpServer", which is not a part of Effect in section 4')
     expect(lines.some((l) => l.startsWith("src/kit/f.ts"))).toBe(false)
   })
   it("the algorithms import nothing of Effect", () => {

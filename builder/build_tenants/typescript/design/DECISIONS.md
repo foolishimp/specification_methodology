@@ -11,7 +11,7 @@ product owner's acceptance, not law.
 - D3. `tests/` and `scripts/` sit beside `src/`, where the pinned `tsconfig.json` and `package.json` put them. Tests may import vitest and Node's own modules; the import rules bind `src/`.
 - D4. Only the C14 module imports Effect, by the deep paths `effect/Schema` and `effect/SchemaIssue`; the bare `effect` path is refused. Only it calls `JSON.parse`, `JSON.stringify` and the schema's decoders and encoders (design §4, §6).
 - D5. Header of a module: `@carries Cn` in the kit; elsewhere `@uses` (entries of the set) and `@is` (requirement names). `@uses` names every entry the module imports directly and only entries reachable through its imports, except entries not yet built (design §6).
-- D30. The checks of design §6 are `scripts/compliance.mjs`, tested by `scripts/compliance.test.mjs`. They read the set from design §1 and the requirements from their headings, and check `src/` and the headers of `tests/`. A graph module names a REQ-GRAPH requirement: the graph language is neither an algorithm nor a flow. The check on a flow's type waits for the flows.
+- D30. The checks of design §6 are `scripts/compliance.mjs`, tested by `scripts/compliance.test.mjs`. They read the set from design §1 and the requirements from their headings, and check `src/` and the headers of `tests/`. A graph module names a REQ-GRAPH requirement: the graph language is neither an algorithm nor a flow. The check on a flow's type waits for the flows. The allowed Effect paths are those of §4 found in the pinned release; the bare package paths are refused.
 
 ## The graph language
 
@@ -31,6 +31,7 @@ product owner's acceptance, not law.
 
 ## The algorithms
 
+- D31. The snapshot types the algorithms share live in `src/algorithms/facts.ts`, which is not an algorithm; its header names the algorithms it serves. `open` also carries REQ-GRAPH-006: an outer vector is closed by its own checks alone.
 - D16. `applies` gives yes, no or cannot. A condition that could not be run gives cannot; `next` passes the vector by and `done` names it, so the run stops rather than guess (REQ-ALG-003; REQ-FLOW-003, "it stops and says so").
 - D17. A verdict or answer stands when its recorded identities equal those now of exactly the vector's asset, its needs and, at the entry vector, the ticket. Other recorded identities are ignored, so a vector a done ticket entered by is closed on main. It is read through C4 (REQ-ALG-004, 005).
 - D18. A check with no result in the snapshot was not run on this content; `passes` counts it as cannot (REQ-ALG-004).

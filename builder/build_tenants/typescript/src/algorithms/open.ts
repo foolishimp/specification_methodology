@@ -3,10 +3,11 @@
  * say yes for it on the workspace as it is now, and closed when it does.
  * `changed` names the needed assets, and the ticket at the entry vector, whose
  * identity differs from the one its verdict (or, with no evaluation, its
- * answer) was given on.
+ * answer) was given on. An outer vector is open or closed by its own checks
+ * alone, whatever its inner vectors did.
  *
  * @uses C2 C3 C4
- * @is REQ-ALG-005
+ * @is REQ-ALG-005 REQ-GRAPH-006
  */
 import { difference, paths } from "../kit/map_difference.js"
 import type { Vector } from "../graph/terms.js"

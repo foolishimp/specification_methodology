@@ -26,10 +26,13 @@ const NOT_YET_BUILT = new Set(["C1", "C10", "C11", "C12", "C13", "C15"])
 // Layers of section 3, top down. A module imports only from its own layer or one above it.
 const LAYERS = ["kit", "graph", "algorithms", "flows", "programs"]
 
-// The parts of Effect of section 4, by import path, and the layers that may use them.
+// The parts of Effect of section 4, by import path. Each path was checked against
+// the exports of the pinned release (effect and @effect/platform-node 4.1.4).
+// The bare paths "effect" and "@effect/platform-node" re-export every part, so
+// they are refused. A part is added here only after it is added to section 4.
 const SCHEMA = ["effect/Schema", "effect/SchemaIssue"]
 const EFFECT_PARTS = [
-  ...SCHEMA,
+  ...SCHEMA, // the schema module
   "effect/Effect", // the effect type, with typed failures
   "effect/Context", // services
   "effect/Layer", // layers
@@ -37,7 +40,10 @@ const EFFECT_PARTS = [
   "effect/Path",
   "effect/process", // platform: processes
   "effect/cli", // the command-line module
-  "@effect/platform-node"
+  "@effect/platform-node/NodeFileSystem",
+  "@effect/platform-node/NodePath",
+  "@effect/platform-node/NodeChildProcessSpawner",
+  "@effect/platform-node/NodeServices"
 ]
 const partOfEffect = (spec) => EFFECT_PARTS.some((p) => spec === p || spec.startsWith(`${p}/`))
 const isEffect = (spec) => spec === "effect" || spec.startsWith("effect/") || spec.startsWith("@effect/")
