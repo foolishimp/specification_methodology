@@ -32,7 +32,7 @@ import { gather } from "./gather.js"
 import { mergeIntoMain, takeMainIn } from "./merge.js"
 import { step } from "./step.js"
 import { move, writeSimplest } from "./ticket.js"
-import { boardOf, checkoutOf, holdOf, laneOfTicket, lineOf, openWorkspace, ticketPath, type Fault, type Workspace } from "./workspace.js"
+import { boardOf, checkoutOf, checkoutPlace, holdOf, laneOfTicket, lineOf, openWorkspace, ticketPath, type Fault, type Workspace } from "./workspace.js"
 
 /** The limit on active tickets while REQ-FLOW-009 is not in force (REQ-PARAM-001). */
 const LIMIT = 1
@@ -51,7 +51,13 @@ export type Ending =
     readonly checks?: readonly string[]
     readonly found?: string
   }
-  | { readonly ending: "refused"; readonly why: "not well formed" | "held" | "limit" | "nothing" | "not set up"; readonly reasons?: readonly Reason[] }
+  | {
+    readonly ending: "refused"
+    readonly why: "not well formed" | "held" | "limit" | "nothing" | "not set up" | "unresolved"
+    readonly reasons?: readonly Reason[]
+    /** For "unresolved": the files on main git could not merge. */
+    readonly files?: readonly string[]
+  }
 
 export interface Ran {
   readonly ending: Ending
@@ -69,6 +75,16 @@ const work = (ws: Workspace, ticket: string, run: string): Flow<Ending, Fault> =
     const here = { folder: checkout, ticket: ticketPath("active", ticket) }
     const git = yield* Git
     yield* git.checkoutOf(ws.root, lineOf(ticket), ws.main, checkout)
+    // A merge git could not make is the user's to resolve: the run stays stopped, and commits nothing, until they have.
+    const unresolved = yield* git.unresolved(checkout)
+    if (unresolved.length > 0) {
+      return {
+        ending: "stopped",
+        ticket,
+        why: `git could not merge ${unresolved.join(", ")}, and the merge is not resolved. Resolve ${unresolved.length === 1 ? "it" : "them"} in the ticket's checkout, ${checkoutPlace(ticket)}, and commit there`,
+        files: unresolved.map((f) => `${checkoutPlace(ticket)}/${f}`)
+      } satisfies Ending
+    }
     // What an interrupted step left in the checkout is the result of that step: it is committed, not changed.
     const left = yield* git.commit(checkout, "the result of an interrupted step")
     if (left !== undefined) yield* note(ws.root, { event: "commit made", run, ticket, commit: left, why: "what an interrupted step left" })
@@ -149,6 +165,8 @@ export const run = (root: string, main: string, named: string | undefined): Flow
     }
     const ws = opened
     const git = yield* Git
+    const unresolved = yield* git.unresolved(root)
+    if (unresolved.length > 0) return yield* ended({ ending: "refused", why: "unresolved", files: unresolved })
     const mainCommit = yield* git.commit(root, "what the user changed by hand on main")
     if (mainCommit !== undefined) yield* note(root, { event: "commit made", run: runId, commit: mainCommit, why: "what the user left uncommitted on main" })
 

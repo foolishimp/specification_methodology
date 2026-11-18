@@ -78,13 +78,38 @@ export const currentLine = (folder: string): Effect.Effect<string, LineRefused, 
 export const tipOf = (folder: string, name: string): Effect.Effect<string | undefined, LineRefused, Spawner> =>
   git(folder, ["rev-parse", "--verify", "--quiet", `${name}^{commit}`]).pipe(Effect.map((o) => (o.code === 0 ? o.output.trim() : undefined)))
 
+/** A line git writes to mark where it could not merge, at the start of a line: `<<<<<<<` or `>>>>>>>`. */
+const MARKER = "^(<<<<<<<|>>>>>>>)( |$)"
+
+/**
+ * The files a commit in `folder`, or only at `paths`, would take with a merge
+ * git could not make: those git left unmerged, and the changed files that hold
+ * a line marking a conflict. A merge in progress whose files are all resolved
+ * is not among them; a commit completes it.
+ */
+export const unresolved = (folder: string, paths?: readonly string[]): Effect.Effect<readonly string[], LineRefused, Spawner> =>
+  Effect.gen(function*() {
+    const only = paths === undefined ? [] : ["--", ...paths]
+    const unmerged = parts(yield* must(folder, ["diff", "--name-only", "--diff-filter=U", "-z", ...only]))
+    const head = yield* tipOf(folder, "HEAD")
+    const changed = [
+      ...parts(yield* must(folder, head === undefined ? ["ls-files", "-z", ...only] : ["diff", "--name-only", "-z", "HEAD", ...only])),
+      ...parts(yield* must(folder, ["ls-files", "-z", "--others", "--exclude-standard", ...only]))
+    ]
+    const marked = changed.length === 0 ? [] : parts((yield* git(folder, ["grep", "-l", "-z", "-I", "--untracked", "-E", MARKER, "--", ...changed])).output)
+    return [...new Set([...unmerged, ...marked])].sort()
+  })
+
 /**
  * Commits what changed in the checkout, or only at `paths`, with `message`.
- * Gives the new commit, or undefined when nothing changed.
+ * Gives the new commit, or undefined when nothing changed. A merge git could
+ * not make is never committed: where `unresolved` names a file, nothing is.
  */
 export const commit = (folder: string, message: string, paths?: readonly string[]): Effect.Effect<string | undefined, LineRefused, Spawner> =>
   Effect.gen(function*() {
     const only = paths === undefined ? [] : ["--", ...paths]
+    const left = yield* unresolved(folder, paths)
+    if (left.length > 0) return yield* Effect.fail(new LineRefused(folder, "commit", `git could not merge ${left.join(", ")}, and the merge is not resolved`))
     yield* must(folder, ["add", "-A", ...only])
     const staged = yield* git(folder, ["diff", "--cached", "--quiet", ...only])
     if (staged.code === 0) return undefined
@@ -123,6 +148,10 @@ export const merge = (folder: string, from: string, message: string, fastForward
     const files = parts(yield* must(folder, ["diff", "--name-only", "--diff-filter=U", "-z"]))
     return files.length > 0 ? ({ merged: "conflict", files } as const) : ({ merged: "refused", why: (o.errors || o.output).trim() } as const)
   })
+
+/** The file at `path` as the commit `from` has it, put in the checkout and in git's index by git. */
+export const takeFrom = (folder: string, from: string, path: string): Effect.Effect<void, LineRefused, Spawner> =>
+  must(folder, ["checkout", from, "--", path]).pipe(Effect.asVoid)
 
 /** The line checked out in `folder` holds every commit of `name`. */
 export const holdsAll = (folder: string, name: string): Effect.Effect<boolean, LineRefused, Spawner> =>

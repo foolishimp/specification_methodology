@@ -35,6 +35,10 @@ export class Git extends Context.Service<Git, {
   readonly currentLine: (folder: string) => Effect.Effect<string, GitRefused>
   readonly tipOf: (folder: string, name: string) => Effect.Effect<string | undefined, GitRefused>
   readonly commit: (folder: string, message: string, paths?: readonly string[]) => Effect.Effect<string | undefined, GitRefused>
+  /** The files a commit would take with a merge git could not make; a commit is refused while there are any. */
+  readonly unresolved: (folder: string) => Effect.Effect<readonly string[], GitRefused>
+  /** Puts the file at `path` as the commit `from` has it in the checkout, by git. */
+  readonly takeFrom: (folder: string, from: string, path: string) => Effect.Effect<void, GitRefused>
   readonly checkoutOf: (repository: string, line: string, from: string, checkout: string) => Effect.Effect<void, GitRefused>
   readonly merge: (folder: string, from: string, message: string, fastForward: boolean) => Effect.Effect<Merged, GitRefused>
   readonly holdsAll: (folder: string, name: string) => Effect.Effect<boolean, GitRefused>
@@ -58,6 +62,8 @@ export const gitLive: Layer.Layer<Git, never, ChildProcessSpawner.ChildProcessSp
       currentLine: (folder) => lift(Lines.currentLine(folder)),
       tipOf: (folder, name) => lift(Lines.tipOf(folder, name)),
       commit: (folder, message, paths) => lift(Lines.commit(folder, message, paths)),
+      unresolved: (folder) => lift(Lines.unresolved(folder)),
+      takeFrom: (folder, from, path) => lift(Lines.takeFrom(folder, from, path)),
       checkoutOf: (repository, line, from, checkout) => lift(Lines.checkoutOf(repository, line, from, checkout)),
       merge: (folder, from, message, fastForward) => lift(Lines.merge(folder, from, message, fastForward)),
       holdsAll: (folder, name) => lift(Lines.holdsAll(folder, name)),

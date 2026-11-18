@@ -15,17 +15,35 @@ import { Git } from "../services/git.js"
 import type { Flow } from "../services/services.js"
 import { note } from "./events.js"
 import { move } from "./ticket.js"
-import { lineOf, type Fault, type Workspace } from "./workspace.js"
+import { boardOf, checkoutPlace, laneOfTicket, lineOf, ticketPath, type Fault, type Workspace } from "./workspace.js"
 
 export type Taken = { readonly taken: "yes" } | { readonly stopped: string; readonly files?: readonly string[] }
 
-/** Takes main into the ticket's branch, in its checkout. */
+/**
+ * Takes main into the ticket's branch, in its checkout. Where the user edited
+ * the active ticket on main since the branch last took main in, the branch
+ * first takes the ticket as main has it, by git, and commits it: the placing
+ * the branch added is no longer on it, so the ticket is placed and confirmed
+ * again (REQ-FLOW-004), and the user's edit never meets the placing in a
+ * conflict.
+ */
 export const takeMainIn = (ws: Workspace, checkout: string, ticket: string): Flow<Taken, Fault> =>
   Effect.gen(function*() {
-    const m = yield* (yield* Git).merge(checkout, ws.main, `merge ${ws.main} into ${lineOf(ticket)}`, true)
+    const git = yield* Git
+    const path = ticketPath("active", ticket)
+    const edited = (yield* git.changedLines(checkout, `HEAD...${ws.main}`)).some((c) => c.path === path)
+    if (edited && laneOfTicket(yield* boardOf(ws.root), ticket) === "active" && laneOfTicket(yield* boardOf(checkout), ticket) === "active") {
+      yield* git.takeFrom(checkout, ws.main, path)
+      const commit = yield* git.commit(checkout, `board: ${ticket} as the user edited it on ${ws.main}; it is placed again`, [path])
+      if (commit !== undefined) yield* note(ws.root, { event: "commit made", ticket, commit, why: "the user edited the active ticket on main" })
+    }
+    const m = yield* git.merge(checkout, ws.main, `merge ${ws.main} into ${lineOf(ticket)}`, true)
     if (m.merged === "conflict") {
       yield* note(ws.root, { event: "main taken in", ticket, result: "conflict", files: m.files })
-      return { stopped: `git could not merge ${m.files.join(", ")} by itself when main was taken into the ticket's branch`, files: m.files }
+      return {
+        stopped: `git could not merge ${m.files.join(", ")} by itself when main was taken into the ticket's branch. Resolve ${m.files.length === 1 ? "it" : "them"} in the ticket's checkout, ${checkoutPlace(ticket)}, and commit there`,
+        files: m.files.map((f) => `${checkoutPlace(ticket)}/${f}`)
+      }
     }
     if (m.merged === "refused") return { stopped: `git would not take main into the ticket's branch: ${m.why}` }
     yield* note(ws.root, { event: "main taken in", ticket, result: m.changed ? "merged" : "already held", files: [] })

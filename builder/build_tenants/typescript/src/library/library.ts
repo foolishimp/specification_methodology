@@ -185,7 +185,8 @@ const endingWords = (workspace: string, e: Ending): { readonly exitCode: number;
         "not set up": `the workspace is not set up. Set it up first: stdo-builder setup ${workspace} --name "<a name>".`,
         held: "a run already works on every active ticket. Wait for it to end, then start a run again.",
         limit: "the limit on active tickets is reached. Finish an active ticket first.",
-        nothing: `there is nothing to build. Write a ticket to change something: stdo-builder ticket ${workspace} "<what you want>".`
+        nothing: `there is nothing to build. Write a ticket to change something: stdo-builder ticket ${workspace} "<what you want>".`,
+        unresolved: `git could not merge ${(e.files ?? []).join(", ")} on main, and the merge is not resolved. Resolve it in the workspace's own folder and commit there, then start a run again.`
       }[e.why]
       return { exitCode: 2, words: `The run is refused before any step: ${why}` }
     }
