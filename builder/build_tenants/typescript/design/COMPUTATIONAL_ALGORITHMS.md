@@ -83,6 +83,7 @@ Effect is pinned to one exact release of version 4.
 | The schema module | C14: the graph, the registry, the settings, the tickets' fields, verdicts and answers |
 | The platform modules for files and processes | C12 and the file service |
 | The command-line module | The command-line program |
+| The Node platform layer and runtime | To run a flow from a program, and to carry the file and process services on Node |
 
 Not used: fibers and concurrency, streams, schedules, transactional memory and
 the rest. A part is added here before it is used.

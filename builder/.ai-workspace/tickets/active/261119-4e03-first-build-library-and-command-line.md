@@ -46,3 +46,10 @@ for the Model Context Protocol and the service. Release and installation.
 ## Progress
 
 One line for each phase, as it closes.
+
+- Phase 1 closed at `2ee54492f`: 9 kit modules, 12 algorithms, the graph
+  language and the method's graph as data. Type check, 204 tests and the
+  compliance checks pass, run again by the Executive. For the product owner:
+  four small things were needed that are not in the prescribed set (place
+  containment, ordering by name, a white-space test, pattern search), listed
+  in `build_tenants/typescript/design/DECISIONS.md`.
