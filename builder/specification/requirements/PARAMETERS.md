@@ -15,6 +15,7 @@ is a first figure of the author's, for the product owner to set.
 | Address spaces the framework runs in | 1 | It is not distributed: no part of it runs anywhere else |
 | Users of one workspace | 1 | |
 | Sessions at work in one workspace | 1 | At any moment |
+| Runs under way in one workspace | 1 | |
 | Tickets in work | 1 | And one more, for a vector that could not close |
 | Vectors in a governing graph | up to 200 | Inner vectors included |
 | Files in a workspace | up to 100,000 | Files git ignores not counted |
@@ -33,9 +34,9 @@ and "One session works in one workspace at a time".
 
 | Parameter | Value | Counted how |
 |---|---|---|
-| The framework's own time for a step | up to 10 seconds | From one session's return to the next session's start, less the time the vector's checks take |
+| The framework's own time for a step | up to 10 seconds | Within one run: from one session's return to the next session's start, less the time the vector's checks take |
 | Its growth with the event log | under 1 second | Between a log of 100 entries and one of 10,000 |
-| Time to answer `stands` | up to 10 seconds | |
+| Time to answer `stands` | up to 10 seconds | Less the time the vectors' conditions take |
 
 From: product definition, "The framework's own work for a step is small and
 does not grow with the history of the work."
@@ -46,7 +47,7 @@ does not grow with the history of the work."
 |---|---|---|
 | Attempts at one vector | as the graph declares; 3 where it declares none | Within one run |
 | Time for one session | as the graph declares; 60 minutes where it declares none | From its start to its return |
-| Sessions or time for one run | no limit, unless the user sets one | A run that reaches it ends as stopped |
+| Sessions or time for one run | no limit, unless the settings file sets one | A run that reaches it ends as stopped |
 
 Acceptance:
 

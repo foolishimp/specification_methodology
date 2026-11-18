@@ -17,7 +17,7 @@ accepted on the owner's behalf.
 The requirements are restated in the shape the owner set on 18 November: the
 product's functions as algorithms and process flows, every number on one page
 of parameters, and no technology stack named. There are 41 requirements in 7
-families and 10 scenarios, in 8,037 words. Round two had 51 in 13 families, in
+families and 10 scenarios, in 8,439 words after the review. Round two had 51 in 13 families, in
 8,532.
 
 | Was | Is now |
@@ -52,10 +52,30 @@ Each is mine.
 |---|---|---|
 | A graph is itself a graph function, and there are four terms: a vector, a sequence, a workflow, a reference | REQ-GRAPH-001 | The 5.0 graph language has seven terms. I left out batch, which runs sessions side by side, and retry, which the draft carries as the attempts a vector declares |
 | The framework writes the simplest ticket as a file | REQ-FLOW-004 | So that "what a ticket changed" covers every run. He said what the simplest ticket is, not that it is a file |
-| A refusal is told apart from a failure: a refusal is not tried again | REQ-FLOW-001 and 005 | From his calculus page. He has not said it for this product |
+| The framework's own files and the event log are kept in the workspace in a place git ignores. Tickets stay under git | REQ-FLOW-001 | It is what lets the agent and the user go back in the history without losing the log or tripping the framework. Against it: "maintain lineage IN the assets" (26 May) |
 | Every number on the parameter page | REQ-PARAM-001 to 003 | First figures of mine |
 | The product page says the registry "is the governed list of tasks" | Product page, the term "Registry" | My weakest wording; I would take it out |
 | The intent says "the folder that holds the product"; the product page now says a workspace is named by a URI | Intent, model | I read a folder reached by a URI as a folder. The sentence is his to change |
+
+## The review of this round
+
+An independent reviewer (Claude Opus 5.5, a fresh agent) read the draft at
+`59413f622`. Verdict: **No.** 16 findings. Its file is in
+`builder/.ai-workspace/comments/opus/`.
+
+| Findings | What was wrong | Done |
+|---|---|---|
+| 4 | The step asked the user again although an answer stood, so scenario S1 looped at its first question | Fixed: the user is asked only where no answer stands, and a missing answer never starts a session |
+| 2 | A confirmed ticket did not open the step at its node | Fixed in the step: a closing names the assets the step needed, and a needed asset it does not name counts as changed |
+| 6 | Nothing guarded what an evaluating session may change | Fixed: it has a brief and is checked on its return |
+| 7, 9 | An agent undoing its own work with git would trip the framework, and going back in the history would lose log entries | Fixed by the default in the table above |
+| 8 | The table of effects was not complete, and nothing said how a second run is refused | Fixed: the hold on a workspace ends with the process |
+| 11 | The terms of the graph language contradicted each other | Fixed: a vector is carried out by a graph function, and a graph is a workflow |
+| 12, 13, 14, 15, 16 | Smaller: what findings hold, a check that cannot run, inputs of three algorithms, three parameters, one acceptance beyond the owner's words | Fixed. I took out the rule that a session may refuse: it let a session's own report end the attempts |
+| 1, 3, 5, 10 | The ticket's life: the repair ticket is not taken up within the run (S5 never ends), the simplest ticket is sent to be placed (S9), work can run under no ticket, and nothing says what a finished ticket changed (S4) | **Not fixed.** The owner is changing the ticket model now: a board, several tickets at once, a branch for each. These four are restated with it |
+
+So scenarios S4, S5 and S9 do not pass as the draft stands. This rework is not
+reviewed.
 
 ## Not done
 

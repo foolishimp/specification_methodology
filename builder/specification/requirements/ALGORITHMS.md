@@ -31,9 +31,9 @@ From: product definition, the term "Content identity"; intent, guard rail 5.
 ### REQ-ALG-002 `well_formed : {graph, registry} → yes, or the reasons`
 
 Yes when all of these hold: every asset a vector needs is produced by another
-vector or declared as given; every check names something the framework can
-run; every graph function named is in the registry; every term is one the
-graph language has (REQ-GRAPH-001).
+vector or declared as given; no asset's place lies inside another's; every
+check says what runs it; every graph function named is in the registry; every
+term is one the graph language has (REQ-GRAPH-001).
 
 Laws:
 
@@ -41,7 +41,7 @@ Laws:
 
 Acceptance:
 
-- A graph that fails any one of the four is refused, with the reason, before a
+- A graph that fails any one of the five is refused, with the reason, before a
   step runs.
 
 From: intent, guard rail 1.
@@ -77,16 +77,22 @@ rail 3.
 
 ### REQ-ALG-005 `open : {vector, workspace} → yes or no`
 
-Each time `passes` is asked, the framework writes its findings in the
-workspace: what each check found, and the content identity of each asset the
-vector needed and of the one it produced. A vector that applies is closed when
-its latest findings say yes and every identity in them equals the present one.
-Otherwise it is open. Findings are kept apart from every asset.
+The framework writes two things for a vector (REQ-FLOW-001). Its findings,
+each time `passes` is asked: each check by name, its result, and where its
+output is. Its closing, when the vector closes: each asset the vector then
+needed and the one it produced, by path, each with its content identity.
+
+A vector that applies is closed when it has a closing, the closing names
+exactly the assets the vector now needs and produces, each with its present
+identity, and its latest findings say yes. Otherwise it is open.
+
+`changed` is the set of needed assets that the closing does not name, or names
+with another identity. Where there is no closing, it is empty.
 
 Laws:
 
-- Findings can make a vector open. They never make the work done: `done` runs
-  every check (REQ-ALG-011).
+- A closing or findings can make a vector open. They never make the work done:
+  `done` runs every check (REQ-ALG-011).
 - A changed asset opens the vector, whatever its checks would say.
 - The event log plays no part.
 
@@ -94,8 +100,9 @@ Acceptance:
 
 - After a requirement of a built product is changed, the vectors that depend
   on it are open, without the framework being told what changed.
-- With the findings deleted, every vector is open, and the next run closes
-  each again without starting a working session (REQ-FLOW-005).
+- With every closing and all findings deleted, every vector is open, and the
+  next run closes each again without starting a working session
+  (REQ-FLOW-005).
 
 From: product definition, "Change" and "How this product reads the method";
 intent, guard rail 3.
@@ -122,12 +129,14 @@ Acceptance:
 From: intent, guard rail 1 and outcome 2; intent, model, "The graph fixes where
 the agent can be in the work and where it can go next."
 
-### REQ-ALG-007 `brief : {vector, workspace} → references`
+### REQ-ALG-007 `brief : {vector, kind of session, workspace} → references`
 
-What a session is given for a step: what the vector needs and must produce,
-what the graph declares must be true of the result, the checks that will be
-run, the paths of the needed assets, which of them changed since its latest
-findings, and where those findings are.
+What a session is given for a step. For a working session: what the vector
+needs and must produce, what the graph declares must be true of the result,
+the checks that will be run, the paths of the needed assets, which of them are
+`changed`, and where the latest findings are. For an evaluating session: the
+asset to judge, the assets to judge it against, and where its findings and
+verdict are to be written.
 
 Laws:
 
@@ -139,26 +148,32 @@ Laws:
 
 From: intent, guard rails 5 and 7.
 
-### REQ-ALG-008 `trespass : {vector, identities at the start, identities at the return} → files`
+### REQ-ALG-008 `trespass : {vector, kind of session, graph, workspace at the start, workspace at the return} → files`
 
-The protected files for a step are: every asset the vector does not produce,
-every ticket that was already there, the definition file, the settings file,
-the governing graph, the registry, and everything the framework wrote.
-`trespass` returns those whose identity changed while the session was at work.
+The protected files for a working session are: every asset the vector does not
+produce, every ticket that was there at the start, the definition file, the
+settings file, the governing graph, the registry, and the framework's own
+files (REQ-FLOW-001). For an evaluating session the asset it judges is
+protected too, and the places for its findings and verdict are not. `trespass`
+returns the protected files whose identity differs between the start and the
+return.
 
 Laws:
 
 - A file in a place that neither the graph nor the definition file names is
   never returned.
-- For an evaluating session, the asset it judges is protected too.
+- What a session does with git is its own affair. Only the content of the
+  protected files at its return counts.
 - A change made by hand during the session is returned as well: the framework
   cannot tell who made it.
 
-From: product definition, "neither writes the other's"; intent, outcome 2.
+From: product definition, "neither writes the other's"; intent, guard rail 7
+and outcome 2.
 
 ### REQ-ALG-009 `progress : {findings of the last attempt, findings of this one} → yes or no`
 
-Yes when fewer checks fail now than failed before.
+Yes when fewer checks fail now than failed before. The first attempt in a run
+counts as progress.
 
 From: the product owner, 7 October 2026: "its really dependent if its getting
 into churn or making incremental progress".
@@ -204,9 +219,10 @@ In the graph's own names: the vectors that are closed, the vector `next` gives,
 and anything waiting for the user. The tickets that wait, are in work and are
 done. For a ticket in work: every asset changed since the user confirmed it and
 how many lines of each, taking the earlier content from the workspace's
-history. For a run that stopped: the vector, the reason and where the findings
-are. From the event log: the sessions and attempts so far, how long each took
-and what the agent reported each cost.
+history. Where the latest findings of a vector say no: the vector and where
+the findings are. From the event log: how the last run ended and why, the
+sessions and attempts so far, how long each took and what the agent reported
+each cost.
 
 Laws:
 

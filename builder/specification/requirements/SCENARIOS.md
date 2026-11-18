@@ -67,9 +67,10 @@ REQ-VERIFY says how a scenario is run and judged.
 
 ## S6 A second graph, the registry and an inner workflow
 
-- Before: an empty folder; a graph of three nodes that is not the method's
-  graph and has one vector carried out through an inner workflow; and a second copy of that graph which
-  names a graph function that is not in the registry.
+- Before: an empty folder; a graph of three nodes, with its registry, that is
+  not the method's graph and has one vector carried out through an inner
+  workflow; and a second copy of that graph which names a graph function that
+  is not in its registry.
 - The user: sets up a governed product, lists the registry, puts the second
   copy in place and starts a run, then puts the first in place and starts a
   run.

@@ -62,8 +62,7 @@ product.
 Acceptance:
 
 - For each algorithm there is at least one such test for each of its laws.
-- A second build of the product, on another stack, passes the same tests
-  unchanged.
+- The tests name nothing of the technology stack.
 
 From: intent, guard rail 1; the product owner, 18 November 2026, on building by
 algorithms, parameters and a bind.
