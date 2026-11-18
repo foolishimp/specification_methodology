@@ -75,7 +75,7 @@ of severity 1 and 2 are part of this ticket's delivery.
 
 | Item | Severity | What is wrong | Priority | Disposition | State |
 |---|---|---|---|---|---|
-| QA-01 | 1, hard stop | A session can change the governing graph, settings or definition file on main and no trespass is returned | 1 | Fix now: everything REQ-ALG-008 protects is in the trespass snapshot, wherever it lies | fixed `1153d22e0`, `e30d6dbee`, `b28141cef`; `tests/trespass.scenario.test.ts`, `tests/trespass_content.scenario.test.ts`; open: plain edits and the first recheck's three tricks are caught; the second recheck found four more ways; no third repair until the product owner rules on the design change below |
+| QA-01 | 1, hard stop | A session can change the governing graph, settings or definition file on main and no trespass is returned | 1 | Fix now: everything REQ-ALG-008 protects is in the trespass snapshot, wherever it lies | fixed, awaiting the product owner's ruling on the limit: `1153d22e0`, `e30d6dbee`, `32616769a`, `a56e3aa88`, `f482afd1c`; `tests/trespass*.scenario.test.ts` (five files). Not closed: a forged object in git's store, a process left running, a check command the session wrote |
 | QA-02 | 2 | An old verdict is bound to new content when the evaluating session writes nothing | 1 | Fix now: a verdict counts only where this evaluating session wrote it | fixed `ff13ba28d`, `tests/verdict.scenario.test.ts` |
 | QA-03 | 2 | A ticket placed at a node the graph does not have is merged as done with nothing built | 1 | Fix now: the placing does not close unless the vector exists and declares an evaluation or a decision | fixed `e65185fac`, `tests/entry.scenario.test.ts` |
 | QA-04 | 2 | A merge git left unresolved is committed with its conflict markers | 1 | Fix now: never commit an unresolved merge; an edited active ticket is placed and confirmed again | fixed `d11255720`, `314158a04`, `tests/merge.scenario.test.ts` |
@@ -159,3 +159,11 @@ names its commit and the test that reproduces it.
   design 98, against 211 and 337 before the brief named small work. Not
   exercised in this run: the second run asked for while a session works.
   The workspace is kept at the session's scratch folder, `live2/hello`.
+- QA-01, last repairs closed at `f482afd1c`: git's control files and the
+  branch pointers are protected, and a commit goes to its branch by name.
+  Type check, 339 tests and the compliance checks (87 modules) pass, run
+  again by the Executive. The Executive stops the repairs here. What is left
+  needs sessions run in isolation: a forged object in git's own store, a
+  process a session leaves running, and a check command the session itself
+  wrote. For the product owner: whether that limit is accepted for the first
+  build, or isolation is built first.
