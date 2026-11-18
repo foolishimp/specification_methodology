@@ -10,13 +10,16 @@ These requirements decompose "Build" in
 ### REQ-BUILD-001 The user starts a run, and it goes on without them
 
 The user starts a run by naming the workspace. The run goes on without the user
-until it ends in one of the ways REQ-BUILD-009 lists.
+until it ends in one of the ways REQ-BUILD-009 lists. The framework runs one
+step at a time in a workspace, and refuses a second run asked for while one is
+under way.
 
 Acceptance:
 
 - A run starts with no input but the workspace.
 
-From: product definition, "Build" and the term "Run".
+From: product definition, "Build", the term "Run" and "One session works in one
+workspace at a time".
 
 ### REQ-BUILD-002 The framework finds the vectors that may run next
 
@@ -32,17 +35,6 @@ Acceptance:
 - An asset the user wrote by hand is judged as one a session wrote.
 
 From: product definition, "Build"; intent, guard rails 1 and 3.
-
-### REQ-BUILD-003 One step at a time
-
-The framework runs one step at a time in a workspace. A second run asked for on
-a workspace where a run is under way is refused.
-
-Acceptance:
-
-- The second run is refused, and the first goes on undisturbed.
-
-From: product definition, "One session works in one workspace at a time".
 
 ### REQ-BUILD-004 The graph decides which vector runs next
 
@@ -78,8 +70,9 @@ When the working session returns, the framework has the evaluation made that
 the vector declares, if it declares one, in a new session. It then runs the
 vector's checks against the workspace as it is now. The vector is closed only
 if the checks pass. No session's own report is a check. With each verdict the
-framework writes the content identity of what the verdict was given on. A
-verdict stands only for that content, as a user's answer does.
+framework writes in the workspace, with what its checks find, the content
+identity of what the verdict was given on. A verdict stands only for that
+content, as a user's answer does.
 
 Acceptance:
 
@@ -114,15 +107,15 @@ rails 2 and 7.
 
 ### REQ-BUILD-008 Decisions by the user
 
-Where a vector declares a decision by the user, the framework asks the user and
-the run ends as waiting. The question says in plain words what is being
-decided, what it rests on and what follows from each answer. The user answers
-with the product's command for that, and starts a run again. The answer is
-recorded in the workspace, with the content identity of what it was given on,
-where the vector's checks read it. When that content changes, the answer no
-longer stands. An answer of no, with the user's reason, is a finding for the
-next attempt. The framework does not take a session's answer in place of the
-user's.
+Where a vector declares a decision by the user, the framework asks the user
+once the vector's other checks pass, and the run ends as waiting. The question
+says in plain words what is being decided, what it rests on and what follows
+from each answer. The user answers with the product's command for that, and
+starts a run again. The answer is recorded in the workspace, with the content
+identity of what it was given on, where the vector's checks read it. When that
+content changes, the answer no longer stands. An answer of no, with the user's
+reason, is a finding for the next attempt. The framework does not take a
+session's answer in place of the user's.
 
 Acceptance:
 
@@ -146,19 +139,18 @@ A run ends in exactly one of four ways:
    step may not change, or a limit the user set;
 4. the run was refused before any step, and it states why.
 
-It never reports the first while a vector is open. Where the framework cannot
-do what the graph declares, it stops and says so, and does nothing else in its
-place. Each ending is shown to the user in plain words, with what the user can
-do next.
+It reports the first only after it has run every check of every vector that
+applies, on the workspace as it then is, and all have passed. Where the
+framework cannot do what the graph declares, it stops and says so, and does
+nothing else in its place. Each ending is shown to the user in plain words,
+with what the user can do next.
 
 Acceptance:
 
-- A run reports the first only when every vector is closed on the workspace as
-  it is.
 - A check that cannot be run ends the run as stopped, and its vector stays
   open.
 - A run started on the workspace scenario S1 leaves starts no session and ends
-  at once in the first way.
+  in the first way.
 
 From: product definition, "Build"; intent, outcomes.
 
@@ -193,7 +185,8 @@ a run. A run that reaches the limit ends as stopped.
 Acceptance:
 
 - On a workspace whose event log holds ten thousand entries, the framework's
-  own time for a step is no longer than on one whose log holds a hundred.
+  own time for a step is within a second of its time on one whose log holds a
+  hundred.
 - A run limited to three sessions ends as stopped after the third.
 
 From: product definition, "The framework's own work for a step is small and

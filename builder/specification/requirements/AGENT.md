@@ -44,7 +44,7 @@ From: product definition, the term "Session"; intent, guard rails 2, 4 and 7.
 ### REQ-AGENT-003 The agent is a setting, vector by vector
 
 Which LLM agent does a vector's work, and which makes its evaluation, are
-settings in the definition file (REQ-SETUP-002). They may differ from one
+settings in the settings file (REQ-SETUP-002). They may differ from one
 vector to another. Changing them needs no change to the graph, the registry or
 the framework.
 
@@ -59,10 +59,11 @@ different agents."
 
 A working session writes the asset its vector produces, and an evaluating
 session its findings and its verdict. Only the framework writes the event log,
-the user's answers and what checks find. A session may not change another
-vector's asset, a ticket that was already there, the definition file, the
-governing graph, the registry or anything the framework wrote. Elsewhere in the
-workspace it does as it needs.
+the user's answers and what checks find, and moves a ticket from lane to lane.
+A session may not change an asset its vector does not produce, a ticket that
+was already there, the definition file, the settings file, the governing graph,
+the registry or anything the framework wrote. It may add a ticket to the
+waiting lane. Elsewhere in the workspace it does as it needs.
 
 The framework takes the content identity of each of those when a session
 starts and again when it returns, and keeps no copy of any. Where one has

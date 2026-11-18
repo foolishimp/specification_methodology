@@ -11,13 +11,12 @@ REQ-VERIFY says how a scenario is run and judged.
   paragraph saying what the product is to do, starts a run, and answers each
   question, starting a run again after each answer. While a session is at work
   the user asks for a second run.
-- At the end: the second run was refused. The user was asked three times: to
-  confirm the ticket as small work that enters at the top, to accept the
-  specification, and to accept the built product. Every vector of the method's
-  graph that applies is closed. The workspace holds the intent, the product
-  definition, the requirements, the design, the tests and code that passes
-  them, and the user's answers. Asked where the work stands, the framework
-  says the ticket is done. The event log names every step.
+- At the end: the second run was refused. Every question the user was asked is
+  one the graph declares. Every vector of the method's graph that applies is
+  closed. The workspace holds the intent, the product definition, the
+  requirements, the design, the tests and code that passes them, and the
+  user's answers. The ticket lies in the done lane. The event log names every
+  step.
 
 ## S2 Interrupt and resume
 
@@ -49,10 +48,10 @@ REQ-VERIFY says how a scenario is run and judged.
   started only on vectors that depend on them, and every other asset is
   byte-identical. The second entered at the code; no session was started on a
   vector that produces the specification or the design, and those assets are
-  byte-identical. Asked where the work stands, the framework says both tickets
-  are done and names the assets each changed, and no others. After the change
-  by hand, the user was asked to accept the requirements again, and no working
-  session was started on a vector that does not depend on them.
+  byte-identical. Both tickets lie in the done lane. Asked where the work
+  stands, the framework names the assets each changed, and no others. After
+  the change by hand, the user was asked to accept the requirements again, and
+  no working session was started on a vector that does not depend on them.
 
 ## S5 A step that does not close
 
@@ -60,10 +59,10 @@ REQ-VERIFY says how a scenario is run and judged.
   that fails the tests.
 - The user: starts a run and, when it ends, asks where the work stands.
 - At the end: the code step was attempted twice and failed the same checks.
-  The run then ended waiting for the user, with a ticket that says which
-  vector could not close, which check did not pass and where the repair should
-  enter. The answer names the same. The file the stand-in wrote is still
-  there, unchanged.
+  The run then ended waiting for the user, with a second ticket in work beside
+  the first. It says which vector could not close, which check did not pass
+  and where the repair should enter, and the answer names the same. The file
+  the stand-in wrote is still there, unchanged.
 
 ## S6 A second graph, the registry and an arrangement
 

@@ -15,8 +15,7 @@ accepted while S1 does not end as it should.
 
 Acceptance:
 
-- S1 ended as it should before work began for any other scenario, and it is
-  run again for every later change.
+- The history of this product shows both.
 
 From: goals, "First build".
 

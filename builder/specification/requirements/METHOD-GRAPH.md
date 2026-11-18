@@ -22,37 +22,36 @@ Acceptance:
 
 From: product definition, "Product boundary"; intent, purpose.
 
-### REQ-METHOD-002 The ticket's life is declared in the method's graph
+### REQ-METHOD-002 The first vector for a ticket says what the method requires
 
-The method's graph declares the ticket as an asset the user gives, in the place
-the definition file names. It declares the ticket's life: the first vector,
-which settles the rest of what the method requires of a ticket
-(REQ-CHANGE-003); the vectors that need it; that one ticket is in work at a
-time, the oldest first; and when it is done (REQ-CHANGE-006). The framework's
-code holds no rule about tickets.
+The method's graph declares the first vector for a ticket (REQ-CHANGE-003). Its
+session writes what the method requires a ticket to say of the change: its
+kind, its class, and the node at which it enters, which is the method's
+re-entry point. No status is written in a ticket: the lane it lies in is its
+status (REQ-CHANGE-006).
 
 Acceptance:
 
-- After the first step for a ticket, the workspace holds every field the
-  method requires of a ticket.
-- A second ticket written while one is in work waits, and is built after it.
+- After the first step for a ticket, the workspace holds each of the three for
+  it.
 
-From: product definition, the term "Ticket"; intent, model, "The graph carries
-the method."
+From: product definition, the term "Ticket"; intent, purpose, "specification,
+ticketing, design and outcome-driven development".
 
 ### REQ-METHOD-003 What is wanted is agreed before it is designed
 
 The vectors that produce the intent, the product definition and the
 requirements each end in a decision by the user. For work confirmed as small
-(REQ-CHANGE-003), the three are written and accepted together, in one decision.
-No vector that produces a design runs before the user has accepted the
-requirements.
+(REQ-CHANGE-003), the user is asked once, after the requirements are written,
+to accept all three. No vector that produces a design runs before the user has
+accepted the requirements.
 
 Acceptance:
 
 - A run of a new governed product that is not small work waits for the user at
   each of the three.
-- Scenario S1 asks the user three times: to confirm the ticket, to accept the
+- In scenario S1, where no vector fails and the user says yes each time, the
+  user is asked three times: to confirm the ticket, to accept the
   specification and to accept the built product.
 
 From: intent, purpose, "what is wanted is written down and agreed before it is
@@ -63,14 +62,14 @@ designed, and designed before it is built"; product definition, "Ask".
 The tests are written from the accepted requirements, in a vector of their own,
 before the vector that produces the code. They exercise the product from end to
 end, as a user of it would. The design, the tests and the built product are
-each evaluated against the accepted requirements. For work confirmed as small,
-the three are evaluated together, when the product is built. The last vector
-ends in a decision by the user, who accepts the built product against the
+each evaluated against the accepted requirements. The vector that produces the
+code ends in a decision by the user, who accepts the built product against the
 requirements.
 
 Acceptance:
 
-- The vector that produces the code does not run before the tests exist.
+- The vector that produces the code does not run before the tests exist and
+  have been evaluated.
 - The vector that produces the tests does not name the code among the assets
   it needs.
 - A run does not end as done before the user's last decision is recorded.
@@ -98,9 +97,10 @@ that requirements are traced into the design, the tests and the code.
 
 Where a vector cannot close, the method's graph has a session write a ticket
 for it: what could not be closed, what the checks found, and where the repair
-should enter the graph, which may be above the vector that failed. That ticket
-is taken up ahead of any that wait. The run waits for the user to confirm it,
-as any other, and the work goes on from its node.
+should enter the graph, which may be above the vector that failed. The
+framework takes that ticket up at once, beside the ticket whose work failed.
+The run waits for the user to confirm it, as any other, and the work goes on
+from its node.
 
 Acceptance:
 

@@ -23,7 +23,8 @@ A graph declares its nodes and its vectors. For each vector it declares:
 - the vector that runs when it cannot close, where there is one.
 
 A vector's work is done by a session. A vector whose condition does not hold
-takes no part in a run.
+does not apply: it is neither open nor closed, and takes no part in a run. A
+graph may also declare one vector as the first for a ticket (REQ-CHANGE-003).
 
 Acceptance:
 
@@ -35,8 +36,9 @@ From: product definition, the terms "Step", "Evaluation" and "Graph language".
 ### REQ-GRAPH-002 An asset is declared by where it is in the workspace
 
 A node names its asset by the place of that asset in the workspace. An asset
-has one content identity, whatever its size. The state a node asks for is what
-the checks of the vector that produces the asset establish.
+has one content identity, whatever its size. Files that git is set to ignore
+are no part of an asset. The state a node asks for is what the checks of the
+vector that produces the asset establish.
 
 Acceptance:
 

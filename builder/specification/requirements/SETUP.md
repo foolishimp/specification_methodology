@@ -14,19 +14,23 @@ the product and a method release. Set-up asks for nothing else.
 
 Acceptance:
 
-- A person who has not read the framework's source sets up a governed product
-  by following the product's instructions for users (REQ-SETUP-009).
+- Set-up completes with those three and no other input.
 
 From: product definition, "Set up"; intent, outcome 5.
 
 ### REQ-SETUP-002 The workspace becomes a governed product under the method
 
-After set-up the workspace is under git and holds a definition file. The
-definition file selects the method release by its exact identity. It names the
-places for the goals, the intent, the product definition, the requirements and
-the tickets. It holds the settings: the build tenant, and which LLM agent does
-each vector's work and each evaluation. Set-up writes the settings with
-defaults that work as they are, and the user may change them.
+After set-up the workspace is under git and holds what the method requires of
+a governed product. That is a definition file, which selects the method release
+by its exact identity and names the places for the goals, the intent, the
+product definition, the requirements, the three ticket lanes and a build
+tenant: the folder that holds one build of the product, its design, tests and
+code. It is also a page that says how work on the product is done and accepted,
+which set-up writes to say: by this product, under the governing graph.
+
+Set-up also writes the product's own settings file: which LLM agent does each
+vector's work and each evaluation. Its defaults work as they are, and the user
+may change them.
 
 Acceptance:
 
@@ -86,10 +90,7 @@ From: intent, model and guard rails 4 and 6.
 
 Set-up writes, into the agent instruction files the definition file names, the
 product's commands for its user: to start a run, give an answer, show where the
-work stands and list the registry. It writes nothing else there. In particular
-it does not write the method's own block for agents: every session in the
-workspace would read that block, and it says how an agent is to organise its
-work.
+work stands and list the registry. It writes nothing else there.
 
 Acceptance:
 

@@ -24,14 +24,14 @@ From: intent, model and guard rails 3, 4 and 6.
 
 ### REQ-LOG-002 The log holds the framework's own events
 
-The log records what the framework did and decided: set-up; a run started and
-how it ended; a session started, by vector, kind and agent; a session returned
-or failed, with how long it took and what the agent reported it cost; a check
-passed or did not, by name; a vector closed or left open; the user asked; an
-answer recorded, with its path; a commit made. An entry for a decision names
-the check or the answer that decided it. Each entry gives the time, the kind of
-event and what it concerns, and a person can read it. The log records nothing
-else.
+The log records what the framework did and decided: set-up; a ticket taken up
+or done; a run started and how it ended; a session started, by vector, kind and
+agent; a session returned or failed, with how long it took and what the agent
+reported it cost; a check passed or did not, by name; a vector closed or left
+open; the user asked; an answer recorded, with its path; a commit made. An
+entry for a decision names the check or the answer that decided it. Each entry
+gives the time, the kind of event and what it concerns, and a person can read
+it. The log records nothing else.
 
 Acceptance:
 

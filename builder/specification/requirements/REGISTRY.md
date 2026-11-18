@@ -5,7 +5,7 @@
 **Category**: Capability
 
 This requirement covers the registry: the published list of graph functions
-the framework may run.
+the framework may use.
 
 ### REQ-REGISTRY-001 Every graph function is listed
 
