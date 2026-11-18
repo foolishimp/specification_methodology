@@ -161,9 +161,10 @@ Laws:
 
 Acceptance:
 
-- Every brief of scenario S1, for a working and for an evaluating session,
-  names the work as small and says the asset covers what the ticket asks and
-  no more.
+- Every brief of scenario S1 after the ticket is confirmed, for a working and
+  for an evaluating session, names the work as small and says the asset
+  covers what the ticket asks and no more. The brief for placing the ticket
+  says its size is not yet confirmed.
 - The brief for the code step of scenario S1 holds no line of any asset. After
   ten more tickets are done, the brief for the same step is no longer.
 
