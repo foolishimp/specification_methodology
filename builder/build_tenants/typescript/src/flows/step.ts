@@ -6,7 +6,9 @@
  * says no, the ticket is `changed`, or an asset is `changed` and the vector
  * declares no evaluation. A session is started with its `brief`, which holds
  * references only; on its return `trespass` is asked against the identities of
- * the files at its start (C1, C2). Where the vector declares an evaluation
+ * the files at its start (C1, C2). Files it returns stop the run, and the
+ * framework writes which they were; no run starts until the user has accepted
+ * them as they stand. Where the vector declares an evaluation
  * whose verdict does not stand, a new session makes it, and the framework
  * writes the identities the verdict was given on. Then `passes` is asked and
  * what the checks found is written; where a decision is declared and no answer
@@ -37,6 +39,7 @@ import { committed, committedPlaces, foundIn } from "./commit.js"
 import { note } from "./events.js"
 import { gather, type Gathered, type Here } from "./gather.js"
 import { questionFor } from "./question.js"
+import { writeReturned } from "./returned.js"
 import { agentFor, at, checkoutPlace, foundPath, frameworkPlaces, givenPath, GivenShape, PLACES, seenFrom, watchedPlaces, type Fault, type Workspace } from "./workspace.js"
 
 export type StepEnd =
@@ -179,8 +182,9 @@ export const step = (ws: Workspace, here: Here, ticket: string, v: Vector): Flow
         return { step: "failed", why: ran.failed } satisfies StepEnd
       }
       if ("trespassed" in ran) {
-        yield* commitStep(ws, here, ticket, v, "the session changed files it may not")
         const said = trespassWords(ticket, ran.trespassed)
+        yield* writeReturned(ws.root, { ticket, files: said.files })
+        yield* commitStep(ws, here, ticket, v, "the session changed files it may not")
         return { step: "stopped", why: `the working session of ${v.name} changed protected files: ${said.says}`, files: said.files } satisfies StepEnd
       }
       wrote = true
@@ -194,8 +198,9 @@ export const step = (ws: Workspace, here: Here, ticket: string, v: Vector): Flow
         return { step: "failed", why: ran.failed } satisfies StepEnd
       }
       if ("trespassed" in ran) {
-        yield* commitStep(ws, here, ticket, v, "the evaluation changed files it may not")
         const said = trespassWords(ticket, ran.trespassed)
+        yield* writeReturned(ws.root, { ticket, files: said.files })
+        yield* commitStep(ws, here, ticket, v, "the evaluation changed files it may not")
         return { step: "stopped", why: `the evaluating session of ${v.name} changed protected files: ${said.says}`, files: said.files } satisfies StepEnd
       }
       // A verdict stands only for content this session judged: where it wrote none, the one that was there keeps the identities it was given on.

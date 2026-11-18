@@ -33,6 +33,7 @@ import { standInSessions } from "../services/stand_in.js"
 import { answer as answerFlow, type Answered } from "../flows/question.js"
 import { run as runFlow, type Ending, type Ran } from "../flows/run.js"
 import { setUp, type Release, type SetUp } from "../flows/setup.js"
+import { accept, returnedOf, type Accepted, type Returned } from "../flows/returned.js"
 import { registryOf, show as showFlow } from "../flows/show.js"
 import { writeTicket, type Written } from "../flows/ticket.js"
 import { openWorkspace, PLACES, seenFrom, type Fault } from "../flows/workspace.js"
@@ -186,7 +187,8 @@ const endingWords = (workspace: string, e: Ending): { readonly exitCode: number;
         held: "a run already works on every active ticket. Wait for it to end, then start a run again.",
         limit: "the limit on active tickets is reached. Finish an active ticket first.",
         nothing: `there is nothing to build. Write a ticket to change something: stdo-builder ticket ${workspace} "<what you want>".`,
-        unresolved: `git could not merge ${(e.files ?? []).join(", ")} on main, and the merge is not resolved. Resolve it in the workspace's own folder and commit there, then start a run again.`
+        unresolved: `git could not merge ${(e.files ?? []).join(", ")} on main, and the merge is not resolved. Resolve it in the workspace's own folder and commit there, then start a run again.`,
+        returned: `a session changed files it may not, and you have not accepted them: ${(e.files ?? []).join(", ")}. Put any of them right first if you want, then accept them as they now stand: stdo-builder answer ${workspace} yes. Then start a run again.`
       }[e.why]
       return { exitCode: 2, words: `The run is refused before any step: ${why}` }
     }
@@ -215,10 +217,20 @@ export interface AnswerOptions {
   readonly ticket?: string
 }
 
-export const answer = (workspace: string, says: "yes" | "no", options: AnswerOptions = {}): Promise<Said<Answered>> =>
-  perform<Answered>(Effect.gen(function*() {
+export const answer = (workspace: string, says: "yes" | "no", options: AnswerOptions = {}): Promise<Said<Answered | Accepted>> =>
+  perform<Answered | Accepted>(Effect.gen(function*() {
     const at = yield* opened(workspace)
     if ("refused" in at) return { exitCode: 2, words: at.refused }
+    // While files a session returned are not accepted, the answer is on them (REQ-FLOW-005 step 3).
+    if ((yield* returnedOf(at.root)) !== undefined) {
+      const got = yield* accept(at.root, says, workspace)
+      if ("refused" in got) return { exitCode: 2, words: got.refused, result: got }
+      return {
+        exitCode: 0,
+        words: `You accepted, as they now stand, the files the session changed: ${got.files.join(", ")}. Your answer is written at ${got.path} and committed with them.\nNext: start a run again, stdo-builder run ${workspace}.`,
+        result: got
+      }
+    }
     const ws = yield* openWorkspace(at.root, at.main)
     if ("refused" in ws) return { exitCode: 2, words: `The governing graph is not well formed:\n${reasonsWords(ws.refused)}` }
     const got = yield* answerFlow(ws, says, options.reason, options.ticket)
@@ -252,19 +264,24 @@ const ticketWords = (t: TicketStands): string => {
   return `- ${t.name}: ${t.lane}${waits}${changed}${last}${sessions}`
 }
 
-export const show = (workspace: string): Promise<Said<Standing>> =>
+export const show = (workspace: string): Promise<Said<Standing & { readonly returned?: Returned }>> =>
   perform(Effect.gen(function*() {
     const at = yield* opened(workspace)
     if ("refused" in at) return { exitCode: 2, words: at.refused }
+    const returned = yield* returnedOf(at.root)
+    const returnedWords = returned === undefined
+      ? []
+      : [`A session changed files it may not, on the ticket ${returned.ticket}: ${returned.files.join(", ")}. No run starts until you accept them as they now stand: stdo-builder answer ${workspace} yes.`]
     const got = yield* showFlow(at.root, at.main)
-    if ("refused" in got) return { exitCode: 2, words: `The governing graph is not well formed:\n${reasonsWords(got.refused)}` }
+    if ("refused" in got) return { exitCode: 2, words: [...returnedWords, `The governing graph is not well formed:\n${reasonsWords(got.refused)}`].join("\n") }
     const lines = [
+      ...returnedWords,
       got.tickets.length === 0 ? "No ticket is on the board." : "The tickets:",
       ...got.tickets.map(ticketWords),
       ...(got.withdrawn.length === 0 ? [] : [`Withdrawn: ${got.withdrawn.join(", ")}.`]),
       got.log === "found" ? `The event log is at ${PLACES.log}.` : "The event log was not found."
     ]
-    return { exitCode: 0, words: lines.join("\n"), result: got }
+    return { exitCode: 0, words: lines.join("\n"), result: { ...got, ...(returned === undefined ? {} : { returned }) } }
   }))
 
 // ---- The registry

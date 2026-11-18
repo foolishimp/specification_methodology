@@ -4,10 +4,11 @@
  * settings, and the board. Every place is a path relative to a checkout.
  *
  * Under git, travelling with a branch: the definition file, the settings, the
- * graph and its registry, the answers and the identities each verdict and
- * answer was given on. In the workspace and outside the history, under
- * `.stdo-builder/local/`: the event log, what the checks found, the briefs,
- * the holds, git's index of identities and the tickets' checkouts.
+ * graph and its registry, the answers, the user's acceptance of files a session
+ * returned and the identities each verdict and answer was given on. In the
+ * workspace and outside the history, under `.stdo-builder/local/`: the event
+ * log, what the checks found, the briefs, the record of files returned, the
+ * holds, git's index of identities and the tickets' checkouts.
  *
  * @uses C14 C5 C6 C7 C3 C4
  * @is REQ-FLOW-001 REQ-FLOW-002 REQ-FLOW-004 REQ-INTERFACE-002
@@ -33,10 +34,14 @@ export const PLACES = {
   registry: `${OWN}/registry.json`,
   answers: `${OWN}/answers`,
   given: `${OWN}/given`,
+  /** The user's answer that the files a session returned are accepted as they stand, in the ticket's checkout. */
+  accepted: `${OWN}/accepted.json`,
   ignore: `${OWN}/.gitignore`,
   frame: "specification/REFERENCE_FRAME_BASIS.md",
   log: `${LOCAL}/events.log`,
   question: `${LOCAL}/question.md`,
+  /** Which files a session returned, in main's folder, until the user accepts them. */
+  returned: `${LOCAL}/returned.json`,
   found: `${LOCAL}/found`,
   briefs: `${LOCAL}/briefs`,
   holds: `${LOCAL}/holds`,
@@ -159,12 +164,12 @@ export const placesOf = (ws: Workspace): ReadonlyMap<string, string> => new Map(
 /**
  * The framework's own files that git ignores, in a checkout and in main's
  * folder, as `trespass` protects them: what the checks found, the briefs, the
- * question and the holds. The event log is protected
+ * question, the record of the files returned and the holds. The event log is protected
  * as only added to (D44). Git's index of identities and the checkouts are left
  * out: the first is rewritten by every reading of the checks' memo key and
  * decides nothing else (D53); the second are other branches' folders.
  */
-export const LOCAL_OWN = [PLACES.found, PLACES.briefs, PLACES.question, PLACES.holds] as const
+export const LOCAL_OWN = [PLACES.found, PLACES.briefs, PLACES.question, PLACES.returned, PLACES.holds] as const
 
 /** The places `trespass` protects that are the framework's and the method's, not the graph's. */
 export const frameworkPlaces = (ws: Workspace): FrameworkPlaces => ({
@@ -173,7 +178,7 @@ export const frameworkPlaces = (ws: Workspace): FrameworkPlaces => ({
   graph: PLACES.graph,
   registry: PLACES.registry,
   answers: PLACES.answers,
-  own: [PLACES.given, PLACES.ignore, PLACES.frame, PLACES.log, ...LOCAL_OWN],
+  own: [PLACES.given, PLACES.accepted, PLACES.ignore, PLACES.frame, PLACES.log, ...LOCAL_OWN],
   lanes: Object.values(PLACES.lanes)
 })
 

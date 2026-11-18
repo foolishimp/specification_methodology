@@ -4,8 +4,9 @@
  * the work is done, it waits for the user, it has stopped, or it was refused
  * before any step.
  *
- * A graph that is not `well_formed` is refused, and what is not yet committed
- * on main is committed. `take_up` gives the ticket; the run holds it (C11),
+ * A run is refused while files a session returned are not accepted. A graph
+ * that is not `well_formed` is refused, and what is not yet committed on main
+ * is committed. `take_up` gives the ticket; the run holds it (C11),
  * pulls it if it lies in the backlog, and takes main into its branch (C13).
  * Then, in the ticket's checkout, `next` gives the vector and a step is made on
  * it (C7), again while `progress` says yes within the attempts the graph allows
@@ -21,6 +22,7 @@ import type { Vector } from "../graph/terms.js"
 import type { Reason } from "../algorithms/well_formed.js"
 import { done, type SaysNo } from "../algorithms/done.js"
 import { next } from "../algorithms/next.js"
+import type { Board } from "../algorithms/facts.js"
 import type { Outcome } from "../algorithms/passes.js"
 import { again } from "../algorithms/progress.js"
 import { within } from "../kit/bounded_loop.js"
@@ -32,6 +34,7 @@ import { commitOf, committed, committedPlaces } from "./commit.js"
 import { logFound, note } from "./events.js"
 import { gather, hereOf } from "./gather.js"
 import { mergeIntoMain, takeMainIn } from "./merge.js"
+import { returnedOf } from "./returned.js"
 import { step } from "./step.js"
 import { move, writeSimplest } from "./ticket.js"
 import { boardOf, checkoutOf, checkoutPlace, holdOf, laneOfTicket, lineOf, openWorkspace, ticketPath, type Fault, type Workspace } from "./workspace.js"
@@ -55,9 +58,9 @@ export type Ending =
   }
   | {
     readonly ending: "refused"
-    readonly why: "not well formed" | "held" | "limit" | "nothing" | "not set up" | "unresolved"
+    readonly why: "not well formed" | "held" | "limit" | "nothing" | "not set up" | "unresolved" | "returned"
     readonly reasons?: readonly Reason[]
-    /** For "unresolved": the files on main git could not merge. */
+    /** For "unresolved": the files on main git could not merge; for "returned": the files a session changed that the user has not accepted. */
     readonly files?: readonly string[]
   }
 
@@ -160,20 +163,27 @@ export const run = (root: string, main: string, named: string | undefined): Flow
         why: ending.ending === "refused" ? ending.why : ending.ending === "stopped" ? ending.why : ending.ending === "waiting" ? "the user is asked" : "the ticket is merged"
       }).pipe(Effect.as({ ending, logStarted }))
 
+    // After a trespass no run starts until the user has accepted the files returned as they now stand (REQ-FLOW-005 step 3).
+    const returned = yield* returnedOf(root)
+    if (returned !== undefined) return yield* ended({ ending: "refused", why: "returned", files: returned.files })
     const opened = yield* openWorkspace(root, main)
     if ("refused" in opened) {
       const why = opened.refused.some((r) => r.where === ".stdo-builder") ? "not set up" : "not well formed"
       return yield* ended({ ending: "refused", why, reasons: opened.refused })
     }
     const ws = opened
-    const onMain = yield* commitOf({ root, folder: root }, "what the user changed by hand on main", { always: committedPlaces(ws) })
-    if ("unresolved" in onMain) return yield* ended({ ending: "refused", why: "unresolved", files: onMain.unresolved })
-    if (onMain.commit !== undefined) yield* note(root, { event: "commit made", run: runId, commit: onMain.commit, why: "what the user left uncommitted on main" })
+    const hold = yield* Hold
+    const heldNow = (board: Board) =>
+      hold.held(board.active.map((t) => holdOf(root, t.name))).pipe(Effect.map((files) => board.active.filter((t) => files.includes(holdOf(root, t.name))).map((t) => t.name)))
+    // While another run holds a ticket, its session may be at work, and what lies in main's folder is judged at its return: nothing of main's is committed until then.
+    if ((yield* heldNow(yield* boardOf(root))).length === 0) {
+      const onMain = yield* commitOf({ root, folder: root }, "what the user changed by hand on main", { always: committedPlaces(ws) })
+      if ("unresolved" in onMain) return yield* ended({ ending: "refused", why: "unresolved", files: onMain.unresolved })
+      if (onMain.commit !== undefined) yield* note(root, { event: "commit made", run: runId, commit: onMain.commit, why: "what the user left uncommitted on main" })
+    }
 
     const board = yield* boardOf(root)
-    const hold = yield* Hold
-    const heldFiles = yield* hold.held(board.active.map((t) => holdOf(root, t.name)))
-    const held = board.active.filter((t) => heldFiles.includes(holdOf(root, t.name))).map((t) => t.name)
+    const held = yield* heldNow(board)
     const input = { board, held, graph: ws.graph, limit: LIMIT, ...(named === undefined ? {} : { named }) }
     let taken = take_up({ ...input, mainDone: true })
     if (taken.take === "none" && board.active.length === 0 && named === undefined) {

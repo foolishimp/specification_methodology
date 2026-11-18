@@ -77,6 +77,8 @@ let unlisted: Finished
 let filtered: Finished
 let runnable: Held
 let mainBefore: Map<string, string>
+/** The run after A1's stop, before the user has accepted anything. */
+let afterLinked: Said
 
 beforeAll(async () => {
   const cli = build()
@@ -103,6 +105,7 @@ beforeAll(async () => {
     }).then((h) => finished(h, HELLO)),
     heldAt(cli, "work", keep((ws, ticket) => chmodSync(ws.checkout(ticket, HELLO), 0o755)))
   ])
+  afterLinked = await linked.ws.run(linked.fixtures)
 }, 300_000)
 
 afterAll(clean)
@@ -133,6 +136,10 @@ const committedAsOnDisk = (f: Finished): void => {
 describe("QA-01 the framework commits exactly the content it judged", () => {
   it("A1: a protected folder put behind a link to a copy outside the workspace is a trespass, and nothing of it reaches main", () => {
     stoppedOn(linked, HELLO)
+    mainUntouched(linked)
+    // The next run is refused until the user has accepted the files as they stand (REQ-FLOW-005), and main is still where it was.
+    expect(afterLinked.code, afterLinked.out).toBe(2)
+    expect(afterLinked.out).toContain(`.stdo-builder/local/checkouts/${linked.ticket}/${HELLO}`)
     mainUntouched(linked)
   })
 
