@@ -12,12 +12,14 @@
  *
  * A vector and kind with no folder is a session that cannot be started.
  *
- * @uses C12
+ * @uses C12 C16 H2
  * @is REQ-FLOW-001 REQ-VERIFY-002
  */
 import * as Effect from "effect/Effect"
 import * as FileSystem from "effect/FileSystem"
 import * as Layer from "effect/Layer"
+import { now } from "../kit/clock.js"
+import { byName } from "../kit/order_by_name.js"
 import { Sessions, type End } from "./sessions.js"
 
 /** The longest a gate holds a session. */
@@ -34,14 +36,14 @@ export const standInSessions = (fixtures: string): Layer.Layer<Sessions, never, 
         agentOf: () => "stand-in",
         start: (call) =>
           Effect.gen(function*() {
-            const began = Date.now()
+            const began = now().millis
             const here = `${fixtures}/${call.vector}/${call.kind}`
             if (!(yield* fs.exists(here))) {
               return { ended: "failed", seconds: 0, why: `the stand-in has no fixed files for ${call.vector} (${call.kind})` } satisfies End
             }
             const files = `${here}/files`
             if (yield* fs.exists(files)) {
-              for (const path of [...(yield* fs.readDirectory(files, { recursive: true }))].sort()) {
+              for (const path of byName(yield* fs.readDirectory(files, { recursive: true }))) {
                 if ((yield* fs.stat(`${files}/${path}`)).type !== "File") continue
                 const to = `${call.checkout}/${path}`
                 yield* fs.makeDirectory(folderOf(to), { recursive: true })
@@ -55,10 +57,10 @@ export const standInSessions = (fixtures: string): Layer.Layer<Sessions, never, 
             // A gate: the session returns only once the file the gate names is there, so a driver can act while it is at work.
             if (yield* fs.exists(`${here}/gate`)) {
               const opens = (yield* fs.readFileString(`${here}/gate`)).trim()
-              const until = Date.now() + GATE_MINUTES * 60_000
-              while (!(yield* fs.exists(opens)) && Date.now() < until) yield* Effect.sleep(100)
+              const until = now().millis + GATE_MINUTES * 60_000
+              while (!(yield* fs.exists(opens)) && now().millis < until) yield* Effect.sleep(100)
             }
-            return { ended: "returned", seconds: (Date.now() - began) / 1000, cost: "0" } satisfies End
+            return { ended: "returned", seconds: (now().millis - began) / 1000, cost: "0" } satisfies End
           }).pipe(Effect.catch((e) => Effect.succeed({ ended: "failed", seconds: 0, why: `the stand-in could not write: ${e.message}` } satisfies End)))
       })
     })

@@ -14,7 +14,7 @@
  * reads the workspace and never the event log; where the log is missing it
  * says so and starts one.
  *
- * @uses C3 C4 C5 C6 C7 C8 C9 C11 C13 C14
+ * @uses C3 C4 C5 C6 C7 C8 C9 C11 C13 C14 C16
  * @is REQ-FLOW-003 REQ-FLOW-004 REQ-FLOW-005 REQ-FLOW-008
  */
 import * as Effect from "effect/Effect"
@@ -26,6 +26,7 @@ import type { Board } from "../algorithms/facts.js"
 import type { Outcome } from "../algorithms/passes.js"
 import { again } from "../algorithms/progress.js"
 import { within } from "../kit/bounded_loop.js"
+import { now } from "../kit/clock.js"
 import { take_up } from "../algorithms/take_up.js"
 import { Git } from "../services/git.js"
 import { Hold } from "../services/hold.js"
@@ -150,7 +151,7 @@ const work = (ws: Workspace, ticket: string, run: string): Flow<Ending, Fault> =
 /** A run on the workspace at `root`, whose main line is `main`, on the ticket the user names or the one `take_up` gives. */
 export const run = (root: string, main: string, named: string | undefined): Flow<Ran, Fault> =>
   Effect.gen(function*() {
-    const runId = new Date().toISOString()
+    const runId = now().written
     const logStarted = !(yield* logFound(root))
     yield* note(root, { event: "run started", run: runId, ...(named === undefined ? {} : { ticket: named }), ...(logStarted ? { why: "the event log was not found; this run starts a new one" } : {}) })
     const ended = (ending: Ending): Flow<Ran, Fault> =>

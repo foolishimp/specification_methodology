@@ -13,7 +13,7 @@
  * method release (REQ-FLOW-002 step 2), is the method's own release manager,
  * started through the supervised child (C12).
  *
- * @uses C15 C12 C1
+ * @uses C15 C12 C1 H2
  * @is REQ-FLOW-001 REQ-FLOW-002 REQ-INTERFACE-002
  */
 import * as Context from "effect/Context"
@@ -23,6 +23,7 @@ import * as Layer from "effect/Layer"
 import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner"
 import type { Found } from "../kit/content_addressing.js"
 import { createIfAbsent } from "../kit/create_if_absent.js"
+import { byName } from "../kit/order_by_name.js"
 import { supervise } from "../kit/supervised_child.js"
 
 /** The method's release manager, which installs and verifies the release a definition file selects. */
@@ -160,7 +161,7 @@ export const filesLive: Layer.Layer<Files, never, FileSystem.FileSystem | ChildP
           }
           return out
         }),
-      list: (folder) => fs.readDirectory(folder).pipe(Effect.map((names) => [...names].sort()), Effect.orElseSucceed(() => [])),
+      list: (folder) => fs.readDirectory(folder).pipe(Effect.map((names) => byName(names)), Effect.orElseSucceed(() => [])),
       exists: (path) => fs.exists(path).pipe(Effect.orElseSucceed(() => false)),
       move: (from, to) =>
         fs.makeDirectory(folderOf(to), { recursive: true }).pipe(Effect.andThen(fs.rename(from, to)), Effect.mapError(refused(from))),

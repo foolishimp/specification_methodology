@@ -4,12 +4,13 @@
  * withdrawn; the assets each ticket changed; and, from one fold of the event
  * log, how each ticket's last run ended and its sessions. Nothing is kept.
  *
- * @uses C8 C10 C7 C3 C4 C5 C6
+ * @uses C8 C10 C7 C3 C4 C5 C6 H1
  * @is REQ-ALG-012
  */
 import type { Step } from "../kit/append_only_log.js"
 import { firstMatch, type Rule } from "../kit/first_match.js"
-import { covers, type Vector } from "../graph/terms.js"
+import { covers } from "../kit/place_containment.js"
+import type { Vector } from "../graph/terms.js"
 import { nodesOf } from "../graph/walk.js"
 import { done } from "./done.js"
 import { factsOf, TICKET, type Board, type LogEntry, type Snapshot } from "./facts.js"

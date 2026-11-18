@@ -12,12 +12,13 @@
  * lanes on main are not: the user may change the board there at any time
  * (REQ-FLOW-004).
  *
- * @uses C2 C1 C5 C6
+ * @uses C2 C1 C5 C6 H1
  * @is REQ-ALG-008
  */
 import type { IdentityMap } from "../kit/content_addressing.js"
 import { difference, paths } from "../kit/map_difference.js"
-import { covers, type Vector } from "../graph/terms.js"
+import { covers } from "../kit/place_containment.js"
+import type { Vector } from "../graph/terms.js"
 import { nodesOf, vectorsOf } from "../graph/walk.js"
 import type { WellFormed } from "./well_formed.js"
 

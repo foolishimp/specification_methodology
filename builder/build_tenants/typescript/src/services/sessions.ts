@@ -9,14 +9,16 @@
  * in the checkout, with the path of the brief. The stand-in agent of the
  * scenarios is a second layer of the same service (`stand_in.ts`).
  *
- * @uses C12 C14
+ * @uses C12 C16 H5 H6
  * @is REQ-FLOW-001 REQ-FLOW-005 REQ-ALG-007
  */
 import * as Context from "effect/Context"
 import * as Effect from "effect/Effect"
 import * as Layer from "effect/Layer"
 import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner"
-import { fieldsOf } from "../kit/lossless_encoding.js"
+import { now } from "../kit/clock.js"
+import { fieldsOf } from "../kit/field_lines.js"
+import { withPath } from "../kit/path_in_command.js"
 import { supervise } from "../kit/supervised_child.js"
 import type { Brief } from "../algorithms/brief.js"
 
@@ -45,9 +47,6 @@ export class Sessions extends Context.Service<Sessions, {
   readonly start: (call: Call) => Effect.Effect<End>
 }>()("stdo-builder/Sessions") {}
 
-/** The place in a command where the path of the brief goes; without one it goes last. */
-export const BRIEF = "{brief}"
-
 export const commandSessions: Layer.Layer<Sessions, never, ChildProcessSpawner.ChildProcessSpawner> = Layer.effect(
   Sessions,
   Effect.gen(function*() {
@@ -56,15 +55,13 @@ export const commandSessions: Layer.Layer<Sessions, never, ChildProcessSpawner.C
       agentOf: (named) => named,
       start: (call) =>
         Effect.gen(function*() {
-          const words = call.agent.command.some((w) => w.includes(BRIEF))
-            ? call.agent.command.map((w) => w.split(BRIEF).join(call.briefPath))
-            : [...call.agent.command, call.briefPath]
-          const [command = "", ...args] = words
-          const began = Date.now()
+          // The brief's path goes where the command marks it, or last (H6).
+          const [command = "", ...args] = withPath(call.agent.command, call.briefPath)
+          const began = now().millis
           const o = yield* supervise({ command, args, cwd: call.checkout, deadline: call.minutes * 60_000, merged: true }).pipe(
             Effect.provideContext(context)
           )
-          const seconds = (Date.now() - began) / 1000
+          const seconds = (now().millis - began) / 1000
           if (o.outcome !== "returned") return { ended: "failed", seconds, why: o.outcome === "ran over" ? "it ran longer than allowed and was ended" : `it ${o.outcome}: ${o.why}` } satisfies End
           if (o.code !== 0) return { ended: "failed", seconds, why: `it exited with ${o.code}` } satisfies End
           // An agent reports its cost on a line of its own, "cost: ...".

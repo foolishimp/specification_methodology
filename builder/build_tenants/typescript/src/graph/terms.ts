@@ -4,10 +4,12 @@
  * the only way to make a term. A term that exists has been checked, is in
  * normal form and cannot be changed.
  *
- * @uses C5
+ * @uses C5 H1 H3
  * @is REQ-GRAPH-001 REQ-GRAPH-002 REQ-GRAPH-003
  */
+import { covers } from "../kit/place_containment.js"
 import { normal, type Shape } from "../kit/term_recursion.js"
+import { holdsWhiteSpace } from "../kit/white_space.js"
 
 declare const made: unique symbol
 /** Only this module's constructors give a value this mark. */
@@ -118,17 +120,12 @@ function freeze<T>(value: T): T {
 
 /** A name of a node, a vector or a graph function: at least one character, and no white space. */
 export function isName(name: string): boolean {
-  return name !== "" && !/\s/.test(name)
+  return name !== "" && !holdsWhiteSpace(name)
 }
 
 /** A place is a path relative to the workspace: parts joined by "/", none empty, "." or "..". */
 export function isPlace(place: string): boolean {
   return place.split("/").every((part) => part !== "" && part !== "." && part !== "..")
-}
-
-/** The place covers the path: the path is the place, or lies below it. */
-export function covers(place: string, path: string): boolean {
-  return path === place || path.startsWith(`${place}/`)
 }
 
 /** One of two places lies inside the other. */

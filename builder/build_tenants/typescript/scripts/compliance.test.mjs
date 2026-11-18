@@ -61,6 +61,24 @@ const tree = {
   // The program of this tenant, as it is, holds none of these.
   "src/programs/fine.ts":
     '/**\n * @uses C2\n * @is REQ-INTERFACE-001\n */\nimport * as Effect from "effect/Effect"\nimport * as Library from "../library/lib.js"\nconst given = (value: string): string | undefined => (value === "" ? undefined : value)\nconst say = (said: () => Promise<{ words: string; exitCode: number }>) =>\n  Effect.promise(said).pipe(Effect.flatMap((s) => Effect.sync(() => {\n    console.log(s.words)\n    process.exitCode = s.exitCode\n  })))\nexport const fine = (t: string) => say(() => Library.run(given(t)))\n',
+  // The clock and the named helpers (the product owner's rulings): each read or done in its own module of the kit alone.
+  "src/kit/clock.ts": "/** @carries C16 */\nexport const now = () => Date.now()\n",
+  // 7. A flow that reads the time itself, and an algorithm that reads the clock.
+  "src/flows/late.ts":
+    '/**\n * @uses C2\n * @is REQ-FLOW-003\n */\nimport { a } from "../kit/a.js"\nexport const late = a + new Date().getTime()\n',
+  "src/algorithms/when.ts": '/**\n * @uses C16\n * @is REQ-ALG-006\n */\nimport { now } from "../kit/clock.js"\nexport const when = now()\n',
+  // 8. Each helper's work done by hand.
+  "src/flows/below.ts":
+    '/**\n * @uses C2\n * @is REQ-FLOW-003\n */\nimport { a } from "../kit/a.js"\nexport const below = (place: string, path: string) => a > 0 && path.startsWith(`${place}/`)\n',
+  "src/algorithms/order.ts": '/**\n * @uses C2\n * @is REQ-ALG-010\n */\nimport { a } from "../kit/a.js"\nexport const order = (names: string[]) => [...names, String(a)].sort()\n',
+  "src/graph/space.ts": '/**\n * @uses C2\n * @is REQ-GRAPH-001\n */\nimport { a } from "../kit/a.js"\nexport const spaced = (name: string) => a > 0 && /\\s/.test(name)\n',
+  "src/services/search.ts":
+    '/**\n * @uses C2\n * @is REQ-FLOW-001\n */\nimport { a } from "../kit/a.js"\nexport const search = (text: string, form: string) => [...text.matchAll(new RegExp(form + a, "g"))]\n',
+  "src/services/fields.ts":
+    '/**\n * @uses C2\n * @is REQ-FLOW-001\n */\nimport { a } from "../kit/a.js"\nexport const field = (line: string) => /^(?:- )?([a-z_]+): *(.*)$/.exec(line + a)\n',
+  "src/services/mark.ts":
+    '/**\n * @uses C2\n * @is REQ-FLOW-001\n */\nimport { a } from "../kit/a.js"\nexport const placed = (word: string, path: string) => word.split("{brief}").join(path + a)\n',
+
   // Comments and strings name nothing: these are no break.
   "src/flows/words.ts":
     '/**\n * @uses C2\n * @is REQ-FLOW-003\n */\nimport { a } from "../kit/a.js"\n// fetch("x") and "git" in a comment\nexport const words = `git could not merge ${a}, and fetch is a word`\n'
@@ -105,7 +123,7 @@ describe("the design's checks (section 6)", () => {
     says(
       'src/kit/e.ts:2, the module of C3 imports "effect/Effect"; of the kit only C14, C12, C1, C13, C10, C11, C15 use Effect, each the part that it wraps'
     )
-    says('src/services/s.ts:6, imports "effect/Stream", which is not a part of Effect in section 4; it is needed by C12 alone')
+    says('src/services/s.ts:6, imports "effect/Stream", which section 4 allows in C12 alone')
     says('src/flows/f.ts:7, a flow imports "effect/Layer": a flow is composed from the services and uses no platform module')
     says('src/graph/k.ts:6, imports "effect", which is not a part of Effect in section 4')
     says('src/graph/k.ts:7, imports "@effect/platform-node/NodeHttpServer", which is not a part of Effect in section 4')
@@ -147,15 +165,33 @@ describe("the design's checks (section 6)", () => {
   it("the globals of the platform are used only by the modules that own them", () => {
     says("src/flows/net.ts:8, uses the global fetch, which no module of the product uses")
   })
+  it("the set is the sixteen entries and the six named helpers, each carried out by one module of the kit", () => {
+    says("src/kit:0, C5 is carried out by no module in the kit")
+    for (const h of ["H1", "H2", "H3", "H4", "H5", "H6"]) says(`src/kit:0, ${h} is carried out by no module in the kit`)
+    expect(lines.some((l) => l.startsWith("src/kit/clock.ts"))).toBe(false)
+    expect(lines.some((l) => l.includes("C17"))).toBe(false)
+  })
+  it("the clock is read by the module of C16 alone, and no algorithm reads it", () => {
+    says("src/flows/late.ts:6, uses the global Date, which only C16 may use")
+    says("src/algorithms/when.ts:5, imports the code of C16, which only flows, services may run")
+  })
+  it("each named helper's work is done in its own module alone", () => {
+    says("src/flows/below.ts:6, tests place containment by hand; that is H1's")
+    says("src/algorithms/order.ts:6, orders names by hand; order by name is H2's")
+    says("src/graph/space.ts:6, tests for white space by hand; that is H3's")
+    says("src/services/search.ts:6, searches a text by a pattern made from text; pattern search is H4's")
+    says("src/services/fields.ts:6, reads field lines by hand; that is H5's")
+    says("src/services/mark.ts:6, places a path in a command by hand; that is H6's")
+  })
   it("data is read and written by the module of C14 alone", () => {
     says("src/graph/g.ts:7, reads or writes data outside the module of C14")
   })
 })
 
 describe("this tenant", () => {
-  it("breaks none of the design's checks", () => {
+  it("breaks none of the design's checks, against sixteen entries and six helpers", () => {
     const got = run()
-    expect(got.stdout).toMatch(/no break\n$/)
+    expect(got.stdout).toMatch(/against 16 entries, 6 helpers and \d+ requirements; no break\n$/)
     expect(got.status).toBe(0)
   })
 })

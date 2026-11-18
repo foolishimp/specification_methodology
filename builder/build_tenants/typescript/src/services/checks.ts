@@ -6,10 +6,9 @@
  * result is kept under the content identities it was given on and used again
  * only for exactly that content (C4). A check that cannot be run says so.
  *
- * Finding the names a `traced` check follows is a pattern search in text,
- * which is not in the prescribed set (DECISIONS.md, N4).
+ * Finding the names a `traced` check follows is the pattern search of H4.
  *
- * @uses C1 C2 C3 C4 C5 C12 C14
+ * @uses C1 C2 C3 C4 C5 C12 H1 H4 H5
  * @is REQ-FLOW-001 REQ-FLOW-005 REQ-ALG-004 REQ-METHOD-005
  */
 import * as Context from "effect/Context"
@@ -17,12 +16,14 @@ import * as Effect from "effect/Effect"
 import * as Layer from "effect/Layer"
 import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner"
 import type { Identities } from "../kit/content_addressing.js"
-import { fieldsOf } from "../kit/lossless_encoding.js"
+import { fieldsOf } from "../kit/field_lines.js"
 import { difference } from "../kit/map_difference.js"
 import { memo } from "../kit/memo.js"
+import { formOf, namesIn, type Form } from "../kit/pattern_search.js"
+import { covers } from "../kit/place_containment.js"
 import { supervise } from "../kit/supervised_child.js"
 import type { Tri } from "../kit/three_valued.js"
-import { covers, type Check } from "../graph/terms.js"
+import type { Check } from "../graph/terms.js"
 import { Files } from "./files.js"
 
 /** Where a check is run: a checkout as it is now. */
@@ -66,14 +67,14 @@ const tail = (text: string): string => text.split("\n").slice(-40).join("\n")
  * the section, from one heading to the next, whose heading names it, or else
  * the first section that names it.
  */
-function stated(texts: readonly string[], pattern: RegExp): Map<string, string> {
+function stated(texts: readonly string[], form: Form): Map<string, string> {
   const byHeading = new Map<string, string>()
   const anywhere = new Map<string, string>()
   for (const text of texts) {
     for (const section of text.split(/\n(?=#)/)) {
       const heading = section.split("\n")[0] ?? ""
-      if (heading.startsWith("#")) for (const m of heading.matchAll(pattern)) if (!byHeading.has(m[0])) byHeading.set(m[0], section)
-      for (const m of section.matchAll(pattern)) if (!anywhere.has(m[0])) anywhere.set(m[0], section)
+      if (heading.startsWith("#")) for (const name of namesIn(heading, form)) if (!byHeading.has(name)) byHeading.set(name, section)
+      for (const name of namesIn(section, form)) if (!anywhere.has(name)) anywhere.set(name, section)
     }
   }
   return new Map([...anywhere].map(([name, section]) => [name, byHeading.get(name) ?? section]))
@@ -137,17 +138,13 @@ export const checksLive: Layer.Layer<Checks, never, Files | ChildProcessSpawner.
           })
         case "traced":
           return Effect.gen(function*() {
-            let pattern: RegExp
-            try {
-              pattern = new RegExp(run.pattern, "g")
-            } catch {
-              return { result: "cannot", found: `'${run.pattern}' is not a pattern` } satisfies Ran
-            }
+            const form = formOf(run.pattern)
+            if (form === undefined) return { result: "cannot", found: `'${run.pattern}' is not a pattern` } satisfies Ran
             const from = site.places.get(run.from)
             const into = site.places.get(run.into)
             if (from === undefined || into === undefined) return { result: "cannot", found: "the graph names no such asset" } satisfies Ran
-            const statedIn = stated(yield* textsUnder(site, from), pattern)
-            const named = new Set((yield* textsUnder(site, into)).flatMap((t) => [...t.matchAll(pattern)].map((m) => m[0])))
+            const statedIn = stated(yield* textsUnder(site, from), form)
+            const named = new Set((yield* textsUnder(site, into)).flatMap((t) => namesIn(t, form)))
             const missing = [...statedIn].filter(([name, part]) => !part.includes(run.deferred) && !named.has(name)).map(([name]) => name)
             const extra = [...named].filter((name) => !statedIn.has(name))
             if (missing.length === 0 && extra.length === 0) {

@@ -6,7 +6,7 @@
  * files, its git history and the event log. Every git command it runs is
  * against that temporary workspace.
  *
- * @uses C14 C5 C6 C7
+ * @uses C14 C5 C6 C7 H5
  * @is REQ-VERIFY-002
  */
 import { execFile, execFileSync, spawn } from "node:child_process"
@@ -14,7 +14,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync,
 import { homedir, tmpdir } from "node:os"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
-import { fieldsOf } from "../src/kit/lossless_encoding.js"
+import { fieldsOf } from "../src/kit/field_lines.js"
 import { well_formed, type WellFormed } from "../src/algorithms/well_formed.js"
 
 export const tenant = join(dirname(fileURLToPath(import.meta.url)), "..")

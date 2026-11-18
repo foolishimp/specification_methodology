@@ -9,11 +9,11 @@
  * For small work the answer on the requirements is also written as the answer
  * of each needed vector whose decision was not asked (REQ-METHOD-003; D28).
  *
- * @uses C1 C3 C4 C14 C5 C6 C7
+ * @uses C1 C3 C4 C14 C5 C6 C7 H5
  * @is REQ-FLOW-006 REQ-METHOD-003
  */
 import * as Effect from "effect/Effect"
-import { fieldsOf } from "../kit/lossless_encoding.js"
+import { fieldsOf } from "../kit/field_lines.js"
 import type { Vector } from "../graph/terms.js"
 import { factsOf, type Snapshot } from "../algorithms/facts.js"
 import { next } from "../algorithms/next.js"

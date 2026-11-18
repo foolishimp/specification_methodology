@@ -7,11 +7,12 @@
  * The flows decide nothing here; they hand the snapshot to the algorithms.
  * Nothing is taken from the event log (guard rail 3).
  *
- * @uses C1 C3 C4 C14 C5 C6
+ * @uses C1 C3 C4 C14 C5 C6 H5
  * @is REQ-FLOW-003 REQ-FLOW-005 REQ-ALG-001
  */
 import * as Effect from "effect/Effect"
-import { fieldsOf, read } from "../kit/lossless_encoding.js"
+import { fieldsOf } from "../kit/field_lines.js"
+import { read } from "../kit/lossless_encoding.js"
 import type { Identities } from "../kit/content_addressing.js"
 import type { Vector } from "../graph/terms.js"
 import { takesPart } from "../algorithms/applies.js"

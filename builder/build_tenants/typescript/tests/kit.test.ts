@@ -1,14 +1,15 @@
 /**
  * Each kit module tested by its law, as section 1 of the design states it.
  *
- * @uses C2 C3 C4 C5 C6 C7 C8 C9 C14
+ * @uses C2 C3 C4 C5 C6 C7 C8 C9 C14 H5
  * @is REQ-VERIFY-004
  */
 import { describe, expect, it } from "vitest"
 import { falls, goesOn, within } from "../src/kit/bounded_loop.js"
 import { firstReady, onCycles } from "../src/kit/dependency_order.js"
 import { firstMatch } from "../src/kit/first_match.js"
-import { count, fieldsOf, list, literal, oneOf, optional, read, record, text, write } from "../src/kit/lossless_encoding.js"
+import { fieldsOf } from "../src/kit/field_lines.js"
+import { count, list, literal, oneOf, optional, read, record, text, write } from "../src/kit/lossless_encoding.js"
 import { difference, isEmpty, paths } from "../src/kit/map_difference.js"
 import { memo } from "../src/kit/memo.js"
 import { definitionOf, resolve } from "../src/kit/name_resolution.js"

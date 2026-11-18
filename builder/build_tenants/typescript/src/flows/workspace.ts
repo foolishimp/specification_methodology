@@ -10,11 +10,12 @@
  * log, what the checks found, the briefs, the record of files returned, the
  * holds, git's index of identities and the tickets' checkouts.
  *
- * @uses C14 C5 C6 C7 C3 C4
+ * @uses C14 C5 C6 C7 C3 C4 H5
  * @is REQ-FLOW-001 REQ-FLOW-002 REQ-FLOW-004 REQ-INTERFACE-002
  */
 import * as Effect from "effect/Effect"
-import { fieldsOf, list, literal, names, oneOf, optional, read, record, text } from "../kit/lossless_encoding.js"
+import { fieldsOf } from "../kit/field_lines.js"
+import { list, literal, names, oneOf, optional, read, record, text } from "../kit/lossless_encoding.js"
 import type { Node, Vector } from "../graph/terms.js"
 import { nodesOf, vectorsOf } from "../graph/walk.js"
 import type { Board, TicketOnBoard } from "../algorithms/facts.js"

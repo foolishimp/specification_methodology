@@ -9,8 +9,8 @@
 // design page and the product's requirements.
 //
 // Header of every module, a block comment at its top:
-//   kit:        @carries C<n>               (exactly one entry of the set)
-//   elsewhere:  @uses C<n> C<m> ...         (the entries it uses)
+//   kit:        @carries C<n> or H<n>       (exactly one entry of the set, or one named helper)
+//   elsewhere:  @uses C<n> H<m> ...         (the entries and helpers it uses)
 //               @is REQ-<FAMILY>-<NNN> ...  (the requirements it is)
 //
 // The rules read each module's code with its comments, strings and patterns
@@ -55,10 +55,8 @@ const EFFECT_PARTS = [
   "@effect/platform-node/NodeServices",
   "@effect/platform-node/NodeRuntime" // the Node runtime
 ]
-// Parts of Effect a module needs that section 4 does not list, each recorded in
-// DECISIONS.md under "Needed, not in section 4", with the one entry of the kit
-// that may use it.
-const NEEDED_NOT_IN_SECTION_4 = new Map([["effect/Stream", "C12"]])
+// Parts of Effect section 4 allows in one entry of the kit alone.
+const CONFINED_PARTS = new Map([["effect/Stream", "C12"]])
 const partOfEffect = (spec) => EFFECT_PARTS.some((p) => spec === p || spec.startsWith(`${p}/`))
 
 // The parts of Effect each entry of the kit may use: the platform module whose one
@@ -86,26 +84,40 @@ const LAYER_EFFECT = {
 // kit by its name, a layer, or a module by its path below src/. A global not
 // listed may be used anywhere; one listed with no owner is used nowhere.
 const GLOBALS = new Map([
-  ["process", ["C11", "programs"]], // the holder's process, the exit code (E2)
+  ["process", ["C11", "programs"]], // the holder's process, the exit code (section 4)
   ["console", ["programs"]], // the words the program prints
   ["TextEncoder", ["C12"]], // a child's input as bytes
   ["URL", ["library"]], // a workspace given by its file: URI
-  ["Date", ["flows/events.ts", "flows/ticket.ts", "flows/run.ts", "services/sessions.ts", "services/stand_in.ts"]], // the clock: when an entry, a ticket, a run, a session
+  ["Date", ["C16"]], // the clock, read in one place
   ...["fetch", "require", "Buffer", "globalThis", "eval", "Function", "setTimeout", "setInterval", "setImmediate", "queueMicrotask", "crypto",
     "performance", "XMLHttpRequest", "WebSocket", "Deno", "Bun", "__dirname", "__filename", "Math.random", "TextDecoder", "Intl"].map((n) => [n, []])
 ])
 
 // The entries of the kit with effects, and the modules that may run their code
-// (section 2): each is wrapped by one service; C12 is also run by the entries
-// that start git, and C15 by the hold.
+// (section 2), by entry, module or layer: each is wrapped by one service; C12 is
+// also run by the entries that start git, and C15 by the hold. The clock, C16,
+// enters no identity and no decision but a deadline: the flows and the services
+// read it, and no algorithm does.
 const BOUND = {
   C1: ["services/git.ts"],
   C10: ["services/log.ts"],
   C11: ["services/hold.ts"],
   C12: ["C1", "C13", "services/checks.ts", "services/files.ts", "services/sessions.ts"],
   C13: ["services/git.ts"],
-  C15: ["C11", "services/files.ts"]
+  C15: ["C11", "services/files.ts"],
+  C16: ["flows", "services"]
 }
+
+// The named helpers' work done by hand elsewhere, as far as a reader can see it
+// in a line: each kind of code below is the helper's alone.
+const HELPER_WORK = [
+  { helper: "H1", rule: "tests place containment by hand; that is H1's", raw: (line) => /\.startsWith\(\s*`[^`]*\/`\s*\)/.test(line) },
+  { helper: "H2", rule: "orders names by hand; order by name is H2's", code: (line) => /\.(sort|toSorted)\(\s*\)/.test(line) },
+  { helper: "H3", rule: "tests for white space by hand; that is H3's", pattern: (value) => value === "\\s" },
+  { helper: "H4", rule: "searches a text by a pattern made from text; pattern search is H4's", code: (line) => /\bRegExp\s*\(|\.matchAll\(/.test(line) },
+  { helper: "H5", rule: "reads field lines by hand; that is H5's", pattern: (value) => value.startsWith("^(?:- )?") },
+  { helper: "H6", rule: "places a path in a command by hand; that is H6's", string: (value) => value === "{brief}" }
+]
 
 // What a program may call: the library, the command-line module and the
 // runtime by their namespaces, the console, and its own two helpers.
@@ -391,9 +403,9 @@ for (const [file, m] of modules) {
       fail(file, line, `imports "${spec}": only the product's own modules and the parts of Effect in section 4 are allowed`)
       continue
     }
-    const needed = NEEDED_NOT_IN_SECTION_4.get(spec)
-    if (needed !== undefined) {
-      if (h?.carries?.[0] !== needed) fail(file, line, `imports "${spec}", which is not a part of Effect in section 4; it is needed by ${needed} alone`)
+    const confined = CONFINED_PARTS.get(spec)
+    if (confined !== undefined) {
+      if (h?.carries?.[0] !== confined) fail(file, line, `imports "${spec}", which section 4 allows in ${confined} alone`)
       continue
     }
     if (!partOfEffect(spec)) {
@@ -453,7 +465,7 @@ for (const [file, m] of modules) {
       const target = resolveImport(file, spec)
       const entry = target === undefined ? undefined : entryOf(target)
       const users = entry === undefined ? undefined : BOUND[entry]
-      if (users === undefined || typeOnly || users.includes(self)) continue
+      if (users === undefined || typeOnly || users.includes(self) || users.includes(m.layer)) continue
       fail(file, line, `imports the code of ${entry}, which only ${users.join(", ")} may run`)
     }
   }
@@ -497,6 +509,24 @@ for (const [file, m] of modules) {
         fail(file, i + 1, "an export of the library names Effect in its type; the public surface is plain functions that return promises")
       }
     })
+  }
+
+  // The named helpers' work is done in their own modules alone.
+  if (!inTests) {
+    const self = h?.carries?.[0]
+    const lines = m.text.split("\n")
+    m.code.split("\n").forEach((text, i) => {
+      for (const w of HELPER_WORK) {
+        if (self === w.helper) continue
+        if ((w.code !== undefined && w.code(text)) || (w.raw !== undefined && /\.startsWith\(/.test(text) && w.raw(lines[i] ?? ""))) fail(file, i + 1, w.rule)
+      }
+    })
+    for (const str of m.strings) {
+      for (const w of HELPER_WORK) {
+        if (self === w.helper) continue
+        if ((w.pattern !== undefined && str.pattern === true && w.pattern(str.value)) || (w.string !== undefined && str.pattern !== true && w.string(str.value))) fail(file, str.line, w.rule)
+      }
+    }
   }
 
   // The encoding's calls are made by the module of C14 alone.
@@ -552,4 +582,5 @@ if (breaks.length > 0) {
   console.log(`${breaks.length} break${breaks.length === 1 ? "" : "s"} of the design's checks`)
   process.exit(1)
 }
-console.log(`compliance: ${modules.size} modules checked against ${SET.size} entries and ${REQUIREMENTS.size} requirements; no break`)
+const helpers = [...SET].filter((e) => e.startsWith("H")).length
+console.log(`compliance: ${modules.size} modules checked against ${SET.size - helpers} entries, ${helpers} helpers and ${REQUIREMENTS.size} requirements; no break`)
