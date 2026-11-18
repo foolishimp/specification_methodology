@@ -35,7 +35,7 @@ import { run as runFlow, type Ending, type Ran } from "../flows/run.js"
 import { setUp, type Release, type SetUp } from "../flows/setup.js"
 import { registryOf, show as showFlow } from "../flows/show.js"
 import { writeTicket, type Written } from "../flows/ticket.js"
-import { openWorkspace, PLACES, type Fault } from "../flows/workspace.js"
+import { openWorkspace, PLACES, seenFrom, type Fault } from "../flows/workspace.js"
 
 /** What every command gives back: its result, the same in plain words, and the exit code a program gives. */
 export interface Said<A> {
@@ -175,7 +175,7 @@ const endingWords = (workspace: string, e: Ending): { readonly exitCode: number;
           `The run stopped on the ticket ${e.ticket}${e.vector === undefined ? "" : `, at ${e.vector}`}: ${e.why}.`,
           ...(e.checks === undefined || e.checks.length === 0 ? [] : [`What did not pass: ${e.checks.join(", ")}.`]),
           ...(e.files === undefined || e.files.length === 0 ? [] : [`The files: ${e.files.join(", ")}.`]),
-          ...(e.found === undefined ? [] : [`What the checks found is in the ticket's checkout, at ${e.found}.`]),
+          ...(e.found === undefined ? [] : [`What the checks found is at ${e.found}.`]),
           `Next: see where the work stands, stdo-builder show ${workspace}; change what needs changing; then start a run again.`
         ].join("\n")
       }
@@ -238,7 +238,7 @@ const ticketWords = (t: TicketStands): string => {
     : t.waits.on === "answer"
     ? `, waits for your answer on ${t.waits.vector}`
     : t.waits.on === "held up"
-    ? `, held up at ${t.waits.vector}: ${t.waits.checks.join(", ")} did not pass${t.waits.found === undefined ? "" : `; what was found is at ${t.waits.found}`}`
+    ? `, held up at ${t.waits.vector}: ${t.waits.checks.join(", ")} did not pass${t.waits.found === undefined ? "" : `; what was found is at ${seenFrom(t.lane === "active" ? t.name : undefined, t.waits.found)}`}`
     : t.waits.on === "build"
     ? `, to be built at ${t.waits.vector}`
     : t.waits.on === "placing"

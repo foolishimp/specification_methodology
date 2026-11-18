@@ -37,7 +37,7 @@ import { write } from "../kit/lossless_encoding.js"
 import { note } from "./events.js"
 import { gather, treeOf, type Gathered, type Here } from "./gather.js"
 import { questionFor } from "./question.js"
-import { agentFor, at, checkoutPlace, foundPath, frameworkPlaces, givenPath, GivenShape, LOCAL_OWN, PLACES, type Fault, type Workspace } from "./workspace.js"
+import { agentFor, at, checkoutPlace, foundPath, frameworkPlaces, givenPath, GivenShape, LOCAL_OWN, PLACES, seenFrom, type Fault, type Workspace } from "./workspace.js"
 
 export type StepEnd =
   | { readonly step: "closed" }
@@ -227,7 +227,7 @@ export const step = (ws: Workspace, here: Here, ticket: string, v: Vector): Flow
     if (result.outcomes.some((o) => o.result === "cannot")) {
       yield* commitStep(ws, here, ticket, v, "a check could not be run")
       yield* note(ws.root, { event: "vector left open", ticket, vector: v.name, why: "a check could not be run" })
-      return { step: "stopped", why: `a check of ${v.name} could not be run; what it found is kept at ${foundPath(v.name)}` } satisfies StepEnd
+      return { step: "stopped", why: `a check of ${v.name} could not be run; what it found is kept at ${seenFrom(here.folder === ws.root ? undefined : ticket, foundPath(v.name))}` } satisfies StepEnd
     }
     if (result.result === "yes") {
       yield* commitStep(ws, here, ticket, v, "closed")
@@ -236,7 +236,7 @@ export const step = (ws: Workspace, here: Here, ticket: string, v: Vector): Flow
     }
     if (asksUser(v, last.snapshot)) {
       const ticketText = here.ticket === undefined ? "" : ((yield* (yield* Files).read(at(here.folder, here.ticket))) ?? "")
-      const question = questionFor(ws, v, last.snapshot, ticketText)
+      const question = questionFor(ws, v, last.snapshot, ticketText, here.folder === ws.root ? undefined : ticket)
       yield* (yield* Questions).ask(at(ws.root, PLACES.question), `${question}\n`)
       yield* commitStep(ws, here, ticket, v, "the user is asked")
       yield* note(ws.root, { event: "user asked", ticket, vector: v.name, path: PLACES.question })
@@ -245,5 +245,5 @@ export const step = (ws: Workspace, here: Here, ticket: string, v: Vector): Flow
     const failing = result.outcomes.filter((o) => o.source !== "answer" && o.result !== "yes")
     yield* commitStep(ws, here, ticket, v, "left open")
     yield* note(ws.root, { event: "vector left open", ticket, vector: v.name, why: failing.map((o) => o.name).join(", ") })
-    return { step: "open", failing, found: foundPath(v.name) } satisfies StepEnd
+    return { step: "open", failing, found: seenFrom(here.folder === ws.root ? undefined : ticket, foundPath(v.name)) } satisfies StepEnd
   })

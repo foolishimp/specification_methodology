@@ -66,6 +66,8 @@ export const lineOf = (ticket: string): string => `stdo/${ticket}`
 /** Where a ticket's checkout lies in the workspace's own folder: the path the user opens it by. */
 export const checkoutPlace = (ticket: string): string => `${PLACES.checkouts}/${ticket}`
 export const checkoutOf = (root: string, ticket: string): string => at(root, checkoutPlace(ticket))
+/** A path of a ticket's checkout as the user opens it from the workspace's folder; a path of main's, where there is no ticket, as it is. */
+export const seenFrom = (ticket: string | undefined, path: string): string => (ticket === undefined ? path : `${checkoutPlace(ticket)}/${path}`)
 export const ticketPath = (lane: Lane, ticket: string): string => `${PLACES.lanes[lane]}/${ticket}.md`
 export const holdOf = (root: string, ticket: string): string => at(root, `${PLACES.holds}/${ticket}`)
 export const answerPath = (vector: string): string => `${PLACES.answers}/${vector}.json`

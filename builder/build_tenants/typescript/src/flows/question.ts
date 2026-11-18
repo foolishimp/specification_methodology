@@ -25,16 +25,21 @@ import { Questions, type Answer } from "../services/questions.js"
 import type { Flow } from "../services/services.js"
 import { note } from "./events.js"
 import { gather, hereOf } from "./gather.js"
-import { answerPath, at, boardOf, checkoutOf, holdOf, nodes, vectors, type Fault, type Workspace } from "./workspace.js"
+import { answerPath, at, boardOf, checkoutOf, holdOf, nodes, seenFrom, vectors, type Fault, type Workspace } from "./workspace.js"
 
-/** The question, in plain words: what is being decided, what it rests on and what follows from each answer. */
-export function questionFor(ws: Workspace, v: Vector, s: Snapshot, ticketText: string): string {
-  const places = new Map(nodes(ws).map((n) => [n.name, n]))
+/**
+ * The question, in plain words: what is being decided, what it rests on and
+ * what follows from each answer. The work on a ticket lies in its checkout,
+ * so where `checkout` names the ticket each path is given from the
+ * workspace's folder, as the user opens it.
+ */
+export function questionFor(ws: Workspace, v: Vector, s: Snapshot, ticketText: string, checkout?: string): string {
+  const places = new Map(nodes(ws).map((n) => [n.name, { ...n, place: seenFrom(checkout, n.place) }]))
   const ticket = s.ticket === "simplest" ? undefined : s.ticket
   if (v.first === true) {
     const f = fieldsOf(ticketText)
     return [
-      `Is the ticket placed as you want it? Its file is ${ticket?.path ?? "the ticket"}.`,
+      `Is the ticket placed as you want it? Its file is ${ticket === undefined ? "the ticket" : seenFrom(checkout, ticket.path)}.`,
       `It says it is of kind ${f.get("kind") ?? "not given"} and class ${f.get("class") ?? "not given"}, that the work enters at ${f.get("enters") ?? "no node"}, and that it is ${f.get("small") === "yes" ? "small work, whose whole specification you accept in one decision" : "not small work"}.`,
       "It rests on your words in the ticket, which are kept as you wrote them.",
       `Yes: the work enters the graph at ${f.get("enters") ?? "that node"} and is built from there.`,
