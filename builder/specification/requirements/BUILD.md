@@ -159,7 +159,7 @@ From: product definition, "Build"; intent, outcomes.
 When a vector closes, and when a user's answer is recorded, the framework
 commits what changed in the workspace, with a message that names the vector or
 the decision. The framework itself never reverts, resets or rewrites anything,
-and it sends nothing outside the machine. What the agent or the user does with
+and it sends the history nowhere. What the agent or the user does with
 the history is theirs: the framework works from the workspace as it then is.
 Going back in the history takes nothing out of the event log.
 

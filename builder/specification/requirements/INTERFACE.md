@@ -11,8 +11,8 @@ This requirement covers how the user reaches the product.
 The product's commands are functions of one library: to set a product up, start
 a run, give an answer, show where the work stands and list the registry. The
 user reaches every one of them in three ways: from a command line, as a tool an
-agent calls over the Model Context Protocol, and as a call a program on the
-user's machine makes. The three give the same commands, take the same inputs
+agent calls over the Model Context Protocol, and as a call a program makes to the
+library. The three give the same commands, take the same inputs
 and return the same results. None holds a rule of the product: each passes the
 command to the library and gives back what it returns.
 

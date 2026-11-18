@@ -9,7 +9,7 @@ These requirements decompose "Set up" in
 
 ### REQ-SETUP-001 The user sets up a governed product
 
-The user sets up a governed product by naming a workspace folder, a name for
+The user sets up a governed product by naming a workspace by its URI, a name for
 the product and a method release. Set-up asks for nothing else.
 
 Acceptance:
@@ -128,3 +128,21 @@ Acceptance:
   scenario S1.
 
 From: goals, "First build"; intent, outcome 5.
+
+### REQ-SETUP-010 A workspace is named by a URI, and the framework is not distributed
+
+The framework runs within a single address space: no part of it runs anywhere
+else. It reaches the workspace only by the URI the user named, to read and
+write files and to use git. The workspace may be on a mounted file system, or
+reached through a service that gives access to one, and the framework treats
+the two alike. A session is given the same URI and works in that workspace,
+never in a copy.
+
+Acceptance:
+
+- Scenario S1 ends as it should on a workspace on a mounted file system, and on
+  one reached through a service.
+- While a run is under way, the framework is one process.
+
+From: the product owner, 18 November 2026: "it runs within a single address
+space, its not distributed its workspace is a URI"; intent, guard rails 2 and 5.
