@@ -64,3 +64,31 @@ One line for each phase, as it closes.
   prescribed set (reading a ticket's fields, placing the brief in the agent's
   command, and the pattern search now built). Not built: S4, S6, S8, S10, the
   release and install, the run limits and measurements of the parameters.
+- Phase 3 reviewed at `65cf7958d`: the verdict is No. One finding of severity
+  1, five of severity 2, six of severity 3 and two of severity 4. The report is
+  `.ai-workspace/comments/opus/20261119_REVIEW_first_build_compliance.md`.
+
+## Bug items
+
+Triage by the Executive. Severity is the reviewer's and is not changed. Items
+of severity 1 and 2 are part of this ticket's delivery.
+
+| Item | Severity | What is wrong | Priority | Disposition | State |
+|---|---|---|---|---|---|
+| QA-01 | 1, hard stop | A session can change the governing graph, settings or definition file on main and no trespass is returned | 1 | Fix now: everything REQ-ALG-008 protects is in the trespass snapshot, wherever it lies | open |
+| QA-02 | 2 | An old verdict is bound to new content when the evaluating session writes nothing | 1 | Fix now: a verdict counts only where this evaluating session wrote it | open |
+| QA-03 | 2 | A ticket placed at a node the graph does not have is merged as done with nothing built | 1 | Fix now: the placing does not close unless the vector exists and declares an evaluation or a decision | open |
+| QA-04 | 2 | A merge git left unresolved is committed with its conflict markers | 1 | Fix now: never commit an unresolved merge; an edited active ticket is placed and confirmed again | open |
+| QA-05 | 2 | After a kill, or a return to an earlier commit, every run stops with a false reason | 1 | Fix now | open |
+| QA-06 | 2 | A question names assets by paths the user cannot find | 1 | Fix now: the question and `show` give paths the user can open | open |
+| QA-07 | 3 | The hold can have two holders | 2 | Fix in this ticket: it is the law of C11 | open |
+| QA-11 | 3 | The compliance script caught 2 of 8 planted breaks | 2 | Fix in this ticket: the script is what holds the prescribed set | open |
+| QA-12 | 3 | Second implementations of entries of the set | 2 | Fix in this ticket: one implementation of each | open |
+| QA-08 | 3 | `show` runs check commands | 3 | Fix if small, else deferred | open |
+| QA-09 | 3 | Tickets are taken up in the order of their hashes | 3 | Fix if small, else deferred | open |
+| QA-10 | 3 | Placing a ticket again after a no is ignored | 3 | Fix if small, else deferred | open |
+| QA-13 | 4 | A fault exit is raw and not logged | 4 | Fix if small, else deferred | open |
+| QA-14 | 4 | S1's test judges closure from the event log | 4 | Fix if small, else deferred | open |
+
+No further review round is opened for items of severity 3 to 5. A fixed item
+names its commit and the test that reproduces it.
