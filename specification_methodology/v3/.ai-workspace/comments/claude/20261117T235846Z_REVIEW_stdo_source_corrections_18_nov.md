@@ -113,7 +113,10 @@ that it was same-family.
 
 - `specification/GOALS.md:311` to 318, "Historical ABG Case Inputs", links two
   files in the ABIogenesis checkout. They left the disk in the mothball of
-  18 November and are in that repository's history at `main`.
+  18 November. Only one, the handoff of 2 October, is in that repository's
+  history at `main`. The other, my post-mortem of 20 September, was ignored by
+  git and is lost. (Corrected on 18 November: this entry first said both were
+  in the history.)
 - `requirements/PRINCIPLES.md:104` names HoG; `STDO_3_0_1.md:88` names GTL.
 - STDO Builder is not affected: it is pinned to 3.1.0-rc.2. On a later cut from
   this source its override of ODD stays, since A1a conflicts with its guard
