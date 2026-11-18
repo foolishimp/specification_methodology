@@ -54,9 +54,11 @@ Severity is the reviewer's grade of the consequence, on the method's scale of
 | 4 | Limited and local, with a practical way round it |
 | 5 | Minor |
 
-The Executive then decides, for each finding, its priority, its owner and
-what is done with it, and keeps that in a table of bug items with the work
-that was reviewed. The reviewer's severity is never changed. An item is open,
+The Executive then triages each finding: its priority, its owner and what is
+done with it. It writes that into the ticket whose work was reviewed, as a
+table of bug items. A finding of severity 1 or 2 thereby becomes part of that
+ticket's delivery: the ticket is not done until the item is verified. The
+reviewer's severity is never changed. An item is open,
 then fixed, with the commit and a test that failed before the repair and
 passes after it, then verified.
 
@@ -68,8 +70,8 @@ This is a rule against churn. The Executive keeps the steel thread moving:
 the thinnest build that carries scenario S1 from end to end, and then each
 scenario after it. A finding stops that work only where it is a hard stop, is
 of severity 1 or 2, or breaks the steel thread. Every other finding goes into
-the table and is repaired in a batch at the end of the phase, or put off with
-a reason. A finding of severity 3 to 5 opens no new round of review.
+the same table and is repaired in a batch at the end of the phase, or put off
+with a reason. A finding of severity 3 to 5 opens no new round of review.
 
 A break of one of the intent's guard rails is a hard stop: no priority waives
 it. A phase does not close with an item of severity 1 or 2 open.
