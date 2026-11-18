@@ -145,3 +145,17 @@ names its commit and the test that reproduces it.
   allowed in the modules listed. The requirements and the design page are
   accepted. A hard stop is a break of a guard rail, and no phase closes with
   severity 1 or 2 open. One worker is building these.
+- The rulings built, closed at `870d153c9`: commits of judged content with no
+  link followed, the user's acceptance after a trespass, small work named in
+  the brief, the clock and the six helpers in the kit. Type check, 327 tests
+  and the compliance checks (85 modules, 16 entries, 6 helpers) pass, run
+  again by the Executive. One way through QA-01 was still shown: git's own
+  control files steer a merge. A narrow repair protects those files.
+- Phase 4 again, scenario S1 with a live agent: it ended as S1 says. Five
+  runs in 19 minutes, three questions (the placing, the requirements, the
+  code), each one the graph declares. The ticket lies in the done lane and
+  its branch is merged. The last run was refused with nothing to build. The
+  built script prints `Hello, world` and `Hello, Jim`. Requirements 41 lines,
+  design 98, against 211 and 337 before the brief named small work. Not
+  exercised in this run: the second run asked for while a session works.
+  The workspace is kept at the session's scratch folder, `live2/hello`.
