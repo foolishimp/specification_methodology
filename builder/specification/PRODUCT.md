@@ -45,8 +45,8 @@ This product adds:
   workspace. It uses no language model, and it gives the same result on the
   same workspace. What it finds is written in the workspace. A check may read
   the verdict of an evaluation.
-- **Content identity.** The identity git gives to the exact content of a file.
-  It names content and is not a copy of it.
+- **Content identity.** The identity git gives to the exact content of a file,
+  or of a folder and all it holds. It names content and is not a copy of it.
 - **Run.** One execution of a build, from its start until it ends.
 - **Higher-order graph function.** A graph function that composes other graph
   functions.
@@ -64,8 +64,9 @@ This product adds:
    or hold an existing system, which is left where it is.
 2. **Ask.** The user asks for work in a ticket, in their own words: a new
    product, or a change. The first step for a ticket settles at which node it
-   enters the graph, and the user confirms that. The user may instead change
-   an asset directly.
+   enters the graph and whether it is small work, and the user confirms that.
+   The user may instead change an asset directly. Work that cannot be closed
+   comes back to the user as a ticket.
 3. **Build.** The specification of a governed product says what that product
    should be. The rest of the workspace is what it is so far. The framework
    traverses the graph one step at a time, from the ticket's node down, until
@@ -78,8 +79,8 @@ This product adds:
 6. **Show.** The user can see where the work stands, what a ticket changed and
    what it cost.
 
-One session works in one workspace at a time, on one ticket at a time. Each
-step is a new session. The agent writes the product's assets and the framework
+One session works in one workspace at a time, on one ticket at a time. Every
+session is a new one. The agent writes the product's assets and the framework
 writes its own files; neither writes the other's. The framework's own work for
 a step is small and does not grow with the history of the work.
 
