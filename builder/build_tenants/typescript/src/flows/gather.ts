@@ -22,14 +22,29 @@ import { Files } from "../services/files.js"
 import { Git } from "../services/git.js"
 import { Questions } from "../services/questions.js"
 import type { Flow } from "../services/services.js"
-import { answerPath, at, foundPath, givenPath, GivenShape, nodes, PLACES, placesOf, VerdictShape, vectors, type Fault, type Workspace } from "./workspace.js"
+import { answerPath, at, boardOf, checkoutOf, foundPath, givenPath, GivenShape, laneOfTicket, nodes, PLACES, placesOf, ticketPath, VerdictShape, vectors, type Fault, type Workspace } from "./workspace.js"
 
 /** One checkout: main's, or a ticket's with its ticket. */
 export interface Here {
   readonly folder: string
   /** The branch's ticket, by its path in the checkout. */
   readonly ticket?: string
+  /** The ticket's path on main, where it lies in another lane there than on the branch. */
+  readonly onMain?: string
 }
+
+/**
+ * A ticket's checkout, with the ticket where it lies on the branch: in the
+ * active lane, or in the done lane where a run moved it there and was stopped
+ * before the merge, or main was returned to a commit before it. On main the
+ * ticket lies in the active lane.
+ */
+export const hereOf = (ws: Workspace, ticket: string): Flow<Here> =>
+  Effect.gen(function*() {
+    const folder = checkoutOf(ws.root, ticket)
+    const lane = laneOfTicket(yield* boardOf(folder), ticket) ?? "active"
+    return { folder, ticket: ticketPath(lane, ticket), ...(lane === "active" ? {} : { onMain: ticketPath("active", ticket) }) }
+  })
 
 export interface Gathered {
   readonly snapshot: Snapshot
@@ -87,6 +102,7 @@ export const gather = (ws: Workspace, here: Here): Flow<Gathered, Fault> =>
         tree,
         ...(asset === undefined ? {} : { asset }),
         ...(here.ticket === undefined ? {} : { ticket: here.ticket }),
+        ...(here.onMain === undefined ? {} : { ticketOnMain: here.onMain }),
         places,
         minutes: v.minutes ?? 60
       }

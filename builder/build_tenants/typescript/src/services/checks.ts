@@ -35,6 +35,8 @@ export interface Site {
   readonly asset?: string
   /** The path of the branch's ticket, where there is one. */
   readonly ticket?: string
+  /** The ticket's path on main, where main has it in another lane than the branch. */
+  readonly ticketOnMain?: string
   /** The place of each node, by name. */
   readonly places: ReadonlyMap<string, string>
   /** How long a command may run. */
@@ -119,9 +121,9 @@ export const checksLive: Layer.Layer<Checks, never, Files | ChildProcessSpawner.
         case "ticket_kept":
           return Effect.gen(function*() {
             if (site.ticket === undefined) return { result: "cannot", found: "there is no ticket of the branch" } satisfies Ran
-            const onMain = yield* files.read(`${site.main}/${site.ticket}`)
+            const onMain = yield* files.read(`${site.main}/${site.ticketOnMain ?? site.ticket}`)
             const here = yield* files.read(`${site.checkout}/${site.ticket}`)
-            if (onMain === undefined || here === undefined) return { result: "cannot", found: `main or the branch holds no ticket at ${site.ticket}` } satisfies Ran
+            if (onMain === undefined || here === undefined) return { result: "cannot", found: `main holds no ticket at ${site.ticketOnMain ?? site.ticket}, or the branch none at ${site.ticket}` } satisfies Ran
             const lines = new Set(here.split("\n"))
             const lost = onMain.split("\n").filter((l) => l.trim() !== "" && !lines.has(l))
             return lost.length === 0

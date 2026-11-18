@@ -24,8 +24,8 @@ import { Hold } from "../services/hold.js"
 import { Questions, type Answer } from "../services/questions.js"
 import type { Flow } from "../services/services.js"
 import { note } from "./events.js"
-import { gather } from "./gather.js"
-import { answerPath, at, boardOf, checkoutOf, holdOf, nodes, ticketPath, vectors, type Fault, type Workspace } from "./workspace.js"
+import { gather, hereOf } from "./gather.js"
+import { answerPath, at, boardOf, checkoutOf, holdOf, nodes, vectors, type Fault, type Workspace } from "./workspace.js"
 
 /** The question, in plain words: what is being decided, what it rests on and what follows from each answer. */
 export function questionFor(ws: Workspace, v: Vector, s: Snapshot, ticketText: string): string {
@@ -84,7 +84,7 @@ export const answer = (ws: Workspace, says: "yes" | "no", reason: string | undef
     const checkout = checkoutOf(ws.root, ticket)
     if (!(yield* files.exists(checkout))) return { refused: `The ticket ${ticket} has no checkout yet: start a run first.` }
     const held = yield* (yield* Hold).holding(holdOf(ws.root, ticket), Effect.gen(function*() {
-      const here = { folder: checkout, ticket: ticketPath("active", ticket) }
+      const here = yield* hereOf(ws, ticket)
       const s = (yield* gather(ws, here)).snapshot
       const v = next(ws.graph, s)
       if (v === undefined || !asksUser(v, s)) return { refused: `Nothing is asked on the ticket ${ticket} now. Start a run to see where it stands.` } satisfies Answered

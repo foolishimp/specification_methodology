@@ -56,7 +56,8 @@ export type Merged = { readonly merged: string } | { readonly stopped: string; r
 export const mergeIntoMain = (ws: Workspace, checkout: string, ticket: string): Flow<Merged, Fault> =>
   Effect.gen(function*() {
     const git = yield* Git
-    yield* move(ws, checkout, ticket, "active", "done")
+    // A run stopped after this move, or main returned to a commit before the merge, leaves the ticket done on the branch already.
+    if (laneOfTicket(yield* boardOf(checkout), ticket) === "active") yield* move(ws, checkout, ticket, "active", "done")
     const m = yield* git.merge(ws.root, lineOf(ticket), `merge ${lineOf(ticket)}: ${ticket} is done`, false)
     if (m.merged === "conflict") return { stopped: `git could not merge ${m.files.join(", ")} by itself into main`, files: m.files }
     if (m.merged === "refused") return { stopped: `git would not merge the ticket's branch into main: ${m.why}` }

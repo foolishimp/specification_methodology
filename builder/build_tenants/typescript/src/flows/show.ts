@@ -17,8 +17,8 @@ import { Git } from "../services/git.js"
 import { EventLog } from "../services/log.js"
 import type { Flow } from "../services/services.js"
 import { logOf } from "./events.js"
-import { gather } from "./gather.js"
-import { boardOf, checkoutOf, lineOf, openWorkspace, ticketPath, type Fault } from "./workspace.js"
+import { gather, hereOf } from "./gather.js"
+import { boardOf, checkoutOf, lineOf, openWorkspace, type Fault } from "./workspace.js"
 
 const PREFIX = lineOf("")
 
@@ -36,7 +36,7 @@ export const show = (root: string, main: string): Flow<Standing | { readonly ref
     for (const t of board.active) {
       const checkout = checkoutOf(root, t.name)
       const has = branches.includes(t.name) && (yield* files.exists(checkout))
-      const snapshot = has ? (yield* gather(ws, { folder: checkout, ticket: ticketPath("active", t.name) })).snapshot : undefined
+      const snapshot = has ? (yield* gather(ws, yield* hereOf(ws, t.name))).snapshot : undefined
       const changes = has ? yield* git.changedLines(root, `${main}...${lineOf(t.name)}`) : []
       views.set(t.name, { ...(snapshot === undefined ? {} : { snapshot }), changes })
     }

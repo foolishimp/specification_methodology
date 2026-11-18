@@ -28,7 +28,7 @@ import { Git } from "../services/git.js"
 import { Hold } from "../services/hold.js"
 import type { Flow } from "../services/services.js"
 import { logFound, note } from "./events.js"
-import { gather } from "./gather.js"
+import { gather, hereOf } from "./gather.js"
 import { mergeIntoMain, takeMainIn } from "./merge.js"
 import { step } from "./step.js"
 import { move, writeSimplest } from "./ticket.js"
@@ -72,7 +72,6 @@ const saysNoText = (saysNo: readonly SaysNo[]): readonly string[] =>
 const work = (ws: Workspace, ticket: string, run: string): Flow<Ending, Fault> =>
   Effect.gen(function*() {
     const checkout = checkoutOf(ws.root, ticket)
-    const here = { folder: checkout, ticket: ticketPath("active", ticket) }
     const git = yield* Git
     yield* git.checkoutOf(ws.root, lineOf(ticket), ws.main, checkout)
     // A merge git could not make is the user's to resolve: the run stays stopped, and commits nothing, until they have.
@@ -90,9 +89,10 @@ const work = (ws: Workspace, ticket: string, run: string): Flow<Ending, Fault> =
     if (left !== undefined) yield* note(ws.root, { event: "commit made", run, ticket, commit: left, why: "what an interrupted step left" })
     const taken = yield* takeMainIn(ws, checkout, ticket)
     if ("stopped" in taken) return { ending: "stopped", ticket, why: taken.stopped, ...(taken.files === undefined ? {} : { files: taken.files }) } satisfies Ending
-    if (laneOfTicket(yield* boardOf(checkout), ticket) !== "active") {
+    if (laneOfTicket(yield* boardOf(ws.root), ticket) !== "active") {
       return { ending: "stopped", ticket, why: `the ticket ${ticket} no longer lies in the active lane on main` } satisfies Ending
     }
+    const here = yield* hereOf(ws, ticket)
 
     const attempts = new Map<string, { used: number; before?: readonly Outcome[] }>()
     while (true) {
@@ -106,7 +106,7 @@ const work = (ws: Workspace, ticket: string, run: string): Flow<Ending, Fault> =
         if (!(yield* git.holdsAll(checkout, ws.main))) {
           const again = yield* takeMainIn(ws, checkout, ticket)
           if ("stopped" in again) return { ending: "stopped", ticket, why: again.stopped, ...(again.files === undefined ? {} : { files: again.files }) } satisfies Ending
-          if (laneOfTicket(yield* boardOf(checkout), ticket) !== "active") {
+          if (laneOfTicket(yield* boardOf(ws.root), ticket) !== "active") {
             return { ending: "stopped", ticket, why: `the ticket ${ticket} no longer lies in the active lane on main` } satisfies Ending
           }
           continue
