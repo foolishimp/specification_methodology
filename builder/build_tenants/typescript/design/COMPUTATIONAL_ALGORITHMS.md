@@ -1,0 +1,97 @@
+# Design: the computational algorithms and the bind
+
+**Status**: draft, for the product owner's acceptance.
+
+The requirements state the product as business algorithms and flows, with
+their parameters apart. This page is the next two layers: the computational
+algorithms the build may use, and the three-way bind of business algorithm,
+computational algorithm and stack.
+
+## 1. The prescribed set
+
+The build uses these computational algorithms and no others. A design or a
+piece of code that needs one that is not listed stops, and the product owner
+adds it to the set or does not. This section names no stack.
+
+| | Computational algorithm | What it computes | Its law | Cost |
+|---|---|---|---|---|
+| C1 | Content addressing | The identity of a file is a hash of its content. The identity of a folder is a hash of the names and identities in it | Equal identity, equal content | Follows the files that changed, not the files there are |
+| C2 | Map difference | From two maps of path to identity: the paths added, removed and changed | Empty exactly when the maps are equal | One pass |
+| C3 | Three-valued conjunction | Of results yes, no and cannot: cannot if any is cannot, else no if any is no, else yes | The order of the results makes no difference | One pass |
+| C4 | Memo by content key | The result of a function with no effects, kept under the identities of all its inputs | Never read under any other key | One lookup |
+| C5 | Structural recursion over terms, with a normal form | Every function of a graph follows the shape of its terms. Two rewrites give the normal form: a sequence inside a sequence is flattened, and a term that does nothing is dropped | The rewrites change neither the vectors nor their order | One pass over the terms |
+| C6 | Name resolution with cycle refusal | Each name of a graph function is followed to its definition in the registry | A name that leads back to itself is refused | One pass over names and references |
+| C7 | Dependency order | Vectors and the assets they need and produce form a graph without cycles. The ready vectors are the open ones whose producers are all closed. The first in declared order is taken | The same graph and workspace give the same vector | One pass over vectors and their needs |
+| C8 | First-match rule list | Rules in a fixed order. The first whose condition holds gives the result | The order is part of the definition | One pass over the rules |
+| C9 | Bounded loop with a measure | Repeat while a count strictly falls and a bound is not reached | It ends within the bound | The bound |
+| C10 | Append-only log with a fold | Entries are only added, each whole or not at all. A reader makes one pass and keeps a running result | Earlier entries never change | Adding does not grow with the log. Reading is one pass |
+| C11 | Exclusive hold bound to a process | At most one holder. The operating system releases it when the holder's process ends | Nothing has to clean up after a killed holder | Constant |
+| C12 | Supervised child with a deadline | Start a process and wait for its return or for the deadline, and end it at the deadline | Exactly one outcome: returned, could not start, stopped without returning, ran over | The child's own time |
+| C13 | Three-way merge from a common ancestor | Git's merge of two lines of work. Deferred: the assets changed on both sides are the intersection of two C2 results | It decides nothing about which side is right | Follows what changed |
+| C14 | Lossless encoding | A value written as text and read back is equal to the value. One value has one written form | Reading refuses anything it does not know | One pass |
+| C15 | Create if absent | Write a file only where there is none. Otherwise report it | Done twice, it changes nothing the second time | Constant for each file |
+
+## 2. The bind
+
+| Business algorithm or flow | Computational algorithms | Stack |
+|---|---|---|
+| `identity` | C1 | git, which already computes it |
+| `well_formed` | C5, C6, C7, C14 | Plain functions. Effect's schema module reads the graph |
+| `applies` | C3 | Plain function over the check runner |
+| `passes` | C3, C4 | The check runner, a service. The memo is a map |
+| `open` | By `passes` | Plain function |
+| `next` | C5, C7 | Plain function |
+| `brief` | C2 | Plain function |
+| `trespass` | C1, C2 | Plain function over two snapshots of the protected files |
+| `progress` | The measure of C9 | Plain function |
+| `take_up` | C8 | Plain function |
+| `done` | C3 | Plain function over `passes` |
+| `stands` | C8, C10 | Plain function over one fold of the log |
+| `collides` (deferred) | C13 | git |
+| Set-up | C15, C14 | An Effect program over the file and git services |
+| A run | C7 repeated under C9, C11 | An Effect program whose four endings are its typed results |
+| A ticket | C8, C13 | An Effect program over the git service |
+| A step | C12, C2, C3, C9 | An Effect program over the session, check and git services |
+| A question and its answer | C14, C1 | An Effect program over the file service |
+| The event log | C10 | The log service |
+| Merging | C13 | The git service |
+
+The algorithms of the requirements are plain functions: they use nothing of
+Effect. Only the flows are Effect programs.
+
+## 3. The parts of Effect that are used
+
+Effect is pinned to one exact release of version 4.
+
+| Part | Used for |
+|---|---|
+| The effect type, with typed failures | Each flow. A failure of a session, a check that cannot run and a file git cannot merge are distinct types |
+| Services and layers | One service for each kind of effect the requirements allow (REQ-FLOW-001): sessions, checks, files, git, the event log, the hold, the user's questions. A flow can use no other |
+| A second layer for sessions | The stand-in agent of the scenarios, with no change to a flow |
+| The schema module | C14: the graph, the registry, the settings, the tickets' fields, verdicts and answers |
+| The platform modules for files and processes | C12 and the file service |
+| The command-line module | The command-line program |
+
+Not used: fibers and concurrency, streams, schedules, transactional memory and
+the rest. A part is added here before it is used.
+
+The library's public surface is plain functions that return promises. An
+application that embeds the library does not need Effect.
+
+## 4. How the parameters are met
+
+| Parameter | Met by |
+|---|---|
+| 100,000 files in a workspace | C1 through git costs what changed. `trespass` snapshots the protected files only |
+| 200 vectors in a graph | C5, C6 and C7 are each one pass |
+| 100,000 entries in the event log, with under a second of growth | A run only adds to the log (C10) and never reads it. `stands` reads it once |
+| The framework's own time for a step, up to 10 seconds | C4: a check is not run again on content it has already judged |
+| A brief of up to 100 lines | It holds references only (C2 gives which changed) |
+
+## Not on this page
+
+- The method's graph written out as data.
+- Where files are kept, when commits are made, and the format of a ticket's
+  name.
+- The exact module names of Effect version 4. They are fixed when the release
+  is pinned, from its documentation.

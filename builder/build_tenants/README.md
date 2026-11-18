@@ -5,4 +5,4 @@ table is a reading aid and must agree with it.
 
 | Tenant | Path | Status |
 |---|---|---|
-| `urn:stdo-builder:build-tenant:python` | `build_tenants/python/` | Planned |
+| `urn:stdo-builder:build-tenant:typescript` | `build_tenants/typescript/` | Planned |

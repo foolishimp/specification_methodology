@@ -97,13 +97,13 @@
     "common": [],
     "build_tenants": [
       {
-        "id": "urn:stdo-builder:build-tenant:python",
-        "root": "./build_tenants/python/",
+        "id": "urn:stdo-builder:build-tenant:typescript",
+        "root": "./build_tenants/typescript/",
         "design": [
-          "./build_tenants/python/design/"
+          "./build_tenants/typescript/design/"
         ],
         "implementation": [
-          "./build_tenants/python/"
+          "./build_tenants/typescript/"
         ]
       }
     ]
