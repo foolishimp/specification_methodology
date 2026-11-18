@@ -51,8 +51,10 @@ export const supervise = (child: Child): Effect.Effect<Outcome, never, Spawner> 
       forceKillAfter: 2000
     })
     const body = Effect.gen(function*() {
+      // A program that cannot be found can reach here as a defect of the platform rather than a failure.
       const handle = yield* spawner.spawn(command).pipe(
-        Effect.mapError((error): Outcome => ({ outcome: "could not start", why: error.message }))
+        Effect.mapError((error): Outcome => ({ outcome: "could not start", why: error.message })),
+        Effect.catchDefect((defect) => Effect.fail<Outcome>({ outcome: "could not start", why: String(defect) }))
       )
       const read = (s: typeof handle.all) => Stream.mkString(Stream.decodeText(s)).pipe(Effect.mapError(stopped))
       const output = yield* read(child.merged === true ? handle.all : handle.stdout)

@@ -1,0 +1,113 @@
+/**
+ * Scenario S1, set up and build the smallest product, driven only through the
+ * command-line program with the stand-in agent, in a new empty folder. Each
+ * line of "At the end" is one test.
+ *
+ * @uses C14 C5 C6 C7
+ * @is REQ-VERIFY-002 REQ-INTERFACE-001 REQ-FLOW-002 REQ-FLOW-003
+ */
+import { afterAll, beforeAll, describe, expect, it } from "vitest"
+import { build, clean, methodGraph, onMain, S1_ASKED, S1_ASSETS, S1_FIXTURES, S1_TICKET, s1ToRequirements, testsPass, until, Workspace, type LogEntry, type Said } from "./scenario_driver.js"
+
+let ws: Workspace
+let ticket = ""
+let second: Said
+let last: Said
+const said: Said[] = []
+let log: LogEntry[] = []
+
+beforeAll(async () => {
+  ws = new Workspace(build())
+  const before = await s1ToRequirements(ws, S1_FIXTURES)
+  said.push(...before.said)
+  ticket = before.ticket
+  // The run that reaches the code; while the code's session is at work, the user asks for a second run.
+  const third = ws.start(["run", ws.root, "--stand-in", S1_FIXTURES])
+  await until(() => ws.log().some((e) => e.event === "session started" && e.vector === "write-code" && e.kind === "work"), 60)
+  second = await ws.run(S1_FIXTURES)
+  said.push(await third.ended)
+  said.push(await ws.answer("yes"))
+  said.push(await ws.run(S1_FIXTURES))
+  last = await ws.run(S1_FIXTURES)
+  log = ws.log()
+}, 180_000)
+
+afterAll(clean)
+
+describe("S1 Set up and build the smallest product", () => {
+  it("the user's commands end as the scenario says", () => {
+    expect(said.map((s) => s.code), said.map((s) => s.out).join("\n---\n")).toEqual([0, 0, 0, 0, 0, 0, 0, 0, 0])
+    expect(said[0]?.out).toContain("is installed and verified")
+    expect(said[2]?.out).toContain("waits for your answer on place-ticket")
+    expect(said[4]?.out).toContain("waits for your answer on write-requirements")
+    expect(said[6]?.out).toContain("waits for your answer on write-code")
+    expect(said[8]?.out).toContain(`The work on the ticket ${ticket} is done`)
+  })
+
+  it("the second run was refused, since a run already worked on the only ticket", () => {
+    expect(second.code).toBe(2)
+    expect(second.out).toContain("refused before any step: a run already works on every active ticket")
+    const refused = log.filter((e) => e.event === "run ended" && e.ending === "refused")
+    expect(refused.map((e) => e.why)).toEqual(["held", "nothing"])
+    // The refusal came while the code's working session was under way.
+    const at = log.findIndex((e) => e.event === "run ended" && e.ending === "refused" && e.why === "held")
+    const started = log.findIndex((e) => e.event === "session started" && e.vector === "write-code" && e.kind === "work")
+    const returned = log.findIndex((e) => e.event === "session returned" && e.vector === "write-code" && e.kind === "work")
+    expect(started).toBeGreaterThan(-1)
+    expect(at).toBeGreaterThan(started)
+    expect(at).toBeLessThan(returned)
+  })
+
+  it("every question the user was asked is one the graph declares", () => {
+    const graph = methodGraph()
+    const asked = log.filter((e) => e.event === "user asked").map((e) => e.vector)
+    expect(asked).toEqual(S1_ASKED)
+    for (const name of asked) {
+      const v = graph.graph.vectors.find((x) => x.name === name)
+      expect(v?.decision, `${name} declares a decision`).toBeDefined()
+    }
+  })
+
+  it("every vector of the method's graph that applies is closed", () => {
+    const graph = methodGraph()
+    const closed = new Set(log.filter((e) => e.event === "vector closed" && e.ticket === ticket).map((e) => e.vector))
+    for (const v of graph.graph.vectors) expect(closed.has(v.name), `${v.name} is closed`).toBe(true)
+    // On main, with nothing left to build, a run starts no session and is refused.
+    expect(last.code).toBe(2)
+    expect(last.out).toContain("there is nothing to build")
+  })
+
+  it("the workspace holds the intent, the product definition, the requirements, the design, the tests and code that passes them, and the user's answers", () => {
+    const files = onMain(ws)
+    for (const path of S1_ASSETS) expect(files, path).toContain(path)
+    expect(testsPass(ws)).toBe(true)
+    for (const vector of S1_ASKED) {
+      const path = `.stdo-builder/answers/${vector}.json`
+      expect(files, path).toContain(path)
+      expect(JSON.parse(ws.git(["show", `main:${path}`])).says).toBe("yes")
+    }
+  })
+
+  it("the ticket lies in the done lane on main, and its branch is merged", async () => {
+    expect(ws.board()).toEqual({ backlog: [], active: [], done: [ticket] })
+    expect(ws.git(["show", `main:.ai-workspace/tickets/completed/${ticket}.md`])).toContain(S1_TICKET)
+    expect(await ws.gitSays(["merge-base", "--is-ancestor", `stdo/${ticket}`, "main"])).toBe(0)
+    expect(ws.git(["rev-list", "--merges", "main"]).trim().split("\n")).toHaveLength(1)
+  })
+
+  it("the event log names every step", () => {
+    const named = new Set(log.flatMap((e) => (e.commit === undefined ? [] : [e.commit])))
+    const commits = ws.git(["rev-list", "main"]).trim().split("\n")
+    for (const c of commits) expect(named.has(c), `commit ${c} is named in the log`).toBe(true)
+    const graph = methodGraph()
+    for (const v of graph.graph.vectors) {
+      expect(log.some((e) => e.event === "session started" && e.vector === v.name && e.kind === "work"), `a working session on ${v.name}`).toBe(true)
+      if (v.evaluation !== undefined) expect(log.some((e) => e.event === "session started" && e.vector === v.name && e.kind === "evaluation"), `an evaluation of ${v.name}`).toBe(true)
+    }
+    const started = log.filter((e) => e.event === "session started").length
+    const ended = log.filter((e) => e.event === "session returned" || e.event === "session failed").length
+    expect(ended).toBe(started)
+    const runs = log.filter((e) => e.event === "run started").length
+    expect(log.filter((e) => e.event === "run ended")).toHaveLength(runs)
+  })
+})

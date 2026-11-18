@@ -107,6 +107,8 @@ export const answer = (ws: Workspace, says: "yes" | "no", reason: string | undef
       }
       const commit = yield* (yield* Git).commit(checkout, `answer: ${says} to ${v.name}`, paths)
       if (commit !== undefined) yield* note(ws.root, { event: "commit made", ticket, vector: v.name, commit, why: "the user's answer" })
+      // The user is asked only when every other outcome passes, so an answer of yes closes the vector.
+      if (says === "yes") yield* note(ws.root, { event: "vector closed", ticket, vector: v.name, why: "the user accepted it, and its other checks pass" })
       return { answered: ticket, vector: v.name, says, paths } satisfies Answered
     }))
     return held === "held" ? { refused: `A run is at work on the ticket ${ticket}. Answer when it has ended.` } : held.done

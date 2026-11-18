@@ -36,7 +36,7 @@ export class Git extends Context.Service<Git, {
   readonly checkoutOf: (repository: string, line: string, from: string, checkout: string) => Effect.Effect<void, GitRefused>
   readonly merge: (folder: string, from: string, message: string, fastForward: boolean) => Effect.Effect<Merged, GitRefused>
   readonly holdsAll: (folder: string, name: string) => Effect.Effect<boolean, GitRefused>
-  readonly changedLines: (folder: string, from: string, to: string) => Effect.Effect<readonly { readonly path: string; readonly lines: number }[], GitRefused>
+  readonly changedLines: (folder: string, from: string, to?: string) => Effect.Effect<readonly { readonly path: string; readonly lines: number }[], GitRefused>
   readonly linesNamed: (folder: string, prefix: string) => Effect.Effect<readonly string[], GitRefused>
   readonly mergesOn: (folder: string, line: string) => Effect.Effect<readonly { readonly commit: string; readonly parents: readonly string[] }[], GitRefused>
 }>()("stdo-builder/Git") {}

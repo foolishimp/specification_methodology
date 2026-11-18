@@ -30,10 +30,11 @@
       "expect": null
     }
   ],
-  "skips": [
+  "elsewhere": [
     {
       "covers": ["REQ-ALG-001 law 1", "REQ-ALG-001 acceptance 1"],
-      "why": "Identities are computed by content addressing (C1) over git, which is built in phase 2; this phase reads them as given."
+      "in": "kit_effects.test.ts",
+      "says": "Identities are computed by content addressing (C1) over git; a test in a new repository in a temporary folder shows them."
     }
   ]
 }

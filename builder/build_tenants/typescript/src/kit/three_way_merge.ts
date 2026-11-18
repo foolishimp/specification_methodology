@@ -120,9 +120,9 @@ export const merge = (folder: string, from: string, message: string, fastForward
 export const holdsAll = (folder: string, name: string): Effect.Effect<boolean, LineRefused, Spawner> =>
   git(folder, ["merge-base", "--is-ancestor", name, "HEAD"]).pipe(Effect.map((o) => o.code === 0))
 
-/** The files that differ between two commits, with how many lines of each were added or taken out. */
-export const changedLines = (folder: string, from: string, to: string): Effect.Effect<readonly { readonly path: string; readonly lines: number }[], LineRefused, Spawner> =>
-  must(folder, ["diff", "--numstat", "--no-renames", "-z", from, to]).pipe(
+/** The files that differ between two commits, or over a range such as `a...b`, with how many lines of each were added or taken out. */
+export const changedLines = (folder: string, from: string, to?: string): Effect.Effect<readonly { readonly path: string; readonly lines: number }[], LineRefused, Spawner> =>
+  must(folder, ["diff", "--numstat", "--no-renames", "-z", from, ...(to === undefined ? [] : [to])]).pipe(
     Effect.map((out) =>
       parts(out).map((entry) => {
         const [added = "0", removed = "0", ...path] = entry.split("\t")

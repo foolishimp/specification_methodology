@@ -1,0 +1,224 @@
+/**
+ * The driver of the scenarios (REQ-VERIFY-002): it builds the product into a
+ * folder of its own, makes a new empty workspace in a temporary folder outside
+ * this repository, and drives the command-line program as the user would, with
+ * the stand-in agent. It reads what a scenario judges from the workspace: its
+ * files, its git history and the event log. Every git command it runs is
+ * against that temporary workspace.
+ *
+ * @uses C14 C5 C6 C7
+ * @is REQ-VERIFY-002
+ */
+import { execFile, execFileSync, spawn } from "node:child_process"
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs"
+import { homedir, tmpdir } from "node:os"
+import { dirname, join } from "node:path"
+import { fileURLToPath } from "node:url"
+import { fieldsOf } from "../src/kit/lossless_encoding.js"
+import { well_formed, type WellFormed } from "../src/algorithms/well_formed.js"
+
+export const tenant = join(dirname(fileURLToPath(import.meta.url)), "..")
+export const S1_FIXTURES = join(tenant, "tests", "fixtures", "stand-in", "s1")
+
+/** The ticket of S1: one paragraph saying what the product is to do. */
+export const S1_TICKET = "Hello is a command-line program. Run with no arguments, it prints the line hello, world and exits with code 0."
+
+export interface Said {
+  readonly code: number
+  readonly out: string
+}
+
+export interface LogEntry {
+  readonly at: string
+  readonly event: string
+  readonly run?: string
+  readonly ticket?: string
+  readonly vector?: string
+  readonly kind?: string
+  readonly ending?: string
+  readonly why?: string
+  readonly commit?: string
+  readonly path?: string
+  readonly result?: string
+  readonly files?: readonly string[]
+}
+
+const made: string[] = []
+
+/** A new folder outside this repository, removed by `clean`. */
+export function temporary(prefix: string): string {
+  const f = realpathSync(mkdtempSync(join(tmpdir(), prefix)))
+  made.push(f)
+  return f
+}
+
+export function clean(): void {
+  for (const f of made.splice(0)) rmSync(f, { recursive: true, force: true })
+}
+
+/** Builds the product, as its release would hold it, into a folder of the tenant's ignored `dist/`. */
+export function build(): string {
+  mkdirSync(join(tenant, "dist"), { recursive: true })
+  const out = mkdtempSync(join(tenant, "dist", "scenario-"))
+  made.push(out)
+  execFileSync(join(tenant, "node_modules", ".bin", "tsc"), ["--outDir", out], { cwd: tenant, stdio: "pipe" })
+  mkdirSync(join(out, "src", "method"), { recursive: true })
+  for (const f of ["graph.json", "registry.json"]) cpSync(join(tenant, "src", "method", f), join(out, "src", "method", f))
+  return join(out, "src", "programs", "cli.js")
+}
+
+/** The environment of the user's shell: the method's release manager on the path, and git told of no user's settings. */
+function environment(): NodeJS.ProcessEnv {
+  const config = join(temporary("stdo-builder-git-"), "gitconfig")
+  writeFileSync(config, "")
+  const env: NodeJS.ProcessEnv = {
+    ...process.env,
+    PATH: `${join(homedir(), ".local", "bin")}:${process.env.PATH ?? ""}`,
+    GIT_CONFIG_GLOBAL: config,
+    GIT_CONFIG_NOSYSTEM: "1"
+  }
+  for (const name of ["GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_OBJECT_DIRECTORY", "GIT_COMMON_DIR"]) delete env[name]
+  return env
+}
+
+export interface Running {
+  readonly pid: number
+  readonly ended: Promise<Said>
+  kill(): void
+}
+
+export class Workspace {
+  readonly root: string
+  readonly env: NodeJS.ProcessEnv
+  constructor(readonly cli: string) {
+    this.root = temporary("stdo-builder-s-")
+    this.env = environment()
+  }
+
+  /** Starts the command-line program with these words, as the user would at a terminal. */
+  start(args: readonly string[]): Running {
+    const child = spawn(process.execPath, [this.cli, ...args], { cwd: this.root, env: this.env, stdio: ["ignore", "pipe", "pipe"] })
+    let out = ""
+    child.stdout.on("data", (d: Buffer) => (out += d.toString()))
+    child.stderr.on("data", (d: Buffer) => (out += d.toString()))
+    const ended = new Promise<Said>((done) => child.on("close", (code, signal) => done({ code: code ?? (signal === null ? -1 : 128), out })))
+    return { pid: child.pid ?? -1, ended, kill: () => child.kill("SIGKILL") }
+  }
+
+  command(args: readonly string[]): Promise<Said> {
+    return this.start(args).ended
+  }
+
+  setup = (): Promise<Said> => this.command(["setup", this.root, "--name", "Hello"])
+  ticket = (words: string): Promise<Said> => this.command(["ticket", this.root, words])
+  run = (fixtures: string): Promise<Said> => this.command(["run", this.root, "--stand-in", fixtures])
+  answer = (says: "yes" | "no", reason?: string): Promise<Said> =>
+    this.command(["answer", this.root, says, ...(reason === undefined ? [] : ["--reason", reason])])
+  show = (): Promise<Said> => this.command(["show", this.root])
+
+  path(...parts: string[]): string {
+    return join(this.root, ...parts)
+  }
+  read(...parts: string[]): string | undefined {
+    const p = this.path(...parts)
+    return existsSync(p) ? readFileSync(p, "utf8") : undefined
+  }
+  /** git in the workspace, which is a repository of its own in a temporary folder. */
+  git(args: readonly string[]): string {
+    return execFileSync("git", ["-C", this.root, ...args], { env: this.env, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] })
+  }
+  gitSays(args: readonly string[]): Promise<number> {
+    return new Promise((done) => execFile("git", ["-C", this.root, ...args], { env: this.env }, (e) => done(e === null ? 0 : typeof e.code === "number" ? e.code : 1)))
+  }
+  log(): LogEntry[] {
+    const text = this.read(".stdo-builder", "local", "events.log") ?? ""
+    return text.split("\n").filter((l) => l !== "").map((l) => JSON.parse(l) as LogEntry)
+  }
+  /** The tickets on main's board, by lane. */
+  board(): { readonly backlog: string[]; readonly active: string[]; readonly done: string[] } {
+    const lane = (name: string) =>
+      this.git(["ls-tree", "--name-only", `main:.ai-workspace/tickets/${name}/`]).split("\n").filter((l) => l.endsWith(".md")).map((l) => l.slice(0, -3))
+    const safe = (name: string) => {
+      try {
+        return lane(name)
+      } catch {
+        return []
+      }
+    }
+    return { backlog: safe("backlog"), active: safe("active"), done: safe("completed") }
+  }
+  checkout(ticket: string, ...parts: string[]): string {
+    return this.path(".stdo-builder", "local", "checkouts", ticket, ...parts)
+  }
+}
+
+/** Waits until `ready` holds, looking every tenth of a second. */
+export async function until(ready: () => boolean, seconds: number): Promise<void> {
+  const end = Date.now() + seconds * 1000
+  while (!ready()) {
+    if (Date.now() > end) throw new Error("waited too long")
+    await new Promise((r) => setTimeout(r, 100))
+  }
+}
+
+/** A copy of the S1 fixtures, changed as a scenario needs. */
+export function fixturesLike(change: (folder: string) => void): string {
+  const f = join(temporary("stdo-builder-fx-"), "fixtures")
+  cpSync(S1_FIXTURES, f, { recursive: true })
+  change(f)
+  return f
+}
+
+export const write = (path: string, text: string): void => {
+  mkdirSync(dirname(path), { recursive: true })
+  writeFileSync(path, text)
+}
+
+/** The method's graph, as the product reads it. */
+export function methodGraph(): WellFormed {
+  const v = well_formed(readFileSync(join(tenant, "src", "method", "graph.json"), "utf8"), readFileSync(join(tenant, "src", "method", "registry.json"), "utf8"))
+  if (!("yes" in v)) throw new Error("the method's graph is not well formed")
+  return v.yes
+}
+
+export const ticketFields = (text: string): ReadonlyMap<string, string> => fieldsOf(text)
+
+/** S1 up to where the user has answered on the requirements: set-up, the ticket, two runs and two answers. */
+export async function s1ToRequirements(ws: Workspace, fixtures: string): Promise<{ readonly said: Said[]; readonly ticket: string }> {
+  const said: Said[] = []
+  said.push(await ws.setup())
+  said.push(await ws.ticket(S1_TICKET))
+  const ticket = /The ticket (\S+) is written/.exec(said[1]?.out ?? "")?.[1] ?? ""
+  said.push(await ws.run(fixtures))
+  said.push(await ws.answer("yes"))
+  said.push(await ws.run(fixtures))
+  said.push(await ws.answer("yes"))
+  return { said, ticket }
+}
+
+/** The answers the user gave in S1, by vector: the decisions the graph declares in force for small work. */
+export const S1_ASKED = ["place-ticket", "write-requirements", "write-code"]
+
+/** The files S1 leaves on main: the intent, the product definition, the requirements, the design, the tests and the code. */
+export const S1_ASSETS = [
+  "specification/INTENT.md",
+  "specification/PRODUCT.md",
+  "specification/requirements/HELLO.md",
+  "build_tenants/main/design/DESIGN.md",
+  "build_tenants/main/tests/run.sh",
+  "build_tenants/main/tests/hello.test.sh",
+  "build_tenants/main/code/hello.sh"
+]
+
+/** What main holds, by path. */
+export const onMain = (ws: Workspace): readonly string[] => ws.git(["ls-tree", "-r", "--name-only", "main"]).split("\n").filter((l) => l !== "")
+
+/** Whether the tests on main pass, run as the graph's check runs them, in the workspace. */
+export const testsPass = (ws: Workspace): boolean => {
+  try {
+    execFileSync("sh", ["build_tenants/main/tests/run.sh"], { cwd: ws.root, env: ws.env, stdio: "pipe" })
+    return true
+  } catch {
+    return false
+  }
+}

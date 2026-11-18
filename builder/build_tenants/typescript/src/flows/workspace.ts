@@ -96,7 +96,7 @@ export const defaultSettings = (definition: string): Settings => ({
     claude: [
       "claude",
       "-p",
-      "Read the brief at {brief}. It names what you need, what you are to produce and the checks that will be run. Do that work in this folder.",
+      "Read the brief at {brief}. It names what you need, what you are to produce and the checks that will be run; for an evaluation, the findings to write and the verdict file, which holds {\"verdict\": \"yes\"} or {\"verdict\": \"no\"}. Do that work in this folder.",
       "--permission-mode",
       "acceptEdits",
       "--allowedTools",

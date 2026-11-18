@@ -2,8 +2,8 @@
  * The one runner for the algorithms' cases (REQ-VERIFY-004). Each case file
  * under `cases/` states inputs and the output worked out by hand from the
  * requirement, and names the law or acceptance line it covers. The runner
- * refuses a law or acceptance line of the requirements with no case or named
- * skip, runs every case twice (the same inputs give the same output), and
+ * refuses a law or acceptance line of the requirements with no case, named
+ * skip or named test elsewhere, runs every case twice (the same inputs give the same output), and
  * checks that no input was changed.
  *
  * @uses C3 C4 C14
@@ -249,6 +249,12 @@ for (const { file, data } of files) {
       })
     }
     for (const s of (data.skips ?? []) as J[]) it.skip(`${s.covers.join("; ")}: ${s.why}`, () => {})
+    // A line shown by a test elsewhere: that test names each line it covers.
+    for (const e of (data.elsewhere ?? []) as J[]) {
+      it(`${e.covers.join("; ")}: ${e.says} (${e.in})`, () => {
+        for (const tag of e.covers as string[]) expect(text("tests", e.in), `${e.in} names no test of ${tag}`).toContain(tag)
+      })
+    }
   })
 }
 
@@ -271,7 +277,7 @@ describe("every law and acceptance line of the algorithms has a case or a named 
     else if (line.trim() !== "" && !line.startsWith("  ")) mode = undefined
   }
   const deferred = new Set(["REQ-ALG-013"])
-  const covered = new Set(files.flatMap(({ data }) => [...data.cases, ...(data.skips ?? [])].flatMap((c: J) => c.covers as string[])))
+  const covered = new Set(files.flatMap(({ data }) => [...data.cases, ...(data.skips ?? []), ...(data.elsewhere ?? [])].flatMap((c: J) => c.covers as string[])))
   const due = lines.filter((tag) => !deferred.has(tag.split(" ")[0] ?? ""))
   it("reads the laws and acceptance lines", () => {
     expect(due.length).toBeGreaterThan(20)
