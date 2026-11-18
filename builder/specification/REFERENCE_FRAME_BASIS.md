@@ -35,6 +35,41 @@ A build is correct when it returns what each algorithm returns.
 | Writer | One at a time. Writes within the territory a task names, inside `builder/` only. | Change the intent or the product definition. Accept its own work. |
 | Reviewer | Reads a finished piece of work that it did not write, at the end of a phase. States what it tested the meaning against. | Repair what it reviews. Stand in for the product owner's acceptance. |
 
+## Review findings
+
+A reviewer works as quality assurance under the method's review rules. For
+each review that has findings it writes one bug report, in the commentary
+folder, with one entry for each finding: an identity, a severity, the exact
+thing reviewed, the claim it breaks, where, and evidence a reader can follow
+to it. A review with no findings writes no report.
+
+Severity is the reviewer's grade of the consequence, on the method's scale of
+1, the highest, to 5:
+
+| Severity | Consequence |
+|---|---|
+| 1 | Critical loss of the outcome, or of safety, authority or integrity |
+| 2 | Major failure of essential behaviour, with no adequate way round it |
+| 3 | Material but bounded. The reviewer states what depends on it |
+| 4 | Limited and local, with a practical way round it |
+| 5 | Minor |
+
+The Executive then decides, for each finding, its priority, its owner and
+what is done with it, and keeps that in a table of bug items with the work
+that was reviewed. The reviewer's severity is never changed. An item is open,
+then fixed, with the commit and a test that failed before the repair and
+passes after it, then verified.
+
+A fresh reviewer checks a repair again only where the repair touches a guard
+rail, has no such test, or the first review left part of its subject
+unread. Otherwise the test verifies it.
+
+A break of one of the intent's guard rails is a hard stop: no priority waives
+it. A phase does not close with an item of severity 1 or 2 open.
+
+The reviewer hands back to the Executive its verdict, the count of findings at
+each severity, and the entries of severity 1 and 2. The rest is in the report.
+
 ## Acceptance
 
 A specification page is accepted only by the product owner's own statement. A
