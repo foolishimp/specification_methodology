@@ -24,7 +24,7 @@ product acts as a user of it."
 
 After set-up the workspace holds a definition file that selects the method
 release by its exact identity, and the places for the goals, the intent, the
-product definition and the requirements.
+product definition, the requirements and the tickets.
 
 Acceptance:
 
@@ -50,16 +50,18 @@ From: product definition, "Set up"; intent, guard rail 4.
 
 Set-up works on an empty folder and on a folder that already holds files. It
 does not change, move or delete a file that was there before it ran, other than
-adding to an event log that is already there.
+adding to an event log that is already there. Over an existing system, the
+definition file names the places where that system's files already are.
 
 Acceptance:
 
 - After set-up on a folder with files, every other file that existed before is
-  byte-identical.
+  byte-identical and in the same place.
 - Where a file that set-up would write already exists, set-up reports it and
   does not overwrite it.
 
-From: intent, guard rail 2.
+From: product definition, "Set up", "an existing system, which is left where it
+is"; intent, guard rail 2.
 
 ### REQ-SETUP-005 Set-up is recorded and can be run again
 
@@ -85,3 +87,33 @@ Acceptance:
   and the method's release store.
 
 From: intent, guard rail 4.
+
+### REQ-SETUP-007 An agent in the workspace is told where the law is and how to run the product
+
+Set-up runs the method's own agent bootstrap, which writes the method's block
+into the agent instruction files the definition file names. Set-up adds to
+those files the commands that start a run and show where the work stands. It
+writes nothing there about how to do the work of a step.
+
+Acceptance:
+
+- An agent started in the workspace and asked in plain words to start a run,
+  and to say where the work stands, does both with no other instruction.
+- What set-up adds to those files is the same for every governed product.
+
+From: product definition, "Set up"; intent, guard rail 7; intent, outcome "The
+person using the product acts as a user of it."
+
+### REQ-SETUP-008 An existing system is brought under the method by its first ticket
+
+Where set-up finds a system with no specification, it opens a ticket to write
+the intent and the product definition of what is there, from the existing
+files, for the user to accept. No other ticket is built before that one is
+done. The requirements are written as later tickets call for them: each ticket
+adds the requirements of the part of the system it concerns.
+
+Acceptance:
+
+- Scenario S8 ends as it should.
+
+From: product definition, "Set up" and "Ask".

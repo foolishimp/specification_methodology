@@ -10,16 +10,17 @@ graph functions are written and published.
 ### REQ-GRAPH-001 A graph is declared in the graph language
 
 A graph declares its nodes and its vectors. For each vector it declares the
-assets it needs, the asset it produces, its checks, how many attempts and how
-much time are allowed, and whether it ends in a decision by the user. A
-vector's work is done by the agent.
+assets it needs, the asset it produces, its checks, whether it has an
+evaluation and against which assets, the constraints that bind the work, how
+many attempts and how much time are allowed, and whether it ends in a decision
+by the user. A vector's work is done by a session.
 
 Acceptance:
 
 - The method's graph is written in the graph language with nothing left to the
   framework's code.
 
-From: product definition, the terms "Graph", "Step" and "Graph language".
+From: product definition, the terms "Step", "Evaluation" and "Graph language".
 
 ### REQ-GRAPH-002 An asset is declared by where it is in the workspace
 

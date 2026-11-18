@@ -11,11 +11,14 @@ the framework may run.
 
 Each graph function the framework may run has one entry in the registry. The
 entry gives its name, the vector it carries out and what it is for, in one
-sentence. The framework runs no graph function that is not listed.
+sentence. The framework runs no graph function that is not listed. A graph
+names a graph function and does not hold a copy of one.
 
 Acceptance:
 
 - Every entry has all three, and no two entries have the same name.
+- The method's graph and the graph of scenario S6 name at least one graph
+  function in common.
 
 From: product definition, the terms "Graph function" and "Registry".
 

@@ -12,7 +12,8 @@ compose other graph functions.
 A graph function may carry out its vector through inner vectors, each with its
 own graph function and its own checks. How the inner vectors are arranged is
 written in the graph language, and that is called an arrangement. The outer
-vector is still closed only by its own checks.
+vector is still closed only by its own checks. Each step of an inner vector
+appears in the event log as any other step does.
 
 Acceptance:
 
