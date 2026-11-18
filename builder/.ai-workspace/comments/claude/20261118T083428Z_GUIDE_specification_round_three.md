@@ -9,8 +9,8 @@ owner's words from earlier months still holds.
 commits that touch nothing else: `3b8a0de1e` and `dc2218310` (one library,
 instanced four ways), `79753d233` (a single address space; the workspace named
 by a URI) and `d556398bc` (a ticket is a work order; the simplest ticket). The
-three commits of round two also stand. A fifth, of the board and the branches,
-is named in the section "The ticket board" below. The intent is unchanged.
+three commits of round two also stand. A fifth, `0247cb97c`, says several
+tickets may be active at once, each on a branch. The intent is unchanged.
 Nothing is accepted on the owner's behalf.
 
 ## What changed
