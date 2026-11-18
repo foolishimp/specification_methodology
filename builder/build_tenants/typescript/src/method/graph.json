@@ -1,0 +1,307 @@
+{
+  "term": "workflow",
+  "nodes": [
+    {
+      "name": "intent",
+      "place": "specification/INTENT.md",
+      "state": "states what is to be built and why, and is accepted by the user"
+    },
+    {
+      "name": "product",
+      "place": "specification/PRODUCT.md",
+      "state": "defines the product within the intent, and is accepted by the user"
+    },
+    {
+      "name": "requirements",
+      "place": "specification/requirements",
+      "state": "states what the product must do, and is accepted by the user"
+    },
+    {
+      "name": "design",
+      "place": "build_tenants/main/design",
+      "state": "says how the accepted requirements are met, and is evaluated against them"
+    },
+    {
+      "name": "tests",
+      "place": "build_tenants/main/tests",
+      "state": "exercises the product from end to end as a user would, and is evaluated against the accepted requirements"
+    },
+    {
+      "name": "code",
+      "place": "build_tenants/main/code",
+      "state": "passes the tests, is evaluated against the accepted requirements, and is accepted by the user"
+    }
+  ],
+  "vectors": [
+    {
+      "name": "place-ticket",
+      "first": true,
+      "needs": [],
+      "result": [
+        "The ticket says its kind (kind), its class of change (class), the node at which the work enters (enters) and whether it is small work, whose whole specification the user can accept in one decision (small: yes or no); or that it cannot be placed, and why.",
+        "Every word the user wrote in the ticket is unchanged."
+      ],
+      "checks": [
+        {
+          "name": "the ticket says its kind",
+          "run": {
+            "kind": "ticket_field",
+            "field": "kind"
+          }
+        },
+        {
+          "name": "the ticket says its class",
+          "run": {
+            "kind": "ticket_field",
+            "field": "class"
+          }
+        },
+        {
+          "name": "the ticket says where it enters",
+          "run": {
+            "kind": "ticket_field",
+            "field": "enters"
+          }
+        },
+        {
+          "name": "the ticket says whether it is small",
+          "run": {
+            "kind": "ticket_field",
+            "field": "small"
+          }
+        },
+        {
+          "name": "the user's words are kept",
+          "run": {
+            "kind": "ticket_kept"
+          }
+        }
+      ],
+      "decision": {},
+      "function": {
+        "term": "reference",
+        "name": "place-ticket"
+      }
+    },
+    {
+      "name": "write-intent",
+      "produces": "intent",
+      "needs": [],
+      "result": [
+        "The intent states what is to be built and why, in the user's terms."
+      ],
+      "checks": [
+        {
+          "name": "the intent is there",
+          "run": {
+            "kind": "exists"
+          }
+        }
+      ],
+      "decision": {
+        "when": {
+          "name": "the work is not small",
+          "run": {
+            "kind": "ticket_field",
+            "field": "small",
+            "is_not": "yes"
+          }
+        }
+      },
+      "function": {
+        "term": "reference",
+        "name": "write-intent"
+      }
+    },
+    {
+      "name": "write-product",
+      "produces": "product",
+      "needs": [
+        "intent"
+      ],
+      "result": [
+        "The product definition states the product's boundary, its terms and what it does, within the intent."
+      ],
+      "checks": [
+        {
+          "name": "the product definition is there",
+          "run": {
+            "kind": "exists"
+          }
+        }
+      ],
+      "decision": {
+        "when": {
+          "name": "the work is not small",
+          "run": {
+            "kind": "ticket_field",
+            "field": "small",
+            "is_not": "yes"
+          }
+        }
+      },
+      "function": {
+        "term": "reference",
+        "name": "write-product"
+      }
+    },
+    {
+      "name": "write-requirements",
+      "produces": "requirements",
+      "needs": [
+        "intent",
+        "product"
+      ],
+      "result": [
+        "Each requirement has a name of the form REQ-<FAMILY>-<NUMBER> and says what the product must do.",
+        "A requirement that is put off says Deferred in its own section."
+      ],
+      "checks": [
+        {
+          "name": "the requirements are there",
+          "run": {
+            "kind": "exists"
+          }
+        }
+      ],
+      "decision": {},
+      "function": {
+        "term": "reference",
+        "name": "write-requirements"
+      }
+    },
+    {
+      "name": "write-design",
+      "produces": "design",
+      "needs": [
+        "requirements"
+      ],
+      "result": [
+        "The design says how each requirement that is not deferred is met, and names it."
+      ],
+      "checks": [
+        {
+          "name": "the design is there",
+          "run": {
+            "kind": "exists"
+          }
+        },
+        {
+          "name": "the design names every requirement and no other",
+          "run": {
+            "kind": "traced",
+            "pattern": "REQ-[A-Z]+-[0-9]+",
+            "from": "requirements",
+            "into": "design",
+            "deferred": "Deferred"
+          }
+        }
+      ],
+      "evaluation": {
+        "against": [
+          "requirements"
+        ],
+        "findings": "build_tenants/main/evaluations/design/findings.md",
+        "verdict": "build_tenants/main/evaluations/design/verdict.json"
+      },
+      "function": {
+        "term": "reference",
+        "name": "write-design"
+      }
+    },
+    {
+      "name": "write-tests",
+      "produces": "tests",
+      "needs": [
+        "requirements"
+      ],
+      "result": [
+        "The tests are written from the accepted requirements and exercise the product from end to end, as a user of it would.",
+        "Each test names the requirements it tests.",
+        "build_tenants/main/tests/run.sh runs every test and exits with zero only when all pass."
+      ],
+      "checks": [
+        {
+          "name": "the tests are there",
+          "run": {
+            "kind": "exists"
+          }
+        },
+        {
+          "name": "the tests name every requirement and no other",
+          "run": {
+            "kind": "traced",
+            "pattern": "REQ-[A-Z]+-[0-9]+",
+            "from": "requirements",
+            "into": "tests",
+            "deferred": "Deferred"
+          }
+        }
+      ],
+      "evaluation": {
+        "against": [
+          "requirements"
+        ],
+        "findings": "build_tenants/main/evaluations/tests/findings.md",
+        "verdict": "build_tenants/main/evaluations/tests/verdict.json"
+      },
+      "function": {
+        "term": "reference",
+        "name": "write-tests"
+      }
+    },
+    {
+      "name": "write-code",
+      "produces": "code",
+      "needs": [
+        "requirements",
+        "design",
+        "tests"
+      ],
+      "result": [
+        "The code passes the tests.",
+        "The code names the requirements it carries out."
+      ],
+      "checks": [
+        {
+          "name": "the code is there",
+          "run": {
+            "kind": "exists"
+          }
+        },
+        {
+          "name": "the tests pass",
+          "run": {
+            "kind": "command",
+            "argv": [
+              "sh",
+              "build_tenants/main/tests/run.sh"
+            ]
+          }
+        },
+        {
+          "name": "the code names every requirement and no other",
+          "run": {
+            "kind": "traced",
+            "pattern": "REQ-[A-Z]+-[0-9]+",
+            "from": "requirements",
+            "into": "code",
+            "deferred": "Deferred"
+          }
+        }
+      ],
+      "evaluation": {
+        "against": [
+          "requirements"
+        ],
+        "findings": "build_tenants/main/evaluations/code/findings.md",
+        "verdict": "build_tenants/main/evaluations/code/verdict.json"
+      },
+      "decision": {},
+      "function": {
+        "term": "reference",
+        "name": "write-code"
+      }
+    }
+  ]
+}

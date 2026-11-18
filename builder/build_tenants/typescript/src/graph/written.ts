@@ -1,0 +1,155 @@
+/**
+ * The written form of graphs and registries: data a person can read, read and
+ * written through the lossless encoding, with every term made by its
+ * constructor on the way in.
+ *
+ * @uses C14 C5
+ * @is REQ-GRAPH-002 REQ-GRAPH-004 REQ-GRAPH-005
+ */
+import {
+  count,
+  later,
+  list,
+  literal,
+  oneOf,
+  optional,
+  read,
+  record,
+  text,
+  write,
+  type Refusal,
+  type Shape
+} from "../kit/lossless_encoding.js"
+import { registry, type Registry } from "./registry.js"
+import {
+  reference,
+  sequence,
+  session,
+  TermRefused,
+  workflow,
+  type Check,
+  type Node,
+  type Term,
+  type Workflow
+} from "./terms.js"
+
+interface WrittenVector {
+  readonly name: string
+  readonly first?: true
+  readonly produces?: string
+  readonly needs: readonly string[]
+  readonly result: readonly string[]
+  readonly checks: readonly Check[]
+  readonly evaluation?: { readonly against: readonly string[]; readonly findings: string; readonly verdict: string }
+  readonly decision?: { readonly when?: Check }
+  readonly condition?: Check
+  readonly attempts?: number
+  readonly minutes?: number
+  readonly function: WrittenTerm
+}
+type WrittenTerm =
+  | { readonly term: "session" }
+  | { readonly term: "sequence"; readonly terms: readonly WrittenTerm[] }
+  | { readonly term: "workflow"; readonly nodes: readonly Node[]; readonly vectors: readonly WrittenVector[] }
+  | { readonly term: "reference"; readonly name: string }
+
+const RunShape = oneOf([
+  record({ kind: literal("exists") }),
+  record({ kind: literal("command"), argv: list(text) }),
+  record({ kind: literal("ticket_field"), field: text, is: optional(text), is_not: optional(text) }),
+  record({ kind: literal("ticket_kept") }),
+  record({ kind: literal("traced"), pattern: text, from: text, into: text, deferred: text })
+])
+const CheckShape = record({ name: text, run: RunShape })
+const NodeShape = record({ name: text, place: text, state: text, given: optional(literal(true)) })
+const VectorShape: Shape<WrittenVector> = record({
+  name: text,
+  first: optional(literal(true)),
+  produces: optional(text),
+  needs: list(text),
+  result: list(text),
+  checks: list(CheckShape),
+  evaluation: optional(record({ against: list(text), findings: text, verdict: text })),
+  decision: optional(record({ when: optional(CheckShape) })),
+  condition: optional(CheckShape),
+  attempts: optional(count),
+  minutes: optional(count),
+  function: later((): Shape<WrittenTerm> => TermShape)
+})
+const TermShape: Shape<WrittenTerm> = oneOf([
+  record({ term: literal("session") }),
+  record({ term: literal("sequence"), terms: list(later((): Shape<WrittenTerm> => TermShape)) }),
+  record({ term: literal("workflow"), nodes: list(NodeShape), vectors: list(VectorShape) }),
+  record({ term: literal("reference"), name: text })
+])
+const RegistryShape = record({
+  entries: list(
+    record({ name: text, needs: list(text), produces: list(text), purpose: text, definition: TermShape })
+  )
+})
+
+/** Why a written graph or registry was refused: the kind of fault, where, and what it says. */
+export interface Fault {
+  readonly fault: TermRefused["fault"]
+  readonly where: string
+  readonly says: string
+}
+
+function build(t: WrittenTerm): Term {
+  switch (t.term) {
+    case "session":
+      return session()
+    case "sequence":
+      return sequence(t.terms.map(build))
+    case "reference":
+      return reference(t.name)
+    case "workflow":
+      return workflow(t.nodes, t.vectors.map((v) => ({ ...v, function: build(v.function) })))
+  }
+}
+
+/** A refusal inside a check is a check that does not say what runs it; in a registry outside a definition, a fault of the registry; else a term. */
+function faultsOf(refused: readonly Refusal[], outside: "terms" | "registry"): readonly Fault[] {
+  return refused.map(({ at, says }) => ({
+    fault: at.includes("run") ? "checks" : outside === "registry" && !at.includes("definition") ? "registry" : "terms",
+    where: at.length === 0 ? "the whole" : at.map((key, i) => (typeof key === "number" ? `[${key}]` : i === 0 ? key : `.${key}`)).join(""),
+    says
+  }))
+}
+
+function made<T>(make: () => T): { readonly value: T } | { readonly faults: readonly Fault[] } {
+  try {
+    return { value: make() }
+  } catch (error) {
+    if (error instanceof TermRefused) return { faults: [{ fault: error.fault, where: error.where, says: error.says }] }
+    throw error
+  }
+}
+
+/** Reads a governing graph, which is a workflow. */
+export function readGraph(written: string): { readonly graph: Workflow } | { readonly faults: readonly Fault[] } {
+  const got = read(TermShape, written)
+  if ("refused" in got) return { faults: faultsOf(got.refused, "terms") }
+  const term = made(() => build(got.value))
+  if ("faults" in term) return term
+  if (term.value.term !== "workflow") {
+    return { faults: [{ fault: "terms", where: "the whole", says: "a governing graph is a workflow" }] }
+  }
+  return { graph: term.value }
+}
+
+export function readRegistry(written: string): { readonly registry: Registry } | { readonly faults: readonly Fault[] } {
+  const got = read(RegistryShape, written)
+  if ("refused" in got) return { faults: faultsOf(got.refused, "registry") }
+  const value = got.value
+  const r = made(() => registry(value.entries.map((entry) => ({ ...entry, definition: build(entry.definition) }))))
+  return "faults" in r ? r : { registry: r.value }
+}
+
+export function writeGraph(graph: Term): string {
+  return write(TermShape, graph)
+}
+
+export function writeRegistry(r: Registry): string {
+  return write(RegistryShape, { entries: r.entries })
+}

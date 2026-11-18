@@ -1,0 +1,239 @@
+/**
+ * The terms of the graph language (a session, a sequence, a workflow and a
+ * reference), what a node and a vector declare, and the constructors that are
+ * the only way to make a term. A term that exists has been checked, is in
+ * normal form and cannot be changed.
+ *
+ * @uses C5
+ * @is REQ-GRAPH-001 REQ-GRAPH-002 REQ-GRAPH-003
+ */
+import { normal, type Shape } from "../kit/term_recursion.js"
+
+declare const made: unique symbol
+/** Only this module's constructors give a value this mark. */
+interface Made {
+  readonly [made]: true
+}
+
+/** A node names an asset by its place in the workspace and the state it must be in. */
+export interface Node {
+  readonly name: string
+  readonly place: string
+  readonly state: string
+  /** A given asset is one no vector produces, such as a ticket the user writes. */
+  readonly given?: true
+}
+
+/** What runs a check. The kinds are the graph language's whole set. */
+export type Run =
+  /** The asset of the vector has at least one file. */
+  | { readonly kind: "exists" }
+  /** A command, run in the checkout; yes when it exits with zero. */
+  | { readonly kind: "command"; readonly argv: readonly string[] }
+  /** A field of the branch's ticket: present; or equal to `is`; or not equal to `is_not` (absent counts as not equal). */
+  | { readonly kind: "ticket_field"; readonly field: string; readonly is?: string; readonly is_not?: string }
+  /** Every line the user wrote in the branch's ticket, as main holds it, is still in it. */
+  | { readonly kind: "ticket_kept" }
+  /**
+   * Every name matching `pattern` in the asset `from` is named in the asset `into`, unless the part of
+   * `from` that states it says `deferred`; and `into` names none that `from` does not state.
+   */
+  | { readonly kind: "traced"; readonly pattern: string; readonly from: string; readonly into: string; readonly deferred: string }
+
+export interface Check {
+  readonly name: string
+  readonly run: Run
+}
+
+export interface Evaluation {
+  /** The assets the produced asset is judged against. */
+  readonly against: readonly string[]
+  /** Where the evaluating session writes its findings. */
+  readonly findings: string
+  /** Where the evaluating session writes its verdict. */
+  readonly verdict: string
+}
+
+export interface Decision {
+  /** The condition under which the decision is asked. Without one it is always asked. */
+  readonly when?: Check
+}
+
+/** What a vector declares (REQ-GRAPH-002). */
+export interface Vector {
+  readonly name: string
+  /** The first vector for a ticket. Its asset is the branch's ticket, and it declares no `produces`. */
+  readonly first?: true
+  /** The node of the asset it produces. Absent exactly when `first`. */
+  readonly produces?: string
+  readonly needs: readonly string[]
+  /** What must be true of the result. */
+  readonly result: readonly string[]
+  readonly checks: readonly Check[]
+  readonly evaluation?: Evaluation
+  readonly decision?: Decision
+  /** The condition under which the vector applies. Without one it always applies. */
+  readonly condition?: Check
+  readonly attempts?: number
+  readonly minutes?: number
+  readonly function: Term
+}
+
+export interface Session extends Made {
+  readonly term: "session"
+}
+export interface Sequence extends Made {
+  readonly term: "sequence"
+  readonly terms: readonly Term[]
+}
+export interface Workflow extends Made {
+  readonly term: "workflow"
+  readonly nodes: readonly Node[]
+  readonly vectors: readonly Vector[]
+}
+export interface Reference extends Made {
+  readonly term: "reference"
+  readonly name: string
+}
+export type Term = Session | Sequence | Workflow | Reference
+
+/** Why a term could not be made: the kind of fault, where it is, and what it says. */
+export class TermRefused extends Error {
+  constructor(
+    readonly fault: "terms" | "checks" | "places" | "registry",
+    readonly where: string,
+    readonly says: string
+  ) {
+    super(`${where}: ${says}`)
+  }
+}
+
+function freeze<T>(value: T): T {
+  if (typeof value === "object" && value !== null && !Object.isFrozen(value)) {
+    for (const inner of Object.values(value)) freeze(inner)
+    Object.freeze(value)
+  }
+  return value
+}
+
+/** A name of a node, a vector or a graph function: at least one character, and no white space. */
+export function isName(name: string): boolean {
+  return name !== "" && !/\s/.test(name)
+}
+
+/** A place is a path relative to the workspace: parts joined by "/", none empty, "." or "..". */
+export function isPlace(place: string): boolean {
+  return place.split("/").every((part) => part !== "" && part !== "." && part !== "..")
+}
+
+/** The place covers the path: the path is the place, or lies below it. */
+export function covers(place: string, path: string): boolean {
+  return path === place || path.startsWith(`${place}/`)
+}
+
+/** One of two places lies inside the other. */
+export function nests(a: string, b: string): boolean {
+  return covers(a, b) || covers(b, a)
+}
+
+/** The files of the workspace that a node covers (REQ-GRAPH-003). */
+export function covered(node: Node, files: readonly string[]): readonly string[] {
+  return files.filter((file) => covers(node.place, file))
+}
+
+function makeSequence(terms: readonly Term[]): Sequence {
+  return freeze({ term: "sequence", terms: [...terms] }) as unknown as Sequence
+}
+
+function makeWorkflow(nodes: readonly Node[], vectors: readonly Vector[]): Workflow {
+  return freeze({ term: "workflow", nodes: [...nodes], vectors: [...vectors] }) as unknown as Workflow
+}
+
+/** The shape of terms for the structural recursion, without following references. */
+export const termShape: Shape<Term> = {
+  parts: (term) =>
+    term.term === "sequence" ? term.terms : term.term === "workflow" ? term.vectors.map((v) => v.function) : [],
+  rebuild: (term, parts) => {
+    if (term.term === "sequence") {
+      return parts.length === term.terms.length && parts.every((p, i) => p === term.terms[i]) ? term : makeSequence(parts)
+    }
+    if (term.term === "workflow") {
+      if (parts.every((p, i) => p === term.vectors[i]?.function)) return term
+      return makeWorkflow(term.nodes, term.vectors.map((v, i) => ({ ...v, function: parts[i] ?? v.function })))
+    }
+    return term
+  },
+  isSequence: (term) => term.term === "sequence",
+  isInert: (term) =>
+    (term.term === "sequence" && term.terms.length === 0) || (term.term === "workflow" && term.vectors.length === 0)
+}
+
+export function session(): Session {
+  return freeze({ term: "session" }) as Session
+}
+
+/** A sequence, in normal form: inner sequences flattened and terms that do nothing dropped. */
+export function sequence(terms: readonly Term[]): Sequence {
+  return normal(termShape, makeSequence(terms)) as Sequence
+}
+
+export function reference(name: string): Reference {
+  if (!isName(name)) throw new TermRefused("terms", `reference '${name}'`, "is not a name")
+  return freeze({ term: "reference", name }) as Reference
+}
+
+function checkOf(check: Check, where: string): Check {
+  if (check.name.trim() === "") throw new TermRefused("checks", where, "has no name")
+  const run = check.run
+  if (run.kind === "ticket_field" && run.is !== undefined && run.is_not !== undefined) {
+    throw new TermRefused("checks", `${where} '${check.name}'`, "says both is and is_not")
+  }
+  if (run.kind === "command" && run.argv.length === 0) {
+    throw new TermRefused("checks", `${where} '${check.name}'`, "names no command")
+  }
+  return check
+}
+
+function vectorOf(v: Vector): Vector {
+  const where = `vector '${v.name}'`
+  for (const name of [v.name, ...(v.produces === undefined ? [] : [v.produces]), ...v.needs, ...(v.evaluation?.against ?? [])]) {
+    if (!isName(name)) throw new TermRefused("terms", where, `'${name}' is not a name`)
+  }
+  if ((v.first === true) === (v.produces !== undefined)) {
+    throw new TermRefused("terms", where, "must either be the first vector for a ticket or produce a node, and not both")
+  }
+  const names = new Set<string>()
+  for (const check of v.checks) {
+    checkOf(check, `check of ${where}`)
+    if (names.has(check.name)) throw new TermRefused("checks", where, `has two checks named '${check.name}'`)
+    names.add(check.name)
+  }
+  if (v.condition !== undefined) checkOf(v.condition, `condition of ${where}`)
+  if (v.decision?.when !== undefined) checkOf(v.decision.when, `decision of ${where}`)
+  if (v.evaluation !== undefined) {
+    for (const place of [v.evaluation.findings, v.evaluation.verdict]) {
+      if (!isPlace(place)) throw new TermRefused("places", where, `'${place}' is not a place in the workspace`)
+    }
+  }
+  return v
+}
+
+/** A workflow: nodes and the vectors between them, each vector with its own graph function. */
+export function workflow(nodes: readonly Node[], vectors: readonly Vector[]): Workflow {
+  const nodeNames = new Set<string>()
+  for (const node of nodes) {
+    if (!isName(node.name)) throw new TermRefused("terms", `node '${node.name}'`, "is not a name")
+    if (nodeNames.has(node.name)) throw new TermRefused("terms", `node '${node.name}'`, "is declared twice")
+    nodeNames.add(node.name)
+    if (!isPlace(node.place)) {
+      throw new TermRefused("places", `node '${node.name}'`, `'${node.place}' is not a place in the workspace`)
+    }
+  }
+  const vectorNames = new Set<string>()
+  for (const v of vectors) {
+    if (vectorNames.has(v.name)) throw new TermRefused("terms", `vector '${v.name}'`, "is declared twice")
+    vectorNames.add(v.name)
+    vectorOf(v)
+  }
+  return makeWorkflow(nodes, vectors)
+}

@@ -1,0 +1,126 @@
+/**
+ * `well_formed`: a governing graph and its registry, as written, are well
+ * formed, or the reasons they are not. Only a well-formed graph is ever
+ * traversed: the other algorithms take what this one gives.
+ *
+ * @uses C5 C6 C7 C14
+ * @is REQ-ALG-002
+ */
+import { onCycles } from "../kit/dependency_order.js"
+import type { Registry } from "../graph/registry.js"
+import { nests, type Node, type Vector, type Workflow } from "../graph/terms.js"
+import { resolution, workflows } from "../graph/walk.js"
+import { readGraph, readRegistry, type Fault } from "../graph/written.js"
+
+/**
+ * The six conditions, and a seventh: `needs` every needed asset is produced by another vector or given;
+ * `places` no asset's place lies inside another's; `checks` every check says what runs it; `registry` every
+ * graph function named is in the registry; `terms` every term is one the language has; `first` at most one
+ * first vector for a ticket; `cycle` no need and no name leads back to itself.
+ */
+export type Rule = "needs" | "places" | "checks" | "registry" | "terms" | "first" | "cycle"
+
+export interface Reason {
+  readonly rule: Rule
+  readonly where: string
+  readonly says: string
+}
+
+declare const made: unique symbol
+/** A graph and its registry that are well formed. Only `well_formed` makes one. */
+export interface WellFormed {
+  readonly [made]: true
+  readonly graph: Workflow
+  readonly registry: Registry
+}
+
+export type Verdict = { readonly yes: WellFormed } | { readonly no: readonly Reason[] }
+
+const reasonOf = (fault: Fault): Reason => ({ rule: fault.fault, where: fault.where, says: fault.says })
+
+const producesOf = (v: Vector): readonly string[] => (v.produces === undefined ? [] : [v.produces])
+
+export function well_formed(graphText: string, registryText: string): Verdict {
+  const g = readGraph(graphText)
+  const r = readRegistry(registryText)
+  const read: Reason[] = []
+  if ("faults" in g) read.push(...g.faults.map(reasonOf))
+  if ("faults" in r) read.push(...r.faults.map(reasonOf))
+  if ("faults" in g || "faults" in r) return { no: read }
+  const graph = g.graph
+  const reg = r.registry
+
+  const resolved = resolution(graph, reg)
+  const names: Reason[] = [
+    ...resolved.unknown.map((name): Reason => ({
+      rule: "registry",
+      where: `reference '${name}'`,
+      says: "names a graph function that is not in the registry"
+    })),
+    ...resolved.cyclic.map((name): Reason => ({
+      rule: "cycle",
+      where: `graph function '${name}'`,
+      says: "leads back to itself"
+    }))
+  ]
+  if (names.length > 0) return { no: names }
+
+  const held = workflows(graph, reg)
+  const nodes: Node[] = held.flatMap((w) => w.nodes)
+  const vectors: Vector[] = held.flatMap((w) => w.vectors)
+  const reasons: Reason[] = []
+
+  const byName = new Map<string, Node>()
+  for (const node of nodes) {
+    if (byName.has(node.name)) reasons.push({ rule: "terms", where: `node '${node.name}'`, says: "is declared twice" })
+    else byName.set(node.name, node)
+  }
+
+  for (let i = 0; i < nodes.length; i++) {
+    for (let j = i + 1; j < nodes.length; j++) {
+      const a = nodes[i]
+      const b = nodes[j]
+      if (a !== undefined && b !== undefined && a.name !== b.name && nests(a.place, b.place)) {
+        reasons.push({
+          rule: "places",
+          where: `nodes '${a.name}' and '${b.name}'`,
+          says: `'${a.place}' and '${b.place}': one lies inside the other`
+        })
+      }
+    }
+  }
+
+  for (const v of vectors) {
+    for (const name of [...producesOf(v), ...(v.evaluation?.against ?? [])]) {
+      if (!byName.has(name)) reasons.push({ rule: "needs", where: `vector '${v.name}'`, says: `names '${name}', which no node declares` })
+    }
+    for (const need of v.needs) {
+      const node = byName.get(need)
+      if (node === undefined) {
+        reasons.push({ rule: "needs", where: `vector '${v.name}'`, says: `needs '${need}', which no node declares` })
+      } else if (node.given !== true && !vectors.some((w) => w !== v && w.produces === need)) {
+        reasons.push({
+          rule: "needs",
+          where: `vector '${v.name}'`,
+          says: `needs '${need}', which no other vector produces and which is not declared given`
+        })
+      }
+    }
+  }
+
+  const firsts = vectors.filter((v) => v.first === true)
+  if (firsts.length > 1) {
+    reasons.push({
+      rule: "first",
+      where: firsts.map((v) => `vector '${v.name}'`).join(", "),
+      says: `${firsts.length} vectors are the first vector for a ticket; a graph has at most one`
+    })
+  }
+
+  for (const v of onCycles(vectors, { needs: (v) => v.needs, produces: producesOf })) {
+    reasons.push({ rule: "cycle", where: `vector '${v.name}'`, says: "lies on a cycle of needs" })
+  }
+
+  if (reasons.length > 0) return { no: reasons }
+  return { yes: Object.freeze({ graph, registry: reg }) as unknown as WellFormed }
+}

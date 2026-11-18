@@ -1,0 +1,180 @@
+/**
+ * `stands`: where the work stands, in the graph's own names. For each ticket
+ * on the board its lane and, if active, what it waits on; the tickets
+ * withdrawn; the assets each ticket changed; and, from one fold of the event
+ * log, how each ticket's last run ended and its sessions. Nothing is kept.
+ *
+ * @uses C8 C10 C7 C3 C4 C5 C6
+ * @is REQ-ALG-012
+ */
+import { firstMatch, type Rule } from "../kit/first_match.js"
+import { covers, type Vector } from "../graph/terms.js"
+import { nodesOf } from "../graph/walk.js"
+import { done } from "./done.js"
+import { factsOf, TICKET, type Board, type LogEntry, type Snapshot } from "./facts.js"
+import { next } from "./next.js"
+import { passes, standing } from "./passes.js"
+import type { WellFormed } from "./well_formed.js"
+
+export type Waits =
+  | { readonly on: "answer"; readonly vector: string; readonly asset: string }
+  | { readonly on: "placing" }
+  | { readonly on: "held up"; readonly vector: string; readonly checks: readonly string[]; readonly found?: string }
+  | { readonly on: "build"; readonly vector: string }
+  | { readonly on: "merge" }
+
+export interface SessionSeen {
+  readonly vector: string
+  readonly kind: string
+  readonly agent?: string
+  readonly ended: "returned" | "failed" | "under way"
+  readonly seconds?: number
+  readonly cost?: string
+}
+
+export interface TicketRuns {
+  readonly last?: { readonly ending: string; readonly why: string }
+  readonly sessions: readonly SessionSeen[]
+  /** Working sessions started, by vector. */
+  readonly attempts: Readonly<Record<string, number>>
+}
+
+/** The running result of one fold of the log. The pass over the log is the event log's reader (C10). */
+export type LogFold = Map<string, { last?: { ending: string; why: string }; sessions: SessionSeen[]; attempts: Record<string, number> }>
+
+export function startOfLog(): LogFold {
+  return new Map()
+}
+
+/** One step of the fold. An entry it does not know is passed over and left as it is. */
+export function logStep(fold: LogFold, entry: LogEntry): LogFold {
+  const ticket = entry.ticket
+  if (ticket === undefined) return fold
+  const runs = fold.get(ticket) ?? { sessions: [], attempts: {} }
+  fold.set(ticket, runs)
+  if (entry.event === "run ended" && entry.ending !== undefined) {
+    runs.last = { ending: entry.ending, why: entry.why ?? "" }
+  } else if (entry.event === "session started" && entry.vector !== undefined && entry.kind !== undefined) {
+    runs.sessions.push({ vector: entry.vector, kind: entry.kind, ended: "under way", ...(entry.agent === undefined ? {} : { agent: entry.agent }) })
+    if (entry.kind === "work") runs.attempts[entry.vector] = (runs.attempts[entry.vector] ?? 0) + 1
+  } else if ((entry.event === "session returned" || entry.event === "session failed") && entry.vector !== undefined) {
+    const at = runs.sessions.findLastIndex((s) => s.vector === entry.vector && s.kind === entry.kind && s.ended === "under way")
+    const seen = runs.sessions[at]
+    if (seen !== undefined) {
+      runs.sessions[at] = {
+        ...seen,
+        ended: entry.event === "session returned" ? "returned" : "failed",
+        ...(entry.seconds === undefined ? {} : { seconds: entry.seconds }),
+        ...(entry.cost === undefined ? {} : { cost: entry.cost })
+      }
+    }
+  }
+  return fold
+}
+
+export interface TicketView {
+  /** The ticket's checkout as it is now, for an active ticket. */
+  readonly snapshot?: Snapshot
+  /** The files the ticket changed and how many lines of each: main against its branch, or what its merge brought. */
+  readonly changes: readonly { readonly path: string; readonly lines: number }[]
+}
+
+export interface StandsInput {
+  readonly graph: WellFormed
+  readonly board: Board
+  /** The names of the tickets that have a branch. */
+  readonly branches: readonly string[]
+  readonly views: ReadonlyMap<string, TicketView>
+  /** One fold of the event log, or undefined when the log was not found. */
+  readonly log?: LogFold
+}
+
+export interface TicketStands {
+  readonly name: string
+  readonly lane: "backlog" | "active" | "done"
+  readonly waits?: Waits
+  readonly changed: readonly { readonly asset: string; readonly lines: number }[]
+  readonly runs?: TicketRuns
+}
+
+export interface Standing {
+  readonly tickets: readonly TicketStands[]
+  readonly withdrawn: readonly string[]
+  readonly log: "found" | "not found"
+}
+
+interface Here {
+  readonly graph: WellFormed
+  readonly snapshot: Snapshot
+  readonly vector: Vector | undefined
+}
+
+const assetOf = (v: Vector): string => (v.first === true ? TICKET : (v.produces ?? TICKET))
+
+const waitRules: readonly Rule<Here, Waits>[] = [
+  {
+    holds: ({ vector, snapshot }) => {
+      if (vector?.decision === undefined) return false
+      const outcomes = passes(vector, snapshot).outcomes
+      const answer = outcomes.find((o) => o.source === "answer")
+      return answer !== undefined && standing(factsOf(snapshot, vector.name).answer, vector, snapshot) === undefined &&
+        outcomes.every((o) => o.source === "answer" || o.result === "yes")
+    },
+    gives: ({ vector }) => ({ on: "answer", vector: vector?.name ?? "", asset: vector === undefined ? "" : assetOf(vector) })
+  },
+  { holds: ({ vector }) => vector?.first === true, gives: () => ({ on: "placing" }) },
+  {
+    holds: ({ vector, snapshot }) => {
+      if (vector === undefined) return false
+      const facts = factsOf(snapshot, vector.name)
+      return [...facts.checks.values()].some((c) => c.result !== "yes") || standing(facts.verdict, vector, snapshot)?.says === "no"
+    },
+    gives: ({ vector, snapshot }): Waits => {
+      const facts = factsOf(snapshot, vector?.name ?? "")
+      const checks = [...facts.checks].filter(([, c]) => c.result !== "yes").map(([name]) => name)
+      if (vector !== undefined && standing(facts.verdict, vector, snapshot)?.says === "no") checks.push("verdict")
+      const held = { on: "held up", vector: vector?.name ?? "", checks } as const
+      return facts.found === undefined ? held : { ...held, found: facts.found }
+    }
+  },
+  { holds: ({ vector }) => vector !== undefined, gives: ({ vector }) => ({ on: "build", vector: vector?.name ?? "" }) },
+  { holds: ({ graph, snapshot }) => done(graph, snapshot).done === "yes", gives: () => ({ on: "merge" }) }
+]
+
+function waitsOf(graph: WellFormed, snapshot: Snapshot): Waits {
+  return firstMatch(waitRules, { graph, snapshot, vector: next(graph, snapshot) }, ({ graph, snapshot }): Waits => {
+    const d = done(graph, snapshot)
+    const first = d.done === "no" ? d.saysNo[0] : undefined
+    return { on: "held up", vector: first?.vector ?? "", checks: first?.outcomes.map((o) => o.name) ?? [] }
+  })
+}
+
+export function stands(input: StandsInput): Standing {
+  const nodes = nodesOf(input.graph.graph, input.graph.registry)
+  const lanes = [["backlog", input.board.backlog], ["active", input.board.active], ["done", input.board.done]] as const
+  const onBoard = new Set<string>()
+  const tickets: TicketStands[] = []
+  for (const [lane, list] of lanes) {
+    for (const t of list) {
+      onBoard.add(t.name)
+      const view = input.views.get(t.name)
+      const changed = nodes.flatMap((node) => {
+        const touched = (view?.changes ?? []).filter((c) => covers(node.place, c.path))
+        return touched.length === 0 ? [] : [{ asset: node.name, lines: touched.reduce((sum, c) => sum + c.lines, 0) }]
+      })
+      const runs = input.log?.get(t.name)
+      tickets.push({
+        name: t.name,
+        lane,
+        ...(lane === "active" && view?.snapshot !== undefined ? { waits: waitsOf(input.graph, view.snapshot) } : {}),
+        changed,
+        ...(runs === undefined ? {} : { runs: { ...(runs.last === undefined ? {} : { last: runs.last }), sessions: runs.sessions, attempts: runs.attempts } })
+      })
+    }
+  }
+  return {
+    tickets,
+    withdrawn: input.branches.filter((b) => !onBoard.has(b)),
+    log: input.log === undefined ? "not found" : "found"
+  }
+}
