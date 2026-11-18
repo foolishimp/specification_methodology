@@ -30,6 +30,19 @@ A request to plan or to close work gives no licence to change the goals, the
 intent or the product definition. A writer who finds that a task needs such a
 change says so first and stops.
 
+## Progress and weight
+
+Progress is stated as what a user can now do with the installed product, by
+scenario. A count of tests, tickets, commits or reviews is not progress.
+
+One ticket is in work at a time, on one line of the repository.
+
+A rule, a role or a record is added to this page only with what it protects and
+what it costs. One that no longer protects anything is removed.
+
+Nothing from a scenario's sample product enters the intent, the product
+definition or the requirements.
+
 ## Work records
 
 Tickets are kept under `.ai-workspace/tickets/` and commentary under
