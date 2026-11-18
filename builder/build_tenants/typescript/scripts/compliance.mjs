@@ -1,0 +1,242 @@
+// The mechanical checks of section 6 of the design (COMPUTATIONAL_ALGORITHMS.md)
+// that apply to the code as it now stands. No language model; the same files
+// give the same result. Prints one line "file:line, rule" for each break and
+// exits non-zero when there is one.
+//
+// Usage: node scripts/compliance.mjs [root]
+// `root` holds the `src/` and `tests/` to check (default: this tenant). The set
+// of computational algorithms and the requirements are read from this tenant's
+// design page and the product's requirements.
+//
+// Header of every module, a block comment at its top:
+//   kit:        @carries C<n>               (exactly one entry of the set)
+//   elsewhere:  @uses C<n> C<m> ...         (the entries it uses)
+//               @is REQ-<FAMILY>-<NNN> ...  (the requirements it is)
+
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
+import { dirname, join, relative, resolve } from "node:path"
+import { fileURLToPath } from "node:url"
+
+const tenant = resolve(dirname(fileURLToPath(import.meta.url)), "..")
+const root = resolve(process.argv[2] ?? tenant)
+
+// Entries of the set not yet built. Each is removed from this list when its kit module is written.
+const NOT_YET_BUILT = new Set(["C1", "C10", "C11", "C12", "C13", "C15"])
+
+// Layers of section 3, top down. A module imports only from its own layer or one above it.
+const LAYERS = ["kit", "graph", "algorithms", "flows", "programs"]
+
+// The parts of Effect of section 4, by import path, and the layers that may use them.
+const SCHEMA = ["effect/Schema", "effect/SchemaIssue"]
+const EFFECT_PARTS = [
+  ...SCHEMA,
+  "effect/Effect", // the effect type, with typed failures
+  "effect/Context", // services
+  "effect/Layer", // layers
+  "effect/FileSystem", // platform: files
+  "effect/Path",
+  "effect/process", // platform: processes
+  "effect/cli", // the command-line module
+  "@effect/platform-node"
+]
+const partOfEffect = (spec) => EFFECT_PARTS.some((p) => spec === p || spec.startsWith(`${p}/`))
+const isEffect = (spec) => spec === "effect" || spec.startsWith("effect/") || spec.startsWith("@effect/")
+
+// Calls that belong to the lossless encoding (C14) and nowhere else in src.
+const ENCODING_CALL = /\bJSON\.(parse|stringify)\b|\bSchema\.(decode|encode)\w*/
+
+const breaks = []
+const fail = (file, line, rule) => breaks.push(`${relative(root, file)}:${line}, ${rule}`)
+
+// The set: the rows of the table in section 1.
+const designPage = readFileSync(join(tenant, "design", "COMPUTATIONAL_ALGORITHMS.md"), "utf8")
+const SET = new Set([...designPage.matchAll(/^\| (C\d+) \|/gm)].map((m) => m[1]))
+
+// The requirements: every heading "### REQ-...". The algorithms: name and status.
+const reqDir = join(tenant, "..", "..", "specification", "requirements")
+const REQUIREMENTS = new Set()
+const ALGORITHMS = []
+for (const f of readdirSync(reqDir).filter((f) => f.endsWith(".md"))) {
+  const page = readFileSync(join(reqDir, f), "utf8")
+  const sections = page.split(/^(?=### )/m)
+  for (const s of sections) {
+    const m = /^### (REQ-[A-Z]+-\d+)(?: `([a-z_]+)\b)?/.exec(s)
+    if (m === null) continue
+    REQUIREMENTS.add(m[1])
+    if (m[1].startsWith("REQ-ALG-") && m[2] !== undefined) {
+      ALGORITHMS.push({ id: m[1], name: m[2], deferred: /\*\*Status\*\*: Deferred/.test(s) })
+    }
+  }
+}
+
+function filesUnder(dir) {
+  if (!existsSync(dir)) return []
+  return readdirSync(dir).flatMap((name) => {
+    const path = join(dir, name)
+    if (statSync(path).isDirectory()) return filesUnder(path)
+    return name.endsWith(".ts") ? [path] : []
+  })
+}
+
+const lineOf = (text, index) => text.slice(0, index).split("\n").length
+
+function headerOf(text) {
+  const m = /^\s*\/\*\*([\s\S]*?)\*\//.exec(text)
+  if (m === null) return undefined
+  const tag = (name) => {
+    const t = new RegExp(`@${name}\\b([^\\n]*)`).exec(m[1])
+    return t === null ? undefined : t[1].trim().split(/\s+/).filter((w) => w !== "")
+  }
+  return { carries: tag("carries"), uses: tag("uses"), is: tag("is") }
+}
+
+function importsOf(text) {
+  const found = []
+  for (const re of [/\bfrom\s+["']([^"']+)["']/g, /\bimport\s*\(\s*["']([^"']+)["']\s*\)/g, /^\s*import\s+["']([^"']+)["']/gm]) {
+    for (const m of text.matchAll(re)) found.push({ spec: m[1], line: lineOf(text, m.index) })
+  }
+  return found
+}
+
+const srcDir = join(root, "src")
+const layerOf = (file) => {
+  const rel = relative(srcDir, file)
+  return rel.startsWith("..") ? undefined : rel.split(/[\\/]/)[0]
+}
+
+const modules = new Map()
+for (const file of [...filesUnder(srcDir), ...filesUnder(join(root, "tests"))]) {
+  const text = readFileSync(file, "utf8")
+  modules.set(file, { text, header: headerOf(text), imports: importsOf(text), layer: layerOf(file) })
+}
+
+const resolveImport = (file, spec) => {
+  if (!spec.startsWith(".")) return undefined
+  return resolve(dirname(file), spec.replace(/\.js$/, ".ts"))
+}
+
+// The entry each kit module carries.
+const carriedBy = new Map()
+for (const [file, m] of modules) {
+  if (m.layer !== "kit") continue
+  const carries = m.header?.carries ?? []
+  if (carries.length !== 1) {
+    fail(file, 1, "a kit module carries exactly one entry of the set (@carries)")
+    continue
+  }
+  const entry = carries[0]
+  if (!SET.has(entry)) fail(file, 1, `${entry} is not an entry of the set`)
+  if (carriedBy.has(entry)) fail(file, 1, `${entry} is carried out by a second module (also ${relative(root, carriedBy.get(entry))})`)
+  else carriedBy.set(entry, file)
+}
+for (const entry of SET) {
+  if (!NOT_YET_BUILT.has(entry) && !carriedBy.has(entry)) fail(join(srcDir, "kit"), 0, `${entry} is carried out by no module in the kit`)
+}
+const entryOf = (file) => [...carriedBy].find(([, f]) => f === file)?.[0]
+
+// Entries a module reaches through its imports.
+const reach = new Map()
+function reached(file, seen = new Set()) {
+  if (reach.has(file)) return reach.get(file)
+  if (seen.has(file)) return new Set()
+  seen.add(file)
+  const out = new Set()
+  const m = modules.get(file)
+  for (const { spec } of m?.imports ?? []) {
+    const target = resolveImport(file, spec)
+    if (target === undefined || !modules.has(target)) continue
+    const entry = entryOf(target)
+    if (entry !== undefined) out.add(entry)
+    for (const e of reached(target, seen)) out.add(e)
+  }
+  reach.set(file, out)
+  return out
+}
+
+for (const [file, m] of modules) {
+  const inTests = m.layer === undefined
+  const h = m.header
+
+  // Every other module names the entries it uses and the requirement it is.
+  if (m.layer !== "kit") {
+    if (h === undefined) fail(file, 1, "has no header naming the entries it uses and the requirement it is")
+    else {
+      if (h.carries !== undefined) fail(file, 1, "only a kit module carries an entry of the set")
+      if (h.uses === undefined || h.uses.length === 0) fail(file, 1, "names no entry of the set it uses (@uses)")
+      for (const e of h.uses ?? []) if (!SET.has(e)) fail(file, 1, `uses ${e}, which is not an entry of the set`)
+      if (h.is === undefined || h.is.length === 0) fail(file, 1, "names no requirement it is (@is)")
+      for (const r of h.is ?? []) if (!REQUIREMENTS.has(r)) fail(file, 1, `is ${r}, which no requirement names`)
+      const family = { graph: "REQ-GRAPH-", algorithms: "REQ-ALG-", flows: "REQ-FLOW-" }[m.layer]
+      if (family !== undefined && !(h.is ?? []).some((r) => r.startsWith(family))) {
+        fail(file, 1, `a module in ${m.layer} is one of the ${family}* requirements`)
+      }
+      const uses = new Set(h.uses ?? [])
+      const through = reached(file)
+      for (const { spec, line } of m.imports) {
+        const target = resolveImport(file, spec)
+        const entry = target === undefined ? undefined : entryOf(target)
+        if (entry !== undefined && !uses.has(entry)) fail(file, line, `imports the module of ${entry} but does not name it in @uses`)
+      }
+      for (const e of uses) {
+        if (SET.has(e) && !NOT_YET_BUILT.has(e) && !through.has(e)) fail(file, 1, `names ${e} in @uses but reaches no module of it`)
+      }
+    }
+  }
+
+  for (const { spec, line } of m.imports) {
+    if (inTests) {
+      const allowed = spec.startsWith(".") || spec === "vitest" || spec === "@effect/vitest" || spec.startsWith("node:")
+      if (!allowed) fail(file, line, `a test imports "${spec}", which is neither the product's own nor its test runner`)
+      continue
+    }
+    if (spec.startsWith(".")) {
+      const target = resolveImport(file, spec)
+      const to = target === undefined ? undefined : layerOf(target)
+      if (to === undefined || !LAYERS.includes(to)) {
+        fail(file, line, `imports "${spec}", outside the layers of the product`)
+      } else if (LAYERS.indexOf(to) > LAYERS.indexOf(m.layer)) {
+        fail(file, line, `${m.layer} imports from ${to}, a layer below it`)
+      }
+      continue
+    }
+    if (!isEffect(spec)) {
+      fail(file, line, `imports "${spec}": only the product's own modules and the parts of Effect in section 4 are allowed`)
+      continue
+    }
+    if (!partOfEffect(spec)) {
+      fail(file, line, `imports "${spec}", which is not a part of Effect in section 4`)
+      continue
+    }
+    if (m.layer === "algorithms") fail(file, line, `an algorithm imports "${spec}": the algorithms import nothing of Effect`)
+    else if (m.layer === "graph") fail(file, line, `the graph language imports "${spec}": it reads and writes through C14`)
+    else if (m.layer === "kit") {
+      const entry = h?.carries?.[0]
+      if (entry === "C14" ? !SCHEMA.includes(spec) : !NOT_YET_BUILT.has(entry)) {
+        fail(file, line, `the module of ${entry} imports "${spec}"; of the kit built so far only C14 uses Effect, and only its schema module`)
+      }
+    }
+  }
+
+  // The encoding's calls are made by the module of C14 alone.
+  if (!inTests && h?.carries?.[0] !== "C14") {
+    m.text.split("\n").forEach((text, i) => {
+      if (!/^\s*(\*|\/\/)/.test(text) && ENCODING_CALL.test(text)) fail(file, i + 1, "reads or writes data outside the module of C14")
+    })
+  }
+}
+
+// One module for each algorithm of the requirements, by its name.
+for (const a of ALGORITHMS) {
+  if (a.deferred) continue
+  const file = join(srcDir, "algorithms", `${a.name}.ts`)
+  const m = modules.get(file)
+  if (m === undefined) fail(join(srcDir, "algorithms"), 0, `${a.id} ${a.name} has no module`)
+  else if (!(m.header?.is ?? []).includes(a.id)) fail(file, 1, `the module of ${a.name} does not name ${a.id} in @is`)
+}
+
+for (const b of breaks) console.log(b)
+if (breaks.length > 0) {
+  console.log(`${breaks.length} break${breaks.length === 1 ? "" : "s"} of the design's checks`)
+  process.exit(1)
+}
+console.log(`compliance: ${modules.size} modules checked against ${SET.size} entries and ${REQUIREMENTS.size} requirements; no break`)

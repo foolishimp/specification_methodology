@@ -11,6 +11,7 @@ product owner's acceptance, not law.
 - D3. `tests/` and `scripts/` sit beside `src/`, where the pinned `tsconfig.json` and `package.json` put them. Tests may import vitest and Node's own modules; the import rules bind `src/`.
 - D4. Only the C14 module imports Effect, by the deep paths `effect/Schema` and `effect/SchemaIssue`; the bare `effect` path is refused. Only it calls `JSON.parse`, `JSON.stringify` and the schema's decoders and encoders (design §4, §6).
 - D5. Header of a module: `@carries Cn` in the kit; elsewhere `@uses` (entries of the set) and `@is` (requirement names). `@uses` names every entry the module imports directly and only entries reachable through its imports, except entries not yet built (design §6).
+- D30. The checks of design §6 are `scripts/compliance.mjs`, tested by `scripts/compliance.test.mjs`. They read the set from design §1 and the requirements from their headings, and check `src/` and the headers of `tests/`. A graph module names a REQ-GRAPH requirement: the graph language is neither an algorithm nor a flow. The check on a flow's type waits for the flows.
 
 ## The graph language
 

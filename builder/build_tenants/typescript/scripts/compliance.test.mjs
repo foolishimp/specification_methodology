@@ -1,0 +1,87 @@
+// The design's checks tested on a small tree that breaks each of them once,
+// and on this tenant, which breaks none.
+
+import { spawnSync } from "node:child_process"
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs"
+import { tmpdir } from "node:os"
+import { dirname, join } from "node:path"
+import { fileURLToPath } from "node:url"
+import { afterAll, describe, expect, it } from "vitest"
+
+const here = dirname(fileURLToPath(import.meta.url))
+const script = join(here, "compliance.mjs")
+const run = (...args) => spawnSync(process.execPath, [script, ...args], { encoding: "utf8" })
+
+const tree = {
+  "src/kit/a.ts": "/** @carries C2 */\nexport const a = 1\n",
+  "src/kit/d1.ts": "/** @carries C4 */\nexport const d = 1\n",
+  "src/kit/d2.ts": "/** @carries C4 */\nexport const d = 2\n",
+  "src/kit/plain.ts": "export const p = 1\n",
+  "src/kit/e.ts": '/** @carries C3 */\nimport * as Effect from "effect/Effect"\nexport const e = Effect\n',
+  "src/kit/f.ts": '/** @carries C14 */\nimport * as Schema from "effect/Schema"\nexport const f = Schema\n',
+  "src/graph/g.ts":
+    '/**\n * @uses C2\n * @is REQ-GRAPH-001\n */\nimport { a } from "../kit/a.js"\nimport { i } from "../algorithms/identity.js"\nexport const g = JSON.parse("1") + a + i\n',
+  "src/graph/h.ts": '/**\n * @uses C3\n * @is REQ-GRAPH-002\n */\nimport { a } from "../kit/a.js"\nexport const h = a\n',
+  "src/algorithms/identity.ts":
+    '/**\n * @uses C2\n * @is REQ-ALG-001\n */\nimport { a } from "../kit/a.js"\nimport * as Effect from "effect/Effect"\nimport pad from "left-pad"\nexport const i = [a, Effect, pad]\n',
+  "src/algorithms/next.ts": "export const n = 1\n",
+  "src/algorithms/open.ts": "/**\n * @uses C99\n * @is REQ-ALG-099\n */\nexport const o = 1\n",
+  "tests/t.test.ts": '/**\n * @uses C2\n * @is REQ-VERIFY-004\n */\nimport { a } from "../src/kit/a.js"\nimport pad from "left-pad"\nexport const t = [a, pad]\n'
+}
+
+const root = mkdtempSync(join(tmpdir(), "compliance-"))
+for (const [path, text] of Object.entries(tree)) {
+  mkdirSync(dirname(join(root, path)), { recursive: true })
+  writeFileSync(join(root, path), text)
+}
+afterAll(() => rmSync(root, { recursive: true, force: true }))
+
+describe("the design's checks (section 6)", () => {
+  const got = run(root)
+  const lines = got.stdout.split("\n")
+  const says = (line) => expect(lines, line).toContain(line)
+
+  it("exit non-zero, one line for each break", () => {
+    expect(got.status).toBe(1)
+    expect(lines.at(-2)).toMatch(/^\d+ breaks of the design's checks$/)
+  })
+  it("each entry is carried out by exactly one module, in the kit", () => {
+    expect(lines.some((l) => /^src\/kit\/d[12]\.ts:1, C4 is carried out by a second module/.test(l))).toBe(true)
+    says("src/kit/plain.ts:1, a kit module carries exactly one entry of the set (@carries)")
+    says("src/kit:0, C5 is carried out by no module in the kit")
+  })
+  it("every other module names the entries it uses and the requirement it is", () => {
+    says("src/algorithms/next.ts:1, has no header naming the entries it uses and the requirement it is")
+    says("src/algorithms/open.ts:1, uses C99, which is not an entry of the set")
+    says("src/algorithms/open.ts:1, is REQ-ALG-099, which no requirement names")
+    says("src/algorithms/open.ts:1, the module of open does not name REQ-ALG-005 in @is")
+    says("src/graph/h.ts:5, imports the module of C2 but does not name it in @uses")
+    says("src/graph/h.ts:1, names C3 in @uses but reaches no module of it")
+    says("src/algorithms:0, REQ-ALG-002 well_formed has no module")
+  })
+  it("each layer imports only from the layers above it", () => {
+    says("src/graph/g.ts:6, graph imports from algorithms, a layer below it")
+  })
+  it("imports are limited to the product's own modules and the parts of Effect in section 4", () => {
+    says('src/algorithms/identity.ts:7, imports "left-pad": only the product\'s own modules and the parts of Effect in section 4 are allowed')
+    says('tests/t.test.ts:6, a test imports "left-pad", which is neither the product\'s own nor its test runner')
+    says(
+      'src/kit/e.ts:2, the module of C3 imports "effect/Effect"; of the kit built so far only C14 uses Effect, and only its schema module'
+    )
+    expect(lines.some((l) => l.startsWith("src/kit/f.ts"))).toBe(false)
+  })
+  it("the algorithms import nothing of Effect", () => {
+    says('src/algorithms/identity.ts:6, an algorithm imports "effect/Effect": the algorithms import nothing of Effect')
+  })
+  it("data is read and written by the module of C14 alone", () => {
+    says("src/graph/g.ts:7, reads or writes data outside the module of C14")
+  })
+})
+
+describe("this tenant", () => {
+  it("breaks none of the design's checks", () => {
+    const got = run()
+    expect(got.stdout).toMatch(/no break\n$/)
+    expect(got.status).toBe(0)
+  })
+})
