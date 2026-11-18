@@ -90,6 +90,13 @@ machine: it does not guard its own records against the user. The framework does
 not depend on which LLM agent does the work, and a vector's work and its
 evaluation may be given to different agents.
 
+The product is one library, and its user reaches it in three ways: from a
+command line, as tools an agent calls over the Model Context Protocol (the
+protocol by which an agent calls a tool), and as calls a program on the user's
+machine makes. Each of the three gives every command, and does nothing the
+library does not. The library is published with the product, so the user can
+build it into an application of their own.
+
 ## How this product reads the method
 
 This product uses the graph terms of the method's outcome-driven development
