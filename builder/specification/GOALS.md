@@ -13,6 +13,7 @@ The current wave of work has four goals.
    thing built, and every later change keeps it working. The result is verified
    from the workspace alone. The first build is the library and the
    command-line program over it. The program for the Model Context Protocol and
-   the service follow, each as a ticket, over the same library.
+   the service follow, each as a ticket, over the same library. So does
+   building several tickets at once.
 4. **Use it on itself.** After the first build, the next change to this product
    is asked for in a ticket and built by the installed product.

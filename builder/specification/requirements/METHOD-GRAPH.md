@@ -1,7 +1,7 @@
 # The method's graph
 
 **Family**: REQ-METHOD-*
-**Status**: Deferred
+**Status**: Active
 **Category**: Capability
 
 These requirements cover the graph the product comes with: the method's own
@@ -25,14 +25,13 @@ From: product definition, "Product boundary"; intent, purpose.
 ### REQ-METHOD-002 The first vector for a ticket says what the method requires
 
 The method's graph declares the first vector for a ticket (REQ-FLOW-004). Its
-session writes what the method requires a ticket to say of the change: its
+session adds to the ticket what the method requires it to say of the change: its
 kind, its class, and the node at which it enters, which is the method's
 re-entry point.
 
 Acceptance:
 
-- After the first step for a ticket, the workspace holds each of the three for
-  it.
+- After the first step for a ticket, the ticket holds each of the three.
 
 From: product definition, the term "Ticket"; intent, purpose, "specification,
 ticketing, design and outcome-driven development".

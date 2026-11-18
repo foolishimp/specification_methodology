@@ -142,6 +142,31 @@ owner's:
 | "A vector is closed when its checks pass against the workspace as it is now" | Between full checks the framework chooses work from a record of what it closed | Every check is still run before any work is called done, and a failing one removes the record |
 | "runs within a single address space" | Two runs at once are two processes | Each run is one address space, and runs share nothing but the workspace |
 
+## The proportionality pass (19 November)
+
+The owner asked for a review against proportionality and the method's own
+rules, agreed its findings, and said to apply them. This supersedes the
+sections above where they differ.
+
+| Change | Why |
+|---|---|
+| The repair ticket is gone. A step that cannot close stops the run and its ticket is held up | One failure cost two sessions, a question and five special rules |
+| The closing record is gone. A step is open when its checks do not pass on the workspace as it is now | It was a second truth beside the product definition's own. The verdict and the answer already record what they were given on |
+| Ticket states are part of "where the work stands", not an algorithm of their own | A second view of the same facts |
+| Several tickets at once is Deferred (REQ-FLOW-009, REQ-ALG-013, scenario S11). The first build has one active ticket, on a branch, merged to main | The first build does not exercise it |
+| One file per ticket. The placing step adds its fields to the ticket | The method: one durable record per ticket |
+| Out of the requirements, for the design: where files are kept and what git ignores, when commits are made and their messages, the shape of a merge, the ticket name format, one process per run | The method: a requirement does not fix how |
+| Every requirement has acceptance criteria | The method requires them |
+| Status is Active, and Deferred only for what is put off | The method's meaning of the word |
+| Sources cite the product definition, not dated messages | The live specification holds no history |
+
+Of the three readings against the product definition listed above, the first
+two no longer arise. The third stands: two runs at once are two processes,
+and it is deferred with REQ-FLOW-009.
+
+The requirements are 9,870 words, from 10,290. I had expected about 8,000.
+This pass is not reviewed.
+
 ## Not done
 
 - **The loans.** The owner set the boundary for the graph language on 18

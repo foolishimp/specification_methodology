@@ -1,7 +1,7 @@
 # Verification
 
 **Family**: REQ-VERIFY-*
-**Status**: Deferred
+**Status**: Active
 **Category**: Verification
 
 These requirements say how the product is shown to work. The scenarios are in
@@ -64,5 +64,5 @@ Acceptance:
 - For each algorithm there is at least one such test for each of its laws.
 - The tests name nothing of the technology stack.
 
-From: intent, guard rail 1; the product owner, 18 November 2026, on building by
-algorithms, parameters and a bind.
+From: intent, guard rail 1; [how work is done](../REFERENCE_FRAME_BASIS.md),
+"How the product is specified and built".

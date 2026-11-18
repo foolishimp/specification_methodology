@@ -1,7 +1,7 @@
 # The graph language
 
 **Family**: REQ-GRAPH-*
-**Status**: Deferred
+**Status**: Active
 **Category**: Capability
 
 These requirements cover the graph language: the notation in which graph
@@ -44,9 +44,14 @@ From: product definition, the terms "Graph function", "Graph language" and
 - the condition under which it applies, where it has one, as a check on the
   workspace;
 - whether it is the first vector for a ticket. A graph has at most one, and
-  the place of its asset carries the ticket's name.
+  its asset is the ticket.
 
 A given asset is one no vector produces, such as a ticket the user writes.
+
+Acceptance:
+
+- A graph that declares each of these for a vector is read and written back
+  without loss.
 
 From: product definition, the terms "Step", "Evaluation" and "Check".
 

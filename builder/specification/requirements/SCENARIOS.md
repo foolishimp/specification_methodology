@@ -126,6 +126,8 @@ REQ-VERIFY says how a scenario is run and judged.
 
 ## S11 Two tickets at once
 
+Tests REQ-FLOW-009, which is deferred.
+
 - Before: the workspace S1 left.
 - The user: writes two tickets, each changing a different thing the product is
   required to do. Starts a run and, while it is under way, a second. Answers
@@ -145,8 +147,8 @@ REQ-VERIFY says how a scenario is run and judged.
   with a reason, starts a run and confirms. After accepting the requirements,
   edits the ticket on main and starts a run. Confirms, then deletes the
   ticket and starts a run.
-- At the end: after the no, the ticket was placed again and its entry record
-  answers the reason. After the edit, the user was asked to confirm again, and
+- At the end: after the no, the ticket was placed again, and what was added
+  to it answers the reason. After the edit, the user was asked to confirm again, and
   the requirements were built again. After the ticket was deleted, the run was
   refused with nothing to build. Main is as S1 left it, apart from the board.
   The ticket's branch is still there. At each point, asked where the work

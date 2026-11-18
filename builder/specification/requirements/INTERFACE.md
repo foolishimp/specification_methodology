@@ -1,7 +1,7 @@
 # The interfaces
 
 **Family**: REQ-INTERFACE-*
-**Status**: Deferred
+**Status**: Active
 **Category**: Capability
 
 These requirements cover how the user reaches the product and its workspace.
@@ -36,9 +36,8 @@ Acceptance:
 - A small application that holds the library and nothing else of the product
   sets a product up and starts a run.
 
-From: the product owner, 18 November 2026: "the core is a library, that it can
-be instanced within a cli program, or an mcp program, or just pure api hence a
-service, or accessed directly through the embedded library"; intent, outcome 5.
+From: product definition, "The product is one library, and it can be instanced
+in four ways"; intent, outcome 5.
 
 ### REQ-INTERFACE-002 A workspace is named by a URI
 
@@ -52,8 +51,8 @@ Acceptance:
 - Scenario S1 ends as it should on a workspace on a mounted file system, and on
   one reached through a service.
 
-From: the product owner, 18 November 2026: "its workspace is a URI"; intent,
-guard rails 2 and 5.
+From: product definition, "Its workspace is named by a URI"; intent, guard
+rails 2 and 5.
 
 ### REQ-INTERFACE-003 The product is installed from a release, with instructions for users
 
