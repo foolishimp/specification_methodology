@@ -1,0 +1,186 @@
+{
+  "algorithm": "brief",
+  "requirement": "REQ-ALG-007",
+  "cases": [
+    {
+      "covers": ["REQ-ALG-007 law 1", "REQ-ALG-007 law 2", "REQ-ALG-007 law 3", "REQ-ALG-007 acceptance 1"],
+      "says": "The brief for the code step of the first ticket: names, paths, the graph's statements of the result and the checks; no line of any asset, one ticket, and nothing on how to work.",
+      "given": {
+        "fixture": "method",
+        "vector": "write-code",
+        "kind": "work",
+        "snapshot": {
+          "identities": { "intent": "i1", "product": "p1", "requirements": "r1", "design": "d1", "tests": "s1" },
+          "ticket": { "path": "tickets/active/261119-a.md", "identity": "t1", "enters": "intent" },
+          "vectors": { "write-code": { "checks": {}, "found": ".stdo-builder/found/write-code.json" } }
+        }
+      },
+      "expect": {
+        "brief": {
+          "kind": "work",
+          "vector": "write-code",
+          "produce": { "name": "code", "place": "build_tenants/main/code" },
+          "needs": [
+            { "name": "requirements", "place": "specification/requirements" },
+            { "name": "design", "place": "build_tenants/main/design" },
+            { "name": "tests", "place": "build_tenants/main/tests" }
+          ],
+          "result": ["The code passes the tests.", "The code names the requirements it carries out."],
+          "checks": ["the code is there", "the tests pass", "the code names every requirement and no other"],
+          "found": ".stdo-builder/found/write-code.json",
+          "ticket": { "name": "the ticket", "place": "tickets/active/261119-a.md" }
+        },
+        "lines": [
+          "vector: write-code",
+          "produce: code at build_tenants/main/code",
+          "need: requirements at specification/requirements",
+          "need: design at build_tenants/main/design",
+          "need: tests at build_tenants/main/tests",
+          "result: The code passes the tests.",
+          "result: The code names the requirements it carries out.",
+          "check: the code is there",
+          "check: the tests pass",
+          "check: the code names every requirement and no other",
+          "found: .stdo-builder/found/write-code.json",
+          "ticket: tickets/active/261119-a.md"
+        ]
+      }
+    },
+    {
+      "covers": ["REQ-ALG-007 law 4", "REQ-ALG-007 acceptance 1"],
+      "says": "The same step, ten tickets later, on larger assets: the brief is no longer, line for line.",
+      "given": {
+        "fixture": "method",
+        "vector": "write-code",
+        "kind": "work",
+        "snapshot": {
+          "identities": { "intent": "i11", "product": "p11", "requirements": "r11", "design": "d11", "tests": "s11", "code": "c10" },
+          "ticket": { "path": "tickets/active/261130-k.md", "identity": "t11", "enters": "code" },
+          "vectors": { "write-code": { "checks": {}, "found": ".stdo-builder/found/write-code.json" } }
+        }
+      },
+      "expect": {
+        "lines": [
+          "vector: write-code",
+          "produce: code at build_tenants/main/code",
+          "need: requirements at specification/requirements",
+          "need: design at build_tenants/main/design",
+          "need: tests at build_tenants/main/tests",
+          "result: The code passes the tests.",
+          "result: The code names the requirements it carries out.",
+          "check: the code is there",
+          "check: the tests pass",
+          "check: the code names every requirement and no other",
+          "found: .stdo-builder/found/write-code.json",
+          "ticket: tickets/active/261130-k.md"
+        ]
+      }
+    },
+    {
+      "covers": [],
+      "says": "The requirements changed since the design's verdict: the brief marks them changed.",
+      "given": {
+        "fixture": "method",
+        "vector": "write-design",
+        "kind": "work",
+        "snapshot": {
+          "identities": { "requirements": "r2", "design": "d1" },
+          "ticket": "simplest",
+          "vectors": { "write-design": { "checks": {}, "verdict": { "says": "yes", "on": { "design": "d1", "requirements": "r1" } } } }
+        }
+      },
+      "expect": {
+        "lines": [
+          "vector: write-design",
+          "produce: design at build_tenants/main/design",
+          "need: requirements at specification/requirements (changed)",
+          "result: The design says how each requirement that is not deferred is met, and names it.",
+          "check: the design is there",
+          "check: the design names every requirement and no other"
+        ]
+      }
+    },
+    {
+      "covers": [],
+      "says": "The user said no to the requirements, with a reason: the next attempt's brief names where that answer is kept.",
+      "given": {
+        "fixture": "method",
+        "vector": "write-requirements",
+        "kind": "work",
+        "snapshot": {
+          "identities": { "intent": "i1", "product": "p1", "requirements": "q1" },
+          "ticket": { "path": "tickets/active/261119-a.md", "identity": "t1", "enters": "requirements" },
+          "vectors": {
+            "write-requirements": {
+              "checks": {},
+              "answer": { "says": "no", "on": { "requirements": "q1", "intent": "i1", "product": "p1", "the ticket": "t1" }, "at": ".stdo-builder/answers/write-requirements.json" }
+            }
+          }
+        }
+      },
+      "expect": {
+        "lines": [
+          "vector: write-requirements",
+          "produce: requirements at specification/requirements",
+          "need: intent at specification/INTENT.md",
+          "need: product at specification/PRODUCT.md",
+          "result: Each requirement has a name of the form REQ-<FAMILY>-<NUMBER> and says what the product must do.",
+          "result: A requirement that is put off says Deferred in its own section.",
+          "check: the requirements are there",
+          "ticket: tickets/active/261119-a.md",
+          "answer: .stdo-builder/answers/write-requirements.json"
+        ]
+      }
+    },
+    {
+      "covers": [],
+      "says": "The evaluating session for the code: what to judge, against what, and where to write.",
+      "given": {
+        "fixture": "method",
+        "vector": "write-code",
+        "kind": "evaluation",
+        "snapshot": { "identities": {}, "ticket": { "path": "tickets/active/261119-a.md", "identity": "t1" }, "vectors": {} }
+      },
+      "expect": {
+        "brief": {
+          "kind": "evaluation",
+          "vector": "write-code",
+          "judge": { "name": "code", "place": "build_tenants/main/code" },
+          "against": [{ "name": "requirements", "place": "specification/requirements" }],
+          "findings": "build_tenants/main/evaluations/code/findings.md",
+          "verdict": "build_tenants/main/evaluations/code/verdict.json"
+        }
+      }
+    },
+    {
+      "covers": [],
+      "says": "There is no evaluating session for a vector that declares no evaluation.",
+      "given": { "fixture": "method", "vector": "write-intent", "kind": "evaluation", "snapshot": { "identities": {}, "ticket": "simplest", "vectors": {} } },
+      "expect": { "brief": null }
+    },
+    {
+      "covers": [],
+      "says": "The first vector's working session produces the ticket itself.",
+      "given": {
+        "fixture": "method",
+        "vector": "place-ticket",
+        "kind": "work",
+        "snapshot": { "identities": {}, "ticket": { "path": "tickets/active/261119-a.md", "identity": "t1" }, "vectors": {} }
+      },
+      "expect": {
+        "lines": [
+          "vector: place-ticket",
+          "produce: the ticket at tickets/active/261119-a.md",
+          "result: The ticket says its kind (kind), its class of change (class), the node at which the work enters (enters) and whether it is small work, whose whole specification the user can accept in one decision (small: yes or no); or that it cannot be placed, and why.",
+          "result: Every word the user wrote in the ticket is unchanged.",
+          "check: the ticket says its kind",
+          "check: the ticket says its class",
+          "check: the ticket says where it enters",
+          "check: the ticket says whether it is small",
+          "check: the user's words are kept",
+          "ticket: tickets/active/261119-a.md"
+        ]
+      }
+    }
+  ]
+}

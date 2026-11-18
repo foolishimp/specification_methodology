@@ -1,0 +1,203 @@
+{
+  "algorithm": "next",
+  "requirement": "REQ-ALG-006",
+  "cases": [
+    {
+      "covers": ["REQ-ALG-006 acceptance 1"],
+      "says": "A built product, and a ticket confirmed at the code: the specification and the design stand, and next is the code.",
+      "given": {
+        "fixture": "method",
+        "snapshot": {
+          "identities": { "intent": "i1", "product": "p1", "requirements": "r1", "design": "d1", "tests": "s1", "code": "c1" },
+          "ticket": { "path": "tickets/active/261119-c.md", "identity": "t1", "enters": "code" },
+          "vectors": {
+            "place-ticket": {
+              "checks": { "the ticket says its kind": "yes", "the ticket says its class": "yes", "the ticket says where it enters": "yes", "the ticket says whether it is small": "yes", "the user's words are kept": "yes" },
+              "answer": { "says": "yes", "on": { "the ticket": "t1" } }
+            },
+            "write-intent": { "checks": { "the intent is there": "yes" }, "asks": "no" },
+            "write-product": { "checks": { "the product definition is there": "yes" }, "asks": "no" },
+            "write-requirements": { "checks": { "the requirements are there": "yes" }, "answer": { "says": "yes", "on": { "requirements": "r1", "intent": "i1", "product": "p1" } } },
+            "write-design": {
+              "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" },
+              "verdict": { "says": "yes", "on": { "design": "d1", "requirements": "r1" } }
+            },
+            "write-tests": {
+              "checks": { "the tests are there": "yes", "the tests name every requirement and no other": "yes" },
+              "verdict": { "says": "yes", "on": { "tests": "s1", "requirements": "r1" } }
+            },
+            "write-code": {
+              "checks": { "the code is there": "yes", "the tests pass": "yes", "the code names every requirement and no other": "yes" },
+              "verdict": { "says": "yes", "on": { "code": "c1", "requirements": "r1", "design": "d1", "tests": "s1" } },
+              "answer": { "says": "yes", "on": { "code": "c1", "requirements": "r1", "design": "d1", "tests": "s1" } }
+            }
+          }
+        }
+      },
+      "expect": "write-code"
+    },
+    {
+      "covers": [],
+      "says": "A new ticket, not yet placed: the first vector is next before any other, though nothing is built.",
+      "given": {
+        "fixture": "method",
+        "snapshot": {
+          "identities": {},
+          "ticket": { "path": "tickets/active/261119-d.md", "identity": "t2" },
+          "vectors": {}
+        }
+      },
+      "expect": "place-ticket"
+    },
+    {
+      "covers": [],
+      "says": "The simplest ticket, after the code was deleted: the first vector takes no part, and next is the code.",
+      "given": {
+        "fixture": "method",
+        "snapshot": {
+          "identities": { "intent": "i1", "product": "p1", "requirements": "r1", "design": "d1", "tests": "s1" },
+          "ticket": "simplest",
+          "vectors": {
+            "write-intent": { "checks": { "the intent is there": "yes" }, "asks": "yes", "answer": { "says": "yes", "on": { "intent": "i1" } } },
+            "write-product": { "checks": { "the product definition is there": "yes" }, "asks": "yes", "answer": { "says": "yes", "on": { "product": "p1", "intent": "i1" } } },
+            "write-requirements": { "checks": { "the requirements are there": "yes" }, "answer": { "says": "yes", "on": { "requirements": "r1", "intent": "i1", "product": "p1" } } },
+            "write-design": {
+              "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" },
+              "verdict": { "says": "yes", "on": { "design": "d1", "requirements": "r1" } }
+            },
+            "write-tests": {
+              "checks": { "the tests are there": "yes", "the tests name every requirement and no other": "yes" },
+              "verdict": { "says": "yes", "on": { "tests": "s1", "requirements": "r1" } }
+            },
+            "write-code": {
+              "checks": { "the code is there": "no", "the tests pass": "no", "the code names every requirement and no other": "no" },
+              "verdict": { "says": "yes", "on": { "code": "c1", "requirements": "r1", "design": "d1", "tests": "s1" } }
+            }
+          }
+        }
+      },
+      "expect": "write-code"
+    },
+    {
+      "covers": ["REQ-ALG-006 law 1", "REQ-ALG-006 law 2"],
+      "says": "The draft and the final text are both open. The final text needs the draft, so the graph allows only the draft. Nothing but the graph and the workspace is an input.",
+      "given": {
+        "fixture": "small",
+        "snapshot": {
+          "identities": { "brief": "b1" },
+          "ticket": "simplest",
+          "vectors": {
+            "make-draft": { "checks": { "the draft is there": "no" } },
+            "make-final": { "checks": { "the final text is there": "no", "the final text reads well": "no" } }
+          }
+        }
+      },
+      "expect": "make-draft"
+    },
+    {
+      "covers": ["REQ-ALG-006 law 2"],
+      "says": "Once the draft is closed, the final text may run.",
+      "given": {
+        "fixture": "small",
+        "snapshot": {
+          "identities": { "brief": "b1", "draft": "r1" },
+          "ticket": "simplest",
+          "vectors": {
+            "make-draft": { "checks": { "the draft is there": "yes" } },
+            "make-final": { "checks": { "the final text is there": "no", "the final text reads well": "no" } }
+          }
+        }
+      },
+      "expect": "make-final"
+    },
+    {
+      "covers": ["REQ-ALG-003 acceptance 1"],
+      "says": "The extra part's check says no, but its condition does not hold: it is not run, and nothing else is open.",
+      "given": {
+        "fixture": "small",
+        "snapshot": {
+          "identities": { "brief": "b1", "draft": "r1", "final": "f1" },
+          "ticket": "simplest",
+          "vectors": {
+            "make-draft": { "checks": { "the draft is there": "yes" } },
+            "make-extra": { "checks": { "the extra part is there": "no" }, "condition": "no" },
+            "make-final": {
+              "checks": { "the final text is there": "yes", "the final text reads well": "yes" },
+              "verdict": { "says": "yes", "on": { "final": "f1", "brief": "b1", "draft": "r1" } },
+              "answer": { "says": "yes", "on": { "final": "f1", "brief": "b1", "draft": "r1" } }
+            }
+          }
+        }
+      },
+      "expect": null
+    },
+    {
+      "covers": [],
+      "says": "Inside the inner workflow of the final text: the notes come first.",
+      "given": {
+        "fixture": "small",
+        "within": "make-final",
+        "snapshot": {
+          "identities": { "brief": "b1", "draft": "r1" },
+          "ticket": "simplest",
+          "vectors": { "take-notes": { "checks": { "the notes are there": "no" } }, "polish": { "checks": { "the polished text is there": "no" } } }
+        }
+      },
+      "expect": "take-notes"
+    },
+    {
+      "covers": [],
+      "says": "Inside the inner workflow, with the notes taken: the polish. Its need of the draft, produced outside this workflow, counts as given.",
+      "given": {
+        "fixture": "small",
+        "within": "make-final",
+        "snapshot": {
+          "identities": { "brief": "b1", "draft": "r1", "notes": "n1" },
+          "ticket": "simplest",
+          "vectors": { "take-notes": { "checks": { "the notes are there": "yes" } }, "polish": { "checks": { "the polished text is there": "no" } } }
+        }
+      },
+      "expect": "polish"
+    },
+    {
+      "covers": ["REQ-METHOD-004 acceptance 1"],
+      "says": "The tests exist and pass their checks but have not been evaluated, and the design is closed: next is the tests, not the code.",
+      "given": {
+        "fixture": "method",
+        "snapshot": {
+          "identities": { "intent": "i1", "product": "p1", "requirements": "r1", "design": "d1", "tests": "s1" },
+          "ticket": "simplest",
+          "vectors": {
+            "write-intent": { "checks": { "the intent is there": "yes" }, "asks": "yes", "answer": { "says": "yes", "on": { "intent": "i1" } } },
+            "write-product": { "checks": { "the product definition is there": "yes" }, "asks": "yes", "answer": { "says": "yes", "on": { "product": "p1", "intent": "i1" } } },
+            "write-requirements": { "checks": { "the requirements are there": "yes" }, "answer": { "says": "yes", "on": { "requirements": "r1", "intent": "i1", "product": "p1" } } },
+            "write-design": { "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" }, "verdict": { "says": "yes", "on": { "design": "d1", "requirements": "r1" } } },
+            "write-tests": { "checks": { "the tests are there": "yes", "the tests name every requirement and no other": "yes" } },
+            "write-code": { "checks": { "the code is there": "no", "the tests pass": "no", "the code names every requirement and no other": "no" } }
+          }
+        }
+      },
+      "expect": "write-tests"
+    },
+    {
+      "covers": ["REQ-METHOD-003 acceptance 1"],
+      "says": "New work that is not small: the intent is written but the user has not accepted it, so the product definition does not run.",
+      "given": {
+        "fixture": "method",
+        "snapshot": {
+          "identities": { "intent": "i1" },
+          "ticket": { "path": "tickets/active/261119-a.md", "identity": "t1", "enters": "intent" },
+          "vectors": {
+            "place-ticket": {
+              "checks": { "the ticket says its kind": "yes", "the ticket says its class": "yes", "the ticket says where it enters": "yes", "the ticket says whether it is small": "yes", "the user's words are kept": "yes" },
+              "answer": { "says": "yes", "on": { "the ticket": "t1" } }
+            },
+            "write-intent": { "checks": { "the intent is there": "yes" }, "asks": "yes" },
+            "write-product": { "checks": { "the product definition is there": "no" }, "asks": "yes" }
+          }
+        }
+      },
+      "expect": "write-intent"
+    }
+  ]
+}

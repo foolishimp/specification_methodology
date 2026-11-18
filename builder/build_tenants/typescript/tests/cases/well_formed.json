@@ -1,0 +1,211 @@
+{
+  "algorithm": "well_formed",
+  "requirement": "REQ-ALG-002",
+  "cases": [
+    {
+      "covers": [],
+      "says": "A graph with a given asset, a condition, an evaluation, a decision, an inner workflow and a reference to its registry is well formed.",
+      "given": { "fixture": "small" },
+      "expect": { "yes": true }
+    },
+    {
+      "covers": ["REQ-ALG-002 law 1", "REQ-ALG-002 acceptance 1"],
+      "says": "A vector needs an asset that no other vector produces and that is not declared given: refused, and there is no graph to traverse.",
+      "given": {
+        "graph": {
+          "term": "workflow",
+          "nodes": [
+            { "name": "in", "place": "in.md", "state": "written" },
+            { "name": "out", "place": "out", "state": "made" }
+          ],
+          "vectors": [
+            { "name": "make", "produces": "out", "needs": ["in"], "result": [], "checks": [{ "name": "out is there", "run": { "kind": "exists" } }], "function": { "term": "session" } }
+          ]
+        },
+        "registry": { "entries": [] }
+      },
+      "expect": { "no": [{ "rule": "needs", "where": "vector 'make'" }] }
+    },
+    {
+      "covers": ["REQ-ALG-002 acceptance 1"],
+      "says": "A vector needs an asset no node declares.",
+      "given": {
+        "graph": {
+          "term": "workflow",
+          "nodes": [{ "name": "out", "place": "out", "state": "made" }],
+          "vectors": [
+            { "name": "make", "produces": "out", "needs": ["elsewhere"], "result": [], "checks": [{ "name": "out is there", "run": { "kind": "exists" } }], "function": { "term": "session" } }
+          ]
+        },
+        "registry": { "entries": [] }
+      },
+      "expect": { "no": [{ "rule": "needs", "where": "vector 'make'" }] }
+    },
+    {
+      "covers": ["REQ-ALG-002 acceptance 1"],
+      "says": "One asset's place lies inside another's: refused. A place that only begins with the same letters does not lie inside it.",
+      "given": {
+        "graph": {
+          "term": "workflow",
+          "nodes": [
+            { "name": "spec", "place": "spec", "state": "written", "given": true },
+            { "name": "specification", "place": "specification", "state": "written", "given": true },
+            { "name": "part", "place": "spec/part.md", "state": "made" }
+          ],
+          "vectors": [
+            { "name": "make", "produces": "part", "needs": ["spec", "specification"], "result": [], "checks": [{ "name": "part is there", "run": { "kind": "exists" } }], "function": { "term": "session" } }
+          ]
+        },
+        "registry": { "entries": [] }
+      },
+      "expect": { "no": [{ "rule": "places", "where": "nodes 'spec' and 'part'" }] }
+    },
+    {
+      "covers": ["REQ-ALG-002 acceptance 1"],
+      "says": "A check does not say what runs it.",
+      "given": {
+        "graph": {
+          "term": "workflow",
+          "nodes": [{ "name": "out", "place": "out", "state": "made" }],
+          "vectors": [
+            { "name": "make", "produces": "out", "needs": [], "result": [], "checks": [{ "name": "out is good" }], "function": { "term": "session" } }
+          ]
+        },
+        "registry": { "entries": [] }
+      },
+      "expect": { "no": [{ "rule": "checks", "where": "vectors[0].checks[0].run" }] }
+    },
+    {
+      "covers": ["REQ-ALG-002 acceptance 1"],
+      "says": "A check is run by something the graph language does not have.",
+      "given": {
+        "graph": {
+          "term": "workflow",
+          "nodes": [{ "name": "out", "place": "out", "state": "made" }],
+          "vectors": [
+            { "name": "make", "produces": "out", "needs": [], "result": [], "checks": [{ "name": "out is good", "run": { "kind": "ask-a-model" } }], "function": { "term": "session" } }
+          ]
+        },
+        "registry": { "entries": [] }
+      },
+      "expect": { "no": [{ "rule": "checks", "where": "vectors[0].checks[0].run" }] }
+    },
+    {
+      "covers": ["REQ-ALG-002 acceptance 1"],
+      "says": "A graph function is named that is not in the registry.",
+      "given": {
+        "graph": {
+          "term": "workflow",
+          "nodes": [{ "name": "out", "place": "out", "state": "made" }],
+          "vectors": [
+            { "name": "make", "produces": "out", "needs": [], "result": [], "checks": [{ "name": "out is there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "nowhere" } }
+          ]
+        },
+        "registry": { "entries": [{ "name": "somewhere", "needs": [], "produces": ["out"], "purpose": "Makes out.", "definition": { "term": "session" } }] }
+      },
+      "expect": { "no": [{ "rule": "registry", "where": "reference 'nowhere'" }] }
+    },
+    {
+      "covers": ["REQ-ALG-002 acceptance 1"],
+      "says": "A term the graph language does not have: two sessions at once.",
+      "given": {
+        "graph": {
+          "term": "workflow",
+          "nodes": [{ "name": "out", "place": "out", "state": "made" }],
+          "vectors": [
+            { "name": "make", "produces": "out", "needs": [], "result": [], "checks": [{ "name": "out is there", "run": { "kind": "exists" } }], "function": { "term": "parallel", "terms": [{ "term": "session" }, { "term": "session" }] } }
+          ]
+        },
+        "registry": { "entries": [] }
+      },
+      "expect": { "no": [{ "rule": "terms", "where": "vectors[0].function" }] }
+    },
+    {
+      "covers": ["REQ-ALG-002 acceptance 1"],
+      "says": "A key the graph language does not know.",
+      "given": {
+        "graph": {
+          "term": "workflow",
+          "nodes": [{ "name": "out", "place": "out", "state": "made", "colour": "blue" }],
+          "vectors": []
+        },
+        "registry": { "entries": [] }
+      },
+      "expect": { "no": [{ "rule": "terms", "where": "nodes[0].colour" }] }
+    },
+    {
+      "covers": ["REQ-ALG-002 acceptance 1"],
+      "says": "Two vectors are the first vector for a ticket.",
+      "given": {
+        "graph": {
+          "term": "workflow",
+          "nodes": [],
+          "vectors": [
+            { "name": "place", "first": true, "needs": [], "result": [], "checks": [], "function": { "term": "session" } },
+            { "name": "place-again", "first": true, "needs": [], "result": [], "checks": [], "function": { "term": "session" } }
+          ]
+        },
+        "registry": { "entries": [] }
+      },
+      "expect": { "no": [{ "rule": "first", "where": "vector 'place', vector 'place-again'" }] }
+    },
+    {
+      "covers": ["REQ-ALG-002 acceptance 1"],
+      "says": "Two vectors each need what the other produces: a cycle of needs.",
+      "given": {
+        "graph": {
+          "term": "workflow",
+          "nodes": [
+            { "name": "x", "place": "x", "state": "made" },
+            { "name": "y", "place": "y", "state": "made" }
+          ],
+          "vectors": [
+            { "name": "make-y", "produces": "y", "needs": ["x"], "result": [], "checks": [], "function": { "term": "session" } },
+            { "name": "make-x", "produces": "x", "needs": ["y"], "result": [], "checks": [], "function": { "term": "session" } }
+          ]
+        },
+        "registry": { "entries": [] }
+      },
+      "expect": { "no": [{ "rule": "cycle", "where": "vector 'make-y'" }] }
+    },
+    {
+      "covers": ["REQ-ALG-002 acceptance 1"],
+      "says": "A graph function whose definition leads back to itself.",
+      "given": {
+        "graph": {
+          "term": "workflow",
+          "nodes": [{ "name": "out", "place": "out", "state": "made" }],
+          "vectors": [
+            { "name": "make", "produces": "out", "needs": [], "result": [], "checks": [], "function": { "term": "reference", "name": "again" } }
+          ]
+        },
+        "registry": {
+          "entries": [
+            { "name": "again", "needs": [], "produces": ["out"], "purpose": "Does itself again.", "definition": { "term": "sequence", "terms": [{ "term": "session" }, { "term": "reference", "name": "again" }] } }
+          ]
+        }
+      },
+      "expect": { "no": [{ "rule": "cycle", "where": "graph function 'again'" }] }
+    },
+    {
+      "covers": ["REQ-ALG-002 acceptance 1"],
+      "says": "Two registry entries have the same name.",
+      "given": {
+        "graph": { "term": "workflow", "nodes": [], "vectors": [] },
+        "registry": {
+          "entries": [
+            { "name": "twice", "needs": [], "produces": [], "purpose": "One.", "definition": { "term": "session" } },
+            { "name": "twice", "needs": [], "produces": [], "purpose": "Two.", "definition": { "term": "session" } }
+          ]
+        }
+      },
+      "expect": { "no": [{ "rule": "registry", "where": "registry entry 'twice'" }] }
+    },
+    {
+      "covers": ["REQ-ALG-002 acceptance 1"],
+      "says": "Text that is not data at all.",
+      "given": { "graphText": "nodes: intent, code", "registry": { "entries": [] } },
+      "expect": { "no": [{ "rule": "terms", "where": "the whole" }] }
+    }
+  ]
+}

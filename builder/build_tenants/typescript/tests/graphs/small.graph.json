@@ -1,0 +1,62 @@
+{
+  "term": "workflow",
+  "nodes": [
+    { "name": "brief", "place": "input/brief.md", "state": "written by the user", "given": true },
+    { "name": "draft", "place": "work/draft", "state": "drafted from the brief" },
+    { "name": "extra", "place": "work/extra", "state": "there where the ticket asks for it" },
+    { "name": "final", "place": "work/final", "state": "judged against the brief and accepted by the user" }
+  ],
+  "vectors": [
+    {
+      "name": "make-draft",
+      "produces": "draft",
+      "needs": ["brief"],
+      "result": ["The draft covers every point of the brief."],
+      "checks": [{ "name": "the draft is there", "run": { "kind": "exists" } }],
+      "function": { "term": "reference", "name": "draft-it" }
+    },
+    {
+      "name": "make-extra",
+      "produces": "extra",
+      "needs": ["brief"],
+      "result": ["The extra part is there."],
+      "checks": [{ "name": "the extra part is there", "run": { "kind": "exists" } }],
+      "condition": { "name": "the ticket asks for the extra part", "run": { "kind": "ticket_field", "field": "extra", "is": "yes" } },
+      "function": { "term": "session" }
+    },
+    {
+      "name": "make-final",
+      "produces": "final",
+      "needs": ["brief", "draft"],
+      "result": ["The final text is the draft, polished."],
+      "checks": [
+        { "name": "the final text is there", "run": { "kind": "exists" } },
+        { "name": "the final text reads well", "run": { "kind": "command", "argv": ["sh", "check-final.sh"] } }
+      ],
+      "evaluation": { "against": ["brief"], "findings": "reviews/final/findings.md", "verdict": "reviews/final/verdict.json" },
+      "decision": {},
+      "function": {
+        "term": "workflow",
+        "nodes": [{ "name": "notes", "place": "work/notes", "state": "notes for the polish" }],
+        "vectors": [
+          {
+            "name": "take-notes",
+            "produces": "notes",
+            "needs": ["draft"],
+            "result": ["Notes on what to polish."],
+            "checks": [{ "name": "the notes are there", "run": { "kind": "exists" } }],
+            "function": { "term": "session" }
+          },
+          {
+            "name": "polish",
+            "produces": "final",
+            "needs": ["draft", "notes"],
+            "result": ["The draft, polished by the notes."],
+            "checks": [{ "name": "the polished text is there", "run": { "kind": "exists" } }],
+            "function": { "term": "session" }
+          }
+        ]
+      }
+    }
+  ]
+}

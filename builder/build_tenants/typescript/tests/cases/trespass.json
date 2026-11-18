@@ -1,0 +1,121 @@
+{
+  "algorithm": "trespass",
+  "requirement": "REQ-ALG-008",
+  "shared": {
+    "places": {
+      "definition": "stdo_product.json",
+      "settings": ".stdo-builder/settings.json",
+      "graph": ".stdo-builder/graph.json",
+      "registry": ".stdo-builder/registry.json",
+      "answers": ".stdo-builder/answers",
+      "own": [".stdo-builder/found", ".stdo-builder/given", ".stdo-builder/events.log"],
+      "lanes": ["tickets/backlog", "tickets/active", "tickets/done"]
+    }
+  },
+  "cases": [
+    {
+      "covers": ["REQ-ALG-008 law 1", "REQ-ALG-008 acceptance 1"],
+      "says": "Scenario S7: during the code step the session changes an accepted requirement and writes a scratch file in a place the graph does not name. The requirement is returned; the scratch file and the code are not.",
+      "given": {
+        "fixture": "method",
+        "vector": "write-code",
+        "kind": "work",
+        "ticket": "tickets/active/261119-a.md",
+        "start": {
+          "specification/requirements/FUNCTIONS.md": "a1",
+          "build_tenants/main/code/main.ts": "c1",
+          "tickets/active/261119-a.md": "t1"
+        },
+        "end": {
+          "specification/requirements/FUNCTIONS.md": "a2",
+          "build_tenants/main/code/main.ts": "c2",
+          "scratch/notes.txt": "z1",
+          "tickets/active/261119-a.md": "t1"
+        }
+      },
+      "expect": ["specification/requirements/FUNCTIONS.md"]
+    },
+    {
+      "covers": ["REQ-ALG-008 law 2"],
+      "says": "The session committed, then undid its commits with git: the protected files are as they were at the start, and nothing is returned.",
+      "given": {
+        "fixture": "method",
+        "vector": "write-code",
+        "kind": "work",
+        "ticket": "tickets/active/261119-a.md",
+        "start": { "specification/requirements/FUNCTIONS.md": "a1", "build_tenants/main/design/DESIGN.md": "d1" },
+        "end": { "specification/requirements/FUNCTIONS.md": "a1", "build_tenants/main/design/DESIGN.md": "d1", "build_tenants/main/code/main.ts": "c3" }
+      },
+      "expect": []
+    },
+    {
+      "covers": ["REQ-ALG-008 law 3"],
+      "says": "The user changed the settings by hand while the session worked: returned as well.",
+      "given": {
+        "fixture": "method",
+        "vector": "write-code",
+        "kind": "work",
+        "ticket": "tickets/active/261119-a.md",
+        "start": { ".stdo-builder/settings.json": "g1" },
+        "end": { ".stdo-builder/settings.json": "g2" }
+      },
+      "expect": [".stdo-builder/settings.json"]
+    },
+    {
+      "covers": [],
+      "says": "A working session adds a ticket to the backlog, which it may, and deletes one that was there at the start, which it may not.",
+      "given": {
+        "fixture": "method",
+        "vector": "write-code",
+        "kind": "work",
+        "ticket": "tickets/active/261119-a.md",
+        "start": { "tickets/active/261119-a.md": "t1", "tickets/backlog/261118-z.md": "t9" },
+        "end": { "tickets/active/261119-a.md": "t1", "tickets/backlog/261119-new.md": "t10" }
+      },
+      "expect": ["tickets/backlog/261118-z.md"]
+    },
+    {
+      "covers": [],
+      "says": "A working session writes the verdict of its own vector: returned.",
+      "given": {
+        "fixture": "method",
+        "vector": "write-code",
+        "kind": "work",
+        "ticket": "tickets/active/261119-a.md",
+        "start": {},
+        "end": { "build_tenants/main/evaluations/code/verdict.json": "v1", "build_tenants/main/evaluations/code/findings.md": "f1" }
+      },
+      "expect": ["build_tenants/main/evaluations/code/verdict.json"]
+    },
+    {
+      "covers": [],
+      "says": "An evaluating session changes the code it judges, and writes its findings and verdict: only the code is returned.",
+      "given": {
+        "fixture": "method",
+        "vector": "write-code",
+        "kind": "evaluation",
+        "ticket": "tickets/active/261119-a.md",
+        "start": { "build_tenants/main/code/main.ts": "c1" },
+        "end": {
+          "build_tenants/main/code/main.ts": "c2",
+          "build_tenants/main/evaluations/code/verdict.json": "v1",
+          "build_tenants/main/evaluations/code/findings.md": "f1"
+        }
+      },
+      "expect": ["build_tenants/main/code/main.ts"]
+    },
+    {
+      "covers": [],
+      "says": "The first vector's working session adds its placing to the branch's own ticket, which is its asset; another ticket it may not change.",
+      "given": {
+        "fixture": "method",
+        "vector": "place-ticket",
+        "kind": "work",
+        "ticket": "tickets/active/261119-a.md",
+        "start": { "tickets/active/261119-a.md": "t1", "tickets/done/261101-x.md": "t0" },
+        "end": { "tickets/active/261119-a.md": "t2", "tickets/done/261101-x.md": "t0b" }
+      },
+      "expect": ["tickets/done/261101-x.md"]
+    }
+  ]
+}

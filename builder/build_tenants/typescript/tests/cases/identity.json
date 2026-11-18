@@ -1,0 +1,39 @@
+{
+  "algorithm": "identity",
+  "requirement": "REQ-ALG-001",
+  "cases": [
+    {
+      "covers": ["REQ-ALG-001 law 2"],
+      "says": "A file asset has the identity given for its file; only identities are given, no content.",
+      "given": {
+        "asset": { "name": "intent", "place": "specification/INTENT.md" },
+        "tree": { "specification": "f1", "specification/INTENT.md": "a1", "specification/PRODUCT.md": "a2" }
+      },
+      "expect": "a1"
+    },
+    {
+      "covers": ["REQ-ALG-001 law 2"],
+      "says": "A folder asset has the identity of the folder and all it holds.",
+      "given": {
+        "asset": { "name": "requirements", "place": "specification/requirements" },
+        "tree": { "specification/requirements": "d7", "specification/requirements/A.md": "a3" }
+      },
+      "expect": "d7"
+    },
+    {
+      "covers": ["REQ-ALG-001 law 2"],
+      "says": "An asset with nothing at its place has no identity.",
+      "given": {
+        "asset": { "name": "code", "place": "build_tenants/main/code" },
+        "tree": { "specification/INTENT.md": "a1" }
+      },
+      "expect": null
+    }
+  ],
+  "skips": [
+    {
+      "covers": ["REQ-ALG-001 law 1", "REQ-ALG-001 acceptance 1"],
+      "why": "Identities are computed by content addressing (C1) over git, which is built in phase 2; this phase reads them as given."
+    }
+  ]
+}

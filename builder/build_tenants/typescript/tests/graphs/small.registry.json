@@ -1,0 +1,11 @@
+{
+  "entries": [
+    {
+      "name": "draft-it",
+      "needs": ["brief"],
+      "produces": ["draft"],
+      "purpose": "Writes a draft from a brief.",
+      "definition": { "term": "session" }
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+/**
+ * The graph language: terms made only by their constructors, in normal form
+ * and unchangeable; every declaration of a vector read and written back
+ * without loss; the files a node covers; the registry; and traversal code
+ * that names nothing of the method's graph.
+ *
+ * @uses C5 C6 C14
+ * @is REQ-GRAPH-001 REQ-GRAPH-002 REQ-GRAPH-003 REQ-GRAPH-004 REQ-GRAPH-005
+ */
+import { readdirSync, readFileSync } from "node:fs"
+import { dirname, join } from "node:path"
+import { fileURLToPath } from "node:url"
+import { describe, expect, it } from "vitest"
+import { listing } from "../src/graph/registry.js"
+import { covered, sequence, session, TermRefused, workflow, type Workflow } from "../src/graph/terms.js"
+import { nodesOf, vectorsOf } from "../src/graph/walk.js"
+import { readGraph, readRegistry, writeGraph, writeRegistry } from "../src/graph/written.js"
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..")
+const text = (...path: string[]): string => readFileSync(join(root, ...path), "utf8")
+
+function graphOf(written: string): Workflow {
+  const g = readGraph(written)
+  if ("faults" in g) throw new Error(JSON.stringify(g.faults))
+  return g.graph
+}
+
+const everything = {
+  term: "workflow",
+  nodes: [
+    { name: "ask", place: "in/ask.md", state: "written by the user", given: true },
+    { name: "answer", place: "out/answer", state: "judged and accepted" }
+  ],
+  vectors: [
+    { name: "take", first: true, needs: [], result: ["The ticket says where it enters."], checks: [{ name: "placed", run: { kind: "ticket_field", field: "enters" } }], decision: {}, function: { term: "session" } },
+    {
+      name: "make",
+      produces: "answer",
+      needs: ["ask"],
+      result: ["The answer answers the ask.", "It is short."],
+      checks: [
+        { name: "there", run: { kind: "exists" } },
+        { name: "runs", run: { kind: "command", argv: ["sh", "check.sh", "--all"] } },
+        { name: "kept", run: { kind: "ticket_kept" } },
+        { name: "small", run: { kind: "ticket_field", field: "small", is: "yes" } },
+        { name: "traced", run: { kind: "traced", pattern: "ASK-[0-9]+", from: "ask", into: "answer", deferred: "Later" } }
+      ],
+      evaluation: { against: ["ask"], findings: "reviews/answer/findings.md", verdict: "reviews/answer/verdict.json" },
+      decision: { when: { name: "not small", run: { kind: "ticket_field", field: "small", is_not: "yes" } } },
+      condition: { name: "asked for", run: { kind: "ticket_field", field: "wants", is: "answer" } },
+      attempts: 2,
+      minutes: 15,
+      function: { term: "sequence", terms: [{ term: "session" }, { term: "reference", name: "tidy" }] }
+    }
+  ]
+}
+
+describe("REQ-GRAPH-001 a graph function is a term", () => {
+  it("a term is made only by its constructor and cannot be changed", () => {
+    const w = workflow([{ name: "a", place: "a", state: "made" }], [])
+    expect(Object.isFrozen(w)).toBe(true)
+    expect(Object.isFrozen(w.nodes[0])).toBe(true)
+    expect(() => {
+      ;(w as { term: string }).term = "session"
+    }).toThrow()
+  })
+  it("a sequence inside a sequence is flattened, and a term that does nothing is dropped", () => {
+    const s = sequence([sequence([session(), session()]), sequence([]), workflow([], []), session()])
+    expect(s.terms.map((t) => t.term)).toEqual(["session", "session", "session"])
+  })
+  it("the normal form changes neither the vectors nor their order", () => {
+    const nested = {
+      ...everything,
+      vectors: [
+        everything.vectors[0],
+        {
+          ...everything.vectors[1],
+          function: {
+            term: "sequence",
+            terms: [
+              { term: "sequence", terms: [] },
+              { term: "workflow", nodes: [], vectors: [{ name: "inner-a", produces: "answer", needs: [], result: [], checks: [], function: { term: "session" } }] },
+              { term: "sequence", terms: [{ term: "workflow", nodes: [], vectors: [{ name: "inner-b", produces: "answer", needs: [], result: [], checks: [], function: { term: "session" } }] }] }
+            ]
+          }
+        }
+      ]
+    }
+    const g = graphOf(JSON.stringify(nested))
+    const fn = g.vectors[1]?.function
+    expect(fn?.term === "sequence" && fn.terms.map((t) => t.term)).toEqual(["workflow", "workflow"])
+    const reg = readRegistry('{"entries":[]}')
+    if ("faults" in reg) throw new Error("registry")
+    expect(vectorsOf(g, reg.registry).map((v) => v.name)).toEqual(["take", "make", "inner-a", "inner-b"])
+  })
+  it("a constructor refuses what is not a term of the language", () => {
+    expect(() => workflow([{ name: "a b", place: "a", state: "s" }], [])).toThrow(TermRefused)
+    expect(() => workflow([{ name: "a", place: "../a", state: "s" }], [])).toThrow(TermRefused)
+    expect(() => workflow([{ name: "a", place: "a", state: "s" }, { name: "a", place: "b", state: "s" }], [])).toThrow(TermRefused)
+    expect(() =>
+      workflow([], [{ name: "v", needs: [], result: [], checks: [], function: session() }])
+    ).toThrow(TermRefused)
+  })
+})
+
+describe("REQ-GRAPH-002 what a vector declares", () => {
+  it("acceptance: a graph that declares each of these for a vector is read and written back without loss", () => {
+    const g = graphOf(JSON.stringify(everything))
+    const written = writeGraph(g)
+    expect(JSON.parse(written)).toEqual(everything)
+    expect(writeGraph(graphOf(written))).toBe(written)
+    const make = g.vectors[1]
+    expect(make && Object.keys(make)).toEqual([
+      "name", "produces", "needs", "result", "checks", "evaluation", "decision", "condition", "attempts", "minutes", "function"
+    ])
+  })
+})
+
+describe("REQ-GRAPH-003 an asset is declared by where it is in the workspace", () => {
+  it("acceptance: for each node, the files in the workspace that it covers", () => {
+    const files = [
+      "specification/requirements/A.md",
+      "specification/requirements.md",
+      "specification/requirements/sub/B.md",
+      "specification/INTENT.md"
+    ]
+    expect(covered({ name: "requirements", place: "specification/requirements", state: "" }, files)).toEqual([
+      "specification/requirements/A.md",
+      "specification/requirements/sub/B.md"
+    ])
+    expect(covered({ name: "intent", place: "specification/INTENT.md", state: "" }, files)).toEqual(["specification/INTENT.md"])
+  })
+})
+
+describe("REQ-GRAPH-004 a graph is data", () => {
+  it("acceptance: the code that traverses a graph names no node, vector or asset of the method's graph", () => {
+    const g = graphOf(text("src", "method", "graph.json"))
+    const reg = readRegistry(text("src", "method", "registry.json"))
+    if ("faults" in reg) throw new Error("registry")
+    const names = new Set([
+      ...nodesOf(g, reg.registry).flatMap((n) => [n.name, n.place]),
+      ...vectorsOf(g, reg.registry).map((v) => v.name),
+      ...reg.registry.entries.map((e) => e.name)
+    ])
+    for (const layer of ["kit", "graph", "algorithms"]) {
+      for (const file of readdirSync(join(root, "src", layer)).filter((f) => f.endsWith(".ts"))) {
+        const source = text("src", layer, file)
+        for (const m of source.matchAll(/"([^"\\\n]*)"|'([^'\\\n]*)'|`([^`\\$\n]*)`/g)) {
+          const literal = m[1] ?? m[2] ?? m[3] ?? ""
+          expect(names.has(literal), `${layer}/${file} names "${literal}"`).toBe(false)
+        }
+      }
+    }
+  })
+})
+
+describe("REQ-GRAPH-005 every named graph function is listed in the registry", () => {
+  it("acceptance: no two entries have the same name", () => {
+    const r = readRegistry(
+      '{"entries":[{"name":"a","needs":[],"produces":[],"purpose":"One.","definition":{"term":"session"}},{"name":"a","needs":[],"produces":[],"purpose":"Two.","definition":{"term":"session"}}]}'
+    )
+    expect("faults" in r && r.faults.map((f) => f.fault)).toEqual(["registry"])
+  })
+  it("acceptance: from the list alone, a person can say what each graph function is for", () => {
+    const blank = readRegistry('{"entries":[{"name":"a","needs":[],"produces":[],"purpose":" ","definition":{"term":"session"}}]}')
+    expect("faults" in blank).toBe(true)
+    const r = readRegistry(text("src", "method", "registry.json"))
+    if ("faults" in r) throw new Error("registry")
+    for (const entry of listing(r.registry)) {
+      expect(Object.keys(entry)).toEqual(["name", "needs", "produces", "purpose"])
+      expect(entry.purpose.endsWith(".")).toBe(true)
+    }
+    expect(writeRegistry(r.registry)).toBe(text("src", "method", "registry.json"))
+  })
+  it("a graph holds a reference to a named graph function, never a copy of it", () => {
+    const g = graphOf(text("src", "method", "graph.json"))
+    for (const v of g.vectors) expect(v.function.term).toBe("reference")
+  })
+})

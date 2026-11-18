@@ -1,0 +1,30 @@
+{
+  "algorithm": "applies",
+  "requirement": "REQ-ALG-003",
+  "cases": [
+    {
+      "covers": [],
+      "says": "A vector that declares no condition applies.",
+      "given": { "fixture": "small", "vector": "make-draft", "snapshot": { "identities": {}, "ticket": "simplest", "vectors": {} } },
+      "expect": "yes"
+    },
+    {
+      "covers": [],
+      "says": "A vector whose condition holds applies.",
+      "given": { "fixture": "small", "vector": "make-extra", "snapshot": { "identities": {}, "ticket": "simplest", "vectors": { "make-extra": { "checks": {}, "condition": "yes" } } } },
+      "expect": "yes"
+    },
+    {
+      "covers": ["REQ-ALG-003 acceptance 1"],
+      "says": "A vector whose condition does not hold does not apply (see next and done for the rest of the line).",
+      "given": { "fixture": "small", "vector": "make-extra", "snapshot": { "identities": {}, "ticket": "simplest", "vectors": { "make-extra": { "checks": {}, "condition": "no" } } } },
+      "expect": "no"
+    },
+    {
+      "covers": [],
+      "says": "A condition that could not be run gives cannot.",
+      "given": { "fixture": "small", "vector": "make-extra", "snapshot": { "identities": {}, "ticket": "simplest", "vectors": { "make-extra": { "checks": {}, "condition": "cannot" } } } },
+      "expect": "cannot"
+    }
+  ]
+}
