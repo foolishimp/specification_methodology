@@ -76,14 +76,26 @@ The three names I traced entered the method in May 2026, at version 1.6.0, so
 they are the method's own text and not a reference to ABIogenesis.
 ABIogenesis's source uses all thirteen.
 
-The alternative is to cut the profile back to its graph terms (§5) and the
-split of ownership (§10), and leave ledger and replay to whichever product
-builds a runtime. I recommend that, for two reasons. The correction's own
-PROFILES §1 says "Concrete implementation selection and bindings belong to the
-consuming Product." And, as I read it, this is the method-level statement of
-what the owner on 17 November called "this incorrect understanding" when he
-found it in ABIogenesis; he has not ruled on it for the method. It is a
-rewrite of a 1,859-line standard, and nothing waits on it.
+*Recommendation revised the same day, after the owner asked whether the ledger
+is a generic tool for LLM work.* It is, and the core already states it.
+Principle P4b in FOUNDATIONS has each step record the "judgments, residuals,
+observations and authority decisions" that the next actor cannot recover, with
+"evidence by reference", and says an observation "reproducible from declared
+sources is re-acquirable and is not one".
+
+The ODD ledger goes past that rule in three ways. It calls every
+"closure-relevant callout" a step-produced fact (`ODD.md:128`), so it records
+what can be re-read from the workspace. It makes the ledger the only route
+from the workspace to a decision. It fixes one runtime's names and equation.
+
+So the choice is not to keep or cut the ledger. I recommend bringing §11.5D
+back inside P4b: record judgments and decisions, hold evidence by reference,
+and let an evaluation read the workspace. The typed names and the equation go
+to whichever product builds a runtime, as the correction's own PROFILES §1
+says: "Concrete implementation selection and bindings belong to the consuming
+Product." As I read it, the over-reach is the method-level form of what the
+owner on 17 November called "this incorrect understanding" when he found it in
+ABIogenesis; he has not ruled on it for the method. Nothing waits on it.
 
 **B. Put the Product ruling in SPEC_METHOD §2** (finding 3), so the template
 follows the rule and not the other way round.
