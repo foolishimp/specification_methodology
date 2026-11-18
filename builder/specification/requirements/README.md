@@ -19,5 +19,6 @@ until the product owner accepts it.
 | REQ-LOG-* | [EVENT-LOG.md](EVENT-LOG.md) | The event log |
 | REQ-METHOD-* | [METHOD-GRAPH.md](METHOD-GRAPH.md) | The method's own work as a graph |
 | REQ-VERIFY-* | [VERIFICATION.md](VERIFICATION.md) | How the product is shown to work |
+| REQ-INTERFACE-* | [INTERFACE.md](INTERFACE.md) | The three ways the user reaches the product |
 
 The scenarios are in [SCENARIOS.md](SCENARIOS.md).
