@@ -147,7 +147,9 @@ the checks that will be run, the paths of the needed assets, which of them are
 (REQ-ALG-013): the commit that holds main's content of it, the commit that
 holds the branch's, and the tickets on each side. For an evaluating session: the
 asset to judge, the assets to judge it against, and where its findings and
-verdict are to be written.
+verdict are to be written. For both: whether the ticket was confirmed as small
+work (REQ-FLOW-004). For small work the brief says that the asset is to cover
+what the ticket asks and no more, and that it is judged on that alone.
 
 Laws:
 
@@ -159,6 +161,9 @@ Laws:
 
 Acceptance:
 
+- Every brief of scenario S1, for a working and for an evaluating session,
+  names the work as small and says the asset covers what the ticket asks and
+  no more.
 - The brief for the code step of scenario S1 holds no line of any asset. After
   ten more tickets are done, the brief for the same step is no longer.
 

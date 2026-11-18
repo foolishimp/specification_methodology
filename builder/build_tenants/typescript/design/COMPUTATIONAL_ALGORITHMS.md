@@ -1,6 +1,6 @@
 # Design: the computational algorithms and the bind
 
-**Status**: draft, for the product owner's acceptance.
+**Status**: Accepted.
 
 The requirements state the product as business algorithms and flows, with
 their parameters apart. This page is the next two layers: the computational
@@ -15,7 +15,7 @@ adds it to the set or does not. This section names no stack.
 
 | | Computational algorithm | What it computes | Its law | Cost |
 |---|---|---|---|---|
-| C1 | Content addressing | The identity of a file is a hash of its content. The identity of a folder is a hash of the names and identities in it | Equal identity, equal content | Follows the files that changed, not the files there are |
+| C1 | Content addressing | The identity of a file is a hash of its content. The identity of a folder is a hash of the names and identities in it. No link in any part of a path is followed | Equal identity, equal content. An identity depends on content alone: on no cache, flag, ignore file or setting of git | Follows the files that changed, not the files there are |
 | C2 | Map difference | From two maps of path to identity: the paths added, removed and changed | Empty exactly when the maps are equal | One pass |
 | C3 | Three-valued conjunction | Of results yes, no and cannot: cannot if any is cannot, else no if any is no, else yes | The order of the results makes no difference | One pass |
 | C4 | Memo by content key | The result of a function with no effects, kept under the identities of all its inputs | Never read under any other key | One lookup |
@@ -30,6 +30,19 @@ adds it to the set or does not. This section names no stack.
 | C13 | Three-way merge from a common ancestor | Git's merge of two lines of work. Deferred: the assets changed on both sides are the intersection of two C2 results | It decides nothing about which side is right | Follows what changed |
 | C14 | Lossless encoding | A value written as text and read back is equal to the value. One value has one written form | Reading refuses anything it does not know | One pass |
 | C15 | Create if absent | Write a file only where there is none. Otherwise report it | Done twice, it changes nothing the second time | Constant for each file |
+| C16 | The clock | The present time, read in one place | It enters no content identity and no decision but a deadline | Constant |
+
+Six named helpers are allowed beside the set. Each has one implementation, in
+the kit, and the rules of sections 3 and 6 hold for it as for an entry.
+
+| | Helper | What it computes |
+|---|---|---|
+| H1 | Place containment | Whether a path is a given place or lies below it |
+| H2 | Order by name | Names in the order of their characters |
+| H3 | White-space test | Whether a name holds white space |
+| H4 | Pattern search | The names of a given form in a text, for the check of traceability |
+| H5 | Field lines | A ticket's fields, read from lines of the form `- field: value` |
+| H6 | Placing a path in a command | The brief's path put where the agent's command marks it, or added at its end |
 
 ## 2. The bind
 
@@ -59,6 +72,10 @@ adds it to the set or does not. This section names no stack.
 The algorithms of the requirements are plain functions: they use nothing of
 Effect. Only the flows are Effect programs.
 
+The framework commits exactly the content it judged. A commit is built from
+the identities C1 gave for the files as they were read, and never from git's
+staging list, which a session can change.
+
 ## 3. One implementation of each, and the rest composed from it
 
 The code has four layers. Each imports only from the layers above it in this
@@ -84,9 +101,14 @@ Effect is pinned to one exact release of version 4.
 | The platform modules for files and processes | C12 and the file service |
 | The command-line module | The command-line program |
 | The Node platform layer and runtime | To run a flow from a program, and to carry the file and process services on Node |
+| The stream module | In C12 alone: to read a child's output and give it input |
 
-Not used: fibers and concurrency, streams, schedules, transactional memory and
-the rest. A part is added here before it is used.
+Of Node itself, beside its file and process modules: the process global, in
+C11 for whether a holder's process lives, and in the command-line program for
+the exit code.
+
+Not used: fibers and concurrency, schedules, transactional memory and the
+rest. A part is added here before it is used.
 
 The library's public surface is plain functions that return promises. An
 application that embeds the library does not need Effect.
@@ -95,7 +117,7 @@ application that embeds the library does not need Effect.
 
 | Parameter | Met by |
 |---|---|
-| 100,000 files in a workspace | C1 through git costs what changed. `trespass` snapshots the protected files only |
+| 100,000 files in a workspace | `trespass` reads the protected files only, by content. Its cost follows their number: about 0.4 seconds for 10,000 |
 | 200 vectors in a graph | C5, C6 and C7 are each one pass |
 | 100,000 entries in the event log, with under a second of growth | A run only adds to the log (C10) and never reads it. `stands` reads it once |
 | The framework's own time for a step, up to 10 seconds | C4: a check is not run again on content it has already judged |
@@ -113,7 +135,7 @@ with no language model, and a failing one leaves the code step open.
 | Each layer imports only from the layers above it in section 3 | An algorithm that reaches past the kit, and a program that holds logic of its own |
 | Imports are limited to the product's own modules and the parts of Effect in section 4 | Any other library, and any part of Effect that is not listed |
 | The algorithms of the requirements import nothing of Effect | An effect inside an algorithm |
-| A flow's type names only the services of section 4 | A flow that does anything the requirements' table of effects does not allow. The compiler refuses it |
+| A flow's type names only the services of section 4, and a built-in of Node or a global is used only in the kit module listed for it | A flow that does anything the requirements' table of effects does not allow. The compiler refuses a service that is not named. The check refuses the rest |
 | Each algorithm is tested by its value, worked out by hand (REQ-VERIFY-004) | A module that carries the right name and computes something else |
 
 What these do not catch: a module that names the right entry, passes its

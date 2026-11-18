@@ -232,7 +232,11 @@ One attempt at one vector.
    Where the vector's graph function is not a single session, its inner terms
    are run in its place: `next` is asked among them until none is open.
 3. On its return, `trespass` is asked. Any file returned: the step does not
-   close, and the run ends as stopped, naming the files.
+   close, and the run ends as stopped, naming the files. The framework writes
+   which files were returned. No run starts until the user has answered that
+   those files are accepted as they now stand, with the product's command for
+   an answer. The answer is written with their content identities as they
+   then are. The user may put a file right first.
 4. Where the vector declares an evaluation, it is made in a new session, of
    the agent the settings file names for it, with its `brief`. On its return
    `trespass` is asked, as in step 3. The framework writes the content
@@ -274,6 +278,9 @@ Acceptance:
   session on the design.
 - Two attempts in a row that fail the same checks end the attempts.
 - An evaluating session that changes the asset it judges stops the run.
+- After a run stopped on a protected file that changed, the next run is
+  refused and names the files, until the user has accepted them. A session's
+  change to the governing graph reaches main only after that answer.
 - A requirement is changed by hand. The next run asks the user to accept it
   before any session rewrites it.
 - Scenarios S5, S7 and S10 end as they should.
