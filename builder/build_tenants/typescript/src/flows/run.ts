@@ -22,7 +22,8 @@ import type { Reason } from "../algorithms/well_formed.js"
 import { done, type SaysNo } from "../algorithms/done.js"
 import { next } from "../algorithms/next.js"
 import type { Outcome } from "../algorithms/passes.js"
-import { progress } from "../algorithms/progress.js"
+import { again } from "../algorithms/progress.js"
+import { within } from "../kit/bounded_loop.js"
 import { take_up } from "../algorithms/take_up.js"
 import { Git } from "../services/git.js"
 import { Hold } from "../services/hold.js"
@@ -125,10 +126,10 @@ const work = (ws: Workspace, ticket: string, run: string): Flow<Ending, Fault> =
       const bound = v.attempts ?? ATTEMPTS
       if (end.step === "failed") {
         attempts.set(v.name, { ...so, used })
-        if (used < bound) continue
+        if (within(used, bound)) continue
         return { ending: "stopped", ticket, vector: v.name, why: `the session failed ${used} times, the attempts allowed: ${end.why}` } satisfies Ending
       }
-      const more = used < bound && progress(so.before, end.failing)
+      const more = again(so.before, end.failing, used, bound)
       attempts.set(v.name, { used, before: end.failing })
       if (more) continue
       return {

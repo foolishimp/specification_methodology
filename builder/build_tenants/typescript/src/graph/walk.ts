@@ -6,7 +6,7 @@
  * @uses C5 C6
  * @is REQ-GRAPH-001 REQ-GRAPH-005
  */
-import { resolve, type Resolution } from "../kit/name_resolution.js"
+import { definitionOf, resolve, type Resolution } from "../kit/name_resolution.js"
 import { fold, type Shape } from "../kit/term_recursion.js"
 import { definitions, type Registry } from "./registry.js"
 import { termShape, type Node, type Term, type Vector, type Workflow } from "./terms.js"
@@ -21,6 +21,12 @@ export function namesUsed(term: Term): readonly string[] {
 /** Each name used, followed through the registry: the names it lacks and the names that lead back to themselves. */
 export function resolution(graph: Term, r: Registry): Resolution {
   return resolve(namesUsed(graph), definitions(r), namesUsed)
+}
+
+/** The term that carries a vector's function out: a reference followed through the registry to its definition (C6). */
+export function carriedOut(term: Term, r: Registry): Term {
+  if (term.term !== "reference") return term
+  return definitionOf(term.name, definitions(r), (d) => (d.term === "reference" ? d.name : undefined)) ?? term
 }
 
 /**

@@ -329,6 +329,25 @@ if (modules.has(servicesFile)) {
   if (!/^export type Flow<A, E = never> = Effect\.Effect<A, E, Services>$/m.test(text)) fail(servicesFile, 1, "the type of a flow does not name the services and nothing else")
 }
 
+// One implementation of each entry: every function the kit exports is called by
+// a module of the product outside its own. One that no module calls means a
+// second implementation does its work, or that it is not needed. A function
+// that states a law of its entry and is shown only by the kit's tests is listed
+// here, with its reason.
+const KIT_LAW_ONLY = {
+  isEmpty: "C2's law that two equal maps differ in nothing, shown by tests/kit.test.ts"
+}
+const productText = new Map([...modules].filter(([, m]) => m.layer !== undefined).map(([f, m]) => [f, m.text.replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*/g, "")]))
+for (const [file, m] of modules) {
+  if (m.layer !== "kit") continue
+  for (const d of m.text.matchAll(/^export (?:function (\w+)|const (\w+)\s*=\s*(?:<[^=]*>\s*)?\()/gm)) {
+    const name = d[1] ?? d[2]
+    if (KIT_LAW_ONLY[name] !== undefined) continue
+    const called = [...productText].some(([other, text]) => other !== file && new RegExp(`\\b${name}\\b`).test(text))
+    if (!called) fail(file, lineOf(m.text, d.index), `${name} of ${m.header?.carries?.[0] ?? "the kit"} is called by no module of the product: a second implementation does its work, or it is not needed`)
+  }
+}
+
 for (const b of breaks) console.log(b)
 if (breaks.length > 0) {
   console.log(`${breaks.length} break${breaks.length === 1 ? "" : "s"} of the design's checks`)

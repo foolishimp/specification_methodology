@@ -5,13 +5,13 @@
  * @is REQ-VERIFY-004
  */
 import { describe, expect, it } from "vitest"
-import { falls, goesOn } from "../src/kit/bounded_loop.js"
+import { falls, goesOn, within } from "../src/kit/bounded_loop.js"
 import { firstReady, onCycles } from "../src/kit/dependency_order.js"
 import { firstMatch } from "../src/kit/first_match.js"
 import { count, list, literal, oneOf, optional, read, record, text, write } from "../src/kit/lossless_encoding.js"
 import { difference, isEmpty, paths } from "../src/kit/map_difference.js"
 import { memo } from "../src/kit/memo.js"
-import { resolve } from "../src/kit/name_resolution.js"
+import { definitionOf, resolve } from "../src/kit/name_resolution.js"
 import { fold, normal, type Shape } from "../src/kit/term_recursion.js"
 import { all, type Tri } from "../src/kit/three_valued.js"
 
@@ -94,6 +94,15 @@ describe("C5 structural recursion over terms, with a normal form", () => {
 })
 
 describe("C6 name resolution with cycle refusal", () => {
+  it("follows a name through definitions that are only names, to the first that is not; none for an unknown or cyclic name", () => {
+    type D = { readonly to?: string; readonly is?: string }
+    const defs = new Map<string, D>([["a", { to: "b" }], ["b", { to: "c" }], ["c", { is: "session" }], ["x", { to: "y" }], ["y", { to: "x" }], ["u", { to: "nowhere" }]])
+    const onlyName = (d: D) => d.to
+    expect(definitionOf("a", defs, onlyName)).toEqual({ is: "session" })
+    expect(definitionOf("c", defs, onlyName)).toEqual({ is: "session" })
+    expect(definitionOf("x", defs, onlyName)).toBeUndefined()
+    expect(definitionOf("u", defs, onlyName)).toBeUndefined()
+  })
   const defs = new Map<string, readonly string[]>([
     ["a", ["b", "c"]],
     ["b", ["c"]],
@@ -168,6 +177,8 @@ describe("C9 bounded loop with a measure", () => {
     expect(falls(2, 2)).toBe(false)
     expect(goesOn(3, 2, 1, 3)).toBe(true)
     expect(goesOn(3, 2, 3, 3)).toBe(false)
+    expect(within(2, 3)).toBe(true)
+    expect(within(3, 3)).toBe(false)
   })
   it("law: it ends within the bound, whatever the measure does", () => {
     for (const measures of [[9, 8, 7, 6, 5, 4, 3, 2, 1, 0], [5, 5], [1, 2, 3]]) {

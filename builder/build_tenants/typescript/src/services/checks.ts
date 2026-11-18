@@ -9,7 +9,7 @@
  * Finding the names a `traced` check follows is a pattern search in text,
  * which is not in the prescribed set (DECISIONS.md, N4).
  *
- * @uses C1 C3 C4 C5 C12 C14
+ * @uses C1 C2 C3 C4 C5 C12 C14
  * @is REQ-FLOW-001 REQ-FLOW-005 REQ-ALG-004 REQ-METHOD-005
  */
 import * as Context from "effect/Context"
@@ -18,6 +18,7 @@ import * as Layer from "effect/Layer"
 import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner"
 import type { Identities } from "../kit/content_addressing.js"
 import { fieldsOf } from "../kit/lossless_encoding.js"
+import { difference } from "../kit/map_difference.js"
 import { memo } from "../kit/memo.js"
 import { supervise } from "../kit/supervised_child.js"
 import type { Tri } from "../kit/three_valued.js"
@@ -124,8 +125,9 @@ export const checksLive: Layer.Layer<Checks, never, Files | ChildProcessSpawner.
             const onMain = yield* files.read(`${site.main}/${site.ticketOnMain ?? site.ticket}`)
             const here = yield* files.read(`${site.checkout}/${site.ticket}`)
             if (onMain === undefined || here === undefined) return { result: "cannot", found: `main holds no ticket at ${site.ticketOnMain ?? site.ticket}, or the branch none at ${site.ticket}` } satisfies Ran
-            const lines = new Set(here.split("\n"))
-            const lost = onMain.split("\n").filter((l) => l.trim() !== "" && !lines.has(l))
+            // The user's lines are the keys of one map, the branch's of another: those only on main are lost (C2).
+            const linesOf = (text: string, all: boolean) => new Map(text.split("\n").filter((l) => all || l.trim() !== "").map((l) => [l, l]))
+            const lost = difference(linesOf(onMain, false), linesOf(here, true)).removed
             return lost.length === 0
               ? ({ result: "yes", found: "every line the user wrote is in the ticket" } satisfies Ran)
               : ({ result: "no", found: `${lost.length} line(s) the user wrote are no longer in the ticket` } satisfies Ran)

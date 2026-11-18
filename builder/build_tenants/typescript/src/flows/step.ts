@@ -20,8 +20,8 @@
  * @is REQ-FLOW-005 REQ-FLOW-006 REQ-ALG-007 REQ-ALG-008
  */
 import * as Effect from "effect/Effect"
-import { definitions } from "../graph/registry.js"
-import type { Term, Vector } from "../graph/terms.js"
+import type { Vector } from "../graph/terms.js"
+import { carriedOut } from "../graph/walk.js"
 import { brief, lines } from "../algorithms/brief.js"
 import { factsOf, TICKET, type Snapshot } from "../algorithms/facts.js"
 import { changed } from "../algorithms/open.js"
@@ -46,14 +46,6 @@ export type StepEnd =
   | { readonly step: "failed"; readonly why: string }
   | { readonly step: "asks"; readonly question: string }
   | { readonly step: "stopped"; readonly why: string; readonly files?: readonly string[] }
-
-/** The term that carries the vector out, references followed. */
-function carried(ws: Workspace, term: Term): Term {
-  const defs = definitions(ws.graph.registry)
-  let t = term
-  for (let i = 0; t.term === "reference" && i < 100; i++) t = defs.get(t.name) ?? t
-  return t
-}
 
 /** The files of a checkout and their identities, folders left out. */
 const filesOf = (tree: Identities): Map<string, string> => new Map(tree.files.map((f) => [f, tree.identities.get(f) ?? ""]))
@@ -175,7 +167,7 @@ export const step = (ws: Workspace, here: Here, ticket: string, v: Vector): Flow
 
     let wrote = false
     if (work) {
-      const term = carried(ws, v.function)
+      const term = carriedOut(v.function, ws.graph.registry)
       if (term.term !== "session") {
         return { step: "stopped", why: `the graph function of ${v.name} is a ${term.term}; running inner terms in its place is not built yet (REQ-FLOW-005 step 2, REQ-GRAPH-006)` } satisfies StepEnd
       }

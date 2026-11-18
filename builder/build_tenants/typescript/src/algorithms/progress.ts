@@ -6,12 +6,19 @@
  * @uses C9 C3
  * @is REQ-ALG-009
  */
-import { falls } from "../kit/bounded_loop.js"
+import { falls, goesOn } from "../kit/bounded_loop.js"
 import type { Outcome } from "./passes.js"
 
 const failing = (outcomes: readonly Outcome[]): number => outcomes.filter((o) => o.result !== "yes").length
 
+const measure = (outcomes: readonly Outcome[] | undefined): number | undefined => (outcomes === undefined ? undefined : failing(outcomes))
+
 /** `before` is undefined at the first attempt in a run. */
 export function progress(before: readonly Outcome[] | undefined, now: readonly Outcome[]): boolean {
-  return falls(before === undefined ? undefined : failing(before), failing(now))
+  return falls(measure(before), failing(now))
+}
+
+/** Another attempt follows the `used` ones: `progress` says yes and the bound is not reached (C9). */
+export function again(before: readonly Outcome[] | undefined, now: readonly Outcome[], used: number, bound: number): boolean {
+  return goesOn(measure(before), failing(now), used, bound)
 }
