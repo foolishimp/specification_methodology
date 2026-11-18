@@ -23,6 +23,10 @@ export const later = Schema.suspend
 
 /** A whole number above zero. */
 export const count = Schema.Int.check(Schema.isGreaterThan(0))
+/** A finite number. */
+export const number = Schema.Finite
+/** Names, each with a value of one shape. */
+export const names = <S extends Schema.Constraint>(value: S) => Schema.Record(Schema.String, value)
 
 /** One thing reading refused: where in the written form, and what it says. */
 export interface Refusal {
@@ -38,6 +42,30 @@ const formatter = SchemaIssue.makeFormatterStandardSchemaV1()
 /** The one written form of a value: the shape's fields in their declared order, two spaces of indent and a final newline. */
 export function write<S extends Schema.Codec<unknown, unknown, never, never>>(shape: S, value: S["Type"]): string {
   return `${JSON.stringify(Schema.encodeSync(shape)(value), null, 2)}\n`
+}
+
+/** The one written form of a value of a log's shape: one line, with no final newline. */
+export function writeLine<S extends Schema.Codec<unknown, unknown, never, never>>(shape: S, value: S["Type"]): string {
+  return JSON.stringify(Schema.encodeSync(shape)(value))
+}
+
+/**
+ * The field lines of a text: each line of the form `- name: value` or
+ * `name: value`, where the name is a word. The first line for a name gives its
+ * value. Every other line is the text's own and is read as nothing.
+ */
+export function fieldsOf(written: string): ReadonlyMap<string, string> {
+  const fields = new Map<string, string>()
+  for (const line of written.split("\n")) {
+    const m = /^(?:- )?([a-z_]+): *(.*?)\s*$/.exec(line)
+    if (m?.[1] !== undefined && !fields.has(m[1])) fields.set(m[1], m[2] ?? "")
+  }
+  return fields
+}
+
+/** The field lines that give these fields, in this order, as `fieldsOf` reads them. */
+export function writeFields(fields: readonly (readonly [string, string])[]): string {
+  return fields.map(([name, value]) => `- ${name}: ${value}\n`).join("")
 }
 
 /** Reads a written form, refusing what is not data or not of the shape, with every key it does not know. */

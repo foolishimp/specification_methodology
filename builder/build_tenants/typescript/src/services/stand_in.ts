@@ -1,0 +1,56 @@
+/**
+ * The stand-in agent of the scenarios: a second layer of the sessions service
+ * that writes fixed files and uses no language model (REQ-FLOW-001,
+ * acceptance 1). No flow changes when it is used. Its fixed files are given to
+ * it as a folder, which holds, for a vector and a kind of session:
+ *
+ * - `<vector>/<kind>/files/...`: files written into the checkout at the same
+ *   paths;
+ * - `<vector>/<kind>/append`: text added to the end of the file the brief names
+ *   to produce (for the first vector, the ticket);
+ * - `<vector>/<kind>/seconds`: how long the session goes on after writing.
+ *
+ * A vector and kind with no folder is a session that cannot be started.
+ *
+ * @uses C12
+ * @is REQ-FLOW-001 REQ-VERIFY-002
+ */
+import * as Effect from "effect/Effect"
+import * as FileSystem from "effect/FileSystem"
+import * as Layer from "effect/Layer"
+import { Sessions, type End } from "./sessions.js"
+
+const folderOf = (file: string): string => file.slice(0, Math.max(0, file.lastIndexOf("/")))
+
+export const standInSessions = (fixtures: string): Layer.Layer<Sessions, never, FileSystem.FileSystem> =>
+  Layer.effect(
+    Sessions,
+    Effect.gen(function*() {
+      const fs = yield* FileSystem.FileSystem
+      return Sessions.of({
+        agentOf: () => "stand-in",
+        start: (call) =>
+          Effect.gen(function*() {
+            const began = Date.now()
+            const here = `${fixtures}/${call.vector}/${call.kind}`
+            if (!(yield* fs.exists(here))) {
+              return { ended: "failed", seconds: 0, why: `the stand-in has no fixed files for ${call.vector} (${call.kind})` } satisfies End
+            }
+            const files = `${here}/files`
+            if (yield* fs.exists(files)) {
+              for (const path of [...(yield* fs.readDirectory(files, { recursive: true }))].sort()) {
+                if ((yield* fs.stat(`${files}/${path}`)).type !== "File") continue
+                const to = `${call.checkout}/${path}`
+                yield* fs.makeDirectory(folderOf(to), { recursive: true })
+                yield* fs.writeFile(to, yield* fs.readFile(`${files}/${path}`))
+              }
+            }
+            if ((yield* fs.exists(`${here}/append`)) && call.brief.kind === "work") {
+              yield* fs.writeFileString(`${call.checkout}/${call.brief.produce.place}`, yield* fs.readFileString(`${here}/append`), { flag: "a" })
+            }
+            if (yield* fs.exists(`${here}/seconds`)) yield* Effect.sleep(Number((yield* fs.readFileString(`${here}/seconds`)).trim()) * 1000)
+            return { ended: "returned", seconds: (Date.now() - began) / 1000, cost: "0" } satisfies End
+          }).pipe(Effect.catch((e) => Effect.succeed({ ended: "failed", seconds: 0, why: `the stand-in could not write: ${e.message}` } satisfies End)))
+      })
+    })
+  )
