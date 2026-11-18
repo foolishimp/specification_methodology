@@ -33,38 +33,37 @@ algorithms, computational algo & the tech stack"
    it returns what the business algorithm returns, within any tolerance the
    parameters allow.
 
-## How this differs from the graph the draft assumes
+## This is how the owner means to build Builder itself
 
-The draft's graph for the method runs: intent, product definition,
-requirements, design, tests, code. Design there is written by an agent from the
-requirements, with nothing prescribed.
+The owner, later the same day: "im defining the way I'd like to build out the
+builder, using STDO". The method already has the same chain, in its section on
+build tenants: what the product must do, then a declared set of operations
+with their laws, then the stack that performs them. So this is the method used
+as written, with the three parts kept apart.
 
-| | The draft's graph | This philosophy |
+| Part | For STDO Builder | Where it is written |
 |---|---|---|
-| What the product is | Requirements in prose | Algorithms and process flows |
-| How much and how fast | Mixed into the requirements | Parameters, stated on their own |
-| Design | An agent writes it | A choice from a prescribed set, by rule |
-| The stack | Chosen in the design | Bound last, and replaceable |
-| The test of correctness | Tests written from the requirements | The algorithm's own value |
+| Business algorithms | The product's functions, each from named inputs to an output: is this vector closed; which vectors may run next; is this graph well formed; what did this change re-open; where does the work stand | The specification |
+| Process flows | A run, one step at a time; the life of a ticket; a question and its answer; resuming | The specification |
+| Parameters | One address space. One session at a time. Graphs of tens of vectors. Event logs of thousands of entries. Workspaces of many thousands of files. A small fixed cost for each step. One user | The specification, apart from the algorithms |
+| Computational algorithms | The term language taken from the graph language: reference, compose, workflow, retry. The effects a step may have: refusal, a failure that may be retried, a wait for the user, the user's approval, a record in the event log, reads and writes of the workspace | The build tenant's design, chosen from the prescribed set |
+| Stack | TypeScript, git, the agents' own programs | The build tenant's design, bound last |
 
-## What it means for STDO Builder
+What this changes in the draft:
 
-- **The framework does not change.** A graph is data. This philosophy is a
-  different graph, with different nodes: algorithms, parameters, the chosen
-  computational algorithm, the binding. The draft's scenario S6, a graph that
-  is not the method's, is the proof that the framework can carry one.
-- **The method's graph may change.** Whether the graph that comes with the
-  product is the draft's six nodes or this one is the owner's decision. It
-  changes the family "The method's own work as a graph" and nothing else.
-- **The prescribed set is not Builder's.** It belongs to the
-  `computational_calculus` project. Builder would refer to it, never copy it.
-- **Builder is itself an example.** Its business algorithm is the traversal of
-  a graph. Its parameters are one address space, one session at a time and a
-  small bounded cost for each step. Its computational algorithm is the term
-  language of the graph language. Its stack is the build tenant's choice.
-- **A scenario this would add:** a small product stated as one algorithm and
-  its parameters is built to a bound stack, and its output equals the
-  algorithm's value.
+- **The requirements are restated.** Each family becomes a few algorithms and a
+  process flow. Today they are prose, with numbers such as "ten seconds" and "a
+  hundred entries" inside the sentences. Those numbers move to one page of
+  parameters.
+- **The algorithms are pure.** Each returns the same value for the same graph
+  and the same workspace. That is the intent's first guard rail, and it gives
+  the test: the built product returns what the algorithm returns.
+- **Design is a bind, not an invention.** The agent that designs chooses from
+  the prescribed set and says why each choice meets the parameters. The
+  post-mortem found that agents left free in design added weight every time.
+- **A refusal is not a failure.** A refusal is an answer and is never retried.
+  A failure is transient and may be retried. The draft's rule on attempts does
+  not yet tell them apart.
 
 ## Open
 
