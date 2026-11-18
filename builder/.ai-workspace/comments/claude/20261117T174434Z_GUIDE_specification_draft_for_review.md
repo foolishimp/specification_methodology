@@ -3,6 +3,7 @@
 **Type:** GUIDE. Commentary for the product owner's review, not law.
 **Author:** claude (Fable 5.2) · 18 November 2026
 **Subject:** `builder/specification/` at commit `143312863`.
+**Superseded** by `20261118T040741Z_GUIDE_specification_round_two.md`.
 
 ## What happened while the owner was away
 

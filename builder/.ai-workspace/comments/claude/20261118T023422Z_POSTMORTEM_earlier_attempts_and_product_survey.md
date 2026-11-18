@@ -6,9 +6,10 @@
 
 ## What was read
 
-- **The owner's typed prompts** to Claude and Codex, February to November 2026:
-  about 26,000. A filter kept the 2,981 that state intent or report a failure.
-  Three readers went through every one of those and took the 180 strongest
+- **The owner's typed prompts** to Claude and Codex, February to November 2026.
+  The three prompt histories hold about 26,000 entries. A filter for words of
+  intent and failure kept 7,506 of them, and a stricter one 2,981. Three
+  readers went through every one of those and took the 180 strongest
   statements of intent, 179 reports of failure and 90 statements that bear on
   an open decision. A script checked each quotation against its source line.
 - **The repositories** from c4h (December 2024) to odd_glc, and twenty
@@ -33,13 +34,16 @@ appear here, with his spelling.
 | genesis_sdlc | Mar to Apr 2026 | 34,400 lines | The event log: "Recovery is replay." | Replaced for its "migration baggage" |
 | odd_sdlc | Apr to Jun 2026 | 154,500 lines | The specification, and the runtime's typed records | Superseded by odd_glc |
 | abiogenesis 3 | Apr to Jun 2026 | 117,000 lines | The event stream and a payload ledger | Twelve release candidates of 3.9, then renumbered 4.0 |
-| odd_glc | Jun to Sep 2026 | 4,100 lines | The runtime's records; one run closed at 1.24 GB | The owner's ruling: "the product revisions are wrong" |
-| abiogenesis 4 to 5 | Jun to Nov 2026 | 151,100 lines | The runtime's ledger and event log | Mothballed on 18 November 2026 |
+| odd_glc | Jun to Sep 2026 | 4,100 lines | The runtime's records; its goals page records one run that closed at 1.24 GB | The owner's ruling: "the product revisions are wrong" |
+| abiogenesis 4 to 5 | Jun to Nov 2026 | 151,100 lines, measured on 18 November before the mothball | The runtime's ledger and event log | Mothballed on 18 November 2026 |
 
-Two things hold across the table. Each successor began as a clean restart,
-kept the same core and added a layer above it. And from March 2026 every
-attempt kept the truth of the work in an event record and rebuilt its state
-from that record.
+Two things hold across most of the table. Most successors began as a clean
+restart, kept the same core and added a layer above it; the abiogenesis
+versions are the exception, each continuing the same repository. And from March
+2026 the attempts kept the truth of the work in an event record and rebuilt
+their state from it. odd_sdlc is a part exception: it resumed by running its
+start command again over the workspace, on a runtime that kept an event
+record.
 
 ## 2. What the owner asked for throughout
 
@@ -59,7 +63,7 @@ from that record.
 | A change is an amendment, entered at the right level | "a rebuild only of the dependencides on the requirement change" | 19 Apr |
 | | "reentry with a ticket and a cold start are both a triage for proportionality and an entry at the appropriate level in a graph" | 17 Jun |
 | Weight in proportion; waste is a defect | "abg bloat is very very bad" | 21 Mar |
-| | "finding waste is a p1 or p2 bug" | 16 Sep |
+| | "finding waste is a p1 or p2 bug so it must be resolved" | 16 Sep |
 | It can be seen what happened | "the purpose of the system is to know what happened, thats auditing" | 20 Sep |
 | It is used on itself | "mvp means i can eat my own dog food" | 30 Aug |
 | It serves a user who cannot inspect the engineering | "non technical users can make changes to the specification the automation can then reliably build their amendments to an existing system" | 11 Nov |
@@ -69,7 +73,8 @@ from that record.
 **The event record.** In February: "i think modelling event sourcing is the
 methodology". In April: "true event sourcing is not possible, the purpose of
 event sourcing in an F_P world is to allow forensic analysis". In May: "The
-Workspace is the stateful reality". In September: "restarting is just from the
+Workspace is the stateful reality", in a message that still lists an "immutable
+event log" and "the ledgers" among the system's truths. In September: "restarting is just from the
 current state of the worksapce which is mutable, there is nothing to
 reconstruct". In October: "even without an eventlog, mutable state is in
 workspace, you can restart". In November: "proof, evidence, everything exists
@@ -108,25 +113,29 @@ Counts are of the 179 selected reports.
 | Reviews and tickets passed work that had drifted | 2 | 7 | 9 | 18 | "why have your reviews allowed this drift?" |
 | A decision to start again | 8 | 3 | 4 | 15 | "i regret not starting from scratch" |
 
-The remaining eight are faults of tooling (five) and unclassed (three). Three
-causes grew through the year: review and ticket churn, weight, and rewrites.
+The remaining eight are faults of tooling (five) and unclassed (three). The
+three periods are of two, two and six months, and each count is of the sixty or
+so reports selected for that period, so the columns are not rates.
 
 ## 5. Three patterns under the causes
 
-**Every restart kept the premise and added a layer.** The engine, then a
+**Most restarts kept the premise and added a layer.** The engine, then a
 software-lifecycle package over it, then a general lifecycle framework, then a
-manager, then an executive. The premise each one kept is the one the owner
-dropped in April: state rebuilt from an event record.
+manager, then an executive. The premise they kept is the one the owner dropped
+in April: state rebuilt from an event record.
 
-**Every remedy added weight.** The assistants wrote thirteen post-mortems
-between July and September. Each fix added a gate, a role or a record, and the
-later post-mortems name those additions as causes. Codex, 24 July: "STDO acted
+**Remedies often added weight.** The assistants wrote thirteen post-mortems
+between July and September. Several fixes added a gate, a role or a record, and
+later post-mortems name some of those additions as causes. Other remedies took
+weight away: a limit on work in progress, one gate in place of several, "A
+finding blocks its exact claim." Codex, 24 July: "STDO acted
 as a correctness amplifier. Once the Product destination and work ordering
 drifted, the method made the wrong work more exhaustive, more reviewed, more
 evidenced, and harder to stop." In one week there were 84 self-reviews and 219
 commentary posts.
 
-**"Done" was judged on something other than the real work, in every attempt.**
+**"Done" was judged on something other than the real work, in at least five of
+the eight attempts.**
 c4h: no merge errors. ai_sdlc_method: "delta=0 via skips ≠ converged".
 abiogenesis 1: the test harness issued the assessment itself. odd_sdlc: it
 accepted Markdown as code, and built 7 source files where the reference build
@@ -151,15 +160,15 @@ agent into three: persuasion by prompts, structure by specifications, and
 "controls the agent cannot edit". STDO Builder is of the third kind. That paper
 reports no results yet.
 
-What the leading products now do, which the owner asked for independently:
+What the leading products now do, beside the owner's words:
 
 | Practice | Who | The owner |
 |---|---|---|
 | A lighter entry for a small change | Spec Kit's bug-fix entry; Kiro's quick and bug-fix specifications | "a triage for proportionality" (17 Jun) |
-| A commit for each finished task | Anthropic's published harness; Superpowers | "a checkin snapshot is worthwhile for recovery" (20 Mar) |
+| A commit for each finished task | Anthropic's published harness; Superpowers | Not asked for as such. He asked for one snapshot commit before a clean-up (20 Mar) and for history to live in git (4 Apr) |
 | A reviewing session told not to trust the author's report | Superpowers | "i dont trust it because its context is what caused the problem" (24 Jul) |
 | Tests the working agent may not edit | Anthropic's harness; Consort | "why are you rewriting tests" (28 Apr) |
-| A limit on spend | Claude Code; paperclip | "finding waste is a p1 or p2 bug" (16 Sep) |
+| A limit on spend | Claude Code; paperclip | Not his remedy. Waste is a defect to repair: "finding waste is a p1 or p2 bug so it must be resolved" (16 Sep) |
 
 What none of the products examined does:
 
@@ -179,8 +188,8 @@ summaries, and nothing confirmed for Codex on four of eight questions.
 ## 7. What it says about how STDO Builder itself is built
 
 What it puts into the requirements, one requirement at a time, is in the guide
-to the second round. The points below are proposed in the goals and in the page
-on how work is done.
+beside this file, `20261118T040741Z_GUIDE_specification_round_two.md`. The
+points below are proposed in the goals and in the page on how work is done.
 
 - The smallest end-to-end scenario is built first, and every later change keeps
   it working.
