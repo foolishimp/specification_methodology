@@ -14,7 +14,7 @@ import { nodesOf } from "../graph/walk.js"
 import { done } from "./done.js"
 import { factsOf, TICKET, type Board, type LogEntry, type Snapshot } from "./facts.js"
 import { next } from "./next.js"
-import { passes, standing } from "./passes.js"
+import { asksUser, standing } from "./passes.js"
 import type { WellFormed } from "./well_formed.js"
 
 export type Waits =
@@ -114,13 +114,7 @@ const assetOf = (v: Vector): string => (v.first === true ? TICKET : (v.produces 
 
 const waitRules: readonly Rule<Here, Waits>[] = [
   {
-    holds: ({ vector, snapshot }) => {
-      if (vector?.decision === undefined) return false
-      const outcomes = passes(vector, snapshot).outcomes
-      const answer = outcomes.find((o) => o.source === "answer")
-      return answer !== undefined && standing(factsOf(snapshot, vector.name).answer, vector, snapshot) === undefined &&
-        outcomes.every((o) => o.source === "answer" || o.result === "yes")
-    },
+    holds: ({ vector, snapshot }) => vector !== undefined && asksUser(vector, snapshot),
     gives: ({ vector }) => ({ on: "answer", vector: vector?.name ?? "", asset: vector === undefined ? "" : assetOf(vector) })
   },
   { holds: ({ vector }) => vector?.first === true, gives: () => ({ on: "placing" }) },

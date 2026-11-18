@@ -6,7 +6,7 @@
  * @uses C14 C5 C6 C7
  * @is REQ-VERIFY-002 REQ-FLOW-005 REQ-ALG-009 REQ-ALG-012
  */
-import { readFileSync, rmSync } from "node:fs"
+import { readFileSync } from "node:fs"
 import { join } from "node:path"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import { build, clean, fixturesLike, S1_FIXTURES, S1_TICKET, s1ToRequirements, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
@@ -22,7 +22,6 @@ beforeAll(async () => {
   ws = new Workspace(build())
   const fixtures = fixturesLike((f) => {
     write(join(f, "write-code", "work", "files", "build_tenants", "main", "code", "hello.sh"), FAILING)
-    rmSync(join(f, "write-code", "work", "seconds"))
   })
   ticket = (await s1ToRequirements(ws, fixtures)).ticket
   ran = await ws.run(fixtures)

@@ -7,7 +7,8 @@
  * @is REQ-VERIFY-002 REQ-INTERFACE-001 REQ-FLOW-002 REQ-FLOW-003
  */
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
-import { build, clean, methodGraph, onMain, S1_ASKED, S1_ASSETS, S1_FIXTURES, S1_TICKET, s1ToRequirements, testsPass, until, Workspace, type LogEntry, type Said } from "./scenario_driver.js"
+import { join } from "node:path"
+import { build, clean, gated, methodGraph, onMain, S1_ASKED, S1_ASSETS, S1_TICKET, s1ToRequirements, temporary, testsPass, until, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
 
 let ws: Workspace
 let ticket = ""
@@ -18,17 +19,20 @@ let log: LogEntry[] = []
 
 beforeAll(async () => {
   ws = new Workspace(build())
-  const before = await s1ToRequirements(ws, S1_FIXTURES)
+  // The code's working session waits, once it has written its files, until the user has asked for the second run.
+  const opens = join(temporary("stdo-builder-gate-"), "open")
+  const fixtures = gated(opens)
+  const before = await s1ToRequirements(ws, fixtures)
   said.push(...before.said)
   ticket = before.ticket
-  // The run that reaches the code; while the code's session is at work, the user asks for a second run.
-  const third = ws.start(["run", ws.root, "--stand-in", S1_FIXTURES])
+  const third = ws.start(["run", ws.root, "--stand-in", fixtures])
   await until(() => ws.log().some((e) => e.event === "session started" && e.vector === "write-code" && e.kind === "work"), 60)
-  second = await ws.run(S1_FIXTURES)
+  second = await ws.run(fixtures)
+  write(opens, "")
   said.push(await third.ended)
   said.push(await ws.answer("yes"))
-  said.push(await ws.run(S1_FIXTURES))
-  last = await ws.run(S1_FIXTURES)
+  said.push(await ws.run(fixtures))
+  last = await ws.run(fixtures)
   log = ws.log()
 }, 180_000)
 

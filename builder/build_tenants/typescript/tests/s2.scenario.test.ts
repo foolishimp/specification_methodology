@@ -9,7 +9,7 @@
 import { rmSync } from "node:fs"
 import { join } from "node:path"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
-import { build, clean, fixturesLike, methodGraph, onMain, S1_ASKED, S1_ASSETS, s1ToRequirements, testsPass, until, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
+import { build, clean, gated, methodGraph, onMain, S1_ASKED, S1_ASSETS, s1ToRequirements, temporary, testsPass, until, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
 
 const MARKER = "build_tenants/main/code/MARKER"
 let ws: Workspace
@@ -21,8 +21,8 @@ let log: LogEntry[] = []
 
 beforeAll(async () => {
   ws = new Workspace(build())
-  // The code's working session takes long enough to be killed while it is at work.
-  const fixtures = fixturesLike((f) => write(join(f, "write-code", "work", "seconds"), "60\n"))
+  // The code's working session, once it has written its files, waits at a gate the driver never opens.
+  const fixtures = gated(join(temporary("stdo-builder-gate-"), "never"))
   const before = await s1ToRequirements(ws, fixtures)
   ticket = before.ticket
   const running = ws.start(["run", ws.root, "--stand-in", fixtures])
@@ -31,7 +31,7 @@ beforeAll(async () => {
   running.kill()
   await running.ended
   killedAt = ws.log().length
-  rmSync(join(fixtures, "write-code", "work", "seconds"))
+  rmSync(join(fixtures, "write-code", "work", "gate"))
   said.push(await ws.run(fixtures), await ws.answer("yes"), await ws.run(fixtures))
   last = await ws.run(fixtures)
   log = ws.log()

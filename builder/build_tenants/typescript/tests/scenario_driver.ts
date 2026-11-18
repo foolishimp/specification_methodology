@@ -133,7 +133,14 @@ export class Workspace {
   }
   log(): LogEntry[] {
     const text = this.read(".stdo-builder", "local", "events.log") ?? ""
-    return text.split("\n").filter((l) => l !== "").map((l) => JSON.parse(l) as LogEntry)
+    // A line the framework is still writing is passed over.
+    return text.split("\n").flatMap((l) => {
+      try {
+        return [JSON.parse(l) as LogEntry]
+      } catch {
+        return []
+      }
+    })
   }
   /** The tickets on main's board, by lane. */
   board(): { readonly backlog: string[]; readonly active: string[]; readonly done: string[] } {
@@ -160,6 +167,11 @@ export async function until(ready: () => boolean, seconds: number): Promise<void
     if (Date.now() > end) throw new Error("waited too long")
     await new Promise((r) => setTimeout(r, 100))
   }
+}
+
+/** Fixtures whose code step, once it has written its files, waits for the driver: it returns when the file `opens` is there. */
+export function gated(opens: string): string {
+  return fixturesLike((f) => write(join(f, "write-code", "work", "gate"), `${opens}\n`))
 }
 
 /** A copy of the S1 fixtures, changed as a scenario needs. */

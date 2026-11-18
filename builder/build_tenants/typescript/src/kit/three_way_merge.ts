@@ -21,11 +21,19 @@ export class LineRefused {
 }
 
 const MINUTE = 60_000
-/** The commits are the framework's: made under its name, with no hook or signing of the user's in the way. */
-const env = {
+/** Git's own variables that would point it at another repository, index or object store; a child is started without them. */
+const clean = {
   GIT_DIR: undefined,
   GIT_WORK_TREE: undefined,
   GIT_INDEX_FILE: undefined,
+  GIT_COMMON_DIR: undefined,
+  GIT_OBJECT_DIRECTORY: undefined,
+  GIT_ALTERNATE_OBJECT_DIRECTORIES: undefined,
+  GIT_NAMESPACE: undefined
+}
+/** The commits are the framework's: made under its name, with no hook or signing of the user's in the way. */
+const env = {
+  ...clean,
   GIT_AUTHOR_NAME: "STDO Builder",
   GIT_AUTHOR_EMAIL: "stdo-builder@localhost",
   GIT_COMMITTER_NAME: "STDO Builder",

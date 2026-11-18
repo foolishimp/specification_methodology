@@ -20,6 +20,9 @@ import * as FileSystem from "effect/FileSystem"
 import * as Layer from "effect/Layer"
 import { Sessions, type End } from "./sessions.js"
 
+/** The longest a gate holds a session. */
+const GATE_MINUTES = 5
+
 const folderOf = (file: string): string => file.slice(0, Math.max(0, file.lastIndexOf("/")))
 
 export const standInSessions = (fixtures: string): Layer.Layer<Sessions, never, FileSystem.FileSystem> =>
@@ -49,6 +52,12 @@ export const standInSessions = (fixtures: string): Layer.Layer<Sessions, never, 
               yield* fs.writeFileString(`${call.checkout}/${call.brief.produce.place}`, yield* fs.readFileString(`${here}/append`), { flag: "a" })
             }
             if (yield* fs.exists(`${here}/seconds`)) yield* Effect.sleep(Number((yield* fs.readFileString(`${here}/seconds`)).trim()) * 1000)
+            // A gate: the session returns only once the file the gate names is there, so a driver can act while it is at work.
+            if (yield* fs.exists(`${here}/gate`)) {
+              const opens = (yield* fs.readFileString(`${here}/gate`)).trim()
+              const until = Date.now() + GATE_MINUTES * 60_000
+              while (!(yield* fs.exists(opens)) && Date.now() < until) yield* Effect.sleep(100)
+            }
             return { ended: "returned", seconds: (Date.now() - began) / 1000, cost: "0" } satisfies End
           }).pipe(Effect.catch((e) => Effect.succeed({ ended: "failed", seconds: 0, why: `the stand-in could not write: ${e.message}` } satisfies End)))
       })

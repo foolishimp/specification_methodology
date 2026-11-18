@@ -36,8 +36,16 @@ export class IdentityRefused {
 }
 
 const MINUTE = 60_000
-/** Git's own variables that would point it at another repository or index. */
-const clean = { GIT_DIR: undefined, GIT_WORK_TREE: undefined, GIT_INDEX_FILE: undefined }
+/** Git's own variables that would point it at another repository, index or object store; a child is started without them. */
+const clean = {
+  GIT_DIR: undefined,
+  GIT_WORK_TREE: undefined,
+  GIT_INDEX_FILE: undefined,
+  GIT_COMMON_DIR: undefined,
+  GIT_OBJECT_DIRECTORY: undefined,
+  GIT_ALTERNATE_OBJECT_DIRECTORIES: undefined,
+  GIT_NAMESPACE: undefined
+}
 
 const asks = (folder: string, args: readonly string[], extra?: { input?: string; index?: string }) =>
   supervise({

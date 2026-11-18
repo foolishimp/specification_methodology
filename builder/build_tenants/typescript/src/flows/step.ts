@@ -25,7 +25,7 @@ import type { Term, Vector } from "../graph/terms.js"
 import { brief, lines } from "../algorithms/brief.js"
 import { factsOf, TICKET, type Snapshot } from "../algorithms/facts.js"
 import { changed } from "../algorithms/open.js"
-import { identityNow, passes, standing, standingKeys, type Outcome } from "../algorithms/passes.js"
+import { asksUser, identityNow, passes, standing, standingKeys, type Outcome } from "../algorithms/passes.js"
 import { trespass } from "../algorithms/trespass.js"
 import { Files } from "../services/files.js"
 import { Git } from "../services/git.js"
@@ -35,7 +35,7 @@ import type { Flow } from "../services/services.js"
 import { write } from "../kit/lossless_encoding.js"
 import { note } from "./events.js"
 import { gather, treeOf, type Gathered, type Here } from "./gather.js"
-import { asks, questionFor } from "./question.js"
+import { questionFor } from "./question.js"
 import { agentFor, at, foundPath, frameworkPlaces, givenPath, GivenShape, PLACES, type Fault, type Workspace } from "./workspace.js"
 
 export type StepEnd =
@@ -114,7 +114,8 @@ export const step = (ws: Workspace, here: Here, ticket: string, v: Vector): Flow
     const there = v.first === true || (v.produces !== undefined && s.identities.has(v.produces))
 
     const checkSays = (r: "no" | "cannot") => p.outcomes.some((o) => o.source === "check" && o.result === r)
-    if (there && checkSays("cannot")) {
+    // A check, or the condition of a decision, that cannot be run stops the run (REQ-FLOW-005).
+    if (there && p.outcomes.some((o) => o.result === "cannot")) {
       return { step: "stopped", why: `a check of ${v.name} could not be run: ${p.outcomes.filter((o) => o.result === "cannot").map((o) => `${o.name} (${o.found ?? ""})`).join("; ")}` } satisfies StepEnd
     }
     const differs = changed(v, s)
@@ -168,7 +169,7 @@ export const step = (ws: Workspace, here: Here, ticket: string, v: Vector): Flow
     for (const o of result.outcomes) {
       if (o.source === "check") yield* note(ws.root, { event: o.result === "yes" ? "check passed" : "check did not pass", ticket, vector: v.name, check: o.name, result: o.result })
     }
-    if (result.outcomes.some((o) => o.source === "check" && o.result === "cannot")) {
+    if (result.outcomes.some((o) => o.result === "cannot")) {
       yield* commitStep(ws, here, ticket, v, "a check could not be run")
       yield* note(ws.root, { event: "vector left open", ticket, vector: v.name, why: "a check could not be run" })
       return { step: "stopped", why: `a check of ${v.name} could not be run; what it found is kept at ${foundPath(v.name)}` } satisfies StepEnd
@@ -178,7 +179,7 @@ export const step = (ws: Workspace, here: Here, ticket: string, v: Vector): Flow
       yield* note(ws.root, { event: "vector closed", ticket, vector: v.name, why: "its checks pass on the checkout as it is" })
       return { step: "closed" } satisfies StepEnd
     }
-    if (asks(v, last.snapshot)) {
+    if (asksUser(v, last.snapshot)) {
       const ticketText = here.ticket === undefined ? "" : ((yield* (yield* Files).read(at(here.folder, here.ticket))) ?? "")
       const question = questionFor(ws, v, last.snapshot, ticketText)
       yield* (yield* Questions).ask(at(ws.root, PLACES.question), `${question}\n`)

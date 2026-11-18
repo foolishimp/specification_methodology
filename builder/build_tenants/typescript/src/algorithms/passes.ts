@@ -69,6 +69,15 @@ function judged(source: "verdict" | "answer", given: Given | undefined, at: stri
   }
 }
 
+/** The user is asked on this vector: it declares a decision in force, no answer stands, and every other outcome passes (REQ-FLOW-006). */
+export function asksUser(vector: Vector, snapshot: Snapshot): boolean {
+  if (vector.decision === undefined) return false
+  const outcomes = passes(vector, snapshot).outcomes
+  const answer = outcomes.find((o) => o.source === "answer")
+  return answer !== undefined && answer.result !== "cannot" && standing(factsOf(snapshot, vector.name).answer, vector, snapshot) === undefined &&
+    outcomes.every((o) => o.source === "answer" || o.result === "yes")
+}
+
 export function passes(vector: Vector, snapshot: Snapshot): Passes {
   const facts = factsOf(snapshot, vector.name)
   const outcomes: Outcome[] = vector.checks.map((check): Outcome => {

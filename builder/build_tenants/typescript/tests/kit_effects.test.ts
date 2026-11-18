@@ -10,7 +10,7 @@
  */
 import * as NodeServices from "@effect/platform-node/NodeServices"
 import * as Effect from "effect/Effect"
-import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs"
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { afterAll, describe, expect, it } from "vitest"
@@ -99,9 +99,25 @@ describe("C12 supervised child", () => {
   it("ran over, and the child is stopped", async () => {
     const f = folder()
     const began = Date.now()
-    const got = await on(supervise({ command: "sh", args: ["-c", "sleep 5; touch late"], cwd: f, deadline: 300 }))
+    const got = await on(supervise({ command: "sh", args: ["-c", "sleep 1; touch late"], cwd: f, deadline: 200 }))
     expect(got).toEqual({ outcome: "ran over" })
-    expect(Date.now() - began).toBeLessThan(4_000)
+    expect(Date.now() - began).toBeLessThan(1_000)
+    await new Promise((r) => setTimeout(r, 1_500))
+    expect(existsSync(join(f, "late"))).toBe(false)
+  })
+  it("starts the child without the variables the caller has set for git, as C1 and C13 ask", async () => {
+    const f = folder()
+    const got = await on(supervise({ command: "sh", args: ["-c", "echo ${GIT_DIR-unset}"], cwd: f, deadline: 10_000, env: { GIT_DIR: undefined } }))
+    const before = process.env.GIT_DIR
+    process.env.GIT_DIR = join(f, "elsewhere.git")
+    try {
+      const again = await on(supervise({ command: "sh", args: ["-c", "echo ${GIT_DIR-unset}"], cwd: f, deadline: 10_000, env: { GIT_DIR: undefined } }))
+      expect(again).toMatchObject({ outcome: "returned", output: "unset\n" })
+    } finally {
+      if (before === undefined) delete process.env.GIT_DIR
+      else process.env.GIT_DIR = before
+    }
+    expect(got).toMatchObject({ outcome: "returned", output: "unset\n" })
   })
   it("takes its input when one is given", async () => {
     const got = await on(supervise({ command: "cat", args: [], cwd: folder(), deadline: 10_000, input: "given\n" }))
@@ -138,6 +154,22 @@ describe("C13 three-way merge", () => {
     expect(clash).toEqual({ merged: "conflict", files: ["a.txt"] })
     expect(readFileSync(join(f, "a.txt"), "utf8")).toContain("<<<<<<<")
     expect(await on(Lines.linesNamed(f, "stdo"))).toEqual(["stdo/t"])
+  })
+  it("works on the folder it is given, whatever the caller's git variables point at", async () => {
+    const f = folder()
+    const elsewhere = join(folder(), "elsewhere.git")
+    const before = process.env.GIT_DIR
+    process.env.GIT_DIR = elsewhere
+    try {
+      await on(Lines.makeRepository(f, "main"))
+      writeFileSync(join(f, "a.txt"), "one\n")
+      expect(await on(Lines.commit(f, "first"))).toBeDefined()
+    } finally {
+      if (before === undefined) delete process.env.GIT_DIR
+      else process.env.GIT_DIR = before
+    }
+    expect(existsSync(join(f, ".git"))).toBe(true)
+    expect(existsSync(elsewhere)).toBe(false)
   })
   it("names the files a line changed, with their lines", async () => {
     const f = await repository()

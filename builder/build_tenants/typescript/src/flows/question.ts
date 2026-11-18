@@ -17,7 +17,7 @@ import { fieldsOf } from "../kit/lossless_encoding.js"
 import type { Vector } from "../graph/terms.js"
 import { factsOf, type Snapshot } from "../algorithms/facts.js"
 import { next } from "../algorithms/next.js"
-import { identityNow, passes, standing, standingKeys } from "../algorithms/passes.js"
+import { asksUser, identityNow, standingKeys } from "../algorithms/passes.js"
 import { Files } from "../services/files.js"
 import { Git } from "../services/git.js"
 import { Hold } from "../services/hold.js"
@@ -26,15 +26,6 @@ import type { Flow } from "../services/services.js"
 import { note } from "./events.js"
 import { gather } from "./gather.js"
 import { answerPath, at, boardOf, checkoutOf, holdOf, nodes, ticketPath, vectors, type Fault, type Workspace } from "./workspace.js"
-
-/** The user is asked on this vector: it declares a decision in force, no answer stands, and every other outcome passes. */
-export function asks(v: Vector, s: Snapshot): boolean {
-  if (v.decision === undefined) return false
-  const outcomes = passes(v, s).outcomes
-  const answer = outcomes.find((o) => o.source === "answer")
-  return answer !== undefined && answer.result !== "cannot" && standing(factsOf(s, v.name).answer, v, s) === undefined &&
-    outcomes.every((o) => o.source === "answer" || o.result === "yes")
-}
 
 /** The question, in plain words: what is being decided, what it rests on and what follows from each answer. */
 export function questionFor(ws: Workspace, v: Vector, s: Snapshot, ticketText: string): string {
@@ -96,7 +87,7 @@ export const answer = (ws: Workspace, says: "yes" | "no", reason: string | undef
       const here = { folder: checkout, ticket: ticketPath("active", ticket) }
       const s = (yield* gather(ws, here)).snapshot
       const v = next(ws.graph, s)
-      if (v === undefined || !asks(v, s)) return { refused: `Nothing is asked on the ticket ${ticket} now. Start a run to see where it stands.` } satisfies Answered
+      if (v === undefined || !asksUser(v, s)) return { refused: `Nothing is asked on the ticket ${ticket} now. Start a run to see where it stands.` } satisfies Answered
       const written: Answer = { says, ...(reason === undefined ? {} : { reason }), on: onOf(v, s) }
       const questions = yield* Questions
       const paths: string[] = []

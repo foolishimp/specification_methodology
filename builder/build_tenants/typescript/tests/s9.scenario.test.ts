@@ -24,7 +24,6 @@ beforeAll(async () => {
   rmSync(ws.path("build_tenants", "main", "code"), { recursive: true })
   const again = fixturesLike((f) => {
     write(join(f, "write-code", "work", "files", "build_tenants", "main", "code", "hello.sh"), "#!/bin/sh\n# Hello, built again. Carries out REQ-HELLO-001.\nprintf 'hello, world\\n'\n")
-    rmSync(join(f, "write-code", "work", "seconds"))
   })
   from = ws.log().length
   said.push(await ws.run(again), await ws.answer("yes"), await ws.run(again))
