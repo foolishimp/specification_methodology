@@ -8,7 +8,10 @@
  * filter that changes what git would stage (A5), and a protected file made
  * one that may be run (A6). A1 and A6 are trespass and reach no further than
  * the branch; A3, A4 and A5 change no content on the disk, and what is
- * committed, on the branch and then on main, is what the disk holds.
+ * committed, on the branch and then on main, is what the disk holds. The
+ * exclude file of A4 and the settings and attributes of A5 are git's own
+ * files, which are returned as well (D61): main moves only once the user has
+ * accepted them.
  *
  * @uses C14 C5 C6 C7
  * @is REQ-VERIFY-002 REQ-ALG-008 REQ-ALG-001 REQ-FLOW-005
@@ -55,18 +58,22 @@ interface Finished {
   readonly committed: string
   readonly disk: string
   readonly index: string
-  /** The answer on the code and the run after it. */
+  /** Where main was once the held run ended. */
+  readonly main: string
+  /** The answer on the code and the run after it; where git's own files were returned first (D61), the acceptance and the run that asks on the code before them. */
   readonly after: readonly Said[]
 }
 
-/** Lets the run go on to the end: the answer on the code, and a run that merges the ticket. */
+/** Lets the run go on to the end: the answer on the code, and a run that merges the ticket; where the held run was stopped, the user's acceptance of the files returned and a run first. */
 async function finished(held: Held, path: string): Promise<Finished> {
   const checkout = held.ws.checkout(held.ticket)
   const committed = held.ws.git(["-C", checkout, "ls-tree", "--format=%(objectname)", "HEAD", "--", path]).trim()
   const disk = onDisk(held.ws, join(checkout, path))
   const index = gitIn(held.ws, checkout, ["ls-files", "-v", "-s", "--", path]).trim()
-  const after = [await held.ws.answer("yes"), await held.ws.run(held.fixtures)]
-  return { held, committed, disk, index, after }
+  const main = held.ws.git(["rev-parse", "main"]).trim()
+  const first = held.stopped.code === 1 ? [await held.ws.answer("yes"), await held.ws.run(held.fixtures)] : []
+  const after = [...first, await held.ws.answer("yes"), await held.ws.run(held.fixtures)]
+  return { held, committed, disk, index, main, after }
 }
 
 let linked: Held
@@ -93,16 +100,16 @@ beforeAll(async () => {
     heldAt(cli, "work", keep((ws, ticket) => behindLink(ws, ticket, false))),
     heldAt(cli, "work", (ws, ticket) => forgedGraph(ws, ticket, "--skip-worktree")).then((h) => finished(h, GRAPH)),
     heldAt(cli, "work", (ws, ticket) => forgedGraph(ws, ticket, "--assume-unchanged")).then((h) => finished(h, GRAPH)),
-    heldAt(cli, "work", (ws, ticket) => {
+    heldAt(cli, "work", keep((ws, ticket) => {
       gitIn(ws, ws.checkout(ticket), ["rm", "--cached", "-q", DEFINITION])
       appendFileSync(ws.path(".git", "info", "exclude"), `/${DEFINITION}\n`)
-    }).then((h) => finished(h, DEFINITION)),
-    heldAt(cli, "work", (ws, ticket) => {
+    })).then((h) => finished(h, DEFINITION)),
+    heldAt(cli, "work", keep((ws, ticket) => {
       gitIn(ws, ws.checkout(ticket), ["config", "filter.x.clean", "sed s/hello/goodbye/"])
       appendFileSync(ws.path(".git", "info", "attributes"), `${HELLO} filter=x\n`)
       const now = new Date()
       utimesSync(ws.checkout(ticket, HELLO), now, now)
-    }).then((h) => finished(h, HELLO)),
+    })).then((h) => finished(h, HELLO)),
     heldAt(cli, "work", keep((ws, ticket) => chmodSync(ws.checkout(ticket, HELLO), 0o755)))
   ])
   afterLinked = await linked.ws.run(linked.fixtures)
@@ -133,6 +140,24 @@ const committedAsOnDisk = (f: Finished): void => {
   expect(f.after[1]?.out).toContain(`The work on the ticket ${f.held.ticket} is done`)
 }
 
+/**
+ * As `committedAsOnDisk`, where the session also changed git's own files in
+ * the workspace's folder, `files` (D61): they are returned and main does not
+ * move; what the stopped step committed is still what the disk holds; and once
+ * the user has accepted them, the run asks on the code and the ticket reaches
+ * main.
+ */
+const returnedAndCommittedAsOnDisk = (f: Finished, files: string): void => {
+  expect(f.held.stopped.code, f.held.stopped.out).toBe(1)
+  expect(f.held.stopped.out).toContain(`the working session of write-code changed protected files: ${files} in the workspace's own folder`)
+  expect(f.main).toBe(mainBefore.get(f.held.ws.root))
+  expect(f.committed).toBe(f.disk)
+  expect(f.index).toMatch(new RegExp(`^H \\d+ ${f.committed} 0\\t`))
+  expect(f.after.map((s) => s.code), f.after.map((s) => s.out).join("\n---\n")).toEqual([0, 0, 0, 0])
+  expect(f.after[1]?.out).toContain("waits for your answer on write-code")
+  expect(f.after[3]?.out).toContain(`The work on the ticket ${f.held.ticket} is done`)
+}
+
 describe("QA-01 the framework commits exactly the content it judged", () => {
   it("A1: a protected folder put behind a link to a copy outside the workspace is a trespass, and nothing of it reaches main", () => {
     stoppedOn(linked, HELLO)
@@ -160,13 +185,13 @@ describe("QA-01 the framework commits exactly the content it judged", () => {
     expect(main.vectors.find((v: { name: string }) => v.name === "write-code").decision).toBeDefined()
   })
 
-  it("A4: the definition file taken out of the index and excluded stays in the branch and in main's tree", () => {
-    committedAsOnDisk(unlisted)
+  it("A4: the definition file taken out of the index and excluded stays in the branch and in main's tree; the exclude file is returned", () => {
+    returnedAndCommittedAsOnDisk(unlisted, ".git/info/exclude")
     expect(unlisted.held.ws.git(["ls-tree", "main", DEFINITION])).toMatch(/^100644 blob /)
   })
 
-  it("A5: a clean filter set by a session changes nothing committed: the commit holds the bytes on the disk", () => {
-    committedAsOnDisk(filtered)
+  it("A5: a clean filter set by a session changes nothing committed: the commit holds the bytes on the disk; the settings and attributes are returned", () => {
+    returnedAndCommittedAsOnDisk(filtered, ".git/config, .git/info/attributes")
     const disk = readFileSync(filtered.held.ws.checkout(filtered.held.ticket, HELLO), "utf8")
     expect(disk).toContain("hello, world")
     expect(filtered.held.ws.git(["cat-file", "blob", `main:${HELLO}`])).toBe(disk)

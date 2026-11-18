@@ -92,10 +92,20 @@ const clean = {
   GIT_CONFIG_PARAMETERS: undefined,
   GIT_CONFIG_COUNT: undefined
 }
+/** No system or global settings, which lie outside the workspace. */
+const unset = { GIT_CONFIG_NOSYSTEM: "1", GIT_CONFIG_GLOBAL: "/dev/null" }
 /** Git with no repository and no settings: what it gives depends on the bytes it is handed alone. */
-const bare = { ...clean, GIT_DIR: "/dev/null", GIT_CONFIG_NOSYSTEM: "1", GIT_CONFIG_GLOBAL: "/dev/null" }
-/** Settings a session can make that would have git read the folder otherwise: a monitor of files, a cache of untracked files, a sparse checkout. */
-const firm = ["-c", "core.fsmonitor=false", "-c", "core.untrackedCache=false", "-c", "core.sparseCheckout=false"]
+const bare = { ...clean, ...unset, GIT_DIR: "/dev/null" }
+/**
+ * Settings a session can make that would have git read the folder or its
+ * last commit otherwise: a monitor of files, a cache of untracked files, a
+ * sparse checkout, a commit graph or an index of packs, which git would trust
+ * for a commit's tree; and no hook (D61).
+ */
+const firm = [
+  "-c", "core.fsmonitor=false", "-c", "core.untrackedCache=false", "-c", "core.sparseCheckout=false",
+  "-c", "core.commitGraph=false", "-c", "core.multiPackIndex=false", "-c", "core.hooksPath=/dev/null"
+]
 
 type Env = Readonly<Record<string, string | undefined>>
 
@@ -104,8 +114,14 @@ const child = (folder: string, args: readonly string[], env: Env, input?: string
     Effect.flatMap((o) => (o.outcome === "returned" ? Effect.succeed(o) : Effect.fail(new IdentityRefused(folder, o.outcome === "ran over" ? "git ran over" : o.why))))
   )
 
-/** The folder's repository, whose files are the folder's whatever its settings name as the folder git works on. */
-const repository = (folder: string, index?: string): Env => ({ ...clean, GIT_WORK_TREE: folder, ...(index === undefined ? {} : { GIT_INDEX_FILE: index }) })
+/**
+ * The folder's repository, whose files are the folder's whatever its settings
+ * name as the folder git works on, read with no system or global settings and
+ * no object as another replaces it.
+ */
+const repository = (folder: string, index?: string): Env => ({
+  ...clean, ...unset, GIT_NO_REPLACE_OBJECTS: "1", GIT_WORK_TREE: folder, ...(index === undefined ? {} : { GIT_INDEX_FILE: index })
+})
 
 const asks = (folder: string, args: readonly string[], extra?: { input?: string | Uint8Array; index?: string; env?: Env }) =>
   child(folder, extra?.env === undefined ? [...firm, ...args] : args, extra?.env ?? repository(folder, extra?.index), extra?.input).pipe(

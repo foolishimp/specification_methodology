@@ -40,7 +40,7 @@ import { note } from "./events.js"
 import { gather, type Gathered, type Here } from "./gather.js"
 import { questionFor } from "./question.js"
 import { writeReturned } from "./returned.js"
-import { agentFor, at, checkoutPlace, foundPath, frameworkPlaces, givenPath, GivenShape, PLACES, seenFrom, watchedPlaces, type Fault, type Workspace } from "./workspace.js"
+import { agentFor, at, checkoutPlace, foundPath, frameworkPlaces, GIT_CHECKOUTS, givenPath, GivenShape, PLACES, seenFrom, watchedPlaces, type Fault, type Workspace } from "./workspace.js"
 
 export type StepEnd =
   | { readonly step: "closed" }
@@ -61,16 +61,17 @@ interface Held {
 /**
  * The identity of every file in the places `trespass` can protect, in both
  * folders, by content alone (C1, D53): the files are found on the disk, those
- * git ignores too, and nothing git keeps or is told enters an identity. The
- * event log is only added to, by this run and by any other (REQ-FLOW-007), so
- * at the return it is judged by what it held at the start: those bytes must
- * still be its first.
+ * git ignores too, and nothing git keeps or is told enters an identity. Git's
+ * control files are among them, those of every ticket's checkout git keeps a
+ * folder for now (D61). The event log is only added to, by this run and by
+ * any other (REQ-FLOW-007), so at the return it is judged by what it held at
+ * the start: those bytes must still be its first.
  */
 const heldNow = (ws: Workspace, here: Here, start?: Held): Flow<Held, Fault> =>
   Effect.gen(function*() {
     const git = yield* Git
     const files = yield* Files
-    const watched = watchedPlaces(ws)
+    const watched = watchedPlaces(ws, yield* files.list(at(ws.root, GIT_CHECKOUTS)))
     // Each folder is read from the workspace's own folder down: a link on the way to the checkout, or to a place in it, is found as a link.
     const identitiesIn = (folder: string) => foundIn({ root: ws.root, folder }, watched).pipe(Effect.flatMap((found) => git.fileIdentities(folder, found)), Effect.map((m) => new Map(m)))
     const checkout = yield* identitiesIn(here.folder)

@@ -172,27 +172,58 @@ export const placesOf = (ws: Workspace): ReadonlyMap<string, string> => new Map(
  */
 export const LOCAL_OWN = [PLACES.found, PLACES.briefs, PLACES.question, PLACES.returned, PLACES.holds] as const
 
-/** The places `trespass` protects that are the framework's and the method's, not the graph's. */
+/**
+ * Git's folder: main's, and in a ticket's checkout the file that names the
+ * checkout's git folder. Its control files are protected as the framework's
+ * own (D61); a trespass snapshot reads those alone, never the whole folder.
+ */
+export const GIT = ".git"
+/** Where git keeps a folder for each ticket's checkout, in main's git folder. */
+export const GIT_CHECKOUTS = `${GIT}/worktrees`
+
+/**
+ * Git's control files, which steer the git the framework runs in a folder:
+ * its merges, its checkouts and the file it takes from main (D61). Main's
+ * settings, attributes, exclude, grafts and sparse-checkout files, its hooks,
+ * the other stores of objects it reads, the commits it takes as having no
+ * parents, the line main's folder has checked out, and a pointer to another
+ * shared git folder; and, for each ticket's checkout named in `checkouts`,
+ * its settings, its info files and where its git folder and the shared one
+ * lie. In a ticket's checkout `.git` is a file, found itself. Branch tips, a
+ * checkout's HEAD, the index and the objects are a session's own
+ * (REQ-ALG-008 law 2).
+ */
+export const gitControl = (checkouts: readonly string[]): readonly string[] => [
+  `${GIT}/config`, `${GIT}/config.worktree`, `${GIT}/commondir`, `${GIT}/HEAD`, `${GIT}/shallow`,
+  `${GIT}/info/attributes`, `${GIT}/info/exclude`, `${GIT}/info/grafts`, `${GIT}/info/sparse-checkout`,
+  `${GIT}/hooks`, `${GIT}/objects/info/alternates`, `${GIT}/objects/info/http-alternates`,
+  ...checkouts.flatMap((name) => ["config.worktree", "commondir", "gitdir", "info"].map((file) => `${GIT_CHECKOUTS}/${name}/${file}`))
+]
+
+/** The places `trespass` protects that are the framework's and the method's, not the graph's; git's folder among them, of which only the control files are read. */
 export const frameworkPlaces = (ws: Workspace): FrameworkPlaces => ({
   definition: ws.settings.definition,
   settings: PLACES.settings,
   graph: PLACES.graph,
   registry: PLACES.registry,
   answers: PLACES.answers,
-  own: [PLACES.given, PLACES.accepted, PLACES.ignore, PLACES.frame, PLACES.log, ...LOCAL_OWN],
+  own: [PLACES.given, PLACES.accepted, PLACES.ignore, PLACES.frame, PLACES.log, ...LOCAL_OWN, GIT],
   lanes: Object.values(PLACES.lanes)
 })
 
 /**
  * The places whose files a trespass snapshot holds, found on the disk: every
- * place `trespass` can protect, which the graph or the definition file names.
- * The event log is left out; it is judged by the bytes it held at the start.
+ * place `trespass` can protect, which the graph or the definition file names,
+ * and git's control files, those of the tickets' checkouts named in
+ * `checkouts` too. The event log is left out; it is judged by the bytes it
+ * held at the start.
  */
-export const watchedPlaces = (ws: Workspace): readonly string[] => {
+export const watchedPlaces = (ws: Workspace, checkouts: readonly string[]): readonly string[] => {
   const p = frameworkPlaces(ws)
   return [
     p.definition, p.settings, p.graph, p.registry, p.answers,
-    ...p.own.filter((place) => place !== PLACES.log),
+    ...p.own.filter((place) => place !== PLACES.log && place !== GIT),
+    ...gitControl(checkouts),
     ...p.lanes,
     ...nodes(ws).map((n) => n.place),
     ...vectors(ws).flatMap((v) => (v.evaluation === undefined ? [] : [v.evaluation.verdict]))

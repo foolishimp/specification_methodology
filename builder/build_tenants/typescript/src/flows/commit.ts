@@ -26,7 +26,7 @@ import { covers } from "../kit/place_containment.js"
 import { Files } from "../services/files.js"
 import { Git, GitRefused, type Committed } from "../services/git.js"
 import type { Flow } from "../services/services.js"
-import { frameworkPlaces, LOCAL, vectors, type Fault, type Workspace } from "./workspace.js"
+import { frameworkPlaces, GIT, LOCAL, vectors, type Fault, type Workspace } from "./workspace.js"
 
 /** A folder of the workspace: main's own, at the root, or a ticket's checkout below it. */
 export interface Folder {
@@ -61,14 +61,14 @@ export const committedPlaces = (ws: Workspace): readonly string[] => {
   const p = frameworkPlaces(ws)
   return [
     p.definition, p.settings, p.graph, p.registry, p.answers,
-    ...p.own.filter((place) => !covers(LOCAL, place)),
+    ...p.own.filter((place) => !covers(LOCAL, place) && place !== GIT),
     ...p.lanes,
     ...vectors(ws).flatMap((v) => (v.evaluation === undefined ? [] : [v.evaluation.verdict]))
   ]
 }
 
 /** Never committed: the framework's local folder, and git's own folder at any depth. */
-const neverCommitted = (path: string): boolean => covers(LOCAL, path) || path.split("/").includes(".git")
+const neverCommitted = (path: string): boolean => covers(LOCAL, path) || path.split("/").includes(GIT)
 
 /**
  * Commits the folder with `message`: the whole of it, with every file in the
