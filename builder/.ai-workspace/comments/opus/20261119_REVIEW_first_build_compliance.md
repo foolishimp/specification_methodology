@@ -8,8 +8,8 @@ share the builder's model family. Subject: `builder/build_tenants/typescript/`
 at `65cf7958d`; local main `02f1f34f1` differs only in the ticket.
 
 Tested against the guard rails, PRODUCT.md, the frame basis, the requirements,
-the design page, DECISIONS.md and the ticket, by driving the command line with
-the stand-in agent (fixed files, no language model).
+the design page, DECISIONS.md and the ticket, through the command line with the
+stand-in agent (fixed files, no language model).
 
 Terms: a *vector* is one step of the graph and produces one asset. A *verdict*
 is an evaluating session's judgement; the *given record* holds the identities
@@ -83,10 +83,11 @@ stops with a false reason (`src/flows/run.ts:77-78`; REQ-FLOW-001).**
 - Reproduced (a) by killing a run as its ticket reached the done lane in the
   checkout, and (b) by `git reset --hard main^1` after S1, leaving the ticket
   active on main. Every later run says it "no longer lies in the active lane
-  on main", though it does. The only way out is to edit the hidden checkout.
+  on main", though it does. Reasoned, not run: the ways on are editing the
+  hidden checkout, or withdrawing the ticket, which keeps its work off main.
 
 **QA-06. Severity 2: questions name assets that are not in the user's folder
-(`src/flows/question.ts`; REQ-FLOW-006).**
+(`src/flows/question.ts:37,47`; REQ-FLOW-006).**
 - Authority: REQ-FLOW-006: "a person who has not read the framework's source
   answers each question from the question and the asset it names."
 - Code: paths are relative to the checkout; neither the question nor `show`
@@ -120,7 +121,7 @@ apart, the third was pulled first.
 REQ-FLOW-004: "The ticket is placed again". `fieldsOf` keeps the first line of
 each field (`src/kit/lossless_encoding.ts:61`, N5). Reproduced: the second
 placing session added `- small: no`; the question still said small work. S12
-covers this; it is unbuilt and absent from the ticket's not-built list.
+covers this; it is unbuilt and missing from the not-built list.
 
 **QA-11. Severity 3: the compliance script is a check of form.** The
 subject's `scripts/compliance.mjs` ran on one scratch copy per mutation
@@ -141,8 +142,8 @@ is in no entry and unrecorded. The script passes all three.
 **QA-13. Severity 4: a fault exit is raw and unlogged.** REQ-FLOW-003: "Each
 ending is shown to the user in plain words". Two runs started together; the
 second printed git's `index.lock` error, exit 4: both do git work on main
-before taking the hold (`src/flows/run.ts:152-180`). Both logged the same run
-id (`run.ts:132`), and the failed run has no "run ended". On a detached HEAD
+before taking the hold (`src/flows/run.ts:152-180`). Both logged one run id
+(`run.ts:132`); the failed run has no "run ended". On a detached HEAD
 both `run` and `show` print a raw git error.
 
 **QA-14. Severity 4: S1's test judges closure from the event log.** PRODUCT: the
@@ -152,7 +153,7 @@ Read, not run: `tests/s1.scenario.test.ts:77` reads "vector closed" entries,
 say yes, not their identities; so QA-02 passes the suite. S2, S3, S5, S7 and
 S9 assert their end lines by the command line; S9 rests on D41.
 
-## Decisions that settle the product owner's matters
+## Decisions that settle the owner's matters
 
 - D32 replaces C11's law. Design §1: such a need "stops, and the product owner
   adds it".
@@ -166,7 +167,8 @@ S9 assert their end lines by the command line; S9 rests on D41.
 
 `pnpm check` passed: 256 tests, and the compliance script found "no break".
 S1 by hand ended as written. No finding on workspace copies, reverts,
-resets, branch deletion or decisions taken from the log.
+resets, branch deletion, decisions taken from the log, main's three kinds of
+commit, or a session's report used as a check.
 
 ## What I did not test
 
