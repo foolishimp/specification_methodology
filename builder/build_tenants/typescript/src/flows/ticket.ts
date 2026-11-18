@@ -20,7 +20,7 @@ import { Git } from "../services/git.js"
 import type { Flow } from "../services/services.js"
 import { committed } from "./commit.js"
 import { note } from "./events.js"
-import { at, ticketPath, type Fault, type Lane, type Workspace } from "./workspace.js"
+import { at, lineOf, ticketPath, type Fault, type Lane, type Workspace } from "./workspace.js"
 
 const two = (n: number): string => String(n).padStart(2, "0")
 
@@ -56,10 +56,11 @@ export const writeSimplest = (root: string): Flow<string, Fault> =>
     return name
   })
 
-/** Moves a ticket from one lane to another in a checkout, and commits that move and nothing else. */
+/** Moves a ticket from one lane to another in a checkout, and commits that move and nothing else: on main in main's own folder, on the ticket's branch in its checkout. */
 export const move = (ws: Workspace, folder: string, ticket: string, from: Lane, to: Lane): Flow<void, Fault> =>
   Effect.gen(function*() {
     yield* (yield* Files).move(at(folder, ticketPath(from, ticket)), at(folder, ticketPath(to, ticket)))
-    const commit = yield* committed({ root: ws.root, folder }, `board: ${ticket} to ${to}`, { paths: [ticketPath(from, ticket), ticketPath(to, ticket)] })
+    const line = folder === ws.root ? ws.main : lineOf(ticket)
+    const commit = yield* committed({ root: ws.root, folder, line }, `board: ${ticket} to ${to}`, { paths: [ticketPath(from, ticket), ticketPath(to, ticket)] })
     if (commit !== undefined) yield* note(ws.root, { event: "commit made", ticket, commit, why: `${ticket} moved to ${to}` })
   })

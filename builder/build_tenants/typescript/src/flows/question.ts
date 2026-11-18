@@ -102,7 +102,7 @@ export const answer = (ws: Workspace, says: "yes" | "no", reason: string | undef
         paths.push(answerPath(w.name))
         yield* note(ws.root, { event: "answer written", ticket, vector: w.name, result: says, path: answerPath(w.name) })
       }
-      const commit = yield* committed({ root: ws.root, folder: checkout }, `answer: ${says} to ${v.name}`, { paths })
+      const commit = yield* committed({ root: ws.root, folder: checkout, line: here.line }, `answer: ${says} to ${v.name}`, { paths })
       if (commit !== undefined) yield* note(ws.root, { event: "commit made", ticket, vector: v.name, commit, why: "the user's answer" })
       // The user is asked only when every other outcome passes, so an answer of yes closes the vector.
       if (says === "yes") yield* note(ws.root, { event: "vector closed", ticket, vector: v.name, why: "the user accepted it, and its other checks pass" })

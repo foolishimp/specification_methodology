@@ -19,7 +19,7 @@
 import * as Effect from "effect/Effect"
 import { list, literal, optional, record, text, write } from "../kit/lossless_encoding.js"
 import { Files } from "../services/files.js"
-import { Git } from "../services/git.js"
+import { Git, GitRefused } from "../services/git.js"
 import type { Flow } from "../services/services.js"
 import { committed } from "./commit.js"
 import { note } from "./events.js"
@@ -182,7 +182,9 @@ export const setUp = (root: string, name: string, release: Release, graph: strin
         wrote.push(`${PLACES.lanes.backlog}/${got.written}.md`)
       }
     }
-    const commit = wrote.length === 0 ? undefined : yield* committed({ root, folder: root }, `set up ${name} under STDO Builder`, { paths: wrote })
+    const line = yield* git.currentLine(root)
+    if (line === undefined) return yield* Effect.fail(new GitRefused(root, "the workspace's own folder is on no line of work; check one out there first"))
+    const commit = wrote.length === 0 ? undefined : yield* committed({ root, folder: root, line }, `set up ${name} under STDO Builder`, { paths: wrote })
     yield* note(root, { event: "set-up", files: wrote, ...(commit === undefined ? {} : { commit }), why: "refused" in method ? `the method release was not installed: ${method.refused}` : `the method release ${release.uri} is installed and verified` })
     if (commit !== undefined) yield* note(root, { event: "commit made", commit, why: "set-up" })
     return { wrote, there, method, ...(ticket === undefined ? {} : { ticket }) }

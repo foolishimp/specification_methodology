@@ -11,7 +11,9 @@
  * to a protected file reaches main only after that answer.
  *
  * The record and the answer lie in places `trespass` protects: a session that
- * writes either, forged or not, is itself returned.
+ * writes either, forged or not, is itself returned. Git's pointers the record
+ * names, a branch or the line the checkout is on, are given as git reads them
+ * (D62).
  *
  * @uses C1 C13 C14 H1
  * @is REQ-FLOW-005 REQ-FLOW-006
@@ -26,7 +28,7 @@ import { Questions } from "../services/questions.js"
 import type { Flow } from "../services/services.js"
 import { committed, foundIn } from "./commit.js"
 import { note } from "./events.js"
-import { at, checkoutOf, checkoutPlace, holdOf, PLACES, seenFrom, type Fault } from "./workspace.js"
+import { at, CHECKED_OUT, checkoutOf, checkoutPlace, holdOf, lineOf, PLACES, pointersOf, POINTERS, seenFrom, type Fault } from "./workspace.js"
 
 /** The files a session changed that it may not, by their paths from the workspace's folder, and the ticket it worked on. */
 export interface Returned {
@@ -66,7 +68,7 @@ export type Accepted =
  * with them, the checkout's on the ticket's branch and main's on main; then
  * the record says that no file is returned.
  */
-export const accept = (root: string, says: "yes" | "no", workspace: string): Flow<Accepted, Fault> =>
+export const accept = (root: string, main: string, says: "yes" | "no", workspace: string): Flow<Accepted, Fault> =>
   Effect.gen(function*() {
     const returned = yield* returnedOf(root)
     if (returned === undefined) return { refused: "No file is returned, so there is nothing to accept." }
@@ -83,19 +85,22 @@ export const accept = (root: string, says: "yes" | "no", workspace: string): Flo
     const inCheckout = place === undefined ? [] : returned.files.filter((f) => covers(place, f) && f !== place).map((f) => f.slice(place.length + 1))
     const onMain = returned.files.filter((f) => place === undefined || !covers(place, f))
     const body = Effect.gen(function*() {
-      const found = yield* foundIn({ root, folder: root }, returned.files)
+      const pointers = yield* pointersOf(root, main, there ? ticket : undefined)
+      const pointing = new Map([...pointers.main, ...[...pointers.checkout].map(([p, points]) => [`${place}/${p}`, points] as const)])
+      const isPointer = (f: string): boolean => covers(POINTERS, f) || (place !== undefined && f === `${place}/${CHECKED_OUT}`)
+      const found = yield* foundIn({ root, folder: root }, returned.files.filter((f) => !isPointer(f)))
       const now = yield* (yield* Git).fileIdentities(root, found)
       const on: Record<string, string> = {}
-      for (const f of returned.files) on[f] = now.get(f) ?? "absent"
+      for (const f of returned.files) on[f] = (isPointer(f) ? pointing.get(f) : now.get(f)) ?? "absent"
       const folder = there ? checkout : root
       yield* (yield* Questions).answer(at(folder, PLACES.accepted), { says: "yes", on })
       const path = there ? seenFrom(ticket, PLACES.accepted) : PLACES.accepted
       yield* note(root, { event: "answer written", ...(ticket === "" ? {} : { ticket }), result: "yes", path, files: returned.files })
       const message = "answer: the files returned are accepted as they now stand"
-      const onBranch = yield* committed({ root, folder }, message, { paths: [PLACES.accepted, ...(there ? inCheckout : onMain)] })
+      const onBranch = yield* committed({ root, folder, line: there ? lineOf(ticket) : main }, message, { paths: [PLACES.accepted, ...(there ? inCheckout : onMain)] })
       if (onBranch !== undefined) yield* note(root, { event: "commit made", ...(ticket === "" ? {} : { ticket }), commit: onBranch, why: "the user accepted the files returned" })
       if (there && onMain.length > 0) {
-        const toMain = yield* committed({ root, folder: root }, message, { paths: onMain })
+        const toMain = yield* committed({ root, folder: root, line: main }, message, { paths: onMain })
         if (toMain !== undefined) yield* note(root, { event: "commit made", commit: toMain, why: "the user accepted the files returned, in the workspace's own folder" })
       }
       yield* writeReturned(root, { ticket, files: [] })

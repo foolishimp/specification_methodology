@@ -8,7 +8,9 @@
  * references only; on its return `trespass` is asked against the identities of
  * the files at its start (C1, C2). Files it returns stop the run, and the
  * framework writes which they were; no run starts until the user has accepted
- * them as they stand. Where the vector declares an evaluation
+ * them as they stand. Git's pointers are among them: main and the other
+ * tickets' branches may not move, and the ticket's checkout stays on its
+ * branch (D62). Where the vector declares an evaluation
  * whose verdict does not stand, a new session makes it, and the framework
  * writes the identities the verdict was given on. Then `passes` is asked and
  * what the checks found is written; where a decision is declared and no answer
@@ -18,7 +20,7 @@
  * Whether to try again is the run's: it asks `progress` within the attempts
  * the graph allows (C9).
  *
- * @uses C1 C2 C3 C4 C5 C6 C7 C12 C13 C14
+ * @uses C1 C2 C3 C4 C5 C6 C7 C12 C13 C14 H1
  * @is REQ-FLOW-005 REQ-FLOW-006 REQ-ALG-007 REQ-ALG-008
  */
 import * as Effect from "effect/Effect"
@@ -35,12 +37,13 @@ import { Questions } from "../services/questions.js"
 import { Sessions } from "../services/sessions.js"
 import type { Flow } from "../services/services.js"
 import { write } from "../kit/lossless_encoding.js"
+import { covers } from "../kit/place_containment.js"
 import { committed, committedPlaces, foundIn } from "./commit.js"
 import { note } from "./events.js"
 import { gather, type Gathered, type Here } from "./gather.js"
 import { questionFor } from "./question.js"
 import { writeReturned } from "./returned.js"
-import { agentFor, at, checkoutPlace, foundPath, frameworkPlaces, GIT_CHECKOUTS, givenPath, GivenShape, PLACES, seenFrom, watchedPlaces, type Fault, type Workspace } from "./workspace.js"
+import { agentFor, at, CHECKED_OUT, checkoutPlace, foundPath, frameworkPlaces, GIT_CHECKOUTS, givenPath, GivenShape, lineOf, PLACES, pointersOf, POINTERS, seenFrom, watchedPlaces, type Fault, type Workspace } from "./workspace.js"
 
 export type StepEnd =
   | { readonly step: "closed" }
@@ -65,9 +68,11 @@ interface Held {
  * control files are among them, those of every ticket's checkout git keeps a
  * folder for now (D61). The event log is only added to, by this run and by
  * any other (REQ-FLOW-007), so at the return it is judged by what it held at
- * the start: those bytes must still be its first.
+ * the start: those bytes must still be its first. Git's pointers are among
+ * them too, as git reads them: where main and every branch but the ticket's
+ * own point, and the line the ticket's checkout is on (D62).
  */
-const heldNow = (ws: Workspace, here: Here, start?: Held): Flow<Held, Fault> =>
+const heldNow = (ws: Workspace, here: Here, ticket: string, start?: Held): Flow<Held, Fault> =>
   Effect.gen(function*() {
     const git = yield* Git
     const files = yield* Files
@@ -76,6 +81,9 @@ const heldNow = (ws: Workspace, here: Here, start?: Held): Flow<Held, Fault> =>
     const identitiesIn = (folder: string) => foundIn({ root: ws.root, folder }, watched).pipe(Effect.flatMap((found) => git.fileIdentities(folder, found)), Effect.map((m) => new Map(m)))
     const checkout = yield* identitiesIn(here.folder)
     const main = here.folder === ws.root ? checkout : yield* identitiesIn(ws.root)
+    const pointers = yield* pointersOf(ws.root, ws.main, here.folder === ws.root ? undefined : ticket)
+    for (const [place, points] of pointers.main) main.set(place, points)
+    for (const [place, points] of pointers.checkout) checkout.set(place, points)
     const log = yield* files.readBytes(at(ws.root, PLACES.log))
     const bytes = start === undefined ? log?.length : start.logBytes
     if (log !== undefined && bytes !== undefined && log.length >= bytes) main.set(PLACES.log, yield* git.identityOfText(ws.root, log.subarray(0, bytes)))
@@ -88,14 +96,27 @@ interface Trespassed {
   readonly main: readonly string[]
 }
 
-/** The files a session changed that it may not, named where the user finds them: the paths from the workspace's own folder. */
-export const trespassWords = (ticket: string, t: Trespassed): { readonly says: string; readonly files: readonly string[] } => ({
-  says: [
-    ...(t.checkout.length === 0 ? [] : [`${t.checkout.join(", ")} in the ticket's checkout, ${checkoutPlace(ticket)}`]),
-    ...(t.main.length === 0 ? [] : [`${t.main.join(", ")} in the workspace's own folder`])
-  ].join("; and "),
-  files: [...t.checkout.map((f) => `${checkoutPlace(ticket)}/${f}`), ...t.main]
-})
+/**
+ * The files a session changed that it may not, named where the user finds
+ * them: the paths from the workspace's own folder. Git's pointers are said in
+ * plain words: the checkout put on another line, and each branch moved, made
+ * or removed (D62).
+ */
+export const trespassWords = (ticket: string, t: Trespassed): { readonly says: string; readonly files: readonly string[] } => {
+  const offLine = t.checkout.includes(CHECKED_OUT)
+  const inCheckout = t.checkout.filter((f) => f !== CHECKED_OUT)
+  const branches = t.main.filter((f) => covers(POINTERS, f)).map((f) => f.slice(POINTERS.length + 1))
+  const inMain = t.main.filter((f) => !covers(POINTERS, f))
+  return {
+    says: [
+      ...(offLine ? [`the ticket's checkout, ${checkoutPlace(ticket)}, is not on its branch ${lineOf(ticket)}`] : []),
+      ...(inCheckout.length === 0 ? [] : [`${inCheckout.join(", ")} in the ticket's checkout, ${checkoutPlace(ticket)}`]),
+      ...(inMain.length === 0 ? [] : [`${inMain.join(", ")} in the workspace's own folder`]),
+      ...(branches.length === 0 ? [] : [`the branch${branches.length === 1 ? "" : "es"} ${branches.join(", ")} ${branches.length === 1 ? "was" : "were"} moved, made or removed`])
+    ].join("; and "),
+    files: [...t.checkout.map((f) => `${checkoutPlace(ticket)}/${f}`), ...t.main]
+  }
+}
 
 /** Starts one session of a kind on the vector and waits for its return; then asks `trespass` of both folders. */
 const session = (ws: Workspace, here: Here, ticket: string, v: Vector, kind: "work" | "evaluation", s: Snapshot) =>
@@ -110,11 +131,11 @@ const session = (ws: Workspace, here: Here, ticket: string, v: Vector, kind: "wo
     yield* note(ws.root, { event: "session started", ticket, vector: v.name, kind, agent: named, path: briefFile })
     const files = yield* Files
     const verdict = kind === "evaluation" && v.evaluation !== undefined ? at(here.folder, v.evaluation.verdict) : undefined
-    const before = yield* heldNow(ws, here)
+    const before = yield* heldNow(ws, here, ticket)
     const stampBefore = verdict === undefined ? undefined : yield* files.stamp(verdict)
     const end = yield* sessions.start({ vector: v.name, kind, checkout: here.folder, brief: b, briefPath: at(here.folder, briefFile), agent, minutes: v.minutes ?? 60 })
     const stampAfter = verdict === undefined ? undefined : yield* files.stamp(verdict)
-    const after = yield* heldNow(ws, here, before)
+    const after = yield* heldNow(ws, here, ticket, before)
     if (end.ended === "failed") {
       yield* note(ws.root, { event: "session failed", ticket, vector: v.name, kind, agent: named, seconds: end.seconds, why: end.why })
     } else {
@@ -136,7 +157,7 @@ const session = (ws: Workspace, here: Here, ticket: string, v: Vector, kind: "wo
 
 const commitStep = (ws: Workspace, here: Here, ticket: string, v: Vector, how: string): Flow<void, Fault> =>
   Effect.gen(function*() {
-    const commit = yield* committed({ root: ws.root, folder: here.folder }, `step ${v.name}: ${how}`, { always: committedPlaces(ws) })
+    const commit = yield* committed({ root: ws.root, folder: here.folder, line: here.line }, `step ${v.name}: ${how}`, { always: committedPlaces(ws) })
     if (commit !== undefined) yield* note(ws.root, { event: "commit made", ticket, vector: v.name, commit, why: `the result of the step: ${how}` })
   })
 

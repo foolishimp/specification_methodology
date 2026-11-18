@@ -8,6 +8,9 @@
  * that is not `well_formed` is refused, and what is not yet committed on main
  * is committed. `take_up` gives the ticket; the run holds it (C11),
  * pulls it if it lies in the backlog, and takes main into its branch (C13).
+ * A branch of the ticket's name that is there before the ticket is pulled was
+ * made by no run of it, and is not taken up: the run is refused. A run works
+ * on a ticket only while its checkout is on the ticket's branch (D62).
  * Then, in the ticket's checkout, `next` gives the vector and a step is made on
  * it (C7), again while `progress` says yes within the attempts the graph allows
  * (C9). When `next` gives none, `done` is asked; yes merges the ticket. The run
@@ -59,10 +62,12 @@ export type Ending =
   }
   | {
     readonly ending: "refused"
-    readonly why: "not well formed" | "held" | "limit" | "nothing" | "not set up" | "unresolved" | "returned"
+    readonly why: "not well formed" | "held" | "limit" | "nothing" | "not set up" | "unresolved" | "returned" | "branch"
     readonly reasons?: readonly Reason[]
     /** For "unresolved": the files on main git could not merge; for "returned": the files a session changed that the user has not accepted. */
     readonly files?: readonly string[]
+    /** For "branch": the branch of the ticket's name that was there before the ticket was pulled. */
+    readonly branch?: string
   }
 
 export interface Ran {
@@ -80,9 +85,18 @@ const work = (ws: Workspace, ticket: string, run: string): Flow<Ending, Fault> =
     const checkout = checkoutOf(ws.root, ticket)
     const git = yield* Git
     yield* git.checkoutOf(ws.root, lineOf(ticket), ws.main, checkout)
+    // Nothing is committed or merged in a checkout that is not on the ticket's branch (D62).
+    const on = yield* git.currentLine(checkout)
+    if (on !== lineOf(ticket)) {
+      return {
+        ending: "stopped",
+        ticket,
+        why: `the ticket's checkout, ${checkoutPlace(ticket)}, is not on its branch ${lineOf(ticket)}: it is ${on === undefined ? "on no line of work" : `on ${on}`}. Put it back on its branch, git -C ${checkoutPlace(ticket)} switch ${lineOf(ticket)}`
+      } satisfies Ending
+    }
     // What an interrupted step left in the checkout is the result of that step: it is committed, not changed.
     // A merge git could not make is the user's to resolve: the run stays stopped, and commits nothing, until they have.
-    const left = yield* commitOf({ root: ws.root, folder: checkout }, "the result of an interrupted step", { always: committedPlaces(ws) })
+    const left = yield* commitOf({ root: ws.root, folder: checkout, line: lineOf(ticket) }, "the result of an interrupted step", { always: committedPlaces(ws) })
     if ("unresolved" in left) {
       const { unresolved } = left
       return {
@@ -178,7 +192,7 @@ export const run = (root: string, main: string, named: string | undefined): Flow
       hold.held(board.active.map((t) => holdOf(root, t.name))).pipe(Effect.map((files) => board.active.filter((t) => files.includes(holdOf(root, t.name))).map((t) => t.name)))
     // While another run holds a ticket, its session may be at work, and what lies in main's folder is judged at its return: nothing of main's is committed until then.
     if ((yield* heldNow(yield* boardOf(root))).length === 0) {
-      const onMain = yield* commitOf({ root, folder: root }, "what the user changed by hand on main", { always: committedPlaces(ws) })
+      const onMain = yield* commitOf({ root, folder: root, line: main }, "what the user changed by hand on main", { always: committedPlaces(ws) })
       if ("unresolved" in onMain) return yield* ended({ ending: "refused", why: "unresolved", files: onMain.unresolved })
       if (onMain.commit !== undefined) yield* note(root, { event: "commit made", run: runId, commit: onMain.commit, why: "what the user left uncommitted on main" })
     }
@@ -189,7 +203,7 @@ export const run = (root: string, main: string, named: string | undefined): Flow
     let taken = take_up({ ...input, mainDone: true })
     if (taken.take === "none" && board.active.length === 0 && named === undefined) {
       // Only now does the third rule of take_up turn on what done says on main.
-      const mainDone = done(ws.graph, (yield* gather(ws, { folder: root })).snapshot).done === "yes"
+      const mainDone = done(ws.graph, (yield* gather(ws, { folder: root, line: main })).snapshot).done === "yes"
       taken = take_up({ ...input, mainDone })
     }
     if (taken.take === "none") return yield* ended({ ending: "refused", why: taken.why })
@@ -199,15 +213,18 @@ export const run = (root: string, main: string, named: string | undefined): Flow
     if (taken.take === "simplest") {
       ticket = yield* writeSimplest(root)
       lane = "backlog"
-      const commit = yield* committed({ root, folder: root }, `board: the simplest ticket ${ticket}`, { paths: [ticketPath("backlog", ticket)] })
+      const commit = yield* committed({ root, folder: root, line: main }, `board: the simplest ticket ${ticket}`, { paths: [ticketPath("backlog", ticket)] })
       if (commit !== undefined) yield* note(root, { event: "commit made", run: runId, ticket, commit, why: "the simplest ticket written" })
     } else {
       ticket = taken.name
       lane = taken.lane
     }
 
+    const git = yield* Git
     const result = yield* hold.holding(holdOf(root, ticket), Effect.gen(function*() {
       if (lane === "backlog") {
+        // A branch of the ticket's name made before it is pulled is no branch of the framework's: it is not taken up (D62).
+        if ((yield* git.linesNamed(root, [lineOf(ticket)])).has(lineOf(ticket))) return { ending: "refused", why: "branch", branch: lineOf(ticket) } satisfies Ending
         yield* move(ws, root, ticket, "backlog", "active")
         yield* note(root, { event: "ticket pulled", run: runId, ticket })
       }

@@ -49,16 +49,17 @@ const foundIn = (f: string): Found[] =>
     .filter((e) => !e.path.startsWith(".git/"))
 
 /**
- * Commits the folder as the commit flow does: the files the last commit holds
- * and those git does not ignore, read from the disk, stored by C1 and committed
- * by C13. Gives the commit, or undefined where nothing changed.
+ * Commits the folder on `line` as the commit flow does: the files the line's
+ * last commit holds and those git does not ignore, read from the disk, stored
+ * by C1 and committed by C13. Gives the commit, or undefined where nothing
+ * changed.
  */
-const commitAll = (f: string, message: string) =>
+const commitAll = (f: string, line: string, message: string) =>
   Effect.gen(function*() {
-    const listed = yield* listedOf(f)
+    const listed = yield* listedOf(f, line)
     const found = listed.read.filter((p) => existsSync(join(f, p))).map((p): Found => ({ path: p, kind: "file", executable: (lstatSync(join(f, p)).mode & 0o100) !== 0 }))
     const tree = yield* storedOf(f, found, listed.kept)
-    const c = yield* Lines.commit(f, tree.root, message)
+    const c = yield* Lines.commit(f, line, tree.root, message)
     return "commit" in c ? c.commit : undefined
   })
 
@@ -189,30 +190,30 @@ describe("C13 three-way merge", () => {
     const f = await repository()
     writeFileSync(join(f, "a.txt"), "one\n")
     writeFileSync(join(f, "b.txt"), "one\n")
-    const base = await on(commitAll(f, "base"))
+    const base = await on(commitAll(f, "main", "base"))
     expect(base).toBeDefined()
-    expect(await on(commitAll(f, "nothing changed"))).toBeUndefined()
+    expect(await on(commitAll(f, "main", "nothing changed"))).toBeUndefined()
     const checkout = join(f, "..", `${f.split("/").pop()}-line`)
     made.push(checkout)
     await on(Lines.checkoutOf(f, "stdo/t", "main", checkout))
     writeFileSync(join(checkout, "a.txt"), "two\n")
-    await on(commitAll(checkout, "on the line"))
+    await on(commitAll(checkout, "stdo/t", "on the line"))
     writeFileSync(join(f, "b.txt"), "two\n")
-    await on(commitAll(f, "on main"))
+    await on(commitAll(f, "main", "on main"))
     expect(await on(Lines.holdsAll(checkout, "main"))).toBe(false)
-    const taken = await on(Lines.merge(checkout, "main", "take main in", true))
+    const taken = await on(Lines.merge(checkout, "stdo/t", "main", "take main in", true))
     expect(taken).toEqual({ merged: "yes", changed: true })
     expect(await on(Lines.holdsAll(checkout, "main"))).toBe(true)
     expect(readFileSync(join(checkout, "b.txt"), "utf8")).toBe("two\n")
 
     writeFileSync(join(checkout, "a.txt"), "three\n")
-    await on(commitAll(checkout, "line again"))
+    await on(commitAll(checkout, "stdo/t", "line again"))
     writeFileSync(join(f, "a.txt"), "four\n")
-    await on(commitAll(f, "main again"))
-    const clash = await on(Lines.merge(f, "stdo/t", "merge the line", false))
+    await on(commitAll(f, "main", "main again"))
+    const clash = await on(Lines.merge(f, "main", "stdo/t", "merge the line", false))
     expect(clash).toEqual({ merged: "conflict", files: ["a.txt"] })
     expect(readFileSync(join(f, "a.txt"), "utf8")).toContain("<<<<<<<")
-    expect(await on(Lines.linesNamed(f, "stdo"))).toEqual(["stdo/t"])
+    expect([...(await on(Lines.linesNamed(f, ["stdo"]))).keys()]).toEqual(["stdo/t"])
     // Six commits, each built from what was read (D54), and two merges: about a second alone, more beside the scenarios.
   }, 30_000)
   it("works on the folder it is given, whatever the caller's git variables point at", async () => {
@@ -223,7 +224,7 @@ describe("C13 three-way merge", () => {
     try {
       await on(Lines.makeRepository(f, "main"))
       writeFileSync(join(f, "a.txt"), "one\n")
-      expect(await on(commitAll(f, "first"))).toBeDefined()
+      expect(await on(commitAll(f, "main", "first"))).toBeDefined()
     } finally {
       if (before === undefined) delete process.env.GIT_DIR
       else process.env.GIT_DIR = before
@@ -231,12 +232,35 @@ describe("C13 three-way merge", () => {
     expect(existsSync(join(f, ".git"))).toBe(true)
     expect(existsSync(elsewhere)).toBe(false)
   })
+  it("D62: a commit goes on the line it names, whatever the folder's HEAD names, and a merge into a folder not on the line is refused", async () => {
+    const f = await repository()
+    writeFileSync(join(f, "a.txt"), "one\n")
+    const base = (await on(commitAll(f, "main", "base"))) ?? ""
+    const git = (args: string[]) => execFileSync("git", ["-C", f, ...args], { encoding: "utf8", stdio: "pipe" }).trim()
+    git(["branch", "other"])
+    // HEAD is put on another line, and a tag and a file of git's take main's name: none of them is where main's commit goes.
+    git(["symbolic-ref", "HEAD", "refs/heads/other"])
+    git(["tag", "main", base])
+    writeFileSync(join(f, ".git", "main"), `${base}\n`)
+    writeFileSync(join(f, "a.txt"), "two\n")
+    const made = (await on(commitAll(f, "main", "on main by its name"))) ?? ""
+    expect(git(["rev-parse", "refs/heads/main"])).toBe(made)
+    expect(git(["rev-parse", "refs/heads/other"])).toBe(base)
+    expect(git(["rev-parse", `${made}^`])).toBe(base)
+    expect(await on(Lines.currentLine(f))).toBe("other")
+    expect(await on(Lines.merge(f, "main", "other", "a merge into main", false))).toEqual({ merged: "refused", why: `${f} is on other, not on main` })
+    expect(git(["rev-parse", "refs/heads/main"])).toBe(made)
+    git(["checkout", "-q", "--detach", made])
+    expect(await on(Lines.currentLine(f))).toBeUndefined()
+    expect((await on(Lines.linesNamed(f, ["main"]))).get("main")).toBe(made)
+  })
+
   it("names the files a line changed, with their lines", async () => {
     const f = await repository()
     writeFileSync(join(f, "a.txt"), "one\n")
-    const first = (await on(commitAll(f, "first"))) ?? ""
+    const first = (await on(commitAll(f, "main", "first"))) ?? ""
     writeFileSync(join(f, "a.txt"), "one\ntwo\nthree\n")
-    const second = (await on(commitAll(f, "second"))) ?? ""
+    const second = (await on(commitAll(f, "main", "second"))) ?? ""
     expect(await on(Lines.changedLines(f, first, second))).toEqual([{ path: "a.txt", lines: 2 }])
   })
 })

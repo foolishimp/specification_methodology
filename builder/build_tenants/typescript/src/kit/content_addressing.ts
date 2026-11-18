@@ -260,13 +260,17 @@ const emptyIndex = (folder: string) =>
     return index
   })
 
-/** The entries the folder's last commit holds, by path, under `paths` where they are named; none where there is no commit. */
-const heldAt = (folder: string, paths?: readonly string[]) =>
+/**
+ * The entries the last commit of `at` holds, by path, under `paths` where
+ * they are named; none where there is no commit. `at` is the folder's HEAD,
+ * or a line named in full, as C13 names it (D62).
+ */
+const heldAt = (folder: string, at: string, paths?: readonly string[]) =>
   Effect.gen(function*() {
-    const head = yield* child(folder, [...firm, "--literal-pathspecs", "ls-tree", "-r", "-z", "--full-tree", "HEAD", ...(paths === undefined ? [] : ["--", ...paths])], repository(folder))
+    const head = yield* child(folder, [...firm, "--literal-pathspecs", "ls-tree", "-r", "-z", "--full-tree", at, ...(paths === undefined ? [] : ["--", ...paths])], repository(folder))
     if (head.code !== 0) {
       // Git cannot name a last commit where there is none; where there is one, a commit cannot be built without it.
-      const none = (yield* child(folder, [...firm, "rev-parse", "--verify", "--quiet", "HEAD^{tree}"], repository(folder))).code !== 0
+      const none = (yield* child(folder, [...firm, "rev-parse", "--verify", "--quiet", `${at}^{tree}`], repository(folder))).code !== 0
       if (none) return [] as readonly Held[]
       return yield* Effect.fail(new IdentityRefused(folder, head.errors.trim()))
     }
@@ -296,7 +300,7 @@ const ignoredBelow = (folder: string, places: readonly string[]) =>
 export const identitiesOfAssets = (folder: string, found: readonly Found[], places: readonly string[]): Effect.Effect<Identities, IdentityRefused, ChildProcessSpawner.ChildProcessSpawner> =>
   Effect.gen(function*() {
     const ignored = new Set(yield* ignoredBelow(folder, places))
-    const held = new Set(ignored.size === 0 ? [] : (yield* heldAt(folder, places)).map((h) => h.path))
+    const held = new Set(ignored.size === 0 ? [] : (yield* heldAt(folder, "HEAD", places)).map((h) => h.path))
     const below = (path: string) => places.some((place) => covers(place, path))
     const leftOut = (path: string): boolean => {
       const steps = path.split("/")
@@ -310,20 +314,21 @@ export const identitiesOfAssets = (folder: string, found: readonly Found[], plac
   })
 
 /**
- * The files a commit of the folder, or of `paths` in it, is built from: those
- * its last commit holds and those the workspace's own `.gitignore` files do
- * not ignore, to be read from the disk; and the entries it takes as the last
- * commit holds them, outside `paths` and for each repository inside the
- * folder. No index a session can reach and no exclude file or setting of
- * git's plays a part.
+ * The files a commit of the folder on the line `line`, or of `paths` in it,
+ * is built from: those the line's last commit holds and those the
+ * workspace's own `.gitignore` files do not ignore, to be read from the disk;
+ * and the entries it takes as the line's last commit holds them, outside
+ * `paths` and for each repository inside the folder. No index a session can
+ * reach, no exclude file or setting of git's, and not what the folder's HEAD
+ * names plays a part.
  */
-export const listedOf = (folder: string, paths?: readonly string[]): Effect.Effect<Listed, IdentityRefused, ChildProcessSpawner.ChildProcessSpawner> =>
+export const listedOf = (folder: string, line: string, paths?: readonly string[]): Effect.Effect<Listed, IdentityRefused, ChildProcessSpawner.ChildProcessSpawner> =>
   Effect.gen(function*() {
     const index = yield* emptyIndex(folder)
     const others = parts(yield* asks(folder, ["--literal-pathspecs", "ls-files", "-z", "--others", "--exclude-per-directory=.gitignore", ...(paths === undefined ? [] : ["--", ...paths])], { index }))
       // A path that ends in "/" is a repository of its own inside the folder; git holds it as the last commit does.
       .filter((p) => !p.endsWith("/"))
-    const held = yield* heldAt(folder)
+    const held = yield* heldAt(folder, `refs/heads/${line}`)
     const within = (path: string): boolean => paths === undefined || paths.some((p) => covers(p, path))
     const read = held.filter((h) => within(h.path) && h.mode !== GITLINK).map((h) => h.path)
     return { read: [...new Set([...read, ...others])], kept: held.filter((h) => !within(h.path) || h.mode === GITLINK) }

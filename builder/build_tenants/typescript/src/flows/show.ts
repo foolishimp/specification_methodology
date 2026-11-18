@@ -18,7 +18,7 @@ import { EventLog } from "../services/log.js"
 import type { Flow } from "../services/services.js"
 import { logOf } from "./events.js"
 import { gather, hereOf } from "./gather.js"
-import { boardOf, checkoutOf, lineOf, openWorkspace, type Fault } from "./workspace.js"
+import { boardOf, checkoutOf, lineOf, LINES, openWorkspace, type Fault } from "./workspace.js"
 
 const PREFIX = lineOf("")
 
@@ -30,7 +30,7 @@ export const show = (root: string, main: string): Flow<Standing | { readonly ref
     const git = yield* Git
     const files = yield* Files
     const board = yield* boardOf(root)
-    const branches = (yield* git.linesNamed(root, PREFIX.slice(0, -1))).filter((b) => b.startsWith(PREFIX)).map((b) => b.slice(PREFIX.length))
+    const branches = [...(yield* git.linesNamed(root, [LINES])).keys()].filter((b) => b.startsWith(PREFIX)).map((b) => b.slice(PREFIX.length))
     const merges = yield* git.mergesOn(root, main)
     const views = new Map<string, TicketView>()
     for (const t of board.active) {

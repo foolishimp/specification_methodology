@@ -67,31 +67,40 @@ export const committedPlaces = (ws: Workspace): readonly string[] => {
   ]
 }
 
+/**
+ * A folder and the line its commits go on, by name: main's own folder and
+ * main, or a ticket's checkout and the ticket's branch. A commit goes on that
+ * line whatever the folder's HEAD names (D62).
+ */
+export interface OnLine extends Folder {
+  readonly line: string
+}
+
 /** Never committed: the framework's local folder, and git's own folder at any depth. */
 const neverCommitted = (path: string): boolean => covers(LOCAL, path) || path.split("/").includes(GIT)
 
 /**
- * Commits the folder with `message`: the whole of it, with every file in the
- * `always` places read whatever an ignore file says; or only the files at
- * `paths`, each read whatever an ignore file says, the rest as the last commit
- * holds them. Gives the new commit, none where nothing changed, or the files
- * git could not merge, and then commits nothing.
+ * Commits the folder on its line with `message`: the whole of it, with every
+ * file in the `always` places read whatever an ignore file says; or only the
+ * files at `paths`, each read whatever an ignore file says, the rest as the
+ * line's last commit holds them. Gives the new commit, none where nothing
+ * changed, or the files git could not merge, and then commits nothing.
  */
-export const commitOf = (at: Folder, message: string, scope: { readonly always: readonly string[] } | { readonly paths: readonly string[] }): Flow<Committed, Fault> =>
+export const commitOf = (at: OnLine, message: string, scope: { readonly always: readonly string[] } | { readonly paths: readonly string[] }): Flow<Committed, Fault> =>
   Effect.gen(function*() {
     const git = yield* Git
     const paths = "paths" in scope ? scope.paths : undefined
     const always = "paths" in scope ? scope.paths : scope.always
-    const listed = yield* git.listed(at.folder, paths)
+    const listed = yield* git.listed(at.folder, at.line, paths)
     const read = new Set(listed.read)
     const found = (yield* foundIn(at, [...new Set([...listed.read, ...always])]))
       .filter((f) => !neverCommitted(f.path) && (read.has(f.path) || always.some((place) => covers(place, f.path))))
     const tree = yield* git.stored(at.folder, found, listed.kept)
-    return yield* git.commit(at.folder, tree.root, message, paths)
+    return yield* git.commit(at.folder, at.line, tree.root, message, paths)
   })
 
 /** As `commitOf`, where git leaving a merge it could not make is no ending of the flow's own: it is refused. */
-export const committed = (at: Folder, message: string, scope: { readonly always: readonly string[] } | { readonly paths: readonly string[] }): Flow<string | undefined, Fault> =>
+export const committed = (at: OnLine, message: string, scope: { readonly always: readonly string[] } | { readonly paths: readonly string[] }): Flow<string | undefined, Fault> =>
   commitOf(at, message, scope).pipe(
     Effect.flatMap((c) =>
       "unresolved" in c

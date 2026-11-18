@@ -97,7 +97,9 @@ const opened = (workspace: string) =>
     if (!(yield* git.isRepository(root)) || !(yield* files.exists(`${root}/${PLACES.settings}`))) {
       return { refused: `${root} is not set up. Set it up first: stdo-builder setup ${workspace} --name "<a name for the product>"` } as const
     }
-    return { root, main: yield* git.currentLine(root) } as const
+    const main = yield* git.currentLine(root)
+    if (main === undefined) return { refused: `The workspace's own folder, ${root}, is on no line of work: its HEAD names a commit alone. Check out main there, then try again.` } as const
+    return { root, main } as const
   })
 
 const reasonsWords = (reasons: readonly Reason[]): string => reasons.map((r) => `- ${r.where}: ${r.says}`).join("\n")
@@ -188,7 +190,8 @@ const endingWords = (workspace: string, e: Ending): { readonly exitCode: number;
         limit: "the limit on active tickets is reached. Finish an active ticket first.",
         nothing: `there is nothing to build. Write a ticket to change something: stdo-builder ticket ${workspace} "<what you want>".`,
         unresolved: `git could not merge ${(e.files ?? []).join(", ")} on main, and the merge is not resolved. Resolve it in the workspace's own folder and commit there, then start a run again.`,
-        returned: `a session changed files it may not, and you have not accepted them: ${(e.files ?? []).join(", ")}. Put any of them right first if you want, then accept them as they now stand: stdo-builder answer ${workspace} yes. Then start a run again.`
+        returned: `a session changed files it may not, and you have not accepted them: ${(e.files ?? []).join(", ")}. Put any of them right first if you want, then accept them as they now stand: stdo-builder answer ${workspace} yes. Then start a run again.`,
+        branch: `a branch named ${e.branch ?? ""} is there already, and the ticket lies in the backlog. No run of the ticket made it, so it is not taken up. Remove it or rename it, git -C ${workspace} branch -m ${e.branch ?? ""} <another name>, then start a run again.`
       }[e.why]
       return { exitCode: 2, words: `The run is refused before any step: ${why}` }
     }
@@ -223,7 +226,7 @@ export const answer = (workspace: string, says: "yes" | "no", options: AnswerOpt
     if ("refused" in at) return { exitCode: 2, words: at.refused }
     // While files a session returned are not accepted, the answer is on them (REQ-FLOW-005 step 3).
     if ((yield* returnedOf(at.root)) !== undefined) {
-      const got = yield* accept(at.root, says, workspace)
+      const got = yield* accept(at.root, at.main, says, workspace)
       if ("refused" in got) return { exitCode: 2, words: got.refused, result: got }
       return {
         exitCode: 0,

@@ -24,11 +24,13 @@ import { Files } from "../services/files.js"
 import { Git } from "../services/git.js"
 import { Questions } from "../services/questions.js"
 import type { Flow } from "../services/services.js"
-import { answerPath, at, boardOf, checkoutOf, foundPath, givenPath, GivenShape, laneOfTicket, nodes, PLACES, placesOf, ticketPath, VerdictShape, vectors, type Fault, type Workspace } from "./workspace.js"
+import { answerPath, at, boardOf, checkoutOf, foundPath, givenPath, GivenShape, laneOfTicket, lineOf, nodes, PLACES, placesOf, ticketPath, VerdictShape, vectors, type Fault, type Workspace } from "./workspace.js"
 
 /** One checkout: main's, or a ticket's with its ticket. */
 export interface Here {
   readonly folder: string
+  /** The line its commits go on: main, or the ticket's branch (D62). */
+  readonly line: string
   /** The branch's ticket, by its path in the checkout. */
   readonly ticket?: string
   /** The ticket's path on main, where it lies in another lane there than on the branch. */
@@ -45,7 +47,7 @@ export const hereOf = (ws: Workspace, ticket: string): Flow<Here> =>
   Effect.gen(function*() {
     const folder = checkoutOf(ws.root, ticket)
     const lane = laneOfTicket(yield* boardOf(folder), ticket) ?? "active"
-    return { folder, ticket: ticketPath(lane, ticket), ...(lane === "active" ? {} : { onMain: ticketPath("active", ticket) }) }
+    return { folder, line: lineOf(ticket), ticket: ticketPath(lane, ticket), ...(lane === "active" ? {} : { onMain: ticketPath("active", ticket) }) }
   })
 
 export interface Gathered {

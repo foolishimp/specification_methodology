@@ -35,21 +35,24 @@ export class Git extends Context.Service<Git, {
   readonly rootOf: (folder: string, index: string) => Effect.Effect<string | undefined>
   readonly isRepository: (folder: string) => Effect.Effect<boolean, GitRefused>
   readonly makeRepository: (folder: string, line: string) => Effect.Effect<void, GitRefused>
-  readonly currentLine: (folder: string) => Effect.Effect<string, GitRefused>
+  /** The line the folder has checked out; none where its HEAD names no line. */
+  readonly currentLine: (folder: string) => Effect.Effect<string | undefined, GitRefused>
   readonly tipOf: (folder: string, name: string) => Effect.Effect<string | undefined, GitRefused>
-  /** The files a commit of the folder, or of `paths` in it, is read from, and the entries it keeps as the last commit holds them (D54). */
-  readonly listed: (folder: string, paths?: readonly string[]) => Effect.Effect<Listed, GitRefused>
+  /** The files a commit of the folder on `line`, or of `paths` in it, is read from, and the entries it keeps as the line's last commit holds them (D54, D62). */
+  readonly listed: (folder: string, line: string, paths?: readonly string[]) => Effect.Effect<Listed, GitRefused>
   /** The tree of exactly the files found, as they were read, and the entries kept; their content is written to the folder's repository (C1). */
   readonly stored: (folder: string, found: readonly Found[], kept: readonly Held[]) => Effect.Effect<Identities, GitRefused>
-  /** Commits a tree `stored` gave, in the checkout's line; none where the line holds it already, and the files where git could not merge them. Nothing git's index holds enters it. */
-  readonly commit: (folder: string, tree: string, message: string, paths?: readonly string[]) => Effect.Effect<Committed, GitRefused>
-  /** Puts the file at `path` as the commit `from` has it in the checkout, by git. */
+  /** Commits a tree `stored` gave on the line named `line`, whatever the folder's HEAD names; none where the line holds it already, and the files where git could not merge them. Nothing git's index holds enters it. */
+  readonly commit: (folder: string, line: string, tree: string, message: string, paths?: readonly string[]) => Effect.Effect<Committed, GitRefused>
+  /** Puts the file at `path` as the line `from` has it in the checkout, by git. */
   readonly takeFrom: (folder: string, from: string, path: string) => Effect.Effect<void, GitRefused>
   readonly checkoutOf: (repository: string, line: string, from: string, checkout: string) => Effect.Effect<void, GitRefused>
-  readonly merge: (folder: string, from: string, message: string, fastForward: boolean) => Effect.Effect<Merged, GitRefused>
+  /** Merges the line `from` into `line`; refused where the folder is not on `line`. */
+  readonly merge: (folder: string, line: string, from: string, message: string, fastForward: boolean) => Effect.Effect<Merged, GitRefused>
   readonly holdsAll: (folder: string, name: string) => Effect.Effect<boolean, GitRefused>
   readonly changedLines: (folder: string, from: string, to?: string) => Effect.Effect<readonly { readonly path: string; readonly lines: number }[], GitRefused>
-  readonly linesNamed: (folder: string, prefix: string) => Effect.Effect<readonly string[], GitRefused>
+  /** The lines named one of `names`, or below one, each with where it points. */
+  readonly linesNamed: (folder: string, names: readonly string[]) => Effect.Effect<ReadonlyMap<string, string>, GitRefused>
   readonly mergesOn: (folder: string, line: string) => Effect.Effect<readonly { readonly commit: string; readonly parents: readonly string[] }[], GitRefused>
 }>()("stdo-builder/Git") {}
 
@@ -68,15 +71,15 @@ export const gitLive: Layer.Layer<Git, never, ChildProcessSpawner.ChildProcessSp
       makeRepository: (folder, line) => lift(Lines.makeRepository(folder, line)),
       currentLine: (folder) => lift(Lines.currentLine(folder)),
       tipOf: (folder, name) => lift(Lines.tipOf(folder, name)),
-      listed: (folder, paths) => lift(listedOf(folder, paths)),
+      listed: (folder, line, paths) => lift(listedOf(folder, line, paths)),
       stored: (folder, found, kept) => lift(storedOf(folder, found, kept)),
-      commit: (folder, tree, message, paths) => lift(Lines.commit(folder, tree, message, paths)),
+      commit: (folder, line, tree, message, paths) => lift(Lines.commit(folder, line, tree, message, paths)),
       takeFrom: (folder, from, path) => lift(Lines.takeFrom(folder, from, path)),
       checkoutOf: (repository, line, from, checkout) => lift(Lines.checkoutOf(repository, line, from, checkout)),
-      merge: (folder, from, message, fastForward) => lift(Lines.merge(folder, from, message, fastForward)),
+      merge: (folder, line, from, message, fastForward) => lift(Lines.merge(folder, line, from, message, fastForward)),
       holdsAll: (folder, name) => lift(Lines.holdsAll(folder, name)),
       changedLines: (folder, from, to) => lift(Lines.changedLines(folder, from, to)),
-      linesNamed: (folder, prefix) => lift(Lines.linesNamed(folder, prefix)),
+      linesNamed: (folder, names) => lift(Lines.linesNamed(folder, names)),
       mergesOn: (folder, line) => lift(Lines.mergesOn(folder, line))
     })
   })
