@@ -62,7 +62,7 @@ export function build(): string {
   mkdirSync(join(tenant, "dist"), { recursive: true })
   const out = mkdtempSync(join(tenant, "dist", "scenario-"))
   made.push(out)
-  execFileSync(join(tenant, "node_modules", ".bin", "tsc"), ["--outDir", out], { cwd: tenant, stdio: "pipe" })
+  execFileSync(join(tenant, "node_modules", ".bin", "tsc"), ["-p", "tsconfig.build.json", "--outDir", out], { cwd: tenant, stdio: "pipe" })
   mkdirSync(join(out, "src", "method"), { recursive: true })
   for (const f of ["graph.json", "registry.json"]) cpSync(join(tenant, "src", "method", f), join(out, "src", "method", f))
   return join(out, "src", "programs", "cli.js")
