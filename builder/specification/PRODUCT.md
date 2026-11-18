@@ -31,11 +31,22 @@ This product adds:
   one workspace.
 - **Asset.** A declared part of the workspace, such as the requirements, the
   design or the code.
-- **Step.** One traversal of one vector by the agent.
+- **Ticket.** The record of one piece of work the user asks for: a new product,
+  or a change to one. It is the method's ticket. It says what is wanted and at
+  which node of the graph the work enters.
+- **Session.** One start of the agent, from its start to its return. A session
+  knows of earlier sessions only what is in the workspace.
+- **Step.** One attempt at one vector: a session that does the vector's work,
+  then an evaluation where the vector declares one, then the vector's checks.
+- **Evaluation.** A judgement of an asset against the assets it was made from,
+  by a session that did not produce it. Its findings and its verdict are
+  written in the workspace.
 - **Check.** A test that a vector declares and the framework runs against the
   workspace. It uses no language model, and it gives the same result on the
-  same workspace. What it finds is written in the workspace.
-- **Request.** What the user writes in the workspace to say what is wanted.
+  same workspace. What it finds is written in the workspace. A check may read
+  the verdict of an evaluation.
+- **Content identity.** The identity git gives to the exact content of a file.
+  It names content and is not a copy of it.
 - **Run.** One execution of a build, from its start until it ends.
 - **Higher-order graph function.** A graph function that composes other graph
   functions.
@@ -49,21 +60,33 @@ This product adds:
 ## What the product does
 
 1. **Set up.** The user sets up a governed product: a workspace with a method
-   release selected and the method's graph in place.
-2. **Build.** The specification of a governed product says what that product
+   release selected and the method's graph in place. The workspace may be empty
+   or hold an existing system, which is left where it is.
+2. **Ask.** The user asks for work in a ticket, in their own words: a new
+   product, or a change. The first step for a ticket settles at which node it
+   enters the graph, and the user confirms that. The user may instead change
+   an asset directly.
+3. **Build.** The specification of a governed product says what that product
    should be. The rest of the workspace is what it is so far. The framework
-   traverses the graph one step at a time until the two agree. For each step it
-   finds the vectors that may run next, starts the agent on one, runs the
-   checks that vector declares, and records its decision in the event log.
-3. **Change.** The user changes the specification or another asset. Where the
-   workspace is then not what its specification says it should be, the
-   framework builds the difference.
-4. **Resume.** The framework continues a run that stopped.
-5. **Show.** The user can see where the work stands.
+   traverses the graph one step at a time, from the ticket's node down, until
+   the two agree. For each step it finds the vectors that may run next, starts
+   the agent on one, has the result evaluated where the vector declares that,
+   runs the checks, and records its decision in the event log.
+4. **Change.** A change is built as an amendment. Only what depends on the
+   change is built again. What the change does not concern is left as it was.
+5. **Resume.** The framework continues a run that stopped.
+6. **Show.** The user can see where the work stands, what a ticket changed and
+   what it cost.
 
-One agent works in one workspace, one step at a time. One person uses the
-product, on their own machine. The framework does not depend on which LLM
-agent does the work.
+One session works in one workspace at a time, on one ticket at a time. Each
+step is a new session. The agent writes the product's assets and the framework
+writes its own files; neither writes the other's. The framework's own work for
+a step is small and does not grow with the history of the work.
+
+One person uses the product, on their own machine. The framework trusts that
+machine: it does not guard its own records against the user. The framework does
+not depend on which LLM agent does the work, and a vector's work and its
+evaluation may be given to different agents.
 
 ## How this product reads the method
 
