@@ -5,14 +5,23 @@
  * through the supervised child (C12).
  *
  * An identity is a function of the content alone (D53). The caller names the
- * files, as it found them on the disk. Git hashes each by its bytes with no
- * repository, index, filter or configuration of the workspace's: none of them
- * is read (`GIT_DIR=/dev/null`, `hash-object --no-filters`), so no stat cache,
- * index flag, ignore file or setting a session can make enters an identity. The
+ * files, as it found them on the disk, with no link in any part of a path
+ * followed. Git hashes each by its bytes with no repository, index, filter or
+ * configuration of the workspace's: none of them is read (`GIT_DIR=/dev/null`,
+ * `hash-object --no-filters`), so no stat cache, index flag, ignore file or
+ * setting a session can make enters an identity. A file that may be run is
+ * told apart from one that may not, as git's trees tell them apart. The
  * folders are written as trees from those identities (`mktree`), which hold
  * names and identities and no content of a file. No content is kept.
  *
- * An asset's identity leaves out the files git is set to ignore (REQ-ALG-001).
+ * Which files make an asset, or a commit, is read from the workspace's own
+ * `.gitignore` files and from the files the last commit holds, through an
+ * index of git's that is filled afresh, empty, each time it is read: no index
+ * a session can reach, no exclude file and no setting of git's says it
+ * (REQ-ALG-001, D54). A commit is built from the identities given here for the
+ * files as they were read: their bytes are written to the repository's store
+ * by the same hashing, and the tree from their identities (`storedOf`).
+ *
  * Apart from the identities: a folder's root from an index git keeps for it,
  * which follows the files that changed and serves the checks' memo alone.
  *
@@ -20,6 +29,8 @@
  */
 import * as Effect from "effect/Effect"
 import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner"
+import { covers } from "./place_containment.js"
+import { byName } from "./order_by_name.js"
 import { supervise } from "./supervised_child.js"
 
 /** Content identities by path. */
@@ -47,6 +58,21 @@ export interface Found {
   readonly target?: string
 }
 
+/** An entry of a commit's tree, as git holds it: its path, its mode and its identity. */
+export interface Held {
+  readonly path: string
+  readonly mode: string
+  readonly identity: string
+}
+
+/** The files to read for a commit, and the entries it takes as the last commit holds them. */
+export interface Listed {
+  /** The files the last commit holds and those git does not ignore, to be read from the disk. */
+  readonly read: readonly string[]
+  /** The entries outside the paths committed, and the repositories inside the folder, as the last commit holds them. */
+  readonly kept: readonly Held[]
+}
+
 /** Git could not give the identities, and why. */
 export class IdentityRefused {
   readonly _tag = "IdentityRefused"
@@ -68,6 +94,8 @@ const clean = {
 }
 /** Git with no repository and no settings: what it gives depends on the bytes it is handed alone. */
 const bare = { ...clean, GIT_DIR: "/dev/null", GIT_CONFIG_NOSYSTEM: "1", GIT_CONFIG_GLOBAL: "/dev/null" }
+/** Settings a session can make that would have git read the folder otherwise: a monitor of files, a cache of untracked files, a sparse checkout. */
+const firm = ["-c", "core.fsmonitor=false", "-c", "core.untrackedCache=false", "-c", "core.sparseCheckout=false"]
 
 type Env = Readonly<Record<string, string | undefined>>
 
@@ -76,8 +104,11 @@ const child = (folder: string, args: readonly string[], env: Env, input?: string
     Effect.flatMap((o) => (o.outcome === "returned" ? Effect.succeed(o) : Effect.fail(new IdentityRefused(folder, o.outcome === "ran over" ? "git ran over" : o.why))))
   )
 
+/** The folder's repository, whose files are the folder's whatever its settings name as the folder git works on. */
+const repository = (folder: string, index?: string): Env => ({ ...clean, GIT_WORK_TREE: folder, ...(index === undefined ? {} : { GIT_INDEX_FILE: index }) })
+
 const asks = (folder: string, args: readonly string[], extra?: { input?: string | Uint8Array; index?: string; env?: Env }) =>
-  child(folder, args, extra?.env ?? (extra?.index === undefined ? clean : { ...clean, GIT_INDEX_FILE: extra.index }), extra?.input).pipe(
+  child(folder, extra?.env === undefined ? [...firm, ...args] : args, extra?.env ?? repository(folder, extra?.index), extra?.input).pipe(
     Effect.flatMap((o) => (o.code === 0 ? Effect.succeed(o.output) : Effect.fail(new IdentityRefused(folder, o.errors.trim()))))
   )
 
@@ -85,16 +116,21 @@ const parts = (output: string): readonly string[] => output.split("\0").filter((
 const lines = (output: string): readonly string[] => output.split("\n").filter((l) => l !== "")
 
 const UNREADABLE = "unreadable"
+const TREE = "040000"
+const GITLINK = "160000"
+const typeOf = (mode: string): string => (mode === TREE ? "tree" : mode === GITLINK ? "commit" : "blob")
 
-/** The identity git gives the bytes of each file, by its absolute path; undefined where it cannot be read. */
-const blobsOf = (folder: string, paths: readonly string[]) =>
+/** The identity git gives the bytes of each file, by its absolute path; undefined where it cannot be read. Where `store`, the bytes are also written to the folder's repository. */
+const blobsOf = (folder: string, paths: readonly string[], store: boolean) =>
   Effect.gen(function*() {
     const got = new Map<string, string | undefined>()
+    const hash = (args: readonly string[], input?: string) =>
+      store ? child(folder, [...firm, "hash-object", "-w", "--no-filters", ...args], repository(folder), input) : child(folder, ["hash-object", "--no-filters", ...args], bare, input)
     // `--stdin-paths` takes a line for each path; a path git would read otherwise is named alone.
     const alone = paths.filter((p) => p.includes("\n") || p.endsWith("\r"))
     let rest = paths.filter((p) => !p.includes("\n") && !p.endsWith("\r"))
     while (rest.length > 0) {
-      const o = yield* child(folder, ["hash-object", "--no-filters", "--stdin-paths"], bare, rest.map((p) => `${p}\n`).join(""))
+      const o = yield* hash(["--stdin-paths"], rest.map((p) => `${p}\n`).join(""))
       const out = lines(o.output)
       out.forEach((h, i) => got.set(rest[i] ?? "", h))
       if (o.code === 0) break
@@ -103,7 +139,7 @@ const blobsOf = (folder: string, paths: readonly string[]) =>
       rest = rest.slice(out.length + 1)
     }
     for (const p of alone) {
-      const o = yield* child(folder, ["hash-object", "--no-filters", "--", p], bare)
+      const o = yield* hash(["--", p])
       got.set(p, o.code === 0 ? o.output.trim() : undefined)
     }
     return got
@@ -115,20 +151,23 @@ interface Entry {
   readonly identity: string
 }
 
-const entriesOf = (folder: string, found: readonly Found[]) =>
+const entriesOf = (folder: string, found: readonly Found[], store: boolean) =>
   Effect.gen(function*() {
     const files = found.filter((f) => f.kind === "file")
-    const blobs = yield* blobsOf(folder, files.map((f) => `${folder}/${f.path}`))
+    const blobs = yield* blobsOf(folder, files.map((f) => `${folder}/${f.path}`), store)
     const identities = new Map<string, string>()
     const entries = new Map<string, Entry>()
     for (const f of found) {
       if (f.kind === "file") {
         const blob = blobs.get(`${folder}/${f.path}`)
-        identities.set(f.path, blob ?? UNREADABLE)
+        // A file that may be run is another entry of git's tree than one that may not, and so another identity.
+        identities.set(f.path, blob === undefined ? UNREADABLE : f.executable === true ? `executable ${blob}` : blob)
         if (blob !== undefined) entries.set(f.path, { mode: f.executable === true ? "100755" : "100644", identity: blob })
       } else if (f.kind === "link") {
         // A link's content is what it names; it is told apart from a file that holds those words.
-        const blob = (yield* asks(folder, ["hash-object", "--stdin"], { input: f.target ?? "", env: bare })).trim()
+        const blob = (yield* (store
+          ? asks(folder, ["hash-object", "-w", "--stdin"], { input: f.target ?? "" })
+          : asks(folder, ["hash-object", "--stdin"], { input: f.target ?? "", env: bare }))).trim()
         identities.set(f.path, `link ${blob}`)
         entries.set(f.path, { mode: "120000", identity: blob })
       } else {
@@ -140,7 +179,7 @@ const entriesOf = (folder: string, found: readonly Found[]) =>
 
 /** The identity of each file named, by content alone; a link and anything not a file are told apart from every file. No folder is hashed. */
 export const identitiesOfFiles = (folder: string, found: readonly Found[]): Effect.Effect<IdentityMap, IdentityRefused, ChildProcessSpawner.ChildProcessSpawner> =>
-  entriesOf(folder, found).pipe(Effect.map((e) => e.identities))
+  entriesOf(folder, found, false).pipe(Effect.map((e) => e.identities))
 
 const parentOf = (path: string): string => (path.includes("/") ? path.slice(0, path.lastIndexOf("/")) : "")
 const nameOf = (path: string): string => path.slice(path.lastIndexOf("/") + 1)
@@ -148,12 +187,15 @@ const depthOf = (path: string): number => (path === "" ? 0 : path.split("/").len
 
 /**
  * The identities of the files named, by content alone, and of each folder above
- * one: the tree of the names and identities in it. Git writes the trees, one
- * call for each depth of folders, the deepest first.
+ * one: the tree of the names and identities in it, with the entries `kept` as
+ * they are. Git writes the trees, one call for each depth of folders, the
+ * deepest first. Where `store`, the files' bytes are written to the folder's
+ * repository too, so that the root is a whole tree a commit can hold.
  */
-const identitiesOf = (folder: string, found: readonly Found[]): Effect.Effect<Identities, IdentityRefused, ChildProcessSpawner.ChildProcessSpawner> =>
+const identitiesOf = (folder: string, found: readonly Found[], store: boolean, kept: readonly Held[] = []): Effect.Effect<Identities, IdentityRefused, ChildProcessSpawner.ChildProcessSpawner> =>
   Effect.gen(function*() {
-    const { identities, entries } = yield* entriesOf(folder, found)
+    const { identities, entries } = yield* entriesOf(folder, found, store)
+    for (const k of kept) entries.set(k.path, { mode: k.mode, identity: k.identity })
     const within = new Map<string, Map<string, Entry>>([["", new Map()]])
     const into = (path: string, entry: Entry | undefined) => {
       const parent = parentOf(path)
@@ -168,9 +210,9 @@ const identitiesOf = (folder: string, found: readonly Found[]): Effect.Effect<Id
     for (let depth = depthOf(folders[0] ?? ""); depth >= 0; depth--) {
       const level = folders.filter((f) => depthOf(f) === depth)
       // A folder below holds a tree; each folder at this depth is written once its folders below are.
-      for (const f of level) if (f !== "") within.get(parentOf(f))?.set(nameOf(f), { mode: "040000", identity: "" })
+      for (const f of level) if (f !== "") within.get(parentOf(f))?.set(nameOf(f), { mode: TREE, identity: "" })
       const input = level.map((f) =>
-        [...(within.get(f) ?? new Map<string, Entry>())].map(([name, e]) => `${e.mode} ${e.mode === "040000" ? "tree" : "blob"} ${e.mode === "040000" ? identities.get(f === "" ? name : `${f}/${name}`) : e.identity}\t${name}\0`).join("")
+        [...(within.get(f) ?? new Map<string, Entry>())].map(([name, e]) => `${e.mode} ${typeOf(e.mode)} ${e.mode === TREE ? identities.get(f === "" ? name : `${f}/${name}`) : e.identity}\t${name}\0`).join("")
       )
       const out = level.length === 1 && input[0] === ""
         ? [(yield* asks(folder, ["mktree", "-z", "--missing"], { input: "" })).trim()]
@@ -180,7 +222,8 @@ const identitiesOf = (folder: string, found: readonly Found[]): Effect.Effect<Id
         else identities.set(f, out[i] ?? "")
       })
     }
-    const files = [...entries.keys()].sort()
+    const keptPaths = new Set(kept.map((k) => k.path))
+    const files = byName([...entries.keys()].filter((path) => !keptPaths.has(path)))
     return { root, identities, files }
   })
 
@@ -188,31 +231,97 @@ const identitiesOf = (folder: string, found: readonly Found[]): Effect.Effect<Id
 export const identityOfText = (folder: string, text: string | Uint8Array): Effect.Effect<string, IdentityRefused, ChildProcessSpawner.ChildProcessSpawner> =>
   asks(folder, ["hash-object", "--stdin"], { input: text, env: bare }).pipe(Effect.map((out) => out.trim()))
 
-/** The paths below the places that git is set to ignore and the repository does not hold; a folder git ignores whole ends in "/". */
+/**
+ * An index of git's for the folder, made afresh and empty: what it held, and
+ * whoever wrote it, plays no part. Read through it, every file is untracked,
+ * and only the workspace's own `.gitignore` files say what git ignores.
+ */
+const emptyIndex = (folder: string) =>
+  Effect.gen(function*() {
+    const named = (yield* asks(folder, ["rev-parse", "--git-path", "stdo-builder-listing.index"])).trim()
+    const index = named.startsWith("/") ? named : `${folder}/${named}`
+    yield* asks(folder, ["read-tree", "--empty"], { index })
+    return index
+  })
+
+/** The entries the folder's last commit holds, by path, under `paths` where they are named; none where there is no commit. */
+const heldAt = (folder: string, paths?: readonly string[]) =>
+  Effect.gen(function*() {
+    const head = yield* child(folder, [...firm, "--literal-pathspecs", "ls-tree", "-r", "-z", "--full-tree", "HEAD", ...(paths === undefined ? [] : ["--", ...paths])], repository(folder))
+    if (head.code !== 0) {
+      // Git cannot name a last commit where there is none; where there is one, a commit cannot be built without it.
+      const none = (yield* child(folder, [...firm, "rev-parse", "--verify", "--quiet", "HEAD^{tree}"], repository(folder))).code !== 0
+      if (none) return [] as readonly Held[]
+      return yield* Effect.fail(new IdentityRefused(folder, head.errors.trim()))
+    }
+    return parts(head.output).map((entry): Held => {
+      const [meta = "", ...path] = entry.split("\t")
+      const [mode = "", , identity = ""] = meta.split(" ")
+      return { path: path.join("\t"), mode, identity }
+    })
+  })
+
+/** The paths below the places that the workspace's `.gitignore` files ignore; a folder ignored whole ends in "/". */
 const ignoredBelow = (folder: string, places: readonly string[]) =>
-  places.length === 0
-    ? Effect.succeed<readonly string[]>([])
-    : asks(folder, ["--literal-pathspecs", "ls-files", "-z", "--others", "--ignored", "--exclude-standard", "--directory", "--", ...places]).pipe(Effect.map(parts))
+  Effect.gen(function*() {
+    if (places.length === 0) return [] as readonly string[]
+    const index = yield* emptyIndex(folder)
+    return parts(yield* asks(folder, ["--literal-pathspecs", "ls-files", "-z", "--others", "--ignored", "--exclude-per-directory=.gitignore", "--directory", "--", ...places], { index }))
+  })
 
 /**
  * The identities of assets, as `identitiesOf` gives them: of the files found
- * except those below the assets' places that git is set to ignore, which are no
- * part of an asset (REQ-ALG-001), and those in a folder named .git, which git
- * never holds. A file found elsewhere, such as a ticket, is kept. Leaving a
- * file out only changes an identity; it never keeps one for other content.
+ * except those below the assets' places that the workspace's `.gitignore`
+ * files ignore and the last commit does not hold, which are no part of an
+ * asset (REQ-ALG-001), and those in a folder named .git, which git never
+ * holds. A file found elsewhere, such as a ticket, is kept. Leaving a file out
+ * only changes an identity; it never keeps one for other content.
  */
 export const identitiesOfAssets = (folder: string, found: readonly Found[], places: readonly string[]): Effect.Effect<Identities, IdentityRefused, ChildProcessSpawner.ChildProcessSpawner> =>
   Effect.gen(function*() {
     const ignored = new Set(yield* ignoredBelow(folder, places))
-    const below = (path: string) => places.some((place) => path === place || path.startsWith(`${place}/`))
+    const held = new Set(ignored.size === 0 ? [] : (yield* heldAt(folder, places)).map((h) => h.path))
+    const below = (path: string) => places.some((place) => covers(place, path))
     const leftOut = (path: string): boolean => {
       const steps = path.split("/")
-      if (steps.includes(".git") || ignored.has(path)) return true
+      if (steps.includes(".git")) return true
+      if (held.has(path)) return false
+      if (ignored.has(path)) return true
       for (let i = 1; i < steps.length; i++) if (ignored.has(`${steps.slice(0, i).join("/")}/`)) return true
       return false
     }
-    return yield* identitiesOf(folder, found.filter((f) => !below(f.path) || !leftOut(f.path)))
+    return yield* identitiesOf(folder, found.filter((f) => !below(f.path) || !leftOut(f.path)), false)
   })
+
+/**
+ * The files a commit of the folder, or of `paths` in it, is built from: those
+ * its last commit holds and those the workspace's own `.gitignore` files do
+ * not ignore, to be read from the disk; and the entries it takes as the last
+ * commit holds them, outside `paths` and for each repository inside the
+ * folder. No index a session can reach and no exclude file or setting of
+ * git's plays a part.
+ */
+export const listedOf = (folder: string, paths?: readonly string[]): Effect.Effect<Listed, IdentityRefused, ChildProcessSpawner.ChildProcessSpawner> =>
+  Effect.gen(function*() {
+    const index = yield* emptyIndex(folder)
+    const others = parts(yield* asks(folder, ["--literal-pathspecs", "ls-files", "-z", "--others", "--exclude-per-directory=.gitignore", ...(paths === undefined ? [] : ["--", ...paths])], { index }))
+      // A path that ends in "/" is a repository of its own inside the folder; git holds it as the last commit does.
+      .filter((p) => !p.endsWith("/"))
+    const held = yield* heldAt(folder)
+    const within = (path: string): boolean => paths === undefined || paths.some((p) => covers(p, path))
+    const read = held.filter((h) => within(h.path) && h.mode !== GITLINK).map((h) => h.path)
+    return { read: [...new Set([...read, ...others])], kept: held.filter((h) => !within(h.path) || h.mode === GITLINK) }
+  })
+
+/**
+ * The tree of a commit, from the files found as they were read and the
+ * entries kept as the last commit holds them. Each file's bytes are hashed as
+ * `identitiesOfFiles` hashes them, with no filter, and written to the folder's
+ * repository; the trees are written from those identities. The root is what a
+ * commit of exactly that content holds.
+ */
+export const storedOf = (folder: string, found: readonly Found[], kept: readonly Held[]): Effect.Effect<Identities, IdentityRefused, ChildProcessSpawner.ChildProcessSpawner> =>
+  identitiesOf(folder, found, true, kept)
 
 /**
  * The identity of a whole folder, files git ignores left out, from an index

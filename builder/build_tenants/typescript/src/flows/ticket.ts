@@ -17,6 +17,7 @@ import { writeFields } from "../kit/lossless_encoding.js"
 import { Files } from "../services/files.js"
 import { Git } from "../services/git.js"
 import type { Flow } from "../services/services.js"
+import { committed } from "./commit.js"
 import { note } from "./events.js"
 import { at, ticketPath, type Fault, type Lane, type Workspace } from "./workspace.js"
 
@@ -58,6 +59,6 @@ export const writeSimplest = (root: string): Flow<string, Fault> =>
 export const move = (ws: Workspace, folder: string, ticket: string, from: Lane, to: Lane): Flow<void, Fault> =>
   Effect.gen(function*() {
     yield* (yield* Files).move(at(folder, ticketPath(from, ticket)), at(folder, ticketPath(to, ticket)))
-    const commit = yield* (yield* Git).commit(folder, `board: ${ticket} to ${to}`, [ticketPath(from, ticket), ticketPath(to, ticket)])
+    const commit = yield* committed({ root: ws.root, folder }, `board: ${ticket} to ${to}`, { paths: [ticketPath(from, ticket), ticketPath(to, ticket)] })
     if (commit !== undefined) yield* note(ws.root, { event: "commit made", ticket, commit, why: `${ticket} moved to ${to}` })
   })

@@ -21,6 +21,7 @@ import { list, literal, optional, record, text, write } from "../kit/lossless_en
 import { Files } from "../services/files.js"
 import { Git } from "../services/git.js"
 import type { Flow } from "../services/services.js"
+import { committed } from "./commit.js"
 import { note } from "./events.js"
 import { writeTicket } from "./ticket.js"
 import { at, defaultSettings, IGNORE, PLACES, SettingsShape, type Fault } from "./workspace.js"
@@ -181,7 +182,7 @@ export const setUp = (root: string, name: string, release: Release, graph: strin
         wrote.push(`${PLACES.lanes.backlog}/${got.written}.md`)
       }
     }
-    const commit = wrote.length === 0 ? undefined : yield* git.commit(root, `set up ${name} under STDO Builder`, wrote)
+    const commit = wrote.length === 0 ? undefined : yield* committed({ root, folder: root }, `set up ${name} under STDO Builder`, { paths: wrote })
     yield* note(root, { event: "set-up", files: wrote, ...(commit === undefined ? {} : { commit }), why: "refused" in method ? `the method release was not installed: ${method.refused}` : `the method release ${release.uri} is installed and verified` })
     if (commit !== undefined) yield* note(root, { event: "commit made", commit, why: "set-up" })
     return { wrote, there, method, ...(ticket === undefined ? {} : { ticket }) }

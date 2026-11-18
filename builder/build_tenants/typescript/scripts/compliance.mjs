@@ -122,9 +122,11 @@ const ENCODING_CALL = /\bJSON\.(parse|stringify)\b|\bSchema\.(decode|encode)\w*/
 const breaks = []
 const fail = (file, line, rule) => breaks.push(`${relative(root, file)}:${line}, ${rule}`)
 
-// The set: the rows of the table in section 1.
+// The set: the rows of the tables in section 1, the entries C<n> and the named helpers H<n>.
+// A helper is held to the rules as an entry is: one module of the kit carries it, and every
+// module that uses it names it.
 const designPage = readFileSync(join(tenant, "design", "COMPUTATIONAL_ALGORITHMS.md"), "utf8")
-const SET = new Set([...designPage.matchAll(/^\| (C\d+) \|/gm)].map((m) => m[1]))
+const SET = new Set([...designPage.matchAll(/^\| ([CH]\d+) \|/gm)].map((m) => m[1]))
 
 // The requirements: every heading "### REQ-...". The algorithms: name and status.
 const reqDir = join(tenant, "..", "..", "specification", "requirements")

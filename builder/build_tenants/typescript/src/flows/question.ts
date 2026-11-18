@@ -23,6 +23,7 @@ import { Git } from "../services/git.js"
 import { Hold } from "../services/hold.js"
 import { Questions, type Answer } from "../services/questions.js"
 import type { Flow } from "../services/services.js"
+import { committed } from "./commit.js"
 import { note } from "./events.js"
 import { gather, hereOf } from "./gather.js"
 import { answerPath, at, boardOf, checkoutOf, holdOf, nodes, seenFrom, vectors, type Fault, type Workspace } from "./workspace.js"
@@ -101,7 +102,7 @@ export const answer = (ws: Workspace, says: "yes" | "no", reason: string | undef
         paths.push(answerPath(w.name))
         yield* note(ws.root, { event: "answer written", ticket, vector: w.name, result: says, path: answerPath(w.name) })
       }
-      const commit = yield* (yield* Git).commit(checkout, `answer: ${says} to ${v.name}`, paths)
+      const commit = yield* committed({ root: ws.root, folder: checkout }, `answer: ${says} to ${v.name}`, { paths })
       if (commit !== undefined) yield* note(ws.root, { event: "commit made", ticket, vector: v.name, commit, why: "the user's answer" })
       // The user is asked only when every other outcome passes, so an answer of yes closes the vector.
       if (says === "yes") yield* note(ws.root, { event: "vector closed", ticket, vector: v.name, why: "the user accepted it, and its other checks pass" })

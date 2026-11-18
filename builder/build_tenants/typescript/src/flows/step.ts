@@ -33,6 +33,7 @@ import { Questions } from "../services/questions.js"
 import { Sessions } from "../services/sessions.js"
 import type { Flow } from "../services/services.js"
 import { write } from "../kit/lossless_encoding.js"
+import { committed, committedPlaces, foundIn } from "./commit.js"
 import { note } from "./events.js"
 import { gather, type Gathered, type Here } from "./gather.js"
 import { questionFor } from "./question.js"
@@ -67,7 +68,8 @@ const heldNow = (ws: Workspace, here: Here, start?: Held): Flow<Held, Fault> =>
     const git = yield* Git
     const files = yield* Files
     const watched = watchedPlaces(ws)
-    const identitiesIn = (folder: string) => files.found(folder, watched).pipe(Effect.flatMap((found) => git.fileIdentities(folder, found)), Effect.map((m) => new Map(m)))
+    // Each folder is read from the workspace's own folder down: a link on the way to the checkout, or to a place in it, is found as a link.
+    const identitiesIn = (folder: string) => foundIn({ root: ws.root, folder }, watched).pipe(Effect.flatMap((found) => git.fileIdentities(folder, found)), Effect.map((m) => new Map(m)))
     const checkout = yield* identitiesIn(here.folder)
     const main = here.folder === ws.root ? checkout : yield* identitiesIn(ws.root)
     const log = yield* files.readBytes(at(ws.root, PLACES.log))
@@ -130,7 +132,7 @@ const session = (ws: Workspace, here: Here, ticket: string, v: Vector, kind: "wo
 
 const commitStep = (ws: Workspace, here: Here, ticket: string, v: Vector, how: string): Flow<void, Fault> =>
   Effect.gen(function*() {
-    const commit = yield* (yield* Git).commit(here.folder, `step ${v.name}: ${how}`)
+    const commit = yield* committed({ root: ws.root, folder: here.folder }, `step ${v.name}: ${how}`, { always: committedPlaces(ws) })
     if (commit !== undefined) yield* note(ws.root, { event: "commit made", ticket, vector: v.name, commit, why: `the result of the step: ${how}` })
   })
 

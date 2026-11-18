@@ -13,6 +13,7 @@
 import * as Effect from "effect/Effect"
 import { Git } from "../services/git.js"
 import type { Flow } from "../services/services.js"
+import { committed } from "./commit.js"
 import { note } from "./events.js"
 import { move } from "./ticket.js"
 import { boardOf, checkoutPlace, laneOfTicket, lineOf, ticketPath, type Fault, type Workspace } from "./workspace.js"
@@ -34,7 +35,7 @@ export const takeMainIn = (ws: Workspace, checkout: string, ticket: string): Flo
     const edited = (yield* git.changedLines(checkout, `HEAD...${ws.main}`)).some((c) => c.path === path)
     if (edited && laneOfTicket(yield* boardOf(ws.root), ticket) === "active" && laneOfTicket(yield* boardOf(checkout), ticket) === "active") {
       yield* git.takeFrom(checkout, ws.main, path)
-      const commit = yield* git.commit(checkout, `board: ${ticket} as the user edited it on ${ws.main}; it is placed again`, [path])
+      const commit = yield* committed({ root: ws.root, folder: checkout }, `board: ${ticket} as the user edited it on ${ws.main}; it is placed again`, { paths: [path] })
       if (commit !== undefined) yield* note(ws.root, { event: "commit made", ticket, commit, why: "the user edited the active ticket on main" })
     }
     const m = yield* git.merge(checkout, ws.main, `merge ${ws.main} into ${lineOf(ticket)}`, true)

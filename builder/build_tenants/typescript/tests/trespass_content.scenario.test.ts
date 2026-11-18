@@ -14,31 +14,9 @@ import { execFileSync } from "node:child_process"
 import { appendFileSync, readFileSync, statSync, utimesSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
-import { build, clean, fixturesLike, S1_FIXTURES, s1ToRequirements, s1Whole, temporary, until, Workspace, write, type Said } from "./scenario_driver.js"
-
-interface Held {
-  readonly ws: Workspace
-  readonly ticket: string
-  readonly fixtures: string
-  readonly stopped: Said
-}
+import { build, clean, heldAt, S1_FIXTURES, s1Whole, Workspace, write, type Held, type Said } from "./scenario_driver.js"
 
 const INDEX = [".stdo-builder", "local", "identity.index"]
-
-/** S1 up to the code step, whose session of this kind waits at a gate while `byHand` changes the workspace. */
-async function heldAt(cli: string, kind: "work" | "evaluation", byHand: (ws: Workspace, ticket: string) => void): Promise<Held> {
-  const ws = new Workspace(cli)
-  const opens = join(temporary("stdo-builder-gate-"), "open")
-  const fixtures = fixturesLike((f) => write(join(f, "write-code", kind, "gate"), `${opens}\n`))
-  const ticket = (await s1ToRequirements(ws, fixtures)).ticket
-  const running = ws.start(["run", ws.root, "--stand-in", fixtures])
-  // The session has started once the stand-in has written its files; it then waits at the gate.
-  const written = kind === "work" ? ["build_tenants", "main", "code", "hello.sh"] : ["build_tenants", "main", "evaluations", "code", "verdict.json"]
-  await until(() => ws.read(".stdo-builder", "local", "checkouts", ticket, ...written) !== undefined, 60)
-  byHand(ws, ticket)
-  write(opens, "")
-  return { ws, ticket, fixtures, stopped: await running.ended }
-}
 
 /** git told, through the framework's index of identities in `folder`, to take `path` as unchanged. */
 function assumeUnchanged(ws: Workspace, folder: string, path: string): void {

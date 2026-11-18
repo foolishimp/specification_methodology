@@ -12,7 +12,7 @@ import * as Context from "effect/Context"
 import * as Effect from "effect/Effect"
 import * as Layer from "effect/Layer"
 import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner"
-import { identitiesOfAssets, identitiesOfFiles, identityOfText, rootOf, type Found, type Identities, type IdentityMap } from "../kit/content_addressing.js"
+import { identitiesOfAssets, identitiesOfFiles, identityOfText, listedOf, rootOf, storedOf, type Found, type Held, type Identities, type IdentityMap, type Listed } from "../kit/content_addressing.js"
 import * as Lines from "../kit/three_way_merge.js"
 
 /** Git could not do what the framework asked, and why. */
@@ -21,8 +21,9 @@ export class GitRefused {
   constructor(readonly folder: string, readonly why: string) {}
 }
 
-export type { Found, Identities }
+export type { Found, Held, Identities, Listed }
 export type Merged = Lines.Merged
+export type Committed = Lines.Committed
 
 export class Git extends Context.Service<Git, {
   /** The identity of each file found and of each folder above one, by content alone, files git is set to ignore below the assets' places left out (D53). */
@@ -36,9 +37,12 @@ export class Git extends Context.Service<Git, {
   readonly makeRepository: (folder: string, line: string) => Effect.Effect<void, GitRefused>
   readonly currentLine: (folder: string) => Effect.Effect<string, GitRefused>
   readonly tipOf: (folder: string, name: string) => Effect.Effect<string | undefined, GitRefused>
-  readonly commit: (folder: string, message: string, paths?: readonly string[]) => Effect.Effect<string | undefined, GitRefused>
-  /** The files a commit would take with a merge git could not make; a commit is refused while there are any. */
-  readonly unresolved: (folder: string) => Effect.Effect<readonly string[], GitRefused>
+  /** The files a commit of the folder, or of `paths` in it, is read from, and the entries it keeps as the last commit holds them (D54). */
+  readonly listed: (folder: string, paths?: readonly string[]) => Effect.Effect<Listed, GitRefused>
+  /** The tree of exactly the files found, as they were read, and the entries kept; their content is written to the folder's repository (C1). */
+  readonly stored: (folder: string, found: readonly Found[], kept: readonly Held[]) => Effect.Effect<Identities, GitRefused>
+  /** Commits a tree `stored` gave, in the checkout's line; none where the line holds it already, and the files where git could not merge them. Nothing git's index holds enters it. */
+  readonly commit: (folder: string, tree: string, message: string, paths?: readonly string[]) => Effect.Effect<Committed, GitRefused>
   /** Puts the file at `path` as the commit `from` has it in the checkout, by git. */
   readonly takeFrom: (folder: string, from: string, path: string) => Effect.Effect<void, GitRefused>
   readonly checkoutOf: (repository: string, line: string, from: string, checkout: string) => Effect.Effect<void, GitRefused>
@@ -64,8 +68,9 @@ export const gitLive: Layer.Layer<Git, never, ChildProcessSpawner.ChildProcessSp
       makeRepository: (folder, line) => lift(Lines.makeRepository(folder, line)),
       currentLine: (folder) => lift(Lines.currentLine(folder)),
       tipOf: (folder, name) => lift(Lines.tipOf(folder, name)),
-      commit: (folder, message, paths) => lift(Lines.commit(folder, message, paths)),
-      unresolved: (folder) => lift(Lines.unresolved(folder)),
+      listed: (folder, paths) => lift(listedOf(folder, paths)),
+      stored: (folder, found, kept) => lift(storedOf(folder, found, kept)),
+      commit: (folder, tree, message, paths) => lift(Lines.commit(folder, tree, message, paths)),
       takeFrom: (folder, from, path) => lift(Lines.takeFrom(folder, from, path)),
       checkoutOf: (repository, line, from, checkout) => lift(Lines.checkoutOf(repository, line, from, checkout)),
       merge: (folder, from, message, fastForward) => lift(Lines.merge(folder, from, message, fastForward)),

@@ -6,10 +6,19 @@
  * which side of a merge is right. It starts git through the supervised child
  * (C12).
  *
+ * A commit is made of a tree content addressing (C1) wrote from the files as
+ * the framework read them, never from git's staging list (D54). After it, the
+ * checkout's own index is made to agree with the commit, so that git and later
+ * merges see what was committed. Git works on the folder it is given, whatever
+ * its settings name, and with no monitor of files, cache or sparse checkout of
+ * a session's.
+ *
  * @carries C13
  */
 import * as Effect from "effect/Effect"
 import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner"
+import { byName } from "./order_by_name.js"
+import { covers } from "./place_containment.js"
 import { supervise, type Outcome } from "./supervised_child.js"
 
 type Spawner = ChildProcessSpawner.ChildProcessSpawner
@@ -41,12 +50,20 @@ const env = {
   GIT_TERMINAL_PROMPT: "0",
   GIT_EDITOR: "true"
 }
-const settings = ["-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null"]
+/** No hook, signing, monitor of files, cache of untracked files or sparse checkout a session has set comes into the framework's own work with git. */
+const settings = [
+  "-c", "commit.gpgsign=false",
+  "-c", "core.hooksPath=/dev/null",
+  "-c", "core.fsmonitor=false",
+  "-c", "core.untrackedCache=false",
+  "-c", "core.sparseCheckout=false"
+]
 
 type Returned = Extract<Outcome, { outcome: "returned" }>
 
-const git = (folder: string, args: readonly string[]): Effect.Effect<Returned, LineRefused, Spawner> =>
-  supervise({ command: "git", args: [...settings, ...args], cwd: folder, deadline: 10 * MINUTE, env }).pipe(
+/** Git in `folder`. Unless it makes a repository or a checkout, it works on that folder, whatever its settings name as the folder it works on. */
+const git = (folder: string, args: readonly string[], onFolder = true): Effect.Effect<Returned, LineRefused, Spawner> =>
+  supervise({ command: "git", args: [...settings, ...args], cwd: folder, deadline: 10 * MINUTE, env: onFolder ? { ...env, GIT_WORK_TREE: folder } : env }).pipe(
     Effect.flatMap((o) =>
       o.outcome === "returned"
         ? Effect.succeed(o)
@@ -55,8 +72,8 @@ const git = (folder: string, args: readonly string[]): Effect.Effect<Returned, L
   )
 
 /** Git, which must exit with zero; its output. */
-const must = (folder: string, args: readonly string[]): Effect.Effect<string, LineRefused, Spawner> =>
-  git(folder, args).pipe(
+const must = (folder: string, args: readonly string[], onFolder = true): Effect.Effect<string, LineRefused, Spawner> =>
+  git(folder, args, onFolder).pipe(
     Effect.flatMap((o) => (o.code === 0 ? Effect.succeed(o.output) : Effect.fail(new LineRefused(folder, args.join(" "), o.errors.trim() || o.output.trim()))))
   )
 
@@ -64,11 +81,11 @@ const parts = (output: string): readonly string[] => output.split("\0").filter((
 
 /** The folder is the top of a repository of its own. */
 export const isRepository = (folder: string): Effect.Effect<boolean, LineRefused, Spawner> =>
-  git(folder, ["rev-parse", "--show-prefix"]).pipe(Effect.map((o) => o.code === 0 && o.output.trim() === ""))
+  git(folder, ["rev-parse", "--show-prefix"], false).pipe(Effect.map((o) => o.code === 0 && o.output.trim() === ""))
 
 /** Makes the folder a repository whose first line of work is `line`. */
 export const makeRepository = (folder: string, line: string): Effect.Effect<void, LineRefused, Spawner> =>
-  must(folder, ["init", "-q", "-b", line]).pipe(Effect.asVoid)
+  must(folder, ["init", "-q", "-b", line], false).pipe(Effect.asVoid)
 
 /** The line of work the folder has checked out. */
 export const currentLine = (folder: string): Effect.Effect<string, LineRefused, Spawner> =>
@@ -81,43 +98,52 @@ export const tipOf = (folder: string, name: string): Effect.Effect<string | unde
 /** A line git writes to mark where it could not merge, at the start of a line: `<<<<<<<` or `>>>>>>>`. */
 const MARKER = "^(<<<<<<<|>>>>>>>)( |$)"
 
-/**
- * The files a commit in `folder`, or only at `paths`, would take with a merge
- * git could not make: those git left unmerged, and the changed files that hold
- * a line marking a conflict. A merge in progress whose files are all resolved
- * is not among them; a commit completes it.
- */
-export const unresolved = (folder: string, paths?: readonly string[]): Effect.Effect<readonly string[], LineRefused, Spawner> =>
-  Effect.gen(function*() {
-    const only = paths === undefined ? [] : ["--", ...paths]
-    const unmerged = parts(yield* must(folder, ["diff", "--name-only", "--diff-filter=U", "-z", ...only]))
-    const head = yield* tipOf(folder, "HEAD")
-    const changed = [
-      ...parts(yield* must(folder, head === undefined ? ["ls-files", "-z", ...only] : ["diff", "--name-only", "-z", "HEAD", ...only])),
-      ...parts(yield* must(folder, ["ls-files", "-z", "--others", "--exclude-standard", ...only]))
-    ]
-    const marked = changed.length === 0 ? [] : parts((yield* git(folder, ["grep", "-l", "-z", "-I", "--untracked", "-E", MARKER, "--", ...changed])).output)
-    return [...new Set([...unmerged, ...marked])].sort()
-  })
+/** What a commit gave: the new commit, or none where the line holds the tree already; or, where git could not merge them, the files, and no commit. */
+export type Committed = { readonly commit: string | undefined } | { readonly unresolved: readonly string[] }
 
 /**
- * Commits what changed in the checkout, or only at `paths`, with `message`.
- * Gives the new commit, or undefined when nothing changed. A merge git could
- * not make is never committed: where `unresolved` names a file, nothing is.
- * A merge in progress whose files are resolved is committed, even where they
- * were resolved to what the line already held.
+ * Commits `tree`, which content addressing (C1) wrote from the files as they
+ * were read, in the checkout's line, with `message`. Where `paths` are named,
+ * the tree differs from the last commit at them alone. Gives the new commit,
+ * or none when the tree is the one the line holds. Nothing git's index holds
+ * enters the commit.
+ *
+ * A merge git could not make is never committed. Where git left a file of the
+ * commit unmerged, or a file the tree changes holds a line marking a conflict,
+ * read from the tree itself, nothing is committed and the files are given. A
+ * merge in progress whose files are resolved is committed with both its
+ * parents, even where they were resolved to what the line already held.
+ *
+ * After it, the checkout's own index holds what the line holds, with no flag a
+ * session set; unless git holds there a merge it could not make, which is the
+ * user's to resolve.
  */
-export const commit = (folder: string, message: string, paths?: readonly string[]): Effect.Effect<string | undefined, LineRefused, Spawner> =>
+export const commit = (folder: string, tree: string, message: string, paths?: readonly string[]): Effect.Effect<Committed, LineRefused, Spawner> =>
   Effect.gen(function*() {
     const only = paths === undefined ? [] : ["--", ...paths]
-    const left = yield* unresolved(folder, paths)
-    if (left.length > 0) return yield* Effect.fail(new LineRefused(folder, "commit", `git could not merge ${left.join(", ")}, and the merge is not resolved`))
-    yield* must(folder, ["add", "-A", ...only])
-    const staged = yield* git(folder, ["diff", "--cached", "--quiet", ...only])
-    const merging = paths === undefined && (yield* tipOf(folder, "MERGE_HEAD")) !== undefined
-    if (staged.code === 0 && !merging) return undefined
-    yield* must(folder, ["commit", "-q", "--no-verify", "-m", message, ...only])
-    return (yield* must(folder, ["rev-parse", "HEAD"])).trim()
+    const head = yield* tipOf(folder, "HEAD")
+    const unmerged = parts(yield* must(folder, ["ls-files", "-u", "-z"])).map((e) => e.slice(e.indexOf("\t") + 1))
+    const changed = parts(yield* must(folder, head === undefined
+      ? ["--literal-pathspecs", "ls-tree", "-r", "-z", "--name-only", tree, ...only]
+      : ["--literal-pathspecs", "diff-tree", "-r", "-z", "--name-only", "--no-renames", head, tree, ...only]))
+    const marked = changed.length === 0
+      ? []
+      : parts((yield* git(folder, ["--literal-pathspecs", "grep", "-l", "-z", "-I", "--no-textconv", "-E", MARKER, tree, "--", ...changed])).output).map((p) => p.slice(tree.length + 1))
+    const within = (path: string) => paths === undefined || paths.some((p) => covers(p, path))
+    const left = byName(new Set([...unmerged.filter(within), ...marked]))
+    if (left.length > 0) return { unresolved: left }
+    const merging = paths === undefined ? yield* tipOf(folder, "MERGE_HEAD") : undefined
+    const agree = (to: string | undefined) => (to === undefined || unmerged.length > 0 ? Effect.void : must(folder, ["read-tree", to]).pipe(Effect.asVoid))
+    if (changed.length === 0 && merging === undefined) {
+      yield* agree(head)
+      return { commit: undefined }
+    }
+    const parents = [...(head === undefined ? [] : ["-p", head]), ...(merging === undefined ? [] : ["-p", merging])]
+    const made = (yield* must(folder, ["commit-tree", tree, ...parents, "-m", message])).trim()
+    yield* must(folder, ["update-ref", "-m", `commit: ${message}`, "HEAD", made, head ?? ""])
+    if (merging !== undefined) yield* must(folder, ["merge", "--quit"])
+    yield* agree(made)
+    return { commit: made }
   })
 
 /**
@@ -126,11 +152,11 @@ export const commit = (folder: string, message: string, paths?: readonly string[
  */
 export const checkoutOf = (repository: string, line: string, from: string, checkout: string): Effect.Effect<void, LineRefused, Spawner> =>
   Effect.gen(function*() {
-    const listed = yield* must(repository, ["worktree", "list", "--porcelain", "-z"])
+    const listed = yield* must(repository, ["worktree", "list", "--porcelain", "-z"], false)
     if (parts(listed).includes(`worktree ${checkout}`)) return
-    yield* must(repository, ["worktree", "prune"])
+    yield* must(repository, ["worktree", "prune"], false)
     const exists = (yield* tipOf(repository, `refs/heads/${line}`)) !== undefined
-    yield* must(repository, exists ? ["worktree", "add", "-q", checkout, line] : ["worktree", "add", "-q", "-b", line, checkout, from])
+    yield* must(repository, exists ? ["worktree", "add", "-q", checkout, line] : ["worktree", "add", "-q", "-b", line, checkout, from], false)
   })
 
 export type Merged =

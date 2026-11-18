@@ -11,12 +11,12 @@
 import * as NodeServices from "@effect/platform-node/NodeServices"
 import * as Effect from "effect/Effect"
 import { execFileSync } from "node:child_process"
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs"
+import { existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { afterAll, describe, expect, it } from "vitest"
 import { append, exists, fold } from "../src/kit/append_only_log.js"
-import { identitiesOfAssets, rootOf, type Found } from "../src/kit/content_addressing.js"
+import { identitiesOfAssets, listedOf, rootOf, storedOf, type Found } from "../src/kit/content_addressing.js"
 import { createIfAbsent } from "../src/kit/create_if_absent.js"
 import { held, holding } from "../src/kit/exclusive_hold.js"
 import { supervise } from "../src/kit/supervised_child.js"
@@ -47,6 +47,20 @@ const foundIn = (f: string): Found[] =>
     .filter((e) => e.isFile())
     .map((e) => ({ path: join(e.parentPath, e.name).slice(f.length + 1), kind: "file" as const }))
     .filter((e) => !e.path.startsWith(".git/"))
+
+/**
+ * Commits the folder as the commit flow does: the files the last commit holds
+ * and those git does not ignore, read from the disk, stored by C1 and committed
+ * by C13. Gives the commit, or undefined where nothing changed.
+ */
+const commitAll = (f: string, message: string) =>
+  Effect.gen(function*() {
+    const listed = yield* listedOf(f)
+    const found = listed.read.filter((p) => existsSync(join(f, p))).map((p): Found => ({ path: p, kind: "file", executable: (lstatSync(join(f, p)).mode & 0o100) !== 0 }))
+    const tree = yield* storedOf(f, found, listed.kept)
+    const c = yield* Lines.commit(f, tree.root, message)
+    return "commit" in c ? c.commit : undefined
+  })
 
 /** The identities of the files and folders found at the assets' places, as `gather` asks for them. */
 const assets = (f: string, places: readonly string[]) => on(identitiesOfAssets(f, foundIn(f), places))
@@ -175,16 +189,16 @@ describe("C13 three-way merge", () => {
     const f = await repository()
     writeFileSync(join(f, "a.txt"), "one\n")
     writeFileSync(join(f, "b.txt"), "one\n")
-    const base = await on(Lines.commit(f, "base"))
+    const base = await on(commitAll(f, "base"))
     expect(base).toBeDefined()
-    expect(await on(Lines.commit(f, "nothing changed"))).toBeUndefined()
+    expect(await on(commitAll(f, "nothing changed"))).toBeUndefined()
     const checkout = join(f, "..", `${f.split("/").pop()}-line`)
     made.push(checkout)
     await on(Lines.checkoutOf(f, "stdo/t", "main", checkout))
     writeFileSync(join(checkout, "a.txt"), "two\n")
-    await on(Lines.commit(checkout, "on the line"))
+    await on(commitAll(checkout, "on the line"))
     writeFileSync(join(f, "b.txt"), "two\n")
-    await on(Lines.commit(f, "on main"))
+    await on(commitAll(f, "on main"))
     expect(await on(Lines.holdsAll(checkout, "main"))).toBe(false)
     const taken = await on(Lines.merge(checkout, "main", "take main in", true))
     expect(taken).toEqual({ merged: "yes", changed: true })
@@ -192,9 +206,9 @@ describe("C13 three-way merge", () => {
     expect(readFileSync(join(checkout, "b.txt"), "utf8")).toBe("two\n")
 
     writeFileSync(join(checkout, "a.txt"), "three\n")
-    await on(Lines.commit(checkout, "line again"))
+    await on(commitAll(checkout, "line again"))
     writeFileSync(join(f, "a.txt"), "four\n")
-    await on(Lines.commit(f, "main again"))
+    await on(commitAll(f, "main again"))
     const clash = await on(Lines.merge(f, "stdo/t", "merge the line", false))
     expect(clash).toEqual({ merged: "conflict", files: ["a.txt"] })
     expect(readFileSync(join(f, "a.txt"), "utf8")).toContain("<<<<<<<")
@@ -208,7 +222,7 @@ describe("C13 three-way merge", () => {
     try {
       await on(Lines.makeRepository(f, "main"))
       writeFileSync(join(f, "a.txt"), "one\n")
-      expect(await on(Lines.commit(f, "first"))).toBeDefined()
+      expect(await on(commitAll(f, "first"))).toBeDefined()
     } finally {
       if (before === undefined) delete process.env.GIT_DIR
       else process.env.GIT_DIR = before
@@ -219,9 +233,9 @@ describe("C13 three-way merge", () => {
   it("names the files a line changed, with their lines", async () => {
     const f = await repository()
     writeFileSync(join(f, "a.txt"), "one\n")
-    const first = (await on(Lines.commit(f, "first"))) ?? ""
+    const first = (await on(commitAll(f, "first"))) ?? ""
     writeFileSync(join(f, "a.txt"), "one\ntwo\nthree\n")
-    const second = (await on(Lines.commit(f, "second"))) ?? ""
+    const second = (await on(commitAll(f, "second"))) ?? ""
     expect(await on(Lines.changedLines(f, first, second))).toEqual([{ path: "a.txt", lines: 2 }])
   })
 })

@@ -28,6 +28,7 @@ import { take_up } from "../algorithms/take_up.js"
 import { Git } from "../services/git.js"
 import { Hold } from "../services/hold.js"
 import type { Flow } from "../services/services.js"
+import { commitOf, committed, committedPlaces } from "./commit.js"
 import { logFound, note } from "./events.js"
 import { gather, hereOf } from "./gather.js"
 import { mergeIntoMain, takeMainIn } from "./merge.js"
@@ -75,9 +76,11 @@ const work = (ws: Workspace, ticket: string, run: string): Flow<Ending, Fault> =
     const checkout = checkoutOf(ws.root, ticket)
     const git = yield* Git
     yield* git.checkoutOf(ws.root, lineOf(ticket), ws.main, checkout)
+    // What an interrupted step left in the checkout is the result of that step: it is committed, not changed.
     // A merge git could not make is the user's to resolve: the run stays stopped, and commits nothing, until they have.
-    const unresolved = yield* git.unresolved(checkout)
-    if (unresolved.length > 0) {
+    const left = yield* commitOf({ root: ws.root, folder: checkout }, "the result of an interrupted step", { always: committedPlaces(ws) })
+    if ("unresolved" in left) {
+      const { unresolved } = left
       return {
         ending: "stopped",
         ticket,
@@ -85,9 +88,7 @@ const work = (ws: Workspace, ticket: string, run: string): Flow<Ending, Fault> =
         files: unresolved.map((f) => `${checkoutPlace(ticket)}/${f}`)
       } satisfies Ending
     }
-    // What an interrupted step left in the checkout is the result of that step: it is committed, not changed.
-    const left = yield* git.commit(checkout, "the result of an interrupted step")
-    if (left !== undefined) yield* note(ws.root, { event: "commit made", run, ticket, commit: left, why: "what an interrupted step left" })
+    if (left.commit !== undefined) yield* note(ws.root, { event: "commit made", run, ticket, commit: left.commit, why: "what an interrupted step left" })
     const taken = yield* takeMainIn(ws, checkout, ticket)
     if ("stopped" in taken) return { ending: "stopped", ticket, why: taken.stopped, ...(taken.files === undefined ? {} : { files: taken.files }) } satisfies Ending
     if (laneOfTicket(yield* boardOf(ws.root), ticket) !== "active") {
@@ -165,11 +166,9 @@ export const run = (root: string, main: string, named: string | undefined): Flow
       return yield* ended({ ending: "refused", why, reasons: opened.refused })
     }
     const ws = opened
-    const git = yield* Git
-    const unresolved = yield* git.unresolved(root)
-    if (unresolved.length > 0) return yield* ended({ ending: "refused", why: "unresolved", files: unresolved })
-    const mainCommit = yield* git.commit(root, "what the user changed by hand on main")
-    if (mainCommit !== undefined) yield* note(root, { event: "commit made", run: runId, commit: mainCommit, why: "what the user left uncommitted on main" })
+    const onMain = yield* commitOf({ root, folder: root }, "what the user changed by hand on main", { always: committedPlaces(ws) })
+    if ("unresolved" in onMain) return yield* ended({ ending: "refused", why: "unresolved", files: onMain.unresolved })
+    if (onMain.commit !== undefined) yield* note(root, { event: "commit made", run: runId, commit: onMain.commit, why: "what the user left uncommitted on main" })
 
     const board = yield* boardOf(root)
     const hold = yield* Hold
@@ -189,7 +188,7 @@ export const run = (root: string, main: string, named: string | undefined): Flow
     if (taken.take === "simplest") {
       ticket = yield* writeSimplest(root)
       lane = "backlog"
-      const commit = yield* git.commit(root, `board: the simplest ticket ${ticket}`, [ticketPath("backlog", ticket)])
+      const commit = yield* committed({ root, folder: root }, `board: the simplest ticket ${ticket}`, { paths: [ticketPath("backlog", ticket)] })
       if (commit !== undefined) yield* note(root, { event: "commit made", run: runId, ticket, commit, why: "the simplest ticket written" })
     } else {
       ticket = taken.name
