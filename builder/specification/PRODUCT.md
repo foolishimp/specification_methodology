@@ -35,7 +35,7 @@ This product adds:
   simplest ticket says only that the workspace be built to the specification as
   it stands. Any other says what is wanted, in the user's words, and, once its
   first step is done, at which node of the graph the work enters. A ticket lies
-  in one of the method's three ticket lanes: waiting, in work or done.
+  in one of the method's three ticket lanes: backlog, active or done.
 - **Session.** One start of the agent, from its start to its return. A session
   knows of earlier sessions only what is in the workspace.
 - **Step.** One attempt at one vector: a session that does the vector's work,
@@ -84,8 +84,9 @@ This product adds:
 6. **Show.** The user can see where the work stands, what a ticket changed and
    what it cost.
 
-One session works in one workspace at a time, on one ticket at a time. Every
-session is a new one. The agent writes the product's assets and the framework
+Several tickets may be active at once, up to a limit the user sets. Each is
+built on a branch of its own and merged into main when its work is done. One
+session works on a ticket at a time. Every session is a new one. The agent writes the product's assets and the framework
 writes its own files; neither writes the other's. The framework's own work for
 a step is small and does not grow with the history of the work.
 
