@@ -92,12 +92,12 @@ runs in: it does not guard its own records against the user. The framework does
 not depend on which LLM agent does the work, and a vector's work and its
 evaluation may be given to different agents.
 
-The product is one library, and its user reaches it in three ways: from a
-command line, as tools an agent calls over the Model Context Protocol (the
-protocol by which an agent calls a tool), and as calls a program makes to the
-library. Each of the three gives every command, and does nothing the
-library does not. The library is published with the product, so the user can
-build it into an application of their own.
+The product is one library, and it can be instanced in four ways: within a
+command-line program; within a program that serves it as tools an agent calls
+over the Model Context Protocol (the protocol by which an agent calls a tool);
+as a service with an API; or built directly into the user's own application.
+Each of the four gives every command, and does nothing the library does not.
+The library is published with the product.
 
 ## How this product reads the method
 
