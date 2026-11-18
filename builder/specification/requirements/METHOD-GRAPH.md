@@ -98,7 +98,7 @@ that requirements are traced into the design, the tests and the code.
 Where a vector cannot close, the method's graph has a session write a ticket
 for it: what could not be closed, what the checks found, and where the repair
 should enter the graph, which may be above the vector that failed. The
-framework takes that ticket up at once, beside the ticket whose work failed.
+framework takes that ticket up at once, on the same branch (REQ-FLOW-004).
 The run waits for the user to confirm it, as any other, and the work goes on
 from its node.
 

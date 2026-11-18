@@ -10,7 +10,8 @@ named inputs, and the output they determine. Three laws hold for every one:
 - The same inputs give the same output.
 - It calls no language model.
 - It reads nothing but its inputs. "Workspace" as an input means the workspace
-  as it is now. Only `stands` reads the event log.
+  as it is now: for work on a ticket, the ticket's checkout (REQ-FLOW-004).
+  Only `stands` reads the event log.
 
 A person working by hand from the same inputs reaches the same output. That is
 the test of each (REQ-VERIFY-004). The [flows](FLOWS.md) say when each is used.
@@ -87,7 +88,8 @@ exactly the assets the vector now needs and produces, each with its present
 identity, and its latest findings say yes. Otherwise it is open.
 
 `changed` is the set of needed assets that the closing does not name, or names
-with another identity. Where there is no closing, it is empty.
+with another identity. Where there is no closing, it is empty. Where a merge
+brings two closings for one vector, neither stands.
 
 Laws:
 
@@ -111,10 +113,17 @@ intent, guard rail 3.
 
 Of the vectors that apply and are open, those whose needed assets are each
 given or produced by a vector that is closed may run. `next` is the first of
-them in the order the graph declares. A ticket confirmed at a node is a needed
-asset of the vector at that node, in whichever lane it lies. For a ticket in
-work that is not yet confirmed, `next` is the first vector for a ticket
-(REQ-FLOW-004).
+them in the order the graph declares.
+
+The first vector for a ticket stands once for each ticket of the branch
+(REQ-FLOW-004), apart from the simplest ticket. It needs that ticket's file
+and produces that ticket's entry record, in a place that carries the ticket's
+name. While one of them is open it is `next`, before any other vector. A
+ticket confirmed at a node is a needed asset of the vector at that node, by
+its name, in whichever lane it lies.
+
+A vector the graph declares only for when another cannot close is never `next`
+(REQ-FLOW-005).
 
 Laws:
 
@@ -125,6 +134,8 @@ Acceptance:
 
 - For a ticket confirmed at the code, on a built product, `next` never returns
   a vector that produces the specification or the design.
+- With two tickets on one branch, confirming one leaves the other's
+  confirmation as it was.
 
 From: intent, guard rail 1 and outcome 2; intent, model, "The graph fixes where
 the agent can be in the work and where it can go next."
@@ -134,14 +145,16 @@ the agent can be in the work and where it can go next."
 What a session is given for a step. For a working session: what the vector
 needs and must produce, what the graph declares must be true of the result,
 the checks that will be run, the paths of the needed assets, which of them are
-`changed`, and where the latest findings are. For an evaluating session: the
+`changed`, and where the latest findings are. For an asset that collided
+(REQ-ALG-013): the commit that holds main's content of it, the commit that
+holds the branch's, and the tickets on each side. For an evaluating session: the
 asset to judge, the assets to judge it against, and where its findings and
 verdict are to be written.
 
 Laws:
 
 - Everything is given by name or by path. A brief holds no line of an asset.
-- Of tickets, it names only those in work.
+- Of tickets, it names only those of the branch, and those of a collision.
 - A brief says nothing on how the session is to do its work.
 - Its size is bounded (REQ-PARAM-001), whatever the size of the assets, the
   length of the event log or the number of earlier steps.
@@ -178,24 +191,36 @@ counts as progress.
 From: the product owner, 7 October 2026: "its really dependent if its getting
 into churn or making incremental progress".
 
-### REQ-ALG-010 `take_up : {ticket lanes, graph, workspace} → a ticket, the simplest ticket, or none`
+### REQ-ALG-010 `take_up : {board, tickets a run holds, graph, main} → a ticket, the simplest ticket, or none`
 
-A ticket written because a vector could not close, if one waits. Otherwise the
-ticket in work, if there is one. Otherwise the first waiting ticket, in the
-order of their names. Otherwise, where any vector is open, the simplest ticket:
-build the workspace to the specification as it stands. Otherwise none.
+The board is the three ticket lanes as main has them: backlog, active and
+done. In order:
+
+1. an active ticket that no run holds, the first by name;
+2. where fewer tickets are active than the limit the user set
+   (REQ-PARAM-001), the first ticket in the backlog by name;
+3. where no ticket is active and `done` says no on main, the simplest ticket:
+   build the workspace to the specification as it stands;
+4. none.
+
+Where the user names a ticket, it is that ticket under the same conditions, or
+none.
 
 Laws:
 
+- Work begun is taken up before new work.
 - The lane a ticket lies in is never proof of anything about what is built.
 
 Acceptance:
 
-- A second ticket written while one is in work waits, and is built after it.
-- A ticket moved by hand to the done lane while a vector is open: the vector
-  is still built.
+- A second run started while one is under way takes the next ticket in the
+  backlog.
+- With the limit at one, a second ticket waits and is built after the first.
+- No ticket waits, and a file that is part of no asset is changed by hand so
+  that a test fails. The run writes the simplest ticket and works under it.
 
-From: product definition, "Ask" and the term "Ticket".
+From: product definition, "Ask" and the term "Ticket"; the product owner, 18
+November 2026: "what if its like a kanban, backlog, active, done".
 
 ### REQ-ALG-011 `done : {graph, workspace} → yes, or the vectors and checks that say no`
 
@@ -213,16 +238,17 @@ Acceptance:
 
 From: intent, guard rail 3 and outcome 3.
 
-### REQ-ALG-012 `stands : {graph, workspace, event log} → where the work stands`
+### REQ-ALG-012 `stands : {graph, board, workspace, event log} → where the work stands`
 
-In the graph's own names: the vectors that are closed, the vector `next` gives,
-and anything waiting for the user. The tickets that wait, are in work and are
-done. For a ticket in work: every asset changed since the user confirmed it and
-how many lines of each, taking the earlier content from the workspace's
-history. Where the latest findings of a vector say no: the vector and where
-the findings are. From the event log: how the last run ended and why, the
-sessions and attempts so far, how long each took and what the agent reported
-each cost.
+In the graph's own names. The board, and for each ticket on it its `state`
+(REQ-ALG-014). For main and for each active ticket's checkout: the vectors
+that are closed, the vector `next` gives, and anything waiting for the user.
+For a ticket, active or done: every asset it changed and how many lines of
+each. For an active ticket that is the difference between main and its branch;
+for a done one, what its merge brought to main. Where the latest findings of a
+vector say no: the vector and where the findings are. From the event log: how
+the last run on each ticket ended and why, the sessions and attempts so far,
+how long each took and what the agent reported each cost.
 
 Laws:
 
@@ -236,5 +262,49 @@ Acceptance:
 
 - A person who has not read the framework's source can say from it what is
   done, what is next and what is asked of them.
+- After two tickets are done, it names for each the assets that ticket
+  changed, and no others.
 
 From: product definition, "Show"; intent, outcome 5.
+
+### REQ-ALG-013 `collides : {branch, main} → assets`
+
+The assets whose content changed on the branch since it last held all of main,
+and also changed on main since then. Git gives both sets.
+
+Laws:
+
+- It says nothing on which side is right.
+- Once main is taken into the branch, the vector that produces a collided
+  asset is open there: the closings the two sides wrote for it do not stand
+  (REQ-ALG-005).
+
+Acceptance:
+
+- Two tickets that changed no asset in common: none.
+- Two tickets that each changed the code: the code.
+
+From: the product owner, 18 November 2026: "we just need to manage ticket
+collisions with a simple algo".
+
+### REQ-ALG-014 `state : {ticket, board, graph, workspace} → one state`
+
+The first of these that holds:
+
+| State | When |
+|---|---|
+| In the backlog | Its file lies in the backlog on main |
+| Done | Its file lies in the done lane on main, brought there by its merge |
+| Withdrawn | It has a branch that is not merged, and is not on the board |
+| To be placed | Its first vector is open, and no question is open |
+| Waiting for the user | A vector declares a decision, no answer stands and every other check of it passes |
+| Held up | The latest findings of the vector `next` gives say no |
+| In build | `next` gives a vector |
+| To be merged | `next` gives none |
+
+Laws:
+
+- A state is worked out each time it is asked for. It is written nowhere, and
+  no status is written in a ticket.
+
+From: the product owner, 18 November 2026: "the ticket becomes multi state".

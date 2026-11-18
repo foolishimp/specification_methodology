@@ -9,8 +9,9 @@ owner's words from earlier months still holds.
 commits that touch nothing else: `3b8a0de1e` and `dc2218310` (one library,
 instanced four ways), `79753d233` (a single address space; the workspace named
 by a URI) and `d556398bc` (a ticket is a work order; the simplest ticket). The
-three commits of round two also stand. The intent is unchanged. Nothing is
-accepted on the owner's behalf.
+three commits of round two also stand. A fifth, of the board and the branches,
+is named in the section "The ticket board" below. The intent is unchanged.
+Nothing is accepted on the owner's behalf.
 
 ## What changed
 
@@ -72,10 +73,47 @@ An independent reviewer (Claude Opus 5.5, a fresh agent) read the draft at
 | 8 | The table of effects was not complete, and nothing said how a second run is refused | Fixed: the hold on a workspace ends with the process |
 | 11 | The terms of the graph language contradicted each other | Fixed: a vector is carried out by a graph function, and a graph is a workflow |
 | 12, 13, 14, 15, 16 | Smaller: what findings hold, a check that cannot run, inputs of three algorithms, three parameters, one acceptance beyond the owner's words | Fixed. I took out the rule that a session may refuse: it let a session's own report end the attempts |
-| 1, 3, 5, 10 | The ticket's life: the repair ticket is not taken up within the run (S5 never ends), the simplest ticket is sent to be placed (S9), work can run under no ticket, and nothing says what a finished ticket changed (S4) | **Not fixed.** The owner is changing the ticket model now: a board, several tickets at once, a branch for each. These four are restated with it |
+| 1, 3, 5, 10 | The ticket's life: the repair ticket is not taken up within the run (S5 never ends), the simplest ticket is sent to be placed (S9), work can run under no ticket, and nothing says what a finished ticket changed (S4) | Restated with the ticket board, in the next section |
 
-So scenarios S4, S5 and S9 do not pass as the draft stands. This rework is not
-reviewed.
+Neither this rework nor the ticket board is reviewed.
+
+## The ticket board
+
+Written after the review, on the owner's words of 18 November: "what if its
+like a kanban, backlog, active, done", "the one ticket at a time should not be
+a limit", "we just need to manage ticket collisions with a simple algo" and
+"unique name for tickets".
+
+| What | Where |
+|---|---|
+| The three lanes are a board. The framework pulls from the backlog, up to a limit the user sets | REQ-FLOW-004, REQ-ALG-010 |
+| Each active ticket is built on a branch of its own, in a checkout of that branch, and merged into main when every check passes | REQ-FLOW-004, REQ-FLOW-008 |
+| A run works on one ticket. A second run takes the next ticket | REQ-FLOW-003 |
+| Collisions: the assets both sides changed are judged again as merged. Nothing is locked and no ticket is put first | REQ-ALG-013, REQ-FLOW-008 |
+| A ticket's finer state is worked out, never written | REQ-ALG-014 |
+| A ticket's name: date, four characters of its content identity, a few words | REQ-FLOW-004 |
+| Put back, withdraw, edit, and no at the confirmation | REQ-FLOW-004, scenario S12 |
+
+The four held findings:
+
+| Finding | Now |
+|---|---|
+| 1 | The step that writes a repair ticket runs once, only when a step cannot close, and is never chosen otherwise. Its ticket is taken up on the same branch, and the run waits for the user |
+| 3 | Each ticket has its own entry record, so confirming one leaves another's as it was. The simplest ticket is not placed. A repair ticket needs no mark: it is a ticket of the branch |
+| 5 | With no ticket waiting, every check is run on main, and the simplest ticket is written where one says no. No work runs under no ticket |
+| 10 | A ticket's merge is one commit that names it, so what a done ticket changed can be read from the history |
+
+New defaults, each mine, for the owner's ruling:
+
+| Default | Why it is open |
+|---|---|
+| A ticket's checkout is kept inside the workspace, in the place git ignores | The intent's guard rail 2 says the framework never copies the workspace in order to work on it, and its model says "one workspace: the folder". I read a branch's checkout as git's own means and not a copy the framework makes. If that reading is wrong, the intent needs his amendment |
+| The framework opens branches, merges, and commits what the user changed by hand on main | He said the framework has no opinion on git inside a step. This is outside a step, but it is new |
+| Closings, verdicts and answers are under git. Findings and the event log are not | A branch must carry what was accepted, or the user is asked again after every merge |
+| Main is taken into a branch at the start of every run on its ticket | Collisions found early cost less. Against it: more rework while another ticket is merging |
+| The limit on active tickets is 3 where the user sets none | A first figure |
+| Withdrawing is deleting the ticket's file. Moving it back to the backlog only puts it back in the queue | The backlog is where the framework pulls from |
+| Backlog order is the order of names, which is the order written. The user picks another by naming it when starting a run | The simplest rule I could state |
 
 ## Not done
 

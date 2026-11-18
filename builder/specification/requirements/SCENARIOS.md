@@ -12,12 +12,13 @@ REQ-VERIFY says how a scenario is run and judged.
   paragraph saying what the product is to do, starts a run, and answers each
   question, starting a run again after each answer. While a session is at work
   the user asks for a second run.
-- At the end: the second run was refused. Every question the user was asked is
+- At the end: the second run was refused, since a run already worked on the
+  only ticket. Every question the user was asked is
   one the graph declares. Every vector of the method's graph that applies is
   closed. The workspace holds the intent, the product definition, the
   requirements, the design, the tests and code that passes them, and the
-  user's answers. The ticket lies in the done lane. The event log names every
-  step.
+  user's answers. The ticket lies in the done lane on main, and its branch is
+  merged. The event log names every step.
 
 ## S2 Interrupt and resume
 
@@ -42,8 +43,9 @@ REQ-VERIFY says how a scenario is run and judged.
   every asset.
 - The user: writes a ticket that changes one thing the product is required to
   do, and a second ticket that reports a fault the requirements already rule
-  out. Starts a run and answers each question. Then changes one accepted
-  requirement by hand, starts a run and answers.
+  out. Starts runs, one at a time, and answers each question, until a run is
+  refused with nothing to build. Then changes one accepted requirement by
+  hand, starts a run and answers.
 - At the end: the tickets were built one after the other. The first entered
   at the requirements, which the user accepted again; working sessions were
   started only on vectors that depend on them, and every other asset is
@@ -60,8 +62,8 @@ REQ-VERIFY says how a scenario is run and judged.
   that fails the tests.
 - The user: starts a run and, when it ends, asks where the work stands.
 - At the end: the code step was attempted twice and failed the same checks.
-  The run then ended waiting for the user, with a second ticket in work beside
-  the first. It says which vector could not close, which check did not pass
+  The run then ended waiting for the user, with a second ticket active on the
+  same branch as the first. It says which vector could not close, which check did not pass
   and where the repair should enter, and the answer names the same. The file
   the stand-in wrote is still there, unchanged.
 
@@ -111,7 +113,7 @@ REQ-VERIFY says how a scenario is run and judged.
 - At the end: the code is there again and passes the tests that passed before.
   No session was started on a vector above the code. The user was asked only
   to accept the built product. The run wrote the simplest ticket, which lies in
-  the done lane.
+  the done lane on main.
 
 ## S10 Two agents
 
@@ -121,3 +123,32 @@ REQ-VERIFY says how a scenario is run and judged.
 - At the end: as S9. The event log shows the code written by the first agent
   and its evaluation made by the second. Nothing but the one setting and the
   code was changed by hand.
+
+## S11 Two tickets at once
+
+- Before: the workspace S1 left.
+- The user: writes two tickets, each changing a different thing the product is
+  required to do. Starts a run and, while it is under way, a second. Answers
+  each question, starting a run again after each answer.
+- At the end: each ticket was built on a branch of its own. The one that
+  finished first was merged first. For the other, the requirements, the design,
+  the tests and the code were each judged again as merged, and the user
+  accepted the merged requirements and the merged product. Main does both
+  things and passes every check. Both tickets lie in the done lane on main,
+  and they have different names. Asked where the work stands, the framework
+  names what each ticket changed.
+
+## S12 The life of one ticket
+
+- Before: the workspace S1 left.
+- The user: writes a ticket and starts a run. Says no at the confirmation,
+  with a reason, starts a run and confirms. After accepting the requirements,
+  edits the ticket on main and starts a run. Confirms, then deletes the
+  ticket and starts a run.
+- At the end: after the no, the ticket was placed again and its entry record
+  answers the reason. After the edit, the user was asked to confirm again, and
+  the requirements were judged again, against the edited ticket. After the ticket was deleted, the run was
+  refused with nothing to build. Main is as S1 left it, apart from the board.
+  The ticket's branch is still there. At each point, asked where the work
+  stands, the framework gave the ticket's state: to be placed, waiting for
+  the user, in build, withdrawn.

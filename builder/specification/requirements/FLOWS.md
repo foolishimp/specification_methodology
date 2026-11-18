@@ -12,31 +12,39 @@ REQ-FLOW-001 lists every effect a flow may have. A flow has no other.
 
 | Effect | Who | What |
 |---|---|---|
-| Write an asset | A working session | The asset its vector produces. Elsewhere in the workspace it does as it needs, and it may add a ticket to the waiting lane |
+| Write an asset | A working session | The asset its vector produces. Elsewhere in the workspace it does as it needs, and it may add a ticket to the backlog |
 | Write a verdict | An evaluating session | Its findings and its verdict, where the vector declares |
 | Write the set-up files | The framework | What REQ-FLOW-002 lists, once |
 | Start and end a session | The framework | It starts one with its brief, and ends one that runs longer than allowed |
 | Write its own files | The framework | Findings and closings (REQ-ALG-005); with each verdict, and with each answer of the user, the content identities it was given on |
-| Move a ticket | The framework | From lane to lane. It also writes the simplest ticket |
-| Commit | The framework | The assets that changed, when a vector closes, with a message that names the vector |
+| Move a ticket | The framework | From lane to lane. It also writes the simplest ticket, and gives a ticket its name |
+| Open a branch | The framework | For a ticket it pulls: a branch from main, named for the ticket, and a checkout of that branch |
+| Commit | The framework | The assets that changed and the closing, when a vector closes; an answer, when it is written; a move on the board; what the user changed by hand on main, when a run starts. Each message says which, and names the vector or the ticket |
+| Merge | The framework | Main into a ticket's branch, and a ticket's branch into main (REQ-FLOW-008). It then removes the checkout of the merged ticket |
 | Add to the event log | The framework | One entry (REQ-FLOW-007) |
-| Hold the workspace | The framework | While a run is under way no second run starts in the same workspace |
+| Hold | The framework | While a run works on a ticket no second run takes that ticket. Main is held for the moment of a commit or a merge on it |
 | Wait | The framework | The run ends as waiting for the user |
 | Fail | A session | It cannot be started, stops without returning, or runs longer than allowed. It may be tried again |
 
-The framework's own files and the event log are kept in the workspace, in a
-place of their own that git is set to ignore. Going back in the history, by the
-agent or by the user, therefore neither removes nor restores them.
+Closings, verdicts and answers are under git, and travel with a branch.
+Findings, the checkouts of the branches and the event log are kept in the
+workspace, in a place of their own that git is set to ignore. Going back in
+the history, by the agent or by the user, therefore neither removes nor
+restores a finding or a log entry.
 
 Laws:
 
-- The framework never reverts, resets or rewrites anything, puts no file back
-  and sends the history nowhere. What the agent or the user does with the
-  history is theirs: the framework works from the workspace as it then is.
+- The framework never reverts, resets or rewrites anything, puts no file back,
+  deletes no branch and sends the history nowhere. What the agent or the user
+  does with the history is theirs: the framework works from the workspace as
+  it then is.
+- The framework adds to main in three ways only: a move on the board, what the
+  user changed by hand, and the merge of a ticket on whose branch `done` said
+  yes.
 - The framework keeps nothing outside the workspace.
 - Only a session uses a language model.
-- The hold on a workspace ends when the run's process ends, however it ends.
-  Nothing a killed run leaves behind refuses the next run.
+- A hold ends when the run's process ends, however it ends. Nothing a killed
+  run leaves behind refuses the next run.
 
 Acceptance:
 
@@ -100,26 +108,31 @@ From: product definition, "Set up"; intent, guard rails 2 and 4 and outcome 5.
 
 ### REQ-FLOW-003 A run
 
-The user starts a run by naming the workspace. It goes on without the user
-until it ends.
+The user starts a run by naming the workspace, and may name a ticket. A run
+works on one ticket, and goes on without the user until it ends.
 
-1. A second run asked for while one holds the workspace is refused. A graph
-   that is not `well_formed` is refused.
-2. `take_up` gives the ticket. None: go to step 5.
-3. `next` gives the vector. None: go to step 5.
-4. One step is made on that vector (REQ-FLOW-005). Then step 3 again.
-5. `done` is asked. Yes: the tickets in work move to the done lane, and the
-   run ends with the work done. No: the findings open each vector that said
-   no, and step 3 follows. Where `next` then gives none, the run ends as
-   stopped.
+1. A graph that is not `well_formed` is refused. What the user changed by hand
+   on main is committed.
+2. `take_up` gives the ticket. None: the run is refused, and says which holds:
+   a run already works on every active ticket, the limit is reached, or there
+   is nothing to build.
+3. The framework holds the ticket, pulls it if it lies in the backlog
+   (REQ-FLOW-004), and takes main into its branch (REQ-FLOW-008).
+4. `next` gives the vector, in the ticket's checkout. None: go to step 6.
+5. One step is made on that vector (REQ-FLOW-005). Then step 4 again.
+6. `done` is asked, in the checkout. No: the findings open each vector that
+   said no, and step 4 follows; where `next` then gives none, the run ends as
+   stopped. Yes: the ticket is merged (REQ-FLOW-008), and the run ends with
+   the work done.
 
 A run ends in exactly one of four ways:
 
-1. the work is done: the workspace is what its specification says;
+1. the work is done: the ticket is merged, and main is what its specification
+   says;
 2. it is waiting for the user's answer;
 3. it has stopped, and states the vector and the reason: a check that could
-   not be run, a vector that could not close, a protected file that changed,
-   or a limit the user set;
+   not be run, a vector that could not close, a protected file that changed, a
+   file git could not merge, or a limit the user set;
 4. it was refused before any step, and states why.
 
 Laws:
@@ -133,8 +146,8 @@ Laws:
 
 Acceptance:
 
-- A run started on the workspace scenario S1 leaves starts no session and ends
-  with the work done.
+- A run started on the workspace scenario S1 leaves starts no session and is
+  refused: there is nothing to build.
 - Scenarios S2 and S3 end as they should.
 
 From: product definition, "Build" and "Resume"; intent, outcomes 1 and 4.
@@ -142,31 +155,61 @@ From: product definition, "Build" and "Resume"; intent, outcomes 1 and 4.
 ### REQ-FLOW-004 A ticket
 
 A ticket is a work order: it says how the workspace is to be amended. The user
-writes one in their own words, as a file in the waiting lane.
+writes one in their own words, as a file in the backlog, on main. The three
+ticket lanes are a board: backlog, active and done. The user decides what is
+in the backlog; the framework pulls from it.
 
-1. `take_up` gives a waiting ticket. The framework moves it to the lane for
-   tickets in work.
-2. The first vector for a ticket, which the graph declares, runs. Its session
-   writes, in an asset of its own, at which node the work enters and whether it
-   is small work: work whose whole specification the user can accept in one
-   decision. It does not change what the user wrote.
-3. The user confirms that (REQ-FLOW-006).
-4. The confirmed ticket becomes a needed asset of the vector at its node. That
-   opens the vector, and the run builds from there.
-5. When a run ends with the work done, the ticket moves to the done lane.
+1. **Pull.** The framework moves the ticket to the active lane on main, and
+   opens a branch for it, with a checkout of that branch. All work on the
+   ticket is done there.
+2. **Place.** The first vector for a ticket, which the graph declares, runs.
+   Its session writes the ticket's entry record: at which node the work enters
+   and whether it is small work, which is work whose whole specification the
+   user can accept in one decision; or that the ticket cannot be placed, and
+   why. It does not change what the user wrote.
+3. **Confirm.** The user confirms the entry record (REQ-FLOW-006).
+4. **Build.** The confirmed ticket becomes a needed asset of the vector at its
+   node. That opens the vector, and the run builds from there.
+5. **Merge.** When `done` says yes in the checkout, the ticket moves to the
+   done lane on its branch, and the branch is merged into main
+   (REQ-FLOW-008).
 
 The simplest ticket skips steps 2 and 3: it names no change, so there is
-nothing to settle. The framework writes it in the lane for tickets in work. A
-user who has changed an asset by hand starts a run, and that is the ticket.
+nothing to settle. The framework writes it in the backlog and pulls it. A user
+who has changed an asset by hand starts a run, and that is the ticket.
+
+A ticket's name is the date it was written, four characters of the content
+identity of its first text, and a few words: `261118-a3f9-export-csv`. The
+product's command for a new ticket gives the name. A file the user puts in the
+backlog under another name is given one when it is pulled.
+
+The tickets of a branch are the ticket it was opened for and any ticket
+written on it because a vector could not close (REQ-METHOD-006). The framework
+moves such a ticket to the active lane on that branch at once. It is placed,
+confirmed and built there, and is merged with the branch.
+
+What the user may do on main, at any time:
+
+- **Put a ticket back.** The user moves it to the backlog. It waits like any
+  other. Its branch stays, and when it is pulled again the work goes on from
+  there.
+- **Withdraw a ticket.** The user deletes its file. No run takes it. Its
+  branch stays as it is, and nothing of it reaches main.
+- **Edit an active ticket.** The edit reaches the branch when main is next
+  taken in. The confirmation no longer stands: the ticket is placed and
+  confirmed again.
+- **Say no at the confirmation, with a reason.** The ticket is placed again,
+  with the reason as a finding. Where a ticket cannot be placed, the user
+  edits it or withdraws it.
 
 Laws:
 
-- The tickets in work are limited in number (REQ-PARAM-001). A ticket for a
-  vector that could not close is taken up at once, beside the ticket whose
-  work failed (REQ-METHOD-006).
-- The lane a ticket lies in is its status. No status is written in it.
-- The first vector for a ticket is open for each ticket until it has closed
-  for that ticket.
+- The active tickets are limited in number, by a limit the user sets
+  (REQ-PARAM-001). A ticket written because a vector could not close is not
+  counted.
+- The lane a ticket lies in is the only status kept. The finer state is worked
+  out (REQ-ALG-014).
+- A branch moves no ticket but its own.
 - Going back above a ticket's node is the user's decision alone.
 - Under a graph that declares no first vector for a ticket, only the simplest
   ticket is taken up, and the framework says so.
@@ -176,10 +219,14 @@ Acceptance:
 
 - Scenario S1 starts from a ticket of one paragraph and nothing else.
 - After step 2, what the user wrote is byte-identical.
-- Scenarios S4 and S9 end as they should.
+- Two tickets written on two branches, with different text, have different
+  names.
+- Scenarios S4, S9 and S12 end as they should.
 
 From: product definition, "Ask" and the term "Ticket"; the product owner, 18
-November 2026: "a ticket is like a work order on how to amend the workspace".
+November 2026: "a ticket is like a work order on how to amend the workspace",
+"what if its like a kanban, backlog, active, done" and "unique name for
+tickets".
 
 ### REQ-FLOW-005 A step
 
@@ -188,10 +235,11 @@ One attempt at one vector.
 1. Where the vector's asset is already there, `passes` is asked first, and
    where the vector declares an evaluation whose verdict no longer stands, it
    is made again (step 4). A working session follows only where a check says
-   no, a verdict says no, the user's answer says no, or an asset is `changed`
-   and the vector declares no evaluation. An answer that is missing is not a
+   no, a verdict says no, the user's answer says no, an asset is `changed`
+   and the vector declares no evaluation, or git could not merge a file of the
+   vector's asset (REQ-FLOW-008). An answer that is missing is not a
    lack: step 6 asks for it.
-2. A working session is started, in the workspace, with its `brief`. It is a
+2. A working session is started, in the ticket's checkout, with its `brief`. It is a
    new session, of the agent the settings file names for this vector. Where
    the vector's graph function is not a single session, its inner terms are
    run in its place: `next` is asked among them until none is open.
@@ -214,14 +262,15 @@ Where the step does not close:
   stands, while `progress` says yes and the attempts the graph allows are not
   used up. A new run counts afresh.
 - The session failed. The step is made again, within the same attempts.
-- When no further attempt is made, what the graph declares for a vector that
-  cannot close follows. Where it declares nothing, the run ends as stopped.
+- When no further attempt is made, the vector the graph declares for one that
+  cannot close runs, once. The ticket it writes is taken up on the same branch
+  (REQ-FLOW-004). Where the graph declares none, the run ends as stopped.
 
 Laws:
 
 - Nothing passes from one session to the next except the workspace.
-- A session works in the workspace itself, reached by its URI, never in a
-  copy. The framework sets no limit on how a session reaches it.
+- A session works in the ticket's checkout itself, reached by its URI, never
+  in a copy of it. The framework sets no limit on how a session reaches it.
 - A change leaves every asset it does not concern exactly as it was.
 - Files a session wrote in a step that did not close, or that was interrupted,
   stay as they are. The next attempt and the next run judge them as they stand.
@@ -250,8 +299,8 @@ From: product definition, the terms "Step", "Session" and "Evaluation", and
    each answer.
 2. The user answers with the product's command for that, and starts a run
    again.
-3. The framework writes the answer in the workspace, with the content identity
-   of what it was given on.
+3. The framework writes the answer in the ticket's checkout, with the content
+   identity of what it was given on, and commits it.
 
 Laws:
 
@@ -272,9 +321,10 @@ and 4.
 
 ### REQ-FLOW-007 The event log
 
-Each governed product has one event log, in the workspace. The framework adds
-an entry for: set-up; a ticket taken up or done; a run started and how it
-ended; a session started, by vector, kind and agent; a session returned or
+Each governed product has one event log, in the workspace. Every run adds to
+it, whichever ticket it works on. The framework adds an entry for: set-up; a
+ticket pulled or merged; main taken into a branch, with the assets that
+collided; a run started and how it ended; a session started, by vector, kind and agent; a session returned or
 failed, with how long it took and what the agent reported it cost;
 a check passed or not, by name; a vector closed or left open; the user asked;
 an answer written, with its path; a commit made.
@@ -299,3 +349,39 @@ Acceptance:
   start of the later log.
 
 From: intent, model and guard rails 5 and 6.
+
+### REQ-FLOW-008 Merging a ticket's work
+
+Several tickets may be active at once, each on its own branch. Their work
+meets on main.
+
+1. Main is taken into the ticket's branch at the start of each run on the
+   ticket, and again where main has moved by the time `done` says yes.
+2. `collides` is asked. The vector that produces each asset it returns is
+   open. The merged asset is judged first, as any asset that is already there
+   (REQ-FLOW-005, step 1): by its checks, by its evaluation and, where the
+   vector declares a decision, by the user.
+3. Where git cannot merge a file by itself: in an asset, the branch's content
+   of the file stays, and the asset is built again by a working session,
+   whatever its checks say. In no asset, the run ends as stopped and names the
+   file.
+4. When `done` says yes on a branch that holds all of main, the ticket moves
+   to the done lane on the branch, and the branch is merged into main as one
+   commit that names the ticket.
+
+Laws:
+
+- The first ticket to finish is merged first. No asset is locked, and no
+  ticket is put before another.
+- The framework never decides which of two colliding changes is right.
+- Ticket files do not collide: each has a name of its own, and a branch moves
+  no ticket but its own.
+
+Acceptance:
+
+- After any merge the framework made, `done` says yes on main.
+- Scenario S11 ends as it should.
+
+From: the product owner, 18 November 2026: "the one ticket at a time should
+not be a limit, reality is now using workspaces git we can have multiple
+concurrent with merge back to main".

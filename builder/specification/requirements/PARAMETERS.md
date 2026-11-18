@@ -14,9 +14,10 @@ is a first figure of the author's, for the product owner to set.
 |---|---|---|
 | Address spaces the framework runs in | 1 | It is not distributed: no part of it runs anywhere else |
 | Users of one workspace | 1 | |
-| Sessions at work in one workspace | 1 | At any moment |
-| Runs under way in one workspace | 1 | |
-| Tickets in work | 1 | And one more, for a vector that could not close |
+| Active tickets | as the settings file says; 3 where it says nothing | Counted on main. A ticket written because a vector could not close is not counted |
+| Runs under way on one ticket | 1 | |
+| Sessions at work on one ticket | 1 | At any moment |
+| Characters of content identity in a ticket's name | 4 | |
 | Vectors in a governing graph | up to 200 | Inner vectors included |
 | Files in a workspace | up to 100,000 | Files git ignores not counted |
 | Entries in an event log | up to 100,000 | |
@@ -24,11 +25,12 @@ is a first figure of the author's, for the product owner to set.
 
 Acceptance:
 
-- While a run is under way, the framework is one process.
+- A run is one process.
 - Every figure below holds at every size in this table.
 
-From: product definition, "The framework runs within a single address space"
-and "One session works in one workspace at a time".
+From: product definition, "The framework runs within a single address space";
+the product owner, 18 November 2026: "the one ticket at a time should not be a
+limit".
 
 ### REQ-PARAM-002 What the framework's own work may cost
 
