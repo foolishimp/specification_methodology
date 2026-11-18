@@ -26,9 +26,11 @@ const two = (n: number): string => String(n).padStart(2, "0")
 export const nameFor = (root: string, text: string, now: Date): Flow<string, Fault> =>
   Effect.gen(function*() {
     const identity = yield* (yield* Git).identityOfText(root, text)
+    // The date and the time to the second come first, so names sort by when the ticket was written.
     const date = `${two(now.getFullYear() % 100)}${two(now.getMonth() + 1)}${two(now.getDate())}`
+    const time = `${two(now.getHours())}${two(now.getMinutes())}${two(now.getSeconds())}`
     const words = text.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w !== "").slice(0, 4).join("-")
-    return `${date}-${identity.slice(0, 4)}${words === "" ? "" : `-${words}`}`
+    return `${date}-${time}-${identity.slice(0, 4)}${words === "" ? "" : `-${words}`}`
   })
 
 export type Written = { readonly written: string } | { readonly there: string }
