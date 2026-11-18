@@ -75,7 +75,7 @@ of severity 1 and 2 are part of this ticket's delivery.
 
 | Item | Severity | What is wrong | Priority | Disposition | State |
 |---|---|---|---|---|---|
-| QA-01 | 1, hard stop | A session can change the governing graph, settings or definition file on main and no trespass is returned | 1 | Fix now: everything REQ-ALG-008 protects is in the trespass snapshot, wherever it lies | open: fixed for plain edits at `1153d22e0`; the fresh recheck did not verify it (three ways to blind the snapshot through git's cache, flags and ignore files); second repair in work |
+| QA-01 | 1, hard stop | A session can change the governing graph, settings or definition file on main and no trespass is returned | 1 | Fix now: everything REQ-ALG-008 protects is in the trespass snapshot, wherever it lies | fixed `1153d22e0`, `e30d6dbee`, `b28141cef`; `tests/trespass.scenario.test.ts`, `tests/trespass_content.scenario.test.ts`; first recheck failed, second repair reproduces its three counterexamples; not yet verified by a fresh recheck |
 | QA-02 | 2 | An old verdict is bound to new content when the evaluating session writes nothing | 1 | Fix now: a verdict counts only where this evaluating session wrote it | fixed `ff13ba28d`, `tests/verdict.scenario.test.ts` |
 | QA-03 | 2 | A ticket placed at a node the graph does not have is merged as done with nothing built | 1 | Fix now: the placing does not close unless the vector exists and declares an evaluation or a decision | fixed `e65185fac`, `tests/entry.scenario.test.ts` |
 | QA-04 | 2 | A merge git left unresolved is committed with its conflict markers | 1 | Fix now: never commit an unresolved merge; an edited active ticket is placed and confirmed again | fixed `d11255720`, `314158a04`, `tests/merge.scenario.test.ts` |
@@ -104,3 +104,11 @@ names its commit and the test that reproduces it.
   run takes the changed files as they are, as if the user had made the change.
   The framework reverts nothing, so the requirements have to say what follows
   a trespass.
+- Second repair of QA-01 closed at `b28141cef`: identities of protected
+  files are read from content alone, with no cache, flag, ignore file or git
+  setting. Type check, 304 tests and the compliance checks (75 modules) pass,
+  run again by the Executive. For the product owner, from decision D53 and
+  the worker's own search for ways through: a process a session leaves
+  running after its return; `AGENTS.md` and `CLAUDE.md` are not in the list
+  REQ-ALG-008 protects; a snapshot's cost follows the number of protected
+  files (0.4 seconds for 10,000), not what changed.
