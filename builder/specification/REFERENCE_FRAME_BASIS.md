@@ -64,6 +64,13 @@ A fresh reviewer checks a repair again only where the repair touches a guard
 rail, has no such test, or the first review left part of its subject
 unread. Otherwise the test verifies it.
 
+This is a rule against churn. The Executive keeps the steel thread moving:
+the thinnest build that carries scenario S1 from end to end, and then each
+scenario after it. A finding stops that work only where it is a hard stop, is
+of severity 1 or 2, or breaks the steel thread. Every other finding goes into
+the table and is repaired in a batch at the end of the phase, or put off with
+a reason. A finding of severity 3 to 5 opens no new round of review.
+
 A break of one of the intent's guard rails is a hard stop: no priority waives
 it. A phase does not close with an item of severity 1 or 2 open.
 
