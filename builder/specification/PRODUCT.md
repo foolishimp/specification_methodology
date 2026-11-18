@@ -31,10 +31,11 @@ This product adds:
   one workspace.
 - **Asset.** A declared part of the workspace, such as the requirements, the
   design or the code.
-- **Ticket.** The record of one piece of work the user asks for: a new product,
-  or a change to one. It says what is wanted and, once its first step is done,
-  at which node of the graph the work enters. It lies in one of the method's
-  three ticket lanes: waiting, in work or done.
+- **Ticket.** A work order: it says how the workspace is to be amended. The
+  simplest ticket says only that the workspace be built to the specification as
+  it stands. Any other says what is wanted, in the user's words, and, once its
+  first step is done, at which node of the graph the work enters. A ticket lies
+  in one of the method's three ticket lanes: waiting, in work or done.
 - **Session.** One start of the agent, from its start to its return. A session
   knows of earlier sessions only what is in the workspace.
 - **Step.** One attempt at one vector: a session that does the vector's work,
@@ -54,6 +55,8 @@ This product adds:
 - **Graph language.** The notation in which graphs and graph functions are
   written and published.
 - **Registry.** The published list of graph functions the framework may use.
+  It is the governed list of tasks: a ticket is carried out by tasks from this
+  list and by no others.
 - **User.** The person who sets up a governed product and says what is to be
   built or changed. Where the graph calls for a human decision, the user makes
   it.
@@ -63,11 +66,12 @@ This product adds:
 1. **Set up.** The user sets up a governed product: a workspace with a method
    release selected and the method's graph in place. The workspace may be empty
    or hold an existing system, which is left where it is.
-2. **Ask.** The user asks for work in a ticket, in their own words: a new
-   product, or a change. The first step for a ticket settles at which node it
-   enters the graph and whether it is small work, and the user confirms that.
-   The user may instead change an asset directly. Work that cannot be closed
-   comes back to the user as a ticket.
+2. **Ask.** The user asks for work in a ticket. The specification is the
+   default path of the work: the simplest ticket asks only that the workspace
+   be built to it, and it is what a run does when no other ticket waits. For
+   any other ticket, a new product or a change, the first step settles at which
+   node it enters the graph and whether it is small work, and the user confirms
+   that. Work that cannot be closed comes back to the user as a ticket.
 3. **Build.** The specification of a governed product says what that product
    should be. The rest of the workspace is what it is so far. The framework
    traverses the graph one step at a time, from the ticket's node down, until
