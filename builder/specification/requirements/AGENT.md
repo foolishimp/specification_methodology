@@ -36,7 +36,7 @@ do its work.
 
 Acceptance:
 
-- A session's working folder is the workspace itself, never a copy.
+- A session works in the workspace itself, reached by its URI, never in a copy.
 - No session is continued from an earlier one.
 
 From: product definition, the term "Session"; intent, guard rails 2, 4 and 7.

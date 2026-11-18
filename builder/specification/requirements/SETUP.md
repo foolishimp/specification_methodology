@@ -136,7 +136,8 @@ else. It reaches the workspace only by the URI the user named, to read and
 write files and to use git. The workspace may be on a mounted file system, or
 reached through a service that gives access to one, and the framework treats
 the two alike. A session is given the same URI and works in that workspace,
-never in a copy.
+never in a copy. The framework sets no limit on how a session reaches the
+workspace: an agent that can do the work through a service does so.
 
 Acceptance:
 
