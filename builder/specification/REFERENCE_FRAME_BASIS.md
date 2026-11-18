@@ -12,6 +12,20 @@ work (`standards/SDLC_DEFAULTS.md`) is selected. The method's optional
 arrangement of an Executive with workers and reviewers is not adopted: there is
 no coordinating agent and no standing arrangement of workers and reviewers.
 
+## How the product is specified and built
+
+The requirements state the product's functions as algorithms and process
+flows. Its scale, costs and limits are stated apart, as parameters.
+
+The design chooses, for each algorithm and flow, a computational algorithm
+from a prescribed set, and says why that choice meets the parameters. It
+invents none where the set has one that fits.
+
+The technology stack is bound last, in the build tenant's design. No
+specification page names one.
+
+A build is correct when it returns what each algorithm returns.
+
 ## Roles
 
 | Role | Does | Does not |

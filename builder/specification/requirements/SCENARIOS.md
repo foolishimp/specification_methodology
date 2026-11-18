@@ -6,7 +6,8 @@ REQ-VERIFY says how a scenario is run and judged.
 
 ## S1 Set up and build the smallest product
 
-- Before: the product installed from its release, and an empty folder.
+- Before: the product installed from its release, and an empty folder. The
+  user works from the command line.
 - The user: sets up a governed product in the folder, writes a ticket of one
   paragraph saying what the product is to do, starts a run, and answers each
   question, starting a run again after each answer. While a session is at work
@@ -64,10 +65,10 @@ REQ-VERIFY says how a scenario is run and judged.
   and where the repair should enter, and the answer names the same. The file
   the stand-in wrote is still there, unchanged.
 
-## S6 A second graph, the registry and an arrangement
+## S6 A second graph, the registry and an inner workflow
 
 - Before: an empty folder; a graph of three nodes that is not the method's
-  graph and has one arrangement in it; and a second copy of that graph which
+  graph and has one vector carried out through an inner workflow; and a second copy of that graph which
   names a graph function that is not in the registry.
 - The user: sets up a governed product, lists the registry, puts the second
   copy in place and starts a run, then puts the first in place and starts a

@@ -4,7 +4,7 @@
 **Status**: Deferred
 **Category**: Capability
 
-This requirement covers how the user reaches the product.
+These requirements cover how the user reaches the product and its workspace.
 
 ### REQ-INTERFACE-001 One library, instanced in four ways
 
@@ -39,3 +39,32 @@ Acceptance:
 From: the product owner, 18 November 2026: "the core is a library, that it can
 be instanced within a cli program, or an mcp program, or just pure api hence a
 service, or accessed directly through the embedded library"; intent, outcome 5.
+
+### REQ-INTERFACE-002 A workspace is named by a URI
+
+The framework reaches the workspace only by the URI the user named, to read
+and write files and to use git. The workspace may be on a mounted file system,
+or reached through a service that gives access to one, and the framework
+treats the two alike.
+
+Acceptance:
+
+- Scenario S1 ends as it should on a workspace on a mounted file system, and on
+  one reached through a service.
+
+From: the product owner, 18 November 2026: "its workspace is a URI"; intent,
+guard rails 2 and 5.
+
+### REQ-INTERFACE-003 The product is installed from a release, with instructions for users
+
+The product is installed from a release, by one command. The release holds the
+product's instructions for users: how to install it, set up a governed
+product, write a ticket, start a run, give an answer and see where the work
+stands. They assume no knowledge of the framework's source.
+
+Acceptance:
+
+- A person who has only the instructions installs the product and completes
+  scenario S1.
+
+From: goals, "First build"; intent, outcome 5.

@@ -4,12 +4,32 @@
 **Status**: Deferred
 **Category**: Capability
 
-These requirements cover the graph language: the notation in which graphs and
-graph functions are written and published.
+These requirements cover the graph language: the notation in which graph
+functions are written and published, and the registry that lists them.
 
-### REQ-GRAPH-001 A graph is declared in the graph language
+### REQ-GRAPH-001 A graph function is a term, and a graph is a graph function
 
-A graph declares its nodes and its vectors. For each vector it declares:
+A graph function is written as one of four terms:
+
+- **a vector**: one transition between two nodes, done by one session;
+- **a sequence**: terms one after another, in the order written;
+- **a workflow**: nodes, and the vectors between them;
+- **a reference**: the name of a graph function in the registry.
+
+A term may hold other terms. The governing graph of a product is the outermost
+graph function. The order the graph declares is the order in which its terms
+are written. The graph language has no other term, and none that runs two
+sessions at once.
+
+Acceptance:
+
+- The method's graph is written in these terms, with nothing left to the
+  framework's code.
+
+From: product definition, the terms "Graph language" and "Higher-order graph
+function"; intent, model, "The graph carries the method."
+
+### REQ-GRAPH-002 What a vector declares
 
 - the assets it needs and the asset it produces;
 - what must be true of the result;
@@ -20,25 +40,19 @@ A graph declares its nodes and its vectors. For each vector it declares:
 - whether it ends in a decision by the user;
 - the condition under which it applies, where it has one, as a check on the
   workspace;
-- the vector that runs when it cannot close, where there is one.
+- the vector that runs when it cannot close, where there is one;
+- whether it is the first vector for a ticket. A graph has at most one.
 
-A vector's work is done by a session. A vector whose condition does not hold
-does not apply: it is neither open nor closed, and takes no part in a run. A
-graph may also declare one vector as the first for a ticket (REQ-CHANGE-003).
+A given asset is one no vector produces, such as a ticket the user writes.
 
-Acceptance:
+From: product definition, the terms "Step", "Evaluation" and "Check".
 
-- The method's graph is written in the graph language with nothing left to the
-  framework's code.
+### REQ-GRAPH-003 An asset is declared by where it is in the workspace
 
-From: product definition, the terms "Step", "Evaluation" and "Graph language".
-
-### REQ-GRAPH-002 An asset is declared by where it is in the workspace
-
-A node names its asset by the place of that asset in the workspace. An asset
-has one content identity, whatever its size. Files that git is set to ignore
-are no part of an asset. The state a node asks for is what the checks of the
-vector that produces the asset establish.
+A node names its asset by the place of that asset in the workspace, and the
+state the asset must be in. That state is what the checks of the vector that
+produces the asset establish. An asset has one content identity, whatever its
+size.
 
 Acceptance:
 
@@ -48,12 +62,12 @@ Acceptance:
 From: product definition, the terms "Asset" and "Content identity"; intent,
 guard rail 5.
 
-### REQ-GRAPH-003 A graph is data
+### REQ-GRAPH-004 A graph is data
 
-Adding a graph or changing one needs no change to the framework's code. What a
-step means, when it is done and what follows it are declared in the graph. The
-framework's code holds no rule about a particular node, vector, asset or
-governed product.
+A graph is a file of data that a person can read. Adding a graph or changing
+one needs no change to the framework's code. What a step means, when it is done
+and what follows it are declared in the graph. The framework's code holds no
+rule about a particular node, vector, asset or governed product.
 
 Acceptance:
 
@@ -63,17 +77,31 @@ Acceptance:
 
 From: intent, model, "The graph carries the method."
 
-### REQ-GRAPH-004 A graph is checked before it is used
+### REQ-GRAPH-005 Every graph function is listed in the registry
 
-The framework checks a graph before using it and refuses one that is not well
-formed. A graph is well formed when every asset a vector needs is either
-produced by another vector or declared as given, every check names something
-the framework can run, and every graph function it names is in the registry. A
-given asset is one no vector produces, such as a ticket the user writes.
+Each graph function has one entry in the registry: its name, what it needs and
+produces, and what it is for, in one sentence. The framework uses no graph
+function that is not listed. A graph names a graph function and does not hold a
+copy of one. A graph function holds no code that the framework executes. The
+user can list the registry and read each entry.
 
 Acceptance:
 
-- A graph that fails any of the three is refused, with the reason, before a
-  step runs.
+- No two entries have the same name.
+- From the list alone, a person can say what each graph function is for.
 
-From: intent, guard rail 1.
+From: product definition, the terms "Graph function" and "Registry"; intent,
+outcome 5.
+
+### REQ-GRAPH-006 An outer vector is closed only by its own checks
+
+Where a vector is carried out through inner terms, each inner vector has its
+own checks, and each of its steps appears in the event log as any other. The
+outer vector is still closed only by its own checks.
+
+Acceptance:
+
+- Inner terms that run to their end without the outer vector's checks passing
+  leave the outer vector open.
+
+From: intent, guard rail 3.

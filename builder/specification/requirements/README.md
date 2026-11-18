@@ -5,20 +5,19 @@ Requirements are decomposed from [the product definition](../PRODUCT.md) and
 the method's word for an obligation that is not yet in force. None is accepted
 until the product owner accepts it.
 
+The product's functions are stated as algorithms and process flows. How much,
+how fast and for how many is stated apart, as parameters. No page names a
+technology stack: that is bound last, in the build
+([how work is done](../REFERENCE_FRAME_BASIS.md)).
+
 | Family | File | Covers |
 |---|---|---|
-| REQ-SETUP-* | [SETUP.md](SETUP.md) | Installing the product and setting up a governed product |
-| REQ-BUILD-* | [BUILD.md](BUILD.md) | Traversing the graph, one step at a time |
-| REQ-AGENT-* | [AGENT.md](AGENT.md) | Starting a session of the agent and taking its return |
-| REQ-CHANGE-* | [CHANGE.md](CHANGE.md) | Asking for work in a ticket, and building a change |
-| REQ-RESUME-* | [RESUME.md](RESUME.md) | Going on after an interruption |
-| REQ-SHOW-* | [SHOW.md](SHOW.md) | Showing where the work stands |
-| REQ-GRAPH-* | [GRAPH-LANGUAGE.md](GRAPH-LANGUAGE.md) | The graph language |
-| REQ-REGISTRY-* | [REGISTRY.md](REGISTRY.md) | The registry of graph functions |
-| REQ-HOG-* | [HIGHER-ORDER.md](HIGHER-ORDER.md) | Higher-order graph functions |
-| REQ-LOG-* | [EVENT-LOG.md](EVENT-LOG.md) | The event log |
+| REQ-ALG-* | [ALGORITHMS.md](ALGORITHMS.md) | What the product decides, as twelve algorithms |
+| REQ-FLOW-* | [FLOWS.md](FLOWS.md) | What happens and in what order: set-up, a run, a ticket, a step, a question, the event log |
+| REQ-PARAM-* | [PARAMETERS.md](PARAMETERS.md) | Every number: scale, cost and limits |
+| REQ-GRAPH-* | [GRAPH-LANGUAGE.md](GRAPH-LANGUAGE.md) | The graph language and the registry |
 | REQ-METHOD-* | [METHOD-GRAPH.md](METHOD-GRAPH.md) | The method's own work as a graph |
+| REQ-INTERFACE-* | [INTERFACE.md](INTERFACE.md) | The library and the four ways it is instanced; the workspace; installing |
 | REQ-VERIFY-* | [VERIFICATION.md](VERIFICATION.md) | How the product is shown to work |
-| REQ-INTERFACE-* | [INTERFACE.md](INTERFACE.md) | The four ways the library is instanced |
 
 The scenarios are in [SCENARIOS.md](SCENARIOS.md).

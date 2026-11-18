@@ -51,3 +51,19 @@ Acceptance:
   reaches the same verdict.
 
 From: intent, outcome 3.
+
+### REQ-VERIFY-004 Each algorithm is tested by its value
+
+Each algorithm in [ALGORITHMS.md](ALGORITHMS.md) is tested apart from any
+session: for stated inputs, the product returns the stated output. The stated
+outputs are worked out by hand from the requirement, not taken from the
+product.
+
+Acceptance:
+
+- For each algorithm there is at least one such test for each of its laws.
+- A second build of the product, on another stack, passes the same tests
+  unchanged.
+
+From: intent, guard rail 1; the product owner, 18 November 2026, on building by
+algorithms, parameters and a bind.

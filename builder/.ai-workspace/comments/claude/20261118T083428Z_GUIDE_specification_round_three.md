@@ -1,0 +1,77 @@
+# Guide to the specification draft, round three
+
+**Type:** GUIDE. Commentary for the product owner's review, not law.
+**Author:** claude (Fable 5.2) · 18 November 2026
+Replaces the guide to round two for the requirements. That guide's table of the
+owner's words from earlier months still holds.
+
+**This round proposes changes to the product definition.** They are in four
+commits that touch nothing else: `3b8a0de1e` and `dc2218310` (one library,
+instanced four ways), `79753d233` (a single address space; the workspace named
+by a URI) and `d556398bc` (a ticket is a work order; the simplest ticket). The
+three commits of round two also stand. The intent is unchanged. Nothing is
+accepted on the owner's behalf.
+
+## What changed
+
+The requirements are restated in the shape the owner set on 18 November: the
+product's functions as algorithms and process flows, every number on one page
+of parameters, and no technology stack named. There are 41 requirements in 7
+families and 10 scenarios, in 8,037 words. Round two had 51 in 13 families, in
+8,532.
+
+| Was | Is now |
+|---|---|
+| Build, Change, Resume, Show, Agent | [ALGORITHMS.md](../../../specification/requirements/ALGORITHMS.md): twelve algorithms, and [FLOWS.md](../../../specification/requirements/FLOWS.md): seven flows |
+| Set-up, Event log | Flows 2 and 7 |
+| Numbers inside sentences | [PARAMETERS.md](../../../specification/requirements/PARAMETERS.md) |
+| Graph language, Registry, Higher-order | One family. A graph function is one of four terms, and a graph is a graph function |
+| The method's graph, Verification, Scenarios | Kept. One requirement added: each algorithm is tested by its value |
+
+## The owner's words of 18 November, and where each is carried
+
+| His words | Carried by |
+|---|---|
+| "a core library and shell functions accessed through the 3 interfaces"; "instanced within a cli program, or an mcp program, or just pure api hence a service, or accessed directly through the embedded library" | REQ-INTERFACE-001 |
+| "cli could be the boot strap initially" | Goal 3; REQ-INTERFACE-001 |
+| "it runs within a single address space, its not distributed its workspace is a URI" | REQ-PARAM-001; REQ-INTERFACE-002 |
+| "if an agent could do the work through an mcp service, why limit it" | REQ-FLOW-005, laws |
+| "a ticket is like a work order on how to amend the workspace"; "the simplest ticket would be to build the workspace to current spec" | REQ-FLOW-004; REQ-ALG-010 |
+| "the specification is the default execution path" | REQ-FLOW-003; REQ-ALG-011 |
+| "the graph functions present a governed task list" | REQ-GRAPH-001 and 005 |
+| "define the application (aka business functions) as algorithms and process flows" | The algorithm and flow families |
+| "identify the parameters of the business architecture" | The parameter family |
+| "a prescribed set of computational algorithms, and then do a three way bind" | The page on how work is done; the design, which is not yet written |
+
+## Decisions that are the owner's
+
+The twelve defaults of round two still await a ruling. Round three adds these.
+Each is mine.
+
+| Default | Where | Why it is open |
+|---|---|---|
+| A graph is itself a graph function, and there are four terms: a vector, a sequence, a workflow, a reference | REQ-GRAPH-001 | The 5.0 graph language has seven terms. I left out batch, which runs sessions side by side, and retry, which the draft carries as the attempts a vector declares |
+| The framework writes the simplest ticket as a file | REQ-FLOW-004 | So that "what a ticket changed" covers every run. He said what the simplest ticket is, not that it is a file |
+| A refusal is told apart from a failure: a refusal is not tried again | REQ-FLOW-001 and 005 | From his calculus page. He has not said it for this product |
+| Every number on the parameter page | REQ-PARAM-001 to 003 | First figures of mine |
+| The product page says the registry "is the governed list of tasks" | Product page, the term "Registry" | My weakest wording; I would take it out |
+| The intent says "the folder that holds the product"; the product page now says a workspace is named by a URI | Intent, model | I read a folder reached by a URI as a folder. The sentence is his to change |
+
+## Not done
+
+- **The loans.** The owner set the boundary for the graph language on 18
+  November: the language core of the 5.0 TypeScript source and its small shared
+  kit, about 4,800 lines, and not its executor. I have read its construct
+  names and sizes, not its bodies.
+- **The design.** The choice of computational algorithms and the stack belongs
+  to the build tenant. TypeScript is my recommendation there.
+- **The method.** The owner means to amend the method himself. My proposal for
+  that is in `specification_methodology/v3/.ai-workspace/comments/claude/`.
+
+## Limits
+
+- The author is a Claude model. The review of this round is recorded beside
+  this guide when it is done.
+- The method's graph is still the six steps of round two. Whether it should
+  itself follow the algorithms-and-bind shape for the products it builds is
+  not settled.
