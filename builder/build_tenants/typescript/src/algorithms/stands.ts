@@ -7,6 +7,7 @@
  * @uses C8 C10 C7 C3 C4 C5 C6
  * @is REQ-ALG-012
  */
+import type { Step } from "../kit/append_only_log.js"
 import { firstMatch, type Rule } from "../kit/first_match.js"
 import { covers, type Vector } from "../graph/terms.js"
 import { nodesOf } from "../graph/walk.js"
@@ -47,7 +48,7 @@ export function startOfLog(): LogFold {
 }
 
 /** One step of the fold. An entry it does not know is passed over and left as it is. */
-export function logStep(fold: LogFold, entry: LogEntry): LogFold {
+export const logStep: Step<LogFold, LogEntry> = (fold, entry) => {
   const ticket = entry.ticket
   if (ticket === undefined) return fold
   const runs = fold.get(ticket) ?? { sessions: [], attempts: {} }

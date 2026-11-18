@@ -16,12 +16,15 @@ import * as Effect from "effect/Effect"
 import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner"
 import { supervise } from "./supervised_child.js"
 
+/** Content identities by path. */
+export type IdentityMap = ReadonlyMap<string, string>
+
 /** The identity of every file and folder of a folder, files git ignores left out. */
 export interface Identities {
   /** The identity of the folder itself. */
   readonly root: string
   /** By path relative to the folder: each file and each folder below it. */
-  readonly identities: ReadonlyMap<string, string>
+  readonly identities: IdentityMap
   /** The paths of the files alone, in git's order. */
   readonly files: readonly string[]
 }

@@ -21,10 +21,11 @@ const tenant = resolve(dirname(fileURLToPath(import.meta.url)), "..")
 const root = resolve(process.argv[2] ?? tenant)
 
 // Entries of the set not yet built. Each is removed from this list when its kit module is written.
-const NOT_YET_BUILT = new Set(["C1", "C10", "C11", "C12", "C13", "C15"])
+const NOT_YET_BUILT = new Set([])
 
 // Layers of section 3, top down. A module imports only from its own layer or one above it.
-const LAYERS = ["kit", "graph", "algorithms", "flows", "programs"]
+// The graph language, the services and the library are layers this build adds (DECISIONS.md).
+const LAYERS = ["kit", "graph", "algorithms", "services", "flows", "library", "programs"]
 
 // The parts of Effect of section 4, by import path. Each path was checked against
 // the exports of the pinned release (effect and @effect/platform-node 4.1.4).
@@ -43,9 +44,38 @@ const EFFECT_PARTS = [
   "@effect/platform-node/NodeFileSystem",
   "@effect/platform-node/NodePath",
   "@effect/platform-node/NodeChildProcessSpawner",
-  "@effect/platform-node/NodeServices"
+  "@effect/platform-node/NodeServices",
+  "@effect/platform-node/NodeRuntime" // the Node runtime
 ]
+// Parts of Effect a module needs that section 4 does not list, each recorded in
+// DECISIONS.md under "Needed, not in section 4", with the one entry of the kit
+// that may use it.
+const NEEDED_NOT_IN_SECTION_4 = new Map([["effect/Stream", "C12"]])
 const partOfEffect = (spec) => EFFECT_PARTS.some((p) => spec === p || spec.startsWith(`${p}/`))
+
+// The parts of Effect each entry of the kit may use: the platform module whose one
+// wrapping it is, and the effect type. Every other entry uses nothing of Effect.
+const KIT_EFFECT = {
+  C14: SCHEMA,
+  C12: ["effect/Effect", "effect/process/ChildProcess", "effect/process/ChildProcessSpawner", "effect/Stream"],
+  C1: ["effect/Effect", "effect/process/ChildProcessSpawner"],
+  C13: ["effect/Effect", "effect/process/ChildProcessSpawner"],
+  C10: ["effect/Effect", "effect/FileSystem"],
+  C11: ["effect/Effect", "effect/FileSystem"],
+  C15: ["effect/Effect", "effect/FileSystem"]
+}
+const kitUsers = Object.keys(KIT_EFFECT).join(", ")
+
+// The parts of Effect each layer above the kit may use.
+const LAYER_EFFECT = {
+  services: ["effect/Effect", "effect/Context", "effect/Layer", "effect/FileSystem", "effect/process/ChildProcessSpawner"],
+  flows: ["effect/Effect"],
+  library: ["effect/Effect", "effect/Layer", "effect/Path", "@effect/platform-node/NodeServices"],
+  programs: ["effect/Effect", "effect/cli", "@effect/platform-node/NodeServices", "@effect/platform-node/NodeRuntime"]
+}
+
+// The services of section 4, one for each kind of effect of REQ-FLOW-001.
+const SERVICES = ["Sessions", "Checks", "Files", "Git", "EventLog", "Hold", "Questions"]
 const isEffect = (spec) => spec === "effect" || spec.startsWith("effect/") || spec.startsWith("@effect/")
 
 // Calls that belong to the lossless encoding (C14) and nowhere else in src.
@@ -87,7 +117,8 @@ function filesUnder(dir) {
 const lineOf = (text, index) => text.slice(0, index).split("\n").length
 
 function headerOf(text) {
-  const m = /^\s*\/\*\*([\s\S]*?)\*\//.exec(text)
+  // A program may start with the line that names its interpreter.
+  const m = /^(?:#![^\n]*\n)?\s*\/\*\*([\s\S]*?)\*\//.exec(text)
   if (m === null) return undefined
   const tag = (name) => {
     const t = new RegExp(`@${name}\\b([^\\n]*)`).exec(m[1])
@@ -172,7 +203,7 @@ for (const [file, m] of modules) {
       for (const e of h.uses ?? []) if (!SET.has(e)) fail(file, 1, `uses ${e}, which is not an entry of the set`)
       if (h.is === undefined || h.is.length === 0) fail(file, 1, "names no requirement it is (@is)")
       for (const r of h.is ?? []) if (!REQUIREMENTS.has(r)) fail(file, 1, `is ${r}, which no requirement names`)
-      const family = { graph: "REQ-GRAPH-", algorithms: "REQ-ALG-", flows: "REQ-FLOW-" }[m.layer]
+      const family = { graph: "REQ-GRAPH-", algorithms: "REQ-ALG-", services: "REQ-FLOW-", flows: "REQ-FLOW-", library: "REQ-INTERFACE-", programs: "REQ-INTERFACE-" }[m.layer]
       if (family !== undefined && !(h.is ?? []).some((r) => r.startsWith(family))) {
         fail(file, 1, `a module in ${m.layer} is one of the ${family}* requirements`)
       }
@@ -191,7 +222,7 @@ for (const [file, m] of modules) {
 
   for (const { spec, line } of m.imports) {
     if (inTests) {
-      const allowed = spec.startsWith(".") || spec === "vitest" || spec === "@effect/vitest" || spec.startsWith("node:")
+      const allowed = spec.startsWith(".") || spec === "vitest" || spec === "@effect/vitest" || spec.startsWith("node:") || partOfEffect(spec)
       if (!allowed) fail(file, line, `a test imports "${spec}", which is neither the product's own nor its test runner`)
       continue
     }
@@ -202,11 +233,18 @@ for (const [file, m] of modules) {
         fail(file, line, `imports "${spec}", outside the layers of the product`)
       } else if (LAYERS.indexOf(to) > LAYERS.indexOf(m.layer)) {
         fail(file, line, `${m.layer} imports from ${to}, a layer below it`)
+      } else if (m.layer === "programs" && to !== "library") {
+        fail(file, line, `a program imports from ${to}: a program passes commands to the library and holds nothing else of the product`)
       }
       continue
     }
     if (!isEffect(spec)) {
       fail(file, line, `imports "${spec}": only the product's own modules and the parts of Effect in section 4 are allowed`)
+      continue
+    }
+    const needed = NEEDED_NOT_IN_SECTION_4.get(spec)
+    if (needed !== undefined) {
+      if (h?.carries?.[0] !== needed) fail(file, line, `imports "${spec}", which is not a part of Effect in section 4; it is needed by ${needed} alone`)
       continue
     }
     if (!partOfEffect(spec)) {
@@ -217,10 +255,49 @@ for (const [file, m] of modules) {
     else if (m.layer === "graph") fail(file, line, `the graph language imports "${spec}": it reads and writes through C14`)
     else if (m.layer === "kit") {
       const entry = h?.carries?.[0]
-      if (entry === "C14" ? !SCHEMA.includes(spec) : !NOT_YET_BUILT.has(entry)) {
-        fail(file, line, `the module of ${entry} imports "${spec}"; of the kit built so far only C14 uses Effect, and only its schema module`)
+      const may = KIT_EFFECT[entry]
+      if (may === undefined) {
+        fail(file, line, `the module of ${entry} imports "${spec}"; of the kit only ${kitUsers} use Effect, each the part that it wraps`)
+      } else if (!may.includes(spec)) {
+        fail(file, line, `the module of ${entry} imports "${spec}", which is not the part of Effect it wraps`)
       }
+    } else if (LAYER_EFFECT[m.layer] !== undefined && !LAYER_EFFECT[m.layer].includes(spec)) {
+      fail(file, line, m.layer === "flows"
+        ? `a flow imports "${spec}": a flow is composed from the services and uses no platform module`
+        : `${m.layer} imports "${spec}", which is not a part of Effect that layer uses`)
     }
+  }
+
+  // Only C12 starts a process, and only C1 and C13 start git.
+  if (!inTests) {
+    const entry = h?.carries?.[0]
+    m.text.split("\n").forEach((text, i) => {
+      if (/^\s*(\*|\/\/)/.test(text)) return
+      if (/["']git["']/.test(text) && entry !== "C1" && entry !== "C13") fail(file, i + 1, "names the program git; only C1 and C13 start git")
+      if (/\bChildProcess\.make\b|\.spawn\(/.test(text) && entry !== "C12") fail(file, i + 1, "starts a process; only C12 starts one")
+    })
+  }
+
+  // A flow's type names only the services of section 4: every flow is typed as a Flow.
+  if (m.layer === "flows") {
+    const parts = m.text.split(/^(?=export )/m)
+    let at = 0
+    for (const part of parts) {
+      const head = /^export const (\w+)\b([\s\S]*?)=>\s*(\S+)/.exec(part)
+      if (head !== null && head[3].startsWith("Effect.") && !/:\s*Flow</.test(head[2])) {
+        fail(file, lineOf(m.text, at), `the flow ${head[1]} is not typed as a Flow, whose type names only the services of section 4`)
+      }
+      at += part.length
+    }
+  }
+
+  // The library's public surface holds nothing of Effect in its types.
+  if (m.layer === "library") {
+    m.text.split("\n").forEach((text, i) => {
+      if (/^export /.test(text) && /\b(Effect|Layer|Context)\b/.test(text.split("=>")[0] ?? "")) {
+        fail(file, i + 1, "an export of the library names Effect in its type; the public surface is plain functions that return promises")
+      }
+    })
   }
 
   // The encoding's calls are made by the module of C14 alone.
@@ -238,6 +315,18 @@ for (const a of ALGORITHMS) {
   const m = modules.get(file)
   if (m === undefined) fail(join(srcDir, "algorithms"), 0, `${a.id} ${a.name} has no module`)
   else if (!(m.header?.is ?? []).includes(a.id)) fail(file, 1, `the module of ${a.name} does not name ${a.id} in @is`)
+}
+
+// The services a flow may use are the services of section 4, and no other.
+const servicesFile = join(srcDir, "services", "services.ts")
+if (modules.has(servicesFile)) {
+  const text = modules.get(servicesFile).text
+  const union = /^export type Services =([^\n]*)$/m.exec(text)
+  const named = union === null ? [] : union[1].split("|").map((w) => w.trim()).filter((w) => w !== "")
+  if (named.slice().sort().join(" ") !== SERVICES.slice().sort().join(" ")) {
+    fail(servicesFile, 1, `the services a flow may use are ${named.join(", ") || "not named"}, not those of section 4: ${SERVICES.join(", ")}`)
+  }
+  if (!/^export type Flow<A, E = never> = Effect\.Effect<A, E, Services>$/m.test(text)) fail(servicesFile, 1, "the type of a flow does not name the services and nothing else")
 }
 
 for (const b of breaks) console.log(b)

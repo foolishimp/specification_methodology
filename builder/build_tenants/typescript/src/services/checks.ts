@@ -9,7 +9,7 @@
  * Finding the names a `traced` check follows is a pattern search in text,
  * which is not in the prescribed set (DECISIONS.md, N4).
  *
- * @uses C12 C4 C14 C5
+ * @uses C1 C3 C4 C5 C12 C14
  * @is REQ-FLOW-001 REQ-FLOW-005 REQ-ALG-004 REQ-METHOD-005
  */
 import * as Context from "effect/Context"

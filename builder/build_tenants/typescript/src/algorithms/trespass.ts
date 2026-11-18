@@ -6,6 +6,7 @@
  * @uses C2 C1 C5 C6
  * @is REQ-ALG-008
  */
+import type { IdentityMap } from "../kit/content_addressing.js"
 import { difference, paths } from "../kit/map_difference.js"
 import { covers, type Vector } from "../graph/terms.js"
 import { nodesOf, vectorsOf } from "../graph/walk.js"
@@ -33,8 +34,8 @@ export interface Session {
   /** The path of the branch's ticket, where there is one. */
   readonly ticket?: string
   /** The identity of each file at the session's start and at its return, by path (C1). */
-  readonly start: ReadonlyMap<string, string>
-  readonly end: ReadonlyMap<string, string>
+  readonly start: IdentityMap
+  readonly end: IdentityMap
 }
 
 export function trespass(s: Session): readonly string[] {

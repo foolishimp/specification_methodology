@@ -9,7 +9,7 @@
  * `.stdo-builder/local/`: the event log, what the checks found, the briefs,
  * the holds, git's index of identities and the tickets' checkouts.
  *
- * @uses C14 C5 C6 C7 C8 C3 C4
+ * @uses C14 C5 C6 C7 C3 C4
  * @is REQ-FLOW-001 REQ-FLOW-002 REQ-FLOW-004 REQ-INTERFACE-002
  */
 import * as Effect from "effect/Effect"

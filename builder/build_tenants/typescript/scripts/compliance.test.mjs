@@ -28,6 +28,14 @@ const tree = {
     '/**\n * @uses C2\n * @is REQ-ALG-001\n */\nimport { a } from "../kit/a.js"\nimport * as Effect from "effect/Effect"\nimport pad from "left-pad"\nexport const i = [a, Effect, pad]\n',
   "src/algorithms/next.ts": "export const n = 1\n",
   "src/algorithms/open.ts": "/**\n * @uses C99\n * @is REQ-ALG-099\n */\nexport const o = 1\n",
+  "src/flows/f.ts":
+    '/**\n * @uses C2\n * @is REQ-FLOW-003\n */\nimport { a } from "../kit/a.js"\nimport * as Effect from "effect/Effect"\nimport * as Layer from "effect/Layer"\nexport const f = (x: string) =>\n  Effect.gen(function*() { return x + a })\nexport const l = Layer\n',
+  "src/programs/p.ts": '/**\n * @uses C2\n * @is REQ-INTERFACE-001\n */\nimport { f } from "../flows/f.js"\nexport const p = f\n',
+  "src/services/s.ts":
+    '/**\n * @uses C2\n * @is REQ-FLOW-001\n */\nimport { a } from "../kit/a.js"\nimport * as Stream from "effect/Stream"\nexport const s = ["git", a, Stream]\n',
+  "src/services/services.ts": '/**\n * @uses C2\n * @is REQ-FLOW-001\n */\nimport { a } from "../kit/a.js"\nexport type Services = Files | Git\nexport const x = a\n',
+  "src/library/lib.ts":
+    '/**\n * @uses C2\n * @is REQ-INTERFACE-001\n */\nimport { a } from "../kit/a.js"\nimport * as Effect from "effect/Effect"\nexport const run = (): Effect.Effect<number> => Effect.succeed(a)\n',
   "tests/t.test.ts": '/**\n * @uses C2\n * @is REQ-VERIFY-004\n */\nimport { a } from "../src/kit/a.js"\nimport pad from "left-pad"\nexport const t = [a, pad]\n'
 }
 
@@ -68,11 +76,27 @@ describe("the design's checks (section 6)", () => {
     says('src/algorithms/identity.ts:7, imports "left-pad": only the product\'s own modules and the parts of Effect in section 4 are allowed')
     says('tests/t.test.ts:6, a test imports "left-pad", which is neither the product\'s own nor its test runner')
     says(
-      'src/kit/e.ts:2, the module of C3 imports "effect/Effect"; of the kit built so far only C14 uses Effect, and only its schema module'
+      'src/kit/e.ts:2, the module of C3 imports "effect/Effect"; of the kit only C14, C12, C1, C13, C10, C11, C15 use Effect, each the part that it wraps'
     )
+    says('src/services/s.ts:6, imports "effect/Stream", which is not a part of Effect in section 4; it is needed by C12 alone')
+    says('src/flows/f.ts:7, a flow imports "effect/Layer": a flow is composed from the services and uses no platform module')
     says('src/graph/k.ts:6, imports "effect", which is not a part of Effect in section 4')
     says('src/graph/k.ts:7, imports "@effect/platform-node/NodeHttpServer", which is not a part of Effect in section 4')
     expect(lines.some((l) => l.startsWith("src/kit/f.ts"))).toBe(false)
+  })
+  it("a program holds nothing but the passing of commands to the library", () => {
+    says("src/programs/p.ts:5, a program imports from flows: a program passes commands to the library and holds nothing else of the product")
+  })
+  it("only C12 starts a process, and only C1 and C13 start git", () => {
+    says("src/services/s.ts:7, names the program git; only C1 and C13 start git")
+  })
+  it("a flow's type names only the services of section 4", () => {
+    says("src/flows/f.ts:8, the flow f is not typed as a Flow, whose type names only the services of section 4")
+    says("src/services/services.ts:1, the services a flow may use are Files, Git, not those of section 4: Sessions, Checks, Files, Git, EventLog, Hold, Questions")
+    says("src/services/services.ts:1, the type of a flow does not name the services and nothing else")
+  })
+  it("the library's public surface holds nothing of Effect in its types", () => {
+    says("src/library/lib.ts:7, an export of the library names Effect in its type; the public surface is plain functions that return promises")
   })
   it("the algorithms import nothing of Effect", () => {
     says('src/algorithms/identity.ts:6, an algorithm imports "effect/Effect": the algorithms import nothing of Effect')

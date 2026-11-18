@@ -35,6 +35,7 @@ export interface LogEntry {
   readonly ticket?: string
   readonly vector?: string
   readonly kind?: string
+  readonly check?: string
   readonly ending?: string
   readonly why?: string
   readonly commit?: string
@@ -222,3 +223,13 @@ export const testsPass = (ws: Workspace): boolean => {
     return false
   }
 }
+
+/** S1 from the start to the work done, with no second run. */
+export async function s1Whole(ws: Workspace, fixtures: string): Promise<{ readonly said: Said[]; readonly ticket: string }> {
+  const got = await s1ToRequirements(ws, fixtures)
+  const said = [...got.said, await ws.run(fixtures), await ws.answer("yes"), await ws.run(fixtures)]
+  return { said, ticket: got.ticket }
+}
+
+/** The entries of the log from the one at `from` on. */
+export const since = (log: readonly LogEntry[], from: number): readonly LogEntry[] => log.slice(from)

@@ -36,7 +36,10 @@ export const exists = (file: string): Effect.Effect<boolean, never, FileSystem.F
   })
 
 /** One pass over the whole entries, in the order added: `step` is given the running result and each entry. Undefined when there is no log. */
-export const fold = <R>(file: string, start: R, step: (running: R, entry: string) => R): Effect.Effect<R | undefined, LogRefused, FileSystem.FileSystem> =>
+/** One step of a fold: the running result and the next entry give the next result. */
+export type Step<R, E = string> = (running: R, entry: E) => R
+
+export const fold = <R>(file: string, start: R, step: Step<R>): Effect.Effect<R | undefined, LogRefused, FileSystem.FileSystem> =>
   Effect.gen(function*() {
     const fs = yield* FileSystem.FileSystem
     if (!(yield* exists(file))) return undefined

@@ -6,9 +6,10 @@
  * @uses C1
  * @is REQ-ALG-001
  */
+import type { IdentityMap } from "../kit/content_addressing.js"
 import type { Node } from "../graph/terms.js"
 
 /** The asset's identity: that of the file or folder at its place, or undefined when nothing is there. */
-export function identity(asset: Node, tree: ReadonlyMap<string, string>): string | undefined {
+export function identity(asset: Node, tree: IdentityMap): string | undefined {
   return tree.get(asset.place)
 }

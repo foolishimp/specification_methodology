@@ -6,12 +6,12 @@ product owner's acceptance, not law.
 
 ## Where things are
 
-- D1. Layers, top down: `kit`, `graph`, `algorithms`, then `flows` and `programs`. A module imports from its own layer or one above; an algorithm may use another (design §3: `open` is "by `passes`").
+- D1. Layers, top down: `kit`, `graph`, `algorithms`, `services`, `flows`, `library`, `programs`. A module imports from its own layer or one above; an algorithm may use another (design §3: `open` is "by `passes`"). The services are carried out by kit modules (design §4); the library is the public surface; a program imports the library alone.
 - D2. `src/graph/` is the graph language (REQ-GRAPH-001 to 006). `src/method/` holds data only: the method's graph and registry.
-- D3. `tests/` and `scripts/` sit beside `src/`, where the pinned `tsconfig.json` and `package.json` put them. Tests may import vitest and Node's own modules; the import rules bind `src/`.
-- D4. Only the C14 module imports Effect, by the deep paths `effect/Schema` and `effect/SchemaIssue`; the bare `effect` path is refused. Only it calls `JSON.parse`, `JSON.stringify` and the schema's decoders and encoders (design §4, §6).
+- D3. `tests/` and `scripts/` sit beside `src/`, where the pinned `tsconfig.json` and `package.json` put them. Tests may import vitest, Node's own modules and the parts of Effect in §4; the import rules bind `src/`.
+- D4. In the kit, C14 imports Effect's schema module alone; C1, C10 to C13 and C15 import the effect type and the one platform module each wraps; the rest import nothing of Effect. Deep paths only; the bare `effect` path is refused. Only C14 calls `JSON.parse`, `JSON.stringify` and the schema's decoders and encoders (design §4, §6).
 - D5. Header of a module: `@carries Cn` in the kit; elsewhere `@uses` (entries of the set) and `@is` (requirement names). `@uses` names every entry the module imports directly and only entries reachable through its imports, except entries not yet built (design §6).
-- D30. The checks of design §6 are `scripts/compliance.mjs`, tested by `scripts/compliance.test.mjs`. They read the set from design §1 and the requirements from their headings, and check `src/` and the headers of `tests/`. A graph module names a REQ-GRAPH requirement: the graph language is neither an algorithm nor a flow. The check on a flow's type waits for the flows. The allowed Effect paths are those of §4 found in the pinned release; the bare package paths are refused.
+- D30. The checks of design §6 are `scripts/compliance.mjs`, tested by `scripts/compliance.test.mjs`. They read the set from design §1 and the requirements from their headings, and check `src/` and the headers of `tests/`. A graph module names a REQ-GRAPH requirement: the graph language is neither an algorithm nor a flow. The allowed Effect paths are those of §4 found in the pinned release; the bare package paths are refused. D49 lists the checks added with the flows.
 
 ## The graph language
 
@@ -50,13 +50,47 @@ product owner's acceptance, not law.
 - D28. Small work: the decisions on the intent and the product definition are asked only where the ticket does not say `small: yes`. The answer then given on the requirements is also to be written as the answer of each needed vector whose decision was not asked ("that answer is given on all three"); the answer flow of phase 2 does this (REQ-METHOD-003).
 - D29. The tests run by `sh build_tenants/main/tests/run.sh`, which the tests vector's result requires. The framework reads the ticket field `enters` for the node the work enters at (REQ-METHOD-004, REQ-FLOW-004).
 
+## The services and the flows
+
+- D32. C11 is a file holding the holder's process id, made by exclusive create. A hold whose process has ended is taken. "The OS releases it" is met by that check: after a kill the file remains and the hold does not (REQ-FLOW-003).
+- D33. Identities (C1) and branches, checkouts, commits, merges and change counts (C13) start git through C12; no other module starts a process. The framework commits as "STDO Builder", with the user's hooks and signing turned off (REQ-FLOW-001, 008).
+- D34. Tracked under `.stdo-builder/`: `settings.json`, `graph.json`, `registry.json`, `answers/<vector>.json`, `given/<vector>.json` (the identities a verdict was given on) and `.gitignore`. Untracked, under `.stdo-builder/local/`: the event log, the holds, the tickets' checkouts (git worktrees), the question, and in each checkout `found/`, `briefs/` and git's index of identities (REQ-FLOW-001, 007).
+- D35. The done lane is the method's `completed` lane. A ticket's branch is `stdo/<ticket>`. Main is the line the workspace's own checkout is on; set-up names it `main` when it makes the repository (REQ-FLOW-004, 008).
+- D36. A ticket's name is the date, four characters of the identity of its text (C1) and its first four words (REQ-FLOW-004). `ticket` does not commit it; the next run commits what is uncommitted on main (REQ-FLOW-003 step 1). The simplest ticket carries `- simplest: yes`.
+- D37. Set-up writes the definition file before it installs the release (step 3 before step 2): the method's release manager, `stdo sync --definition <file>`, takes the release from that file. It is started through C12 by the files service, the one write outside the workspace. Its default release is v3.1.0-rc.2, the one this build was tested on (REQ-FLOW-002).
+- D38. A verdict is `{"verdict": "yes"}` or `{"verdict": "no"}` at the place the graph names; the default agent command says so, since the brief names only the place. An answer is `{says, reason?, on}`, on the identities as they are when the user answers (REQ-FLOW-005, 006).
+- D39. A run commits what an interrupted step left in the checkout before it takes main in: that is the step's result, judged as it stands (REQ-FLOW-005 laws; S2).
+- D40. `take_up`'s third rule turns on `done` on main. The run gathers main for it only when the first two rules give nothing, since gathering runs main's checks (REQ-ALG-010).
+- D41. An evaluation is made after every working session, and otherwise only where no verdict stands. A check that cannot run on an asset that is there stops the run before any session (REQ-FLOW-005 steps 1 and 4).
+- D42. An answer of yes closes its vector, since the user is asked only when every other outcome passes; the answer flow logs `vector closed` for it, so the log names that step. The answer flow holds the ticket while it writes; a run at work on the ticket refuses the answer (REQ-FLOW-006, 007).
+- D43. The stand-in agent is the second sessions layer. A program selects it by `run --stand-in <folder>`, so the settings stay as set-up wrote them. Its fixtures: `<vector>/<kind>/files/**` copied into the checkout, `append` added to the ticket, `seconds` to wait (REQ-VERIFY-002; REQ-FLOW-002 acceptance 2).
+- D44. Exit codes: done and waiting 0, stopped 1, refused 2, a workspace that cannot be read or written 4. The words say what the user can do next (REQ-FLOW-003 laws).
+- D45. `stands` is given, for an active ticket, its checkout's snapshot and the changes `main...branch`; for a done ticket, what the merge whose second parent is its branch's tip brought (REQ-ALG-012).
+- D46. An algorithm's `@uses` names the entries whose results it takes: `identity` and `trespass` take C1's identity map, `stands` gives C10's fold step. Each imports that type, so the check of §6 sees it (design §2, §6).
+- D47. A law shown by a test outside the case files is listed under `elsewhere` in its case file, and the runner checks that the test names it. REQ-ALG-001 law 1 and acceptance 1 are shown in `tests/kit_effects.test.ts`, in a new repository (REQ-VERIFY-004).
+- D48. S9's stand-in writes code that differs from S1's by a comment, as a new session's would. With the same bytes the answer given in S1 still stands, and the user would be asked nothing (REQ-ALG-004; S9).
+- D49. Checks added to §6: the parts of Effect for each kit entry and each layer; only C12 starts a process and only C1 and C13 start git; every exported flow is typed `Flow`, whose type names the seven services and no other; the library's exports name nothing of Effect; a program imports the library alone (design §6).
+- D50. The scenario driver builds the product into the tenant's ignored `dist/`, runs it with `~/.local/bin` (the method's release manager) on the path and an empty git configuration, and drives only the command-line program (REQ-VERIFY-002).
+
+## Needed, not in section 4
+
+- E1. `effect/Stream`, in C12 alone: to read a child's output and wait for its exit from one start, and to give it its input. Section 4 lists streams as not used.
+- E2. Node's `process` global, with no import: in C11 for the holder's process id and its liveness (`process.kill(pid, 0)`), and in the program for the exit code.
+
 ## Needed, not in the set
 
 - N1. Place containment, "a path is the place or lies below it": one predicate, `covers`, in `src/graph/terms.ts`, used by `well_formed`, `trespass` and `stands` (REQ-GRAPH-003).
 - N2. Ordering names by their characters, for "the first by name": a minimum in `take_up` (REQ-ALG-010).
 - N3. Testing a name for white space: one regular-expression test in `src/graph/terms.ts` (D9).
-- N4. Not built yet: the `traced` check's runner will need to find names by a pattern in text (REQ-METHOD-005). Pattern search is not in the set.
+- N4. The `traced` check finds names by a regular expression over the text of the places, in the checks service (REQ-METHOD-005). Pattern search is not in the set.
+- N5. A ticket's fields are read as lines `- field: value`, the first of each name, by `fieldsOf` in C14 (REQ-FLOW-004).
+- N6. The agent's command gets the brief's path by replacing `{brief}`, or by adding it at the end: one substitution in the sessions service (REQ-ALG-007).
 
-## Not built in this phase
+## Not built
 
-- C1, C10 to C13 and C15, the services, the flows and the programs. `identity` is a lookup in the identities C1 will give; its one-byte acceptance line is a skipped test until then (REQ-ALG-001). The collision part of `brief` waits for REQ-ALG-013, which is deferred.
+- REQ-FLOW-009, REQ-ALG-013 and S11, which are deferred; with them the collision part of `brief`.
+- Inner terms run in a vector's place (REQ-FLOW-005 step 2, REQ-GRAPH-006; S6): the run stops and says so.
+- A workspace reached through a service (REQ-INTERFACE-002), and set-up naming an existing system's places (S8; D27).
+- A limit on sessions or time for one run (REQ-PARAM-003); the measurements of REQ-PARAM-002.
+- The release and its one-command install (REQ-INTERFACE-003); the other two programs, after the first build.
+- Scenarios S4, S6, S8 and S10.

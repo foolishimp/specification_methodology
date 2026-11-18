@@ -1,0 +1,67 @@
+/**
+ * Scenario S5, a step that does not close: S1 under way with a stand-in whose
+ * code step returns code that fails the tests. The user starts a run and,
+ * when it ends, asks where the work stands.
+ *
+ * @uses C14 C5 C6 C7
+ * @is REQ-VERIFY-002 REQ-FLOW-005 REQ-ALG-009 REQ-ALG-012
+ */
+import { readFileSync, rmSync } from "node:fs"
+import { join } from "node:path"
+import { afterAll, beforeAll, describe, expect, it } from "vitest"
+import { build, clean, fixturesLike, S1_FIXTURES, S1_TICKET, s1ToRequirements, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
+
+const FAILING = "#!/bin/sh\n# Hello. Carries out REQ-HELLO-001.\nprintf 'hello\\n'\n"
+let ws: Workspace
+let ticket = ""
+let ran: Said
+let shown: Said
+let log: LogEntry[] = []
+
+beforeAll(async () => {
+  ws = new Workspace(build())
+  const fixtures = fixturesLike((f) => {
+    write(join(f, "write-code", "work", "files", "build_tenants", "main", "code", "hello.sh"), FAILING)
+    rmSync(join(f, "write-code", "work", "seconds"))
+  })
+  ticket = (await s1ToRequirements(ws, fixtures)).ticket
+  ran = await ws.run(fixtures)
+  shown = await ws.show()
+  log = ws.log()
+}, 180_000)
+
+afterAll(clean)
+
+describe("S5 A step that does not close", () => {
+  it("the code step was attempted twice and failed the same checks", () => {
+    const attempts = log.filter((e) => e.event === "session started" && e.vector === "write-code" && e.kind === "work")
+    expect(attempts).toHaveLength(2)
+    const failed = log.filter((e) => e.event === "check did not pass" && e.vector === "write-code").map((e) => e.check)
+    expect(failed).toEqual(["the tests pass", "the tests pass"])
+  })
+
+  it("the run then ended as stopped, and said which vector could not close and which check did not pass", () => {
+    expect(ran.code).toBe(1)
+    expect(ran.out).toContain("The run stopped")
+    expect(ran.out).toContain("write-code could not close after 2 attempts")
+    expect(ran.out).toContain("What did not pass: the tests pass.")
+    expect(log.at(-1)).toMatchObject({ event: "run ended", ending: "stopped", vector: "write-code" })
+  })
+
+  it("no session wrote a ticket", () => {
+    const placed = readFileSync(join(S1_FIXTURES, "place-ticket", "work", "append"), "utf8")
+    expect(ws.read(".stdo-builder", "local", "checkouts", ticket, ".ai-workspace", "tickets", "active", `${ticket}.md`)).toBe(`${S1_TICKET}\n${placed}`)
+    const tickets = ws.git(["-C", ws.checkout(ticket), "ls-files", ".ai-workspace"]).trim().split("\n")
+    expect(tickets).toEqual([`.ai-workspace/tickets/active/${ticket}.md`])
+  })
+
+  it("the ticket is still active, and the framework gives its state as held up", () => {
+    expect(ws.board()).toEqual({ backlog: [], active: [ticket], done: [] })
+    expect(shown.code).toBe(0)
+    expect(shown.out).toContain(`- ${ticket}: active, held up at write-code: the tests pass did not pass`)
+  })
+
+  it("the file the stand-in wrote is still there, unchanged", () => {
+    expect(readFileSync(ws.checkout(ticket, "build_tenants", "main", "code", "hello.sh"), "utf8")).toBe(FAILING)
+  })
+})
