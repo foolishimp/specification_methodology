@@ -42,6 +42,7 @@ export const PLACES = {
   holds: `${LOCAL}/holds`,
   index: `${LOCAL}/identity.index`,
   checkouts: `${LOCAL}/checkouts`,
+  attributes: `${LOCAL}/merge.attributes`,
   agentFiles: ["AGENTS.md", "CLAUDE.md"],
   lanes: {
     backlog: ".ai-workspace/tickets/backlog",
@@ -62,7 +63,9 @@ export const at = (folder: string, path: string): string => `${folder}/${path}`
 
 /** A ticket's branch, and where its checkout is. */
 export const lineOf = (ticket: string): string => `stdo/${ticket}`
-export const checkoutOf = (root: string, ticket: string): string => at(root, `${PLACES.checkouts}/${ticket}`)
+/** Where a ticket's checkout lies in the workspace's own folder: the path the user opens it by. */
+export const checkoutPlace = (ticket: string): string => `${PLACES.checkouts}/${ticket}`
+export const checkoutOf = (root: string, ticket: string): string => at(root, checkoutPlace(ticket))
 export const ticketPath = (lane: Lane, ticket: string): string => `${PLACES.lanes[lane]}/${ticket}.md`
 export const holdOf = (root: string, ticket: string): string => at(root, `${PLACES.holds}/${ticket}`)
 export const answerPath = (vector: string): string => `${PLACES.answers}/${vector}.json`
@@ -152,6 +155,16 @@ export const nodes = (ws: Workspace): readonly Node[] => nodesOf(ws.graph.graph,
 export const vectors = (ws: Workspace): readonly Vector[] => vectorsOf(ws.graph.graph, ws.graph.registry)
 export const placesOf = (ws: Workspace): ReadonlyMap<string, string> => new Map(nodes(ws).map((n) => [n.name, n.place]))
 
+/**
+ * The framework's own files that git ignores, in a checkout and in main's
+ * folder, as `trespass` protects them: what the checks found, the briefs, the
+ * question, the holds and the merge's attributes. The event log is protected
+ * as only added to (D44). Git's index of identities and the checkouts are left
+ * out: the first is rewritten by every reading of identities, `show`'s too;
+ * the second are other branches' folders.
+ */
+export const LOCAL_OWN = [PLACES.found, PLACES.briefs, PLACES.question, PLACES.holds, PLACES.attributes] as const
+
 /** The places `trespass` protects that are the framework's and the method's, not the graph's. */
 export const frameworkPlaces = (ws: Workspace): FrameworkPlaces => ({
   definition: ws.settings.definition,
@@ -159,7 +172,7 @@ export const frameworkPlaces = (ws: Workspace): FrameworkPlaces => ({
   graph: PLACES.graph,
   registry: PLACES.registry,
   answers: PLACES.answers,
-  own: [PLACES.given, PLACES.ignore, PLACES.frame],
+  own: [PLACES.given, PLACES.ignore, PLACES.frame, PLACES.log, ...LOCAL_OWN],
   lanes: Object.values(PLACES.lanes)
 })
 

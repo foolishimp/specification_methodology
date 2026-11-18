@@ -22,6 +22,12 @@ import { supervise } from "../kit/supervised_child.js"
 /** The method's release manager, which installs and verifies the release a definition file selects. */
 export const METHOD_MANAGER = ["stdo", "sync", "--definition"] as const
 
+/** When a file was last written, in milliseconds, and the node of the disk that holds it. */
+export interface Stamp {
+  readonly written: number
+  readonly node: string
+}
+
 /** A file could not be read or written, and why. */
 export class FileRefused {
   readonly _tag = "FileRefused"
@@ -31,6 +37,10 @@ export class FileRefused {
 export class Files extends Context.Service<Files, {
   /** The text of a file, or undefined where there is none. */
   readonly read: (path: string) => Effect.Effect<string | undefined>
+  /** The bytes of a file, or undefined where there is none. */
+  readonly readBytes: (path: string) => Effect.Effect<Uint8Array | undefined>
+  /** When a file was last written and which node of the disk holds it, or undefined where there is none. */
+  readonly stamp: (path: string) => Effect.Effect<Stamp | undefined>
   /** Writes a file of the framework's own, making its folder. */
   readonly write: (path: string, text: string) => Effect.Effect<void, FileRefused>
   /** Writes a file only where there is none (C15). */
@@ -58,6 +68,15 @@ export const filesLive: Layer.Layer<Files, never, FileSystem.FileSystem | ChildP
     const refused = (path: string) => (e: { readonly message: string }) => new FileRefused(path, e.message)
     return Files.of({
       read: (path) => fs.readFileString(path).pipe(Effect.orElseSucceed(() => undefined)),
+      readBytes: (path) => fs.readFile(path).pipe(Effect.orElseSucceed(() => undefined)),
+      stamp: (path) =>
+        fs.stat(path).pipe(
+          Effect.map((info): Stamp => ({
+            written: info.mtime._tag === "Some" ? info.mtime.value.getTime() : 0,
+            node: info.ino._tag === "Some" ? String(info.ino.value) : ""
+          })),
+          Effect.orElseSucceed(() => undefined)
+        ),
       write: (path, text) =>
         fs.makeDirectory(folderOf(path), { recursive: true }).pipe(
           Effect.andThen(fs.writeFileString(path, text)),

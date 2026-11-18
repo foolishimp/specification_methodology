@@ -182,6 +182,7 @@ const adapters: Record<string, Adapter> = {
         kind: g.kind,
         places: g.places as FrameworkPlaces,
         ...(g.ticket === undefined ? {} : { ticket: g.ticket }),
+        ...(g.side === undefined ? {} : { side: g.side }),
         start: new Map(Object.entries(g.start)),
         end: new Map(Object.entries(g.end))
       }

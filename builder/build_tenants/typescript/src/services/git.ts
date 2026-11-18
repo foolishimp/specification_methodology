@@ -12,7 +12,7 @@ import * as Context from "effect/Context"
 import * as Effect from "effect/Effect"
 import * as Layer from "effect/Layer"
 import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner"
-import { identitiesOf, identityOfText, type Identities } from "../kit/content_addressing.js"
+import { identitiesOf, identitiesOfIgnored, identityOfText, type Identities, type IdentityMap } from "../kit/content_addressing.js"
 import * as Lines from "../kit/three_way_merge.js"
 
 /** Git could not do what the framework asked, and why. */
@@ -27,7 +27,9 @@ export type Merged = Lines.Merged
 export class Git extends Context.Service<Git, {
   /** The identity of every file and folder of a checkout as it is now. `index` lies where git ignores it. */
   readonly identities: (folder: string, index: string) => Effect.Effect<Identities, GitRefused>
-  readonly identityOfText: (folder: string, text: string) => Effect.Effect<string, GitRefused>
+  readonly identityOfText: (folder: string, text: string | Uint8Array) => Effect.Effect<string, GitRefused>
+  /** The identity of every file git ignores below the places named, by path relative to the folder. */
+  readonly ignoredIdentities: (folder: string, places: readonly string[]) => Effect.Effect<IdentityMap, GitRefused>
   readonly isRepository: (folder: string) => Effect.Effect<boolean, GitRefused>
   readonly makeRepository: (folder: string, line: string) => Effect.Effect<void, GitRefused>
   readonly currentLine: (folder: string) => Effect.Effect<string, GitRefused>
@@ -50,6 +52,7 @@ export const gitLive: Layer.Layer<Git, never, ChildProcessSpawner.ChildProcessSp
     return Git.of({
       identities: (folder, index) => lift(identitiesOf(folder, index)),
       identityOfText: (folder, text) => lift(identityOfText(folder, text)),
+      ignoredIdentities: (folder, places) => lift(identitiesOfIgnored(folder, places)),
       isRepository: (folder) => lift(Lines.isRepository(folder)),
       makeRepository: (folder, line) => lift(Lines.makeRepository(folder, line)),
       currentLine: (folder) => lift(Lines.currentLine(folder)),

@@ -19,8 +19,8 @@ export interface Child {
   readonly cwd: string
   /** How long it may run, in milliseconds. */
   readonly deadline: number
-  /** Text given on its standard input. Without it the child's input is closed. */
-  readonly input?: string
+  /** Text, or bytes, given on its standard input. Without it the child's input is closed. */
+  readonly input?: string | Uint8Array
   /** Added to the environment it inherits; a name set to undefined is taken out. */
   readonly env?: Readonly<Record<string, string | undefined>>
   /** Its output and its errors as one text, in the order printed. Otherwise the output alone, and the errors apart. */
@@ -47,7 +47,7 @@ export const supervise = (child: Child): Effect.Effect<Outcome, never, Spawner> 
       cwd: child.cwd,
       env: { ...child.env },
       extendEnv: true,
-      stdin: child.input === undefined ? "ignore" : { stream: Stream.make(encoder.encode(child.input)) },
+      stdin: child.input === undefined ? "ignore" : { stream: Stream.make(typeof child.input === "string" ? encoder.encode(child.input) : child.input) },
       forceKillAfter: 2000
     })
     const body = Effect.gen(function*() {

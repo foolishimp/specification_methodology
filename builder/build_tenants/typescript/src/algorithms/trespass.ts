@@ -3,6 +3,15 @@
  * start and its return. A file in a place that neither the graph nor the
  * definition file names is never returned.
  *
+ * The protected files lie in two folders: the ticket's checkout, where the
+ * session works, and the workspace's own folder, main's, which holds the
+ * governing graph, its registry, the settings and the definition file the run
+ * reads. All work on a ticket is done in its checkout (REQ-FLOW-004), so in
+ * main's folder every file the graph or the definition file names is
+ * protected, the vector's own asset, findings and verdict too. The ticket
+ * lanes on main are not: the user may change the board there at any time
+ * (REQ-FLOW-004).
+ *
  * @uses C2 C1 C5 C6
  * @is REQ-ALG-008
  */
@@ -36,19 +45,22 @@ export interface Session {
   /** The identity of each file at the session's start and at its return, by path (C1). */
   readonly start: IdentityMap
   readonly end: IdentityMap
+  /** Which folder the identities are of: the ticket's checkout, where the session works, or main's own folder. */
+  readonly side?: "checkout" | "main"
 }
 
 export function trespass(s: Session): readonly string[] {
   const { graph, vector, kind, places } = s
+  const onMain = s.side === "main"
   const assets = nodesOf(graph.graph, graph.registry)
-    .filter((n) => kind === "evaluation" || n.name !== vector.produces)
+    .filter((n) => onMain || kind === "evaluation" || n.name !== vector.produces)
     .map((n) => n.place)
   const verdicts = vectorsOf(graph.graph, graph.registry).flatMap((v) => (v.evaluation === undefined ? [] : [v.evaluation.verdict]))
   const fixed = [places.definition, places.settings, places.graph, places.registry, places.answers, ...places.own, ...assets, ...verdicts]
-  const free = kind === "evaluation" && vector.evaluation !== undefined ? [vector.evaluation.findings, vector.evaluation.verdict] : []
+  const free = !onMain && kind === "evaluation" && vector.evaluation !== undefined ? [vector.evaluation.findings, vector.evaluation.verdict] : []
   const ownTicket = kind === "work" && vector.first === true ? s.ticket : undefined
   const tickets = new Set(
-    [...s.start.keys()].filter((path) => path !== ownTicket && places.lanes.some((lane) => covers(lane, path)))
+    onMain ? [] : [...s.start.keys()].filter((path) => path !== ownTicket && places.lanes.some((lane) => covers(lane, path)))
   )
   const isProtected = (path: string): boolean =>
     !free.some((place) => covers(place, path)) && (tickets.has(path) || fixed.some((place) => covers(place, path)))

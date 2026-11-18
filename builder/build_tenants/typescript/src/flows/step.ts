@@ -32,11 +32,12 @@ import { Git } from "../services/git.js"
 import { Questions } from "../services/questions.js"
 import { Sessions } from "../services/sessions.js"
 import type { Flow } from "../services/services.js"
+import type { Identities } from "../kit/content_addressing.js"
 import { write } from "../kit/lossless_encoding.js"
 import { note } from "./events.js"
 import { gather, treeOf, type Gathered, type Here } from "./gather.js"
 import { questionFor } from "./question.js"
-import { agentFor, at, foundPath, frameworkPlaces, givenPath, GivenShape, PLACES, type Fault, type Workspace } from "./workspace.js"
+import { agentFor, at, checkoutPlace, foundPath, frameworkPlaces, givenPath, GivenShape, LOCAL_OWN, PLACES, type Fault, type Workspace } from "./workspace.js"
 
 export type StepEnd =
   | { readonly step: "closed" }
@@ -55,11 +56,51 @@ function carried(ws: Workspace, term: Term): Term {
 }
 
 /** The files of a checkout and their identities, folders left out. */
-const filesOf = (g: { readonly tree: Gathered["tree"] }): ReadonlyMap<string, string> =>
-  new Map(g.tree.files.map((f) => [f, g.tree.identities.get(f) ?? ""]))
+const filesOf = (tree: Identities): Map<string, string> => new Map(tree.files.map((f) => [f, tree.identities.get(f) ?? ""]))
 
-/** Starts one session of a kind on the vector and waits for its return; then asks `trespass`. */
-const session = (ws: Workspace, here: Here, ticket: string, v: Vector, kind: "work" | "evaluation", s: Snapshot, before: Gathered) =>
+/** The identities `trespass` compares, in the ticket's checkout and in main's own folder, at a session's start or at its return. */
+interface Held {
+  readonly checkout: ReadonlyMap<string, string>
+  readonly main: ReadonlyMap<string, string>
+  /** How many bytes the event log held at the session's start. */
+  readonly logBytes?: number
+}
+
+/**
+ * The identities of the files in both folders, those git ignores among the
+ * framework's own included (C1). The event log is only added to, by this run
+ * and by any other (REQ-FLOW-007), so at the return it is judged by what it
+ * held at the start: those bytes must still be its first.
+ */
+const heldNow = (ws: Workspace, here: Here, start?: Held): Flow<Held, Fault> =>
+  Effect.gen(function*() {
+    const git = yield* Git
+    const checkout = new Map([...filesOf(yield* treeOf(here.folder)), ...(yield* git.ignoredIdentities(here.folder, LOCAL_OWN))])
+    if (here.folder === ws.root) return { checkout, main: new Map() }
+    const main = new Map([...filesOf(yield* treeOf(ws.root)), ...(yield* git.ignoredIdentities(ws.root, LOCAL_OWN))])
+    const log = yield* (yield* Files).readBytes(at(ws.root, PLACES.log))
+    const bytes = start === undefined ? log?.length : start.logBytes
+    if (log !== undefined && bytes !== undefined && log.length >= bytes) main.set(PLACES.log, yield* git.identityOfText(ws.root, log.subarray(0, bytes)))
+    return { checkout, main, ...(bytes === undefined ? {} : { logBytes: bytes }) }
+  })
+
+/** The protected files a session changed: in the ticket's checkout, and in main's own folder. */
+interface Trespassed {
+  readonly checkout: readonly string[]
+  readonly main: readonly string[]
+}
+
+/** The files a session changed that it may not, named where the user finds them: the paths from the workspace's own folder. */
+export const trespassWords = (ticket: string, t: Trespassed): { readonly says: string; readonly files: readonly string[] } => ({
+  says: [
+    ...(t.checkout.length === 0 ? [] : [`${t.checkout.join(", ")} in the ticket's checkout, ${checkoutPlace(ticket)}`]),
+    ...(t.main.length === 0 ? [] : [`${t.main.join(", ")} in the workspace's own folder`])
+  ].join("; and "),
+  files: [...t.checkout.map((f) => `${checkoutPlace(ticket)}/${f}`), ...t.main]
+})
+
+/** Starts one session of a kind on the vector and waits for its return; then asks `trespass` of both folders. */
+const session = (ws: Workspace, here: Here, ticket: string, v: Vector, kind: "work" | "evaluation", s: Snapshot) =>
   Effect.gen(function*() {
     const b = brief(ws.graph, v, kind, s)
     if (b === undefined) return { failed: "the vector declares no evaluation" } as const
@@ -69,23 +110,21 @@ const session = (ws: Workspace, here: Here, ticket: string, v: Vector, kind: "wo
     const sessions = yield* Sessions
     const named = sessions.agentOf(agent.name)
     yield* note(ws.root, { event: "session started", ticket, vector: v.name, kind, agent: named, path: briefFile })
+    const before = yield* heldNow(ws, here)
     const end = yield* sessions.start({ vector: v.name, kind, checkout: here.folder, brief: b, briefPath: at(here.folder, briefFile), agent, minutes: v.minutes ?? 60 })
+    const after = yield* heldNow(ws, here, before)
     if (end.ended === "failed") {
       yield* note(ws.root, { event: "session failed", ticket, vector: v.name, kind, agent: named, seconds: end.seconds, why: end.why })
-      return { failed: end.why } as const
+    } else {
+      yield* note(ws.root, { event: "session returned", ticket, vector: v.name, kind, agent: named, seconds: end.seconds, ...(end.cost === undefined ? {} : { cost: end.cost }) })
     }
-    yield* note(ws.root, { event: "session returned", ticket, vector: v.name, kind, agent: named, seconds: end.seconds, ...(end.cost === undefined ? {} : { cost: end.cost }) })
-    const after = yield* treeOf(here.folder)
-    const files = trespass({
-      graph: ws.graph,
-      vector: v,
-      kind,
-      places: frameworkPlaces(ws),
-      ...(here.ticket === undefined ? {} : { ticket: here.ticket }),
-      start: filesOf(before),
-      end: filesOf({ tree: after })
-    })
-    return files.length === 0 ? ({ returned: true } as const) : ({ trespassed: files } as const)
+    const asked = { graph: ws.graph, vector: v, kind, places: frameworkPlaces(ws), ...(here.ticket === undefined ? {} : { ticket: here.ticket }) }
+    const trespassed: Trespassed = {
+      checkout: trespass({ ...asked, start: before.checkout, end: after.checkout }),
+      main: trespass({ ...asked, side: "main", start: before.main, end: after.main })
+    }
+    if (trespassed.checkout.length > 0 || trespassed.main.length > 0) return { trespassed } as const
+    return end.ended === "failed" ? ({ failed: end.why } as const) : ({ returned: true } as const)
   })
 
 const commitStep = (ws: Workspace, here: Here, ticket: string, v: Vector, how: string): Flow<void, Fault> =>
@@ -131,28 +170,30 @@ export const step = (ws: Workspace, here: Here, ticket: string, v: Vector): Flow
       if (term.term !== "session") {
         return { step: "stopped", why: `the graph function of ${v.name} is a ${term.term}; running inner terms in its place is not built yet (REQ-FLOW-005 step 2, REQ-GRAPH-006)` } satisfies StepEnd
       }
-      const ran = yield* session(ws, here, ticket, v, "work", s, first)
+      const ran = yield* session(ws, here, ticket, v, "work", s)
       if ("failed" in ran) {
         yield* commitStep(ws, here, ticket, v, "the session failed")
         return { step: "failed", why: ran.failed } satisfies StepEnd
       }
       if ("trespassed" in ran) {
         yield* commitStep(ws, here, ticket, v, "the session changed files it may not")
-        return { step: "stopped", why: `the working session of ${v.name} changed protected files: ${ran.trespassed.join(", ")}`, files: ran.trespassed } satisfies StepEnd
+        const said = trespassWords(ticket, ran.trespassed)
+        return { step: "stopped", why: `the working session of ${v.name} changed protected files: ${said.says}`, files: said.files } satisfies StepEnd
       }
       wrote = true
     }
 
     if (v.evaluation !== undefined && (wrote || standing(facts.verdict, v, s) === undefined)) {
       const now = wrote ? yield* gather(ws, here) : first
-      const ran = yield* session(ws, here, ticket, v, "evaluation", now.snapshot, now)
+      const ran = yield* session(ws, here, ticket, v, "evaluation", now.snapshot)
       if ("failed" in ran) {
         yield* commitStep(ws, here, ticket, v, "the evaluation failed")
         return { step: "failed", why: ran.failed } satisfies StepEnd
       }
       if ("trespassed" in ran) {
         yield* commitStep(ws, here, ticket, v, "the evaluation changed files it may not")
-        return { step: "stopped", why: `the evaluating session of ${v.name} changed protected files: ${ran.trespassed.join(", ")}`, files: ran.trespassed } satisfies StepEnd
+        const said = trespassWords(ticket, ran.trespassed)
+        return { step: "stopped", why: `the evaluating session of ${v.name} changed protected files: ${said.says}`, files: said.files } satisfies StepEnd
       }
       const judged = yield* gather(ws, here)
       const on: Record<string, string> = {}

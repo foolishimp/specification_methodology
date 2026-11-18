@@ -47,7 +47,7 @@ const clean = {
   GIT_NAMESPACE: undefined
 }
 
-const asks = (folder: string, args: readonly string[], extra?: { input?: string; index?: string }) =>
+const asks = (folder: string, args: readonly string[], extra?: { input?: string | Uint8Array; index?: string }) =>
   supervise({
     command: "git",
     args,
@@ -89,6 +89,20 @@ export const identitiesOf = (folder: string, index: string): Effect.Effect<Ident
     return { root, identities, files }
   })
 
-/** The identity git gives to a text, as it would to a file holding it. Nothing is stored. */
-export const identityOfText = (folder: string, text: string): Effect.Effect<string, IdentityRefused, ChildProcessSpawner.ChildProcessSpawner> =>
+/** The identity git gives to a text, or to bytes, as it would to a file holding them. Nothing is stored. */
+export const identityOfText = (folder: string, text: string | Uint8Array): Effect.Effect<string, IdentityRefused, ChildProcessSpawner.ChildProcessSpawner> =>
   asks(folder, ["hash-object", "--stdin"], { input: text }).pipe(Effect.map((out) => out.trim()))
+
+/**
+ * The identity of every file git ignores below the places named, by path
+ * relative to the folder. Git reads each file by its path and stores nothing.
+ */
+export const identitiesOfIgnored = (folder: string, places: readonly string[]): Effect.Effect<IdentityMap, IdentityRefused, ChildProcessSpawner.ChildProcessSpawner> =>
+  Effect.gen(function*() {
+    if (places.length === 0) return new Map<string, string>()
+    const listed = parts(yield* asks(folder, ["ls-files", "-z", "--others", "--ignored", "--exclude-standard", "--", ...places]))
+    const paths = listed.filter((p) => !p.endsWith("/") && !p.includes("\n"))
+    if (paths.length === 0) return new Map<string, string>()
+    const out = (yield* asks(folder, ["hash-object", "--no-filters", "--stdin-paths"], { input: paths.map((p) => `${p}\n`).join("") })).split("\n")
+    return new Map(paths.map((p, i) => [p, out[i] ?? ""]))
+  })

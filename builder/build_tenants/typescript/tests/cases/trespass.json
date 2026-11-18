@@ -116,6 +116,56 @@
         "end": { "tickets/active/261119-a.md": "t2", "tickets/done/261101-x.md": "t0b" }
       },
       "expect": ["tickets/done/261101-x.md"]
+    },
+    {
+      "covers": ["REQ-ALG-008 law 3"],
+      "says": "QA-01. In main's own folder, during the code step: the governing graph, which the run reads from main, is changed by hand, and so is main's code. Both are returned: all work on a ticket is done in its checkout. The user edits the active ticket and writes a new one on main, which the board allows at any time: neither is returned.",
+      "given": {
+        "fixture": "method",
+        "vector": "write-code",
+        "kind": "work",
+        "side": "main",
+        "start": {
+          ".stdo-builder/graph.json": "g1",
+          "build_tenants/main/code/main.ts": "c1",
+          "tickets/active/261119-a.md": "t1",
+          "README.md": "r1"
+        },
+        "end": {
+          ".stdo-builder/graph.json": "g2",
+          "build_tenants/main/code/main.ts": "c2",
+          "tickets/active/261119-a.md": "t2",
+          "tickets/backlog/261119-b.md": "t3",
+          "README.md": "r2"
+        }
+      },
+      "expect": [".stdo-builder/graph.json", "build_tenants/main/code/main.ts"]
+    },
+    {
+      "covers": [],
+      "says": "QA-01. In main's own folder, during an evaluation: the event log no longer starts with what it held at the session's start, and the settings were removed. Both are returned; the evaluation's own verdict place is not free on main.",
+      "given": {
+        "fixture": "method",
+        "vector": "write-code",
+        "kind": "evaluation",
+        "side": "main",
+        "start": { ".stdo-builder/events.log": "l1", ".stdo-builder/settings.json": "s1" },
+        "end": { ".stdo-builder/events.log": "l2", "build_tenants/main/evaluations/code/verdict.json": "v1" }
+      },
+      "expect": [".stdo-builder/settings.json", ".stdo-builder/events.log", "build_tenants/main/evaluations/code/verdict.json"]
+    },
+    {
+      "covers": [],
+      "says": "QA-01. In the ticket's checkout: what the checks found, a file of the framework's own that git ignores, is changed by a working session. Returned.",
+      "given": {
+        "fixture": "method",
+        "vector": "write-code",
+        "kind": "work",
+        "ticket": "tickets/active/261119-a.md",
+        "start": { ".stdo-builder/found/write-tests.md": "f1" },
+        "end": { ".stdo-builder/found/write-tests.md": "f2" }
+      },
+      "expect": [".stdo-builder/found/write-tests.md"]
     }
   ]
 }
