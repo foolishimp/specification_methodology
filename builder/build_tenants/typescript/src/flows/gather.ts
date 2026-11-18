@@ -62,17 +62,9 @@ export interface Gathered {
  */
 export const assetsOf = (ws: Workspace, here: Here): Flow<Identities, Fault> =>
   Effect.gen(function*() {
-    const git = yield* Git
     const places = nodes(ws).map((n) => n.place)
-    const ignored = new Set(yield* git.ignored(here.folder, places))
-    const leftOut = (path: string): boolean => {
-      const steps = path.split("/")
-      if (steps.includes(".git") || ignored.has(path)) return true
-      for (let i = 1; i < steps.length; i++) if (ignored.has(`${steps.slice(0, i).join("/")}/`)) return true
-      return false
-    }
     const found = yield* (yield* Files).found(here.folder, here.ticket === undefined ? places : [...places, here.ticket])
-    return yield* git.identities(here.folder, found.filter((f) => f.path === here.ticket || !leftOut(f.path)))
+    return yield* (yield* Git).assetIdentities(here.folder, found, places)
   })
 
 /** The root of the whole checkout from git's index of identities, which follows what changed: a key of the checks' memo, and nothing else (D53). */

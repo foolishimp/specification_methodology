@@ -12,9 +12,9 @@
  * folders are written as trees from those identities (`mktree`), which hold
  * names and identities and no content of a file. No content is kept.
  *
- * Apart from the identities: the files git is set to ignore, which are no part
- * of an asset (REQ-ALG-001); and a folder's root from an index git keeps for
- * it, which follows the files that changed and serves the checks' memo alone.
+ * An asset's identity leaves out the files git is set to ignore (REQ-ALG-001).
+ * Apart from the identities: a folder's root from an index git keeps for it,
+ * which follows the files that changed and serves the checks' memo alone.
  *
  * @carries C1
  */
@@ -151,7 +151,7 @@ const depthOf = (path: string): number => (path === "" ? 0 : path.split("/").len
  * one: the tree of the names and identities in it. Git writes the trees, one
  * call for each depth of folders, the deepest first.
  */
-export const identitiesOf = (folder: string, found: readonly Found[]): Effect.Effect<Identities, IdentityRefused, ChildProcessSpawner.ChildProcessSpawner> =>
+const identitiesOf = (folder: string, found: readonly Found[]): Effect.Effect<Identities, IdentityRefused, ChildProcessSpawner.ChildProcessSpawner> =>
   Effect.gen(function*() {
     const { identities, entries } = yield* entriesOf(folder, found)
     const within = new Map<string, Map<string, Entry>>([["", new Map()]])
@@ -188,16 +188,31 @@ export const identitiesOf = (folder: string, found: readonly Found[]): Effect.Ef
 export const identityOfText = (folder: string, text: string | Uint8Array): Effect.Effect<string, IdentityRefused, ChildProcessSpawner.ChildProcessSpawner> =>
   asks(folder, ["hash-object", "--stdin"], { input: text, env: bare }).pipe(Effect.map((out) => out.trim()))
 
-/**
- * The paths below the places that git is set to ignore and the repository does
- * not hold; a folder git ignores whole ends in "/". Such a file is no part of
- * an asset (REQ-ALG-001). It can only leave a file out of an identity, which
- * changes it.
- */
-export const ignoredBelow = (folder: string, places: readonly string[]): Effect.Effect<readonly string[], IdentityRefused, ChildProcessSpawner.ChildProcessSpawner> =>
+/** The paths below the places that git is set to ignore and the repository does not hold; a folder git ignores whole ends in "/". */
+const ignoredBelow = (folder: string, places: readonly string[]) =>
   places.length === 0
-    ? Effect.succeed([])
+    ? Effect.succeed<readonly string[]>([])
     : asks(folder, ["--literal-pathspecs", "ls-files", "-z", "--others", "--ignored", "--exclude-standard", "--directory", "--", ...places]).pipe(Effect.map(parts))
+
+/**
+ * The identities of assets, as `identitiesOf` gives them: of the files found
+ * except those below the assets' places that git is set to ignore, which are no
+ * part of an asset (REQ-ALG-001), and those in a folder named .git, which git
+ * never holds. A file found elsewhere, such as a ticket, is kept. Leaving a
+ * file out only changes an identity; it never keeps one for other content.
+ */
+export const identitiesOfAssets = (folder: string, found: readonly Found[], places: readonly string[]): Effect.Effect<Identities, IdentityRefused, ChildProcessSpawner.ChildProcessSpawner> =>
+  Effect.gen(function*() {
+    const ignored = new Set(yield* ignoredBelow(folder, places))
+    const below = (path: string) => places.some((place) => path === place || path.startsWith(`${place}/`))
+    const leftOut = (path: string): boolean => {
+      const steps = path.split("/")
+      if (steps.includes(".git") || ignored.has(path)) return true
+      for (let i = 1; i < steps.length; i++) if (ignored.has(`${steps.slice(0, i).join("/")}/`)) return true
+      return false
+    }
+    return yield* identitiesOf(folder, found.filter((f) => !below(f.path) || !leftOut(f.path)))
+  })
 
 /**
  * The identity of a whole folder, files git ignores left out, from an index
