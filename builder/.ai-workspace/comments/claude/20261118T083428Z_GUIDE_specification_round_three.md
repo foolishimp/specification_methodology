@@ -107,7 +107,7 @@ New defaults, each mine, for the owner's ruling:
 
 | Default | Why it is open |
 |---|---|
-| A ticket's checkout is kept inside the workspace, in the place git ignores | The intent's guard rail 2 says the framework never copies the workspace in order to work on it, and its model says "one workspace: the folder". I read a branch's checkout as git's own means and not a copy the framework makes. If that reading is wrong, the intent needs his amendment |
+| A ticket's checkout is kept inside the workspace, in the place git ignores | The intent's guard rail 2 says the framework never copies the workspace in order to work on it, and its model says "one workspace: the folder". Ruled by the owner, 18 November: "git, no copies!". I read it as: branches and their checkouts are git's, and the framework itself copies no file. Carried as a law of REQ-FLOW-001 |
 | The framework opens branches, merges, and commits what the user changed by hand on main | He said the framework has no opinion on git inside a step. This is outside a step, but it is new |
 | Closings, verdicts and answers are under git. Findings and the event log are not | A branch must carry what was accepted, or the user is asked again after every merge |
 | Main is taken into a branch at the start of every run on its ticket | Collisions found early cost less. Against it: more rework while another ticket is merging |

@@ -42,6 +42,8 @@ Laws:
   user changed by hand, and the merge of a ticket on whose branch `done` said
   yes.
 - The framework keeps nothing outside the workspace.
+- The framework copies no file. A branch and its checkout are made by git and
+  by nothing else, and work moves between a branch and main only by a merge.
 - Only a session uses a language model.
 - A hold ends when the run's process ends, however it ends. Nothing a killed
   run leaves behind refuses the next run.
