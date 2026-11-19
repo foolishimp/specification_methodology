@@ -102,7 +102,7 @@ describe("QA-01 the framework commits to a line by its name", () => {
   })
 })
 
-describe("QA-01 the branches other than the ticket's own are protected during a session", () => {
+describe("QA-01 the branches other than the ticket's own are protected during a session (REQ-ALG-008 law 4)", () => {
   it("main moved during a session is returned, and the framework adds nothing on top of it before the user accepts", () => {
     const { held } = mainMoved
     expect(held.stopped.code, held.stopped.out).toBe(1)

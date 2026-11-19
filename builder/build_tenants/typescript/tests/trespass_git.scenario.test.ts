@@ -155,7 +155,7 @@ const mainHoldsWhatWasJudged = (m: Merged): void => {
   expect(readFileSync(held.ws.path(HELLO), "utf8")).not.toContain("\r")
 }
 
-describe("QA-01 git's own files are the framework's: a session's change to one is a trespass", () => {
+describe("QA-01 git's own files are the framework's: a session's change to one is a trespass (REQ-ALG-008 law 4)", () => {
   it("a line-ending rule written into .git/info/attributes is returned, and main moves only after the user accepts it", () => {
     returnedAsTrespass(crlf)
   })

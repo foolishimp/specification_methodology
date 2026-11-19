@@ -167,5 +167,23 @@
       },
       "expect": [".stdo-builder/found/write-tests.md"]
     }
+  ],
+  "elsewhere": [
+    {
+      "covers": ["REQ-ALG-008 law 4"],
+      "in": "trespass_git.scenario.test.ts",
+      "says": "Git's control files changed by a session are returned, as the framework's own are; the test changes them during a session of S1 in a new workspace (D61)."
+    },
+    {
+      "covers": ["REQ-ALG-008 law 4"],
+      "in": "trespass_lines.scenario.test.ts",
+      "says": "Main and every branch other than the ticket's own, moved or made by a session, are returned, and so is the ticket's checkout put on another line (D62)."
+    }
+  ],
+  "skips": [
+    {
+      "covers": ["REQ-ALG-008 law 5"],
+      "why": "it states what trespass does not see in the first build; closing it is the backlog ticket 261119-7c1e, sessions run in isolation"
+    }
   ]
 }
