@@ -18,7 +18,7 @@
 import type { IdentityMap } from "../kit/content_addressing.js"
 import { difference, paths } from "../kit/map_difference.js"
 import { covers } from "../kit/place_containment.js"
-import type { Vector } from "../graph/terms.js"
+import { pathsOf, type Vector } from "../graph/terms.js"
 import { nodesOf, vectorsOf } from "../graph/walk.js"
 import type { WellFormed } from "./well_formed.js"
 
@@ -55,7 +55,7 @@ export function trespass(s: Session): readonly string[] {
   const onMain = s.side === "main"
   const assets = nodesOf(graph.graph, graph.registry)
     .filter((n) => onMain || kind === "evaluation" || n.name !== vector.produces)
-    .map((n) => n.place)
+    .flatMap(pathsOf)
   const verdicts = vectorsOf(graph.graph, graph.registry).flatMap((v) => (v.evaluation === undefined ? [] : [v.evaluation.verdict]))
   const fixed = [places.definition, places.settings, places.graph, places.registry, places.answers, ...places.own, ...assets, ...verdicts]
   const free = !onMain && kind === "evaluation" && vector.evaluation !== undefined ? [vector.evaluation.findings, vector.evaluation.verdict] : []

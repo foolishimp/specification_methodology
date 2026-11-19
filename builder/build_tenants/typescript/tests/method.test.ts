@@ -11,7 +11,10 @@ import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { describe, expect, it } from "vitest"
 import { well_formed } from "../src/algorithms/well_formed.js"
-import type { Vector } from "../src/graph/terms.js"
+import { definitionOf } from "../src/flows/setup.js"
+import { placesNamedIn } from "../src/flows/workspace.js"
+import { pathsOf, type Vector } from "../src/graph/terms.js"
+import { RELEASE } from "../src/library/library.js"
 import { nodesOf } from "../src/graph/walk.js"
 import { readGraph, writeGraph } from "../src/graph/written.js"
 
@@ -45,9 +48,11 @@ describe("REQ-METHOD-001 the method's order", () => {
       "the ticket", "intent", "product", "requirements", "design", "tests", "code"
     ])
   })
-  it("builds the design, the tests and the code in a build tenant", () => {
-    const places = new Map(nodesOf(method.graph, method.registry).map((n) => [n.name, n.place]))
-    for (const name of ["design", "tests", "code"]) expect(places.get(name)?.startsWith("build_tenants/main/")).toBe(true)
+  it("builds the design, the tests and the code in a build tenant, as the definition file set-up writes for a new product declares", () => {
+    const placed = well_formed(graphText, registryText, placesNamedIn(definitionOf("Hello", "hello", RELEASE, undefined)))
+    if (!("yes" in placed)) throw new Error(JSON.stringify(placed.no))
+    const places = new Map(nodesOf(placed.yes.graph, placed.yes.registry).map((n) => [n.name, pathsOf(n)]))
+    for (const name of ["design", "tests", "code"]) expect(places.get(name)).toEqual([`build_tenants/main/${name}`])
   })
 })
 

@@ -12,7 +12,7 @@
         "snapshot": {
           "identities": { "intent": "i1", "product": "p1", "requirements": "r1", "design": "d1", "tests": "s1" },
           "ticket": { "path": "tickets/active/261119-a.md", "identity": "t1", "enters": "intent" },
-          "vectors": { "write-code": { "checks": {}, "found": ".stdo-builder/found/write-code.json" } }
+          "vectors": { "write-code": { "condition": "yes", "checks": {}, "found": ".stdo-builder/found/write-code.json" } }
         }
       },
       "expect": {
@@ -58,7 +58,7 @@
         "snapshot": {
           "identities": { "intent": "i11", "product": "p11", "requirements": "r11", "design": "d11", "tests": "s11", "code": "c10" },
           "ticket": { "path": "tickets/active/261130-k.md", "identity": "t11", "enters": "code" },
-          "vectors": { "write-code": { "checks": {}, "found": ".stdo-builder/found/write-code.json" } }
+          "vectors": { "write-code": { "condition": "yes", "checks": {}, "found": ".stdo-builder/found/write-code.json" } }
         }
       },
       "expect": {
@@ -89,7 +89,7 @@
         "snapshot": {
           "identities": { "requirements": "r2", "design": "d1" },
           "ticket": "simplest",
-          "vectors": { "write-design": { "checks": {}, "verdict": { "says": "yes", "on": { "design": "d1", "requirements": "r1" } } } }
+          "vectors": { "write-design": { "condition": "yes", "checks": {}, "verdict": { "says": "yes", "on": { "design": "d1", "requirements": "r1" } } } }
         }
       },
       "expect": {
@@ -116,6 +116,7 @@
           "ticket": { "path": "tickets/active/261119-a.md", "identity": "t1", "enters": "requirements" },
           "vectors": {
             "write-requirements": {
+              "condition": "yes",
               "checks": {},
               "answer": { "says": "no", "on": { "requirements": "q1", "intent": "i1", "product": "p1", "the ticket": "t1" }, "at": ".stdo-builder/answers/write-requirements.json" }
             }
@@ -179,6 +180,7 @@
           "work: not confirmed as small work.",
           "produce: the ticket at tickets/active/261119-a.md",
           "result: The ticket says its kind (kind), its class of change (class), the node at which the work enters (enters) and whether it is small work, whose whole specification the user can accept in one decision (small: yes or no); or that it cannot be placed, and why.",
+          "result: Where the ticket asks for the intent and the product definition alone, it says that the work ends at the product definition (ends: product).",
           "result: Every word the user wrote in the ticket is unchanged.",
           "check: the ticket says its kind",
           "check: the ticket says its class",

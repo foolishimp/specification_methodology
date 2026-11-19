@@ -7,9 +7,17 @@
  * @is REQ-ALG-001
  */
 import type { IdentityMap } from "../kit/content_addressing.js"
-import type { Node } from "../graph/terms.js"
+import { pathsOf, type Node } from "../graph/terms.js"
 
-/** The asset's identity: that of the file or folder at its place, or undefined when nothing is there. */
+/**
+ * The asset's identity: that of the file or folder at its place, or undefined
+ * when nothing is there. An asset at several paths has the identities of those
+ * that are there, each after its path, one to a line, as a folder's names and
+ * identities make the folder's.
+ */
 export function identity(asset: Node, tree: IdentityMap): string | undefined {
-  return tree.get(asset.place)
+  const paths = pathsOf(asset)
+  if (paths.length === 1) return tree.get(paths[0] ?? "")
+  const there = paths.flatMap((path) => (tree.has(path) ? [`${path} ${tree.get(path) ?? ""}`] : []))
+  return there.length === 0 ? undefined : there.join("\n")
 }

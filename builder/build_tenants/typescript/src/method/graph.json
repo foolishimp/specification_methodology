@@ -18,17 +18,17 @@
     },
     {
       "name": "design",
-      "place": "build_tenants/main/design",
+      "place": "#design",
       "state": "says how the accepted requirements are met, and is evaluated against them"
     },
     {
       "name": "tests",
-      "place": "build_tenants/main/tests",
+      "place": "#tests",
       "state": "exercises the product from end to end as a user would, and is evaluated against the accepted requirements"
     },
     {
       "name": "code",
-      "place": "build_tenants/main/code",
+      "place": "#code",
       "state": "passes the tests, is evaluated against the accepted requirements, and is accepted by the user"
     }
   ],
@@ -39,6 +39,7 @@
       "needs": [],
       "result": [
         "The ticket says its kind (kind), its class of change (class), the node at which the work enters (enters) and whether it is small work, whose whole specification the user can accept in one decision (small: yes or no); or that it cannot be placed, and why.",
+        "Where the ticket asks for the intent and the product definition alone, it says that the work ends at the product definition (ends: product).",
         "Every word the user wrote in the ticket is unchanged."
       ],
       "checks": [
@@ -165,6 +166,14 @@
         }
       ],
       "decision": {},
+      "condition": {
+        "name": "the work goes on past the product definition",
+        "run": {
+          "kind": "ticket_field",
+          "field": "ends",
+          "is_not": "product"
+        }
+      },
       "function": {
         "term": "reference",
         "name": "write-requirements"
@@ -204,6 +213,14 @@
         "findings": "build_tenants/main/evaluations/design/findings.md",
         "verdict": "build_tenants/main/evaluations/design/verdict.json"
       },
+      "condition": {
+        "name": "the work goes on past the product definition",
+        "run": {
+          "kind": "ticket_field",
+          "field": "ends",
+          "is_not": "product"
+        }
+      },
       "function": {
         "term": "reference",
         "name": "write-design"
@@ -218,7 +235,7 @@
       "result": [
         "The tests are written from the accepted requirements and exercise the product from end to end, as a user of it would.",
         "Each test names the requirements it tests.",
-        "build_tenants/main/tests/run.sh runs every test and exits with zero only when all pass."
+        "The tests' place holds run.sh, which runs every test and exits with zero only when all pass."
       ],
       "checks": [
         {
@@ -244,6 +261,14 @@
         ],
         "findings": "build_tenants/main/evaluations/tests/findings.md",
         "verdict": "build_tenants/main/evaluations/tests/verdict.json"
+      },
+      "condition": {
+        "name": "the work goes on past the product definition",
+        "run": {
+          "kind": "ticket_field",
+          "field": "ends",
+          "is_not": "product"
+        }
       },
       "function": {
         "term": "reference",
@@ -275,7 +300,7 @@
             "kind": "command",
             "argv": [
               "sh",
-              "build_tenants/main/tests/run.sh"
+              "{tests}/run.sh"
             ]
           }
         },
@@ -298,6 +323,14 @@
         "verdict": "build_tenants/main/evaluations/code/verdict.json"
       },
       "decision": {},
+      "condition": {
+        "name": "the work goes on past the product definition",
+        "run": {
+          "kind": "ticket_field",
+          "field": "ends",
+          "is_not": "product"
+        }
+      },
       "function": {
         "term": "reference",
         "name": "write-code"

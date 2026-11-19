@@ -13,7 +13,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import { execFileSync } from "node:child_process"
 import { readdirSync, readFileSync } from "node:fs"
 import { join } from "node:path"
-import { build, clean, gated, installed, methodGraph, onMain, S1_ASKED, S1_ASSETS, S1_TICKET, s1ToRequirements, temporary, testsPass, until, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
+import { build, clean, gated, installed, methodGraph, methodVerifies, onMain, S1_ASKED, S1_ASSETS, S1_TICKET, s1ToRequirements, temporary, testsPass, until, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
 
 afterAll(clean)
 
@@ -56,6 +56,10 @@ describe(`S1 Set up and build the smallest product, on ${on}`, () => {
     if (ws.bin === undefined) expect(ws.cli).toMatch(/cli\.js$/)
     else expect(found).toBe(join(ws.bin, "stdo-builder"))
   })
+
+  it("REQ-FLOW-002 acceptance 1: the method's own verification of the definition file passes", () => {
+    expect(methodVerifies(ws)).toEqual({ valid: true, failures: [] })
+  }, 60_000)
 
   it("the user's commands end as the scenario says", () => {
     expect(said.map((s) => s.code), said.map((s) => s.out).join("\n---\n")).toEqual([0, 0, 0, 0, 0, 0, 0, 0, 0])

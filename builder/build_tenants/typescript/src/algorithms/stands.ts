@@ -10,7 +10,7 @@
 import type { Step } from "../kit/append_only_log.js"
 import { firstMatch, type Rule } from "../kit/first_match.js"
 import { covers } from "../kit/place_containment.js"
-import type { Vector, Workflow } from "../graph/terms.js"
+import { pathsOf, type Vector, type Workflow } from "../graph/terms.js"
 import { inPlace, nodesOf } from "../graph/walk.js"
 import { done } from "./done.js"
 import { factsOf, TICKET, type Board, type LogEntry, type Snapshot } from "./facts.js"
@@ -174,7 +174,7 @@ export function stands(input: StandsInput): Standing {
       onBoard.add(t.name)
       const view = input.views.get(t.name)
       const changed = nodes.flatMap((node) => {
-        const touched = (view?.changes ?? []).filter((c) => covers(node.place, c.path))
+        const touched = (view?.changes ?? []).filter((c) => pathsOf(node).some((path) => covers(path, c.path)))
         return touched.length === 0 ? [] : [{ asset: node.name, lines: touched.reduce((sum, c) => sum + c.lines, 0) }]
       })
       const runs = input.log?.get(t.name)

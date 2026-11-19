@@ -34,11 +34,18 @@ type J = any
 const root = join(dirname(fileURLToPath(import.meta.url)), "..")
 const text = (...path: string[]): string => readFileSync(join(root, ...path), "utf8")
 
+/** The paths the definition file set-up writes for a new product gives the method's named places (REQ-GRAPH-003). */
+export const NEW_PRODUCT: ReadonlyMap<string, readonly string[]> = new Map([
+  ["design", ["build_tenants/main/design"]],
+  ["code", ["build_tenants/main/code"]],
+  ["tests", ["build_tenants/main/tests"]]
+])
+
 function fixture(name: string): WellFormed {
   const [g, r] = name === "method"
     ? [text("src", "method", "graph.json"), text("src", "method", "registry.json")]
     : [text("tests", "graphs", `${name}.graph.json`), text("tests", "graphs", `${name}.registry.json`)]
-  const v = well_formed(g, r)
+  const v = well_formed(g, r, name === "method" ? NEW_PRODUCT : undefined)
   if (!("yes" in v)) throw new Error(`fixture ${name} is not well formed: ${JSON.stringify(v.no)}`)
   return v.yes
 }

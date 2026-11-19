@@ -8,7 +8,7 @@
  *
  * Finding the names a `traced` check follows is the pattern search of H4.
  *
- * @uses C1 C2 C3 C4 C5 C12 H1 H4 H5
+ * @uses C1 C2 C3 C4 C5 C12 H1 H4 H5 H6
  * @is REQ-FLOW-001 REQ-FLOW-005 REQ-ALG-004 REQ-METHOD-005
  */
 import * as Context from "effect/Context"
@@ -20,6 +20,7 @@ import { fieldsOf } from "../kit/field_lines.js"
 import { difference } from "../kit/map_difference.js"
 import { memo } from "../kit/memo.js"
 import { formOf, namesIn, type Form } from "../kit/pattern_search.js"
+import { withPaths } from "../kit/path_in_command.js"
 import { covers } from "../kit/place_containment.js"
 import { supervise } from "../kit/supervised_child.js"
 import type { Tri } from "../kit/three_valued.js"
@@ -34,14 +35,14 @@ export interface Site {
   readonly main: string
   /** The identities of the whole checkout, and of the assets and the ticket (C1). */
   readonly tree: Identities
-  /** The place of the asset the vector produces; for the first vector, the ticket's path. */
-  readonly asset?: string
+  /** The paths of the asset the vector produces; for the first vector, the ticket's path. */
+  readonly asset?: readonly string[]
   /** The path of the branch's ticket, where there is one. */
   readonly ticket?: string
   /** The ticket's path on main, where main has it in another lane than the branch. */
   readonly ticketOnMain?: string
-  /** The place of each node, by name. */
-  readonly places: ReadonlyMap<string, string>
+  /** The paths of each node's asset, by the node's name. */
+  readonly places: ReadonlyMap<string, readonly string[]>
   /** How long a command may run. */
   readonly minutes: number
 }
@@ -85,8 +86,8 @@ export const checksLive: Layer.Layer<Checks, never, Files | ChildProcessSpawner.
     const context = yield* Effect.context<ChildProcessSpawner.ChildProcessSpawner>()
     const kept = memo<Ran>()
 
-    const textsUnder = (site: Site, place: string) =>
-      Effect.forEach(site.tree.files.filter((f) => covers(place, f)), (f) => files.read(`${site.checkout}/${f}`)).pipe(
+    const textsUnder = (site: Site, places: readonly string[]) =>
+      Effect.forEach(site.tree.files.filter((f) => places.some((place) => covers(place, f))), (f) => files.read(`${site.checkout}/${f}`)).pipe(
         Effect.map((texts) => texts.map((t) => t ?? ""))
       )
 
@@ -95,21 +96,23 @@ export const checksLive: Layer.Layer<Checks, never, Files | ChildProcessSpawner.
       switch (run.kind) {
         case "exists":
           return Effect.succeed(
-            site.asset !== undefined && site.tree.identities.has(site.asset)
-              ? { result: "yes", found: `${site.asset} is there` }
-              : { result: "no", found: `nothing is at ${site.asset ?? "the asset's place"}` }
+            site.asset !== undefined && site.asset.some((path) => site.tree.identities.has(path))
+              ? { result: "yes", found: `${site.asset.join(", ")} is there` }
+              : { result: "no", found: `nothing is at ${site.asset?.join(", ") ?? "the asset's place"}` }
           )
         case "command": {
-          const [command = "", ...args] = run.argv
+          // A node's name in braces stands for the paths of its asset (REQ-GRAPH-003).
+          const argv = withPaths(run.argv, site.places)
+          const [command = "", ...args] = argv
           return supervise({ command, args, cwd: site.checkout, deadline: site.minutes * 60_000, merged: true }).pipe(
             Effect.provideContext(context),
             Effect.map((o): Ran => {
               if (o.outcome === "returned") {
                 return o.code === 0
-                  ? { result: "yes", found: `${run.argv.join(" ")} exited with 0`, detail: tail(o.output) }
-                  : { result: "no", found: `${run.argv.join(" ")} exited with ${o.code}`, detail: tail(o.output) }
+                  ? { result: "yes", found: `${argv.join(" ")} exited with 0`, detail: tail(o.output) }
+                  : { result: "no", found: `${argv.join(" ")} exited with ${o.code}`, detail: tail(o.output) }
               }
-              return { result: "cannot", found: `${run.argv.join(" ")} ${o.outcome}${o.outcome === "ran over" ? "" : `: ${o.why}`}` }
+              return { result: "cannot", found: `${argv.join(" ")} ${o.outcome}${o.outcome === "ran over" ? "" : `: ${o.why}`}` }
             })
           )
         }
@@ -146,11 +149,11 @@ export const checksLive: Layer.Layer<Checks, never, Files | ChildProcessSpawner.
             const missing = [...statedIn].filter(([name, part]) => !part.includes(run.deferred) && !named.has(name)).map(([name]) => name)
             const extra = [...named].filter((name) => !statedIn.has(name))
             if (missing.length === 0 && extra.length === 0) {
-              return { result: "yes", found: `${into} names each of the ${statedIn.size} names ${from} states, and no other` } satisfies Ran
+              return { result: "yes", found: `${into.join(", ")} names each of the ${statedIn.size} names ${from.join(", ")} states, and no other` } satisfies Ran
             }
             const says = [
-              ...(missing.length === 0 ? [] : [`${into} does not name ${missing.join(", ")}`]),
-              ...(extra.length === 0 ? [] : [`${into} names ${extra.join(", ")}, which ${from} does not state`])
+              ...(missing.length === 0 ? [] : [`${into.join(", ")} does not name ${missing.join(", ")}`]),
+              ...(extra.length === 0 ? [] : [`${into.join(", ")} names ${extra.join(", ")}, which ${from.join(", ")} does not state`])
             ]
             return { result: "no", found: says.join("; ") } satisfies Ran
           })
@@ -163,7 +166,7 @@ export const checksLive: Layer.Layer<Checks, never, Files | ChildProcessSpawner.
         : run.kind === "ticket_field" ? [run.field, run.is ?? "", run.is_not ?? ""]
         : run.kind === "traced" ? [run.pattern, run.from, run.into, run.deferred]
         : []
-      return [site.tree.root, site.asset ?? "", site.ticket ?? "", check.name, run.kind, ...parts]
+      return [site.tree.root, site.asset?.join("\n") ?? "", site.ticket ?? "", check.name, run.kind, ...parts]
     }
 
     return Checks.of({

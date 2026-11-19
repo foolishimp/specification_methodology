@@ -9,7 +9,7 @@
  * @is REQ-VERIFY-003 REQ-ALG-004
  */
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
-import { build, clean, methodGraph, onMain, S1_FIXTURES, s1Whole, Workspace } from "./scenario_driver.js"
+import { build, clean, methodGraph, onMain, placesIn, S1_FIXTURES, s1Whole, Workspace } from "./scenario_driver.js"
 
 let ws: Workspace
 let ticket = ""
@@ -23,7 +23,7 @@ afterAll(clean)
 
 /** The identity git gives now, on main, of a node's asset by its name, or of the ticket. */
 const now = (key: string): string => {
-  const place = key === "the ticket" ? `.ai-workspace/tickets/completed/${ticket}.md` : methodGraph().graph.nodes.find((n) => n.name === key)?.place
+  const place = key === "the ticket" ? `.ai-workspace/tickets/completed/${ticket}.md` : placesIn(ws).get(key)?.[0]
   return ws.git(["rev-parse", `main:${place ?? key}`]).trim()
 }
 

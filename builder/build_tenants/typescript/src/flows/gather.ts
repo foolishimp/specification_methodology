@@ -13,7 +13,7 @@ import * as Effect from "effect/Effect"
 import { fieldsOf } from "../kit/field_lines.js"
 import { read } from "../kit/lossless_encoding.js"
 import type { Identities } from "../kit/content_addressing.js"
-import type { Vector } from "../graph/terms.js"
+import { pathsOf, type Vector } from "../graph/terms.js"
 import { takesPart } from "../algorithms/applies.js"
 import type { Given, Snapshot, VectorFacts } from "../algorithms/facts.js"
 import { identity } from "../algorithms/identity.js"
@@ -82,7 +82,7 @@ export const gather = (ws: Workspace, here: Here): Flow<Gathered, Fault> =>
     const files = yield* Files
     const checks = yield* Checks
     const questions = yield* Questions
-    const assets = nodes(ws).map((n) => n.place)
+    const assets = nodes(ws).flatMap(pathsOf)
     const tree = yield* identitiesIn(here.folder, here.ticket === undefined ? assets : [...assets, here.ticket])
     const identities = new Map<string, string>()
     for (const node of nodes(ws)) {
@@ -111,7 +111,7 @@ export const gather = (ws: Workspace, here: Here): Flow<Gathered, Fault> =>
     const bare: Snapshot = { identities, ticket, vectors: new Map() }
     for (const v of vectors(ws)) {
       if (!takesPart(v, bare)) continue
-      const asset = v.first === true ? here.ticket : v.produces === undefined ? undefined : places.get(v.produces)
+      const asset = v.first === true ? (here.ticket === undefined ? undefined : [here.ticket]) : v.produces === undefined ? undefined : places.get(v.produces)
       const site: Site = {
         checkout: here.folder,
         main: ws.root,

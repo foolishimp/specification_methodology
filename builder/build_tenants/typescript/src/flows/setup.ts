@@ -17,14 +17,14 @@
  * @is REQ-FLOW-002
  */
 import * as Effect from "effect/Effect"
-import { list, literal, optional, record, text, write } from "../kit/lossless_encoding.js"
+import { write } from "../kit/lossless_encoding.js"
 import { Files } from "../services/files.js"
 import { Git, GitRefused } from "../services/git.js"
 import type { Flow } from "../services/services.js"
 import { committed } from "./commit.js"
 import { note } from "./events.js"
 import { writeTicket } from "./ticket.js"
-import { at, defaultSettings, IGNORE, PLACES, SettingsShape, type Fault } from "./workspace.js"
+import { at, defaultSettings, DefinitionShape, IGNORE, PLACES, SettingsShape, type Fault } from "./workspace.js"
 
 /** A method release, by its exact identity. */
 export interface Release {
@@ -42,38 +42,35 @@ export interface SetUp {
   readonly method: { readonly installed: string } | { readonly refused: string }
   /** The first ticket, over an existing system with no specification. */
   readonly ticket?: string
+  /** Over an existing system, those of its design, tests and code that set-up did not find: each is given a folder of that name at the top. */
+  readonly unfound?: readonly string[]
 }
 
-const Ref = record({ basis: text, uri: text })
-const DefinitionShape = record({
-  $schema: text,
-  kind: literal("stdo.product-definition"),
-  product: record({ definition_id: text, name: text, source_project: text, bounded_context: record({ id: text, definition: text }) }),
-  constitution: record({
-    stdo: record({ source: record({ repository: text }), selector: text, basis: record({ uri: text, manifest_sha256: text }) }),
-    additional_authorities: list(text),
-    entrypoints: list(Ref),
-    agent_bootstrap: record({ entrypoint: text, targets: list(text) })
-  }),
-  local_constitution: record({ axioms: list(text), overrides: list(text), disambiguations: list(text) }),
-  reference_frame_bases: list(record({ uri: text, authority: list(text), applies_to: list(text) })),
-  what: record({ intent: text, product: text, specification: list(text) }),
-  how: record({ common: list(text), build_tenants: list(record({ id: text, root: text, design: list(text), implementation: list(text) })) }),
-  ticketing: record({
-    goals: text,
-    tickets: record({ root: text, lanes: record({ backlog: text, active: text, completed: text }) }),
-    comments: record({ root: text }),
-    sprints: optional(record({ root: text }))
-  }),
-  composition: list(text)
-})
+/** The paths set-up gives the system's design, tests and code, each by that name (REQ-GRAPH-003). */
+export type SystemPlaces = Readonly<Record<"design" | "tests" | "code", readonly string[]>>
+
+/**
+ * Where an existing system's design, tests and code are (REQ-FLOW-002), from
+ * the files and folders at the top that hold a file git does not ignore, the
+ * agent instruction files apart: one named `design` is the design, one named
+ * `test` or `tests` the tests, and the rest the code.
+ */
+export const systemPlaces = (top: readonly string[]): SystemPlaces => {
+  const tests = (f: string) => f === "test" || f === "tests"
+  return { design: top.filter((f) => f === "design"), tests: top.filter(tests), code: top.filter((f) => f !== "design" && !tests(f)) }
+}
 
 /** The label of a product's name: its letters and digits, the rest joined by `_`. */
 export const labelOf = (name: string): string =>
   name.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w !== "").join("_") || "product"
 
-/** `system`: over an existing system, the places where its files already are, from the workspace's own folder. */
-const definitionOf = (name: string, label: string, release: Release, system: readonly string[] | undefined) => {
+/**
+ * `system`: over an existing system, the paths of its design, tests and code from the workspace's own folder; a
+ * new product's are in its build tenant. Each path is given its name as the fragment of its reference.
+ */
+export const definitionOf = (name: string, label: string, release: Release, system: SystemPlaces | undefined) => {
+  const places = system ?? { design: ["build_tenants/main/design/"], tests: ["build_tenants/main/tests/"], code: ["build_tenants/main/code/"] }
+  const named = (key: keyof SystemPlaces) => (places[key].length === 0 ? [`${key}/`] : places[key]).map((path) => `./${path}#${key}`)
   const id = `urn:stdo:product-definition:${label.replaceAll("_", "-")}`
   const urn = label.replaceAll("_", "-")
   const line = /v(\d+\.\d+\.\d+)/.exec(release.uri)?.[1] ?? "0.0.0"
@@ -103,8 +100,8 @@ const definitionOf = (name: string, label: string, release: Release, system: rea
       build_tenants: [{
         id: `urn:${urn}:build-tenant:main`,
         root: system === undefined ? "./build_tenants/main/" : "./",
-        design: ["./build_tenants/main/design/"],
-        implementation: system === undefined ? ["./build_tenants/main/"] : system.map((place) => `./${place}`)
+        design: named("design"),
+        implementation: [...named("code"), ...named("tests")]
       }]
     },
     ticketing: {
@@ -168,10 +165,9 @@ export const setUp = (root: string, name: string, release: Release, graph: strin
     // An existing system: files were there, none of them a specification or this product's definition file.
     const hasSpecification = (yield* files.exists(at(root, "specification/INTENT.md"))) || (yield* files.exists(at(root, "specification/PRODUCT.md")))
     const existing = before.length > 0 && !before.includes(definition) && !hasSpecification
-    // Over an existing system, the definition file names the places where its files already are (REQ-FLOW-002):
-    // each file and folder at the top that holds a file git does not ignore, but the agent instruction files.
+    // Over an existing system, the definition file names where its design, tests and code already are (REQ-FLOW-002).
     const held = existing ? new Set((yield* git.files(root)).map((path) => path.split("/")[0])) : undefined
-    const system = held === undefined ? undefined : before.filter((f) => held.has(f) && !(PLACES.agentFiles as readonly string[]).includes(f))
+    const system = held === undefined ? undefined : systemPlaces(before.filter((f) => held.has(f) && !(PLACES.agentFiles as readonly string[]).includes(f)))
     yield* put(definition, definitionOf(name, label, release, system))
     const method = yield* files.installMethod(at(root, definition), root)
     yield* put(PLACES.frame, FRAME)
@@ -199,5 +195,6 @@ export const setUp = (root: string, name: string, release: Release, graph: strin
     const commit = wrote.length === 0 ? undefined : yield* committed({ folder: root, line }, `set up ${name} under STDO Builder`, wrote)
     yield* note(root, { event: "set-up", files: wrote, ...(commit === undefined ? {} : { commit }), why: "refused" in method ? `the method release was not installed: ${method.refused}` : `the method release ${release.uri} is installed and verified` })
     if (commit !== undefined) yield* note(root, { event: "commit made", commit, why: "set-up" })
-    return { wrote, there, method, ...(ticket === undefined ? {} : { ticket }) }
+    const unfound = system === undefined ? [] : (["design", "tests", "code"] as const).filter((key) => system[key].length === 0)
+    return { wrote, there, method, ...(ticket === undefined ? {} : { ticket }), ...(unfound.length === 0 ? {} : { unfound }) }
   })

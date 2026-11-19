@@ -20,7 +20,7 @@
 import { rmSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
-import { build, clean, fixturesLike, methodGraph, S1_FIXTURES, s1Whole, testsPass, ticketFields, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
+import { build, clean, fixturesLike, methodGraph, placesIn, S1_FIXTURES, s1Whole, testsPass, ticketFields, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
 
 const REQUIRED = "When Hello is given an argument, it is to refuse it: say on standard error that it takes none, and exit with code 2."
 const FAULT = "Hello is reported to print the greeting without its comma when it is run from another folder. The requirements already say it prints hello, world."
@@ -87,10 +87,10 @@ let s4From = 0
 
 /** The content identity of each asset on main, as git gives it (REQ-VERIFY-003). */
 const identities = (): Partial<Record<Asset, string>> => {
-  const graph = methodGraph()
+  const places = placesIn(ws)
   const out: Partial<Record<Asset, string>> = {}
   for (const name of ASSETS) {
-    const place = graph.graph.nodes.find((n) => n.name === name)?.place ?? ""
+    const place = places.get(name)?.[0] ?? ""
     out[name] = ws.git(["rev-parse", `main:${place}`]).trim()
   }
   return out

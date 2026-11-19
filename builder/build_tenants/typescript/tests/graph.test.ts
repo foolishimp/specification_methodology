@@ -11,8 +11,12 @@ import { readdirSync, readFileSync } from "node:fs"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { describe, expect, it } from "vitest"
+import { well_formed } from "../src/algorithms/well_formed.js"
+import { definitionOf, systemPlaces } from "../src/flows/setup.js"
+import { placesNamedIn } from "../src/flows/workspace.js"
 import { listing } from "../src/graph/registry.js"
 import { covered, sequence, session, TermRefused, workflow, type Workflow } from "../src/graph/terms.js"
+import { RELEASE } from "../src/library/library.js"
 import { inPlace, nodesOf, vectorsOf } from "../src/graph/walk.js"
 import { readGraph, readRegistry, writeGraph, writeRegistry } from "../src/graph/written.js"
 
@@ -129,6 +133,24 @@ describe("REQ-GRAPH-003 an asset is declared by where it is in the workspace", (
       "specification/requirements/sub/B.md"
     ])
     expect(covered({ name: "intent", place: "specification/INTENT.md", state: "" }, files)).toEqual(["specification/INTENT.md"])
+  })
+
+  it("acceptance: the same graph, over two definition files that give different paths to the code, covers the files each one names", () => {
+    const files = ["README.md", "bin/hello", "tests/run.sh", "build_tenants/main/code/hello.sh", "build_tenants/main/tests/run.sh", "src/x.ts"]
+    const codeOver = (definition: string): readonly string[] => {
+      const v = well_formed(text("src", "method", "graph.json"), text("src", "method", "registry.json"), placesNamedIn(definition))
+      if (!("yes" in v)) throw new Error(JSON.stringify(v.no))
+      const code = nodesOf(v.yes.graph, v.yes.registry).find((n) => n.name === "code")
+      return code === undefined ? [] : covered(code, files)
+    }
+    // A new product's definition file, and one over an existing system whose code is a file and a folder at the top.
+    expect(codeOver(definitionOf("Hello", "hello", RELEASE, undefined))).toEqual(["build_tenants/main/code/hello.sh"])
+    expect(codeOver(definitionOf("Hello", "hello", RELEASE, systemPlaces(["README.md", "bin", "tests"])))).toEqual(["README.md", "bin/hello"])
+  })
+
+  it("a place that is a name the definition file gives no path is refused, with the reason", () => {
+    const v = well_formed(text("src", "method", "graph.json"), text("src", "method", "registry.json"), new Map())
+    expect("no" in v && v.no.map((r) => r.rule)).toEqual(["places"])
   })
 })
 

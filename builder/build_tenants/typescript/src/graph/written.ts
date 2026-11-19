@@ -22,6 +22,7 @@ import {
 } from "../kit/lossless_encoding.js"
 import { registry, type Registry } from "./registry.js"
 import {
+  placed,
   reference,
   sequence,
   session,
@@ -95,16 +96,19 @@ export interface Fault {
   readonly says: string
 }
 
-function build(t: WrittenTerm): Term {
+/** Where `named` is given, a place that is a name takes the paths it gives that name (REQ-GRAPH-003). */
+type Named = ReadonlyMap<string, readonly string[]> | undefined
+
+function build(t: WrittenTerm, named: Named): Term {
   switch (t.term) {
     case "session":
       return session()
     case "sequence":
-      return sequence(t.terms.map(build))
+      return sequence(t.terms.map((inner) => build(inner, named)))
     case "reference":
       return reference(t.name)
     case "workflow":
-      return workflow(t.nodes, t.vectors.map((v) => ({ ...v, function: build(v.function) })))
+      return workflow(t.nodes.map((n) => placed(n, named)), t.vectors.map((v) => ({ ...v, function: build(v.function, named) })))
   }
 }
 
@@ -126,11 +130,11 @@ function made<T>(make: () => T): { readonly value: T } | { readonly faults: read
   }
 }
 
-/** Reads a governing graph, which is a workflow. */
-export function readGraph(written: string): { readonly graph: Workflow } | { readonly faults: readonly Fault[] } {
+/** Reads a governing graph, which is a workflow; `named` gives the paths of the places that are names. */
+export function readGraph(written: string, named?: Named): { readonly graph: Workflow } | { readonly faults: readonly Fault[] } {
   const got = read(TermShape, written)
   if ("refused" in got) return { faults: faultsOf(got.refused, "terms") }
-  const term = made(() => build(got.value))
+  const term = made(() => build(got.value, named))
   if ("faults" in term) return term
   if (term.value.term !== "workflow") {
     return { faults: [{ fault: "terms", where: "the whole", says: "a governing graph is a workflow" }] }
@@ -138,11 +142,11 @@ export function readGraph(written: string): { readonly graph: Workflow } | { rea
   return { graph: term.value }
 }
 
-export function readRegistry(written: string): { readonly registry: Registry } | { readonly faults: readonly Fault[] } {
+export function readRegistry(written: string, named?: Named): { readonly registry: Registry } | { readonly faults: readonly Fault[] } {
   const got = read(RegistryShape, written)
   if ("refused" in got) return { faults: faultsOf(got.refused, "registry") }
   const value = got.value
-  const r = made(() => registry(value.entries.map((entry) => ({ ...entry, definition: build(entry.definition) }))))
+  const r = made(() => registry(value.entries.map((entry) => ({ ...entry, definition: build(entry.definition, named) }))))
   return "faults" in r ? r : { registry: r.value }
 }
 

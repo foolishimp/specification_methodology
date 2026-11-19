@@ -8,7 +8,7 @@
  */
 import { onCycles } from "../kit/dependency_order.js"
 import type { Registry } from "../graph/registry.js"
-import { nests, type Node, type Vector, type Workflow } from "../graph/terms.js"
+import { nests, pathsOf, type Node, type Vector, type Workflow } from "../graph/terms.js"
 import { resolution, workflows } from "../graph/walk.js"
 import { readGraph, readRegistry, type Fault } from "../graph/written.js"
 
@@ -40,9 +40,10 @@ const reasonOf = (fault: Fault): Reason => ({ rule: fault.fault, where: fault.wh
 
 const producesOf = (v: Vector): readonly string[] => (v.produces === undefined ? [] : [v.produces])
 
-export function well_formed(graphText: string, registryText: string): Verdict {
-  const g = readGraph(graphText)
-  const r = readRegistry(registryText)
+/** `named`: the paths the definition file gives each name a place may be (REQ-GRAPH-003). */
+export function well_formed(graphText: string, registryText: string, named?: ReadonlyMap<string, readonly string[]>): Verdict {
+  const g = readGraph(graphText, named)
+  const r = readRegistry(registryText, named)
   const read: Reason[] = []
   if ("faults" in g) read.push(...g.faults.map(reasonOf))
   if ("faults" in r) read.push(...r.faults.map(reasonOf))
@@ -80,11 +81,11 @@ export function well_formed(graphText: string, registryText: string): Verdict {
     for (let j = i + 1; j < nodes.length; j++) {
       const a = nodes[i]
       const b = nodes[j]
-      if (a !== undefined && b !== undefined && a.name !== b.name && nests(a.place, b.place)) {
+      if (a !== undefined && b !== undefined && a.name !== b.name && pathsOf(a).some((p) => pathsOf(b).some((q) => nests(p, q)))) {
         reasons.push({
           rule: "places",
           where: `nodes '${a.name}' and '${b.name}'`,
-          says: `'${a.place}' and '${b.place}': one lies inside the other`
+          says: `'${pathsOf(a).join(", ")}' and '${pathsOf(b).join(", ")}': one lies inside the other`
         })
       }
     }

@@ -14,7 +14,7 @@
  */
 import * as Effect from "effect/Effect"
 import { fieldsOf } from "../kit/field_lines.js"
-import type { Vector } from "../graph/terms.js"
+import { pathsOf, type Vector } from "../graph/terms.js"
 import { factsOf, type Snapshot } from "../algorithms/facts.js"
 import { identityNow, standingKeys } from "../algorithms/passes.js"
 import { asking } from "../algorithms/stands.js"
@@ -35,7 +35,7 @@ import { answerPath, at, boardOf, checkoutOf, holdOf, nodes, seenFrom, vectors, 
  * workspace's folder, as the user opens it.
  */
 export function questionFor(ws: Workspace, v: Vector, s: Snapshot, ticketText: string, checkout?: string): string {
-  const places = new Map(nodes(ws).map((n) => [n.name, { ...n, place: seenFrom(checkout, n.place) }]))
+  const places = new Map(nodes(ws).map((n) => [n.name, { ...n, place: pathsOf(n).map((p) => seenFrom(checkout, p)).join(", ") }]))
   const ticket = s.ticket === "simplest" ? undefined : s.ticket
   if (v.first === true) {
     const f = fieldsOf(ticketText)

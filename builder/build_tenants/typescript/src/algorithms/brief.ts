@@ -12,7 +12,7 @@
  * @uses C2 C4 C5 C6
  * @is REQ-ALG-007
  */
-import type { Vector } from "../graph/terms.js"
+import { pathsOf, type Vector } from "../graph/terms.js"
 import { nodesOf, vectorsOf } from "../graph/walk.js"
 import { factsOf, TICKET, type Snapshot } from "./facts.js"
 import { changed } from "./open.js"
@@ -57,7 +57,7 @@ export type Brief = WorkBrief | EvaluationBrief
 
 /** The brief, or undefined for an evaluating session on a vector that declares no evaluation. */
 export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluation", snapshot: Snapshot): Brief | undefined {
-  const places = new Map(nodesOf(graph.graph, graph.registry).map((n) => [n.name, n.place]))
+  const places = new Map(nodesOf(graph.graph, graph.registry).map((n) => [n.name, pathsOf(n).join(", ")]))
   const ticket = snapshot.ticket === "simplest" ? undefined : snapshot.ticket
   const assetOf = (name: string, isChanged = false): Asset => {
     const place = name === TICKET ? (ticket?.path ?? "") : (places.get(name) ?? "")

@@ -11,7 +11,7 @@
         "snapshot": {
           "identities": { "requirements": "r1" },
           "ticket": "simplest",
-          "vectors": { "write-design": { "checks": { "the design is there": "no", "the design names every requirement and no other": "no" } } }
+          "vectors": { "write-design": { "condition": "yes", "checks": { "the design is there": "no", "the design names every requirement and no other": "no" } } }
         }
       },
       "expect": {
@@ -34,6 +34,7 @@
           "ticket": "simplest",
           "vectors": {
             "write-design": {
+              "condition": "yes",
               "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" },
               "verdict": { "says": "yes", "on": { "design": "d1", "requirements": "r1" } }
             }
@@ -60,6 +61,7 @@
           "ticket": { "path": "tickets/active/261119-a.md", "identity": "t1", "enters": "design" },
           "vectors": {
             "write-design": {
+              "condition": "yes",
               "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" },
               "verdict": { "says": "yes", "on": { "design": "d1", "requirements": "r1" } }
             }
@@ -86,6 +88,7 @@
           "ticket": { "path": "tickets/active/261119-a.md", "identity": "t1", "enters": "code" },
           "vectors": {
             "write-design": {
+              "condition": "yes",
               "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" },
               "verdict": { "says": "yes", "on": { "design": "d1", "requirements": "r1" }, "at": "build_tenants/main/evaluations/design/verdict.json" }
             }
@@ -112,6 +115,7 @@
           "ticket": "simplest",
           "vectors": {
             "write-code": {
+              "condition": "yes",
               "checks": { "the code is there": "yes", "the tests pass": "yes", "the code names every requirement and no other": "yes" },
               "verdict": { "says": "yes", "on": { "code": "c1", "requirements": "r1", "design": "d1", "tests": "s1", "the ticket": "t1" } },
               "answer": { "says": "yes", "on": { "code": "c1", "requirements": "r1", "design": "d1", "tests": "s1", "the ticket": "t1" } }
@@ -141,6 +145,7 @@
           "ticket": "simplest",
           "vectors": {
             "write-requirements": {
+              "condition": "yes",
               "checks": { "the requirements are there": "yes" },
               "answer": { "says": "yes", "on": { "requirements": "q1", "intent": "i1", "product": "p1" } }
             }
@@ -166,6 +171,7 @@
           "ticket": "simplest",
           "vectors": {
             "write-design": {
+              "condition": "yes",
               "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" },
               "verdict": { "says": "yes", "on": { "design": "d9", "requirements": "r1" } }
             }
@@ -192,6 +198,7 @@
           "ticket": "simplest",
           "vectors": {
             "write-design": {
+              "condition": "yes",
               "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" },
               "verdict": { "says": "no", "on": { "design": "d1", "requirements": "r1" }, "at": "build_tenants/main/evaluations/design/verdict.json" }
             }

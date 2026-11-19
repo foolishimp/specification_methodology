@@ -20,10 +20,44 @@ interface Made {
 /** A node names an asset by its place in the workspace and the state it must be in. */
 export interface Node {
   readonly name: string
+  /** A path, or `#` and a name that the definition file gives one or more paths to. */
   readonly place: string
   readonly state: string
   /** A given asset is one no vector produces, such as a ticket the user writes. */
   readonly given?: true
+  /** Where the place is a name: the paths the definition file gives it. */
+  readonly paths?: readonly string[]
+}
+
+/** The paths of a node's asset: those its name was given, or its place (REQ-GRAPH-003). */
+export function pathsOf(node: Node): readonly string[] {
+  return node.paths ?? [node.place]
+}
+
+/**
+ * The paths a definition file gives each name: every reference in it whose
+ * fragment is the name, as a path from the workspace's folder: `./bin/#x`
+ * gives the name x the path bin.
+ */
+export function namedPlaces(definition: unknown): ReadonlyMap<string, readonly string[]> {
+  const named = new Map<string, string[]>()
+  const visit = (value: unknown): void => {
+    if (typeof value === "object" && value !== null) for (const inner of Object.values(value)) visit(inner)
+    if (typeof value !== "string") return
+    const at = value.indexOf("#")
+    const path = value.slice(0, Math.max(0, at)).replace(/^\.\//, "").replace(/\/$/, "")
+    if (at > 0 && isPlace(path)) named.set(value.slice(at + 1), [...(named.get(value.slice(at + 1)) ?? []), path])
+  }
+  visit(definition)
+  return named
+}
+
+/** A node whose place is a name, with the paths `named` gives it; any other node as it is. */
+export function placed(node: Node, named: ReadonlyMap<string, readonly string[]> | undefined): Node {
+  if (named === undefined || !node.place.startsWith("#")) return node
+  const paths = named.get(node.place.slice(1)) ?? []
+  if (paths.length === 0) throw new TermRefused("places", `node '${node.name}'`, `the definition file gives '${node.place}' no path`)
+  return { ...node, paths }
 }
 
 /** What runs a check. The kinds are the graph language's whole set. */
@@ -123,9 +157,9 @@ export function isName(name: string): boolean {
   return name !== "" && !holdsWhiteSpace(name)
 }
 
-/** A place is a path relative to the workspace: parts joined by "/", none empty, "." or "..". */
+/** A place is a path relative to the workspace: parts joined by "/", none empty, "." or "..". A path does not start with `#`. */
 export function isPlace(place: string): boolean {
-  return place.split("/").every((part) => part !== "" && part !== "." && part !== "..")
+  return !place.startsWith("#") && place.split("/").every((part) => part !== "" && part !== "." && part !== "..")
 }
 
 /** One of two places lies inside the other. */
@@ -135,7 +169,7 @@ export function nests(a: string, b: string): boolean {
 
 /** The files of the workspace that a node covers (REQ-GRAPH-003). */
 export function covered(node: Node, files: readonly string[]): readonly string[] {
-  return files.filter((file) => covers(node.place, file))
+  return files.filter((file) => pathsOf(node).some((path) => covers(path, file)))
 }
 
 function makeSequence(terms: readonly Term[]): Sequence {
@@ -222,7 +256,7 @@ export function workflow(nodes: readonly Node[], vectors: readonly Vector[]): Wo
     if (!isName(node.name)) throw new TermRefused("terms", `node '${node.name}'`, "is not a name")
     if (nodeNames.has(node.name)) throw new TermRefused("terms", `node '${node.name}'`, "is declared twice")
     nodeNames.add(node.name)
-    if (!isPlace(node.place)) {
+    if (!(isPlace(node.place) || (node.place.startsWith("#") && isName(node.place.slice(1))))) {
       throw new TermRefused("places", `node '${node.name}'`, `'${node.place}' is not a place in the workspace`)
     }
   }

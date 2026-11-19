@@ -15,7 +15,7 @@
 import * as Effect from "effect/Effect"
 import { fieldsOf } from "../kit/field_lines.js"
 import { count, list, literal, names, oneOf, optional, read, record, text } from "../kit/lossless_encoding.js"
-import type { Node, Vector } from "../graph/terms.js"
+import { namedPlaces, pathsOf, type Node, type Vector } from "../graph/terms.js"
 import { nodesOf, vectorsOf } from "../graph/walk.js"
 import type { Board, TicketOnBoard } from "../algorithms/facts.js"
 import type { FrameworkPlaces } from "../algorithms/trespass.js"
@@ -123,6 +123,33 @@ export function agentFor(settings: Settings, vector: string, kind: "work" | "eva
   return { name, command: settings.agents[name] ?? [name] }
 }
 
+// ---- The definition file
+
+const Ref = record({ basis: text, uri: text })
+/** The definition file the method requires, in the one form set-up writes it. */
+export const DefinitionShape = record({
+  $schema: text,
+  kind: literal("stdo.product-definition"),
+  product: record({ definition_id: text, name: text, source_project: text, bounded_context: record({ id: text, definition: text }) }),
+  constitution: record({
+    stdo: record({ source: record({ repository: text }), selector: text, basis: record({ uri: text, manifest_sha256: text }) }),
+    additional_authorities: list(text),
+    entrypoints: list(Ref),
+    agent_bootstrap: record({ entrypoint: text, targets: list(text) })
+  }),
+  local_constitution: record({ axioms: list(text), overrides: list(text), disambiguations: list(text) }),
+  reference_frame_bases: list(record({ uri: text, authority: list(text), applies_to: list(text) })),
+  what: record({ intent: text, product: text, specification: list(text) }),
+  how: record({ common: list(text), build_tenants: list(record({ id: text, root: text, design: list(text), implementation: list(text) })) }),
+  ticketing: record({
+    goals: text,
+    tickets: record({ root: text, lanes: record({ backlog: text, active: text, completed: text }) }),
+    comments: record({ root: text }),
+    sprints: optional(record({ root: text }))
+  }),
+  composition: list(text)
+})
+
 // ---- Verdicts and the identities they were given on
 
 export const VerdictShape = record({ verdict: oneOf([literal("yes"), literal("no")]) })
@@ -153,14 +180,21 @@ export const openWorkspace = (root: string, main: string): Flow<Workspace | { re
     if ("refused" in settings) {
       return { refused: settings.refused.map((r) => ({ rule: "terms", where: `${PLACES.settings} ${r.at.join(".")}`, says: r.says }) satisfies Reason) }
     }
-    const verdict = well_formed(graphText, registryText)
+    const verdict = well_formed(graphText, registryText, placesNamedIn((yield* files.read(at(root, settings.value.definition))) ?? ""))
     if ("no" in verdict) return { refused: verdict.no }
     return { root, main, settings: settings.value, graph: verdict.yes }
   })
 
 export const nodes = (ws: Workspace): readonly Node[] => nodesOf(ws.graph.graph, ws.graph.registry)
 export const vectors = (ws: Workspace): readonly Vector[] => vectorsOf(ws.graph.graph, ws.graph.registry)
-export const placesOf = (ws: Workspace): ReadonlyMap<string, string> => new Map(nodes(ws).map((n) => [n.name, n.place]))
+/** The paths of each node's asset, by the node's name. */
+export const placesOf = (ws: Workspace): ReadonlyMap<string, readonly string[]> => new Map(nodes(ws).map((n) => [n.name, pathsOf(n)]))
+
+/** The paths the definition file gives each name a place may be (REQ-GRAPH-003); none where it cannot be read. */
+export const placesNamedIn = (definition: string): ReadonlyMap<string, readonly string[]> => {
+  const got = read(DefinitionShape, definition)
+  return "value" in got ? namedPlaces(got.value) : new Map()
+}
 
 /** The places `trespass` protects that are the framework's and the method's, not the graph's: those of its own files that git holds. */
 export const frameworkPlaces = (ws: Workspace): FrameworkPlaces => ({
@@ -178,7 +212,7 @@ export const watchedPlaces = (ws: Workspace): readonly string[] => {
   const p = frameworkPlaces(ws)
   return [
     p.definition, p.settings, p.graph, p.registry, p.answers, ...p.own, ...p.lanes,
-    ...nodes(ws).map((n) => n.place),
+    ...nodes(ws).flatMap(pathsOf),
     ...vectors(ws).flatMap((v) => (v.evaluation === undefined ? [] : [v.evaluation.verdict]))
   ]
 }

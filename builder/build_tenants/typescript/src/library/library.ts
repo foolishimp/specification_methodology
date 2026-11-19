@@ -132,6 +132,7 @@ export const setup = (workspace: string, options: SetupOptions): Promise<Said<Se
         ? `The method release ${release.uri} is installed and verified.`
         : `The method release ${release.uri} could not be installed or verified: ${done.method.refused}`,
       ...(done.ticket === undefined ? [] : [`A first ticket is written: ${done.ticket}, to write the intent and the product definition of what is here.`]),
+      ...(done.unfound ?? []).map((key) => `Set-up found no ${key} of the system here, so the definition file gives it the folder ${key}, which is not there yet. Where it lies elsewhere, give its paths in the definition file instead.`),
       `Next: write a ticket, stdo-builder ticket ${workspace} "<what the product is to do>", then start a run, stdo-builder run ${workspace}.`
     ]
     return { exitCode: "installed" in done.method ? 0 : 1, words: lines.join("\n"), result: done }

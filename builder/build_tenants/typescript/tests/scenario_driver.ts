@@ -16,6 +16,8 @@ import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { fieldsOf } from "../src/kit/field_lines.js"
 import { well_formed, type WellFormed } from "../src/algorithms/well_formed.js"
+import { placesNamedIn } from "../src/flows/workspace.js"
+import { pathsOf } from "../src/graph/terms.js"
 
 export const tenant = join(dirname(fileURLToPath(import.meta.url)), "..")
 export const S1_FIXTURES = join(tenant, "tests", "fixtures", "stand-in", "s1")
@@ -230,11 +232,23 @@ export const write = (path: string, text: string): void => {
   writeFileSync(path, text)
 }
 
-/** The method's graph, as the product reads it. */
-export function methodGraph(): WellFormed {
-  const v = well_formed(readFileSync(join(tenant, "src", "method", "graph.json"), "utf8"), readFileSync(join(tenant, "src", "method", "registry.json"), "utf8"))
+/** The method's graph, as the product reads it; over a definition file, with the paths it gives the places that are names. */
+export function methodGraph(definition?: string): WellFormed {
+  const v = well_formed(readFileSync(join(tenant, "src", "method", "graph.json"), "utf8"), readFileSync(join(tenant, "src", "method", "registry.json"), "utf8"), definition === undefined ? undefined : placesNamedIn(definition))
   if (!("yes" in v)) throw new Error("the method's graph is not well formed")
   return v.yes
+}
+
+/** What the method's own verification says of the workspace's definition file (REQ-FLOW-002 acceptance 1). */
+export function methodVerifies(ws: Workspace): { readonly valid: boolean; readonly failures: readonly string[] } {
+  const out = execFileSync("stdo", ["status", "--definition", ws.path("stdo_hello.json")], { env: ws.env, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] })
+  const said = JSON.parse(out) as { valid: boolean; failures: string[] }
+  return { valid: said.valid, failures: said.failures }
+}
+
+/** The paths of a node's asset, by the node's name, over the workspace's definition file. */
+export function placesIn(ws: Workspace): ReadonlyMap<string, readonly string[]> {
+  return new Map(methodGraph(ws.read("stdo_hello.json") ?? "").graph.nodes.map((n) => [n.name, pathsOf(n)]))
 }
 
 export const ticketFields = (text: string): ReadonlyMap<string, string> => fieldsOf(text)

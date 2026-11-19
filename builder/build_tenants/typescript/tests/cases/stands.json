@@ -22,7 +22,7 @@
                 },
                 "write-intent": { "checks": { "the intent is there": "yes" }, "asks": "no" },
                 "write-product": { "checks": { "the product definition is there": "yes" }, "asks": "no" },
-                "write-requirements": { "checks": { "the requirements are there": "yes" } }
+                "write-requirements": { "condition": "yes", "checks": { "the requirements are there": "yes" } }
               }
             },
             "changes": [
@@ -118,10 +118,11 @@
                 },
                 "write-intent": { "checks": { "the intent is there": "yes" }, "asks": "no" },
                 "write-product": { "checks": { "the product definition is there": "yes" }, "asks": "no" },
-                "write-requirements": { "checks": { "the requirements are there": "yes" }, "answer": { "says": "yes", "on": { "requirements": "r1", "intent": "i1", "product": "p1" } } },
-                "write-design": { "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" }, "verdict": { "says": "yes", "on": { "design": "d1", "requirements": "r1" } } },
-                "write-tests": { "checks": { "the tests are there": "yes", "the tests name every requirement and no other": "yes" }, "verdict": { "says": "yes", "on": { "tests": "s1", "requirements": "r1" } } },
+                "write-requirements": { "condition": "yes", "checks": { "the requirements are there": "yes" }, "answer": { "says": "yes", "on": { "requirements": "r1", "intent": "i1", "product": "p1" } } },
+                "write-design": { "condition": "yes", "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" }, "verdict": { "says": "yes", "on": { "design": "d1", "requirements": "r1" } } },
+                "write-tests": { "condition": "yes", "checks": { "the tests are there": "yes", "the tests name every requirement and no other": "yes" }, "verdict": { "says": "yes", "on": { "tests": "s1", "requirements": "r1" } } },
                 "write-code": {
+                  "condition": "yes",
                   "checks": { "the code is there": "yes", "the tests pass": "no", "the code names every requirement and no other": "yes" },
                   "found": ".stdo-builder/found/write-code.json"
                 }
@@ -200,7 +201,10 @@
                 },
                 "write-intent": { "checks": { "the intent is there": "yes" }, "asks": "no" },
                 "write-product": { "checks": { "the product definition is there": "yes" }, "asks": "no" },
-                "write-requirements": { "checks": { "the requirements are there": "yes" }, "answer": { "says": "yes", "on": { "requirements": "r1", "intent": "i1", "product": "p1" } } }
+                "write-requirements": { "condition": "yes", "checks": { "the requirements are there": "yes" }, "answer": { "says": "yes", "on": { "requirements": "r1", "intent": "i1", "product": "p1" } } },
+                "write-design": { "condition": "yes" },
+                "write-tests": { "condition": "yes" },
+                "write-code": { "condition": "yes" }
               }
             },
             "changes": []
