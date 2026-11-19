@@ -1,0 +1,98 @@
+{
+  "entries": [
+    {
+      "name": "place-ticket",
+      "needs": [
+        "the ticket"
+      ],
+      "produces": [
+        "the ticket, placed"
+      ],
+      "purpose": "Adds to a ticket its kind, its class, the node at which the work enters and whether it is small work, without changing the user's words.",
+      "definition": {
+        "term": "session"
+      }
+    },
+    {
+      "name": "write-intent",
+      "needs": [
+        "the ticket"
+      ],
+      "produces": [
+        "intent"
+      ],
+      "purpose": "Writes or amends the intent: what is to be built and why.",
+      "definition": {
+        "term": "session"
+      }
+    },
+    {
+      "name": "write-product",
+      "needs": [
+        "intent"
+      ],
+      "produces": [
+        "product"
+      ],
+      "purpose": "Writes or amends the product definition: the product's boundary, its terms and what it does, within the intent.",
+      "definition": {
+        "term": "session"
+      }
+    },
+    {
+      "name": "write-requirements",
+      "needs": [
+        "intent",
+        "product"
+      ],
+      "produces": [
+        "requirements"
+      ],
+      "purpose": "Writes or amends the requirements: what the product must do, each under a name of its own.",
+      "definition": {
+        "term": "session"
+      }
+    },
+    {
+      "name": "write-design",
+      "needs": [
+        "requirements"
+      ],
+      "produces": [
+        "design"
+      ],
+      "purpose": "Writes or amends the design: how the accepted requirements are met, naming each one.",
+      "definition": {
+        "term": "session"
+      }
+    },
+    {
+      "name": "write-tests",
+      "needs": [
+        "requirements"
+      ],
+      "produces": [
+        "tests"
+      ],
+      "purpose": "Writes or amends the tests from the accepted requirements, exercising the product from end to end as a user would.",
+      "definition": {
+        "term": "session"
+      }
+    },
+    {
+      "name": "write-code",
+      "needs": [
+        "requirements",
+        "design",
+        "tests"
+      ],
+      "produces": [
+        "code"
+      ],
+      "purpose": "Writes or amends the code so that it passes the tests and carries out the requirements.",
+      "definition": {
+        "term": "session"
+      }
+    }
+  ]
+}
