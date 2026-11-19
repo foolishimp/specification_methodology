@@ -65,6 +65,7 @@ const changeFixtures = (): string => {
 let ws: Workspace
 let before: Map<string, string>
 let afterSetUp: Map<string, string>
+let afterFirst: Map<string, string>
 let setUp: Said
 const first: Said[] = []
 const change: Said[] = []
@@ -105,6 +106,7 @@ beforeAll(async () => {
   firstTicket = /A first ticket is written: (\S+),/.exec(setUp.out)?.[1] ?? ""
   afterSetUp = identities(ws.root)
   await runAndAnswer(firstFixtures(), first, 6)
+  afterFirst = identities(ws.root)
   const written = await ws.ticket(CHANGE)
   changeTicket = /The ticket (\S+) is written/.exec(written.out)?.[1] ?? ""
   await runAndAnswer(changeFixtures(), change, 6)
@@ -177,10 +179,12 @@ describe("S8 An existing system", () => {
   })
 
   it("every file the change does not concern is byte-identical, and what the system did before, other than the one thing, it still does", () => {
+    // Every file there before the change, the system's and those the first ticket and set-up wrote, but the two it concerns.
     const now = identities(ws.root)
-    for (const [path, id] of afterSetUp) {
-      if (!CONCERNED.includes(path) && path in SYSTEM) expect(now.get(path), path).toBe(id)
+    for (const [path, id] of afterFirst) {
+      if (!CONCERNED.includes(path)) expect(now.get(path), path).toBe(id)
     }
+    for (const path of Object.keys(SYSTEM)) expect(afterFirst.get(path) === afterSetUp.get(path), path).toBe(true)
     for (const path of CONCERNED) expect(now.get(path), path).not.toBe(before.get(path))
     expect(prints("bin/hello", "you")).toBe("hello, you\n")
     expect(prints("bin/goodbye")).toBe("goodbye, world\n")
