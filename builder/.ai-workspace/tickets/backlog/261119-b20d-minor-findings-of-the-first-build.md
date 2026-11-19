@@ -8,12 +8,8 @@
    last run found.
 2. QA-13, severity 4: a fault exit is raw and not in the event log. It ends
    as one of the four endings and says what the user does next.
-3. When the user accepts a moved main branch without putting it back, the
-   next run commits main's folder as it is on disk and can undo what the move
-   brought.
-4. Three reads name a branch without its full name, so a tag of the same name
-   changes what is read.
-5. Accepting a changed link file on the checkout's side is not tested.
+3. `show`, asked while a run is at work, and the run can both write git's
+   index for the same checkout at one moment, and the one that loses fails.
 
 ## Acceptance
 
