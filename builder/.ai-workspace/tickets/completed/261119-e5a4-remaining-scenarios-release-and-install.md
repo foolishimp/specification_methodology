@@ -36,3 +36,14 @@ that the next change to this product can be built by the installed product.
   354 tests and the compliance checks pass, run again by the Executive.
   Outside a step: taking a ticket up at 100,000 files takes 17 to 20 seconds,
   which is git making the checkout.
+- Scenario S8 closed at `1e9dab4e0`: the graph names the design, tests and
+  code places by name, and the definition file gives the paths. Set-up over
+  an existing system finds them, the first ticket writes the intent and the
+  product definition of what is there, and a change is then built with every
+  other file left byte-identical. Type check, 361 tests and the compliance
+  checks pass, run again by the Executive. Acceptance is met: S4, S6, S8 and
+  S10 end as they should with the stand-in, the product installs from its
+  release with one command and S1 ends as it should on it, and the
+  measurements are taken. For the product owner: the method's definition
+  schema has no key for where tests are, so the names ride on the end of a
+  reference (`./bin#code`); decisions D69 and D71.
