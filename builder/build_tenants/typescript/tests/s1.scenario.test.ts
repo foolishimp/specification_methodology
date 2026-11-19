@@ -4,7 +4,10 @@
  * line of "At the end" is one test. It is run twice: on the program built from
  * the source, and on the product as a user installs it from its release, by
  * the one command its instructions give, into a folder outside this repository
- * (REQ-INTERFACE-003, REQ-VERIFY-002).
+ * (REQ-INTERFACE-003, REQ-VERIFY-002). It is the scenario REQ-VERIFY-001
+ * names as the first thing built. The workspace is named by its path on a
+ * mounted file system (REQ-INTERFACE-002); a workspace reached through a
+ * service is not built, and no test covers that half.
  *
  * @uses C14 C5 C6 C7
  * @is REQ-VERIFY-002 REQ-INTERFACE-001 REQ-INTERFACE-003 REQ-FLOW-002 REQ-FLOW-003

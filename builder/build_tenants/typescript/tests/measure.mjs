@@ -1,7 +1,7 @@
 // Takes the measurements of REQ-PARAM-002 with the stand-in agent, on
 // workspaces and event logs at the sizes of REQ-PARAM-001, and prints them.
 //
-// Usage: node scripts/measure.mjs [vectors,files,log ...]
+// Usage: node tests/measure.mjs [vectors,files,log ...]
 //   Each argument is one workspace to measure, for example 200,0,100. With
 //   none, the default set below is measured. Every workspace is made in a new
 //   temporary folder, which is removed at the end; nothing else is written.

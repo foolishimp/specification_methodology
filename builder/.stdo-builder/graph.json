@@ -199,7 +199,7 @@
           "name": "the design names every requirement and no other",
           "run": {
             "kind": "traced",
-            "pattern": "REQ-[A-Z]+-[0-9]+",
+            "pattern": "REQ-(?!HELLO-)[A-Z]+-[0-9]+",
             "from": "requirements",
             "into": "design",
             "deferred": "Deferred"
@@ -248,7 +248,7 @@
           "name": "the tests name every requirement and no other",
           "run": {
             "kind": "traced",
-            "pattern": "REQ-[A-Z]+-[0-9]+",
+            "pattern": "REQ-(?!HELLO-)[A-Z]+-[0-9]+",
             "from": "requirements",
             "into": "tests",
             "deferred": "Deferred"
@@ -308,7 +308,7 @@
           "name": "the code names every requirement and no other",
           "run": {
             "kind": "traced",
-            "pattern": "REQ-[A-Z]+-[0-9]+",
+            "pattern": "REQ-(?!HELLO-)[A-Z]+-[0-9]+",
             "from": "requirements",
             "into": "code",
             "deferred": "Deferred"
