@@ -26,7 +26,7 @@ import { Files } from "../services/files.js"
 import { Git } from "../services/git.js"
 import { Questions } from "../services/questions.js"
 import type { Flow } from "../services/services.js"
-import { answerPath, at, boardOf, checkoutOf, foundPath, givenPath, GivenShape, laneOfTicket, LOCAL, lineOf, nodes, PLACES, placesOf, snapshotText, ticketPath, VerdictShape, vectors, type Fault, type Workspace } from "./workspace.js"
+import { answerPath, at, boardOf, checkoutOf, foundPath, givenPath, GivenShape, keep, laneOfTicket, LOCAL, lineOf, nodes, PLACES, placesOf, ticketPath, VerdictShape, vectors, type Fault, type Workspace } from "./workspace.js"
 
 /** One checkout: main's, or a ticket's with its ticket. */
 export interface Here {
@@ -80,11 +80,14 @@ const givenOf = (answer: { readonly says: "yes" | "no"; readonly on: Readonly<Re
   at: where
 })
 
-export const gather = (ws: Workspace, here: Here): Flow<Gathered, Fault> =>
+/**
+ * The identity of each asset of a checkout now, by its node's name, with the
+ * identities of the whole checkout and of each asset's files and the ticket
+ * (C1). Reading them runs no check: `gather` reads them so, and the answer
+ * reads them alone (D80).
+ */
+export const assetsNow = (ws: Workspace, here: Here): Flow<{ readonly tree: Identities; readonly identities: ReadonlyMap<string, string> }, Fault> =>
   Effect.gen(function*() {
-    const files = yield* Files
-    const checks = yield* Checks
-    const questions = yield* Questions
     const assets = nodes(ws).flatMap(pathsOf)
     const tree = yield* identitiesIn(here.folder, here.ticket === undefined ? assets : [...assets, here.ticket])
     const identities = new Map<string, string>()
@@ -92,6 +95,15 @@ export const gather = (ws: Workspace, here: Here): Flow<Gathered, Fault> =>
       const id = identity(node, tree.identities)
       if (id !== undefined) identities.set(node.name, id)
     }
+    return { tree, identities }
+  })
+
+export const gather = (ws: Workspace, here: Here): Flow<Gathered, Fault> =>
+  Effect.gen(function*() {
+    const files = yield* Files
+    const checks = yield* Checks
+    const questions = yield* Questions
+    const { tree, identities } = yield* assetsNow(ws, here)
 
     let ticket: Snapshot["ticket"] = "simplest"
     if (here.ticket !== undefined) {
@@ -146,15 +158,6 @@ export const gather = (ws: Workspace, here: Here): Flow<Gathered, Fault> =>
     const snapshot: Snapshot = { identities, ticket, vectors: facts }
     if (here.ticket !== undefined) yield* keep(here.folder, snapshot)
     return { snapshot, tree, ran }
-  })
-
-/** Keeps a ticket's checkout's snapshot there: written beside its place and renamed onto it, so a reader finds the old record or the new one, whole. */
-const keep = (folder: string, snapshot: Snapshot): Flow<void, Fault> =>
-  Effect.gen(function*() {
-    const files = yield* Files
-    const place = at(folder, PLACES.snapshot)
-    yield* files.write(`${place}.new`, snapshotText(snapshot))
-    yield* files.move(`${place}.new`, place)
   })
 
 /** The verdict the evaluating session wrote, with the identities the framework wrote it was given on. */

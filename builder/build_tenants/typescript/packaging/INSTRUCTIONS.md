@@ -39,8 +39,10 @@ stdo-builder setup <workspace> --name "<a name for the product>"
 ```
 
 The workspace is the folder that holds the product: an empty folder, or one
-that holds an existing system, which is left where it is. Set-up puts it under
-git, installs and verifies the method release, and writes:
+that holds an existing system, which is left where it is. It is in no git
+repository, or it is the top folder of one: set-up in a folder below the top of
+another git repository is refused, and changes nothing. Set-up puts a folder in
+no repository under git, installs and verifies the method release, and writes:
 
 - the definition file, `stdo_<name>.json`, and
   `specification/REFERENCE_FRAME_BASIS.md`;
@@ -80,6 +82,10 @@ four ways, which it tells you in plain words with what you can do next:
 - refused before any step: it says why, for example that a run is already at
   work, or that there is nothing to build.
 
+Where a session failed in the run, the run names where what it printed is
+kept: the last of each step and kind of session, under
+`.stdo-builder/local/printed/` in the ticket's checkout.
+
 All work on a ticket is done on a branch of its own, `stdo/<ticket>`, in a
 checkout at `.stdo-builder/local/checkouts/<ticket>/`. Open that folder to see
 the work while it is under way. Only one run works on a ticket at a time.
@@ -96,7 +102,8 @@ stdo-builder answer <workspace> no --reason "<why>"
 ```
 
 Then start a run again. An answer stands for the files as they were when you
-gave it; if they change, you are asked again.
+gave it; if they change, you are asked again. An answer given after the files
+changed since the question is refused: start a run, and you are asked again.
 
 ## See where the work stands
 

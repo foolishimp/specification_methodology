@@ -72,9 +72,18 @@ export type Run =
   | { readonly kind: "ticket_kept" }
   /**
    * Every name matching `pattern` in the asset `from` is named in the asset `into`, unless the part of
-   * `from` that states it says `deferred`; and `into` names none that `from` does not state.
+   * `from` that states it says `deferred`; and `into` names none that `from` does not state. The names in
+   * `into` of a family in `others`, each written by its name alone, as `HELLO`, are another product's and
+   * are left out (D83).
    */
-  | { readonly kind: "traced"; readonly pattern: string; readonly from: string; readonly into: string; readonly deferred: string }
+  | {
+    readonly kind: "traced"
+    readonly pattern: string
+    readonly from: string
+    readonly into: string
+    readonly deferred: string
+    readonly others?: readonly string[]
+  }
 
 export interface Check {
   readonly name: string

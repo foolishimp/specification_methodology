@@ -1,7 +1,9 @@
 /**
  * Set-up (REQ-FLOW-002): the user names a workspace, a name for the product
- * and a method release, and set-up asks for nothing else. It puts the
- * workspace under git, writes the definition file the method requires and has
+ * and a method release, and set-up asks for nothing else. A workspace that
+ * lies inside a git repository whose top folder is above it is refused before
+ * anything is written (D79). Otherwise it puts the workspace under git where
+ * it is in no repository, writes the definition file the method requires and has
  * the method's release manager install and verify that release, writes the
  * page that says how work is done, the settings, the governing graph and its
  * registry, and the product's commands in the agent instruction files; over a
@@ -39,6 +41,8 @@ export interface Release {
 }
 
 export interface SetUp {
+  /** The workspace's folder, with every link followed. */
+  readonly root: string
   /** The paths it wrote. */
   readonly wrote: readonly string[]
   /** The paths it found there and left as they were. */
@@ -150,13 +154,39 @@ ${END}
 
 const FIRST_TICKET = "Write the intent and the product definition of the system that is here, as it is, for the user to accept.\n"
 
-/** Sets up a governed product at `root`. `graph` and `registry` are the written forms of the governing graph to put in place. */
-export const setUp = (root: string, name: string, release: Release, graph: string, registry: string): Flow<SetUp, Fault> =>
+/** Set-up refused before it wrote anything: the folder lies inside the git repository whose top folder is `top`, above it. */
+export interface Refused {
+  readonly refused: { readonly folder: string; readonly top: string }
+}
+
+/** The folder a path lies in; the root of the file system lies in itself. */
+const parentOf = (path: string): string => path.slice(0, Math.max(0, path.lastIndexOf("/"))) || "/"
+
+/**
+ * Sets up a governed product in the folder at the absolute path `folder`.
+ * `graph` and `registry` are the written forms of the governing graph to put
+ * in place.
+ *
+ * Before it writes anything, it asks git where the folder lies: in the folder,
+ * or, where it is not there yet, in the nearest folder on its path that is. A
+ * folder below the top of a repository is refused, and one not yet there lies
+ * below the top of any repository its nearest folder lies in (D79). A folder
+ * in no repository is made where it is not there, and put under git; the top
+ * folder of one is set up in the repository as it is.
+ */
+export const setUp = (folder: string, name: string, release: Release, graph: string, registry: string): Flow<SetUp | Refused, Fault> =>
   Effect.gen(function*() {
     const files = yield* Files
     const git = yield* Git
+    const present = yield* files.exists(folder)
+    let nearest = folder
+    while (!(yield* files.exists(nearest)) && nearest !== "/") nearest = parentOf(nearest)
+    const top = yield* git.topOf(nearest)
+    if (top !== undefined && (!present || (yield* files.real(top)) !== (yield* files.real(folder)))) return { refused: { folder, top } } satisfies Refused
+    if (!present) yield* files.makeFolder(folder)
+    const root = yield* files.real(folder)
     const before = (yield* files.list(root)).filter((f) => f !== ".git")
-    if (!(yield* git.isRepository(root))) yield* git.makeRepository(root, "main")
+    if (top === undefined) yield* git.makeRepository(root, "main")
     const line = yield* git.currentLine(root)
     if (line === undefined) return yield* Effect.fail(new GitRefused(root, "the workspace's own folder is on no line of work; check one out there first"))
 
@@ -201,5 +231,5 @@ export const setUp = (root: string, name: string, release: Release, graph: strin
     yield* note(root, { event: "set-up", files: wrote, ...(commit === undefined ? {} : { commit }), why: "refused" in method ? `the method release was not installed: ${method.refused}` : `the method release ${release.uri} is installed and verified` })
     if (commit !== undefined) yield* note(root, { event: "commit made", commit, why: "set-up" })
     const unfound = system === undefined ? [] : (["design", "tests", "code"] as const).filter((key) => system[key].length === 0)
-    return { wrote, there, method, ...(ticket === undefined ? {} : { ticket }), ...(unfound.length === 0 ? {} : { unfound }) }
+    return { root, wrote, there, method, ...(ticket === undefined ? {} : { ticket }), ...(unfound.length === 0 ? {} : { unfound }) }
   })

@@ -19,8 +19,11 @@
  * and what the user does next, and the ending is logged as every other is;
  * where the fault is in writing the log, the log holds nothing of it.
  *
+ * Every ending of a run in which a session failed names where what that
+ * session printed is kept (D81).
+ *
  * @uses C3 C4 C5 C6 C7 C8 C9 C11 C13 C14 C16
- * @is REQ-FLOW-003 REQ-FLOW-004 REQ-FLOW-005 REQ-FLOW-008
+ * @is REQ-FLOW-001 REQ-FLOW-003 REQ-FLOW-004 REQ-FLOW-005 REQ-FLOW-008
  */
 import * as Effect from "effect/Effect"
 import { done, type SaysNo } from "../algorithms/done.js"
@@ -47,6 +50,8 @@ export interface Ran {
   readonly ending: Ending
   /** Said when the event log was not found and a new one was started. */
   readonly logStarted: boolean
+  /** Where what each session that failed in this run printed is kept, from the workspace's folder, once each; its ending names them (D81). */
+  readonly printed: readonly string[]
 }
 
 const saysNoText = (saysNo: readonly SaysNo[]): readonly string[] =>
@@ -76,7 +81,7 @@ const faultEnding = (root: string, fault: Fault, at: At): Ending => {
 }
 
 /** Works on the ticket in its checkout until the run ends. */
-const work = (ws: Workspace, ticket: string, run: string, at: At): Flow<Ending, Fault> =>
+const work = (ws: Workspace, ticket: string, run: string, at: At, failed: string[]): Flow<Ending, Fault> =>
   Effect.gen(function*() {
     const checkout = checkoutOf(ws.root, ticket)
     const git = yield* Git
@@ -101,7 +106,7 @@ const work = (ws: Workspace, ticket: string, run: string, at: At): Flow<Ending, 
     }
     const here = yield* hereOf(ws, ticket)
 
-    const state: RunState = { attempts: new Map(), began: now().millis, sessions: 0, at }
+    const state: RunState = { attempts: new Map(), began: now().millis, sessions: 0, at, failed }
     while (true) {
       const traversed = yield* steps(ws, here, ticket, ws.graph.graph, state)
       if ("ended" in traversed) return traversed.ended
@@ -128,6 +133,8 @@ export const run = (root: string, main: string, named: string | undefined): Flow
   Effect.gen(function*() {
     const runId = now().written
     const logStarted = !(yield* logFound(root))
+    // The places go into the ending's words alone, and into no decision (D81).
+    const failed: string[] = []
     const ended = (ending: Ending): Flow<Ran, Fault> =>
       note(root, {
         event: "run ended",
@@ -136,19 +143,28 @@ export const run = (root: string, main: string, named: string | undefined): Flow
         ...("ticket" in ending ? { ticket: ending.ticket } : {}),
         ...("vector" in ending && ending.vector !== undefined ? { vector: ending.vector } : {}),
         why: ending.ending === "refused" ? (ending.fault ?? ending.why) : ending.ending === "stopped" ? ending.why : ending.ending === "waiting" ? "the user is asked" : "the ticket is merged"
-      }).pipe(Effect.as({ ending, logStarted }))
+      }).pipe(Effect.as({ ending, logStarted, printed: failed }))
     const at: At = {}
-    return yield* runTo(root, main, named, runId, logStarted, ended, at).pipe(
+    return yield* runTo(root, main, named, runId, logStarted, ended, at, failed).pipe(
       Effect.catch((fault: Fault): Flow<Ran> => {
         const ending = faultEnding(root, fault, at)
-        if (fault._tag === "LogRefused") return Effect.succeed({ ending, logStarted })
-        return ended(ending).pipe(Effect.orElseSucceed(() => ({ ending, logStarted })))
+        if (fault._tag === "LogRefused") return Effect.succeed({ ending, logStarted, printed: failed })
+        return ended(ending).pipe(Effect.orElseSucceed(() => ({ ending, logStarted, printed: failed })))
       })
     )
   })
 
 /** The run up to its ending, failing where it meets a fault. */
-const runTo = (root: string, main: string, named: string | undefined, runId: string, logStarted: boolean, ended: (ending: Ending) => Flow<Ran, Fault>, at: At): Flow<Ran, Fault> =>
+const runTo = (
+  root: string,
+  main: string,
+  named: string | undefined,
+  runId: string,
+  logStarted: boolean,
+  ended: (ending: Ending) => Flow<Ran, Fault>,
+  at: At,
+  failed: string[]
+): Flow<Ran, Fault> =>
   Effect.gen(function*() {
     yield* note(root, { event: "run started", run: runId, ...(named === undefined ? {} : { ticket: named }), ...(logStarted ? { why: "the event log was not found; this run starts a new one" } : {}) })
     const opened = yield* openWorkspace(root, main)
@@ -196,7 +212,7 @@ const runTo = (root: string, main: string, named: string | undefined, runId: str
         yield* move(ws, root, ticket, "backlog", "active")
         yield* note(root, { event: "ticket pulled", run: runId, ticket })
       }
-      return yield* work(ws, ticket, runId, at)
+      return yield* work(ws, ticket, runId, at, failed)
     }))
     if (result === "held") return yield* ended({ ending: "refused", why: "held" })
     return yield* ended(result.done)

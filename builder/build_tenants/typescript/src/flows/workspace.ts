@@ -7,8 +7,8 @@
  * graph and its registry, the answers and the identities each verdict and
  * answer was given on. In the workspace and outside the history, under
  * `.stdo-builder/local/`: the event log, what the checks found and the record
- * of the snapshot the last run gathered, the briefs, the holds, git's index of
- * identities and the tickets' checkouts.
+ * of the snapshot the last run gathered, the briefs, what the sessions
+ * printed, the holds, git's index of identities and the tickets' checkouts.
  *
  * @uses C14 C5 C6 C7 C3 C4 C13 H5
  * @is REQ-FLOW-001 REQ-FLOW-002 REQ-FLOW-004 REQ-INTERFACE-002 REQ-ALG-012
@@ -43,6 +43,8 @@ export const PLACES = {
   /** The snapshot a run last gathered of a ticket's checkout, in that checkout, which `show` reads (D74). */
   snapshot: `${LOCAL}/found/snapshot.json`,
   briefs: `${LOCAL}/briefs`,
+  /** What the last session of each vector and kind printed, in the ticket's checkout (D81). */
+  printed: `${LOCAL}/printed`,
   holds: `${LOCAL}/holds`,
   index: `${LOCAL}/identity.index`,
   checkouts: `${LOCAL}/checkouts`,
@@ -78,6 +80,7 @@ export const holdOf = (root: string, ticket: string): string => at(root, `${PLAC
 export const answerPath = (vector: string): string => `${PLACES.answers}/${vector}.json`
 export const givenPath = (vector: string): string => `${PLACES.given}/${vector}.json`
 export const foundPath = (vector: string): string => `${PLACES.found}/${vector}.md`
+export const printedPath = (vector: string, kind: "work" | "evaluation"): string => `${PLACES.printed}/${vector}.${kind}.txt`
 
 // ---- The settings
 
@@ -220,6 +223,22 @@ export const snapshotOf = (written: string): Snapshot | undefined => {
     }]))
   }
 }
+
+/** The snapshot the last run gathered of a checkout, as its record holds it; none where there is no record, or reading refuses it (D74). */
+export const recordIn = (checkout: string): Flow<Snapshot | undefined> =>
+  Effect.gen(function*() {
+    const written = yield* (yield* Files).read(at(checkout, PLACES.snapshot))
+    return written === undefined ? undefined : snapshotOf(written)
+  })
+
+/** Keeps a ticket's checkout's snapshot there: written beside its place and renamed onto it, so a reader finds the old record or the new one, whole. */
+export const keep = (folder: string, snapshot: Snapshot): Flow<void, Fault> =>
+  Effect.gen(function*() {
+    const files = yield* Files
+    const place = at(folder, PLACES.snapshot)
+    yield* files.write(`${place}.new`, snapshotText(snapshot))
+    yield* files.move(`${place}.new`, place)
+  })
 
 // ---- The workspace opened for a flow
 

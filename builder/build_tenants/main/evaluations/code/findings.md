@@ -1,141 +1,187 @@
-# Evaluation of the code: minor findings of the first build
+# Evaluation of the code: findings of the first use on itself
 
-Subject: `build_tenants/typescript/src`, `scripts` and `packaging` at HEAD
-`30bafb6`, trees `09fc03f`, `ee1edc9` and `25e60d2`. The ticket's change is
-the one `0b88d6a` made to `src/flows/` (gather, question, run, show, step,
-workspace) and `src/library/library.ts`. Since the last evaluation the only
-change is the user's hand change on main, `faf851e`, merged in `30bafb6`:
-comments in `src/flows/setup.ts` and `src/services/checks.ts`, a split literal
-in `scripts/compliance.test.mjs`, and the pattern of the code's naming check
-in `.stdo-builder/graph.json`. `.stdo-builder/given/write-code.json` still
-names the trees before it; that file is the framework's.
+Subject: `build_tenants/typescript/src`, `scripts` and `packaging` as they
+stand in the checkout over HEAD `67049aa`. The code is not committed. Seventeen
+files differ from HEAD, with these blobs (`git hash-object`, nothing written):
 
-The meaning was tested against `specification/requirements/` (tree `f31806c`;
-for this ticket REQ-ALG-012 and REQ-FLOW-003), the intent's guard rails, the
-ticket and its acceptance, and design D74 to D76. It is judged as small work:
-does the code cover the ticket's three items, and no more?
+- `packaging/INSTRUCTIONS.md` `be72389`
+- `src/flows/`: `gather.ts` `478f3aa`, `question.ts` `e31c12c`, `run.ts`
+  `7a15f45`, `setup.ts` `ecd39ad`, `show.ts` `ba484db`, `step.ts` `945c9a7`,
+  `workspace.ts` `6433ad8`
+- `src/graph/`: `terms.ts` `5c1b6a7`, `written.ts` `72e39ac`
+- `src/kit/`: `supervised_child.ts` `5bcf5ee`, `three_way_merge.ts` `7d69ea8`
+- `src/library/library.ts` `d360778`
+- `src/services/`: `checks.ts` `23f6798`, `git.ts` `010ecdf`, `sessions.ts`
+  `d0c735a`, `stand_in.ts` `c4fc1b7`
 
-## The check of form
+`scripts/` (tree `ee1edc9`) and `src/method/` are as at HEAD.
 
-"The code names every requirement and no other" said no at the last
-evaluation (its F1). That finding said only the PO could close it, and the
-user's hand change does. With the new pattern `REQ-(?!HELLO-|VERIFY-)…`, an
-`rg` search finds 39 names in the requirements and 38 in the code's places.
-The one not named is REQ-ALG-013, whose section says "Deferred"
-(`ALGORITHMS.md:293`); `stated` in `checks.ts:72-83` gives it that section,
-so the check passes it over. The code names nothing the requirements do not.
-This is my search, not the framework's run of the check, and it is a check of
-form. `.stdo-builder/local/found/write-code.md` was written before the hand
-change, so its "no" is stale. The verdict does not rest on this.
+The meaning was tested against:
+
+- `specification/requirements/` at HEAD, tree `cafc439`. For this ticket that
+  means the new row of REQ-FLOW-001 and its new acceptance line, the new
+  paragraph of REQ-FLOW-002 and its acceptance line, REQ-FLOW-006 step 3 and
+  its first law, and the new paragraph of REQ-METHOD-005 and its two new
+  acceptance lines.
+- The design's D79, D80, D81 and D83.
+- The intent's guard rails 3 to 6.
+- The ticket's acceptance: "Each of 1, 2, 3 and 5 has a test that fails before
+  its repair and passes after."
+
+The code is judged as small work: does it cover items 1, 2, 3 and 5, and no
+more? Item 4 is withdrawn and item 6 is the product owner's, so neither is
+counted.
+
+## Check of form
+
+"The code names every requirement and no other" was run as my own `rg`
+search, with the graph's pattern `REQ-(?!HELLO-|VERIFY-)[A-Z]+-[0-9]+`. The
+requirements state 39 names. The code's three places name 38 of them and no
+other. The one not named, REQ-ALG-013, is under "Deferred"
+(`ALGORITHMS.md:293`). The search is mine, not the framework's run of the
+check. This is a check of form, and the verdict does not rest on it.
 
 ## What was run
 
-- `sh build_tenants/typescript/tests/run.sh`: `tsc --noEmit` passes. Vitest
-  gives 29 files and 377 tests, all passing. `compliance.mjs` reports 90
-  modules against 43 requirements and no break. It exited with 0, and the
-  checkout was left clean.
-- The `rg` search above. `tests/measure.mjs` and the installed `stdo-builder`
-  were not run.
+- `sh build_tenants/typescript/tests/run.sh` exited 0. `tsc --noEmit`
+  passes. Vitest ran 33 files and 401 tests, and all passed. `compliance.mjs`
+  checked 94 modules against 43 requirements and found no break. `git status`
+  was the same before and after the run.
+- The tests' evaluation ran the four new test files against `src` before the
+  repair and found that each fails on its fault. The files are the same bytes
+  at HEAD: `1ee1d94`, `90d3c7a`, `5aeb7ec` and `aa2b016`. This run shows that
+  they now pass. So the ticket's acceptance holds for items 1, 2, 3 and 5.
+- A probe of my own, run outside the checkout and then removed. It called
+  `supervise` and the command sessions layer directly, with three kinds of
+  child. A child that runs past its deadline gave
+  `printed: "before-deadline\nerr-line\n"`, and the session gave the same text
+  with "it ran longer than allowed". A child that exits 3 gave its output and
+  its errors as one text. A command that is not there gave why it could not
+  start. The case "stopped without returning" was not probed.
 
 ## Tested against the meaning
 
-- **Item 1 (QA-08), against REQ-ALG-012, "starts no session and changes
-  nothing in the workspace", and D74.** `show.ts` calls no `gather`. For each
-  active ticket it reads `.stdo-builder/local/found/snapshot.json` through
-  `recordIn` and decodes it with `snapshotOf`. Nothing else uses `snapshotOf`,
-  so no step reads the record in place of the workspace (guard rail 3).
-  `gather` writes the record of a ticket's checkout each time it runs
-  (`gather.ts:146-158`), beside its place and then renamed onto it. The answer
-  flow gathers again after its commit (`question.ts:108-109`). The written
-  form covers every field of `Snapshot`, `VectorFacts`, `Given` and
-  `CheckResult`. It holds identities and results, not content (guard rail 5),
-  under `.stdo-builder/local/`, which git ignores. Met.
-- **Item 2 (QA-13), against REQ-FLOW-003, "exactly one of four ways", "it
-  stops and says so", "with what the user can do next", and D75.** `run` has
-  the type `Flow<Ran>`. Its outermost `Effect.catch` (`run.ts:141-147`) turns
-  every `Fault` into an ending, and `faultWhy` covers all three members of the
-  union. With no step started the ending is refused (exit 2). Once a step has
-  started it is stopped at `at.vector` (exit 1). `step` sets `at.vector`, and
-  sets it again after an inner workflow (`step.ts:209,235`). The why names
-  what failed and says "Put right what it names, then start a run again". The
-  ending is logged as `run ended`. Where the log itself refuses, the ending is
-  shown and not logged. Met.
-- **Item 3, against REQ-ALG-012, REQ-FLOW-003 and D76.** `show` makes no
-  identity and does not use C1 (`@uses` drops it). Its git calls read lines
-  and commits only, and none writes an index. That rests on the last
-  evaluation's reading of `kit/three_way_merge.ts`, which has not changed
-  since. `show_during_run` passes. Met.
-- **No more than the ticket asks.** Each part of `0b88d6a` serves one of the
-  three items. The comments and the split literal of `faf851e` are the
-  user's own edits, made to close the old F1. They change no behaviour. I
-  judged them for truth, below, and not as work past the ticket. Met.
-- **The names the user added, against the requirements they name.**
-  - `setup.ts` names REQ-METHOD-001, 002 and 004 as carried by the graph it
-    puts in place. `library.ts:122-126` reads `src/method/graph.json` and
-    hands it to `setUp`, which writes it without the user writing a graph
-    (REQ-METHOD-001). In that graph `place-ticket` is first and checks kind,
-    class and enters (REQ-METHOD-002). `write-code` needs `tests`, and
-    `write-tests` has an evaluation (REQ-METHOD-004). True.
-  - `checks.ts` says no check runs again on content it has judged. The memo
-    is keyed on the content (`keyOf`, `checks.ts:166-172`). True. It also
-    says this "keeps the framework's own time for a step within
-    REQ-PARAM-002". See F8.
-  - The split `"REQ-ALG-" + "099"` builds the same planted name at run time.
-    The self-test still proves that compliance catches it.
+- **Item 1 (REQ-FLOW-002, D79). Met.** `setUp` asks git where the folder lies
+  before it writes anything (`setup.ts:181-185`). If the folder is not there
+  yet, it asks in the nearest folder on the path that is.
+  - A folder below a repository's top is refused. So is a folder that is not
+    there yet but lies inside a repository. The library then gives exit 2,
+    with words that name the repository and say where the product may be set
+    up (`library.ts:129`).
+  - Only a folder in no repository is made a repository
+    (`setup.ts:189`). Making the folder moved out of the library to after the
+    decision. A refusal returns before any note, so it writes nothing and adds
+    nothing to the log.
+  - `topOf` (`three_way_merge.ts:77`) treats only "not a git repository" as
+    no repository, and it reads that in English (`LC_ALL=C`). Any other
+    refusal is `GitRefused`, so set-up makes no repository where git could not
+    say.
+  - S8 sets up over the top of an existing repository and passes.
+- **Item 2 (REQ-FLOW-006 step 3, D80). Met.**
+  - `answer` calls no `gather` and uses no `Checks`. It reads the record
+    (`question.ts:113`) and the identities now, through `assetsNow`, which
+    runs no check (`question.ts:117`).
+  - It compares the two by C2 at the standing keys of every vector the answer
+    is written for (`question.ts:123`). Where they differ, the answer is
+    refused and nothing is written or committed. The workspace is right where
+    the record and the workspace disagree (guard rail 3).
+  - The answer is written on the identities now. The record is written again,
+    with the answer added, by the same write-beside-and-rename as before
+    (`question.ts:140`).
+  - The `Given` it adds holds the same path that `gather` gives
+    (`answerPath`). So after an answer, `show` reads what a gathering would
+    give.
+  - `answer_runs_no_check` shows that neither the refused answer nor the
+    written one runs the tests' `run.sh`. This repairs F4 of the last
+    evaluation.
+- **Item 3 (REQ-FLOW-001, D81). Met.**
+  - `step.ts:174-177` writes `end.printed` for every session, returned or
+    failed, at `.stdo-builder/local/printed/<vector>.<kind>.txt`, before the
+    log entry of its end. Each write replaces the last of that vector and
+    kind.
+  - For a session that could not start, `printed` is why
+    (`sessions.ts`, `stand_in.ts`). C12 now reads the output as it comes, so
+    a child cut off at its deadline keeps what it printed
+    (`supervised_child.ts:74-83`). My probe confirms this.
+  - `RunState.failed` holds each failed session's place once. It is used only
+    in the words of each of the four endings (`library.ts:166`) and in no
+    decision.
+  - `session failed` in the log still gives the why alone (guard rail 6). The
+    folder is ignored by git, so the text is in no history and no snapshot
+    (guard rail 4).
+  - The tests' F2 found no test for a returned session, for why a session
+    could not start, for a session that ran over, or for keeping only the
+    last. The code covers each of these, by my reading and my probe. The
+    missing tests are still the tests' gap.
+  - Guard rail 5: what an agent prints may quote the workspace. The ticket
+    says item 3 rests on the reading of that rail that the user accepted at
+    the first placing.
+- **Item 5 (REQ-METHOD-005, D83). Met.**
+  - `traced` gains an optional `others` (`terms.ts`, `written.ts`). A graph
+    without it reads as before.
+  - An entry that is not capital letters alone gives `cannot`. So does a
+    declared family that the requirements have, found by the method's form of
+    a name whatever the check's own pattern leaves out (`checks.ts:165-172`).
+  - Names in `into` of a declared family are taken out before the comparison
+    (`checks.ts:175`). The families are part of the memo's key.
+  - Neither the method's graph nor `.stdo-builder/graph.json` was changed, as
+    D83 says.
+- **No more than the ticket asks. Met.** Each of the seventeen files serves
+  one of the four items:
+  - Item 1: `setup.ts`, `three_way_merge.ts`, `git.ts`, and `library.ts`'s
+    set-up and `opened`.
+  - Item 2: `question.ts`. `assetsNow` is split out of `gather.ts`, and
+    `recordIn` and `keep` move from `show.ts` and `gather.ts` to
+    `workspace.ts` so that the answer can use them.
+  - Item 3: `step.ts`, `run.ts`, `sessions.ts`, `supervised_child.ts`,
+    `stand_in.ts`, `workspace.ts`'s `printedPath`, and `library.ts`'s ending
+    words.
+  - Item 5: `checks.ts`, `terms.ts` and `written.ts`.
+  - `INSTRUCTIONS.md` tells the user of items 1, 2 and 3.
+
+  Nothing carries out item 4: `step.ts` gains only the write of what a session
+  printed, and D38's order stands. Nothing carries out item 6.
 
 ## Findings
 
-Severity is on the frame basis's scale. F2 to F7 are as the last evaluation
-gave them. The code they rest on has not changed, and I read the lines again.
+Severity is on the frame basis's scale. None is new. F4 of the last
+evaluation is repaired by this ticket, through D80. The rest were read again
+in the code as it now stands. Each still holds, is outside this ticket, and
+does not block it.
 
 - **F2. Severity 5. Carried.** A fault after take-up and before any step is
-  logged without its ticket. `faultEnding`'s refused branch (`run.ts:75`)
-  drops `at.ticket`, so `logStep` passes the entry over
-  (`algorithms/stands.ts:54`). `show`'s "last run" for that ticket then still
-  gives the run before.
+  logged without its ticket. `faultEnding`'s refused branch drops `at.ticket`
+  (`run.ts:80`), so `logStep` passes the entry over (`stands.ts:54`).
 - **F3. Severity 5. Carried.** When a run stops on a vector's first attempt,
-  the record names no found file. `step` writes `found/<v>.md` after its last
-  gather (`step.ts:286-288`), and `gather` sets `found` only where that file
-  already exists (`gather.ts:135`). `show`'s held-up line then leaves out
-  where what was found is kept (REQ-ALG-012). The run's own ending still
-  names it.
-- **F4. Severity 5. Carried.** The answer command runs every command check a
-  second time. The memo key holds the checkout's root (`checks.ts:166-172`),
-  and the committed answer changes it. For this product that costs about
-  50 s. No requirement bounds the answer's time.
+  the record names no found file. The step writes `found/<v>.md` after its
+  last gathering (`step.ts:297`), and `gather` sets `found` only where that
+  file is already there (`gather.ts:147`).
 - **F5. Severity 5. Carried.** A fault after the last step, in the merge for
-  example, ends as "stopped" at the last step's vector. So does a
-  `LogRefused` on the `run ended` note of a run that has merged. The user then
-  reads "stopped" for a ticket that is done. D75 accepts the first case.
-- **F6. Severity 5. Carried.** An active ticket with no record yet is shown
-  only as "active", with nothing it waits on. That happens for a checkout made
-  before this build, or one whose run faulted before its first gather.
-  REQ-ALG-012 asks what an active ticket waits on. D74 chooses this.
+  example, ends as stopped at that step's vector (`run.ts:76-81`). D75
+  accepts this.
+- **F6. Severity 5. Carried.** An active ticket with no record is shown only
+  as active. D74 chooses this. Since D80, an answer on such a ticket is also
+  refused until a run has gathered.
 - **F7. Severity 5. Carried.** The library's `run` calls `opened` before the
-  run flow (`library.ts:89-102,207-209`), outside D75's bound. A fault there
-  still exits 4 with raw words and is not logged. It happens only when git
-  cannot start or runs over, or when the folder's real path cannot be read.
-- **F8. Severity 5. New, in the user's comment, outside the ticket.** The
-  comment in `checks.ts` claims the memo keeps a step's own time within
-  REQ-PARAM-002. The memo does not do that for this product's graph. `gather`
-  runs the checks of every vector that takes part (`gather.ts:115-131`), and
-  the memo key holds the whole checkout's root. So after a session changes
-  the checkout in any step other than write-code's, the next gather runs
-  `write-code`'s `sh run.sh` again, about 50 s, and that check is not the
-  step's own. D68's figures come
-  from a graph whose checks are all `exists`, so they do not cover this. The
-  finding depends on reading "less the time the vector's checks take" as the
-  step's own vector. `tests/measure.mjs` was not run.
+  run flow (`library.ts:214-218`), outside D75's bound. `opened` now asks
+  `topOf`, so a git refusal other than "not a git repository" there gives
+  exit 4 with git's words, where it was "not set up" with exit 2. D79 says
+  `opened` uses `topOf`.
+- **F8. Severity 5. Carried.** The comment at `checks.ts:14-15` says the memo
+  keeps a step's own time within REQ-PARAM-002. Item 2 removed the answer's
+  runs of every check. A run's gathering still runs every vector's checks,
+  and the memo is keyed on the root of the whole checkout. So any change in
+  any step runs write-code's `sh run.sh` again. `tests/measure.mjs` was not
+  run.
 
-Count: none of severity 1 to 4, and seven of severity 5 (F2 to F8). No finding
-breaks a guard rail, and none is inside the acceptance of the ticket's three
-items.
+Count: none of severity 1 to 4, six of severity 5 (F2, F3, F5, F6, F7, F8),
+all carried. No finding breaks a guard rail, and none is inside the ticket's
+acceptance.
 
-For the PO, and not findings of the code:
+For the product owner (PO), and not findings of the code:
 
-- REQ-FLOW-003's list of reasons for stopped names no fault. The stopped
-  ending for a fault rests on "it stops and says so" and on D75.
-- D67 and D68 still name `scripts/measure.mjs`, which is now
-  `tests/measure.mjs`.
-- Only this workspace's graph leaves out REQ-VERIFY names. The shipped
-  `src/method/graph.json` keeps `REQ-[A-Z]+-[0-9]+`.
+- `.stdo-builder/graph.json` can declare `others: ["HELLO"]` only once an
+  installed release reads it (D83). Until then the `HELLO-` lookahead stays.
+  D83's question on REQ-VERIFY in the code's check is still open.
+- D79: a folder below another repository's top is refused even where that
+  repository ignores it.

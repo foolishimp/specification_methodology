@@ -31,7 +31,8 @@ export class Git extends Context.Service<Git, {
   /** The files git holds in the folder or does not ignore there. */
   readonly files: (folder: string) => Effect.Effect<readonly string[], GitRefused>
   readonly identityOfText: (folder: string, text: string) => Effect.Effect<string, GitRefused>
-  readonly isRepository: (folder: string) => Effect.Effect<boolean, GitRefused>
+  /** The top folder of the repository the folder lies in; none where git says it is in no repository. */
+  readonly topOf: (folder: string) => Effect.Effect<string | undefined, GitRefused>
   readonly makeRepository: (folder: string, line: string) => Effect.Effect<void, GitRefused>
   /** The line the folder has checked out; none where its HEAD names no line. */
   readonly currentLine: (folder: string) => Effect.Effect<string | undefined, GitRefused>
@@ -60,7 +61,7 @@ export const gitLive: Layer.Layer<Git, never, ChildProcessSpawner.ChildProcessSp
       identities: (folder, index, places, fresh) => lift(identitiesOf(folder, index, places, fresh)),
       files: (folder) => lift(filesOf(folder)),
       identityOfText: (folder, text) => lift(identityOfText(folder, text)),
-      isRepository: (folder) => lift(Lines.isRepository(folder)),
+      topOf: (folder) => lift(Lines.topOf(folder)),
       makeRepository: (folder, line) => lift(Lines.makeRepository(folder, line)),
       currentLine: (folder) => lift(Lines.currentLine(folder)),
       tipOf: (folder, name) => lift(Lines.tipOf(folder, name)),

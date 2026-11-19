@@ -59,7 +59,7 @@ const RunShape = oneOf([
   record({ kind: literal("command"), argv: list(text) }),
   record({ kind: literal("ticket_field"), field: text, is: optional(text), is_not: optional(text) }),
   record({ kind: literal("ticket_kept") }),
-  record({ kind: literal("traced"), pattern: text, from: text, into: text, deferred: text })
+  record({ kind: literal("traced"), pattern: text, from: text, into: text, deferred: text, others: optional(list(text)) })
 ])
 const CheckShape = record({ name: text, run: RunShape })
 const NodeShape = record({ name: text, place: text, state: text, given: optional(literal(true)) })

@@ -12,7 +12,7 @@
  * sessions (REQ-VERIFY-002).
  *
  * @uses C1 C3 C4 C10 C11 C12 C13 C14 C15
- * @is REQ-INTERFACE-001 REQ-INTERFACE-002 REQ-FLOW-002 REQ-FLOW-003 REQ-FLOW-004 REQ-FLOW-006 REQ-ALG-012
+ * @is REQ-INTERFACE-001 REQ-INTERFACE-002 REQ-FLOW-001 REQ-FLOW-002 REQ-FLOW-003 REQ-FLOW-004 REQ-FLOW-006 REQ-ALG-012
  */
 import * as NodeServices from "@effect/platform-node/NodeServices"
 import * as Effect from "effect/Effect"
@@ -93,7 +93,8 @@ const opened = (workspace: string) =>
     const folder = yield* folderOf(workspace)
     if (!(yield* files.exists(folder))) return { refused: `There is no workspace at ${folder}.` } as const
     const root = yield* files.real(folder)
-    if (!(yield* git.isRepository(root)) || !(yield* files.exists(`${root}/${PLACES.settings}`))) {
+    const top = yield* git.topOf(root)
+    if (top === undefined || (yield* files.real(top)) !== root || !(yield* files.exists(`${root}/${PLACES.settings}`))) {
       return { refused: `${root} is not set up. Set it up first: stdo-builder setup ${workspace} --name "<a name for the product>"` } as const
     }
     const main = yield* git.currentLine(root)
@@ -115,17 +116,21 @@ export const setup = (workspace: string, options: SetupOptions): Promise<Said<Se
     const files = yield* Files
     const path = yield* Path.Path
     const folder = yield* folderOf(workspace)
-    yield* files.makeFolder(folder)
-    const root = yield* files.real(folder)
     const method = path.fromFileUrl(new URL("../method/", import.meta.url))
     const dir = yield* method.pipe(Effect.orElseSucceed(() => ""))
     const graph = yield* files.read(path.join(dir, "graph.json"))
     const registry = yield* files.read(path.join(dir, "registry.json"))
     if (graph === undefined || registry === undefined) return { exitCode: 4, words: `The method's graph is not where the library keeps it, in ${dir}.` }
     const release = options.release ?? RELEASE
-    const done = yield* setUp(root, options.name, release, graph, registry)
+    const done = yield* setUp(folder, options.name, release, graph, registry)
+    if ("refused" in done) {
+      return {
+        exitCode: 2,
+        words: `Set-up is refused: ${done.refused.folder} lies inside the git repository at ${done.refused.top}. Set the product up in a folder that is in no git repository, or in the top folder of one.`
+      }
+    }
     const lines = [
-      `Set up ${options.name} in ${root}.`,
+      `Set up ${options.name} in ${done.root}.`,
       done.wrote.length === 0 ? "It wrote nothing: the workspace was already set up." : `It wrote: ${done.wrote.join(", ")}.`,
       ...(done.there.length === 0 ? [] : [`These were there already and were left as they are: ${done.there.join(", ")}.`]),
       "installed" in done.method
@@ -156,10 +161,12 @@ export const ticket = (workspace: string, words: string): Promise<Said<Written>>
 
 // ---- A run
 
-const endingWords = (workspace: string, e: Ending): { readonly exitCode: number; readonly words: string } => {
+/** Each ending of a run names where what each session that failed in it printed is kept, one line each (D81). */
+const endingWords = (workspace: string, e: Ending, printed: readonly string[]): { readonly exitCode: number; readonly words: string } => {
+  const kept = printed.map((p) => `A session failed in this run. What it printed is kept at ${p}.`)
   switch (e.ending) {
     case "done":
-      return { exitCode: 0, words: `The work on the ticket ${e.ticket} is done. It lies in the done lane and its branch is merged into main, at ${e.merged}.` }
+      return { exitCode: 0, words: [`The work on the ticket ${e.ticket} is done. It lies in the done lane and its branch is merged into main, at ${e.merged}.`, ...kept].join("\n") }
     case "waiting":
       return {
         exitCode: 0,
@@ -168,6 +175,7 @@ const endingWords = (workspace: string, e: Ending): { readonly exitCode: number;
           "",
           e.question,
           "",
+          ...kept,
           `Answer: stdo-builder answer ${workspace} yes, or stdo-builder answer ${workspace} no --reason "<why>". Then start a run again.`
         ].join("\n")
       }
@@ -179,6 +187,7 @@ const endingWords = (workspace: string, e: Ending): { readonly exitCode: number;
           ...(e.checks === undefined || e.checks.length === 0 ? [] : [`What did not pass: ${e.checks.join(", ")}.`]),
           ...(e.files === undefined || e.files.length === 0 ? [] : [`The files: ${e.files.join(", ")}.`]),
           ...(e.found === undefined ? [] : [`What the checks found is at ${e.found}.`]),
+          ...kept,
           `Next: see where the work stands, stdo-builder show ${workspace}; change what needs changing; then start a run again.`
         ].join("\n")
       }
@@ -192,7 +201,7 @@ const endingWords = (workspace: string, e: Ending): { readonly exitCode: number;
         unresolved: `git could not merge ${(e.files ?? []).join(", ")} on main, and the merge is not resolved. Resolve it in the workspace's own folder and commit there, then start a run again.`,
         fault: `${e.fault ?? "the workspace could not be read or written"}.`
       }[e.why]
-      return { exitCode: 2, words: `The run is refused before any step: ${why}` }
+      return { exitCode: 2, words: [`The run is refused before any step: ${why}`, ...kept].join("\n") }
     }
   }
 }
@@ -207,7 +216,7 @@ export const run = (workspace: string, options: RunOptions = {}): Promise<Said<R
     const at = yield* opened(workspace)
     if ("refused" in at) return { exitCode: 2, words: at.refused }
     const ran = yield* runFlow(at.root, at.main, options.ticket)
-    const said = endingWords(workspace, ran.ending)
+    const said = endingWords(workspace, ran.ending, ran.printed)
     const words = ran.logStarted ? `The event log was not found; this run starts a new one, at ${PLACES.log}.\n${said.words}` : said.words
     return { exitCode: said.exitCode, words, result: ran }
   }), options)

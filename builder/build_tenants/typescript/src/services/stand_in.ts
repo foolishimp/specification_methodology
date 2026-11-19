@@ -8,7 +8,10 @@
  *   paths;
  * - `<vector>/<kind>/append`: text added to the end of the file the brief names
  *   to produce (for the first vector, the ticket);
- * - `<vector>/<kind>/seconds`: how long the session goes on after writing.
+ * - `<vector>/<kind>/seconds`: how long the session goes on after writing;
+ * - `<vector>/<kind>/print`: the text the session prints;
+ * - `<vector>/<kind>/fails`: the session fails after it has written and
+ *   printed, with the why "the stand-in was told to fail".
  *
  * A vector and kind with no folder is a session that cannot be started. It
  * stands in for whichever agent the settings name, and is named in the event
@@ -42,7 +45,8 @@ export const standInSessions = (fixtures: string): Layer.Layer<Sessions, never, 
             const began = now().millis
             const here = `${fixtures}/${call.vector}/${call.kind}`
             if (!(yield* fs.exists(here))) {
-              return { ended: "failed", seconds: 0, why: `the stand-in has no fixed files for ${call.vector} (${call.kind})` } satisfies End
+              const why = `the stand-in has no fixed files for ${call.vector} (${call.kind})`
+              return { ended: "failed", seconds: 0, why, printed: why } satisfies End
             }
             const files = `${here}/files`
             if (yield* fs.exists(files)) {
@@ -63,8 +67,14 @@ export const standInSessions = (fixtures: string): Layer.Layer<Sessions, never, 
               const until = now().millis + GATE_MINUTES * 60_000
               while (!(yield* fs.exists(opens)) && now().millis < until) yield* Effect.sleep(100)
             }
-            return { ended: "returned", seconds: (now().millis - began) / 1000, cost: "0" } satisfies End
-          }).pipe(Effect.catch((e) => Effect.succeed({ ended: "failed", seconds: 0, why: `the stand-in could not write: ${e.message}` } satisfies End)))
+            const printed = (yield* fs.exists(`${here}/print`)) ? yield* fs.readFileString(`${here}/print`) : ""
+            const seconds = (now().millis - began) / 1000
+            if (yield* fs.exists(`${here}/fails`)) return { ended: "failed", seconds, why: "the stand-in was told to fail", printed } satisfies End
+            return { ended: "returned", seconds, cost: "0", printed } satisfies End
+          }).pipe(Effect.catch((e) => {
+            const why = `the stand-in could not write: ${e.message}`
+            return Effect.succeed({ ended: "failed", seconds: 0, why, printed: why } satisfies End)
+          }))
       })
     })
   )

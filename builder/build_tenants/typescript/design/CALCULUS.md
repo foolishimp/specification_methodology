@@ -109,32 +109,19 @@ vector   = read snapshot >> decide(next) {
                       one session → repeat(step(v), measure = progress, bound = v's attempts)
                       inner terms → repeat(vector among them, measure = open inner vectors, bound = the run's limits) }}
 
-step(v)  = read snapshot >> decide(the evaluation comes first) { yes → evaluate(v) }
-           >> read snapshot >> decide(a working session is needed) {
+step(v)  = decide(a working session is needed) {
              yes → session(work) >> keep what it printed >> read snapshot >> decide(trespass) {
                      files → commit >> end stopped }}
-           >> decide(an evaluation is needed) { yes → evaluate(v) }
+           >> decide(an evaluation is needed) {
+             yes → session(evaluation) >> keep what it printed >> read snapshot >> decide(trespass) {
+                     files → commit >> end stopped }}
            >> read snapshot >> write what the checks found >> decide(passes, asks the user) {
                 ask    → write question >> commit >> end waiting
                 closed → commit
                 open   → commit }
            each branch followed by note
 
-evaluate(v) = session(evaluation) >> keep what it printed >> read snapshot >> decide(trespass) {
-                files → commit >> end stopped }
-
-  the evaluation comes first: v's asset is there, v declares an evaluation, no
-    verdict stands, and no check, standing verdict or standing answer says no
-    (D82).
-  a working session is needed: v's asset is not there, a check says no, a
-    verdict or an answer that stands says no, the ticket is changed, or an
-    asset is changed and v declares no evaluation. A session that failed is
-    not among them (D82).
-  an evaluation is needed: v declares one, and a working session wrote, or no
-    verdict stands and none was made first.
   keep what it printed: written whether the session returned or failed (D81).
-  A session that fails ends the step as failed; the step is made again within
-    v's attempts.
 
 answer   = held(ticket, read what the last run found >> read identities >> decide(asking, and
              the identities are those the record holds) {

@@ -10,8 +10,13 @@
    the answer. On Builder that is five minutes.
 3. What a failed session printed is not kept, so the user cannot see why it
    failed.
-4. When an evaluating session fails, a working session is started in its
-   place, and work already done is done again.
+4. Withdrawn from this ticket, and not built here. When an evaluating session
+   fails at the vector a ticket enters by, a working session is started again.
+   The evaluation of the design found that the requirements as written ask
+   for that (REQ-FLOW-005 step 1, "the ticket is changed"), and that changing
+   the step's order lets a ticket close with nothing built. The order of a
+   step stays as it is. Whether the requirement changes is the product
+   owner's decision.
 5. A `traced` check has no way to leave out names that belong to another
    product's data held in the same place. The pattern was bent to do it.
 6. Two placings of the same ticket, by two sessions, entered at different
@@ -19,7 +24,8 @@
 
 ## Acceptance
 
-- Each of 1 to 5 has a test that fails before its repair and passes after.
+- Each of 1, 2, 3 and 5 has a test that fails before its repair and passes
+  after.
 - For 6, the product owner says whether it matters.
 
 ## Placing
@@ -30,56 +36,41 @@
 
 The kind is the user's, `fault`; the method's ticket type for it is `bug`.
 
-Entry. The work enters at the highest node that any item must change. Three
-items change what the requirements say:
+The user edited this ticket after its first placing. This placing uses the
+rule the first one stated: the work enters at the highest node that any item
+must change, judged against main.
 
-1. REQ-FLOW-002, step 1, puts the workspace under git "if it is not", and
-   does not say what a folder inside another repository is. Set-up has no
-   refusal. The requirements choose one of the two repairs the ticket offers.
-3. REQ-FLOW-001 lists every effect a flow may have, and keeping what a
-   session printed is not one. REQ-FLOW-007 keeps it out of the event log.
-   The requirements add the effect and say where the output is kept.
-5. REQ-METHOD-005 says that nothing in the design, the tests or the code
-   names a requirement that is not there. Names in another product's data
-   held in the same place break that as written. The requirements say which
-   names are left out; the design (D7) gives the `traced` check the means.
+Entry. Items 1, 3 and 5 change requirements that main does not yet have:
+REQ-FLOW-002 for item 1, REQ-FLOW-001 for item 3 and REQ-METHOD-005 for item
+5. The branch holds those changes, and the user accepted them on the ticket as
+it was before the edit. Item 2 is repaired in the design and the code
+(REQ-FLOW-006 step 3; D74). Item 4 is withdrawn and is not built.
 
-The other two are repaired below the requirements, which already say what
-is wanted.
-
-2. REQ-FLOW-006, step 3, asks only that the answer be written with the
-   content identities it was given on. The design (D74) has the answer flow
-   gather the checkout, which runs every check. The design and the code
-   change.
-4. REQ-FLOW-005, step 1: where the asset is there and its verdict does not
-   stand, the evaluation is made again, and a working session follows only
-   for the causes that step lists. A failed session is not one of them. The
-   cause lies below the requirements; the tests step shows where.
-
-Why no lower. The tests' vector needs only the requirements, and only that
-vector may write the tests the acceptance asks for. An entry at the design
-would leave the tests closed. The requirements step must change the
-requirements for 1, 3 and 5; if it changed nothing, nothing below would open.
+Why no lower. An entry at the design has the class `design_reframe`, which
+says the requirements stay as they are. Against main they do not. It would
+also place this ticket at a node other than the first placing did, which is
+what item 6 asks about.
 
 Why no higher. Nothing here changes the intent or the product definition.
-Item 3 keeps what a session printed in the workspace (guard rail 4) and out
-of the event log (guard rail 6). A session's output is not the workspace's
-content, so guard rail 5 is not touched.
+Withdrawing item 4 changes no requirement. Item 3 rests on the reading of
+guard rail 5 that the first placing put to the user, who accepted it.
 
-Small. Only the requirements named above change, each by what its item asks.
+Small. Only REQ-FLOW-001, REQ-FLOW-002 and REQ-METHOD-005 change, each by
+what its item asks.
 
-For the user:
+What follows:
 
-- Item 1 offers two repairs: set-up refuses, or works in the folder as it
-  is. The requirements step writes one, and you accept it there. A yes to
-  this placing does not choose.
-- Item 3 rests on reading guard rail 5 as not covering what a session
-  prints, though that output may hold file content the session read. If
-  you read guard rail 5 as covering it, say no: the work then needs the
-  intent.
-- Item 6 is not built here. You say whether it matters. If it does, it is a
-  requirement on placing (REQ-FLOW-004 step 2, REQ-METHOD-002), which enters
-  at the same node: say no to this placing, give that as the reason, and the
-  ticket is placed again with it. This placing states the rule it used, the
-  highest node any item must change, so a second placing can be checked
-  against it.
+- The edit changed the ticket, so the answer on the requirements no longer
+  stands (REQ-ALG-005). A session on the requirements runs again. The
+  requirements already say what items 1, 3 and 5 ask, and item 4 asks for no
+  change: whether REQ-FLOW-005 changes is the product owner's decision,
+  outside this ticket.
+- The user is asked once to accept the requirements.
+- The design is open. Its evaluation said no on D82, which repairs item 4.
+  With item 4 withdrawn, D82 goes and D38's order stays. F2 and F3 of that
+  evaluation, on items 5 and 1, are the design's to answer.
+- The tests' verdict was given on the requirements before this ticket, so the
+  tests are open, and the tests the acceptance asks for are written there.
+
+For the user: item 6 is not built here. You say whether it matters. This
+placing enters at the same node as the first, by the same rule.

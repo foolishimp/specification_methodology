@@ -7,7 +7,9 @@
  * declares no evaluation. A session is started with its `brief`, which holds
  * references only; on its return `trespass` is asked against the identities of
  * the files at its start (C1, C2). Files it returns stop the run; the
- * framework puts nothing back. Where the vector declares an evaluation
+ * framework puts nothing back. What a session printed is kept in the ticket's
+ * checkout when it returns or fails, and the run keeps where it is for each
+ * session that failed (D81). Where the vector declares an evaluation
  * whose verdict does not stand, a new session makes it, and the framework
  * writes the identities the verdict was given on. Then `passes` is asked and
  * what the checks found is written; where a decision is declared and no answer
@@ -29,7 +31,7 @@
  * or of minutes (C9, C16); the run then ends as stopped.
  *
  * @uses C1 C2 C3 C4 C5 C6 C7 C9 C12 C13 C14 C16 H1
- * @is REQ-FLOW-005 REQ-FLOW-006 REQ-ALG-007 REQ-ALG-008 REQ-GRAPH-006 REQ-PARAM-003
+ * @is REQ-FLOW-001 REQ-FLOW-005 REQ-FLOW-006 REQ-ALG-007 REQ-ALG-008 REQ-GRAPH-006 REQ-PARAM-003
  */
 import * as Effect from "effect/Effect"
 import type { Vector, Workflow } from "../graph/terms.js"
@@ -53,7 +55,7 @@ import { committed } from "./commit.js"
 import { note } from "./events.js"
 import { gather, identitiesIn, type Gathered, type Here } from "./gather.js"
 import { questionFor } from "./question.js"
-import { agentFor, at, checkoutPlace, foundPath, frameworkPlaces, givenPath, GivenShape, PLACES, seenFrom, watchedPlaces, type Fault, type Workspace } from "./workspace.js"
+import { agentFor, at, checkoutPlace, foundPath, frameworkPlaces, givenPath, GivenShape, PLACES, printedPath, seenFrom, watchedPlaces, type Fault, type Workspace } from "./workspace.js"
 
 /** Attempts at one vector where the graph declares none (REQ-PARAM-003). */
 const ATTEMPTS = 3
@@ -93,6 +95,8 @@ export interface RunState {
   sessions: number
   /** The vector of the step under way, or of the last step made. */
   readonly at: { vector?: string }
+  /** Where what each session that failed in this run printed is kept, from the workspace's folder, once each (D81). */
+  readonly failed: string[]
 }
 
 /** The limit the settings set on a run that a new session would pass, in words; or undefined where it may start (C9). */
@@ -166,6 +170,11 @@ const session = (ws: Workspace, here: Here, ticket: string, v: Vector, kind: "wo
     const before = yield* heldNow(ws, here)
     const stampBefore = verdict === undefined ? undefined : yield* files.stamp(verdict)
     const end = yield* sessions.start({ vector: v.name, kind, checkout: here.folder, brief: b, briefPath: at(here.folder, briefFile), agent, minutes: v.minutes ?? 60 })
+    // What it printed is kept, whether it returned or failed; each session replaces the last of its vector and kind (D81).
+    const printed = printedPath(v.name, kind)
+    yield* files.write(at(here.folder, printed), end.printed)
+    const kept = seenFrom(here.folder === ws.root ? undefined : ticket, printed)
+    if (end.ended === "failed" && !run.failed.includes(kept)) run.failed.push(kept)
     const stampAfter = verdict === undefined ? undefined : yield* files.stamp(verdict)
     const after = yield* heldNow(ws, here)
     if (end.ended === "failed") {

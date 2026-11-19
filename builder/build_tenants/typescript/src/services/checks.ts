@@ -6,7 +6,10 @@
  * result is kept under the content identities it was given on and used again
  * only for exactly that content (C4). A check that cannot be run says so.
  *
- * Finding the names a `traced` check follows is the pattern search of H4.
+ * Finding the names a `traced` check follows is the pattern search of H4. A
+ * `traced` check leaves out of the names it finds in `into` those of each
+ * family it declares to be another product's, and cannot be run where it so
+ * declares a family the requirements have (D83).
  *
  * A check is not run again on content it has already judged, which keeps
  * the framework's own time for a step within REQ-PARAM-002.
@@ -63,6 +66,17 @@ export class Checks extends Context.Service<Checks, {
 }>()("stdo-builder/Checks") {}
 
 const tail = (text: string): string => text.split("\n").slice(-40).join("\n")
+
+/** The method's form of a requirement's name. */
+const NAME = formOf("REQ-[A-Z]+-[0-9]+")
+/** A family is written by its name alone: capital letters, and nothing else. */
+const FAMILY = /^[A-Z]+$/
+/** A name's family: the part between `REQ-` and its number; none where the name is not of that form. */
+const familyOf = (name: string): string | undefined => {
+  const rest = name.startsWith("REQ-") ? name.slice("REQ-".length) : undefined
+  const dash = rest?.lastIndexOf("-") ?? -1
+  return rest === undefined || dash <= 0 ? undefined : rest.slice(0, dash)
+}
 
 /**
  * The names `pattern` finds in the texts, each with the part that states it:
@@ -147,8 +161,18 @@ export const checksLive: Layer.Layer<Checks, never, Files | ChildProcessSpawner.
             const from = site.places.get(run.from)
             const into = site.places.get(run.into)
             if (from === undefined || into === undefined) return { result: "cannot", found: "the graph names no such asset" } satisfies Ran
-            const statedIn = stated(yield* textsUnder(site, from), form)
-            const named = new Set((yield* textsUnder(site, into)).flatMap((t) => namesIn(t, form)))
+            const others = run.others ?? []
+            const notFamily = others.find((f) => !FAMILY.test(f))
+            if (notFamily !== undefined) return { result: "cannot", found: `'${notFamily}' is not a family` } satisfies Ran
+            const fromTexts = yield* textsUnder(site, from)
+            // The families the requirements have, by the method's form of a name, whatever the check's own pattern leaves out.
+            const families = new Set(NAME === undefined || others.length === 0 ? [] : fromTexts.flatMap((t) => namesIn(t, NAME)).map(familyOf))
+            const own = others.find((f) => families.has(f))
+            if (own !== undefined) {
+              return { result: "cannot", found: `${from.join(", ")} states names of the family ${own}, which this check declares to be another product's` } satisfies Ran
+            }
+            const statedIn = stated(fromTexts, form)
+            const named = new Set((yield* textsUnder(site, into)).flatMap((t) => namesIn(t, form)).filter((name) => !others.includes(familyOf(name) ?? "")))
             const missing = [...statedIn].filter(([name, part]) => !part.includes(run.deferred) && !named.has(name)).map(([name]) => name)
             const extra = [...named].filter((name) => !statedIn.has(name))
             if (missing.length === 0 && extra.length === 0) {
@@ -167,7 +191,7 @@ export const checksLive: Layer.Layer<Checks, never, Files | ChildProcessSpawner.
       const run = check.run
       const parts = run.kind === "command" ? run.argv
         : run.kind === "ticket_field" ? [run.field, run.is ?? "", run.is_not ?? ""]
-        : run.kind === "traced" ? [run.pattern, run.from, run.into, run.deferred]
+        : run.kind === "traced" ? [run.pattern, run.from, run.into, run.deferred, ...(run.others ?? [])]
         : []
       return [site.tree.root, site.asset?.join("\n") ?? "", site.ticket ?? "", check.name, run.kind, ...parts]
     }

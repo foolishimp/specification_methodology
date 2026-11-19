@@ -1,7 +1,8 @@
 /**
  * Three-way merge from a common ancestor: git's merge of two lines of work.
  * This is the one module that asks git to keep lines of work: to make a
- * repository, a branch and its checkout, to commit on a line, to merge one
+ * repository and to say the top of the one a folder lies in, a branch and its
+ * checkout, to commit on a line, to merge one
  * line into another, and to say what a line changed. It decides nothing about
  * which side of a merge is right. It starts git through the supervised child
  * (C12).
@@ -68,9 +69,21 @@ const must = (folder: string, args: readonly string[], extra: Env = {}): Effect.
 
 const parts = (output: string): readonly string[] => output.split("\0").filter((p) => p !== "")
 
-/** The folder is the top of a repository of its own. */
-export const isRepository = (folder: string): Effect.Effect<boolean, LineRefused, Spawner> =>
-  git(folder, ["rev-parse", "--show-prefix"]).pipe(Effect.map((o) => o.code === 0 && o.output.trim() === ""))
+/**
+ * The top folder of the repository the folder lies in, as git gives it; none
+ * only where git says the folder is in no repository. Git's words are read in
+ * English, so this one call sets `LC_ALL=C`. Any other refusal is refused.
+ */
+export const topOf = (folder: string): Effect.Effect<string | undefined, LineRefused, Spawner> =>
+  git(folder, ["rev-parse", "--show-toplevel"], { LC_ALL: "C" }).pipe(
+    Effect.flatMap((o) =>
+      o.code === 0
+        ? Effect.succeed(o.output.trim())
+        : o.errors.includes("not a git repository")
+        ? Effect.succeed(undefined)
+        : Effect.fail(new LineRefused(folder, "rev-parse --show-toplevel", o.errors.trim() || o.output.trim()))
+    )
+  )
 
 /** Makes the folder a repository whose first line of work is `line`. */
 export const makeRepository = (folder: string, line: string): Effect.Effect<void, LineRefused, Spawner> =>

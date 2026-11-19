@@ -6,7 +6,8 @@
  *
  * This module holds the command binding: the settings file names a command for
  * each agent, and the framework starts it through the supervised child (C12)
- * in the checkout, with the path of the brief. The stand-in agent of the
+ * in the checkout, with the path of the brief. A session's end gives what it
+ * printed, whether it returned or failed. The stand-in agent of the
  * scenarios is a second layer of the same service (`stand_in.ts`).
  *
  * @uses C12 C16 H5 H6
@@ -36,9 +37,10 @@ export interface Call {
   readonly minutes: number
 }
 
+/** How a session ended, with what it printed: its output and its errors as one text; for one that could not be started, why. */
 export type End =
-  | { readonly ended: "returned"; readonly seconds: number; readonly cost?: string }
-  | { readonly ended: "failed"; readonly seconds: number; readonly why: string }
+  | { readonly ended: "returned"; readonly seconds: number; readonly cost?: string; readonly printed: string }
+  | { readonly ended: "failed"; readonly seconds: number; readonly why: string; readonly printed: string }
 
 export class Sessions extends Context.Service<Sessions, {
   /** The name the log gives the agent the settings file names. */
@@ -62,11 +64,14 @@ export const commandSessions: Layer.Layer<Sessions, never, ChildProcessSpawner.C
             Effect.provideContext(context)
           )
           const seconds = (now().millis - began) / 1000
-          if (o.outcome !== "returned") return { ended: "failed", seconds, why: o.outcome === "ran over" ? "it ran longer than allowed and was ended" : `it ${o.outcome}: ${o.why}` } satisfies End
-          if (o.code !== 0) return { ended: "failed", seconds, why: `it exited with ${o.code}` } satisfies End
+          if (o.outcome === "could not start") return { ended: "failed", seconds, why: `it could not start: ${o.why}`, printed: o.why } satisfies End
+          if (o.outcome !== "returned") {
+            return { ended: "failed", seconds, why: o.outcome === "ran over" ? "it ran longer than allowed and was ended" : `it ${o.outcome}: ${o.why}`, printed: o.printed ?? "" } satisfies End
+          }
+          if (o.code !== 0) return { ended: "failed", seconds, why: `it exited with ${o.code}`, printed: o.output } satisfies End
           // An agent reports its cost on a line of its own, "cost: ...".
           const cost = fieldsOf(o.output).get("cost")
-          return cost === undefined ? ({ ended: "returned", seconds } satisfies End) : ({ ended: "returned", seconds, cost } satisfies End)
+          return cost === undefined ? ({ ended: "returned", seconds, printed: o.output } satisfies End) : ({ ended: "returned", seconds, cost, printed: o.output } satisfies End)
         })
     })
   })
