@@ -28,3 +28,11 @@ that the next change to this product can be built by the installed product.
   on a small workspace and up to 11.9 seconds at 100,000 files, against the
   limit of 10. The cost follows the number of files, which comes from reading
   every file by content at each snapshot and commit.
+- The hardening removed at `ea7be6b73`, on the product owner's word: no
+  protection of git's own files or branches, no acceptance step after a
+  trespass, identities and commits through git again. The source went from
+  5,883 lines to 5,108. A step's framework time at 100,000 files is now 1.9
+  seconds at the median and 5.6 at most, within the limit of 10. Type check,
+  354 tests and the compliance checks pass, run again by the Executive.
+  Outside a step: taking a ticket up at 100,000 files takes 17 to 20 seconds,
+  which is git making the checkout.
