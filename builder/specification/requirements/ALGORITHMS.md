@@ -188,13 +188,11 @@ Laws:
   protected files at its return counts.
 - A change made by hand during the session is returned as well: the framework
   cannot tell who made it.
-- Git's own control files and every branch other than the ticket's own are
-  protected as the framework's own files are.
-- A limit of the first build: `trespass` reads the workspace at the return.
-  It does not see an object forged inside git's own store, a process a
-  session leaves running, or what a check command the session wrote does when
-  it is run. The framework guards against an agent that strays, not against
-  one that sets out to attack it.
+- `trespass` reads the files of the workspace at the return, and nothing of
+  git's own. The framework guards against an agent that strays, not against
+  one that sets out to attack it. From anything `trespass` does not see, the
+  user recovers from the workspace: git holds its history, and the next run
+  builds from the workspace as it is (REQ-FLOW-001).
 
 Acceptance:
 
