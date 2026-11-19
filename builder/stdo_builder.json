@@ -100,10 +100,13 @@
         "id": "urn:stdo-builder:build-tenant:typescript",
         "root": "./build_tenants/typescript/",
         "design": [
-          "./build_tenants/typescript/design/"
+          "./build_tenants/typescript/design/#design"
         ],
         "implementation": [
-          "./build_tenants/typescript/"
+          "./build_tenants/typescript/src/#code",
+          "./build_tenants/typescript/scripts/#code",
+          "./build_tenants/typescript/packaging/#code",
+          "./build_tenants/typescript/tests/#tests"
         ]
       }
     ]
