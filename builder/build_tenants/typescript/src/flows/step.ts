@@ -73,21 +73,26 @@ export type Ending =
   }
   | {
     readonly ending: "refused"
-    readonly why: "not well formed" | "held" | "limit" | "nothing" | "not set up" | "unresolved"
+    readonly why: "not well formed" | "held" | "limit" | "nothing" | "not set up" | "unresolved" | "fault"
     readonly reasons?: readonly Reason[]
     /** For "unresolved": the files on main git could not merge. */
     readonly files?: readonly string[]
+    /** For "fault": what failed and what the user does next, in plain words (D75). */
+    readonly fault?: string
   }
 
 /**
  * What a run keeps while it goes on and nowhere else: the attempts made at
  * each vector, by the workflow the vector is in; when it began, and how many
- * sessions it has started, for the limits the settings set (REQ-PARAM-003).
+ * sessions it has started, for the limits the settings set (REQ-PARAM-003);
+ * and where it is, for the ending a fault gives (D75).
  */
 export interface RunState {
   readonly attempts: Map<Workflow, Map<string, { readonly used: number; readonly before?: readonly Outcome[] }>>
   readonly began: number
   sessions: number
+  /** The vector of the step under way, or of the last step made. */
+  readonly at: { vector?: string }
 }
 
 /** The limit the settings set on a run that a new session would pass, in words; or undefined where it may start (C9). */
@@ -201,6 +206,7 @@ function foundText(v: Vector, g: Gathered, outcomes: readonly Outcome[]): string
 /** One attempt at one vector. */
 export const step = (ws: Workspace, here: Here, ticket: string, v: Vector, run: RunState): Flow<StepEnd, Fault> =>
   Effect.gen(function*() {
+    run.at.vector = v.name
     const first = yield* gather(ws, here)
     const s = first.snapshot
     const p = passes(v, s)
@@ -226,6 +232,7 @@ export const step = (ws: Workspace, here: Here, ticket: string, v: Vector, run: 
         if (part.term === "workflow") {
           const inner = yield* steps(ws, here, ticket, part, run)
           if ("ended" in inner) return { step: "ended", ending: inner.ended } satisfies StepEnd
+          run.at.vector = v.name
           continue
         }
         const ran = yield* session(ws, here, ticket, v, "work", i === 0 ? s : (yield* gather(ws, here)).snapshot, run)

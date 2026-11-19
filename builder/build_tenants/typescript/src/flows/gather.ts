@@ -6,8 +6,11 @@
  * The flows decide nothing here; they hand the snapshot to the algorithms.
  * Nothing is taken from the event log (guard rail 3).
  *
+ * The snapshot of a ticket's checkout is kept there, each time it is gathered,
+ * as the record `show` reads in place of gathering (D74).
+ *
  * @uses C1 C3 C4 C14 C5 C6 H5
- * @is REQ-FLOW-003 REQ-FLOW-005 REQ-ALG-001
+ * @is REQ-FLOW-003 REQ-FLOW-005 REQ-ALG-001 REQ-ALG-012
  */
 import * as Effect from "effect/Effect"
 import { fieldsOf } from "../kit/field_lines.js"
@@ -23,7 +26,7 @@ import { Files } from "../services/files.js"
 import { Git } from "../services/git.js"
 import { Questions } from "../services/questions.js"
 import type { Flow } from "../services/services.js"
-import { answerPath, at, boardOf, checkoutOf, foundPath, givenPath, GivenShape, laneOfTicket, LOCAL, lineOf, nodes, PLACES, placesOf, ticketPath, VerdictShape, vectors, type Fault, type Workspace } from "./workspace.js"
+import { answerPath, at, boardOf, checkoutOf, foundPath, givenPath, GivenShape, laneOfTicket, LOCAL, lineOf, nodes, PLACES, placesOf, snapshotText, ticketPath, VerdictShape, vectors, type Fault, type Workspace } from "./workspace.js"
 
 /** One checkout: main's, or a ticket's with its ticket. */
 export interface Here {
@@ -140,7 +143,18 @@ export const gather = (ws: Workspace, here: Here): Flow<Gathered, Fault> =>
         ...(v.first === true && ticket !== "simplest" ? { entry: entryOf(vectors(ws), ticket.enters) } : {})
       })
     }
-    return { snapshot: { identities, ticket, vectors: facts }, tree, ran }
+    const snapshot: Snapshot = { identities, ticket, vectors: facts }
+    if (here.ticket !== undefined) yield* keep(here.folder, snapshot)
+    return { snapshot, tree, ran }
+  })
+
+/** Keeps a ticket's checkout's snapshot there: written beside its place and renamed onto it, so a reader finds the old record or the new one, whole. */
+const keep = (folder: string, snapshot: Snapshot): Flow<void, Fault> =>
+  Effect.gen(function*() {
+    const files = yield* Files
+    const place = at(folder, PLACES.snapshot)
+    yield* files.write(`${place}.new`, snapshotText(snapshot))
+    yield* files.move(`${place}.new`, place)
   })
 
 /** The verdict the evaluating session wrote, with the identities the framework wrote it was given on. */

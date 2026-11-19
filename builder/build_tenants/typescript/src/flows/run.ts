@@ -13,6 +13,12 @@
  * reads the workspace and never the event log; where the log is missing it
  * says so and starts one.
  *
+ * At its outermost bound a run turns every fault it meets into an ending, so
+ * its type fails with nothing (D75): refused where no step has started, and
+ * stopped, naming the step's vector, where one has. The why says what failed
+ * and what the user does next, and the ending is logged as every other is;
+ * where the fault is in writing the log, the log holds nothing of it.
+ *
  * @uses C3 C4 C5 C6 C7 C8 C9 C11 C13 C14 C16
  * @is REQ-FLOW-003 REQ-FLOW-004 REQ-FLOW-005 REQ-FLOW-008
  */
@@ -25,7 +31,7 @@ import { Git } from "../services/git.js"
 import { Hold } from "../services/hold.js"
 import type { Flow } from "../services/services.js"
 import { commitOf, committed } from "./commit.js"
-import { logFound, note } from "./events.js"
+import { logFound, logOf, note } from "./events.js"
 import { gather, hereOf } from "./gather.js"
 import { mergeIntoMain, takeMainIn } from "./merge.js"
 import { steps, type Ending, type RunState } from "./step.js"
@@ -46,8 +52,31 @@ export interface Ran {
 const saysNoText = (saysNo: readonly SaysNo[]): readonly string[] =>
   saysNo.flatMap((s) => s.outcomes.map((o) => `${s.vector}: ${o.name}`))
 
+/** Where a run is: the ticket it took up, and the vector of the step under way or of the last step made. */
+interface At {
+  ticket?: string
+  vector?: string
+}
+
+/** What a fault says in plain words: what failed, then what the user does next. */
+const faultWhy = (root: string, fault: Fault): string => {
+  const first = fault._tag === "GitRefused" ? (fault.why.split("\n")[0] ?? "") : ""
+  const what = fault._tag === "GitRefused"
+    ? `git refused: ${first.endsWith(".") ? first.slice(0, -1) : first}`
+    : `the workspace cannot be read or written at ${fault._tag === "FileRefused" ? fault.path : logOf(root)}`
+  return `${what}. Put right what it names, then start a run again`
+}
+
+/** The ending a fault gives: refused where no step has started, and stopped, naming the step's vector, where one has. */
+const faultEnding = (root: string, fault: Fault, at: At): Ending => {
+  const why = faultWhy(root, fault)
+  return at.ticket !== undefined && at.vector !== undefined
+    ? { ending: "stopped", ticket: at.ticket, vector: at.vector, why }
+    : { ending: "refused", why: "fault", fault: why }
+}
+
 /** Works on the ticket in its checkout until the run ends. */
-const work = (ws: Workspace, ticket: string, run: string): Flow<Ending, Fault> =>
+const work = (ws: Workspace, ticket: string, run: string, at: At): Flow<Ending, Fault> =>
   Effect.gen(function*() {
     const checkout = checkoutOf(ws.root, ticket)
     const git = yield* Git
@@ -72,7 +101,7 @@ const work = (ws: Workspace, ticket: string, run: string): Flow<Ending, Fault> =
     }
     const here = yield* hereOf(ws, ticket)
 
-    const state: RunState = { attempts: new Map(), began: now().millis, sessions: 0 }
+    const state: RunState = { attempts: new Map(), began: now().millis, sessions: 0, at }
     while (true) {
       const traversed = yield* steps(ws, here, ticket, ws.graph.graph, state)
       if ("ended" in traversed) return traversed.ended
@@ -95,11 +124,10 @@ const work = (ws: Workspace, ticket: string, run: string): Flow<Ending, Fault> =
   })
 
 /** A run on the workspace at `root`, whose main line is `main`, on the ticket the user names or the one `take_up` gives. */
-export const run = (root: string, main: string, named: string | undefined): Flow<Ran, Fault> =>
+export const run = (root: string, main: string, named: string | undefined): Flow<Ran> =>
   Effect.gen(function*() {
     const runId = now().written
     const logStarted = !(yield* logFound(root))
-    yield* note(root, { event: "run started", run: runId, ...(named === undefined ? {} : { ticket: named }), ...(logStarted ? { why: "the event log was not found; this run starts a new one" } : {}) })
     const ended = (ending: Ending): Flow<Ran, Fault> =>
       note(root, {
         event: "run ended",
@@ -107,9 +135,22 @@ export const run = (root: string, main: string, named: string | undefined): Flow
         ending: ending.ending,
         ...("ticket" in ending ? { ticket: ending.ticket } : {}),
         ...("vector" in ending && ending.vector !== undefined ? { vector: ending.vector } : {}),
-        why: ending.ending === "refused" ? ending.why : ending.ending === "stopped" ? ending.why : ending.ending === "waiting" ? "the user is asked" : "the ticket is merged"
+        why: ending.ending === "refused" ? (ending.fault ?? ending.why) : ending.ending === "stopped" ? ending.why : ending.ending === "waiting" ? "the user is asked" : "the ticket is merged"
       }).pipe(Effect.as({ ending, logStarted }))
+    const at: At = {}
+    return yield* runTo(root, main, named, runId, logStarted, ended, at).pipe(
+      Effect.catch((fault: Fault): Flow<Ran> => {
+        const ending = faultEnding(root, fault, at)
+        if (fault._tag === "LogRefused") return Effect.succeed({ ending, logStarted })
+        return ended(ending).pipe(Effect.orElseSucceed(() => ({ ending, logStarted })))
+      })
+    )
+  })
 
+/** The run up to its ending, failing where it meets a fault. */
+const runTo = (root: string, main: string, named: string | undefined, runId: string, logStarted: boolean, ended: (ending: Ending) => Flow<Ran, Fault>, at: At): Flow<Ran, Fault> =>
+  Effect.gen(function*() {
+    yield* note(root, { event: "run started", run: runId, ...(named === undefined ? {} : { ticket: named }), ...(logStarted ? { why: "the event log was not found; this run starts a new one" } : {}) })
     const opened = yield* openWorkspace(root, main)
     if ("refused" in opened) {
       const why = opened.refused.some((r) => r.where === ".stdo-builder") ? "not set up" : "not well formed"
@@ -149,12 +190,13 @@ export const run = (root: string, main: string, named: string | undefined): Flow
       lane = taken.lane
     }
 
+    at.ticket = ticket
     const result = yield* hold.holding(holdOf(root, ticket), Effect.gen(function*() {
       if (lane === "backlog") {
         yield* move(ws, root, ticket, "backlog", "active")
         yield* note(root, { event: "ticket pulled", run: runId, ticket })
       }
-      return yield* work(ws, ticket, runId)
+      return yield* work(ws, ticket, runId, at)
     }))
     if (result === "held") return yield* ended({ ending: "refused", why: "held" })
     return yield* ended(result.done)

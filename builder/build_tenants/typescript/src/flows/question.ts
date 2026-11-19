@@ -4,7 +4,8 @@
  * passes; the run then ends as waiting. The user answers with the product's
  * command, and the framework writes the answer in the ticket's checkout with
  * the content identities it was given on (C1), in its one written form (C14),
- * and commits it on the ticket's branch.
+ * and commits it on the ticket's branch. It then gathers the checkout again,
+ * which keeps the record of it that `show` reads.
  *
  * For small work the answer on the requirements is also written as the answer
  * of each needed vector whose decision was not asked (REQ-METHOD-003; D28).
@@ -104,6 +105,8 @@ export const answer = (ws: Workspace, says: "yes" | "no", reason: string | undef
       }
       const commit = yield* committed({ folder: checkout, line: here.line }, `answer: ${says} to ${v.name}`, paths)
       if (commit !== undefined) yield* note(ws.root, { event: "commit made", ticket, vector: v.name, commit, why: "the user's answer" })
+      // Gathered again, so the record `show` reads holds the answer (D74).
+      yield* gather(ws, here)
       // The user is asked only when every other outcome passes, so an answer of yes closes the vector.
       if (says === "yes") yield* note(ws.root, { event: "vector closed", ticket, vector: v.name, why: "the user accepted it, and its other checks pass" })
       return { answered: ticket, vector: v.name, says, paths } satisfies Answered

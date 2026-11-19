@@ -1,15 +1,19 @@
 /**
  * Where the work stands, and the registry (REQ-ALG-012, REQ-GRAPH-005). The
- * flow gathers the board on main, the tickets' branches, each active ticket's
- * checkout as it is now, the files each ticket changed (C13: main against its
- * branch, or what its merge brought) and one fold of the event log (C10), and
- * hands them to `stands`. It writes nothing.
+ * flow gathers the board on main, the tickets' branches, for each active
+ * ticket the record of the snapshot the last run gathered of its checkout
+ * (C14; D74), the files each ticket changed (C13: main against its branch, or
+ * what its merge brought) and one fold of the event log (C10), and hands them
+ * to `stands`. It gathers no checkout, so it runs no check and makes no
+ * identity, and its git calls read lines and commits alone, so it writes no
+ * index of git's (D76). It writes nothing.
  *
- * @uses C1 C3 C4 C8 C10 C13 C14
+ * @uses C3 C4 C8 C10 C13 C14
  * @is REQ-FLOW-001 REQ-ALG-012 REQ-GRAPH-005
  */
 import * as Effect from "effect/Effect"
 import type { Entry } from "../graph/registry.js"
+import type { Snapshot } from "../algorithms/facts.js"
 import { logStep, startOfLog, stands, type Standing, type TicketView } from "../algorithms/stands.js"
 import type { Reason } from "../algorithms/well_formed.js"
 import { Files } from "../services/files.js"
@@ -17,10 +21,16 @@ import { Git } from "../services/git.js"
 import { EventLog } from "../services/log.js"
 import type { Flow } from "../services/services.js"
 import { logOf } from "./events.js"
-import { gather, hereOf } from "./gather.js"
-import { boardOf, checkoutOf, lineOf, LINES, openWorkspace, type Fault } from "./workspace.js"
+import { at, boardOf, checkoutOf, lineOf, LINES, openWorkspace, PLACES, snapshotOf, type Fault } from "./workspace.js"
 
 const PREFIX = lineOf("")
+
+/** The snapshot the last run gathered of a checkout; none where there is no record, or reading refuses it. */
+const recordIn = (checkout: string): Flow<Snapshot | undefined> =>
+  Effect.gen(function*() {
+    const written = yield* (yield* Files).read(at(checkout, PLACES.snapshot))
+    return written === undefined ? undefined : snapshotOf(written)
+  })
 
 export const show = (root: string, main: string): Flow<Standing | { readonly refused: readonly Reason[] }, Fault> =>
   Effect.gen(function*() {
@@ -36,7 +46,7 @@ export const show = (root: string, main: string): Flow<Standing | { readonly ref
     for (const t of board.active) {
       const checkout = checkoutOf(root, t.name)
       const has = branches.includes(t.name) && (yield* files.exists(checkout))
-      const snapshot = has ? (yield* gather(ws, yield* hereOf(ws, t.name))).snapshot : undefined
+      const snapshot = has ? yield* recordIn(checkout) : undefined
       const changes = has ? yield* git.changedLines(root, `${main}...${lineOf(t.name)}`) : []
       views.set(t.name, { ...(snapshot === undefined ? {} : { snapshot }), changes })
     }

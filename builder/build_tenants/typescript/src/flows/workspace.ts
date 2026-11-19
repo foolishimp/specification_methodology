@@ -6,18 +6,19 @@
  * Under git, travelling with a branch: the definition file, the settings, the
  * graph and its registry, the answers and the identities each verdict and
  * answer was given on. In the workspace and outside the history, under
- * `.stdo-builder/local/`: the event log, what the checks found, the briefs,
- * the holds, git's index of identities and the tickets' checkouts.
+ * `.stdo-builder/local/`: the event log, what the checks found and the record
+ * of the snapshot the last run gathered, the briefs, the holds, git's index of
+ * identities and the tickets' checkouts.
  *
  * @uses C14 C5 C6 C7 C3 C4 C13 H5
- * @is REQ-FLOW-001 REQ-FLOW-002 REQ-FLOW-004 REQ-INTERFACE-002
+ * @is REQ-FLOW-001 REQ-FLOW-002 REQ-FLOW-004 REQ-INTERFACE-002 REQ-ALG-012
  */
 import * as Effect from "effect/Effect"
 import { fieldsOf } from "../kit/field_lines.js"
-import { anything, count, list, literal, names, oneOf, optional, read, record, text } from "../kit/lossless_encoding.js"
+import { anything, count, list, literal, names, oneOf, optional, read, record, text, write } from "../kit/lossless_encoding.js"
 import { namedPlaces, pathsOf, type Node, type Vector } from "../graph/terms.js"
 import { nodesOf, vectorsOf } from "../graph/walk.js"
-import type { Board, TicketOnBoard } from "../algorithms/facts.js"
+import type { Board, CheckResult, Given, Snapshot, TicketOnBoard, VectorFacts } from "../algorithms/facts.js"
 import type { FrameworkPlaces } from "../algorithms/trespass.js"
 import { well_formed, type Reason, type WellFormed } from "../algorithms/well_formed.js"
 import { Files, type FileRefused } from "../services/files.js"
@@ -39,6 +40,8 @@ export const PLACES = {
   log: `${LOCAL}/events.log`,
   question: `${LOCAL}/question.md`,
   found: `${LOCAL}/found`,
+  /** The snapshot a run last gathered of a ticket's checkout, in that checkout, which `show` reads (D74). */
+  snapshot: `${LOCAL}/found/snapshot.json`,
   briefs: `${LOCAL}/briefs`,
   holds: `${LOCAL}/holds`,
   index: `${LOCAL}/identity.index`,
@@ -154,6 +157,69 @@ export const DefinitionShape = record({
 
 export const VerdictShape = record({ verdict: oneOf([literal("yes"), literal("no")]) })
 export const GivenShape = record({ verdict: text, on: names(text) })
+
+// ---- The record of a snapshot (D74)
+
+const TriShape = oneOf([literal("yes"), literal("no"), literal("cannot")])
+const CheckShape = record({ result: TriShape, found: optional(text) })
+const GivenOnShape = record({ says: oneOf([literal("yes"), literal("no")]), on: names(text), at: optional(text) })
+const SnapshotShape = record({
+  identities: names(text),
+  ticket: oneOf([literal("simplest"), record({ path: text, identity: text, enters: optional(text), small: optional(literal(true)) })]),
+  vectors: names(record({
+    checks: names(CheckShape),
+    condition: optional(TriShape),
+    asks: optional(TriShape),
+    verdict: optional(GivenOnShape),
+    answer: optional(GivenOnShape),
+    found: optional(text),
+    entry: optional(CheckShape)
+  }))
+})
+type Written = typeof SnapshotShape.Type
+type WrittenGiven = typeof GivenOnShape.Type
+
+const checkWritten = (c: CheckResult) => ({ result: c.result, ...(c.found === undefined ? {} : { found: c.found }) })
+const givenWritten = (g: Given): WrittenGiven => ({ says: g.says, on: Object.fromEntries(g.on), ...(g.at === undefined ? {} : { at: g.at }) })
+const givenOf = (g: WrittenGiven): Given => ({ says: g.says, on: new Map(Object.entries(g.on)), ...(g.at === undefined ? {} : { at: g.at }) })
+
+/** The one written form of a snapshot of a checkout. */
+export const snapshotText = (s: Snapshot): string =>
+  write(SnapshotShape, {
+    identities: Object.fromEntries(s.identities),
+    ticket: s.ticket === "simplest"
+      ? "simplest"
+      : { path: s.ticket.path, identity: s.ticket.identity, ...(s.ticket.enters === undefined ? {} : { enters: s.ticket.enters }), ...(s.ticket.small === undefined ? {} : { small: s.ticket.small }) },
+    vectors: Object.fromEntries([...s.vectors].map(([name, f]) => [name, {
+      checks: Object.fromEntries([...f.checks].map(([check, c]) => [check, checkWritten(c)])),
+      ...(f.condition === undefined ? {} : { condition: f.condition }),
+      ...(f.asks === undefined ? {} : { asks: f.asks }),
+      ...(f.verdict === undefined ? {} : { verdict: givenWritten(f.verdict) }),
+      ...(f.answer === undefined ? {} : { answer: givenWritten(f.answer) }),
+      ...(f.found === undefined ? {} : { found: f.found }),
+      ...(f.entry === undefined ? {} : { entry: checkWritten(f.entry) })
+    }]))
+  } satisfies Written)
+
+/** The snapshot a record holds, or undefined where reading refuses it. */
+export const snapshotOf = (written: string): Snapshot | undefined => {
+  const got = read(SnapshotShape, written)
+  if ("refused" in got) return undefined
+  const w = got.value
+  return {
+    identities: new Map(Object.entries(w.identities)),
+    ticket: w.ticket,
+    vectors: new Map(Object.entries(w.vectors).map(([name, f]): [string, VectorFacts] => [name, {
+      checks: new Map(Object.entries(f.checks)),
+      ...(f.condition === undefined ? {} : { condition: f.condition }),
+      ...(f.asks === undefined ? {} : { asks: f.asks }),
+      ...(f.verdict === undefined ? {} : { verdict: givenOf(f.verdict) }),
+      ...(f.answer === undefined ? {} : { answer: givenOf(f.answer) }),
+      ...(f.found === undefined ? {} : { found: f.found }),
+      ...(f.entry === undefined ? {} : { entry: f.entry })
+    }]))
+  }
+}
 
 // ---- The workspace opened for a flow
 
