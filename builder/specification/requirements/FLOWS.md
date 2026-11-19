@@ -17,6 +17,7 @@ REQ-FLOW-001 lists every effect a flow may have. A flow has no other.
 | Write the set-up files | The framework | What REQ-FLOW-002 lists, once |
 | Start and end a session | The framework | It starts one with its brief, and ends one that runs longer than allowed |
 | Write its own files | The framework | What its checks found; with each verdict, and with each answer of the user, the content identities it was given on |
+| Keep what a session printed | The framework | When a session returns or fails, what it printed, or why it could not be started, as one of its own files. The last of each vector and kind of session is kept |
 | Move a ticket | The framework | From lane to lane. It also writes the simplest ticket, and names a ticket |
 | Open a branch | The framework | For a ticket it pulls: a branch from main, and a checkout of that branch |
 | Commit | The framework | On a ticket's branch: the result of each step, and each answer. On main: a move on the board, and what the user left uncommitted when a run starts |
@@ -27,7 +28,9 @@ REQ-FLOW-001 lists every effect a flow may have. A flow has no other.
 | Fail | A session | It cannot be started, stops without returning, or runs longer than allowed. It may be tried again |
 
 Verdicts and answers are under git and travel with a branch. What the checks
-found and the event log are in the workspace and outside the history.
+found, what the sessions printed and the event log are in the workspace and
+outside the history. A run that ends after a session failed names where what
+that session printed is kept.
 
 Laws:
 
@@ -54,6 +57,9 @@ Acceptance:
   workspace as it is, and the event log has lost no entry.
 - A session that undoes its own work with git, back to the commit it started
   from, does not stop the run.
+- A session prints a line and fails, and the run ends. The run names where
+  what that session printed is kept. The line is there, in the workspace, and
+  is neither in the event log nor in the history.
 
 From: intent, guard rails 1, 2, 4, 6 and 7; product definition, "The agent
 writes the product's assets and the framework writes its own files".
@@ -61,9 +67,15 @@ writes the product's assets and the framework writes its own files".
 ### REQ-FLOW-002 Set-up
 
 The user names a workspace by its URI, a name for the product and a method
-release. Set-up asks for nothing else. It then:
+release. Set-up asks for nothing else.
 
-1. puts the workspace under git, if it is not;
+Where the workspace lies inside a git repository whose top folder is above it,
+set-up is refused before it writes anything. It names that repository, and
+says that the user may set the product up in a folder that is in no
+repository, or in the top folder of one. A workspace that is the top folder of
+a repository, or is in none, is set up. Set-up then:
+
+1. puts the workspace under git, if it is in no repository;
 2. installs the method release where the method keeps its releases, and
    verifies it;
 3. writes the definition file the method requires: it selects the release by
@@ -104,8 +116,12 @@ Acceptance:
 - An agent started in the workspace and asked in plain words to start a run
   does so with no other instruction.
 - Scenario S8 ends as it should.
+- Set-up in a folder that lies inside another git repository is refused,
+  names that repository, and leaves the folder and the repository as they
+  were.
 
-From: product definition, "Set up"; intent, guard rails 2 and 4 and outcome 5.
+From: product definition, "Set up"; intent, model, "in one workspace: the
+folder that holds the product being built", guard rails 2 and 4 and outcome 5.
 
 ### REQ-FLOW-003 A run
 

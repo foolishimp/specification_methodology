@@ -83,11 +83,24 @@ that carries it out, or is marked as deferred in the requirements the user
 accepted. Nothing in the design, the tests or the code names a requirement that
 is not there. Checks establish both.
 
+The design, the tests or the code may hold another product's data, such as the
+requirements of a sample product that a test builds. The names of that
+product's requirements are no part of the tracing. A check that traces names
+leaves out every name of a requirement family that the graph declares, for
+that check, to be another product's. A check that so declares a family the
+requirements have cannot be run.
+
 Acceptance:
 
 - A requirement with no test leaves the vector that produces the tests open.
 - Code that names a requirement which does not exist leaves the vector that
   produces the code open.
+- The tests name requirements of another product, of a family that the check
+  of the tests declares to be another product's. Those names do not make that
+  check say no. Without the declaration, they leave the vector that produces
+  the tests open.
+- A check that declares a family the requirements have to be another
+  product's cannot be run.
 
 From: product definition, "Build", "until the two agree"; the method's rule
 that requirements are traced into the design, the tests and the code.
