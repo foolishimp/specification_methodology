@@ -17,20 +17,32 @@
  * stands, the user is asked. The result is committed whether or not the
  * vector closed (C13), and the event log is added to.
  *
- * Whether to try again is the run's: it asks `progress` within the attempts
- * the graph allows (C9).
+ * Where the vector's graph function is not a single session, its inner terms
+ * are run in its place, in the order written (C5): a session is a working
+ * session on the vector, and a workflow's vectors are stepped on as `next`
+ * gives them among them, until none may run (REQ-GRAPH-006). The vector is
+ * then judged by its own evaluation and checks, whatever its inner vectors
+ * did.
  *
- * @uses C1 C2 C3 C4 C5 C6 C7 C12 C13 C14 H1
- * @is REQ-FLOW-005 REQ-FLOW-006 REQ-ALG-007 REQ-ALG-008
+ * `steps` makes the steps on one workflow, the governing graph or an inner
+ * one: again on a vector while `progress` says yes within the attempts the
+ * graph allows (C9), until none may run or the run ends.
+ *
+ * @uses C1 C2 C3 C4 C5 C6 C7 C9 C12 C13 C14 H1
+ * @is REQ-FLOW-005 REQ-FLOW-006 REQ-ALG-007 REQ-ALG-008 REQ-GRAPH-006
  */
 import * as Effect from "effect/Effect"
-import type { Vector } from "../graph/terms.js"
-import { carriedOut } from "../graph/walk.js"
+import type { Vector, Workflow } from "../graph/terms.js"
+import { inPlace } from "../graph/walk.js"
 import { brief, lines } from "../algorithms/brief.js"
 import { factsOf, TICKET, type Snapshot } from "../algorithms/facts.js"
 import { changed } from "../algorithms/open.js"
+import { next } from "../algorithms/next.js"
 import { asksUser, identityNow, passes, standing, standingKeys, type Outcome } from "../algorithms/passes.js"
+import { again } from "../algorithms/progress.js"
 import { trespass } from "../algorithms/trespass.js"
+import type { Reason } from "../algorithms/well_formed.js"
+import { within } from "../kit/bounded_loop.js"
 import { Files } from "../services/files.js"
 import { Git } from "../services/git.js"
 import { Questions } from "../services/questions.js"
@@ -45,8 +57,41 @@ import { questionFor } from "./question.js"
 import { writeReturned } from "./returned.js"
 import { agentFor, at, CHECKED_OUT, checkoutPlace, foundPath, frameworkPlaces, GIT_CHECKOUTS, givenPath, GivenShape, lineOf, PLACES, pointersOf, POINTERS, seenFrom, watchedPlaces, type Fault, type Workspace } from "./workspace.js"
 
+/** Attempts at one vector where the graph declares none (REQ-PARAM-003). */
+const ATTEMPTS = 3
+
+/** How a run ends: in exactly one of four ways (REQ-FLOW-003). */
+export type Ending =
+  | { readonly ending: "done"; readonly ticket: string; readonly merged: string }
+  | { readonly ending: "waiting"; readonly ticket: string; readonly vector: string; readonly question: string }
+  | {
+    readonly ending: "stopped"
+    readonly ticket: string
+    readonly vector?: string
+    readonly why: string
+    readonly files?: readonly string[]
+    readonly checks?: readonly string[]
+    readonly found?: string
+  }
+  | {
+    readonly ending: "refused"
+    readonly why: "not well formed" | "held" | "limit" | "nothing" | "not set up" | "unresolved" | "returned" | "branch"
+    readonly reasons?: readonly Reason[]
+    /** For "unresolved": the files on main git could not merge; for "returned": the files a session changed that the user has not accepted. */
+    readonly files?: readonly string[]
+    /** For "branch": the branch of the ticket's name that was there before the ticket was pulled. */
+    readonly branch?: string
+  }
+
+/** What a run keeps while it goes on and nowhere else: the attempts made at each vector, by the workflow the vector is in. */
+export interface RunState {
+  readonly attempts: Map<Workflow, Map<string, { readonly used: number; readonly before?: readonly Outcome[] }>>
+}
+
 export type StepEnd =
   | { readonly step: "closed" }
+  /** Inner terms run in the vector's place ended the run. */
+  | { readonly step: "ended"; readonly ending: Ending }
   /** The checks or the verdict said no. */
   | { readonly step: "open"; readonly failing: readonly Outcome[]; readonly found: string }
   | { readonly step: "failed"; readonly why: string }
@@ -172,7 +217,7 @@ function foundText(v: Vector, g: Gathered, outcomes: readonly Outcome[]): string
 }
 
 /** One attempt at one vector. */
-export const step = (ws: Workspace, here: Here, ticket: string, v: Vector): Flow<StepEnd, Fault> =>
+export const step = (ws: Workspace, here: Here, ticket: string, v: Vector, run: RunState): Flow<StepEnd, Fault> =>
   Effect.gen(function*() {
     const first = yield* gather(ws, here)
     const s = first.snapshot
@@ -194,20 +239,24 @@ export const step = (ws: Workspace, here: Here, ticket: string, v: Vector): Flow
 
     let wrote = false
     if (work) {
-      const term = carriedOut(v.function, ws.graph.registry)
-      if (term.term !== "session") {
-        return { step: "stopped", why: `the graph function of ${v.name} is a ${term.term}; running inner terms in its place is not built yet (REQ-FLOW-005 step 2, REQ-GRAPH-006)` } satisfies StepEnd
-      }
-      const ran = yield* session(ws, here, ticket, v, "work", s)
-      if ("failed" in ran) {
-        yield* commitStep(ws, here, ticket, v, "the session failed")
-        return { step: "failed", why: ran.failed } satisfies StepEnd
-      }
-      if ("trespassed" in ran) {
-        const said = trespassWords(ticket, ran.trespassed)
-        yield* writeReturned(ws.root, { ticket, files: said.files })
-        yield* commitStep(ws, here, ticket, v, "the session changed files it may not")
-        return { step: "stopped", why: `the working session of ${v.name} changed protected files: ${said.says}`, files: said.files } satisfies StepEnd
+      // The graph function's terms, in the order written: a session works on this vector; a workflow's vectors are stepped on in its place.
+      for (const [i, part] of inPlace(v.function, ws.graph.registry).entries()) {
+        if (part.term === "workflow") {
+          const inner = yield* steps(ws, here, ticket, part, run)
+          if ("ended" in inner) return { step: "ended", ending: inner.ended } satisfies StepEnd
+          continue
+        }
+        const ran = yield* session(ws, here, ticket, v, "work", i === 0 ? s : (yield* gather(ws, here)).snapshot)
+        if ("failed" in ran) {
+          yield* commitStep(ws, here, ticket, v, "the session failed")
+          return { step: "failed", why: ran.failed } satisfies StepEnd
+        }
+        if ("trespassed" in ran) {
+          const said = trespassWords(ticket, ran.trespassed)
+          yield* writeReturned(ws.root, { ticket, files: said.files })
+          yield* commitStep(ws, here, ticket, v, "the session changed files it may not")
+          return { step: "stopped", why: `the working session of ${v.name} changed protected files: ${said.says}`, files: said.files } satisfies StepEnd
+        }
       }
       wrote = true
     }
@@ -267,4 +316,52 @@ export const step = (ws: Workspace, here: Here, ticket: string, v: Vector): Flow
     yield* commitStep(ws, here, ticket, v, "left open")
     yield* note(ws.root, { event: "vector left open", ticket, vector: v.name, why: failing.map((o) => o.name).join(", ") })
     return { step: "open", failing, found: seenFrom(here.folder === ws.root ? undefined : ticket, foundPath(v.name)) } satisfies StepEnd
+  })
+
+/** How the steps on one workflow ended: the run ended, or no vector of it may run, on the checkout as it then is. */
+export type Traversed = { readonly ended: Ending } | { readonly none: Snapshot }
+
+/**
+ * The steps on one workflow, the governing graph or one inside a vector's
+ * graph function: `next` gives the vector among its vectors, in the ticket's
+ * checkout, and a step is made on it (C7); again while `progress` says yes
+ * within the attempts the graph allows (C9), until none may run or the run
+ * ends. A step on a vector of an inner workflow appears in the event log as
+ * any other (REQ-GRAPH-006).
+ */
+export const steps = (ws: Workspace, here: Here, ticket: string, workflow: Workflow, run: RunState): Flow<Traversed, Fault> =>
+  Effect.gen(function*() {
+    const tried = run.attempts.get(workflow) ?? new Map<string, { readonly used: number; readonly before?: readonly Outcome[] }>()
+    run.attempts.set(workflow, tried)
+    while (true) {
+      const s = (yield* gather(ws, here)).snapshot
+      const v = next(ws.graph, s, workflow)
+      if (v === undefined) return { none: s }
+      const end = yield* step(ws, here, ticket, v, run)
+      if (end.step === "closed") continue
+      if (end.step === "ended") return { ended: end.ending }
+      if (end.step === "asks") return { ended: { ending: "waiting", ticket, vector: v.name, question: end.question } }
+      if (end.step === "stopped") return { ended: { ending: "stopped", ticket, vector: v.name, why: end.why, ...(end.files === undefined ? {} : { files: end.files }) } }
+      const so = tried.get(v.name) ?? { used: 0 }
+      const used = so.used + 1
+      const bound = v.attempts ?? ATTEMPTS
+      if (end.step === "failed") {
+        tried.set(v.name, { ...so, used })
+        if (within(used, bound)) continue
+        return { ended: { ending: "stopped", ticket, vector: v.name, why: `the session failed ${used} times, the attempts allowed: ${end.why}` } }
+      }
+      const more = again(so.before, end.failing, used, bound)
+      tried.set(v.name, { used, before: end.failing })
+      if (more) continue
+      return {
+        ended: {
+          ending: "stopped",
+          ticket,
+          vector: v.name,
+          why: `${v.name} could not close after ${used} attempt${used === 1 ? "" : "s"}`,
+          checks: end.failing.map((o) => o.name),
+          found: end.found
+        }
+      }
+    }
   })

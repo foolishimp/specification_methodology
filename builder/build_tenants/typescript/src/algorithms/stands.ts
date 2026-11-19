@@ -10,8 +10,8 @@
 import type { Step } from "../kit/append_only_log.js"
 import { firstMatch, type Rule } from "../kit/first_match.js"
 import { covers } from "../kit/place_containment.js"
-import type { Vector } from "../graph/terms.js"
-import { nodesOf } from "../graph/walk.js"
+import type { Vector, Workflow } from "../graph/terms.js"
+import { inPlace, nodesOf } from "../graph/walk.js"
 import { done } from "./done.js"
 import { factsOf, TICKET, type Board, type LogEntry, type Snapshot } from "./facts.js"
 import { next } from "./next.js"
@@ -109,14 +109,33 @@ interface Here {
   readonly graph: WellFormed
   readonly snapshot: Snapshot
   readonly vector: Vector | undefined
+  /** The vector the user is asked on, if any. */
+  readonly asked: Vector | undefined
+}
+
+/**
+ * The vector the user is asked on: the one `next` gives, where it asks; or,
+ * where its graph function runs inner workflows in its place, the one asked on
+ * within them, in the order a run steps on them (REQ-FLOW-005 step 2).
+ */
+export function asking(graph: WellFormed, snapshot: Snapshot, within: Workflow = graph.graph): Vector | undefined {
+  const v = next(graph, snapshot, within)
+  if (v === undefined) return undefined
+  if (asksUser(v, snapshot)) return v
+  for (const part of inPlace(v.function, graph.registry)) {
+    if (part.term !== "workflow") continue
+    const inner = asking(graph, snapshot, part)
+    if (inner !== undefined) return inner
+  }
+  return undefined
 }
 
 const assetOf = (v: Vector): string => (v.first === true ? TICKET : (v.produces ?? TICKET))
 
 const waitRules: readonly Rule<Here, Waits>[] = [
   {
-    holds: ({ vector, snapshot }) => vector !== undefined && asksUser(vector, snapshot),
-    gives: ({ vector }) => ({ on: "answer", vector: vector?.name ?? "", asset: vector === undefined ? "" : assetOf(vector) })
+    holds: ({ asked }) => asked !== undefined,
+    gives: ({ asked }) => ({ on: "answer", vector: asked?.name ?? "", asset: asked === undefined ? "" : assetOf(asked) })
   },
   { holds: ({ vector }) => vector?.first === true, gives: () => ({ on: "placing" }) },
   {
@@ -138,7 +157,7 @@ const waitRules: readonly Rule<Here, Waits>[] = [
 ]
 
 function waitsOf(graph: WellFormed, snapshot: Snapshot): Waits {
-  return firstMatch(waitRules, { graph, snapshot, vector: next(graph, snapshot) }, ({ graph, snapshot }): Waits => {
+  return firstMatch(waitRules, { graph, snapshot, vector: next(graph, snapshot), asked: asking(graph, snapshot) }, ({ graph, snapshot }): Waits => {
     const d = done(graph, snapshot)
     const first = d.done === "no" ? d.saysNo[0] : undefined
     return { on: "held up", vector: first?.vector ?? "", checks: first?.outcomes.map((o) => o.name) ?? [] }

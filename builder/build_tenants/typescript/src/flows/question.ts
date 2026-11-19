@@ -16,8 +16,8 @@ import * as Effect from "effect/Effect"
 import { fieldsOf } from "../kit/field_lines.js"
 import type { Vector } from "../graph/terms.js"
 import { factsOf, type Snapshot } from "../algorithms/facts.js"
-import { next } from "../algorithms/next.js"
-import { asksUser, identityNow, standingKeys } from "../algorithms/passes.js"
+import { identityNow, standingKeys } from "../algorithms/passes.js"
+import { asking } from "../algorithms/stands.js"
 import { Files } from "../services/files.js"
 import { Git } from "../services/git.js"
 import { Hold } from "../services/hold.js"
@@ -92,8 +92,8 @@ export const answer = (ws: Workspace, says: "yes" | "no", reason: string | undef
     const held = yield* (yield* Hold).holding(holdOf(ws.root, ticket), Effect.gen(function*() {
       const here = yield* hereOf(ws, ticket)
       const s = (yield* gather(ws, here)).snapshot
-      const v = next(ws.graph, s)
-      if (v === undefined || !asksUser(v, s)) return { refused: `Nothing is asked on the ticket ${ticket} now. Start a run to see where it stands.` } satisfies Answered
+      const v = asking(ws.graph, s)
+      if (v === undefined) return { refused: `Nothing is asked on the ticket ${ticket} now. Start a run to see where it stands.` } satisfies Answered
       const written: Answer = { says, ...(reason === undefined ? {} : { reason }), on: onOf(v, s) }
       const questions = yield* Questions
       const paths: string[] = []

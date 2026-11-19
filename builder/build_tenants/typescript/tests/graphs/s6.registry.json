@@ -1,0 +1,53 @@
+{
+  "entries": [
+    {
+      "name": "plan-it",
+      "needs": [],
+      "produces": ["plan"],
+      "purpose": "Writes a plan of what the text is to say.",
+      "definition": { "term": "session" }
+    },
+    {
+      "name": "draft-it",
+      "needs": ["plan"],
+      "produces": ["draft"],
+      "purpose": "Writes a first draft of the text from the plan.",
+      "definition": { "term": "session" }
+    },
+    {
+      "name": "polish-it",
+      "needs": ["draft"],
+      "produces": ["text"],
+      "purpose": "Turns a draft into the finished text.",
+      "definition": { "term": "session" }
+    },
+    {
+      "name": "text-from-plan",
+      "needs": ["plan"],
+      "produces": ["text"],
+      "purpose": "Writes the text from the plan in two steps, a draft and then its polish.",
+      "definition": {
+        "term": "workflow",
+        "nodes": [{ "name": "draft", "place": "drafts", "state": "a first draft of the text, from the plan" }],
+        "vectors": [
+          {
+            "name": "write-draft",
+            "produces": "draft",
+            "needs": ["plan"],
+            "result": ["The draft covers every point of the plan."],
+            "checks": [{ "name": "the draft is there", "run": { "kind": "exists" } }],
+            "function": { "term": "reference", "name": "draft-it" }
+          },
+          {
+            "name": "polish-draft",
+            "produces": "text",
+            "needs": ["draft"],
+            "result": ["The text is the draft in finished words."],
+            "checks": [{ "name": "the polished text is there", "run": { "kind": "exists" } }],
+            "function": { "term": "reference", "name": "polish-it" }
+          }
+        ]
+      }
+    }
+  ]
+}

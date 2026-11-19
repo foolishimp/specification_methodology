@@ -1,15 +1,15 @@
 /**
  * Walking a graph: the names of graph functions it uses, how they resolve in
- * the registry, and every workflow it holds, following each reference to its
- * definition.
+ * the registry, every workflow it holds, following each reference to its
+ * definition, and what is run in a vector's place.
  *
  * @uses C5 C6
- * @is REQ-GRAPH-001 REQ-GRAPH-005
+ * @is REQ-GRAPH-001 REQ-GRAPH-005 REQ-GRAPH-006
  */
 import { definitionOf, resolve, type Resolution } from "../kit/name_resolution.js"
 import { fold, type Shape } from "../kit/term_recursion.js"
 import { definitions, type Registry } from "./registry.js"
-import { termShape, type Node, type Term, type Vector, type Workflow } from "./terms.js"
+import { termShape, type Node, type Session, type Term, type Vector, type Workflow } from "./terms.js"
 
 /** The names of graph functions a term refers to, without following them. */
 export function namesUsed(term: Term): readonly string[] {
@@ -57,4 +57,27 @@ export function nodesOf(graph: Term, r: Registry): readonly Node[] {
 /** Every vector of the graph's workflows, inner vectors included, in the order met. */
 export function vectorsOf(graph: Term, r: Registry): readonly Vector[] {
   return workflows(graph, r).flatMap((w) => w.vectors)
+}
+
+/**
+ * What is run in a vector's place, in the order written (REQ-FLOW-005 step
+ * 2): each session and each workflow its graph function holds, sequences
+ * flattened and each reference carried out by its definition (C6). A
+ * workflow's own vectors are run by `next`, each by its own graph function,
+ * so nothing inside a workflow is listed. Only for a graph whose resolution
+ * has no unknown or cyclic name.
+ */
+export function inPlace(term: Term, r: Registry): readonly (Session | Workflow)[] {
+  const outer: Shape<Term> = {
+    ...termShape,
+    parts: (t) => {
+      if (t.term === "workflow") return []
+      if (t.term !== "reference") return termShape.parts(t)
+      const definition = carriedOut(t, r)
+      return definition.term === "reference" ? [] : [definition]
+    }
+  }
+  return fold<Term, readonly (Session | Workflow)[]>(outer, term, (t, inner) =>
+    t.term === "session" || t.term === "workflow" ? [t] : inner.flat()
+  )
 }

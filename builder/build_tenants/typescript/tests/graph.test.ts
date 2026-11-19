@@ -5,7 +5,7 @@
  * that names nothing of the method's graph.
  *
  * @uses C5 C6 C14
- * @is REQ-GRAPH-001 REQ-GRAPH-002 REQ-GRAPH-003 REQ-GRAPH-004 REQ-GRAPH-005
+ * @is REQ-GRAPH-001 REQ-GRAPH-002 REQ-GRAPH-003 REQ-GRAPH-004 REQ-GRAPH-005 REQ-GRAPH-006
  */
 import { readdirSync, readFileSync } from "node:fs"
 import { dirname, join } from "node:path"
@@ -13,7 +13,7 @@ import { fileURLToPath } from "node:url"
 import { describe, expect, it } from "vitest"
 import { listing } from "../src/graph/registry.js"
 import { covered, sequence, session, TermRefused, workflow, type Workflow } from "../src/graph/terms.js"
-import { nodesOf, vectorsOf } from "../src/graph/walk.js"
+import { inPlace, nodesOf, vectorsOf } from "../src/graph/walk.js"
 import { readGraph, readRegistry, writeGraph, writeRegistry } from "../src/graph/written.js"
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..")
@@ -175,5 +175,34 @@ describe("REQ-GRAPH-005 every named graph function is listed in the registry", (
   it("a graph holds a reference to a named graph function, never a copy of it", () => {
     const g = graphOf(text("src", "method", "graph.json"))
     for (const v of g.vectors) expect(v.function.term).toBe("reference")
+  })
+})
+
+describe("REQ-GRAPH-006 what is run in a vector's place", () => {
+  const r = readRegistry(JSON.stringify({
+    entries: [
+      { name: "one", needs: [], produces: [], purpose: "One session.", definition: { term: "session" } },
+      { name: "alias", needs: [], produces: [], purpose: "Another name for one.", definition: { term: "reference", name: "one" } },
+      { name: "steps", needs: [], produces: [], purpose: "A workflow of no vectors' own here.", definition: { term: "workflow", nodes: [], vectors: [{ name: "inner", produces: "x", needs: [], result: [], checks: [], function: { term: "reference", name: "one" } }] } }
+    ]
+  }))
+  if ("faults" in r) throw new Error(JSON.stringify(r.faults))
+  const reg = r.registry
+  const termOf = (written: unknown) => {
+    const g = readGraph(JSON.stringify({ term: "workflow", nodes: [{ name: "x", place: "x", state: "s" }], vectors: [{ name: "v", produces: "x", needs: [], result: [], checks: [], function: written }] }))
+    if ("faults" in g) throw new Error(JSON.stringify(g.faults))
+    const v = g.graph.vectors[0]
+    if (v === undefined) throw new Error("no vector")
+    return v.function
+  }
+  it("a session, or a reference to one through any number of names, is one session", () => {
+    expect(inPlace(termOf({ term: "session" }), reg).map((t) => t.term)).toEqual(["session"])
+    expect(inPlace(termOf({ term: "reference", name: "alias" }), reg).map((t) => t.term)).toEqual(["session"])
+  })
+  it("a sequence is its terms in the order written, inner sequences flattened; a workflow is itself, not what is inside it", () => {
+    const got = inPlace(termOf({ term: "sequence", terms: [{ term: "reference", name: "one" }, { term: "sequence", terms: [{ term: "reference", name: "steps" }, { term: "session" }] }] }), reg)
+    expect(got.map((t) => t.term)).toEqual(["session", "workflow", "session"])
+    const w = got[1]
+    expect(w?.term === "workflow" ? w.vectors.map((v) => v.name) : []).toEqual(["inner"])
   })
 })

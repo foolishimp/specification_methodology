@@ -11,9 +11,9 @@
  * A branch of the ticket's name that is there before the ticket is pulled was
  * made by no run of it, and is not taken up: the run is refused. A run works
  * on a ticket only while its checkout is on the ticket's branch (D62).
- * Then, in the ticket's checkout, `next` gives the vector and a step is made on
- * it (C7), again while `progress` says yes within the attempts the graph allows
- * (C9). When `next` gives none, `done` is asked; yes merges the ticket. The run
+ * Then, in the ticket's checkout, the steps are made on the governing graph
+ * (`steps`: C7, under C9). When no vector may run, `done` is asked; yes merges
+ * the ticket. The run
  * reads the workspace and never the event log; where the log is missing it
  * says so and starts one.
  *
@@ -21,14 +21,8 @@
  * @is REQ-FLOW-003 REQ-FLOW-004 REQ-FLOW-005 REQ-FLOW-008
  */
 import * as Effect from "effect/Effect"
-import type { Vector } from "../graph/terms.js"
-import type { Reason } from "../algorithms/well_formed.js"
 import { done, type SaysNo } from "../algorithms/done.js"
-import { next } from "../algorithms/next.js"
 import type { Board } from "../algorithms/facts.js"
-import type { Outcome } from "../algorithms/passes.js"
-import { again } from "../algorithms/progress.js"
-import { within } from "../kit/bounded_loop.js"
 import { now } from "../kit/clock.js"
 import { take_up } from "../algorithms/take_up.js"
 import { Git } from "../services/git.js"
@@ -39,36 +33,14 @@ import { logFound, note } from "./events.js"
 import { gather, hereOf } from "./gather.js"
 import { mergeIntoMain, takeMainIn } from "./merge.js"
 import { returnedOf } from "./returned.js"
-import { step } from "./step.js"
+import { steps, type Ending, type RunState } from "./step.js"
 import { move, writeSimplest } from "./ticket.js"
 import { boardOf, checkoutOf, checkoutPlace, holdOf, laneOfTicket, lineOf, openWorkspace, ticketPath, type Fault, type Workspace } from "./workspace.js"
 
 /** The limit on active tickets while REQ-FLOW-009 is not in force (REQ-PARAM-001). */
 const LIMIT = 1
-/** Attempts at one vector where the graph declares none (REQ-PARAM-003). */
-const ATTEMPTS = 3
 
-export type Ending =
-  | { readonly ending: "done"; readonly ticket: string; readonly merged: string }
-  | { readonly ending: "waiting"; readonly ticket: string; readonly vector: string; readonly question: string }
-  | {
-    readonly ending: "stopped"
-    readonly ticket: string
-    readonly vector?: string
-    readonly why: string
-    readonly files?: readonly string[]
-    readonly checks?: readonly string[]
-    readonly found?: string
-  }
-  | {
-    readonly ending: "refused"
-    readonly why: "not well formed" | "held" | "limit" | "nothing" | "not set up" | "unresolved" | "returned" | "branch"
-    readonly reasons?: readonly Reason[]
-    /** For "unresolved": the files on main git could not merge; for "returned": the files a session changed that the user has not accepted. */
-    readonly files?: readonly string[]
-    /** For "branch": the branch of the ticket's name that was there before the ticket was pulled. */
-    readonly branch?: string
-  }
+export type { Ending }
 
 export interface Ran {
   readonly ending: Ending
@@ -114,51 +86,25 @@ const work = (ws: Workspace, ticket: string, run: string): Flow<Ending, Fault> =
     }
     const here = yield* hereOf(ws, ticket)
 
-    const attempts = new Map<string, { used: number; before?: readonly Outcome[] }>()
+    const state: RunState = { attempts: new Map() }
     while (true) {
-      const s = (yield* gather(ws, here)).snapshot
-      const v: Vector | undefined = next(ws.graph, s)
-      if (v === undefined) {
-        const d = done(ws.graph, s)
-        if (d.done === "no") {
-          return { ending: "stopped", ticket, why: "no vector may run next, and done says no", checks: saysNoText(d.saysNo) } satisfies Ending
-        }
-        if (!(yield* git.holdsAll(checkout, ws.main))) {
-          const again = yield* takeMainIn(ws, checkout, ticket)
-          if ("stopped" in again) return { ending: "stopped", ticket, why: again.stopped, ...(again.files === undefined ? {} : { files: again.files }) } satisfies Ending
-          if (laneOfTicket(yield* boardOf(ws.root), ticket) !== "active") {
-            return { ending: "stopped", ticket, why: `the ticket ${ticket} no longer lies in the active lane on main` } satisfies Ending
-          }
-          continue
-        }
-        const merged = yield* mergeIntoMain(ws, checkout, ticket)
-        if ("stopped" in merged) return { ending: "stopped", ticket, why: merged.stopped, ...(merged.files === undefined ? {} : { files: merged.files }) } satisfies Ending
-        return { ending: "done", ticket, merged: merged.merged } satisfies Ending
+      const traversed = yield* steps(ws, here, ticket, ws.graph.graph, state)
+      if ("ended" in traversed) return traversed.ended
+      const d = done(ws.graph, traversed.none)
+      if (d.done === "no") {
+        return { ending: "stopped", ticket, why: "no vector may run next, and done says no", checks: saysNoText(d.saysNo) } satisfies Ending
       }
-
-      const end = yield* step(ws, here, ticket, v)
-      if (end.step === "closed") continue
-      if (end.step === "asks") return { ending: "waiting", ticket, vector: v.name, question: end.question } satisfies Ending
-      if (end.step === "stopped") return { ending: "stopped", ticket, vector: v.name, why: end.why, ...(end.files === undefined ? {} : { files: end.files }) } satisfies Ending
-      const so = attempts.get(v.name) ?? { used: 0 }
-      const used = so.used + 1
-      const bound = v.attempts ?? ATTEMPTS
-      if (end.step === "failed") {
-        attempts.set(v.name, { ...so, used })
-        if (within(used, bound)) continue
-        return { ending: "stopped", ticket, vector: v.name, why: `the session failed ${used} times, the attempts allowed: ${end.why}` } satisfies Ending
+      if (!(yield* git.holdsAll(checkout, ws.main))) {
+        const again = yield* takeMainIn(ws, checkout, ticket)
+        if ("stopped" in again) return { ending: "stopped", ticket, why: again.stopped, ...(again.files === undefined ? {} : { files: again.files }) } satisfies Ending
+        if (laneOfTicket(yield* boardOf(ws.root), ticket) !== "active") {
+          return { ending: "stopped", ticket, why: `the ticket ${ticket} no longer lies in the active lane on main` } satisfies Ending
+        }
+        continue
       }
-      const more = again(so.before, end.failing, used, bound)
-      attempts.set(v.name, { used, before: end.failing })
-      if (more) continue
-      return {
-        ending: "stopped",
-        ticket,
-        vector: v.name,
-        why: `${v.name} could not close after ${used} attempt${used === 1 ? "" : "s"}`,
-        checks: end.failing.map((o) => o.name),
-        found: end.found
-      } satisfies Ending
+      const merged = yield* mergeIntoMain(ws, checkout, ticket)
+      if ("stopped" in merged) return { ending: "stopped", ticket, why: merged.stopped, ...(merged.files === undefined ? {} : { files: merged.files }) } satisfies Ending
+      return { ending: "done", ticket, merged: merged.merged } satisfies Ending
     }
   })
 
