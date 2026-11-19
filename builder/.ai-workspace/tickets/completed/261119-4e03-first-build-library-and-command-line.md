@@ -75,7 +75,7 @@ of severity 1 and 2 are part of this ticket's delivery.
 
 | Item | Severity | What is wrong | Priority | Disposition | State |
 |---|---|---|---|---|---|
-| QA-01 | 1, hard stop | A session can change the governing graph, settings or definition file on main and no trespass is returned | 1 | Fix now: everything REQ-ALG-008 protects is in the trespass snapshot, wherever it lies | fixed, awaiting the product owner's ruling on the limit: `1153d22e0`, `e30d6dbee`, `32616769a`, `a56e3aa88`, `f482afd1c`; `tests/trespass*.scenario.test.ts` (five files). Not closed: a forged object in git's store, a process left running, a check command the session wrote |
+| QA-01 | 1, hard stop | A session can change the governing graph, settings or definition file on main and no trespass is returned | 1 | Fix now: everything REQ-ALG-008 protects is in the trespass snapshot, wherever it lies | verified up to the limit the product owner accepted (REQ-ALG-008): `1153d22e0`, `e30d6dbee`, `32616769a`, `a56e3aa88`, `f482afd1c`; `tests/trespass*.scenario.test.ts` (five files). Not closed: a forged object in git's store, a process left running, a check command the session wrote |
 | QA-02 | 2 | An old verdict is bound to new content when the evaluating session writes nothing | 1 | Fix now: a verdict counts only where this evaluating session wrote it | fixed `ff13ba28d`, `tests/verdict.scenario.test.ts` |
 | QA-03 | 2 | A ticket placed at a node the graph does not have is merged as done with nothing built | 1 | Fix now: the placing does not close unless the vector exists and declares an evaluation or a decision | fixed `e65185fac`, `tests/entry.scenario.test.ts` |
 | QA-04 | 2 | A merge git left unresolved is committed with its conflict markers | 1 | Fix now: never commit an unresolved merge; an edited active ticket is placed and confirmed again | fixed `d11255720`, `314158a04`, `tests/merge.scenario.test.ts` |
@@ -167,3 +167,9 @@ names its commit and the test that reproduces it.
   process a session leaves running, and a check command the session itself
   wrote. For the product owner: whether that limit is accepted for the first
   build, or isolation is built first.
+- The product owner accepted the limit of QA-01 for the first build. It is
+  stated in REQ-ALG-008, and running sessions in isolation is a ticket in the
+  backlog. Acceptance is met: scenario S1 ends as it should with the stand-in
+  and with a live agent, every check of section 6 of the design page passes,
+  and no bug item of severity 1 or 2 is open. QA-08 and QA-13 go to the
+  backlog. The ticket is done.
