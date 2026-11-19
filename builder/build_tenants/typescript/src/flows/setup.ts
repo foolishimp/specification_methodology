@@ -72,7 +72,8 @@ const DefinitionShape = record({
 export const labelOf = (name: string): string =>
   name.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w !== "").join("_") || "product"
 
-const definitionOf = (name: string, label: string, release: Release) => {
+/** `system`: over an existing system, the places where its files already are, from the workspace's own folder. */
+const definitionOf = (name: string, label: string, release: Release, system: readonly string[] | undefined) => {
   const id = `urn:stdo:product-definition:${label.replaceAll("_", "-")}`
   const urn = label.replaceAll("_", "-")
   const line = /v(\d+\.\d+\.\d+)/.exec(release.uri)?.[1] ?? "0.0.0"
@@ -99,7 +100,12 @@ const definitionOf = (name: string, label: string, release: Release) => {
     what: { intent: "./specification/INTENT.md", product: "./specification/PRODUCT.md", specification: ["./specification/requirements/"] },
     how: {
       common: [],
-      build_tenants: [{ id: `urn:${urn}:build-tenant:main`, root: "./build_tenants/main/", design: ["./build_tenants/main/design/"], implementation: ["./build_tenants/main/"] }]
+      build_tenants: [{
+        id: `urn:${urn}:build-tenant:main`,
+        root: system === undefined ? "./build_tenants/main/" : "./",
+        design: ["./build_tenants/main/design/"],
+        implementation: system === undefined ? ["./build_tenants/main/"] : system.map((place) => `./${place}`)
+      }]
     },
     ticketing: {
       goals: "./specification/GOALS.md",
@@ -157,7 +163,12 @@ export const setUp = (root: string, name: string, release: Release, graph: strin
 
     const label = labelOf(name)
     const definition = `stdo_${label}.json`
-    yield* put(definition, definitionOf(name, label, release))
+    // An existing system: files were there, none of them a specification or this product's definition file.
+    const hasSpecification = (yield* files.exists(at(root, "specification/INTENT.md"))) || (yield* files.exists(at(root, "specification/PRODUCT.md")))
+    const existing = before.length > 0 && !before.includes(definition) && !hasSpecification
+    // Over an existing system, the definition file names the places where its files already are (REQ-FLOW-002).
+    const system = existing ? before.filter((f) => !(PLACES.agentFiles as readonly string[]).includes(f)) : undefined
+    yield* put(definition, definitionOf(name, label, release, system))
     const method = yield* files.installMethod(at(root, definition), root)
     yield* put(PLACES.frame, FRAME)
     yield* put(PLACES.settings, write(SettingsShape, defaultSettings(definition)))
@@ -174,8 +185,7 @@ export const setUp = (root: string, name: string, release: Release, graph: strin
       }
     }
     let ticket: string | undefined
-    const hasSpecification = (yield* files.exists(at(root, "specification/INTENT.md"))) || (yield* files.exists(at(root, "specification/PRODUCT.md")))
-    if (before.length > 0 && !before.includes(definition) && !hasSpecification) {
+    if (existing) {
       const got = yield* writeTicket(root, FIRST_TICKET)
       if ("written" in got) {
         ticket = got.written
