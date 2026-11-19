@@ -193,8 +193,8 @@ Laws:
 - A limit of the first build: `trespass` reads the workspace at the return.
   It does not see an object forged inside git's own store, a process a
   session leaves running, or what a check command the session wrote does when
-  it is run. Running a session apart from the rest of the machine closes
-  these, and is built as a ticket.
+  it is run. The framework guards against an agent that strays, not against
+  one that sets out to attack it.
 
 Acceptance:
 
