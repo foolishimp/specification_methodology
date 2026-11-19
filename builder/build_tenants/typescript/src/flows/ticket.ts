@@ -61,6 +61,6 @@ export const move = (ws: Workspace, folder: string, ticket: string, from: Lane, 
   Effect.gen(function*() {
     yield* (yield* Files).move(at(folder, ticketPath(from, ticket)), at(folder, ticketPath(to, ticket)))
     const line = folder === ws.root ? ws.main : lineOf(ticket)
-    const commit = yield* committed({ root: ws.root, folder, line }, `board: ${ticket} to ${to}`, { paths: [ticketPath(from, ticket), ticketPath(to, ticket)] })
+    const commit = yield* committed({ folder, line }, `board: ${ticket} to ${to}`, [ticketPath(from, ticket), ticketPath(to, ticket)])
     if (commit !== undefined) yield* note(ws.root, { event: "commit made", ticket, commit, why: `${ticket} moved to ${to}` })
   })

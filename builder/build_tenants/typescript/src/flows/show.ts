@@ -30,7 +30,7 @@ export const show = (root: string, main: string): Flow<Standing | { readonly ref
     const git = yield* Git
     const files = yield* Files
     const board = yield* boardOf(root)
-    const branches = [...(yield* git.linesNamed(root, [LINES])).keys()].filter((b) => b.startsWith(PREFIX)).map((b) => b.slice(PREFIX.length))
+    const branches = (yield* git.linesNamed(root, [LINES])).filter((b) => b.startsWith(PREFIX)).map((b) => b.slice(PREFIX.length))
     const merges = yield* git.mergesOn(root, main)
     const views = new Map<string, TicketView>()
     for (const t of board.active) {

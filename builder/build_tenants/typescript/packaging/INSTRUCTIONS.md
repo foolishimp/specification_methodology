@@ -129,9 +129,9 @@ and says why.
   the checks that did not pass and where what they found is kept. Change what
   needs changing, by hand or by editing the ticket to give direction, and
   start a run again. Nothing is undone for you, and nothing is put back.
-- A session changed files it may not: the run names them. Put any of them
-  right if you want, then accept them as they now stand with
-  `stdo-builder answer <workspace> yes`, and start a run again.
+- A session changed files it may not: the run names them. Nothing is put
+  back. Put any of them right if you want, and start a run again; it goes on
+  from the workspace as it is.
 - git could not merge a file: resolve it where the run says, commit there,
   and start a run again.
 

@@ -170,7 +170,7 @@ export const setUp = (root: string, name: string, release: Release, graph: strin
     const existing = before.length > 0 && !before.includes(definition) && !hasSpecification
     // Over an existing system, the definition file names the places where its files already are (REQ-FLOW-002):
     // each file and folder at the top that holds a file git does not ignore, but the agent instruction files.
-    const held = existing ? new Set((yield* git.listed(root, line)).read.map((path) => path.split("/")[0])) : undefined
+    const held = existing ? new Set((yield* git.files(root)).map((path) => path.split("/")[0])) : undefined
     const system = held === undefined ? undefined : before.filter((f) => held.has(f) && !(PLACES.agentFiles as readonly string[]).includes(f))
     yield* put(definition, definitionOf(name, label, release, system))
     const method = yield* files.installMethod(at(root, definition), root)
@@ -196,7 +196,7 @@ export const setUp = (root: string, name: string, release: Release, graph: strin
         wrote.push(`${PLACES.lanes.backlog}/${got.written}.md`)
       }
     }
-    const commit = wrote.length === 0 ? undefined : yield* committed({ root, folder: root, line }, `set up ${name} under STDO Builder`, { paths: wrote })
+    const commit = wrote.length === 0 ? undefined : yield* committed({ folder: root, line }, `set up ${name} under STDO Builder`, wrote)
     yield* note(root, { event: "set-up", files: wrote, ...(commit === undefined ? {} : { commit }), why: "refused" in method ? `the method release was not installed: ${method.refused}` : `the method release ${release.uri} is installed and verified` })
     if (commit !== undefined) yield* note(root, { event: "commit made", commit, why: "set-up" })
     return { wrote, there, method, ...(ticket === undefined ? {} : { ticket }) }

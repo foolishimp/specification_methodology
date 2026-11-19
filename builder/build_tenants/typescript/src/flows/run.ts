@@ -4,13 +4,9 @@
  * the work is done, it waits for the user, it has stopped, or it was refused
  * before any step.
  *
- * A run is refused while files a session returned are not accepted. A graph
- * that is not `well_formed` is refused, and what is not yet committed on main
- * is committed. `take_up` gives the ticket; the run holds it (C11),
+ * A graph that is not `well_formed` is refused, and what is not yet committed
+ * on main is committed. `take_up` gives the ticket; the run holds it (C11),
  * pulls it if it lies in the backlog, and takes main into its branch (C13).
- * A branch of the ticket's name that is there before the ticket is pulled was
- * made by no run of it, and is not taken up: the run is refused. A run works
- * on a ticket only while its checkout is on the ticket's branch (D62).
  * Then, in the ticket's checkout, the steps are made on the governing graph
  * (`steps`: C7, under C9). When no vector may run, `done` is asked; yes merges
  * the ticket. The run
@@ -28,11 +24,10 @@ import { take_up } from "../algorithms/take_up.js"
 import { Git } from "../services/git.js"
 import { Hold } from "../services/hold.js"
 import type { Flow } from "../services/services.js"
-import { commitOf, committed, committedPlaces } from "./commit.js"
+import { commitOf, committed } from "./commit.js"
 import { logFound, note } from "./events.js"
 import { gather, hereOf } from "./gather.js"
 import { mergeIntoMain, takeMainIn } from "./merge.js"
-import { returnedOf } from "./returned.js"
 import { steps, type Ending, type RunState } from "./step.js"
 import { move, writeSimplest } from "./ticket.js"
 import { boardOf, checkoutOf, checkoutPlace, holdOf, laneOfTicket, lineOf, openWorkspace, ticketPath, type Fault, type Workspace } from "./workspace.js"
@@ -57,18 +52,9 @@ const work = (ws: Workspace, ticket: string, run: string): Flow<Ending, Fault> =
     const checkout = checkoutOf(ws.root, ticket)
     const git = yield* Git
     yield* git.checkoutOf(ws.root, lineOf(ticket), ws.main, checkout)
-    // Nothing is committed or merged in a checkout that is not on the ticket's branch (D62).
-    const on = yield* git.currentLine(checkout)
-    if (on !== lineOf(ticket)) {
-      return {
-        ending: "stopped",
-        ticket,
-        why: `the ticket's checkout, ${checkoutPlace(ticket)}, is not on its branch ${lineOf(ticket)}: it is ${on === undefined ? "on no line of work" : `on ${on}`}. Put it back on its branch, git -C ${checkoutPlace(ticket)} switch ${lineOf(ticket)}`
-      } satisfies Ending
-    }
     // What an interrupted step left in the checkout is the result of that step: it is committed, not changed.
     // A merge git could not make is the user's to resolve: the run stays stopped, and commits nothing, until they have.
-    const left = yield* commitOf({ root: ws.root, folder: checkout, line: lineOf(ticket) }, "the result of an interrupted step", { always: committedPlaces(ws) })
+    const left = yield* commitOf({ folder: checkout, line: lineOf(ticket) }, "the result of an interrupted step")
     if ("unresolved" in left) {
       const { unresolved } = left
       return {
@@ -124,9 +110,6 @@ export const run = (root: string, main: string, named: string | undefined): Flow
         why: ending.ending === "refused" ? ending.why : ending.ending === "stopped" ? ending.why : ending.ending === "waiting" ? "the user is asked" : "the ticket is merged"
       }).pipe(Effect.as({ ending, logStarted }))
 
-    // After a trespass no run starts until the user has accepted the files returned as they now stand (REQ-FLOW-005 step 3).
-    const returned = yield* returnedOf(root)
-    if (returned !== undefined) return yield* ended({ ending: "refused", why: "returned", files: returned.files })
     const opened = yield* openWorkspace(root, main)
     if ("refused" in opened) {
       const why = opened.refused.some((r) => r.where === ".stdo-builder") ? "not set up" : "not well formed"
@@ -138,7 +121,7 @@ export const run = (root: string, main: string, named: string | undefined): Flow
       hold.held(board.active.map((t) => holdOf(root, t.name))).pipe(Effect.map((files) => board.active.filter((t) => files.includes(holdOf(root, t.name))).map((t) => t.name)))
     // While another run holds a ticket, its session may be at work, and what lies in main's folder is judged at its return: nothing of main's is committed until then.
     if ((yield* heldNow(yield* boardOf(root))).length === 0) {
-      const onMain = yield* commitOf({ root, folder: root, line: main }, "what the user changed by hand on main", { always: committedPlaces(ws) })
+      const onMain = yield* commitOf({ folder: root, line: main }, "what the user changed by hand on main")
       if ("unresolved" in onMain) return yield* ended({ ending: "refused", why: "unresolved", files: onMain.unresolved })
       if (onMain.commit !== undefined) yield* note(root, { event: "commit made", run: runId, commit: onMain.commit, why: "what the user left uncommitted on main" })
     }
@@ -159,18 +142,15 @@ export const run = (root: string, main: string, named: string | undefined): Flow
     if (taken.take === "simplest") {
       ticket = yield* writeSimplest(root)
       lane = "backlog"
-      const commit = yield* committed({ root, folder: root, line: main }, `board: the simplest ticket ${ticket}`, { paths: [ticketPath("backlog", ticket)] })
+      const commit = yield* committed({ folder: root, line: main }, `board: the simplest ticket ${ticket}`, [ticketPath("backlog", ticket)])
       if (commit !== undefined) yield* note(root, { event: "commit made", run: runId, ticket, commit, why: "the simplest ticket written" })
     } else {
       ticket = taken.name
       lane = taken.lane
     }
 
-    const git = yield* Git
     const result = yield* hold.holding(holdOf(root, ticket), Effect.gen(function*() {
       if (lane === "backlog") {
-        // A branch of the ticket's name made before it is pulled is no branch of the framework's: it is not taken up (D62).
-        if ((yield* git.linesNamed(root, [lineOf(ticket)])).has(lineOf(ticket))) return { ending: "refused", why: "branch", branch: lineOf(ticket) } satisfies Ending
         yield* move(ws, root, ticket, "backlog", "active")
         yield* note(root, { event: "ticket pulled", run: runId, ticket })
       }

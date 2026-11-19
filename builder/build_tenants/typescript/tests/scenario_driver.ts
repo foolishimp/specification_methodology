@@ -286,28 +286,5 @@ export async function s1Whole(ws: Workspace, fixtures: string): Promise<{ readon
   return { said, ticket: got.ticket }
 }
 
-/** A run of S1 held at the code step while a change is made by hand, and how it ended. */
-export interface Held {
-  readonly ws: Workspace
-  readonly ticket: string
-  readonly fixtures: string
-  readonly stopped: Said
-}
-
-/** S1 up to the code step, whose session of this kind waits at a gate while `byHand` changes the workspace. */
-export async function heldAt(cli: string, kind: "work" | "evaluation", byHand: (ws: Workspace, ticket: string) => void): Promise<Held> {
-  const ws = new Workspace(cli)
-  const opens = join(temporary("stdo-builder-gate-"), "open")
-  const fixtures = fixturesLike((f) => write(join(f, "write-code", kind, "gate"), `${opens}\n`))
-  const ticket = (await s1ToRequirements(ws, fixtures)).ticket
-  const running = ws.start(["run", ws.root, "--stand-in", fixtures])
-  // The session has started once the stand-in has written its files; it then waits at the gate.
-  const written = kind === "work" ? ["build_tenants", "main", "code", "hello.sh"] : ["build_tenants", "main", "evaluations", "code", "verdict.json"]
-  await until(() => ws.read(".stdo-builder", "local", "checkouts", ticket, ...written) !== undefined, 60)
-  byHand(ws, ticket)
-  write(opens, "")
-  return { ws, ticket, fixtures, stopped: await running.ended }
-}
-
 /** The entries of the log from the one at `from` on. */
 export const since = (log: readonly LogEntry[], from: number): readonly LogEntry[] => log.slice(from)

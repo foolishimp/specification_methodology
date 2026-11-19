@@ -12,7 +12,7 @@ import * as Context from "effect/Context"
 import * as Effect from "effect/Effect"
 import * as Layer from "effect/Layer"
 import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner"
-import { identitiesOfAssets, identitiesOfFiles, identityOfText, listedOf, rootOf, storedOf, type Found, type Held, type Identities, type IdentityMap, type Listed } from "../kit/content_addressing.js"
+import { filesOf, identitiesOf, identityOfText, type Identities, type IdentityMap } from "../kit/content_addressing.js"
 import * as Lines from "../kit/three_way_merge.js"
 
 /** Git could not do what the framework asked, and why. */
@@ -21,29 +21,23 @@ export class GitRefused {
   constructor(readonly folder: string, readonly why: string) {}
 }
 
-export type { Found, Held, Identities, Listed }
+export type { Identities, IdentityMap }
 export type Merged = Lines.Merged
 export type Committed = Lines.Committed
 
 export class Git extends Context.Service<Git, {
-  /** The identity of each file found and of each folder above one, by content alone, files git is set to ignore below the assets' places left out (D53). */
-  readonly assetIdentities: (folder: string, found: readonly Found[], places: readonly string[]) => Effect.Effect<Identities, GitRefused>
-  /** The identity of each file found, by content alone; no folder's. */
-  readonly fileIdentities: (folder: string, found: readonly Found[]) => Effect.Effect<IdentityMap, GitRefused>
-  readonly identityOfText: (folder: string, text: string | Uint8Array) => Effect.Effect<string, GitRefused>
-  /** The root of a whole checkout, files git ignores left out, from git's index at `index`: a key of the checks' memo, and nothing else; none where git cannot give it. */
-  readonly rootOf: (folder: string, index: string) => Effect.Effect<string | undefined>
+  /** The identity of a whole folder and of each file and folder at `places`, from git's index of identities at `index`, which follows what changed; `fresh` where there is none there yet (C1). */
+  readonly identities: (folder: string, index: string, places: readonly string[], fresh: boolean) => Effect.Effect<Identities, GitRefused>
+  /** The files git holds in the folder or does not ignore there. */
+  readonly files: (folder: string) => Effect.Effect<readonly string[], GitRefused>
+  readonly identityOfText: (folder: string, text: string) => Effect.Effect<string, GitRefused>
   readonly isRepository: (folder: string) => Effect.Effect<boolean, GitRefused>
   readonly makeRepository: (folder: string, line: string) => Effect.Effect<void, GitRefused>
   /** The line the folder has checked out; none where its HEAD names no line. */
   readonly currentLine: (folder: string) => Effect.Effect<string | undefined, GitRefused>
   readonly tipOf: (folder: string, name: string) => Effect.Effect<string | undefined, GitRefused>
-  /** The files a commit of the folder on `line`, or of `paths` in it, is read from, and the entries it keeps as the line's last commit holds them (D54, D62). */
-  readonly listed: (folder: string, line: string, paths?: readonly string[]) => Effect.Effect<Listed, GitRefused>
-  /** The tree of exactly the files found, as they were read, and the entries kept; their content is written to the folder's repository (C1). */
-  readonly stored: (folder: string, found: readonly Found[], kept: readonly Held[]) => Effect.Effect<Identities, GitRefused>
-  /** Commits a tree `stored` gave on the line named `line`, whatever the folder's HEAD names; none where the line holds it already, and the files where git could not merge them. Nothing git's index holds enters it. */
-  readonly commit: (folder: string, line: string, tree: string, message: string, paths?: readonly string[]) => Effect.Effect<Committed, GitRefused>
+  /** Commits what the folder holds, or only `paths`, on the line named `line`; none where nothing changed, and the files where git could not merge them. */
+  readonly commit: (folder: string, line: string, message: string, paths?: readonly string[]) => Effect.Effect<Committed, GitRefused>
   /** Puts the file at `path` as the line `from` has it in the checkout, by git. */
   readonly takeFrom: (folder: string, from: string, path: string) => Effect.Effect<void, GitRefused>
   readonly checkoutOf: (repository: string, line: string, from: string, checkout: string) => Effect.Effect<void, GitRefused>
@@ -51,8 +45,8 @@ export class Git extends Context.Service<Git, {
   readonly merge: (folder: string, line: string, from: string, message: string, fastForward: boolean) => Effect.Effect<Merged, GitRefused>
   readonly holdsAll: (folder: string, name: string) => Effect.Effect<boolean, GitRefused>
   readonly changedLines: (folder: string, from: string, to?: string) => Effect.Effect<readonly { readonly path: string; readonly lines: number }[], GitRefused>
-  /** The lines named one of `names`, or below one, each with where it points. */
-  readonly linesNamed: (folder: string, names: readonly string[]) => Effect.Effect<ReadonlyMap<string, string>, GitRefused>
+  /** The lines named one of `names`, or below one. */
+  readonly linesNamed: (folder: string, names: readonly string[]) => Effect.Effect<readonly string[], GitRefused>
   readonly mergesOn: (folder: string, line: string) => Effect.Effect<readonly { readonly commit: string; readonly parents: readonly string[] }[], GitRefused>
 }>()("stdo-builder/Git") {}
 
@@ -63,17 +57,14 @@ export const gitLive: Layer.Layer<Git, never, ChildProcessSpawner.ChildProcessSp
     const lift = <A>(e: Effect.Effect<A, { readonly folder: string; readonly why: string }, ChildProcessSpawner.ChildProcessSpawner>) =>
       e.pipe(Effect.mapError((r) => new GitRefused(r.folder, r.why)), Effect.provideContext(context))
     return Git.of({
-      assetIdentities: (folder, found, places) => lift(identitiesOfAssets(folder, found, places)),
-      fileIdentities: (folder, found) => lift(identitiesOfFiles(folder, found)),
+      identities: (folder, index, places, fresh) => lift(identitiesOf(folder, index, places, fresh)),
+      files: (folder) => lift(filesOf(folder)),
       identityOfText: (folder, text) => lift(identityOfText(folder, text)),
-      rootOf: (folder, index) => rootOf(folder, index).pipe(Effect.provideContext(context)),
       isRepository: (folder) => lift(Lines.isRepository(folder)),
       makeRepository: (folder, line) => lift(Lines.makeRepository(folder, line)),
       currentLine: (folder) => lift(Lines.currentLine(folder)),
       tipOf: (folder, name) => lift(Lines.tipOf(folder, name)),
-      listed: (folder, line, paths) => lift(listedOf(folder, line, paths)),
-      stored: (folder, found, kept) => lift(storedOf(folder, found, kept)),
-      commit: (folder, line, tree, message, paths) => lift(Lines.commit(folder, line, tree, message, paths)),
+      commit: (folder, line, message, paths) => lift(Lines.commit(folder, line, message, paths)),
       takeFrom: (folder, from, path) => lift(Lines.takeFrom(folder, from, path)),
       checkoutOf: (repository, line, from, checkout) => lift(Lines.checkoutOf(repository, line, from, checkout)),
       merge: (folder, line, from, message, fastForward) => lift(Lines.merge(folder, line, from, message, fastForward)),

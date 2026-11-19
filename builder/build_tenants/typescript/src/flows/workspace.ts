@@ -4,14 +4,10 @@
  * settings, and the board. Every place is a path relative to a checkout.
  *
  * Under git, travelling with a branch: the definition file, the settings, the
- * graph and its registry, the answers, the user's acceptance of files a session
- * returned and the identities each verdict and answer was given on. In the
- * workspace and outside the history, under `.stdo-builder/local/`: the event
- * log, what the checks found, the briefs, the record of files returned, the
- * holds, git's index of identities and the tickets' checkouts.
- *
- * Git's own pointers, which say where a commit or a merge goes: main and the
- * tickets' branches, and the line a checkout has checked out (D62).
+ * graph and its registry, the answers and the identities each verdict and
+ * answer was given on. In the workspace and outside the history, under
+ * `.stdo-builder/local/`: the event log, what the checks found, the briefs,
+ * the holds, git's index of identities and the tickets' checkouts.
  *
  * @uses C14 C5 C6 C7 C3 C4 C13 H5
  * @is REQ-FLOW-001 REQ-FLOW-002 REQ-FLOW-004 REQ-INTERFACE-002
@@ -25,7 +21,7 @@ import type { Board, TicketOnBoard } from "../algorithms/facts.js"
 import type { FrameworkPlaces } from "../algorithms/trespass.js"
 import { well_formed, type Reason, type WellFormed } from "../algorithms/well_formed.js"
 import { Files, type FileRefused } from "../services/files.js"
-import { Git, type GitRefused } from "../services/git.js"
+import type { GitRefused } from "../services/git.js"
 import type { LogRefused } from "../services/log.js"
 import type { Flow } from "../services/services.js"
 
@@ -38,14 +34,10 @@ export const PLACES = {
   registry: `${OWN}/registry.json`,
   answers: `${OWN}/answers`,
   given: `${OWN}/given`,
-  /** The user's answer that the files a session returned are accepted as they stand, in the ticket's checkout. */
-  accepted: `${OWN}/accepted.json`,
   ignore: `${OWN}/.gitignore`,
   frame: "specification/REFERENCE_FRAME_BASIS.md",
   log: `${LOCAL}/events.log`,
   question: `${LOCAL}/question.md`,
-  /** Which files a session returned, in main's folder, until the user accepts them. */
-  returned: `${LOCAL}/returned.json`,
   found: `${LOCAL}/found`,
   briefs: `${LOCAL}/briefs`,
   holds: `${LOCAL}/holds`,
@@ -170,112 +162,26 @@ export const nodes = (ws: Workspace): readonly Node[] => nodesOf(ws.graph.graph,
 export const vectors = (ws: Workspace): readonly Vector[] => vectorsOf(ws.graph.graph, ws.graph.registry)
 export const placesOf = (ws: Workspace): ReadonlyMap<string, string> => new Map(nodes(ws).map((n) => [n.name, n.place]))
 
-/**
- * The framework's own files that git ignores, in a checkout and in main's
- * folder, as `trespass` protects them: what the checks found, the briefs, the
- * question, the record of the files returned and the holds. The event log is protected
- * as only added to (D44). Git's index of identities and the checkouts are left
- * out: the first is rewritten by every reading of the checks' memo key and
- * decides nothing else (D53); the second are other branches' folders.
- */
-export const LOCAL_OWN = [PLACES.found, PLACES.briefs, PLACES.question, PLACES.returned, PLACES.holds] as const
-
-/**
- * Git's folder: main's, and in a ticket's checkout the file that names the
- * checkout's git folder. Its control files are protected as the framework's
- * own (D61); a trespass snapshot reads those alone, never the whole folder.
- */
-export const GIT = ".git"
-/** Where git keeps a folder for each ticket's checkout, in main's git folder. */
-export const GIT_CHECKOUTS = `${GIT}/worktrees`
-
-/**
- * Git's control files, which steer the git the framework runs in a folder:
- * its merges, its checkouts and the file it takes from main (D61). Main's
- * settings, attributes, exclude, grafts and sparse-checkout files, its hooks,
- * the other stores of objects it reads, the commits it takes as having no
- * parents, the line main's folder has checked out, and a pointer to another
- * shared git folder; and, for each ticket's checkout named in `checkouts`,
- * its settings, its info files and where its git folder and the shared one
- * lie. In a ticket's checkout `.git` is a file, found itself. Branch tips, a
- * checkout's HEAD, the index and the objects are a session's own
- * (REQ-ALG-008 law 2).
- */
-export const gitControl = (checkouts: readonly string[]): readonly string[] => [
-  `${GIT}/config`, `${GIT}/config.worktree`, `${GIT}/commondir`, `${GIT}/HEAD`, `${GIT}/shallow`,
-  `${GIT}/info/attributes`, `${GIT}/info/exclude`, `${GIT}/info/grafts`, `${GIT}/info/sparse-checkout`,
-  `${GIT}/hooks`, `${GIT}/objects/info/alternates`, `${GIT}/objects/info/http-alternates`,
-  ...checkouts.flatMap((name) => ["config.worktree", "commondir", "gitdir", "info"].map((file) => `${GIT_CHECKOUTS}/${name}/${file}`))
-]
-
-/** The places `trespass` protects that are the framework's and the method's, not the graph's; git's folder among them, of which only the control files are read. */
+/** The places `trespass` protects that are the framework's and the method's, not the graph's: those of its own files that git holds. */
 export const frameworkPlaces = (ws: Workspace): FrameworkPlaces => ({
   definition: ws.settings.definition,
   settings: PLACES.settings,
   graph: PLACES.graph,
   registry: PLACES.registry,
   answers: PLACES.answers,
-  own: [PLACES.given, PLACES.accepted, PLACES.ignore, PLACES.frame, PLACES.log, ...LOCAL_OWN, GIT],
+  own: [PLACES.given, PLACES.ignore, PLACES.frame],
   lanes: Object.values(PLACES.lanes)
 })
 
-/**
- * The places whose files a trespass snapshot holds, found on the disk: every
- * place `trespass` can protect, which the graph or the definition file names,
- * and git's control files, those of the tickets' checkouts named in
- * `checkouts` too. The event log is left out; it is judged by the bytes it
- * held at the start.
- */
-export const watchedPlaces = (ws: Workspace, checkouts: readonly string[]): readonly string[] => {
+/** Every place `trespass` can protect, which the graph or the definition file names: the places whose files a trespass snapshot holds. */
+export const watchedPlaces = (ws: Workspace): readonly string[] => {
   const p = frameworkPlaces(ws)
   return [
-    p.definition, p.settings, p.graph, p.registry, p.answers,
-    ...p.own.filter((place) => place !== PLACES.log && place !== GIT),
-    ...gitControl(checkouts),
-    ...p.lanes,
+    p.definition, p.settings, p.graph, p.registry, p.answers, ...p.own, ...p.lanes,
     ...nodes(ws).map((n) => n.place),
     ...vectors(ws).flatMap((v) => (v.evaluation === undefined ? [] : [v.evaluation.verdict]))
   ]
 }
-
-/**
- * Where `trespass` finds a branch among main's identities: as git's folder
- * names it, so that it lies among the framework's own places (D62). The
- * branch may be packed, so no file need lie there; it is read by git.
- */
-export const POINTERS = `${GIT}/refs/heads`
-export const pointerPlace = (line: string): string => `${POINTERS}/${line}`
-/**
- * Where `trespass` finds, among a ticket's checkout's identities, the line the
- * checkout has checked out (D62). In a checkout `.git` is a file, so no file
- * lies here; it is read by git.
- */
-export const CHECKED_OUT = `${GIT}/HEAD`
-
-/** Git's pointers as `trespass` compares them: in main's own folder, and in the ticket's checkout, each by where it is found (D62). */
-export interface Pointers {
-  readonly main: ReadonlyMap<string, string>
-  readonly checkout: ReadonlyMap<string, string>
-}
-
-/**
- * The pointers of git's that say where content goes on a line (D62): in
- * main's own folder, where main and every branch below the framework's prefix
- * point, but the ticket's own branch, which is the session's own affair
- * (REQ-ALG-008); and in the ticket's checkout, the line it has checked out. A
- * branch made, moved or removed, or a checkout put on another line, changes
- * them.
- */
-export const pointersOf = (root: string, main: string, ticket: string | undefined): Flow<Pointers, Fault> =>
-  Effect.gen(function*() {
-    const git = yield* Git
-    const own = ticket === undefined ? undefined : lineOf(ticket)
-    const tips = yield* git.linesNamed(root, [main, LINES])
-    const onMain = new Map([...tips].filter(([line]) => line !== own).map(([line, tip]) => [pointerPlace(line), tip] as const))
-    if (ticket === undefined) return { main: onMain, checkout: new Map() }
-    const on = yield* git.currentLine(checkoutOf(root, ticket))
-    return { main: onMain, checkout: new Map([[CHECKED_OUT, on === undefined ? "on no line" : `on ${on}`]]) }
-  })
 
 // ---- The board
 

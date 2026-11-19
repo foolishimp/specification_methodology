@@ -35,7 +35,7 @@ export const takeMainIn = (ws: Workspace, checkout: string, ticket: string): Flo
     const edited = (yield* git.changedLines(checkout, `HEAD...${ws.main}`)).some((c) => c.path === path)
     if (edited && laneOfTicket(yield* boardOf(ws.root), ticket) === "active" && laneOfTicket(yield* boardOf(checkout), ticket) === "active") {
       yield* git.takeFrom(checkout, ws.main, path)
-      const commit = yield* committed({ root: ws.root, folder: checkout, line: lineOf(ticket) }, `board: ${ticket} as the user edited it on ${ws.main}; it is placed again`, { paths: [path] })
+      const commit = yield* committed({ folder: checkout, line: lineOf(ticket) }, `board: ${ticket} as the user edited it on ${ws.main}; it is placed again`, [path])
       if (commit !== undefined) yield* note(ws.root, { event: "commit made", ticket, commit, why: "the user edited the active ticket on main" })
     }
     const m = yield* git.merge(checkout, lineOf(ticket), ws.main, `merge ${ws.main} into ${lineOf(ticket)}`, true)

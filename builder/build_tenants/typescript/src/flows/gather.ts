@@ -1,8 +1,7 @@
 /**
  * Gathering the facts of one checkout as it is now, for the algorithms: the
- * content identity of each asset (C1, through the git service), read from the
- * files the disk holds at its place and from nothing git keeps (D53), the
- * branch's ticket, and for each vector its checks, its condition, the condition of its
+ * content identity of each asset (C1, through the git service), the branch's
+ * ticket, and for each vector its checks, its condition, the condition of its
  * decision, its verdict and its answer with the identities each was given on.
  * The flows decide nothing here; they hand the snapshot to the algorithms.
  * Nothing is taken from the event log (guard rail 3).
@@ -24,12 +23,12 @@ import { Files } from "../services/files.js"
 import { Git } from "../services/git.js"
 import { Questions } from "../services/questions.js"
 import type { Flow } from "../services/services.js"
-import { answerPath, at, boardOf, checkoutOf, foundPath, givenPath, GivenShape, laneOfTicket, lineOf, nodes, PLACES, placesOf, ticketPath, VerdictShape, vectors, type Fault, type Workspace } from "./workspace.js"
+import { answerPath, at, boardOf, checkoutOf, foundPath, givenPath, GivenShape, laneOfTicket, LOCAL, lineOf, nodes, PLACES, placesOf, ticketPath, VerdictShape, vectors, type Fault, type Workspace } from "./workspace.js"
 
 /** One checkout: main's, or a ticket's with its ticket. */
 export interface Here {
   readonly folder: string
-  /** The line its commits go on: main, or the ticket's branch (D62). */
+  /** The line its commits go on: main, or the ticket's branch. */
   readonly line: string
   /** The branch's ticket, by its path in the checkout. */
   readonly ticket?: string
@@ -58,23 +57,18 @@ export interface Gathered {
 }
 
 /**
- * The identities of the assets and of the branch's ticket, by content alone
- * (C1, D53): of every file the disk holds at an asset's place, except a file
- * git is set to ignore, which is no part of an asset (REQ-ALG-001), and a
- * folder named .git, which git never holds; and of each folder above one.
+ * The identities of a checkout as it is now, from git's index of identities
+ * there, which follows the files that changed (C1): of the whole checkout, and
+ * of each file and folder at `places`. Files git ignores are no part of them
+ * (REQ-ALG-001).
  */
-export const assetsOf = (ws: Workspace, here: Here): Flow<Identities, Fault> =>
+export const identitiesIn = (folder: string, places: readonly string[]): Flow<Identities, Fault> =>
   Effect.gen(function*() {
-    const places = nodes(ws).map((n) => n.place)
-    const found = yield* (yield* Files).found(here.folder, here.ticket === undefined ? places : [...places, here.ticket])
-    return yield* (yield* Git).assetIdentities(here.folder, found, places)
-  })
-
-/** The root of the whole checkout from git's index of identities, which follows what changed: a key of the checks' memo, and nothing else (D53). */
-const memoRootOf = (folder: string): Flow<string | undefined> =>
-  Effect.gen(function*() {
-    const made = yield* (yield* Files).makeFolder(at(folder, PLACES.index.slice(0, PLACES.index.lastIndexOf("/")))).pipe(Effect.as(true), Effect.orElseSucceed(() => false))
-    return made ? yield* (yield* Git).rootOf(folder, at(folder, PLACES.index)) : undefined
+    const files = yield* Files
+    const index = at(folder, PLACES.index)
+    const fresh = !(yield* files.exists(index))
+    if (fresh) yield* files.makeFolder(at(folder, LOCAL))
+    return yield* (yield* Git).identities(folder, index, places, fresh)
   })
 
 const givenOf = (answer: { readonly says: "yes" | "no"; readonly on: Readonly<Record<string, string>> }, where: string): Given => ({
@@ -88,8 +82,8 @@ export const gather = (ws: Workspace, here: Here): Flow<Gathered, Fault> =>
     const files = yield* Files
     const checks = yield* Checks
     const questions = yield* Questions
-    const tree = yield* assetsOf(ws, here)
-    const memoRoot = yield* memoRootOf(here.folder)
+    const assets = nodes(ws).map((n) => n.place)
+    const tree = yield* identitiesIn(here.folder, here.ticket === undefined ? assets : [...assets, here.ticket])
     const identities = new Map<string, string>()
     for (const node of nodes(ws)) {
       const id = identity(node, tree.identities)
@@ -122,7 +116,6 @@ export const gather = (ws: Workspace, here: Here): Flow<Gathered, Fault> =>
         checkout: here.folder,
         main: ws.root,
         tree,
-        ...(memoRoot === undefined ? {} : { workspace: memoRoot }),
         ...(asset === undefined ? {} : { asset }),
         ...(here.ticket === undefined ? {} : { ticket: here.ticket }),
         ...(here.onMain === undefined ? {} : { ticketOnMain: here.onMain }),

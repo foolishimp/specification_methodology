@@ -11,12 +11,12 @@
 import * as NodeServices from "@effect/platform-node/NodeServices"
 import * as Effect from "effect/Effect"
 import { execFileSync } from "node:child_process"
-import { existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs"
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { afterAll, describe, expect, it } from "vitest"
 import { append, exists, fold } from "../src/kit/append_only_log.js"
-import { identitiesOfAssets, listedOf, rootOf, storedOf, type Found } from "../src/kit/content_addressing.js"
+import { identitiesOf } from "../src/kit/content_addressing.js"
 import { createIfAbsent } from "../src/kit/create_if_absent.js"
 import { held, holding } from "../src/kit/exclusive_hold.js"
 import { supervise } from "../src/kit/supervised_child.js"
@@ -41,30 +41,17 @@ const repository = async (): Promise<string> => {
   return f
 }
 
-/** The files of a folder as the disk holds them, the repository's own folder apart. */
-const foundIn = (f: string): Found[] =>
-  readdirSync(f, { recursive: true, withFileTypes: true })
-    .filter((e) => e.isFile())
-    .map((e) => ({ path: join(e.parentPath, e.name).slice(f.length + 1), kind: "file" as const }))
-    .filter((e) => !e.path.startsWith(".git/"))
-
-/**
- * Commits the folder on `line` as the commit flow does: the files the line's
- * last commit holds and those git does not ignore, read from the disk, stored
- * by C1 and committed by C13. Gives the commit, or undefined where nothing
- * changed.
- */
+/** Commits the whole folder on `line`, as the commit flow does. Gives the commit, or undefined where nothing changed. */
 const commitAll = (f: string, line: string, message: string) =>
-  Effect.gen(function*() {
-    const listed = yield* listedOf(f, line)
-    const found = listed.read.filter((p) => existsSync(join(f, p))).map((p): Found => ({ path: p, kind: "file", executable: (lstatSync(join(f, p)).mode & 0o100) !== 0 }))
-    const tree = yield* storedOf(f, found, listed.kept)
-    const c = yield* Lines.commit(f, line, tree.root, message)
-    return "commit" in c ? c.commit : undefined
-  })
+  Lines.commit(f, line, message).pipe(Effect.map((c) => ("commit" in c ? c.commit : undefined)))
 
-/** The identities of the files and folders found at the assets' places, as `gather` asks for them. */
-const assets = (f: string, places: readonly string[]) => on(identitiesOfAssets(f, foundIn(f), places))
+/** The identities at the assets' places, as `gather` asks for them, from an index of identities kept outside the folder. */
+const indexes = new Map<string, string>()
+const assets = (f: string, places: readonly string[]) => {
+  const index = indexes.get(f) ?? join(folder(), "identity.index")
+  indexes.set(f, index)
+  return on(identitiesOf(f, index, places, !existsSync(index)))
+}
 
 describe("C1 content addressing", () => {
   it("REQ-ALG-001 acceptance 1: a file changed by one byte has another identity; changed back, it has the first again", async () => {
@@ -115,35 +102,26 @@ describe("C1 content addressing", () => {
     expect(got.files).toContain("x/a.txt")
   })
 
-  it("QA-01: an identity is the content's alone, the same whatever git is set to and as git itself gives it", async () => {
+  it("follows what changed: a new index starts from the folder's own, and the root is the one git gives the folder", async () => {
     const f = await repository()
     mkdirSync(join(f, "x"))
-    writeFileSync(join(f, "x", "a.txt"), "line\r\n")
-    const before = await assets(f, ["x"])
+    writeFileSync(join(f, "x", "a.txt"), "one\n")
+    await on(commitAll(f, "main", "base"))
+    writeFileSync(join(f, "x", "b.txt"), "two\n")
+    const got = await assets(f, ["x"])
     const git = (args: string[]) => execFileSync("git", ["-C", f, ...args], { encoding: "utf8", stdio: "pipe" }).trim()
-    // A filter that would hand git other bytes, line endings git would change, and settings for its stat cache.
-    writeFileSync(join(f, ".git", "info", "attributes"), "* filter=hide text eol=lf\n")
-    git(["config", "filter.hide.clean", "echo hidden"])
-    git(["config", "core.autocrlf", "true"])
-    git(["config", "core.checkStat", "minimal"])
-    const after = await assets(f, ["x"])
-    expect(after.identities.get("x/a.txt")).toBe(before.identities.get("x/a.txt"))
-    expect(after.identities.get("x")).toBe(before.identities.get("x"))
-    rmSync(join(f, ".git", "info", "attributes"))
-    git(["config", "--unset", "core.autocrlf"])
     git(["add", "-A"])
-    expect(before.identities.get("x/a.txt")).toBe(git(["rev-parse", ":x/a.txt"]))
-    expect(before.identities.get("x")).toBe(git(["rev-parse", `${git(["write-tree"])}:x`]))
+    expect(got.root).toBe(git(["write-tree"]))
+    expect(got.identities.get("x/b.txt")).toBe(git(["rev-parse", ":x/b.txt"]))
+    expect(got.files).toEqual(["x/a.txt", "x/b.txt"])
   })
 
-  it("QA-01: an index of the memo's root that git cannot read is made again, and the root is given", async () => {
+  it("an index of identities that git cannot read is started again, and the identities are given", async () => {
     const f = await repository()
-    const index = join(folder(), "index")
     writeFileSync(join(f, "a.txt"), "hello\n")
-    const first = await on(rootOf(f, index))
-    writeFileSync(index, "not an index\n")
-    expect(first).toBeDefined()
-    expect(await on(rootOf(f, index))).toBe(first)
+    const first = await assets(f, ["a.txt"])
+    writeFileSync(indexes.get(f) ?? "", "not an index\n")
+    expect((await assets(f, ["a.txt"])).root).toBe(first.root)
   })
 })
 
@@ -213,8 +191,7 @@ describe("C13 three-way merge", () => {
     const clash = await on(Lines.merge(f, "main", "stdo/t", "merge the line", false))
     expect(clash).toEqual({ merged: "conflict", files: ["a.txt"] })
     expect(readFileSync(join(f, "a.txt"), "utf8")).toContain("<<<<<<<")
-    expect([...(await on(Lines.linesNamed(f, ["stdo"]))).keys()]).toEqual(["stdo/t"])
-    // Six commits, each built from what was read (D54), and two merges: about a second alone, more beside the scenarios.
+    expect(await on(Lines.linesNamed(f, ["stdo"]))).toEqual(["stdo/t"])
   }, 30_000)
   it("works on the folder it is given, whatever the caller's git variables point at", async () => {
     const f = folder()
@@ -232,7 +209,7 @@ describe("C13 three-way merge", () => {
     expect(existsSync(join(f, ".git"))).toBe(true)
     expect(existsSync(elsewhere)).toBe(false)
   })
-  it("D62: a commit goes on the line it names, whatever the folder's HEAD names, and a merge into a folder not on the line is refused", async () => {
+  it("a commit goes on the line it names, whatever the folder's HEAD names, and a merge into a folder not on the line is refused", async () => {
     const f = await repository()
     writeFileSync(join(f, "a.txt"), "one\n")
     const base = (await on(commitAll(f, "main", "base"))) ?? ""
@@ -252,7 +229,7 @@ describe("C13 three-way merge", () => {
     expect(git(["rev-parse", "refs/heads/main"])).toBe(made)
     git(["checkout", "-q", "--detach", made])
     expect(await on(Lines.currentLine(f))).toBeUndefined()
-    expect((await on(Lines.linesNamed(f, ["main"]))).get("main")).toBe(made)
+    expect(await on(Lines.linesNamed(f, ["main"]))).toEqual(["main"])
   })
 
   it("names the files a line changed, with their lines", async () => {

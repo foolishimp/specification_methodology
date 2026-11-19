@@ -8,7 +8,7 @@
       "graph": ".stdo-builder/graph.json",
       "registry": ".stdo-builder/registry.json",
       "answers": ".stdo-builder/answers",
-      "own": [".stdo-builder/found", ".stdo-builder/given", ".stdo-builder/events.log"],
+      "own": [".stdo-builder/given", ".stdo-builder/.gitignore"],
       "lanes": ["tickets/backlog", "tickets/active", "tickets/done"]
     }
   },
@@ -143,47 +143,23 @@
     },
     {
       "covers": [],
-      "says": "QA-01. In main's own folder, during an evaluation: the event log no longer starts with what it held at the session's start, and the settings were removed. Both are returned; the evaluation's own verdict place is not free on main.",
+      "says": "QA-01. In main's own folder, during an evaluation: the settings were removed and the verdict written. Both are returned; the evaluation's own verdict place is not free on main.",
       "given": {
         "fixture": "method",
         "vector": "write-code",
         "kind": "evaluation",
         "side": "main",
-        "start": { ".stdo-builder/events.log": "l1", ".stdo-builder/settings.json": "s1" },
-        "end": { ".stdo-builder/events.log": "l2", "build_tenants/main/evaluations/code/verdict.json": "v1" }
+        "start": { ".stdo-builder/settings.json": "s1" },
+        "end": { "build_tenants/main/evaluations/code/verdict.json": "v1" }
       },
-      "expect": [".stdo-builder/settings.json", ".stdo-builder/events.log", "build_tenants/main/evaluations/code/verdict.json"]
-    },
-    {
-      "covers": [],
-      "says": "QA-01. In the ticket's checkout: what the checks found, a file of the framework's own that git ignores, is changed by a working session. Returned.",
-      "given": {
-        "fixture": "method",
-        "vector": "write-code",
-        "kind": "work",
-        "ticket": "tickets/active/261119-a.md",
-        "start": { ".stdo-builder/found/write-tests.md": "f1" },
-        "end": { ".stdo-builder/found/write-tests.md": "f2" }
-      },
-      "expect": [".stdo-builder/found/write-tests.md"]
+      "expect": [".stdo-builder/settings.json", "build_tenants/main/evaluations/code/verdict.json"]
     }
   ],
   "elsewhere": [
     {
       "covers": ["REQ-ALG-008 law 4"],
-      "in": "trespass_git.scenario.test.ts",
-      "says": "Git's control files changed by a session are returned, as the framework's own are; the test changes them during a session of S1 in a new workspace (D61)."
-    },
-    {
-      "covers": ["REQ-ALG-008 law 4"],
-      "in": "trespass_lines.scenario.test.ts",
-      "says": "Main and every branch other than the ticket's own, moved or made by a session, are returned, and so is the ticket's checkout put on another line (D62)."
-    }
-  ],
-  "skips": [
-    {
-      "covers": ["REQ-ALG-008 law 5"],
-      "why": "it states what trespass does not see in the first build; closing it is the backlog ticket 261119-7c1e, sessions run in isolation"
+      "in": "s7.scenario.test.ts",
+      "says": "After the run stopped on the changed requirement, nothing was put back and the next run went on from the workspace as it was."
     }
   ]
 }

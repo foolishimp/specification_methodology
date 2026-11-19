@@ -30,7 +30,7 @@ export interface FrameworkPlaces {
   readonly registry: string
   /** Where the user's answers are kept. */
   readonly answers: string
-  /** The framework's own files: what the checks found, the identities each verdict and answer was given on, the event log, and git's control files (D61). */
+  /** The framework's own files that git holds: the identities each verdict and answer was given on, its ignore file and the reference-frame basis. */
   readonly own: readonly string[]
   /** The three ticket lanes. */
   readonly lanes: readonly string[]
