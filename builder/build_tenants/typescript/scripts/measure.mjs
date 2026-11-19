@@ -17,11 +17,14 @@
 // active when `show` is asked.
 //
 // What is printed, per workspace:
-//   step gap     from one session's return to the next session's start, by the
-//                log's stamps: REQ-PARAM-002's count, its checks included
-//   step whole   the run's whole time over its sessions: the framework's work
-//                inside the session's start and return (the trespass
-//                snapshots) and the stand-in's own included
+//   step         from one session's return to the next session's start:
+//                REQ-PARAM-002's count, its checks included. The log stamps a
+//                session's start before the trespass snapshot and its return
+//                after the other, so it is taken from one start's stamp to the
+//                next, less the session's own seconds as its supervisor
+//                counted them
+//   step whole   the run's whole time over its sessions: taking the ticket up
+//                and the stand-in's own time included
 //   show         the time to answer `stands` on the active ticket: `stdo-builder
 //                show`, from the program's start to its end
 
@@ -108,19 +111,16 @@ function measure({ vectors, files, log }, index) {
   const ran = program(["run", ws, "--stand-in", fixtures])
   if (ran.code !== 1 || !ran.out.includes("the run reached the limit")) throw new Error(ran.out)
   const entries = readFileSync(logPath, "utf8").split("\n").filter((l) => l !== "").slice(from).map((l) => JSON.parse(l))
-  const gaps = []
-  const sessions = []
-  let returned
+  const steps = []
   let started
+  let own
   for (const e of entries) {
     const t = Date.parse(e.at)
     if (e.event === "session started") {
-      if (returned !== undefined) gaps.push(t - returned)
+      if (started !== undefined && own !== undefined) steps.push(t - started - own)
       started = t
-    } else if (e.event === "session returned") {
-      returned = t
-      if (started !== undefined) sessions.push(t - started)
-    }
+      own = undefined
+    } else if (e.event === "session returned") own = e.seconds * 1000
   }
   const shown = program(["show", ws])
   if (shown.code !== 0) throw new Error(shown.out)
@@ -131,11 +131,10 @@ function measure({ vectors, files, log }, index) {
     files: tracked,
     log: from,
     logAfter: logged,
-    steps: sessions.length,
-    gapMedian: median(gaps),
-    gapMax: Math.max(...gaps),
-    sessionMedian: median(sessions),
-    wholePerStep: ran.ms / sessions.length,
+    steps: steps.length,
+    stepMedian: median(steps),
+    stepMax: Math.max(...steps),
+    wholePerStep: ran.ms / (steps.length + 1),
     runSeconds: ran.ms / 1000,
     showSeconds: shown.ms / 1000
   }
@@ -152,6 +151,6 @@ try {
   rmSync(tmp, { recursive: true, force: true })
 }
 const s = (ms) => `${(ms / 1000).toFixed(2)} s`
-console.log("\n| vectors | files on main | log entries at the start | steps | step gap, median | step gap, most | step whole, mean | run | show |")
+console.log("\n| vectors | files on main | log entries at the start | steps | step, median | step, most | step whole, mean | run | show |")
 console.log("|---|---|---|---|---|---|---|---|---|")
-for (const r of rows) console.log(`| ${r.vectors} | ${r.files} | ${r.log} | ${r.steps} | ${s(r.gapMedian)} | ${s(r.gapMax)} | ${s(r.wholePerStep)} | ${r.runSeconds.toFixed(1)} s | ${r.showSeconds.toFixed(2)} s |`)
+for (const r of rows) console.log(`| ${r.vectors} | ${r.files} | ${r.log} | ${r.steps} | ${s(r.stepMedian)} | ${s(r.stepMax)} | ${s(r.wholePerStep)} | ${r.runSeconds.toFixed(1)} s | ${r.showSeconds.toFixed(2)} s |`)
