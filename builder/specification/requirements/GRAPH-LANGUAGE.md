@@ -58,7 +58,9 @@ From: product definition, the terms "Step", "Evaluation" and "Check".
 ### REQ-GRAPH-003 An asset is declared by where it is in the workspace
 
 A node names its asset by the place of that asset in the workspace, and the
-state the asset must be in. That state is what the checks of the vector that
+state the asset must be in. The place is a path, or a name that the
+definition file gives one or more paths to. One graph so serves every
+governed product, wherever its files are. That state is what the checks of the vector that
 produces the asset establish. An asset has one content identity, whatever its
 size.
 
@@ -66,6 +68,8 @@ Acceptance:
 
 - For each node, the framework lists the files in the workspace that the node
   covers.
+- The same graph, over two definition files that give different paths to the
+  code, covers the files each one names.
 
 From: product definition, the terms "Asset" and "Content identity"; intent,
 guard rail 5.

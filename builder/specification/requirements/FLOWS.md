@@ -91,7 +91,8 @@ Laws:
   instruction file. Where another file it would write exists, it reports that
   and does not overwrite it.
 - Over an existing system, the definition file names the places where that
-  system's files already are.
+  system's code, tests and design already are, and the graph's nodes take
+  their places from it (REQ-GRAPH-003).
 - Run again on a workspace already set up, it changes nothing but the event
   log.
 - It writes only in the workspace, apart from step 2.
