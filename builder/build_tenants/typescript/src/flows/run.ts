@@ -86,7 +86,7 @@ const work = (ws: Workspace, ticket: string, run: string): Flow<Ending, Fault> =
     }
     const here = yield* hereOf(ws, ticket)
 
-    const state: RunState = { attempts: new Map() }
+    const state: RunState = { attempts: new Map(), began: now().millis, sessions: 0 }
     while (true) {
       const traversed = yield* steps(ws, here, ticket, ws.graph.graph, state)
       if ("ended" in traversed) return traversed.ended

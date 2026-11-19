@@ -28,8 +28,11 @@
  * one: again on a vector while `progress` says yes within the attempts the
  * graph allows (C9), until none may run or the run ends.
  *
- * @uses C1 C2 C3 C4 C5 C6 C7 C9 C12 C13 C14 H1
- * @is REQ-FLOW-005 REQ-FLOW-006 REQ-ALG-007 REQ-ALG-008 REQ-GRAPH-006
+ * No session is started past a limit the settings set on the run, of sessions
+ * or of minutes (C9, C16); the run then ends as stopped.
+ *
+ * @uses C1 C2 C3 C4 C5 C6 C7 C9 C12 C13 C14 C16 H1
+ * @is REQ-FLOW-005 REQ-FLOW-006 REQ-ALG-007 REQ-ALG-008 REQ-GRAPH-006 REQ-PARAM-003
  */
 import * as Effect from "effect/Effect"
 import type { Vector, Workflow } from "../graph/terms.js"
@@ -43,6 +46,7 @@ import { again } from "../algorithms/progress.js"
 import { trespass } from "../algorithms/trespass.js"
 import type { Reason } from "../algorithms/well_formed.js"
 import { within } from "../kit/bounded_loop.js"
+import { now as clock } from "../kit/clock.js"
 import { Files } from "../services/files.js"
 import { Git } from "../services/git.js"
 import { Questions } from "../services/questions.js"
@@ -83,9 +87,23 @@ export type Ending =
     readonly branch?: string
   }
 
-/** What a run keeps while it goes on and nowhere else: the attempts made at each vector, by the workflow the vector is in. */
+/**
+ * What a run keeps while it goes on and nowhere else: the attempts made at
+ * each vector, by the workflow the vector is in; when it began, and how many
+ * sessions it has started, for the limits the settings set (REQ-PARAM-003).
+ */
 export interface RunState {
   readonly attempts: Map<Workflow, Map<string, { readonly used: number; readonly before?: readonly Outcome[] }>>
+  readonly began: number
+  sessions: number
+}
+
+/** The limit the settings set on a run that a new session would pass, in words; or undefined where it may start (C9). */
+const limitReached = (ws: Workspace, run: RunState): string | undefined => {
+  const limits = ws.settings.limits
+  if (limits?.sessions !== undefined && !within(run.sessions, limits.sessions)) return `the run reached the limit the settings set, ${limits.sessions} session${limits.sessions === 1 ? "" : "s"}`
+  if (limits?.minutes !== undefined && !within(clock().millis - run.began, limits.minutes * 60_000)) return `the run reached the limit the settings set, ${limits.minutes} minute${limits.minutes === 1 ? "" : "s"}`
+  return undefined
 }
 
 export type StepEnd =
@@ -163,11 +181,14 @@ export const trespassWords = (ticket: string, t: Trespassed): { readonly says: s
   }
 }
 
-/** Starts one session of a kind on the vector and waits for its return; then asks `trespass` of both folders. */
-const session = (ws: Workspace, here: Here, ticket: string, v: Vector, kind: "work" | "evaluation", s: Snapshot) =>
+/** Starts one session of a kind on the vector, where no limit of the run is reached, and waits for its return; then asks `trespass` of both folders. */
+const session = (ws: Workspace, here: Here, ticket: string, v: Vector, kind: "work" | "evaluation", s: Snapshot, run: RunState) =>
   Effect.gen(function*() {
     const b = brief(ws.graph, v, kind, s)
     if (b === undefined) return { failed: "the vector declares no evaluation" } as const
+    const limit = limitReached(ws, run)
+    if (limit !== undefined) return { limit } as const
+    run.sessions += 1
     const briefFile = `${PLACES.briefs}/${v.name}.${kind}.md`
     yield* (yield* Files).write(at(here.folder, briefFile), `${lines(b).join("\n")}\n`)
     const agent = agentFor(ws.settings, v.name, kind)
@@ -246,7 +267,11 @@ export const step = (ws: Workspace, here: Here, ticket: string, v: Vector, run: 
           if ("ended" in inner) return { step: "ended", ending: inner.ended } satisfies StepEnd
           continue
         }
-        const ran = yield* session(ws, here, ticket, v, "work", i === 0 ? s : (yield* gather(ws, here)).snapshot)
+        const ran = yield* session(ws, here, ticket, v, "work", i === 0 ? s : (yield* gather(ws, here)).snapshot, run)
+        if ("limit" in ran) {
+          if (i > 0) yield* commitStep(ws, here, ticket, v, "a limit of the run was reached")
+          return { step: "stopped", why: ran.limit } satisfies StepEnd
+        }
         if ("failed" in ran) {
           yield* commitStep(ws, here, ticket, v, "the session failed")
           return { step: "failed", why: ran.failed } satisfies StepEnd
@@ -263,7 +288,11 @@ export const step = (ws: Workspace, here: Here, ticket: string, v: Vector, run: 
 
     if (v.evaluation !== undefined && (wrote || standing(facts.verdict, v, s) === undefined)) {
       const now = wrote ? yield* gather(ws, here) : first
-      const ran = yield* session(ws, here, ticket, v, "evaluation", now.snapshot)
+      const ran = yield* session(ws, here, ticket, v, "evaluation", now.snapshot, run)
+      if ("limit" in ran) {
+        yield* commitStep(ws, here, ticket, v, "a limit of the run was reached")
+        return { step: "stopped", why: ran.limit } satisfies StepEnd
+      }
       if ("failed" in ran) {
         yield* commitStep(ws, here, ticket, v, "the evaluation failed")
         return { step: "failed", why: ran.failed } satisfies StepEnd

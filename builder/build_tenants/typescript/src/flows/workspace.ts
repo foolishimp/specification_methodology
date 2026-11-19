@@ -18,7 +18,7 @@
  */
 import * as Effect from "effect/Effect"
 import { fieldsOf } from "../kit/field_lines.js"
-import { list, literal, names, oneOf, optional, read, record, text } from "../kit/lossless_encoding.js"
+import { count, list, literal, names, oneOf, optional, read, record, text } from "../kit/lossless_encoding.js"
 import type { Node, Vector } from "../graph/terms.js"
 import { nodesOf, vectorsOf } from "../graph/walk.js"
 import type { Board, TicketOnBoard } from "../algorithms/facts.js"
@@ -95,6 +95,8 @@ export interface Settings {
   readonly work: string
   readonly evaluation: string
   readonly vectors?: Readonly<Record<string, { readonly work?: string; readonly evaluation?: string }>>
+  /** Limits on one run, none where it says none (REQ-PARAM-003): how many sessions it may start, and for how many minutes it may start them. */
+  readonly limits?: { readonly sessions?: number; readonly minutes?: number }
 }
 
 export const SettingsShape = record({
@@ -102,7 +104,8 @@ export const SettingsShape = record({
   agents: names(list(text)),
   work: text,
   evaluation: text,
-  vectors: optional(names(record({ work: optional(text), evaluation: optional(text) })))
+  vectors: optional(names(record({ work: optional(text), evaluation: optional(text) }))),
+  limits: optional(record({ sessions: optional(count), minutes: optional(count) }))
 })
 
 export const defaultSettings = (definition: string): Settings => ({

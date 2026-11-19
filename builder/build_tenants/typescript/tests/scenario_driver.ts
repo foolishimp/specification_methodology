@@ -35,6 +35,7 @@ export interface LogEntry {
   readonly ticket?: string
   readonly vector?: string
   readonly kind?: string
+  readonly agent?: string
   readonly check?: string
   readonly ending?: string
   readonly why?: string

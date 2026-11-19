@@ -10,7 +10,9 @@
  *   to produce (for the first vector, the ticket);
  * - `<vector>/<kind>/seconds`: how long the session goes on after writing.
  *
- * A vector and kind with no folder is a session that cannot be started.
+ * A vector and kind with no folder is a session that cannot be started. It
+ * stands in for whichever agent the settings name, and is named in the event
+ * log as the stand-in for that agent.
  *
  * @uses C12 C16 H2
  * @is REQ-FLOW-001 REQ-VERIFY-002
@@ -33,7 +35,8 @@ export const standInSessions = (fixtures: string): Layer.Layer<Sessions, never, 
     Effect.gen(function*() {
       const fs = yield* FileSystem.FileSystem
       return Sessions.of({
-        agentOf: () => "stand-in",
+        // It stands in for the agent the settings name, and the log says both.
+        agentOf: (named) => `stand-in for ${named}`,
         start: (call) =>
           Effect.gen(function*() {
             const began = now().millis

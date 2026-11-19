@@ -157,7 +157,13 @@ evaluation:
 brief the framework writes for the session, or the path is added at the end.
 `work` and `evaluation` name the agent for all work and for all evaluations;
 `vectors` may name another for one step, as
-`"vectors": { "write-code": { "evaluation": "other" } }`.
+`"vectors": { "write-code": { "evaluation": "other" } }`. An agent named with
+no command in `agents` is started by its name.
+
+A run has no limit unless the settings set one. `"limits": { "sessions": 10 }`
+lets one run start at most ten sessions, and `"limits": { "minutes": 120 }`
+start none after two hours; a run that reaches a limit ends as stopped, and
+the next run goes on from there.
 
 ## Trying it without an agent: the stand-in
 
