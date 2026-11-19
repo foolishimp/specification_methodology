@@ -155,6 +155,8 @@ export const setUp = (root: string, name: string, release: Release, graph: strin
     const git = yield* Git
     const before = (yield* files.list(root)).filter((f) => f !== ".git")
     if (!(yield* git.isRepository(root))) yield* git.makeRepository(root, "main")
+    const line = yield* git.currentLine(root)
+    if (line === undefined) return yield* Effect.fail(new GitRefused(root, "the workspace's own folder is on no line of work; check one out there first"))
 
     const wrote: string[] = []
     const there: string[] = []
@@ -166,8 +168,10 @@ export const setUp = (root: string, name: string, release: Release, graph: strin
     // An existing system: files were there, none of them a specification or this product's definition file.
     const hasSpecification = (yield* files.exists(at(root, "specification/INTENT.md"))) || (yield* files.exists(at(root, "specification/PRODUCT.md")))
     const existing = before.length > 0 && !before.includes(definition) && !hasSpecification
-    // Over an existing system, the definition file names the places where its files already are (REQ-FLOW-002).
-    const system = existing ? before.filter((f) => !(PLACES.agentFiles as readonly string[]).includes(f)) : undefined
+    // Over an existing system, the definition file names the places where its files already are (REQ-FLOW-002):
+    // each file and folder at the top that holds a file git does not ignore, but the agent instruction files.
+    const held = existing ? new Set((yield* git.listed(root, line)).read.map((path) => path.split("/")[0])) : undefined
+    const system = held === undefined ? undefined : before.filter((f) => held.has(f) && !(PLACES.agentFiles as readonly string[]).includes(f))
     yield* put(definition, definitionOf(name, label, release, system))
     const method = yield* files.installMethod(at(root, definition), root)
     yield* put(PLACES.frame, FRAME)
@@ -192,8 +196,6 @@ export const setUp = (root: string, name: string, release: Release, graph: strin
         wrote.push(`${PLACES.lanes.backlog}/${got.written}.md`)
       }
     }
-    const line = yield* git.currentLine(root)
-    if (line === undefined) return yield* Effect.fail(new GitRefused(root, "the workspace's own folder is on no line of work; check one out there first"))
     const commit = wrote.length === 0 ? undefined : yield* committed({ root, folder: root, line }, `set up ${name} under STDO Builder`, { paths: wrote })
     yield* note(root, { event: "set-up", files: wrote, ...(commit === undefined ? {} : { commit }), why: "refused" in method ? `the method release was not installed: ${method.refused}` : `the method release ${release.uri} is installed and verified` })
     if (commit !== undefined) yield* note(root, { event: "commit made", commit, why: "set-up" })
