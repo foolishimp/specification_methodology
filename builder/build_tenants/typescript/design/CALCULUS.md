@@ -1,6 +1,9 @@
 # Design: the computational calculus
 
-**Status**: Draft, for the product owner's reading. Not accepted.
+**Status**: The rule is the product owner's, 20 November 2026: "all lawful
+flows must go through the calculus", and "we will discover and update". The
+combinators and laws stand. The flow terms of section 5 are corrected as
+scenarios and use find gaps in them.
 
 The page of computational algorithms lists what the build may use. This page
 says how the entries may be combined, what each combination keeps, and writes
