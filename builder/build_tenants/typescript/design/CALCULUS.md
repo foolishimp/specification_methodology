@@ -52,6 +52,7 @@ may follow any effect term.
 | L8 | Create if absent, done twice, changes nothing the second time | REQ-FLOW-002 |
 | L9 | A value of the clock enters only a bound and a `note`. It enters no identity and no other decision | REQ-ALG-001 |
 | L10 | A session and a check command are effect terms whose only result is the workspace after them. No value is returned from one to the next | REQ-FLOW-005, "nothing passes from one session to the next except the workspace" |
+| L11 | An effect term may be cut off after any effect. A run started on the workspace it left reaches the end the uncut term would have reached | REQ-FLOW-005, "the next attempt and the next run judge them as they stand"; scenarios S2 and S3 |
 
 ## 4. The business algorithms as pure terms
 
@@ -74,37 +75,50 @@ may follow any effect term.
 `snapshot` is the reading of a checkout: identities (C1) and check results.
 
 ```
-set-up   = create(definition) >> install the method >> create(each framework file)
-           >> commit >> note
+set-up   = decide(an existing system is there) {
+             yes → create(definition naming its places) >> create(the first ticket)
+             no  → create(definition) }
+           >> install the method >> create(each framework file) >> commit >> note
 
-run      = read main >> decide(well_formed) {
+run      = decide(the log is there) { no → say so >> start one }
+           >> read main >> decide(well_formed) {
              no  → end refused
              yes → commit main >> read board >> decide(take_up) {
-               none   → end refused
-               ticket → held(ticket,
-                          pull >> merge main in
-                          >> repeat(step, measure = progress, bound = attempts and limits)
-                          >> read snapshot >> decide(done) {
-                               yes → merge into main >> end done
-                               no  → end stopped })}}
+               none     → end refused
+               simplest → create(the simplest ticket) >> build(it)
+               ticket   → build(it) }}
 
-step     = read snapshot >> decide(next) {
-             none   → leave the repeat
-             vector → decide(a working session is needed) {
-                        yes → session(work) >> read snapshot >> decide(trespass) {
-                                files → commit >> end stopped }}
-                      >> decide(an evaluation is needed) {
-                        yes → session(evaluation) >> read snapshot >> decide(trespass) {
-                                files → commit >> end stopped }}
-                      >> read snapshot >> decide(passes, asks the user) {
-                           ask    → write question >> commit >> end waiting
-                           closed → commit
-                           open   → commit }}
+build(t) = held(t,
+             pull >> commit what an interrupted step left >> merge main in
+             >> repeat(vector, measure = open vectors, bound = the run's limits)
+             >> read snapshot >> decide(done) {
+                  yes → merge into main >> end done
+                  no  → end stopped })
+
+vector   = read snapshot >> decide(next) {
+             none → leave the repeat
+             v    → decide(v's function) {
+                      one session → repeat(step(v), measure = progress, bound = v's attempts)
+                      inner terms → repeat(vector among them, measure = open inner vectors, bound = the run's limits) }}
+
+step(v)  = decide(a working session is needed) {
+             yes → session(work) >> read snapshot >> decide(trespass) {
+                     files → commit >> end stopped }}
+           >> decide(an evaluation is needed) {
+             yes → session(evaluation) >> read snapshot >> decide(trespass) {
+                     files → commit >> end stopped }}
+           >> read snapshot >> write what the checks found >> decide(passes, asks the user) {
+                ask    → write question >> commit >> end waiting
+                closed → commit
+                open   → commit }
            each branch followed by note
 
-answer   = held(ticket, read snapshot >> write answer with its identities >> commit >> note)
+answer   = held(ticket, write answer with the identities it is given on >> commit >> note)
 
-show     = read board >> read log (one fold) >> stands >> print
+show     = read board >> read git's lines and merges >> read what the last run found
+           >> read log (one fold) >> stands >> print
+
+registry = read registry >> print
 
 ticket   = create(ticket file)
 ```
@@ -126,13 +140,42 @@ names entries of the set. These would establish the calculus:
 The first two can be checked from imports now. The third needs a rule on how
 flows are written, and is the one that needs your decision.
 
-## 7. Where the code as built does not fit
+## 7. The scenarios traced through the terms
+
+Each scenario was read against section 5, by hand. This is a reading, not a
+run: no scenario has been executed against the terms.
+
+| Scenario | The term and law that carry it | In the first draft |
+|---|---|---|
+| S1 smallest product | `set-up`, `ticket`, `run`, `answer`; the second run is refused by `take_up` under L7 | Covered |
+| S2 interrupt and resume | L11, L7; `build` commits what the cut-off step left | The law was missing |
+| S3 no event log | L5; `run` says the log is not there and starts one | That branch was missing |
+| S4 three changes | `passes` holds an answer only on the identities it was given on; `show` names what each ticket changed from git | `show` did not read git |
+| S5 a step that does not close | The inner `repeat` on one vector, by `progress` and the vector's attempts | One loop stood for two |
+| S6 second graph, registry, inner workflow | `well_formed` refuses; `registry`; the `inner terms` branch of `vector` | `registry` and inner terms were missing |
+| S7 a session writes outside its vector | `decide(trespass)` in `step` | Covered |
+| S8 an existing system | The first branch of `set-up`; the rest is the graph's data | That branch was missing |
+| S9 build again | The `simplest` branch of `run` | That branch was missing |
+| S10 two agents | No term: which agent is a setting read by `session` | Covered |
+| S11 two tickets at once | Not covered. It is deferred with its requirement, and `collides` is not written as a term | Not covered |
+| S12 the life of one ticket | `run` and `answer` again; `show` reads git for a withdrawn ticket's branch | `show` did not read git |
+
+The eight combinators were enough for every repair. The flow terms were not:
+six of the twelve scenarios found something missing in them.
+
+## 8. How it would be validated by running
+
+The scenario tests already run each scenario and leave an event log. Each
+flow term of section 5 can be read as a grammar over the events of that log:
+which event may follow which. A check then reads the log each scenario leaves
+and refuses one the grammar does not allow. That is not built.
+
+## 9. Where the code as built does not fit
 
 Found while writing this page, and not yet repaired:
 
-1. `show` and `answer` read a snapshot, which runs every check. By section 5
-   `show` reads the board and the log only. The ticket now being built repairs
-   `show`. `answer` is not in it.
+1. `answer` reads a snapshot, which runs every check. By section 5 it writes
+   the answer and nothing else. `show` did the same and is repaired.
 2. `passes` and `done` are bound to C4 in the code, and `stands`, `next` and
    `open` name it too. The memo is one map held by the check runner. The page
    should say whose it is.
