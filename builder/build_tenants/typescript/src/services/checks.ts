@@ -8,6 +8,9 @@
  *
  * Finding the names a `traced` check follows is the pattern search of H4.
  *
+ * A check is not run again on content it has already judged, which keeps
+ * the framework's own time for a step within REQ-PARAM-002.
+ *
  * @uses C1 C2 C3 C4 C5 C12 H1 H4 H5 H6
  * @is REQ-FLOW-001 REQ-FLOW-005 REQ-ALG-004 REQ-METHOD-005
  */

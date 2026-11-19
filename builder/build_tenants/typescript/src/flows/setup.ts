@@ -13,6 +13,11 @@
  * instruction files only gain the product's block. Run again, set-up changes
  * nothing but the event log.
  *
+ * The graph it puts in place is the method's own (REQ-METHOD-001), kept as
+ * data in `src/method/graph.json`: there the first vector for a ticket says
+ * what the method requires (REQ-METHOD-002), and the tests are written and
+ * judged before the code (REQ-METHOD-004).
+ *
  * @uses C15 C14 C13 C1
  * @is REQ-FLOW-002
  */

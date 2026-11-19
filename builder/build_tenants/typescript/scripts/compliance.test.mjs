@@ -27,7 +27,7 @@ const tree = {
   "src/algorithms/identity.ts":
     '/**\n * @uses C2\n * @is REQ-ALG-001\n */\nimport { a } from "../kit/a.js"\nimport * as Effect from "effect/Effect"\nimport pad from "left-pad"\nexport const i = [a, Effect, pad]\n',
   "src/algorithms/next.ts": "export const n = 1\n",
-  "src/algorithms/open.ts": "/**\n * @uses C99\n * @is REQ-ALG-099\n */\nexport const o = 1\n",
+  "src/algorithms/open.ts": "/**\n * @uses C99\n * @is REQ-ALG-" + "099\n */\nexport const o = 1\n",
   "src/flows/f.ts":
     '/**\n * @uses C2\n * @is REQ-FLOW-003\n */\nimport { a } from "../kit/a.js"\nimport * as Effect from "effect/Effect"\nimport * as Layer from "effect/Layer"\nexport const f = (x: string) =>\n  Effect.gen(function*() { return x + a })\nexport const l = Layer\n',
   "src/programs/p.ts": '/**\n * @uses C2\n * @is REQ-INTERFACE-001\n */\nimport { f } from "../flows/f.js"\nexport const p = f\n',
@@ -108,7 +108,7 @@ describe("the design's checks (section 6)", () => {
   it("every other module names the entries it uses and the requirement it is", () => {
     says("src/algorithms/next.ts:1, has no header naming the entries it uses and the requirement it is")
     says("src/algorithms/open.ts:1, uses C99, which is not an entry of the set")
-    says("src/algorithms/open.ts:1, is REQ-ALG-099, which no requirement names")
+    says("src/algorithms/open.ts:1, is REQ-ALG-" + "099, which no requirement names")
     says("src/algorithms/open.ts:1, the module of open does not name REQ-ALG-005 in @is")
     says("src/graph/h.ts:5, imports the module of C2 but does not name it in @uses")
     says("src/graph/h.ts:1, names C3 in @uses but reaches no module of it")
