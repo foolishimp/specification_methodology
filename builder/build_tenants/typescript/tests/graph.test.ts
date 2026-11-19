@@ -148,6 +148,14 @@ describe("REQ-GRAPH-003 an asset is declared by where it is in the workspace", (
     expect(codeOver(definitionOf("Hello", "hello", RELEASE, systemPlaces(["README.md", "bin", "tests"])))).toEqual(["README.md", "bin/hello"])
   })
 
+  it("a definition file the method accepts, in a form set-up does not write, gives its names their paths (D73)", () => {
+    // Builder's own definition file: its axioms and overrides are records, which set-up's own form does not hold.
+    const own = text("..", "..", "stdo_builder.json")
+    expect(placesNamedIn(own).get("code")).toEqual(["build_tenants/typescript/src", "build_tenants/typescript/scripts", "build_tenants/typescript/packaging"])
+    expect(placesNamedIn(own).get("tests")).toEqual(["build_tenants/typescript/tests"])
+    expect("yes" in well_formed(text("src", "method", "graph.json"), text("src", "method", "registry.json"), placesNamedIn(own))).toBe(true)
+  })
+
   it("a place that is a name the definition file gives no path is refused, with the reason", () => {
     const v = well_formed(text("src", "method", "graph.json"), text("src", "method", "registry.json"), new Map())
     expect("no" in v && v.no.map((r) => r.rule)).toEqual(["places"])

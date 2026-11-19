@@ -14,7 +14,7 @@
  */
 import * as Effect from "effect/Effect"
 import { fieldsOf } from "../kit/field_lines.js"
-import { count, list, literal, names, oneOf, optional, read, record, text } from "../kit/lossless_encoding.js"
+import { anything, count, list, literal, names, oneOf, optional, read, record, text } from "../kit/lossless_encoding.js"
 import { namedPlaces, pathsOf, type Node, type Vector } from "../graph/terms.js"
 import { nodesOf, vectorsOf } from "../graph/walk.js"
 import type { Board, TicketOnBoard } from "../algorithms/facts.js"
@@ -190,9 +190,12 @@ export const vectors = (ws: Workspace): readonly Vector[] => vectorsOf(ws.graph.
 /** The paths of each node's asset, by the node's name. */
 export const placesOf = (ws: Workspace): ReadonlyMap<string, readonly string[]> => new Map(nodes(ws).map((n) => [n.name, pathsOf(n)]))
 
-/** The paths the definition file gives each name a place may be (REQ-GRAPH-003); none where it cannot be read. */
+/**
+ * The paths the definition file gives each name a place may be (REQ-GRAPH-003); none where it cannot be read.
+ * The file is the method's, and the method's own tool checks its form: any definition it accepts is read here (D73).
+ */
 export const placesNamedIn = (definition: string): ReadonlyMap<string, readonly string[]> => {
-  const got = read(DefinitionShape, definition)
+  const got = read(anything, definition)
   return "value" in got ? namedPlaces(got.value) : new Map()
 }
 

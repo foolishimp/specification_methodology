@@ -25,6 +25,8 @@ export const later = Schema.suspend
 export const count = Schema.Int.check(Schema.isGreaterThan(0))
 /** A finite number. */
 export const number = Schema.Finite
+/** Any value at all: for a file another product owns and checks, of which only parts are read. */
+export const anything = Schema.Unknown
 /** Names, each with a value of one shape. */
 export const names = <S extends Schema.Constraint>(value: S) => Schema.Record(Schema.String, value)
 
