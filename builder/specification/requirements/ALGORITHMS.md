@@ -189,10 +189,10 @@ Laws:
 - A change made by hand during the session is returned as well: the framework
   cannot tell who made it.
 - `trespass` reads the files of the workspace at the return, and nothing of
-  git's own. The framework guards against an agent that strays, not against
-  one that sets out to attack it. From anything `trespass` does not see, the
-  user recovers from the workspace: git holds its history, and the next run
-  builds from the workspace as it is (REQ-FLOW-001).
+  git's own. It is a check on an agent that strays, and the framework is not
+  hardened against an agent that sets out to get round it. It puts nothing
+  right. The next session works in its checkout as it finds it and carries on
+  with its task.
 
 Acceptance:
 

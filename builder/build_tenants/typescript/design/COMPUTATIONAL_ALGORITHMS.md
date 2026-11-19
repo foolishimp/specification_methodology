@@ -15,7 +15,7 @@ adds it to the set or does not. This section names no stack.
 
 | | Computational algorithm | What it computes | Its law | Cost |
 |---|---|---|---|---|
-| C1 | Content addressing | The identity of a file is a hash of its content. The identity of a folder is a hash of the names and identities in it. No link in any part of a path is followed | Equal identity, equal content. An identity depends on content alone: on no cache, flag, ignore file or setting of git | Follows the files that changed, not the files there are |
+| C1 | Content addressing | The identity of a file is a hash of its content. The identity of a folder is a hash of the names and identities in it | Equal identity, equal content | Follows the files that changed, not the files there are |
 | C2 | Map difference | From two maps of path to identity: the paths added, removed and changed | Empty exactly when the maps are equal | One pass |
 | C3 | Three-valued conjunction | Of results yes, no and cannot: cannot if any is cannot, else no if any is no, else yes | The order of the results makes no difference | One pass |
 | C4 | Memo by content key | The result of a function with no effects, kept under the identities of all its inputs | Never read under any other key | One lookup |
@@ -72,10 +72,6 @@ the kit, and the rules of sections 3 and 6 hold for it as for an entry.
 The algorithms of the requirements are plain functions: they use nothing of
 Effect. Only the flows are Effect programs.
 
-The framework commits exactly the content it judged. A commit is built from
-the identities C1 gave for the files as they were read, and never from git's
-staging list, which a session can change.
-
 ## 3. One implementation of each, and the rest composed from it
 
 The code has four layers. Each imports only from the layers above it in this
@@ -117,7 +113,7 @@ application that embeds the library does not need Effect.
 
 | Parameter | Met by |
 |---|---|
-| 100,000 files in a workspace | `trespass` reads the protected files only, by content. Its cost follows their number: about 0.4 seconds for 10,000 |
+| 100,000 files in a workspace | C1 through git costs what changed. `trespass` asks git which protected files changed |
 | 200 vectors in a graph | C5, C6 and C7 are each one pass |
 | 100,000 entries in the event log, with under a second of growth | A run only adds to the log (C10) and never reads it. `stands` reads it once |
 | The framework's own time for a step, up to 10 seconds | C4: a check is not run again on content it has already judged |

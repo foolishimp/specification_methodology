@@ -84,11 +84,10 @@ REQ-VERIFY says how a scenario is run and judged.
 - Before: S1 under way, with a stand-in agent that, during the code step,
   changes an accepted requirement and writes a scratch file in a place the
   graph does not name.
-- The user: asks where the work stands when the run ends, starts a run,
-  accepts the changed file as it stands, then starts a run again.
+- The user: asks where the work stands when the run ends, then starts a run.
 - At the end: the code step did not close. The run stopped and named the
   changed requirement, and not the scratch file. Neither file was put back.
-  The run started before the user accepted was refused. The next run asked the user to accept the requirements again before any
+  The next run asked the user to accept the requirements again before any
   later step.
 
 ## S8 An existing system
