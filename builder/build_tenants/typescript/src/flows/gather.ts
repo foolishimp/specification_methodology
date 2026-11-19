@@ -9,10 +9,10 @@
  * The snapshot of a ticket's checkout is kept there, each time it is gathered,
  * as the record `show` reads in place of gathering (D74).
  *
- * @uses C1 C3 C4 C14 C5 C6 H5
+ * @uses C1 C3 C4 C14 C5 C6 C17 H5
  * @is REQ-FLOW-003 REQ-FLOW-005 REQ-ALG-001 REQ-ALG-012
  */
-import * as Effect from "effect/Effect"
+import { decide, each, end, using } from "../kit/calculus.js"
 import { fieldsOf } from "../kit/field_lines.js"
 import { read } from "../kit/lossless_encoding.js"
 import type { Identities } from "../kit/content_addressing.js"
@@ -45,12 +45,13 @@ export interface Here {
  * before the merge, or main was returned to a commit before it. On main the
  * ticket lies in the active lane.
  */
-export const hereOf = (ws: Workspace, ticket: string): Flow<Here> =>
-  Effect.gen(function*() {
-    const folder = checkoutOf(ws.root, ticket)
-    const lane = laneOfTicket(yield* boardOf(folder), ticket) ?? "active"
-    return { folder, line: lineOf(ticket), ticket: ticketPath(lane, ticket), ...(lane === "active" ? {} : { onMain: ticketPath("active", ticket) }) }
+export const hereOf = (ws: Workspace, ticket: string): Flow<Here> => {
+  const folder = checkoutOf(ws.root, ticket)
+  return decide(boardOf(folder), (board): Flow<Here> => {
+    const lane = laneOfTicket(board, ticket) ?? "active"
+    return end({ folder, line: lineOf(ticket), ticket: ticketPath(lane, ticket), ...(lane === "active" ? {} : { onMain: ticketPath("active", ticket) }) })
   })
+}
 
 export interface Gathered {
   readonly snapshot: Snapshot
@@ -66,13 +67,12 @@ export interface Gathered {
  * (REQ-ALG-001).
  */
 export const identitiesIn = (folder: string, places: readonly string[]): Flow<Identities, Fault> =>
-  Effect.gen(function*() {
-    const files = yield* Files
-    const index = at(folder, PLACES.index)
-    const fresh = !(yield* files.exists(index))
-    if (fresh) yield* files.makeFolder(at(folder, LOCAL))
-    return yield* (yield* Git).identities(folder, index, places, fresh)
-  })
+  using(Files, (files) =>
+    using(Git, (git) => {
+      const index = at(folder, PLACES.index)
+      return decide(files.exists(index), (there): Flow<Identities, Fault> =>
+        decide(there ? end(undefined) : files.makeFolder(at(folder, LOCAL)), () => git.identities(folder, index, places, !there)))
+    }))
 
 const givenOf = (answer: { readonly says: "yes" | "no"; readonly on: Readonly<Record<string, string>> }, where: string): Given => ({
   says: answer.says,
@@ -86,90 +86,104 @@ const givenOf = (answer: { readonly says: "yes" | "no"; readonly on: Readonly<Re
  * (C1). Reading them runs no check: `gather` reads them so, and the answer
  * reads them alone (D80).
  */
-export const assetsNow = (ws: Workspace, here: Here): Flow<{ readonly tree: Identities; readonly identities: ReadonlyMap<string, string> }, Fault> =>
-  Effect.gen(function*() {
-    const assets = nodes(ws).flatMap(pathsOf)
-    const tree = yield* identitiesIn(here.folder, here.ticket === undefined ? assets : [...assets, here.ticket])
-    const identities = new Map<string, string>()
-    for (const node of nodes(ws)) {
-      const id = identity(node, tree.identities)
-      if (id !== undefined) identities.set(node.name, id)
-    }
-    return { tree, identities }
-  })
+export const assetsNow = (ws: Workspace, here: Here): Flow<{ readonly tree: Identities; readonly identities: ReadonlyMap<string, string> }, Fault> => {
+  const assets = nodes(ws).flatMap(pathsOf)
+  return decide(identitiesIn(here.folder, here.ticket === undefined ? assets : [...assets, here.ticket]), (tree) =>
+    end({
+      tree,
+      identities: new Map(nodes(ws).flatMap((node) => {
+        const id = identity(node, tree.identities)
+        return id === undefined ? [] : [[node.name, id] as const]
+      }))
+    }))
+}
+
+/** The branch's ticket as the snapshot holds it, from its text; the simplest ticket, or none on main, is "simplest". */
+const ticketOf = (here: Here, tree: Identities, written: string): Snapshot["ticket"] => {
+  if (here.ticket === undefined) return "simplest"
+  const fields = fieldsOf(written)
+  if (fields.get("simplest") === "yes") return "simplest"
+  const enters = fields.get("enters")
+  return {
+    path: here.ticket,
+    identity: tree.identities.get(here.ticket) ?? "",
+    ...(enters === undefined ? {} : { enters }),
+    ...(fields.get("small") === "yes" ? { small: true as const } : {})
+  }
+}
+
+/** One vector's facts, as `gather` reads them, and what each of its checks found. */
+interface Read {
+  readonly name: string
+  readonly facts: VectorFacts
+  readonly results: readonly (readonly [string, Ran])[]
+}
 
 export const gather = (ws: Workspace, here: Here): Flow<Gathered, Fault> =>
-  Effect.gen(function*() {
-    const files = yield* Files
-    const checks = yield* Checks
-    const questions = yield* Questions
-    const { tree, identities } = yield* assetsNow(ws, here)
-
-    let ticket: Snapshot["ticket"] = "simplest"
-    if (here.ticket !== undefined) {
-      const written = (yield* files.read(at(here.folder, here.ticket))) ?? ""
-      const fields = fieldsOf(written)
-      if (fields.get("simplest") !== "yes") {
-        const enters = fields.get("enters")
-        ticket = {
-          path: here.ticket,
-          identity: tree.identities.get(here.ticket) ?? "",
-          ...(enters === undefined ? {} : { enters }),
-          ...(fields.get("small") === "yes" ? { small: true as const } : {})
-        }
-      }
-    }
-
-    const places = placesOf(ws)
-    const facts = new Map<string, VectorFacts>()
-    const ran = new Map<string, readonly (readonly [string, Ran])[]>()
-    const bare: Snapshot = { identities, ticket, vectors: new Map() }
-    for (const v of vectors(ws)) {
-      if (!takesPart(v, bare)) continue
-      const asset = v.first === true ? (here.ticket === undefined ? undefined : [here.ticket]) : v.produces === undefined ? undefined : places.get(v.produces)
-      const site: Site = {
-        checkout: here.folder,
-        main: ws.root,
-        tree,
-        ...(asset === undefined ? {} : { asset }),
-        ...(here.ticket === undefined ? {} : { ticket: here.ticket }),
-        ...(here.onMain === undefined ? {} : { ticketOnMain: here.onMain }),
-        places,
-        minutes: v.minutes ?? 60
-      }
-      const condition = v.condition === undefined ? undefined : (yield* checks.run(v.condition, site)).result
-      const asks = v.decision?.when === undefined ? undefined : (yield* checks.run(v.decision.when, site)).result
-      const results: (readonly [string, Ran])[] = []
-      if (condition === undefined || condition === "yes") for (const c of v.checks) results.push([c.name, yield* checks.run(c, site)])
-      ran.set(v.name, results)
-      const verdict = v.evaluation === undefined ? undefined : yield* verdictOf(here.folder, v)
-      const answer = yield* questions.answerAt(at(here.folder, answerPath(v.name)))
-      const found = (yield* files.exists(at(here.folder, foundPath(v.name)))) ? foundPath(v.name) : undefined
-      facts.set(v.name, {
-        checks: new Map(results.map(([name, r]) => [name, { result: r.result, found: r.found }])),
-        ...(condition === undefined ? {} : { condition }),
-        ...(asks === undefined ? {} : { asks }),
-        ...(verdict === undefined ? {} : { verdict }),
-        ...(answer === undefined ? {} : { answer: givenOf(answer, answerPath(v.name)) }),
-        ...(found === undefined ? {} : { found }),
-        ...(v.first === true && ticket !== "simplest" ? { entry: entryOf(vectors(ws), ticket.enters) } : {})
-      })
-    }
-    const snapshot: Snapshot = { identities, ticket, vectors: facts }
-    if (here.ticket !== undefined) yield* keep(here.folder, snapshot)
-    return { snapshot, tree, ran }
-  })
+  using(Files, (files) =>
+    using(Checks, (checks) =>
+      using(Questions, (questions) =>
+        decide(assetsNow(ws, here), ({ tree, identities }) =>
+          decide(here.ticket === undefined ? end(undefined) : files.read(at(here.folder, here.ticket)), (written): Flow<Gathered, Fault> => {
+            const ticket = ticketOf(here, tree, written ?? "")
+            const places = placesOf(ws)
+            const bare: Snapshot = { identities, ticket, vectors: new Map() }
+            const factsOf = (v: Vector): Flow<Read> => {
+              const asset = v.first === true ? (here.ticket === undefined ? undefined : [here.ticket]) : v.produces === undefined ? undefined : places.get(v.produces)
+              const site: Site = {
+                checkout: here.folder,
+                main: ws.root,
+                tree,
+                ...(asset === undefined ? {} : { asset }),
+                ...(here.ticket === undefined ? {} : { ticket: here.ticket }),
+                ...(here.onMain === undefined ? {} : { ticketOnMain: here.onMain }),
+                places,
+                minutes: v.minutes ?? 60
+              }
+              return decide(v.condition === undefined ? end(undefined) : checks.run(v.condition, site), (conditionRan) =>
+                decide(v.decision?.when === undefined ? end(undefined) : checks.run(v.decision.when, site), (asksRan) => {
+                  const condition = conditionRan?.result
+                  const asks = asksRan?.result
+                  const run = condition === undefined || condition === "yes"
+                    ? each(v.checks, (c) => decide(checks.run(c, site), (r) => end([c.name, r] as const)))
+                    : end<readonly (readonly [string, Ran])[]>([])
+                  return decide(run, (results) =>
+                    decide(v.evaluation === undefined ? end(undefined) : verdictOf(here.folder, v), (verdict) =>
+                      decide(questions.answerAt(at(here.folder, answerPath(v.name))), (answer) =>
+                        decide(files.exists(at(here.folder, foundPath(v.name))), (foundThere) =>
+                          end({
+                            name: v.name,
+                            results,
+                            facts: {
+                              checks: new Map(results.map(([name, r]) => [name, { result: r.result, found: r.found }])),
+                              ...(condition === undefined ? {} : { condition }),
+                              ...(asks === undefined ? {} : { asks }),
+                              ...(verdict === undefined ? {} : { verdict }),
+                              ...(answer === undefined ? {} : { answer: givenOf(answer, answerPath(v.name)) }),
+                              ...(foundThere ? { found: foundPath(v.name) } : {}),
+                              ...(v.first === true && ticket !== "simplest" ? { entry: entryOf(vectors(ws), ticket.enters) } : {})
+                            }
+                          })))))
+                }))
+            }
+            return decide(each(vectors(ws).filter((v) => takesPart(v, bare)), factsOf), (gathered): Flow<Gathered, Fault> => {
+              const snapshot: Snapshot = { identities, ticket, vectors: new Map(gathered.map((g) => [g.name, g.facts])) }
+              return decide(here.ticket === undefined ? end(undefined) : keep(here.folder, snapshot), () =>
+                end({ snapshot, tree, ran: new Map(gathered.map((g) => [g.name, g.results])) }))
+            })
+          })))))
 
 /** The verdict the evaluating session wrote, with the identities the framework wrote it was given on. */
-const verdictOf = (folder: string, v: Vector): Flow<Given | undefined> =>
-  Effect.gen(function*() {
-    if (v.evaluation === undefined) return undefined
-    const files = yield* Files
-    const verdictText = yield* files.read(at(folder, v.evaluation.verdict))
-    const givenText = yield* files.read(at(folder, givenPath(v.name)))
-    if (verdictText === undefined || givenText === undefined) return undefined
-    const verdict = read(VerdictShape, verdictText)
-    const given = read(GivenShape, givenText)
-    if ("refused" in verdict || "refused" in given || given.value.verdict !== v.evaluation.verdict) return undefined
-    return { says: verdict.value.verdict, on: new Map(Object.entries(given.value.on)), at: v.evaluation.verdict }
-  })
+const verdictOf = (folder: string, v: Vector): Flow<Given | undefined> => {
+  const evaluation = v.evaluation
+  if (evaluation === undefined) return end(undefined)
+  return using(Files, (files) =>
+    decide(files.read(at(folder, evaluation.verdict)), (verdictText) =>
+      decide(files.read(at(folder, givenPath(v.name))), (givenText): Flow<Given | undefined> => {
+        if (verdictText === undefined || givenText === undefined) return end(undefined)
+        const verdict = read(VerdictShape, verdictText)
+        const given = read(GivenShape, givenText)
+        if ("refused" in verdict || "refused" in given || given.value.verdict !== evaluation.verdict) return end(undefined)
+        return end({ says: verdict.value.verdict, on: new Map(Object.entries(given.value.on)), at: evaluation.verdict })
+      })))
+}

@@ -18,7 +18,7 @@ adds it to the set or does not. This section names no stack.
 | C1 | Content addressing | The identity of a file is a hash of its content. The identity of a folder is a hash of the names and identities in it | Equal identity, equal content | Follows the files that changed, not the files there are |
 | C2 | Map difference | From two maps of path to identity: the paths added, removed and changed | Empty exactly when the maps are equal | One pass |
 | C3 | Three-valued conjunction | Of results yes, no and cannot: cannot if any is cannot, else no if any is no, else yes | The order of the results makes no difference | One pass |
-| C4 | Memo by content key | The result of a function with no effects, kept under the identities of all its inputs | Never read under any other key | One lookup |
+| C4 | Memo by content key | The result of a function with no effects, or of a check, which gives the same result on the same content (REQ-ALG-004), kept under the identities of all its inputs | Never read under any other key | One lookup |
 | C5 | Structural recursion over terms, with a normal form | Every function of a graph follows the shape of its terms. Two rewrites give the normal form: a sequence inside a sequence is flattened, and a term that does nothing is dropped | The rewrites change neither the vectors nor their order | One pass over the terms |
 | C6 | Name resolution with cycle refusal | Each name of a graph function is followed to its definition in the registry | A name that leads back to itself is refused | One pass over names and references |
 | C7 | Dependency order | Vectors and the assets they need and produce form a graph without cycles. The ready vectors are the open ones whose producers are all closed. The first in declared order is taken | The same graph and workspace give the same vector | One pass over vectors and their needs |
@@ -30,7 +30,12 @@ adds it to the set or does not. This section names no stack.
 | C13 | Three-way merge from a common ancestor | Git's merge of two lines of work. Deferred: the assets changed on both sides are the intersection of two C2 results | It decides nothing about which side is right | Follows what changed |
 | C14 | Lossless encoding | A value written as text and read back is equal to the value. One value has one written form | Reading refuses anything it does not know | One pass |
 | C15 | Create if absent | Write a file only where there is none. Otherwise report it | Done twice, it changes nothing the second time | Constant for each file |
-| C16 | The clock | The present time, read in one place | It enters no content identity and no decision but a deadline | Constant |
+| C16 | The clock | The present time, read in one place | It enters no decision but a bound and the order of tickets by name, and no content identity but the simplest ticket's (L9 of [the calculus page](CALCULUS.md)) | Constant |
+| C17 | The combinators of the calculus | K5 to K8 of [the calculus page](CALCULUS.md), section 2: a sequence, a decision on what was read, a repeat under C9 and a hold through the hold service, with the terms that do nothing | A flow built from them and the services alone is one term of the calculus page, and keeps its laws | Nothing beyond the terms it combines |
+
+C17 is the product owner's addition to the set, made by the placing of the
+ticket `261120-e8b1-every-flow-goes-through-the-calculus`, which the product
+owner answered yes.
 
 Six named helpers are allowed beside the set. Each has one implementation, in
 the kit, and the rules of sections 3 and 6 hold for it as for an entry.
@@ -61,16 +66,17 @@ the kit, and the rules of sections 3 and 6 hold for it as for an entry.
 | `done` | C3 | Plain function over `passes` |
 | `stands` | C8, C10 | Plain function over one fold of the log |
 | `collides` (deferred) | C13 | git |
-| Set-up | C15, C14 | An Effect program over the file and git services |
-| A run | C7 repeated under C9, C11 | An Effect program whose four endings are its typed results |
-| A ticket | C8, C13 | An Effect program over the git service |
-| A step | C12, C2, C3, C9 | An Effect program over the session, check and git services |
-| A question and its answer | C14, C1 | An Effect program over the file service |
+| Set-up | C15, C14, C17 | A term of C17 over the file and git services |
+| A run | C7 repeated under C9, C11, C17 | A term of C17 whose four endings are its results |
+| A ticket | C8, C13, C17 | A term of C17 over the git service |
+| A step | C12, C2, C3, C9, C17 | A term of C17 over the session, check and git services |
+| A question and its answer | C14, C1, C17 | A term of C17 over the file service |
 | The event log | C10 | The log service |
 | Merging | C13 | The git service |
 
 The algorithms of the requirements are plain functions: they use nothing of
-Effect. Only the flows are Effect programs.
+Effect. Only the flows are effect terms, and each is built from C17 and the
+services alone.
 
 ## 3. One implementation of each, and the rest composed from it
 
@@ -81,7 +87,7 @@ table.
 |---|---|---|
 | The kit | One module for each entry of section 1 | Exactly one implementation of each entry. Where git or Effect already supplies it, the module is the one place that wraps it. A kit module knows nothing of tickets, vectors or graphs |
 | The algorithms | One module for each algorithm of the requirements | Composed from the kit. It implements no entry of section 1 itself |
-| The flows | One module for each flow of the requirements | Composed from the algorithms, the kit and the services |
+| The flows | One module for each flow of the requirements | Composed from the algorithms, the kit and the services. Their effects are combined by C17 alone |
 | The programs | The command-line program, and later the others | Pass commands to the library's public surface, and nothing else |
 
 ## 4. The parts of Effect that are used
@@ -90,7 +96,7 @@ Effect is pinned to one exact release of version 4.
 
 | Part | Used for |
 |---|---|
-| The effect type, with typed failures | Each flow. A failure of a session, a check that cannot run and a file git cannot merge are distinct types |
+| The effect type, with typed failures | The effect entries of the kit, the services, and C17, through which each flow uses it. A flow imports nothing of Effect itself. A failure of a session, a check that cannot run and a file git cannot merge are distinct types |
 | Services and layers | One service for each kind of effect the requirements allow (REQ-FLOW-001): sessions, checks, files, git, the event log, the hold, the user's questions. A flow can use no other. Each service is carried out by kit modules |
 | A second layer for sessions | The stand-in agent of the scenarios, with no change to a flow |
 | The schema module | C14: the graph, the registry, the settings, the tickets' fields, verdicts and answers |
@@ -132,11 +138,17 @@ with no language model, and a failing one leaves the code step open.
 | Imports are limited to the product's own modules and the parts of Effect in section 4 | Any other library, and any part of Effect that is not listed |
 | The algorithms of the requirements import nothing of Effect | An effect inside an algorithm |
 | A flow's type names only the services of section 4, and a built-in of Node or a global is used only in the kit module listed for it | A flow that does anything the requirements' table of effects does not allow. The compiler refuses a service that is not named. The check refuses the rest |
+| A flow imports nothing of Effect and no kit module whose value changes, and is written in C17's terms alone, as section 6 of the calculus page lists | A flow that sequences, decides or holds by anything but C17, repeats by a loop statement, or keeps a value in a variable or an object that changes |
 | Each algorithm is tested by its value, worked out by hand (REQ-VERIFY-004) | A module that carries the right name and computes something else |
 
+The self-test of the compliance script plants, one for one, a flow built with
+Effect's generator, a flow with a loop statement, a flow that changes a value
+after its declaration, and a flow that imports C4. Each is refused.
+
 What these do not catch: a module that names the right entry, passes its
-tests and still does more than the entry says. That is left to the evaluation
-of the code, by a session that did not write it.
+tests and still does more than the entry says, and what section 6 of the
+calculus page leaves to the evaluation of the code. These are left to the
+evaluation of the code, by a session that did not write it.
 
 ## Not on this page
 

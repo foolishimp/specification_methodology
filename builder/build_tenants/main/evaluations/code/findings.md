@@ -1,187 +1,251 @@
-# Evaluation of the code: findings of the first use on itself
+# Evaluation of the code: every flow goes through the calculus
 
 Subject: `build_tenants/typescript/src`, `scripts` and `packaging` as they
-stand in the checkout over HEAD `67049aa`. The code is not committed. Seventeen
-files differ from HEAD, with these blobs (`git hash-object`, nothing written):
+stand in the checkout over HEAD `19fc171`. The code is not committed. Sixteen
+files differ from HEAD. Their blobs, from `git hash-object` (nothing written):
 
-- `packaging/INSTRUCTIONS.md` `be72389`
-- `src/flows/`: `gather.ts` `478f3aa`, `question.ts` `e31c12c`, `run.ts`
-  `7a15f45`, `setup.ts` `ecd39ad`, `show.ts` `ba484db`, `step.ts` `945c9a7`,
-  `workspace.ts` `6433ad8`
-- `src/graph/`: `terms.ts` `5c1b6a7`, `written.ts` `72e39ac`
-- `src/kit/`: `supervised_child.ts` `5bcf5ee`, `three_way_merge.ts` `7d69ea8`
-- `src/library/library.ts` `d360778`
-- `src/services/`: `checks.ts` `23f6798`, `git.ts` `010ecdf`, `sessions.ts`
-  `d0c735a`, `stand_in.ts` `c4fc1b7`
+- `src/kit/calculus.ts` `caf105e` (new, untracked)
+- `src/flows/`: `commit.ts` `e3011b1`, `events.ts` `e71bfde`, `gather.ts`
+  `6710d82`, `merge.ts` `dbc638d`, `question.ts` `8a00848`, `run.ts`
+  `a82ea6f`, `setup.ts` `cda6d02`, `show.ts` `0708efc`, `step.ts` `7cf293d`,
+  `ticket.ts` `86cebfb`, `workspace.ts` `659e7f1`
+- `src/library/library.ts` `1fad2b7`, `src/services/log.ts` `e50c607`
+- `scripts/compliance.mjs` `42e45c0`, `scripts/compliance.test.mjs` `8397730`
 
-`scripts/` (tree `ee1edc9`) and `src/method/` are as at HEAD.
+`packaging/` is as at HEAD (tree `01fb0ff`).
 
 The meaning was tested against:
 
-- `specification/requirements/` at HEAD, tree `cafc439`. For this ticket that
-  means the new row of REQ-FLOW-001 and its new acceptance line, the new
-  paragraph of REQ-FLOW-002 and its acceptance line, REQ-FLOW-006 step 3 and
-  its first law, and the new paragraph of REQ-METHOD-005 and its two new
-  acceptance lines.
-- The design's D79, D80, D81 and D83.
-- The intent's guard rails 3 to 6.
-- The ticket's acceptance: "Each of 1, 2, 3 and 5 has a test that fails before
-  its repair and passes after."
+- `specification/requirements/` at tree `cafc439`, in particular REQ-FLOW-003
+  (its four endings and the law "Each ending is shown to the user in plain
+  words, with what the user can do next"), REQ-FLOW-001 and REQ-FLOW-007.
+- The design at tree `559ebe7`. This means `CALCULUS.md` sections 2, 5, 6, 8
+  and 9, `COMPUTATIONAL_ALGORITHMS.md`'s C17 and its section 6, and D75 and
+  D81 in `DECISIONS.md`.
+- The intent's guard rails 1, 3, 4 and 6.
+- The ticket's items 1, 2 and 4, and the code's part of item 3: every entry a
+  run adds names the run. Also its acceptance: "Every scenario that passes
+  today still passes", and "A flow written outside the combinators fails the
+  build's checks, shown by a planted break".
 
-The code is judged as small work: does it cover items 1, 2, 3 and 5, and no
-more? Item 4 is withdrawn and item 6 is the product owner's, so neither is
-counted.
+The code is judged as small work: does it cover what the ticket asks, and no
+more?
 
 ## Check of form
 
 "The code names every requirement and no other" was run as my own `rg`
-search, with the graph's pattern `REQ-(?!HELLO-|VERIFY-)[A-Z]+-[0-9]+`. The
-requirements state 39 names. The code's three places name 38 of them and no
-other. The one not named, REQ-ALG-013, is under "Deferred"
+search, with the graph's pattern `REQ-(?!VERIFY-)[A-Z]+-[0-9]+` and its
+`others: ["HELLO"]`. The requirements state 39 names. The code's three places
+name 38 of them and no other. The one not named, REQ-ALG-013, is Deferred
 (`ALGORITHMS.md:293`). The search is mine, not the framework's run of the
 check. This is a check of form, and the verdict does not rest on it.
 
 ## What was run
 
 - `sh build_tenants/typescript/tests/run.sh` exited 0. `tsc --noEmit`
-  passes. Vitest ran 33 files and 401 tests, and all passed. `compliance.mjs`
-  checked 94 modules against 43 requirements and found no break. `git status`
-  was the same before and after the run.
-- The tests' evaluation ran the four new test files against `src` before the
-  repair and found that each fails on its fault. The files are the same bytes
-  at HEAD: `1ee1d94`, `90d3c7a`, `5aeb7ec` and `aa2b016`. This run shows that
-  they now pass. So the ticket's acceptance holds for items 1, 2, 3 and 5.
-- A probe of my own, run outside the checkout and then removed. It called
-  `supervise` and the command sessions layer directly, with three kinds of
-  child. A child that runs past its deadline gave
-  `printed: "before-deadline\nerr-line\n"`, and the session gave the same text
-  with "it ran longer than allowed". A child that exits 3 gave its output and
-  its errors as one text. A command that is not there gave why it could not
-  start. The case "stopped without returning" was not probed.
+  passed. Vitest ran 34 files and 415 tests, and all passed. `compliance.mjs`
+  checked 97 modules against 17 entries, 6 helpers and 43 requirements, and
+  found no break. Every scenario's event log was put through the check of
+  item 3 when its folder was removed, and none was refused. `git status` was
+  the same before and after.
+- Planted breaks, in a copy of `src/` and `tests/` outside the checkout. I
+  put HEAD's `src/flows/commit.ts`, written with `Effect.gen` and `.pipe`,
+  back in place of today's. `compliance.mjs <copy>` refused it three times:
+  for its import of `effect/Effect`, for its generator and for `.pipe`.
+  Three other spellings were not refused (F11).
+- A probe of the run's fault ending, in two copies of the tenant, one with
+  HEAD's `src` and one with today's. Each copy set up a workspace, wrote S1's
+  ticket, made `events.log` read-only and started a run. HEAD gave exit 2:
+  "The run is refused before any step: the workspace cannot be read or
+  written at …/events.log. Put right what it names, then start a run again."
+  Today's code gave exit 4: "The event log could not be added to:
+  PermissionDenied: …". See F9.
+- I removed the copies and the probe's workspaces afterwards.
 
 ## Tested against the meaning
 
-- **Item 1 (REQ-FLOW-002, D79). Met.** `setUp` asks git where the folder lies
-  before it writes anything (`setup.ts:181-185`). If the folder is not there
-  yet, it asks in the nearest folder on the path that is.
-  - A folder below a repository's top is refused. So is a folder that is not
-    there yet but lies inside a repository. The library then gives exit 2,
-    with words that name the repository and say where the product may be set
-    up (`library.ts:129`).
-  - Only a folder in no repository is made a repository
-    (`setup.ts:189`). Making the folder moved out of the library to after the
-    decision. A refusal returns before any note, so it writes nothing and adds
-    nothing to the log.
-  - `topOf` (`three_way_merge.ts:77`) treats only "not a git repository" as
-    no repository, and it reads that in English (`LC_ALL=C`). Any other
-    refusal is `GitRefused`, so set-up makes no repository where git could not
-    say.
-  - S8 sets up over the top of an existing repository and passes.
-- **Item 2 (REQ-FLOW-006 step 3, D80). Met.**
-  - `answer` calls no `gather` and uses no `Checks`. It reads the record
-    (`question.ts:113`) and the identities now, through `assetsNow`, which
-    runs no check (`question.ts:117`).
-  - It compares the two by C2 at the standing keys of every vector the answer
-    is written for (`question.ts:123`). Where they differ, the answer is
-    refused and nothing is written or committed. The workspace is right where
-    the record and the workspace disagree (guard rail 3).
-  - The answer is written on the identities now. The record is written again,
-    with the answer added, by the same write-beside-and-rename as before
-    (`question.ts:140`).
-  - The `Given` it adds holds the same path that `gather` gives
-    (`answerPath`). So after an answer, `show` reads what a gathering would
-    give.
-  - `answer_runs_no_check` shows that neither the refused answer nor the
-    written one runs the tests' `run.sh`. This repairs F4 of the last
-    evaluation.
-- **Item 3 (REQ-FLOW-001, D81). Met.**
-  - `step.ts:174-177` writes `end.printed` for every session, returned or
-    failed, at `.stdo-builder/local/printed/<vector>.<kind>.txt`, before the
-    log entry of its end. Each write replaces the last of that vector and
-    kind.
-  - For a session that could not start, `printed` is why
-    (`sessions.ts`, `stand_in.ts`). C12 now reads the output as it comes, so
-    a child cut off at its deadline keeps what it printed
-    (`supervised_child.ts:74-83`). My probe confirms this.
-  - `RunState.failed` holds each failed session's place once. It is used only
-    in the words of each of the four endings (`library.ts:166`) and in no
-    decision.
-  - `session failed` in the log still gives the why alone (guard rail 6). The
-    folder is ignored by git, so the text is in no history and no snapshot
-    (guard rail 4).
-  - The tests' F2 found no test for a returned session, for why a session
-    could not start, for a session that ran over, or for keeping only the
-    last. The code covers each of these, by my reading and my probe. The
-    missing tests are still the tests' gap.
-  - Guard rail 5: what an agent prints may quote the workspace. The ticket
-    says item 3 rests on the reading of that rail that the user accepted at
-    the first placing.
-- **Item 5 (REQ-METHOD-005, D83). Met.**
-  - `traced` gains an optional `others` (`terms.ts`, `written.ts`). A graph
-    without it reads as before.
-  - An entry that is not capital letters alone gives `cannot`. So does a
-    declared family that the requirements have, found by the method's form of
-    a name whatever the check's own pattern leaves out (`checks.ts:165-172`).
-  - Names in `into` of a declared family are taken out before the comparison
-    (`checks.ts:175`). The families are part of the memo's key.
-  - Neither the method's graph nor `.stdo-builder/graph.json` was changed, as
-    D83 says.
-- **No more than the ticket asks. Met.** Each of the seventeen files serves
-  one of the four items:
-  - Item 1: `setup.ts`, `three_way_merge.ts`, `git.ts`, and `library.ts`'s
-    set-up and `opened`.
-  - Item 2: `question.ts`. `assetsNow` is split out of `gather.ts`, and
-    `recordIn` and `keep` move from `show.ts` and `gather.ts` to
-    `workspace.ts` so that the answer can use them.
-  - Item 3: `step.ts`, `run.ts`, `sessions.ts`, `supervised_child.ts`,
-    `stand_in.ts`, `workspace.ts`'s `printedPath`, and `library.ts`'s ending
-    words.
-  - Item 5: `checks.ts`, `terms.ts` and `written.ts`.
-  - `INSTRUCTIONS.md` tells the user of items 1, 2 and 3.
+- **Item 1, C17 as one module of the kit. Met.** `src/kit/calculus.ts`
+  carries C17. It holds `sequence`, `each`, `decide`, `outcome`, `repeat`,
+  `held`, `using`, `end` and `fault`, as section 2 lists them, and it is the
+  only kit module that a flow reaches Effect through. No file in
+  `src/flows/` imports `effect` or `@effect`, by `grep` and by
+  `compliance.mjs`. `held` knows the hold service only by its shape
+  (`Holds`), and the module imports nothing of the services. `repeat` keeps
+  C9's `goesOn` (`bounded_loop.ts`).
+- **Item 2, the build refuses a flow built any other way. Met, apart from
+  F11 (severity 5).** These were
+  added: `LAYER_EFFECT.flows: []`, the one-line rules `FLOW_LINE`
+  (`compliance.mjs:134-153`), and the refusal of an import of C4
+  (`compliance.mjs:531-539`). Together they cover section 6's list. The
+  self-test plants the design's four breaks, and my plant of HEAD's
+  `commit.ts` in a real flow was refused. One side effect of the rule is
+  that `EventLog.add` was renamed `append` (`log.ts:64`), because the rule
+  refuses any `.add(` call. This serves item 2, and is no more than it asks.
+- **Item 3, the code's part. Met.** Every `note` that a run makes now
+  carries `run`: in `merge.ts`, `ticket.ts`'s `move`, `step.ts` and
+  `run.ts`. The notes of set-up and of answers carry no run, as section 8
+  says. The tests' check found no scenario's log out of order.
+- **Item 4, where the code and the page differ. Met in part.** The rows of
+  section 9 that the code corrects hold:
+  - Every flow is in C17's terms.
+  - The library's refusals moved into `open` (`workspace.ts:266-278`), and
+    into `ticket`, `answer`, `set-up`, `show` and `registry`.
+  - The round of `build` is a `repeat` that reads the limit of minutes
+    before it goes again (`run.ts:139-142`).
+  - Every entry of a run names it.
 
-  Nothing carries out item 4: `step.ts` gains only the write of what a session
-  printed, and D38's order stands. Nothing carries out item 6.
+  Three differences are not listed: F9, F10 and F12. F9 is of another kind.
+  There the code matches the term, but the term and section 9's claim differ
+  from D75.
+- **What section 6 of the calculus page leaves to this evaluation.**
+  1. A flow function that calls itself outside `repeat`. There is only the
+     inner workflow's `steps` → `step` → `working` → `steps`
+     (`step.ts:469`, `390`, `310`, `318`), which is lawful (L6). There is
+     no other.
+  2. A conditional, in a pure term, that picks an effect term from a value
+     no `decide` read. Each conditional I read picks on one of these:
+     - a value read in an enclosing term;
+     - the user's command (`question.ts:153`, `ticket.ts:56`);
+     - the state of a `repeat` (`step.ts:321`);
+     - the graph that `openWorkspace` read (`step.ts:228`, `234`).
+
+     The one exception is the clock (F12).
+  3. Decisions in the library. There are none on the workspace.
+     - `folderOf` (`library.ts:86`) turns what the user named into a
+       folder.
+     - `methodPlaces` (`library.ts:115`) gives set-up the method's place.
+     - `layerOf` (`library.ts:63`) picks the sessions layer from the user's
+       options.
+     - The rest branches on the term's result for its words
+       (`library.ts:150`, `214`, `229`, `266`, `281`).
+- **Behaviour otherwise kept.** I read each flow against HEAD:
+  - Set-up: the bounded `repeat` over the path's parents
+    (`setup.ts:199-204`) replaces the `while`, and the decision of D79 is
+    unchanged.
+  - `answer` keeps D80: no check is run, the identities are compared, and
+    the record is written again.
+  - A step keeps D81: what a session printed is written before its end is
+    noted, and the places of failed sessions are carried in `RunState`.
+  - `steps` and `round` decide on the outcome of their bodies. A fault
+    there ends the run as stopped at the state's vector, or as refused
+    where the state names none (D75).
+
+  The one change in what a run does is F9.
+- **No more than the ticket asks. Met,** except for F9. Every changed file
+  serves item 1, 2 or 4, or names the run for item 3.
 
 ## Findings
 
-Severity is on the frame basis's scale. None is new. F4 of the last
-evaluation is repaired by this ticket, through D80. The rest were read again
-in the code as it now stands. Each still holds, is outside this ticket, and
-does not block it.
+Severity is on the frame basis's scale.
 
-- **F2. Severity 5. Carried.** A fault after take-up and before any step is
-  logged without its ticket. `faultEnding`'s refused branch drops `at.ticket`
-  (`run.ts:80`), so `logStep` passes the entry over (`stands.ts:54`).
-- **F3. Severity 5. Carried.** When a run stops on a vector's first attempt,
-  the record names no found file. The step writes `found/<v>.md` after its
-  last gathering (`step.ts:297`), and `gather` sets `found` only where that
-  file is already there (`gather.ts:147`).
-- **F5. Severity 5. Carried.** A fault after the last step, in the merge for
-  example, ends as stopped at that step's vector (`run.ts:76-81`). D75
+- **F9. Severity 4. New. A fault in writing a run's first or last entry is
+  no longer one of the four endings.**
+  - Reviewed: `run.ts:205-224`.
+  - Claim broken: D75, "At its outermost bound, `run` turns every `Fault`
+    its flow fails with into an ending, so its type fails with nothing".
+    D75 reads REQ-FLOW-003's "exactly one of four ways" and its law "with
+    what the user can do next". It also breaks the placing's claim that the
+    ticket "changes how the flows are built, not what they do".
+  - Where: `run` is typed `Flow<RunGiven, Fault>` (`run.ts:205`). Two log
+    writes lie outside `outcome(runOn …)`: `note(run started)`
+    (`run.ts:213`) and the `run ended` of an ending that met no fault
+    (`run.ts:220`). At HEAD both were inside the catch. A `LogRefused` from
+    either now reaches the library and gives exit 4, in the log service's
+    words, with no next step. The header at `run.ts:16-20` still says the
+    type fails with nothing.
+  - Evidence: the probe above, for `run started`, shows exit 2 at HEAD and
+    exit 4 now. For `run ended` the evidence is my reading of the code.
+  - Cause: section 5 writes `run = open >> … >> note(run started) >>
+    decide(outcome(run'))`, and the code follows that word for word. Yet
+    section 9's `run` row says that D75 is now expressed. So the page and
+    D75 differ, and section 9 does not say which side was corrected.
+  - This widens F7 of the last evaluation, which is merged into this one.
+    `open` is now inside the run's flow but still outside `outcome`, so a
+    git refusal there still gives exit 4.
+  - What depends on it: no scenario does. The case needs a log that cannot
+    be written, and the words still name the file and the reason. To repair
+    it, either put the two writes and `open` inside `outcome`, or decide on
+    the outcome of `ended`. Then say on the page which side was corrected.
+- **F10. Severity 5. New. The `repeat` of `steps` carries neither the bound
+  nor the measure that its term names.**
+  - Reviewed: `step.ts:472-483`.
+  - Claim: section 5 writes `steps(w) = repeat(vector(w), measure = open
+    vectors and attempts left, bound = each vector's attempts and the run's
+    limits)`, and L6.
+  - The `repeat` is given only `leave`. It ends through `afterStep`
+    (`step.ts:422-458`) and through the limits a session reads. A closed
+    step counts no attempt (`step.ts:426`). This is the same as HEAD's
+    `while (true)`, so nothing changed in behaviour. But C17's `repeat`
+    does not carry L6 here, and section 9 does not list the difference.
+- **F11. Severity 5. New. Check of form. The rule of how a flow is written
+  passes some spellings of what section 6 refuses.**
+  - Reviewed: `compliance.mjs:134-153`.
+  - Evidence: I planted these in a real flow in the copy, and none was
+    refused:
+    - `x .pipe (1)`
+    - `x["pipe"](1)`
+    - `Array.prototype.push.call(xs, 1)`
+  - The first two give no way past C17, because a flow has no Effect to
+    pipe through. The third changes an array in place, which section 6
+    lists. Section 6 says each refused form "can be refused … from one line
+    of its text". No flow does any of these.
+- **F12. Severity 5. New. The clock is read inside the pure part of a
+  `decide` and in a `repeat`'s bound.**
+  - Reviewed:
+    - `run.ts:138`, `run.ts:140` and `run.ts:209`;
+    - `step.ts:148`, reached through `limitReached` (`step.ts:223`);
+    - `ticket.ts:47` and `ticket.ts:62`;
+    - `events.ts:24`.
+  - Claim: section 1 puts C16 among the effect terms, and K6 says the
+    function from what was read is pure. Where the clock's value goes is
+    within L9. But the read is a plain call, not an effect term, and
+    section 9 does not list this.
+  - Also, `kit/clock.ts:2-4` still says the clock "enters no content
+    identity and no decision but a deadline". C16's row now says otherwise.
+    Behaviour is not affected.
+
+Carried, and outside this ticket. Each was read again in the code as it now
+stands, and each still holds.
+
+- **F2. Severity 5.** A fault after take-up and before any step is logged
+  without its ticket. `run.ts:217` gives `faultEnding` no ticket, so the
+  `run ended` entry names none, and `logStep` passes it over
+  (`stands.ts:53-54`).
+- **F3. Severity 5.** When a run stops on a vector's first attempt, the
+  record names no found file. The step writes `found/<v>.md` after its last
+  gathering (`step.ts:334`, `358`), and `gather` sets `found` only where
+  that file is already there (`gather.ts:153`).
+- **F5. Severity 5.** A fault after the last step, in the merge for
+  example, ends as stopped at that step's vector (`run.ts:109`). D75
   accepts this.
-- **F6. Severity 5. Carried.** An active ticket with no record is shown only
-  as active. D74 chooses this. Since D80, an answer on such a ticket is also
-  refused until a run has gathered.
-- **F7. Severity 5. Carried.** The library's `run` calls `opened` before the
-  run flow (`library.ts:214-218`), outside D75's bound. `opened` now asks
-  `topOf`, so a git refusal other than "not a git repository" there gives
-  exit 4 with git's words, where it was "not set up" with exit 2. D79 says
-  `opened` uses `topOf`.
-- **F8. Severity 5. Carried.** The comment at `checks.ts:14-15` says the memo
-  keeps a step's own time within REQ-PARAM-002. Item 2 removed the answer's
-  runs of every check. A run's gathering still runs every vector's checks,
-  and the memo is keyed on the root of the whole checkout. So any change in
-  any step runs write-code's `sh run.sh` again. `tests/measure.mjs` was not
-  run.
+- **F6. Severity 5.** An active ticket with no record is shown only as
+  active, and an answer on it is refused until a run has gathered
+  (`question.ts:111`). D74 and D80 choose this.
+- **F8. Severity 5.** The comment at `checks.ts:14-15` says the memo keeps
+  a step's own time within REQ-PARAM-002, but the memo is keyed on the
+  whole checkout. `tests/measure.mjs` was not run.
 
-Count: none of severity 1 to 4, six of severity 5 (F2, F3, F5, F6, F7, F8),
-all carried. No finding breaks a guard rail, and none is inside the ticket's
-acceptance.
+Count:
 
-For the product owner (PO), and not findings of the code:
+- None of severity 1 to 3.
+- One of severity 4: F9, which is new.
+- Eight of severity 5. Three are new (F10, F11 and F12; F11 is a check of
+  form) and five are carried (F2, F3, F5, F6, F8).
 
-- `.stdo-builder/graph.json` can declare `others: ["HELLO"]` only once an
-  installed release reads it (D83). Until then the `HELLO-` lookahead stays.
-  D83's question on REQ-VERIFY in the code's check is still open.
-- D79: a folder below another repository's top is refused even where that
-  repository ignores it.
+No finding breaks a guard rail. None breaks the steel thread or the ticket's
+acceptance: every scenario passes, and the planted breaks are refused.
+
+## Verdict
+
+The verdict is yes. The code carries items 1 and 2, its part of item 3, and
+item 4 apart from F9, F10 and F12. Every scenario still passes.
+
+F9 changes what a run does in one rare case, against D75. To repair it
+lawfully, the term `run` of section 5 and section 9 must change, and those
+are design. A no here would send F9 to a session that can change only the
+code. That session would either leave F9 as it is, or make the code differ
+from the term without the page saying so, which breaks item 4 again. So F9
+goes to the product owner (PO) at this step's question. There, a no with a
+reason can send the work back to the design. F9 is of severity 4, so under
+the frame basis it does not hold the step: it is repaired in a batch or put
+off with a reason.

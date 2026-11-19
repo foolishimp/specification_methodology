@@ -11,6 +11,11 @@
  * with `standIn`, by the stand-in agent of the scenarios, a second layer for
  * sessions (REQ-VERIFY-002).
  *
+ * The library turns the workspace the user names into a folder, gives the
+ * command's term its services, runs it and puts its ending in words. It reads
+ * and decides nothing itself: every refusal is the term's (design,
+ * CALCULUS.md section 5).
+ *
  * @uses C1 C3 C4 C10 C11 C12 C13 C14 C15
  * @is REQ-INTERFACE-001 REQ-INTERFACE-002 REQ-FLOW-001 REQ-FLOW-002 REQ-FLOW-003 REQ-FLOW-004 REQ-FLOW-006 REQ-ALG-012
  */
@@ -22,20 +27,20 @@ import type { Entry } from "../graph/registry.js"
 import type { Standing, TicketStands } from "../algorithms/stands.js"
 import type { Reason } from "../algorithms/well_formed.js"
 import { checksLive } from "../services/checks.js"
-import { Files, filesLive } from "../services/files.js"
-import { Git, gitLive } from "../services/git.js"
+import { filesLive } from "../services/files.js"
+import { gitLive } from "../services/git.js"
 import { holdLive } from "../services/hold.js"
 import { eventLogLive } from "../services/log.js"
 import { questionsLive } from "../services/questions.js"
 import { commandSessions } from "../services/sessions.js"
 import type { Services } from "../services/services.js"
 import { standInSessions } from "../services/stand_in.js"
-import { answer as answerFlow, type Answered } from "../flows/question.js"
-import { run as runFlow, type Ending, type Ran } from "../flows/run.js"
-import { setUp, type Release, type SetUp } from "../flows/setup.js"
+import { answer as answerFlow, type AnswerGiven, type Answered } from "../flows/question.js"
+import { run as runFlow, type Ending, type Ran, type RunGiven } from "../flows/run.js"
+import { setUp, type Refused, type Release, type SetUp } from "../flows/setup.js"
 import { registryOf, show as showFlow } from "../flows/show.js"
-import { writeTicket, type Written } from "../flows/ticket.js"
-import { openWorkspace, PLACES, seenFrom, type Fault } from "../flows/workspace.js"
+import { ticket as ticketFlow, type TicketWritten, type Written } from "../flows/ticket.js"
+import { PLACES, seenFrom, type Fault, type Opened } from "../flows/workspace.js"
 
 /** What every command gives back: its result, the same in plain words, and the exit code a program gives. */
 export interface Said<A> {
@@ -85,22 +90,17 @@ const folderOf = (workspace: string) =>
     return yield* path.fromFileUrl(new URL(workspace)).pipe(Effect.orElseSucceed(() => path.resolve(workspace)))
   })
 
-/** The workspace's folder with every link followed, and the name of its main line; or why it is not set up. */
-const opened = (workspace: string) =>
-  Effect.gen(function*() {
-    const files = yield* Files
-    const git = yield* Git
-    const folder = yield* folderOf(workspace)
-    if (!(yield* files.exists(folder))) return { refused: `There is no workspace at ${folder}.` } as const
-    const root = yield* files.real(folder)
-    const top = yield* git.topOf(root)
-    if (top === undefined || (yield* files.real(top)) !== root || !(yield* files.exists(`${root}/${PLACES.settings}`))) {
-      return { refused: `${root} is not set up. Set it up first: stdo-builder setup ${workspace} --name "<a name for the product>"` } as const
-    }
-    const main = yield* git.currentLine(root)
-    if (main === undefined) return { refused: `The workspace's own folder, ${root}, is on no line of work: its HEAD names a commit alone. Check out main there, then try again.` } as const
-    return { root, main } as const
-  })
+/** Why `open` refused a command, in words. */
+const openWords = (workspace: string, o: Exclude<Opened, { readonly root: string }>): string =>
+  o.refused === "absent"
+    ? `There is no workspace at ${o.folder}.`
+    : o.refused === "not set up"
+    ? `${o.folder} is not set up. Set it up first: stdo-builder setup ${workspace} --name "<a name for the product>"`
+    : `The workspace's own folder, ${o.folder}, is on no line of work: its HEAD names a commit alone. Check out main there, then try again.`
+
+/** The term of a command on the folder the user named, its result put in words. */
+const command = <A, B>(workspace: string, term: (folder: string) => Effect.Effect<A, Fault, Services>, words: (got: A) => Said<B>): Program<B> =>
+  Effect.flatMap(folderOf(workspace), (folder) => Effect.map(term(folder), words))
 
 const reasonsWords = (reasons: readonly Reason[]): string => reasons.map((r) => `- ${r.where}: ${r.says}`).join("\n")
 
@@ -111,46 +111,44 @@ export interface SetupOptions {
   readonly release?: Release
 }
 
-export const setup = (workspace: string, options: SetupOptions): Promise<Said<SetUp>> =>
-  perform(Effect.gen(function*() {
-    const files = yield* Files
-    const path = yield* Path.Path
-    const folder = yield* folderOf(workspace)
-    const method = path.fromFileUrl(new URL("../method/", import.meta.url))
-    const dir = yield* method.pipe(Effect.orElseSucceed(() => ""))
-    const graph = yield* files.read(path.join(dir, "graph.json"))
-    const registry = yield* files.read(path.join(dir, "registry.json"))
-    if (graph === undefined || registry === undefined) return { exitCode: 4, words: `The method's graph is not where the library keeps it, in ${dir}.` }
-    const release = options.release ?? RELEASE
-    const done = yield* setUp(folder, options.name, release, graph, registry)
-    if ("refused" in done) {
-      return {
-        exitCode: 2,
-        words: `Set-up is refused: ${done.refused.folder} lies inside the git repository at ${done.refused.top}. Set the product up in a folder that is in no git repository, or in the top folder of one.`
+/** Where the library keeps the method's graph and its registry, for set-up to read. */
+const methodPlaces = Effect.flatMap(Effect.service(Path.Path), (path) =>
+  Effect.map(path.fromFileUrl(new URL("../method/", import.meta.url)).pipe(Effect.orElseSucceed(() => "")), (dir) => ({
+    graph: path.join(dir, "graph.json"),
+    registry: path.join(dir, "registry.json")
+  })))
+
+export const setup = (workspace: string, options: SetupOptions): Promise<Said<SetUp>> => {
+  const release = options.release ?? RELEASE
+  return perform(Effect.flatMap(methodPlaces, (method) =>
+    command(workspace, (folder) => setUp(folder, options.name, release, method), (done: SetUp | Refused): Said<SetUp> => {
+      if ("refused" in done) {
+        return {
+          exitCode: 2,
+          words: `Set-up is refused: ${done.refused.folder} lies inside the git repository at ${done.refused.top}. Set the product up in a folder that is in no git repository, or in the top folder of one.`
+        }
       }
-    }
-    const lines = [
-      `Set up ${options.name} in ${done.root}.`,
-      done.wrote.length === 0 ? "It wrote nothing: the workspace was already set up." : `It wrote: ${done.wrote.join(", ")}.`,
-      ...(done.there.length === 0 ? [] : [`These were there already and were left as they are: ${done.there.join(", ")}.`]),
-      "installed" in done.method
-        ? `The method release ${release.uri} is installed and verified.`
-        : `The method release ${release.uri} could not be installed or verified: ${done.method.refused}`,
-      ...(done.ticket === undefined ? [] : [`A first ticket is written: ${done.ticket}, to write the intent and the product definition of what is here.`]),
-      ...(done.unfound ?? []).map((key) => `Set-up found no ${key} of the system here, so the definition file gives it the folder ${key}, which is not there yet. Where it lies elsewhere, give its paths in the definition file instead.`),
-      `Next: write a ticket, stdo-builder ticket ${workspace} "<what the product is to do>", then start a run, stdo-builder run ${workspace}.`
-    ]
-    return { exitCode: "installed" in done.method ? 0 : 1, words: lines.join("\n"), result: done }
-  }))
+      const lines = [
+        `Set up ${options.name} in ${done.root}.`,
+        done.wrote.length === 0 ? "It wrote nothing: the workspace was already set up." : `It wrote: ${done.wrote.join(", ")}.`,
+        ...(done.there.length === 0 ? [] : [`These were there already and were left as they are: ${done.there.join(", ")}.`]),
+        "installed" in done.method
+          ? `The method release ${release.uri} is installed and verified.`
+          : `The method release ${release.uri} could not be installed or verified: ${done.method.refused}`,
+        ...(done.ticket === undefined ? [] : [`A first ticket is written: ${done.ticket}, to write the intent and the product definition of what is here.`]),
+        ...(done.unfound ?? []).map((key) => `Set-up found no ${key} of the system here, so the definition file gives it the folder ${key}, which is not there yet. Where it lies elsewhere, give its paths in the definition file instead.`),
+        `Next: write a ticket, stdo-builder ticket ${workspace} "<what the product is to do>", then start a run, stdo-builder run ${workspace}.`
+      ]
+      return { exitCode: "installed" in done.method ? 0 : 1, words: lines.join("\n"), result: done }
+    })))
+}
 
 // ---- A ticket
 
 export const ticket = (workspace: string, words: string): Promise<Said<Written>> =>
-  perform<Written>(Effect.gen(function*() {
-    const at = yield* opened(workspace)
-    if ("refused" in at) return { exitCode: 2, words: at.refused }
-    if (words.trim() === "") return { exitCode: 2, words: "A ticket says, in your words, what you want. Give the words." }
-    const got = yield* writeTicket(at.root, words)
+  perform<Written>(command(workspace, (folder) => ticketFlow(folder, words), (got: TicketWritten): Said<Written> => {
+    if ("folder" in got) return { exitCode: 2, words: openWords(workspace, got) }
+    if ("refused" in got) return { exitCode: 2, words: "A ticket says, in your words, what you want. Give the words." }
     if ("there" in got) return { exitCode: 2, words: `The ticket ${got.there} is there already, with these words.`, result: got }
     return {
       exitCode: 0,
@@ -212,10 +210,8 @@ export interface RunOptions extends Options {
 }
 
 export const run = (workspace: string, options: RunOptions = {}): Promise<Said<Ran>> =>
-  perform(Effect.gen(function*() {
-    const at = yield* opened(workspace)
-    if ("refused" in at) return { exitCode: 2, words: at.refused }
-    const ran = yield* runFlow(at.root, at.main, options.ticket)
+  perform(command(workspace, (folder) => runFlow(folder, options.ticket), (ran: RunGiven): Said<Ran> => {
+    if ("folder" in ran) return { exitCode: 2, words: openWords(workspace, ran) }
     const said = endingWords(workspace, ran.ending, ran.printed)
     const words = ran.logStarted ? `The event log was not found; this run starts a new one, at ${PLACES.log}.\n${said.words}` : said.words
     return { exitCode: said.exitCode, words, result: ran }
@@ -229,13 +225,13 @@ export interface AnswerOptions {
 }
 
 export const answer = (workspace: string, says: "yes" | "no", options: AnswerOptions = {}): Promise<Said<Answered>> =>
-  perform<Answered>(Effect.gen(function*() {
-    const at = yield* opened(workspace)
-    if ("refused" in at) return { exitCode: 2, words: at.refused }
-    const ws = yield* openWorkspace(at.root, at.main)
-    if ("refused" in ws) return { exitCode: 2, words: `The governing graph is not well formed:\n${reasonsWords(ws.refused)}` }
-    const got = yield* answerFlow(ws, says, options.reason, options.ticket)
-    if ("refused" in got) return { exitCode: 2, words: got.refused, result: got }
+  perform<Answered>(command(workspace, (folder) => answerFlow(folder, says, options.reason, options.ticket), (got: AnswerGiven): Said<Answered> => {
+    if ("folder" in got) return { exitCode: 2, words: openWords(workspace, got) }
+    if ("refused" in got) {
+      return typeof got.refused === "string"
+        ? { exitCode: 2, words: got.refused, result: { refused: got.refused } }
+        : { exitCode: 2, words: `The governing graph is not well formed:\n${reasonsWords(got.refused)}` }
+    }
     return {
       exitCode: 0,
       words: `Your answer, ${got.says}, to ${got.vector} is written at ${got.paths.join(", ")} and committed on the ticket's branch.\nNext: start a run again, stdo-builder run ${workspace}.`,
@@ -266,10 +262,8 @@ const ticketWords = (t: TicketStands): string => {
 }
 
 export const show = (workspace: string): Promise<Said<Standing>> =>
-  perform(Effect.gen(function*() {
-    const at = yield* opened(workspace)
-    if ("refused" in at) return { exitCode: 2, words: at.refused }
-    const got = yield* showFlow(at.root, at.main)
+  perform(command(workspace, showFlow, (got): Said<Standing> => {
+    if ("folder" in got) return { exitCode: 2, words: openWords(workspace, got) }
     if ("refused" in got) return { exitCode: 2, words: `The governing graph is not well formed:\n${reasonsWords(got.refused)}` }
     const lines = [
       got.tickets.length === 0 ? "No ticket is on the board." : "The tickets:",
@@ -283,10 +277,8 @@ export const show = (workspace: string): Promise<Said<Standing>> =>
 // ---- The registry
 
 export const registry = (workspace: string): Promise<Said<readonly Entry[]>> =>
-  perform(Effect.gen(function*() {
-    const at = yield* opened(workspace)
-    if ("refused" in at) return { exitCode: 2, words: at.refused }
-    const got = yield* registryOf(at.root, at.main)
+  perform(command(workspace, registryOf, (got): Said<readonly Entry[]> => {
+    if ("folder" in got) return { exitCode: 2, words: openWords(workspace, got) }
     if ("refused" in got) return { exitCode: 2, words: `The governing graph is not well formed:\n${reasonsWords(got.refused)}` }
     const lines = got.map((e) => `- ${e.name}: ${e.purpose}\n  needs ${e.needs.length === 0 ? "nothing" : e.needs.join(", ")}; produces ${e.produces.length === 0 ? "nothing" : e.produces.join(", ")}`)
     return { exitCode: 0, words: [`The registry holds ${got.length} graph function${got.length === 1 ? "" : "s"}:`, ...lines].join("\n"), result: got }

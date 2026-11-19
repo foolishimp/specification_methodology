@@ -15,17 +15,22 @@
  * instruction files only gain the product's block. Run again, set-up changes
  * nothing but the event log.
  *
+ * It is the term `set-up` of the calculus page (section 5): the method read at
+ * the place the library gives, the nearest folder there is found by a
+ * `repeat` over the path's parents, the repository it lies in read and
+ * decided on, and then `set-up'`.
+ *
  * The graph it puts in place is the method's own (REQ-METHOD-001), kept as
  * data in `src/method/graph.json`: there the first vector for a ticket says
  * what the method requires (REQ-METHOD-002), and the tests are written and
  * judged before the code (REQ-METHOD-004).
  *
- * @uses C15 C14 C13 C1
+ * @uses C15 C14 C13 C1 C9 C17
  * @is REQ-FLOW-002
  */
-import * as Effect from "effect/Effect"
+import { decide, each, end, fault, repeat, sequence, using } from "../kit/calculus.js"
 import { write } from "../kit/lossless_encoding.js"
-import { Files } from "../services/files.js"
+import { FileRefused, Files } from "../services/files.js"
 import { Git, GitRefused } from "../services/git.js"
 import type { Flow } from "../services/services.js"
 import { committed } from "./commit.js"
@@ -162,10 +167,19 @@ export interface Refused {
 /** The folder a path lies in; the root of the file system lies in itself. */
 const parentOf = (path: string): string => path.slice(0, Math.max(0, path.lastIndexOf("/"))) || "/"
 
+/** Where the library keeps the method's graph and its registry. */
+export interface Method {
+  readonly graph: string
+  readonly registry: string
+}
+
+/** What set-up did with one file: wrote it, or found it there and left it. */
+type Put = { readonly wrote: string } | { readonly there: string }
+
 /**
- * Sets up a governed product in the folder at the absolute path `folder`.
- * `graph` and `registry` are the written forms of the governing graph to put
- * in place.
+ * Sets up a governed product in the folder at the absolute path `folder`,
+ * with the method's graph and registry read from where the library keeps
+ * them; where they are not there it fails.
  *
  * Before it writes anything, it asks git where the folder lies: in the folder,
  * or, where it is not there yet, in the nearest folder on its path that is. A
@@ -174,62 +188,90 @@ const parentOf = (path: string): string => path.slice(0, Math.max(0, path.lastIn
  * in no repository is made where it is not there, and put under git; the top
  * folder of one is set up in the repository as it is.
  */
-export const setUp = (folder: string, name: string, release: Release, graph: string, registry: string): Flow<SetUp | Refused, Fault> =>
-  Effect.gen(function*() {
-    const files = yield* Files
-    const git = yield* Git
-    const present = yield* files.exists(folder)
-    let nearest = folder
-    while (!(yield* files.exists(nearest)) && nearest !== "/") nearest = parentOf(nearest)
-    const top = yield* git.topOf(nearest)
-    if (top !== undefined && (!present || (yield* files.real(top)) !== (yield* files.real(folder)))) return { refused: { folder, top } } satisfies Refused
-    if (!present) yield* files.makeFolder(folder)
-    const root = yield* files.real(folder)
-    const before = (yield* files.list(root)).filter((f) => f !== ".git")
-    if (top === undefined) yield* git.makeRepository(root, "main")
-    const line = yield* git.currentLine(root)
-    if (line === undefined) return yield* Effect.fail(new GitRefused(root, "the workspace's own folder is on no line of work; check one out there first"))
+export const setUp = (folder: string, name: string, release: Release, method: Method): Flow<SetUp | Refused, Fault> =>
+  using(Files, (files) =>
+    using(Git, (git) =>
+      decide(files.read(method.graph), (graph) =>
+        decide(files.read(method.registry), (registry): Flow<SetUp | Refused, Fault> => {
+          if (graph === undefined || registry === undefined) {
+            return fault(new FileRefused(graph === undefined ? method.graph : method.registry, "the method's graph is not where the library keeps it"))
+          }
+          const nearestThere = repeat(
+            folder,
+            (path) => decide(files.exists(path), (there) => end(there || path === "/" ? { leave: path } : { again: parentOf(path) })),
+            { rounds: folder.split("/").length + 1, leave: (path) => path },
+            (path) => path.length
+          )
+          return decide(files.exists(folder), (present) =>
+            decide(nearestThere, (nearest) =>
+              decide(git.topOf(nearest), (top) =>
+                decide(top === undefined || !present ? end(undefined) : files.real(top), (realTop) =>
+                  decide(top === undefined || !present ? end(undefined) : files.real(folder), (realFolder): Flow<SetUp | Refused, Fault> => {
+                    if (top !== undefined && (!present || realTop !== realFolder)) return end({ refused: { folder, top } })
+                    return sequence(
+                      present ? end(undefined) : files.makeFolder(folder),
+                      decide(files.real(folder), (root) =>
+                        decide(files.list(root), (listed) =>
+                          sequence(
+                            top === undefined ? git.makeRepository(root, "main") : end(undefined),
+                            decide(git.currentLine(root), (line): Flow<SetUp, Fault> =>
+                              line === undefined
+                                ? fault(new GitRefused(root, "the workspace's own folder is on no line of work; check one out there first"))
+                                : setUpOn(root, line, listed.filter((f) => f !== ".git"), name, release, graph, registry))
+                          )))
+                    )
+                  })))))
+        }))))
 
-    const wrote: string[] = []
-    const there: string[] = []
-    const put = (path: string, written: string) =>
-      files.create(at(root, path), written).pipe(Effect.map((got) => (got === "written" ? wrote : there).push(path)))
-
-    const label = labelOf(name)
-    const definition = `stdo_${label}.json`
-    // An existing system: files were there, none of them a specification or this product's definition file.
-    const hasSpecification = (yield* files.exists(at(root, "specification/INTENT.md"))) || (yield* files.exists(at(root, "specification/PRODUCT.md")))
-    const existing = before.length > 0 && !before.includes(definition) && !hasSpecification
-    // Over an existing system, the definition file names where its design, tests and code already are (REQ-FLOW-002).
-    const held = existing ? new Set((yield* git.files(root)).map((path) => path.split("/")[0])) : undefined
-    const system = held === undefined ? undefined : systemPlaces(before.filter((f) => held.has(f) && !(PLACES.agentFiles as readonly string[]).includes(f)))
-    yield* put(definition, definitionOf(name, label, release, system))
-    const method = yield* files.installMethod(at(root, definition), root)
-    yield* put(PLACES.frame, FRAME)
-    yield* put(PLACES.settings, write(SettingsShape, defaultSettings(definition)))
-    yield* put(PLACES.ignore, IGNORE)
-    yield* put(PLACES.graph, graph)
-    yield* put(PLACES.registry, registry)
-    for (const file of PLACES.agentFiles) {
-      const now = yield* files.read(at(root, file))
-      if (now === undefined) yield* put(file, BLOCK)
-      else if (now.includes(START)) there.push(file)
-      else {
-        yield* files.write(at(root, file), `${now}${now.endsWith("\n") ? "" : "\n"}\n${BLOCK}`)
-        wrote.push(file)
-      }
-    }
-    let ticket: string | undefined
-    if (existing) {
-      const got = yield* writeTicket(root, FIRST_TICKET)
-      if ("written" in got) {
-        ticket = got.written
-        wrote.push(`${PLACES.lanes.backlog}/${got.written}.md`)
-      }
-    }
-    const commit = wrote.length === 0 ? undefined : yield* committed({ folder: root, line }, `set up ${name} under STDO Builder`, wrote)
-    yield* note(root, { event: "set-up", files: wrote, ...(commit === undefined ? {} : { commit }), why: "refused" in method ? `the method release was not installed: ${method.refused}` : `the method release ${release.uri} is installed and verified` })
-    if (commit !== undefined) yield* note(root, { event: "commit made", commit, why: "set-up" })
-    const unfound = system === undefined ? [] : (["design", "tests", "code"] as const).filter((key) => system[key].length === 0)
-    return { root, wrote, there, method, ...(ticket === undefined ? {} : { ticket }), ...(unfound.length === 0 ? {} : { unfound }) }
-  })
+/** `set-up'`: the files written where there are none, the method installed, the first ticket over an existing system, the commit and the log. */
+const setUpOn = (root: string, line: string, before: readonly string[], name: string, release: Release, graph: string, registry: string): Flow<SetUp, Fault> =>
+  using(Files, (files) =>
+    using(Git, (git) => {
+      const put = (path: string, written: string): Flow<Put, Fault> => decide(files.create(at(root, path), written), (got) => end(got === "written" ? { wrote: path } : { there: path }))
+      const label = labelOf(name)
+      const definition = `stdo_${label}.json`
+      const framework: readonly (readonly [string, string])[] = [
+        [PLACES.frame, FRAME],
+        [PLACES.settings, write(SettingsShape, defaultSettings(definition))],
+        [PLACES.ignore, IGNORE],
+        [PLACES.graph, graph],
+        [PLACES.registry, registry]
+      ]
+      // An existing system: files were there, none of them a specification or this product's definition file.
+      return decide(files.exists(at(root, "specification/INTENT.md")), (intent) =>
+        decide(intent ? end(true) : files.exists(at(root, "specification/PRODUCT.md")), (hasSpecification) => {
+          const existing = before.length > 0 && !before.includes(definition) && !hasSpecification
+          // Over an existing system, the definition file names where its design, tests and code already are (REQ-FLOW-002).
+          return decide(existing ? decide(git.files(root), (paths) => end(new Set(paths.map((path) => path.split("/")[0])))) : end(undefined), (held) => {
+            const system = held === undefined ? undefined : systemPlaces(before.filter((f) => held.has(f) && !(PLACES.agentFiles as readonly string[]).includes(f)))
+            return decide(put(definition, definitionOf(name, label, release, system)), (defined) =>
+              decide(files.installMethod(at(root, definition), root), (method) =>
+                decide(each(framework, ([path, written]) => put(path, written)), (written) =>
+                  decide(each(PLACES.agentFiles, (file) =>
+                    decide(files.read(at(root, file)), (now): Flow<Put, Fault> =>
+                      now === undefined
+                        ? put(file, BLOCK)
+                        : now.includes(START)
+                        ? end({ there: file })
+                        : sequence(files.write(at(root, file), `${now}${now.endsWith("\n") ? "" : "\n"}\n${BLOCK}`), end({ wrote: file })))), (agents) =>
+                    decide(existing ? writeTicket(root, FIRST_TICKET) : end(undefined), (got) => {
+                      const ticket = got !== undefined && "written" in got ? got.written : undefined
+                      const puts = [defined, ...written, ...agents]
+                      const wrote = [...puts.flatMap((p) => ("wrote" in p ? [p.wrote] : [])), ...(ticket === undefined ? [] : [`${PLACES.lanes.backlog}/${ticket}.md`])]
+                      const there = puts.flatMap((p) => ("there" in p ? [p.there] : []))
+                      const unfound = system === undefined ? [] : (["design", "tests", "code"] as const).filter((key) => system[key].length === 0)
+                      return decide(wrote.length === 0 ? end(undefined) : committed({ folder: root, line }, `set up ${name} under STDO Builder`, wrote), (commit) =>
+                        sequence(
+                          note(root, {
+                            event: "set-up",
+                            files: wrote,
+                            ...(commit === undefined ? {} : { commit }),
+                            why: "refused" in method ? `the method release was not installed: ${method.refused}` : `the method release ${release.uri} is installed and verified`
+                          }),
+                          commit === undefined ? end(undefined) : note(root, { event: "commit made", commit, why: "set-up" }),
+                          end({ root, wrote, there, method, ...(ticket === undefined ? {} : { ticket }), ...(unfound.length === 0 ? {} : { unfound }) })
+                        ))
+                    })))))
+          })
+        }))
+    }))

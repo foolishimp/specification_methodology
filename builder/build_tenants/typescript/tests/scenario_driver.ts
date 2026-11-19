@@ -4,10 +4,12 @@
  * this repository, and drives the command-line program as the user would, with
  * the stand-in agent. It reads what a scenario judges from the workspace: its
  * files, its git history and the event log. Every git command it runs is
- * against that temporary workspace.
+ * against that temporary workspace. Before it removes a workspace's folder,
+ * it checks the event log there against the flow terms, so a scenario whose
+ * log they refuse fails (design, CALCULUS.md section 8).
  *
  * @uses C14 C5 C6 C7 H5
- * @is REQ-VERIFY-002
+ * @is REQ-VERIFY-002 REQ-FLOW-007
  */
 import { execFile, execFileSync, spawn } from "node:child_process"
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs"
@@ -18,6 +20,7 @@ import { fieldsOf } from "../src/kit/field_lines.js"
 import { well_formed, type WellFormed } from "../src/algorithms/well_formed.js"
 import { placesNamedIn } from "../src/flows/workspace.js"
 import { pathsOf } from "../src/graph/terms.js"
+import { refusals } from "./event_log_terms.js"
 
 export const tenant = join(dirname(fileURLToPath(import.meta.url)), "..")
 export const S1_FIXTURES = join(tenant, "tests", "fixtures", "stand-in", "s1")
@@ -48,6 +51,8 @@ export interface LogEntry {
 }
 
 const made: string[] = []
+/** The folders of the workspaces made, whose logs `clean` checks. */
+const workspaces: string[] = []
 
 /** A new folder outside this repository, removed by `clean`. */
 export function temporary(prefix: string): string {
@@ -56,8 +61,18 @@ export function temporary(prefix: string): string {
   return f
 }
 
+/** Checks the event log of each workspace made, then removes every folder made, and fails where a log was refused. */
 export function clean(): void {
-  for (const f of made.splice(0)) rmSync(f, { recursive: true, force: true })
+  let refused: readonly string[] = []
+  try {
+    refused = workspaces.splice(0).flatMap((root) => {
+      const log = join(root, ".stdo-builder", "local", "events.log")
+      return existsSync(log) ? refusals(readFileSync(log, "utf8")).map((r) => `${root}: ${r}`) : []
+    })
+  } finally {
+    for (const f of made.splice(0)) rmSync(f, { recursive: true, force: true })
+  }
+  if (refused.length > 0) throw new Error(`the flow terms refuse the event log:\n${refused.join("\n")}`)
 }
 
 /** Builds the product, as its release would hold it, into a folder of the tenant's ignored `dist/`. */
@@ -137,6 +152,7 @@ export class Workspace {
   /** `cli` is the built program's file, run by node; or, with `bin`, the installed command's name, found on the path. */
   constructor(readonly cli: string, readonly bin?: string) {
     this.root = temporary("stdo-builder-s-")
+    workspaces.push(this.root)
     this.env = environment(bin)
   }
 

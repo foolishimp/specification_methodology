@@ -61,7 +61,7 @@ export class LogRefused {
 }
 
 export class EventLog extends Context.Service<EventLog, {
-  readonly add: (file: string, entry: Entry) => Effect.Effect<void, LogRefused>
+  readonly append: (file: string, entry: Entry) => Effect.Effect<void, LogRefused>
   readonly exists: (file: string) => Effect.Effect<boolean>
   /** One pass over the entries it can read; undefined when there is no log. */
   readonly fold: <R>(file: string, start: R, step: (running: R, entry: Entry) => R) => Effect.Effect<R | undefined, LogRefused>
@@ -72,7 +72,7 @@ export const eventLogLive: Layer.Layer<EventLog, never, FileSystem.FileSystem> =
   Effect.gen(function*() {
     const context = yield* Effect.context<FileSystem.FileSystem>()
     return EventLog.of({
-      add: (file, entry) =>
+      append: (file, entry) =>
         append(file, writeLine(EntryShape, entry)).pipe(Effect.mapError((e) => new LogRefused(e.why)), Effect.provideContext(context)),
       exists: (file) => exists(file).pipe(Effect.provideContext(context)),
       fold: (file, start, step) =>

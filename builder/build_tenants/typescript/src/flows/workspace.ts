@@ -10,10 +10,14 @@
  * of the snapshot the last run gathered, the briefs, what the sessions
  * printed, the holds, git's index of identities and the tickets' checkouts.
  *
- * @uses C14 C5 C6 C7 C3 C4 C13 H5
+ * Every command but set-up begins with `open`: the folder the user named is
+ * there, is the top of its repository, is set up, and is on a line
+ * (design, CALCULUS.md section 5).
+ *
+ * @uses C14 C5 C6 C7 C3 C4 C13 C17 H5
  * @is REQ-FLOW-001 REQ-FLOW-002 REQ-FLOW-004 REQ-INTERFACE-002 REQ-ALG-012
  */
-import * as Effect from "effect/Effect"
+import { decide, each, end, sequence, using } from "../kit/calculus.js"
 import { fieldsOf } from "../kit/field_lines.js"
 import { anything, count, list, literal, names, oneOf, optional, read, record, text, write } from "../kit/lossless_encoding.js"
 import { namedPlaces, pathsOf, type Node, type Vector } from "../graph/terms.js"
@@ -22,7 +26,7 @@ import type { Board, CheckResult, Given, Snapshot, TicketOnBoard, VectorFacts } 
 import type { FrameworkPlaces } from "../algorithms/trespass.js"
 import { well_formed, type Reason, type WellFormed } from "../algorithms/well_formed.js"
 import { Files, type FileRefused } from "../services/files.js"
-import type { GitRefused } from "../services/git.js"
+import { Git, type GitRefused } from "../services/git.js"
 import type { LogRefused } from "../services/log.js"
 import type { Flow } from "../services/services.js"
 
@@ -226,18 +230,13 @@ export const snapshotOf = (written: string): Snapshot | undefined => {
 
 /** The snapshot the last run gathered of a checkout, as its record holds it; none where there is no record, or reading refuses it (D74). */
 export const recordIn = (checkout: string): Flow<Snapshot | undefined> =>
-  Effect.gen(function*() {
-    const written = yield* (yield* Files).read(at(checkout, PLACES.snapshot))
-    return written === undefined ? undefined : snapshotOf(written)
-  })
+  using(Files, (files) => decide(files.read(at(checkout, PLACES.snapshot)), (written) => end(written === undefined ? undefined : snapshotOf(written))))
 
 /** Keeps a ticket's checkout's snapshot there: written beside its place and renamed onto it, so a reader finds the old record or the new one, whole. */
 export const keep = (folder: string, snapshot: Snapshot): Flow<void, Fault> =>
-  Effect.gen(function*() {
-    const files = yield* Files
+  using(Files, (files) => {
     const place = at(folder, PLACES.snapshot)
-    yield* files.write(`${place}.new`, snapshotText(snapshot))
-    yield* files.move(`${place}.new`, place)
+    return sequence(files.write(`${place}.new`, snapshotText(snapshot)), files.move(`${place}.new`, place))
   })
 
 // ---- The workspace opened for a flow
@@ -251,24 +250,49 @@ export interface Workspace {
   readonly graph: WellFormed
 }
 
+/** Why a command is refused before anything else: the folder is not there, is not set up at the top of its repository, or is on no line. */
+export type Opened =
+  | { readonly root: string; readonly main: string }
+  | { readonly refused: "absent" | "not set up" | "no line"; readonly folder: string }
+
+const refusedAt = (refused: "absent" | "not set up" | "no line", folder: string): Opened => ({ refused, folder })
+
+/**
+ * `open` (design, CALCULUS.md section 5): reads the folder the user named and
+ * decides whether it is there, is the top of its repository, is set up, and is
+ * on a line. It gives the folder with every link followed and the line it is
+ * on, or why it is refused.
+ */
+export const open = (folder: string): Flow<Opened, Fault> =>
+  using(Files, (files) =>
+    using(Git, (git) =>
+      decide(files.exists(folder), (there): Flow<Opened, Fault> =>
+        !there
+          ? end(refusedAt("absent", folder))
+          : decide(files.real(folder), (root) =>
+            decide(git.topOf(root), (top) =>
+              decide(top === undefined ? end(undefined) : files.real(top), (realTop) =>
+                decide(files.exists(at(root, PLACES.settings)), (setUp): Flow<Opened, Fault> =>
+                  realTop !== root || !setUp
+                    ? end(refusedAt("not set up", root))
+                    : decide(git.currentLine(root), (main) => end(main === undefined ? refusedAt("no line", root) : { root, main })))))))))
+
 /** The settings and the governing graph as main has them, or why they cannot be used. */
 export const openWorkspace = (root: string, main: string): Flow<Workspace | { readonly refused: readonly Reason[] }> =>
-  Effect.gen(function*() {
-    const files = yield* Files
-    const settingsText = yield* files.read(at(root, PLACES.settings))
-    const graphText = yield* files.read(at(root, PLACES.graph))
-    const registryText = yield* files.read(at(root, PLACES.registry))
-    if (settingsText === undefined || graphText === undefined || registryText === undefined) {
-      return { refused: [{ rule: "terms", where: OWN, says: "the workspace is not set up: the settings, the graph or the registry is missing" }] }
-    }
-    const settings = read(SettingsShape, settingsText)
-    if ("refused" in settings) {
-      return { refused: settings.refused.map((r) => ({ rule: "terms", where: `${PLACES.settings} ${r.at.join(".")}`, says: r.says }) satisfies Reason) }
-    }
-    const verdict = well_formed(graphText, registryText, placesNamedIn((yield* files.read(at(root, settings.value.definition))) ?? ""))
-    if ("no" in verdict) return { refused: verdict.no }
-    return { root, main, settings: settings.value, graph: verdict.yes }
-  })
+  using(Files, (files) =>
+    decide(each([PLACES.settings, PLACES.graph, PLACES.registry], (place) => files.read(at(root, place))), ([settingsText, graphText, registryText]): Flow<Workspace | { readonly refused: readonly Reason[] }> => {
+      if (settingsText === undefined || graphText === undefined || registryText === undefined) {
+        return end({ refused: [{ rule: "terms", where: OWN, says: "the workspace is not set up: the settings, the graph or the registry is missing" }] })
+      }
+      const settings = read(SettingsShape, settingsText)
+      if ("refused" in settings) {
+        return end({ refused: settings.refused.map((r) => ({ rule: "terms", where: `${PLACES.settings} ${r.at.join(".")}`, says: r.says }) satisfies Reason) })
+      }
+      return decide(files.read(at(root, settings.value.definition)), (definition) => {
+        const verdict = well_formed(graphText, registryText, placesNamedIn(definition ?? ""))
+        return end("no" in verdict ? { refused: verdict.no } : { root, main, settings: settings.value, graph: verdict.yes })
+      })
+    }))
 
 export const nodes = (ws: Workspace): readonly Node[] => nodesOf(ws.graph.graph, ws.graph.registry)
 export const vectors = (ws: Workspace): readonly Vector[] => vectorsOf(ws.graph.graph, ws.graph.registry)
@@ -308,24 +332,16 @@ export const watchedPlaces = (ws: Workspace): readonly string[] => {
 // ---- The board
 
 /** The tickets of one lane of a checkout, by name, each read for whether it is the simplest ticket. */
-const laneOf = (folder: string, lane: Lane) =>
-  Effect.gen(function*() {
-    const files = yield* Files
-    const out: TicketOnBoard[] = []
-    for (const file of yield* files.list(at(folder, PLACES.lanes[lane]))) {
-      if (!file.endsWith(".md")) continue
-      const name = file.slice(0, -".md".length)
-      const written = (yield* files.read(at(folder, ticketPath(lane, name)))) ?? ""
-      out.push(fieldsOf(written).get("simplest") === "yes" ? { name, simplest: true } : { name })
-    }
-    return out
-  })
+const laneOf = (folder: string, lane: Lane): Flow<readonly TicketOnBoard[]> =>
+  using(Files, (files) =>
+    decide(files.list(at(folder, PLACES.lanes[lane])), (listed) =>
+      each(listed.filter((file) => file.endsWith(".md")).map((file) => file.slice(0, -".md".length)), (name) =>
+        decide(files.read(at(folder, ticketPath(lane, name))), (written): Flow<TicketOnBoard> =>
+          end(fieldsOf(written ?? "").get("simplest") === "yes" ? { name, simplest: true } : { name })))))
 
 /** The three ticket lanes as a checkout has them; for the board, main's. */
 export const boardOf = (folder: string): Flow<Board> =>
-  Effect.gen(function*() {
-    return { backlog: yield* laneOf(folder, "backlog"), active: yield* laneOf(folder, "active"), done: yield* laneOf(folder, "done") }
-  })
+  decide(each(["backlog", "active", "done"] as const, (lane) => laneOf(folder, lane)), (lanes) => end({ backlog: lanes[0] ?? [], active: lanes[1] ?? [], done: lanes[2] ?? [] }))
 
 /** The lane a ticket lies in, in a checkout, or undefined. */
 export const laneOfTicket = (board: Board, ticket: string): Lane | undefined =>

@@ -1,9 +1,13 @@
 # Design: the computational calculus
 
 **Status**: The rule is the product owner's, 20 November 2026: "all lawful
-flows must go through the calculus", and "we will discover and update". The
-combinators and laws stand. The flow terms of section 5 are corrected as
-scenarios and use find gaps in them.
+flows must go through the calculus", and "we will discover and update". Every
+flow is built from the combinators of section 2, which one module of the kit
+carries (C17 of the computational algorithms page). The build's checks refuse
+a flow built any other way (section 6). A check reads the event log each
+scenario leaves and refuses one the flow terms do not allow (section 8).
+Section 9 lists where the code and the terms differed, and which side was
+corrected.
 
 The page of computational algorithms lists what the build may use. This page
 says how the entries may be combined, what each combination keeps, and writes
@@ -14,13 +18,15 @@ written this way is not allowed.
 
 A **pure term** computes a value and does nothing else. An **effect term**
 reads or changes the world outside the program. Every entry of the prescribed
-set is one or the other.
+set is one or the other, except C4, which wraps one, and C17, which combines
+them.
 
 | Kind | Entries |
 |---|---|
 | Pure | C2 map difference, C3 conjunction, C5 recursion over terms, C6 name resolution, C7 dependency order, C8 rule list, the measure of C9, C14 encoding, and the six helpers |
 | Effect | C1 content addressing (it reads files), C10 the log, C11 the hold, C12 the child process, C13 the merge, C15 create if absent, C16 the clock |
-| Wrapper | C4 the memo, over a pure term |
+| Wrapper | C4 the memo, over a pure term or a check |
+| Combinator | C17, which carries K5 to K8 of section 2 |
 
 ## 2. The combinators
 
@@ -29,32 +35,49 @@ There are eight ways to combine terms, and no others. `p` is a pure term and
 
 | | Written | Meaning | Built from |
 |---|---|---|---|
-| K1 | `p1 ; p2` | Apply `p2` to the value of `p1`. The result is pure | |
-| K2 | `memo(p)` | The value of `p`, kept under the identities of its inputs | C4 |
+| K1 | `p1 ; p2` | Apply `p2` to the value of `p1`. The result is pure | A plain function |
+| K2 | `memo(t)` | The value of `t`, kept under the identities of its inputs. `t` is a pure term, or a check, which gives the same result on the same content (REQ-ALG-004) | C4 |
 | K3 | `all(p…)` | The three-valued conjunction of results | C3 |
 | K4 | `first(rule…)` | The result of the first rule that holds | C8 |
-| K5 | `e1 >> e2` | Do `e1`, then `e2` | |
-| K6 | `read >> decide(p) { case → e }` | Read the workspace, compute a pure value from what was read, and do the effect that value selects | |
-| K7 | `repeat(e, measure, bound)` | Do `e` again while the measure falls and the bound is not reached | C9 |
-| K8 | `held(name, e)` | Do `e` while holding `name`. No other process does so at the same time | C11 |
+| K5 | `e1 >> e2` | Do `e1`, then `e2`. It is associative, so `>>` over a finite list of terms, in the list's order, is K5 too | C17 `sequence`, `each` |
+| K6 | `read >> decide(p) { case → e }` | Read the workspace, compute a pure value from what was read, and do the effect that value selects. What is read may also be the outcome of an effect term that K6 encloses: its value, or the fault it failed with | C17 `decide` |
+| K7 | `repeat(e, measure, bound)` | Do `e` again while the measure falls and the bound is not reached. The measure may be left out, and the bound alone then ends it (C9's `within`, D51) | C9, in C17 `repeat` |
+| K8 | `held(name, e)` | Do `e` while holding `name`. No other process does so at the same time | C11 through the hold service, in C17 `held` |
 
 `note(event)` is the effect of adding one entry to the event log (C10). It
-may follow any effect term.
+may follow any effect term. `end(value)` is the term that does nothing and
+gives a value, and `fault(f)` the term that does nothing and fails with `f`.
+
+C17 is one module of the kit, `src/kit/calculus.ts`. It is the one place a
+flow reaches Effect. It gives:
+
+| Function | What it is |
+|---|---|
+| `sequence(e…)` | K5 over the terms written |
+| `each(values, x → e)` | K5 over a finite list, in its order |
+| `decide(read, x → e)` | K6. `read` is an effect term, and the function from what it gave to the term to do is pure |
+| `outcome(e)` | The read of K6 that gives `e`'s value or its fault |
+| `repeat(state, body, bound, measure?)` | K7. The body gives the state for the next round, or leaves with a value. The state is the only value carried from one round to the next |
+| `held(hold, name, e)` | K8. `hold` is the hold service, which C17 knows only by its shape: a thing that does a term while holding a name, or says another holds it. C17 imports nothing of the services |
+| `end(value)`, `fault(f)` | The two terms that do nothing |
+| `using(service, s → e)` | The term `e` over one of the services of REQ-FLOW-001. It reads nothing and decides nothing |
+
+K1 to K4 are plain functions and are not part of C17.
 
 ## 3. The laws
 
 | | Law | Guard rail or requirement it carries |
 |---|---|---|
 | L1 | A pure term given equal inputs gives an equal value | REQ-ALG laws of each algorithm |
-| L2 | `memo(p)` equals `p` | REQ-ALG-004 |
+| L2 | `memo(t)` equals `t`. The key holds the identity of every input `t` reads, so a check that reads past the identities of the checkout is not kept | REQ-ALG-004 |
 | L3 | `all` gives the same value in any order. `first` does not: its order is part of its definition | REQ-ALG-003, REQ-ALG-010 |
-| L4 | In K6, the inputs of `p` are only values read from the workspace in that same term. Nothing is carried from an earlier step, and nothing is read from the log | Guard rails 3 and 5; REQ-FLOW-003, "reads the workspace and not the event log" |
+| L4 | In K6, the inputs of `p` are only what the user's command gave, what was read in that term or in a term enclosing it, and what the enclosing `repeat` carries. A `repeat` carries only the counts and measures for its bounds, and, for the ending's words, where the run is and where what failed sessions printed is kept (D75, D81). Nothing else passes from one step to the next, and nothing is read from the log | Guard rails 3 and 5; REQ-FLOW-003, "reads the workspace and not the event log" |
 | L5 | Removing every `note` from a term changes no decision it takes and no file it writes outside the log | REQ-FLOW-007 |
-| L6 | Every `repeat` ends within its bound | REQ-PARAM-003 |
+| L6 | Every `repeat` ends within its bound. The round of `build` is bounded by the run's limit of minutes; where the settings set none, REQ-PARAM-003 sets none, and the round goes again only while main has moved. The `steps` of an inner workflow follow the graph's terms (C5), and C6 refuses a name that leads back to itself, so they end | REQ-PARAM-003 |
 | L7 | Two terms held under one name never overlap, and a hold ends when its process ends | REQ-FLOW-003 |
 | L8 | Create if absent, done twice, changes nothing the second time | REQ-FLOW-002 |
-| L9 | A value of the clock enters only a bound and a `note`. It enters no identity and no other decision | REQ-ALG-001 |
-| L10 | A session and a check command are effect terms whose only result is the workspace after them. No value is returned from one to the next | REQ-FLOW-005, "nothing passes from one session to the next except the workspace" |
+| L9 | A value of the clock enters only a bound, a `note`, a run's id, a ticket's name and the simplest ticket's `written` field (D35, D59). So it decides the order in which `take_up` takes tickets by name (H2), and reaches one content identity: that of the simplest ticket's text, which its name takes. It enters no other decision and no other identity | REQ-ALG-001 |
+| L10 | A session and a check command are effect terms. Beside the workspace after it, a session gives its outcome (C12) and what it printed, and a check gives its result. These enter only the step they are in: its decisions on that session or check, the log, and the files of what was printed and found. No value passes from one session to the next | REQ-FLOW-005, "nothing passes from one session to the next except the workspace" |
 | L11 | An effect term may be cut off after any effect. A run started on the workspace it left reaches the end the uncut term would have reached | REQ-FLOW-005, "the next attempt and the next run judge them as they stand"; scenarios S2 and S3 |
 
 ## 4. The business algorithms as pure terms
@@ -63,7 +86,7 @@ may follow any effect term.
 |---|---|
 | `well_formed` | `decode ; resolve names ; order` (C14 ; C6 ; C7, over C5) |
 | `applies` | `all(condition results)` |
-| `passes` | `memo(all(check results, verdict, answer))` |
+| `passes` | `all(check results, verdict, answer)`. The verdict and the answer are each read under the identities they were given on (C4, `standing`) |
 | `open` | `not passes`, with C2 for what changed |
 | `next` | `order(vectors) ; first open and applying` |
 | `brief` | C5 over the vector, with C2 for what changed |
@@ -75,89 +98,198 @@ may follow any effect term.
 
 ## 5. The flows as effect terms
 
-`snapshot` is the reading of a checkout: identities (C1) and check results.
+`snapshot` is the reading of a checkout: identities (C1) and check results,
+each `memo(check)` in the check runner (C4). Reading it keeps it as the record `show` reads (D74). `commit` makes no commit
+where nothing changed, and is noted where it makes one, but in set-up, which
+notes itself first. `end stopped` and `end waiting` name the vector of the
+step they end in. Every command but set-up begins with `open`, which gives
+the folder and the line it is on to the rest of the term. The library turns
+the workspace the user names into a folder, gives the command's term its
+services, runs it and puts its ending in words. It reads and decides nothing
+itself.
 
 ```
-set-up   = read the repository the folder lies in >> decide(where the folder lies) {
+open     = read the folder >> decide(it is there, is the top of its repository, is set up, and is on a line) {
+             no → end refused }
+
+set-up   = read the method at the place the library gives >> decide(it is there) { no → fault }
+           >> repeat(read the parent, measure = the path's length, bound = its depth)
+             to the nearest folder that is there
+           >> read the repository that folder lies in >> decide(where the folder lies) {
              below its top → end refused, naming the repository
              in none       → make the folder >> make the repository >> set-up'
              its top       → set-up' }
 
-set-up'  = decide(an existing system is there) {
-             yes → create(definition naming its places) >> create(the first ticket)
-             no  → create(definition) }
-           >> install the method >> create(each framework file) >> commit >> note
+set-up'  = read the line the folder is on >> decide(there is one) { no → fault }
+           >> create(definition, naming an existing system's places where there is one)
+           >> install the method >> create(each framework file)
+           >> each agent file: read >> decide(what it holds) {
+                nothing         → create(it)
+                not the block   → add the block
+                the block       → report it }
+           >> decide(an existing system is there) { yes → create(the first ticket) }
+           >> commit >> note(set-up) >> note(commit made, where it made one)
 
-run      = decide(the log is there) { no → say so >> start one }
-           >> read main >> decide(well_formed) {
+run      = open >> read whether the log is there >> note(run started, saying so where it is not)
+           >> decide(outcome(run')) {
+                fault → note(run ended) >> end refused (D75)
+                ended → note(run ended) >> end }
+
+run'     = read main >> decide(well_formed) {
              no  → end refused
-             yes → commit main >> read board >> decide(take_up) {
-               none     → end refused
-               simplest → create(the simplest ticket) >> build(it)
-               ticket   → build(it) }}
+             yes → read the holds >> decide(a ticket is held) {
+                     no → commit main >> decide(unresolved) { files → end refused } }
+                   >> read board >> decide(take_up, with main taken as done) {
+                     none, no ticket active and none named → read snapshot of main
+                          >> decide(take_up, with done on main) { as below }
+                     none     → end refused
+                     simplest → create(the simplest ticket) >> commit >> build(it)
+                     ticket   → build(it) }}
 
-build(t) = held(t,
-             pull >> commit what an interrupted step left >> merge main in
-             >> repeat(vector, measure = open vectors, bound = the run's limits)
-             >> read snapshot >> decide(done) {
-                  yes → merge into main >> end done
-                  no  → end stopped })
+build(t) = decide(outcome(held(t,
+             decide(t lies in the backlog) { yes → move it to the active lane >> commit >> note(ticket pulled) }
+             >> make the checkout >> commit what an interrupted step left
+             >> decide(unresolved) { files → end stopped }
+             >> take-in(t) >> repeat(round(t), bound = the run's limit of minutes)))) {
+               another run holds t → end refused
+               ended               → end }
 
-vector   = read snapshot >> decide(next) {
-             none → leave the repeat
-             v    → decide(v's function) {
-                      one session → repeat(step(v), measure = progress, bound = v's attempts)
-                      inner terms → repeat(vector among them, measure = open inner vectors, bound = the run's limits) }}
+take-in(t) = decide(the user edited t on main) { yes → take t as main has it >> commit }
+             >> merge main in >> decide(merged) {
+                  conflict → note(main taken in) >> end stopped
+                  refused  → end stopped
+                  yes      → note(main taken in) }
+             >> read board >> decide(t lies in the active lane on main) { no → end stopped }
 
-step(v)  = decide(a working session is needed) {
-             yes → session(work) >> keep what it printed >> read snapshot >> decide(trespass) {
-                     files → commit >> end stopped }}
-           >> decide(an evaluation is needed) {
-             yes → session(evaluation) >> keep what it printed >> read snapshot >> decide(trespass) {
-                     files → commit >> end stopped }}
-           >> read snapshot >> write what the checks found >> decide(passes, asks the user) {
-                ask    → write question >> commit >> end waiting
-                closed → commit
-                open   → commit }
-           each branch followed by note
+round(t) = steps(the governing graph) >> decide(done) {
+             no  → end stopped
+             yes → read the branch >> decide(it holds all of main) {
+                     no  → take-in(t) >> go round again
+                     yes → decide(t lies in the active lane of the branch) { yes → move it to done >> commit }
+                           >> merge into main >> decide(merged) {
+                                conflict or refused → end stopped
+                                yes                 → note(ticket merged) >> end done }}}
 
-  keep what it printed: written whether the session returned or failed (D81).
+steps(w) = repeat(vector(w), measure = open vectors and attempts left,
+                  bound = each vector's attempts and the run's limits)
 
-answer   = held(ticket, read what the last run found >> read identities >> decide(asking, and
-             the identities are those the record holds) {
-               no → end refused
-               v  → write answer on them >> commit >> write what the last run found, with the answer
-                    >> note })
+vector(w) = read snapshot >> decide(next among the vectors of w) {
+              none → leave, with the snapshot
+              v    → step(v) >> decide(how it ended) {
+                       closed            → again
+                       asks              → end waiting
+                       stopped, or ended → end
+                       failed            → decide(within v's attempts) { yes → again; no → end stopped }
+                       open              → decide(progress, within v's attempts) { yes → again; no → end stopped }}}
 
-show     = read board >> read git's lines and merges >> read what the last run found
-           >> read log (one fold) >> stands >> print
+step(v)  = read snapshot >> decide(an outcome cannot be run, on an asset that is there) { yes → end stopped }
+           >> decide(a working session is needed) {
+                yes → each part of v's function, in the order written (C5, C6): decide(the part) {
+                        a session  → session(work, v)
+                        a workflow → steps(it) >> decide(how they ended) { ended → end } }}
+           >> decide(v declares an evaluation, and a session worked or no verdict stands) {
+                yes → session(evaluation, v) >> read whether it wrote the verdict >> decide(it did) {
+                        yes → read snapshot >> write the identities the verdict is given on
+                        no  → note(verdict not written) }}
+           >> read snapshot >> write what the checks found >> each check: note(check passed or not)
+           >> decide(passes, asks the user) {
+                cannot → commit >> note(vector left open) >> end stopped
+                closed → commit >> note(vector closed) >> end closed
+                ask    → write question >> commit >> note(user asked) >> end asks
+                open   → commit >> note(vector left open) >> end open }
 
-registry = read registry >> print
+session(k, v) = decide(a limit of the run is reached) { yes → commit, where a part of the step ran before it >> end stopped }
+           >> write the brief >> note(session started) >> read the protected files
+           >> session(k) >> keep what it printed (D81) >> read the protected files
+           >> note(session returned or failed) >> decide(trespass, its outcome) {
+                files  → commit >> end stopped
+                failed → commit >> end failed }
 
-ticket   = create(ticket file)
+answer   = open >> read main >> decide(well_formed) { no → end refused }
+           >> decide(the answer is no, with no reason) { yes → end refused }
+           >> read board >> decide(the ticket is active) { no → end refused }
+           >> read whether its checkout is there >> decide(it is) { no → end refused }
+           >> decide(outcome(held(ticket,
+                read what the last run found >> read identities >> decide(asking, and
+                the identities are those the record holds) {
+                  no → end refused
+                  v  → each vector it is written for: write answer on them >> note(answer written)
+                       >> commit >> write what the last run found, with the answer
+                       >> decide(the answer is yes) { yes → note(vector closed) } }))) {
+                another run holds the ticket → end refused
+                ended                        → end }
+
+show     = open >> read main >> decide(well_formed) { no → end refused }
+           >> read board >> read git's lines and merges
+           >> each active ticket: read what the last run found >> read what its branch changed
+           >> each done ticket: read what its merge brought
+           >> read log (one fold) >> stands
+
+registry = open >> read main >> decide(well_formed) { no → end refused; yes → end(its registry) }
+
+ticket   = open >> decide(words are given) { no → end refused }
+           >> read the identity of its text, and the clock >> create(ticket file)
 ```
 
-Every run ends at exactly one `end`: done, waiting, stopped or refused.
+Every run ends at exactly one `end`: done, waiting, stopped or refused. The
+program prints what `show` and `registry` give.
+
+Where a fault is decided (D75, D81). Each `repeat` of a run decides on the
+outcome of its body. A fault met inside `steps` or `round` ends the run as
+stopped, naming the vector of the state that repeat carries, with the places
+of what failed sessions printed; where the state names no vector yet, the
+run is refused. Only a fault met outside every repeat reaches `run`, which
+ends refused. A step decides on the outcome of what follows a session that
+failed, so a later fault in that step loses no place. The state of a run,
+its sessions and minutes, the attempts at each vector, the last vector and
+the places, passes into `step` and into the `steps` of an inner workflow, and
+comes back out with their ending. So the run's limits count the sessions of
+inner workflows too (REQ-PARAM-003).
+
+Where a limit is read. A step reads both of the run's limits before a
+session (D67). The round of `build` reads the limit of minutes before it goes
+again. A limit reached ends the run as stopped, naming the limit, and the
+last vector of the state where it names one. The round starts no session, so a limit of sessions does
+not bound it: a run at its last session whose work is done is merged.
 
 ## 6. What this adds to the checks
 
 The checks of the computational algorithms page establish that each module
-names entries of the set. These would establish the calculus:
+names entries of the set. These establish the calculus:
 
-| Check | Law |
-|---|---|
-| A pure module imports no effect entry | L1 |
-| The log service has no reader in any flow but `show` | L4, L5 |
-| A flow keeps no value in a variable outside one step, but the run's counts for its bounds | L4 |
-| The clock is imported only by the modules that set a bound or write a note | L9 |
+| Check | Law | Built |
+|---|---|---|
+| A pure module imports no effect entry | L1 | As the algorithms' imports are checked |
+| The log service has no reader in any flow but `show` | L4, L5 | Not by this ticket |
+| A flow is written in the terms of C17 alone, and keeps no value in a variable or an object that changes | L4 | The check of the computational algorithms page, section 6, on how a flow is written |
+| The clock is imported only by the modules that set a bound or write a note | L9 | As D59 confines it |
 
-The first two can be checked from imports now. The third needs a rule on how
-flows are written, and is the one that needs your decision.
+A flow, here, is every module of `src/flows/`. It imports nothing of Effect,
+and no kit module whose value changes after it is made: C4 alone is one, and
+only the check runner and `standing` use it. It has no generator, `async` or
+`await`, promise, `.pipe`, loop statement, `let` or `var`, assignment after a
+declaration, or call that changes an array, map, set or object in place. Each
+of these can be refused from a flow's imports or from one line of its text.
+Without them, a flow sequences, decides and holds only through C17. It
+repeats only through `repeat` or by calling a flow function again, and a
+value passes from one round to the next only as the state of `repeat` or as
+an argument of that call.
+
+What this does not catch, and is left to the evaluation of the code:
+
+- A flow function that calls itself, directly or through others, outside
+  `repeat`. The one lawful kind is the `steps` of an inner workflow, which
+  ends (L6). Nothing read from a flow's text tells it from a call that repeats
+  with no bound, and the flows need it, so the check does not refuse it.
+- A conditional expression, in a pure term, that gives one effect term or
+  another from a value no `decide` read.
+- A decision in the library. The library imports Effect to run a term, so the
+  check of a flow cannot be put on it.
 
 ## 7. The scenarios traced through the terms
 
-Each scenario was read against section 5, by hand. This is a reading, not a
-run: no scenario has been executed against the terms.
+Each scenario was read against section 5, by hand. Section 8's check now runs
+the log of each scenario against the terms.
 
 | Scenario | The term and law that carry it | In the first draft |
 |---|---|---|
@@ -165,35 +297,107 @@ run: no scenario has been executed against the terms.
 | S2 interrupt and resume | L11, L7; `build` commits what the cut-off step left | The law was missing |
 | S3 no event log | L5; `run` says the log is not there and starts one | That branch was missing |
 | S4 three changes | `passes` holds an answer only on the identities it was given on; `show` names what each ticket changed from git | `show` did not read git |
-| S5 a step that does not close | The inner `repeat` on one vector, by `progress` and the vector's attempts | One loop stood for two |
-| S6 second graph, registry, inner workflow | `well_formed` refuses; `registry`; the `inner terms` branch of `vector` | `registry` and inner terms were missing |
-| S7 a session writes outside its vector | `decide(trespass)` in `step` | Covered |
+| S5 a step that does not close | The `open` branch of `vector`, by `progress` and the vector's attempts | One loop stood for two |
+| S6 second graph, registry, inner workflow | `well_formed` refuses; `registry`; the workflow part of `step` | `registry` and inner terms were missing |
+| S7 a session writes outside its vector | `decide(trespass)` in `session` | Covered |
 | S8 an existing system | The first branch of `set-up`; the rest is the graph's data | That branch was missing |
 | S9 build again | The `simplest` branch of `run` | That branch was missing |
 | S10 two agents | No term: which agent is a setting read by `session` | Covered |
 | S11 two tickets at once | Not covered. It is deferred with its requirement, and `collides` is not written as a term | Not covered |
 | S12 the life of one ticket | `run` and `answer` again; `show` reads git for a withdrawn ticket's branch | `show` did not read git |
 
-The eight combinators were enough for every repair. The flow terms were not:
-six of the twelve scenarios found something missing in them.
+## 8. The check of the event log
 
-## 8. How it would be validated by running
+The terms of section 5 allow some orders of `note` and refuse the rest. A
+check in the tests reads the log each scenario leaves and refuses one they do
+not allow. The scenario driver applies it to the log of every workspace it
+makes, before it removes the workspace's folder, so a scenario whose log is
+refused fails. A test of its own gives the check a log with one entry out of
+order, and the check refuses it.
 
-The scenario tests already run each scenario and leave an event log. Each
-flow term of section 5 can be read as a grammar over the events of that log:
-which event may follow which. A check then reads the log each scenario leaves
-and refuses one the grammar does not allow. That is not built.
+Every entry a run adds names the run by its id (`run`). Today only some of
+them do; the code is corrected to name it in all. The entries that name no run
+are set-up's and the answers'. These never overlap: an answer holds its
+ticket, and set-up writes before any run. Two runs started in the same
+millisecond share an id (D75), and the check refuses a log where they did. An
+entry the check cannot read is passed over, as the log service passes over it
+(REQ-FLOW-007).
 
-## 9. Where the code as built does not fit
+A step's entries are those of a session, a check, a verdict not written, a
+vector closed or left open, the user asked, and a commit made that names a
+vector. The check reads the log in three parts.
 
-Found while writing this page, and not yet repaired:
+1. The entries that name no run form a word of `{ set-up | answer }`.
+2. The entries of one run that are not a step's form a word of `run`.
+3. The step entries of one run that name one vector, taken in their order,
+   form a word of `{ step }`. They lie after that run's first `main taken
+   in`, and before its `ticket merged` or its `run ended`.
+
+```
+set-up  = "set-up" [ "commit made" ]
+answer  = "answer written" { "answer written" } [ "commit made" ] [ "vector closed" ]
+
+run     = "run started" [ "commit made" ] [ "commit made" ] [ pull ] [ build ] "run ended"
+pull    = [ "commit made" ] "ticket pulled"
+build   = [ "commit made" ] ( take-in { take-in } [ last ] | [ "commit made" ] )
+take-in = [ "commit made" ] "main taken in"
+last    = "commit made" | merge
+merge   = [ "commit made" ] "ticket merged"
+
+step    = { session [ "verdict not written" ] | "commit made" } [ judged ]
+session = "session started" ( "session returned" | "session failed" )
+judged  = { "check passed" | "check did not pass" } [ "commit made" ]
+          ( "vector closed" | "vector left open" | "user asked" )
+```
+
+A commit with no closing entry is where git refuses what follows it, and the
+run then ends as stopped. In `take-in`, git would not take main in after the
+branch took the user's edit of the ticket: as the run's first take-in, that
+is the lone commit of `build`'s second branch, and later it is `last`. In
+`round`, git would not merge the branch into main, by a conflict or a
+refusal, after the ticket moved to done: that is `last`.
+
+A term may be cut off after any effect (L11). So the entries of a run may
+also be the start of a word: a run killed at work leaves no `run ended`, and
+a run that met a fault ends with `run ended` straight after the start of a
+word (D75). The last step of each vector in a run may likewise be cut short,
+and so may the last answer.
+
+## 9. Where the code and the terms differed
 
 1. Repaired by D80. `answer` read a snapshot, which ran every check. It now
    reads what the last run found and the identities, and runs no check, as
    section 5 writes it. `show` was repaired before it (D74).
-2. `passes` and `done` are bound to C4 in the code, and `stands`, `next` and
-   `open` name it too. The memo is one map held by the check runner. The page
-   should say whose it is.
-3. The terms of section 5 are written from the requirements and from each
-   module's own list of the entries it uses. They have not been checked line
-   by line against the code.
+2. The memo is the check runner's. One map, held by the check service, keeps
+   each check's result under the identities of what the check reads
+   (`services/checks.ts`). The check that reads main's copy of the ticket
+   reads past them and is not kept. `standing` makes a memo of one entry, so
+   that a verdict or an answer is read only under the identities it was given
+   on. The page put C4 over a pure term alone, where REQ-ALG-004 lets a
+   check's result be used again on the same content. The page is corrected:
+   K2, L2, the reading of `snapshot` and the row of C4 cover a check. The other
+   algorithms that name C4 name it for the results of `passes` they read,
+   directly or through `open`.
+3. The terms of section 5 have been read line by line against the flows of
+   `src/flows/`. Where they differed, this table says which side is
+   corrected.
+
+| Flow | Where they differed | Corrected |
+|---|---|---|
+| Every flow | The code sequences, decides and loops with Effect's generators, `while` and `if`, and keeps the run's state in variables it changes | The code: it is written in C17's terms alone (section 6) |
+| Every flow | A session's outcome and what it printed are decided on and kept, where L10 said a session's only result is the workspace | The page: L10 says where they go |
+| Every flow | A run's state carries where it is and where failed sessions' output is kept, beside its counts (D75, D81) | The page: L4 says what a `repeat` carries |
+| `ticket`, `run` | A ticket's name and a run's id are made from the clock (D35). The simplest ticket's text holds the clock's `written` value, and its name takes the identity of that text (D59). So the clock orders tickets by name and reaches one content identity, where L9 and C16 said it entered no identity and no decision but a deadline | The page: L9 and C16 name both |
+| Every command | The library finds the workspace, and refuses where there is none, where it is not set up at the top of its repository, or where it is on no line. It refuses an answer where the graph is not `well_formed` and a ticket with no words, and reads the method set-up installs. These are decisions on what was read, made outside C17, and no term had them | Both. The page writes them as `open` and as branches of `answer`, `ticket` and `set-up`. The code moves them into `src/flows/`, and the library keeps only what section 5 gives it |
+| `set-up` | The nearest folder there is is found first; a folder on no line is a fault; the first ticket is written after the framework files; an agent file is added to, not only created. The term noted the commit before `note(set-up)`; the code notes set-up first | The page |
+| `run` | Main is not committed while another run holds a ticket (D57), and a merge left unresolved there refuses the run (D47) | The page |
+| `run` | `take_up` reads main's snapshot only where nothing else gives a ticket (D38); the simplest ticket is committed | The page |
+| `run` | A fault ends the run as refused, or stopped where a step has started (D75); no combinator expressed it | The page: K6 reads an effect term's outcome |
+| `build` | It makes the checkout, stops on a merge left unresolved, takes main in again where main moved by the time `done` says yes, and stops where the ticket left the active lane (D47, D48; REQ-FLOW-008) | The page |
+| `build` | A run held by another is refused | The page |
+| `build` | The round that takes main in again reads no limit of the run. A run whose round goes again with no session passes the minutes the settings set (REQ-PARAM-003) | The code: the round is bounded by the run's limit of minutes, read before it goes again (section 5). L6 holds for it |
+| `vector` | Inner terms run inside a step, as parts of its work, not in its place (D65); a failed session is tried again by the bound alone (D51) | The page; K7's measure may be left out |
+| `step` | An outcome that cannot be run stops the step before any session, and again after the last reading (D38); a limit of the run stops it before a session (D67); a verdict not written is noted (D45) | The page |
+| `answer` | It is refused before the hold where a no has no reason, the ticket is not active or has no checkout, and where a run holds the ticket | The page |
+| `show`, `registry` | Each is refused where the graph is not `well_formed`; printing is the program's | The page |
+| Every run | Only the entries `run` adds itself name the run | The code (section 8) |

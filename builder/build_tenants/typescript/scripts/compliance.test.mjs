@@ -79,6 +79,16 @@ const tree = {
   "src/services/mark.ts":
     '/**\n * @uses C2\n * @is REQ-FLOW-001\n */\nimport { a } from "../kit/a.js"\nexport const placed = (word: string, path: string) => word.split("{brief}").join(path + a)\n',
 
+  // The calculus (CALCULUS.md section 6): a flow built with Effect's generator, a flow with a loop
+  // statement, a flow that changes a value after its declaration, and a flow that imports C4.
+  "src/flows/gen.ts":
+    '/**\n * @uses C2\n * @is REQ-FLOW-003\n */\nimport * as Effect from "effect/Effect"\nimport { a } from "../kit/a.js"\nimport type { Flow } from "../services/services.js"\nexport const g = (x: number): Flow<number> =>\n  Effect.gen(function*() {\n    return x + (yield* Effect.succeed(a))\n  })\n',
+  "src/flows/loop.ts":
+    '/**\n * @uses C2\n * @is REQ-FLOW-003\n */\nimport { a } from "../kit/a.js"\nexport const first = (xs: readonly number[]): number | undefined => {\n  for (const x of xs) if (x > a) return x\n  return undefined\n}\n',
+  "src/flows/change.ts":
+    '/**\n * @uses C2\n * @is REQ-FLOW-003\n */\nimport { a } from "../kit/a.js"\nexport const count = (xs: readonly number[]) => {\n  const total = { n: a, seen: [] as number[] }\n  total.n = xs.length\n  total.seen.push(total.n)\n  return total\n}\n',
+  "src/flows/kept.ts": '/**\n * @uses C4\n * @is REQ-FLOW-003\n */\nimport { d } from "../kit/d1.js"\nexport const kept = d\n',
+
   // Comments and strings name nothing: these are no break.
   "src/flows/words.ts":
     '/**\n * @uses C2\n * @is REQ-FLOW-003\n */\nimport { a } from "../kit/a.js"\n// fetch("x") and "git" in a comment\nexport const words = `git could not merge ${a}, and fetch is a word`\n'
@@ -121,7 +131,7 @@ describe("the design's checks (section 6)", () => {
     says('src/algorithms/identity.ts:7, imports "left-pad": only the product\'s own modules and the parts of Effect in section 4 are allowed')
     says('tests/t.test.ts:6, a test imports "left-pad", which is neither the product\'s own nor its test runner')
     says(
-      'src/kit/e.ts:2, the module of C3 imports "effect/Effect"; of the kit only C14, C12, C1, C13, C10, C11, C15 use Effect, each the part that it wraps'
+      'src/kit/e.ts:2, the module of C3 imports "effect/Effect"; of the kit only C14, C12, C1, C13, C10, C11, C15, C17 use Effect, each the part that it wraps'
     )
     says('src/services/s.ts:6, imports "effect/Stream", which section 4 allows in C12 alone')
     says('src/flows/f.ts:7, a flow imports "effect/Layer": a flow is composed from the services and uses no platform module')
@@ -165,11 +175,22 @@ describe("the design's checks (section 6)", () => {
   it("the globals of the platform are used only by the modules that own them", () => {
     says("src/flows/net.ts:8, uses the global fetch, which no module of the product uses")
   })
-  it("the set is the sixteen entries and the six named helpers, each carried out by one module of the kit", () => {
+  it("the set is the seventeen entries and the six named helpers, each carried out by one module of the kit", () => {
     says("src/kit:0, C5 is carried out by no module in the kit")
+    says("src/kit:0, C17 is carried out by no module in the kit")
     for (const h of ["H1", "H2", "H3", "H4", "H5", "H6"]) says(`src/kit:0, ${h} is carried out by no module in the kit`)
     expect(lines.some((l) => l.startsWith("src/kit/clock.ts"))).toBe(false)
-    expect(lines.some((l) => l.includes("C17"))).toBe(false)
+    expect(lines.some((l) => l.includes("C18"))).toBe(false)
+  })
+  it("a flow is written in C17's terms alone: the calculus page's four planted breaks are each refused", () => {
+    says("src/flows/gen.ts:9, a flow is built with a generator: it sequences, decides and holds only through C17")
+    says('src/flows/gen.ts:5, a flow imports "effect/Effect": a flow is composed from the services and uses no platform module')
+    says("src/flows/loop.ts:7, a flow repeats by a loop statement: it repeats only through C17's repeat")
+    says("src/flows/change.ts:8, a flow changes a value after its declaration: it keeps no value that changes")
+    says("src/flows/change.ts:9, a flow changes an array, map, set or object in place: it keeps no value that changes")
+    says("src/flows/kept.ts:5, a flow imports the module of C4, whose value changes after it is made")
+    says("src/flows/hash.ts:7, a flow declares a variable with let or var: it keeps no value that changes")
+    expect(lines.filter((l) => l.startsWith("src/flows/change.ts:7") || l.startsWith("src/flows/loop.ts:6"))).toEqual([])
   })
   it("the clock is read by the module of C16 alone, and no algorithm reads it", () => {
     says("src/flows/late.ts:6, uses the global Date, which only C16 may use")
@@ -189,9 +210,9 @@ describe("the design's checks (section 6)", () => {
 })
 
 describe("this tenant", () => {
-  it("breaks none of the design's checks, against sixteen entries and six helpers", () => {
+  it("breaks none of the design's checks, against seventeen entries and six helpers", () => {
     const got = run()
-    expect(got.stdout).toMatch(/against 16 entries, 6 helpers and \d+ requirements; no break\n$/)
+    expect(got.stdout).toMatch(/against 17 entries, 6 helpers and \d+ requirements; no break\n$/)
     expect(got.status).toBe(0)
   })
 })

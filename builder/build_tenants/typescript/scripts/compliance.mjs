@@ -68,14 +68,15 @@ const KIT_EFFECT = {
   C13: ["effect/Effect", "effect/process/ChildProcessSpawner"],
   C10: ["effect/Effect", "effect/FileSystem"],
   C11: ["effect/Effect", "effect/FileSystem"],
-  C15: ["effect/Effect", "effect/FileSystem"]
+  C15: ["effect/Effect", "effect/FileSystem"],
+  C17: ["effect/Effect"] // the combinators, the one place a flow reaches Effect
 }
 const kitUsers = Object.keys(KIT_EFFECT).join(", ")
 
 // The parts of Effect each layer above the kit may use.
 const LAYER_EFFECT = {
   services: ["effect/Effect", "effect/Context", "effect/Layer", "effect/FileSystem", "effect/process/ChildProcessSpawner"],
-  flows: ["effect/Effect"],
+  flows: [], // a flow reaches Effect through C17 alone (CALCULUS.md section 6)
   library: ["effect/Effect", "effect/Layer", "effect/Path", "@effect/platform-node/NodeServices"],
   programs: ["effect/Effect", "effect/cli", "@effect/platform-node/NodeServices", "@effect/platform-node/NodeRuntime"]
 }
@@ -126,6 +127,29 @@ const PROGRAM_CALLS = new Set(["given", "say"])
 
 // The services of section 4, one for each kind of effect of REQ-FLOW-001.
 const SERVICES = ["Sessions", "Checks", "Files", "Git", "EventLog", "Hold", "Questions"]
+
+// How a flow is written (CALCULUS.md section 6): in C17's terms alone. Each rule
+// is read from one line of a flow's code, its comments and strings blanked.
+const C17_TERMS = /^(sequence|each|decide|outcome|repeat|held|using|end|fault)\(/
+const FLOW_LINE = [
+  { rule: "a flow is built with a generator: it sequences, decides and holds only through C17", code: (line) => /\bfunction\s*\*|\byield\b/.test(line) },
+  { rule: "a flow uses async, await or a promise: it sequences only through C17", code: (line) => /\basync\b|\bawait\b|\bPromise\b|\.then\(/.test(line) },
+  { rule: "a flow combines terms by .pipe: it combines them only through C17", code: (line) => /\.pipe\(/.test(line) },
+  { rule: "a flow repeats by a loop statement: it repeats only through C17's repeat", code: (line) => /\b(for|while)\s*\(|\bdo\s*\{/.test(line) },
+  { rule: "a flow declares a variable with let or var: it keeps no value that changes", code: (line) => /\b(let|var)\s+[\w$[{]/.test(line) },
+  { rule: "a flow changes a value after its declaration: it keeps no value that changes", code: (line) => assigns(line) },
+  {
+    rule: "a flow changes an array, map, set or object in place: it keeps no value that changes",
+    code: (line) => /\.(push|pop|shift|unshift|splice|sort|reverse|fill|copyWithin|set|add|delete|clear)\(|\bObject\.(assign|defineProperty|setPrototypeOf)\b|\bdelete\s+[\w$]/.test(line)
+  }
+]
+// An assignment, or `++` and `--`, anywhere but the one `=` that declares a const or a type at the start of the line.
+const ASSIGNMENT = /(?<![=!<>])=(?![=>])/
+function assigns(line) {
+  const text = line.trim().replace(/^export\s+/, "")
+  const declared = /^(const|type)\s/.test(text) ? text.replace(ASSIGNMENT, " ") : text
+  return ASSIGNMENT.test(declared) || /\+\+|--/.test(declared)
+}
 const isEffect = (spec) => spec === "effect" || spec.startsWith("effect/") || spec.startsWith("@effect/")
 
 // Calls that belong to the lossless encoding (C14) and nowhere else in src.
@@ -495,11 +519,23 @@ for (const [file, m] of modules) {
     let at = 0
     for (const part of parts) {
       const head = /^export const (\w+)\b([\s\S]*?)=>\s*(\S+)/.exec(part)
-      if (head !== null && head[3].startsWith("Effect.") && !/:\s*Flow</.test(head[2])) {
+      if (head !== null && (head[3].startsWith("Effect.") || C17_TERMS.test(head[3])) && !/:\s*Flow</.test(head[2])) {
         fail(file, lineOf(m.text, at), `the flow ${head[1]} is not typed as a Flow, whose type names only the services of section 4`)
       }
       at += part.length
     }
+  }
+
+  // A flow is written in C17's terms alone, imports no kit module whose value
+  // changes (C4), and keeps no value in a variable or an object that changes.
+  if (m.layer === "flows") {
+    for (const { spec, line } of m.imports) {
+      const target = resolveImport(file, spec)
+      if (target !== undefined && entryOf(target) === "C4") fail(file, line, "a flow imports the module of C4, whose value changes after it is made")
+    }
+    m.code.split("\n").forEach((text, i) => {
+      for (const r of FLOW_LINE) if (r.code(text)) fail(file, i + 1, r.rule)
+    })
   }
 
   // The library's public surface holds nothing of Effect in its types.

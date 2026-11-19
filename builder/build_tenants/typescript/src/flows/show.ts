@@ -6,56 +6,62 @@
  * what its merge brought) and one fold of the event log (C10), and hands them
  * to `stands`. It gathers no checkout, so it runs no check and makes no
  * identity, and its git calls read lines and commits alone, so it writes no
- * index of git's (D76). It writes nothing.
+ * index of git's (D76). It writes nothing. Each command begins with `open`
+ * and refuses a graph that is not `well_formed` (design, CALCULUS.md section 5).
  *
- * @uses C3 C4 C8 C10 C13 C14
+ * @uses C3 C4 C8 C10 C13 C14 C17
  * @is REQ-FLOW-001 REQ-ALG-012 REQ-GRAPH-005
  */
-import * as Effect from "effect/Effect"
 import type { Entry } from "../graph/registry.js"
 import { logStep, startOfLog, stands, type Standing, type TicketView } from "../algorithms/stands.js"
 import type { Reason } from "../algorithms/well_formed.js"
+import { decide, each, end, using } from "../kit/calculus.js"
 import { Files } from "../services/files.js"
 import { Git } from "../services/git.js"
 import { EventLog } from "../services/log.js"
 import type { Flow } from "../services/services.js"
 import { logOf } from "./events.js"
-import { boardOf, checkoutOf, lineOf, LINES, openWorkspace, recordIn, type Fault } from "./workspace.js"
+import { boardOf, checkoutOf, lineOf, LINES, open, openWorkspace, recordIn, type Fault, type Opened, type Workspace } from "./workspace.js"
 
 const PREFIX = lineOf("")
 
-export const show = (root: string, main: string): Flow<Standing | { readonly refused: readonly Reason[] }, Fault> =>
-  Effect.gen(function*() {
-    const opened = yield* openWorkspace(root, main)
-    if ("refused" in opened) return opened
-    const ws = opened
-    const git = yield* Git
-    const files = yield* Files
-    const board = yield* boardOf(root)
-    const branches = (yield* git.linesNamed(root, [LINES])).filter((b) => b.startsWith(PREFIX)).map((b) => b.slice(PREFIX.length))
-    const merges = yield* git.mergesOn(root, main)
-    const views = new Map<string, TicketView>()
-    for (const t of board.active) {
-      const checkout = checkoutOf(root, t.name)
-      const has = branches.includes(t.name) && (yield* files.exists(checkout))
-      const snapshot = has ? yield* recordIn(checkout) : undefined
-      const changes = has ? yield* git.changedLines(root, `${main}...${lineOf(t.name)}`) : []
-      views.set(t.name, { ...(snapshot === undefined ? {} : { snapshot }), changes })
-    }
-    for (const t of board.done) {
-      const tip = branches.includes(t.name) ? yield* git.tipOf(root, lineOf(t.name)) : undefined
-      const merge = tip === undefined ? undefined : merges.find((m) => m.parents[1] === tip)
-      const first = merge?.parents[0]
-      const changes = merge === undefined || first === undefined ? [] : yield* git.changedLines(root, first, merge.commit)
-      views.set(t.name, { changes })
-    }
-    const log = yield* (yield* EventLog).fold(logOf(root), startOfLog(), logStep)
-    return stands({ graph: ws.graph, board, branches, views, ...(log === undefined ? {} : { log }) })
+type OpenRefused = Exclude<Opened, { readonly root: string }>
+type View = readonly [string, TicketView]
+
+/** `open`, then main judged `well_formed`, then `then` on the workspace. */
+const opening = <A>(folder: string, then: (ws: Workspace) => Flow<A, Fault>): Flow<A | OpenRefused | { readonly refused: readonly Reason[] }, Fault> =>
+  decide(open(folder), (opened): Flow<A | OpenRefused | { readonly refused: readonly Reason[] }, Fault> =>
+    "refused" in opened ? end(opened) : decide(openWorkspace(opened.root, opened.main), (ws): Flow<A | { readonly refused: readonly Reason[] }, Fault> => ("refused" in ws ? end(ws) : then(ws))))
+
+export const show = (folder: string): Flow<Standing | OpenRefused | { readonly refused: readonly Reason[] }, Fault> =>
+  opening(folder, (ws): Flow<Standing, Fault> => {
+    const { root, main } = ws
+    return using(Git, (git) =>
+      using(Files, (files) =>
+        using(EventLog, (log) =>
+          decide(boardOf(root), (board) =>
+            decide(git.linesNamed(root, [LINES]), (lines) => {
+              const branches = lines.filter((b) => b.startsWith(PREFIX)).map((b) => b.slice(PREFIX.length))
+              const active = each(board.active, (t): Flow<View, Fault> => {
+                const checkout = checkoutOf(root, t.name)
+                return decide(branches.includes(t.name) ? files.exists(checkout) : end(false), (has) =>
+                  decide(has ? recordIn(checkout) : end(undefined), (snapshot) =>
+                    decide(has ? git.changedLines(root, `${main}...${lineOf(t.name)}`) : end([]), (changes) =>
+                      end<View>([t.name, { ...(snapshot === undefined ? {} : { snapshot }), changes }]))))
+              })
+              return decide(git.mergesOn(root, main), (merges) =>
+                decide(active, (activeViews) =>
+                  decide(each(board.done, (t): Flow<View, Fault> =>
+                    decide(branches.includes(t.name) ? git.tipOf(root, lineOf(t.name)) : end(undefined), (tip) => {
+                      const merge = tip === undefined ? undefined : merges.find((m) => m.parents[1] === tip)
+                      const first = merge?.parents[0]
+                      return decide(merge === undefined || first === undefined ? end([]) : git.changedLines(root, first, merge.commit), (changes) => end<View>([t.name, { changes }]))
+                    })), (doneViews) =>
+                    decide(log.fold(logOf(root), startOfLog(), logStep), (logged) =>
+                      end(stands({ graph: ws.graph, board, branches, views: new Map<string, TicketView>([...activeViews, ...doneViews]), ...(logged === undefined ? {} : { log: logged }) }))))))
+            })))))
   })
 
 /** The registry of the governing graph: each graph function by name, with what it needs, produces and is for. */
-export const registryOf = (root: string, main: string): Flow<readonly Entry[] | { readonly refused: readonly Reason[] }, Fault> =>
-  Effect.gen(function*() {
-    const opened = yield* openWorkspace(root, main)
-    return "refused" in opened ? opened : opened.graph.registry.entries
-  })
+export const registryOf = (folder: string): Flow<readonly Entry[] | OpenRefused | { readonly refused: readonly Reason[] }, Fault> =>
+  opening(folder, (ws) => end(ws.graph.registry.entries))
