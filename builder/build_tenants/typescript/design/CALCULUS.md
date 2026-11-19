@@ -78,7 +78,12 @@ may follow any effect term.
 `snapshot` is the reading of a checkout: identities (C1) and check results.
 
 ```
-set-up   = decide(an existing system is there) {
+set-up   = read the repository the folder lies in >> decide(where the folder lies) {
+             below its top → end refused, naming the repository
+             in none       → make the folder >> make the repository >> set-up'
+             its top       → set-up' }
+
+set-up'  = decide(an existing system is there) {
              yes → create(definition naming its places) >> create(the first ticket)
              no  → create(definition) }
            >> install the method >> create(each framework file) >> commit >> note
@@ -104,19 +109,38 @@ vector   = read snapshot >> decide(next) {
                       one session → repeat(step(v), measure = progress, bound = v's attempts)
                       inner terms → repeat(vector among them, measure = open inner vectors, bound = the run's limits) }}
 
-step(v)  = decide(a working session is needed) {
-             yes → session(work) >> read snapshot >> decide(trespass) {
+step(v)  = read snapshot >> decide(the evaluation comes first) { yes → evaluate(v) }
+           >> read snapshot >> decide(a working session is needed) {
+             yes → session(work) >> keep what it printed >> read snapshot >> decide(trespass) {
                      files → commit >> end stopped }}
-           >> decide(an evaluation is needed) {
-             yes → session(evaluation) >> read snapshot >> decide(trespass) {
-                     files → commit >> end stopped }}
+           >> decide(an evaluation is needed) { yes → evaluate(v) }
            >> read snapshot >> write what the checks found >> decide(passes, asks the user) {
                 ask    → write question >> commit >> end waiting
                 closed → commit
                 open   → commit }
            each branch followed by note
 
-answer   = held(ticket, write answer with the identities it is given on >> commit >> note)
+evaluate(v) = session(evaluation) >> keep what it printed >> read snapshot >> decide(trespass) {
+                files → commit >> end stopped }
+
+  the evaluation comes first: v's asset is there, v declares an evaluation, no
+    verdict stands, and no check, standing verdict or standing answer says no
+    (D82).
+  a working session is needed: v's asset is not there, a check says no, a
+    verdict or an answer that stands says no, the ticket is changed, or an
+    asset is changed and v declares no evaluation. A session that failed is
+    not among them (D82).
+  an evaluation is needed: v declares one, and a working session wrote, or no
+    verdict stands and none was made first.
+  keep what it printed: written whether the session returned or failed (D81).
+  A session that fails ends the step as failed; the step is made again within
+    v's attempts.
+
+answer   = held(ticket, read what the last run found >> read identities >> decide(asking, and
+             the identities are those the record holds) {
+               no → end refused
+               v  → write answer on them >> commit >> write what the last run found, with the answer
+                    >> note })
 
 show     = read board >> read git's lines and merges >> read what the last run found
            >> read log (one fold) >> stands >> print
@@ -177,8 +201,9 @@ and refuses one the grammar does not allow. That is not built.
 
 Found while writing this page, and not yet repaired:
 
-1. `answer` reads a snapshot, which runs every check. By section 5 it writes
-   the answer and nothing else. `show` did the same and is repaired.
+1. Repaired by D80. `answer` read a snapshot, which ran every check. It now
+   reads what the last run found and the identities, and runs no check, as
+   section 5 writes it. `show` was repaired before it (D74).
 2. `passes` and `done` are bound to C4 in the code, and `stands`, `next` and
    `open` name it too. The memo is one map held by the check runner. The page
    should say whose it is.
