@@ -10,7 +10,7 @@
  * @is REQ-VERIFY-002
  */
 import { execFile, execFileSync, spawn } from "node:child_process"
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs"
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs"
 import { homedir, tmpdir } from "node:os"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
@@ -68,13 +68,53 @@ export function build(): string {
   return join(out, "src", "programs", "cli.js")
 }
 
-/** The environment of the user's shell: the method's release manager on the path, and git told of no user's settings. */
-function environment(): NodeJS.ProcessEnv {
+/** The product as the user installs it: the command's name, and the folder of the installed command. */
+export interface Installed {
+  readonly cli: string
+  readonly bin: string
+  /** The release it was installed from, and the folder it was installed into. */
+  readonly release: string
+  readonly place: string
+  /** What the install printed. */
+  readonly said: string
+}
+
+/** The words of the install command as the release's instructions give them, from their "Install" section. */
+export function installCommand(instructions: string): readonly string[] {
+  const line = instructions.split("\n").find((l) => /^sh \S*install\.sh /.test(l))
+  if (line === undefined) throw new Error("the instructions give no install command")
+  return line.split(" ")
+}
+
+/**
+ * Builds the release from the source by its one script, into a new temporary
+ * folder, and installs it as its instructions say, into another, outside this
+ * repository: no module the installed program loads can be found in the tenant.
+ */
+export function installed(): Installed {
+  const out = temporary("stdo-builder-release-")
+  execFileSync(process.execPath, [join(tenant, "scripts", "release.mjs"), out], { stdio: "pipe" })
+  const name = readdirSync(out).find((n) => n.startsWith("stdo-builder-"))
+  if (name === undefined) throw new Error("the release script made no release")
+  const release = join(out, name)
+  const place = temporary("stdo-builder-install-")
+  const words = installCommand(readFileSync(join(release, "INSTRUCTIONS.md"), "utf8")).map((w) => w.replace("<release>", release).replace("<folder>", place))
+  const [command = "sh", ...args] = words
+  const said = execFileSync(command, args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] })
+  return { cli: "stdo-builder", bin: join(place, "bin"), release, place, said }
+}
+
+/**
+ * The environment of the user's shell: the method's release manager on the
+ * path, git told of no user's settings and, for an installed product, the
+ * folder of its command first on the path, as its install says.
+ */
+function environment(bin?: string): NodeJS.ProcessEnv {
   const config = join(temporary("stdo-builder-git-"), "gitconfig")
   writeFileSync(config, "")
   const env: NodeJS.ProcessEnv = {
     ...process.env,
-    PATH: `${join(homedir(), ".local", "bin")}:${process.env.PATH ?? ""}`,
+    PATH: `${bin === undefined ? "" : `${bin}:${dirname(process.execPath)}:`}${join(homedir(), ".local", "bin")}:${process.env.PATH ?? ""}`,
     GIT_CONFIG_GLOBAL: config,
     GIT_CONFIG_NOSYSTEM: "1"
   }
@@ -91,14 +131,16 @@ export interface Running {
 export class Workspace {
   readonly root: string
   readonly env: NodeJS.ProcessEnv
-  constructor(readonly cli: string) {
+  /** `cli` is the built program's file, run by node; or, with `bin`, the installed command's name, found on the path. */
+  constructor(readonly cli: string, readonly bin?: string) {
     this.root = temporary("stdo-builder-s-")
-    this.env = environment()
+    this.env = environment(bin)
   }
 
   /** Starts the command-line program with these words, as the user would at a terminal. */
   start(args: readonly string[]): Running {
-    const child = spawn(process.execPath, [this.cli, ...args], { cwd: this.root, env: this.env, stdio: ["ignore", "pipe", "pipe"] })
+    const [command, ...first] = this.bin === undefined ? [process.execPath, this.cli] : [this.cli]
+    const child = spawn(command ?? this.cli, [...first, ...args], { cwd: this.root, env: this.env, stdio: ["ignore", "pipe", "pipe"] })
     let out = ""
     child.stdout.on("data", (d: Buffer) => (out += d.toString()))
     child.stderr.on("data", (d: Buffer) => (out += d.toString()))

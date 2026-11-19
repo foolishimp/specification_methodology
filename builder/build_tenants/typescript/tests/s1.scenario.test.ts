@@ -1,45 +1,62 @@
 /**
  * Scenario S1, set up and build the smallest product, driven only through the
  * command-line program with the stand-in agent, in a new empty folder. Each
- * line of "At the end" is one test.
+ * line of "At the end" is one test. It is run twice: on the program built from
+ * the source, and on the product as a user installs it from its release, by
+ * the one command its instructions give, into a folder outside this repository
+ * (REQ-INTERFACE-003, REQ-VERIFY-002).
  *
  * @uses C14 C5 C6 C7
- * @is REQ-VERIFY-002 REQ-INTERFACE-001 REQ-FLOW-002 REQ-FLOW-003
+ * @is REQ-VERIFY-002 REQ-INTERFACE-001 REQ-INTERFACE-003 REQ-FLOW-002 REQ-FLOW-003
  */
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
+import { execFileSync } from "node:child_process"
 import { readdirSync, readFileSync } from "node:fs"
 import { join } from "node:path"
-import { build, clean, gated, methodGraph, onMain, S1_ASKED, S1_ASSETS, S1_TICKET, s1ToRequirements, temporary, testsPass, until, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
-
-let ws: Workspace
-let ticket = ""
-let second: Said
-let last: Said
-const said: Said[] = []
-let log: LogEntry[] = []
-
-beforeAll(async () => {
-  ws = new Workspace(build())
-  // The code's working session waits, once it has written its files, until the user has asked for the second run.
-  const opens = join(temporary("stdo-builder-gate-"), "open")
-  const fixtures = gated(opens)
-  const before = await s1ToRequirements(ws, fixtures)
-  said.push(...before.said)
-  ticket = before.ticket
-  const third = ws.start(["run", ws.root, "--stand-in", fixtures])
-  await until(() => ws.log().some((e) => e.event === "session started" && e.vector === "write-code" && e.kind === "work"), 60)
-  second = await ws.run(fixtures)
-  write(opens, "")
-  said.push(await third.ended)
-  said.push(await ws.answer("yes"))
-  said.push(await ws.run(fixtures))
-  last = await ws.run(fixtures)
-  log = ws.log()
-}, 180_000)
+import { build, clean, gated, installed, methodGraph, onMain, S1_ASKED, S1_ASSETS, S1_TICKET, s1ToRequirements, temporary, testsPass, until, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
 
 afterAll(clean)
 
-describe("S1 Set up and build the smallest product", () => {
+const programs: readonly (readonly [string, () => { readonly cli: string; readonly bin?: string }])[] = [
+  ["the program built from the source", () => ({ cli: build() })],
+  ["the product installed from its release", installed]
+]
+
+for (const [on, program] of programs) {
+describe(`S1 Set up and build the smallest product, on ${on}`, () => {
+  let ws: Workspace
+  let ticket = ""
+  let second: Said
+  let last: Said
+  const said: Said[] = []
+  let log: LogEntry[] = []
+
+  beforeAll(async () => {
+    const p = program()
+    ws = new Workspace(p.cli, p.bin)
+    // The code's working session waits, once it has written its files, until the user has asked for the second run.
+    const opens = join(temporary("stdo-builder-gate-"), "open")
+    const fixtures = gated(opens)
+    const before = await s1ToRequirements(ws, fixtures)
+    said.push(...before.said)
+    ticket = before.ticket
+    const third = ws.start(["run", ws.root, "--stand-in", fixtures])
+    await until(() => ws.log().some((e) => e.event === "session started" && e.vector === "write-code" && e.kind === "work"), 60)
+    second = await ws.run(fixtures)
+    write(opens, "")
+    said.push(await third.ended)
+    said.push(await ws.answer("yes"))
+    said.push(await ws.run(fixtures))
+    last = await ws.run(fixtures)
+    log = ws.log()
+  }, 180_000)
+
+  it("the user types the command stdo-builder, and it is the one this run uses", () => {
+    const found = execFileSync("sh", ["-c", "command -v stdo-builder || true"], { env: ws.env, encoding: "utf8" }).trim()
+    if (ws.bin === undefined) expect(ws.cli).toMatch(/cli\.js$/)
+    else expect(found).toBe(join(ws.bin, "stdo-builder"))
+  })
+
   it("the user's commands end as the scenario says", () => {
     expect(said.map((s) => s.code), said.map((s) => s.out).join("\n---\n")).toEqual([0, 0, 0, 0, 0, 0, 0, 0, 0])
     expect(said[0]?.out).toContain("is installed and verified")
@@ -131,3 +148,4 @@ describe("S1 Set up and build the smallest product", () => {
     expect(log.filter((e) => e.event === "run ended")).toHaveLength(runs)
   })
 })
+}

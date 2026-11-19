@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "check:compliance": "node scripts/compliance.mjs",
+    "release": "node scripts/release.mjs",
     "check": "pnpm typecheck && pnpm test && pnpm check:compliance"
   },
   "dependencies": {

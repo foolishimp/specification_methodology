@@ -1,0 +1,185 @@
+# STDO Builder: instructions for users
+
+STDO Builder lets you set up a product under a defined method of work and have
+an LLM agent build it. You say what you want in a ticket; the framework walks
+the method's graph one step at a time, starts the agent on each step, checks
+the result against the folder as it is, and asks you where the graph calls
+for your decision.
+
+You need:
+
+- Node.js 24 or later, and git, on your PATH;
+- the method's release manager, `stdo`, on your PATH: set-up uses it to
+  install and verify the method release the product is built under;
+- an LLM agent that runs from the command line. By default this is `claude`
+  (Claude Code). Another is named in the settings file (below).
+
+## Install
+
+The release is a folder, `stdo-builder-<version>-<commit>`. Install it into a
+folder of your choice with one command:
+
+```
+sh <release>/install.sh <folder>
+```
+
+The command `stdo-builder` is then in `<folder>/bin`. Put that folder on your
+PATH, as the install says, so that you can type `stdo-builder` alone:
+
+```
+export PATH="<folder>/bin:$PATH"
+```
+
+Installing writes nothing outside `<folder>`.
+
+## Set up a product
+
+```
+stdo-builder setup <workspace> --name "<a name for the product>"
+```
+
+The workspace is the folder that holds the product: an empty folder, or one
+that holds an existing system, which is left where it is. Set-up puts it under
+git, installs and verifies the method release, and writes:
+
+- the definition file, `stdo_<name>.json`, and
+  `specification/REFERENCE_FRAME_BASIS.md`;
+- `.stdo-builder/settings.json`, `.stdo-builder/graph.json` and
+  `.stdo-builder/registry.json`: which agent works, and the method's graph;
+- a block of the product's commands in `AGENTS.md` and `CLAUDE.md`, so that an
+  agent started in the folder can run them for you.
+
+A file that is there already is left as it is. Set-up asks for nothing else.
+
+## Write a ticket
+
+```
+stdo-builder ticket <workspace> "<what you want, in your own words>"
+```
+
+A ticket is one file in `.ai-workspace/tickets/backlog/`. The first step of a
+run places it: it adds where the work enters the method's graph and whether it
+is small work, and keeps your words as you wrote them. You confirm that.
+
+You do not need a ticket to rebuild what the specification already says: a run
+with no ticket waiting builds the workspace to its specification as it stands.
+
+## Start a run
+
+```
+stdo-builder run <workspace>
+```
+
+A run works on one ticket and goes on without you until it ends, in one of
+four ways, which it tells you in plain words with what you can do next:
+
+- done: the ticket lies in `.ai-workspace/tickets/completed/` and its branch
+  is merged into main;
+- waiting for your answer;
+- stopped: it names the step and why;
+- refused before any step: it says why, for example that a run is already at
+  work, or that there is nothing to build.
+
+All work on a ticket is done on a branch of its own, `stdo/<ticket>`, in a
+checkout at `.stdo-builder/local/checkouts/<ticket>/`. Open that folder to see
+the work while it is under way. Only one run works on a ticket at a time.
+
+## Answer a question
+
+When a run waits, it prints the question, and keeps it in
+`.stdo-builder/local/question.md`. It says what is being decided, the files it
+rests on, and what follows from each answer. Read the files it names, then:
+
+```
+stdo-builder answer <workspace> yes
+stdo-builder answer <workspace> no --reason "<why>"
+```
+
+Then start a run again. An answer stands for the files as they were when you
+gave it; if they change, you are asked again.
+
+## See where the work stands
+
+```
+stdo-builder show <workspace>
+```
+
+For each ticket: its lane, and for an active one what it waits on (your
+answer, to be placed, held up at a step and why, in build, or ready to merge);
+the parts of the product it changed, with how many lines; how its last run
+ended and the sessions it took. The event log is at
+`.stdo-builder/local/events.log`; it says what the framework did, and is never
+the proof of the work. The proof is the folder itself.
+
+## List the registry
+
+```
+stdo-builder registry <workspace>
+```
+
+The graph functions the graph may use, each with what it needs, what it
+produces and what it is for. You may put another graph and registry in place
+of the method's, in `.stdo-builder/graph.json` and
+`.stdo-builder/registry.json`; a run refuses a graph that is not well formed,
+and says why.
+
+## When a run stops
+
+- A step could not close after the attempts the graph allows: the run names
+  the checks that did not pass and where what they found is kept. Change what
+  needs changing, by hand or by editing the ticket to give direction, and
+  start a run again. Nothing is undone for you, and nothing is put back.
+- A session changed files it may not: the run names them. Put any of them
+  right if you want, then accept them as they now stand with
+  `stdo-builder answer <workspace> yes`, and start a run again.
+- git could not merge a file: resolve it where the run says, commit there,
+  and start a run again.
+
+To withdraw a ticket, delete its file on main. To put one back, move it to the
+backlog. To change what you asked, edit the ticket on main; you are asked to
+confirm its placing again.
+
+## The settings
+
+`.stdo-builder/settings.json` says which agent does each step's work and each
+evaluation:
+
+```
+{
+  "definition": "stdo_<name>.json",
+  "agents": { "claude": ["claude", "-p", "Read the brief at {brief}. ..."] },
+  "work": "claude",
+  "evaluation": "claude"
+}
+```
+
+`agents` gives each agent's command; `{brief}` is replaced by the path of the
+brief the framework writes for the session, or the path is added at the end.
+`work` and `evaluation` name the agent for all work and for all evaluations;
+`vectors` may name another for one step, as
+`"vectors": { "write-code": { "evaluation": "other" } }`.
+
+## Trying it without an agent: the stand-in
+
+A run can be made with a stand-in agent that writes fixed files and calls no
+language model:
+
+```
+stdo-builder run <workspace> --stand-in <fixtures>
+```
+
+The fixtures folder holds, for each step and kind of session
+(`work` or `evaluation`), a folder `<fixtures>/<step>/<kind>/` with:
+
+- `files/...`: files written into the ticket's checkout at the same paths;
+- `append`: text added to the end of the file the step produces (for the
+  placing step, the ticket);
+- `seconds`: how long the session goes on after writing;
+- `gate`: the path of a file the session waits for before it returns.
+
+A step and kind with no folder is a session that cannot be started.
+
+## What the commands exit with
+
+0: done, or waiting for your answer. 1: stopped. 2: refused, or the command
+was not given what it needs. 4: the workspace could not be read or written.
