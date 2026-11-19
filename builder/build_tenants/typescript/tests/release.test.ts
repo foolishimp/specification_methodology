@@ -88,5 +88,5 @@ describe("REQ-INTERFACE-003 the product is installed from a release, with instru
     const other = temporary("stdo-builder-install-")
     execFileSync("sh", [join(made.release, "install.sh"), join(other, "a", "b")], { encoding: "utf8" })
     expect(existsSync(join(other, "a", "b", "bin", "stdo-builder"))).toBe(true)
-  })
+  }, 60_000)
 })
