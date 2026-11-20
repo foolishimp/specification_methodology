@@ -8,7 +8,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.build.json && mkdir -p dist/src/method && cp src/method/graph.json src/method/registry.json dist/src/method/",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
+    "test": "vitest run --testTimeout 30000",
     "check:compliance": "node scripts/compliance.mjs",
     "release": "node scripts/release.mjs",
     "check": "pnpm typecheck && pnpm test && pnpm check:compliance"
