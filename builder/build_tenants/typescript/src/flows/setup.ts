@@ -130,6 +130,7 @@ export const definitionOf = (name: string, label: string, release: Release, syst
   })
 }
 
+/** The page on how work is done. The method's bootstrap block sends an agent here; a session with a packet stays with the packet (D106). */
 const FRAME = `# How work on this product is done and accepted
 
 Work on this product is done by STDO Builder, under the governing graph at
@@ -137,6 +138,9 @@ Work on this product is done by STDO Builder, under the governing graph at
 where the agent can be in the work and where it can go next. A vector is closed
 when its checks pass against the workspace as it is now. Where the graph calls
 for a decision, the user makes it with the product's command for an answer.
+
+A session started with an activation packet takes its frame and its basis from
+that packet, and reads of the method only the sections the packet names.
 
 The framework's own record is its event log, at \`${PLACES.log}\`, outside the
 history. It records the framework's events and is never proof of the work.

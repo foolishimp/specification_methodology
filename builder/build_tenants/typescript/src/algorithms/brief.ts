@@ -10,9 +10,13 @@
  *
  * Both kinds of packet say whether the ticket was confirmed as small work:
  * placed as small, with the user's answer of yes on the placing standing
- * (REQ-FLOW-004). For small work they say that the asset is to cover what the
- * ticket asks and no more, and that it is judged on that alone. The packet for
- * placing the ticket says nothing of it, since that session decides it (D101).
+ * (REQ-FLOW-004). For small work they say that the asset holds no part the
+ * ticket does not ask for, and that such a part is a ground for no (D105). The
+ * packet for placing the ticket says nothing of it, since that session decides
+ * it (D101).
+ *
+ * Of the method, a packet admits only the sections its frame names, and gives
+ * where the release is installed only then (D103, D104).
  *
  * Both give what the graph says the asset must be: its results, its checks and
  * the checks of other vectors that run or read it (D96, D98). A working packet
@@ -227,8 +231,8 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
   }
 }
 
-/** What a brief says of small work: whether the ticket was confirmed as such, and for small work what the asset is to cover. */
-export const SMALL = "- work: confirmed as small work. The asset is to cover what the ticket asks and no more, and it is judged on that alone."
+/** What a brief says of small work: whether the ticket was confirmed as such, and for small work what the asset holds and what is a ground for no (D105). */
+export const SMALL = "- work: confirmed as small work. The asset holds what the ticket's work needs and no part the ticket does not ask for; a part it does not ask for is a ground for no."
 export const NOT_SMALL = "- work: not confirmed as small work."
 
 /** Names joined as a person writes a list: "a, b and c". */
@@ -242,15 +246,20 @@ export function lines(b: Brief): readonly string[] {
   const work = b.kind === "work" ? b : undefined
   const frame = b.frame === undefined ? "- frame: none declared in the graph for this session." : `- frame: ${b.frame.name}, revision ${b.frame.revision}.`
   const ticket = b.ticket === undefined ? [] : [`- ticket: ${b.ticket.place}${b.ticket.changed === true ? " (changed)" : ""}`]
-  // Where the release could not be found on this machine, the packet says so and points to no section of it (D100).
+  // A frame that names no term of the method gets the release by its identity alone (D104). Where it names terms
+  // and the release could not be found on this machine, the packet says so and points to no section of it (D100).
+  const terms = b.frame?.method ?? []
+  const sections = release?.path === undefined ? [] : terms
   const basis = [
     `- definition: ${places.definition}`,
     release === undefined
       ? "- method release: none named in the definition file."
+      : terms.length === 0
+      ? `- method release: ${release.uri}, manifest sha256 ${release.manifest}.`
       : release.path === undefined
       ? `- method release: ${release.uri}, manifest sha256 ${release.manifest}. It could not be found on this machine, so judge by this packet alone.`
       : `- method release: ${release.uri}, manifest sha256 ${release.manifest}, installed at "${release.path}"`,
-    ...(release?.path === undefined ? [] : (b.frame?.method ?? []).map((m) => `- method term ${m.term}: section "${m.section}" of ${m.file} in the method release.`))
+    ...sections.map((m) => `- method term ${m.term}: section "${m.section}" of ${m.file} in the method release.`)
   ]
   const results = b.result.map((r) => `- result: ${r}`)
   const checks = b.checks.map((c) => `- check "${c.name}": yes where ${c.yes}.`)
@@ -267,7 +276,8 @@ export function lines(b: Brief): readonly string[] {
     ? `at most ${limits.minutes} minutes`
     : undefined
   const fenced = `- must not change: ${b.guarded.join(", ")}; nor the tickets in ${listed(places.lanes)} that were there at the start${work?.ownTicket === true ? ", but for the ticket above" : ""}.`
-  const exclusions = `- do not read: the framework's installation, ${places.graph}, ${places.registry}, ${places.settings} and the event log; nor any of the method but the release named above.`
+  // Of the method, the packet admits the sections it names and nothing else (D103).
+  const exclusions = `- do not read: the framework's installation, ${places.graph}, ${places.registry}, ${places.settings} and the event log; nor anything of the method${sections.length === 0 ? "" : " but the sections named in this packet"}.`
   const evidence = "- evidence: the files of this folder. The event log is no evidence."
   const run = limit === undefined ? "- run: the settings set no limit on a run." : `- run: ${limit}, as the settings set.`
   const small = b.small ? SMALL : NOT_SMALL

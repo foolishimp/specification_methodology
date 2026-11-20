@@ -119,6 +119,11 @@ describe(`S1 Set up and build the smallest product, on ${on}`, () => {
     }
   })
 
+  it("REQ-FLOW-002: the page on how work is done says that a session started with an activation packet takes its frame and its basis from that packet (D106)", () => {
+    const page = ws.git(["show", "main:specification/REFERENCE_FRAME_BASIS.md"]).replace(/\s+/g, " ")
+    expect(page).toContain("A session started with an activation packet takes its frame and its basis from that packet, and reads of the method only the sections the packet names.")
+  })
+
   it("the ticket lies in the done lane on main, and its branch is merged", async () => {
     expect(ws.board()).toEqual({ backlog: [], active: [], done: [ticket] })
     expect(ws.git(["show", `main:.ai-workspace/tickets/completed/${ticket}.md`])).toContain(S1_TICKET)
@@ -126,13 +131,13 @@ describe(`S1 Set up and build the smallest product, on ${on}`, () => {
     expect(ws.git(["rev-list", "--merges", "main"]).trim().split("\n")).toHaveLength(1)
   })
 
-  it("REQ-ALG-007 acceptance 1: every brief once the placing is confirmed names the work as small and says the asset covers what the ticket asks and no more", () => {
+  it("REQ-ALG-007 acceptance 1: every brief once the placing is confirmed names the work as small, says the asset holds no part the ticket does not ask for, and that such a part is a ground for no", () => {
     const folder = ws.checkout(ticket, ".stdo-builder", "local", "briefs")
     const briefs = readdirSync(folder).filter((f) => f.endsWith(".md")).sort()
     const graph = methodGraph()
     const sessions = graph.graph.vectors.flatMap((v) => [`${v.name}.work.md`, ...(v.evaluation === undefined ? [] : [`${v.name}.evaluation.md`])]).sort()
     expect(briefs).toEqual(sessions)
-    const small = "- work: confirmed as small work. The asset is to cover what the ticket asks and no more, and it is judged on that alone."
+    const small = "- work: confirmed as small work. The asset holds what the ticket's work needs and no part the ticket does not ask for; a part it does not ask for is a ground for no."
     for (const b of briefs) {
       const said = readFileSync(join(folder, b), "utf8").split("\n")
       // The placing's own session decides whether the work is small, so its brief says nothing of it (D101).
@@ -158,10 +163,15 @@ describe(`S1 Set up and build the smallest product, on ${on}`, () => {
         const frame = kind === "work" ? v.frames?.work : v.frames?.evaluation
         expect(said, b).toContain(`- frame: ${frame?.name ?? ""}, revision ${frame?.revision ?? 0}.`)
         expect(said, b).toContain(`- definition: ${definition}`)
-        expect(said, b).toContain(`- method release: ${RELEASE.uri}, manifest sha256 ${RELEASE.manifest}, installed at "${release}"`)
+        // Only a frame that names terms of the method gives where the release is, and admits those sections alone (D103, D104).
+        const named = (frame?.method ?? []).length > 0
+        expect(said, b).toContain(named
+          ? `- method release: ${RELEASE.uri}, manifest sha256 ${RELEASE.manifest}, installed at "${release}"`
+          : `- method release: ${RELEASE.uri}, manifest sha256 ${RELEASE.manifest}.`)
         const starts = (prefix: string): readonly string[] => said.filter((l) => l.startsWith(prefix))
         expect(starts("- ticket: "), b).toHaveLength(1)
         expect(starts("- do not read: ")[0], b).toContain(".stdo-builder/graph.json")
+        expect(starts("- do not read: ")[0], b).toMatch(named ? /; nor anything of the method but the sections named in this packet\.$/ : /; nor anything of the method\.$/)
         expect(starts("- must not change: ")[0], b).toContain(definition)
         expect(starts("- write: "), b).toHaveLength(1)
         expect(starts("- decision: "), b).toHaveLength(1)

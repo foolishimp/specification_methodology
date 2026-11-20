@@ -145,9 +145,10 @@ What a session is given for a step: the activation packet of the reference
 frame the vector declares for that kind of session (REQ-GRAPH-002). It holds
 the minimum that section 11 of the method's REFERENCE_FRAME standard sets. The
 method release is given by the exact identity the definition file selects,
-and by the path where the method keeps it installed. The brief is sufficient:
-a session needs to read nothing of the framework, of the graph or of the
-method outside that release to do its work. It holds:
+and, where the frame names terms of the method, by the path where the method
+keeps it installed. The brief is sufficient: a session needs to read nothing
+of the framework, of the graph or of the method outside the sections it names
+to do its work. It holds:
 
 - **The frame and its closed result.** The frame's name and revision. For a
   working session: the asset to produce, and that the checks judge what it
@@ -158,13 +159,15 @@ method outside that release to do its work. It holds:
   the reason. Cannot: the session could not judge, the findings say why, and
   the run stops for the user. For both, but for placing the ticket, whose
   session decides it: whether the ticket was confirmed as small work
-  (REQ-FLOW-004). For small work the brief says that the asset is to cover
-  what the ticket asks and no more, and that it is judged on that alone.
+  (REQ-FLOW-004). For small work the brief says that the asset holds what the
+  ticket's work needs and no part the ticket does not ask for, and that such a
+  part is a ground for no.
 - **The subject and the basis.** The asset's place, the branch's ticket, the
   definition file and the method release. For each term of the method that
   the frame names, the file and the section of the release that state it.
-  Where the release is not found on this machine, the brief says so, names it
-  by its identity alone, and says that the session judges by the brief alone.
+  Where the frame names terms and the release is not found on this machine,
+  the brief says so, names it by its identity alone, and says that the session
+  judges by the brief alone.
 - **The attention surface.** What the graph declares must be true of the
   asset. The places of the assets needed or judged against, which of them are
   `changed`, where what the checks last found is kept, where the findings of a
@@ -191,9 +194,9 @@ method outside that release to do its work. It holds:
   that git does not ignore counts as a change. Whether the user decides on
   the asset.
 - **The exclusions.** The session reads nothing of the framework: its
-  installation, the graph, the registry, the settings and the event log. It
-  reads nothing of the method but the release named. The event log is no
-  evidence.
+  installation, the graph, the registry, the settings and the event log. Of
+  the method it reads only the sections the brief names; where the brief
+  names none, nothing. The event log is no evidence.
 - **The stop conditions.** The attempts and the time the graph allows, and
   the limits the settings set on a run. A working session whose work needs a
   change it may not make says in what it prints what change and why, and
@@ -213,8 +216,9 @@ Laws:
 Acceptance:
 
 - Every brief of scenario S1 after the ticket is confirmed, for a working and
-  for an evaluating session, names the work as small and says the asset
-  covers what the ticket asks and no more. The brief for placing the ticket
+  for an evaluating session, names the work as small, says the asset holds no
+  part the ticket does not ask for, and that such a part is a ground for no.
+  The brief for placing the ticket
   does not say whether the work is confirmed as small: its session decides
   that.
 - The brief for the code step of scenario S1 holds no line of any asset. After
