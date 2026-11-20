@@ -28,6 +28,12 @@ them.
 | Wrapper | C4 the memo, over a pure term or a check |
 | Combinator | C17, which carries K5 to K8 of section 2 |
 
+The clock is the one effect read by a plain call. A flow calls C16's `now()`
+wherever it needs the time, as in the function `decide` gives, in a
+`repeat`'s bound and in `note`, which stamps each entry. A term that calls it
+reads the clock and is not pure, so L1 does not hold for it. The value goes
+only where L9 lets it.
+
 ## 2. The combinators
 
 There are eight ways to combine terms, and no others. `p` is a pure term and
@@ -55,12 +61,12 @@ flow reaches Effect. It gives:
 |---|---|
 | `sequence(e…)` | K5 over the terms written |
 | `each(values, x → e)` | K5 over a finite list, in its order |
-| `decide(read, x → e)` | K6. `read` is an effect term, and the function from what it gave to the term to do is pure |
+| `decide(read, x → e)` | K6. `read` is an effect term, and the function from what it gave to the term to do is pure, but for the clock (section 1) |
 | `outcome(e)` | The read of K6 that gives `e`'s value or its fault |
 | `repeat(state, body, bound, measure?)` | K7. The body gives the state for the next round, or leaves with a value. The state is the only value carried from one round to the next |
 | `held(hold, name, e)` | K8. `hold` is the hold service, which C17 knows only by its shape: a thing that does a term while holding a name, or says another holds it. C17 imports nothing of the services |
 | `end(value)`, `fault(f)` | The two terms that do nothing |
-| `using(service, s → e)` | The term `e` over one of the services of REQ-FLOW-001. It reads nothing and decides nothing |
+| `using(service, s → e)` | The term `e` over one of the services of REQ-FLOW-001. It reads nothing but the clock (section 1), and decides nothing |
 
 K1 to K4 are plain functions and are not part of C17.
 
@@ -73,10 +79,10 @@ K1 to K4 are plain functions and are not part of C17.
 | L3 | `all` gives the same value in any order. `first` does not: its order is part of its definition | REQ-ALG-003, REQ-ALG-010 |
 | L4 | In K6, the inputs of `p` are only what the user's command gave, what was read in that term or in a term enclosing it, and what the enclosing `repeat` carries. A `repeat` carries only the counts and measures for its bounds, and, for the ending's words, where the run is and where what failed sessions printed is kept (D75, D81). Nothing else passes from one step to the next, and nothing is read from the log | Guard rails 3 and 5; REQ-FLOW-003, "reads the workspace and not the event log" |
 | L5 | Removing every `note` from a term changes no decision it takes and no file it writes outside the log | REQ-FLOW-007 |
-| L6 | Every `repeat` ends within its bound. The round of `build` is bounded by the run's limit of minutes; where the settings set none, REQ-PARAM-003 sets none, and the round goes again only while main has moved. The `steps` of an inner workflow follow the graph's terms (C5), and C6 refuses a name that leads back to itself, so they end | REQ-PARAM-003 |
+| L6 | Every `repeat` ends within its bound. The round of `build` is bounded by the run's limit of minutes; where the settings set none, REQ-PARAM-003 sets none, and the round goes again only while main has moved. The `steps` of a workflow are bounded by `rounds(w)` (section 5). A round closes a vector, spends one of its attempts or ends the steps, so they reach that bound only where a vector that closed in them opens again. The `steps` of an inner workflow follow the graph's terms (C5), and C6 refuses a name that leads back to itself, so they end | REQ-PARAM-003 |
 | L7 | Two terms held under one name never overlap, and a hold ends when its process ends | REQ-FLOW-003 |
 | L8 | Create if absent, done twice, changes nothing the second time | REQ-FLOW-002 |
-| L9 | A value of the clock enters only a bound, a `note`, a run's id, a ticket's name and the simplest ticket's `written` field (D35, D59). So it decides the order in which `take_up` takes tickets by name (H2), and reaches one content identity: that of the simplest ticket's text, which its name takes. It enters no other decision and no other identity | REQ-ALG-001 |
+| L9 | A value of the clock enters only a bound, a `note`, a run's id, a ticket's name and the simplest ticket's `written` field (D35, D59). So it decides the order in which `take_up` takes tickets by name (H2), and reaches one content identity: that of the simplest ticket's text, which its name takes. It enters no other decision and no other identity. It is read by a plain call (section 1), in a flow or a service, and in no pure module | REQ-ALG-001 |
 | L10 | A session and a check command are effect terms. Beside the workspace after it, a session gives its outcome (C12) and what it printed, and a check gives its result. These enter only the step they are in: its decisions on that session or check, the log, and the files of what was printed and found. No value passes from one session to the next | REQ-FLOW-005, "nothing passes from one session to the next except the workspace" |
 | L11 | An effect term may be cut off after any effect. A run started on the workspace it left reaches the end the uncut term would have reached | REQ-FLOW-005, "the next attempt and the next run judge them as they stand"; scenarios S2 and S3 |
 
@@ -130,10 +136,16 @@ set-up'  = read the line the folder is on >> decide(there is one) { no → fault
            >> decide(an existing system is there) { yes → create(the first ticket) }
            >> commit >> note(set-up) >> note(commit made, where it made one)
 
-run      = open >> read whether the log is there >> note(run started, saying so where it is not)
-           >> decide(outcome(run')) {
-                fault → note(run ended) >> end refused (D75)
-                ended → note(run ended) >> end }
+run      = decide(outcome(open >> read whether the log is there
+                          >> note(run started, saying so where it is not))) {
+             fault   → end refused (D75)
+             refused → end refused
+             noted   → decide(outcome(run')) {
+                         fault in writing the log → end refused (D75)
+                         fault                    → closing(refused) (D75)
+                         ended                    → closing(its ending) } }
+
+closing(x) = decide(outcome(note(run ended))) { fault or noted → end x }
 
 run'     = read main >> decide(well_formed) {
              no  → end refused
@@ -170,8 +182,7 @@ round(t) = steps(the governing graph) >> decide(done) {
                                 conflict or refused → end stopped
                                 yes                 → note(ticket merged) >> end done }}}
 
-steps(w) = repeat(vector(w), measure = open vectors and attempts left,
-                  bound = each vector's attempts and the run's limits)
+steps(w) = repeat(vector(w), bound = rounds(w))
 
 vector(w) = read snapshot >> decide(next among the vectors of w) {
               none → leave, with the snapshot
@@ -238,13 +249,30 @@ Where a fault is decided (D75, D81). Each `repeat` of a run decides on the
 outcome of its body. A fault met inside `steps` or `round` ends the run as
 stopped, naming the vector of the state that repeat carries, with the places
 of what failed sessions printed; where the state names no vector yet, the
-run is refused. Only a fault met outside every repeat reaches `run`, which
-ends refused. A step decides on the outcome of what follows a session that
-failed, so a later fault in that step loses no place. The state of a run,
+run is refused. `run` decides on the outcome of all the rest, so only a fault
+met outside every repeat reaches it, and it ends the run as refused: a fault
+in `open`, in reading whether the log is there, in writing `run started`, or
+in `run'` outside the round. The log holds nothing of a fault met before `run
+started` is written, nor of one in writing the log. Any other is noted as
+`run ended`. `run` decides on the outcome of writing `run ended` too: a fault
+there leaves the ending as it was, which is shown, and the log holds nothing
+of it. So `run` fails with nothing, as D75 says. A step decides on the
+outcome of what follows a session that failed, so a later fault in that step
+loses no place. The state of a run,
 its sessions and minutes, the attempts at each vector, the last vector and
 the places, passes into `step` and into the `steps` of an inner workflow, and
 comes back out with their ending. So the run's limits count the sessions of
 inner workflows too (REQ-PARAM-003).
+
+How `steps` ends. `rounds(w)` is the sum, over the vectors of `w`, of each
+one's attempts and one more, and one round more for the reading that finds
+none. `steps` has no measure (K7): which vectors are open is read in each
+round, from the snapshot, and is not carried. Inside a round, `vector` ends
+the steps where a vector has used its attempts, and `session` ends them where
+a limit of the run is reached. A round that closes a vector spends no
+attempt, so the bound is what ends the steps where a vector that closed in
+them opens again. Where it is reached, the run ends as stopped, naming the
+vector of the state, with the words "the steps reached their bound".
 
 Where a limit is read. A step reads both of the run's limits before a
 session (D67). The round of `build` reads the limit of minutes before it goes
@@ -262,18 +290,23 @@ names entries of the set. These establish the calculus:
 | A pure module imports no effect entry | L1 | As the algorithms' imports are checked |
 | The log service has no reader in any flow but `show` | L4, L5 | Not by this ticket |
 | A flow is written in the terms of C17 alone, and keeps no value in a variable or an object that changes | L4 | The check of the computational algorithms page, section 6, on how a flow is written |
-| The clock is imported only by the modules that set a bound or write a note | L9 | As D59 confines it |
+| The clock is read only by the flows and the services, and by no pure module | L9 | As D59 confines it |
 
 A flow, here, is every module of `src/flows/`. It imports nothing of Effect,
 and no kit module whose value changes after it is made: C4 alone is one, and
 only the check runner and `standing` use it. It has no generator, `async` or
 `await`, promise, `.pipe`, loop statement, `let` or `var`, assignment after a
 declaration, or call that changes an array, map, set or object in place. Each
-of these can be refused from a flow's imports or from one line of its text.
-Without them, a flow sequences, decides and holds only through C17. It
-repeats only through `repeat` or by calling a flow function again, and a
-value passes from one round to the next only as the state of `repeat` or as
-an argument of that call.
+of these is refused from a flow's imports or from one line of its text, where
+the line names it, in each of these spellings: a name spaced, on that line,
+from the `.` before it and from the `(` after it, as `x .pipe (1)`, and a
+method that changes in place reached through `.call`, `.apply` or `.bind`,
+as `Array.prototype.push.call(xs, 1)`. A member named by a string in
+brackets and called, as `x["pipe"](1)`, is refused whatever the string,
+since a flow needs none. Without them, a flow sequences, decides and holds
+only through C17. It repeats only through `repeat` or by calling a flow
+function again, and a value passes from one round to the next only as the
+state of `repeat` or as an argument of that call.
 
 What this does not catch, and is left to the evaluation of the code:
 
@@ -283,6 +316,11 @@ What this does not catch, and is left to the evaluation of the code:
   with no bound, and the flows need it, so the check does not refuse it.
 - A conditional expression, in a pure term, that gives one effect term or
   another from a value no `decide` read.
+- A member named by a value computed when the flow runs, as `x[name](1)`,
+  and a method taken from its object under another name and called by that
+  name. A line does not say what such a name holds.
+- A name split from its `.` or its `(` by a line break, and an optional
+  call, as `xs.push?.(1)`.
 - A decision in the library. The library imports Effect to run a term, so the
   check of a flow cannot be put on it.
 
@@ -358,10 +396,12 @@ is the lone commit of `build`'s second branch, and later it is `last`. In
 refusal, after the ticket moved to done: that is `last`.
 
 A term may be cut off after any effect (L11). So the entries of a run may
-also be the start of a word: a run killed at work leaves no `run ended`, and
-a run that met a fault ends with `run ended` straight after the start of a
-word (D75). The last step of each vector in a run may likewise be cut short,
-and so may the last answer.
+also be the start of a word: a run killed at work leaves no `run ended`, nor
+does a run whose `run ended` could not be written, and a run that met a fault
+ends with `run ended` straight after the start of a word (D75). A run that
+met a fault before its `run started` was written leaves no entry. The last
+step of each vector in a run may likewise be cut short, and so may the last
+answer.
 
 ## 9. Where the code and the terms differed
 
@@ -392,12 +432,15 @@ and so may the last answer.
 | `set-up` | The nearest folder there is is found first; a folder on no line is a fault; the first ticket is written after the framework files; an agent file is added to, not only created. The term noted the commit before `note(set-up)`; the code notes set-up first | The page |
 | `run` | Main is not committed while another run holds a ticket (D57), and a merge left unresolved there refuses the run (D47) | The page |
 | `run` | `take_up` reads main's snapshot only where nothing else gives a ticket (D38); the simplest ticket is committed | The page |
-| `run` | A fault ends the run as refused, or stopped where a step has started (D75); no combinator expressed it | The page: K6 reads an effect term's outcome |
+| `run` | A fault ends the run as refused, or stopped where a step has started (D75); no combinator expressed it. The term written for it left `open`, `run started` and the `run ended` of an ending that met no fault outside every `outcome`; the code followed it, and a fault there gave exit 4 | The page: K6 reads an effect term's outcome. The term is corrected towards D75, which stands as written: `run` decides on the outcome of each (section 5). The code is corrected to follow the term. A fault in writing `run ended` now leaves the ending the run reached, shown; before the calculus build it became D75's fault ending, stopped at the last vector or refused |
 | `build` | It makes the checkout, stops on a merge left unresolved, takes main in again where main moved by the time `done` says yes, and stops where the ticket left the active lane (D47, D48; REQ-FLOW-008) | The page |
 | `build` | A run held by another is refused | The page |
 | `build` | The round that takes main in again reads no limit of the run. A run whose round goes again with no session passes the minutes the settings set (REQ-PARAM-003) | The code: the round is bounded by the run's limit of minutes, read before it goes again (section 5). L6 holds for it |
+| `steps` | Its `repeat` carried neither the bound nor the measure the term named. It ended only through `vector`'s decisions and the limits `session` reads, and a round that closes a vector spends no attempt | Both. The term leaves the measure out (K7) and names the bound `rounds(w)`. The code gives the `repeat` of `steps` that bound, so L6 holds for it |
 | `vector` | Inner terms run inside a step, as parts of its work, not in its place (D65); a failed session is tried again by the bound alone (D51) | The page; K7's measure may be left out |
 | `step` | An outcome that cannot be run stops the step before any session, and again after the last reading (D38); a limit of the run stops it before a session (D67); a verdict not written is noted (D45) | The page |
 | `answer` | It is refused before the hold where a no has no reason, the ticket is not active or has no checkout, and where a run holds the ticket | The page |
 | `show`, `registry` | Each is refused where the graph is not `well_formed`; printing is the program's | The page |
 | Every run | Only the entries `run` adds itself name the run | The code (section 8) |
+| Every flow | The check of how a flow is written passed `x .pipe (1)`, `x["pipe"](1)` and `Array.prototype.push.call(xs, 1)`, where section 6 said each refused form is refused from one line | Both. The code: the check refuses the three, and its self-test plants them. The page: section 6 says which spellings a line refuses, and names those it cannot |
+| Every flow | A flow reads the clock by a plain call to C16's `now()`, as for a run's id, a ticket's name, the bound of `build`'s round, the limits `session` reads and the stamp `note` gives each entry. Section 1 put C16 among the effect terms, and the page did not say a plain call reads it | The page: section 1, `decide`, `using`, L9 and section 6 say so. The code's header of C16, which still said the clock enters no decision but a deadline, is corrected to L9 |

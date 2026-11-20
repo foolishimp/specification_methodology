@@ -1,44 +1,38 @@
-# Evaluation of the design: every flow goes through the calculus
+# Evaluation of the design: findings of the calculus build
 
-Subject: `build_tenants/typescript/design/` as it stands in the checkout's
-working tree. `CALCULUS.md` and `COMPUTATIONAL_ALGORITHMS.md` are changed on
-top of `2acabf9` and not committed. `DECISIONS.md` and `README.md` are as
-committed.
+Subject: `build_tenants/typescript/design/` as the working session left it,
+uncommitted. Its tree is `38fec39`, as `snapshot.json` records it. Against
+`HEAD` (tree `559ebe7`), only `CALCULUS.md` and `COMPUTATIONAL_ALGORITHMS.md`
+changed. `DECISIONS.md` did not change, so D75 stands as main has it.
 
-This is a fresh review of the repair of the last evaluation's findings, F1 to
-F5. That review left part of its subject untraced (not every scenario's log),
-and a repair of a design has no test that failed before it and passes after.
-
-Judged as small work: on whether it covers what the ticket asks and no more.
+The design was judged as small work: on whether it covers what the ticket
+asks, and no more.
 
 Tested against:
 
-- `specification/requirements/` at tree `cafc439`, as `git rev-parse` gives
-  it. This ticket changes no page of the specification.
-- The ticket `261120-e8b1-every-flow-goes-through-the-calculus`, items 1 to 4
-  and its three acceptance lines, with its placing (`design_reframe`, enters
-  at the design, small). `git hash-object` of the ticket file gives
-  `4176f9d`, the content the user's yes was given on.
-- The code that the page's claims about the code name.
+- `specification/requirements/` at tree `3d3e227`. It differs from main only
+  in REQ-INTERFACE-002. Read: REQ-FLOW-003, REQ-FLOW-007 and the default of
+  three attempts in `PARAMETERS.md`.
+- The ticket, `git hash-object` `e5d826e`: items 1 to 5, its acceptance
+  lines and its placing. The placing, which the user said yes to, reads item
+  1 like this: the term and the code are corrected towards D75, and D75 does
+  not change.
+- D75 (`DECISIONS.md:115`), and J1 to J4 of the last evaluation of this
+  vector.
 
 What was done:
 
-- Read `git diff HEAD` of the two pages, and both pages whole.
-- Read REQ-ALG-001, REQ-ALG-004 and REQ-PARAM-003, and decisions D35, D59,
-  D67, D74, D75, D81 and D84.
-- Read, to test the page's claims of the code:
-  - `src/library/library.ts` whole;
-  - `src/services/checks.ts:99-210`, `src/kit/memo.ts`,
-    `src/algorithms/passes.ts` and the `@uses C4` lines of every module;
-  - `src/flows/run.ts:83-150`, `src/flows/merge.ts`,
-    `src/flows/setup.ts:215-235`, `src/flows/ticket.ts:27-54` and
-    `src/services/hold.ts`;
-  - every `note` of `src/flows/`, against section 8's grammar;
-  - every export of `src/kit/`, for a value that changes after it is made;
-  - the C16 rule of `scripts/compliance.mjs`.
+- Read all of `git diff` on the design and all of sections 1 to 3, 5, 6, 8
+  and 9 of `CALCULUS.md`.
+- Read the code the new text describes:
+  - the `run` flow (`run.ts:204-224`), and the same flow before the calculus
+    build (`eebcc75^1`, `run.ts:131-153`);
+  - `repeat` and its bound (`calculus.ts:60-80`);
+  - every call of the clock in `src/`;
+  - the flows, searched for a member named by a string in brackets and
+    called. There is none.
 
-The tests were not run and nothing was built. Not every scenario's log was
-traced through the grammar.
+The tests were not run and nothing was built.
 
 ## Check of form
 
@@ -48,158 +42,103 @@ Run from the checkout's folder:
 grep -rhoE 'REQ-[A-Z]+-[0-9]+' <folder> | grep -v '^REQ-HELLO-' | sort -u
 ```
 
-Over `specification/requirements` and over `build_tenants/typescript/design`
-it gives the same 43 names. The design's one `REQ-HELLO-` (`DECISIONS.md:118`)
-is the prefix, not a name. This is a check of form only.
-
-## The last evaluation's findings
-
-- **F1, the round of `build`.** Repaired on the code side, as asked.
-  - The round is bounded by the run's limit of minutes (`CALCULUS.md:153`).
-  - L6 holds for it (`:76`), and `:249-253` says where the limit is read.
-  - Section 9's row (`:398`) says the code is corrected.
-  - `run.ts:110-124` reads no limit today, so the row is true of the code.
-  - The question to the owner is gone.
-- **F2, the memo.** Repaired on the page side:
-  - C4's row (`COMPUTATIONAL_ALGORITHMS.md:21`), K2 (`CALCULUS.md:39`),
-    L2 (`:72`), the reading of `snapshot` (`:101-102`) and `passes` (`:89`);
-  - item 2 of section 9 (`:371-380`).
-
-  The code is as the item says:
-  - `checks.ts:199-207` keeps each result under a key that begins with the
-    checkout's tree identity;
-  - `ticket_kept`, which reads main, is never kept (`:202`);
-  - `standing` makes a memo of one entry (`passes.ts:66-72`).
-
-  REQ-ALG-004 allows this: "Its result may be used again for exactly that
-  content, and for no other".
-- **F3, what section 6 claims.** Repaired.
-  - A flow may not import C4, and may not call anything that changes an object
-    in place (`CALCULUS.md:267-272`). No other module of the kit gives a value
-    that changes.
-  - Recursion outside `repeat` is named as left to the evaluation of the code
-    (`:280-283`).
-  - The row at `COMPUTATIONAL_ALGORITHMS.md:141` and the self-test
-    (`:144-146`, now with a planted import of C4) follow.
-  - A smaller gap of wording remains: G3.
-- **F4, the grammar.**
-  - The set-up term now notes set-up first (`CALCULUS.md:131`), as
-    `setup.ts:231-232` does. Section 9 says so (`:392`).
-  - `last` (`:342-345`, `:353-358`) lets a commit with no closing entry end
-    `build`, both after the move to done and in a take-in.
-  - Traced against `merge.ts` and `run.ts:101-127`: each `note` there fits.
-- **F5, the smaller differences.**
-  - `answer` now refuses a graph that is not `well_formed` (`:208`).
-  - L9 (`:79`) and C16 (`COMPUTATIONAL_ALGORITHMS.md:33`) now name the order
-    of `take_up` and the simplest ticket's identity. `ticket.ts:53-54` writes
-    `written` into the text whose identity names it.
-  - Section 9 says so (`:390`).
+Over the requirements and over the design this gives the same 43 names. This
+is a check of form only.
 
 ## Tested against the meaning
 
-- **Item 1.** C17 is one module of the kit, added to the set by the owner's yes
-  on the placing (`COMPUTATIONAL_ALGORITHMS.md:34-38`). Each flow is a term of
-  it (sections 2 and 5). The new row "Every command" (`CALCULUS.md:391`) moves
-  the library's own decisions into the flows, so that the library "reads and
-  decides nothing itself" (`:105-109`). `library.ts:89-103`, `:119-123`,
-  `:152` and `:235-236` are those decisions, as the row lists them. Met.
-- **Item 2.** The check refuses the constructs of section 6, and a planted
-  break shows it for four of them. What it cannot refuse is named. Met, with
-  G3.
-- **Item 3.** The scenario driver applies the check to every workspace's log,
-  and a planted log with one entry out of order is refused (section 8). Met.
-- **Item 4.** Each row of section 9 that was tested says which side is
-  corrected, and the memo and the round are now corrected (F1, F2). Met.
-- **No more than the ticket asks.** Only the two design pages change. Each new
-  piece serves one item:
-  - `open`, set-up's reading of the method, and the new branches of `answer`
-    and `ticket` serve item 4, the row "Every command";
-  - "Where a limit is read" and the round's bound serve item 4, F1;
-  - `last` serves item 3;
-  - the changes to K2, L2, L9, C4 and C16 serve item 4.
-
-  Met.
-
-## Put to the product owner, and no finding here
-
-- The repair changes two entries of the prescribed set, which section 1 of
-  the set's page reserves to you. Your yes on the placing named C17 alone.
-  - C4 now keeps the result of a check, which is an effect term, as well as
-    that of a pure function.
-  - C16's law now lets the clock decide the order in which `take_up` takes
-    tickets, and enter the identity of the simplest ticket.
-
-  Both state what the code already does, and both rest on the requirements
-  (REQ-ALG-004; D35, D59).
-- `CALCULUS.md:252-253` says that a run at its last session whose work is
-  done is merged. REQ-PARAM-003 says "A run that reaches it ends as stopped".
-  The page follows D67, which reads the limit before a session starts. It does
-  not count a limit as reached by the session that uses it up.
-  - If "reaches" counts the session that uses the limit up, then the page,
-    D67 and the code all break REQ-PARAM-003.
-  - That behaviour is older than this ticket (D67). It would be a ticket of
-    its own, and no part of this ticket's delivery.
+- **Item 1. Covered, except for one case: J5.**
+  - The `run` term (`CALCULUS.md:139-148`) now decides on the outcome of
+    `open`, of reading whether the log is there, of writing `run started`, of
+    `run'` and of writing `run ended`. No fault leaves it, so a run ends in
+    one of REQ-FLOW-003's four ways.
+  - A fault outside every repeat ends the run as refused. A step has not
+    started there, so this is D75's ending.
+  - Section 8 (`:398-404`) allows the logs this leaves.
+  - Section 9 (`:435`) says the term was corrected and the code follows it.
+  - The case left is a fault in writing `run ended`, which item 1 names as
+    "a run's … last log entry". There the term does not give D75's ending.
+- **Item 2. Covered.**
+  - `steps(w) = repeat(vector(w), bound = rounds(w))` (`:185`).
+  - `rounds(w)` (`:267-275`) bounds every path `vector` can take:
+    - each round closes a vector, spends one of its attempts, or ends;
+    - attempts are always finite, three where the graph declares none.
+  - The bound bites only where a vector that closed opens again. This is the
+    cycle that had no bound before.
+  - K7 lets the measure be left out.
+  - L6 (`:82`) and the row at `:439` say both sides change.
+  - `repeat` already takes `rounds` and `reached` (`calculus.ts:60-62`).
+- **Item 3. Covered.**
+  - Section 6 (`:295-309`) says which spellings a line refuses. The three
+    that the check let through are refused.
+  - It lists what a line cannot tell (`:319-323`).
+  - The self-test is to plant the three (`COMPUTATIONAL_ALGORITHMS.md:144-148`).
+  - No flow uses a bracketed call, so refusing every one breaks none.
+  - The row at `:445` says both sides change.
+- **Item 4. Covered.**
+  - Section 1 (`:31-35`) says the clock is read by a plain call, and that a
+    term that calls it is not pure. The rows of `decide` and `using`, L9 and
+    the clock's row in section 6 agree with it.
+  - Every call of the clock is in a flow or a service: `run.ts`, `step.ts`,
+    `ticket.ts`, `events.ts`, `sessions.ts` and `stand_in.ts`.
+  - The row at `:446` says the page was corrected, and the header of C16 in
+    the code follows.
+- **Item 5. Covered.** `DECISIONS.md:165` lists the service half of
+  REQ-INTERFACE-002 as not built, and nothing claims it is.
+- **No more than the ticket asks. Met.** Every changed line serves item 1, 2,
+  3 or 4.
 
 ## Findings
 
-Count: severity 1: 0. Severity 2: 0. Severity 3: 0. Severity 4: 1.
-Severity 5: 3.
+Count: severity 5: 1.
 
-**G1. With no limit set, the round's `repeat` is not C9.** Severity 4.
+The grade is of the consequence in the product. The verdict does not rest on
+it. This ticket is the batch in which F9 to F12 are repaired, and small work
+is judged on whether it covers the ticket.
 
-- Reviewed: `CALCULUS.md:153`, L6 (`:76`), K7 (`:44`); C9 and C17 at
-  `COMPUTATIONAL_ALGORITHMS.md:26` and `:34`.
-- Claim broken: C17 carries "a repeat under C9", and C9 "ends within the
-  bound". K7 lets the measure be left out because "the bound alone then ends
-  it".
-- Evidence: where the settings set no minutes, the round has neither a measure
-  nor a bound. L6 says so in words ("goes again only while main has moved").
-  The set has no entry for that loop.
-- What depends on it: the claim that every flow is built from the prescribed
-  set. No scenario's ending changes, since REQ-PARAM-003 sets no limit there.
-- Way round: say in K7 and C17 that a `repeat` whose bound is a limit that
-  the settings do not set ends only when its body leaves, or put the entry to
-  the owner.
+**J5. A fault in writing `run ended` keeps the ending the run reached. D75
+gives the fault ending there, and section 9 says D75 stands as written.**
+Severity 5. Item 1.
 
-**G2. `open` names two things.** Severity 5.
-
-- Reviewed: `CALCULUS.md:90`, `:112`, `:380`.
-- Claim broken: each name on the page means one thing.
-- Section 4's `open` is the algorithm `not passes` (`src/algorithms/open.ts`).
-  Section 5's new `open` is the reading of the workspace's folder. Item 2 of
-  section 9 uses the first ("through `open`").
-- Fix: give the term of section 5 another name.
-
-**G3. Section 6 says a flow "decides and holds only through C17".**
-Severity 5.
-
-- Reviewed: `CALCULUS.md:273-276`, `:284-285`, `:61-63`.
-- Claim broken: without the refused constructs, a flow decides and holds only
-  through C17, and what is not caught is listed.
-- An `if` statement is not among the refused constructs, and what is not
-  caught names only "a conditional expression".
-- The hold service's `holding(file, body)` (`services/hold.ts`) can be called
-  through `using`, which holds without `held`.
-- Neither is in what is not caught.
-- Fix: name both there.
-
-**G4. Two statements of the page lag the repair.** Severity 5.
-
-- Claim broken: the row for L9 states L9 as it now reads, and item 2 of
-  section 9 states what the code does.
-- Section 6's row for L9 (`CALCULUS.md:265`) says "the clock is imported only
-  by the modules that set a bound or write a note". L9 now names a run's id
-  and a ticket's name and text too, and D59's check lets every flow and
-  service import it (`compliance.mjs:108`).
-- Item 2 of section 9 (`:379-380`) says the other algorithms name C4 for the
-  results of `passes`. `brief.ts:69` and `stands.ts:145-150` name it for
-  `standing`.
-- Fix: reword both.
+- Reviewed:
+  - `closing` (`CALCULUS.md:148`);
+  - the paragraph on faults (`:257-259`), "a fault there leaves the ending as
+    it was, which is shown";
+  - the `run` row of section 9 (`:435`).
+- Claims broken:
+  - D75: "A run that meets a fault ends as one of the four endings … The
+    ending is refused where no step has started, and stopped, naming the
+    step's vector, where one has. The why says in plain words what failed."
+    Its last sentence, "Where the fault is in writing the log, the ending is
+    shown and the log holds nothing of it", speaks of that same ending.
+  - Item 1: "One is corrected and the page says which." The placing chose to
+    correct the term towards D75.
+- Where: in the term, a run that merged its ticket and then cannot write
+  `run ended` ends as done. Its words do not say that the log could not be
+  written. By D75 it ends as stopped, naming the vector, with the why "the
+  workspace cannot be read or written at <the log>". The row at `:435` says
+  both of these:
+  - "The term is corrected towards D75, which stands as written";
+  - "before the calculus build it became D75's fault ending".
+  So for this case the term and D75 still differ. The page also says D75
+  stands.
+- Evidence: before the calculus build, `run ended` was written inside the
+  catch (`eebcc75^1:…/run.ts:137-152`). A `LogRefused` there became
+  `faultEnding`, shown and not logged.
+- Consequence: the user is not told the log cannot be written. The next run
+  says so, since it is refused at `run started`.
+- To cover it, as the placing chose: on a fault in writing `run ended`,
+  `closing` gives D75's fault ending, shown and not logged. Then the
+  paragraph at `:257-259` and the row at `:435` follow. Section 8's sentence
+  on a run whose `run ended` could not be written still holds.
+- The other way is to keep the ending the run reached and add a sentence to
+  D75 for it. Section 9 then says D75 was corrected for this case. That goes
+  against the placing's reading of item 1, so it needs the user's word. The
+  working session asked the user this in what it printed, not on the page.
 
 ## Verdict
 
-The verdict is yes. The design covers the four items of the ticket and its
-three acceptance lines, and goes no further. The three things the last
-verdict found not covered are covered: the memo, the round of `build` and the
-claim of section 6. F4 and F5 are repaired too. G1 to G4 are of severity 4 and
-5. None breaks a guard rail or the steel thread.
+The verdict is no. The design covers items 2 to 5 and goes no further than
+the ticket. Item 1 is covered except for the fault in writing `run ended`, a
+case the item names. There the term gives the ending the run reached, and
+D75, which the page says stands as written, gives the fault ending (J5).

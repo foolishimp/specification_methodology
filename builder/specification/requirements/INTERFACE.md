@@ -41,6 +41,10 @@ in four ways"; intent, outcome 5.
 
 ### REQ-INTERFACE-002 A workspace is named by a URI
 
+**Status**: Active for a workspace on a mounted file system. A workspace
+reached through a service is Deferred: it is built after the first build, as a
+ticket.
+
 The framework reaches the workspace only by the URI the user named, to read
 and write files and to use git. The workspace may be on a mounted file system,
 or reached through a service that gives access to one, and the framework
@@ -48,8 +52,7 @@ treats the two alike.
 
 Acceptance:
 
-- Scenario S1 ends as it should on a workspace on a mounted file system, and on
-  one reached through a service.
+- Scenario S1 ends as it should on a workspace on a mounted file system.
 
 From: product definition, "Its workspace is named by a URI"; intent, guard
 rails 2 and 5.

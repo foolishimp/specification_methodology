@@ -143,7 +143,9 @@ with no language model, and a failing one leaves the code step open.
 
 The self-test of the compliance script plants, one for one, a flow built with
 Effect's generator, a flow with a loop statement, a flow that changes a value
-after its declaration, and a flow that imports C4. Each is refused.
+after its declaration, a flow that imports C4, and a flow with each of the
+three spellings of section 6 of the calculus page: `x .pipe (1)`,
+`x["pipe"](1)` and `Array.prototype.push.call(xs, 1)`. Each is refused.
 
 What these do not catch: a module that names the right entry, passes its
 tests and still does more than the entry says, and what section 6 of the
