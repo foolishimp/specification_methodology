@@ -1,0 +1,58 @@
+/**
+ * REQ-FLOW-005, a working session whose work needs a change it may not make
+ * (D97). S1 runs to the requirements the user accepted. The design's working
+ * session then writes nothing, and prints what change it needs and why, as its
+ * packet says. No evaluating session is started on a design that is not there.
+ * The run stops when the design cannot close, and names where what the last
+ * working session printed is kept; the words are there.
+ *
+ * @uses C14 C5 C6 C7
+ * @is REQ-FLOW-005 REQ-ALG-007
+ */
+import { readFileSync, rmSync } from "node:fs"
+import { join } from "node:path"
+import { afterAll, beforeAll, describe, expect, it } from "vitest"
+import { build, clean, fixturesLike, s1ToRequirements, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
+
+const NEEDS = "This work needs a change to the requirements: they give no exit code. 5be1d9."
+const PRINTED = ".stdo-builder/local/printed/write-design.work.txt"
+let ws: Workspace
+let ticket = ""
+let ran: Said
+let log: LogEntry[] = []
+
+beforeAll(async () => {
+  ws = new Workspace(build())
+  const fixtures = fixturesLike((f) => {
+    rmSync(join(f, "write-design", "work", "files"), { recursive: true })
+    write(join(f, "write-design", "work", "print"), `${NEEDS}\n`)
+  })
+  ticket = (await s1ToRequirements(ws, fixtures)).ticket
+  const from = ws.log().length
+  ran = await ws.run(fixtures)
+  log = ws.log().slice(from)
+}, 180_000)
+
+afterAll(clean)
+
+describe("REQ-FLOW-005 a working session needs a change it may not make", () => {
+  it("its packet tells it to say so in what it prints and to stop without writing its asset", () => {
+    const brief = readFileSync(ws.checkout(ticket, ".stdo-builder", "local", "briefs", "write-design.work.md"), "utf8")
+    expect(brief).toContain("- stop: where the work needs a change this session may not make, say what change and why in what you print, and stop without writing build_tenants/main/design.")
+    expect(brief).not.toContain("backlog that says what and why")
+  })
+
+  it("no evaluating session is started on a design that is not there", () => {
+    const started = log.filter((e) => e.event === "session started" && e.vector === "write-design").map((e) => e.kind)
+    expect(started).toEqual(["work", "work"])
+  })
+
+  it("the run stops, and names where what the last working session printed is kept; the words are there", () => {
+    expect(ran.code, ran.out).toBe(1)
+    expect(ran.out).toContain("write-design could not close after 2 attempts")
+    const kept = `.stdo-builder/local/checkouts/${ticket}/${PRINTED}`
+    expect(ran.out).toContain(`What the last working session printed is kept at ${kept}.`)
+    expect(readFileSync(ws.path(kept), "utf8")).toContain(NEEDS)
+    expect(JSON.stringify(log)).not.toContain("5be1d9")
+  })
+})

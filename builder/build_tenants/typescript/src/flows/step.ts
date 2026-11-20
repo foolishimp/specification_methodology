@@ -11,9 +11,10 @@
  * reported, which go into the log and into no decision (D91). Files it
  * returns stop the run; the framework puts nothing back. What a session printed is kept in the ticket's
  * checkout when it returns or fails, and the run keeps where it is for each
- * session that failed (D81). Where the vector declares an evaluation
- * whose verdict does not stand, or says that it cannot judge, a new session
- * makes it, and the framework writes the identities the verdict was given on.
+ * session that failed (D81). Where the vector declares an evaluation and its
+ * asset is there (D97), and its verdict does not stand, or says that it cannot
+ * judge, a new session makes it, and the framework writes the identities the
+ * verdict was given on.
  * A verdict that says it cannot judge stops the run, which names where the
  * findings are (D90). Then `passes` is asked and
  * what the checks found is written; where a decision is declared and no answer
@@ -80,6 +81,8 @@ export type Ending =
     readonly files?: readonly string[]
     readonly checks?: readonly string[]
     readonly found?: string
+    /** Where what the last working session of the vector printed is kept, for a vector that could not close (D97). */
+    readonly printed?: string
   }
   | {
     readonly ending: "refused"
@@ -156,8 +159,8 @@ export type StepEnd =
   | { readonly step: "closed" }
   /** Inner terms run in the vector's place ended the run. */
   | { readonly step: "ended"; readonly ending: Ending }
-  /** The checks or the verdict said no. */
-  | { readonly step: "open"; readonly failing: readonly Outcome[]; readonly found: string }
+  /** The checks or the verdict said no; where a working session worked in the step, where what it printed is kept (D97). */
+  | { readonly step: "open"; readonly failing: readonly Outcome[]; readonly found: string; readonly printed?: string }
   | { readonly step: "failed"; readonly why: string }
   | { readonly step: "asks"; readonly question: string }
   | { readonly step: "stopped"; readonly why: string; readonly files?: readonly string[] }
@@ -335,12 +338,13 @@ const working = (on: On, v: Vector, s: Snapshot, state: RunState): Flow<Stepped 
   )
 }
 
-/** The judging part of a step: what the checks found is written and logged, and the step ends by what `passes` says. */
-const judging = (on: On, v: Vector, state: RunState): Flow<Stepped, Fault> => {
+/** The judging part of a step: what the checks found is written and logged, and the step ends by what `passes` says. `worked` says a working session worked in the step. */
+const judging = (on: On, v: Vector, state: RunState, worked: boolean): Flow<Stepped, Fault> => {
   const { ws, here, ticket, run } = on
   return decide(gather(ws, here), (last): Flow<Stepped, Fault> => {
     const result = passes(v, last.snapshot)
     const found = seenFrom(here.folder === ws.root ? undefined : ticket, foundPath(v.name))
+    const printed = seenFrom(here.folder === ws.root ? undefined : ticket, printedPath(v.name, "work"))
     const closing = (how: string, event: "vector closed" | "vector left open", why: string, stepEnd: StepEnd): Flow<Stepped, Fault> =>
       sequence(commitStep(on, v, how), note(ws.root, { event, run, ticket, vector: v.name, why }), end({ end: stepEnd, state }))
     const failing = result.outcomes.filter((o) => o.source !== "answer" && o.result !== "yes")
@@ -364,7 +368,7 @@ const judging = (on: On, v: Vector, state: RunState): Flow<Stepped, Fault> => {
               end({ end: { step: "asks" as const, question }, state })
             )
           })))
-      : closing("left open", "vector left open", failing.map((o) => o.name).join(", "), { step: "open", failing, found })
+      : closing("left open", "vector left open", failing.map((o) => o.name).join(", "), { step: "open", failing, found, ...(worked ? { printed } : {}) })
     return sequence(
       using(Files, (files) => files.write(at(here.folder, foundPath(v.name)), foundText(v, last, result.outcomes))),
       each(result.outcomes.filter((o) => o.source === "check"), (o) =>
@@ -374,14 +378,15 @@ const judging = (on: On, v: Vector, state: RunState): Flow<Stepped, Fault> => {
   })
 }
 
-/** The evaluating part of a step, where the vector declares an evaluation and a session worked, or no verdict stands, or the one that stands says it cannot judge (D90); then the judging part. */
+/** The evaluating part of a step, where the vector declares an evaluation and a session worked, or no verdict stands, or the one that stands says it cannot judge (D90), and its asset is there (D97); then the judging part. */
 const evaluating = (on: On, v: Vector, first: Gathered, wrote: boolean, state: RunState): Flow<Stepped, Fault> => {
   const { ws, here, ticket, run } = on
   const evaluation = v.evaluation
   const stands = standing(factsOf(first.snapshot, v.name).verdict, v, first.snapshot)
-  if (evaluation === undefined || !(wrote || stands === undefined || stands.says === "cannot")) return judging(on, v, state)
+  if (evaluation === undefined || !(wrote || stands === undefined || stands.says === "cannot")) return judging(on, v, state, wrote)
   return decide(wrote ? gather(ws, here) : end(first), (now) =>
-    decide(session(on, v, "evaluation", now.snapshot, state), ({ ran, state: after }): Flow<Stepped, Fault> => {
+    // An asset that is not there is not judged: the checks say what is missing (D97).
+    !assetThere(v, now.snapshot) ? judging(on, v, state, wrote) : decide(session(on, v, "evaluation", now.snapshot, state), ({ ran, state: after }): Flow<Stepped, Fault> => {
       const left = leftBy(on, v, ran, after, "evaluating session")
       if (left !== undefined) return left
       // A verdict stands only for content this session judged: where it wrote none, the one that was there keeps the identities it was given on.
@@ -394,9 +399,12 @@ const evaluating = (on: On, v: Vector, first: Gathered, wrote: boolean, state: R
           return using(Files, (files) => files.write(at(here.folder, givenPath(v.name)), write(GivenShape, { verdict: evaluation.verdict, on: identities })))
         })
         : note(ws.root, { event: "verdict not written", run, ticket, vector: v.name, path: evaluation.verdict, why: "the evaluating session wrote no verdict, so none stands for the content as it is now" })
-      return keeping(after, sequence(given, judging(on, v, after)))
+      return keeping(after, sequence(given, judging(on, v, after, wrote)))
     }))
 }
+
+/** The vector's asset is there: the branch's ticket for the first vector, otherwise the node it produces has an identity. */
+const assetThere = (v: Vector, s: Snapshot): boolean => v.first === true || (v.produces !== undefined && s.identities.has(v.produces))
 
 /** One attempt at one vector. */
 export const step = (on: On, v: Vector, state: RunState): Flow<Stepped, Fault> =>
@@ -404,7 +412,7 @@ export const step = (on: On, v: Vector, state: RunState): Flow<Stepped, Fault> =
     const s = first.snapshot
     const p = passes(v, s)
     const facts = factsOf(s, v.name)
-    const there = v.first === true || (v.produces !== undefined && s.identities.has(v.produces))
+    const there = assetThere(v, s)
     const checkSays = (r: "no" | "cannot") => p.outcomes.some((o) => o.source === "check" && o.result === r)
     // A check, or the condition of a decision, that cannot be run stops the run (REQ-FLOW-005). A verdict that says it cannot judge is made again (D90).
     const cannot = p.outcomes.filter((o) => o.source !== "verdict" && o.result === "cannot")
@@ -462,7 +470,8 @@ const afterStep = (on: On, workflow: Workflow, v: Vector, stepped: Stepped): Rou
             vector: v.name,
             why: `${v.name} could not close after ${used} attempt${used === 1 ? "" : "s"}`,
             checks: e.failing.map((o) => o.name),
-            found: e.found
+            found: e.found,
+            ...(e.printed === undefined ? {} : { printed: e.printed })
           }
         },
         state: tried

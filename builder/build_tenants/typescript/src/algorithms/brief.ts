@@ -11,7 +11,12 @@
  * Both kinds of packet say whether the ticket was confirmed as small work:
  * placed as small, with the user's answer of yes on the placing standing
  * (REQ-FLOW-004). For small work they say that the asset is to cover what the
- * ticket asks and no more, and that it is judged on that alone.
+ * ticket asks and no more, and that it is judged on that alone. The packet for
+ * placing the ticket says nothing of it, since that session decides it (D101).
+ *
+ * Both give what the graph says the asset must be: its results, its checks and
+ * the checks of other vectors that run or read it (D96, D98). A working packet
+ * names the findings of a verdict of no that stands (D95).
  *
  * @uses C2 C4 C5 C6 H1 H3 H6
  * @is REQ-ALG-007
@@ -47,10 +52,11 @@ export interface Asset {
   readonly changed?: true
 }
 
-/** A check in its exact form: its name, and when it says yes. */
+/** A check in its exact form: its name, and when it says yes; for a check of another vector, that vector's name (D96). */
 export interface CheckForm {
   readonly name: string
   readonly yes: string
+  readonly of?: string
 }
 
 interface Shared {
@@ -62,21 +68,26 @@ interface Shared {
   /** The branch's ticket, the only ticket a brief names. */
   readonly ticket?: Asset
   readonly basis: Basis
-  /** The places the session must not change (REQ-ALG-008). */
+  /** The places the session may write, and those it must not change (REQ-ALG-008). */
+  readonly write: readonly string[]
   readonly guarded: readonly string[]
   /** Who decides on the asset, in words. */
   readonly decision: string
   readonly minutes: number
+  /** What the graph says the asset must be: its results, the vector's checks, and the checks of other vectors that run or read it (D96, D98). */
+  readonly result: readonly string[]
+  readonly checks: readonly CheckForm[]
+  readonly others: readonly CheckForm[]
 }
 
 export interface WorkBrief extends Shared {
   readonly kind: "work"
   readonly produce: Asset
   readonly needs: readonly Asset[]
-  readonly result: readonly string[]
-  readonly checks: readonly CheckForm[]
   /** Where what the checks last found is kept. */
   readonly found?: string
+  /** Where the findings of a verdict of no that stands are kept (D95). */
+  readonly findings?: string
   /** Where the user's answer of no, with its reason, is kept. */
   readonly answer?: string
   /** The assets an evaluating session judges the asset against, where the vector declares an evaluation. */
@@ -122,6 +133,24 @@ function yesWhen(run: Run, own: string, places: ReadonlyMap<string, readonly str
   }
 }
 
+/** The check runs or reads the asset: a command names its place, a `traced` check reads from it or into it, or a check of the ticket reads the ticket (D96). */
+function reads(run: Run, asset: string): boolean {
+  switch (run.kind) {
+    case "command":
+      return run.argv.some((word) => word.includes(`{${asset}}`))
+    case "traced":
+      return run.from === asset || run.into === asset
+    case "ticket_field":
+    case "ticket_kept":
+      return asset === TICKET
+    case "exists":
+      return false
+  }
+}
+
+/** The asset a vector produces: the branch's ticket for the first vector. */
+const producedBy = (v: Vector): string => (v.first === true ? TICKET : (v.produces ?? TICKET))
+
 /** The brief, or undefined for an evaluating session on a vector that declares no evaluation. */
 export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluation", snapshot: Snapshot, basis: Basis): Brief | undefined {
   const paths = new Map(nodesOf(graph.graph, graph.registry).map((n) => [n.name, pathsOf(n)]))
@@ -130,7 +159,7 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
     const place = name === TICKET ? (ticket?.path ?? "") : (paths.get(name) ?? []).join(", ")
     return isChanged ? { name, place, changed: true } : { name, place }
   }
-  const produced = vector.first === true ? TICKET : (vector.produces ?? TICKET)
+  const produced = producedBy(vector)
   const vectors = vectorsOf(graph.graph, graph.registry)
   // Confirmed as small work: placed as small, and the user's answer of yes on the placing stands.
   const placing = vectors.find((v) => v.first === true)
@@ -138,17 +167,22 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
   const differs = new Set(changed(vector, snapshot))
   const own = assetOf(produced).place
   const when = vector.decision?.when
+  const fenced = guarded(graph, vector, kind, basis.places)
   const shared = {
     vector: vector.name,
     small,
     basis,
+    guarded: fenced.fixed.filter((place) => !fenced.free.some((free) => covers(free, place))),
     decision: vector.decision === undefined
       ? "none by the user"
       : `${when === undefined ? "" : `where ${yesWhen(when.run, own, paths)}, `}the user says yes or no to ${produced} once its checks pass${vector.evaluation === undefined ? "" : " and its verdict says yes"}`,
-    minutes: vector.minutes ?? MINUTES
+    minutes: vector.minutes ?? MINUTES,
+    result: vector.result,
+    checks: vector.checks.map((c) => ({ name: c.name, yes: yesWhen(c.run, own, paths) })),
+    // The checks of other vectors that run or read this asset, each in its form, with that vector's own place (D96).
+    others: vectors.filter((v) => v.name !== vector.name).flatMap((v) =>
+      v.checks.filter((c) => reads(c.run, produced)).map((c) => ({ name: c.name, yes: yesWhen(c.run, assetOf(producedBy(v)).place, paths), of: v.name })))
   }
-  const fenced = guarded(graph, vector, kind, basis.places)
-  const protectedPlaces = fenced.fixed.filter((place) => !fenced.free.some((free) => covers(free, place)))
   if (kind === "evaluation") {
     const evaluation = vector.evaluation
     if (evaluation === undefined) return undefined
@@ -158,7 +192,7 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
       ...shared,
       ...(frame === undefined ? {} : { frame }),
       ...(ticket === undefined ? {} : { ticket: assetOf(TICKET) }),
-      guarded: protectedPlaces,
+      write: fenced.free,
       judge: assetOf(produced),
       against: evaluation.against.map((name) => assetOf(name)),
       findings: evaluation.findings,
@@ -177,15 +211,15 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
     ...shared,
     ...(frame === undefined ? {} : { frame }),
     ...(ticket === undefined ? {} : { ticket: assetOf(TICKET, differs.has(TICKET)) }),
-    guarded: protectedPlaces,
+    write: [own, ...fenced.free],
     produce: assetOf(produced),
     needs: vector.needs.map((name) => assetOf(name, differs.has(name))),
-    result: vector.result,
     checks: [
-      ...vector.checks.map((c) => ({ name: c.name, yes: yesWhen(c.run, own, paths) })),
+      ...shared.checks,
       ...enters.map((c) => ({ name: c.name, yes: `the ticket's field enters names one of ${allowed.join(", ")}` }))
     ],
     ...(facts.found === undefined ? {} : { found: facts.found }),
+    ...(vector.evaluation !== undefined && standing(facts.verdict, vector, snapshot)?.says === "no" ? { findings: vector.evaluation.findings } : {}),
     ...(facts.answer?.says === "no" && facts.answer.at !== undefined ? { answer: facts.answer.at } : {}),
     ...(vector.evaluation === undefined ? {} : { judgedAgainst: vector.evaluation.against }),
     ownTicket: vector.first === true,
@@ -208,13 +242,23 @@ export function lines(b: Brief): readonly string[] {
   const work = b.kind === "work" ? b : undefined
   const frame = b.frame === undefined ? "- frame: none declared in the graph for this session." : `- frame: ${b.frame.name}, revision ${b.frame.revision}.`
   const ticket = b.ticket === undefined ? [] : [`- ticket: ${b.ticket.place}${b.ticket.changed === true ? " (changed)" : ""}`]
+  // Where the release could not be found on this machine, the packet says so and points to no section of it (D100).
   const basis = [
     `- definition: ${places.definition}`,
     release === undefined
       ? "- method release: none named in the definition file."
-      : `- method release: ${release.uri}, manifest sha256 ${release.manifest}${release.path === undefined ? "" : `, installed at ${release.path}`}`,
-    ...(b.frame?.method ?? []).map((m) => `- method term ${m.term}: section "${m.section}" of ${m.file} in the method release.`)
+      : release.path === undefined
+      ? `- method release: ${release.uri}, manifest sha256 ${release.manifest}. It could not be found on this machine, so judge by this packet alone.`
+      : `- method release: ${release.uri}, manifest sha256 ${release.manifest}, installed at "${release.path}"`,
+    ...(release?.path === undefined ? [] : (b.frame?.method ?? []).map((m) => `- method term ${m.term}: section "${m.section}" of ${m.file} in the method release.`))
   ]
+  const results = b.result.map((r) => `- result: ${r}`)
+  const checks = b.checks.map((c) => `- check "${c.name}": yes where ${c.yes}.`)
+  // The checks of other vectors on this asset grow with the graph, so they are one line (D88, D96).
+  const others = b.others.length === 0
+    ? []
+    : [`- checks of other vectors on ${b.kind === "work" ? b.produce.name : b.judge.name}: ${b.others.map((c) => `check "${c.name}" of ${c.of ?? ""}: yes where ${c.yes}.`).join(" ")}`]
+  const write = `- write: ${listed(b.write)}. Work in this folder only.`
   const limit = limits?.sessions !== undefined && limits.minutes !== undefined
     ? `at most ${limits.sessions} sessions and ${limits.minutes} minutes`
     : limits?.sessions !== undefined
@@ -226,22 +270,27 @@ export function lines(b: Brief): readonly string[] {
   const exclusions = `- do not read: the framework's installation, ${places.graph}, ${places.registry}, ${places.settings} and the event log; nor any of the method but the release named above.`
   const evidence = "- evidence: the files of this folder. The event log is no evidence."
   const run = limit === undefined ? "- run: the settings set no limit on a run." : `- run: ${limit}, as the settings set.`
-  const backlog = places.lanes[0] ?? ""
   const small = b.small ? SMALL : NOT_SMALL
   if (b.kind === "evaluation") {
+    // What each verdict means, one line each (D98).
     return [
       `# Reference-Frame Activation: ${b.vector}, evaluating session`, "",
       "## Frame", frame,
       `- evaluation: judge ${b.judge.name} against ${listed(b.against.map((a) => a.name))}.`,
-      `- verdict: write ${b.verdict} holding exactly {"verdict": "yes"}, {"verdict": "no"} or {"verdict": "cannot"}. Cannot says that this session cannot judge.`,
+      `- verdict: write ${b.verdict} holding exactly {"verdict": "yes"}, {"verdict": "no"} or {"verdict": "cannot"}.`,
+      `- yes means: ${b.judge.name} is what the results below say it must be.`,
+      `- no means: ${b.judge.name} goes back to be written again, with the findings as the reason.`,
+      "- cannot means: this session could not judge, and the findings say why. It stops the run for the user.",
       `- findings: write why at ${b.findings}.`,
       "- return: the session ends, and the framework reads the verdict. It stands only for the content this session judged.",
       small, "",
       "## Subject And Basis", `- judge: ${asset(b.judge)}`, ...ticket, ...basis, "",
-      "## Attention Surface", ...b.against.map((a) => `- against: ${asset(a)}`), exclusions, "",
-      "## Actor And Authority", `- write: ${b.findings} and ${b.verdict}. Work in this folder only.`, fenced, `- decision: ${b.decision}.`, "",
-      "## Evidence And Relations", evidence, "",
-      "## Stop And Change", `- time: up to ${b.minutes} minutes.`, run, "- stop: where this session cannot judge, the verdict says cannot, and the findings say why."
+      "## Attention Surface", ...results, ...b.against.map((a) => `- against: ${asset(a)}`), exclusions, "",
+      "## Actor And Authority", write, fenced,
+      "- may run: any command, in this folder. What a run leaves that git does not ignore counts as a change.",
+      `- decision: ${b.decision}.`, "",
+      "## Evidence And Relations", ...checks, ...others, evidence, "",
+      "## Stop And Change", `- time: up to ${b.minutes} minutes.`, run, "- stop: where this session cannot judge, write cannot and stop."
     ]
   }
   return [
@@ -249,27 +298,30 @@ export function lines(b: Brief): readonly string[] {
     "## Frame", frame,
     `- evaluation: the checks below judge what this session leaves at ${b.produce.name}. Each says yes, no, or cannot where it cannot be run.`,
     "- return: the session ends, and the framework runs the checks on what it left.",
-    small, "",
+    // The placing's own session decides whether the work is small (D101).
+    ...(b.ownTicket ? [] : [small]), "",
     "## Subject And Basis", `- produce: ${asset(b.produce)}`, ...ticket, ...basis, "",
     "## Attention Surface",
-    ...b.result.map((r) => `- result: ${r}`),
+    ...results,
     ...b.needs.map((a) => `- need: ${asset(a)}`),
     ...(b.found === undefined ? [] : [`- last found: ${b.found}`]),
+    ...(b.findings === undefined ? [] : [`- findings of the verdict of no: ${b.findings}`]),
     ...(b.answer === undefined ? [] : [`- answer of no: ${b.answer}`]),
     exclusions, "",
     "## Actor And Authority",
-    `- write: ${b.produce.place}. Work in this folder only.`,
-    `- may add: a new ticket in ${backlog}.`,
+    write,
     fenced,
     "- commits: the framework commits every file git does not ignore. What the work or its build leaves that is no part of the product, such as compiled output, is listed in the .gitignore at the top of this folder.",
     `- decision: ${b.decision}.`, "",
     "## Evidence And Relations",
-    ...b.checks.map((c) => `- check "${c.name}": yes where ${c.yes}.`),
+    ...checks,
+    ...others,
     ...(b.judgedAgainst === undefined ? [] : [`- judged: then an evaluating session judges ${b.produce.name} against ${listed(b.judgedAgainst)}.`]),
     evidence, "",
     "## Stop And Change",
     `- attempts: ${b.attempts}, each session of up to ${b.minutes} minutes.`,
     run,
-    `- stop: where the work needs a change this session may not make, add a ticket to ${backlog} that says what and why, and stop.`
+    // What the session needs reaches the user through what it printed, which the framework keeps and names (D81, D97).
+    `- stop: where the work needs a change this session may not make, say what change and why in what you print, and stop without writing ${b.produce.place}.`
   ]
 }

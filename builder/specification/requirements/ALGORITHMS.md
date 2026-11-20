@@ -150,45 +150,55 @@ a session needs to read nothing of the framework, of the graph or of the
 method outside that release to do its work. It holds:
 
 - **The frame and its closed result.** The frame's name and revision. For a
-  working session: the asset to produce, what the graph declares must be true
-  of it, and that the checks judge what it leaves there. For an evaluating
-  session: the asset to judge, the assets to judge it against, where its
-  findings are written, and the exact content of its verdict. The verdict says
-  yes, no, or that it cannot judge, with why in the findings. For both:
-  whether the ticket was confirmed as small work (REQ-FLOW-004). For small work
-  the brief says that the asset is to cover what the ticket asks and no more,
-  and that it is judged on that alone.
+  working session: the asset to produce, and that the checks judge what it
+  leaves there. For an evaluating session: the asset to judge, the assets to
+  judge it against, where its findings are written, the exact content of its
+  verdict, and what each verdict means. Yes: the asset is what the graph
+  declares it must be. No: the asset is written again, with the findings as
+  the reason. Cannot: the session could not judge, the findings say why, and
+  the run stops for the user. For both, but for placing the ticket, whose
+  session decides it: whether the ticket was confirmed as small work
+  (REQ-FLOW-004). For small work the brief says that the asset is to cover
+  what the ticket asks and no more, and that it is judged on that alone.
 - **The subject and the basis.** The asset's place, the branch's ticket, the
   definition file and the method release. For each term of the method that
   the frame names, the file and the section of the release that state it.
-- **The attention surface.** The places of the assets needed or judged
-  against, which of them are `changed`, where what the checks last found is
-  kept, and where the user's answer of no is kept. For an asset that collided
-  (REQ-ALG-013): the commit that holds main's content of it, the commit that
-  holds the branch's, and the tickets on each side.
-- **The checks, each in its exact form,** for a working session. For
-  `exists`, the place. For `command`, the command line as it is run, and the
-  folder it is run in. For `ticket_field`, the field, that it is read from a
-  line `- field: value`, and the value it must have or must not have, where
-  the graph gives one. For `ticket_kept`, what is compared. For `traced`, the
-  pattern, the places it reads from and into, the word that marks a
-  requirement as deferred, and the families of another product. For the first
-  vector, also that the ticket enters by a vector that declares an evaluation
-  or a decision, with the nodes that allows.
-- **The authority and the territory.** What the session may write. The
-  protected files, which it must not change (REQ-ALG-008). That a working
-  session may add a ticket to the backlog. That the framework commits every
-  file git does not ignore, so what a build leaves that is no part of the
-  product is listed in the workspace's own `.gitignore`. Whether the user
-  decides on the asset.
+  Where the release is not found on this machine, the brief says so, names it
+  by its identity alone, and says that the session judges by the brief alone.
+- **The attention surface.** What the graph declares must be true of the
+  asset. The places of the assets needed or judged against, which of them are
+  `changed`, where what the checks last found is kept, where the findings of a
+  verdict of no that stands are kept, and where the user's answer of no is
+  kept. For an asset that collided (REQ-ALG-013): the commit that holds main's
+  content of it, the commit that holds the branch's, and the tickets on each
+  side.
+- **The checks, each in its exact form:** those of the vector, and those of
+  other vectors that run or read its asset. For `exists`, the place. For
+  `command`, the command line as it is run, and the folder it is run in. For
+  `ticket_field`, the field, that it is read from a line `- field: value`, and
+  the value it must have or must not have, where the graph gives one. For
+  `ticket_kept`, what is compared. For `traced`, the pattern, the places it
+  reads from and into, the word that marks a requirement as deferred, and the
+  families of another product. For the first vector's working session, also
+  that the ticket enters by a vector that declares an evaluation or a
+  decision, with the nodes that allows.
+- **The authority and the territory.** What the session may write: a working
+  session its asset and the workspace's own `.gitignore`. The protected
+  files, which it must not change (REQ-ALG-008). For a working session, that
+  the framework commits every file git does not ignore, so what a build
+  leaves that is no part of the product is listed in that `.gitignore`. For
+  an evaluating session, that it may run commands, and that what a run leaves
+  that git does not ignore counts as a change. Whether the user decides on
+  the asset.
 - **The exclusions.** The session reads nothing of the framework: its
   installation, the graph, the registry, the settings and the event log. It
   reads nothing of the method but the release named. The event log is no
   evidence.
 - **The stop conditions.** The attempts and the time the graph allows, and
   the limits the settings set on a run. A working session whose work needs a
-  change it may not make adds a ticket to the backlog that says what and why,
-  and stops. An evaluating session that cannot judge says so in its verdict.
+  change it may not make says in what it prints what change and why, and
+  stops without writing its asset. An evaluating session that cannot judge
+  says so in its verdict.
 
 Laws:
 
@@ -205,13 +215,18 @@ Acceptance:
 - Every brief of scenario S1 after the ticket is confirmed, for a working and
   for an evaluating session, names the work as small and says the asset
   covers what the ticket asks and no more. The brief for placing the ticket
-  says its size is not yet confirmed.
+  does not say whether the work is confirmed as small: its session decides
+  that.
 - The brief for the code step of scenario S1 holds no line of any asset. After
   ten more tickets are done, the brief for the same step is no longer.
 - Every brief of scenario S1 holds each part listed above. Every working
   brief holds each check of its vector in its exact form.
 - The brief for placing a ticket names, for the ticket's kind and its class,
   the file and the section of the method release that state them.
+- The brief is sufficient. After the evaluation of the code says no, the
+  brief for the code names where its findings are. The brief for the tests
+  gives the command the code's check runs them by, and the folder it is run
+  in.
 
 From: intent, guard rails 5 and 7; the method's REFERENCE_FRAME standard,
 section 11.

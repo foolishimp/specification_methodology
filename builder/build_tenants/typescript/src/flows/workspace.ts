@@ -11,7 +11,7 @@
  * printed, the holds, git's index of identities and the tickets' checkouts.
  *
  * The settings name, for each agent, the fields of what it prints that report
- * a session's cost and its calls (D91). The definition file names the method
+ * a session's cost and its calls, and the cost's unit (D91, D102). The definition file names the method
  * release by its identity (D89).
  *
  * Every command but set-up begins with `open`: the folder the user named is
@@ -104,14 +104,15 @@ export interface Settings {
   readonly vectors?: Readonly<Record<string, { readonly work?: string; readonly evaluation?: string }>>
   /** Limits on one run, none where it says none (REQ-PARAM-003): how many sessions it may start, and for how many minutes it may start them. */
   readonly limits?: { readonly sessions?: number; readonly minutes?: number }
-  /** For each agent, the fields of the one object it prints that report its cost and its calls (D91). */
+  /** For each agent, the fields of the one object it prints that report its cost and its calls, and the cost's unit (D91, D102). */
   readonly reports?: Readonly<Record<string, Reports>>
 }
 
-/** The fields of what an agent prints that report a session's cost and its calls. */
+/** The fields of what an agent prints that report a session's cost and its calls, and the unit the cost is in. */
 export interface Reports {
   readonly cost?: string
   readonly calls?: string
+  readonly unit?: string
 }
 
 export const SettingsShape = record({
@@ -121,7 +122,7 @@ export const SettingsShape = record({
   evaluation: text,
   vectors: optional(names(record({ work: optional(text), evaluation: optional(text) }))),
   limits: optional(record({ sessions: optional(count), minutes: optional(count) })),
-  reports: optional(names(record({ cost: optional(text), calls: optional(text) })))
+  reports: optional(names(record({ cost: optional(text), calls: optional(text), unit: optional(text) })))
 })
 
 export const defaultSettings = (definition: string): Settings => ({
@@ -141,7 +142,8 @@ export const defaultSettings = (definition: string): Settings => ({
   },
   work: "claude",
   evaluation: "claude",
-  reports: { claude: { cost: "total_cost_usd", calls: "num_turns" } }
+  // The agent reports its cost in US dollars, as its field's name says (D102).
+  reports: { claude: { cost: "total_cost_usd", calls: "num_turns", unit: "USD" } }
 })
 
 /** The agent the settings give a vector's session of this kind, with the fields that report its cost and its calls, where they name any. */
@@ -163,16 +165,17 @@ const objectIn = (written: string): ReadonlyMap<string, unknown> | undefined => 
  * calls as a whole number at or above zero. The output is read as one object,
  * or else its last line that reads as one, since what an agent prints holds its
  * errors too. Output with no object, or one that lacks a field, reports nothing
- * of it (D91).
+ * of it (D91). A cost read is given with the unit the settings name (D102).
  */
-export function reported(reports: Reports | undefined, printed: string): { readonly cost?: string; readonly calls?: number } {
+export function reported(reports: Reports | undefined, printed: string): { readonly cost?: string; readonly unit?: string; readonly calls?: number } {
   const value = reports === undefined
     ? new Map<string, unknown>()
     : objectIn(printed) ?? printed.split("\n").filter((line) => line.trim().startsWith("{")).map(objectIn).findLast((m) => m !== undefined) ?? new Map<string, unknown>()
   const cost = reports?.cost === undefined ? undefined : value.get(reports.cost)
   const calls = reports?.calls === undefined ? undefined : value.get(reports.calls)
+  const costed = typeof cost === "number" && Number.isFinite(cost) ? String(cost) : typeof cost === "string" ? cost : undefined
   return {
-    ...(typeof cost === "number" && Number.isFinite(cost) ? { cost: String(cost) } : typeof cost === "string" ? { cost } : {}),
+    ...(costed === undefined ? {} : { cost: costed, ...(reports?.unit === undefined ? {} : { unit: reports.unit }) }),
     ...(typeof calls === "number" && Number.isInteger(calls) && calls >= 0 ? { calls } : {})
   }
 }

@@ -28,6 +28,8 @@ export interface Entry {
   readonly result?: string
   readonly seconds?: number
   readonly cost?: string
+  /** The cost's unit, as the settings name it (D102). */
+  readonly unit?: string
   readonly calls?: number
   readonly ending?: string
   readonly why?: string
@@ -48,6 +50,7 @@ const EntryShape = record({
   result: optional(text),
   seconds: optional(number),
   cost: optional(text),
+  unit: optional(text),
   calls: optional(number),
   ending: optional(text),
   why: optional(text),

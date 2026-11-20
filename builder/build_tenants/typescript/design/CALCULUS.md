@@ -201,7 +201,7 @@ step(v)  = read snapshot >> decide(a check or condition cannot be run, on an ass
                 yes → each part of v's function, in the order written (C5, C6): decide(the part) {
                         a session  → session(work, v)
                         a workflow → steps(it) >> decide(how they ended) { ended → end } }}
-           >> decide(v declares an evaluation, and a session worked, or no verdict stands, or it says cannot) {
+           >> decide(v declares an evaluation; a session worked, or no verdict stands, or it says cannot; and v's asset is there, D97) {
                 yes → session(evaluation, v) >> read whether it wrote the verdict >> decide(it did) {
                         yes → read snapshot >> write the identities the verdict is given on
                         no  → note(verdict not written) }}

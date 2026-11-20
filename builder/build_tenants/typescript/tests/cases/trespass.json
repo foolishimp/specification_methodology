@@ -153,6 +153,19 @@
         "end": { "build_tenants/main/evaluations/code/verdict.json": "v1" }
       },
       "expect": [".stdo-builder/settings.json", "build_tenants/main/evaluations/code/verdict.json"]
+    },
+    {
+      "covers": [],
+      "says": "A working session lists what its build leaves in the .gitignore at the top of the checkout, as its packet allows: not returned.",
+      "given": {
+        "fixture": "method",
+        "vector": "write-code",
+        "kind": "work",
+        "ticket": "tickets/active/261119-a.md",
+        "start": { ".gitignore": "g1", "build_tenants/main/code/main.ts": "c1" },
+        "end": { ".gitignore": "g2", "build_tenants/main/code/main.ts": "c2" }
+      },
+      "expect": []
     }
   ],
   "elsewhere": [

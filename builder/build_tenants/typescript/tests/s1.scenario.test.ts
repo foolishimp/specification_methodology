@@ -135,8 +135,8 @@ describe(`S1 Set up and build the smallest product, on ${on}`, () => {
     const small = "- work: confirmed as small work. The asset is to cover what the ticket asks and no more, and it is judged on that alone."
     for (const b of briefs) {
       const said = readFileSync(join(folder, b), "utf8").split("\n")
-      // The placing's own brief comes before the user has confirmed the placing: it can say only that the work is not yet confirmed as small.
-      if (b === "place-ticket.work.md") expect(said, b).toContain("- work: not confirmed as small work.")
+      // The placing's own session decides whether the work is small, so its brief says nothing of it (D101).
+      if (b === "place-ticket.work.md") expect(said.filter((l) => l.startsWith("- work: ")), b).toEqual([])
       else expect(said, b).toContain(small)
     }
   })
@@ -158,7 +158,7 @@ describe(`S1 Set up and build the smallest product, on ${on}`, () => {
         const frame = kind === "work" ? v.frames?.work : v.frames?.evaluation
         expect(said, b).toContain(`- frame: ${frame?.name ?? ""}, revision ${frame?.revision ?? 0}.`)
         expect(said, b).toContain(`- definition: ${definition}`)
-        expect(said, b).toContain(`- method release: ${RELEASE.uri}, manifest sha256 ${RELEASE.manifest}, installed at ${release}`)
+        expect(said, b).toContain(`- method release: ${RELEASE.uri}, manifest sha256 ${RELEASE.manifest}, installed at "${release}"`)
         const starts = (prefix: string): readonly string[] => said.filter((l) => l.startsWith(prefix))
         expect(starts("- ticket: "), b).toHaveLength(1)
         expect(starts("- do not read: ")[0], b).toContain(".stdo-builder/graph.json")
@@ -168,10 +168,14 @@ describe(`S1 Set up and build the smallest product, on ${on}`, () => {
         expect(starts("- evidence: ")[0], b).toContain("The event log is no evidence.")
         expect(starts("- stop: "), b).toHaveLength(1)
         expect(starts("- run: "), b).toHaveLength(1)
+        // What the graph says the asset must be, for both kinds of session (D98).
+        for (const r of v.result) expect(said, b).toContain(`- result: ${r}`)
         if (kind === "evaluation") {
           expect(starts("- verdict: ")[0], b).toContain('{"verdict": "yes"}, {"verdict": "no"} or {"verdict": "cannot"}')
+          for (const meaning of ["- yes means: ", "- no means: ", "- cannot means: ", "- may run: "]) expect(starts(meaning), `${b}: ${meaning}`).toHaveLength(1)
           continue
         }
+        expect(starts("- write: ")[0], b).toContain(" and .gitignore.")
         expect(starts("- commits: ")[0], b).toContain(".gitignore")
         for (const c of v.checks) {
           const line = starts(`- check "${c.name}": yes where `)
@@ -196,8 +200,8 @@ describe(`S1 Set up and build the smallest product, on ${on}`, () => {
     expect(log.filter((e) => e.event === "session returned" && e.vector !== "write-code").every((e) => e.cost === undefined && e.calls === undefined)).toBe(true)
     const shown = await ws.show()
     expect(shown.out).toContain("write-code work returned")
-    expect(shown.out).toContain("cost 0.25, 7 calls")
-    expect(shown.out).toContain("in all: cost 0.25, 7 calls")
+    expect(shown.out).toContain("cost 0.25 USD, 7 calls")
+    expect(shown.out).toContain("in all: cost 0.25 USD, 7 calls")
   })
 
   it("the event log names every step", () => {

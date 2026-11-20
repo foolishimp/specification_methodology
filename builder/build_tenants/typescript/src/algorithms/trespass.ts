@@ -50,13 +50,17 @@ export interface Session {
   readonly side?: "checkout" | "main"
 }
 
+/** The file at the top of the checkout where what a build leaves is listed for git to ignore. A working session may write it (D99). */
+export const TOP_IGNORE = ".gitignore"
+
 /**
  * The places a session must not change in one folder, beside the tickets: the
  * files the framework and the definition file name, every asset the vector
- * does not produce and every verdict; and those inside them it may write, the
- * findings and verdict of an evaluating session. `trespass` and `brief` both
- * take them from here, so a session that keeps to its brief does not trespass
- * (D88).
+ * does not produce and every verdict; and those it may write beside its own
+ * asset, the findings and verdict of an evaluating session, or the top
+ * `.gitignore` for a working session. `trespass` and `brief` both take them
+ * from here, so a session that keeps to its brief does not trespass (D88,
+ * D99).
  */
 export function guarded(
   graph: WellFormed,
@@ -72,7 +76,7 @@ export function guarded(
   const verdicts = vectorsOf(graph.graph, graph.registry).flatMap((v) => (v.evaluation === undefined ? [] : [v.evaluation.verdict]))
   return {
     fixed: [places.definition, places.settings, places.graph, places.registry, places.answers, ...places.own, ...assets, ...verdicts],
-    free: !onMain && kind === "evaluation" && vector.evaluation !== undefined ? [vector.evaluation.findings, vector.evaluation.verdict] : []
+    free: onMain ? [] : kind === "work" ? [TOP_IGNORE] : vector.evaluation === undefined ? [] : [vector.evaluation.findings, vector.evaluation.verdict]
   }
 }
 

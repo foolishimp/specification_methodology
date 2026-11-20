@@ -87,6 +87,7 @@ export interface LogEntry {
   readonly agent?: string
   readonly seconds?: number
   readonly cost?: string
+  readonly unit?: string
   readonly calls?: number
   readonly ending?: string
   readonly why?: string

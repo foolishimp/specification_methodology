@@ -3,7 +3,8 @@
  * on the board its lane and, if active, what it waits on; the tickets
  * withdrawn; the assets each ticket changed; and, from one fold of the event
  * log, how each ticket's last run ended and its sessions, with the cost and
- * the calls each reported and their sums. Nothing is kept.
+ * the calls each reported and their sums. A cost is given with its unit, and
+ * costs are summed only where they share one (D102). Nothing is kept.
  *
  * @uses C8 C10 C7 C3 C4 C5 C6 H1
  * @is REQ-ALG-012
@@ -32,8 +33,9 @@ export interface SessionSeen {
   readonly agent?: string
   readonly ended: "returned" | "failed" | "under way"
   readonly seconds?: number
-  /** What the agent reported the session cost, as it reported it (D91). */
+  /** What the agent reported the session cost, as it reported it (D91), and its unit as the settings name it (D102). */
   readonly cost?: string
+  readonly unit?: string
   /** How many calls the agent reported the session made. */
   readonly calls?: number
 }
@@ -43,8 +45,9 @@ export interface TicketRuns {
   readonly sessions: readonly SessionSeen[]
   /** Working sessions started, by vector. */
   readonly attempts: Readonly<Record<string, number>>
-  /** The sum of the costs its sessions reported that are plain numbers, where one did. */
+  /** The sum of the costs its sessions reported that are plain numbers, where one did and all of them have the same unit, or none; and that unit. */
   readonly cost?: number
+  readonly unit?: string
   /** The sum of the calls its sessions reported, where one did. */
   readonly calls?: number
 }
@@ -76,6 +79,7 @@ export const logStep: Step<LogFold, LogEntry> = (fold, entry) => {
         ended: entry.event === "session returned" ? "returned" : "failed",
         ...(entry.seconds === undefined ? {} : { seconds: entry.seconds }),
         ...(entry.cost === undefined ? {} : { cost: entry.cost }),
+        ...(entry.unit === undefined ? {} : { unit: entry.unit }),
         ...(entry.calls === undefined ? {} : { calls: entry.calls })
       }
     }
@@ -144,12 +148,14 @@ const assetOf = (v: Vector): string => (v.first === true ? TICKET : (v.produces 
 /** A verdict holds the ticket up where it says no, or that the evaluation cannot judge (D90). */
 const heldBy = (verdict: Given | undefined): boolean => verdict?.says === "no" || verdict?.says === "cannot"
 
-/** The sums of what a ticket's sessions reported: the costs that are plain numbers, and the calls (D91). Neither enters a decision. */
-function spent(sessions: readonly SessionSeen[]): { readonly cost?: number; readonly calls?: number } {
-  const costs = sessions.flatMap((s) => (s.cost === undefined || s.cost.trim() === "" || !Number.isFinite(Number(s.cost)) ? [] : [Number(s.cost)]))
+/** The sums of what a ticket's sessions reported: the costs that are plain numbers, where they share one unit or none (D102), and the calls (D91). Neither enters a decision. */
+function spent(sessions: readonly SessionSeen[]): { readonly cost?: number; readonly unit?: string; readonly calls?: number } {
+  const priced = sessions.filter((s) => s.cost !== undefined && s.cost.trim() !== "" && Number.isFinite(Number(s.cost)))
+  const units = new Set(priced.map((s) => s.unit))
+  const [unit] = units
   const calls = sessions.flatMap((s) => (s.calls === undefined ? [] : [s.calls]))
   return {
-    ...(costs.length === 0 ? {} : { cost: Math.round(costs.reduce((sum, c) => sum + c, 0) * 1e6) / 1e6 }),
+    ...(priced.length === 0 || units.size > 1 ? {} : { cost: Math.round(priced.reduce((sum, s) => sum + Number(s.cost), 0) * 1e6) / 1e6, ...(unit === undefined ? {} : { unit }) }),
     ...(calls.length === 0 ? {} : { calls: calls.reduce((sum, c) => sum + c, 0) })
   }
 }

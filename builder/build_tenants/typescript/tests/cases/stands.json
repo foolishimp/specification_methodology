@@ -326,6 +326,78 @@
         "withdrawn": [],
         "log": "found"
       }
+    },
+    {
+      "covers": [],
+      "says": "The sessions reported their cost with the unit the settings name (D102): each session's is given with it, and so is the sum.",
+      "given": {
+        "fixture": "method",
+        "board": { "backlog": [], "active": [], "done": [{ "name": "261121-e" }] },
+        "branches": [],
+        "views": {},
+        "log": [
+          { "event": "session started", "ticket": "261121-e", "vector": "write-code", "kind": "work", "agent": "claude" },
+          { "event": "session returned", "ticket": "261121-e", "vector": "write-code", "kind": "work", "seconds": 60, "cost": "0.25", "unit": "USD", "calls": 7 },
+          { "event": "session started", "ticket": "261121-e", "vector": "write-code", "kind": "evaluation", "agent": "claude" },
+          { "event": "session returned", "ticket": "261121-e", "vector": "write-code", "kind": "evaluation", "seconds": 30, "cost": "0.5", "unit": "USD", "calls": 2 }
+        ]
+      },
+      "expect": {
+        "tickets": [
+          {
+            "name": "261121-e",
+            "lane": "done",
+            "changed": [],
+            "runs": {
+              "sessions": [
+                { "vector": "write-code", "kind": "work", "agent": "claude", "ended": "returned", "seconds": 60, "cost": "0.25", "unit": "USD", "calls": 7 },
+                { "vector": "write-code", "kind": "evaluation", "agent": "claude", "ended": "returned", "seconds": 30, "cost": "0.5", "unit": "USD", "calls": 2 }
+              ],
+              "attempts": { "write-code": 1 },
+              "cost": 0.75,
+              "unit": "USD",
+              "calls": 9
+            }
+          }
+        ],
+        "withdrawn": [],
+        "log": "found"
+      }
+    },
+    {
+      "covers": [],
+      "says": "Two sessions reported their cost in different units: each is given with its own, and no sum of the cost is given.",
+      "given": {
+        "fixture": "method",
+        "board": { "backlog": [], "active": [], "done": [{ "name": "261121-f" }] },
+        "branches": [],
+        "views": {},
+        "log": [
+          { "event": "session started", "ticket": "261121-f", "vector": "write-code", "kind": "work", "agent": "claude" },
+          { "event": "session returned", "ticket": "261121-f", "vector": "write-code", "kind": "work", "seconds": 60, "cost": "0.25", "unit": "USD", "calls": 7 },
+          { "event": "session started", "ticket": "261121-f", "vector": "write-code", "kind": "evaluation", "agent": "other" },
+          { "event": "session returned", "ticket": "261121-f", "vector": "write-code", "kind": "evaluation", "seconds": 30, "cost": "0.5", "calls": 2 }
+        ]
+      },
+      "expect": {
+        "tickets": [
+          {
+            "name": "261121-f",
+            "lane": "done",
+            "changed": [],
+            "runs": {
+              "sessions": [
+                { "vector": "write-code", "kind": "work", "agent": "claude", "ended": "returned", "seconds": 60, "cost": "0.25", "unit": "USD", "calls": 7 },
+                { "vector": "write-code", "kind": "evaluation", "agent": "other", "ended": "returned", "seconds": 30, "cost": "0.5", "calls": 2 }
+              ],
+              "attempts": { "write-code": 1 },
+              "calls": 9
+            }
+          }
+        ],
+        "withdrawn": [],
+        "log": "found"
+      }
     }
   ]
 }

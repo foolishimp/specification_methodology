@@ -252,11 +252,11 @@ One attempt at one vector.
 3. On its return, `trespass` is asked. Any file returned: the step does not
    close, and the run ends as stopped, naming the files. The framework puts
    nothing back. The next run goes on from the workspace as it is.
-4. Where the vector declares an evaluation, it is made in a new session, of
-   the agent the settings file names for it, with its `brief`. Its verdict
-   says yes, no, or that it cannot judge, with why in its findings. On its
-   return `trespass` is asked, as in step 3. The framework writes the content
-   identities the verdict was given on.
+4. Where the vector declares an evaluation and its asset is there, it is
+   made in a new session, of the agent the settings file names for it, with
+   its `brief`. Its verdict says yes, no, or that it cannot judge, with why in
+   its findings. On its return `trespass` is asked, as in step 3. The
+   framework writes the content identities the verdict was given on.
 5. `passes` is asked, and the framework writes what the checks found.
 6. Where the vector declares a decision by the user, no answer stands and
    every other check passes, the user is asked (REQ-FLOW-006).
@@ -273,9 +273,10 @@ Where the step does not close:
   used up. A new run counts afresh.
 - The session failed. The step is made again, within the same attempts.
 - When no further attempt is made, the run ends as stopped. It names the
-  vector, the checks that said no and where what they found is kept. The ticket
-  stays active. The user may edit it to give direction, start a run again, or
-  withdraw it (REQ-FLOW-004).
+  vector, the checks that said no and where what they found is kept and, where
+  a working session worked in the last attempt, where what it printed is kept.
+  The ticket stays active. The user may edit it to give direction, start a
+  run again, or withdraw it (REQ-FLOW-004).
 
 Laws:
 
@@ -296,6 +297,9 @@ Acceptance:
   session on the design.
 - Two attempts in a row that fail the same checks end the attempts.
 - An evaluating session that changes the asset it judges stops the run.
+- A working session writes nothing and prints what change it needs. No
+  evaluating session is started, and the run that stops names where what it
+  printed is kept.
 - A requirement is changed by hand. The next run asks the user to accept it
   before any session rewrites it.
 - An evaluating session says it cannot judge. The run stops and names where
