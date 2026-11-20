@@ -145,7 +145,9 @@ run      = decide(outcome(open >> read whether the log is there
                          fault                    → closing(refused) (D75)
                          ended                    → closing(its ending) } }
 
-closing(x) = decide(outcome(note(run ended))) { fault or noted → end x }
+closing(x) = decide(outcome(note(run ended))) {
+               noted → end x
+               fault → end x, saying the log could not be written (D75) }
 
 run'     = read main >> decide(well_formed) {
              no  → end refused
@@ -254,9 +256,13 @@ met outside every repeat reaches it, and it ends the run as refused: a fault
 in `open`, in reading whether the log is there, in writing `run started`, or
 in `run'` outside the round. The log holds nothing of a fault met before `run
 started` is written, nor of one in writing the log. Any other is noted as
-`run ended`. `run` decides on the outcome of writing `run ended` too: a fault
-there leaves the ending as it was, which is shown, and the log holds nothing
-of it. So `run` fails with nothing, as D75 says. A step decides on the
+`run ended`. `run` decides on the outcome of writing `run ended` too. A fault
+there leaves the ending the run reached, since the log changes no decision
+(L5), and the log holds nothing of it. The ending is shown, and its words say
+that the event log could not be written at its path and that the user puts
+that right before the next run (D75). The run gives this beside its ending,
+and the library puts it in words, as it does where the run started a new log. So `run`
+fails with nothing, as D75 says. A step decides on the
 outcome of what follows a session that failed, so a later fault in that step
 loses no place. The state of a run,
 its sessions and minutes, the attempts at each vector, the last vector and
@@ -432,7 +438,7 @@ answer.
 | `set-up` | The nearest folder there is is found first; a folder on no line is a fault; the first ticket is written after the framework files; an agent file is added to, not only created. The term noted the commit before `note(set-up)`; the code notes set-up first | The page |
 | `run` | Main is not committed while another run holds a ticket (D57), and a merge left unresolved there refuses the run (D47) | The page |
 | `run` | `take_up` reads main's snapshot only where nothing else gives a ticket (D38); the simplest ticket is committed | The page |
-| `run` | A fault ends the run as refused, or stopped where a step has started (D75); no combinator expressed it. The term written for it left `open`, `run started` and the `run ended` of an ending that met no fault outside every `outcome`; the code followed it, and a fault there gave exit 4 | The page: K6 reads an effect term's outcome. The term is corrected towards D75, which stands as written: `run` decides on the outcome of each (section 5). The code is corrected to follow the term. A fault in writing `run ended` now leaves the ending the run reached, shown; before the calculus build it became D75's fault ending, stopped at the last vector or refused |
+| `run` | A fault ends the run as refused, or stopped where a step has started (D75); no combinator expressed it. The term written for it left `open`, `run started` and the `run ended` of an ending that met no fault outside every `outcome`; the code followed it, and a fault there gave exit 4 | The page and D75. K6 reads an effect term's outcome, and `run` decides on the outcome of each (section 5). For a fault in writing `run ended`, D75 is corrected: the run keeps the ending it reached, as L5 asks, and its words say that the log could not be written. D75 gave the fault ending there, stopped at the last vector or refused, as the code did before the calculus build. Everywhere else the term is corrected towards D75. The code is corrected to follow the term |
 | `build` | It makes the checkout, stops on a merge left unresolved, takes main in again where main moved by the time `done` says yes, and stops where the ticket left the active lane (D47, D48; REQ-FLOW-008) | The page |
 | `build` | A run held by another is refused | The page |
 | `build` | The round that takes main in again reads no limit of the run. A run whose round goes again with no session passes the minutes the settings set (REQ-PARAM-003) | The code: the round is bounded by the run's limit of minutes, read before it goes again (section 5). L6 holds for it |

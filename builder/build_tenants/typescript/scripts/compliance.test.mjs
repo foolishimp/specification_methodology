@@ -88,6 +88,9 @@ const tree = {
   "src/flows/change.ts":
     '/**\n * @uses C2\n * @is REQ-FLOW-003\n */\nimport { a } from "../kit/a.js"\nexport const count = (xs: readonly number[]) => {\n  const total = { n: a, seen: [] as number[] }\n  total.n = xs.length\n  total.seen.push(total.n)\n  return total\n}\n',
   "src/flows/kept.ts": '/**\n * @uses C4\n * @is REQ-FLOW-003\n */\nimport { d } from "../kit/d1.js"\nexport const kept = d\n',
+  // The three spellings of section 6 of the calculus page, one on each line.
+  "src/flows/spelled.ts":
+    '/**\n * @uses C2\n * @is REQ-FLOW-003\n */\nimport { a } from "../kit/a.js"\nexport const spelled = (x: any, xs: number[]) => [\n  x .pipe (a),\n  x["pipe"](a),\n  Array.prototype.push.call(xs, a)\n]\n',
 
   // Comments and strings name nothing: these are no break.
   "src/flows/words.ts":
@@ -191,6 +194,12 @@ describe("the design's checks (section 6)", () => {
     says("src/flows/kept.ts:5, a flow imports the module of C4, whose value changes after it is made")
     says("src/flows/hash.ts:7, a flow declares a variable with let or var: it keeps no value that changes")
     expect(lines.filter((l) => l.startsWith("src/flows/change.ts:7") || l.startsWith("src/flows/loop.ts:6"))).toEqual([])
+  })
+  it("a flow is written in C17's terms alone: the three spellings of section 6 are each refused", () => {
+    says("src/flows/spelled.ts:7, a flow combines terms by .pipe: it combines them only through C17")
+    says("src/flows/spelled.ts:8, a flow calls a member named by a string in brackets: it names each member it calls")
+    says("src/flows/spelled.ts:9, a flow changes an array, map, set or object in place: it keeps no value that changes")
+    expect(lines.filter((l) => l.startsWith("src/flows/spelled.ts:6"))).toEqual([])
   })
   it("the clock is read by the module of C16 alone, and no algorithm reads it", () => {
     says("src/flows/late.ts:6, uses the global Date, which only C16 may use")

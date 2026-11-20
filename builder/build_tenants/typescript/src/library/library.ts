@@ -213,7 +213,12 @@ export const run = (workspace: string, options: RunOptions = {}): Promise<Said<R
   perform(command(workspace, (folder) => runFlow(folder, options.ticket), (ran: RunGiven): Said<Ran> => {
     if ("folder" in ran) return { exitCode: 2, words: openWords(workspace, ran) }
     const said = endingWords(workspace, ran.ending, ran.printed)
-    const words = ran.logStarted ? `The event log was not found; this run starts a new one, at ${PLACES.log}.\n${said.words}` : said.words
+    const words = [
+      ...(ran.logStarted ? [`The event log was not found; this run starts a new one, at ${PLACES.log}.`] : []),
+      // The run kept the ending it reached; the log holds nothing of it (D75).
+      ...(ran.logUnwritten === true ? [`The event log could not be written at ${PLACES.log}, so it holds nothing of how this run ended. Put that right before you start the next run.`] : []),
+      said.words
+    ].join("\n")
     return { exitCode: said.exitCode, words, result: ran }
   }), options)
 

@@ -25,7 +25,8 @@
  *
  * `steps` makes the steps on one workflow, the governing graph or an inner
  * one: again on a vector while `progress` says yes within the attempts the
- * graph allows (C9), until none may run or the run ends.
+ * graph allows (C9), until none may run or the run ends, and within the bound
+ * `rounds` of the workflow.
  *
  * No session is started past a limit the settings set on the run, of sessions
  * or of minutes (C9, C16); the run then ends as stopped.
@@ -458,13 +459,22 @@ const afterStep = (on: On, workflow: Workflow, v: Vector, stepped: Stepped): Rou
 }
 
 /**
+ * `rounds(w)`, the bound of the steps on `w` (design, CALCULUS.md section 5):
+ * over the vectors of `w`, each one's attempts and one more, and one round
+ * more for the reading that finds none.
+ */
+const rounds = (workflow: Workflow): number => workflow.vectors.reduce((sum, v) => sum + (v.attempts ?? ATTEMPTS) + 1, 1)
+
+/**
  * The steps on one workflow, the governing graph or one inside a vector's
  * graph function: `next` gives the vector among its vectors, in the ticket's
  * checkout, and a step is made on it (C7); again while `progress` says yes
  * within the attempts the graph allows (C9), until none may run or the run
- * ends. A step on a vector of an inner workflow appears in the event log as
- * any other (REQ-GRAPH-006). A fault met in a round ends the steps, naming the
- * vector of the state the round carries.
+ * ends. The `repeat` is bounded by `rounds(w)` and has no measure: which
+ * vectors are open is read in each round. Where the bound is reached, the run
+ * stops, naming the vector of the state (L6). A step on a vector of an inner
+ * workflow appears in the event log as any other (REQ-GRAPH-006). A fault met
+ * in a round ends the steps, naming the vector of the state the round carries.
  */
 export const steps = (on: On, workflow: Workflow, state: RunState): Flow<{ readonly traversed: Traversed; readonly state: RunState }> => {
   type Left = { readonly traversed: Traversed; readonly state: RunState }
@@ -479,6 +489,9 @@ export const steps = (on: On, workflow: Workflow, state: RunState): Flow<{ reado
         const stepping: RunState = { ...st, vector: v.name }
         return decide(outcome(step(on, v, stepping)), (o) => end("fault" in o ? faulted(o.fault, stepping) : afterStep(on, workflow, v, o.value)))
       }),
-    { leave: (st) => ({ traversed: { ended: { ending: "stopped", ticket: on.ticket, ...(st.vector === undefined ? {} : { vector: st.vector }), why: "the steps reached their bound" } }, state: st }) }
+    {
+      rounds: rounds(workflow),
+      leave: (st) => ({ traversed: { ended: { ending: "stopped", ticket: on.ticket, ...(st.vector === undefined ? {} : { vector: st.vector }), why: "the steps reached their bound" } }, state: st })
+    }
   )
 }

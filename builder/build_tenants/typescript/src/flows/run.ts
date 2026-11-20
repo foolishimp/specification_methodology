@@ -17,15 +17,19 @@
  * its type fails with nothing (D75): refused where no step has started, and
  * stopped, naming the step's vector, where one has. The why says what failed
  * and what the user does next, and the ending is logged as every other is;
- * where the fault is in writing the log, the log holds nothing of it.
+ * where the fault is in writing the log, the log holds nothing of it. Where
+ * the fault is in writing `run ended`, the run keeps the ending it reached,
+ * since the log changes no decision, and says the log could not be written.
  *
  * Every ending of a run in which a session failed names where what that
  * session printed is kept (D81).
  *
- * The run is the term `run` of the calculus page (section 5): `open`, then
- * `run started`, then `run'` decided on by its outcome. The round of `build`
- * is a `repeat` bounded by the run's limit of minutes, read before it goes
- * again. Every entry the run adds names it by its id.
+ * The run is the terms `run` and `closing` of the calculus page (section 5):
+ * `open`, the log read and `run started`, decided on by their outcome; then
+ * `run'`, decided on by its outcome; then `run ended`, decided on by its
+ * outcome. The round of `build` is a `repeat` bounded by the run's limit of
+ * minutes, read before it goes again. Every entry the run adds names it by its
+ * id.
  *
  * @uses C3 C4 C5 C6 C7 C8 C9 C11 C13 C14 C16 C17
  * @is REQ-FLOW-001 REQ-FLOW-003 REQ-FLOW-004 REQ-FLOW-005 REQ-FLOW-008
@@ -55,6 +59,8 @@ export interface Ran {
   readonly ending: Ending
   /** Said when the event log was not found and a new one was started. */
   readonly logStarted: boolean
+  /** Said when the run's `run ended` could not be written to the event log; the run keeps the ending it reached (D75). */
+  readonly logUnwritten?: true
   /** Where what each session that failed in this run printed is kept, from the workspace's folder, once each; its ending names them (D81). */
   readonly printed: readonly string[]
 }
@@ -201,24 +207,39 @@ const ended = (root: string, run: string, ending: Ending): Flow<void, Fault> =>
     why: ending.ending === "refused" ? (ending.fault ?? ending.why) : ending.ending === "stopped" ? ending.why : ending.ending === "waiting" ? "the user is asked" : "the ticket is merged"
   })
 
-/** A run on the workspace in `folder`, on the ticket the user names or the one `take_up` gives. */
-export const run = (folder: string, named: string | undefined): Flow<RunGiven, Fault> =>
-  decide(open(folder), (opened): Flow<RunGiven, Fault> => {
+/**
+ * `closing(x)`: `run ended` written, and the run ends as it reached. Where it
+ * cannot be written, the run keeps that ending, since the log changes no
+ * decision (L5), and says the log could not be written (D75).
+ */
+const closing = (root: string, run: string, ran: Ran): Flow<Ran> =>
+  decide(outcome(ended(root, run, ran.ending)), (o) => end("fault" in o ? { ...ran, logUnwritten: true as const } : ran))
+
+/** The run refused for a fault met outside every repeat (D75). */
+const refusedFor = (root: string, f: Fault, logStarted: boolean): Ran => ({ ending: faultEnding(root, f, undefined, undefined), logStarted, printed: [] })
+
+/** A run on the workspace in `folder`, on the ticket the user names or the one `take_up` gives. It fails with nothing (D75). */
+export const run = (folder: string, named: string | undefined): Flow<RunGiven> =>
+  decide(outcome(open(folder)), (o): Flow<RunGiven> => {
+    // `open` writes nothing to the log, so its fault names its own path, and the folder named stands for the root.
+    if ("fault" in o) return end(refusedFor(folder, o.fault, false))
+    const opened = o.value
     if ("refused" in opened) return end(opened)
     const { root, main } = opened
     const runId = now().written
-    return decide(logFound(root), (found): Flow<RunGiven, Fault> => {
-      const logStarted = !found
-      return sequence(
-        note(root, { event: "run started", run: runId, ...(named === undefined ? {} : { ticket: named }), ...(logStarted ? { why: "the event log was not found; this run starts a new one" } : {}) }),
-        decide(outcome(runOn(root, main, named, runId)), (o): Flow<RunGiven, Fault> => {
-          if ("fault" in o) {
-            // A fault met outside every repeat ends the run as refused; where it is in writing the log, the log holds nothing of it.
-            const ran: Ran = { ending: faultEnding(root, o.fault, undefined, undefined), logStarted, printed: [] }
-            return o.fault._tag === "LogRefused" ? end(ran) : decide(outcome(ended(root, runId, ran.ending)), () => end(ran))
-          }
-          return sequence(ended(root, runId, o.value.ending), end({ ending: o.value.ending, logStarted, printed: o.value.printed }))
-        })
-      )
+    const started: Flow<boolean, Fault> = decide(logFound(root), (found) =>
+      sequence(
+        note(root, { event: "run started", run: runId, ...(named === undefined ? {} : { ticket: named }), ...(found ? {} : { why: "the event log was not found; this run starts a new one" }) }),
+        end(!found)
+      ))
+    return decide(outcome(started), (s): Flow<RunGiven> => {
+      // A fault before `run started` is written ends the run as refused, and the log holds nothing of it.
+      if ("fault" in s) return end(refusedFor(root, s.fault, false))
+      const logStarted = s.value
+      return decide(outcome(runOn(root, main, named, runId)), (r): Flow<RunGiven> =>
+        "fault" in r
+          // A fault met outside every repeat ends the run as refused; where it is in writing the log, the log holds nothing of it.
+          ? r.fault._tag === "LogRefused" ? end(refusedFor(root, r.fault, logStarted)) : closing(root, runId, refusedFor(root, r.fault, logStarted))
+          : closing(root, runId, { ending: r.value.ending, logStarted, printed: r.value.printed }))
     })
   })

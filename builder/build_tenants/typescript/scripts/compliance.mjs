@@ -17,9 +17,10 @@
 // blanked, and its strings apart. What they cannot catch: a second
 // implementation written by hand from plain code, such as a map difference
 // made with two loops in an algorithm, or a hash without the calls named
-// below; a program's name put together from pieces, such as "g" + "it". The
-// rules hold the names, imports and calls that a reader can see; they do not
-// read what code means.
+// below; a program's name put together from pieces, such as "g" + "it"; and
+// the spellings of a flow that one line cannot tell, listed above FLOW_LINE.
+// The rules hold the names, imports and calls that a reader can see; they do
+// not read what code means.
 
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
 import { dirname, join, relative, resolve } from "node:path"
@@ -97,8 +98,8 @@ const GLOBALS = new Map([
 // The entries of the kit with effects, and the modules that may run their code
 // (section 2), by entry, module or layer: each is wrapped by one service; C12 is
 // also run by the entries that start git, and C15 by the hold. The clock, C16,
-// enters no identity and no decision but a deadline: the flows and the services
-// read it, and no algorithm does.
+// is read by a plain call, and only by the flows and the services: no pure
+// module reads it. Its value goes only where L9 of the calculus page lets it.
 const BOUND = {
   C1: ["services/git.ts"],
   C10: ["services/log.ts"],
@@ -129,18 +130,33 @@ const PROGRAM_CALLS = new Set(["given", "say"])
 const SERVICES = ["Sessions", "Checks", "Files", "Git", "EventLog", "Hold", "Questions"]
 
 // How a flow is written (CALCULUS.md section 6): in C17's terms alone. Each rule
-// is read from one line of a flow's code, its comments and strings blanked.
+// is read from one line of a flow's code, its comments and strings blanked. A
+// method is named on that line with or without spaces around its `.` and before
+// its `(`, as `x .pipe (1)`, or reached through `.call`, `.apply` or `.bind`, as
+// `Array.prototype.push.call(xs, 1)`. A member named by a string in brackets
+// and called, as `x["pipe"](1)`, is refused whatever the string. What a line
+// cannot tell: a member named by a value, as `x[name](1)`; a method taken from
+// its object under another name; a name split from its `.` or its `(` by a line
+// break; and an optional call, as `xs.push?.(1)`.
 const C17_TERMS = /^(sequence|each|decide|outcome|repeat|held|using|end|fault)\(/
+const calls = (names) => new RegExp(`\\.\\s*(?:${names})\\s*(?:\\(|\\.\\s*(?:call|apply|bind)\\s*\\()`)
+const PROMISE_CALL = calls("then")
+const PIPE_CALL = calls("pipe")
+const IN_PLACE_CALL = calls("push|pop|shift|unshift|splice|sort|reverse|fill|copyWithin|set|add|delete|clear")
 const FLOW_LINE = [
   { rule: "a flow is built with a generator: it sequences, decides and holds only through C17", code: (line) => /\bfunction\s*\*|\byield\b/.test(line) },
-  { rule: "a flow uses async, await or a promise: it sequences only through C17", code: (line) => /\basync\b|\bawait\b|\bPromise\b|\.then\(/.test(line) },
-  { rule: "a flow combines terms by .pipe: it combines them only through C17", code: (line) => /\.pipe\(/.test(line) },
+  { rule: "a flow uses async, await or a promise: it sequences only through C17", code: (line) => /\basync\b|\bawait\b|\bPromise\b/.test(line) || PROMISE_CALL.test(line) },
+  { rule: "a flow combines terms by .pipe: it combines them only through C17", code: (line) => PIPE_CALL.test(line) },
   { rule: "a flow repeats by a loop statement: it repeats only through C17's repeat", code: (line) => /\b(for|while)\s*\(|\bdo\s*\{/.test(line) },
   { rule: "a flow declares a variable with let or var: it keeps no value that changes", code: (line) => /\b(let|var)\s+[\w$[{]/.test(line) },
   { rule: "a flow changes a value after its declaration: it keeps no value that changes", code: (line) => assigns(line) },
   {
     rule: "a flow changes an array, map, set or object in place: it keeps no value that changes",
-    code: (line) => /\.(push|pop|shift|unshift|splice|sort|reverse|fill|copyWithin|set|add|delete|clear)\(|\bObject\.(assign|defineProperty|setPrototypeOf)\b|\bdelete\s+[\w$]/.test(line)
+    code: (line) => IN_PLACE_CALL.test(line) || /\bObject\s*\.\s*(assign|defineProperty|setPrototypeOf)\b|\bdelete\s+[\w$]/.test(line)
+  },
+  {
+    rule: "a flow calls a member named by a string in brackets: it names each member it calls",
+    code: (line) => /\[\s*["'`][^\]]*["'`]\s*\]\s*\(/.test(line)
   }
 ]
 // An assignment, or `++` and `--`, anywhere but the one `=` that declares a const or a type at the start of the line.

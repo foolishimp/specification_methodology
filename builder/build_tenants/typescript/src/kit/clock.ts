@@ -1,7 +1,11 @@
 /**
- * The clock: the present time, read in one place. It enters no content
- * identity and no decision but a deadline: it stamps the event log, names a
- * ticket and a run, and measures how long a session took or may still take.
+ * The clock: the present time, read in one place. A flow or a service reads
+ * it by a plain call, and no pure module does. Its value enters only a bound,
+ * a stamp of the event log, a run's id, a ticket's name and the simplest
+ * ticket's `written` field; so it decides the order of tickets by name, and
+ * reaches no content identity but that of the simplest ticket's text (L9 of
+ * the calculus page). A session's seconds are a field of a stamped entry, and
+ * the time it may still take is a bound.
  *
  * @carries C16
  */
