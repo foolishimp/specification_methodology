@@ -11,9 +11,9 @@
  * user does next. The log holds nothing of it. The user makes the log
  * writable again and starts a run, and that run goes on.
  *
- * The last entry: S1 is run to the code step, whose working session waits at
+ * The last entry: S1 is run to the build step, whose working session waits at
  * a gate. The log is left read-only and the gate is opened. The run cannot
- * write `session returned`, so it reaches the stopped ending, at the code's
+ * write `session returned`, so it reaches the stopped ending, at the build's
  * vector. It cannot write `run ended` either. It keeps the ending it reached,
  * since the log changes no decision, and its words say the event log could
  * not be written. The user makes the log writable again and starts a run, and
@@ -61,7 +61,7 @@ beforeAll(async () => {
   ticket = (await s1ToRequirements(atStep, fixtures)).ticket
   const fromStep = atStep.log().length
   const running = atStep.start(["run", atStep.root, "--stand-in", fixtures])
-  await until(() => atStep.log().some((e) => e.event === "session started" && e.vector === "write-code" && e.kind === "work"), 60)
+  await until(() => atStep.log().some((e) => e.event === "session started" && e.vector === "write-build" && e.kind === "work"), 60)
   chmodSync(logOf(atStep), 0o444)
   write(gate, "")
   stopped = await running.ended
@@ -94,9 +94,9 @@ describe("a run that cannot write its first entry ends as refused (F9)", () => {
 })
 
 describe("a run that cannot write its last entry keeps the ending it reached (F9)", () => {
-  it("the run ends as stopped at write-code, with the stopped ending's exit code", () => {
+  it("the run ends as stopped at write-build, with the stopped ending's exit code", () => {
     expect(stopped.code, stopped.out).toBe(1)
-    expect(stopped.out).toContain(`The run stopped on the ticket ${ticket}, at write-code`)
+    expect(stopped.out).toContain(`The run stopped on the ticket ${ticket}, at write-build`)
   })
 
   it("its words say the event log could not be written, and what the user does next", () => {
@@ -104,17 +104,17 @@ describe("a run that cannot write its last entry keeps the ending it reached (F9
     expect(stopped.out).toContain("start a run again")
   })
 
-  it("the event log holds the run up to the start of the code's session, and no later entry", () => {
+  it("the event log holds the run up to the start of the build's session, and no later entry", () => {
     const started = stepLog.filter((e) => e.event === "run started")
     expect(started.length, JSON.stringify(stepLog)).toBe(1)
     const of = stepLog.filter((e) => e.run === started[0]?.run)
     const last = of.at(-1)
-    expect({ event: last?.event, vector: last?.vector, kind: last?.kind }, JSON.stringify(of)).toEqual({ event: "session started", vector: "write-code", kind: "work" })
+    expect({ event: last?.event, vector: last?.vector, kind: last?.kind }, JSON.stringify(of)).toEqual({ event: "session started", vector: "write-build", kind: "work" })
     expect(of.some((e) => e.event === "run ended")).toBe(false)
   })
 
   it("with the log writable again, a run started again goes on", () => {
     expect(goesOn.code, goesOn.out).toBe(0)
-    expect(goesOn.out).toContain("waits for your answer on write-code")
+    expect(goesOn.out).toContain("waits for your answer on write-build")
   })
 })

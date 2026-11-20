@@ -6,7 +6,9 @@
  * comment, as a new session's would (D41).
  *
  * Beside it, REQ-PARAM-003's acceptance: a run the settings limit to three
- * sessions ends as stopped after the third.
+ * sessions ends as stopped after the third. S1 is small work (REQ-METHOD-006),
+ * so the run writes the build, its evaluation says no, and the build is
+ * written again: the third session.
  *
  * @uses C14 C5 C6 C7
  * @is REQ-VERIFY-002 REQ-FLOW-005 REQ-PARAM-003
@@ -88,17 +90,18 @@ describe("REQ-PARAM-003 limits on a step and on a run", () => {
   let started: readonly LogEntry[] = []
   beforeAll(async () => {
     const w = new Workspace(cli)
-    await s1ToRequirements(w, S1_FIXTURES)
+    const no = fixturesLike((f) => write(join(f, "write-build", "evaluation", "files", "build_tenants", "main", "evaluations", "build", "verdict.json"), '{"verdict": "no"}\n'))
+    await s1ToRequirements(w, no)
     const settings = JSON.parse(readFileSync(w.path(...SETTINGS), "utf8")) as Record<string, unknown>
     writeFileSync(w.path(...SETTINGS), `${JSON.stringify({ ...settings, limits: { sessions: 3 } }, null, 2)}\n`)
     const from = w.log().length
-    limited = await w.run(S1_FIXTURES)
+    limited = await w.run(no)
     started = w.log().slice(from).filter((e) => e.event === "session started")
   }, 180_000)
 
   it("a run limited to three sessions ends as stopped after the third", () => {
     expect(limited.code, limited.out).toBe(1)
     expect(limited.out).toContain("the run reached the limit the settings set, 3 sessions")
-    expect(started.map((e) => [e.vector, e.kind])).toEqual([["write-design", "work"], ["write-design", "evaluation"], ["write-tests", "work"]])
+    expect(started.map((e) => [e.vector, e.kind])).toEqual([["write-build", "work"], ["write-build", "evaluation"], ["write-build", "work"]])
   })
 })

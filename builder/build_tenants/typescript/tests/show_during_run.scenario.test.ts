@@ -64,6 +64,6 @@ describe("show asked while a run is at work", () => {
 
   it("the run ends as it should, waiting for the answer on the code", () => {
     expect(ran.code, ran.out).toBe(0)
-    expect(ran.out).toContain("waits for your answer on write-code")
+    expect(ran.out).toContain("waits for your answer on write-build")
   })
 })

@@ -25,9 +25,10 @@ export interface Passes {
   readonly outcomes: readonly Outcome[]
 }
 
-/** The vector is the one the branch's ticket enters by: it produces the node the ticket names. */
+/** The vector is one the branch's ticket enters by: it produces the node the ticket names, or an asset made of it (REQ-ALG-004). */
 export function isEntry(vector: Vector, snapshot: Snapshot): boolean {
-  return snapshot.ticket !== "simplest" && vector.produces !== undefined && vector.produces === snapshot.ticket.enters
+  if (snapshot.ticket === "simplest" || snapshot.ticket.enters === undefined) return false
+  return vector.produces === snapshot.ticket.enters || (vector.holds ?? []).includes(snapshot.ticket.enters)
 }
 
 /** The outcome the first vector has besides its declared checks: a ticket enters only by a vector that declares an evaluation or a decision (REQ-FLOW-004). */
@@ -38,6 +39,7 @@ export function entryOf(vectors: readonly Vector[], enters: string | undefined):
   if (enters === undefined) return { result: "no", found: "the ticket names no node at which the work enters" }
   const by = vectors.find((v) => v.produces === enters)
   if (by === undefined) return { result: "no", found: `no vector of the graph produces ${enters}` }
+  if (by.holds !== undefined) return { result: "no", found: `${enters} is made of parts; a ticket enters at one of them` }
   if (by.evaluation === undefined && by.decision === undefined) return { result: "no", found: `${by.name}, which produces ${enters}, declares neither an evaluation nor a decision` }
   return { result: "yes" }
 }

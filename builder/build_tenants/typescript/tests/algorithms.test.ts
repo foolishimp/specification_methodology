@@ -279,8 +279,11 @@ describe("QA-03 a ticket enters only by a vector that declares an evaluation or 
     expect(entryOf(method, "design")).toEqual({ result: "yes" })
   })
   it("a node the graph does not have, or none: no, and why", () => {
-    expect(entryOf(method, "specification")).toEqual({ result: "no", found: "no vector of the graph produces specification" })
+    expect(entryOf(method, "elsewhere")).toEqual({ result: "no", found: "no vector of the graph produces elsewhere" })
     expect(entryOf(method, undefined)).toEqual({ result: "no", found: "the ticket names no node at which the work enters" })
+  })
+  it("a node made of parts: no, a ticket enters at one of its parts (REQ-METHOD-006)", () => {
+    expect(entryOf(method, "specification")).toEqual({ result: "no", found: "specification is made of parts; a ticket enters at one of them" })
   })
   it("a vector that declares neither: no", () => {
     const bare = { ...vectorOf(fixture("method"), "write-design"), evaluation: undefined, decision: undefined } as unknown as Vector
@@ -290,12 +293,12 @@ describe("QA-03 a ticket enters only by a vector that declares an evaluation or 
     const v = vectorOf(fixture("method"), "place-ticket")
     const facts: VectorFacts = {
       checks: new Map(v.checks.map((c) => [c.name, { result: "yes" }])),
-      entry: entryOf(method, "specification"),
+      entry: entryOf(method, "elsewhere"),
       answer: { says: "yes", on: new Map([["the ticket", "t1"]]) }
     }
-    const got = passes(v, { identities: new Map(), ticket: { path: "tickets/active/261119-a.md", identity: "t1", enters: "specification" }, vectors: new Map([["place-ticket", facts]]) })
+    const got = passes(v, { identities: new Map(), ticket: { path: "tickets/active/261119-a.md", identity: "t1", enters: "elsewhere" }, vectors: new Map([["place-ticket", facts]]) })
     expect(got.result).toBe("no")
-    expect(got.outcomes.filter((o) => o.result !== "yes")).toEqual([{ source: "check", name: ENTERS, result: "no", found: "no vector of the graph produces specification" }])
+    expect(got.outcomes.filter((o) => o.result !== "yes")).toEqual([{ source: "check", name: ENTERS, result: "no", found: "no vector of the graph produces elsewhere" }])
   })
 })
 

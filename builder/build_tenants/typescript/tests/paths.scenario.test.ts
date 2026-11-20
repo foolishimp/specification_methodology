@@ -25,7 +25,7 @@ const named = (words: string): string[] =>
 
 beforeAll(async () => {
   ws = new Workspace(build())
-  const fixtures = fixturesLike((f) => write(join(f, "write-code", "work", "files", "build_tenants", "main", "code", "hello.sh"), FAILING))
+  const fixtures = fixturesLike((f) => write(join(f, "write-build", "work", "files", "build_tenants", "main", "code", "hello.sh"), FAILING))
   await ws.setup()
   ticket = /The ticket (\S+) is written/.exec((await ws.ticket(S1_TICKET)).out)?.[1] ?? ""
   said.placing = await ws.run(fixtures)
@@ -51,6 +51,6 @@ describe("QA-06 the paths the framework names are ones the user can open as writ
     const checkout = `.stdo-builder/local/checkouts/${ticket}`
     expect(said.placing.out).toContain(`${checkout}/.ai-workspace/tickets/active/${ticket}.md`)
     expect(said.requirements.out).toContain(`${checkout}/specification/requirements`)
-    expect(said.shown.out).toContain(`${checkout}/.stdo-builder/local/found/write-code.md`)
+    expect(said.shown.out).toContain(`${checkout}/.stdo-builder/local/found/write-build.md`)
   })
 })

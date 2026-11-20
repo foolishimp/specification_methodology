@@ -70,7 +70,9 @@ From: product definition, the terms "Step", "Evaluation" and "Check".
 A node names its asset by the place of that asset in the workspace, and the
 state the asset must be in. The place is a path, or a name that the
 definition file gives one or more paths to. One graph so serves every
-governed product, wherever its files are. That state is what the checks of the vector that
+governed product, wherever its files are. A node may instead name other nodes
+of its workflow as its parts: its asset is theirs taken together, and its
+places are theirs. A part is made of no parts. That state is what the checks of the vector that
 produces the asset establish. An asset has one content identity, whatever its
 size.
 
@@ -80,6 +82,7 @@ Acceptance:
   covers.
 - The same graph, over two definition files that give different paths to the
   code, covers the files each one names.
+- A node made of three parts covers the files the three cover, and no other.
 
 From: product definition, the terms "Asset" and "Content identity"; intent,
 guard rail 5.

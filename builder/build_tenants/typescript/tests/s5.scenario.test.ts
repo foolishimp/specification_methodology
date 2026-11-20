@@ -1,10 +1,11 @@
 /**
  * Scenario S5, a step that does not close: S1 under way with a stand-in whose
- * code step returns code that fails the tests. The user starts a run and,
+ * code step returns code that fails the tests. S1 is small work, so the code
+ * is written in the build's step (REQ-METHOD-006). The user starts a run and,
  * when it ends, asks where the work stands.
  *
  * @uses C14 C5 C6 C7
- * @is REQ-VERIFY-002 REQ-FLOW-005 REQ-ALG-009 REQ-ALG-012
+ * @is REQ-VERIFY-002 REQ-FLOW-005 REQ-ALG-009 REQ-ALG-012 REQ-METHOD-006
  */
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
@@ -21,7 +22,7 @@ let log: LogEntry[] = []
 beforeAll(async () => {
   ws = new Workspace(build())
   const fixtures = fixturesLike((f) => {
-    write(join(f, "write-code", "work", "files", "build_tenants", "main", "code", "hello.sh"), FAILING)
+    write(join(f, "write-build", "work", "files", "build_tenants", "main", "code", "hello.sh"), FAILING)
   })
   ticket = (await s1ToRequirements(ws, fixtures)).ticket
   ran = await ws.run(fixtures)
@@ -33,18 +34,18 @@ afterAll(clean)
 
 describe("S5 A step that does not close", () => {
   it("the code step was attempted twice and failed the same checks", () => {
-    const attempts = log.filter((e) => e.event === "session started" && e.vector === "write-code" && e.kind === "work")
+    const attempts = log.filter((e) => e.event === "session started" && e.vector === "write-build" && e.kind === "work")
     expect(attempts).toHaveLength(2)
-    const failed = log.filter((e) => e.event === "check did not pass" && e.vector === "write-code").map((e) => e.check)
+    const failed = log.filter((e) => e.event === "check did not pass" && e.vector === "write-build").map((e) => e.check)
     expect(failed).toEqual(["the tests pass", "the tests pass"])
   })
 
   it("the run then ended as stopped, and said which vector could not close and which check did not pass", () => {
     expect(ran.code).toBe(1)
     expect(ran.out).toContain("The run stopped")
-    expect(ran.out).toContain("write-code could not close after 2 attempts")
+    expect(ran.out).toContain("write-build could not close after 2 attempts")
     expect(ran.out).toContain("What did not pass: the tests pass.")
-    expect(log.at(-1)).toMatchObject({ event: "run ended", ending: "stopped", vector: "write-code" })
+    expect(log.at(-1)).toMatchObject({ event: "run ended", ending: "stopped", vector: "write-build" })
   })
 
   it("no session wrote a ticket", () => {
@@ -57,7 +58,7 @@ describe("S5 A step that does not close", () => {
   it("the ticket is still active, and the framework gives its state as held up", () => {
     expect(ws.board()).toEqual({ backlog: [], active: [ticket], done: [] })
     expect(shown.code).toBe(0)
-    expect(shown.out).toContain(`- ${ticket}: active, held up at write-code: the tests pass did not pass`)
+    expect(shown.out).toContain(`- ${ticket}: active, held up at write-build: the tests pass did not pass`)
   })
 
   it("the file the stand-in wrote is still there, unchanged", () => {

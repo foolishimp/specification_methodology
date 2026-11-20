@@ -2,9 +2,11 @@
  * The method's graph as shipped: well formed, written in its one form, and
  * declaring what REQ-METHOD-001 to 005 require of it. These are checks of the
  * graph's declarations; how a run follows them is in the algorithms' cases.
+ * The method's graph also declares the two steps of small work
+ * (REQ-METHOD-006); how a run takes them is in `small_work.scenario.test.ts`.
  *
  * @uses C5 C6 C7 C14
- * @is REQ-METHOD-001 REQ-METHOD-002 REQ-METHOD-003 REQ-METHOD-004 REQ-METHOD-005 REQ-GRAPH-001
+ * @is REQ-METHOD-001 REQ-METHOD-002 REQ-METHOD-003 REQ-METHOD-004 REQ-METHOD-005 REQ-METHOD-006 REQ-GRAPH-001 REQ-GRAPH-003
  */
 import { execFileSync } from "node:child_process"
 import { readFileSync } from "node:fs"
@@ -47,7 +49,7 @@ describe("the method's graph", () => {
 describe("REQ-METHOD-001 the method's order", () => {
   it("runs from a ticket through the intent, the product definition and the requirements to the design, the tests and the code", () => {
     expect(method.graph.vectors.map((v) => v.first === true ? "the ticket" : v.produces)).toEqual([
-      "the ticket", "intent", "product", "requirements", "design", "tests", "code"
+      "the ticket", "specification", "build", "intent", "product", "requirements", "design", "tests", "code"
     ])
   })
   it("builds the design, the tests and the code in a build tenant, as the definition file set-up writes for a new product declares", () => {
@@ -100,7 +102,8 @@ describe("REQ-METHOD-003 what is wanted is agreed before it is designed", () => 
   })
   it("in scenario S1, small work, the user is asked three times: the ticket, the specification and the built product", () => {
     const always = method.graph.vectors.filter((v) => v.decision !== undefined && v.decision.when === undefined)
-    expect(always.map((v) => v.name)).toEqual(["place-ticket", "write-requirements", "write-code"])
+    // For small work the two steps of REQ-METHOD-006 ask, and the six are closed with them.
+    expect(always.map((v) => v.name)).toEqual(["place-ticket", "write-specification", "write-build", "write-requirements", "write-code"])
   })
   it("the design needs the requirements, so no design runs before the user has accepted them", () => {
     expect(vector("write-design").needs).toContain("requirements")
@@ -127,5 +130,46 @@ describe("REQ-METHOD-005 nothing is orphaned", () => {
       const traced = vector(name).checks.find((c) => c.run.kind === "traced")?.run
       expect(traced).toMatchObject({ kind: "traced", from: "requirements", into })
     }
+  })
+})
+
+describe("REQ-METHOD-006 small work takes four sessions", () => {
+  const nodeOf = (name: string) => method.graph.nodes.find((n) => n.name === name)
+  const small = { kind: "ticket_field", field: "small", is: "yes" }
+
+  it("the specification is made of the intent, the product definition and the requirements, and the build of the design, the tests and the code", () => {
+    expect(nodeOf("specification")?.parts).toEqual(["intent", "product", "requirements"])
+    expect(nodeOf("build")?.parts).toEqual(["design", "tests", "code"])
+  })
+
+  it("its two steps come before the six, apply only to small work, and each is a graph function of the registry", () => {
+    expect(method.graph.vectors.slice(1, 3).map((v) => v.name)).toEqual(["write-specification", "write-build"])
+    for (const name of ["write-specification", "write-build"]) {
+      expect(vector(name).condition?.run, name).toEqual(small)
+      expect(vector(name).function, name).toEqual({ term: "reference", name })
+      expect(method.registry.entries.some((e) => e.name === name), name).toBe(true)
+    }
+  })
+
+  it("the specification ends in the user's one decision and has no evaluation", () => {
+    expect(vector("write-specification").decision).toEqual({})
+    expect(vector("write-specification").evaluation).toBeUndefined()
+    expect(vector("write-specification").checks.map((c) => c.run.kind)).toEqual(["exists"])
+  })
+
+  it("the build needs the requirements, runs every check of the design, the tests and the code but their exists, and has one evaluation and the user's decision", () => {
+    const build = vector("write-build")
+    expect(build.needs).toEqual(["requirements"])
+    const own = build.checks.map((c) => JSON.stringify(c))
+    for (const name of ["write-design", "write-tests", "write-code"]) {
+      for (const c of vector(name).checks.filter((c) => c.run.kind !== "exists")) expect(own, `${name}: ${c.name}`).toContain(JSON.stringify(c))
+    }
+    expect(build.evaluation?.against).toEqual(["requirements"])
+    expect(build.decision).toEqual({})
+    expect(build.frames).toEqual({ work: { name: "write-build", revision: 1 }, evaluation: { name: "judge-build", revision: 1 } })
+  })
+
+  it("the one evaluation judges, among its grounds, whether the tests exercise the product as a user would and were not bent to fit the code", () => {
+    expect(vector("write-build").result.some((r) => r.includes("as a user of it would") && r.includes("not bent to fit the code"))).toBe(true)
   })
 })

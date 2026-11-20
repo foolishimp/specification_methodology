@@ -10,8 +10,12 @@
  * service is Deferred, as REQ-INTERFACE-002 says, and no test covers that
  * half.
  *
+ * S1 is small work, so it takes the two steps of small work: the specification
+ * and the build (REQ-METHOD-006). The four sessions it starts and their
+ * packets are judged here and in `small_work.scenario.test.ts`.
+ *
  * @uses C14 C5 C6 C7
- * @is REQ-VERIFY-002 REQ-INTERFACE-001 REQ-INTERFACE-003 REQ-FLOW-002 REQ-FLOW-003
+ * @is REQ-VERIFY-002 REQ-INTERFACE-001 REQ-INTERFACE-003 REQ-FLOW-002 REQ-FLOW-003 REQ-METHOD-006
  */
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import { execFileSync } from "node:child_process"
@@ -39,14 +43,14 @@ describe(`S1 Set up and build the smallest product, on ${on}`, () => {
   beforeAll(async () => {
     const p = program()
     ws = new Workspace(p.cli, p.bin)
-    // The code's working session waits, once it has written its files, until the user has asked for the second run.
+    // The build's working session waits, once it has written its files, until the user has asked for the second run.
     const opens = join(temporary("stdo-builder-gate-"), "open")
     const fixtures = gated(opens)
     const before = await s1ToRequirements(ws, fixtures)
     said.push(...before.said)
     ticket = before.ticket
     const third = ws.start(["run", ws.root, "--stand-in", fixtures])
-    await until(() => ws.log().some((e) => e.event === "session started" && e.vector === "write-code" && e.kind === "work"), 60)
+    await until(() => ws.log().some((e) => e.event === "session started" && e.vector === "write-build" && e.kind === "work"), 60)
     second = await ws.run(fixtures)
     write(opens, "")
     said.push(await third.ended)
@@ -70,8 +74,8 @@ describe(`S1 Set up and build the smallest product, on ${on}`, () => {
     expect(said.map((s) => s.code), said.map((s) => s.out).join("\n---\n")).toEqual([0, 0, 0, 0, 0, 0, 0, 0, 0])
     expect(said[0]?.out).toContain("is installed and verified")
     expect(said[2]?.out).toContain("waits for your answer on place-ticket")
-    expect(said[4]?.out).toContain("waits for your answer on write-requirements")
-    expect(said[6]?.out).toContain("waits for your answer on write-code")
+    expect(said[4]?.out).toContain("waits for your answer on write-specification")
+    expect(said[6]?.out).toContain("waits for your answer on write-build")
     expect(said[8]?.out).toContain(`The work on the ticket ${ticket} is done`)
   })
 
@@ -80,10 +84,10 @@ describe(`S1 Set up and build the smallest product, on ${on}`, () => {
     expect(second.out).toContain("refused before any step: a run already works on every active ticket")
     const refused = log.filter((e) => e.event === "run ended" && e.ending === "refused")
     expect(refused.map((e) => e.why)).toEqual(["held", "nothing"])
-    // The refusal came while the code's working session was under way.
+    // The refusal came while the build's working session was under way.
     const at = log.findIndex((e) => e.event === "run ended" && e.ending === "refused" && e.why === "held")
-    const started = log.findIndex((e) => e.event === "session started" && e.vector === "write-code" && e.kind === "work")
-    const returned = log.findIndex((e) => e.event === "session returned" && e.vector === "write-code" && e.kind === "work")
+    const started = log.findIndex((e) => e.event === "session started" && e.vector === "write-build" && e.kind === "work")
+    const returned = log.findIndex((e) => e.event === "session returned" && e.vector === "write-build" && e.kind === "work")
     expect(started).toBeGreaterThan(-1)
     expect(at).toBeGreaterThan(started)
     expect(at).toBeLessThan(returned)
@@ -100,9 +104,9 @@ describe(`S1 Set up and build the smallest product, on ${on}`, () => {
   })
 
   it("every vector of the method's graph that applies is closed", () => {
-    const graph = methodGraph()
+    // The steps S1 takes are closed on the branch; the six vectors of their parts are closed with them, so on main nothing is left.
     const closed = new Set(log.filter((e) => e.event === "vector closed" && e.ticket === ticket).map((e) => e.vector))
-    for (const v of graph.graph.vectors) expect(closed.has(v.name), `${v.name} is closed`).toBe(true)
+    for (const name of S1_ASKED) expect(closed.has(name), `${name} is closed`).toBe(true)
     // On main, with nothing left to build, a run starts no session and is refused.
     expect(last.code).toBe(2)
     expect(last.out).toContain("there is nothing to build")
@@ -135,7 +139,7 @@ describe(`S1 Set up and build the smallest product, on ${on}`, () => {
     const folder = ws.checkout(ticket, ".stdo-builder", "local", "briefs")
     const briefs = readdirSync(folder).filter((f) => f.endsWith(".md")).sort()
     const graph = methodGraph()
-    const sessions = graph.graph.vectors.flatMap((v) => [`${v.name}.work.md`, ...(v.evaluation === undefined ? [] : [`${v.name}.evaluation.md`])]).sort()
+    const sessions = graph.graph.vectors.filter((v) => S1_ASKED.includes(v.name)).flatMap((v) => [`${v.name}.work.md`, ...(v.evaluation === undefined ? [] : [`${v.name}.evaluation.md`])]).sort()
     expect(briefs).toEqual(sessions)
     const small = "- work: confirmed as small work. The asset holds what the ticket's work needs and no part the ticket does not ask for; a part it does not ask for is a ground for no."
     for (const b of briefs) {
@@ -151,7 +155,7 @@ describe(`S1 Set up and build the smallest product, on ${on}`, () => {
     const definition = (JSON.parse(readFileSync(join(ws.root, ".stdo-builder", "settings.json"), "utf8")) as { definition: string }).definition
     const release = (JSON.parse(execFileSync("stdo", ["resolve", RELEASE.uri], { env: ws.env, encoding: "utf8" })) as { path: string }).path
     const places = new Map([...placesIn(ws)].map(([name, paths]) => [name, paths.join(", ")]))
-    for (const v of methodGraph().graph.vectors) {
+    for (const v of methodGraph().graph.vectors.filter((x) => S1_ASKED.includes(x.name))) {
       for (const kind of ["work", ...(v.evaluation === undefined ? [] : ["evaluation"])] as const) {
         const b = `${v.name}.${kind}.md`
         const said = readFileSync(join(folder, b), "utf8").split("\n")
@@ -205,11 +209,11 @@ describe(`S1 Set up and build the smallest product, on ${on}`, () => {
   })
 
   it("REQ-FLOW-007: the session that reported its cost and its calls is logged with them, and show gives them with their sums", async () => {
-    const code = log.filter((e) => e.event === "session returned" && e.vector === "write-code" && e.kind === "work")
+    const code = log.filter((e) => e.event === "session returned" && e.vector === "write-build" && e.kind === "work")
     expect(code.map((e) => [e.cost, e.calls])).toEqual([["0.25", 7]])
-    expect(log.filter((e) => e.event === "session returned" && e.vector !== "write-code").every((e) => e.cost === undefined && e.calls === undefined)).toBe(true)
+    expect(log.filter((e) => e.event === "session returned" && !(e.vector === "write-build" && e.kind === "work")).every((e) => e.cost === undefined && e.calls === undefined)).toBe(true)
     const shown = await ws.show()
-    expect(shown.out).toContain("write-code work returned")
+    expect(shown.out).toContain("write-build work returned")
     expect(shown.out).toContain("cost 0.25 USD, 7 calls")
     expect(shown.out).toContain("in all: cost 0.25 USD, 7 calls")
   })
@@ -219,7 +223,7 @@ describe(`S1 Set up and build the smallest product, on ${on}`, () => {
     const commits = ws.git(["rev-list", "main"]).trim().split("\n")
     for (const c of commits) expect(named.has(c), `commit ${c} is named in the log`).toBe(true)
     const graph = methodGraph()
-    for (const v of graph.graph.vectors) {
+    for (const v of graph.graph.vectors.filter((x) => S1_ASKED.includes(x.name))) {
       expect(log.some((e) => e.event === "session started" && e.vector === v.name && e.kind === "work"), `a working session on ${v.name}`).toBe(true)
       if (v.evaluation !== undefined) expect(log.some((e) => e.event === "session started" && e.vector === v.name && e.kind === "evaluation"), `an evaluation of ${v.name}`).toBe(true)
     }

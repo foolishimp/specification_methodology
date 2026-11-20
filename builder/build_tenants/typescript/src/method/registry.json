@@ -14,6 +14,32 @@
       }
     },
     {
+      "name": "write-specification",
+      "needs": [
+        "the ticket"
+      ],
+      "produces": [
+        "specification"
+      ],
+      "purpose": "For small work: writes in one session the parts of the specification the ticket opens, of the intent, the product definition and the requirements.",
+      "definition": {
+        "term": "session"
+      }
+    },
+    {
+      "name": "write-build",
+      "needs": [
+        "requirements"
+      ],
+      "produces": [
+        "build"
+      ],
+      "purpose": "For small work: writes in one session the design, the tests and the code.",
+      "definition": {
+        "term": "session"
+      }
+    },
+    {
       "name": "write-intent",
       "needs": [
         "the ticket"

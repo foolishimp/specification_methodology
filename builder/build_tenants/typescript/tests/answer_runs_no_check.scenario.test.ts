@@ -18,8 +18,8 @@ import { join } from "node:path"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import { build, clean, fixturesLike, S1_FIXTURES, s1ToRequirements, temporary, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
 
-const RUN_SH = join("write-tests", "work", "files", "build_tenants", "main", "tests", "run.sh")
-const ANSWER = join(".stdo-builder", "answers", "write-code.json")
+const RUN_SH = join("write-build", "work", "files", "build_tenants", "main", "tests", "run.sh")
+const ANSWER = join(".stdo-builder", "answers", "write-build.json")
 const CODE = join("build_tenants", "main", "code", "hello.sh")
 
 let ws: Workspace
@@ -79,7 +79,7 @@ afterAll(clean)
 describe("the answer runs no check (the ticket's item 2)", () => {
   it("the run waits for the answer on the code, and ran the tests' run.sh", () => {
     expect(asked.code, asked.out).toBe(0)
-    expect(asked.out).toContain("waits for your answer on write-code")
+    expect(asked.out).toContain("waits for your answer on write-build")
     expect(ranAtQuestion).toBeGreaterThan(0)
   })
 
@@ -87,7 +87,7 @@ describe("the answer runs no check (the ticket's item 2)", () => {
     expect(refused.code, refused.out).toBe(2)
     expect(answerAfterRefused).toBe(false)
     expect(tipAfterRefused).toBe(tipBefore)
-    expect(log.filter((e) => e.event === "answer written" && e.ticket === ticket && e.vector === "write-code")).toHaveLength(1)
+    expect(log.filter((e) => e.event === "answer written" && e.ticket === ticket && e.vector === "write-build")).toHaveLength(1)
   })
 
   it("the refused answer does not run the tests' run.sh", () => {
@@ -96,7 +96,7 @@ describe("the answer runs no check (the ticket's item 2)", () => {
 
   it("the next run asks the user again", () => {
     expect(askedAgain.code, askedAgain.out).toBe(0)
-    expect(askedAgain.out).toContain("waits for your answer on write-code")
+    expect(askedAgain.out).toContain("waits for your answer on write-build")
   })
 
   it("the answer does not run the tests' run.sh", () => {

@@ -37,7 +37,8 @@ From: product definition, the term "Content identity"; intent, guard rail 5.
 ### REQ-ALG-002 `well_formed : {graph, registry} → yes, or the reasons`
 
 Yes when all of these hold: every asset a vector needs is produced by another
-vector or declared as given; no asset's place lies inside another's; every
+vector or declared as given; no asset's place lies inside another's, but a
+part's inside the asset made of it (REQ-GRAPH-003); every
 check says what runs it; every graph function named is in the registry; every
 term is one the graph language has (REQ-GRAPH-001); at most one vector is the
 first vector for a ticket.
@@ -76,7 +77,7 @@ Laws:
 - No session's own report is a check.
 - A check may read the verdict of an evaluation, or the user's answer. Each
   stands only for the content identities it was given on: those of the
-  vector's asset, of every asset the vector needs and, at the vector a ticket
+  vector's asset, of every asset the vector needs and, at a vector a ticket
   enters by, of the branch's ticket. On changed content it counts as absent.
 - A check gives the same result on the same content. Its result may be used
   again for exactly that content, and for no other.
@@ -96,7 +97,7 @@ A vector that applies is open when `passes` does not say yes for it on the
 workspace as it is now. Otherwise it is closed.
 
 `changed` is the set of assets the vector needs, with the branch's ticket at
-the vector the ticket enters by, whose content identity differs from the one
+a vector the ticket enters by, whose content identity differs from the one
 the vector's verdict was given on, or its answer where it declares no
 evaluation. Where it has neither yet, `changed` is empty.
 
@@ -133,8 +134,11 @@ Laws:
 
 Acceptance:
 
-- For a ticket confirmed at the code, on a built product, `next` never returns
-  a vector that produces the specification or the design.
+- For a ticket confirmed at the code and not as small work, on a built
+  product, `next` never returns a vector that produces the specification or
+  the design.
+- For a ticket confirmed at the code as small work, on a built product, `next`
+  never returns a vector that produces the specification or a part of it.
 
 From: intent, guard rail 1 and outcome 2; intent, model, "The graph fixes where
 the agent can be in the work and where it can go next."
@@ -237,10 +241,11 @@ section 11.
 
 ### REQ-ALG-008 `trespass : {vector, kind of session, graph, workspace at the start, workspace at the return} → files`
 
-The protected files for a working session are: every asset the vector does not
-produce, every ticket that was there at the start, the definition file, the
-settings file, the governing graph, the registry, every verdict and answer,
-and the framework's own files (REQ-FLOW-001). For an evaluating session the asset it judges is
+The protected files for a working session are: the files of every asset the
+vector does not produce, but for those of its own asset; every ticket that was
+there at the start; the definition file, the settings file, the governing
+graph, the registry, every verdict and answer, and the framework's own files
+(REQ-FLOW-001). For an evaluating session the asset it judges is
 protected too, and the places for its findings and verdict are not. `trespass`
 returns the protected files whose identity differs between the start and the
 return.
@@ -262,6 +267,9 @@ Laws:
 Acceptance:
 
 - Scenario S7 ends as it should.
+- A working session on an asset made of parts changes each part: nothing is
+  returned. A working session on one part that changes another part of the
+  same asset: that part is returned.
 
 From: product definition, "neither writes the other's"; intent, guard rail 7
 and outcome 2.

@@ -166,6 +166,51 @@
         "end": { ".gitignore": "g2", "build_tenants/main/code/main.ts": "c2" }
       },
       "expect": []
+    },
+    {
+      "covers": ["REQ-ALG-008 acceptance 2"],
+      "says": "Small work: the build's working session writes the design, the tests and the code, the three parts of its asset. Nothing is returned.",
+      "given": {
+        "fixture": "method",
+        "vector": "write-build",
+        "kind": "work",
+        "ticket": "tickets/active/261121-a.md",
+        "start": {
+          "specification/requirements/FUNCTIONS.md": "a1",
+          "build_tenants/main/design/DESIGN.md": "d1",
+          "build_tenants/main/tests/run.sh": "s1",
+          "tickets/active/261121-a.md": "t1"
+        },
+        "end": {
+          "specification/requirements/FUNCTIONS.md": "a1",
+          "build_tenants/main/design/DESIGN.md": "d2",
+          "build_tenants/main/tests/run.sh": "s2",
+          "build_tenants/main/code/main.ts": "c1",
+          "tickets/active/261121-a.md": "t1"
+        }
+      },
+      "expect": []
+    },
+    {
+      "covers": ["REQ-ALG-008 acceptance 2"],
+      "says": "The design's working session writes the design and also the code, another part of the build: the code is returned, and the design is not.",
+      "given": {
+        "fixture": "method",
+        "vector": "write-design",
+        "kind": "work",
+        "ticket": "tickets/active/261121-a.md",
+        "start": {
+          "build_tenants/main/design/DESIGN.md": "d1",
+          "build_tenants/main/code/main.ts": "c1",
+          "tickets/active/261121-a.md": "t1"
+        },
+        "end": {
+          "build_tenants/main/design/DESIGN.md": "d2",
+          "build_tenants/main/code/main.ts": "c2",
+          "tickets/active/261121-a.md": "t1"
+        }
+      },
+      "expect": ["build_tenants/main/code/main.ts"]
     }
   ],
   "elsewhere": [

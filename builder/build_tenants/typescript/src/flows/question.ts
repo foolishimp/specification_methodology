@@ -14,9 +14,11 @@
  *
  * For small work the answer on the requirements is also written as the answer
  * of each needed vector whose decision was not asked (REQ-METHOD-003; D28).
+ * The answer on an asset made of parts is also written as the answer of each
+ * vector that produces a part and declares a decision (REQ-METHOD-006).
  *
  * @uses C1 C2 C3 C4 C14 C5 C6 C7 C17 H5
- * @is REQ-FLOW-006 REQ-METHOD-003
+ * @is REQ-FLOW-006 REQ-METHOD-003 REQ-METHOD-006
  */
 import { decide, each, end, held, sequence, using } from "../kit/calculus.js"
 import { fieldsOf } from "../kit/field_lines.js"
@@ -65,10 +67,18 @@ export function questionFor(ws: Workspace, v: Vector, s: Snapshot, ticketText: s
   ].join("\n")
 }
 
-/** The vectors whose answer this answer is also written as: the producers of what it needs, whose decision was not asked. */
+/**
+ * The vectors whose answer this answer is also written as: the producers of
+ * what it needs, whose decision was not asked (D28); and where its asset is
+ * made of parts, each vector that produces a part and declares a decision
+ * (REQ-METHOD-006).
+ */
 function alsoGivenOn(ws: Workspace, v: Vector, s: Snapshot): readonly Vector[] {
   return vectors(ws).filter((w) =>
-    w.produces !== undefined && v.needs.includes(w.produces) && w.decision?.when !== undefined && factsOf(s, w.name).asks === "no"
+    w.produces !== undefined && w.decision !== undefined && (
+      (v.needs.includes(w.produces) && w.decision.when !== undefined && factsOf(s, w.name).asks === "no") ||
+      (v.holds ?? []).includes(w.produces)
+    )
   )
 }
 

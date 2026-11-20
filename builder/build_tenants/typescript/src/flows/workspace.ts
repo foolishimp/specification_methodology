@@ -386,7 +386,8 @@ export const watchedPlaces = (ws: Workspace): readonly string[] => {
   const p = frameworkPlaces(ws)
   return [
     p.definition, p.settings, p.graph, p.registry, p.answers, ...p.own, ...p.lanes,
-    ...nodes(ws).flatMap(pathsOf),
+    // A node made of parts has their paths: each is named once.
+    ...new Set(nodes(ws).flatMap(pathsOf)),
     ...vectors(ws).flatMap((v) => (v.evaluation === undefined ? [] : [v.evaluation.verdict]))
   ]
 }

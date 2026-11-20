@@ -9,10 +9,10 @@
  * ends as refused, with the refused ending's exit code. The user does what the
  * words say, removes the lock and starts a run again, and that run goes on.
  *
- * After a step has started: S1 is run to the code step, whose working
+ * After a step has started: S1 is run to the build step, whose working
  * session, once it has written its files, waits at a gate. The lock is left
  * on the ticket's checkout's own index and the gate is opened, so git refuses
- * the step's commit. The run ends as stopped, naming the code's vector, with
+ * the step's commit. The run ends as stopped, naming the build's vector, with
  * the stopped ending's exit code. The user removes the lock and starts a run
  * again, and that run goes on.
  *
@@ -97,9 +97,9 @@ describe("a fault ends the run as one of the four endings (QA-13)", () => {
 })
 
 describe("a fault after a step has started ends the run as stopped, naming the vector (QA-13)", () => {
-  it("the run ends as stopped at write-code, with the stopped ending's exit code", () => {
+  it("the run ends as stopped at write-build, with the stopped ending's exit code", () => {
     expect(stopped.code, stopped.out).toBe(1)
-    expect(stopped.out).toContain(`The run stopped on the ticket ${ticket}, at write-code`)
+    expect(stopped.out).toContain(`The run stopped on the ticket ${ticket}, at write-build`)
   })
 
   it("its words say what git refused and what the user does next", () => {
@@ -114,12 +114,12 @@ describe("a fault after a step has started ends the run as stopped, naming the v
     const ended = stepLog.filter((e) => e.event === "run ended" && e.run === started[0]?.run)
     expect(ended.length, JSON.stringify(stepLog)).toBe(1)
     expect(ended[0]?.ending).toBe("stopped")
-    expect(ended[0]?.vector).toBe("write-code")
+    expect(ended[0]?.vector).toBe("write-build")
     expect(ended[0]?.why).toContain("git refused")
   })
 
   it("with the lock removed, a run started again goes on", () => {
     expect(goesOn.code, goesOn.out).toBe(0)
-    expect(goesOn.out).toContain("waits for your answer on write-code")
+    expect(goesOn.out).toContain("waits for your answer on write-build")
   })
 })

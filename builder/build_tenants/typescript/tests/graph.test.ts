@@ -178,6 +178,38 @@ describe("REQ-GRAPH-003 an asset is declared by where it is in the workspace", (
     expect("yes" in well_formed(text("src", "method", "graph.json"), text("src", "method", "registry.json"), placesNamedIn(own))).toBe(true)
   })
 
+  const madeOfParts = {
+    term: "workflow",
+    nodes: [
+      { name: "design", place: "d", state: "says how" },
+      { name: "tests", place: "t", state: "tests it" },
+      { name: "code", place: "c", state: "passes the tests" },
+      { name: "notes", place: "n", state: "kept apart" },
+      { name: "build", parts: ["design", "tests", "code"], state: "the three, judged as one" }
+    ],
+    vectors: []
+  }
+
+  it("acceptance: a node made of three parts covers the files the three cover, and no other", () => {
+    const g = graphOf(JSON.stringify(madeOfParts))
+    const build = g.nodes.find((n) => n.name === "build")
+    if (build === undefined) throw new Error("no node build")
+    expect(covered(build, ["d/a.md", "t/run.sh", "c/x.sh", "n/y.md", "e/z.md"])).toEqual(["d/a.md", "t/run.sh", "c/x.sh"])
+    // It is read and written back without loss, and its parts are named, not copied.
+    expect(JSON.parse(writeGraph(g))).toEqual(madeOfParts)
+  })
+
+  it("a part is a node of the same workflow made of no parts, and a node has a place or parts, not both", () => {
+    const withNode = (node: unknown) => readGraph(JSON.stringify({ ...madeOfParts, nodes: [...madeOfParts.nodes.slice(0, 4), node] }))
+    expect("faults" in withNode({ name: "build", parts: ["design", "nowhere"], state: "" })).toBe(true)
+    expect("faults" in withNode({ name: "build", parts: ["design", "build"], state: "" })).toBe(true)
+    expect("faults" in withNode({ name: "build", parts: [], state: "" })).toBe(true)
+    expect("faults" in withNode({ name: "build", place: "b", parts: ["design"], state: "" })).toBe(true)
+    expect("faults" in withNode({ name: "build", state: "" })).toBe(true)
+    const twoLevels = { ...madeOfParts, nodes: [...madeOfParts.nodes, { name: "all", parts: ["build", "notes"], state: "" }] }
+    expect("faults" in readGraph(JSON.stringify(twoLevels))).toBe(true)
+  })
+
   it("a place that is a name the definition file gives no path is refused, with the reason", () => {
     const v = well_formed(text("src", "method", "graph.json"), text("src", "method", "registry.json"), new Map())
     expect("no" in v && v.no.map((r) => r.rule)).toEqual(["places"])

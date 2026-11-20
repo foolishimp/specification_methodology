@@ -1,15 +1,17 @@
 /**
  * Scenario S2, interrupt and resume: S1 under way with the code step running;
- * the driver places a marker beside the files the session has written, kills
- * the framework and the session, and the user starts a run.
+ * S1 is small work, so that is the build, which writes the design, the tests
+ * and the code (REQ-METHOD-006). The driver places a marker beside the files
+ * the session has written, kills the framework and the session, and the user
+ * starts a run.
  *
  * @uses C14 C5 C6 C7
- * @is REQ-VERIFY-002 REQ-FLOW-003 REQ-FLOW-005
+ * @is REQ-VERIFY-002 REQ-FLOW-003 REQ-FLOW-005 REQ-METHOD-006
  */
 import { rmSync } from "node:fs"
 import { join } from "node:path"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
-import { build, clean, gated, methodGraph, onMain, S1_ASKED, S1_ASSETS, s1ToRequirements, temporary, testsPass, until, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
+import { build, clean, gated, onMain, S1_ASKED, S1_ASSETS, s1ToRequirements, temporary, testsPass, until, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
 
 const MARKER = "build_tenants/main/code/MARKER"
 let ws: Workspace
@@ -21,7 +23,7 @@ let log: LogEntry[] = []
 
 beforeAll(async () => {
   ws = new Workspace(build())
-  // The code's working session, once it has written its files, waits at a gate the driver never opens.
+  // The build's working session, once it has written its files, waits at a gate the driver never opens.
   const fixtures = gated(join(temporary("stdo-builder-gate-"), "never"))
   const before = await s1ToRequirements(ws, fixtures)
   ticket = before.ticket
@@ -31,7 +33,7 @@ beforeAll(async () => {
   running.kill()
   await running.ended
   killedAt = ws.log().length
-  rmSync(join(fixtures, "write-code", "work", "gate"))
+  rmSync(join(fixtures, "write-build", "work", "gate"))
   said.push(await ws.run(fixtures), await ws.answer("yes"), await ws.run(fixtures))
   last = await ws.run(fixtures)
   log = ws.log()
@@ -42,10 +44,10 @@ afterAll(clean)
 describe("S2 Interrupt and resume", () => {
   it("the run after the kill goes on from the interrupted step, starting no working session on it", () => {
     expect(said.map((s) => s.code), said.map((s) => s.out).join("\n---\n")).toEqual([0, 0, 0])
-    expect(said[0]?.out).toContain("waits for your answer on write-code")
+    expect(said[0]?.out).toContain("waits for your answer on write-build")
     const after = log.slice(killedAt)
     expect(after.some((e) => e.event === "session started" && e.kind === "work")).toBe(false)
-    expect(after.some((e) => e.event === "session started" && e.vector === "write-code" && e.kind === "evaluation")).toBe(true)
+    expect(after.some((e) => e.event === "session started" && e.vector === "write-build" && e.kind === "evaluation")).toBe(true)
   })
 
   it("as S1: every question asked is one the graph declares", () => {
@@ -53,8 +55,9 @@ describe("S2 Interrupt and resume", () => {
   })
 
   it("as S1: every vector that applies is closed, and nothing is left to build", () => {
+    // The steps S1 takes are closed on the branch; on main, where the six vectors of the parts apply, a run finds nothing to build.
     const closed = new Set(log.filter((e) => e.event === "vector closed" && e.ticket === ticket).map((e) => e.vector))
-    for (const v of methodGraph().graph.vectors) expect(closed.has(v.name), v.name).toBe(true)
+    for (const v of S1_ASKED) expect(closed.has(v), v).toBe(true)
     expect(last.out).toContain("there is nothing to build")
   })
 

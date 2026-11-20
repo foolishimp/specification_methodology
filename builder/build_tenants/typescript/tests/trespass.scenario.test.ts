@@ -1,6 +1,7 @@
 /**
  * QA-01, REQ-ALG-008: the protected files are in the trespass snapshot in both
- * folders. While the code's working session is held at a stand-in gate, the
+ * folders. While the build's working session, which writes S1's code as small
+ * work (REQ-METHOD-006), is held at a stand-in gate, the
  * user changes by hand the governing graph on main (one workspace) and the
  * definition file in the ticket's checkout (another). Each change is returned
  * as trespass and the run stops. A run refused meanwhile only adds to the
@@ -24,7 +25,7 @@ interface Held {
   readonly log: LogEntry[]
 }
 
-/** S1 up to the code step, whose working session waits at a gate while `byHand` changes the workspace. */
+/** S1 up to the build step, whose working session waits at a gate while `byHand` changes the workspace. */
 async function heldAtCode(cli: string, byHand: (ws: Workspace, ticket: string) => void): Promise<Held> {
   const ws = new Workspace(cli)
   const opens = join(temporary("stdo-builder-gate-"), "open")
@@ -53,7 +54,7 @@ beforeAll(async () => {
     heldAtCode(cli, (ws) => {
       const path = ws.path(".stdo-builder", "graph.json")
       const g = JSON.parse(readFileSync(path, "utf8"))
-      for (const v of g.vectors) if (v.name === "write-code") delete v.decision
+      for (const v of g.vectors) if (v.name === "write-build") delete v.decision
       writeFileSync(path, `${JSON.stringify(g, null, 2)}\n`)
     }),
     heldAtCode(cli, (ws, ticket) => appendFileSync(ws.checkout(ticket, "stdo_hello.json"), "\n"))
@@ -69,9 +70,9 @@ describe("QA-01 the trespass snapshot holds the protected files of both folders"
     expect(graph.stopped.out).toContain("changed protected files")
     expect(graph.stopped.out).toContain(".stdo-builder/graph.json in the workspace's own folder")
     const ended = graph.log.filter((e) => e.event === "run ended" && e.ending === "stopped")
-    expect(ended.map((e) => e.vector)).toEqual(["write-code"])
-    expect(graph.log.some((e) => e.event === "vector closed" && e.vector === "write-code")).toBe(false)
-    expect(graph.log.some((e) => e.event === "user asked" && e.vector === "write-code")).toBe(false)
+    expect(ended.map((e) => e.vector)).toEqual(["write-build"])
+    expect(graph.log.some((e) => e.event === "vector closed" && e.vector === "write-build")).toBe(false)
+    expect(graph.log.some((e) => e.event === "user asked" && e.vector === "write-build")).toBe(false)
   })
 
   it("a change to the definition file in the ticket's checkout is returned", () => {

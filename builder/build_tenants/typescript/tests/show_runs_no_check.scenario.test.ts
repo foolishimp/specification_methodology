@@ -14,7 +14,7 @@ import { join } from "node:path"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import { build, clean, fixturesLike, S1_FIXTURES, s1ToRequirements, temporary, Workspace, write, type Said } from "./scenario_driver.js"
 
-const RUN_SH = join("write-tests", "work", "files", "build_tenants", "main", "tests", "run.sh")
+const RUN_SH = join("write-build", "work", "files", "build_tenants", "main", "tests", "run.sh")
 
 let ws: Workspace
 let ticket = ""
@@ -56,7 +56,7 @@ afterAll(clean)
 describe("show runs no check (QA-08)", () => {
   it("the run waits for the answer on the code, and ran the tests' run.sh", () => {
     expect(ran.code, ran.out).toBe(0)
-    expect(ran.out).toContain("waits for your answer on write-code")
+    expect(ran.out).toContain("waits for your answer on write-build")
     expect(countBefore).toContain("ran")
   })
 
@@ -73,7 +73,7 @@ describe("show runs no check (QA-08)", () => {
   it("show says, from what the last run found, that the ticket waits for the answer on the code", () => {
     for (const s of shown) {
       expect(s.out).toContain(ticket)
-      expect(s.out).toContain("waits for your answer on write-code")
+      expect(s.out).toContain("waits for your answer on write-build")
     }
   })
 })

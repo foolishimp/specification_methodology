@@ -14,7 +14,9 @@
  * session that failed (D81). Where the vector declares an evaluation and its
  * asset is there (D97), and its verdict does not stand, or says that it cannot
  * judge, a new session makes it, and the framework writes the identities the
- * verdict was given on.
+ * verdict was given on. Where its asset is made of parts and the verdict says
+ * yes, the framework writes it as given also to each vector that produces a
+ * part and declares an evaluation, on that vector's identities (D111).
  * A verdict that says it cannot judge stops the run, which names where the
  * findings are (D90). Then `passes` is asked and
  * what the checks found is written; where a decision is declared and no answer
@@ -43,7 +45,7 @@
  * refused where that state names none. Every entry names the run.
  *
  * @uses C1 C2 C3 C4 C5 C6 C7 C9 C12 C13 C14 C16 C17 H1
- * @is REQ-FLOW-001 REQ-FLOW-005 REQ-FLOW-006 REQ-FLOW-007 REQ-ALG-007 REQ-ALG-008 REQ-GRAPH-006 REQ-PARAM-003
+ * @is REQ-FLOW-001 REQ-FLOW-005 REQ-FLOW-006 REQ-FLOW-007 REQ-ALG-007 REQ-ALG-008 REQ-GRAPH-006 REQ-PARAM-003 REQ-METHOD-006
  */
 import { ATTEMPTS, MINUTES, type Vector, type Workflow } from "../graph/terms.js"
 import { inPlace } from "../graph/walk.js"
@@ -62,12 +64,12 @@ import { Files } from "../services/files.js"
 import { Questions } from "../services/questions.js"
 import { Sessions } from "../services/sessions.js"
 import type { Flow, Services } from "../services/services.js"
-import { write } from "../kit/lossless_encoding.js"
+import { read, write } from "../kit/lossless_encoding.js"
 import { committed } from "./commit.js"
 import { logOf, note } from "./events.js"
 import { gather, identitiesIn, type Gathered, type Here } from "./gather.js"
 import { questionFor } from "./question.js"
-import { agentFor, at, checkoutPlace, foundPath, frameworkPlaces, givenPath, GivenShape, PLACES, printedPath, reported, seenFrom, watchedPlaces, type Fault, type Workspace } from "./workspace.js"
+import { agentFor, at, checkoutPlace, foundPath, frameworkPlaces, givenPath, GivenShape, PLACES, printedPath, reported, seenFrom, vectors, VerdictShape, watchedPlaces, type Fault, type Workspace } from "./workspace.js"
 
 /** How a run ends: in exactly one of four ways (REQ-FLOW-003). */
 export type Ending =
@@ -390,18 +392,33 @@ const evaluating = (on: On, v: Vector, first: Gathered, wrote: boolean, state: R
       const left = leftBy(on, v, ran, after, "evaluating session")
       if (left !== undefined) return left
       // A verdict stands only for content this session judged: where it wrote none, the one that was there keeps the identities it was given on.
-      const given: Flow<void, Fault> = "returned" in ran && ran.wroteVerdict
-        ? decide(gather(ws, here), (judged) => {
-          const identities = Object.fromEntries(standingKeys(v, judged.snapshot).flatMap((key) => {
-            const id = identityNow(key, judged.snapshot)
-            return id === undefined ? [] : [[key, id] as const]
+      // A yes on an asset made of parts is given also to each vector that produces a part and declares an evaluation, on that vector's own identities (REQ-METHOD-006).
+      const given: Flow<unknown, Fault> = "returned" in ran && ran.wroteVerdict
+        ? decide(gather(ws, here), (judged) =>
+          using(Files, (files) => {
+            const giveTo = (w: Vector) => {
+              const identities = Object.fromEntries(standingKeys(w, judged.snapshot).flatMap((key) => {
+                const id = identityNow(key, judged.snapshot)
+                return id === undefined ? [] : [[key, id] as const]
+              }))
+              return files.write(at(here.folder, givenPath(w.name)), write(GivenShape, { verdict: evaluation.verdict, on: identities }))
+            }
+            return sequence(
+              giveTo(v),
+              decide(files.read(at(here.folder, evaluation.verdict)), (text) => {
+                const verdict = text === undefined ? undefined : read(VerdictShape, text)
+                return verdict !== undefined && "value" in verdict && verdict.value.verdict === "yes" ? each(partsJudged(on.ws, v), giveTo) : end([])
+              })
+            )
           }))
-          return using(Files, (files) => files.write(at(here.folder, givenPath(v.name)), write(GivenShape, { verdict: evaluation.verdict, on: identities })))
-        })
         : note(ws.root, { event: "verdict not written", run, ticket, vector: v.name, path: evaluation.verdict, why: "the evaluating session wrote no verdict, so none stands for the content as it is now" })
       return keeping(after, sequence(given, judging(on, v, after, wrote)))
     }))
 }
+
+/** The vectors that produce a part of the vector's asset and declare an evaluation: those its yes is given to (REQ-METHOD-006). */
+const partsJudged = (ws: Workspace, v: Vector): readonly Vector[] =>
+  vectors(ws).filter((w) => w.evaluation !== undefined && w.produces !== undefined && (v.holds ?? []).includes(w.produces))
 
 /** The vector's asset is there: the branch's ticket for the first vector, otherwise the node it produces has an identity. */
 const assetThere = (v: Vector, s: Snapshot): boolean => v.first === true || (v.produces !== undefined && s.identities.has(v.produces))

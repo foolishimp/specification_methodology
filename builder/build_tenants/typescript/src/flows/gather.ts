@@ -87,7 +87,8 @@ const givenOf = (answer: { readonly says: "yes" | "no"; readonly on: Readonly<Re
  * reads them alone (D80).
  */
 export const assetsNow = (ws: Workspace, here: Here): Flow<{ readonly tree: Identities; readonly identities: ReadonlyMap<string, string> }, Fault> => {
-  const assets = nodes(ws).flatMap(pathsOf)
+  // A node made of parts has their paths, so each path is named once.
+  const assets = [...new Set(nodes(ws).flatMap(pathsOf))]
   return decide(identitiesIn(here.folder, here.ticket === undefined ? assets : [...assets, here.ticket]), (tree) =>
     end({
       tree,
@@ -148,7 +149,7 @@ export const gather = (ws: Workspace, here: Here): Flow<Gathered, Fault> =>
                     ? each(v.checks, (c) => decide(checks.run(c, site), (r) => end([c.name, r] as const)))
                     : end<readonly (readonly [string, Ran])[]>([])
                   return decide(run, (results) =>
-                    decide(v.evaluation === undefined ? end(undefined) : verdictOf(here.folder, v), (verdict) =>
+                    decide(v.evaluation === undefined ? end(undefined) : verdictOf(here.folder, v, verdictPlaces(ws, v)), (verdict) =>
                       decide(questions.answerAt(at(here.folder, answerPath(v.name))), (answer) =>
                         decide(files.exists(at(here.folder, foundPath(v.name))), (foundThere) =>
                           end({
@@ -173,17 +174,26 @@ export const gather = (ws: Workspace, here: Here): Flow<Gathered, Fault> =>
             })
           })))))
 
-/** The verdict the evaluating session wrote, with the identities the framework wrote it was given on. */
-const verdictOf = (folder: string, v: Vector): Flow<Given | undefined> => {
-  const evaluation = v.evaluation
-  if (evaluation === undefined) return end(undefined)
-  return using(Files, (files) =>
-    decide(files.read(at(folder, evaluation.verdict)), (verdictText) =>
-      decide(files.read(at(folder, givenPath(v.name))), (givenText): Flow<Given | undefined> => {
-        if (verdictText === undefined || givenText === undefined) return end(undefined)
-        const verdict = read(VerdictShape, verdictText)
-        const given = read(GivenShape, givenText)
-        if ("refused" in verdict || "refused" in given || given.value.verdict !== evaluation.verdict) return end(undefined)
-        return end({ says: verdict.value.verdict, on: new Map(Object.entries(given.value.on)), at: evaluation.verdict })
-      })))
-}
+/**
+ * The places a verdict for the vector may be read from: its own, and that of
+ * each vector whose asset is made of the one it produces, which the framework
+ * gives it when that verdict says yes (REQ-METHOD-006).
+ */
+const verdictPlaces = (ws: Workspace, v: Vector): readonly string[] => [
+  ...(v.evaluation === undefined ? [] : [v.evaluation.verdict]),
+  ...vectors(ws).flatMap((w) => (w.evaluation !== undefined && v.produces !== undefined && (w.holds ?? []).includes(v.produces) ? [w.evaluation.verdict] : []))
+]
+
+/** The verdict an evaluating session wrote, at the place the framework wrote it was given from, with the identities it was given on. */
+const verdictOf = (folder: string, v: Vector, places: readonly string[]): Flow<Given | undefined> =>
+  using(Files, (files) =>
+    decide(files.read(at(folder, givenPath(v.name))), (givenText): Flow<Given | undefined> => {
+      const given = givenText === undefined ? undefined : read(GivenShape, givenText)
+      if (given === undefined || "refused" in given || !places.includes(given.value.verdict)) return end(undefined)
+      const place = given.value.verdict
+      return decide(files.read(at(folder, place)), (verdictText): Flow<Given | undefined> => {
+        const verdict = verdictText === undefined ? undefined : read(VerdictShape, verdictText)
+        if (verdict === undefined || "refused" in verdict) return end(undefined)
+        return end({ says: verdict.value.verdict, on: new Map(Object.entries(given.value.on)), at: place })
+      })
+    }))

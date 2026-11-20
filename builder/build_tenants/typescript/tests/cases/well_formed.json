@@ -62,6 +62,45 @@
     },
     {
       "covers": ["REQ-ALG-002 acceptance 1"],
+      "says": "A node made of parts takes their places. That its places are theirs is no fault: well formed.",
+      "given": {
+        "graph": {
+          "term": "workflow",
+          "nodes": [
+            { "name": "design", "place": "d", "state": "says how", "given": true },
+            { "name": "code", "place": "c", "state": "runs", "given": true },
+            { "name": "build", "parts": ["design", "code"], "state": "the two, judged as one" }
+          ],
+          "vectors": [
+            { "name": "make-build", "produces": "build", "needs": [], "result": [], "checks": [{ "name": "the build is there", "run": { "kind": "exists" } }], "function": { "term": "session" } }
+          ]
+        },
+        "registry": { "entries": [] }
+      },
+      "expect": { "yes": true }
+    },
+    {
+      "covers": ["REQ-ALG-002 acceptance 1"],
+      "says": "A node whose place lies inside a part is refused, as inside any other node. The node made of that part is not named.",
+      "given": {
+        "graph": {
+          "term": "workflow",
+          "nodes": [
+            { "name": "design", "place": "d", "state": "says how", "given": true },
+            { "name": "code", "place": "c", "state": "runs", "given": true },
+            { "name": "inner", "place": "d/inner.md", "state": "kept", "given": true },
+            { "name": "build", "parts": ["design", "code"], "state": "the two, judged as one" }
+          ],
+          "vectors": [
+            { "name": "make-build", "produces": "build", "needs": [], "result": [], "checks": [{ "name": "the build is there", "run": { "kind": "exists" } }], "function": { "term": "session" } }
+          ]
+        },
+        "registry": { "entries": [] }
+      },
+      "expect": { "no": [{ "rule": "places", "where": "nodes 'design' and 'inner'" }] }
+    },
+    {
+      "covers": ["REQ-ALG-002 acceptance 1"],
       "says": "A check does not say what runs it.",
       "given": {
         "graph": {

@@ -232,9 +232,9 @@ export async function until(ready: () => boolean, seconds: number): Promise<void
   }
 }
 
-/** Fixtures whose code step, once it has written its files, waits for the driver: it returns when the file `opens` is there. */
+/** Fixtures whose build step, once it has written its files, waits for the driver: it returns when the file `opens` is there. S1 is small work, so its code is written by the build (REQ-METHOD-006). */
 export function gated(opens: string): string {
-  return fixturesLike((f) => write(join(f, "write-code", "work", "gate"), `${opens}\n`))
+  return fixturesLike((f) => write(join(f, "write-build", "work", "gate"), `${opens}\n`))
 }
 
 /** A copy of the S1 fixtures, changed as a scenario needs. */
@@ -271,7 +271,7 @@ export function placesIn(ws: Workspace): ReadonlyMap<string, readonly string[]> 
 
 export const ticketFields = (text: string): ReadonlyMap<string, string> => fieldsOf(text)
 
-/** S1 up to where the user has answered on the requirements: set-up, the ticket, two runs and two answers. */
+/** S1 up to where the user has answered on the specification: set-up, the ticket, two runs and two answers. */
 export async function s1ToRequirements(ws: Workspace, fixtures: string): Promise<{ readonly said: Said[]; readonly ticket: string }> {
   const said: Said[] = []
   said.push(await ws.setup())
@@ -284,8 +284,8 @@ export async function s1ToRequirements(ws: Workspace, fixtures: string): Promise
   return { said, ticket }
 }
 
-/** The answers the user gave in S1, by vector: the decisions the graph declares in force for small work. */
-export const S1_ASKED = ["place-ticket", "write-requirements", "write-code"]
+/** The answers the user gave in S1, by vector: the decisions the graph declares in force for small work, which are also the steps S1 takes (REQ-METHOD-006). */
+export const S1_ASKED = ["place-ticket", "write-specification", "write-build"]
 
 /** The files S1 leaves on main: the intent, the product definition, the requirements, the design, the tests and the code. */
 export const S1_ASSETS = [

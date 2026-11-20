@@ -30,6 +30,24 @@
       "name": "code",
       "place": "#code",
       "state": "passes the tests, is evaluated against the accepted requirements, and is accepted by the user"
+    },
+    {
+      "name": "specification",
+      "parts": [
+        "intent",
+        "product",
+        "requirements"
+      ],
+      "state": "is the intent, the product definition and the requirements, accepted by the user in one decision"
+    },
+    {
+      "name": "build",
+      "parts": [
+        "design",
+        "tests",
+        "code"
+      ],
+      "state": "is the design, the tests and the code, evaluated together against the accepted requirements, and accepted by the user"
     }
   ],
   "vectors": [
@@ -100,6 +118,139 @@
       "function": {
         "term": "reference",
         "name": "place-ticket"
+      }
+    },
+    {
+      "name": "write-specification",
+      "produces": "specification",
+      "needs": [],
+      "result": [
+        "The parts from the node the ticket enters at down to the requirements are written; a part above it is left as it is.",
+        "The intent states what is to be built and why, in the user's terms.",
+        "The product definition states the product's boundary, its terms and what it does, within the intent.",
+        "Each requirement has a name of the form REQ-<FAMILY>-<NUMBER> and says what the product must do.",
+        "A requirement that is put off says Deferred in its own section."
+      ],
+      "checks": [
+        {
+          "name": "the specification is there",
+          "run": {
+            "kind": "exists"
+          }
+        }
+      ],
+      "decision": {},
+      "condition": {
+        "name": "the work is small",
+        "run": {
+          "kind": "ticket_field",
+          "field": "small",
+          "is": "yes"
+        }
+      },
+      "frames": {
+        "work": {
+          "name": "write-specification",
+          "revision": 1
+        }
+      },
+      "function": {
+        "term": "reference",
+        "name": "write-specification"
+      }
+    },
+    {
+      "name": "write-build",
+      "produces": "build",
+      "needs": [
+        "requirements"
+      ],
+      "result": [
+        "The design says how each requirement that is not deferred is met, and names it.",
+        "The tests are written from the accepted requirements and exercise the product from end to end, as a user of it would.",
+        "Each test names the requirements it tests.",
+        "The tests' place holds run.sh, which runs every test and exits with zero only when all pass.",
+        "The code passes the tests.",
+        "The code names the requirements it carries out.",
+        "The tests are judged with the code, not before it: they test what the requirements state, as a user of it would, and are not bent to fit the code."
+      ],
+      "checks": [
+        {
+          "name": "the build is there",
+          "run": {
+            "kind": "exists"
+          }
+        },
+        {
+          "name": "the design names every requirement and no other",
+          "run": {
+            "kind": "traced",
+            "pattern": "REQ-[A-Z]+-[0-9]+",
+            "from": "requirements",
+            "into": "design",
+            "deferred": "Deferred"
+          }
+        },
+        {
+          "name": "the tests name every requirement and no other",
+          "run": {
+            "kind": "traced",
+            "pattern": "REQ-[A-Z]+-[0-9]+",
+            "from": "requirements",
+            "into": "tests",
+            "deferred": "Deferred"
+          }
+        },
+        {
+          "name": "the tests pass",
+          "run": {
+            "kind": "command",
+            "argv": [
+              "sh",
+              "{tests}/run.sh"
+            ]
+          }
+        },
+        {
+          "name": "the code names every requirement and no other",
+          "run": {
+            "kind": "traced",
+            "pattern": "REQ-[A-Z]+-[0-9]+",
+            "from": "requirements",
+            "into": "code",
+            "deferred": "Deferred"
+          }
+        }
+      ],
+      "evaluation": {
+        "against": [
+          "requirements"
+        ],
+        "findings": "build_tenants/main/evaluations/build/findings.md",
+        "verdict": "build_tenants/main/evaluations/build/verdict.json"
+      },
+      "decision": {},
+      "condition": {
+        "name": "the work is small",
+        "run": {
+          "kind": "ticket_field",
+          "field": "small",
+          "is": "yes"
+        }
+      },
+      "frames": {
+        "work": {
+          "name": "write-build",
+          "revision": 1
+        },
+        "evaluation": {
+          "name": "judge-build",
+          "revision": 1
+        }
+      },
+      "function": {
+        "term": "reference",
+        "name": "write-build"
       }
     },
     {

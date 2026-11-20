@@ -70,8 +70,10 @@ export function guarded(
   side: "checkout" | "main" = "checkout"
 ): { readonly fixed: readonly string[]; readonly free: readonly string[] } {
   const onMain = side === "main"
+  // A working session may write its own asset; where that asset is made of parts, each of them (REQ-GRAPH-003). A node made of parts adds no place of its own.
+  const own = new Set([vector.produces, ...(vector.holds ?? [])])
   const assets = nodesOf(graph.graph, graph.registry)
-    .filter((n) => onMain || kind === "evaluation" || n.name !== vector.produces)
+    .filter((n) => n.parts === undefined && (onMain || kind === "evaluation" || !own.has(n.name)))
     .flatMap(pathsOf)
   const verdicts = vectorsOf(graph.graph, graph.registry).flatMap((v) => (v.evaluation === undefined ? [] : [v.evaluation.verdict]))
   return {

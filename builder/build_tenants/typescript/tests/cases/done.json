@@ -11,6 +11,8 @@
           "identities": { "intent": "i1", "product": "p1", "requirements": "r1", "design": "d1", "tests": "s1", "code": "c1" },
           "ticket": "simplest",
           "vectors": {
+            "write-specification": { "condition": "no" },
+            "write-build": { "condition": "no" },
             "write-intent": { "checks": { "the intent is there": "yes" }, "asks": "yes", "answer": { "says": "yes", "on": { "intent": "i1" } } },
             "write-product": { "checks": { "the product definition is there": "yes" }, "asks": "yes", "answer": { "says": "yes", "on": { "product": "p1", "intent": "i1" } } },
             "write-requirements": { "condition": "yes", "checks": { "the requirements are there": "yes" }, "answer": { "says": "yes", "on": { "requirements": "r1", "intent": "i1", "product": "p1" } } },
@@ -36,6 +38,8 @@
           "identities": { "intent": "i1", "product": "p1", "requirements": "r1", "design": "d1", "tests": "s1", "code": "c1" },
           "ticket": "simplest",
           "vectors": {
+            "write-specification": { "condition": "no" },
+            "write-build": { "condition": "no" },
             "write-intent": { "checks": { "the intent is there": "yes" }, "asks": "yes", "answer": { "says": "yes", "on": { "intent": "i1" } } },
             "write-product": { "checks": { "the product definition is there": "yes" }, "asks": "yes", "answer": { "says": "yes", "on": { "product": "p1", "intent": "i1" } } },
             "write-requirements": { "condition": "yes", "checks": { "the requirements are there": "yes" }, "answer": { "says": "yes", "on": { "requirements": "r1", "intent": "i1", "product": "p1" } } },

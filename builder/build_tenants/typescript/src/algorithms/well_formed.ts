@@ -77,10 +77,12 @@ export function well_formed(graphText: string, registryText: string, named?: Rea
     else byName.set(node.name, node)
   }
 
-  for (let i = 0; i < nodes.length; i++) {
-    for (let j = i + 1; j < nodes.length; j++) {
-      const a = nodes[i]
-      const b = nodes[j]
+  // A node made of parts has its parts' places, so only nodes with a place of their own are compared (REQ-GRAPH-003).
+  const placed = nodes.filter((n) => n.parts === undefined)
+  for (let i = 0; i < placed.length; i++) {
+    for (let j = i + 1; j < placed.length; j++) {
+      const a = placed[i]
+      const b = placed[j]
       if (a !== undefined && b !== undefined && a.name !== b.name && pathsOf(a).some((p) => pathsOf(b).some((q) => nests(p, q)))) {
         reasons.push({
           rule: "places",

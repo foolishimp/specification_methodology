@@ -255,7 +255,7 @@ const ticketWords = (t: TicketStands): string => {
     ? `, waits for your answer on ${t.waits.vector}`
     : t.waits.on === "held up"
     ? `, held up at ${t.waits.vector}: ${t.waits.checks.join(", ")} did not pass${t.waits.found === undefined ? "" : `; what was found is at ${seenFrom(t.lane === "active" ? t.name : undefined, t.waits.found)}`}`
-    : t.waits.on === "build"
+    : t.waits.on === "work"
     ? `, to be built at ${t.waits.vector}`
     : t.waits.on === "placing"
     ? ", to be placed"

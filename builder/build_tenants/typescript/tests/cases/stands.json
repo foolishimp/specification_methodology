@@ -213,7 +213,7 @@
         "log": null
       },
       "expect": {
-        "tickets": [{ "name": "261121-c", "lane": "active", "waits": { "on": "build", "vector": "write-design" }, "changed": [] }],
+        "tickets": [{ "name": "261121-c", "lane": "active", "waits": { "on": "work", "vector": "write-design" }, "changed": [] }],
         "withdrawn": ["261118-w"],
         "log": "not found"
       }

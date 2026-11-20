@@ -40,7 +40,8 @@ standard error that it takes no arguments, and exits with code 2.
 const CODE = "#!/bin/sh\n# Hello. Carries out REQ-HELLO-001 and REQ-HELLO-002.\nif [ \"$#\" -gt 0 ]; then echo 'hello takes no arguments' >&2; exit 2; fi\nprintf 'hello, world\\n'\n"
 const FIXED = "#!/bin/sh\n# Hello. Carries out REQ-HELLO-001 and REQ-HELLO-002. It reads no file, so it prints the same from any folder.\nif [ \"$#\" -gt 0 ]; then echo 'hello takes no arguments' >&2; exit 2; fi\nprintf 'hello, world\\n'\n"
 
-const placed = (kind: string, klass: string, enters: string) => `\n- kind: ${kind}\n- class: ${klass}\n- enters: ${enters}\n- small: yes\n`
+// The tickets are placed as not small work, so S4 takes the vectors one by one; small work is in `small_work.scenario.test.ts` (REQ-METHOD-006).
+const placed = (kind: string, klass: string, enters: string) => `\n- kind: ${kind}\n- class: ${klass}\n- enters: ${enters}\n- small: no\n`
 
 /** The first ticket: a second requirement, and the design, tests and code that meet it. */
 const requiredFixtures = () =>
@@ -54,7 +55,7 @@ const requiredFixtures = () =>
 
 /** Only these vectors and kinds have fixed files: any other session fails. */
 const only = (keep: readonly string[]) => (f: string) => {
-  for (const vector of ["place-ticket", "write-intent", "write-product", "write-requirements", "write-design", "write-tests", "write-code"]) {
+  for (const vector of ["place-ticket", "write-specification", "write-build", "write-intent", "write-product", "write-requirements", "write-design", "write-tests", "write-code"]) {
     for (const kind of ["work", "evaluation"]) if (!keep.includes(`${vector}/${kind}`)) rmSync(join(f, vector, kind), { recursive: true, force: true })
   }
 }

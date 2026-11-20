@@ -19,8 +19,12 @@
  * where the release is installed only then (D103, D104).
  *
  * Both give what the graph says the asset must be: its results, its checks and
- * the checks of other vectors that run or read it (D96, D98). A working packet
- * names the findings of a verdict of no that stands (D95).
+ * the checks of other vectors that apply and run or read it (D96, D98). A
+ * working packet names the findings of a verdict of no that stands (D95).
+ *
+ * Where the asset is made of parts, both name each part, and the checks of
+ * other vectors are those that run or read a part, and every check of a vector
+ * that produces a part, each once (REQ-METHOD-006).
  *
  * @uses C2 C4 C5 C6 H1 H3 H6
  * @is REQ-ALG-007
@@ -30,6 +34,7 @@ import { covers } from "../kit/place_containment.js"
 import { holdsWhiteSpace } from "../kit/white_space.js"
 import { ATTEMPTS, MINUTES, pathsOf, type Check, type Frame, type Run, type Vector } from "../graph/terms.js"
 import { nodesOf, vectorsOf } from "../graph/walk.js"
+import { applies } from "./applies.js"
 import { factsOf, TICKET, type Snapshot } from "./facts.js"
 import { changed } from "./open.js"
 import { ENTERS, entryOf, standing } from "./passes.js"
@@ -71,6 +76,8 @@ interface Shared {
   readonly small: boolean
   /** The branch's ticket, the only ticket a brief names. */
   readonly ticket?: Asset
+  /** The parts of the asset, where it is made of parts (REQ-GRAPH-003). */
+  readonly parts: readonly Asset[]
   readonly basis: Basis
   /** The places the session may write, and those it must not change (REQ-ALG-008). */
   readonly write: readonly string[]
@@ -170,22 +177,32 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
   const small = ticket?.small === true && placing !== undefined && standing(factsOf(snapshot, placing.name).answer, placing, snapshot)?.says === "yes"
   const differs = new Set(changed(vector, snapshot))
   const own = assetOf(produced).place
+  const parts = vector.holds ?? []
+  // A check of another vector bears on this asset where it runs or reads it or one of its parts, or the vector produces a part (D96, REQ-METHOD-006).
+  const bears = (v: Vector, c: Check): boolean =>
+    [produced, ...parts].some((name) => reads(c.run, name)) || (v.produces !== undefined && parts.includes(v.produces))
   const when = vector.decision?.when
   const fenced = guarded(graph, vector, kind, basis.places)
+  const checks = vector.checks.map((c) => ({ name: c.name, yes: yesWhen(c.run, own, paths) }))
+  // Two checks are alike where they have one name and say yes alike.
+  const alike = (a: CheckForm, b: CheckForm): boolean => a.name === b.name && a.yes === b.yes
   const shared = {
     vector: vector.name,
     small,
     basis,
+    parts: parts.map((name) => assetOf(name)),
     guarded: fenced.fixed.filter((place) => !fenced.free.some((free) => covers(free, place))),
     decision: vector.decision === undefined
       ? "none by the user"
       : `${when === undefined ? "" : `where ${yesWhen(when.run, own, paths)}, `}the user says yes or no to ${produced} once its checks pass${vector.evaluation === undefined ? "" : " and its verdict says yes"}`,
     minutes: vector.minutes ?? MINUTES,
     result: vector.result,
-    checks: vector.checks.map((c) => ({ name: c.name, yes: yesWhen(c.run, own, paths) })),
-    // The checks of other vectors that run or read this asset, each in its form, with that vector's own place (D96).
-    others: vectors.filter((v) => v.name !== vector.name).flatMap((v) =>
-      v.checks.filter((c) => reads(c.run, produced)).map((c) => ({ name: c.name, yes: yesWhen(c.run, assetOf(producedBy(v)).place, paths), of: v.name })))
+    checks,
+    // The checks of other vectors that apply and bear on this asset, each in its form, with that vector's own place (D96);
+    // none the vector itself declares, and each that two vectors declare alike once (REQ-METHOD-006).
+    others: vectors.filter((v) => v.name !== vector.name && applies(v, snapshot) !== "no").flatMap((v) =>
+      v.checks.filter((c) => bears(v, c)).map((c) => ({ name: c.name, yes: yesWhen(c.run, assetOf(producedBy(v)).place, paths), of: v.name })))
+      .filter((c, i, all) => !checks.some((o) => alike(o, c)) && all.findIndex((o) => alike(o, c)) === i)
   }
   if (kind === "evaluation") {
     const evaluation = vector.evaluation
@@ -281,6 +298,7 @@ export function lines(b: Brief): readonly string[] {
   const evidence = "- evidence: the files of this folder. The event log is no evidence."
   const run = limit === undefined ? "- run: the settings set no limit on a run." : `- run: ${limit}, as the settings set.`
   const small = b.small ? SMALL : NOT_SMALL
+  const madeOf = b.parts.map((a) => `- made of: ${asset(a)}`)
   if (b.kind === "evaluation") {
     // What each verdict means, one line each (D98).
     return [
@@ -294,7 +312,7 @@ export function lines(b: Brief): readonly string[] {
       `- findings: write why at ${b.findings}.`,
       "- return: the session ends, and the framework reads the verdict. It stands only for the content this session judged.",
       small, "",
-      "## Subject And Basis", `- judge: ${asset(b.judge)}`, ...ticket, ...basis, "",
+      "## Subject And Basis", `- judge: ${asset(b.judge)}`, ...madeOf, ...ticket, ...basis, "",
       "## Attention Surface", ...results, ...b.against.map((a) => `- against: ${asset(a)}`), exclusions, "",
       "## Actor And Authority", write, fenced,
       "- may run: any command, in this folder. What a run leaves that git does not ignore counts as a change.",
@@ -310,7 +328,7 @@ export function lines(b: Brief): readonly string[] {
     "- return: the session ends, and the framework runs the checks on what it left.",
     // The placing's own session decides whether the work is small (D101).
     ...(b.ownTicket ? [] : [small]), "",
-    "## Subject And Basis", `- produce: ${asset(b.produce)}`, ...ticket, ...basis, "",
+    "## Subject And Basis", `- produce: ${asset(b.produce)}`, ...madeOf, ...ticket, ...basis, "",
     "## Attention Surface",
     ...results,
     ...b.needs.map((a) => `- need: ${asset(a)}`),

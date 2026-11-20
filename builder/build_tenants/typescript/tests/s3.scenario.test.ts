@@ -50,10 +50,11 @@ describe("S3 Go on without the event log", () => {
 
   it("it shows no session started on a vector that was closed", () => {
     const on = new Set(log.filter((e) => e.event === "session started").map((e) => e.vector))
-    expect([...on].sort()).toEqual(["write-code", "write-design", "write-tests"])
+    // S1 is small work: after the specification only the build's step is left (REQ-METHOD-006).
+    expect([...on].sort()).toEqual(["write-build"])
   })
 
   it("the user was asked for nothing the workspace already records", () => {
-    expect(log.filter((e) => e.event === "user asked").map((e) => e.vector)).toEqual(["write-code"])
+    expect(log.filter((e) => e.event === "user asked").map((e) => e.vector)).toEqual(["write-build"])
   })
 })

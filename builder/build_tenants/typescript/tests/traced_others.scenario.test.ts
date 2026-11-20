@@ -4,10 +4,12 @@
  * stand-in's tests of S1 hold, beside S1's own, the requirements of a sample
  * product that a test builds, under a family S1's requirements do not have.
  * In three workspaces the user sets up, puts the method's graph back in place
- * with one change to the tests' check, and goes through S1 to the code:
+ * with one change to the tests' check, and goes through S1 to the code, which
+ * S1, as small work, writes in the build's step with the tests:
  *
  * - the check declares the sample product's family to be another product's:
- *   the sample's names do not make it say no, and the tests' vector closes;
+ *   the sample's names do not make it say no, and the build waits only for
+ *   the user's answer;
  * - the check declares nothing: the sample's names leave that vector open;
  * - the check declares S1's own family: the check cannot be run.
  *
@@ -28,7 +30,7 @@ const SAMPLE_NAME = ["REQ", SAMPLE, "001"].join("-")
 /** The family S1's requirements have. */
 const OWN = "HELLO"
 
-const SAMPLE_TESTS = join("write-tests", "work", "files", "build_tenants", "main", "tests", "sample", "REQUIREMENTS.md")
+const SAMPLE_TESTS = join("write-build", "work", "files", "build_tenants", "main", "tests", "sample", "REQUIREMENTS.md")
 
 interface TracedRun {
   kind?: string
@@ -73,8 +75,9 @@ async function s1ToCode(cli: string, fixtures: string, others: readonly string[]
   return { check: changed.name, said, last, log: ws.log() }
 }
 
-const ofTheCheck = (c: Case, event: string): readonly LogEntry[] => c.log.filter((e) => e.event === event && e.vector === "write-tests" && e.check === c.check)
-const vectorEvents = (c: Case, event: string): readonly LogEntry[] => c.log.filter((e) => e.event === event && e.vector === "write-tests")
+// S1 is small work: the tests are written and checked in the build's step (REQ-METHOD-006).
+const ofTheCheck = (c: Case, event: string): readonly LogEntry[] => c.log.filter((e) => e.event === event && e.vector === "write-build" && e.check === c.check)
+const vectorEvents = (c: Case, event: string): readonly LogEntry[] => c.log.filter((e) => e.event === event && e.vector === "write-build")
 
 let declared: Case
 let undeclared: Case
@@ -98,12 +101,13 @@ describe("a traced check leaves out another product's names (the ticket's item 5
     }
   })
 
-  it("declared to be another product's, the sample's names do not make the tests' check say no, and the tests' vector closes", () => {
+  it("declared to be another product's, the sample's names do not make the tests' check say no, and the build waits only for the user's answer", () => {
     expect(ofTheCheck(declared, "check did not pass"), declared.last.out).toEqual([])
     expect(ofTheCheck(declared, "check passed").length).toBeGreaterThan(0)
-    expect(vectorEvents(declared, "vector closed").length).toBeGreaterThan(0)
+    // The user is asked only when every other outcome of the build passes.
+    expect(vectorEvents(declared, "user asked").length).toBeGreaterThan(0)
     expect(declared.last.code, declared.last.out).toBe(0)
-    expect(declared.last.out).toContain("waits for your answer on write-code")
+    expect(declared.last.out).toContain("waits for your answer on write-build")
   })
 
   it("without the declaration, the sample's names leave the tests' vector open", () => {

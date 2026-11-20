@@ -185,9 +185,10 @@ the backlog, and never chooses what is put there.
    in one decision; or that the ticket cannot be placed, and why. It changes
    none of the user's words.
 3. **Confirm.** The user confirms the ticket as placed (REQ-FLOW-006).
-4. **Build.** The confirmed ticket opens the vector it enters by, which is the
-   one that produces the asset of its node (REQ-ALG-005). The run builds from
-   there.
+4. **Build.** The confirmed ticket opens the vectors it enters by: the one
+   that produces the asset of its node and, where there is one, the one that
+   produces an asset made of it (REQ-ALG-005, REQ-METHOD-006). The run builds
+   from there.
 5. **Merge.** When `done` says yes in the checkout, the ticket moves to the
    done lane on its branch, and the branch is merged into main
    (REQ-FLOW-008).

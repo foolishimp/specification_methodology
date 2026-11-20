@@ -24,7 +24,7 @@ export type Waits =
   | { readonly on: "answer"; readonly vector: string; readonly asset: string }
   | { readonly on: "placing" }
   | { readonly on: "held up"; readonly vector: string; readonly checks: readonly string[]; readonly found?: string }
-  | { readonly on: "build"; readonly vector: string }
+  | { readonly on: "work"; readonly vector: string }
   | { readonly on: "merge" }
 
 export interface SessionSeen {
@@ -180,7 +180,7 @@ const waitRules: readonly Rule<Here, Waits>[] = [
       return facts.found === undefined ? held : { ...held, found: facts.found }
     }
   },
-  { holds: ({ vector }) => vector !== undefined, gives: ({ vector }) => ({ on: "build", vector: vector?.name ?? "" }) },
+  { holds: ({ vector }) => vector !== undefined, gives: ({ vector }) => ({ on: "work", vector: vector?.name ?? "" }) },
   { holds: ({ graph, snapshot }) => done(graph, snapshot).done === "yes", gives: () => ({ on: "merge" }) }
 ]
 
@@ -193,7 +193,8 @@ function waitsOf(graph: WellFormed, snapshot: Snapshot): Waits {
 }
 
 export function stands(input: StandsInput): Standing {
-  const nodes = nodesOf(input.graph.graph, input.graph.registry)
+  // A node made of parts changes where its parts do, so only nodes with a place of their own are listed (REQ-GRAPH-003).
+  const nodes = nodesOf(input.graph.graph, input.graph.registry).filter((n) => n.parts === undefined)
   const lanes = [["backlog", input.board.backlog], ["active", input.board.active], ["done", input.board.done]] as const
   const onBoard = new Set<string>()
   const tickets: TicketStands[] = []
