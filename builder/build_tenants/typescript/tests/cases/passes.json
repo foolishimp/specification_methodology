@@ -298,6 +298,33 @@
           { "source": "answer", "name": "answer", "result": "no" }
         ]
       }
+    },
+    {
+      "covers": [],
+      "says": "The evaluating session wrote that it cannot judge the design. The verdict stands for the content it was given on, and gives cannot: the vector is not closed by it.",
+      "given": {
+        "fixture": "method",
+        "vector": "write-design",
+        "snapshot": {
+          "identities": { "requirements": "r1", "design": "d1" },
+          "ticket": "simplest",
+          "vectors": {
+            "write-design": {
+              "condition": "yes",
+              "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" },
+              "verdict": { "says": "cannot", "on": { "design": "d1", "requirements": "r1" }, "at": "build_tenants/main/evaluations/design/verdict.json" }
+            }
+          }
+        }
+      },
+      "expect": {
+        "result": "cannot",
+        "outcomes": [
+          { "source": "check", "name": "the design is there", "result": "yes" },
+          { "source": "check", "name": "the design names every requirement and no other", "result": "yes" },
+          { "source": "verdict", "name": "verdict", "result": "cannot", "found": "build_tenants/main/evaluations/design/verdict.json" }
+        ]
+      }
     }
   ]
 }

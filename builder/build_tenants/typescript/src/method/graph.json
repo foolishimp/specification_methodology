@@ -79,6 +79,24 @@
         }
       ],
       "decision": {},
+      "frames": {
+        "work": {
+          "name": "place-ticket",
+          "revision": 1,
+          "method": [
+            {
+              "term": "kind",
+              "file": "standards/TICKETS.md",
+              "section": "Types"
+            },
+            {
+              "term": "class",
+              "file": "standards/SPEC_METHOD.md",
+              "section": "Change classes"
+            }
+          ]
+        }
+      },
       "function": {
         "term": "reference",
         "name": "place-ticket"
@@ -107,6 +125,12 @@
             "field": "small",
             "is_not": "yes"
           }
+        }
+      },
+      "frames": {
+        "work": {
+          "name": "write-intent",
+          "revision": 1
         }
       },
       "function": {
@@ -141,6 +165,12 @@
           }
         }
       },
+      "frames": {
+        "work": {
+          "name": "write-product",
+          "revision": 1
+        }
+      },
       "function": {
         "term": "reference",
         "name": "write-product"
@@ -172,6 +202,12 @@
           "kind": "ticket_field",
           "field": "ends",
           "is_not": "product"
+        }
+      },
+      "frames": {
+        "work": {
+          "name": "write-requirements",
+          "revision": 1
         }
       },
       "function": {
@@ -221,6 +257,16 @@
           "is_not": "product"
         }
       },
+      "frames": {
+        "work": {
+          "name": "write-design",
+          "revision": 1
+        },
+        "evaluation": {
+          "name": "judge-design",
+          "revision": 1
+        }
+      },
       "function": {
         "term": "reference",
         "name": "write-design"
@@ -268,6 +314,16 @@
           "kind": "ticket_field",
           "field": "ends",
           "is_not": "product"
+        }
+      },
+      "frames": {
+        "work": {
+          "name": "write-tests",
+          "revision": 1
+        },
+        "evaluation": {
+          "name": "judge-tests",
+          "revision": 1
         }
       },
       "function": {
@@ -329,6 +385,16 @@
           "kind": "ticket_field",
           "field": "ends",
           "is_not": "product"
+        }
+      },
+      "frames": {
+        "work": {
+          "name": "write-code",
+          "revision": 1
+        },
+        "evaluation": {
+          "name": "judge-code",
+          "revision": 1
         }
       },
       "function": {

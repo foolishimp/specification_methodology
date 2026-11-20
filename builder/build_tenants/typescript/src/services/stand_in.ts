@@ -70,7 +70,7 @@ export const standInSessions = (fixtures: string): Layer.Layer<Sessions, never, 
             const printed = (yield* fs.exists(`${here}/print`)) ? yield* fs.readFileString(`${here}/print`) : ""
             const seconds = (now().millis - began) / 1000
             if (yield* fs.exists(`${here}/fails`)) return { ended: "failed", seconds, why: "the stand-in was told to fail", printed } satisfies End
-            return { ended: "returned", seconds, cost: "0", printed } satisfies End
+            return { ended: "returned", seconds, printed } satisfies End
           }).pipe(Effect.catch((e) => {
             const why = `the stand-in could not write: ${e.message}`
             return Effect.succeed({ ended: "failed", seconds: 0, why, printed: why } satisfies End)

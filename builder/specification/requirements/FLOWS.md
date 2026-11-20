@@ -85,7 +85,8 @@ a repository, or is in none, is set up. Set-up then:
 4. writes the page that says how work on the product is done and accepted: by
    this product, under the governing graph;
 5. writes the settings file: which LLM agent does each vector's work and each
-   evaluation. Its defaults work as they are;
+   evaluation, and for each agent which fields of what it prints report its
+   cost and its calls. Its defaults work as they are;
 6. puts the governing graph and its registry in the workspace. By default it
    is the method's graph, and the user may put another in its place;
 7. writes the product's commands into the agent instruction files the
@@ -239,8 +240,8 @@ From: product definition, "Ask" and the term "Ticket".
 One attempt at one vector.
 
 1. Where the vector's asset is already there, `passes` is asked first, and
-   where the vector declares an evaluation whose verdict no longer stands, it
-   is made again (step 4). A working session follows only where a check says
+   where the vector declares an evaluation whose verdict no longer stands, or
+   says that it cannot judge, it is made again (step 4). A working session follows only where a check says
    no, a verdict says no, the user's answer says no, the ticket is `changed`,
    or an asset is `changed` and the vector declares no evaluation. An answer
    that is missing is not a lack: step 6 asks for it.
@@ -252,8 +253,9 @@ One attempt at one vector.
    close, and the run ends as stopped, naming the files. The framework puts
    nothing back. The next run goes on from the workspace as it is.
 4. Where the vector declares an evaluation, it is made in a new session, of
-   the agent the settings file names for it, with its `brief`. On its return
-   `trespass` is asked, as in step 3. The framework writes the content
+   the agent the settings file names for it, with its `brief`. Its verdict
+   says yes, no, or that it cannot judge, with why in its findings. On its
+   return `trespass` is asked, as in step 3. The framework writes the content
    identities the verdict was given on.
 5. `passes` is asked, and the framework writes what the checks found.
 6. Where the vector declares a decision by the user, no answer stands and
@@ -264,6 +266,8 @@ One attempt at one vector.
 Where the step does not close:
 
 - A check could not be run. The run ends as stopped.
+- The evaluation says it cannot judge. The run ends as stopped, and names
+  where its findings are.
 - The checks said no. The step is made again, over the workspace as it
   stands, while `progress` says yes and the attempts the graph allows are not
   used up. A new run counts afresh.
@@ -294,6 +298,8 @@ Acceptance:
 - An evaluating session that changes the asset it judges stops the run.
 - A requirement is changed by hand. The next run asks the user to accept it
   before any session rewrites it.
+- An evaluating session says it cannot judge. The run stops and names where
+  its findings are. The next run makes the evaluation again.
 - Scenarios S5, S7 and S10 end as they should.
 
 From: product definition, the terms "Step", "Session" and "Evaluation", and
@@ -333,8 +339,8 @@ Each governed product has one event log, in the workspace. Every run adds to
 it, whichever ticket it works on. The framework adds an entry for: set-up; a
 ticket pulled or merged; main taken into a branch, with the assets that
 collided; a run started and how it ended; a session started, by vector, kind and agent; a session returned or
-failed, with how long it took and what the agent reported it cost;
-a check passed or not, by name; a vector closed or left open; the user asked;
+failed, with how long it took and, where the agent reports them, its cost and
+the number of its calls; a check passed or not, by name; a vector closed or left open; the user asked;
 an answer written, with its path; a commit made.
 
 Laws:
@@ -345,7 +351,8 @@ Laws:
   see what happened.
 - An entry names nodes, vectors, checks and files by name, path or content
   identity. It holds no content of an asset, nothing a check found and none of
-  a session's output other than the cost reported.
+  a session's output other than the cost and the calls reported. Which fields
+  of an agent's output report them is a setting of that agent (REQ-FLOW-002).
 - A run adds nothing between the start of its session and that session's
   return.
 - The framework keeps no other record of its own events.

@@ -16,7 +16,7 @@ import { decide, each, end, using } from "../kit/calculus.js"
 import { fieldsOf } from "../kit/field_lines.js"
 import { read } from "../kit/lossless_encoding.js"
 import type { Identities } from "../kit/content_addressing.js"
-import { pathsOf, type Vector } from "../graph/terms.js"
+import { MINUTES, pathsOf, type Vector } from "../graph/terms.js"
 import { takesPart } from "../algorithms/applies.js"
 import type { Given, Snapshot, VectorFacts } from "../algorithms/facts.js"
 import { identity } from "../algorithms/identity.js"
@@ -138,7 +138,7 @@ export const gather = (ws: Workspace, here: Here): Flow<Gathered, Fault> =>
                 ...(here.ticket === undefined ? {} : { ticket: here.ticket }),
                 ...(here.onMain === undefined ? {} : { ticketOnMain: here.onMain }),
                 places,
-                minutes: v.minutes ?? 60
+                minutes: v.minutes ?? MINUTES
               }
               return decide(v.condition === undefined ? end(undefined) : checks.run(v.condition, site), (conditionRan) =>
                 decide(v.decision?.when === undefined ? end(undefined) : checks.run(v.decision.when, site), (asksRan) => {

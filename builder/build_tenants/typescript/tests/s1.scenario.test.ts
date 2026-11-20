@@ -17,7 +17,8 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import { execFileSync } from "node:child_process"
 import { readdirSync, readFileSync } from "node:fs"
 import { join } from "node:path"
-import { build, clean, gated, installed, methodGraph, methodVerifies, onMain, S1_ASKED, S1_ASSETS, S1_TICKET, s1ToRequirements, temporary, testsPass, until, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
+import { RELEASE } from "../src/library/library.js"
+import { build, clean, gated, installed, methodGraph, methodVerifies, onMain, placesIn, S1_ASKED, S1_ASSETS, S1_TICKET, s1ToRequirements, temporary, testsPass, until, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
 
 afterAll(clean)
 
@@ -131,13 +132,72 @@ describe(`S1 Set up and build the smallest product, on ${on}`, () => {
     const graph = methodGraph()
     const sessions = graph.graph.vectors.flatMap((v) => [`${v.name}.work.md`, ...(v.evaluation === undefined ? [] : [`${v.name}.evaluation.md`])]).sort()
     expect(briefs).toEqual(sessions)
-    const small = "work: confirmed as small work. The asset is to cover what the ticket asks and no more, and it is judged on that alone."
+    const small = "- work: confirmed as small work. The asset is to cover what the ticket asks and no more, and it is judged on that alone."
     for (const b of briefs) {
       const said = readFileSync(join(folder, b), "utf8").split("\n")
       // The placing's own brief comes before the user has confirmed the placing: it can say only that the work is not yet confirmed as small.
-      if (b === "place-ticket.work.md") expect(said, b).toContain("work: not confirmed as small work.")
+      if (b === "place-ticket.work.md") expect(said, b).toContain("- work: not confirmed as small work.")
       else expect(said, b).toContain(small)
     }
+  })
+
+  it("REQ-ALG-007 acceptance 3: every brief is an activation packet that holds each part, and every working brief each check of its vector in its form", () => {
+    const folder = ws.checkout(ticket, ".stdo-builder", "local", "briefs")
+    const definition = (JSON.parse(readFileSync(join(ws.root, ".stdo-builder", "settings.json"), "utf8")) as { definition: string }).definition
+    const release = (JSON.parse(execFileSync("stdo", ["resolve", RELEASE.uri], { env: ws.env, encoding: "utf8" })) as { path: string }).path
+    const places = new Map([...placesIn(ws)].map(([name, paths]) => [name, paths.join(", ")]))
+    for (const v of methodGraph().graph.vectors) {
+      for (const kind of ["work", ...(v.evaluation === undefined ? [] : ["evaluation"])] as const) {
+        const b = `${v.name}.${kind}.md`
+        const said = readFileSync(join(folder, b), "utf8").split("\n")
+        expect(said.length, b).toBeLessThanOrEqual(100)
+        expect(said[0], b).toBe(`# Reference-Frame Activation: ${v.name}, ${kind === "work" ? "working" : "evaluating"} session`)
+        for (const heading of ["## Frame", "## Subject And Basis", "## Attention Surface", "## Actor And Authority", "## Evidence And Relations", "## Stop And Change"]) {
+          expect(said, `${b}: ${heading}`).toContain(heading)
+        }
+        const frame = kind === "work" ? v.frames?.work : v.frames?.evaluation
+        expect(said, b).toContain(`- frame: ${frame?.name ?? ""}, revision ${frame?.revision ?? 0}.`)
+        expect(said, b).toContain(`- definition: ${definition}`)
+        expect(said, b).toContain(`- method release: ${RELEASE.uri}, manifest sha256 ${RELEASE.manifest}, installed at ${release}`)
+        const starts = (prefix: string): readonly string[] => said.filter((l) => l.startsWith(prefix))
+        expect(starts("- ticket: "), b).toHaveLength(1)
+        expect(starts("- do not read: ")[0], b).toContain(".stdo-builder/graph.json")
+        expect(starts("- must not change: ")[0], b).toContain(definition)
+        expect(starts("- write: "), b).toHaveLength(1)
+        expect(starts("- decision: "), b).toHaveLength(1)
+        expect(starts("- evidence: ")[0], b).toContain("The event log is no evidence.")
+        expect(starts("- stop: "), b).toHaveLength(1)
+        expect(starts("- run: "), b).toHaveLength(1)
+        if (kind === "evaluation") {
+          expect(starts("- verdict: ")[0], b).toContain('{"verdict": "yes"}, {"verdict": "no"} or {"verdict": "cannot"}')
+          continue
+        }
+        expect(starts("- commits: ")[0], b).toContain(".gitignore")
+        for (const c of v.checks) {
+          const line = starts(`- check "${c.name}": yes where `)
+          expect(line, `${b}: ${c.name}`).toHaveLength(1)
+          const form = line[0] ?? ""
+          if (c.run.kind === "command") expect(form).toContain(`\`${c.run.argv.map((w) => w.replace(/\{(\w+)\}/, (_m, n: string) => places.get(n) ?? "")).join(" ")}\` exits with 0, run in this folder`)
+          if (c.run.kind === "traced") expect(form).toContain(`\`${c.run.pattern}\` that ${places.get(c.run.from) ?? ""} states is named in ${places.get(c.run.into) ?? ""}, unless the section that states it says \`${c.run.deferred}\``)
+          if (c.run.kind === "ticket_field") expect(form).toContain(`read from a line "- ${c.run.field}: value"`)
+          if (c.run.kind === "exists") expect(form).toContain(`${places.get(v.produces ?? "") ?? ""} holds a file`)
+        }
+        if (v.first === true) {
+          expect(starts('- check "the ticket enters by a vector that declares an evaluation or a decision": yes where '), b).toHaveLength(1)
+          for (const m of v.frames?.work?.method ?? []) expect(said, b).toContain(`- method term ${m.term}: section "${m.section}" of ${m.file} in the method release.`)
+        }
+      }
+    }
+  })
+
+  it("REQ-FLOW-007: the session that reported its cost and its calls is logged with them, and show gives them with their sums", async () => {
+    const code = log.filter((e) => e.event === "session returned" && e.vector === "write-code" && e.kind === "work")
+    expect(code.map((e) => [e.cost, e.calls])).toEqual([["0.25", 7]])
+    expect(log.filter((e) => e.event === "session returned" && e.vector !== "write-code").every((e) => e.cost === undefined && e.calls === undefined)).toBe(true)
+    const shown = await ws.show()
+    expect(shown.out).toContain("write-code work returned")
+    expect(shown.out).toContain("cost 0.25, 7 calls")
+    expect(shown.out).toContain("in all: cost 0.25, 7 calls")
   })
 
   it("the event log names every step", () => {

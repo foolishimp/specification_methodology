@@ -50,15 +50,36 @@ export interface Session {
   readonly side?: "checkout" | "main"
 }
 
-export function trespass(s: Session): readonly string[] {
-  const { graph, vector, kind, places } = s
-  const onMain = s.side === "main"
+/**
+ * The places a session must not change in one folder, beside the tickets: the
+ * files the framework and the definition file name, every asset the vector
+ * does not produce and every verdict; and those inside them it may write, the
+ * findings and verdict of an evaluating session. `trespass` and `brief` both
+ * take them from here, so a session that keeps to its brief does not trespass
+ * (D88).
+ */
+export function guarded(
+  graph: WellFormed,
+  vector: Vector,
+  kind: "work" | "evaluation",
+  places: FrameworkPlaces,
+  side: "checkout" | "main" = "checkout"
+): { readonly fixed: readonly string[]; readonly free: readonly string[] } {
+  const onMain = side === "main"
   const assets = nodesOf(graph.graph, graph.registry)
     .filter((n) => onMain || kind === "evaluation" || n.name !== vector.produces)
     .flatMap(pathsOf)
   const verdicts = vectorsOf(graph.graph, graph.registry).flatMap((v) => (v.evaluation === undefined ? [] : [v.evaluation.verdict]))
-  const fixed = [places.definition, places.settings, places.graph, places.registry, places.answers, ...places.own, ...assets, ...verdicts]
-  const free = !onMain && kind === "evaluation" && vector.evaluation !== undefined ? [vector.evaluation.findings, vector.evaluation.verdict] : []
+  return {
+    fixed: [places.definition, places.settings, places.graph, places.registry, places.answers, ...places.own, ...assets, ...verdicts],
+    free: !onMain && kind === "evaluation" && vector.evaluation !== undefined ? [vector.evaluation.findings, vector.evaluation.verdict] : []
+  }
+}
+
+export function trespass(s: Session): readonly string[] {
+  const { graph, vector, kind, places } = s
+  const onMain = s.side === "main"
+  const { fixed, free } = guarded(graph, vector, kind, places, s.side)
   const ownTicket = kind === "work" && vector.first === true ? s.ticket : undefined
   const tickets = new Set(
     onMain ? [] : [...s.start.keys()].filter((path) => path !== ownTicket && places.lanes.some((lane) => covers(lane, path)))

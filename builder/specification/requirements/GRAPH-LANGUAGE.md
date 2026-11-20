@@ -44,7 +44,15 @@ From: product definition, the terms "Graph function", "Graph language" and
 - the condition under which it applies, where it has one, as a check on the
   workspace;
 - whether it is the first vector for a ticket. A graph has at most one, and
-  its asset is the ticket.
+  its asset is the ticket;
+- the reference frame each of its sessions is activated on: one for its
+  working session and, where it has an evaluation, one for its evaluating
+  session. A reference frame is the bounded context of one session, as the
+  method's REFERENCE_FRAME standard defines it. A vector declares of a frame
+  only its name, its revision and the terms of the method its session needs,
+  each with the file and the section of the method release that state it. The
+  rest of the frame is what the vector already declares. A frame may be left
+  out.
 
 A given asset is one no vector produces, such as a ticket the user writes.
 
@@ -52,6 +60,8 @@ Acceptance:
 
 - A graph that declares each of these for a vector is read and written back
   without loss.
+- A frame for the evaluating session of a vector that declares no evaluation
+  is refused.
 
 From: product definition, the terms "Step", "Evaluation" and "Check".
 

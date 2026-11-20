@@ -260,10 +260,17 @@ const ticketWords = (t: TicketStands): string => {
     : ", ready to merge"
   const changed = t.changed.length === 0 ? "" : `\n  changed: ${t.changed.map((c) => `${c.asset} (${c.lines} lines)`).join(", ")}`
   const last = t.runs?.last === undefined ? "" : `\n  last run: ${t.runs.last.ending}, ${t.runs.last.why}`
+  // What the agents reported each session cost, and the sums for the ticket (D91).
+  const spent = (cost: string | number | undefined, calls: number | undefined): string =>
+    [...(cost === undefined ? [] : [`cost ${cost}`]), ...(calls === undefined ? [] : [`${calls} call${calls === 1 ? "" : "s"}`])].join(", ")
   const sessions = t.runs === undefined || t.runs.sessions.length === 0
     ? ""
-    : `\n  sessions: ${t.runs.sessions.map((s) => `${s.vector} ${s.kind} ${s.ended}${s.seconds === undefined ? "" : ` ${s.seconds}s`}`).join("; ")}`
-  return `- ${t.name}: ${t.lane}${waits}${changed}${last}${sessions}`
+    : `\n  sessions: ${t.runs.sessions.map((s) => {
+      const reported = spent(s.cost, s.calls)
+      return `${s.vector} ${s.kind} ${s.ended}${s.seconds === undefined ? "" : ` ${s.seconds}s`}${reported === "" ? "" : `, ${reported}`}`
+    }).join("; ")}`
+  const sums = t.runs === undefined ? "" : spent(t.runs.cost, t.runs.calls)
+  return `- ${t.name}: ${t.lane}${waits}${changed}${last}${sessions}${sums === "" ? "" : `\n  in all: ${sums}`}`
 }
 
 export const show = (workspace: string): Promise<Said<Standing>> =>

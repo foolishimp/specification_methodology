@@ -68,7 +68,8 @@ From: product definition, "Build".
 
 ### REQ-ALG-004 `passes : {vector, workspace} → yes, no, or cannot be run; with what was found`
 
-Runs the vector's checks on the workspace. Yes only when every one passes.
+Runs the vector's checks on the workspace. Yes only when every one passes. A
+verdict that says the evaluation cannot judge gives cannot.
 
 Laws:
 
@@ -138,22 +139,62 @@ Acceptance:
 From: intent, guard rail 1 and outcome 2; intent, model, "The graph fixes where
 the agent can be in the work and where it can go next."
 
-### REQ-ALG-007 `brief : {vector, kind of session, workspace} → references`
+### REQ-ALG-007 `brief : {vector, kind of session, workspace, method release} → references`
 
-What a session is given for a step. For a working session: what the vector
-needs and must produce, what the graph declares must be true of the result,
-the checks that will be run, the paths of the needed assets, which of them are
-`changed`, and where what the checks last found is kept. For an asset that collided
-(REQ-ALG-013): the commit that holds main's content of it, the commit that
-holds the branch's, and the tickets on each side. For an evaluating session: the
-asset to judge, the assets to judge it against, and where its findings and
-verdict are to be written. For both: whether the ticket was confirmed as small
-work (REQ-FLOW-004). For small work the brief says that the asset is to cover
-what the ticket asks and no more, and that it is judged on that alone.
+What a session is given for a step: the activation packet of the reference
+frame the vector declares for that kind of session (REQ-GRAPH-002). It holds
+the minimum that section 11 of the method's REFERENCE_FRAME standard sets. The
+method release is given by the exact identity the definition file selects,
+and by the path where the method keeps it installed. The brief is sufficient:
+a session needs to read nothing of the framework, of the graph or of the
+method outside that release to do its work. It holds:
+
+- **The frame and its closed result.** The frame's name and revision. For a
+  working session: the asset to produce, what the graph declares must be true
+  of it, and that the checks judge what it leaves there. For an evaluating
+  session: the asset to judge, the assets to judge it against, where its
+  findings are written, and the exact content of its verdict. The verdict says
+  yes, no, or that it cannot judge, with why in the findings. For both:
+  whether the ticket was confirmed as small work (REQ-FLOW-004). For small work
+  the brief says that the asset is to cover what the ticket asks and no more,
+  and that it is judged on that alone.
+- **The subject and the basis.** The asset's place, the branch's ticket, the
+  definition file and the method release. For each term of the method that
+  the frame names, the file and the section of the release that state it.
+- **The attention surface.** The places of the assets needed or judged
+  against, which of them are `changed`, where what the checks last found is
+  kept, and where the user's answer of no is kept. For an asset that collided
+  (REQ-ALG-013): the commit that holds main's content of it, the commit that
+  holds the branch's, and the tickets on each side.
+- **The checks, each in its exact form,** for a working session. For
+  `exists`, the place. For `command`, the command line as it is run, and the
+  folder it is run in. For `ticket_field`, the field, that it is read from a
+  line `- field: value`, and the value it must have or must not have, where
+  the graph gives one. For `ticket_kept`, what is compared. For `traced`, the
+  pattern, the places it reads from and into, the word that marks a
+  requirement as deferred, and the families of another product. For the first
+  vector, also that the ticket enters by a vector that declares an evaluation
+  or a decision, with the nodes that allows.
+- **The authority and the territory.** What the session may write. The
+  protected files, which it must not change (REQ-ALG-008). That a working
+  session may add a ticket to the backlog. That the framework commits every
+  file git does not ignore, so what a build leaves that is no part of the
+  product is listed in the workspace's own `.gitignore`. Whether the user
+  decides on the asset.
+- **The exclusions.** The session reads nothing of the framework: its
+  installation, the graph, the registry, the settings and the event log. It
+  reads nothing of the method but the release named. The event log is no
+  evidence.
+- **The stop conditions.** The attempts and the time the graph allows, and
+  the limits the settings set on a run. A working session whose work needs a
+  change it may not make adds a ticket to the backlog that says what and why,
+  and stops. An evaluating session that cannot judge says so in its verdict.
 
 Laws:
 
 - Everything is given by name or by path. A brief holds no line of an asset.
+  What it takes from the graph, such as a check's form, is the graph's and not
+  an asset's.
 - Of tickets, it names only the branch's own, and those of a collision.
 - A brief says nothing on how the session is to do its work.
 - Its size is bounded (REQ-PARAM-001), whatever the size of the assets, the
@@ -167,8 +208,13 @@ Acceptance:
   says its size is not yet confirmed.
 - The brief for the code step of scenario S1 holds no line of any asset. After
   ten more tickets are done, the brief for the same step is no longer.
+- Every brief of scenario S1 holds each part listed above. Every working
+  brief holds each check of its vector in its exact form.
+- The brief for placing a ticket names, for the ticket's kind and its class,
+  the file and the section of the method release that state them.
 
-From: intent, guard rails 5 and 7.
+From: intent, guard rails 5 and 7; the method's REFERENCE_FRAME standard,
+section 11.
 
 ### REQ-ALG-008 `trespass : {vector, kind of session, graph, workspace at the start, workspace at the return} → files`
 
@@ -269,8 +315,8 @@ In the graph's own names:
   each. For an active ticket that is the difference between main and its
   branch; for a done one, what its merge brought to main.
 - From the event log: how the last run on each ticket ended and why, the
-  sessions and attempts so far, how long each took and what the agent reported
-  each cost.
+  sessions and attempts so far, how long each took, and the cost and the
+  calls the agent reported for each, with their sums for the ticket.
 
 Laws:
 
@@ -285,6 +331,8 @@ Acceptance:
   done, what is next and what is asked of them.
 - After two tickets are done, it names for each the assets that ticket
   changed, and no others.
+- For a ticket whose sessions reported their cost and their calls, it gives
+  each session's, and their sums.
 
 From: product definition, "Show"; intent, outcome 5.
 

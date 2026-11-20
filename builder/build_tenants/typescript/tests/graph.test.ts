@@ -54,6 +54,10 @@ const everything = {
       condition: { name: "asked for", run: { kind: "ticket_field", field: "wants", is: "answer" } },
       attempts: 2,
       minutes: 15,
+      frames: {
+        work: { name: "make-answer", revision: 2, method: [{ term: "ask", file: "standards/ASK.md", section: "Kinds of ask" }] },
+        evaluation: { name: "judge-answer", revision: 1 }
+      },
       function: { term: "sequence", terms: [{ term: "session" }, { term: "reference", name: "tidy" }] }
     }
   ]
@@ -115,8 +119,26 @@ describe("REQ-GRAPH-002 what a vector declares", () => {
     expect(writeGraph(graphOf(written))).toBe(written)
     const make = g.vectors[1]
     expect(make && Object.keys(make)).toEqual([
-      "name", "produces", "needs", "result", "checks", "evaluation", "decision", "condition", "attempts", "minutes", "function"
+      "name", "produces", "needs", "result", "checks", "evaluation", "decision", "condition", "attempts", "minutes", "frames", "function"
     ])
+  })
+
+  it("acceptance: a frame for the evaluating session of a vector that declares no evaluation is refused", () => {
+    const take = everything.vectors[0]
+    const framed = { ...everything, vectors: [{ ...take, frames: { evaluation: { name: "judge-ticket", revision: 1 } } }, everything.vectors[1]] }
+    const g = readGraph(JSON.stringify(framed))
+    expect("faults" in g && g.faults).toEqual([{ fault: "terms", where: "vector 'take'", says: "declares a frame for an evaluating session, and no evaluation" }])
+  })
+
+  it("a frame's name is a name, its method files are places in the release, and its terms and sections have words", () => {
+    const make = everything.vectors[1]
+    const withFrame = (frames: unknown) => readGraph(JSON.stringify({ ...everything, vectors: [everything.vectors[0], { ...make, frames }] }))
+    expect("faults" in withFrame({ work: { name: "make answer", revision: 1 } })).toBe(true)
+    expect("faults" in withFrame({ work: { name: "make", revision: 1, method: [{ term: "ask", file: "../ASK.md", section: "Kinds" }] } })).toBe(true)
+    expect("faults" in withFrame({ work: { name: "make", revision: 1, method: [{ term: " ", file: "ASK.md", section: "Kinds" }] } })).toBe(true)
+    expect("faults" in withFrame({ work: { name: "make", revision: 1, method: [{ term: "ask", file: "ASK.md", section: "" }] } })).toBe(true)
+    expect("faults" in withFrame({ work: { name: "make", revision: 0 } })).toBe(true)
+    expect("graph" in withFrame({ work: { name: "make", revision: 1 } })).toBe(true)
   })
 })
 

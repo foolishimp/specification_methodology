@@ -99,7 +99,7 @@ Effect is pinned to one exact release of version 4.
 | The effect type, with typed failures | The effect entries of the kit, the services, and C17, through which each flow uses it. A flow imports nothing of Effect itself. A failure of a session, a check that cannot run and a file git cannot merge are distinct types |
 | Services and layers | One service for each kind of effect the requirements allow (REQ-FLOW-001): sessions, checks, files, git, the event log, the hold, the user's questions. A flow can use no other. Each service is carried out by kit modules |
 | A second layer for sessions | The stand-in agent of the scenarios, with no change to a flow |
-| The schema module | C14: the graph, the registry, the settings, the tickets' fields, verdicts and answers |
+| The schema module | C14: the graph, the registry, the settings, the tickets' fields, verdicts and answers; and, read as any value, the definition file, what an agent prints and what the method's manager prints (D73, D89, D91) |
 | The platform modules for files and processes | C12 and the file service |
 | The command-line module | The command-line program |
 | The Node platform layer and runtime | To run a flow from a program, and to carry the file and process services on Node |

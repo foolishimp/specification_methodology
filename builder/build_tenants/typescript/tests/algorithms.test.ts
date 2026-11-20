@@ -175,10 +175,10 @@ const adapters: Record<string, Adapter> = {
   brief: {
     prepare: (g) => {
       const graph = fixture(g.fixture)
-      return { graph, vector: vectorOf(graph, g.vector), kind: g.kind, snapshot: snapshotOf(g.snapshot) }
+      return { graph, vector: vectorOf(graph, g.vector), kind: g.kind, snapshot: snapshotOf(g.snapshot), basis: g.basis }
     },
-    call: ({ graph, vector, kind, snapshot }) => {
-      const b = brief(graph, vector, kind, snapshot)
+    call: ({ graph, vector, kind, snapshot, basis }) => {
+      const b = brief(graph, vector, kind, snapshot, basis)
       return { brief: b ?? null, lines: b === undefined ? null : lines(b) }
     },
     compare: (actual, expected) => {

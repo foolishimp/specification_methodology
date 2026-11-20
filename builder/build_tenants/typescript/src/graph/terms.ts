@@ -104,6 +104,34 @@ export interface Decision {
   readonly when?: Check
 }
 
+/** A term of the method a session needs: the file of the method release that states it, and the words of the section's heading. */
+export interface MethodTerm {
+  readonly term: string
+  readonly file: string
+  readonly section: string
+}
+
+/**
+ * The reference frame a session is activated on, as the vector declares it:
+ * its name, its revision and the terms of the method its session needs. The
+ * rest of the frame is what the vector already declares (REQ-GRAPH-002, D86).
+ */
+export interface Frame {
+  readonly name: string
+  readonly revision: number
+  readonly method?: readonly MethodTerm[]
+}
+
+/** The frame of a vector's working session and, where it declares an evaluation, of its evaluating session. */
+export interface Frames {
+  readonly work?: Frame
+  readonly evaluation?: Frame
+}
+
+/** The attempts at a vector, and the minutes of each of its sessions, where it declares none (REQ-PARAM-003, D94). */
+export const ATTEMPTS = 3
+export const MINUTES = 60
+
 /** What a vector declares (REQ-GRAPH-002). */
 export interface Vector {
   readonly name: string
@@ -121,6 +149,8 @@ export interface Vector {
   readonly condition?: Check
   readonly attempts?: number
   readonly minutes?: number
+  /** The reference frames its sessions are activated on. */
+  readonly frames?: Frames
   readonly function: Term
 }
 
@@ -255,7 +285,21 @@ function vectorOf(v: Vector): Vector {
       if (!isPlace(place)) throw new TermRefused("places", where, `'${place}' is not a place in the workspace`)
     }
   }
+  if (v.frames?.evaluation !== undefined && v.evaluation === undefined) {
+    throw new TermRefused("terms", where, "declares a frame for an evaluating session, and no evaluation")
+  }
+  for (const frame of [v.frames?.work, v.frames?.evaluation]) if (frame !== undefined) frameOf(frame, where)
   return v
+}
+
+function frameOf(frame: Frame, where: string): Frame {
+  if (!isName(frame.name)) throw new TermRefused("terms", where, `the frame '${frame.name}' is not a name`)
+  if (!Number.isInteger(frame.revision) || frame.revision < 1) throw new TermRefused("terms", where, `the frame '${frame.name}' has no revision above zero`)
+  for (const m of frame.method ?? []) {
+    if (m.term.trim() === "" || m.section.trim() === "") throw new TermRefused("terms", where, `the frame '${frame.name}' names a term of the method with no words`)
+    if (!isPlace(m.file)) throw new TermRefused("terms", where, `the frame '${frame.name}' names '${m.file}', which is not a place in the method release`)
+  }
+  return frame
 }
 
 /** A workflow: nodes and the vectors between them, each vector with its own graph function. */

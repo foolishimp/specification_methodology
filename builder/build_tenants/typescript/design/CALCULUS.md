@@ -164,7 +164,8 @@ build(t) = decide(outcome(held(t,
              decide(t lies in the backlog) { yes → move it to the active lane >> commit >> note(ticket pulled) }
              >> make the checkout >> commit what an interrupted step left
              >> decide(unresolved) { files → end stopped }
-             >> take-in(t) >> repeat(round(t), bound = the run's limit of minutes)))) {
+             >> take-in(t) >> read where the method release is installed (D89)
+             >> repeat(round(t), bound = the run's limit of minutes)))) {
                another run holds t → end refused
                ended               → end }
 
@@ -195,18 +196,19 @@ vector(w) = read snapshot >> decide(next among the vectors of w) {
                        failed            → decide(within v's attempts) { yes → again; no → end stopped }
                        open              → decide(progress, within v's attempts) { yes → again; no → end stopped }}}
 
-step(v)  = read snapshot >> decide(an outcome cannot be run, on an asset that is there) { yes → end stopped }
+step(v)  = read snapshot >> decide(a check or condition cannot be run, on an asset that is there) { yes → end stopped }
            >> decide(a working session is needed) {
                 yes → each part of v's function, in the order written (C5, C6): decide(the part) {
                         a session  → session(work, v)
                         a workflow → steps(it) >> decide(how they ended) { ended → end } }}
-           >> decide(v declares an evaluation, and a session worked or no verdict stands) {
+           >> decide(v declares an evaluation, and a session worked, or no verdict stands, or it says cannot) {
                 yes → session(evaluation, v) >> read whether it wrote the verdict >> decide(it did) {
                         yes → read snapshot >> write the identities the verdict is given on
                         no  → note(verdict not written) }}
            >> read snapshot >> write what the checks found >> each check: note(check passed or not)
            >> decide(passes, asks the user) {
                 cannot → commit >> note(vector left open) >> end stopped
+                the verdict says cannot → commit >> note(vector left open) >> end stopped (D90)
                 closed → commit >> note(vector closed) >> end closed
                 ask    → write question >> commit >> note(user asked) >> end asks
                 open   → commit >> note(vector left open) >> end open }
@@ -214,7 +216,7 @@ step(v)  = read snapshot >> decide(an outcome cannot be run, on an asset that is
 session(k, v) = decide(a limit of the run is reached) { yes → commit, where a part of the step ran before it >> end stopped }
            >> write the brief >> note(session started) >> read the protected files
            >> session(k) >> keep what it printed (D81) >> read the protected files
-           >> note(session returned or failed) >> decide(trespass, its outcome) {
+           >> note(session returned or failed, with the cost and calls it printed, D91) >> decide(trespass, its outcome) {
                 files  → commit >> end stopped
                 failed → commit >> end failed }
 

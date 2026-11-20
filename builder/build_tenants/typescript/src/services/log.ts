@@ -28,6 +28,7 @@ export interface Entry {
   readonly result?: string
   readonly seconds?: number
   readonly cost?: string
+  readonly calls?: number
   readonly ending?: string
   readonly why?: string
   readonly path?: string
@@ -47,6 +48,7 @@ const EntryShape = record({
   result: optional(text),
   seconds: optional(number),
   cost: optional(text),
+  calls: optional(number),
   ending: optional(text),
   why: optional(text),
   path: optional(text),

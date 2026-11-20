@@ -10,12 +10,16 @@
  * of the snapshot the last run gathered, the briefs, what the sessions
  * printed, the holds, git's index of identities and the tickets' checkouts.
  *
+ * The settings name, for each agent, the fields of what it prints that report
+ * a session's cost and its calls (D91). The definition file names the method
+ * release by its identity (D89).
+ *
  * Every command but set-up begins with `open`: the folder the user named is
  * there, is the top of its repository, is set up, and is on a line
  * (design, CALCULUS.md section 5).
  *
  * @uses C14 C5 C6 C7 C3 C4 C13 C17 H5
- * @is REQ-FLOW-001 REQ-FLOW-002 REQ-FLOW-004 REQ-INTERFACE-002 REQ-ALG-012
+ * @is REQ-FLOW-001 REQ-FLOW-002 REQ-FLOW-004 REQ-FLOW-007 REQ-INTERFACE-002 REQ-ALG-012
  */
 import { decide, each, end, sequence, using } from "../kit/calculus.js"
 import { fieldsOf } from "../kit/field_lines.js"
@@ -23,6 +27,7 @@ import { anything, count, list, literal, names, oneOf, optional, read, record, t
 import { namedPlaces, pathsOf, type Node, type Vector } from "../graph/terms.js"
 import { nodesOf, vectorsOf } from "../graph/walk.js"
 import type { Board, CheckResult, Given, Snapshot, TicketOnBoard, VectorFacts } from "../algorithms/facts.js"
+import type { Release } from "../algorithms/brief.js"
 import type { FrameworkPlaces } from "../algorithms/trespass.js"
 import { well_formed, type Reason, type WellFormed } from "../algorithms/well_formed.js"
 import { Files, type FileRefused } from "../services/files.js"
@@ -99,6 +104,14 @@ export interface Settings {
   readonly vectors?: Readonly<Record<string, { readonly work?: string; readonly evaluation?: string }>>
   /** Limits on one run, none where it says none (REQ-PARAM-003): how many sessions it may start, and for how many minutes it may start them. */
   readonly limits?: { readonly sessions?: number; readonly minutes?: number }
+  /** For each agent, the fields of the one object it prints that report its cost and its calls (D91). */
+  readonly reports?: Readonly<Record<string, Reports>>
+}
+
+/** The fields of what an agent prints that report a session's cost and its calls. */
+export interface Reports {
+  readonly cost?: string
+  readonly calls?: string
 }
 
 export const SettingsShape = record({
@@ -107,7 +120,8 @@ export const SettingsShape = record({
   work: text,
   evaluation: text,
   vectors: optional(names(record({ work: optional(text), evaluation: optional(text) }))),
-  limits: optional(record({ sessions: optional(count), minutes: optional(count) }))
+  limits: optional(record({ sessions: optional(count), minutes: optional(count) })),
+  reports: optional(names(record({ cost: optional(text), calls: optional(text) })))
 })
 
 export const defaultSettings = (definition: string): Settings => ({
@@ -116,21 +130,51 @@ export const defaultSettings = (definition: string): Settings => ({
     claude: [
       "claude",
       "-p",
-      "Read the brief at {brief}. It names what you need, what you are to produce and the checks that will be run; for an evaluation, the findings to write and the verdict file, which holds {\"verdict\": \"yes\"} or {\"verdict\": \"no\"}. Do that work in this folder.",
+      "Read the activation packet at {brief}, and do the work it binds in this folder.",
       "--permission-mode",
       "acceptEdits",
       "--allowedTools",
-      "Bash,Read,Write,Edit,Glob,Grep"
+      "Bash,Read,Write,Edit,Glob,Grep",
+      "--output-format",
+      "json"
     ]
   },
   work: "claude",
-  evaluation: "claude"
+  evaluation: "claude",
+  reports: { claude: { cost: "total_cost_usd", calls: "num_turns" } }
 })
 
-/** The agent the settings give a vector's session of this kind. */
-export function agentFor(settings: Settings, vector: string, kind: "work" | "evaluation"): { readonly name: string; readonly command: readonly string[] } {
+/** The agent the settings give a vector's session of this kind, with the fields that report its cost and its calls, where they name any. */
+export function agentFor(settings: Settings, vector: string, kind: "work" | "evaluation"): { readonly name: string; readonly command: readonly string[]; readonly reports?: Reports } {
   const name = settings.vectors?.[vector]?.[kind] ?? settings[kind]
-  return { name, command: settings.agents[name] ?? [name] }
+  const reports = settings.reports?.[name]
+  return { name, command: settings.agents[name] ?? [name], ...(reports === undefined ? {} : { reports }) }
+}
+
+/** The fields of a text that reads as one object, read as any value (C14); undefined for any other text. */
+const objectIn = (written: string): ReadonlyMap<string, unknown> | undefined => {
+  const got = read(anything, written)
+  return "value" in got && typeof got.value === "object" && got.value !== null && !Array.isArray(got.value) ? new Map(Object.entries(got.value)) : undefined
+}
+
+/**
+ * What a session's agent reported of its cost and its calls, from what it
+ * printed, read as any value (C14): the cost as the field's number or text, the
+ * calls as a whole number at or above zero. The output is read as one object,
+ * or else its last line that reads as one, since what an agent prints holds its
+ * errors too. Output with no object, or one that lacks a field, reports nothing
+ * of it (D91).
+ */
+export function reported(reports: Reports | undefined, printed: string): { readonly cost?: string; readonly calls?: number } {
+  const value = reports === undefined
+    ? new Map<string, unknown>()
+    : objectIn(printed) ?? printed.split("\n").filter((line) => line.trim().startsWith("{")).map(objectIn).findLast((m) => m !== undefined) ?? new Map<string, unknown>()
+  const cost = reports?.cost === undefined ? undefined : value.get(reports.cost)
+  const calls = reports?.calls === undefined ? undefined : value.get(reports.calls)
+  return {
+    ...(typeof cost === "number" && Number.isFinite(cost) ? { cost: String(cost) } : typeof cost === "string" ? { cost } : {}),
+    ...(typeof calls === "number" && Number.isInteger(calls) && calls >= 0 ? { calls } : {})
+  }
 }
 
 // ---- The definition file
@@ -162,14 +206,15 @@ export const DefinitionShape = record({
 
 // ---- Verdicts and the identities they were given on
 
-export const VerdictShape = record({ verdict: oneOf([literal("yes"), literal("no")]) })
+/** A verdict says yes, no, or that the evaluation cannot judge (D90). */
+export const VerdictShape = record({ verdict: oneOf([literal("yes"), literal("no"), literal("cannot")]) })
 export const GivenShape = record({ verdict: text, on: names(text) })
 
 // ---- The record of a snapshot (D74)
 
 const TriShape = oneOf([literal("yes"), literal("no"), literal("cannot")])
 const CheckShape = record({ result: TriShape, found: optional(text) })
-const GivenOnShape = record({ says: oneOf([literal("yes"), literal("no")]), on: names(text), at: optional(text) })
+const GivenOnShape = record({ says: oneOf([literal("yes"), literal("no"), literal("cannot")]), on: names(text), at: optional(text) })
 const SnapshotShape = record({
   identities: names(text),
   ticket: oneOf([literal("simplest"), record({ path: text, identity: text, enters: optional(text), small: optional(literal(true)) })]),
@@ -248,6 +293,8 @@ export interface Workspace {
   readonly main: string
   readonly settings: Settings
   readonly graph: WellFormed
+  /** The method release the definition file selects, by its identity, where it names one (D89). */
+  readonly release?: Release
 }
 
 /** Why a command is refused before anything else: the folder is not there, is not set up at the top of its repository, or is on no line. */
@@ -290,7 +337,8 @@ export const openWorkspace = (root: string, main: string): Flow<Workspace | { re
       }
       return decide(files.read(at(root, settings.value.definition)), (definition) => {
         const verdict = well_formed(graphText, registryText, placesNamedIn(definition ?? ""))
-        return end("no" in verdict ? { refused: verdict.no } : { root, main, settings: settings.value, graph: verdict.yes })
+        const release = releaseNamedIn(definition ?? "")
+        return end("no" in verdict ? { refused: verdict.no } : { root, main, settings: settings.value, graph: verdict.yes, ...(release === undefined ? {} : { release }) })
       })
     }))
 
@@ -306,6 +354,17 @@ export const placesOf = (ws: Workspace): ReadonlyMap<string, readonly string[]> 
 export const placesNamedIn = (definition: string): ReadonlyMap<string, readonly string[]> => {
   const got = read(anything, definition)
   return "value" in got ? namedPlaces(got.value) : new Map()
+}
+
+/** The method release the definition file selects: `constitution.stdo.basis`, its `uri` and `manifest_sha256`, read as any value (D73, D89); none where it names none. */
+export const releaseNamedIn = (definition: string): Release | undefined => {
+  const got = read(anything, definition)
+  const field = (value: unknown, name: string): unknown =>
+    typeof value === "object" && value !== null && !Array.isArray(value) ? new Map(Object.entries(value)).get(name) : undefined
+  const basis = field(field(field("value" in got ? got.value : undefined, "constitution"), "stdo"), "basis")
+  const uri = field(basis, "uri")
+  const manifest = field(basis, "manifest_sha256")
+  return typeof uri === "string" && typeof manifest === "string" ? { uri, manifest } : undefined
 }
 
 /** The places `trespass` protects that are the framework's and the method's, not the graph's: those of its own files that git holds. */

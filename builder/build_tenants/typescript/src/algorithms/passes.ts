@@ -2,6 +2,7 @@
  * `passes`: the vector's checks on the workspace, with what each found. Yes
  * only when every one passes. A verdict or an answer is read only under the
  * content identities it was given on; on changed content it counts as absent.
+ * A verdict that says the evaluation cannot judge gives cannot (D90).
  *
  * @uses C3 C4
  * @is REQ-ALG-004
@@ -76,7 +77,7 @@ function judged(source: "verdict" | "answer", given: Given | undefined, at: stri
   return {
     source,
     name: source,
-    result: given.says === "yes" ? "yes" : "no",
+    result: given.says === "yes" ? "yes" : given.says === "cannot" ? "cannot" : "no",
     found: given.at ?? at ?? `the ${source} says ${given.says}`
   }
 }

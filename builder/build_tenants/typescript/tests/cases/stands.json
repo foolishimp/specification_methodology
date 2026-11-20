@@ -257,6 +257,75 @@
         "withdrawn": [],
         "log": "not found"
       }
+    },
+    {
+      "covers": ["REQ-ALG-012 acceptance 3"],
+      "says": "The design's evaluation said that it cannot judge: the ticket is held up on the verdict. The sessions reported their cost and their calls, one of them in an older form: each session's is given, and the sums of those that are numbers.",
+      "given": {
+        "fixture": "method",
+        "board": { "backlog": [], "active": [{ "name": "261121-d" }], "done": [] },
+        "branches": ["261121-d"],
+        "views": {
+          "261121-d": {
+            "snapshot": {
+              "identities": { "intent": "i1", "product": "p1", "requirements": "r1", "design": "d1" },
+              "ticket": { "path": "tickets/active/261121-d.md", "identity": "t5", "enters": "design" },
+              "vectors": {
+                "place-ticket": {
+                  "checks": { "the ticket says its kind": "yes", "the ticket says its class": "yes", "the ticket says where it enters": "yes", "the ticket says whether it is small": "yes", "the user's words are kept": "yes" },
+                  "entry": "yes",
+                  "answer": { "says": "yes", "on": { "the ticket": "t5" } }
+                },
+                "write-intent": { "checks": { "the intent is there": "yes" }, "asks": "no" },
+                "write-product": { "checks": { "the product definition is there": "yes" }, "asks": "no" },
+                "write-requirements": { "condition": "yes", "checks": { "the requirements are there": "yes" }, "answer": { "says": "yes", "on": { "requirements": "r1", "intent": "i1", "product": "p1" } } },
+                "write-design": {
+                  "condition": "yes",
+                  "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" },
+                  "verdict": { "says": "cannot", "on": { "design": "d1", "requirements": "r1", "the ticket": "t5" } },
+                  "found": ".stdo-builder/local/found/write-design.md"
+                },
+                "write-tests": { "condition": "yes" },
+                "write-code": { "condition": "yes" }
+              }
+            },
+            "changes": [{ "path": "build_tenants/main/design/DESIGN.md", "lines": 30 }]
+          }
+        },
+        "log": [
+          { "event": "run started", "ticket": "261121-d" },
+          { "event": "session started", "ticket": "261121-d", "vector": "place-ticket", "kind": "work", "agent": "claude" },
+          { "event": "session returned", "ticket": "261121-d", "vector": "place-ticket", "kind": "work", "seconds": 40, "cost": "0.5", "calls": 3 },
+          { "event": "session started", "ticket": "261121-d", "vector": "write-design", "kind": "work", "agent": "claude" },
+          { "event": "session returned", "ticket": "261121-d", "vector": "write-design", "kind": "work", "seconds": 300, "cost": "1.25", "calls": 12 },
+          { "event": "session started", "ticket": "261121-d", "vector": "write-design", "kind": "evaluation", "agent": "claude" },
+          { "event": "session failed", "ticket": "261121-d", "vector": "write-design", "kind": "evaluation", "seconds": 90, "cost": "0.40 USD", "why": "it exited with 1" },
+          { "event": "run ended", "ticket": "261121-d", "ending": "stopped", "why": "the evaluation of write-design cannot judge; why is in its findings at build_tenants/main/evaluations/design/findings.md" }
+        ]
+      },
+      "expect": {
+        "tickets": [
+          {
+            "name": "261121-d",
+            "lane": "active",
+            "waits": { "on": "held up", "vector": "write-design", "checks": ["verdict"], "found": ".stdo-builder/local/found/write-design.md" },
+            "changed": [{ "asset": "design", "lines": 30 }],
+            "runs": {
+              "last": { "ending": "stopped", "why": "the evaluation of write-design cannot judge; why is in its findings at build_tenants/main/evaluations/design/findings.md" },
+              "sessions": [
+                { "vector": "place-ticket", "kind": "work", "agent": "claude", "ended": "returned", "seconds": 40, "cost": "0.5", "calls": 3 },
+                { "vector": "write-design", "kind": "work", "agent": "claude", "ended": "returned", "seconds": 300, "cost": "1.25", "calls": 12 },
+                { "vector": "write-design", "kind": "evaluation", "agent": "claude", "ended": "failed", "seconds": 90, "cost": "0.40 USD" }
+              ],
+              "attempts": { "place-ticket": 1, "write-design": 1 },
+              "cost": 1.75,
+              "calls": 15
+            }
+          }
+        ],
+        "withdrawn": [],
+        "log": "found"
+      }
     }
   ]
 }

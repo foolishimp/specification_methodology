@@ -7,6 +7,8 @@
  * A graph that is not `well_formed` is refused, and what is not yet committed
  * on main is committed. `take_up` gives the ticket; the run holds it (C11),
  * pulls it if it lies in the backlog, and takes main into its branch (C13).
+ * It asks the method's manager, once, where the method release the
+ * definition file selects is installed, for the sessions' packets (D89).
  * Then, in the ticket's checkout, the steps are made on the governing graph
  * (`steps`: C7, under C9). When no vector may run, `done` is asked; yes merges
  * the ticket. The run
@@ -34,11 +36,13 @@
  * @uses C3 C4 C5 C6 C7 C8 C9 C11 C13 C14 C16 C17
  * @is REQ-FLOW-001 REQ-FLOW-003 REQ-FLOW-004 REQ-FLOW-005 REQ-FLOW-008
  */
+import type { Release } from "../algorithms/brief.js"
 import { done, type SaysNo } from "../algorithms/done.js"
 import type { Board } from "../algorithms/facts.js"
 import { take_up, type TakeUp } from "../algorithms/take_up.js"
 import { decide, end, held, outcome, repeat, sequence, using, type Round } from "../kit/calculus.js"
 import { now } from "../kit/clock.js"
+import { Files } from "../services/files.js"
 import { Git } from "../services/git.js"
 import { Hold } from "../services/hold.js"
 import type { Flow, Services } from "../services/services.js"
@@ -79,12 +83,20 @@ const built = (ending: Ending, printed?: readonly string[]): Built => ({ ending,
 const saysNoText = (saysNo: readonly SaysNo[]): readonly string[] =>
   saysNo.flatMap((s) => s.outcomes.map((o) => `${s.vector}: ${o.name}`))
 
-/** What the ticket and the run are, read in the terms that enclose `build`. */
+/** What the ticket and the run are, read in the terms that enclose `build`, with the method release once the run has found where it is installed (D89). */
 interface Building {
   readonly ws: Workspace
   readonly ticket: string
   readonly run: string
   readonly checkout: string
+  readonly release?: Release
+}
+
+/** The method release the definition file selects, with where its manager keeps it, where it says (D89). Where it cannot say, the release is named by its identity alone. */
+const releaseOf = (ws: Workspace): Flow<Release | undefined> => {
+  const release = ws.release
+  if (release === undefined) return end(undefined)
+  return using(Files, (files) => decide(files.methodAt(release.uri, ws.root), (path) => end(path === undefined ? release : { ...release, path })))
 }
 
 /** `take-in`: main taken into the ticket's branch, and the ticket read in the active lane on main; the ending where either stops the run. */
@@ -97,7 +109,7 @@ const takeIn = (b: Building): Flow<Ending | undefined, Fault> =>
 
 /** One round of `build`: the steps on the governing graph, then `done`; main taken in again where it moved, or the ticket merged. */
 const round = (b: Building, here: Parameters<typeof steps>[0]["here"]) => (state: RunState): Flow<Round<RunState, Built>> =>
-  decide(steps({ ws: b.ws, here, ticket: b.ticket, run: b.run }, b.ws.graph.graph, state), ({ traversed, state: after }): Flow<Round<RunState, Built>> => {
+  decide(steps({ ws: b.ws, here, ticket: b.ticket, run: b.run, ...(b.release === undefined ? {} : { release: b.release }) }, b.ws.graph.graph, state), ({ traversed, state: after }): Flow<Round<RunState, Built>> => {
     if ("ended" in traversed) return end({ leave: built(traversed.ended, after.failed) })
     const d = done(b.ws.graph, traversed.none)
     if (d.done === "no") return end({ leave: built({ ending: "stopped", ticket: b.ticket, why: "no vector may run next, and done says no", checks: saysNoText(d.saysNo) }, after.failed) })
@@ -140,13 +152,13 @@ const build = (ws: Workspace, ticket: string, lane: "active" | "backlog", run: s
           decide(takeIn(b), (stopped): Flow<Built, Fault> =>
             stopped !== undefined
               ? end(built(stopped))
-              : decide(hereOf(ws, ticket), (here) => {
+              : decide(hereOf(ws, ticket), (here) => decide(releaseOf(ws), (release) => {
                 const state: RunState = { attempts: new Map(), began: now().millis, sessions: 0, failed: [] }
-                return repeat<RunState, Built, never, Services>(state, round(b, here), {
+                return repeat<RunState, Built, never, Services>(state, round({ ...b, ...(release === undefined ? {} : { release }) }, here), {
                   reached: (st) => minutesReached(ws, st) !== undefined,
                   leave: (st) => built({ ending: "stopped", ticket, ...(st.vector === undefined ? {} : { vector: st.vector }), why: minutesReached(ws, st) ?? "" }, st.failed)
                 })
-              }))
+              })))
         )
       })
     ))

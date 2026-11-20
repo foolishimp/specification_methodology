@@ -6,7 +6,9 @@
  * @uses C5 C6 C7 C14
  * @is REQ-METHOD-001 REQ-METHOD-002 REQ-METHOD-003 REQ-METHOD-004 REQ-METHOD-005 REQ-GRAPH-001
  */
+import { execFileSync } from "node:child_process"
 import { readFileSync } from "node:fs"
+import { homedir } from "node:os"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { describe, expect, it } from "vitest"
@@ -54,7 +56,20 @@ describe("REQ-METHOD-001 the method's order", () => {
     const places = new Map(nodesOf(placed.yes.graph, placed.yes.registry).map((n) => [n.name, pathsOf(n)]))
     for (const name of ["design", "tests", "code"]) expect(places.get(name)).toEqual([`build_tenants/main/${name}`])
   })
+  it("acceptance: every vector of the graph declares the frame of each of its sessions", () => {
+    for (const v of method.graph.vectors) {
+      expect(v.frames?.work, `${v.name} work`).toMatchObject({ name: v.name, revision: 1 })
+      if (v.evaluation === undefined) expect(v.frames?.evaluation, v.name).toBeUndefined()
+      else expect(v.frames?.evaluation, `${v.name} evaluation`).toMatchObject({ name: `judge-${v.produces ?? ""}`, revision: 1 })
+    }
+  })
 })
+
+/** Where the method keeps the release set-up selects, as its manager says. */
+const installedRelease = (): string => {
+  const said = execFileSync("stdo", ["resolve", RELEASE.uri], { encoding: "utf8", env: { ...process.env, PATH: `${join(homedir(), ".local", "bin")}:${process.env.PATH ?? ""}` } })
+  return (JSON.parse(said) as { path: string }).path
+}
 
 describe("REQ-METHOD-002 the first vector for a ticket says what the method requires", () => {
   it("there is one first vector, and its checks ask the ticket for its kind, its class and the node it enters at", () => {
@@ -63,6 +78,15 @@ describe("REQ-METHOD-002 the first vector for a ticket says what the method requ
     const fields = vector("place-ticket").checks.flatMap((c) => (c.run.kind === "ticket_field" ? [c.run.field] : []))
     expect(fields).toEqual(expect.arrayContaining(["kind", "class", "enters", "small"]))
     expect(vector("place-ticket").checks.some((c) => c.run.kind === "ticket_kept")).toBe(true)
+  })
+  it("acceptance: the file and the section the frame names for the kind and for the class are there in the method release the product selects", () => {
+    const named = vector("place-ticket").frames?.work?.method ?? []
+    expect(named.map((m) => m.term)).toEqual(["kind", "class"])
+    const release = installedRelease()
+    for (const m of named) {
+      const headings = readFileSync(join(release, m.file), "utf8").split("\n").filter((l) => /^#+ /.test(l)).map((l) => l.replace(/^#+ /, "").trim())
+      expect(headings, `${m.file}: ${m.section}`).toContain(m.section)
+    }
   })
 })
 

@@ -17,9 +17,9 @@ export interface CheckResult {
   readonly found?: string
 }
 
-/** A verdict or an answer, as written, with the content identities it was given on. */
+/** A verdict or an answer, as written, with the content identities it was given on. A verdict may say that the evaluation cannot judge (D90); an answer says yes or no. */
 export interface Given {
-  readonly says: "yes" | "no"
+  readonly says: "yes" | "no" | "cannot"
   /** By node name, and the ticket under TICKET. */
   readonly on: ReadonlyMap<string, string>
   /** Where it is written. */
@@ -87,6 +87,7 @@ export interface LogEntry {
   readonly agent?: string
   readonly seconds?: number
   readonly cost?: string
+  readonly calls?: number
   readonly ending?: string
   readonly why?: string
 }

@@ -13,12 +13,15 @@ The product comes with one graph for software work under the method. It covers
 the method's order: from a ticket, through the intent, the product definition,
 the requirements and the design, to tests, code that passes them and the
 user's acceptance. The design, the tests and the code are built in a build
-tenant, as the definition file declares.
+tenant, as the definition file declares. Each vector declares the frame of
+its working session and, where it has an evaluation, of its evaluating
+session (REQ-GRAPH-002).
 
 Acceptance:
 
 - Set-up puts this graph in place for a governed product without the user
   writing a graph.
+- Every vector of the graph declares the frame of each of its sessions.
 
 From: product definition, "Product boundary"; intent, purpose.
 
@@ -27,11 +30,14 @@ From: product definition, "Product boundary"; intent, purpose.
 The method's graph declares the first vector for a ticket (REQ-FLOW-004). Its
 session adds to the ticket what the method requires it to say of the change: its
 kind, its class, and the node at which it enters, which is the method's
-re-entry point.
+re-entry point. The frame of its session names the file and the section of
+the method release that state the kinds of ticket and the classes of change.
 
 Acceptance:
 
 - After the first step for a ticket, the ticket holds each of the three.
+- The file and the section the frame names for the kind and for the class
+  are there in the method release the product selects.
 
 From: product definition, the term "Ticket"; intent, purpose, "specification,
 ticketing, design and outcome-driven development".

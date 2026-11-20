@@ -6,9 +6,11 @@
  *
  * Set-up's one write outside the workspace, installing and verifying the
  * method release (REQ-FLOW-002 step 2), is the method's own release manager,
- * started through the supervised child (C12).
+ * started through the supervised child (C12). A run asks the same manager,
+ * once, where it keeps that release, for the activation packets (D89); what it
+ * prints is read through C14.
  *
- * @uses C15 C12 H2
+ * @uses C15 C12 C14 H2
  * @is REQ-FLOW-001 REQ-FLOW-002 REQ-INTERFACE-002
  */
 import * as Context from "effect/Context"
@@ -17,11 +19,14 @@ import * as FileSystem from "effect/FileSystem"
 import * as Layer from "effect/Layer"
 import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner"
 import { createIfAbsent } from "../kit/create_if_absent.js"
+import { anything, read } from "../kit/lossless_encoding.js"
 import { byName } from "../kit/order_by_name.js"
 import { supervise } from "../kit/supervised_child.js"
 
 /** The method's release manager, which installs and verifies the release a definition file selects. */
 export const METHOD_MANAGER = ["stdo", "sync", "--definition"] as const
+/** The same manager, asked where it keeps a release, by the release's identity. */
+export const METHOD_RESOLVER = ["stdo", "resolve"] as const
 
 /** When a file was last written, in milliseconds, and the node of the disk that holds it. */
 export interface Stamp {
@@ -55,6 +60,8 @@ export class Files extends Context.Service<Files, {
   readonly makeFolder: (path: string) => Effect.Effect<void, FileRefused>
   /** Has the method's release manager install and verify the release the definition file selects. */
   readonly installMethod: (definition: string, folder: string) => Effect.Effect<{ readonly installed: string } | { readonly refused: string }>
+  /** Where the method's release manager keeps the release of this identity, or undefined where it cannot say. */
+  readonly methodAt: (uri: string, folder: string) => Effect.Effect<string | undefined>
 }>()("stdo-builder/Files") {}
 
 const folderOf = (file: string): string => file.slice(0, Math.max(0, file.lastIndexOf("/")))
@@ -100,6 +107,19 @@ export const filesLive: Layer.Layer<Files, never, FileSystem.FileSystem | ChildP
               ? { installed: o.output.trim() }
               : { refused: o.outcome === "returned" ? (o.errors || o.output).trim() : o.outcome === "ran over" ? "it ran over" : `${o.outcome}: ${o.why}` }
           )
+        )
+      },
+      methodAt: (uri, folder) => {
+        const [command, ...args] = METHOD_RESOLVER
+        return supervise({ command, args: [...args, uri], cwd: folder, deadline: 60_000 }).pipe(
+          Effect.provideContext(context),
+          Effect.map((o) => {
+            const got = o.outcome === "returned" && o.code === 0 ? read(anything, o.output) : undefined
+            const said = got !== undefined && "value" in got && typeof got.value === "object" && got.value !== null && !Array.isArray(got.value)
+              ? new Map(Object.entries(got.value)).get("path")
+              : undefined
+            return typeof said === "string" ? said : undefined
+          })
         )
       }
     })

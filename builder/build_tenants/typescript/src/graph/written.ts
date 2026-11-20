@@ -29,6 +29,7 @@ import {
   TermRefused,
   workflow,
   type Check,
+  type Frames,
   type Node,
   type Term,
   type Workflow
@@ -46,6 +47,7 @@ interface WrittenVector {
   readonly condition?: Check
   readonly attempts?: number
   readonly minutes?: number
+  readonly frames?: Frames
   readonly function: WrittenTerm
 }
 type WrittenTerm =
@@ -63,6 +65,7 @@ const RunShape = oneOf([
 ])
 const CheckShape = record({ name: text, run: RunShape })
 const NodeShape = record({ name: text, place: text, state: text, given: optional(literal(true)) })
+const FrameShape = record({ name: text, revision: count, method: optional(list(record({ term: text, file: text, section: text }))) })
 const VectorShape: Shape<WrittenVector> = record({
   name: text,
   first: optional(literal(true)),
@@ -75,6 +78,7 @@ const VectorShape: Shape<WrittenVector> = record({
   condition: optional(CheckShape),
   attempts: optional(count),
   minutes: optional(count),
+  frames: optional(record({ work: optional(FrameShape), evaluation: optional(FrameShape) })),
   function: later((): Shape<WrittenTerm> => TermShape)
 })
 const TermShape: Shape<WrittenTerm> = oneOf([

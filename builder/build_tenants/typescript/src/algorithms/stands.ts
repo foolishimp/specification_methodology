@@ -2,7 +2,8 @@
  * `stands`: where the work stands, in the graph's own names. For each ticket
  * on the board its lane and, if active, what it waits on; the tickets
  * withdrawn; the assets each ticket changed; and, from one fold of the event
- * log, how each ticket's last run ended and its sessions. Nothing is kept.
+ * log, how each ticket's last run ended and its sessions, with the cost and
+ * the calls each reported and their sums. Nothing is kept.
  *
  * @uses C8 C10 C7 C3 C4 C5 C6 H1
  * @is REQ-ALG-012
@@ -13,7 +14,7 @@ import { covers } from "../kit/place_containment.js"
 import { pathsOf, type Vector, type Workflow } from "../graph/terms.js"
 import { inPlace, nodesOf } from "../graph/walk.js"
 import { done } from "./done.js"
-import { factsOf, TICKET, type Board, type LogEntry, type Snapshot } from "./facts.js"
+import { factsOf, TICKET, type Board, type Given, type LogEntry, type Snapshot } from "./facts.js"
 import { next } from "./next.js"
 import { asksUser, standing } from "./passes.js"
 import type { WellFormed } from "./well_formed.js"
@@ -31,7 +32,10 @@ export interface SessionSeen {
   readonly agent?: string
   readonly ended: "returned" | "failed" | "under way"
   readonly seconds?: number
+  /** What the agent reported the session cost, as it reported it (D91). */
   readonly cost?: string
+  /** How many calls the agent reported the session made. */
+  readonly calls?: number
 }
 
 export interface TicketRuns {
@@ -39,6 +43,10 @@ export interface TicketRuns {
   readonly sessions: readonly SessionSeen[]
   /** Working sessions started, by vector. */
   readonly attempts: Readonly<Record<string, number>>
+  /** The sum of the costs its sessions reported that are plain numbers, where one did. */
+  readonly cost?: number
+  /** The sum of the calls its sessions reported, where one did. */
+  readonly calls?: number
 }
 
 /** The running result of one fold of the log. The pass over the log is the event log's reader (C10). */
@@ -67,7 +75,8 @@ export const logStep: Step<LogFold, LogEntry> = (fold, entry) => {
         ...seen,
         ended: entry.event === "session returned" ? "returned" : "failed",
         ...(entry.seconds === undefined ? {} : { seconds: entry.seconds }),
-        ...(entry.cost === undefined ? {} : { cost: entry.cost })
+        ...(entry.cost === undefined ? {} : { cost: entry.cost }),
+        ...(entry.calls === undefined ? {} : { calls: entry.calls })
       }
     }
   }
@@ -132,6 +141,19 @@ export function asking(graph: WellFormed, snapshot: Snapshot, within: Workflow =
 
 const assetOf = (v: Vector): string => (v.first === true ? TICKET : (v.produces ?? TICKET))
 
+/** A verdict holds the ticket up where it says no, or that the evaluation cannot judge (D90). */
+const heldBy = (verdict: Given | undefined): boolean => verdict?.says === "no" || verdict?.says === "cannot"
+
+/** The sums of what a ticket's sessions reported: the costs that are plain numbers, and the calls (D91). Neither enters a decision. */
+function spent(sessions: readonly SessionSeen[]): { readonly cost?: number; readonly calls?: number } {
+  const costs = sessions.flatMap((s) => (s.cost === undefined || s.cost.trim() === "" || !Number.isFinite(Number(s.cost)) ? [] : [Number(s.cost)]))
+  const calls = sessions.flatMap((s) => (s.calls === undefined ? [] : [s.calls]))
+  return {
+    ...(costs.length === 0 ? {} : { cost: Math.round(costs.reduce((sum, c) => sum + c, 0) * 1e6) / 1e6 }),
+    ...(calls.length === 0 ? {} : { calls: calls.reduce((sum, c) => sum + c, 0) })
+  }
+}
+
 const waitRules: readonly Rule<Here, Waits>[] = [
   {
     holds: ({ asked }) => asked !== undefined,
@@ -142,12 +164,12 @@ const waitRules: readonly Rule<Here, Waits>[] = [
     holds: ({ vector, snapshot }) => {
       if (vector === undefined) return false
       const facts = factsOf(snapshot, vector.name)
-      return [...facts.checks.values()].some((c) => c.result !== "yes") || standing(facts.verdict, vector, snapshot)?.says === "no"
+      return [...facts.checks.values()].some((c) => c.result !== "yes") || heldBy(standing(facts.verdict, vector, snapshot))
     },
     gives: ({ vector, snapshot }): Waits => {
       const facts = factsOf(snapshot, vector?.name ?? "")
       const checks = [...facts.checks].filter(([, c]) => c.result !== "yes").map(([name]) => name)
-      if (vector !== undefined && standing(facts.verdict, vector, snapshot)?.says === "no") checks.push("verdict")
+      if (vector !== undefined && heldBy(standing(facts.verdict, vector, snapshot))) checks.push("verdict")
       const held = { on: "held up", vector: vector?.name ?? "", checks } as const
       return facts.found === undefined ? held : { ...held, found: facts.found }
     }
@@ -183,7 +205,7 @@ export function stands(input: StandsInput): Standing {
         lane,
         ...(lane === "active" && view?.snapshot !== undefined ? { waits: waitsOf(input.graph, view.snapshot) } : {}),
         changed,
-        ...(runs === undefined ? {} : { runs: { ...(runs.last === undefined ? {} : { last: runs.last }), sessions: runs.sessions, attempts: runs.attempts } })
+        ...(runs === undefined ? {} : { runs: { ...(runs.last === undefined ? {} : { last: runs.last }), sessions: runs.sessions, attempts: runs.attempts, ...spent(runs.sessions) } })
       })
     }
   }

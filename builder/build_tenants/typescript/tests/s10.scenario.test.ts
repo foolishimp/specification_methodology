@@ -78,7 +78,8 @@ describe("S10 Two agents", () => {
     const changed = ws.git(["diff", "--name-only", mainBefore, byHand[0] ?? ""]).trim().split("\n")
     expect(changed).toEqual(["build_tenants/main/code/hello.sh", ".stdo-builder/settings.json"].sort())
     const settings = ws.git(["diff", "--unified=0", mainBefore, byHand[0] ?? "", "--", ".stdo-builder/settings.json"]).split("\n").filter((l) => /^[-+] /.test(l))
-    expect(settings).toEqual(['-  "evaluation": "claude"', '+  "evaluation": "codex"'])
+    // The settings name the fields each agent reports after the evaluation's agent, so its line ends with a comma (D91).
+    expect(settings).toEqual(['-  "evaluation": "claude",', '+  "evaluation": "codex",'])
   })
 })
 
