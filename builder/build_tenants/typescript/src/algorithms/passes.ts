@@ -81,22 +81,23 @@ function stepsOf(graph: WellFormed, vectors: readonly Vector[]): readonly Step[]
   })
 }
 
-/** The needs of the term's first entry that the term does not produce, but the ticket: each must stand on the workspace as it is. */
-function unmet(graph: WellFormed, steps: readonly Step[]): readonly string[] {
+/** The needs of any of the term's entries that the term does not produce, but the ticket, each once, with the earliest entry that needs it: each must stand on the workspace as it is. */
+function unmet(graph: WellFormed, steps: readonly Step[]): readonly { readonly need: string; readonly by: string }[] {
   const work = steps.filter((s) => s.v.first !== true)
   const made = new Set(work.flatMap((s) => s.makes))
   const parts = new Map(graph.graph.nodes.map((n) => [n.name, n.parts ?? [n.name]]))
-  return (work[0]?.needs ?? []).filter((need) => need !== TICKET && !(parts.get(need) ?? [need]).every((p) => made.has(p)))
+  const needs = work.flatMap((s) => s.needs.map((need) => ({ need, by: s.name })))
+  return needs.filter((n, i) => n.need !== TICKET && needs.findIndex((o) => o.need === n.need) === i && !(parts.get(n.need) ?? [n.need]).every((p) => made.has(p)))
 }
 
 /** The vector of the governing graph that produces a node, which says whether its asset stands. */
 const ownVector = (graph: WellFormed, node: string): Vector | undefined => graph.graph.vectors.find((v) => v.produces === node)
 
-/** The vectors whose outcomes `composes` reads beside the ticket's: the one that produces each need of the term's first entry that the term does not produce. */
+/** The vectors whose outcomes `composes` reads beside the ticket's: the one that produces each need of any of the term's entries that the term does not produce. */
 export function readsFor(graph: WellFormed, written: string | undefined): readonly Vector[] {
   const d = termIn(graph, written)
   if ("why" in d) return []
-  return unmet(graph, stepsOf(graph, d.vectors)).flatMap((need) => {
+  return unmet(graph, stepsOf(graph, d.vectors)).flatMap(({ need }) => {
     const v = ownVector(graph, need)
     return v === undefined ? [] : [v]
   })
@@ -130,10 +131,10 @@ const listed = (names: readonly string[]): string =>
  *     triage's `enters` to its `ends`, each once, in that order, with none
  *     missing and none outside. There is no clipping: an entry produces all
  *     the parts of what it produces.
- * (b) every need of its first entry that the term does not produce, but the
- *     ticket, is an asset whose own vector passes on the workspace as it is:
- *     it is there and its acceptance stands. A finding names the node to
- *     enter at.
+ * (b) every need of any of its entries that the term does not produce, but
+ *     the ticket, is an asset whose own vector passes on the workspace as it
+ *     is: it is there and its acceptance stands. A finding names the earliest
+ *     entry that needs it, and the node to enter at.
  *
  * The vector of its first entry also declares an evaluation or a decision
  * (REQ-FLOW-004). An entry's needs and produces are those the registry lists,
@@ -170,7 +171,7 @@ export function composes(graph: WellFormed, fields: ReadonlyMap<string, string>,
   const missing = span?.filter((node) => !made.some((m) => m.node === node)) ?? []
   const twice = span?.filter((node) => made.filter((m) => m.node === node).length > 1) ?? []
   const failing = unmet(graph, steps)
-    .map((need) => ({ need, why: notStanding(graph, need, snapshot) }))
+    .map(({ need, by }) => ({ need, by, why: notStanding(graph, need, snapshot) }))
     .filter((f) => f.why !== undefined)
     .sort((a, b) => order.indexOf(a.need) - order.indexOf(b.need))
   const why: readonly string[] = [
@@ -186,7 +187,7 @@ export function composes(graph: WellFormed, fields: ReadonlyMap<string, string>,
     ...(head !== undefined && head.v.evaluation === undefined && head.v.decision === undefined
       ? [`${head.v.name}, by which the ticket enters, declares neither an evaluation nor a decision`]
       : []),
-    ...failing.map((f) => `${head?.name ?? ""} needs ${f.need}, ${f.why ?? ""}`),
+    ...failing.map((f) => `${f.by} needs ${f.need}, ${f.why ?? ""}`),
     ...(failing[0] === undefined ? [] : [`enter at ${failing[0].need}`])
   ]
   return why.length === 0 ? { result: "yes" } : { result: "no", found: why.join("; ") }

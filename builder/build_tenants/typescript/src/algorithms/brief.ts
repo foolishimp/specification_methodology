@@ -224,7 +224,7 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
   // The first vector has one outcome beside its declared checks: the ticket's term is well formed (REQ-METHOD-006). Its term may name every entry but its own.
   const inducting = carries(vector)
   const composing = vector.first === true
-    ? [{ name: TERM, yes: `the ticket's field term, read from a line "- term: value", is a reference to an entry of the registry listed here, or a sequence of such references, and names not ${inducting ?? "this vector's graph function"}; the nodes its entries produce, an asset made of parts counted as all its parts, are in the term's order exactly the nodes from the field enters to the field ends, each once, in the order ${chain(graph).join(", ")}; the vector of its first entry declares an evaluation or a decision; and each need of its first entry that the term does not produce, but the ticket, is there and accepted as it now stands` }]
+    ? [{ name: TERM, yes: `the ticket's field term, read from a line "- term: value", is a reference to an entry of the registry listed here, or a sequence of such references, and names not ${inducting ?? "this vector's graph function"}; the nodes its entries produce, an asset made of parts counted as all its parts, are in the term's order exactly the nodes from the field enters to the field ends, each once, in the order ${chain(graph).join(", ")}; the vector of its first entry declares an evaluation or a decision; and each need of any of its entries that the term does not produce, but the ticket, is there and accepted as it now stands` }]
     : []
   return {
     kind,

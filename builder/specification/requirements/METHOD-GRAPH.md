@@ -159,9 +159,9 @@ own graph function. A term composes exactly when:
    the node at which the work enters to the node at which it ends, each once,
    in the graph's order (REQ-GRAPH-001), with none missing and none outside.
    An entry that produces an asset made of parts produces every part of it;
-2. every asset its first entry needs that the term does not produce, but the
-   ticket, is there and its own vector passes on the workspace as it is: its
-   acceptance stands, not merely its presence;
+2. every asset any of its entries needs that the term does not produce, but
+   the ticket, is there and its own vector passes on the workspace as it is:
+   its acceptance stands, not merely its presence;
 3. the vector of its first entry declares an evaluation or a decision
    (REQ-FLOW-004).
 

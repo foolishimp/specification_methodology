@@ -20,7 +20,7 @@ import type { Board, BranchTicket, Given, LogEntry, Snapshot, VectorFacts } from
 import { identity } from "../src/algorithms/identity.js"
 import { next } from "../src/algorithms/next.js"
 import { changed, open } from "../src/algorithms/open.js"
-import { composes, passes, TERM, type Outcome } from "../src/algorithms/passes.js"
+import { composes, passes, readsFor, TERM, type Outcome } from "../src/algorithms/passes.js"
 import { progress } from "../src/algorithms/progress.js"
 import { logStep, startOfLog, stands, type TicketView } from "../src/algorithms/stands.js"
 import { take_up } from "../src/algorithms/take_up.js"
@@ -357,6 +357,14 @@ describe("REQ-METHOD-006 the ticket's term is well formed, as the first vector's
       // The design's verdict was given on the requirements as they were, so it no longer stands either.
       "write-code needs requirements, which the user has not accepted as it now stands; write-code needs design, for which no verdict of yes stands as it now is; write-code needs tests, for which no verdict of yes stands as it now is; enter at requirements"
     ))
+  })
+  it("rule (b) holds every entry: the tests and then the code, the design changed after its acceptance; the code needs it and the term does not produce it", () => {
+    const term = on(seq("write-tests", "write-code"), "tests")
+    expect(composes(method, term, whole("tests", { design: "design-2" }))).toEqual(no("write-code needs design, for which no verdict of yes stands as it now is; enter at design"))
+    expect(readsFor(method, term.get("term")).map((v) => v.name)).toContain("write-design")
+  })
+  it("rule (b) holds every entry: the same term, the design standing: yes", () => {
+    expect(composes(method, on(seq("write-tests", "write-code"), "tests"), whole("tests"))).toEqual({ result: "yes" })
   })
 
   it("a name the registry does not list, a session of its own and a term that does not read: no", () => {

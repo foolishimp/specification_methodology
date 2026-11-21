@@ -499,10 +499,10 @@ Laws:
 - T3. A term is well formed exactly when (a) the nodes its entries produce, a
   node made of parts counted as its parts, taken in the term's order, are G's
   nodes from the triage's `enters` to its `ends`, each once, in G's order,
-  with none missing and none outside; and (b) every need of its first entry
-  that the term does not produce, but the ticket, is an asset whose own
-  vector passes on the workspace as it is: it is there, and its acceptance
-  stands. G's nodes, in G's order, are those of G's own workflow that have a
+  with none missing and none outside; and (b) every need of any of its
+  entries that the term does not produce, but the ticket, is an asset whose
+  own vector passes on the workspace as it is: it is there, and its
+  acceptance stands. G's nodes, in G's order, are those of G's own workflow that have a
   place and are not given, in the order written. No entry is clipped: one
   that produces a node made of parts produces all its parts. The vector of
   the first entry declares an evaluation or a decision (REQ-FLOW-004), and no
