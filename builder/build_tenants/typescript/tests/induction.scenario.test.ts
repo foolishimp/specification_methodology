@@ -27,7 +27,7 @@
 import { appendFileSync, existsSync, readFileSync, rmSync } from "node:fs"
 import { join } from "node:path"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
-import { build, clean, fixturesLike, inducted, inForceAt, methodGraph, ONE_BY_ONE, onMain, placesIn, S1_FIXTURES, S1_TICKET, s1ToRequirements, s1Whole, temporary, testsPass, ticketFields, until, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
+import { build, clean, fixturesLike, inducted, inForceAt, methodGraph, ONE_BY_ONE, onMain, placesIn, S1_FIXTURES, S1_TICKET, s1ToRequirements, s1Whole, temporary, testsPass, ticketFields, until, Workspace, write, wroteAll, type LogEntry, type Said } from "./scenario_driver.js"
 import { reference, sequence, type Term } from "../src/graph/terms.js"
 import { writeTerm } from "../src/graph/written.js"
 import { strays } from "./event_log_terms.js"
@@ -543,8 +543,9 @@ describe("REQ-FLOW-004, D165: the stretch is bound before its session starts and
     const gate = join(temporary("stdo-builder-gate-"), "never")
     const path = ws.checkout(ticket, ".ai-workspace", "tickets", "active", `${ticket}.md`)
     const before = readFileSync(path, "utf8")
-    const running = ws.start(["run", ws.root, "--stand-in", NESTED_FIXTURES(CHOSEN, "", (f) => write(join(f, "induct-ticket", "work", "gate"), `${gate}\n`))])
-    await until(() => existsSync(path) && readFileSync(path, "utf8") !== before, 60)
+    const fixtures = NESTED_FIXTURES(CHOSEN, "", (f) => write(join(f, "induct-ticket", "work", "gate"), `${gate}\n`))
+    const running = ws.start(["run", ws.root, "--stand-in", fixtures])
+    await until(() => existsSync(path) && readFileSync(path, "utf8") !== before && wroteAll(fixtures, "induct-ticket", "work", ws.checkout(ticket), path), 60)
     running.kill()
     await running.ended
     const from = ws.log().length
@@ -561,8 +562,9 @@ describe("REQ-FLOW-004, D165: the stretch is bound before its session starts and
     if (kill) {
       const before = readFileSync(path, "utf8")
       const gate = join(temporary("stdo-builder-gate-"), "never")
-      const running = ws.start(["run", ws.root, "--stand-in", NESTED_FIXTURES(CHOSEN, "", (f) => write(join(f, "induct-ticket", "work", "gate"), `${gate}\n`))])
-      await until(() => existsSync(path) && readFileSync(path, "utf8") !== before, 60)
+      const fixtures = NESTED_FIXTURES(CHOSEN, "", (f) => write(join(f, "induct-ticket", "work", "gate"), `${gate}\n`))
+      const running = ws.start(["run", ws.root, "--stand-in", fixtures])
+      await until(() => existsSync(path) && readFileSync(path, "utf8") !== before && wroteAll(fixtures, "induct-ticket", "work", ws.checkout(ticket), path), 60)
       running.kill()
       await running.ended
     } else await ws.run(NESTED_FIXTURES(CHOSEN))

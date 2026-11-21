@@ -11,7 +11,7 @@
 import { rmSync } from "node:fs"
 import { join } from "node:path"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
-import { answersOf, build, clean, gated, onMain, S1_ASKED, S1_ASSETS, s1ToRequirements, temporary, testsPass, until, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
+import { answersOf, build, clean, gated, onMain, S1_ASKED, S1_ASSETS, s1ToRequirements, temporary, testsPass, until, Workspace, write, wroteAll, type LogEntry, type Said } from "./scenario_driver.js"
 
 const MARKER = "build_tenants/main/code/MARKER"
 let ws: Workspace
@@ -28,7 +28,8 @@ beforeAll(async () => {
   const before = await s1ToRequirements(ws, fixtures)
   ticket = before.ticket
   const running = ws.start(["run", ws.root, "--stand-in", fixtures])
-  await until(() => ws.read(".stdo-builder", "local", "checkouts", ticket, "build_tenants", "main", "code", "hello.sh") !== undefined, 60)
+  // The kill waits until the session has written every file it writes: it writes the code first, so the code alone is not the session at its gate.
+  await until(() => wroteAll(fixtures, "write-build", "work", ws.checkout(ticket)), 60)
   write(ws.checkout(ticket, MARKER), "placed by the driver\n")
   running.kill()
   await running.ended

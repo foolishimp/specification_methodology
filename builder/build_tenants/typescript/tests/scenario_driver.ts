@@ -13,7 +13,7 @@
  * @is REQ-VERIFY-002 REQ-FLOW-007
  */
 import { execFile, execFileSync, spawn } from "node:child_process"
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs"
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from "node:fs"
 import { homedir, tmpdir } from "node:os"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
@@ -278,6 +278,21 @@ export async function until(ready: () => boolean, seconds: number): Promise<void
     if (Date.now() > end) throw new Error("waited too long")
     await new Promise((r) => setTimeout(r, 100))
   }
+}
+
+/**
+ * The stand-in's session for `vector` and `kind` has written all its fixtures give it in the checkout: each file of `files/` with its whole content,
+ * and, where there is an `append`, the file at `appendedTo` ends with it. A driver that kills a session waits for this, so it does not kill it partway
+ * through its writes.
+ */
+export function wroteAll(fixtures: string, vector: string, kind: string, checkout: string, appendedTo?: string): boolean {
+  const here = join(fixtures, vector, kind)
+  const files = join(here, "files")
+  const same = (from: string, to: string): boolean => existsSync(to) && readFileSync(to).equals(readFileSync(from))
+  const written = !existsSync(files) || (readdirSync(files, { recursive: true }) as string[])
+    .every((p) => !statSync(join(files, p)).isFile() || same(join(files, p), join(checkout, p)))
+  const appended = join(here, "append")
+  return written && (!existsSync(appended) || (appendedTo !== undefined && existsSync(appendedTo) && readFileSync(appendedTo, "utf8").endsWith(readFileSync(appended, "utf8"))))
 }
 
 /** Fixtures whose build step, once it has written its files, waits for the driver: it returns when the file `opens` is there. S1's term is the specification and then the build, so its code is written by the build (REQ-METHOD-006). */
