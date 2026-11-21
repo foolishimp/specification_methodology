@@ -12,17 +12,15 @@
       "purpose": "Takes notes on the draft, then polishes it into the final text.",
       "definition": {
         "term": "workflow",
-        "nodes": [{ "name": "notes", "place": "work/notes", "state": "notes for the polish", "depends": ["draft"] }],
+        "nodes": [{ "name": "notes", "place": "work/notes", "result": ["Notes on what to polish."], "depends": ["draft"] }],
         "vectors": [
           {
             "name": "take-notes",
-            "result": ["Notes on what to polish."],
             "checks": [{ "name": "the notes are there", "run": { "kind": "exists" } }],
             "function": { "term": "reference", "name": "note-it" }
           },
           {
             "name": "polish",
-            "result": ["The draft, polished by the notes."],
             "checks": [{ "name": "the polished text is there", "run": { "kind": "exists" } }],
             "function": { "term": "reference", "name": "polish-it" }
           }

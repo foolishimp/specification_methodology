@@ -1,13 +1,16 @@
 /**
  * Where the work stands, and the registry (REQ-ALG-012, REQ-GRAPH-005). The
  * flow gathers the board on main, the tickets' branches, for each active
- * ticket the record of the snapshot the last run gathered of its checkout
- * (C14; D74), the files each ticket changed (C13: main against its branch, or
- * what its merge brought) and one fold of the event log (C10), and hands them
- * to `stands`. It gathers no checkout, so it runs no check and makes no
- * identity, and its git calls read lines and commits alone, so it writes no
- * index of git's (D76). It writes nothing. Each command begins with `open`
- * and refuses a graph that is not `well_formed` (design, CALCULUS.md section 5).
+ * ticket the record of the last reading a run made of its checkout, with when
+ * it was made (C14; D74, D170), the files each ticket changed (C13: main
+ * against its branch, or what its merge brought) and one fold of the event log
+ * (C10), and hands them to `stands`. So what an active ticket waits on is as
+ * that reading found it, and says so. It gathers no checkout, so it runs no
+ * check and makes no identity of a file; the identities of the graph's
+ * declarations, made with the graph from their text (D168), touch no index,
+ * and its git calls read lines and commits alone, so it writes no index of
+ * git's (D76). It writes nothing. Each command begins with `open` and refuses
+ * a graph that is not `well_formed` (design, CALCULUS.md section 5).
  *
  * @uses C3 C4 C8 C10 C13 C14 C17
  * @is REQ-FLOW-001 REQ-ALG-012 REQ-GRAPH-005
@@ -45,9 +48,9 @@ export const show = (folder: string): Flow<Standing | OpenRefused | { readonly r
               const active = each(board.active, (t): Flow<View, Fault> => {
                 const checkout = checkoutOf(root, t.name)
                 return decide(branches.includes(t.name) ? files.exists(checkout) : end(false), (has) =>
-                  decide(has ? recordIn(checkout) : end(undefined), (snapshot) =>
+                  decide(has ? recordIn(checkout) : end(undefined), (reading) =>
                     decide(has ? git.changedLines(root, `${main}...${lineOf(t.name)}`) : end([]), (changes) =>
-                      end<View>([t.name, { ...(snapshot === undefined ? {} : { snapshot }), changes }]))))
+                      end<View>([t.name, { ...(reading === undefined ? {} : { snapshot: reading.snapshot, read: reading.read }), changes }]))))
               })
               return decide(git.mergesOn(root, main), (merges) =>
                 decide(active, (activeViews) =>

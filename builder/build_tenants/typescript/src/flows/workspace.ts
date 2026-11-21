@@ -18,15 +18,17 @@
  * there, is the top of its repository, is set up, and is on a line
  * (design, CALCULUS.md section 5).
  *
- * @uses C14 C5 C6 C3 C4 C13 C17 H5
+ * @uses C14 C5 C6 C3 C4 C13 C16 C17 H5
  * @is REQ-FLOW-001 REQ-FLOW-002 REQ-FLOW-004 REQ-FLOW-007 REQ-INTERFACE-002 REQ-ALG-012
  */
 import { decide, each, end, sequence, using } from "../kit/calculus.js"
+import { now } from "../kit/clock.js"
 import { fieldsOf } from "../kit/field_lines.js"
 import { anything, count, list, literal, names, oneOf, optional, read, record, text, write } from "../kit/lossless_encoding.js"
 import { namedPlaces, pathsOf, type Node, type Vector } from "../graph/terms.js"
 import { nodesOf, vectorsOf } from "../graph/walk.js"
-import type { Board, CheckResult, Given, Recorded, Snapshot, TicketOnBoard, VectorFacts } from "../algorithms/facts.js"
+import { writeDeclaration } from "../graph/written.js"
+import { declaration, type Board, type CheckResult, type Given, type Recorded, type Snapshot, type TicketOnBoard, type VectorFacts } from "../algorithms/facts.js"
 import type { Release } from "../algorithms/brief.js"
 import type { FrameworkPlaces } from "../algorithms/trespass.js"
 import { well_formed, type Reason, type WellFormed } from "../algorithms/well_formed.js"
@@ -49,7 +51,7 @@ export const PLACES = {
   log: `${LOCAL}/events.log`,
   question: `${LOCAL}/question.md`,
   found: `${LOCAL}/found`,
-  /** The snapshot a run last gathered of a ticket's checkout, in that checkout, which `show` and the answer read (D74, D80), and the next reading, for whether the session bound to a stretch changed the ticket since (REQ-FLOW-004). */
+  /** The snapshot a run last gathered of a ticket's checkout, with when it gathered it, in that checkout, which `show` and the answer read (D74, D80, D170), and the next reading, for whether the session bound to a stretch changed the ticket since (REQ-FLOW-004). */
   snapshot: `${LOCAL}/found/snapshot.json`,
   briefs: `${LOCAL}/briefs`,
   /** What the last session of each vector and kind printed, in the ticket's checkout (D81). */
@@ -220,6 +222,8 @@ const TriShape = oneOf([literal("yes"), literal("no"), literal("cannot")])
 const CheckShape = record({ result: TriShape, found: optional(text) })
 const GivenOnShape = record({ says: oneOf([literal("yes"), literal("no"), literal("cannot")]), on: names(text), at: optional(text) })
 const SnapshotShape = record({
+  /** When the reading was made, by the clock (C16): `show` says so, and no decision reads it (D170). */
+  read: text,
   identities: names(text),
   ticket: oneOf([literal("simplest"), record({ path: text, identity: text, asked: optional(text), enters: optional(text), term: optional(list(text)), inducting: optional(record({ enters: text, ends: text, bound: optional(literal(true)) })) })]),
   vectors: names(record({
@@ -238,9 +242,10 @@ const checkWritten = (c: CheckResult) => ({ result: c.result, ...(c.found === un
 const givenWritten = (g: Given): WrittenGiven => ({ says: g.says, on: Object.fromEntries(g.on), ...(g.at === undefined ? {} : { at: g.at }) })
 const givenOf = (g: WrittenGiven): Given => ({ says: g.says, on: new Map(Object.entries(g.on)), ...(g.at === undefined ? {} : { at: g.at }) })
 
-/** The one written form of a snapshot of a checkout. */
-const snapshotText = (s: Snapshot): string =>
+/** The one written form of a snapshot of a checkout, with when it was read. */
+const snapshotText = (s: Snapshot, read: string): string =>
   write(SnapshotShape, {
+    read,
     identities: Object.fromEntries(s.identities),
     ticket: s.ticket === "simplest"
       ? "simplest"
@@ -267,12 +272,19 @@ const snapshotText = (s: Snapshot): string =>
     })
   } satisfies Written)
 
-/** The snapshot a record holds, or undefined where reading refuses it. */
-export const snapshotOf = (written: string): Snapshot | undefined => {
+/** The last reading a run made of a checkout, as its record holds it: the snapshot, and when it was read (D170). */
+export interface Reading {
+  readonly snapshot: Snapshot
+  /** When the reading was made, in UTC (C16). */
+  readonly read: string
+}
+
+/** The reading a record holds, or undefined where reading refuses it. */
+const readingOf = (written: string): Reading | undefined => {
   const got = read(SnapshotShape, written)
   if ("refused" in got) return undefined
   const w = got.value
-  return {
+  return { read: w.read, snapshot: {
     identities: new Map(Object.entries(w.identities)),
     ticket: w.ticket,
     vectors: new Map(Object.entries(w.vectors).map(([name, f]): [string, VectorFacts] => [name, {
@@ -288,18 +300,23 @@ export const snapshotOf = (written: string): Snapshot | undefined => {
         ...(r.answer === undefined ? {} : { answer: givenOf(r.answer) })
       }]))
     })
-  }
+  } }
 }
 
-/** The snapshot the last run gathered of a checkout, as its record holds it; none where there is no record, or reading refuses it (D74). */
-export const recordIn = (checkout: string): Flow<Snapshot | undefined> =>
-  using(Files, (files) => decide(files.read(at(checkout, PLACES.snapshot)), (written) => end(written === undefined ? undefined : snapshotOf(written))))
+/** The last reading a run made of a checkout, as its record holds it; none where there is no record, or reading refuses it (D74). */
+export const recordIn = (checkout: string): Flow<Reading | undefined> =>
+  using(Files, (files) => decide(files.read(at(checkout, PLACES.snapshot)), (written) => end(written === undefined ? undefined : readingOf(written))))
 
-/** Keeps a ticket's checkout's snapshot there: written beside its place and renamed onto it, so a reader finds the old record or the new one, whole. */
-export const keep = (folder: string, snapshot: Snapshot): Flow<void, Fault> =>
+/**
+ * Keeps a ticket's checkout's snapshot there, with when it was read: now, by
+ * the clock, or the time of the reading it keeps again (D170). It is written
+ * beside its place and renamed onto it, so a reader finds the old record or
+ * the new one, whole.
+ */
+export const keep = (folder: string, snapshot: Snapshot, read?: string): Flow<void, Fault> =>
   using(Files, (files) => {
     const place = at(folder, PLACES.snapshot)
-    return sequence(files.write(`${place}.new`, snapshotText(snapshot)), files.move(`${place}.new`, place))
+    return sequence(files.write(`${place}.new`, snapshotText(snapshot, read ?? now().written)), files.move(`${place}.new`, place))
   })
 
 // ---- The workspace opened for a flow
@@ -311,6 +328,12 @@ export interface Workspace {
   readonly main: string
   readonly settings: Settings
   readonly graph: WellFormed
+  /**
+   * The identity of what each node that declares what accepts it declares of
+   * itself, by `declaration` (C14, C1; D168): made once a command, from main's
+   * graph, as the graph is read.
+   */
+  readonly declared: ReadonlyMap<string, string>
   /** The method release the definition file selects, by its identity, where it names one (D89). */
   readonly release?: Release
 }
@@ -342,10 +365,10 @@ export const open = (folder: string): Flow<Opened, Fault> =>
                     ? end(refusedAt("not set up", root))
                     : decide(git.currentLine(root), (main) => end(main === undefined ? refusedAt("no line", root) : { root, main })))))))))
 
-/** The settings and the governing graph as main has them, or why they cannot be used. */
-export const openWorkspace = (root: string, main: string): Flow<Workspace | { readonly refused: readonly Reason[] }> =>
+/** The settings and the governing graph as main has them, with the identity of what each node declares of itself (D168), or why they cannot be used. */
+export const openWorkspace = (root: string, main: string): Flow<Workspace | { readonly refused: readonly Reason[] }, Fault> =>
   using(Files, (files) =>
-    decide(each([PLACES.settings, PLACES.graph, PLACES.registry], (place) => files.read(at(root, place))), ([settingsText, graphText, registryText]): Flow<Workspace | { readonly refused: readonly Reason[] }> => {
+    decide(each([PLACES.settings, PLACES.graph, PLACES.registry], (place) => files.read(at(root, place))), ([settingsText, graphText, registryText]): Flow<Workspace | { readonly refused: readonly Reason[] }, Fault> => {
       if (settingsText === undefined || graphText === undefined || registryText === undefined) {
         return end({ refused: [{ rule: "terms", where: OWN, says: "the workspace is not set up: the settings, the graph or the registry is missing" }] })
       }
@@ -353,10 +376,16 @@ export const openWorkspace = (root: string, main: string): Flow<Workspace | { re
       if ("refused" in settings) {
         return end({ refused: settings.refused.map((r) => ({ rule: "terms", where: `${PLACES.settings} ${r.at.join(".")}`, says: r.says }) satisfies Reason) })
       }
-      return decide(files.read(at(root, settings.value.definition)), (definition) => {
+      return decide(files.read(at(root, settings.value.definition)), (definition): Flow<Workspace | { readonly refused: readonly Reason[] }, Fault> => {
         const verdict = well_formed(graphText, registryText, placesNamedIn(definition ?? ""))
         const release = releaseNamedIn(definition ?? "")
-        return end("no" in verdict ? { refused: verdict.no } : { root, main, settings: settings.value, graph: verdict.yes, ...(release === undefined ? {} : { release }) })
+        if ("no" in verdict) return end({ refused: verdict.no })
+        const graph = verdict.yes
+        // A record is kept only at a node that declares what accepts it, so only those declarations are read (C1, D168).
+        const accepting = nodesOf(graph.graph, graph.registry).filter((n) => (n.accepted ?? []).length > 0)
+        return using(Git, (git) =>
+          decide(each(accepting, (n) => decide(git.identityOfText(root, writeDeclaration(n)), (id) => end([declaration(n.name), id] as const))), (declared) =>
+            end({ root, main, settings: settings.value, graph, declared: new Map(declared), ...(release === undefined ? {} : { release }) })))
       })
     }))
 

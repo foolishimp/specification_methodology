@@ -4,7 +4,9 @@
  * traversed: the other algorithms take what this one gives.
  *
  * A graph is its nodes and the nodes each depends on, and each node declares
- * what accepts it. Every vector carries out a graph function of the registry,
+ * what must be true of it and what accepts it; only the first vector, whose
+ * asset is the ticket, declares results of its own, which reading refuses on
+ * any other (C5). Every vector carries out a graph function of the registry,
  * which names the nodes it writes; what it rests on is every node those depend
  * on that it does not write (`restsOn`). A vector records its verdict and its
  * answer at each node it writes that declares them, so it declares an
@@ -26,7 +28,7 @@ import { readGraph, readRegistry, type Fault } from "../graph/written.js"
 
 /**
  * The conditions: `writes` every vector carries out a graph function of the registry, it writes at least
- * one node and no given one, the first vector writes none, what it is judged against is a node, a vector
+ * one node and no given one, the first vector writes none, a vector
  * declares an evaluation, or a decision, only where a node it writes declares one, and a vector of the
  * governing graph declares each that a node it writes declares; `places` no asset's place lies inside
  * another's; `checks` every check says what runs it; `registry` every graph function named is in the
@@ -194,12 +196,6 @@ export function well_formed(graphText: string, registryText: string, named?: Rea
           says: `'${pathsOf(a).join(", ")}' and '${pathsOf(b).join(", ")}': one lies inside the other`
         })
       }
-    }
-  }
-
-  for (const v of vectors) {
-    for (const name of v.evaluation?.against ?? []) {
-      if (!byName.has(name)) reasons.push({ rule: "writes", where: `vector '${v.name}'`, says: `is judged against '${name}', which no node declares` })
     }
   }
 

@@ -260,6 +260,8 @@ const ticketWords = (t: TicketStands): string => {
     : t.waits.on === "induction"
     ? ", to be inducted"
     : ", ready to merge"
+  // What an active ticket waits on is as the last run's reading found it; a run reads the checkout again (D170).
+  const asOf = t.waits === undefined ? "" : `, as a run last found it${t.read === undefined ? "" : ` at ${t.read}`}; a run reads the workspace again`
   const changed = t.changed.length === 0 ? "" : `\n  changed: ${t.changed.map((c) => `${c.asset} (${c.lines} lines)`).join(", ")}`
   const last = t.runs?.last === undefined ? "" : `\n  last run: ${t.runs.last.ending}, ${t.runs.last.why}`
   // What the agents reported each session cost, with its unit as the settings name it, and the sums for the ticket (D91, D102).
@@ -272,7 +274,7 @@ const ticketWords = (t: TicketStands): string => {
       return `${s.vector} ${s.kind} ${s.ended}${s.seconds === undefined ? "" : ` ${s.seconds}s`}${reported === "" ? "" : `, ${reported}`}`
     }).join("; ")}`
   const sums = t.runs === undefined ? "" : spent(t.runs.cost, t.runs.unit, t.runs.calls)
-  return `- ${t.name}: ${t.lane}${waits}${changed}${last}${sessions}${sums === "" ? "" : `\n  in all: ${sums}`}`
+  return `- ${t.name}: ${t.lane}${waits}${asOf}${changed}${last}${sessions}${sums === "" ? "" : `\n  in all: ${sums}`}`
 }
 
 export const show = (workspace: string): Promise<Said<Standing>> =>

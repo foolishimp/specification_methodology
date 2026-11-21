@@ -184,8 +184,10 @@ describe(`S1 Set up and build the smallest product, on ${on}`, () => {
         expect(starts("- evidence: ")[0], b).toContain("The event log is no evidence.")
         expect(starts("- stop: "), b).toHaveLength(1)
         expect(starts("- run: "), b).toHaveLength(1)
-        // What the graph says the asset must be, for both kinds of session (D98).
-        for (const r of v.result) expect(said, b).toContain(`- result: ${r}`)
+        // What the graph says the asset must be, for both kinds of session: the results of each node it writes, or the ticket's (D98, D168).
+        const results = v.first === true ? (v.result ?? []) : placedOf(methodGraph(), v).writes.flatMap((n) => methodGraph().graph.nodes.find((x) => x.name === n)?.result ?? [])
+        expect(results.length, b).toBeGreaterThan(0)
+        for (const r of results) expect(said, b).toContain(`- result: ${r}`)
         if (kind === "evaluation") {
           expect(starts("- verdict: ")[0], b).toContain('{"verdict": "yes"}, {"verdict": "no"} or {"verdict": "cannot"}')
           for (const meaning of ["- yes means: ", "- no means: ", "- cannot means: ", "- may run: "]) expect(starts(meaning), `${b}: ${meaning}`).toHaveLength(1)

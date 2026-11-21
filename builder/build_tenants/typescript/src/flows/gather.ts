@@ -93,7 +93,7 @@ const givenOf = (answer: { readonly says: "yes" | "no"; readonly on: Readonly<Re
   at: where
 })
 
-/** The assets of a checkout now: the identities of the checkout, of each asset by its node's name, and the ticket's text with the identity of that text without its term (D141). */
+/** The assets of a checkout now: the identities of the checkout, of each asset by its node's name and of each node's declaration (D168), and the ticket's text with the identity of that text without its term (D141). */
 export interface Now {
   readonly tree: Identities
   readonly identities: ReadonlyMap<string, string>
@@ -116,10 +116,11 @@ export const assetsNow = (ws: Workspace, here: Here): Flow<Now, Fault> =>
           decide(written === undefined ? end(undefined) : git.identityOfText(here.folder, withoutField(written, "term")), (asked) =>
             end({
               tree,
-              identities: new Map(nodes(ws).flatMap((node) => {
+              // Beside each asset's identity, that of what each node declares of itself, read once with the graph (D168).
+              identities: new Map([...nodes(ws).flatMap((node) => {
                 const id = identity(node, tree.identities)
                 return id === undefined ? [] : [[node.name, id] as const]
-              })),
+              }), ...ws.declared]),
               ...(written === undefined ? {} : { written }),
               ...(asked === undefined ? {} : { asked })
             }))))
@@ -159,7 +160,8 @@ export const gather = (ws: Workspace, here: Here): Flow<Gathered, Fault> =>
             return decide(ticket === "simplest" || first === undefined ? end(undefined) : questions.answerAt(at(here.folder, answerPath(first.name))), (answer) => {
               const on = answer === undefined || first === undefined ? undefined : confirmedOn(ws.graph, { ...bare, records: new Map([[first.name, { answer: givenOf(answer, answerPath(first.name)) }]]) })
               // Who changed the ticket since the user confirmed it: the session bound to a stretch, where the last reading was so bound and found the ticket as it is, or a session bound to it was started after that reading and not judged; otherwise the user (REQ-FLOW-004).
-              return decide(on === undefined ? end(undefined) : recordIn(here.folder), (last): Flow<Gathered, Fault> => {
+              return decide(on === undefined ? end(undefined) : recordIn(here.folder), (reading): Flow<Gathered, Fault> => {
+                const last = reading?.snapshot
                 const bound = ticket !== "simplest" && last !== undefined && last.ticket !== "simplest" && last.ticket.inducting !== undefined &&
                   (last.ticket.inducting.bound === true || last.ticket.identity === ticket.identity)
                 // The ticket as the user last confirmed its induction, read by its identity (C1, REQ-METHOD-006).

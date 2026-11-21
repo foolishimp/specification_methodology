@@ -21,15 +21,17 @@ interface Made {
 export type Acceptance = "evaluation" | "decision"
 
 /**
- * A node names an asset by its place in the workspace, the state it must be
- * in, the nodes it depends on: those its asset is made from, and what accepts
- * it. Nothing else in a graph states a dependency (REQ-GRAPH-003).
+ * A node names an asset by its place in the workspace, what must be true of
+ * it, the nodes it depends on: those its asset is made from, and what accepts
+ * it. Nothing else in a graph states a dependency, and nothing else states what
+ * must be true of an asset (REQ-GRAPH-003).
  */
 export interface Node {
   readonly name: string
   /** A path, or `#` and a name that the definition file gives one or more paths to. */
   readonly place: string
-  readonly state: string
+  /** What must be true of its asset, whichever vector writes it: its results, one sentence each. */
+  readonly result: readonly string[]
   /** The nodes it depends on, by name; none where it is left out. */
   readonly depends?: readonly string[]
   /** A given asset is one no vector writes, such as a ticket the user writes. */
@@ -111,9 +113,8 @@ export interface Check {
   readonly run: Run
 }
 
+/** What it judges against is not declared: it is every node its verdict stands on that the vector does not write (`against`, REQ-GRAPH-002). */
 export interface Evaluation {
-  /** The assets the produced asset is judged against. */
-  readonly against: readonly string[]
   /** Where the evaluating session writes its findings. */
   readonly findings: string
   /** Where the evaluating session writes its verdict. */
@@ -156,13 +157,14 @@ export const MINUTES = 60
 /**
  * What a vector declares (REQ-GRAPH-002). It writes the nodes the graph
  * function of the registry it carries out writes, which its `function` names.
+ * What must be true of them is theirs: each node declares it.
  */
 export interface Vector {
   readonly name: string
   /** The first vector for a ticket. Its asset is the branch's ticket. */
   readonly first?: true
-  /** What must be true of the result. */
-  readonly result: readonly string[]
+  /** Only on the first vector: what must be true of the ticket, its asset, which no node declares. */
+  readonly result?: readonly string[]
   readonly checks: readonly Check[]
   readonly evaluation?: Evaluation
   readonly decision?: Decision
@@ -306,9 +308,8 @@ function checkOf(check: Check, where: string): Check {
 
 function vectorOf(v: Vector): Vector {
   const where = `vector '${v.name}'`
-  for (const name of [v.name, ...(v.evaluation?.against ?? [])]) {
-    if (!isName(name)) throw new TermRefused("terms", where, `'${name}' is not a name`)
-  }
+  if (!isName(v.name)) throw new TermRefused("terms", where, `'${v.name}' is not a name`)
+  if (v.result !== undefined && v.first !== true) throw new TermRefused("terms", where, "declares what must be true of its result: each node it writes declares that of itself")
   const names = new Set<string>()
   for (const check of v.checks) {
     checkOf(check, `check of ${where}`)

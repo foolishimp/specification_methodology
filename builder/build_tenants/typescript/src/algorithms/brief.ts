@@ -23,12 +23,14 @@
  * Of the method, a packet admits only the sections its frame names, and gives
  * where the release is installed only then (D103, D104).
  *
- * Both give what the graph says the asset must be: its results, its checks and
- * the checks of other vectors that take part, apply and run or read a node it
- * writes, each once (D96, D98). A working packet names the findings of a
- * verdict of no that stands (D95). The asset is every node the vector writes,
- * and what it rests on every node those depend on that it does not write
- * (REQ-METHOD-006).
+ * Both give what the graph says the asset must be: the results each node it
+ * writes declares (for the first vector, the ticket's, which it declares), its
+ * checks and the checks of other vectors that take part, apply and run or read
+ * a node it writes, each once (D96, D98, D168). A working packet names the
+ * findings of a verdict of no that stands (D95). The asset is every node the
+ * vector writes, and what it rests on every node those depend on that it does
+ * not write; an evaluation judges it against every node its verdict stands on
+ * that the vector does not write (REQ-METHOD-006, D169).
  *
  * @uses C2 C4 C5 C6 H1 H3 H6
  * @is REQ-ALG-007 REQ-METHOD-006
@@ -42,7 +44,7 @@ import { carries, nodesOf, vectorsOf } from "../graph/walk.js"
 import { applies, takesPart } from "./applies.js"
 import { ASKED, factsOf, TICKET, type Snapshot } from "./facts.js"
 import { changed } from "./open.js"
-import { recordAt, recordsOf, standsFor, TERM } from "./passes.js"
+import { against, recordAt, recordsOf, standsFor, TERM } from "./passes.js"
 import { guarded, type FrameworkPlaces } from "./trespass.js"
 import { placedOf, type WellFormed } from "./well_formed.js"
 
@@ -86,7 +88,7 @@ interface Shared {
   /** Who decides on the asset, in words. */
   readonly decision: string
   readonly minutes: number
-  /** What the graph says the asset must be: its results, the vector's checks, and the checks of other vectors that run or read it (D96, D98). */
+  /** What the graph says the asset must be: the results of the nodes it writes, the vector's checks, and the checks of other vectors that run or read it (D96, D98, D168). */
   readonly result: readonly string[]
   readonly checks: readonly CheckForm[]
   readonly others: readonly CheckForm[]
@@ -198,7 +200,8 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
       ? "none by the user"
       : `${when === undefined ? "" : `where ${yesWhen(when.run, own, paths)}, `}the user says yes or no to ${listed(produced)} once its checks pass${vector.evaluation === undefined ? "" : " and its verdict says yes"}`,
     minutes: vector.minutes ?? MINUTES,
-    result: vector.result,
+    // What must be true of each node it writes is that node's; the ticket's, which no node declares, the first vector's (D168).
+    result: vector.first === true ? (vector.result ?? []) : produced.flatMap((name) => nodes.find((n) => n.name === name)?.result ?? []),
     checks,
     // The checks of other vectors that take part, apply and run or read a node this one writes, each in its form, with that vector's own places (D96);
     // none the vector itself declares, and each that two vectors declare alike once.
@@ -217,7 +220,7 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
       ...(ticket === undefined ? {} : { ticket: assetOf(TICKET) }),
       write: fenced.free,
       judge: produced.map((name) => assetOf(name)),
-      against: evaluation.against.map((name) => assetOf(name)),
+      against: against(graph, vector).map((name) => assetOf(name)),
       findings: evaluation.findings,
       verdict: evaluation.verdict
     }
@@ -250,7 +253,7 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
     ...(facts.found === undefined ? {} : { found: facts.found }),
     ...(vector.evaluation !== undefined && standsFor(graph, vector, "evaluation", snapshot)?.says === "no" ? { findings: vector.evaluation.findings } : {}),
     ...(no?.at === undefined ? {} : { answer: no.at }),
-    ...(vector.evaluation === undefined ? {} : { judgedAgainst: vector.evaluation.against }),
+    ...(vector.evaluation === undefined ? {} : { judgedAgainst: against(graph, vector) }),
     ownTicket: vector.first === true,
     ...(vector.first === true ? { registry: listing(graph.registry, nodes) } : {}),
     ...(vector.first === true && stretch !== undefined ? { stretch } : {}),
@@ -314,7 +317,7 @@ export function lines(b: Brief): readonly string[] {
     return [
       `# Reference-Frame Activation: ${b.vector}, evaluating session`, "",
       "## Frame", frame,
-      `- evaluation: judge ${named} against ${listed(b.against.map((a) => a.name))}.`,
+      `- evaluation: judge ${named}${b.against.length === 0 ? "" : ` against ${listed(b.against.map((a) => a.name))}`}.`,
       `- verdict: write ${b.verdict} holding exactly {"verdict": "yes"}, {"verdict": "no"} or {"verdict": "cannot"}.`,
       `- yes means: ${named} ${own.length === 1 ? "is" : "are"} what the results below say ${own.length === 1 ? "it" : "they"} must be.`,
       `- no means: ${named} ${own.length === 1 ? "goes" : "go"} back to be written again, with the findings as the reason.`,
@@ -358,7 +361,7 @@ export function lines(b: Brief): readonly string[] {
     "## Evidence And Relations",
     ...checks,
     ...others,
-    ...(b.judgedAgainst === undefined ? [] : [`- judged: then an evaluating session judges ${named} against ${listed(b.judgedAgainst)}.`]),
+    ...(b.judgedAgainst === undefined ? [] : [`- judged: then an evaluating session judges ${named}${b.judgedAgainst.length === 0 ? "" : ` against ${listed(b.judgedAgainst)}`}.`]),
     evidence, "",
     "## Stop And Change",
     `- attempts: ${b.attempts}, each session of up to ${b.minutes} minutes.`,

@@ -24,17 +24,15 @@
       "purpose": "Writes the text from the plan in two steps, a draft and then its polish.",
       "definition": {
         "term": "workflow",
-        "nodes": [{ "name": "draft", "place": "drafts", "state": "a first draft of the text, from the plan", "depends": ["plan"] }],
+        "nodes": [{ "name": "draft", "place": "drafts", "result": ["The draft covers every point of the plan."], "depends": ["plan"] }],
         "vectors": [
           {
             "name": "write-draft",
-            "result": ["The draft covers every point of the plan."],
             "checks": [{ "name": "the draft is there", "run": { "kind": "exists" } }],
             "function": { "term": "reference", "name": "draft-it" }
           },
           {
             "name": "polish-draft",
-            "result": ["The text is the draft in finished words."],
             "checks": [{ "name": "the polished text is there", "run": { "kind": "exists" } }],
             "function": { "term": "reference", "name": "polish-it" }
           }

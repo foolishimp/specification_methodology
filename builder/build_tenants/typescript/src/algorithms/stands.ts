@@ -1,6 +1,7 @@
 /**
  * `stands`: where the work stands, in the graph's own names. For each ticket
- * on the board its lane and, if active, what it waits on; the tickets
+ * on the board its lane and, if active, what it waits on, as the last reading
+ * a run made of its checkout found it, with when that was (D170); the tickets
  * withdrawn; the assets each ticket changed; and, from one fold of the event
  * log, how each ticket's last run ended and its sessions, with the cost and
  * the calls each reported and their sums. A cost is given with its unit, and
@@ -88,8 +89,10 @@ export const logStep: Step<LogFold, LogEntry> = (fold, entry) => {
 }
 
 export interface TicketView {
-  /** The ticket's checkout as it is now, for an active ticket. */
+  /** For an active ticket, its checkout as the last reading a run made found it. */
   readonly snapshot?: Snapshot
+  /** When that reading was made (D170). */
+  readonly read?: string
   /** The files the ticket changed and how many lines of each: main against its branch, or what its merge brought. */
   readonly changes: readonly { readonly path: string; readonly lines: number }[]
 }
@@ -107,7 +110,10 @@ export interface StandsInput {
 export interface TicketStands {
   readonly name: string
   readonly lane: "backlog" | "active" | "done"
+  /** For an active ticket, what it waits on, as the last reading a run made of its checkout found it. */
   readonly waits?: Waits
+  /** When that reading was made: a run reads the checkout again (D170). */
+  readonly read?: string
   readonly changed: readonly { readonly asset: string; readonly lines: number }[]
   readonly runs?: TicketRuns
 }
@@ -207,7 +213,7 @@ export function stands(input: StandsInput): Standing {
       tickets.push({
         name: t.name,
         lane,
-        ...(lane === "active" && view?.snapshot !== undefined ? { waits: waitsOf(input.graph, view.snapshot) } : {}),
+        ...(lane === "active" && view?.snapshot !== undefined ? { waits: waitsOf(input.graph, view.snapshot), ...(view.read === undefined ? {} : { read: view.read }) } : {}),
         changed,
         ...(runs === undefined ? {} : { runs: { ...(runs.last === undefined ? {} : { last: runs.last }), sessions: runs.sessions, attempts: runs.attempts, ...spent(runs.sessions) } })
       })

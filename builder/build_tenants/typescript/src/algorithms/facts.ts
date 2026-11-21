@@ -18,6 +18,15 @@ export const TICKET = "the ticket"
  */
 export const ASKED = "the ticket but its term"
 
+/**
+ * The key under which the identity of what a node declares of itself is kept:
+ * what must be true of it, what accepts it and what it depends on (C14, C1). A
+ * verdict or an answer at the node stands on it too, so a change to what
+ * acceptance there means reopens it (D168). It has a space, so it is never a
+ * node's name.
+ */
+export const declaration = (node: string): string => `the declaration of ${node}`
+
 export interface CheckResult {
   readonly result: Tri
   /** Where what the check found is kept, or a short statement of it. */
@@ -27,7 +36,7 @@ export interface CheckResult {
 /** A verdict or an answer, as written, with the content identities it was given on. A verdict may say that the evaluation cannot judge (D90); an answer says yes or no. */
 export interface Given {
   readonly says: "yes" | "no" | "cannot"
-  /** By node name, and the ticket under TICKET. */
+  /** By node name, the ticket under TICKET or ASKED, and a node's declaration under `declaration`. */
   readonly on: ReadonlyMap<string, string>
   /** Where it is written. */
   readonly at?: string
@@ -73,7 +82,7 @@ export interface BranchTicket {
 
 /** One checkout as it is now. */
 export interface Snapshot {
-  /** The content identity of each asset, by node name. An asset that is not there has none. */
+  /** The content identity of each asset, by node name, and of what each node that declares what accepts it declares of itself, under `declaration`. An asset that is not there has none. */
   readonly identities: ReadonlyMap<string, string>
   /** The branch's ticket. On main, and for the simplest ticket, "simplest". */
   readonly ticket: "simplest" | BranchTicket

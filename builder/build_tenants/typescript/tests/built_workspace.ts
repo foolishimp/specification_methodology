@@ -2,28 +2,34 @@
  * A snapshot of a workspace the method's graph has built and the user has
  * accepted, as the algorithms read it: every asset there, every check of every
  * vector but the first saying yes, and each verdict and answer recorded at each
- * node that declares it, for that node and the nodes it depends on, as `step`,
- * `answer` and `gather` record and read them (REQ-ALG-004, D164). `changes`
- * gives an asset other content after they were given, or takes it away
- * (null), so that what stood for it no longer does. The first vector's facts
+ * node that declares it, for that node, what it declares of itself and the
+ * nodes it depends on, as `step`, `answer` and `gather` record and read them
+ * (REQ-ALG-004, D164, D168). `changes` gives an asset other content after they
+ * were given, or takes it away (null), so that what stood for it no longer
+ * does; keyed by `declaration(node)`, it gives what the node declares another
+ * identity. The first vector's facts
  * are added by `inducted`, with the outcome of the term's check worked out on
  * the snapshot as `gather` works it out.
  *
  * @uses C3 C4 C5 C6 C14
  * @is REQ-METHOD-006 REQ-ALG-004 REQ-VERIFY-004
  */
-import { ASKED, TICKET, type BranchTicket, type Given, type Recorded, type Snapshot, type VectorFacts } from "../src/algorithms/facts.js"
+import { ASKED, declaration, TICKET, type BranchTicket, type Given, type Recorded, type Snapshot, type VectorFacts } from "../src/algorithms/facts.js"
 import { composes, recordsOf, standingKeys } from "../src/algorithms/passes.js"
 import { placedOf, type WellFormed } from "../src/algorithms/well_formed.js"
 import { reference, sequence } from "../src/graph/terms.js"
 import { writeTerm } from "../src/graph/written.js"
 
-/** The identity of each asset, by node name: `<node>-1`, but where `changes` says otherwise. */
+/** The identity of each asset, by node name: `<node>-1`; and of what each node that declares what accepts it declares, `declared-<node>-1`; but where `changes` says otherwise. */
 function identitiesOf(graph: WellFormed, changes: Readonly<Record<string, string | null>>): Map<string, string> {
   const ids = new Map<string, string>()
+  const set = (key: string, first: string): void => {
+    const id = key in changes ? changes[key] : first
+    if (id !== null && id !== undefined) ids.set(key, id)
+  }
   for (const n of graph.graph.nodes) {
-    const id = n.name in changes ? changes[n.name] : `${n.name}-1`
-    if (id !== null && id !== undefined) ids.set(n.name, id)
+    set(n.name, `${n.name}-1`)
+    if ((n.accepted ?? []).length > 0) set(declaration(n.name), `declared-${n.name}-1`)
   }
   return ids
 }

@@ -16,11 +16,11 @@ import { describe, expect, it } from "vitest"
 import { applies, takesPart } from "../src/algorithms/applies.js"
 import { brief, lines } from "../src/algorithms/brief.js"
 import { done } from "../src/algorithms/done.js"
-import { TICKET, type Board, type BranchTicket, type Given, type LogEntry, type Recorded, type Snapshot, type VectorFacts } from "../src/algorithms/facts.js"
+import { declaration, TICKET, type Board, type BranchTicket, type Given, type LogEntry, type Recorded, type Snapshot, type VectorFacts } from "../src/algorithms/facts.js"
 import { identity } from "../src/algorithms/identity.js"
 import { next } from "../src/algorithms/next.js"
 import { changed, open } from "../src/algorithms/open.js"
-import { asksUser, composes, inducting, passes, TERM, type Outcome } from "../src/algorithms/passes.js"
+import { against, asksUser, composes, inducting, passes, recordsOf, standingKeys, TERM, type Outcome } from "../src/algorithms/passes.js"
 import { progress } from "../src/algorithms/progress.js"
 import { logStep, startOfLog, stands, type TicketView } from "../src/algorithms/stands.js"
 import { take_up } from "../src/algorithms/take_up.js"
@@ -109,7 +109,7 @@ const equal = (actual: J, expected: J): void => {
 
 const adapters: Record<string, Adapter> = {
   identity: {
-    prepare: (g) => ({ asset: { ...g.asset, state: "" } as Node, tree: new Map(Object.entries(g.tree)) }),
+    prepare: (g) => ({ asset: { ...g.asset, result: [] } as Node, tree: new Map(Object.entries(g.tree)) }),
     call: ({ asset, tree }) => identity(asset, tree) ?? null,
     compare: equal
   },
@@ -231,7 +231,7 @@ const adapters: Record<string, Adapter> = {
       const views = new Map<string, TicketView>(
         Object.entries(g.views).map(([name, v]: [string, J]) => [
           name,
-          { changes: v.changes, ...(v.snapshot === undefined ? {} : { snapshot: snapshotOf(v.snapshot) }) }
+          { changes: v.changes, ...(v.snapshot === undefined ? {} : { snapshot: snapshotOf(v.snapshot) }), ...(v.read === undefined ? {} : { read: v.read }) }
         ])
       )
       // The one pass over the log is the event log's reader (C10); here the runner makes it.
@@ -591,6 +591,82 @@ describe("REQ-METHOD-006 the ticket's term is well formed, as the first vector's
       expect(takesPart(method, v, noTerm), v.name).toBe(method.byDefault.includes(v.name))
       expect(takesPart(method, v, simplest), v.name).toBe(takesPart(method, v, named))
     }
+  })
+})
+
+describe("acceptance stands on what it means and on what it judges against (D168, D169; the review of 21 November)", () => {
+  type Kind = "evaluation" | "decision"
+  const node = (name: string, depends: readonly string[] = [], accepted: readonly Kind[] = ["decision"]): Node =>
+    ({ name, place: `${name}.md`, result: [`${name} is as asked.`], ...(depends.length === 0 ? {} : { depends }), ...(accepted.length === 0 ? {} : { accepted }) })
+  const given = (name: string): Node => ({ name, place: `${name}.md`, result: [`${name} is given.`], given: true })
+  /** The graph of the nodes given, each written by a vector of its own that declares what its node's acceptance asks for, with its registry. */
+  const example = (nodes: readonly Node[]): WellFormed => {
+    const written = nodes.filter((n) => n.given !== true)
+    const vectors = written.map((n) => ({
+      name: `write-${n.name}`,
+      checks: [{ name: "there", run: { kind: "exists" } }],
+      ...((n.accepted ?? []).includes("evaluation") ? { evaluation: { findings: `reviews/${n.name}/findings.md`, verdict: `reviews/${n.name}/verdict.json` } } : {}),
+      ...((n.accepted ?? []).includes("decision") ? { decision: {} } : {}),
+      function: { term: "reference", name: `write-${n.name}` }
+    }))
+    const registry = { entries: written.map((n) => ({ name: `write-${n.name}`, writes: [n.name], purpose: `Writes ${n.name}.`, definition: { term: "session" } })) }
+    const v = well_formed(JSON.stringify({ term: "workflow", nodes, vectors }), JSON.stringify(registry))
+    if (!("yes" in v)) throw new Error(JSON.stringify(v.no))
+    return v.yes
+  }
+  const results = (g: WellFormed, s: Snapshot): readonly string[] => g.graph.vectors.map((v) => passes(g, v, s).result)
+
+  it("the review's chain A to B to C to D, each accepted by the user: with A changed and B, C and D as they were, no node past A is accepted, and a ticket whose term is write-D alone does not compose, naming A; with A as it was, it composes", () => {
+    const graph = example([node("A"), node("B", ["A"]), node("C", ["B"]), node("D", ["C"])])
+    const ticket: BranchTicket = { path: "tickets/active/261122-d.md", identity: "t1", asked: "a1", enters: "D" }
+    const fields = new Map([["term", JSON.stringify({ term: "reference", name: "write-D" })], ["enters", "D"], ["ends", "D"]])
+    const asWas = acceptedOn(graph, built(graph, ticket))
+    expect(results(graph, asWas)).toEqual(["yes", "yes", "yes", "yes"])
+    expect(composes(graph, fields, asWas)).toEqual({ result: "yes" })
+    const changed = acceptedOn(graph, built(graph, ticket, { A: "A-2" }))
+    expect(results(graph, changed)).toEqual(["no", "no", "no", "no"])
+    expect(composes(graph, fields, changed)).toEqual({ result: "no", found: "write-D rests on C, which is neither accepted nor written before it: the user has not accepted A as it now stands; enter at A" })
+  })
+
+  it("D168: a record at a node stands on what the node declares of itself: with the content as it was, a new declaration of the code reopens the code alone, and the six read as closed what the specification and the build accepted", () => {
+    const method = fixture("method")
+    const byTwo = built(method, "simplest", {}, ["write-specification", "write-build"])
+    expect(done(method, byTwo)).toEqual({ done: "yes" })
+    const redeclared = built(method, "simplest", { [declaration("code")]: "declared-code-2" }, ["write-specification", "write-build"])
+    const d = done(method, redeclared)
+    expect(d.done === "no" && d.saysNo.map((v) => v.vector)).toEqual(["write-code"])
+    expect(next(method, redeclared)?.name).toBe("write-code")
+    expect(passes(method, vectorOf(method, "write-code"), redeclared).outcomes.filter((o) => o.result !== "yes").map((o) => o.source)).toEqual(["verdict", "answer"])
+    // The reverse control: the nodes whose declaration is as it was stay accepted.
+    for (const v of ["write-design", "write-tests", "write-requirements"]) expect(passes(method, vectorOf(method, v), redeclared).result, v).toBe("yes")
+  })
+
+  it("D169, the review's policy case: what an evaluation judges against is what its verdict stands on, so a node it reads is an edge and a change to it reopens the verdict; the reverse control, the same graph without the edge, neither reads it nor reopens", () => {
+    const graph = example([given("source"), given("policy"), node("result", ["source", "policy"], ["evaluation"])])
+    const v = vectorOf(graph, "write-result")
+    expect(against(graph, v)).toEqual(["source", "policy"])
+    expect(passes(graph, v, built(graph, "simplest")).result).toBe("yes")
+    expect(passes(graph, v, built(graph, "simplest", { policy: "policy-2" })).result).toBe("no")
+    const without = example([given("source"), given("policy"), node("result", ["source"], ["evaluation"])])
+    const w = vectorOf(without, "write-result")
+    expect(against(without, w)).toEqual(["source"])
+    expect(passes(without, w, built(without, "simplest", { policy: "policy-2" })).result).toBe("yes")
+  })
+
+  it("D169: for every vector that declares an evaluation, in the method's graph, the test graphs and the well-formed graphs of the cases, it is judged against no node it writes and only nodes its verdict stands on", () => {
+    const cases = (files.find((f) => f.file === "well_formed.json")?.data.cases ?? []) as J[]
+    const inline = cases.filter((c) => c.expect.yes === true && c.given.graph !== undefined).map((c) => well_formed(JSON.stringify(c.given.graph), JSON.stringify(c.given.registry)))
+    const graphs = [fixture("method"), fixture("small"), fixture("s6"), ...inline.flatMap((v) => ("yes" in v ? [v.yes] : []))]
+    const none: Snapshot = { identities: new Map(), ticket: "simplest", vectors: new Map() }
+    let judged = 0
+    for (const g of graphs) {
+      for (const v of vectorsOf(g.graph, g.registry).filter((x) => x.evaluation !== undefined)) {
+        const on = new Set(recordsOf(g, v, "evaluation").flatMap((n) => standingKeys(g, n, none)))
+        for (const n of against(g, v)) expect(on.has(n), `${v.name} is judged against ${n}`).toBe(true)
+        judged += against(g, v).length
+      }
+    }
+    expect(judged).toBeGreaterThan(5)
   })
 })
 

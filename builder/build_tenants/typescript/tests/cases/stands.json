@@ -176,7 +176,7 @@
     },
     {
       "covers": ["REQ-ALG-012 law 2"],
-      "says": "A ticket just pulled, not yet inducted: it waits to be inducted.",
+      "says": "A ticket just pulled, not yet inducted: it waits to be inducted, as the last reading a run kept found it, and gives when that reading was made.",
       "given": {
         "fixture": "method",
         "board": { "backlog": [], "active": [{ "name": "261121-c" }], "done": [] },
@@ -184,12 +184,13 @@
         "views": {
           "261121-c": {
             "snapshot": { "identities": {}, "ticket": { "path": "tickets/active/261121-c.md", "identity": "t3" }, "vectors": {} },
+            "read": "2026-11-21T10:00:00.000Z",
             "changes": []
           }
         },
         "log": null
       },
-      "expect": { "tickets": [{ "name": "261121-c", "lane": "active", "waits": { "on": "induction" }, "changed": [] }], "withdrawn": [], "log": "not found" }
+      "expect": { "tickets": [{ "name": "261121-c", "lane": "active", "waits": { "on": "induction" }, "read": "2026-11-21T10:00:00.000Z", "changed": [] }], "withdrawn": [], "log": "not found" }
     },
     {
       "covers": ["REQ-ALG-012 law 2"],
@@ -248,7 +249,7 @@
                 }
               },
               "records": {
-                "final": { "verdict": { "says": "yes", "on": { "final": "f1", "notes": "n1" } }, "answer": { "says": "yes", "on": { "final": "f1", "notes": "n1" } } }
+                "final": { "verdict": { "says": "yes", "on": { "final": "f1", "notes": "n1", "brief": "b1" } }, "answer": { "says": "yes", "on": { "final": "f1", "notes": "n1", "brief": "b1" } } }
               }
             },
             "changes": [{ "path": "work/draft/draft.md", "lines": 8 }, { "path": "work/final/final.md", "lines": 9 }]
@@ -409,6 +410,13 @@
         "withdrawn": [],
         "log": "found"
       }
+    }
+  ],
+  "elsewhere": [
+    {
+      "covers": ["REQ-ALG-012 acceptance 4"],
+      "in": "show_runs_no_check.scenario.test.ts",
+      "says": "With the code deleted in the ticket's checkout, show gives what the ticket waits on as the last run found it, with the time of that reading."
     }
   ]
 }

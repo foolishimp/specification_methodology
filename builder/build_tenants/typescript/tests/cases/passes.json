@@ -252,7 +252,7 @@
         "snapshot": {
           "identities": { "brief": "b1", "extra": "e1", "draft": "r1", "notes": "n1", "final": "f1" },
           "ticket": "simplest",
-          "vectors": { "make-extra": { "checks": { "the extra part is there": "yes" }, "condition": "yes", "asks": "no" } }, "records": { "final": { "verdict": { "says": "yes", "on": { "final": "f1", "notes": "n1" } }, "answer": { "says": "yes", "on": { "final": "f1", "notes": "n1" } } } }
+          "vectors": { "make-extra": { "checks": { "the extra part is there": "yes" }, "condition": "yes", "asks": "no" } }, "records": { "final": { "verdict": { "says": "yes", "on": { "final": "f1", "notes": "n1", "brief": "b1" } }, "answer": { "says": "yes", "on": { "final": "f1", "notes": "n1", "brief": "b1" } } } }
         }
       },
       "expect": { "result": "yes", "outcomes": [{ "source": "check", "name": "the extra part is there", "result": "yes" }] }
@@ -266,7 +266,7 @@
         "snapshot": {
           "identities": { "brief": "b1", "extra": "e1", "draft": "r1", "notes": "n1", "final": "f1" },
           "ticket": "simplest",
-          "vectors": { "make-extra": { "checks": { "the extra part is there": "yes" }, "condition": "yes", "asks": "yes" } }, "records": { "final": { "verdict": { "says": "yes", "on": { "final": "f1", "notes": "n1" } }, "answer": { "says": "yes", "on": { "final": "f1", "notes": "n1" } } } }
+          "vectors": { "make-extra": { "checks": { "the extra part is there": "yes" }, "condition": "yes", "asks": "yes" } }, "records": { "final": { "verdict": { "says": "yes", "on": { "final": "f1", "notes": "n1", "brief": "b1" } }, "answer": { "says": "yes", "on": { "final": "f1", "notes": "n1", "brief": "b1" } } } }
         }
       },
       "expect": {
@@ -286,7 +286,7 @@
         "snapshot": {
           "identities": { "brief": "b1", "extra": "e1", "draft": "r1", "notes": "n1", "final": "f1" },
           "ticket": "simplest",
-          "vectors": { "make-extra": { "checks": {}, "condition": "yes", "asks": "cannot" } }, "records": { "final": { "verdict": { "says": "yes", "on": { "final": "f1", "notes": "n1" } }, "answer": { "says": "yes", "on": { "final": "f1", "notes": "n1" } } } }
+          "vectors": { "make-extra": { "checks": {}, "condition": "yes", "asks": "cannot" } }, "records": { "final": { "verdict": { "says": "yes", "on": { "final": "f1", "notes": "n1", "brief": "b1" } }, "answer": { "says": "yes", "on": { "final": "f1", "notes": "n1", "brief": "b1" } } } }
         }
       },
       "expect": {

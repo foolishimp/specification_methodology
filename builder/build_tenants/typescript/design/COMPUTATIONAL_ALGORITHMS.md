@@ -30,7 +30,7 @@ adds it to the set or does not. This section names no stack.
 | C13 | Three-way merge from a common ancestor | Git's merge of two lines of work. Deferred: the assets changed on both sides are the intersection of two C2 results | It decides nothing about which side is right | Follows what changed |
 | C14 | Lossless encoding | A value written as text and read back is equal to the value. One value has one written form | Reading refuses anything it does not know | One pass |
 | C15 | Create if absent | Write a file only where there is none. Otherwise report it | Done twice, it changes nothing the second time | Constant for each file |
-| C16 | The clock | The present time, read in one place | It enters no decision but a bound and the order of tickets by name, and no content identity but the simplest ticket's (L9 of [the calculus page](CALCULUS.md)) | Constant |
+| C16 | The clock | The present time, read in one place | It enters no decision but a bound and the order of tickets by name, and no content identity but the simplest ticket's; `show` gives the time a reading was kept with (L9 of [the calculus page](CALCULUS.md)) | Constant |
 | C17 | The combinators of the calculus | K5 to K8 of [the calculus page](CALCULUS.md), section 2: a sequence, a decision on what was read, a repeat under C9 and a hold through the hold service, with the terms that do nothing | A flow built from them and the services alone is one term of the calculus page, and keeps its laws | Nothing beyond the terms it combines |
 
 C17 is the product owner's addition to the set, made by the induction of the

@@ -6,12 +6,13 @@
  * changed content it counts as absent. A verdict that says the evaluation
  * cannot judge gives cannot (D90).
  *
- * Acceptance is the node's (REQ-GRAPH-003): a node declares what accepts it,
- * and is accepted where it is there, each record of what it declares stands for
- * it and the nodes it depends on as they are, and every node it depends on is
- * accepted. A vector's verdict and answer are recorded at each node it writes
- * that declares them, so the acceptance of a node is read alike whoever wrote
- * it (D164).
+ * Acceptance is the node's (REQ-GRAPH-003): a node declares what must be true
+ * of it and what accepts it, and is accepted where it is there, each record of
+ * what it declares stands for it, what it declares and the nodes it depends on
+ * as they are, and every node it depends on is accepted. A vector's verdict and
+ * answer are recorded at each node it writes that declares them, so the
+ * acceptance of a node is read alike whoever wrote it (D164, D168). What an
+ * evaluation judges against is derived from the same edges (`against`, D169).
  *
  * The first vector for a ticket has one outcome besides its declared checks:
  * the ticket's term composes (`composes`, REQ-METHOD-006). It reads the
@@ -29,7 +30,7 @@ import { all, type Tri } from "../kit/three_valued.js"
 import { restsOn, type Acceptance, type Stretch, type Vector } from "../graph/terms.js"
 import { carries, denoted, nodesOf, type Denoted, type TermEntry } from "../graph/walk.js"
 import { readTerm } from "../graph/written.js"
-import { ASKED, factsOf, TICKET, type CheckResult, type Given, type Recorded, type Snapshot } from "./facts.js"
+import { ASKED, declaration, factsOf, TICKET, type CheckResult, type Given, type Recorded, type Snapshot } from "./facts.js"
 import { arrowOf, beyond, breaks, placedOf, type Arrow, type WellFormed } from "./well_formed.js"
 
 export interface Outcome {
@@ -401,13 +402,27 @@ export function recordsOf(graph: WellFormed, v: Vector, kind: Acceptance): reado
 
 /**
  * What a record kept under `at` stands for: under the first vector's name, the
- * ticket; at a node, that node, the nodes it depends on and, where the ticket
- * enters at it, the ticket without its term (D141).
+ * ticket; at a node, that node, what it declares of itself, the nodes it
+ * depends on and, where the ticket enters at it, the ticket without its term
+ * (D141, D168).
  */
 export function standingKeys(graph: WellFormed, at: string, snapshot: Snapshot): readonly string[] {
   if (graph.graph.vectors.some((v) => v.first === true && v.name === at)) return [TICKET]
   const enters = snapshot.ticket === "simplest" ? undefined : snapshot.ticket.enters
-  return [at, ...(dependsOf(graph).get(at) ?? []), ...(enters === at ? [ASKED] : [])]
+  return [at, declaration(at), ...(dependsOf(graph).get(at) ?? []), ...(enters === at ? [ASKED] : [])]
+}
+
+/**
+ * What a vector's evaluation judges the nodes it writes against: every node
+ * its verdict stands on that it does not write, the nodes those it records the
+ * verdict at depend on, in the order the nodes are declared; none where it
+ * declares no evaluation (REQ-GRAPH-002, D169).
+ */
+export function against(graph: WellFormed, v: Vector): readonly string[] {
+  const deps = dependsOf(graph)
+  const on = new Set(recordsOf(graph, v, "evaluation").flatMap((n) => deps.get(n) ?? []))
+  const writes = placedOf(graph, v).writes
+  return nodesOf(graph.graph, graph.registry).map((n) => n.name).filter((n) => on.has(n) && !writes.includes(n))
 }
 
 const ABSENT = ""

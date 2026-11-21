@@ -39,9 +39,9 @@ import {
 interface WrittenVector {
   readonly name: string
   readonly first?: true
-  readonly result: readonly string[]
+  readonly result?: readonly string[]
   readonly checks: readonly Check[]
-  readonly evaluation?: { readonly against: readonly string[]; readonly findings: string; readonly verdict: string }
+  readonly evaluation?: { readonly findings: string; readonly verdict: string }
   readonly decision?: { readonly when?: Check }
   readonly condition?: Check
   readonly attempts?: number
@@ -63,21 +63,24 @@ const RunShape = oneOf([
   record({ kind: literal("traced"), pattern: text, from: text, into: text, deferred: text, others: optional(list(text)) })
 ])
 const CheckShape = record({ name: text, run: RunShape })
+const AcceptedShape = list(oneOf([literal("evaluation"), literal("decision")]))
 const NodeShape = record({
   name: text,
   place: text,
-  state: text,
+  result: list(text),
   depends: optional(list(text)),
   given: optional(literal(true)),
-  accepted: optional(list(oneOf([literal("evaluation"), literal("decision")])))
+  accepted: optional(AcceptedShape)
 })
+/** What a node declares of itself and what its acceptance means: what must be true of it, what accepts it and what it depends on. */
+const DeclarationShape = record({ result: list(text), accepted: optional(AcceptedShape), depends: optional(list(text)) })
 const FrameShape = record({ name: text, revision: count, method: optional(list(record({ term: text, file: text, section: text }))) })
 const VectorShape: Shape<WrittenVector> = record({
   name: text,
   first: optional(literal(true)),
-  result: list(text),
+  result: optional(list(text)),
   checks: list(CheckShape),
-  evaluation: optional(record({ against: list(text), findings: text, verdict: text })),
+  evaluation: optional(record({ findings: text, verdict: text })),
   decision: optional(record({ when: optional(CheckShape) })),
   condition: optional(CheckShape),
   attempts: optional(count),
@@ -173,6 +176,21 @@ export function readRegistry(written: string, named?: Named): { readonly registr
     value.default === undefined ? undefined : build(value.default, named)
   ))
   return "faults" in r ? r : { registry: r.value }
+}
+
+/**
+ * The one written form of what a node declares of itself: what must be true of
+ * it, what accepts it and what it depends on, on one line (C14). Its identity
+ * is what a verdict or an answer at the node stands on beside the content
+ * (REQ-ALG-004); its place, its name and the vectors that write it are no part
+ * of it.
+ */
+export function writeDeclaration(node: Node): string {
+  return writeLine(DeclarationShape, {
+    result: node.result,
+    ...(node.accepted === undefined ? {} : { accepted: node.accepted }),
+    ...(node.depends === undefined ? {} : { depends: node.depends })
+  })
 }
 
 export function writeGraph(graph: Term): string {

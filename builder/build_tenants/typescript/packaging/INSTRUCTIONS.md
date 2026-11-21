@@ -122,7 +122,9 @@ stdo-builder show <workspace>
 For each ticket: its lane, and for an active one what it waits on (your
 answer, to be inducted, held up at a step and why, in build, or ready to merge);
 the parts of the product it changed, with how many lines; how its last run
-ended and the sessions it took. The event log is at
+ended and the sessions it took. What an active ticket waits on is what the
+last run found, at the time it gives: `show` runs no check, so a change made
+since then shows once a run reads the workspace again. The event log is at
 `.stdo-builder/local/events.log`; it says what the framework did, and is never
 the proof of the work. The proof is the folder itself.
 

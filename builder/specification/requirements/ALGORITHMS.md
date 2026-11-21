@@ -99,9 +99,10 @@ Laws:
 - No session's own report is a check.
 - A check may read the verdict of an evaluation, or the user's answer. Each
   stands only for the content identities it was given on: those of the node
-  it is recorded at and of the nodes that node depends on and, at the node a
-  ticket enters at, of the branch's ticket without its term, so a new term
-  alone does not reopen it. On changed content it counts as absent.
+  it is recorded at, of what that node declares (REQ-GRAPH-003) and of the
+  nodes it depends on and, at the node a ticket enters at, of the branch's
+  ticket without its term, so a new term alone does not reopen it. On changed
+  content it counts as absent.
 - A check gives the same result on the same content. Its result may be used
   again for exactly that content, and for no other.
 - Who or what wrote an asset makes no difference: a verdict or an answer at a
@@ -377,7 +378,10 @@ In the graph's own names:
 - For each ticket on the board, its lane, and for an active one what it waits
   on, the first of these that holds: the user's answer, and to what; to be
   inducted; held up, with the vector, the checks that say no and where what they
-  found is kept; in build, with the vector `next` gives; to be merged.
+  found is kept; in build, with the vector `next` gives; to be merged. What an
+  active ticket waits on is as the last run's reading of its checkout found
+  it, and it says so, with when that reading was made, and that a run reads
+  the workspace again.
 - A ticket that has a branch and is not on the board: withdrawn.
 - For a ticket, active or done: every asset it changed and how many lines of
   each. For an active ticket that is the difference between main and its
@@ -389,7 +393,8 @@ In the graph's own names:
 Laws:
 
 - It starts no session and changes nothing in the workspace.
-- Nothing it gives about a ticket is kept. Each is worked out when asked for.
+- It runs no check and keeps nothing. It works out what it gives, when asked,
+  from the board, git, the event log and the last reading a run kept.
 - Without an event log it gives all but the last item, and says the log was
   not found.
 
@@ -401,6 +406,8 @@ Acceptance:
   changed, and no others.
 - For a ticket whose sessions reported their cost and their calls, it gives
   each session's, and their sums.
+- After the code in an active ticket's checkout is deleted, it gives what the
+  ticket waits on as the last run found it, at the time of that run's reading.
 
 From: product definition, "Show"; intent, outcome 5.
 

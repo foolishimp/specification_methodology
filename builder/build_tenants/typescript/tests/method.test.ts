@@ -18,7 +18,7 @@ import { describe, expect, it } from "vitest"
 import { done } from "../src/algorithms/done.js"
 import { next } from "../src/algorithms/next.js"
 import { open } from "../src/algorithms/open.js"
-import { composes, identityNow, passes, recordsOf, standingKeys } from "../src/algorithms/passes.js"
+import { against, composes, identityNow, passes, recordsOf, standingKeys } from "../src/algorithms/passes.js"
 import { placedOf, well_formed, type WellFormed } from "../src/algorithms/well_formed.js"
 import { definitionOf } from "../src/flows/setup.js"
 import { placesNamedIn } from "../src/flows/workspace.js"
@@ -137,8 +137,9 @@ describe("REQ-METHOD-004 the author of an asset is never its only judge", () => 
   it("acceptance: the vector that writes the tests rests on the accepted requirements alone: neither the design nor the code is among what it rests on", () => {
     expect(placedOf(method, vector("write-tests")).rests).toEqual(["requirements"])
   })
-  it("the design, the tests and the built product are each evaluated against the accepted requirements", () => {
-    for (const name of ["write-design", "write-tests", "write-code"]) expect(vector(name).evaluation?.against).toEqual(["requirements"])
+  it("D169: the design and the tests are each evaluated against the accepted requirements, and the built product against them, the design and the tests: what the node judged depends on", () => {
+    for (const name of ["write-design", "write-tests"]) expect(against(method, vector(name))).toEqual(["requirements"])
+    expect(against(method, vector("write-code"))).toEqual(["requirements", "design", "tests"])
   })
   it("the code rests on the requirements, the design and the tests, and ends in the user's decision", () => {
     expect(placedOf(method, vector("write-code")).rests).toEqual(["requirements", "design", "tests"])
@@ -310,9 +311,12 @@ describe("REQ-METHOD-006 induction chooses the graph functions", () => {
     expect(method.byDefault).toEqual(["write-intent", "write-product", "write-requirements", "write-design", "write-tests", "write-code"])
   })
 
-  it("the specification writes all three of its nodes: no result clips it to where the ticket ends", () => {
-    expect(vector("write-specification").result[0]).toBe("The intent, the product definition and the requirements are each written, or amended where they are there.")
-    expect(vector("write-specification").result.some((r) => /enters|ends|left as it is/.test(r))).toBe(false)
+  it("D168: only the first vector declares results of its own; what must be true of each other asset is its node's, and none clips the work to where the ticket ends", () => {
+    for (const v of method.graph.vectors) expect(v.result === undefined, v.name).toBe(v.first !== true)
+    for (const n of method.graph.nodes) {
+      expect(n.result.length, n.name).toBeGreaterThan(0)
+      expect(n.result.some((r) => /enters|ends|left as it is/.test(r)), n.name).toBe(false)
+    }
   })
 
   it("the specification ends in the user's one decision and has no evaluation", () => {
@@ -328,12 +332,13 @@ describe("REQ-METHOD-006 induction chooses the graph functions", () => {
     for (const name of ["write-design", "write-tests", "write-code"]) {
       for (const c of vector(name).checks.filter((c) => c.run.kind !== "exists")) expect(own, `${name}: ${c.name}`).toContain(JSON.stringify(c))
     }
-    expect(build.evaluation?.against).toEqual(["requirements"])
+    expect(against(method, build)).toEqual(["requirements"])
     expect(build.decision).toEqual({})
     expect(build.frames).toEqual({ work: { name: "write-build", revision: 1 }, evaluation: { name: "judge-build", revision: 1 } })
   })
 
-  it("the one evaluation judges, among its grounds, whether the tests exercise the product as a user would and were not bent to fit the code", () => {
-    expect(vector("write-build").result.some((r) => r.includes("as a user of it would") && r.includes("not bent to fit the code"))).toBe(true)
+  it("the one evaluation judges, among its grounds, whether the tests exercise the product as a user would and were not bent to fit the code: a result of the tests, whichever vector writes them (D168)", () => {
+    const tests = method.graph.nodes.find((n) => n.name === "tests")
+    expect(tests?.result.some((r) => r.includes("as a user of it would") && r.includes("not bent to fit the code"))).toBe(true)
   })
 })

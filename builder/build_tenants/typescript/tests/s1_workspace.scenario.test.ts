@@ -3,7 +3,7 @@
  * from the event log. Every answer and every verdict on main stands for the
  * content main holds: each identity it was given on is the identity git gives
  * now of that asset, or of the ticket in the done lane, whole or without its
- * term. S1's own test is left as it is. S1's term is the specification and
+ * term, or of what the node declares of itself in main's graph (D168). S1's own test is left as it is. S1's term is the specification and
  * then the build: the build's one verdict is recorded at the design, the tests
  * and the code, and its answer at the code, where each of the six reads them
  * (D164).
@@ -16,6 +16,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import { withoutField } from "../src/kit/field_lines.js"
 import { build, clean, methodGraph, onMain, placesIn, S1_FIXTURES, s1Whole, Workspace } from "./scenario_driver.js"
 import { placedOf } from "../src/algorithms/well_formed.js"
+import { readGraph, writeDeclaration } from "../src/graph/written.js"
 
 let ws: Workspace
 let ticket = ""
@@ -35,6 +36,14 @@ const now = (key: string): string => {
   // At the vector the ticket enters by, the ticket without its term (D141).
   if (key === "the ticket but its term") {
     return execFileSync("git", ["-C", ws.root, "hash-object", "--stdin"], { input: withoutField(ws.git(["show", `main:${done}`]), "term"), encoding: "utf8" }).trim()
+  }
+  // What a node declares of itself, in its one written form (D168).
+  const declared = /^the declaration of (.+)$/.exec(key)?.[1]
+  if (declared !== undefined) {
+    const g = readGraph(ws.git(["show", "main:.stdo-builder/graph.json"]))
+    const node = "graph" in g ? g.graph.nodes.find((n) => n.name === declared) : undefined
+    if (node === undefined) throw new Error(`main's graph has no node ${declared}`)
+    return execFileSync("git", ["-C", ws.root, "hash-object", "--stdin"], { input: writeDeclaration(node), encoding: "utf8" }).trim()
   }
   const paths = placesIn(ws).get(key) ?? [key]
   return paths.length === 1 ? rev(paths[0] ?? key) : paths.map((p) => `${p} ${rev(p)}`).join("\n")

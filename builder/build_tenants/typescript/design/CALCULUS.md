@@ -82,7 +82,7 @@ K1 to K4 are plain functions and are not part of C17.
 | L6 | Every `repeat` ends within its bound. The round of `build` is bounded by the run's limit of minutes; where the settings set none, REQ-PARAM-003 sets none, and the round goes again only while main has moved. The `steps` of a workflow are bounded by `rounds(w)` (section 5). A round closes a vector, spends one of its attempts or ends the steps, so they reach that bound only where a vector that closed in them opens again. The `steps` of an inner workflow follow the graph's terms (C5), and C6 refuses a name that leads back to itself, so they end | REQ-PARAM-003 |
 | L7 | Two terms held under one name never overlap, and a hold ends when its process ends | REQ-FLOW-003 |
 | L8 | Create if absent, done twice, changes nothing the second time | REQ-FLOW-002 |
-| L9 | A value of the clock enters only a bound, a `note`, a run's id, a ticket's name and the simplest ticket's `written` field (D35, D59). So it decides the order in which `take_up` takes tickets by name (H2), and reaches one content identity: that of the simplest ticket's text, which its name takes. It enters no other decision and no other identity. It is read by a plain call (section 1), in a flow or a service, and in no pure module | REQ-ALG-001 |
+| L9 | A value of the clock enters only a bound, a `note`, a run's id, a ticket's name, the simplest ticket's `written` field and the time a reading of a checkout is kept with, which `show` gives (D35, D59, D170). So it decides the order in which `take_up` takes tickets by name (H2), and reaches one content identity: that of the simplest ticket's text, which its name takes. It enters no other decision and no other identity. It is read by a plain call (section 1), in a flow or a service, and in no pure module | REQ-ALG-001 |
 | L10 | A session and a check command are effect terms. Beside the workspace after it, a session gives its outcome (C12) and what it printed, and a check gives its result. These enter only the step they are in: its decisions on that session or check, the log, and the files of what was printed and found. No value passes from one session to the next | REQ-FLOW-005, "nothing passes from one session to the next except the workspace" |
 | L11 | An effect term may be cut off after any effect. A run started on the workspace it left reaches the end the uncut term would have reached | REQ-FLOW-005, "the next attempt and the next run judge them as they stand"; scenarios S2 and S3 |
 
@@ -105,7 +105,10 @@ K1 to K4 are plain functions and are not part of C17.
 ## 5. The flows as effect terms
 
 `snapshot` is the reading of a checkout: identities (C1) and check results,
-each `memo(check)` in the check runner (C4). Reading it keeps it as the record `show` reads (D74). `commit` makes no commit
+each `memo(check)` in the check runner (C4), and the identity of what each
+accepting node declares, once for the command (D168). Reading it keeps it, with
+the time of the reading, as the record `show` reads and gives as the last
+reading (D74, D170). `commit` makes no commit
 where nothing changed, and is noted where it makes one, but in set-up, which
 notes itself first. `end stopped` and `end waiting` name the vector of the
 step they end in. Every command but set-up begins with `open`, which gives
@@ -513,17 +516,20 @@ work(a, b) = {a, b} ∪ { n | n depends on a, and b depends on n }    (through a
 
 and rests on what that depends on (`workOf`, D158).
 
-Each node declares what accepts it: an evaluation's yes, the user's yes,
-both, or neither (REQ-GRAPH-003). A node is accepted on a workspace where it
-is there, each record of what it declares stands for it as it is, and every
-node it depends on is accepted, through any others (`unaccepted`). A vector
-records its verdict at each node it writes that an evaluation accepts, and
-its answer at each one the user's yes accepts, each for that node and the
-nodes it depends on. So a vector declares an evaluation, or a decision, only
+Each node declares what must be true of it and what accepts it: an
+evaluation's yes, the user's yes, both, or neither (REQ-GRAPH-003). A node is
+accepted on a workspace where it is there, each record of what it declares
+stands for it as it is, and every node it depends on is accepted, through any
+others (`unaccepted`). A vector records its verdict at each node it writes
+that an evaluation accepts, and its answer at each one the user's yes
+accepts, each for that node, its declaration and the nodes it depends on. An
+evaluation judges those nodes against the nodes they depend on that the
+vector does not write (`against`, D169). So a vector declares an evaluation, or a decision, only
 where a node it writes declares one, and a vector of G declares each that a
 node it writes declares (`well_formed`). The acceptance of a node is read
-alike whoever wrote it, and its record stands while that node and the nodes
-it depends on are unchanged (D164).
+alike whoever wrote it, and its record stands while that node, its
+declaration (its results, what accepts it and what it depends on) and the
+nodes it depends on are unchanged (D164, D168).
 
 Laws:
 
@@ -600,9 +606,13 @@ Laws:
   code for the tests; the code for the code. Under the specification and the
   build as the default, that is the specification for an edit of any of its
   three, and the build for one of the design, the tests or the code (D164).
-  Broken if a node were accepted while one it depends on is not, or a vector
-  were refused because no node it writes depends on all the others: the D164
-  tests of `tests/method.test.ts`, each with its reverse control.
+  A new declaration of a node leaves that node unaccepted, and those that
+  depend on it, with its content as it was (D168). Broken if a node were
+  accepted while one it depends on is not, or a vector were refused because
+  no node it writes depends on all the others: the D164 tests of
+  `tests/method.test.ts`, each with its reverse control; or if a node stayed
+  accepted over a new declaration of it: the D168 tests of
+  `tests/algorithms.test.ts` and `tests/redeclared.scenario.test.ts`.
 
 The run reaches an induction entry where the user's confirmation of the term
 stands and the vector of every entry before it passes. The term's check then

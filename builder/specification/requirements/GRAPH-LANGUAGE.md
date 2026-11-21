@@ -37,17 +37,19 @@ From: product definition, the terms "Graph function", "Graph language" and
 
 - the entry of the registry it carries out, by a reference: the vector writes
   the nodes that entry writes (REQ-GRAPH-005);
-- what must be true of the result;
 - its checks;
-- whether it has an evaluation, against which assets, and where the findings
-  and the verdict are written;
+- whether it has an evaluation, and where the findings and the verdict are
+  written. The evaluation judges each node the vector writes that an
+  evaluation accepts against every node those depend on that the vector does
+  not write;
 - how many attempts and how much time are allowed;
 - whether it ends in a decision by the user, and the condition under which
   the decision is asked, where it has one;
 - the condition under which it applies, where it has one, as a check on the
   workspace;
-- whether it is the first vector for a ticket. A graph has at most one, and
-  its asset is the ticket;
+- whether it is the first vector for a ticket. A graph has at most one. Its
+  asset is the ticket, which is no node, so it alone declares what must be
+  true of its asset;
 - the reference frame each of its sessions is activated on: one for its
   working session and, where it has an evaluation, one for its evaluating
   session. A reference frame is the bounded context of one session, as the
@@ -75,13 +77,14 @@ From: product definition, the terms "Step", "Evaluation" and "Check".
 
 ### REQ-GRAPH-003 An asset is declared by where it is in the workspace
 
-A node names its asset by the place of that asset in the workspace, the state
-the asset must be in, the nodes it depends on, which are those its asset is
+A node declares its asset: the place of that asset in the workspace, what
+must be true of it, the nodes it depends on, which are those its asset is
 made from, and what accepts it: an evaluation's yes, the user's yes, both, or
 neither (REQ-ALG-004). The place is a path, or a name that the definition
 file gives one or more paths to. One graph so serves every governed product,
-wherever its files are. That state is what the checks of the vector that
-writes the asset establish. An asset has one content identity, whatever its
+wherever its files are. What must be true of the asset holds whichever vector
+writes it: each session that writes it or judges it is given it, and nothing
+else in a graph states it. An asset has one content identity, whatever its
 size.
 
 The nodes and what each depends on are the graph's edges. Nothing else in a

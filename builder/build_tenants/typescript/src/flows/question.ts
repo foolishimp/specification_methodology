@@ -13,8 +13,8 @@
  * and its checkout there, and the answer written while the ticket is held.
  *
  * The answer is written at each node the vector writes that the user's yes
- * accepts, for that node and the nodes it depends on, so it is read alike
- * whoever wrote the node (D164).
+ * accepts, for that node, what it declares of itself and the nodes it depends
+ * on, so it is read alike whoever wrote the node (D164, D168).
  *
  * @uses C1 C2 C3 C4 C14 C5 C6 C17 H5
  * @is REQ-FLOW-006 REQ-METHOD-006
@@ -67,10 +67,11 @@ export function questionFor(ws: Workspace, v: Vector, s: Snapshot, ticketText: s
   const { rests, writes } = placedOf(ws.graph, v)
   const one = writes.length === 1
   const seen = (n: string): string => `${n} at ${places.get(n)?.place ?? n}`
-  const states = writes.map((n) => `${one ? "it" : n} ${places.get(n)?.state ?? "is as the vector declares"}`)
+  // What must be true of each is its node's (D168).
+  const results = writes.flatMap((n) => places.get(n)?.result ?? [])
   return [
     `Do you accept ${listed(writes.map(seen))}, as ${one ? "it now stands" : "they now stand"}?`,
-    `${one ? "It is" : "They are"} to be what the graph says of ${one ? "it" : "them"}: ${states.join("; ")}.`,
+    `${one ? "It is" : "They are"} to be what the graph says of ${one ? "it" : "them"}: ${results.join(" ")}`,
     `${one ? "It rests" : "They rest"} on ${rests.length === 0 ? "the ticket" : rests.map(seen).join(", ")}.`,
     "Yes: the run goes on from here when you start it again.",
     `No: give your reason; ${listed(writes)} ${one ? "is" : "are"} written again, and the session is told where your reason is kept.`
@@ -114,9 +115,10 @@ const answerOn = (ws: Workspace, ticket: string, says: "yes" | "no", reason: str
   const notAsked: Answered = { refused: `Nothing is asked on the ticket ${ticket} as it now stands. Start a run, and you are asked again.` }
   // What the run last found, read from the workspace within this term (L4).
   const inHold: Flow<Answered, Fault> = decide(hereOf(ws, ticket), (here) =>
-    decide(recordIn(here.folder), (record): Flow<Answered, Fault> => {
+    decide(recordIn(here.folder), (reading): Flow<Answered, Fault> => {
+      const record = reading?.snapshot
       const v = record === undefined ? undefined : asking(ws.graph, record)
-      if (record === undefined || v === undefined) return end(notAsked)
+      if (reading === undefined || record === undefined || v === undefined) return end(notAsked)
       return decide(assetsNow(ws, here), (read): Flow<Answered, Fault> => {
         const now: Snapshot = {
           ...record,
@@ -139,8 +141,8 @@ const answerOn = (ws: Workspace, ticket: string, says: "yes" | "no", reason: str
             sequence(
               decide(committed({ folder: checkout, line: here.line }, `answer: ${says} to ${v.name}`, paths), (commit) =>
                 commit === undefined ? end(undefined) : note(ws.root, { event: "commit made", ticket, vector: v.name, commit, why: "the user's answer" })),
-              // The record is written again with the answer added, so `show` reads it as standing (D80); the check results stay those the run found.
-              keep(here.folder, { ...record, records }),
+              // The record is written again with the answer added, so `show` reads it as standing (D80); the check results and the time of the reading stay those the run found (D170).
+              keep(here.folder, { ...record, records }, reading.read),
               // The user is asked only when every other outcome passes, so an answer of yes closes the vector.
               says === "yes" ? note(ws.root, { event: "vector closed", ticket, vector: v.name, why: "the user accepted it, and its other checks pass" }) : end(undefined),
               end({ answered: ticket, vector: v.name, says, paths })
