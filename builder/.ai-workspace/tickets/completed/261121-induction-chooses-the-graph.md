@@ -77,3 +77,24 @@ Open for the product owner: D123 (which entries the default term names), D124
 (a term that names the induction is refused), D126 (the proportion line on
 every packet), D130 (a ticket that ends above the code leaves the rest to the
 simplest ticket, which is never inducted).
+
+## After the model of source and termination
+
+An induction entry inside a term (`c00e49f7b`, D140 to D145) and one model for
+every term, a source and a termination (`8b292324a`, D146 to D150), followed.
+The five products were built again on the release `8b292324a9`: four sessions
+each, every term `write-specification ; write-build`, each judged outside the
+framework and passed.
+
+| Product | Time | Cost |
+|---|---|---|
+| basic-cli | 8 min | 3.31 USD |
+| js-tenant-test | 10 min | 3.67 USD |
+| rust-cli | 11 min | 3.86 USD |
+| rust-service | 16 min | 4.49 USD |
+| parallel-js | 12 min | 4.66 USD |
+| In all | 57 min | 19.99 USD |
+
+Open for the product owner: D123, D126, D130, D141, D144, D147 (acceptance
+stands on everything above a node), D148, and the removal of the dependency
+order from the prescribed set.
