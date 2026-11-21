@@ -17,12 +17,18 @@ interface Made {
   readonly [made]: true
 }
 
-/** A node names an asset by its place in the workspace, and the state it must be in (REQ-GRAPH-003). */
+/**
+ * A node names an asset by its place in the workspace, the state it must be
+ * in, and the nodes it depends on: those its asset is made from. Nothing else
+ * in a graph states a dependency (REQ-GRAPH-003).
+ */
 export interface Node {
   readonly name: string
   /** A path, or `#` and a name that the definition file gives one or more paths to. */
   readonly place: string
   readonly state: string
+  /** The nodes it depends on, by name; none where it is left out. */
+  readonly depends?: readonly string[]
   /** A given asset is one no vector writes, such as a ticket the user writes. */
   readonly given?: true
   /** Where the place is a name: the paths the definition file gives it. */
@@ -32,6 +38,16 @@ export interface Node {
 /** The paths of a node's asset: those its name gives it, or its place (REQ-GRAPH-003). */
 export function pathsOf(node: Node): readonly string[] {
   return node.paths ?? [node.place]
+}
+
+/**
+ * What a graph function that writes `writes` rests on, its source: every node
+ * those nodes depend on that it does not write itself, in the order the nodes
+ * are declared (REQ-GRAPH-005).
+ */
+export function restsOn(nodes: readonly Node[], writes: readonly string[]): readonly string[] {
+  const needed = new Set(nodes.filter((n) => writes.includes(n.name)).flatMap((n) => n.depends ?? []))
+  return nodes.map((n) => n.name).filter((name) => needed.has(name) && !writes.includes(name))
 }
 
 /**
@@ -133,8 +149,8 @@ export const ATTEMPTS = 3
 export const MINUTES = 60
 
 /**
- * What a vector declares (REQ-GRAPH-002). Its two ends are those of the
- * graph function of the registry it carries out, which its `function` names.
+ * What a vector declares (REQ-GRAPH-002). It writes the nodes the graph
+ * function of the registry it carries out writes, which its `function` names.
  */
 export interface Vector {
   readonly name: string
@@ -328,6 +344,7 @@ export function workflow(nodes: readonly Node[], vectors: readonly Vector[]): Wo
     if (!(isPlace(node.place) || (node.place.startsWith("#") && isName(node.place.slice(1))))) {
       throw new TermRefused("places", `node '${node.name}'`, `'${node.place}' is not a place in the workspace`)
     }
+    for (const name of node.depends ?? []) if (!isName(name)) throw new TermRefused("terms", `node '${node.name}'`, `depends on '${name}', which is not a name`)
   }
   const vectorNames = new Set<string>()
   for (const v of vectors) {

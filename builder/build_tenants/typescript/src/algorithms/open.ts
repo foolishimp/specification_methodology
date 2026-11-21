@@ -1,9 +1,9 @@
 /**
  * `open` and `changed`: a vector that applies is open when `passes` does not
  * say yes for it on the workspace as it is now, and closed when it does.
- * `changed` names the nodes its source holds, and the ticket without its term
- * at the entry vector, whose identity differs from the one its verdict (or,
- * with no evaluation, its answer) was given on. An outer vector is open or closed by its own checks
+ * `changed` names the nodes it rests on, and the ticket without its term at
+ * the entry vector, whose identity differs from the one its verdict (or, with
+ * no evaluation, its answer) was given on. An outer vector is open or closed by its own checks
  * alone, whatever its inner vectors did.
  *
  * @uses C2 C3 C4
@@ -20,7 +20,7 @@ export function open(graph: WellFormed, vector: Vector, snapshot: Snapshot): boo
   return applies(vector, snapshot) === "yes" && passes(graph, vector, snapshot).result !== "yes"
 }
 
-/** The nodes its source holds, and the ticket without its term under ASKED at the entry vector, whose content changed since the verdict or answer. */
+/** The nodes it rests on, and the ticket without its term under ASKED at the entry vector, whose content changed since the verdict or answer. */
 export function changed(graph: WellFormed, vector: Vector, snapshot: Snapshot): readonly string[] {
   const facts = factsOf(snapshot, vector.name)
   const given = vector.evaluation !== undefined ? facts.verdict : facts.answer

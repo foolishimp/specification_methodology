@@ -14,8 +14,8 @@
  * session that failed (D81). Where the vector declares an evaluation and its
  * asset is there (D97), and its verdict does not stand, or says that it cannot
  * judge, a new session makes it, and the framework writes the identities the
- * verdict was given on, at each node the vector writes, for every node down to
- * that one, so each vector that ends there reads it (D147).
+ * verdict was given on, at each node the vector writes, for that node and the
+ * nodes it depends on, so each vector that ends there reads it (D159).
  * A verdict that says it cannot judge stops the run, which names where the
  * findings are (D90). Then `passes` is asked and
  * what the checks found is written; where a decision is declared and no answer
@@ -397,7 +397,7 @@ const evaluating = (on: On, v: Vector, first: Gathered, wrote: boolean, state: R
       const left = leftBy(on, v, ran, after, "evaluating session")
       if (left !== undefined) return left
       // A verdict stands only for content this session judged: where it wrote none, the one that was there keeps the identities it was given on.
-      // It is given at each node the vector writes, for every node down to that one, so that it is read alike by whichever vector ends there (D147).
+      // It is given at each node the vector writes, for that node and the nodes it depends on, so that it is read alike by whichever vector ends there (D159).
       const given: Flow<unknown, Fault> = "returned" in ran && ran.wroteVerdict
         ? decide(gather(ws, here), (judged) =>
           using(Files, (files) =>

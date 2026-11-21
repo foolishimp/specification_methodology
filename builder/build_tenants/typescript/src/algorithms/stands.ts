@@ -161,7 +161,7 @@ function spent(sessions: readonly SessionSeen[]): { readonly cost?: number; read
 const waitRules: readonly Rule<Here, Waits>[] = [
   {
     holds: ({ asked }) => asked !== undefined,
-    gives: ({ graph, asked }) => ({ on: "answer", vector: asked?.name ?? "", asset: asked === undefined ? "" : asked.first === true ? TICKET : placedOf(graph, asked).termination })
+    gives: ({ graph, asked }) => ({ on: "answer", vector: asked?.name ?? "", asset: asked === undefined ? "" : asked.first === true ? TICKET : placedOf(graph, asked).end ?? "" })
   },
   { holds: ({ vector }) => vector?.first === true, gives: () => ({ on: "induction" }) },
   {

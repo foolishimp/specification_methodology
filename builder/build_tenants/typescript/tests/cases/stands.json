@@ -182,7 +182,7 @@
     },
     {
       "covers": ["REQ-ALG-012 law 2"],
-      "says": "The same ticket, asked again once inducted and confirmed at the design, with the design, the tests and the code as its term, whose checks have not run on its content: worked out afresh, it is in build, with the design. A ticket with a branch that is not on the board is withdrawn.",
+      "says": "The same ticket, asked again once inducted and confirmed at the design, with the design and the code as its term, whose checks have not run on its content: worked out afresh, it is in build, with the design. A ticket with a branch that is not on the board is withdrawn.",
       "given": {
         "fixture": "method",
         "board": { "backlog": [], "active": [{ "name": "261121-c" }], "done": [] },
@@ -191,7 +191,7 @@
           "261121-c": {
             "snapshot": {
               "identities": { "intent": "i1", "product": "p1", "requirements": "r1", "design": "d1" },
-              "ticket": { "path": "tickets/active/261121-c.md", "identity": "t4", "enters": "design", "term": ["write-design", "write-tests", "write-code"] },
+              "ticket": { "path": "tickets/active/261121-c.md", "identity": "t4", "enters": "design", "term": ["write-design", "write-code"] },
               "vectors": {
                 "induct-ticket": {
                   "checks": { "the ticket says its kind": "yes", "the ticket says its class": "yes", "the ticket says where it enters": "yes", "the ticket says where it ends": "yes", "the ticket says how much it touches": "yes", "the ticket says its term": "yes", "the user's words are kept": "yes" },
@@ -265,7 +265,7 @@
           "261121-d": {
             "snapshot": {
               "identities": { "intent": "i1", "product": "p1", "requirements": "r1", "design": "d1" },
-              "ticket": { "path": "tickets/active/261121-d.md", "identity": "t5", "asked": "a5", "enters": "design", "term": ["write-design", "write-tests", "write-code"] },
+              "ticket": { "path": "tickets/active/261121-d.md", "identity": "t5", "asked": "a5", "enters": "design", "term": ["write-design", "write-code"] },
               "vectors": {
                 "induct-ticket": {
                   "checks": { "the ticket says its kind": "yes", "the ticket says its class": "yes", "the ticket says where it enters": "yes", "the ticket says where it ends": "yes", "the ticket says how much it touches": "yes", "the ticket says its term": "yes", "the user's words are kept": "yes" },

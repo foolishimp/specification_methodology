@@ -210,7 +210,7 @@ export const gather = (ws: Workspace, here: Here, afterSession?: boolean): Flow<
                     }))
                 }
                 const top = new Set(ws.graph.graph.vectors)
-                // The term's check reads the vectors that make the state its work starts from hold, and those of the term last confirmed, whether or not they take part (REQ-METHOD-006).
+                // The term's check reads the vectors that end at the nodes its work rests on, and those of the term last confirmed, whether or not they take part (REQ-METHOD-006).
                 const reads = new Set(ticket === "simplest" ? [] : readsFor(ws.graph, fields, confirmed?.fields))
                 return decide(each(vectors(ws).filter((v) => takesPart(ws.graph, v, bare, top.has(v)) || reads.has(v)), factsOf), (gathered): Flow<Gathered, Fault> => {
                   const facts: Snapshot = { identities, ticket, vectors: new Map(gathered.map((g) => [g.name, g.facts])) }
@@ -229,7 +229,7 @@ export const gather = (ws: Workspace, here: Here, afterSession?: boolean): Flow<
             })
           })))))
 
-/** The places a verdict recorded at `record` may be read from: the verdict of each vector that records there (D147). */
+/** The places a verdict recorded at `record` may be read from: the verdict of each vector that records there (D159). */
 const verdictPlaces = (ws: Workspace, record: string): readonly string[] =>
   vectors(ws).flatMap((w) => (w.evaluation !== undefined && recordsOf(ws.graph, w).includes(record) ? [w.evaluation.verdict] : []))
 

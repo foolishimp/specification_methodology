@@ -5,7 +5,7 @@
  * now of that asset, or of the ticket in the done lane, whole or without its
  * term. S1's own test is left as it is. S1's term is the specification and
  * then the build: the build's one verdict is recorded at the design, the tests
- * and the code, and each of the six reads it at its own node (D147).
+ * and the code, and each of the six reads it at its own node (D159).
  *
  * @uses C14 C5 C6 H5
  * @is REQ-VERIFY-003 REQ-ALG-004 REQ-METHOD-006
@@ -53,8 +53,8 @@ describe("QA-14 S1, judged from the workspace it leaves", () => {
   it("every vector that declares an evaluation has a verdict of yes that stands for the content main holds", () => {
     const graph = methodGraph()
     for (const v of graph.graph.vectors.filter((x) => x.evaluation !== undefined)) {
-      // A vector reads its verdict at its termination, where any vector that writes that node records one (D147).
-      const node = placedOf(graph, v).termination
+      // A vector reads its verdict at the node it ends at, where any vector that writes that node records one (D159).
+      const node = placedOf(graph, v).end ?? ""
       const given = JSON.parse(ws.git(["show", `main:.stdo-builder/given/${node}.json`])) as { verdict: string; on: Record<string, string> }
       const holder = graph.graph.vectors.find((w) => w.evaluation?.verdict === given.verdict)
       expect(holder !== undefined && placedOf(graph, holder).writes.includes(node), v.name).toBe(true)

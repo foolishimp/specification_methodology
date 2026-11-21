@@ -10,7 +10,7 @@
     },
     {
       "covers": ["REQ-ALG-002 law 1", "REQ-ALG-002 acceptance 1"],
-      "says": "A vector carries out no graph function of the registry, so it has no ends: refused, and there is no graph to traverse.",
+      "says": "A vector carries out no graph function of the registry, so it writes no node: refused, and there is no graph to traverse.",
       "given": {
         "graph": {
           "term": "workflow",
@@ -28,7 +28,7 @@
     },
     {
       "covers": ["REQ-ALG-002 acceptance 1"],
-      "says": "A vector's graph function runs from a state to one before it, and so writes no node.",
+      "says": "A vector's graph function writes no node.",
       "given": {
         "graph": {
           "term": "workflow",
@@ -42,7 +42,7 @@
         },
         "registry": {
           "entries": [
-            { "name": "make", "source": "out", "termination": "in", "purpose": "Makes out.", "definition": { "term": "session" } }
+            { "name": "make", "writes": [], "purpose": "Makes out.", "definition": { "term": "session" } }
           ]
         }
       },
@@ -50,7 +50,7 @@
     },
     {
       "covers": ["REQ-ALG-002 acceptance 1"],
-      "says": "A vector's graph function runs from the ticket over a given node, which no graph function writes.",
+      "says": "A vector's graph function writes a given node, which no graph function writes.",
       "given": {
         "graph": {
           "term": "workflow",
@@ -64,7 +64,7 @@
         },
         "registry": {
           "entries": [
-            { "name": "make", "source": "the ticket", "termination": "out", "purpose": "Makes out.", "definition": { "term": "session" } }
+            { "name": "make", "writes": ["in"], "purpose": "Makes out.", "definition": { "term": "session" } }
           ]
         }
       },
@@ -87,7 +87,7 @@
         },
         "registry": {
           "entries": [
-            { "name": "make", "source": "specification", "termination": "part", "purpose": "Makes the part.", "definition": { "term": "session" } }
+            { "name": "make", "writes": ["part"], "purpose": "Makes the part.", "definition": { "term": "session" } }
           ]
         }
       },
@@ -108,7 +108,7 @@
         },
         "registry": {
           "entries": [
-            { "name": "make", "source": "the ticket", "termination": "out", "purpose": "Makes out.", "definition": { "term": "session" } }
+            { "name": "make", "writes": ["out"], "purpose": "Makes out.", "definition": { "term": "session" } }
           ]
         }
       },
@@ -129,7 +129,7 @@
         },
         "registry": {
           "entries": [
-            { "name": "make", "source": "the ticket", "termination": "out", "purpose": "Makes out.", "definition": { "term": "session" } }
+            { "name": "make", "writes": ["out"], "purpose": "Makes out.", "definition": { "term": "session" } }
           ]
         }
       },
@@ -150,7 +150,7 @@
         },
         "registry": {
           "entries": [
-            { "name": "somewhere", "source": "the ticket", "termination": "out", "purpose": "Makes out.", "definition": { "term": "session" } }
+            { "name": "somewhere", "writes": ["out"], "purpose": "Makes out.", "definition": { "term": "session" } }
           ]
         }
       },
@@ -202,7 +202,7 @@
         },
         "registry": {
           "entries": [
-            { "name": "place", "source": "the ticket", "termination": "the ticket", "purpose": "Inducts the ticket.", "definition": { "term": "session" } }
+            { "name": "place", "writes": [], "purpose": "Inducts the ticket.", "definition": { "term": "session" } }
           ]
         }
       },
@@ -210,13 +210,13 @@
     },
     {
       "covers": ["REQ-ALG-002 acceptance 1"],
-      "says": "The vectors of a graph with no default term, in the order declared, do not compose: one ends at a state the next does not start from.",
+      "says": "The vectors of a graph with no default term, declared against the order of the edges, are taken in that order (C7): well formed.",
       "given": {
         "graph": {
           "term": "workflow",
           "nodes": [
             { "name": "a", "place": "a", "state": "made" },
-            { "name": "b", "place": "b", "state": "made" }
+            { "name": "b", "place": "b", "state": "made", "depends": ["a"] }
           ],
           "vectors": [
             { "name": "make-b", "result": [], "checks": [], "function": { "term": "reference", "name": "make-b" } },
@@ -225,12 +225,75 @@
         },
         "registry": {
           "entries": [
-            { "name": "make-a", "source": "the ticket", "termination": "a", "purpose": "Makes a.", "definition": { "term": "session" } },
-            { "name": "make-b", "source": "a", "termination": "b", "purpose": "Makes b.", "definition": { "term": "session" } }
+            { "name": "make-a", "writes": ["a"], "purpose": "Makes a.", "definition": { "term": "session" } },
+            { "name": "make-b", "writes": ["b"], "purpose": "Makes b.", "definition": { "term": "session" } }
+          ]
+        }
+      },
+      "expect": { "yes": true }
+    },
+    {
+      "covers": ["REQ-ALG-002 acceptance 1"],
+      "says": "Two vectors of a graph with no default term each rest on a node the other writes: the edges give them no order, and the graph is refused.",
+      "given": {
+        "graph": {
+          "term": "workflow",
+          "nodes": [
+            { "name": "a", "place": "a", "state": "made" },
+            { "name": "b", "place": "b", "state": "made", "depends": ["a"] },
+            { "name": "c", "place": "c", "state": "made", "depends": ["a", "b"] }
+          ],
+          "vectors": [
+            { "name": "make-ac", "result": [], "checks": [], "function": { "term": "reference", "name": "make-ac" } },
+            { "name": "make-b", "result": [], "checks": [], "function": { "term": "reference", "name": "make-b" } }
+          ]
+        },
+        "registry": {
+          "entries": [
+            { "name": "make-ac", "writes": ["a", "c"], "purpose": "Makes a and c.", "definition": { "term": "session" } },
+            { "name": "make-b", "writes": ["b"], "purpose": "Makes b.", "definition": { "term": "session" } }
           ]
         }
       },
       "expect": { "no": [{ "rule": "terms", "where": "the vectors of the graph, its default term" }] }
+    },
+    {
+      "covers": ["REQ-ALG-002 acceptance 1"],
+      "says": "A node depends on itself through another node: refused, as a cycle.",
+      "given": {
+        "graph": {
+          "term": "workflow",
+          "nodes": [
+            { "name": "a", "place": "a", "state": "made", "depends": ["b"] },
+            { "name": "b", "place": "b", "state": "made", "depends": ["a"] }
+          ],
+          "vectors": []
+        },
+        "registry": { "entries": [] }
+      },
+      "expect": { "no": [{ "rule": "cycle", "where": "node 'a', node 'b'" }] }
+    },
+    {
+      "covers": ["REQ-ALG-002 acceptance 1"],
+      "says": "A vector writes two nodes, neither of which depends on the other: it ends at neither, and is refused.",
+      "given": {
+        "graph": {
+          "term": "workflow",
+          "nodes": [
+            { "name": "a", "place": "a", "state": "made" },
+            { "name": "b", "place": "b", "state": "made" }
+          ],
+          "vectors": [
+            { "name": "make", "result": [], "checks": [], "function": { "term": "reference", "name": "make-both" } }
+          ]
+        },
+        "registry": {
+          "entries": [
+            { "name": "make-both", "writes": ["a", "b"], "purpose": "Makes a and b.", "definition": { "term": "session" } }
+          ]
+        }
+      },
+      "expect": { "no": [{ "rule": "ends", "where": "vector 'make'" }] }
     },
     {
       "covers": ["REQ-ALG-002 acceptance 1"],
@@ -247,7 +310,7 @@
         },
         "registry": {
           "entries": [
-            { "name": "again", "source": "the ticket", "termination": "out", "purpose": "Does itself again.", "definition": { "term": "sequence", "terms": [{ "term": "session" }, { "term": "reference", "name": "again" }] } }
+            { "name": "again", "writes": ["out"], "purpose": "Does itself again.", "definition": { "term": "sequence", "terms": [{ "term": "session" }, { "term": "reference", "name": "again" }] } }
           ]
         }
       },
@@ -255,13 +318,13 @@
     },
     {
       "covers": ["REQ-ALG-002 acceptance 1"],
-      "says": "A graph function no vector carries out names a term that does not run between its two ends (T2): refused.",
+      "says": "A graph function no vector carries out names a term that does not write what the entry writes (T2): refused.",
       "given": {
         "graph": {
           "term": "workflow",
           "nodes": [
             { "name": "a", "place": "a", "state": "made" },
-            { "name": "b", "place": "b", "state": "made" }
+            { "name": "b", "place": "b", "state": "made", "depends": ["a"] }
           ],
           "vectors": [
             { "name": "a-it", "result": [], "checks": [], "function": { "term": "reference", "name": "a-it" } },
@@ -270,9 +333,9 @@
         },
         "registry": {
           "entries": [
-            { "name": "a-it", "source": "the ticket", "termination": "a", "purpose": "Makes a.", "definition": { "term": "session" } },
-            { "name": "b-it", "source": "a", "termination": "b", "purpose": "Makes b.", "definition": { "term": "session" } },
-            { "name": "both", "source": "the ticket", "termination": "b", "purpose": "Makes a and b.", "definition": { "term": "reference", "name": "a-it" } }
+            { "name": "a-it", "writes": ["a"], "purpose": "Makes a.", "definition": { "term": "session" } },
+            { "name": "b-it", "writes": ["b"], "purpose": "Makes b.", "definition": { "term": "session" } },
+            { "name": "both", "writes": ["a", "b"], "purpose": "Makes a and b.", "definition": { "term": "reference", "name": "a-it" } }
           ]
         }
       },
@@ -289,8 +352,8 @@
         },
         "registry": {
           "entries": [
-            { "name": "twice", "source": "the ticket", "termination": "the ticket", "purpose": "One.", "definition": { "term": "session" } },
-            { "name": "twice", "source": "the ticket", "termination": "the ticket", "purpose": "Two.", "definition": { "term": "session" } }
+            { "name": "twice", "writes": [], "purpose": "One.", "definition": { "term": "session" } },
+            { "name": "twice", "writes": [], "purpose": "Two.", "definition": { "term": "session" } }
           ]
         }
       },
@@ -304,7 +367,7 @@
           "term": "workflow",
           "nodes": [
             { "name": "a", "place": "a", "state": "made" },
-            { "name": "b", "place": "b", "state": "made" }
+            { "name": "b", "place": "b", "state": "made", "depends": ["a"] }
           ],
           "vectors": [
             { "name": "make-a", "result": [], "checks": [], "function": { "term": "reference", "name": "inner", "enters": "a", "ends": "b" } },
@@ -313,8 +376,8 @@
         },
         "registry": {
           "entries": [
-            { "name": "inner", "source": "the ticket", "termination": "a", "purpose": "Makes a.", "definition": { "term": "session" } },
-            { "name": "outer", "source": "a", "termination": "b", "purpose": "Makes b.", "definition": { "term": "sequence", "terms": [{ "term": "session" }, { "term": "reference", "name": "inner", "enters": "a", "ends": "b" }] } }
+            { "name": "inner", "writes": ["a"], "purpose": "Makes a.", "definition": { "term": "session" } },
+            { "name": "outer", "writes": ["b"], "purpose": "Makes b.", "definition": { "term": "sequence", "terms": [{ "term": "session" }, { "term": "reference", "name": "inner", "enters": "a", "ends": "b" }] } }
           ]
         }
       },
@@ -335,7 +398,7 @@
         },
         "registry": {
           "entries": [
-            { "name": "inner", "source": "the ticket", "termination": "a", "purpose": "Makes a.", "definition": { "term": "session" } }
+            { "name": "inner", "writes": ["a"], "purpose": "Makes a.", "definition": { "term": "session" } }
           ]
         }
       },
@@ -355,8 +418,8 @@
           "term": "workflow",
           "nodes": [
             { "name": "plan", "place": "plan.md", "state": "s" },
-            { "name": "text", "place": "text.md", "state": "s" },
-            { "name": "final", "place": "final.md", "state": "s" }
+            { "name": "text", "place": "text.md", "state": "s", "depends": ["plan", "d1"] },
+            { "name": "final", "place": "final.md", "state": "s", "depends": ["text", "d2"] }
           ],
           "vectors": [
             { "name": "make-plan", "result": [], "checks": [{ "name": "there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "plan-it" } },
@@ -366,13 +429,13 @@
         },
         "registry": {
           "entries": [
-            { "name": "plan-it", "source": "the ticket", "termination": "plan", "purpose": "p.", "definition": { "term": "session" } },
-            { "name": "d1-it", "source": "plan", "termination": "d1", "purpose": "p.", "definition": { "term": "session" } },
-            { "name": "p1-it", "source": "d1", "termination": "text", "purpose": "p.", "definition": { "term": "session" } },
-            { "name": "d2-it", "source": "text", "termination": "d2", "purpose": "p.", "definition": { "term": "session" } },
-            { "name": "p2-it", "source": "d2", "termination": "final", "purpose": "p.", "definition": { "term": "session" } },
-            { "name": "text-it", "source": "plan", "termination": "text", "purpose": "p.", "definition": { "term": "workflow", "nodes": [{ "name": "d1", "place": "d1.md", "state": "s" }], "vectors": [{ "name": "write-d1", "result": [], "checks": [{ "name": "there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "d1-it" } }, { "name": "polish", "result": [], "checks": [{ "name": "there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "p1-it" } }] } },
-            { "name": "final-it", "source": "text", "termination": "final", "purpose": "p.", "definition": { "term": "workflow", "nodes": [{ "name": "d2", "place": "d2.md", "state": "s" }], "vectors": [{ "name": "write-d2", "result": [], "checks": [{ "name": "there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "d2-it" } }, { "name": "polish", "result": [], "checks": [{ "name": "there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "p2-it" } }] } }
+            { "name": "plan-it", "writes": ["plan"], "purpose": "p.", "definition": { "term": "session" } },
+            { "name": "d1-it", "writes": ["d1"], "purpose": "p.", "definition": { "term": "session" } },
+            { "name": "p1-it", "writes": ["text"], "purpose": "p.", "definition": { "term": "session" } },
+            { "name": "d2-it", "writes": ["d2"], "purpose": "p.", "definition": { "term": "session" } },
+            { "name": "p2-it", "writes": ["final"], "purpose": "p.", "definition": { "term": "session" } },
+            { "name": "text-it", "writes": ["d1", "text"], "purpose": "p.", "definition": { "term": "workflow", "nodes": [{ "name": "d1", "place": "d1.md", "state": "s", "depends": ["plan"] }], "vectors": [{ "name": "write-d1", "result": [], "checks": [{ "name": "there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "d1-it" } }, { "name": "polish", "result": [], "checks": [{ "name": "there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "p1-it" } }] } },
+            { "name": "final-it", "writes": ["d2", "final"], "purpose": "p.", "definition": { "term": "workflow", "nodes": [{ "name": "d2", "place": "d2.md", "state": "s", "depends": ["text"] }], "vectors": [{ "name": "write-d2", "result": [], "checks": [{ "name": "there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "d2-it" } }, { "name": "polish", "result": [], "checks": [{ "name": "there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "p2-it" } }] } }
           ]
         }
       },
@@ -380,13 +443,13 @@
     },
     {
       "covers": ["REQ-ALG-002 acceptance 1"],
-      "says": "A graph function no vector carries out has an empty definition, which writes nothing between its two ends (T2): refused.",
+      "says": "A graph function no vector carries out has an empty definition, which writes none of what the entry writes (T2): refused.",
       "given": {
         "graph": {
           "term": "workflow",
           "nodes": [
             { "name": "a", "place": "a", "state": "made" },
-            { "name": "b", "place": "b", "state": "made" }
+            { "name": "b", "place": "b", "state": "made", "depends": ["a"] }
           ],
           "vectors": [
             { "name": "make-a", "result": [], "checks": [], "function": { "term": "reference", "name": "a-it" } },
@@ -395,9 +458,9 @@
         },
         "registry": {
           "entries": [
-            { "name": "a-it", "source": "the ticket", "termination": "a", "purpose": "A.", "definition": { "term": "session" } },
-            { "name": "b-it", "source": "a", "termination": "b", "purpose": "B.", "definition": { "term": "session" } },
-            { "name": "alias-empty", "source": "the ticket", "termination": "b", "purpose": "Nothing.", "definition": { "term": "sequence", "terms": [] } }
+            { "name": "a-it", "writes": ["a"], "purpose": "A.", "definition": { "term": "session" } },
+            { "name": "b-it", "writes": ["b"], "purpose": "B.", "definition": { "term": "session" } },
+            { "name": "alias-empty", "writes": ["a", "b"], "purpose": "Nothing.", "definition": { "term": "sequence", "terms": [] } }
           ]
         }
       },
@@ -411,7 +474,7 @@
           "term": "workflow",
           "nodes": [
             { "name": "a", "place": "a", "state": "made" },
-            { "name": "b", "place": "b", "state": "made" }
+            { "name": "b", "place": "b", "state": "made", "depends": ["a"] }
           ],
           "vectors": [
             { "name": "make-a", "result": [], "checks": [], "function": { "term": "reference", "name": "a-it" } },
@@ -420,9 +483,9 @@
         },
         "registry": {
           "entries": [
-            { "name": "a-it", "source": "the ticket", "termination": "a", "purpose": "A.", "definition": { "term": "session" } },
-            { "name": "b-it", "source": "a", "termination": "b", "purpose": "B.", "definition": { "term": "session" } },
-            { "name": "alias-unknown", "source": "the ticket", "termination": "b", "purpose": "Unknown.", "definition": { "term": "reference", "name": "no-such" } }
+            { "name": "a-it", "writes": ["a"], "purpose": "A.", "definition": { "term": "session" } },
+            { "name": "b-it", "writes": ["b"], "purpose": "B.", "definition": { "term": "session" } },
+            { "name": "alias-unknown", "writes": ["a", "b"], "purpose": "Unknown.", "definition": { "term": "reference", "name": "no-such" } }
           ]
         }
       },
@@ -430,13 +493,13 @@
     },
     {
       "covers": ["REQ-ALG-002 acceptance 1"],
-      "says": "A graph function no vector carries out, whose definition runs between its two ends, is well formed (T2).",
+      "says": "A graph function no vector carries out, whose definition composes from what the entry rests on and writes what it writes, is well formed (T2).",
       "given": {
         "graph": {
           "term": "workflow",
           "nodes": [
             { "name": "a", "place": "a", "state": "made" },
-            { "name": "b", "place": "b", "state": "made" }
+            { "name": "b", "place": "b", "state": "made", "depends": ["a"] }
           ],
           "vectors": [
             { "name": "make-a", "result": [], "checks": [], "function": { "term": "reference", "name": "a-it" } },
@@ -445,9 +508,9 @@
         },
         "registry": {
           "entries": [
-            { "name": "a-it", "source": "the ticket", "termination": "a", "purpose": "A.", "definition": { "term": "session" } },
-            { "name": "b-it", "source": "a", "termination": "b", "purpose": "B.", "definition": { "term": "session" } },
-            { "name": "alias-ok", "source": "the ticket", "termination": "b", "purpose": "Both.", "definition": { "term": "sequence", "terms": [{ "term": "reference", "name": "a-it" }, { "term": "reference", "name": "b-it" }] } }
+            { "name": "a-it", "writes": ["a"], "purpose": "A.", "definition": { "term": "session" } },
+            { "name": "b-it", "writes": ["b"], "purpose": "B.", "definition": { "term": "session" } },
+            { "name": "alias-ok", "writes": ["a", "b"], "purpose": "Both.", "definition": { "term": "sequence", "terms": [{ "term": "reference", "name": "a-it" }, { "term": "reference", "name": "b-it" }] } }
           ]
         }
       },
@@ -461,7 +524,7 @@
           "term": "workflow",
           "nodes": [
             { "name": "draft", "place": "draft.md", "state": "drafted" },
-            { "name": "final", "place": "final.md", "state": "judged and accepted" }
+            { "name": "final", "place": "final.md", "state": "judged and accepted", "depends": ["draft", "notes"] }
           ],
           "vectors": [
             { "name": "make-draft", "result": [], "checks": [{ "name": "there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "draft-it" } },
@@ -470,10 +533,10 @@
         },
         "registry": {
           "entries": [
-            { "name": "draft-it", "source": "the ticket", "termination": "draft", "purpose": "p.", "definition": { "term": "session" } },
-            { "name": "note-it", "source": "draft", "termination": "notes", "purpose": "p.", "definition": { "term": "session" } },
-            { "name": "polish-it", "source": "notes", "termination": "final", "purpose": "p.", "definition": { "term": "session" } },
-            { "name": "finish", "source": "draft", "termination": "final", "purpose": "p.", "definition": { "term": "workflow", "nodes": [{ "name": "notes", "place": "notes.md", "state": "s" }], "vectors": [{ "name": "take-notes", "result": [], "checks": [{ "name": "there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "note-it" } }, { "name": "polish", "result": [], "checks": [{ "name": "there", "run": { "kind": "exists" } }], "evaluation": { "against": ["draft"], "findings": "reviews/polish/findings.md", "verdict": "reviews/polish/verdict.json" }, "function": { "term": "reference", "name": "polish-it" } }] } }
+            { "name": "draft-it", "writes": ["draft"], "purpose": "p.", "definition": { "term": "session" } },
+            { "name": "note-it", "writes": ["notes"], "purpose": "p.", "definition": { "term": "session" } },
+            { "name": "polish-it", "writes": ["final"], "purpose": "p.", "definition": { "term": "session" } },
+            { "name": "finish", "writes": ["notes", "final"], "purpose": "p.", "definition": { "term": "workflow", "nodes": [{ "name": "notes", "place": "notes.md", "state": "s", "depends": ["draft"] }], "vectors": [{ "name": "take-notes", "result": [], "checks": [{ "name": "there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "note-it" } }, { "name": "polish", "result": [], "checks": [{ "name": "there", "run": { "kind": "exists" } }], "evaluation": { "against": ["draft"], "findings": "reviews/polish/findings.md", "verdict": "reviews/polish/verdict.json" }, "function": { "term": "reference", "name": "polish-it" } }] } }
           ]
         }
       },
@@ -487,7 +550,7 @@
           "term": "workflow",
           "nodes": [
             { "name": "draft", "place": "draft.md", "state": "drafted" },
-            { "name": "final", "place": "final.md", "state": "judged and accepted" }
+            { "name": "final", "place": "final.md", "state": "judged and accepted", "depends": ["draft", "notes"] }
           ],
           "vectors": [
             { "name": "make-draft", "result": [], "checks": [{ "name": "there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "draft-it" } },
@@ -496,10 +559,10 @@
         },
         "registry": {
           "entries": [
-            { "name": "draft-it", "source": "the ticket", "termination": "draft", "purpose": "p.", "definition": { "term": "session" } },
-            { "name": "note-it", "source": "draft", "termination": "notes", "purpose": "p.", "definition": { "term": "session" } },
-            { "name": "polish-it", "source": "notes", "termination": "final", "purpose": "p.", "definition": { "term": "session" } },
-            { "name": "finish", "source": "draft", "termination": "final", "purpose": "p.", "definition": { "term": "workflow", "nodes": [{ "name": "notes", "place": "notes.md", "state": "s" }], "vectors": [{ "name": "take-notes", "result": [], "checks": [{ "name": "there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "note-it" } }, { "name": "polish", "result": [], "checks": [{ "name": "there", "run": { "kind": "exists" } }], "decision": {}, "function": { "term": "reference", "name": "polish-it" } }] } }
+            { "name": "draft-it", "writes": ["draft"], "purpose": "p.", "definition": { "term": "session" } },
+            { "name": "note-it", "writes": ["notes"], "purpose": "p.", "definition": { "term": "session" } },
+            { "name": "polish-it", "writes": ["final"], "purpose": "p.", "definition": { "term": "session" } },
+            { "name": "finish", "writes": ["notes", "final"], "purpose": "p.", "definition": { "term": "workflow", "nodes": [{ "name": "notes", "place": "notes.md", "state": "s", "depends": ["draft"] }], "vectors": [{ "name": "take-notes", "result": [], "checks": [{ "name": "there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "note-it" } }, { "name": "polish", "result": [], "checks": [{ "name": "there", "run": { "kind": "exists" } }], "decision": {}, "function": { "term": "reference", "name": "polish-it" } }] } }
           ]
         }
       },
@@ -507,13 +570,13 @@
     },
     {
       "covers": ["REQ-ALG-002 acceptance 1"],
-      "says": "An inner vector that ends at a node of its own, before the outer vector's, may declare an evaluation and a decision; the one that ends where the outer vector ends declares neither.",
+      "says": "An inner vector that ends at a node of its own, on which the outer vector's depends, may declare an evaluation and a decision; the one that ends where the outer vector ends declares neither.",
       "given": {
         "graph": {
           "term": "workflow",
           "nodes": [
             { "name": "draft", "place": "draft.md", "state": "drafted" },
-            { "name": "final", "place": "final.md", "state": "judged and accepted" }
+            { "name": "final", "place": "final.md", "state": "judged and accepted", "depends": ["draft", "notes"] }
           ],
           "vectors": [
             { "name": "make-draft", "result": [], "checks": [{ "name": "there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "draft-it" } },
@@ -522,10 +585,10 @@
         },
         "registry": {
           "entries": [
-            { "name": "draft-it", "source": "the ticket", "termination": "draft", "purpose": "p.", "definition": { "term": "session" } },
-            { "name": "note-it", "source": "draft", "termination": "notes", "purpose": "p.", "definition": { "term": "session" } },
-            { "name": "polish-it", "source": "notes", "termination": "final", "purpose": "p.", "definition": { "term": "session" } },
-            { "name": "finish", "source": "draft", "termination": "final", "purpose": "p.", "definition": { "term": "workflow", "nodes": [{ "name": "notes", "place": "notes.md", "state": "s" }], "vectors": [{ "name": "take-notes", "result": [], "checks": [{ "name": "there", "run": { "kind": "exists" } }], "evaluation": { "against": ["draft"], "findings": "reviews/notes/findings.md", "verdict": "reviews/notes/verdict.json" }, "decision": {}, "function": { "term": "reference", "name": "note-it" } }, { "name": "polish", "result": [], "checks": [{ "name": "there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "polish-it" } }] } }
+            { "name": "draft-it", "writes": ["draft"], "purpose": "p.", "definition": { "term": "session" } },
+            { "name": "note-it", "writes": ["notes"], "purpose": "p.", "definition": { "term": "session" } },
+            { "name": "polish-it", "writes": ["final"], "purpose": "p.", "definition": { "term": "session" } },
+            { "name": "finish", "writes": ["notes", "final"], "purpose": "p.", "definition": { "term": "workflow", "nodes": [{ "name": "notes", "place": "notes.md", "state": "s", "depends": ["draft"] }], "vectors": [{ "name": "take-notes", "result": [], "checks": [{ "name": "there", "run": { "kind": "exists" } }], "evaluation": { "against": ["draft"], "findings": "reviews/notes/findings.md", "verdict": "reviews/notes/verdict.json" }, "decision": {}, "function": { "term": "reference", "name": "note-it" } }, { "name": "polish", "result": [], "checks": [{ "name": "there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "polish-it" } }] } }
           ]
         }
       },

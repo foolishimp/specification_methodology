@@ -12,8 +12,9 @@
  * asset holds what the ticket's work needs and no part the ticket does not ask
  * for, and that such a part is a ground for no. The packet for inducting the
  * ticket lists the entries of the registry its term may name, the induction's
- * own among them, each with the state it starts from, the state it ends at and what it is
- * for, and gives the check of the term in its form. Where the run has reached
+ * own among them, each with the nodes it writes, what it rests on and what it
+ * is for, and gives the check of the term in its form, with the nodes each node
+ * depends on. Where the run has reached
  * an induction entry of the term, it names that entry's stretch, and the term
  * is written in the entry's place; it names the ticket the user confirmed by
  * the identity git holds it under, so a session after a failed attempt reads
@@ -26,7 +27,8 @@
  * the checks of other vectors that take part, apply and run or read a node it
  * writes, each once (D96, D98). A working packet names the findings of a
  * verdict of no that stands (D95). The asset is every node the vector writes,
- * and what it rests on every node its source holds (REQ-METHOD-006).
+ * and what it rests on every node those depend on that it does not write
+ * (REQ-METHOD-006).
  *
  * @uses C2 C4 C5 C6 H1 H3 H6
  * @is REQ-ALG-007 REQ-METHOD-006
@@ -34,13 +36,13 @@
 import { withPaths } from "../kit/path_in_command.js"
 import { covers } from "../kit/place_containment.js"
 import { holdsWhiteSpace } from "../kit/white_space.js"
-import type { Entry } from "../graph/registry.js"
+import { listing, type Listed } from "../graph/registry.js"
 import { ATTEMPTS, MINUTES, pathsOf, type Frame, type Run, type Vector } from "../graph/terms.js"
 import { carries, nodesOf, vectorsOf } from "../graph/walk.js"
 import { applies, takesPart } from "./applies.js"
 import { ASKED, factsOf, TICKET, type Snapshot } from "./facts.js"
 import { changed } from "./open.js"
-import { orderOf, standing, TERM } from "./passes.js"
+import { standing, TERM } from "./passes.js"
 import { guarded, type FrameworkPlaces } from "./trespass.js"
 import { placedOf, type WellFormed } from "./well_formed.js"
 
@@ -94,7 +96,7 @@ export interface WorkBrief extends Shared {
   readonly kind: "work"
   /** The nodes the vector writes, or for the first vector the ticket. */
   readonly produce: readonly Asset[]
-  /** The nodes its source holds: what the asset rests on. */
+  /** What the asset rests on: the nodes those it writes depend on that it does not write. */
   readonly rests: readonly Asset[]
   /** Where what the checks last found is kept. */
   readonly found?: string
@@ -106,8 +108,8 @@ export interface WorkBrief extends Shared {
   readonly judgedAgainst?: readonly string[]
   /** The session may change the branch's ticket: it is the first vector's asset. */
   readonly ownTicket: boolean
-  /** For the first vector: the entries of the registry the ticket's term may name (REQ-METHOD-006). */
-  readonly registry?: readonly Entry[]
+  /** For the first vector: the entries of the registry the ticket's term may name, each with what it rests on (REQ-METHOD-006). */
+  readonly registry?: readonly Listed[]
   /** For the first vector, where the run has reached an induction entry of the term: its stretch, to which the session is bound (REQ-METHOD-006). */
   readonly stretch?: { readonly enters: string; readonly ends: string }
   /** With a stretch: the identity git holds the ticket under as the user confirmed it, by which the session reads the confirmed term (REQ-ALG-007). */
@@ -168,13 +170,14 @@ function reads(run: Run, asset: string): boolean {
 
 /** The brief, or undefined for an evaluating session on a vector that declares no evaluation. */
 export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluation", snapshot: Snapshot, basis: Basis): Brief | undefined {
-  const paths = new Map(nodesOf(graph.graph, graph.registry).map((n) => [n.name, pathsOf(n)]))
+  const nodes = nodesOf(graph.graph, graph.registry)
+  const paths = new Map(nodes.map((n) => [n.name, pathsOf(n)]))
   const ticket = snapshot.ticket === "simplest" ? undefined : snapshot.ticket
   const assetOf = (name: string, isChanged = false): Asset => {
     const place = name === TICKET ? (ticket?.path ?? "") : (paths.get(name) ?? []).join(", ")
     return isChanged ? { name, place, changed: true } : { name, place }
   }
-  // What a vector writes: the nodes after its source down to its termination; for the first vector, the ticket.
+  // What a vector writes: the nodes of its graph function; for the first vector, the ticket.
   const writes = (v: Vector): readonly string[] => (v.first === true ? [TICKET] : placedOf(graph, v).writes)
   const produced = writes(vector)
   const vectors = vectorsOf(graph.graph, graph.registry)
@@ -226,8 +229,10 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
   const inducts = carries(vector) ?? vector.name
   const stretch = ticket?.inducting
   const [enters, ends] = stretch === undefined ? ["the node the field enters names", "the node the field ends names"] : [stretch.enters, stretch.ends]
+  // The edges the work is read by: each node with the nodes it depends on (REQ-GRAPH-003).
+  const edges = nodes.filter((n) => (n.depends ?? []).length > 0).map((n) => `${n.name} on ${listed(n.depends ?? [])}`).join("; ")
   const composing = vector.first === true
-    ? [{ name: TERM, yes: `the ticket's field term, read from a line "- term: value", is a reference to an entry of the registry listed here, or a sequence of such references, where a reference to ${inducts} is an induction entry that names its stretch, {"term": "reference", "name": "${inducts}", "enters": "<node>", "ends": "<node>"}, less than the work it lies in and never the term's first entry, and runs from the state above the node it enters at to the node it ends at; ${stretch === undefined ? "" : `the term is the one the user confirmed with the induction entry over ${stretch.enters} to ${stretch.ends} alone replaced, and every other line of the ticket is as the user confirmed it; `}the term ${stretch === undefined ? "" : "in that entry's place "}composes, each entry ending at the state the next one starts from, in the order the ticket, ${orderOf(graph).join(", ")}; it starts from the state above ${enters} and ends at ${ends}; the vector of its first entry declares an evaluation or a decision; and the state it starts from holds: every node down to it is there and accepted as it now stands` }]
+    ? [{ name: TERM, yes: `the ticket's field term, read from a line "- term: value", is a reference to an entry of the registry listed here, or a sequence of such references, where a reference to ${inducts} is an induction entry that names its stretch, {"term": "reference", "name": "${inducts}", "enters": "<node>", "ends": "<node>"}, writes the work of that stretch, less than the work it lies in, and is never the term's first entry; ${stretch === undefined ? "" : `the term is the one the user confirmed with the induction entry over ${stretch.enters} to ${stretch.ends} alone replaced, and every other line of the ticket is as the user confirmed it; `}the term ${stretch === undefined ? "" : "in that entry's place "}composes: each entry rests on nodes an entry before it writes, or that are accepted as they now stand and written by no entry of the term, and no node is written twice; it writes exactly the work from ${enters} to ${ends}: those two nodes and every node that depends on the first and on which the second depends, where the nodes depend so: ${edges}; and the vector of its first entry declares an evaluation or a decision` }]
     : []
   return {
     kind,
@@ -243,7 +248,7 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
     ...(facts.answer?.says === "no" && facts.answer.at !== undefined ? { answer: facts.answer.at } : {}),
     ...(vector.evaluation === undefined ? {} : { judgedAgainst: vector.evaluation.against }),
     ownTicket: vector.first === true,
-    ...(vector.first === true ? { registry: graph.registry.entries } : {}),
+    ...(vector.first === true ? { registry: listing(graph.registry, nodes) } : {}),
     ...(vector.first === true && stretch !== undefined ? { stretch } : {}),
     ...(vector.first === true && stretch !== undefined && facts.answer?.says === "yes" && facts.answer.on.get(TICKET) !== undefined ? { confirmed: facts.answer.on.get(TICKET) ?? "" } : {}),
     attempts: vector.attempts ?? ATTEMPTS
@@ -334,7 +339,7 @@ export function lines(b: Brief): readonly string[] {
     ...results,
     ...b.rests.map((a) => `- rests on: ${asset(a)}`),
     // The registry grows with the graph, so it is one line (D88).
-    ...(b.registry === undefined ? [] : [`- registry: ${b.registry.map((e) => `${e.name} (from ${e.source} to ${e.termination}): ${e.purpose}`).join(" ")}`]),
+    ...(b.registry === undefined ? [] : [`- registry: ${b.registry.map((e) => `${e.name} (writes ${e.writes.length === 0 ? "no node" : listed(e.writes)}; rests on ${e.rests.length === 0 ? "nothing" : listed(e.rests)}): ${e.purpose}`).join(" ")}`]),
     // An induction bound to a stretch writes the term for it in the place of the entry the run has reached (REQ-METHOD-006).
     ...(b.stretch === undefined ? [] : [`- stretch: the run has reached the induction entry over ${b.stretch.enters} to ${b.stretch.ends} in the term the user confirmed. Write the term for the work from ${b.stretch.enters} to ${b.stretch.ends} in its place: the field term is that term with this entry alone replaced, and every other line of the ticket is as the user confirmed it.${b.confirmed === undefined ? "" : ` The ticket as the user confirmed it is the blob ${b.confirmed} in git: \`git cat-file blob ${b.confirmed}\`.`}`]),
     ...(b.found === undefined ? [] : [`- last found: ${b.found}`]),

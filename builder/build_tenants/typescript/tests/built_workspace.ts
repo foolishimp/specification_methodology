@@ -2,9 +2,9 @@
  * A snapshot of a workspace the method's graph has built and the user has
  * accepted, as the algorithms read it: every asset there, every check of every
  * vector but the first saying yes, and each verdict and answer recorded at each
- * node its writer writes, for every node down to it, and read by each vector at
- * its termination, as `step`, `answer` and `gather` record and read them
- * (REQ-ALG-004, D147). `changes` gives an asset other content after they were
+ * node its writer writes, for that node and the nodes it depends on, and read
+ * by each vector at the node it ends at, as `step`, `answer` and `gather`
+ * record and read them (REQ-ALG-004, D159). `changes` gives an asset other content after they were
  * given, or takes it away (null), so that what stood for it no longer does.
  * The first vector's facts are added by `inducted`, with the outcome of the
  * term's check worked out on the snapshot as `gather` works it out.

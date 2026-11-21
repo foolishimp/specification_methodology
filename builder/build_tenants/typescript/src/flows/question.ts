@@ -12,8 +12,8 @@
  * main judged `well_formed`, a no with no reason refused, the ticket active
  * and its checkout there, and the answer written while the ticket is held.
  *
- * The answer is written at each node the vector writes, for every node down
- * to that one, so each vector that ends there reads it (D147).
+ * The answer is written at each node the vector writes, for that node and the
+ * nodes it depends on, so each vector that ends there reads it (D159).
  *
  * @uses C1 C2 C3 C4 C14 C5 C6 C17 H5
  * @is REQ-FLOW-006 REQ-METHOD-006
@@ -76,7 +76,7 @@ export function questionFor(ws: Workspace, v: Vector, s: Snapshot, ticketText: s
   ].join("\n")
 }
 
-/** The identities an answer recorded at `node` stands for (D147). */
+/** The identities an answer recorded at `node` stands for (D159). */
 const onOf = (graph: WellFormed, v: Vector, s: Snapshot, node: string): Readonly<Record<string, string>> =>
   Object.fromEntries(standingKeys(graph, v, s, node).flatMap((key) => {
     const id = identityNow(key, s)
@@ -103,7 +103,7 @@ const atKeys = (graph: WellFormed, v: Vector, keysFrom: Snapshot, s: Snapshot): 
  * is the one the record of the last run's gathering asks, and the answer is
  * written only where the identities now, at the standing keys of the vector,
  * are those the record holds (C2). It is written at each node the vector
- * writes, for every node down to that one (D147). Otherwise it is refused,
+ * writes, for that node and the nodes it depends on (D159). Otherwise it is refused,
  * since the workspace is right where the two disagree. After the commit the
  * record is written again with the answer added.
  */

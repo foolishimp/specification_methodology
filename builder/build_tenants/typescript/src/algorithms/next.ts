@@ -1,9 +1,10 @@
 /**
- * `next`: of the vectors that take part, in the order of the term in force
- * (`inForce`), the ticket's or the default, or in an inner workflow in the
- * order it declares, the first that applies and is open. The term composes,
- * so each vector's source holds once every vector before it is closed or does
- * not apply; one whose condition cannot be run holds up those after it
+ * `next`: of the vectors that take part, the first that applies and is open,
+ * in the order of the term in force (`inForce`), the ticket's or the default,
+ * or in an inner workflow in the order its edges give (`well_formed`, C7). Either order
+ * respects the edges: each vector comes after those that write what it rests
+ * on, so what it rests on is accepted once every vector before it is closed or
+ * does not apply; one whose condition cannot be run holds up those after it
  * (REQ-METHOD-006). While the first vector for a ticket is open, it is next
  * before any other.
  *
@@ -25,7 +26,8 @@ export function next(graph: WellFormed, snapshot: Snapshot, within: Workflow = g
   const taking = within.vectors.filter((v) => takesPart(graph, v, snapshot, top))
   const first = taking.find((v) => v.first === true)
   if (first !== undefined && open(graph, first, snapshot)) return first
-  const ordered = top ? inForce(graph, snapshot).flatMap((name) => taking.filter((v) => v.name === name)) : taking.filter((v) => v.first !== true)
+  const order = top ? inForce(graph, snapshot) : (graph.orders.get(within) ?? [])
+  const ordered = order.flatMap((name) => taking.filter((v) => v.name === name))
   const at = ordered.find((v) => applies(v, snapshot) === "cannot" || open(graph, v, snapshot))
   return at === undefined || applies(at, snapshot) !== "yes" ? undefined : at
 }

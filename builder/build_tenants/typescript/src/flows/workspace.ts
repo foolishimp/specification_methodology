@@ -86,7 +86,7 @@ export const checkoutOf = (root: string, ticket: string): string => at(root, che
 export const seenFrom = (ticket: string | undefined, path: string): string => (ticket === undefined ? path : `${checkoutPlace(ticket)}/${path}`)
 export const ticketPath = (lane: Lane, ticket: string): string => `${PLACES.lanes[lane]}/${ticket}.md`
 export const holdOf = (root: string, ticket: string): string => at(root, `${PLACES.holds}/${ticket}`)
-/** Where an answer, and the identities a verdict was given on, are recorded at a node, or under the first vector's own name (D147). */
+/** Where an answer, and the identities a verdict was given on, are recorded at a node, or under the first vector's own name (D159). */
 export const answerPath = (record: string): string => `${PLACES.answers}/${record}.json`
 export const givenPath = (record: string): string => `${PLACES.given}/${record}.json`
 export const foundPath = (vector: string): string => `${PLACES.found}/${vector}.md`

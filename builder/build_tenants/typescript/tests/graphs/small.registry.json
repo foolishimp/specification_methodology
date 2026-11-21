@@ -2,19 +2,17 @@
   "entries": [
     {
       "name": "draft-it",
-      "source": "brief",
-      "termination": "draft",
+      "writes": ["draft"],
       "purpose": "Writes a draft from a brief.",
       "definition": { "term": "session" }
     },
     {
       "name": "finish",
-      "source": "draft",
-      "termination": "final",
+      "writes": ["notes", "final"],
       "purpose": "Takes notes on the draft, then polishes it into the final text.",
       "definition": {
         "term": "workflow",
-        "nodes": [{ "name": "notes", "place": "work/notes", "state": "notes for the polish" }],
+        "nodes": [{ "name": "notes", "place": "work/notes", "state": "notes for the polish", "depends": ["draft"] }],
         "vectors": [
           {
             "name": "take-notes",
@@ -33,22 +31,19 @@
     },
     {
       "name": "note-it",
-      "source": "draft",
-      "termination": "notes",
+      "writes": ["notes"],
       "purpose": "Writes notes on what to polish.",
       "definition": { "term": "session" }
     },
     {
       "name": "polish-it",
-      "source": "notes",
-      "termination": "final",
+      "writes": ["final"],
       "purpose": "Polishes the draft by the notes.",
       "definition": { "term": "session" }
     },
     {
       "name": "add-extra",
-      "source": "final",
-      "termination": "extra",
+      "writes": ["extra"],
       "purpose": "Adds the extra part.",
       "definition": { "term": "session" }
     }

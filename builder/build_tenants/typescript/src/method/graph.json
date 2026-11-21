@@ -9,27 +9,45 @@
     {
       "name": "product",
       "place": "specification/PRODUCT.md",
-      "state": "defines the product within the intent, and is accepted by the user"
+      "state": "defines the product within the intent, and is accepted by the user",
+      "depends": [
+        "intent"
+      ]
     },
     {
       "name": "requirements",
       "place": "specification/requirements",
-      "state": "states what the product must do, and is accepted by the user"
+      "state": "states what the product must do, and is accepted by the user",
+      "depends": [
+        "intent",
+        "product"
+      ]
     },
     {
       "name": "design",
       "place": "#design",
-      "state": "says how the accepted requirements are met, and is evaluated against them"
+      "state": "says how the accepted requirements are met, and is evaluated against them",
+      "depends": [
+        "requirements"
+      ]
     },
     {
       "name": "tests",
       "place": "#tests",
-      "state": "exercises the product from end to end as a user would, and is evaluated against the accepted requirements"
+      "state": "exercises the product from end to end as a user would, and is evaluated against the accepted requirements",
+      "depends": [
+        "requirements"
+      ]
     },
     {
       "name": "code",
       "place": "#code",
-      "state": "passes the tests, is evaluated against the accepted requirements, and is accepted by the user"
+      "state": "passes the tests, is evaluated against the accepted requirements, and is accepted by the user",
+      "depends": [
+        "requirements",
+        "design",
+        "tests"
+      ]
     }
   ],
   "vectors": [
@@ -39,8 +57,8 @@
       "result": [
         "The ticket gives its triage, as the method gives it: its kind (kind), its class of change (class), the node at which the work enters, the highest asset it reaches (enters), the node at which it ends (ends), and how much of the system it touches (scope); or it says that the ticket cannot be inducted, and why.",
         "The ticket gives the term that carries its work out (term): one line, \"- term: \" and then a term in the graph language's written form, either a reference {\"term\": \"reference\", \"name\": \"<entry>\"} to an entry of the registry this packet lists, or a sequence {\"term\": \"sequence\", \"terms\": [...]} of such references, in the order the work is done. A reference to induct-ticket is an induction entry and names its stretch: {\"term\": \"reference\", \"name\": \"induct-ticket\", \"enters\": \"<node>\", \"ends\": \"<node>\"}.",
-        "The term composes. A state is the ticket, or a node with every node down to it accepted; each entry of the term runs from one state to a later one, as the registry this packet lists gives it, and each ends at the state the next one starts from. The term starts from the state just above the node the work enters at, ends at the node the work ends at, and that state holds: every node down to it is there and accepted. An induction entry runs from the state above the node its stretch enters at to the node its stretch ends at, which is less than the work it lies in.",
-        "Proportion is a choice among terms with the same two ends: of the terms that run from where the work starts to where it ends, the one in proportion to the work is chosen.",
+        "The term composes. Each entry writes the nodes the registry this packet lists gives it, and rests on every node those depend on that it does not write. Each node an entry rests on is written by an entry before it, or else is there, accepted as it now stands, and written by no entry of the term; no node is written twice. The term writes exactly the work: the node the work enters at, the node it ends at, and every node that depends on the first and on which the second depends. An induction entry writes the work of its stretch, from the node it enters at to the node it ends at, which is less than the work it lies in.",
+        "Proportion is a choice among terms that write the same work: of those, the one in proportion to the work is chosen.",
         "So a new product of a few commands is write-specification then write-build; a change that enters at the requirements, write-requirements then write-build; a fault in the code, write-code alone.",
         "Where the run has reached an induction entry, the term is the one the user confirmed with that entry alone replaced by a term for its stretch, and every other line of the ticket is as it was.",
         "Every word the user wrote in the ticket is unchanged."

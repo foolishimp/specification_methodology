@@ -132,8 +132,8 @@ the proof of the work. The proof is the folder itself.
 stdo-builder registry <workspace>
 ```
 
-The graph functions the graph may use, each with where it starts, where it
-ends and what it is for. You may put another graph and registry in place
+The graph functions the graph may use, each with the parts it writes, the
+parts it rests on and what it is for. You may put another graph and registry in place
 of the method's, in `.stdo-builder/graph.json` and
 `.stdo-builder/registry.json`; a run refuses a graph that is not well formed,
 and says why.

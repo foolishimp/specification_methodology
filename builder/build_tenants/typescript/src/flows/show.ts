@@ -21,7 +21,7 @@ import { Git } from "../services/git.js"
 import { EventLog } from "../services/log.js"
 import type { Flow } from "../services/services.js"
 import { logOf } from "./events.js"
-import { boardOf, checkoutOf, lineOf, LINES, open, openWorkspace, recordIn, type Fault, type Opened, type Workspace } from "./workspace.js"
+import { boardOf, checkoutOf, lineOf, LINES, nodes, open, openWorkspace, recordIn, type Fault, type Opened, type Workspace } from "./workspace.js"
 
 const PREFIX = lineOf("")
 
@@ -62,6 +62,6 @@ export const show = (folder: string): Flow<Standing | OpenRefused | { readonly r
             })))))
   })
 
-/** The registry of the governing graph: each graph function by name, with its two ends and what it is for. */
+/** The registry of the governing graph: each graph function by name, with the nodes it writes, what it rests on and what it is for. */
 export const registryOf = (folder: string): Flow<readonly Listed[] | OpenRefused | { readonly refused: readonly Reason[] }, Fault> =>
-  opening(folder, (ws) => end(listing(ws.graph.registry)))
+  opening(folder, (ws) => end(listing(ws.graph.registry, nodes(ws))))

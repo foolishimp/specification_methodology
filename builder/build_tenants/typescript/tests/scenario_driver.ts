@@ -335,7 +335,7 @@ export async function s1ToRequirements(ws: Workspace, fixtures: string): Promise
 /** The answers the user gave in S1, by vector: the induction, and the steps S1's term names (REQ-METHOD-006). */
 export const S1_ASKED = ["induct-ticket", "write-specification", "write-build"]
 
-/** Where the user's answers on the vectors named are recorded: at each node a vector writes, or under the first vector's own name (D147). */
+/** Where the user's answers on the vectors named are recorded: at each node a vector writes, or under the first vector's own name (D159). */
 export const answersOf = (vectors: readonly string[]): readonly string[] => {
   const graph = methodGraph()
   return graph.graph.vectors.filter((v) => vectors.includes(v.name)).flatMap((v) => recordsOf(graph, v)).map((r) => `.stdo-builder/answers/${r}.json`)

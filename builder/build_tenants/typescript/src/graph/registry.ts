@@ -1,24 +1,21 @@
 /**
  * The registry: the published list of named graph functions, one entry for
- * each name, with its two ends, what it is for in one sentence, and its
+ * each name, with the nodes it writes, what it is for in one sentence, and its
  * definition as a term; and, where it declares one, the default term: the
  * term a ticket that carries none is built by (REQ-METHOD-006).
  *
- * Each end is a state of the work: the ticket, or a node, which stands for
- * every node down to it accepted. What an entry writes is the nodes after its
- * source down to its termination; what it needs is that its source holds.
+ * What an entry rests on, its source, is not declared: it is every node the
+ * nodes it writes depend on that it does not write itself (`restsOn`).
  *
  * @uses C5
  * @is REQ-GRAPH-005
  */
-import { isName, TermRefused, type Term } from "./terms.js"
+import { isName, restsOn, TermRefused, type Node, type Term } from "./terms.js"
 
 export interface Entry {
   readonly name: string
-  /** The state the entry starts from: the ticket, or a node. */
-  readonly source: string
-  /** The state it brings the work to: the ticket, or a node. */
-  readonly termination: string
+  /** The nodes it writes, by name. */
+  readonly writes: readonly string[]
   /** What it is for, in one sentence. */
   readonly purpose: string
   readonly definition: Term
@@ -52,15 +49,15 @@ export function definitions(r: Registry): ReadonlyMap<string, Term> {
   return new Map(r.entries.map((entry) => [entry.name, entry.definition]))
 }
 
-/** One entry as the user lists it: its name, its two ends, and what it is for. */
+/** One entry as the user lists it: its name, the nodes it writes, what it rests on, and what it is for. */
 export interface Listed {
   readonly name: string
-  readonly source: string
-  readonly termination: string
+  readonly writes: readonly string[]
+  readonly rests: readonly string[]
   readonly purpose: string
 }
 
-/** The list a user reads, which the registry command gives: each entry's name, its two ends, and what it is for. */
-export function listing(r: Registry): readonly Listed[] {
-  return r.entries.map(({ name, source, termination, purpose }) => ({ name, source, termination, purpose }))
+/** The list a user reads, which the registry command gives: each entry with what it rests on, derived from the nodes of the graph. */
+export function listing(r: Registry, nodes: readonly Node[]): readonly Listed[] {
+  return r.entries.map(({ name, writes, purpose }) => ({ name, writes, rests: restsOn(nodes, writes), purpose }))
 }

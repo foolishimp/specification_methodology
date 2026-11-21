@@ -294,6 +294,6 @@ export const registry = (workspace: string): Promise<Said<readonly Listed[]>> =>
   perform(command(workspace, registryOf, (got): Said<readonly Listed[]> => {
     if ("folder" in got) return { exitCode: 2, words: openWords(workspace, got) }
     if ("refused" in got) return { exitCode: 2, words: `The governing graph is not well formed:\n${reasonsWords(got.refused)}` }
-    const lines = got.map((e) => `- ${e.name}: ${e.purpose}\n  from ${e.source} to ${e.termination}`)
+    const lines = got.map((e) => `- ${e.name}: ${e.purpose}\n  writes ${e.writes.length === 0 ? "no node" : e.writes.join(", ")}; rests on ${e.rests.length === 0 ? "nothing" : e.rests.join(", ")}`)
     return { exitCode: 0, words: [`The registry holds ${got.length} graph function${got.length === 1 ? "" : "s"}:`, ...lines].join("\n"), result: got }
   }))

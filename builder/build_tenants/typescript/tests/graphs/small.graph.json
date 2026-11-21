@@ -2,9 +2,9 @@
   "term": "workflow",
   "nodes": [
     { "name": "brief", "place": "input/brief.md", "state": "written by the user", "given": true },
-    { "name": "draft", "place": "work/draft", "state": "drafted from the brief" },
-    { "name": "final", "place": "work/final", "state": "judged against the brief and accepted by the user" },
-    { "name": "extra", "place": "work/extra", "state": "there where the ticket asks for it" }
+    { "name": "draft", "place": "work/draft", "state": "drafted from the brief", "depends": ["brief"] },
+    { "name": "final", "place": "work/final", "state": "judged against the brief and accepted by the user", "depends": ["draft", "notes"] },
+    { "name": "extra", "place": "work/extra", "state": "there where the ticket asks for it", "depends": ["final"] }
   ],
   "vectors": [
     {

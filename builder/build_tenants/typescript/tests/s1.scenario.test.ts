@@ -21,7 +21,8 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import { execFileSync } from "node:child_process"
 import { readdirSync, readFileSync } from "node:fs"
 import { join } from "node:path"
-import { PROPORTION } from "../src/algorithms/brief.js"
+import { listed as listedNames, PROPORTION } from "../src/algorithms/brief.js"
+import { listing } from "../src/graph/registry.js"
 import { TERM } from "../src/algorithms/passes.js"
 import { RELEASE } from "../src/library/library.js"
 import { answersOf, build, clean, gated, installed, methodGraph, methodVerifies, onMain, placesIn, S1_ASKED, S1_ASSETS, S1_TICKET, s1ToRequirements, temporary, testsPass, until, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
@@ -107,7 +108,7 @@ describe(`S1 Set up and build the smallest product, on ${on}`, () => {
   })
 
   it("every vector of the method's graph that applies is closed", () => {
-    // Acceptance is of a node, whoever wrote it (D147): the six read as closed what the specification and the build accepted, so on main nothing is left.
+    // Acceptance is of a node, whoever wrote it (D159): the six read as closed what the specification and the build accepted, so on main nothing is left.
     const closed = new Set(log.filter((e) => e.event === "vector closed" && e.ticket === ticket).map((e) => e.vector))
     for (const name of S1_ASKED) expect(closed.has(name), `${name} is closed`).toBe(true)
     // On main, with nothing left to build, a run starts no session and is refused.
@@ -208,7 +209,7 @@ describe(`S1 Set up and build the smallest product, on ${on}`, () => {
           // The registry the term may name, each entry once, on one line (D88).
           const listed = starts("- registry: ")
           expect(listed, b).toHaveLength(1)
-          for (const e of methodGraph().registry.entries.filter((x) => x.name !== v.name)) expect(listed[0], `${b}: ${e.name}`).toContain(`${e.name} (from ${e.source} to ${e.termination}): `)
+          for (const e of listing(methodGraph().registry, methodGraph().graph.nodes).filter((x) => x.name !== v.name)) expect(listed[0], `${b}: ${e.name}`).toContain(`${e.name} (writes ${listedNames(e.writes)}; rests on ${e.rests.length === 0 ? "nothing" : listedNames(e.rests)}): `)
           for (const m of v.frames?.work?.method ?? []) expect(said, b).toContain(`- method term ${m.term}: section "${m.section}" of ${m.file} in the method release.`)
         }
       }

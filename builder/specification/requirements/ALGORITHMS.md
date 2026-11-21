@@ -36,22 +36,26 @@ From: product definition, the term "Content identity"; intent, guard rail 5.
 
 ### REQ-ALG-002 `well_formed : {graph, registry} → yes, or the reasons`
 
-Yes when all of these hold: every vector carries out an entry whose ends are
-states of its workflow, every vector but the first writes at least one node
-and none a given one, and the vectors of an inner workflow, in order, run
-between the two ends of the vector that carries it out; no vector of an inner
-workflow that ends where the vector holding it ends declares an evaluation
-where that vector does, or a decision where that vector does
-(REQ-GRAPH-006); no two nodes and no two vectors of the graph, inner
-workflows included, have the same name; no asset's place lies inside
+Yes when all of these hold: every node a node depends on is declared, and no
+node depends on itself, directly or through other nodes (REQ-GRAPH-003);
+every vector carries out an entry of the registry and writes the nodes that
+entry writes; the first vector writes none, and every other writes at least
+one and no given one, and ends at the one of them that depends on every other
+node it writes and every node it rests on; the vectors of an inner workflow
+compose from what the vector holding it rests on and write exactly what it
+writes; no vector of an inner workflow that ends where the vector holding it
+ends declares an evaluation where that vector does, or a decision where that
+vector does (REQ-GRAPH-006); no two nodes and no two vectors of the graph,
+inner workflows included, have the same name; no asset's place lies inside
 another's (REQ-GRAPH-003); every check says what runs it; every graph
-function named is in the registry, each entry's ends are the ticket or a node
-of the graph, and the definition of each entry no vector carries out names
-only entries of the registry and runs between its ends (REQ-GRAPH-005);
-every term is one the graph language has (REQ-GRAPH-001), and the registry's
-default term denotes vectors of the graph and composes (REQ-METHOD-006); at
-most one vector is the first vector for a ticket, and it runs from the ticket
-to the ticket.
+function named is in the registry, each entry writes nodes of the graph, and
+the definition of each entry no vector carries out names only entries of the
+registry, composes from what the entry rests on and writes exactly what it
+writes (REQ-GRAPH-005); every term is one the graph language has
+(REQ-GRAPH-001); the registry's default term, or where it declares none the
+vectors of the graph but the first, each after those that write what it
+rests on, denotes vectors of the graph and composes (REQ-METHOD-006); and at
+most one vector is the first vector for a ticket.
 
 Laws:
 
@@ -86,10 +90,10 @@ Laws:
 
 - No session's own report is a check.
 - A check may read the verdict of an evaluation, or the user's answer. Each
-  stands only for the content identities it was given on: those of every
-  node down to the node it accepts and, at a vector a ticket enters by, of
-  the branch's ticket without its term, so a new term alone does not reopen
-  it. On changed content it counts as absent.
+  stands only for the content identities it was given on: those of the node
+  it accepts and of the nodes that node depends on and, at a vector a ticket
+  enters by, of the branch's ticket without its term, so a new term alone
+  does not reopen it. On changed content it counts as absent.
 - A check gives the same result on the same content. Its result may be used
   again for exactly that content, and for no other.
 - Who or what wrote an asset makes no difference. An answer or a verdict
@@ -109,7 +113,7 @@ rail 3.
 A vector that applies is open when `passes` does not say yes for it on the
 workspace as it is now. Otherwise it is closed.
 
-`changed` is the set of nodes down to the vector's source, with the branch's ticket
+`changed` is the set of nodes the vector rests on, with the branch's ticket
 without its term at a vector the ticket enters by, whose content identity
 differs from the one the vector's verdict was given on, or its answer where
 it declares no evaluation. Where it has neither yet, `changed` is empty.
@@ -138,11 +142,12 @@ there is none to read, for the simplest ticket and on main, the method's
 default term (REQ-METHOD-006).
 
 `next` is the first of the vectors that take part, in the order of the term
-in force, that applies and is open. A vector whose condition cannot be run
-holds up those after it.
+in force, that applies and is open; within an inner workflow, in an order in
+which each vector comes after those that write what it rests on. A vector
+whose condition cannot be run holds up those after it.
 
-The first vector for a ticket (REQ-FLOW-004) runs from the ticket to the
-ticket: it adds to the branch's ticket what the graph declares. While it is
+The first vector for a ticket (REQ-FLOW-004) writes no node: it adds to the
+branch's ticket what the graph declares. While it is
 open it is `next`, before any other vector. It takes no part for the simplest
 ticket.
 
@@ -156,9 +161,9 @@ Acceptance:
 - For a ticket confirmed at the code with the code alone as its term, on a
   built product, `next` never returns a vector that writes the intent, the
   product definition, the requirements or the design.
-- For a ticket confirmed at the design with the build as its term, on a
-  built product, `next` never returns a vector that writes the intent, the
-  product definition or the requirements.
+- For a ticket confirmed at the design with the design and then the code as
+  its term, on a built product, `next` never returns a vector that writes the
+  intent, the product definition, the requirements or the tests.
 
 From: intent, guard rail 1 and outcome 2; intent, model, "The graph fixes where
 the agent can be in the work and where it can go next."
@@ -196,7 +201,8 @@ to do its work. It holds:
   `changed`, where what the checks last found is kept, where the findings of a
   verdict of no that stands are kept, and where the user's answer of no is
   kept. For inducting a ticket, each entry of the registry its term may name,
-  the induction's own among them, with its two ends and its purpose; and where the run has reached an induction entry, its stretch,
+  the induction's own among them, with the nodes it writes, what it rests on
+  and its purpose; and where the run has reached an induction entry, its stretch,
   that the term written is the confirmed one with that entry alone replaced,
   and where the ticket as the user confirmed it is kept, by the identity git
   holds it under. For an asset that collided (REQ-ALG-013): the commit that holds main's
@@ -252,9 +258,9 @@ Acceptance:
   brief holds each check of its vector in its exact form.
 - The brief for inducting a ticket names, for the ticket's kind, its class and
   the triage, the file and the section of the method release that state them.
-  It lists each entry of the registry the term may name, with its two ends
-  and when it fits, and gives the check of the term in its
-  form. Where the run has reached an induction entry, it names the stretch.
+  It lists each entry of the registry the term may name, with the nodes it
+  writes, what it rests on and when it fits, and gives the check of the term
+  in its form, with the nodes each node depends on. Where the run has reached an induction entry, it names the stretch.
 - The brief is sufficient. After the evaluation of the code says no, the
   brief for the code names where its findings are. The brief for the tests
   gives the command the code's check runs them by, and the folder it is run

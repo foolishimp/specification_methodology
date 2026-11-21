@@ -63,7 +63,7 @@ const RunShape = oneOf([
   record({ kind: literal("traced"), pattern: text, from: text, into: text, deferred: text, others: optional(list(text)) })
 ])
 const CheckShape = record({ name: text, run: RunShape })
-const NodeShape = record({ name: text, place: text, state: text, given: optional(literal(true)) })
+const NodeShape = record({ name: text, place: text, state: text, depends: optional(list(text)), given: optional(literal(true)) })
 const FrameShape = record({ name: text, revision: count, method: optional(list(record({ term: text, file: text, section: text }))) })
 const VectorShape: Shape<WrittenVector> = record({
   name: text,
@@ -86,7 +86,7 @@ const TermShape: Shape<WrittenTerm> = oneOf([
 ])
 const RegistryShape = record({
   entries: list(
-    record({ name: text, source: text, termination: text, purpose: text, definition: TermShape })
+    record({ name: text, writes: list(text), purpose: text, definition: TermShape })
   ),
   default: optional(TermShape)
 })

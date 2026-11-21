@@ -12,7 +12,7 @@ import { readdirSync, readFileSync } from "node:fs"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { describe, expect, it } from "vitest"
-import { well_formed } from "../src/algorithms/well_formed.js"
+import { placedOf, well_formed } from "../src/algorithms/well_formed.js"
 import { definitionOf, systemPlaces } from "../src/flows/setup.js"
 import { placesNamedIn } from "../src/flows/workspace.js"
 import { listing } from "../src/graph/registry.js"
@@ -214,26 +214,29 @@ describe("REQ-GRAPH-004 a graph is data", () => {
 describe("REQ-GRAPH-005 every named graph function is listed in the registry", () => {
   it("acceptance: no two entries have the same name", () => {
     const r = readRegistry(
-      '{"entries":[{"name":"a","source":"the ticket","termination":"the ticket","purpose":"One.","definition":{"term":"session"}},{"name":"a","source":"the ticket","termination":"the ticket","purpose":"Two.","definition":{"term":"session"}}]}'
+      '{"entries":[{"name":"a","writes":[],"purpose":"One.","definition":{"term":"session"}},{"name":"a","writes":[],"purpose":"Two.","definition":{"term":"session"}}]}'
     )
     expect("faults" in r && r.faults.map((f) => f.fault)).toEqual(["registry"])
   })
   it("acceptance: from the list alone, a person can say what each graph function is for", () => {
-    const blank = readRegistry('{"entries":[{"name":"a","source":"the ticket","termination":"the ticket","purpose":" ","definition":{"term":"session"}}]}')
+    const blank = readRegistry('{"entries":[{"name":"a","writes":[],"purpose":" ","definition":{"term":"session"}}]}')
     expect("faults" in blank).toBe(true)
     const r = readRegistry(text("src", "method", "registry.json"))
     if ("faults" in r) throw new Error("registry")
-    for (const entry of listing(r.registry)) {
-      expect(Object.keys(entry)).toEqual(["name", "source", "termination", "purpose"])
+    const listed = listing(r.registry, graphOf(text("src", "method", "graph.json")).nodes)
+    // What each entry rests on is derived from the nodes it writes: the build rests on the requirements, the specification on nothing but the ticket.
+    expect(listed.filter((e) => ["write-specification", "write-build"].includes(e.name)).map((e) => [e.name, e.rests])).toEqual([["write-specification", []], ["write-build", ["requirements"]]])
+    for (const entry of listed) {
+      expect(Object.keys(entry)).toEqual(["name", "writes", "rests", "purpose"])
       expect(entry.purpose.endsWith(".")).toBe(true)
     }
     expect(writeRegistry(r.registry)).toBe(text("src", "method", "registry.json"))
   })
-  it("acceptance: an entry with an end that is neither a node of the governing graph nor the ticket is refused", () => {
+  it("acceptance: an entry that writes what is no node of the governing graph is refused", () => {
     const registry = JSON.parse(text("src", "method", "registry.json")) as { entries: { name: string }[] }
-    const wrong = { ...registry, entries: registry.entries.map((e) => (e.name === "induct-ticket" ? { ...e, termination: "the ticket, inducted" } : e)) }
+    const wrong = { ...registry, entries: registry.entries.map((e) => (e.name === "induct-ticket" ? { ...e, writes: ["the ticket"] } : e)) }
     const v = well_formed(text("src", "method", "graph.json"), JSON.stringify(wrong))
-    expect("no" in v && v.no).toEqual([{ rule: "registry", where: "registry entry 'induct-ticket'", says: "names 'the ticket, inducted', which is no node of the graph and not the ticket" }])
+    expect("no" in v && v.no).toEqual([{ rule: "registry", where: "registry entry 'induct-ticket'", says: "writes 'the ticket', which is no node of the graph" }])
   })
   it("the registry's default term is read and written with it, and one that denotes nothing, or names the first vector, is refused", () => {
     const registry = JSON.parse(text("src", "method", "registry.json")) as Record<string, unknown>
@@ -253,9 +256,9 @@ describe("REQ-GRAPH-005 every named graph function is listed in the registry", (
 describe("REQ-GRAPH-006 what is run in a vector's place", () => {
   const r = readRegistry(JSON.stringify({
     entries: [
-      { name: "one", source: "the ticket", termination: "x", purpose: "One session.", definition: { term: "session" } },
-      { name: "alias", source: "the ticket", termination: "x", purpose: "Another name for one.", definition: { term: "reference", name: "one" } },
-      { name: "steps", source: "the ticket", termination: "x", purpose: "A workflow of no vectors' own here.", definition: { term: "workflow", nodes: [], vectors: [{ name: "inner", result: [], checks: [], function: { term: "reference", name: "one" } }] } }
+      { name: "one", writes: ["x"], purpose: "One session.", definition: { term: "session" } },
+      { name: "alias", writes: ["x"], purpose: "Another name for one.", definition: { term: "reference", name: "one" } },
+      { name: "steps", writes: ["x"], purpose: "A workflow of no vectors' own here.", definition: { term: "workflow", nodes: [], vectors: [{ name: "inner", result: [], checks: [], function: { term: "reference", name: "one" } }] } }
     ]
   }))
   if ("faults" in r) throw new Error(JSON.stringify(r.faults))
@@ -287,7 +290,7 @@ describe("the laws of the terms a ticket carries (REQ-METHOD-006; CALCULUS.md se
     ...(JSON.parse(registryText) as object),
     entries: [
       ...(JSON.parse(registryText) as { entries: unknown[] }).entries,
-      { name: "write-whole", source: "the ticket", termination: "code", purpose: "The specification and then the build.", definition: { term: "sequence", terms: [{ term: "reference", name: "write-specification" }, { term: "reference", name: "write-build" }] } }
+      { name: "write-whole", writes: ["intent", "product", "requirements", "design", "tests", "code"], purpose: "The specification and then the build.", definition: { term: "sequence", terms: [{ term: "reference", name: "write-specification" }, { term: "reference", name: "write-build" }] } }
     ]
   })
   const v = well_formed(graphText, aliased)
@@ -343,20 +346,32 @@ describe("the laws of the terms a ticket carries (REQ-METHOD-006; CALCULUS.md se
     return { ...s, vectors: new Map([...s.vectors, [first?.name ?? "", { checks: new Map(first?.checks.map((c) => [c.name, { result: "yes" as const }])), answer: { says: "yes" as const, on: new Map([["the ticket", identity]]) } }]]) }
   }
 
-  it("T3: of the 720 orders of the six from the intent to the code, on an empty workspace and on a built one, only the graph's order composes", () => {
+  /** What each of the six writes, and what it rests on, by name. */
+  const arrows = new Map(method.graph.vectors.map((x) => [x.name, placedOf(method, x)]))
+  /** Each entry comes after the entries that write what it rests on. */
+  const respects = (order: readonly string[]): boolean =>
+    order.every((n, i) => (arrows.get(n)?.rests ?? []).every((r) => order.slice(0, i).some((m) => arrows.get(m)?.writes.includes(r))))
+  it("T3: of the 720 orders of the six from the intent to the code, on an empty workspace and on a built one, exactly those that respect the edges compose: the tests come before the design or after it", () => {
+    const lawful = orders(SIX).filter(respects)
+    expect(lawful).toEqual([SIX, ["write-intent", "write-product", "write-requirements", "write-tests", "write-design", "write-code"]])
     for (const workspace of [empty, built(method, ticket)]) {
       const composing = orders(SIX).filter((order) => composes(method, fields(order), workspace).result === "yes")
-      expect(composing).toEqual([SIX])
+      expect(composing).toEqual(lawful)
     }
   })
-  it("T3 on a built workspace: the terms that compose from the state above where the work enters to where it ends are well formed", () => {
+  it("T3 on a built workspace: the terms that compose on what is accepted and write exactly the work from where it enters to where it ends are well formed", () => {
     const at = (enters: string) => built(method, { ...ticket, enters })
     for (const [term, enters, ends] of [
       [["write-requirements", "write-build"], "requirements", "code"],
       [["write-requirements", "write-design", "write-tests", "write-code"], "requirements", "code"],
-      [["write-build"], "design", "code"],
+      [["write-requirements", "write-tests", "write-design", "write-code"], "requirements", "code"],
+      // A change that enters at the design and ends at the code writes the design and the code, and rests on the tests as they are (D161).
+      [["write-design", "write-code"], "design", "code"],
+      [["write-tests", "write-code"], "tests", "code"],
+      [["write-design"], "design", "design"],
       [["write-code"], "code", "code"],
       [["write-whole"], "intent", "code"],
+      [["write-intent", "write-product", "write-requirements"], "intent", "requirements"],
       [["write-product", "write-requirements"], "product", "requirements"]
     ] as const) expect(composes(method, fields(term, enters, ends), at(enters)), term.join(" ")).toEqual({ result: "yes" })
   })
@@ -369,31 +384,46 @@ describe("the laws of the terms a ticket carries (REQ-METHOD-006; CALCULUS.md se
       [["write-code", "write-intent"], "intent", "code"],
       [["write-code", "write-tests"], "tests", "code"],
       [["write-specification", "write-build"], "intent", "design"],
-      [["write-whole"], "intent", "requirements"]
+      [["write-whole"], "intent", "requirements"],
+      // The build writes the tests, which the work from the design to the code does not hold (D161).
+      [["write-build"], "design", "code"],
+      [["write-design", "write-tests", "write-code"], "design", "code"],
+      [["write-intent", "write-intent"], "intent", "intent"]
     ] as const) expect(composes(method, fields(term, enters, ends), at(enters)).result, term.join(" ")).toBe("no")
-    // Where one entry's termination is not the next one's source, the finding says so, once.
-    expect(composes(method, fields(["write-requirements", "write-code"], "requirements"), at("requirements")).found).toBe("write-requirements ends at requirements, and write-code starts from tests")
-    expect(composes(method, fields(["write-specification", "write-build"], "intent", "design"), at("intent")).found).toBe("the work ends at design, and write-build ends at code")
+    // An entry that needs a node written only after it: the finding names the entry and the node, once.
+    expect(composes(method, fields(["write-code", "write-tests"], "tests"), at("tests")).found).toBe("write-code needs tests, which is neither accepted nor written before it")
+    expect(composes(method, fields(["write-intent", "write-intent"], "intent", "intent"), at("intent")).found).toBe("write-intent writes intent, which an entry before it writes")
+    // A term that composes and does not write the work, or writes beyond it, is refused by what it misses or what lies outside.
+    expect(composes(method, fields(["write-requirements", "write-code"], "requirements"), at("requirements")).found).toBe("no entry of the term writes design, which the work from requirements to code covers; no entry of the term writes tests, which the work from requirements to code covers")
+    expect(composes(method, fields(["write-build"], "design"), at("design")).found).toBe("write-build writes tests, which lies outside the work from design to code")
+    expect(composes(method, fields(["write-code"], "code", "intent"), at("code")).found).toBe("the work ends at intent, which neither is code nor depends on it")
   })
   it("T5: a term well formed on an induction entry's stretch, put in the entry's place, leaves the whole term well formed, and the run steps on what the whole then denotes", () => {
     // A workspace on which the entries before every stretch stand: built, and accepted after the ticket was inducted.
     const workspace = acceptedOn(method, built(method, ticket))
     const order = ["intent", "product", "requirements", "design", "tests", "code"]
     const single = new Map(SIX.map((name, i) => [order[i] ?? "", name]))
-    // An induction entry is never a term's first entry (R2), so every stretch but those that enter at the intent.
-    const stretches = order.flatMap((s, i) => order.slice(i).map((e) => [s, e] as const)).filter(([s]) => s !== "intent")
+    /** Every node a node depends on, directly or through others. */
+    const below = (n: string): readonly string[] => {
+      const direct = method.graph.nodes.find((x) => x.name === n)?.depends ?? []
+      return [...new Set([...direct, ...direct.flatMap(below)])]
+    }
+    /** The work from `a` to `b`: those two and every node that depends on the first and on which the second depends. */
+    const work = (a: string, b: string): readonly string[] => order.filter((n) => n === a || n === b || (below(b).includes(n) && below(n).includes(a)))
+    // Every stretch of the graph: its end is where it enters or depends on it. An induction entry is never a term's first entry (R2), so none enters at the intent.
+    const stretches = order.flatMap((a) => order.filter((b) => b === a || below(b).includes(a)).map((b) => [a, b] as const)).filter(([a]) => a !== "intent")
     const entries = ["write-specification", "write-build", "write-whole", ...SIX]
     let held = 0
     for (const [s, e] of stretches) {
-      const from = order.indexOf(s)
-      const to = order.indexOf(e)
-      const before = order.slice(0, from).map((n) => reference(single.get(n) ?? ""))
-      const after = order.slice(to + 1).map((n) => reference(single.get(n) ?? ""))
+      const inside = work(s, e)
+      // Before the entry, the single writers of every node the stretch rests on; after it, those of every other node.
+      const before = order.filter((n) => !inside.includes(n) && inside.some((m) => below(m).includes(n)))
+      const after = order.filter((n) => !inside.includes(n) && !before.includes(n))
       const entry = reference("induct-ticket", { enters: s, ends: e })
-      const outer = sequence([...before, entry, ...after])
+      const outer = sequence([...before.map((n) => reference(single.get(n) ?? "")), entry, ...after.map((n) => reference(single.get(n) ?? ""))])
       expect(composes(method, termFields(outer), workspace), `${s} to ${e}`).toEqual({ result: "yes" })
-      // Every term of at most three entries, and of at most two where one is an induction entry over a stretch inside this one; one that begins with an induction entry is refused on its own (R2).
-      const inner = stretches.filter(([a, b]) => order.indexOf(a) >= from && order.indexOf(b) <= to && !(a === s && b === e)).map(([a, b]) => reference("induct-ticket", { enters: a, ends: b }))
+      // Every term of at most three entries, and of at most two where one is an induction entry over a stretch whose work lies inside this one; one that begins with an induction entry is refused on its own (R2).
+      const inner = stretches.filter(([a, b]) => !(a === s && b === e) && work(a, b).every((n) => inside.includes(n))).map(([a, b]) => reference("induct-ticket", { enters: a, ends: b }))
       const plain = entries.map((n) => reference(n))
       const candidates = [
         ...plain.map((x) => [x]),
@@ -406,18 +436,18 @@ describe("the laws of the terms a ticket carries (REQ-METHOD-006; CALCULUS.md se
         const r = sequence(parts)
         if (composes(method, termFields(r, s, e), workspace).result !== "yes") continue
         held++
-        const whole = sequence([...before, r, ...after])
+        const whole = sequence([...before.map((n) => reference(single.get(n) ?? "")), r, ...after.map((n) => reference(single.get(n) ?? ""))])
         const shown = writeTerm(whole)
         expect(composes(method, termFields(whole), workspace), shown).toEqual({ result: "yes" })
         // The framework's check of the substitution says the same, on the ticket changed since the user confirmed the outer term.
         expect(composes(method, termFields(whole), confirmed(workspace, "t0"), { fields: termFields(outer), asked: "a1" }), shown).toEqual({ result: "yes" })
         // What the whole denotes is the entries before, those of the term put in, and those after, in that order (T1).
-        expect(names(whole), shown).toEqual([...before.flatMap(names), ...names(r), ...after.flatMap(names)])
+        expect(names(whole), shown).toEqual([...before.flatMap((n) => names(reference(single.get(n) ?? ""))), ...names(r), ...after.flatMap((n) => names(reference(single.get(n) ?? "")))])
       }
-      // The reverse control: the same term put at the end, out of the entry's place, breaks the whole wherever the stretch is not the last.
-      if (to < order.length - 1) {
-        const r = sequence([reference(single.get(s) ?? ""), ...order.slice(from + 1, to + 1).map((n) => reference(single.get(n) ?? ""))])
-        expect(composes(method, termFields(sequence([...before, ...after, r])), workspace).result, `${s} to ${e} at the end`).toBe("no")
+      // The reverse control: the same term put at the end, out of the entry's place, breaks the whole wherever a node after the stretch depends on it.
+      if (after.length > 0) {
+        const r = sequence(inside.map((n) => reference(single.get(n) ?? "")))
+        expect(composes(method, termFields(sequence([...[...before, ...after].map((n): Term => reference(single.get(n) ?? "")), r])), workspace).result, `${s} to ${e} at the end`).toBe("no")
       }
     }
     expect(held).toBeGreaterThan(stretches.length)
@@ -436,10 +466,18 @@ describe("the laws of the terms a ticket carries (REQ-METHOD-006; CALCULUS.md se
       expect(next(method, at)?.name, writeTerm(whole)).toBe(first)
     }
   })
-  it("T3 on a built workspace: the state the work starts from holds only where every vector that ends at it or before it passes, not where its nodes are merely there", () => {
+  it("T3 on a built workspace: a node an entry rests on is accepted only where every vector that ends at it passes, not where it is merely there", () => {
     const changed = built(method, { ...ticket, enters: "design" }, { requirements: "requirements-2" })
     expect(changed.identities.has("requirements")).toBe(true)
-    expect(composes(method, fields(["write-build"], "design"), changed).found).toBe("the work starts from requirements, which does not hold: the user has not accepted requirements as it now stands; enter at requirements")
+    // The tests rest on the requirements too, so they stand no longer either: each node is said once, at the first entry that needs it.
+    expect(composes(method, fields(["write-design", "write-code"], "design"), changed).found).toBe([
+      "write-design needs requirements, which is neither accepted nor written before it: the user has not accepted requirements as it now stands; enter at requirements",
+      "write-code needs tests, which is neither accepted nor written before it: the user has not accepted requirements as it now stands; enter at requirements"
+    ].join("; "))
+    // Where a node it depends on is not accepted either, the work enters there.
+    const deeper = composes(method, fields(["write-design", "write-code"], "design"), built(method, { ...ticket, enters: "design" }, { product: "product-2", requirements: "requirements-2" })).found
+    expect(deeper?.split("; ")[0]).toBe("write-design needs requirements, which is neither accepted nor written before it: the user has not accepted product as it now stands")
+    expect(deeper?.split("; ")[1]).toBe("enter at product")
     expect(composes(method, fields(["write-requirements", "write-build"], "requirements"), built(method, { ...ticket, enters: "requirements" }, { requirements: "requirements-2" }))).toEqual({ result: "yes" })
   })
 })
