@@ -26,7 +26,7 @@ import { fieldsOf } from "../kit/field_lines.js"
 import { anything, count, list, literal, names, oneOf, optional, read, record, text, write } from "../kit/lossless_encoding.js"
 import { namedPlaces, pathsOf, type Node, type Vector } from "../graph/terms.js"
 import { nodesOf, vectorsOf } from "../graph/walk.js"
-import type { Board, CheckResult, Given, Snapshot, TicketOnBoard, VectorFacts } from "../algorithms/facts.js"
+import type { Board, CheckResult, Given, Recorded, Snapshot, TicketOnBoard, VectorFacts } from "../algorithms/facts.js"
 import type { Release } from "../algorithms/brief.js"
 import type { FrameworkPlaces } from "../algorithms/trespass.js"
 import { well_formed, type Reason, type WellFormed } from "../algorithms/well_formed.js"
@@ -86,7 +86,7 @@ export const checkoutOf = (root: string, ticket: string): string => at(root, che
 export const seenFrom = (ticket: string | undefined, path: string): string => (ticket === undefined ? path : `${checkoutPlace(ticket)}/${path}`)
 export const ticketPath = (lane: Lane, ticket: string): string => `${PLACES.lanes[lane]}/${ticket}.md`
 export const holdOf = (root: string, ticket: string): string => at(root, `${PLACES.holds}/${ticket}`)
-/** Where an answer, and the identities a verdict was given on, are recorded at a node, or under the first vector's own name (D159). */
+/** Where an answer, and the identities a verdict was given on, are recorded at a node, or under the first vector's own name (D164). */
 export const answerPath = (record: string): string => `${PLACES.answers}/${record}.json`
 export const givenPath = (record: string): string => `${PLACES.given}/${record}.json`
 export const foundPath = (vector: string): string => `${PLACES.found}/${vector}.md`
@@ -221,16 +221,15 @@ const CheckShape = record({ result: TriShape, found: optional(text) })
 const GivenOnShape = record({ says: oneOf([literal("yes"), literal("no"), literal("cannot")]), on: names(text), at: optional(text) })
 const SnapshotShape = record({
   identities: names(text),
-  ticket: oneOf([literal("simplest"), record({ path: text, identity: text, asked: optional(text), enters: optional(text), term: optional(list(text)), inducting: optional(record({ enters: text, ends: text })) })]),
+  ticket: oneOf([literal("simplest"), record({ path: text, identity: text, asked: optional(text), enters: optional(text), term: optional(list(text)), inducting: optional(record({ enters: text, ends: text, bound: optional(literal(true)) })) })]),
   vectors: names(record({
     checks: names(CheckShape),
     condition: optional(TriShape),
     asks: optional(TriShape),
-    verdict: optional(GivenOnShape),
-    answer: optional(GivenOnShape),
     found: optional(text),
     composes: optional(CheckShape)
-  }))
+  })),
+  records: optional(names(record({ verdict: optional(GivenOnShape), answer: optional(GivenOnShape) })))
 })
 type Written = typeof SnapshotShape.Type
 type WrittenGiven = typeof GivenOnShape.Type
@@ -240,7 +239,7 @@ const givenWritten = (g: Given): WrittenGiven => ({ says: g.says, on: Object.fro
 const givenOf = (g: WrittenGiven): Given => ({ says: g.says, on: new Map(Object.entries(g.on)), ...(g.at === undefined ? {} : { at: g.at }) })
 
 /** The one written form of a snapshot of a checkout. */
-export const snapshotText = (s: Snapshot): string =>
+const snapshotText = (s: Snapshot): string =>
   write(SnapshotShape, {
     identities: Object.fromEntries(s.identities),
     ticket: s.ticket === "simplest"
@@ -251,17 +250,21 @@ export const snapshotText = (s: Snapshot): string =>
         ...(s.ticket.asked === undefined ? {} : { asked: s.ticket.asked }),
         ...(s.ticket.enters === undefined ? {} : { enters: s.ticket.enters }),
         ...(s.ticket.term === undefined ? {} : { term: s.ticket.term }),
-        ...(s.ticket.inducting === undefined ? {} : { inducting: { enters: s.ticket.inducting.enters, ends: s.ticket.inducting.ends } })
+        ...(s.ticket.inducting === undefined ? {} : { inducting: { enters: s.ticket.inducting.enters, ends: s.ticket.inducting.ends, ...(s.ticket.inducting.bound === true ? { bound: true as const } : {}) } })
       },
     vectors: Object.fromEntries([...s.vectors].map(([name, f]) => [name, {
       checks: Object.fromEntries([...f.checks].map(([check, c]) => [check, checkWritten(c)])),
       ...(f.condition === undefined ? {} : { condition: f.condition }),
       ...(f.asks === undefined ? {} : { asks: f.asks }),
-      ...(f.verdict === undefined ? {} : { verdict: givenWritten(f.verdict) }),
-      ...(f.answer === undefined ? {} : { answer: givenWritten(f.answer) }),
       ...(f.found === undefined ? {} : { found: f.found }),
       ...(f.composes === undefined ? {} : { composes: checkWritten(f.composes) })
-    }]))
+    }])),
+    ...(s.records === undefined ? {} : {
+      records: Object.fromEntries([...s.records].map(([at, r]) => [at, {
+        ...(r.verdict === undefined ? {} : { verdict: givenWritten(r.verdict) }),
+        ...(r.answer === undefined ? {} : { answer: givenWritten(r.answer) })
+      }]))
+    })
   } satisfies Written)
 
 /** The snapshot a record holds, or undefined where reading refuses it. */
@@ -276,11 +279,15 @@ export const snapshotOf = (written: string): Snapshot | undefined => {
       checks: new Map(Object.entries(f.checks)),
       ...(f.condition === undefined ? {} : { condition: f.condition }),
       ...(f.asks === undefined ? {} : { asks: f.asks }),
-      ...(f.verdict === undefined ? {} : { verdict: givenOf(f.verdict) }),
-      ...(f.answer === undefined ? {} : { answer: givenOf(f.answer) }),
       ...(f.found === undefined ? {} : { found: f.found }),
       ...(f.composes === undefined ? {} : { composes: f.composes })
-    }]))
+    }])),
+    ...(w.records === undefined ? {} : {
+      records: new Map(Object.entries(w.records).map(([at, r]): [string, Recorded] => [at, {
+        ...(r.verdict === undefined ? {} : { verdict: givenOf(r.verdict) }),
+        ...(r.answer === undefined ? {} : { answer: givenOf(r.answer) })
+      }]))
+    })
   }
 }
 
@@ -368,7 +375,7 @@ export const placesNamedIn = (definition: string): ReadonlyMap<string, readonly 
 }
 
 /** The method release the definition file selects: `constitution.stdo.basis`, its `uri` and `manifest_sha256`, read as any value (D73, D89); none where it names none. */
-export const releaseNamedIn = (definition: string): Release | undefined => {
+const releaseNamedIn = (definition: string): Release | undefined => {
   const got = read(anything, definition)
   const field = (value: unknown, name: string): unknown =>
     typeof value === "object" && value !== null && !Array.isArray(value) ? new Map(Object.entries(value)).get(name) : undefined

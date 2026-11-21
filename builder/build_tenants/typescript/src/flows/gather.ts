@@ -1,20 +1,20 @@
 /**
  * Gathering the facts of one checkout as it is now, for the algorithms: the
  * content identity of each asset (C1, through the git service), the branch's
- * ticket, and for each vector its checks, its condition, the condition of its
- * decision, its verdict and its answer with the identities each was given on.
- * The vectors read are those that take part, and those whose outcomes the
- * check of the ticket's term reads; that check is worked out last, on what was
- * read (REQ-METHOD-006). The ticket's identity is read whole, and without its
- * term lines (D141).
+ * ticket, for each vector that takes part its checks, its condition and the
+ * condition of its decision, and at each node, and under the first vector's
+ * name, the verdict and the answer recorded there with the identities each was
+ * given on. The check of the ticket's term is worked out last, on what was read
+ * (REQ-METHOD-006). The ticket's identity is read whole, and without its term
+ * lines (D141).
  *
  * Where the ticket changed since the user confirmed its induction, the change
  * is the user's unless the session bound to a stretch of the confirmed term
  * made it (REQ-FLOW-004): the last reading of the checkout, its record, was
- * bound to a stretch, and the ticket is as that reading found it, or this
- * reading follows a working session of the same step. Only then
- * is the text then confirmed read by its identity (C1), with the identity of
- * that text without its term. The flows decide nothing here; they hand the
+ * bound to a stretch, and the ticket is as that reading found it, or a session
+ * bound to the stretch was started after it and has not been judged (D165).
+ * Only then is the text then confirmed read by its identity (C1), with the
+ * identity of that text without its term. The flows decide nothing here; they hand the
  * snapshot to the algorithms. Nothing is taken from the event log (guard
  * rail 3).
  *
@@ -30,9 +30,9 @@ import { read } from "../kit/lossless_encoding.js"
 import type { Identities } from "../kit/content_addressing.js"
 import { MINUTES, pathsOf, type Vector } from "../graph/terms.js"
 import { takesPart } from "../algorithms/applies.js"
-import type { Given, Snapshot, VectorFacts } from "../algorithms/facts.js"
+import type { Given, Recorded, Snapshot, VectorFacts } from "../algorithms/facts.js"
 import { identity } from "../algorithms/identity.js"
-import { composes, confirmedOn, inducting, readsFor, recordOf, recordsOf, termOf, type Confirmed } from "../algorithms/passes.js"
+import { composes, confirmedOn, inducting, recordsOf, termOf, type Confirmed } from "../algorithms/passes.js"
 import { placedOf } from "../algorithms/well_formed.js"
 import { Checks, type Ran, type Site } from "../services/checks.js"
 import { Files } from "../services/files.js"
@@ -146,12 +146,7 @@ interface Read {
   readonly results: readonly (readonly [string, Ran])[]
 }
 
-/**
- * `afterSession` is true for a reading that follows a working session of the
- * same step: a change to the ticket since the last reading is then that
- * session's.
- */
-export const gather = (ws: Workspace, here: Here, afterSession?: boolean): Flow<Gathered, Fault> =>
+export const gather = (ws: Workspace, here: Here): Flow<Gathered, Fault> =>
   using(Files, (files) =>
     using(Checks, (checks) =>
       using(Questions, (questions) =>
@@ -162,18 +157,17 @@ export const gather = (ws: Workspace, here: Here, afterSession?: boolean): Flow<
             const ticket = ticketOf(ws, here, tree, fields, asked)
             const bare: Snapshot = { identities, ticket, vectors: new Map() }
             return decide(ticket === "simplest" || first === undefined ? end(undefined) : questions.answerAt(at(here.folder, answerPath(first.name))), (answer) => {
-              const on = answer === undefined || first === undefined ? undefined : confirmedOn(ws.graph, { ...bare, vectors: new Map([[first.name, { checks: new Map(), answer: givenOf(answer, answerPath(first.name)) }]]) })
-              // Who changed the ticket since the user confirmed it: the session bound to a stretch, where the last reading was so bound and found the ticket as it is, or its session has just returned; otherwise the user (REQ-FLOW-004).
+              const on = answer === undefined || first === undefined ? undefined : confirmedOn(ws.graph, { ...bare, records: new Map([[first.name, { answer: givenOf(answer, answerPath(first.name)) }]]) })
+              // Who changed the ticket since the user confirmed it: the session bound to a stretch, where the last reading was so bound and found the ticket as it is, or a session bound to it was started after that reading and not judged; otherwise the user (REQ-FLOW-004).
               return decide(on === undefined ? end(undefined) : recordIn(here.folder), (last): Flow<Gathered, Fault> => {
                 const bound = ticket !== "simplest" && last !== undefined && last.ticket !== "simplest" && last.ticket.inducting !== undefined &&
-                  (afterSession === true || last.ticket.identity === ticket.identity)
+                  (last.ticket.inducting.bound === true || last.ticket.identity === ticket.identity)
                 // The ticket as the user last confirmed its induction, read by its identity (C1, REQ-METHOD-006).
                 return decide(on === undefined || !bound ? end(undefined) : git.textOf(here.folder, on), (confirmedText): Flow<Gathered, Fault> =>
                 decide(confirmedText === undefined ? end(undefined) : git.identityOfText(here.folder, withoutField(confirmedText, "term")), (confirmedAsked): Flow<Gathered, Fault> => {
                 const confirmed: Confirmed | undefined = confirmedText === undefined || confirmedAsked === undefined ? undefined : { fields: fieldsOf(confirmedText), asked: confirmedAsked }
                 const places = placesOf(ws)
                 const factsOf = (v: Vector): Flow<Read> => {
-                  const record = recordOf(ws.graph, v)
                   const site: Site = {
                     checkout: here.folder,
                     main: ws.root,
@@ -192,28 +186,33 @@ export const gather = (ws: Workspace, here: Here, afterSession?: boolean): Flow<
                         ? each(v.checks, (c) => decide(checks.run(c, site), (r) => end([c.name, r] as const)))
                         : end<readonly (readonly [string, Ran])[]>([])
                       return decide(run, (results) =>
-                        decide(v.evaluation === undefined ? end(undefined) : verdictOf(here.folder, record, verdictPlaces(ws, record)), (verdict) =>
-                          decide(questions.answerAt(at(here.folder, answerPath(record))), (given) =>
-                            decide(files.exists(at(here.folder, foundPath(v.name))), (foundThere) =>
-                              end({
-                                name: v.name,
-                                results,
-                                facts: {
-                                  checks: new Map(results.map(([name, r]) => [name, { result: r.result, found: r.found }])),
-                                  ...(condition === undefined ? {} : { condition }),
-                                  ...(asks === undefined ? {} : { asks }),
-                                  ...(verdict === undefined ? {} : { verdict }),
-                                  ...(given === undefined ? {} : { answer: givenOf(given, answerPath(record)) }),
-                                  ...(foundThere ? { found: foundPath(v.name) } : {})
-                                }
-                              })))))
+                        decide(files.exists(at(here.folder, foundPath(v.name))), (foundThere) =>
+                          end({
+                            name: v.name,
+                            results,
+                            facts: {
+                              checks: new Map(results.map(([name, r]) => [name, { result: r.result, found: r.found }])),
+                              ...(condition === undefined ? {} : { condition }),
+                              ...(asks === undefined ? {} : { asks }),
+                              ...(foundThere ? { found: foundPath(v.name) } : {})
+                            }
+                          })))
                     }))
                 }
+                // What is recorded at each node, and under the first vector's name: the acceptance the algorithms read (D164).
+                const recordOf = (name: string): Flow<readonly [string, Recorded]> =>
+                  decide(verdictPlaces(ws, name).length === 0 ? end(undefined) : verdictOf(here.folder, name, verdictPlaces(ws, name)), (verdict) =>
+                    decide(questions.answerAt(at(here.folder, answerPath(name))), (given) =>
+                      end([name, { ...(verdict === undefined ? {} : { verdict }), ...(given === undefined ? {} : { answer: givenOf(given, answerPath(name)) }) }] as const)))
                 const top = new Set(ws.graph.graph.vectors)
-                // The term's check reads the vectors that end at the nodes its work rests on, and those of the term last confirmed, whether or not they take part (REQ-METHOD-006).
-                const reads = new Set(ticket === "simplest" ? [] : readsFor(ws.graph, fields, confirmed?.fields))
-                return decide(each(vectors(ws).filter((v) => takesPart(ws.graph, v, bare, top.has(v)) || reads.has(v)), factsOf), (gathered): Flow<Gathered, Fault> => {
-                  const facts: Snapshot = { identities, ticket, vectors: new Map(gathered.map((g) => [g.name, g.facts])) }
+                return decide(each(vectors(ws).filter((v) => takesPart(ws.graph, v, bare, top.has(v))), factsOf), (gathered): Flow<Gathered, Fault> =>
+                  decide(each([...nodes(ws).map((n) => n.name), ...(first === undefined ? [] : [first.name])], recordOf), (recorded): Flow<Gathered, Fault> => {
+                  const facts: Snapshot = {
+                    identities,
+                    ticket,
+                    vectors: new Map(gathered.map((g) => [g.name, g.facts])),
+                    records: new Map(recorded.filter(([, r]) => r.verdict !== undefined || r.answer !== undefined))
+                  }
                   // The stretch an induction is bound to, where the run has reached an induction entry (REQ-METHOD-006).
                   const stretch = ticket === "simplest" ? undefined : inducting(ws.graph, fields, facts, confirmed)
                   const read: Snapshot = ticket === "simplest" || stretch === undefined ? facts : { ...facts, ticket: { ...ticket, inducting: stretch } }
@@ -223,15 +222,15 @@ export const gather = (ws: Workspace, here: Here, afterSession?: boolean): Flow<
                     : { ...read, vectors: new Map([...read.vectors].map(([name, f]) => [name, name === first?.name ? { ...f, composes: composes(ws.graph, fields, read, confirmed) } : f])) }
                   return decide(here.ticket === undefined ? end(undefined) : keep(here.folder, snapshot), () =>
                     end({ snapshot, tree, ran: new Map(gathered.map((g) => [g.name, g.results])) }))
-                })
+                }))
               }))
               })
             })
           })))))
 
-/** The places a verdict recorded at `record` may be read from: the verdict of each vector that records there (D159). */
+/** The places a verdict recorded at `record` may be read from: the verdict of each vector that records one there (D164). */
 const verdictPlaces = (ws: Workspace, record: string): readonly string[] =>
-  vectors(ws).flatMap((w) => (w.evaluation !== undefined && recordsOf(ws.graph, w).includes(record) ? [w.evaluation.verdict] : []))
+  vectors(ws).flatMap((w) => (w.evaluation !== undefined && recordsOf(ws.graph, w, "evaluation").includes(record) ? [w.evaluation.verdict] : []))
 
 /** The verdict an evaluating session wrote, recorded at `record`, at the place the framework wrote it was given from, with the identities it was given on. */
 const verdictOf = (folder: string, record: string, places: readonly string[]): Flow<Given | undefined> =>

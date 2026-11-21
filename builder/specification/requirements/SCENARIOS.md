@@ -112,9 +112,9 @@ REQ-VERIFY says how a scenario is run and judged.
 - Before: the workspace S1 left.
 - The user: deletes the code, starts a run and answers each question.
 - At the end: the code is there again and passes the tests that passed before.
-  No session was started on a vector above the code. The user was asked only
-  to accept the built product. The run wrote the simplest ticket, which lies in
-  the done lane on main.
+  The only vector a session was started on is the one that writes the code.
+  The user was asked only to accept the built product. The run wrote the
+  simplest ticket, which lies in the done lane on main.
 
 ## S10 Two agents
 

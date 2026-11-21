@@ -223,9 +223,11 @@ is. The first vector's session runs where the user said no or the ticket does
 not pass those checks; otherwise no session runs. A change to an active
 ticket that the framework finds before it starts a session is the user's, and
 the ticket is inducted again; a change a session makes is that session's work
-(REQ-METHOD-006). Where the session then runs on the user's change, the
-question says so: the user's edit is never overwritten without the user being
-told.
+(REQ-METHOD-006). The framework binds a session to a stretch before the
+session starts, and releases it only when it judges what the session left: so
+what the session left is its work whether it returned, failed or its run was
+cut off. Where the session then runs on the user's change, the question says
+so: the user's edit is never overwritten without the user being told.
 
 Laws:
 
@@ -234,7 +236,8 @@ Laws:
 - A ticket enters only by a vector that declares an evaluation or a decision
   by the user.
 - A branch moves no ticket but its own.
-- Going back above a ticket's node is the user's decision alone.
+- Going back to a node that the ticket's node depends on is the user's
+  decision alone.
 - Under a graph that declares no first vector for a ticket, only the simplest
   ticket is taken up, and the framework says so.
 - The framework is never given a list of what changed.
@@ -244,6 +247,9 @@ Acceptance:
 - Scenario S1 starts from a ticket of one paragraph and nothing else.
 - After step 2, every word the user wrote is still in the ticket, unchanged.
 - Scenarios S4, S9 and S12 end as they should.
+- A session bound to a stretch writes the ticket and then fails, or its run is
+  cut off before what it wrote is judged: the next reading holds what it left
+  to the check of the stretch's term, as that session's work.
 
 From: product definition, "Ask" and the term "Ticket".
 
@@ -402,8 +408,9 @@ Laws:
 Acceptance:
 
 - After any merge the framework made of a ticket whose term ends at the code,
-  `done` says yes on main. Where the term ends above the code, the next run
-  takes up the simplest ticket and builds what is missing.
+  `done` says yes on main. Where the term ends at a node on which the code
+  depends, the next run takes up the simplest ticket and builds what is
+  missing.
 - A ticket the user edits on main while it is being built is merged with the
   edit in it.
 

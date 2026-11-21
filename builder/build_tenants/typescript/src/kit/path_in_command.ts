@@ -8,7 +8,7 @@
  */
 
 /** The mark in a command where the path goes. */
-export const MARK = "{brief}"
+const MARK = "{brief}"
 
 /** The command with the path at each of its marks, or added at its end. */
 export function withPath(command: readonly string[], path: string): readonly string[] {

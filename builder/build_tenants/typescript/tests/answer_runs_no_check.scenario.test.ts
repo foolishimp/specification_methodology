@@ -19,7 +19,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import { build, clean, fixturesLike, S1_FIXTURES, s1ToRequirements, temporary, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
 
 const RUN_SH = join("write-build", "work", "files", "build_tenants", "main", "tests", "run.sh")
-// The build records its answer at each node it writes; it ends at the code (D159).
+// The build records its answer at each node it writes that the user's yes accepts: the code alone (D164).
 const ANSWER = join(".stdo-builder", "answers", "code.json")
 const CODE = join("build_tenants", "main", "code", "hello.sh")
 
@@ -88,8 +88,8 @@ describe("the answer runs no check (the ticket's item 2)", () => {
     expect(refused.code, refused.out).toBe(2)
     expect(answerAfterRefused).toBe(false)
     expect(tipAfterRefused).toBe(tipBefore)
-    // One answer, written at each node the build writes (D159).
-    expect(log.filter((e) => e.event === "answer written" && e.ticket === ticket && e.vector === "write-build").map((e) => e.path)).toEqual(["design", "tests", "code"].map((n) => join(".stdo-builder", "answers", `${n}.json`)))
+    // One answer, written at the one node the build writes that the user's yes accepts (D164).
+    expect(log.filter((e) => e.event === "answer written" && e.ticket === ticket && e.vector === "write-build").map((e) => e.path)).toEqual([join(".stdo-builder", "answers", "code.json")])
   })
 
   it("the refused answer does not run the tests' run.sh", () => {

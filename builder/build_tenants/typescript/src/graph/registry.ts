@@ -4,8 +4,8 @@
  * definition as a term; and, where it declares one, the default term: the
  * term a ticket that carries none is built by (REQ-METHOD-006).
  *
- * What an entry rests on, its source, is not declared: it is every node the
- * nodes it writes depend on that it does not write itself (`restsOn`).
+ * What an entry rests on is not declared: it is every node the nodes it
+ * writes depend on that it does not write itself (`restsOn`).
  *
  * @uses C5
  * @is REQ-GRAPH-005

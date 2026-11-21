@@ -3,15 +3,17 @@
  * formed, or the reasons they are not. Only a well-formed graph is ever
  * traversed: the other algorithms take what this one gives.
  *
- * A graph is its nodes and the nodes each depends on. Every vector carries
- * out a graph function of the registry, which names the nodes it writes; what
- * it rests on, its source, is every node those depend on that it does not
- * write (`restsOn`). A vector but the first ends at one node it writes: the
- * one that depends on every other node it writes and every node it rests on;
- * its verdict and answer are read there. Entries compose exactly where each
- * rests on nodes written before it or held at the start, and none writes a
- * node twice. Where no term gives an order, as in an inner workflow, the
- * edges give one (C7) (REQ-METHOD-006; CALCULUS.md section 10).
+ * A graph is its nodes and the nodes each depends on, and each node declares
+ * what accepts it. Every vector carries out a graph function of the registry,
+ * which names the nodes it writes; what it rests on is every node those depend
+ * on that it does not write (`restsOn`). A vector records its verdict and its
+ * answer at each node it writes that declares them, so it declares an
+ * evaluation or a decision only where a node it writes declares one, and a
+ * vector of the governing graph declares each that a node it writes declares.
+ * Entries compose exactly where each rests on nodes written before it or held
+ * at the start, and none writes a node twice. Where no term gives an order, as
+ * in an inner workflow, the edges give one (C7) (REQ-METHOD-006; CALCULUS.md
+ * section 10).
  *
  * @uses C5 C6 C7 C14
  * @is REQ-ALG-002
@@ -23,10 +25,10 @@ import { carries, denoted, inPlace, resolution, stretched, workflows, type TermE
 import { readGraph, readRegistry, type Fault } from "../graph/written.js"
 
 /**
- * The conditions: `ends` every vector carries out a graph function of the registry, it writes at least one
- * node and no given one and ends at one of them, the first vector writes none, what it is judged against is
- * a node, and no vector of an inner workflow that ends where the vector holding it ends declares an
- * evaluation, or a decision, where that vector declares one too; `places` no asset's place lies inside
+ * The conditions: `writes` every vector carries out a graph function of the registry, it writes at least
+ * one node and no given one, the first vector writes none, what it is judged against is a node, a vector
+ * declares an evaluation, or a decision, only where a node it writes declares one, and a vector of the
+ * governing graph declares each that a node it writes declares; `places` no asset's place lies inside
  * another's; `checks` every check says what runs it; `registry` every graph function named is in the
  * registry, each entry writes nodes of the graph, and the definition of each entry no vector carries out
  * denotes vectors of the graph that compose from what it rests on and write exactly what it writes
@@ -37,7 +39,7 @@ import { readGraph, readRegistry, type Fault } from "../graph/written.js"
  * it rests on and write exactly what it writes; `first` at most one first vector for a ticket; `cycle` no
  * name leads back to itself, and no node depends on itself.
  */
-export type Rule = "ends" | "places" | "checks" | "registry" | "terms" | "first" | "cycle"
+export type Rule = "writes" | "places" | "checks" | "registry" | "terms" | "first" | "cycle"
 
 export interface Reason {
   readonly rule: Rule
@@ -45,14 +47,12 @@ export interface Reason {
   readonly says: string
 }
 
-/** What a vector writes, what it rests on, and the node it ends at. */
+/** What a vector writes, and what it rests on. */
 export interface Placed {
   /** The nodes it writes: those of the graph function it carries out. */
   readonly writes: readonly string[]
-  /** What it rests on, its source: every node those depend on that it does not write. */
+  /** What it rests on: every node those depend on that it does not write. */
   readonly rests: readonly string[]
-  /** The node it ends at, where its verdict and answer are read; none for the first vector. */
-  readonly end?: string
 }
 
 declare const made: unique symbol
@@ -67,7 +67,7 @@ export interface WellFormed {
    * graph but the first, in the order the edges give (C7).
    */
   readonly byDefault: readonly string[]
-  /** Each vector of the graph's workflows, by name, with what it writes, what it rests on and where it ends. */
+  /** Each vector of the graph's workflows, by name, with what it writes and what it rests on. */
   readonly placed: ReadonlyMap<string, Placed>
   /** The vectors of each inner workflow, by name, in the order the edges give (C7). */
   readonly orders: ReadonlyMap<Workflow, readonly string[]>
@@ -75,7 +75,7 @@ export interface WellFormed {
 
 export type Verdict = { readonly yes: WellFormed } | { readonly no: readonly Reason[] }
 
-/** What the vector writes, what it rests on and where it ends. */
+/** What the vector writes, and what it rests on. */
 export function placedOf(graph: WellFormed, v: Vector): Placed {
   return graph.placed.get(v.name) ?? { writes: [], rests: [] }
 }
@@ -95,7 +95,7 @@ export const arrowOf = (graph: WellFormed, v: Vector): Arrow => ({ name: carries
  * 10, T3): an entry rests on a node that no entry before it writes and that
  * the state it starts from does not hold, an entry of the list writing it at
  * or after that one included, said once for each node, at the first entry
- * that needs it; or it writes a node an entry before it writes.
+ * that rests on it; or it writes a node an entry before it writes.
  * `held` says why the state does not hold a node no entry writes, or gives
  * undefined where it holds it.
  */
@@ -109,7 +109,7 @@ export function breaks(arrows: readonly Arrow[], held: (node: string) => string 
       const why = all.has(n) ? "" : held(n)
       if (why === undefined) continue
       said.add(n)
-      found.push(`${a.name} needs ${n}, which is neither accepted nor written before it${why === "" ? "" : `: ${why}`}`)
+      found.push(`${a.name} rests on ${n}, which is neither accepted nor written before it${why === "" ? "" : `: ${why}`}`)
     }
     for (const n of a.writes.filter((w) => before.has(w))) found.push(`${a.name} writes ${n}, which an entry before it writes`)
     for (const n of a.writes) before.add(n)
@@ -199,7 +199,7 @@ export function well_formed(graphText: string, registryText: string, named?: Rea
 
   for (const v of vectors) {
     for (const name of v.evaluation?.against ?? []) {
-      if (!byName.has(name)) reasons.push({ rule: "ends", where: `vector '${v.name}'`, says: `is judged against '${name}', which no node declares` })
+      if (!byName.has(name)) reasons.push({ rule: "writes", where: `vector '${v.name}'`, says: `is judged against '${name}', which no node declares` })
     }
   }
 
@@ -219,47 +219,46 @@ export function well_formed(graphText: string, registryText: string, named?: Rea
     }
   }
 
-  // What each vector writes, what it rests on and where it ends; the vectors of an inner workflow compose from what the vector holding it rests on, and write what it writes.
+  // What each vector writes and what it rests on; the vectors of an inner workflow compose from what the vector holding it rests on, and write what it writes.
   const entries = new Map(reg.entries.map((e) => [e.name, e]))
   const placed = new Map<string, Placed>()
   const orders = new Map<Workflow, readonly string[]>()
   const arrowIn = (v: Vector): Arrow => ({ name: carries(v) ?? v.name, writes: placed.get(v.name)?.writes ?? [], rests: placed.get(v.name)?.rests ?? [] })
   /** The state a list of entries starts from holds `start` and every given node. */
   const from = (start: readonly string[]) => (n: string): string | undefined => (start.includes(n) || given(n) ? undefined : "")
-  // `holding`: the vectors that hold this workflow, the nearest last, each with what it writes.
-  const place = (w: Workflow, holding: readonly (readonly [Vector, Placed])[]): void => {
+  const kinds = [["evaluation", "an evaluation"], ["decision", "a decision"]] as const
+  // `inner`: the workflow is held by a vector, whose declaration covers the nodes it writes.
+  const place = (w: Workflow, inner: boolean): void => {
     for (const v of w.vectors) {
       const where = `vector '${v.name}'`
       const entry = v.function.term === "reference" ? entries.get(v.function.name) : undefined
       if (entry === undefined) {
-        reasons.push({ rule: "ends", where, says: "carries out no graph function of the registry by its name, so it writes no node" })
+        reasons.push({ rule: "writes", where, says: "carries out no graph function of the registry by its name, so it writes no node" })
         continue
       }
       const writes = entry.writes.filter((n) => byName.has(n))
       const rests = restsOn(nodes, writes)
-      const end = v.first === true ? undefined : writes.find((n) => [...writes, ...rests].every((o) => o === n || dependsOf(n).includes(o)))
-      if (v.first === true && writes.length > 0) reasons.push({ rule: "ends", where, says: "is the first vector for a ticket, which writes no node: its asset is the ticket" })
-      else if (v.first !== true && writes.length === 0) reasons.push({ rule: "ends", where, says: "writes no node" })
-      else if (v.first !== true && end === undefined) {
-        reasons.push({ rule: "ends", where, says: `writes ${writes.join(", ")} and rests on ${rests.join(", ") || "nothing"}, and ends at none of them: no node it writes depends on every other node it writes and every node it rests on` })
+      if (v.first === true && writes.length > 0) reasons.push({ rule: "writes", where, says: "is the first vector for a ticket, which writes no node: its asset is the ticket" })
+      else if (v.first !== true && writes.length === 0) reasons.push({ rule: "writes", where, says: "writes no node" })
+      for (const node of writes.filter(given)) reasons.push({ rule: "writes", where, says: `writes ${node}, which is given` })
+      // A vector records its verdict and its answer at each node it writes that declares them (REQ-GRAPH-003).
+      for (const [kind, an] of v.first === true ? [] : kinds) {
+        const declared = kind === "evaluation" ? v.evaluation !== undefined : v.decision !== undefined
+        const at = writes.filter((n) => byName.get(n)?.accepted?.includes(kind) === true)
+        if (declared && at.length === 0) reasons.push({ rule: "writes", where, says: `declares ${an}, and no node it writes is accepted by one, so it would be recorded nowhere` })
+        if (!declared && !inner && at.length > 0) reasons.push({ rule: "writes", where, says: `writes ${at.join(", ")}, which ${an} accepts, and declares none` })
       }
-      for (const node of writes.filter(given)) reasons.push({ rule: "ends", where, says: `writes ${node}, which is given` })
-      // An inner vector that ends where a vector holding it ends would record its verdict or answer where that vector reads its own, and close it (REQ-GRAPH-006).
-      for (const [outer] of holding.filter(([, q]) => end !== undefined && q.end === end)) {
-        const both = [...(v.evaluation !== undefined && outer.evaluation !== undefined ? ["an evaluation"] : []), ...(v.decision !== undefined && outer.decision !== undefined ? ["a decision"] : [])]
-        if (both.length > 0) reasons.push({ rule: "ends", where, says: `ends at ${end ?? ""}, as '${outer.name}', which holds it, does, and both declare ${both.join(" and ")}: its record there would close '${outer.name}'` })
-      }
-      const p: Placed = end === undefined ? { writes, rests } : { writes, rests, end }
+      const p: Placed = { writes, rests }
       placed.set(v.name, p)
-      for (const inner of inPlace(v.function, reg)) {
-        if (inner.term !== "workflow" || inner.vectors.length === 0) continue
-        place(inner, [...holding, [v, p]])
-        const { order, left } = ordered(inner.vectors, { needs: (x) => placed.get(x.name)?.rests ?? [], produces: (x) => placed.get(x.name)?.writes ?? [] })
-        orders.set(inner, order.map((x) => x.name))
+      for (const held of inPlace(v.function, reg)) {
+        if (held.term !== "workflow" || held.vectors.length === 0) continue
+        place(held, true)
+        const { order, left } = ordered(held.vectors, { needs: (x) => placed.get(x.name)?.rests ?? [], produces: (x) => placed.get(x.name)?.writes ?? [] })
+        orders.set(held, order.map((x) => x.name))
         const arrows = order.map(arrowIn)
         const exactly = beyond(arrows, writes)
         const off = [
-          ...(left.length === 0 ? [] : [`its vectors ${left.map((x) => x.name).join(", ")} need what one another write`]),
+          ...(left.length === 0 ? [] : [`its vectors ${left.map((x) => x.name).join(", ")} rest on what one another write`]),
           ...breaks(arrows, from(rests)),
           ...exactly.missing.map((n) => `no vector of it writes ${n}, which ${v.name} writes`),
           ...exactly.extra.map(([name, n]) => `its vector ${name} writes ${n}, which ${v.name} does not write`)
@@ -268,7 +267,7 @@ export function well_formed(graphText: string, registryText: string, named?: Rea
       }
     }
   }
-  place(graph, [])
+  place(graph, false)
   const entryArrow = (e: TermEntry): Arrow => arrowIn(e.v)
 
   // A stretch is written only on an induction entry of a ticket's term (REQ-METHOD-006).
@@ -312,7 +311,7 @@ export function well_formed(graphText: string, registryText: string, named?: Rea
   else if (byDefault.entries.some((e) => e.v.first === true)) {
     reasons.push({ rule: "terms", where: whereDefault, says: "names the first vector for a ticket, which a ticket that carries no term does not take" })
   } else {
-    const loop = reg.default === undefined && derived.left.length > 0 ? [`the vectors ${derived.left.map((x) => x.name).join(", ")} need what one another write`] : []
+    const loop = reg.default === undefined && derived.left.length > 0 ? [`the vectors ${derived.left.map((x) => x.name).join(", ")} rest on what one another write`] : []
     for (const says of [...loop, ...breaks(byDefault.entries.map(entryArrow), from([]))]) reasons.push({ rule: "terms", where: whereDefault, says })
   }
 

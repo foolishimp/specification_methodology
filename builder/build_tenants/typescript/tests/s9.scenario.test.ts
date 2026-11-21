@@ -40,7 +40,7 @@ describe("S9 Build again from the specification", () => {
     expect(testsPass(ws)).toBe(true)
   })
 
-  it("no session was started on a vector above the code", () => {
+  it("the only vector a session was started on is the one that writes the code", () => {
     const on = new Set(log.filter((e) => e.event === "session started").map((e) => e.vector))
     expect([...on]).toEqual(["write-code"])
   })

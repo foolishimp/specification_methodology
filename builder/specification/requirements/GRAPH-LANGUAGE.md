@@ -57,12 +57,17 @@ From: product definition, the terms "Graph function", "Graph language" and
   rest of the frame is what the vector already declares. A frame may be left
   out.
 
-A given asset is one no vector writes, such as a ticket the user writes.
+A vector has an evaluation, or ends in a decision, only where a node it
+writes is accepted by one, and a vector of the governing graph has each that
+a node it writes is accepted by (REQ-GRAPH-003). A given asset is one no
+vector writes, such as a ticket the user writes.
 
 Acceptance:
 
 - A graph that declares each of these for a vector is read and written back
   without loss.
+- A vector of the method's graph that writes the code and ends in no decision
+  is refused, and so is one that writes only the design and ends in one.
 - A frame for the evaluating session of a vector that declares no evaluation
   is refused.
 
@@ -71,11 +76,13 @@ From: product definition, the terms "Step", "Evaluation" and "Check".
 ### REQ-GRAPH-003 An asset is declared by where it is in the workspace
 
 A node names its asset by the place of that asset in the workspace, the state
-the asset must be in, and the nodes it depends on: those its asset is made
-from. The place is a path, or a name that the definition file gives one or
-more paths to. One graph so serves every governed product, wherever its files
-are. That state is what the checks of the vector that writes the asset
-establish. An asset has one content identity, whatever its size.
+the asset must be in, the nodes it depends on, which are those its asset is
+made from, and what accepts it: an evaluation's yes, the user's yes, both, or
+neither (REQ-ALG-004). The place is a path, or a name that the definition
+file gives one or more paths to. One graph so serves every governed product,
+wherever its files are. That state is what the checks of the vector that
+writes the asset establish. An asset has one content identity, whatever its
+size.
 
 The nodes and what each depends on are the graph's edges. Nothing else in a
 graph states a dependency, and no node depends on itself, directly or through
@@ -87,6 +94,9 @@ Acceptance:
   covers.
 - The same graph, over two definition files that give different paths to the
   code, covers the files each one names.
+- In the method's graph the user's yes accepts the intent, the product
+  definition and the requirements; an evaluation's yes accepts the design and
+  the tests; and both accept the code.
 
 From: product definition, the terms "Asset" and "Content identity"; intent,
 guard rail 5.
@@ -109,18 +119,19 @@ From: intent, model, "The graph carries the method."
 ### REQ-GRAPH-005 Every named graph function is listed in the registry
 
 A graph function that is given a name has one entry in the registry: its name,
-the nodes it writes, and what it is for, in one sentence. What it rests on,
-its source, is not declared: it is every node the nodes it writes depend on
-that it does not write itself. A state is a set of accepted nodes
-(REQ-ALG-004). An entry takes a state that holds its source to one that also
-holds the nodes it writes. An entry that no vector carries out names a term
-that composes from its source and writes exactly the nodes it writes
-(REQ-METHOD-006). A reference names one, and the framework follows no
-reference to a graph function that is not listed. The registry may also declare a default term: a term over its
-entries that a ticket carrying none is built by (REQ-METHOD-006). A graph does not hold a copy of a named graph function. A graph
-function holds no code that the framework executes. A governing graph is put
-in place together with its registry. The user can list the registry and read
-each entry, with what it rests on.
+the nodes it writes, and what it is for, in one sentence. What it rests on is
+not declared: it is every node the nodes it writes depend on that it does not
+write itself. A state is a set of accepted nodes (REQ-ALG-004). An entry
+takes a state that holds what it rests on to one that also holds the nodes it
+writes. An entry that no vector carries out names a term that composes from
+what it rests on and writes exactly the nodes it writes (REQ-METHOD-006). A
+reference names one, and the framework follows no reference to a graph
+function that is not listed. The registry may also declare a default term: a
+term over its entries that a ticket carrying none is built by
+(REQ-METHOD-006). A graph does not hold a copy of a named graph function. A
+graph function holds no code that the framework executes. A governing graph
+is put in place together with its registry. The user can list the registry
+and read each entry, with what it rests on.
 
 Acceptance:
 
@@ -137,7 +148,7 @@ outcome 5.
 Where a vector's graph function is a sequence or a workflow, each inner vector
 has its own checks, and each of its steps appears in the event log as any
 other (REQ-FLOW-005, step 2). The outer vector is still closed only by its own
-checks.
+checks and the acceptance of the nodes it writes (REQ-ALG-004).
 
 Acceptance:
 

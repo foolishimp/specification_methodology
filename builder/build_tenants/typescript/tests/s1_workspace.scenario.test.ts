@@ -5,7 +5,8 @@
  * now of that asset, or of the ticket in the done lane, whole or without its
  * term. S1's own test is left as it is. S1's term is the specification and
  * then the build: the build's one verdict is recorded at the design, the tests
- * and the code, and each of the six reads it at its own node (D159).
+ * and the code, and its answer at the code, where each of the six reads them
+ * (D164).
  *
  * @uses C14 C5 C6 H5
  * @is REQ-VERIFY-003 REQ-ALG-004 REQ-METHOD-006
@@ -50,18 +51,17 @@ describe("QA-14 S1, judged from the workspace it leaves", () => {
     }
   })
 
-  it("every vector that declares an evaluation has a verdict of yes that stands for the content main holds", () => {
+  it("every node that an evaluation accepts has a verdict of yes that stands for the content main holds", () => {
     const graph = methodGraph()
-    for (const v of graph.graph.vectors.filter((x) => x.evaluation !== undefined)) {
-      // A vector reads its verdict at the node it ends at, where any vector that writes that node records one (D159).
-      const node = placedOf(graph, v).end ?? ""
+    for (const node of graph.graph.nodes.filter((n) => n.accepted?.includes("evaluation") === true).map((n) => n.name)) {
+      // A verdict is recorded at each node its vector writes that an evaluation accepts, whoever wrote it (D164).
       const given = JSON.parse(ws.git(["show", `main:.stdo-builder/given/${node}.json`])) as { verdict: string; on: Record<string, string> }
       const holder = graph.graph.vectors.find((w) => w.evaluation?.verdict === given.verdict)
-      expect(holder !== undefined && placedOf(graph, holder).writes.includes(node), v.name).toBe(true)
+      expect(holder !== undefined && placedOf(graph, holder).writes.includes(node), node).toBe(true)
       const verdict = JSON.parse(ws.git(["show", `main:${given.verdict}`])) as { verdict: string }
-      expect(verdict.verdict, v.name).toBe("yes")
-      expect(Object.keys(given.on).length, v.name).toBeGreaterThan(0)
-      for (const [key, id] of Object.entries(given.on)) expect(id, `${v.name}: ${key}`).toBe(now(key))
+      expect(verdict.verdict, node).toBe("yes")
+      expect(Object.keys(given.on).length, node).toBeGreaterThan(0)
+      for (const [key, id] of Object.entries(given.on)) expect(id, `${node}: ${key}`).toBe(now(key))
     }
   })
 })

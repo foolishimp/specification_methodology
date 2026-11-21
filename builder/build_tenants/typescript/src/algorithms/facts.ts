@@ -33,6 +33,12 @@ export interface Given {
   readonly at?: string
 }
 
+/** What is recorded at a node, or under the first vector's name: the verdict of an evaluation and the user's answer, each where one is written. */
+export interface Recorded {
+  readonly verdict?: Given
+  readonly answer?: Given
+}
+
 export interface VectorFacts {
   /** Each declared check's result on the workspace as it is now, by name. A check missing here was not run on it. */
   readonly checks: ReadonlyMap<string, CheckResult>
@@ -40,8 +46,6 @@ export interface VectorFacts {
   readonly condition?: Tri
   /** The result of the condition of its decision, where it declares one. */
   readonly asks?: Tri
-  readonly verdict?: Given
-  readonly answer?: Given
   /** Where what the checks last found is kept. */
   readonly found?: string
   /** For the first vector: whether the ticket's term composes (`composes`). */
@@ -57,8 +61,14 @@ export interface BranchTicket {
   readonly term?: readonly string[]
   /** The identity of the ticket without its term lines (ASKED). */
   readonly asked?: string
-  /** The stretch of the induction entry of the term the run has reached, or whose place the session bound to it is filling (REQ-METHOD-006). Kept in the record of the reading, it says the next reading that a change to the ticket it finds is that session's, where the ticket is as this reading found it (REQ-FLOW-004). */
-  readonly inducting?: { readonly enters: string; readonly ends: string }
+  /**
+   * The stretch of the induction entry of the term the run has reached, or whose place the session bound to
+   * it is filling (REQ-METHOD-006). Kept in the record of the reading, it says the next reading that a change
+   * to the ticket it finds is that session's, where the ticket is as this reading found it, or where `bound`
+   * says that a session bound to the stretch was started after this reading and has not been judged
+   * (REQ-FLOW-004).
+   */
+  readonly inducting?: { readonly enters: string; readonly ends: string; readonly bound?: true }
 }
 
 /** One checkout as it is now. */
@@ -68,9 +78,11 @@ export interface Snapshot {
   /** The branch's ticket. On main, and for the simplest ticket, "simplest". */
   readonly ticket: "simplest" | BranchTicket
   readonly vectors: ReadonlyMap<string, VectorFacts>
+  /** What is recorded at each node, and under the first vector's name; none where nothing is. */
+  readonly records?: ReadonlyMap<string, Recorded>
 }
 
-export const noFacts: VectorFacts = { checks: new Map() }
+const noFacts: VectorFacts = { checks: new Map() }
 
 export function factsOf(snapshot: Snapshot, vector: string): VectorFacts {
   return snapshot.vectors.get(vector) ?? noFacts

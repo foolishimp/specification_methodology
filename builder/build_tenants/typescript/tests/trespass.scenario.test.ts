@@ -54,7 +54,7 @@ beforeAll(async () => {
     heldAtCode(cli, (ws) => {
       const path = ws.path(".stdo-builder", "graph.json")
       const g = JSON.parse(readFileSync(path, "utf8"))
-      for (const v of g.vectors) if (v.name === "write-build") delete v.decision
+      for (const v of g.vectors) if (v.name === "write-build") v.result = [...v.result, "The user changed this line by hand."]
       writeFileSync(path, `${JSON.stringify(g, null, 2)}\n`)
     }),
     heldAtCode(cli, (ws, ticket) => appendFileSync(ws.checkout(ticket, "stdo_hello.json"), "\n"))

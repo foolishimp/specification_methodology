@@ -12,8 +12,9 @@
  * main judged `well_formed`, a no with no reason refused, the ticket active
  * and its checkout there, and the answer written while the ticket is held.
  *
- * The answer is written at each node the vector writes, for that node and the
- * nodes it depends on, so each vector that ends there reads it (D159).
+ * The answer is written at each node the vector writes that the user's yes
+ * accepts, for that node and the nodes it depends on, so it is read alike
+ * whoever wrote the node (D164).
  *
  * @uses C1 C2 C3 C4 C14 C5 C6 C17 H5
  * @is REQ-FLOW-006 REQ-METHOD-006
@@ -22,9 +23,9 @@ import { decide, each, end, held, sequence, using } from "../kit/calculus.js"
 import { fieldsOf } from "../kit/field_lines.js"
 import { difference, isEmpty } from "../kit/map_difference.js"
 import { pathsOf, type Vector } from "../graph/terms.js"
-import { factsOf, type Given, type Snapshot } from "../algorithms/facts.js"
+import type { Given, Recorded, Snapshot } from "../algorithms/facts.js"
 import { listed } from "../algorithms/brief.js"
-import { identityNow, recordOf, recordsOf, shownTerm, standingKeys } from "../algorithms/passes.js"
+import { identityNow, recordsOf, shownTerm, standingKeys } from "../algorithms/passes.js"
 import { asking } from "../algorithms/stands.js"
 import { placedOf, type Reason, type WellFormed } from "../algorithms/well_formed.js"
 import { Files } from "../services/files.js"
@@ -76,9 +77,9 @@ export function questionFor(ws: Workspace, v: Vector, s: Snapshot, ticketText: s
   ].join("\n")
 }
 
-/** The identities an answer recorded at `node` stands for (D159). */
-const onOf = (graph: WellFormed, v: Vector, s: Snapshot, node: string): Readonly<Record<string, string>> =>
-  Object.fromEntries(standingKeys(graph, v, s, node).flatMap((key) => {
+/** The identities an answer recorded at `node` stands for (D164). */
+const onOf = (graph: WellFormed, s: Snapshot, node: string): Readonly<Record<string, string>> =>
+  Object.fromEntries(standingKeys(graph, node, s).flatMap((key) => {
     const id = identityNow(key, s)
     return id === undefined ? [] : [[key, id] as const]
   }))
@@ -90,9 +91,9 @@ export type Answered =
 /** What the command `answer` gives: why `open` refused it, the graph's reasons where it is not well formed, or the answer. */
 export type AnswerGiven = Answered | Exclude<Opened, { readonly root: string }> | { readonly refused: readonly Reason[] }
 
-/** The identities at the standing keys of the vector, in one snapshot, by key. */
+/** The identities at the standing keys of each name the vector's answer is recorded under, in one snapshot, by key. */
 const atKeys = (graph: WellFormed, v: Vector, keysFrom: Snapshot, s: Snapshot): ReadonlyMap<string, string> =>
-  new Map(standingKeys(graph, v, keysFrom).flatMap((key) => {
+  new Map(recordsOf(graph, v, "decision").flatMap((node) => standingKeys(graph, node, keysFrom)).flatMap((key) => {
     const id = identityNow(key, s)
     return id === undefined ? [] : [[key, id] as const]
   }))
@@ -103,7 +104,8 @@ const atKeys = (graph: WellFormed, v: Vector, keysFrom: Snapshot, s: Snapshot): 
  * is the one the record of the last run's gathering asks, and the answer is
  * written only where the identities now, at the standing keys of the vector,
  * are those the record holds (C2). It is written at each node the vector
- * writes, for that node and the nodes it depends on (D159). Otherwise it is refused,
+ * writes that the user's yes accepts, for that node and the nodes it depends
+ * on (D164). Otherwise it is refused,
  * since the workspace is right where the two disagree. After the commit the
  * record is written again with the answer added.
  */
@@ -122,11 +124,13 @@ const answerOn = (ws: Workspace, ticket: string, says: "yes" | "no", reason: str
           ticket: record.ticket === "simplest" ? "simplest" : { ...record.ticket, identity: read.tree.identities.get(record.ticket.path) ?? "", ...(read.asked === undefined ? {} : { asked: read.asked }) }
         }
         if (!isEmpty(difference(atKeys(ws.graph, v, record, record), atKeys(ws.graph, v, record, now)))) return end(notAsked)
-        const paths = recordsOf(ws.graph, v).map(answerPath)
-        const given: Given = { says, on: new Map(Object.entries(onOf(ws.graph, v, now, recordOf(ws.graph, v)))), at: answerPath(recordOf(ws.graph, v)) }
+        const names = recordsOf(ws.graph, v, "decision")
+        const paths = names.map(answerPath)
+        const given = (node: string): Given => ({ says, on: new Map(Object.entries(onOf(ws.graph, now, node))), at: answerPath(node) })
+        const records = new Map<string, Recorded>([...(record.records ?? []), ...names.map((node) => [node, { ...record.records?.get(node), answer: given(node) }] as const)])
         return using(Questions, (questions) =>
-          decide(each(recordsOf(ws.graph, v), (node) => {
-            const on = onOf(ws.graph, v, now, node)
+          decide(each(names, (node) => {
+            const on = onOf(ws.graph, now, node)
             return sequence(
               questions.answer(at(checkout, answerPath(node)), { says, ...(reason === undefined ? {} : { reason }), on } satisfies Answer),
               note(ws.root, { event: "answer written", ticket, vector: v.name, result: says, path: answerPath(node) })
@@ -136,7 +140,7 @@ const answerOn = (ws: Workspace, ticket: string, says: "yes" | "no", reason: str
               decide(committed({ folder: checkout, line: here.line }, `answer: ${says} to ${v.name}`, paths), (commit) =>
                 commit === undefined ? end(undefined) : note(ws.root, { event: "commit made", ticket, vector: v.name, commit, why: "the user's answer" })),
               // The record is written again with the answer added, so `show` reads it as standing (D80); the check results stay those the run found.
-              keep(here.folder, { ...record, vectors: new Map([...record.vectors, [v.name, { ...factsOf(record, v.name), answer: given }]]) }),
+              keep(here.folder, { ...record, records }),
               // The user is asked only when every other outcome passes, so an answer of yes closes the vector.
               says === "yes" ? note(ws.root, { event: "vector closed", ticket, vector: v.name, why: "the user accepted it, and its other checks pass" }) : end(undefined),
               end({ answered: ticket, vector: v.name, says, paths })

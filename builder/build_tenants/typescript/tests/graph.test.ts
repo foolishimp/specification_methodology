@@ -343,7 +343,11 @@ describe("the laws of the terms a ticket carries (REQ-METHOD-006; CALCULUS.md se
   /** The induction confirmed on the ticket whose identity is given. */
   const confirmed = (s: Snapshot, identity: string): Snapshot => {
     const first = method.graph.vectors.find((v) => v.first === true)
-    return { ...s, vectors: new Map([...s.vectors, [first?.name ?? "", { checks: new Map(first?.checks.map((c) => [c.name, { result: "yes" as const }])), answer: { says: "yes" as const, on: new Map([["the ticket", identity]]) } }]]) }
+    return {
+      ...s,
+      vectors: new Map([...s.vectors, [first?.name ?? "", { checks: new Map(first?.checks.map((c) => [c.name, { result: "yes" as const }])) }]]),
+      records: new Map([...(s.records ?? []), [first?.name ?? "", { answer: { says: "yes" as const, on: new Map([["the ticket", identity]]) } }]])
+    }
   }
 
   /** What each of the six writes, and what it rests on, by name. */
@@ -391,10 +395,13 @@ describe("the laws of the terms a ticket carries (REQ-METHOD-006; CALCULUS.md se
       [["write-intent", "write-intent"], "intent", "intent"]
     ] as const) expect(composes(method, fields(term, enters, ends), at(enters)).result, term.join(" ")).toBe("no")
     // An entry that needs a node written only after it: the finding names the entry and the node, once.
-    expect(composes(method, fields(["write-code", "write-tests"], "tests"), at("tests")).found).toBe("write-code needs tests, which is neither accepted nor written before it")
+    expect(composes(method, fields(["write-code", "write-tests"], "tests"), at("tests")).found).toBe("write-code rests on tests, which is neither accepted nor written before it")
     expect(composes(method, fields(["write-intent", "write-intent"], "intent", "intent"), at("intent")).found).toBe("write-intent writes intent, which an entry before it writes")
     // A term that composes and does not write the work, or writes beyond it, is refused by what it misses or what lies outside.
-    expect(composes(method, fields(["write-requirements", "write-code"], "requirements"), at("requirements")).found).toBe("no entry of the term writes design, which the work from requirements to code covers; no entry of the term writes tests, which the work from requirements to code covers")
+    expect(composes(method, fields(["write-requirements", "write-code"], "requirements"), at("requirements")).found?.split("; ").filter((f) => f.startsWith("no entry"))).toEqual([
+      "no entry of the term writes design, which the work from requirements to code covers",
+      "no entry of the term writes tests, which the work from requirements to code covers"
+    ])
     expect(composes(method, fields(["write-build"], "design"), at("design")).found).toBe("write-build writes tests, which lies outside the work from design to code")
     expect(composes(method, fields(["write-code"], "code", "intent"), at("code")).found).toBe("the work ends at intent, which neither is code nor depends on it")
   })
@@ -466,17 +473,17 @@ describe("the laws of the terms a ticket carries (REQ-METHOD-006; CALCULUS.md se
       expect(next(method, at)?.name, writeTerm(whole)).toBe(first)
     }
   })
-  it("T3 on a built workspace: a node an entry rests on is accepted only where every vector that ends at it passes, not where it is merely there", () => {
+  it("T3 on a built workspace: a node an entry rests on is accepted only where the records it declares stand for it and every node it depends on is accepted, not where it is merely there", () => {
     const changed = built(method, { ...ticket, enters: "design" }, { requirements: "requirements-2" })
     expect(changed.identities.has("requirements")).toBe(true)
-    // The tests rest on the requirements too, so they stand no longer either: each node is said once, at the first entry that needs it.
+    // The tests rest on the requirements too, so they stand no longer either: each node is said once, at the first entry that rests on it.
     expect(composes(method, fields(["write-design", "write-code"], "design"), changed).found).toBe([
-      "write-design needs requirements, which is neither accepted nor written before it: the user has not accepted requirements as it now stands; enter at requirements",
-      "write-code needs tests, which is neither accepted nor written before it: the user has not accepted requirements as it now stands; enter at requirements"
+      "write-design rests on requirements, which is neither accepted nor written before it: the user has not accepted requirements as it now stands; enter at requirements",
+      "write-code rests on tests, which is neither accepted nor written before it: the user has not accepted requirements as it now stands; enter at requirements"
     ].join("; "))
     // Where a node it depends on is not accepted either, the work enters there.
     const deeper = composes(method, fields(["write-design", "write-code"], "design"), built(method, { ...ticket, enters: "design" }, { product: "product-2", requirements: "requirements-2" })).found
-    expect(deeper?.split("; ")[0]).toBe("write-design needs requirements, which is neither accepted nor written before it: the user has not accepted product as it now stands")
+    expect(deeper?.split("; ")[0]).toBe("write-design rests on requirements, which is neither accepted nor written before it: the user has not accepted product as it now stands")
     expect(deeper?.split("; ")[1]).toBe("enter at product")
     expect(composes(method, fields(["write-requirements", "write-build"], "requirements"), built(method, { ...ticket, enters: "requirements" }, { requirements: "requirements-2" }))).toEqual({ result: "yes" })
   })

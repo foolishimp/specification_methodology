@@ -17,10 +17,13 @@ interface Made {
   readonly [made]: true
 }
 
+/** What accepts a node: an evaluation's yes, or the user's yes, which a decision asks for (REQ-GRAPH-003). */
+export type Acceptance = "evaluation" | "decision"
+
 /**
  * A node names an asset by its place in the workspace, the state it must be
- * in, and the nodes it depends on: those its asset is made from. Nothing else
- * in a graph states a dependency (REQ-GRAPH-003).
+ * in, the nodes it depends on: those its asset is made from, and what accepts
+ * it. Nothing else in a graph states a dependency (REQ-GRAPH-003).
  */
 export interface Node {
   readonly name: string
@@ -31,6 +34,8 @@ export interface Node {
   readonly depends?: readonly string[]
   /** A given asset is one no vector writes, such as a ticket the user writes. */
   readonly given?: true
+  /** What accepts it, each once; neither where it is left out. */
+  readonly accepted?: readonly Acceptance[]
   /** Where the place is a name: the paths the definition file gives it. */
   readonly paths?: readonly string[]
 }
@@ -41,9 +46,9 @@ export function pathsOf(node: Node): readonly string[] {
 }
 
 /**
- * What a graph function that writes `writes` rests on, its source: every node
- * those nodes depend on that it does not write itself, in the order the nodes
- * are declared (REQ-GRAPH-005).
+ * What a graph function that writes `writes` rests on: every node those nodes
+ * depend on that it does not write itself, in the order the nodes are declared
+ * (REQ-GRAPH-005).
  */
 export function restsOn(nodes: readonly Node[], writes: readonly string[]): readonly string[] {
   const needed = new Set(nodes.filter((n) => writes.includes(n.name)).flatMap((n) => n.depends ?? []))
@@ -227,7 +232,7 @@ export function isName(name: string): boolean {
 }
 
 /** A place is a path relative to the workspace: parts joined by "/", none empty, "." or "..". A path does not start with `#`. */
-export function isPlace(place: string): boolean {
+function isPlace(place: string): boolean {
   return !place.startsWith("#") && place.split("/").every((part) => part !== "" && part !== "." && part !== "..")
 }
 
@@ -345,6 +350,9 @@ export function workflow(nodes: readonly Node[], vectors: readonly Vector[]): Wo
       throw new TermRefused("places", `node '${node.name}'`, `'${node.place}' is not a place in the workspace`)
     }
     for (const name of node.depends ?? []) if (!isName(name)) throw new TermRefused("terms", `node '${node.name}'`, `depends on '${name}', which is not a name`)
+    const accepted = node.accepted ?? []
+    if (new Set(accepted).size < accepted.length) throw new TermRefused("terms", `node '${node.name}'`, "declares what accepts it twice")
+    if (node.given === true && accepted.length > 0) throw new TermRefused("terms", `node '${node.name}'`, "is given, and declares what accepts it, which no vector records")
   }
   const vectorNames = new Set<string>()
   for (const v of vectors) {

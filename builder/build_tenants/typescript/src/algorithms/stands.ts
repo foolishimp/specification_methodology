@@ -17,7 +17,7 @@ import { inPlace, nodesOf } from "../graph/walk.js"
 import { done } from "./done.js"
 import { factsOf, TICKET, type Board, type Given, type LogEntry, type Snapshot } from "./facts.js"
 import { next } from "./next.js"
-import { asksUser, standing } from "./passes.js"
+import { asksUser, recordsOf, standsFor } from "./passes.js"
 import { placedOf, type WellFormed } from "./well_formed.js"
 
 export type Waits =
@@ -161,19 +161,19 @@ function spent(sessions: readonly SessionSeen[]): { readonly cost?: number; read
 const waitRules: readonly Rule<Here, Waits>[] = [
   {
     holds: ({ asked }) => asked !== undefined,
-    gives: ({ graph, asked }) => ({ on: "answer", vector: asked?.name ?? "", asset: asked === undefined ? "" : asked.first === true ? TICKET : placedOf(graph, asked).end ?? "" })
+    gives: ({ graph, asked }) => ({ on: "answer", vector: asked?.name ?? "", asset: asked === undefined ? "" : asked.first === true ? TICKET : recordsOf(graph, asked, "decision").join(", ") })
   },
   { holds: ({ vector }) => vector?.first === true, gives: () => ({ on: "induction" }) },
   {
     holds: ({ graph, vector, snapshot }) => {
       if (vector === undefined) return false
       const facts = factsOf(snapshot, vector.name)
-      return [...facts.checks.values()].some((c) => c.result !== "yes") || heldBy(standing(graph, facts.verdict, vector, snapshot))
+      return [...facts.checks.values()].some((c) => c.result !== "yes") || heldBy(standsFor(graph, vector, "evaluation", snapshot))
     },
     gives: ({ graph, vector, snapshot }): Waits => {
       const facts = factsOf(snapshot, vector?.name ?? "")
       const checks = [...facts.checks].filter(([, c]) => c.result !== "yes").map(([name]) => name)
-      if (vector !== undefined && heldBy(standing(graph, facts.verdict, vector, snapshot))) checks.push("verdict")
+      if (vector !== undefined && heldBy(standsFor(graph, vector, "evaluation", snapshot))) checks.push("verdict")
       const held = { on: "held up", vector: vector?.name ?? "", checks } as const
       return facts.found === undefined ? held : { ...held, found: facts.found }
     }

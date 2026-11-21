@@ -90,9 +90,9 @@ K1 to K4 are plain functions and are not part of C17.
 
 | Algorithm | Term |
 |---|---|
-| `well_formed` | `decode ; resolve names ; place each vector between its ends` (C14 ; C6, over C5; section 10) |
+| `well_formed` | `decode ; resolve names ; place each vector: the nodes it writes and the nodes it rests on` (C14 ; C6, over C5; section 10) |
 | `applies` | `all(condition results)` |
-| `passes` | `all(check results, verdict, answer)`. The verdict and the answer are each read under the identities they were given on (C4, `standing`) |
+| `passes` | `all(check results, verdict, answer, nodes)`. The verdict and the answer are each read at the nodes the vector records them at, under the identities they were given on (C4, `standing`); each node it writes is there, and each node it rests on is accepted (section 10, T6) |
 | `open` | `not passes`, with C2 for what changed |
 | `next` | `first of ⟦t⟧ open and applying` (section 10, T4) |
 | `brief` | C5 over the vector, with C2 for what changed |
@@ -215,7 +215,7 @@ step(v)  = read snapshot >> decide(a check or condition cannot be run, on an ass
                         a workflow → steps(it) >> decide(how they ended) { ended → end } }}
            >> decide(v declares an evaluation; a session worked, or no verdict stands, or it says cannot; and v's asset is there, D97) {
                 yes → session(evaluation, v) >> read whether it wrote the verdict >> decide(it did) {
-                        yes → read snapshot >> at each node v writes, write the identities the verdict is given on (D159)
+                        yes → read snapshot >> at each node v writes that an evaluation accepts, write the identities the verdict is given on (D164)
                         no  → note(verdict not written) }}
            >> read snapshot >> write what the checks found >> each check: note(check passed or not)
            >> decide(passes, asks the user) {
@@ -226,7 +226,8 @@ step(v)  = read snapshot >> decide(a check or condition cannot be run, on an ass
                 open   → commit >> note(vector left open) >> end open }
 
 session(k, v) = decide(a limit of the run is reached) { yes → commit, where a part of the step ran before it >> end stopped }
-           >> write the brief >> note(session started) >> read the protected files
+           >> write the brief >> decide(a working session bound to a stretch) { yes → keep the reading, bound to it (D165) }
+           >> note(session started) >> read the protected files
            >> session(k) >> keep what it printed (D81) >> read the protected files
            >> note(session returned or failed, with the cost and calls it printed, D91) >> decide(trespass, its outcome) {
                 files  → commit >> end stopped
@@ -240,7 +241,7 @@ answer   = open >> read main >> decide(well_formed) { no → end refused }
                 read what the last run found >> read identities >> decide(asking, and
                 the identities are those the record holds) {
                   no → end refused
-                  v  → each vector it is written for: write answer on them >> note(answer written)
+                  v  → at each node v writes that the user's yes accepts, or under the first vector's name (D164): write answer on them >> note(answer written)
                        >> commit >> write what the last run found, with the answer
                        >> decide(the answer is yes) { yes → note(vector closed) } }))) {
                 another run holds the ticket → end refused
@@ -512,14 +513,17 @@ work(a, b) = {a, b} ∪ { n | n depends on a, and b depends on n }    (through a
 
 and rests on what that depends on (`workOf`, D158).
 
-A node is accepted on a workspace where it is there, and every vector of G
-but the first that ends at it, and applies, passes. A vector ends at the one
-node it writes that depends directly on every other node it writes and every
-node it rests on; `well_formed` refuses one that has none (D158). A verdict or
-an answer is recorded at each node its vector writes, for that node and the
-nodes it depends on, and a vector reads its own at the node it ends at. So
-the acceptance of a node is read alike whoever wrote it, and stands while
-that node and what it depends on are unchanged (D159).
+Each node declares what accepts it: an evaluation's yes, the user's yes,
+both, or neither (REQ-GRAPH-003). A node is accepted on a workspace where it
+is there, each record of what it declares stands for it as it is, and every
+node it depends on is accepted, through any others (`unaccepted`). A vector
+records its verdict at each node it writes that an evaluation accepts, and
+its answer at each one the user's yes accepts, each for that node and the
+nodes it depends on. So a vector declares an evaluation, or a decision, only
+where a node it writes declares one, and a vector of G declares each that a
+node it writes declares (`well_formed`). The acceptance of a node is read
+alike whoever wrote it, and its record stands while that node and the nodes
+it depends on are unchanged (D164).
 
 Laws:
 
@@ -545,10 +549,15 @@ Laws:
   induction entry names a stretch whose work is smaller than the work it lies
   in and is never the term's first entry, and no other reference names one
   (`composes`, D152). A finding names an entry and a node:
-  `X needs A, which is neither accepted nor written before it`, with why and
-  the node to enter at where `A` is not accepted, once for each node; `X
-  writes A, which an entry before it writes`; a node of the work no entry
-  writes; or one an entry writes outside it (D160). So of the orders of one
+  `X rests on A, which is neither accepted nor written before it`, once for
+  each node, with why and where to enter. Why is the first node, through
+  what `A` depends on, whose own records do not stand, looked for first past
+  the nodes the term writes; where to enter is the nearest node on which both
+  that node and the work depend, at which a term can begin and write only
+  within the work, or, where there is none, a run with no ticket that accepts
+  that node first (D166). The others: `X writes A, which an entry before it
+  writes`; a node of the work no entry writes; or one an entry writes
+  outside it (D160). So of the orders of one
   set of entries exactly those that respect the edges compose, and terms that
   write the same work are the choices the induction has for it: proportion
   is a choice among them. Broken if an order against the edges composed, or
@@ -575,8 +584,25 @@ Laws:
   so the nesting ends within the number of G's nodes. This is the only bound
   added; the session limit of a run bounds the sessions. Broken if a term
   lawful on its stretch broke the whole once put in the entry's place: the T5
-  test, over every stretch and every term of up to three entries, with the
-  reverse control of a term put out of the entry's place.
+  test of `tests/graph.test.ts`, over every stretch and every term of up to
+  three entries, with the reverse control of a term put out of the entry's
+  place; and each refusal of `substituted` in `tests/algorithms.test.ts`.
+- T6. Acceptance is the node's. A vector passes where its checks pass, the
+  verdict and the answer stand at the nodes it records them at, each node it
+  writes is there and each node it rests on is accepted; for a vector of G,
+  that is every node it writes accepted. No vector is asked to end at a node.
+  An edit leaves every node that depends on the edited one unaccepted at
+  once; stepping through the default term, the vectors written again are
+  those whose own records stand on the edited node: the intent, the product
+  and the requirements for the intent; the product and the requirements for
+  the product; the requirements, the design, the tests and the code for the
+  requirements; the design and the code for the design; the tests and the
+  code for the tests; the code for the code. Under the specification and the
+  build as the default, that is the specification for an edit of any of its
+  three, and the build for one of the design, the tests or the code (D164).
+  Broken if a node were accepted while one it depends on is not, or a vector
+  were refused because no node it writes depends on all the others: the D164
+  tests of `tests/method.test.ts`, each with its reverse control.
 
 The run reaches an induction entry where the user's confirmation of the term
 stands and the vector of every entry before it passes. The term's check then
@@ -585,14 +611,20 @@ induction's packet, writes `t'` in place of `t` (D142). The packet names the
 ticket the user confirmed by its blob in git (D153). The check holds the new
 ticket to `t` with that entry alone replaced and every other line as
 confirmed, and `r` to T3 on the stretch; the user confirms `t'` as they
-confirmed `t` (D143). A change to the ticket that no session bound to the
+confirmed `t` (D143). The stretch is bound before its session starts: the
+record of the reading is kept bound to it as the packet is written, and only
+a reading that judges what the session left releases it, so what a session
+that failed, or whose run was killed, left is held to the substitution check
+as its own (D165). A change to the ticket that no session bound to the
 stretch made is the user's: it binds no stretch, the term is held to T3 on
 the whole work, and the user confirms the induction again (D151).
 
 `tests/method.test.ts` tests the method's edges, what an edit of each node
-reopens, and that acceptance of a node is read alike whoever wrote it, in
-both directions. `tests/algorithms.test.ts` tests each finding of
-`composes`, from the reviews' traces; `tests/induction.scenario.test.ts` a
-nested induction built to the merge, each refusal of what takes an entry's
-place, and the user's edit of the term while the run waits at an entry
-(D151); `tests/s12.scenario.test.ts` the life of one ticket.
+reopens under either default, that acceptance of a node is read alike
+whoever wrote it, in both directions, that it is recursive, and that no
+vector is asked to end at a node. `tests/algorithms.test.ts` tests each
+finding of `composes`, from the reviews' traces; `tests/induction.scenario.test.ts`
+a nested induction built to the merge, each refusal of what takes an entry's
+place, the user's edit of the term while the run waits at an entry (D151),
+and the binding of a stretch whose session fails or whose run is killed
+(D165); `tests/s12.scenario.test.ts` the life of one ticket.

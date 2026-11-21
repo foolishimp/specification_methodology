@@ -4,49 +4,68 @@
     {
       "name": "intent",
       "place": "specification/INTENT.md",
-      "state": "states what is to be built and why, and is accepted by the user"
+      "state": "states what is to be built and why",
+      "accepted": [
+        "decision"
+      ]
     },
     {
       "name": "product",
       "place": "specification/PRODUCT.md",
-      "state": "defines the product within the intent, and is accepted by the user",
+      "state": "defines the product within the intent",
       "depends": [
         "intent"
+      ],
+      "accepted": [
+        "decision"
       ]
     },
     {
       "name": "requirements",
       "place": "specification/requirements",
-      "state": "states what the product must do, and is accepted by the user",
+      "state": "states what the product must do",
       "depends": [
         "intent",
         "product"
+      ],
+      "accepted": [
+        "decision"
       ]
     },
     {
       "name": "design",
       "place": "#design",
-      "state": "says how the accepted requirements are met, and is evaluated against them",
+      "state": "says how the accepted requirements are met",
       "depends": [
         "requirements"
+      ],
+      "accepted": [
+        "evaluation"
       ]
     },
     {
       "name": "tests",
       "place": "#tests",
-      "state": "exercises the product from end to end as a user would, and is evaluated against the accepted requirements",
+      "state": "exercises the product from end to end as a user would",
       "depends": [
         "requirements"
+      ],
+      "accepted": [
+        "evaluation"
       ]
     },
     {
       "name": "code",
       "place": "#code",
-      "state": "passes the tests, is evaluated against the accepted requirements, and is accepted by the user",
+      "state": "passes the tests",
       "depends": [
         "requirements",
         "design",
         "tests"
+      ],
+      "accepted": [
+        "evaluation",
+        "decision"
       ]
     }
   ],

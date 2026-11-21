@@ -177,15 +177,18 @@ formed exactly when:
 
 Where every node the set rests on and none of it writes is accepted, of the
 orders of one set of entries exactly those compose in which each entry comes
-after the entries that write what it rests on. Proportion is a
-choice among terms that write the same work: of those, the one in proportion
-to the work is chosen. Fine and coarse entries may be mixed, as the
-requirements and then the build. The framework reads the term through the
-graph language's constructors and checks it, beside the first vector's own
-checks. A term that is not well formed is a no, with what was found: an entry
-and a node it needs that is neither accepted nor written before it, with the
-node at which to enter where it is not accepted; a node written twice; a node
-of the work no entry writes; or a node an entry writes outside the work.
+after the entries that write what it rests on. Proportion is a choice among
+terms that write the same work: of those, the one in proportion to the work
+is chosen. Fine and coarse entries may be mixed, as the requirements and then
+the build. The framework reads the term through the graph language's
+constructors and checks it, beside the first vector's own checks. A term that
+is not well formed is a no, with what was found: an entry and a node it rests
+on that is neither accepted nor written before it; a node written twice; a
+node of the work no entry writes; or a node an entry writes outside the work.
+Where the node is not accepted, the finding names the first node, through
+those it depends on, that is not accepted, and where to enter: the nearest
+node on which both that node and the work depend, at which a term can begin,
+or, where there is none, that a run with no ticket accepts that node first.
 
 A run carries out the term in force: the vectors it names take part, in its
 order, and no other (REQ-ALG-006). The term in force is the confirmed term. A

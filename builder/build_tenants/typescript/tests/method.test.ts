@@ -7,7 +7,7 @@
  * `induction.scenario.test.ts`.
  *
  * @uses C5 C6 C14
- * @is REQ-METHOD-001 REQ-METHOD-002 REQ-METHOD-003 REQ-METHOD-004 REQ-METHOD-005 REQ-METHOD-006 REQ-GRAPH-001 REQ-GRAPH-003
+ * @is REQ-METHOD-001 REQ-METHOD-002 REQ-METHOD-003 REQ-METHOD-004 REQ-METHOD-005 REQ-METHOD-006 REQ-GRAPH-001 REQ-GRAPH-002 REQ-GRAPH-003
  */
 import { execFileSync } from "node:child_process"
 import { readFileSync } from "node:fs"
@@ -18,8 +18,8 @@ import { describe, expect, it } from "vitest"
 import { done } from "../src/algorithms/done.js"
 import { next } from "../src/algorithms/next.js"
 import { open } from "../src/algorithms/open.js"
-import { composes } from "../src/algorithms/passes.js"
-import { placedOf, well_formed } from "../src/algorithms/well_formed.js"
+import { composes, identityNow, passes, recordsOf, standingKeys } from "../src/algorithms/passes.js"
+import { placedOf, well_formed, type WellFormed } from "../src/algorithms/well_formed.js"
 import { definitionOf } from "../src/flows/setup.js"
 import { placesNamedIn } from "../src/flows/workspace.js"
 import { pathsOf, type Vector } from "../src/graph/terms.js"
@@ -162,7 +162,7 @@ describe("REQ-METHOD-006 induction chooses the graph functions", () => {
     expect(placedOf(method, vector("write-build")).writes).toEqual(["design", "tests", "code"])
   })
 
-  it("REQ-METHOD-006 acceptance 15, D159: acceptance of a node is acceptance of that node whoever wrote it: on main, a product the specification and the build wrote is done under the six, and one the six wrote is done under the specification and the build", () => {
+  it("REQ-METHOD-006 acceptance 15, D164: acceptance of a node is acceptance of that node whoever wrote it: on main, a product the specification and the build wrote is done under the six, and one the six wrote is done under the specification and the build", () => {
     expect(done(method, built(method, "simplest", {}, ["write-specification", "write-build"]))).toEqual({ done: "yes" })
     expect(next(method, built(method, "simplest", {}, ["write-specification", "write-build"]))).toBeUndefined()
     const registry = JSON.parse(registryText) as Record<string, unknown>
@@ -175,17 +175,120 @@ describe("REQ-METHOD-006 induction chooses the graph functions", () => {
     expect(next(whole.yes, built(whole.yes, "simplest", { design: "design-2" }, method.byDefault))?.name).toBe("write-build")
   })
 
-  it("D159: an acceptance stands on the node and the nodes it depends on, so an edit reopens what depends on the edited node, and no more", () => {
-    const reopened = (node: string): readonly string[] => {
-      const s = built(method, "simplest", { [node]: `${node}-2` }, method.byDefault)
-      return method.byDefault.filter((name) => open(method, vector(name), s))
+  /**
+   * The vectors of the default term an edit of `node` reopens: stepping through the term in its order, each
+   * that does not pass is accepted again on the content as it is, its records written where it records them,
+   * before the next is read. The sessions change nothing, so what reopens is what the edit leaves stale.
+   */
+  const reopened = (graph: WellFormed, node: string, by: readonly string[]): readonly string[] => {
+    let s = built(graph, "simplest", { [node]: `${node}-2` }, by)
+    const again: string[] = []
+    for (const name of graph.byDefault) {
+      const v = graph.graph.vectors.find((x) => x.name === name) as Vector
+      if (passes(graph, v, s).result === "yes") continue
+      again.push(name)
+      const records = new Map(s.records)
+      for (const kind of ["evaluation", "decision"] as const) {
+        for (const at of recordsOf(graph, v, kind)) {
+          const on = new Map(standingKeys(graph, at, s).flatMap((k) => { const id = identityNow(k, s); return id === undefined ? [] : [[k, id] as const] }))
+          records.set(at, { ...records.get(at), [kind === "evaluation" ? "verdict" : "answer"]: { says: "yes", on } })
+        }
+      }
+      s = { ...s, records }
     }
-    expect(reopened("intent")).toEqual(["write-intent", "write-product", "write-requirements"])
-    expect(reopened("product")).toEqual(["write-product", "write-requirements"])
-    expect(reopened("requirements")).toEqual(["write-requirements", "write-design", "write-tests", "write-code"])
-    expect(reopened("design")).toEqual(["write-design", "write-code"])
-    expect(reopened("tests")).toEqual(["write-tests", "write-code"])
-    expect(reopened("code")).toEqual(["write-code"])
+    return again
+  }
+
+  it("D164: a node is accepted only where every node it depends on is, so an edit leaves open at once every vector that writes what depends on the edited node", () => {
+    const s = built(method, "simplest", { intent: "intent-2" }, method.byDefault)
+    expect(method.byDefault.filter((name) => open(method, vector(name), s))).toEqual(method.byDefault)
+  })
+
+  it("D164: an acceptance stands on the node and the nodes it depends on, so an edit reopens, in the default term's order, what depends on the edited node directly or through others whose content the edit changes, and no more", () => {
+    expect(reopened(method, "intent", method.byDefault)).toEqual(["write-intent", "write-product", "write-requirements"])
+    expect(reopened(method, "product", method.byDefault)).toEqual(["write-product", "write-requirements"])
+    expect(reopened(method, "requirements", method.byDefault)).toEqual(["write-requirements", "write-design", "write-tests", "write-code"])
+    expect(reopened(method, "design", method.byDefault)).toEqual(["write-design", "write-code"])
+    expect(reopened(method, "tests", method.byDefault)).toEqual(["write-tests", "write-code"])
+    expect(reopened(method, "code", method.byDefault)).toEqual(["write-code"])
+  })
+
+  it("D164: under the specification and then the build as the default, an edit of the intent, the product definition or the requirements reopens the specification, and of the design, the tests or the code the build; whichever grain built the product", () => {
+    const registry = JSON.parse(registryText) as Record<string, unknown>
+    const two = well_formed(graphText, JSON.stringify({ ...registry, default: { term: "sequence", terms: [{ term: "reference", name: "write-specification" }, { term: "reference", name: "write-build" }] } }))
+    if (!("yes" in two)) throw new Error(JSON.stringify(two.no))
+    for (const by of [two.yes.byDefault, method.byDefault]) {
+      expect(reopened(two.yes, "intent", by), by.join(" ")).toEqual(["write-specification"])
+      expect(reopened(two.yes, "requirements", by), by.join(" ")).toEqual(["write-specification", "write-build"])
+      expect(reopened(two.yes, "design", by), by.join(" ")).toEqual(["write-build"])
+      expect(reopened(two.yes, "code", by), by.join(" ")).toEqual(["write-build"])
+    }
+    for (const node of ["intent", "requirements", "tests"]) expect(reopened(method, node, two.yes.byDefault)).toEqual(reopened(method, node, method.byDefault))
+  })
+
+  it("REQ-GRAPH-003: the user's yes accepts the intent, the product definition and the requirements; an evaluation's yes the design and the tests; both the code", () => {
+    expect(new Map(method.graph.nodes.map((n) => [n.name, n.accepted ?? []]))).toEqual(new Map([
+      ["intent", ["decision"]], ["product", ["decision"]], ["requirements", ["decision"]],
+      ["design", ["evaluation"]], ["tests", ["evaluation"]], ["code", ["evaluation", "decision"]]
+    ]))
+  })
+
+  it("REQ-GRAPH-002 acceptance 2: a vector that writes the code and ends in no decision is refused, and so is one that writes only the design and ends in one", () => {
+    const g = JSON.parse(graphText) as { vectors: { name: string; decision?: unknown }[] }
+    const decision = g.vectors.find((v) => v.name === "write-code")?.decision
+    const changed = (name: string, f: (v: { name: string; decision?: unknown }) => object): string =>
+      JSON.stringify({ ...g, vectors: g.vectors.map((v) => (v.name === name ? f(v) : v)) })
+    const refused = (text: string): string => {
+      const v = well_formed(text, registryText)
+      return "no" in v ? v.no.map((r) => `${r.where} ${r.says}`).join("; ") : ""
+    }
+    expect(refused(changed("write-code", ({ decision: _, ...rest }) => rest))).toContain("vector 'write-code' writes code, which a decision accepts, and declares none")
+    expect(refused(changed("write-design", (v) => ({ ...v, decision })))).toContain("vector 'write-design' declares a decision, and no node it writes is accepted by one")
+  })
+
+  // The method's graph with each edge stated once: the requirements depend on the product definition alone, and the code on the design and the tests.
+  const reducedText = (): string => {
+    const g = JSON.parse(graphText) as { nodes: { name: string; depends?: string[] }[] }
+    return JSON.stringify({ ...g, nodes: g.nodes.map((n) => (n.name === "requirements" ? { ...n, depends: ["product"] } : n.name === "code" ? { ...n, depends: ["design", "tests"] } : n)) })
+  }
+  const reduced = (): WellFormed => {
+    const v = well_formed(reducedText(), registryText)
+    if (!("yes" in v)) throw new Error(JSON.stringify(v.no))
+    return v.yes
+  }
+
+  it("D164: no vector is asked for a node it ends at: the graph with each edge stated once is well formed, and so is an entry whose nodes do not depend on one another", () => {
+    expect("yes" in well_formed(reducedText(), registryText)).toBe(true)
+    const g = JSON.parse(graphText) as { vectors: { name: string }[] }
+    const r = JSON.parse(registryText) as { entries: unknown[] }
+    const design = g.vectors.find((v) => v.name === "write-design")
+    const both = well_formed(
+      JSON.stringify({ ...g, vectors: [...g.vectors, { ...design, name: "write-design-and-tests", function: { term: "reference", name: "write-design-and-tests" } }] }),
+      JSON.stringify({ ...r, entries: [...r.entries, { name: "write-design-and-tests", writes: ["design", "tests"], purpose: "Writes the design and the tests: it fits a test.", definition: { term: "session" } }] })
+    )
+    expect("yes" in both, JSON.stringify("no" in both ? both.no : [])).toBe(true)
+  })
+
+  it("D164: the requirements depend on the intent, and the code on the requirements, so that an edit of the intent reopens the requirements, and one of the requirements the code: with each edge stated once, neither is reopened", () => {
+    expect(reopened(reduced(), "intent", method.byDefault)).toEqual(["write-intent", "write-product"])
+    expect(reopened(reduced(), "requirements", method.byDefault)).toEqual(["write-requirements", "write-design", "write-tests"])
+  })
+
+  it("D164: acceptance is recursive: where the user said no to the intent, with no content changed, every vector that writes what depends on it is open, and a design ticket does not compose", () => {
+    const s = built(method, "simplest", {}, method.byDefault)
+    const intent = s.records?.get("intent")?.answer
+    if (intent === undefined) throw new Error("no answer at the intent")
+    const refused = { ...s, records: new Map([...(s.records ?? []), ["intent", { answer: { ...intent, says: "no" as const } }]]) }
+    expect(method.byDefault.filter((name) => open(method, vector(name), refused))).toEqual(method.byDefault)
+    // On the graph with each edge stated once, the design rests on the requirements alone, whose own answer stands: an edit of the intent still holds it.
+    const ticket = { path: ".ai-workspace/tickets/active/t.md", identity: "t1", asked: "a1", enters: "design" }
+    const edited = built(reduced(), ticket, { intent: "intent-2" })
+    const why = "which is neither accepted nor written before it: the user has not accepted intent as it now stands; enter at intent"
+    expect(composes(reduced(), fieldsOf(["write-design", "write-code"], "design", "code"), edited)).toEqual({
+      result: "no",
+      found: `write-design rests on requirements, ${why}; write-code rests on tests, ${why}`
+    })
+    expect(next(reduced(), inducted(reduced(), edited, ["write-design", "write-code"], "design", "code"))?.name).toBe("induct-ticket")
   })
 
   it("the purpose of each entry a term may name says when it fits, and none is a mode of another; the induction's says small work never needs one", () => {

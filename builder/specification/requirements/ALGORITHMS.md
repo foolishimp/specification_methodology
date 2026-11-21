@@ -40,12 +40,11 @@ Yes when all of these hold: every node a node depends on is declared, and no
 node depends on itself, directly or through other nodes (REQ-GRAPH-003);
 every vector carries out an entry of the registry and writes the nodes that
 entry writes; the first vector writes none, and every other writes at least
-one and no given one, and ends at the one of them that depends on every other
-node it writes and every node it rests on; the vectors of an inner workflow
-compose from what the vector holding it rests on and write exactly what it
-writes; no vector of an inner workflow that ends where the vector holding it
-ends declares an evaluation where that vector does, or a decision where that
-vector does (REQ-GRAPH-006); no two nodes and no two vectors of the graph,
+one and no given one; a vector declares an evaluation, or a decision, only
+where a node it writes is accepted by one, and a vector of the governing graph
+declares each that a node it writes is accepted by (REQ-GRAPH-003); the
+vectors of an inner workflow compose from what the vector holding it rests on
+and write exactly what it writes; no two nodes and no two vectors of the graph,
 inner workflows included, have the same name; no asset's place lies inside
 another's (REQ-GRAPH-003); every check says what runs it; every graph
 function named is in the registry, each entry writes nodes of the graph, and
@@ -83,27 +82,37 @@ From: product definition, "Build".
 
 ### REQ-ALG-004 `passes : {vector, workspace} → yes, no, or cannot be run; with what was found`
 
-Runs the vector's checks on the workspace. Yes only when every one passes. A
-verdict that says the evaluation cannot judge gives cannot.
+Runs the vector's checks on the workspace. Yes only when every one passes, the
+verdict and the answer at the nodes it writes stand, each node it writes is
+there and each node it rests on is accepted. A verdict that says the
+evaluation cannot judge gives cannot.
+
+A node is accepted where it is there, a verdict of yes stands for it where an
+evaluation accepts it and an answer of yes where the user's yes does
+(REQ-GRAPH-003), and every node it depends on is accepted. A vector records
+its verdict and its answer at each node it writes that they accept; so, for a
+vector of the governing graph, yes means that every node it writes is
+accepted.
 
 Laws:
 
 - No session's own report is a check.
 - A check may read the verdict of an evaluation, or the user's answer. Each
   stands only for the content identities it was given on: those of the node
-  it accepts and of the nodes that node depends on and, at a vector a ticket
-  enters by, of the branch's ticket without its term, so a new term alone
-  does not reopen it. On changed content it counts as absent.
+  it is recorded at and of the nodes that node depends on and, at the node a
+  ticket enters at, of the branch's ticket without its term, so a new term
+  alone does not reopen it. On changed content it counts as absent.
 - A check gives the same result on the same content. Its result may be used
   again for exactly that content, and for no other.
-- Who or what wrote an asset makes no difference. An answer or a verdict
-  accepts each node its vector writes, and every vector that ends at that
-  node reads it there.
+- Who or what wrote an asset makes no difference: a verdict or an answer at a
+  node accepts it, whichever vector wrote it.
 
 Acceptance:
 
 - A session that reports success without producing the asset: no.
 - An asset the user wrote by hand is judged as one a session wrote.
+- The user says no to the intent, and no content changes: no vector that
+  writes a node depending on the intent passes.
 
 From: product definition, the terms "Check" and "Evaluation"; intent, guard
 rail 3.
@@ -114,9 +123,10 @@ A vector that applies is open when `passes` does not say yes for it on the
 workspace as it is now. Otherwise it is closed.
 
 `changed` is the set of nodes the vector rests on, with the branch's ticket
-without its term at a vector the ticket enters by, whose content identity
-differs from the one the vector's verdict was given on, or its answer where
-it declares no evaluation. Where it has neither yet, `changed` is empty.
+without its term at the node the ticket enters at, whose content identity
+differs from the one the vector's verdict was given on at a node it is
+recorded at, or its answer where the vector declares no evaluation. Where it
+has neither yet, `changed` is empty.
 
 Laws:
 
@@ -260,7 +270,8 @@ Acceptance:
   the triage, the file and the section of the method release that state them.
   It lists each entry of the registry the term may name, with the nodes it
   writes, what it rests on and when it fits, and gives the check of the term
-  in its form, with the nodes each node depends on. Where the run has reached an induction entry, it names the stretch.
+  in its form, with the nodes each node depends on. Where the run has reached
+  an induction entry, it names the stretch.
 - The brief is sufficient. After the evaluation of the code says no, the
   brief for the code names where its findings are. The brief for the tests
   gives the command the code's check runs them by, and the folder it is run

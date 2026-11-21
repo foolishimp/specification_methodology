@@ -54,7 +54,7 @@ describe("S10 Two agents", () => {
     expect(testsPass(ws)).toBe(true)
   })
 
-  it("as S9: no session was started on a vector above the code, and the user was asked only to accept the built product", () => {
+  it("as S9: the only vector a session was started on is the one that writes the code, and the user was asked only to accept the built product", () => {
     expect([...new Set(log.filter((e) => e.event === "session started").map((e) => e.vector))]).toEqual(["write-code"])
     expect(log.filter((e) => e.event === "user asked").map((e) => e.vector)).toEqual(["write-code"])
   })

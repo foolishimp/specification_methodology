@@ -1,37 +1,40 @@
 /**
  * `passes`: the vector's checks on the workspace, with what each found. Yes
- * only when every one passes. A verdict or an answer is read only under the
- * content identities it was given on; on changed content it counts as absent.
- * A verdict that says the evaluation cannot judge gives cannot (D90).
+ * only when every one passes, its own verdict and answer stand, each node it
+ * writes is there and each node it rests on is accepted. A verdict or an
+ * answer is read only under the content identities it was given on; on
+ * changed content it counts as absent. A verdict that says the evaluation
+ * cannot judge gives cannot (D90).
  *
- * A verdict and an answer are recorded at each node the vector writes, each
- * for that node and the nodes it depends on, and a vector reads its own at
- * the node it ends at: so the acceptance of a node is read alike whoever
- * wrote it, and stands on what the node depends on (D159).
+ * Acceptance is the node's (REQ-GRAPH-003): a node declares what accepts it,
+ * and is accepted where it is there, each record of what it declares stands for
+ * it and the nodes it depends on as they are, and every node it depends on is
+ * accepted. A vector's verdict and answer are recorded at each node it writes
+ * that declares them, so the acceptance of a node is read alike whoever wrote
+ * it (D164).
  *
  * The first vector for a ticket has one outcome besides its declared checks:
- * the ticket's term composes (`composes`, REQ-METHOD-006). It reads `passes`
- * of the vectors that end at the nodes the work rests on, and of the entries
- * before an induction entry of the term. A change to the ticket
- * since the user confirmed it is the user's, and the whole ticket is held to
- * the law, unless the session bound to a stretch of the confirmed term made
- * it; that session may change nothing but the entry's place (REQ-FLOW-004).
+ * the ticket's term composes (`composes`, REQ-METHOD-006). It reads the
+ * acceptance of the nodes the work rests on, and `passes` of the entries
+ * before an induction entry of the term. A change to the ticket since the
+ * user confirmed it is the user's, and the whole ticket is held to the law,
+ * unless the session bound to a stretch of the confirmed term made it; that
+ * session may change nothing but the entry's place (REQ-FLOW-004).
  *
  * @uses C3 C4 C5 C6 C14
  * @is REQ-ALG-004 REQ-METHOD-006 REQ-FLOW-004
  */
 import { memo } from "../kit/memo.js"
 import { all, type Tri } from "../kit/three_valued.js"
-import { restsOn, type Stretch, type Vector } from "../graph/terms.js"
+import { restsOn, type Acceptance, type Stretch, type Vector } from "../graph/terms.js"
 import { carries, denoted, nodesOf, type Denoted, type TermEntry } from "../graph/walk.js"
 import { readTerm } from "../graph/written.js"
-import { applies, takesPart } from "./applies.js"
-import { ASKED, factsOf, TICKET, type CheckResult, type Given, type Snapshot } from "./facts.js"
+import { ASKED, factsOf, TICKET, type CheckResult, type Given, type Recorded, type Snapshot } from "./facts.js"
 import { arrowOf, beyond, breaks, placedOf, type Arrow, type WellFormed } from "./well_formed.js"
 
 export interface Outcome {
-  /** A declared check, the evaluation's verdict, the user's answer, or the vector's condition. */
-  readonly source: "check" | "verdict" | "answer" | "condition"
+  /** A declared check, the evaluation's verdict, the user's answer, the vector's condition, or a node it writes or rests on. */
+  readonly source: "check" | "verdict" | "answer" | "condition" | "node"
   readonly name: string
   readonly result: Tri
   readonly found?: string
@@ -40,12 +43,6 @@ export interface Outcome {
 export interface Passes {
   readonly result: Tri
   readonly outcomes: readonly Outcome[]
-}
-
-/** The vector is one the branch's ticket enters by: of the term in force, it writes the node the ticket enters at (REQ-ALG-004). */
-export function isEntry(graph: WellFormed, vector: Vector, snapshot: Snapshot): boolean {
-  if (snapshot.ticket === "simplest" || snapshot.ticket.enters === undefined) return false
-  return takesPart(graph, vector, snapshot) && placedOf(graph, vector).writes.includes(snapshot.ticket.enters)
 }
 
 /** The outcome the first vector for a ticket has besides its declared checks (REQ-METHOD-006). */
@@ -95,7 +92,7 @@ function ancestors(graph: WellFormed, node: string): ReadonlySet<string> {
  * depends, directly or through others, in the order the nodes are declared;
  * none where `ends` neither is `enters` nor depends on it (REQ-METHOD-006).
  */
-export function workOf(graph: WellFormed, enters: string, ends: string): readonly string[] | undefined {
+function workOf(graph: WellFormed, enters: string, ends: string): readonly string[] | undefined {
   const below = ancestors(graph, ends)
   if (enters !== ends && !below.has(enters)) return undefined
   return nodesOf(graph.graph, graph.registry).map((n) => n.name)
@@ -119,54 +116,63 @@ function stepsOf(graph: WellFormed, entries: readonly TermEntry[]): readonly Ste
   })
 }
 
+/** What a node declares accepts it: an evaluation's yes, the user's yes, both, or neither (REQ-GRAPH-003). */
+const acceptedBy = (graph: WellFormed, node: string): readonly Acceptance[] =>
+  nodesOf(graph.graph, graph.registry).find((n) => n.name === node)?.accepted ?? []
+
+/** The field a record of each kind is kept in. */
+const fieldOf = (kind: Acceptance): keyof Recorded => (kind === "evaluation" ? "verdict" : "answer")
+
 /**
- * Why a node is not accepted on the workspace as it is; none where it is: it
- * is there, and every vector of the governing graph but the first that ends
- * at it, and applies, passes.
+ * Why a node's own declaration does not hold for it as it is: it is not there,
+ * or a record of what it declares does not stand for it with a yes; none where
+ * it holds.
  */
-function refused(graph: WellFormed, node: string, snapshot: Snapshot): string | undefined {
+function ownWhy(graph: WellFormed, node: string, snapshot: Snapshot): string | undefined {
   if (!snapshot.identities.has(node)) return `${node} is not in the workspace`
-  for (const v of graph.graph.vectors.filter((x) => x.first !== true && placedOf(graph, x).end === node)) {
-    if (applies(v, snapshot) === "no") continue
-    const failed = passes(graph, v, snapshot).outcomes.find((o) => o.result !== "yes")
-    if (failed?.source === "answer") return `the user has not accepted ${node} as it now stands`
-    if (failed?.source === "verdict") return `no verdict of yes stands for ${node} as it now is`
-    if (failed !== undefined) return `the check "${failed.name}" of ${v.name} says ${failed.result}`
-  }
+  const kinds = acceptedBy(graph, node)
+  if (kinds.includes("evaluation") && standing(graph, node, "evaluation", snapshot)?.says !== "yes") return `no verdict of yes stands for ${node} as it now is`
+  if (kinds.includes("decision") && standing(graph, node, "decision", snapshot)?.says !== "yes") return `the user has not accepted ${node} as it now stands`
   return undefined
 }
 
 /**
- * Why a node is not accepted, and the node to enter at: the first, through
- * the nodes each depends on in the order it names them, that is not accepted
- * while every node it depends on is accepted or written by the term
- * (`written`); none where the node is accepted.
+ * Why a node is not accepted on the workspace as it is, and the node where
+ * that begins, `at`: the first, through the nodes each depends on in the order
+ * it names them, whose own declaration does not hold. None where the node is
+ * accepted: it is there, each record of what it declares stands for it as it
+ * is, and every node it depends on is accepted (REQ-ALG-004). A term's law
+ * looks first past the nodes the term writes (`written`), so the reason it
+ * gives is one the term does not already mend.
  */
-function unaccepted(graph: WellFormed, node: string, snapshot: Snapshot, written: ReadonlySet<string>): { readonly why: string; readonly at: string } | undefined {
-  const why = refused(graph, node, snapshot)
-  if (why === undefined) return undefined
-  for (const d of (dependsOf(graph).get(node) ?? []).filter((x) => !written.has(x))) {
-    const deeper = unaccepted(graph, d, snapshot, written)
-    if (deeper !== undefined) return deeper
-  }
-  return { why, at: node }
+function unaccepted(graph: WellFormed, node: string, snapshot: Snapshot, written: ReadonlySet<string> = new Set()): { readonly why: string; readonly at: string } | undefined {
+  const deps = dependsOf(graph).get(node) ?? []
+  const through = (ds: readonly string[]) => ds.reduce<ReturnType<typeof unaccepted>>((found, d) => found ?? unaccepted(graph, d, snapshot, written), undefined)
+  const why = ownWhy(graph, node, snapshot)
+  return through(deps.filter((d) => !written.has(d))) ?? (why === undefined ? undefined : { why, at: node }) ?? through(deps.filter((d) => written.has(d)))
 }
 
 /**
- * The vectors whose outcomes `composes` reads beside the ticket's: those that
- * end at a node the work depends on, directly or through others, and does not
- * hold; and, where the ticket changed since the user confirmed its induction,
- * each vector of the term then confirmed, with the work then confirmed.
+ * The node a ticket enters at where `node` is not accepted and its work enters
+ * at `enters` and ends at `ends`: the nearest node on which both `node` and
+ * `enters` depend, or that is one of them, at which a vector of the governing
+ * graph can be the term's first entry, writing that node, declaring an
+ * evaluation or a decision, and writing nothing outside the work from there to
+ * `ends`. None where there is no such node (REQ-METHOD-006).
  */
-export function readsFor(graph: WellFormed, fields: ReadonlyMap<string, string>, confirmed?: ReadonlyMap<string, string>): readonly Vector[] {
-  const before = termIn(graph, confirmed?.get("term"))
-  const spans = [fields, confirmed].flatMap((f) => {
-    const enters = f?.get("enters")
-    const ends = f?.get("ends")
-    return (enters === undefined || ends === undefined ? undefined : workOf(graph, enters, ends)) ?? []
-  })
-  const needed = new Set(spans.flatMap((n) => [...ancestors(graph, n)]).filter((n) => !spans.includes(n)))
-  return [...graph.graph.vectors.filter((v) => v.first !== true && needed.has(placedOf(graph, v).end ?? "")), ...("why" in before ? [] : before.entries.map((e) => e.v))]
+function enterAt(graph: WellFormed, node: string, enters: string | undefined, ends: string | undefined): string | undefined {
+  const names = nodesOf(graph.graph, graph.registry).map((n) => n.name)
+  const upTo = (n: string): ReadonlySet<string> => new Set([n, ...ancestors(graph, n)])
+  const from = upTo(node)
+  const work = enters !== undefined && names.includes(enters) ? upTo(enters) : new Set(names)
+  const known = ends !== undefined && names.includes(ends)
+  const can = names.filter((x) => from.has(x) && work.has(x) && graph.graph.vectors.some((v) => {
+    if (v.first === true || (v.evaluation === undefined && v.decision === undefined)) return false
+    const writes = placedOf(graph, v).writes
+    const within = known ? workOf(graph, x, ends) : undefined
+    return writes.includes(x) && (!known || (within !== undefined && writes.every((n) => within.includes(n))))
+  }))
+  return can.find((x) => !can.some((y) => y !== x && ancestors(graph, y).has(x)))
 }
 
 /**
@@ -200,7 +206,11 @@ function law(graph: WellFormed, steps: readonly Step[], enters: string | undefin
   const written = new Set(steps.flatMap((s) => s.writes))
   const held = (n: string): string | undefined => {
     const not = unaccepted(graph, n, snapshot, written)
-    return not === undefined ? undefined : `${not.why}; enter at ${not.at}`
+    if (not === undefined) return undefined
+    const at = enterAt(graph, not.at, enters, ends)
+    return at === undefined
+      ? `${not.why}; no ticket enters where both ${not.at} and this work are reached, so a run with no ticket accepts ${not.at} first`
+      : `${not.why}; enter at ${at}`
   }
   const exactly = work === undefined ? undefined : beyond(steps, work)
   return [
@@ -230,7 +240,7 @@ function law(graph: WellFormed, steps: readonly Step[], enters: string | undefin
 /** The first vector for a ticket, and the user's confirmation of the induction where one is written. */
 const confirmation = (graph: WellFormed, snapshot: Snapshot): { readonly first: Vector; readonly given: Given } | undefined => {
   const first = graph.graph.vectors.find((v) => v.first === true)
-  const given = first === undefined ? undefined : factsOf(snapshot, first.name).answer
+  const given = first === undefined ? undefined : snapshot.records?.get(first.name)?.answer
   return first === undefined || given?.says !== "yes" ? undefined : { first, given }
 }
 
@@ -280,7 +290,7 @@ function inductingIn(graph: WellFormed, fields: ReadonlyMap<string, string>, sna
   const c = confirmation(graph, snapshot)
   const on = c?.given.on.get(TICKET)
   if (c === undefined || on === undefined || snapshot.ticket === "simplest") return undefined
-  const changed = standing(graph, c.given, c.first, snapshot) === undefined
+  const changed = standing(graph, c.first.name, "decision", snapshot) === undefined
   if (changed && confirmed === undefined) return undefined
   const d = termIn(graph, (changed ? confirmed?.fields : fields)?.get("term"))
   if ("why" in d) return undefined
@@ -312,7 +322,7 @@ export function inducting(graph: WellFormed, fields: ReadonlyMap<string, string>
 export function overturned(graph: WellFormed, snapshot: Snapshot): string | undefined {
   const c = confirmation(graph, snapshot)
   if (c === undefined || snapshot.ticket === "simplest" || snapshot.ticket.inducting !== undefined) return undefined
-  if (standing(graph, c.given, c.first, snapshot) !== undefined) return undefined
+  if (standing(graph, c.first.name, "decision", snapshot) !== undefined) return undefined
   const failed = passes(graph, c.first, snapshot).outcomes.filter((o) => o.source === "check" && o.result === "no")
   return failed.length === 0 ? undefined : failed.map((o) => (o.found === undefined ? o.name : `${o.name} (${o.found})`)).join("; ")
 }
@@ -378,24 +388,26 @@ export function identityNow(key: string, snapshot: Snapshot): string | undefined
 }
 
 /**
- * The names a vector's verdict and answer are recorded under: each node it
- * writes, or for the first vector its own name (D159).
+ * The names a vector's verdict (`evaluation`) or answer (`decision`) is
+ * recorded under, where it declares that kind: each node it writes that
+ * declares it too; for the first vector, which writes no node, its own name
+ * (D164).
  */
-export const recordsOf = (graph: WellFormed, v: Vector): readonly string[] => (v.first === true ? [v.name] : placedOf(graph, v).writes)
-
-/** The name a vector reads its verdict and answer under: the node it ends at, or the first vector's own name. */
-export const recordOf = (graph: WellFormed, v: Vector): string => (v.first === true ? v.name : placedOf(graph, v).end ?? v.name)
+export function recordsOf(graph: WellFormed, v: Vector, kind: Acceptance): readonly string[] {
+  if ((kind === "evaluation" ? v.evaluation : v.decision) === undefined) return []
+  if (v.first === true) return [v.name]
+  return placedOf(graph, v).writes.filter((n) => acceptedBy(graph, n).includes(kind))
+}
 
 /**
- * What a verdict or answer of the vector stands for, where it is recorded at
- * `node`, by default the node it ends at: that node and the nodes it depends
- * on and, at the entry vector, the ticket without its term (D141); for the
- * first vector, the ticket.
+ * What a record kept under `at` stands for: under the first vector's name, the
+ * ticket; at a node, that node, the nodes it depends on and, where the ticket
+ * enters at it, the ticket without its term (D141).
  */
-export function standingKeys(graph: WellFormed, vector: Vector, snapshot: Snapshot, node?: string): readonly string[] {
-  if (vector.first === true) return [TICKET]
-  const at = node ?? recordOf(graph, vector)
-  return [at, ...(dependsOf(graph).get(at) ?? []), ...(isEntry(graph, vector, snapshot) ? [ASKED] : [])]
+export function standingKeys(graph: WellFormed, at: string, snapshot: Snapshot): readonly string[] {
+  if (graph.graph.vectors.some((v) => v.first === true && v.name === at)) return [TICKET]
+  const enters = snapshot.ticket === "simplest" ? undefined : snapshot.ticket.enters
+  return [at, ...(dependsOf(graph).get(at) ?? []), ...(enters === at ? [ASKED] : [])]
 }
 
 const ABSENT = ""
@@ -404,13 +416,30 @@ function keyOf(keys: readonly string[], identityOf: (key: string) => string | un
   return keys.flatMap((key) => [key, identityOf(key) ?? ABSENT])
 }
 
-/** The verdict or answer, where it stands for the content as it is now; otherwise undefined. */
-export function standing(graph: WellFormed, given: Given | undefined, vector: Vector, snapshot: Snapshot): Given | undefined {
+/** The record of `kind` kept under `at`, as written, whether or not it stands. */
+export const recordAt = (at: string, kind: Acceptance, snapshot: Snapshot): Given | undefined => snapshot.records?.get(at)?.[fieldOf(kind)]
+
+/** The record of `kind` kept under `at`, where it stands for the content as it is now; otherwise undefined. */
+function standing(graph: WellFormed, at: string, kind: Acceptance, snapshot: Snapshot): Given | undefined {
+  const given = recordAt(at, kind, snapshot)
   if (given === undefined) return undefined
-  const keys = standingKeys(graph, vector, snapshot)
+  const keys = standingKeys(graph, at, snapshot)
   const kept = memo<Given>()
   kept.keep(keyOf(keys, (key) => given.on.get(key)), given)
   return kept.lookup(keyOf(keys, (key) => identityNow(key, snapshot)))
+}
+
+/**
+ * The vector's own verdict or answer, where it stands under every name it is
+ * recorded under: what it says there is no where one says no, cannot where
+ * one cannot judge, and otherwise yes. Undefined where one does not stand.
+ */
+export function standsFor(graph: WellFormed, v: Vector, kind: Acceptance, snapshot: Snapshot): Given | undefined {
+  const got = recordsOf(graph, v, kind).map((at) => standing(graph, at, kind, snapshot))
+  const [one] = got
+  if (one === undefined || got.some((g) => g === undefined)) return undefined
+  const says = got.some((g) => g?.says === "no") ? "no" : got.some((g) => g?.says === "cannot") ? "cannot" : "yes"
+  return { ...one, says }
 }
 
 function judged(source: "verdict" | "answer", given: Given | undefined, at: string | undefined): Outcome {
@@ -428,7 +457,7 @@ export function asksUser(graph: WellFormed, vector: Vector, snapshot: Snapshot):
   if (vector.decision === undefined) return false
   const outcomes = passes(graph, vector, snapshot).outcomes
   const answer = outcomes.find((o) => o.source === "answer")
-  return answer !== undefined && answer.result !== "cannot" && standing(graph, factsOf(snapshot, vector.name).answer, vector, snapshot) === undefined &&
+  return answer !== undefined && answer.result !== "cannot" && standsFor(graph, vector, "decision", snapshot) === undefined &&
     outcomes.every((o) => o.source === "answer" || o.result === "yes")
 }
 
@@ -450,15 +479,22 @@ export function passes(graph: WellFormed, vector: Vector, snapshot: Snapshot): P
     )
   }
   if (vector.evaluation !== undefined) {
-    outcomes.push(judged("verdict", standing(graph, facts.verdict, vector, snapshot), vector.evaluation.verdict))
+    outcomes.push(judged("verdict", standsFor(graph, vector, "evaluation", snapshot), vector.evaluation.verdict))
   }
   if (vector.decision !== undefined) {
     const asked = vector.decision.when === undefined ? "yes" : (facts.asks ?? "cannot")
     if (asked === "cannot") {
       outcomes.push({ source: "answer", name: "answer", result: "cannot", found: "the condition of the decision could not be run" })
     } else if (asked === "yes") {
-      outcomes.push(judged("answer", standing(graph, facts.answer, vector, snapshot), undefined))
+      outcomes.push(judged("answer", standsFor(graph, vector, "decision", snapshot), undefined))
     }
+  }
+  // Each node it writes is there, and each node it rests on is accepted: named where it is not (REQ-ALG-004).
+  const { writes, rests } = placedOf(graph, vector)
+  for (const n of writes.filter((x) => !snapshot.identities.has(x))) outcomes.push({ source: "node", name: n, result: "no", found: `${n} is not in the workspace` })
+  for (const n of rests) {
+    const not = unaccepted(graph, n, snapshot)
+    if (not !== undefined) outcomes.push({ source: "node", name: n, result: "no", found: not.why })
   }
   return { result: all(outcomes.map((o) => o.result)), outcomes }
 }

@@ -51,7 +51,7 @@ export interface Session {
 }
 
 /** The file at the top of the checkout where what a build leaves is listed for git to ignore. A working session may write it (D99). */
-export const TOP_IGNORE = ".gitignore"
+const TOP_IGNORE = ".gitignore"
 
 /**
  * The places a session must not change in one folder, beside the tickets: the

@@ -13,7 +13,7 @@ import { definitions, type Registry } from "./registry.js"
 import { stretchOf, termShape, type Node, type Session, type Stretch, type Term, type Vector, type Workflow } from "./terms.js"
 
 /** The names of graph functions a term refers to, without following them. */
-export function namesUsed(term: Term): readonly string[] {
+function namesUsed(term: Term): readonly string[] {
   return fold<Term, readonly string[]>(termShape, term, (t, inner) =>
     t.term === "reference" ? [t.name] : inner.flat()
   )
@@ -32,7 +32,7 @@ export function resolution(graph: Term, r: Registry): Resolution {
 }
 
 /** The term that carries a vector's function out: a reference followed through the registry to its definition (C6). */
-export function carriedOut(term: Term, r: Registry): Term {
+function carriedOut(term: Term, r: Registry): Term {
   if (term.term !== "reference") return term
   return definitionOf(term.name, definitions(r), (d) => (d.term === "reference" ? d.name : undefined)) ?? term
 }

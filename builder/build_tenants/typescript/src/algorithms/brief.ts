@@ -42,7 +42,7 @@ import { carries, nodesOf, vectorsOf } from "../graph/walk.js"
 import { applies, takesPart } from "./applies.js"
 import { ASKED, factsOf, TICKET, type Snapshot } from "./facts.js"
 import { changed } from "./open.js"
-import { standing, TERM } from "./passes.js"
+import { recordAt, recordsOf, standsFor, TERM } from "./passes.js"
 import { guarded, type FrameworkPlaces } from "./trespass.js"
 import { placedOf, type WellFormed } from "./well_formed.js"
 
@@ -223,6 +223,10 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
     }
   }
   const facts = factsOf(snapshot, vector.name)
+  // A no the user gave, named by where it and its reason are kept, whether or not it stands; and the ticket the user confirmed, by its identity.
+  const no = recordsOf(graph, vector, "decision").map((at) => recordAt(at, "decision", snapshot)).find((g) => g?.says === "no")
+  const yes = vector.first === true ? recordAt(vector.name, "decision", snapshot) : undefined
+  const confirmed = yes?.says === "yes" ? yes.on.get(TICKET) : undefined
   const frame = vector.frames?.work
   // The first vector has one outcome beside its declared checks: the ticket's term is well formed (REQ-METHOD-006). Where the run has
   // reached an induction entry of the term, the packet is bound to its stretch: the term written in its place obeys the law there.
@@ -244,13 +248,13 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
     rests: placedOf(graph, vector).rests.map((name) => assetOf(name, differs.has(name))),
     checks: [...shared.checks, ...composing],
     ...(facts.found === undefined ? {} : { found: facts.found }),
-    ...(vector.evaluation !== undefined && standing(graph, facts.verdict, vector, snapshot)?.says === "no" ? { findings: vector.evaluation.findings } : {}),
-    ...(facts.answer?.says === "no" && facts.answer.at !== undefined ? { answer: facts.answer.at } : {}),
+    ...(vector.evaluation !== undefined && standsFor(graph, vector, "evaluation", snapshot)?.says === "no" ? { findings: vector.evaluation.findings } : {}),
+    ...(no?.at === undefined ? {} : { answer: no.at }),
     ...(vector.evaluation === undefined ? {} : { judgedAgainst: vector.evaluation.against }),
     ownTicket: vector.first === true,
     ...(vector.first === true ? { registry: listing(graph.registry, nodes) } : {}),
     ...(vector.first === true && stretch !== undefined ? { stretch } : {}),
-    ...(vector.first === true && stretch !== undefined && facts.answer?.says === "yes" && facts.answer.on.get(TICKET) !== undefined ? { confirmed: facts.answer.on.get(TICKET) ?? "" } : {}),
+    ...(vector.first === true && stretch !== undefined && confirmed !== undefined ? { confirmed } : {}),
     attempts: vector.attempts ?? ATTEMPTS
   }
 }

@@ -63,7 +63,14 @@ const RunShape = oneOf([
   record({ kind: literal("traced"), pattern: text, from: text, into: text, deferred: text, others: optional(list(text)) })
 ])
 const CheckShape = record({ name: text, run: RunShape })
-const NodeShape = record({ name: text, place: text, state: text, depends: optional(list(text)), given: optional(literal(true)) })
+const NodeShape = record({
+  name: text,
+  place: text,
+  state: text,
+  depends: optional(list(text)),
+  given: optional(literal(true)),
+  accepted: optional(list(oneOf([literal("evaluation"), literal("decision")])))
+})
 const FrameShape = record({ name: text, revision: count, method: optional(list(record({ term: text, file: text, section: text }))) })
 const VectorShape: Shape<WrittenVector> = record({
   name: text,

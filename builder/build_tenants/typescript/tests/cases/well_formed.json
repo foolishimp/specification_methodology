@@ -24,7 +24,7 @@
         },
         "registry": { "entries": [] }
       },
-      "expect": { "no": [{ "rule": "ends", "where": "vector 'make'" }] }
+      "expect": { "no": [{ "rule": "writes", "where": "vector 'make'" }] }
     },
     {
       "covers": ["REQ-ALG-002 acceptance 1"],
@@ -46,7 +46,7 @@
           ]
         }
       },
-      "expect": { "no": [{ "rule": "ends", "where": "vector 'make'" }] }
+      "expect": { "no": [{ "rule": "writes", "where": "vector 'make'" }] }
     },
     {
       "covers": ["REQ-ALG-002 acceptance 1"],
@@ -68,7 +68,7 @@
           ]
         }
       },
-      "expect": { "no": [{ "rule": "ends", "where": "vector 'make'" }] }
+      "expect": { "no": [{ "rule": "writes", "where": "vector 'make'" }] }
     },
     {
       "covers": ["REQ-ALG-002 acceptance 1"],
@@ -275,7 +275,7 @@
     },
     {
       "covers": ["REQ-ALG-002 acceptance 1"],
-      "says": "A vector writes two nodes, neither of which depends on the other: it ends at neither, and is refused.",
+      "says": "A vector writes two nodes, neither of which depends on the other: it is well formed (D164).",
       "given": {
         "graph": {
           "term": "workflow",
@@ -293,7 +293,7 @@
           ]
         }
       },
-      "expect": { "no": [{ "rule": "ends", "where": "vector 'make'" }] }
+      "expect": { "yes": true }
     },
     {
       "covers": ["REQ-ALG-002 acceptance 1"],
@@ -518,13 +518,13 @@
     },
     {
       "covers": ["REQ-ALG-002 acceptance 1"],
-      "says": "An inner vector ends at the node its outer vector ends at, and both declare an evaluation: its verdict there would close the outer vector, and it is refused.",
+      "says": "An inner vector declares an evaluation at a node its outer vector writes: its verdict is recorded at that node and accepts it, whichever vector's evaluation gave it, and the graph is well formed (D164).",
       "given": {
         "graph": {
           "term": "workflow",
           "nodes": [
             { "name": "draft", "place": "draft.md", "state": "drafted" },
-            { "name": "final", "place": "final.md", "state": "judged and accepted", "depends": ["draft", "notes"] }
+            { "name": "final", "place": "final.md", "state": "judged and accepted", "depends": ["notes"], "accepted": ["evaluation", "decision"] }
           ],
           "vectors": [
             { "name": "make-draft", "result": [], "checks": [{ "name": "there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "draft-it" } },
@@ -540,17 +540,17 @@
           ]
         }
       },
-      "expect": { "no": [{ "rule": "ends", "where": "vector 'polish'" }] }
+      "expect": { "yes": true }
     },
     {
       "covers": ["REQ-ALG-002 acceptance 1"],
-      "says": "An inner vector ends at the node its outer vector ends at, and both declare a decision: its answer there would close the outer vector, and it is refused.",
+      "says": "A vector declares a decision, and no node it writes is accepted by one: its answer would be recorded nowhere, and it is refused, the outer vector and the inner one alike.",
       "given": {
         "graph": {
           "term": "workflow",
           "nodes": [
             { "name": "draft", "place": "draft.md", "state": "drafted" },
-            { "name": "final", "place": "final.md", "state": "judged and accepted", "depends": ["draft", "notes"] }
+            { "name": "final", "place": "final.md", "state": "judged and accepted", "depends": ["notes"], "accepted": ["evaluation"] }
           ],
           "vectors": [
             { "name": "make-draft", "result": [], "checks": [{ "name": "there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "draft-it" } },
@@ -566,17 +566,43 @@
           ]
         }
       },
-      "expect": { "no": [{ "rule": "ends", "where": "vector 'polish'" }] }
+      "expect": { "no": [{ "rule": "writes", "where": "vector 'make-final'" }, { "rule": "writes", "where": "vector 'polish'" }] }
     },
     {
       "covers": ["REQ-ALG-002 acceptance 1"],
-      "says": "An inner vector that ends at a node of its own, on which the outer vector's depends, may declare an evaluation and a decision; the one that ends where the outer vector ends declares neither.",
+      "says": "A vector of the governing graph writes a node a decision accepts, and declares none: the node could not be accepted, and it is refused.",
       "given": {
         "graph": {
           "term": "workflow",
           "nodes": [
             { "name": "draft", "place": "draft.md", "state": "drafted" },
-            { "name": "final", "place": "final.md", "state": "judged and accepted", "depends": ["draft", "notes"] }
+            { "name": "final", "place": "final.md", "state": "judged and accepted", "depends": ["notes"], "accepted": ["evaluation", "decision"] }
+          ],
+          "vectors": [
+            { "name": "make-draft", "result": [], "checks": [{ "name": "there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "draft-it" } },
+            { "name": "make-final", "result": [], "checks": [{ "name": "there", "run": { "kind": "exists" } }], "evaluation": { "against": ["draft"], "findings": "reviews/final/findings.md", "verdict": "reviews/final/verdict.json" }, "function": { "term": "reference", "name": "finish" } }
+          ]
+        },
+        "registry": {
+          "entries": [
+            { "name": "draft-it", "writes": ["draft"], "purpose": "p.", "definition": { "term": "session" } },
+            { "name": "note-it", "writes": ["notes"], "purpose": "p.", "definition": { "term": "session" } },
+            { "name": "polish-it", "writes": ["final"], "purpose": "p.", "definition": { "term": "session" } },
+            { "name": "finish", "writes": ["notes", "final"], "purpose": "p.", "definition": { "term": "workflow", "nodes": [{ "name": "notes", "place": "notes.md", "state": "s", "depends": ["draft"] }], "vectors": [{ "name": "take-notes", "result": [], "checks": [{ "name": "there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "note-it" } }, { "name": "polish", "result": [], "checks": [{ "name": "there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "polish-it" } }] } }
+          ]
+        }
+      },
+      "expect": { "no": [{ "rule": "writes", "where": "vector 'make-final'" }] }
+    },
+    {
+      "covers": ["REQ-ALG-002 acceptance 1"],
+      "says": "An inner vector may declare an evaluation and a decision where a node it writes is accepted by them, and may declare neither: the vector of the governing graph that holds it declares each that a node it writes is accepted by.",
+      "given": {
+        "graph": {
+          "term": "workflow",
+          "nodes": [
+            { "name": "draft", "place": "draft.md", "state": "drafted" },
+            { "name": "final", "place": "final.md", "state": "judged and accepted", "depends": ["notes"], "accepted": ["evaluation", "decision"] }
           ],
           "vectors": [
             { "name": "make-draft", "result": [], "checks": [{ "name": "there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "draft-it" } },
@@ -588,7 +614,7 @@
             { "name": "draft-it", "writes": ["draft"], "purpose": "p.", "definition": { "term": "session" } },
             { "name": "note-it", "writes": ["notes"], "purpose": "p.", "definition": { "term": "session" } },
             { "name": "polish-it", "writes": ["final"], "purpose": "p.", "definition": { "term": "session" } },
-            { "name": "finish", "writes": ["notes", "final"], "purpose": "p.", "definition": { "term": "workflow", "nodes": [{ "name": "notes", "place": "notes.md", "state": "s", "depends": ["draft"] }], "vectors": [{ "name": "take-notes", "result": [], "checks": [{ "name": "there", "run": { "kind": "exists" } }], "evaluation": { "against": ["draft"], "findings": "reviews/notes/findings.md", "verdict": "reviews/notes/verdict.json" }, "decision": {}, "function": { "term": "reference", "name": "note-it" } }, { "name": "polish", "result": [], "checks": [{ "name": "there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "polish-it" } }] } }
+            { "name": "finish", "writes": ["notes", "final"], "purpose": "p.", "definition": { "term": "workflow", "nodes": [{ "name": "notes", "place": "notes.md", "state": "s", "depends": ["draft"], "accepted": ["evaluation", "decision"] }], "vectors": [{ "name": "take-notes", "result": [], "checks": [{ "name": "there", "run": { "kind": "exists" } }], "evaluation": { "against": ["draft"], "findings": "reviews/notes/findings.md", "verdict": "reviews/notes/verdict.json" }, "decision": {}, "function": { "term": "reference", "name": "note-it" } }, { "name": "polish", "result": [], "checks": [{ "name": "there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "polish-it" } }] } }
           ]
         }
       },

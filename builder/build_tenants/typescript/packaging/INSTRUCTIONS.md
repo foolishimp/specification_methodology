@@ -165,9 +165,18 @@ evaluation:
 ```
 {
   "definition": "stdo_<name>.json",
-  "agents": { "claude": ["claude", "-p", "Read the brief at {brief}. ..."] },
+  "agents": {
+    "claude": [
+      "claude", "-p",
+      "Read the activation packet at {brief}, and do the work it binds in this folder.",
+      "--permission-mode", "acceptEdits",
+      "--allowedTools", "Bash,Read,Write,Edit,Glob,Grep",
+      "--output-format", "json"
+    ]
+  },
   "work": "claude",
-  "evaluation": "claude"
+  "evaluation": "claude",
+  "reports": { "claude": { "cost": "total_cost_usd", "calls": "num_turns", "unit": "USD" } }
 }
 ```
 
@@ -176,7 +185,10 @@ brief the framework writes for the session, or the path is added at the end.
 `work` and `evaluation` name the agent for all work and for all evaluations;
 `vectors` may name another for one step, as
 `"vectors": { "write-code": { "evaluation": "other" } }`. An agent named with
-no command in `agents` is started by its name.
+no command in `agents` is started by its name. `reports` names, for an agent,
+the fields of what it prints that give its cost, its calls and the unit of
+the cost; the event log keeps them for each session, `show` adds them up, and
+no step depends on them.
 
 A run has no limit unless the settings set one. `"limits": { "sessions": 10 }`
 lets one run start at most ten sessions, and `"limits": { "minutes": 120 }`
@@ -196,10 +208,12 @@ The fixtures folder holds, for each step and kind of session
 (`work` or `evaluation`), a folder `<fixtures>/<step>/<kind>/` with:
 
 - `files/...`: files written into the ticket's checkout at the same paths;
-- `append`: text added to the end of the file the step produces (for the
+- `append`: text added to the end of the file the step writes (for the
   induction, the ticket);
 - `seconds`: how long the session goes on after writing;
-- `gate`: the path of a file the session waits for before it returns.
+- `gate`: the path of a file the session waits for before it returns;
+- `print`: the text the session prints;
+- `fails`: the session fails after it has written and printed.
 
 A step and kind with no folder is a session that cannot be started.
 

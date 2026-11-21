@@ -15,7 +15,7 @@
         "product",
         "requirements"
       ],
-      "purpose": "Writes the intent, the product definition and the requirements in one session, for one decision by the user: it fits work that enters at the intent and whose whole specification a person reads and accepts at once, such as a new product of a few commands, and write-build follows it.",
+      "purpose": "Writes the intent, the product definition and the requirements in one session, for one decision by the user: it fits work that enters at the intent and whose whole specification a person reads and accepts at once, such as a new product of a few commands.",
       "definition": {
         "term": "session"
       }
@@ -27,7 +27,7 @@
         "tests",
         "code"
       ],
-      "purpose": "Writes the design, the tests and the code in one session, judged together by one evaluation and accepted by the user once: it fits work that reaches the design, the tests and the code and that a person judges whole, after write-specification for a new product of a few commands, or after write-requirements for a change to one.",
+      "purpose": "Writes the design, the tests and the code in one session, judged together by one evaluation and accepted by the user once: it fits work that reaches the design, the tests and the code and that a person judges whole, as a new product of a few commands or a change to one.",
       "definition": {
         "term": "session"
       }
@@ -37,7 +37,7 @@
       "writes": [
         "intent"
       ],
-      "purpose": "Writes or amends the intent, what is to be built and why, for its own decision by the user: it fits work that enters at the intent and is too large to accept in one decision, and write-product follows it.",
+      "purpose": "Writes or amends the intent, what is to be built and why, for its own decision by the user: it fits work that enters at the intent and is too large to accept in one decision.",
       "definition": {
         "term": "session"
       }
@@ -47,7 +47,7 @@
       "writes": [
         "product"
       ],
-      "purpose": "Writes or amends the product definition, the product's boundary, its terms and what it does within the intent, for its own decision by the user: it fits work that enters at the product definition, or follows write-intent.",
+      "purpose": "Writes or amends the product definition, the product's boundary, its terms and what it does within the intent, for its own decision by the user: it fits work that enters at the product definition, and work from the intent too large to accept in one decision.",
       "definition": {
         "term": "session"
       }
@@ -57,7 +57,7 @@
       "writes": [
         "requirements"
       ],
-      "purpose": "Writes or amends the requirements, what the product must do, each under a name of its own, for its own decision by the user: it fits a change that enters at the requirements, and write-build follows it where the build is judged whole, or write-design, write-tests and write-code.",
+      "purpose": "Writes or amends the requirements, what the product must do, each under a name of its own, for its own decision by the user: it fits a change that enters at the requirements.",
       "definition": {
         "term": "session"
       }
@@ -67,7 +67,7 @@
       "writes": [
         "design"
       ],
-      "purpose": "Writes or amends the design, how the accepted requirements are met, naming each one, judged on its own: it fits work that enters at the design, which write-code follows, or work from the requirements too large to judge whole, beside write-tests.",
+      "purpose": "Writes or amends the design, how the accepted requirements are met, naming each one, judged on its own: it fits work that enters at the design, and work from the requirements too large to judge whole.",
       "definition": {
         "term": "session"
       }
@@ -77,7 +77,7 @@
       "writes": [
         "tests"
       ],
-      "purpose": "Writes or amends the tests from the accepted requirements, exercising the product from end to end as a user would, judged before the code is written: it fits work that enters at the tests, which write-code follows, or work from the requirements, beside write-design.",
+      "purpose": "Writes or amends the tests from the accepted requirements, exercising the product from end to end as a user would, judged before the code is written: it fits work that enters at the tests, and work from the requirements too large to judge whole.",
       "definition": {
         "term": "session"
       }
@@ -87,7 +87,7 @@
       "writes": [
         "code"
       ],
-      "purpose": "Writes or amends the code so that it passes the tests and carries out the requirements, judged and accepted on its own: alone, it fits a fault in the code that the accepted requirements and the judged tests already rule out, and it ends every term of the six one by one.",
+      "purpose": "Writes or amends the code so that it passes the tests and carries out the requirements, judged and accepted on its own: alone, it fits a fault in the code that the accepted requirements and the judged tests already rule out.",
       "definition": {
         "term": "session"
       }
