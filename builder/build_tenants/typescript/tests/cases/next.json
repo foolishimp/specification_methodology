@@ -9,7 +9,7 @@
         "fixture": "method",
         "snapshot": {
           "identities": { "intent": "i1", "product": "p1", "requirements": "r1", "design": "d1", "tests": "s1", "code": "c1" },
-          "ticket": { "path": "tickets/active/261119-c.md", "identity": "t1", "enters": "code", "term": ["write-code"] },
+          "ticket": { "path": "tickets/active/261119-c.md", "identity": "t1", "asked": "a1", "enters": "code", "term": ["write-code"] },
           "vectors": {
             "induct-ticket": {
               "checks": { "the ticket says its kind": "yes", "the ticket says its class": "yes", "the ticket says where it enters": "yes", "the ticket says where it ends": "yes", "the ticket says how much it touches": "yes", "the ticket says its term": "yes", "the user's words are kept": "yes" },
@@ -44,7 +44,7 @@
         "fixture": "method",
         "snapshot": {
           "identities": { "intent": "i1", "product": "p1", "requirements": "r1", "design": "d1", "tests": "s1", "code": "c1", "specification": "sp1", "build": "b1" },
-          "ticket": { "path": "tickets/active/261121-c.md", "identity": "t2", "enters": "design", "term": ["write-build"] },
+          "ticket": { "path": "tickets/active/261121-c.md", "identity": "t2", "asked": "a2", "enters": "design", "term": ["write-build"] },
           "vectors": {
             "induct-ticket": {
               "checks": { "the ticket says its kind": "yes", "the ticket says its class": "yes", "the ticket says where it enters": "yes", "the ticket says where it ends": "yes", "the ticket says how much it touches": "yes", "the ticket says its term": "yes", "the user's words are kept": "yes" },

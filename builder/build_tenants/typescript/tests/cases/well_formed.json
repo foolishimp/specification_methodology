@@ -242,6 +242,42 @@
     },
     {
       "covers": ["REQ-ALG-002 acceptance 1"],
+      "says": "A reference in the graph, or in a registry entry's definition, names a stretch, which only an induction entry of a ticket's term names: refused, once for each.",
+      "given": {
+        "graph": {
+          "term": "workflow",
+          "nodes": [{ "name": "a", "place": "a", "state": "made" }, { "name": "b", "place": "b", "state": "made" }],
+          "vectors": [
+            { "name": "make-a", "produces": "a", "needs": [], "result": [], "checks": [], "function": { "term": "reference", "name": "inner", "enters": "a", "ends": "b" } },
+            { "name": "make-b", "produces": "b", "needs": ["a"], "result": [], "checks": [], "function": { "term": "reference", "name": "outer" } }
+          ]
+        },
+        "registry": {
+          "entries": [
+            { "name": "inner", "needs": [], "produces": ["a"], "purpose": "Makes a.", "definition": { "term": "session" } },
+            { "name": "outer", "needs": ["a"], "produces": ["b"], "purpose": "Makes b.", "definition": { "term": "sequence", "terms": [{ "term": "session" }, { "term": "reference", "name": "inner", "enters": "a", "ends": "b" }] } }
+          ]
+        }
+      },
+      "expect": { "no": [{ "rule": "terms", "where": "the graph" }, { "rule": "terms", "where": "registry entry 'outer'" }] }
+    },
+    {
+      "covers": ["REQ-ALG-002 acceptance 1"],
+      "says": "A reference names where its stretch enters and not where it ends: refused as it is read.",
+      "given": {
+        "graph": {
+          "term": "workflow",
+          "nodes": [{ "name": "a", "place": "a", "state": "made" }],
+          "vectors": [
+            { "name": "make-a", "produces": "a", "needs": [], "result": [], "checks": [], "function": { "term": "reference", "name": "inner", "enters": "a" } }
+          ]
+        },
+        "registry": { "entries": [{ "name": "inner", "needs": [], "produces": ["a"], "purpose": "Makes a.", "definition": { "term": "session" } }] }
+      },
+      "expect": { "no": [{ "rule": "terms", "where": "reference 'inner'" }] }
+    },
+    {
+      "covers": ["REQ-ALG-002 acceptance 1"],
       "says": "Text that is not data at all.",
       "given": { "graphText": "nodes: intent, code", "registry": { "entries": [] } },
       "expect": { "no": [{ "rule": "terms", "where": "the whole" }] }

@@ -80,7 +80,8 @@ Laws:
 - A check may read the verdict of an evaluation, or the user's answer. Each
   stands only for the content identities it was given on: those of the
   vector's asset, of every asset the vector needs and, at a vector a ticket
-  enters by, of the branch's ticket. On changed content it counts as absent.
+  enters by, of the branch's ticket without its term, so a new term alone
+  does not reopen it. On changed content it counts as absent.
 - A check gives the same result on the same content. Its result may be used
   again for exactly that content, and for no other.
 - Who or what wrote an asset makes no difference.
@@ -98,10 +99,10 @@ rail 3.
 A vector that applies is open when `passes` does not say yes for it on the
 workspace as it is now. Otherwise it is closed.
 
-`changed` is the set of assets the vector needs, with the branch's ticket at
-a vector the ticket enters by, whose content identity differs from the one
-the vector's verdict was given on, or its answer where it declares no
-evaluation. Where it has neither yet, `changed` is empty.
+`changed` is the set of assets the vector needs, with the branch's ticket
+without its term at a vector the ticket enters by, whose content identity
+differs from the one the vector's verdict was given on, or its answer where
+it declares no evaluation. Where it has neither yet, `changed` is empty.
 
 Laws:
 
@@ -185,7 +186,9 @@ to do its work. It holds:
   `changed`, where what the checks last found is kept, where the findings of a
   verdict of no that stands are kept, and where the user's answer of no is
   kept. For inducting a ticket, each entry of the registry its term may name,
-  with what it needs, what it produces and its purpose. For an asset that collided (REQ-ALG-013): the commit that holds main's
+  the induction's own among them, with what it needs, what it produces and its
+  purpose; and where the run has reached an induction entry, its stretch, and
+  that the term written is the confirmed one with that entry alone replaced. For an asset that collided (REQ-ALG-013): the commit that holds main's
   content of it, the commit that holds the branch's, and the tickets on each
   side.
 - **The checks, each in its exact form:** those of the vector, and those of
@@ -240,7 +243,7 @@ Acceptance:
   the triage, the file and the section of the method release that state them.
   It lists each entry of the registry the term may name, with what it needs,
   what it produces and when it fits, and gives the check of the term in its
-  form.
+  form. Where the run has reached an induction entry, it names the stretch.
 - The brief is sufficient. After the evaluation of the code says no, the
   brief for the code names where its findings are. The brief for the tests
   gives the command the code's check runs them by, and the folder it is run

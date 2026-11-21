@@ -1,8 +1,8 @@
 /**
  * `open` and `changed`: a vector that applies is open when `passes` does not
  * say yes for it on the workspace as it is now, and closed when it does.
- * `changed` names the needed assets, and the ticket at the entry vector, whose
- * identity differs from the one its verdict (or, with no evaluation, its
+ * `changed` names the needed assets, and the ticket without its term at the
+ * entry vector, whose identity differs from the one its verdict (or, with no evaluation, its
  * answer) was given on. An outer vector is open or closed by its own checks
  * alone, whatever its inner vectors did.
  *
@@ -12,7 +12,7 @@
 import { difference, paths } from "../kit/map_difference.js"
 import type { Vector } from "../graph/terms.js"
 import { applies } from "./applies.js"
-import { factsOf, TICKET, type Snapshot } from "./facts.js"
+import { ASKED, factsOf, type Snapshot } from "./facts.js"
 import { identityNow, isEntry, passes } from "./passes.js"
 
 export function open(vector: Vector, snapshot: Snapshot): boolean {
@@ -23,12 +23,12 @@ export function closed(vector: Vector, snapshot: Snapshot): boolean {
   return applies(vector, snapshot) === "yes" && passes(vector, snapshot).result === "yes"
 }
 
-/** The needed assets, and the ticket under TICKET at the entry vector, whose content changed since the verdict or answer. */
+/** The needed assets, and the ticket without its term under ASKED at the entry vector, whose content changed since the verdict or answer. */
 export function changed(vector: Vector, snapshot: Snapshot): readonly string[] {
   const facts = factsOf(snapshot, vector.name)
   const given = vector.evaluation !== undefined ? facts.verdict : facts.answer
   if (given === undefined) return []
-  const keys = [...vector.needs, ...(isEntry(vector, snapshot) ? [TICKET] : [])]
+  const keys = [...vector.needs, ...(isEntry(vector, snapshot) ? [ASKED] : [])]
   const then = new Map<string, string>()
   const now = new Map<string, string>()
   for (const key of keys) {

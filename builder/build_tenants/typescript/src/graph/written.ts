@@ -55,7 +55,7 @@ type WrittenTerm =
   | { readonly term: "session" }
   | { readonly term: "sequence"; readonly terms: readonly WrittenTerm[] }
   | { readonly term: "workflow"; readonly nodes: readonly Node[]; readonly vectors: readonly WrittenVector[] }
-  | { readonly term: "reference"; readonly name: string }
+  | { readonly term: "reference"; readonly name: string; readonly enters?: string; readonly ends?: string }
 
 const RunShape = oneOf([
   record({ kind: literal("exists") }),
@@ -86,7 +86,7 @@ const TermShape: Shape<WrittenTerm> = oneOf([
   record({ term: literal("session") }),
   record({ term: literal("sequence"), terms: list(later((): Shape<WrittenTerm> => TermShape)) }),
   record({ term: literal("workflow"), nodes: list(NodeShape), vectors: list(VectorShape) }),
-  record({ term: literal("reference"), name: text })
+  record({ term: literal("reference"), name: text, enters: optional(text), ends: optional(text) })
 ])
 const RegistryShape = record({
   entries: list(
@@ -112,7 +112,7 @@ function build(t: WrittenTerm, named: Named): Term {
     case "sequence":
       return sequence(t.terms.map((inner) => build(inner, named)))
     case "reference":
-      return reference(t.name)
+      return reference(t.name, t)
     case "workflow":
       return workflow(t.nodes.map((n) => placed(n, named)), t.vectors.map((v) => ({ ...v, function: build(v.function, named) })))
   }

@@ -3,7 +3,7 @@
  *
  * Where the vector's asset is there, `passes` is asked first, and a working
  * session follows only where a check says no, a verdict or the user's answer
- * says no, the ticket is `changed`, or an asset is `changed` and the vector
+ * says no, the ticket without its term is `changed`, or an asset is `changed` and the vector
  * declares no evaluation. A session is started with its `brief`, the
  * activation packet of its frame, which holds references only (D88); on its
  * return `trespass` is asked against the identities of the files at its start
@@ -50,7 +50,7 @@
 import { ATTEMPTS, MINUTES, type Vector, type Workflow } from "../graph/terms.js"
 import { inPlace } from "../graph/walk.js"
 import { brief, lines, type Basis, type Release } from "../algorithms/brief.js"
-import { factsOf, TICKET, type Snapshot } from "../algorithms/facts.js"
+import { ASKED, factsOf, type Snapshot } from "../algorithms/facts.js"
 import { changed } from "../algorithms/open.js"
 import { next } from "../algorithms/next.js"
 import { asksUser, identityNow, passes, standing, standingKeys, type Outcome } from "../algorithms/passes.js"
@@ -440,8 +440,8 @@ export const step = (on: On, v: Vector, state: RunState): Flow<Stepped, Fault> =
     const work = !there || checkSays("no") ||
       standing(facts.verdict, v, s)?.says === "no" ||
       standing(facts.answer, v, s)?.says === "no" ||
-      differs.includes(TICKET) ||
-      (v.evaluation === undefined && differs.some((k) => k !== TICKET))
+      differs.includes(ASKED) ||
+      (v.evaluation === undefined && differs.some((k) => k !== ASKED))
     const worked: Flow<Stepped | { readonly worked: RunState | undefined }, Fault> = work ? working(on, v, s, state) : end({ worked: undefined })
     return decide(worked, (w): Flow<Stepped, Fault> =>
       "end" in w ? end(w) : evaluating(on, v, first, w.worked !== undefined, w.worked ?? state))

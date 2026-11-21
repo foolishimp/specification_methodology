@@ -186,7 +186,9 @@ the backlog, and never chooses what is put there.
    words.
 3. **Confirm.** The user confirms the ticket as inducted (REQ-FLOW-006).
 4. **Build.** The run builds by the confirmed term: the vectors it names, in
-   its order, and no other (REQ-ALG-006).
+   its order, and no other (REQ-ALG-006). Where it reaches an induction entry
+   of the term, the ticket is inducted for that stretch and confirmed again
+   (REQ-METHOD-006).
 5. **Merge.** When `done` says yes in the checkout, the ticket moves to the
    done lane on its branch, and the branch is merged into main
    (REQ-FLOW-008).

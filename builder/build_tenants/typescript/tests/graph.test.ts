@@ -20,8 +20,9 @@ import { covered, reference, sequence, session, TermRefused, workflow, type Term
 import { RELEASE } from "../src/library/library.js"
 import { denoted, inPlace, nodesOf, vectorsOf } from "../src/graph/walk.js"
 import { composes } from "../src/algorithms/passes.js"
+import { next } from "../src/algorithms/next.js"
 import type { Snapshot } from "../src/algorithms/facts.js"
-import { built } from "./built_workspace.js"
+import { acceptedOn, built } from "./built_workspace.js"
 import { readGraph, readRegistry, readTerm, writeGraph, writeRegistry, writeTerm } from "../src/graph/written.js"
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..")
@@ -326,18 +327,27 @@ describe("the laws of the terms a ticket carries (REQ-METHOD-006; CALCULUS.md se
   const method = v.yes
   const names = (t: Term): readonly string[] => {
     const d = denoted(t, method.graph, method.registry)
-    return "vectors" in d ? d.vectors.map((x) => x.name) : [d.why]
+    return "entries" in d ? d.entries.map((x) => x.v.name) : [d.why]
   }
-  const [a, b, c] = ["write-requirements", "write-design", "write-code"].map(reference) as [Term, Term, Term]
+  const [a, b, c] = ["write-requirements", "write-design", "write-code"].map((n) => reference(n)) as [Term, Term, Term]
 
   it("T1: sequence is associative, and the empty sequence is its identity, up to the normal form the constructor gives", () => {
     expect(sequence([sequence([a, b]), c])).toEqual(sequence([a, sequence([b, c])]))
     expect(sequence([sequence([]), a])).toEqual(sequence([a]))
     expect(sequence([a, sequence([])])).toEqual(sequence([a]))
   })
-  it("a term reads back from its one written line as the term it was", () => {
+  it("a term reads back from its one written line as the term it was, an induction entry with its stretch", () => {
     const t = sequence([a, b, c])
     expect(readTerm(writeTerm(t))).toEqual({ term: t })
+    const entry = reference("induct-ticket", { enters: "design", ends: "code" })
+    expect(writeTerm(entry)).toBe('{"term":"reference","name":"induct-ticket","enters":"design","ends":"code"}')
+    expect(readTerm(writeTerm(sequence([a, entry])))).toEqual({ term: sequence([a, entry]) })
+  })
+  it("an induction entry denotes the first vector, bound to its stretch; a stretch on a reference no vector carries out denotes nothing", () => {
+    const d = denoted(sequence([a, reference("induct-ticket", { enters: "design", ends: "code" })]), method.graph, method.registry)
+    expect("entries" in d ? d.entries.map((e) => [e.v.name, e.stretch]) : d).toEqual([["write-requirements", undefined], ["induct-ticket", { enters: "design", ends: "code" }]])
+    expect(names(reference("write-whole", { enters: "intent", ends: "code" }))).toEqual(["write-whole names a stretch, and is carried out by no vector of the graph"])
+    expect(() => reference("induct-ticket", { enters: "design" })).toThrow(TermRefused)
   })
   it("T1: the denotation of a sequence is the denotations of its terms one after the other", () => {
     expect(names(sequence([sequence([a, b]), c]))).toEqual([...names(a), ...names(b), ...names(c)])
@@ -351,12 +361,19 @@ describe("the laws of the terms a ticket carries (REQ-METHOD-006; CALCULUS.md se
     expect(names(reference("write-specification"))).toEqual(["write-specification"])
     expect(names(session())).toEqual(["the term holds a session that no vector of the graph carries out"])
   })
-  const ticket = { path: ".ai-workspace/tickets/active/261121-a.md", identity: "t1", enters: "intent" }
+  const ticket = { path: ".ai-workspace/tickets/active/261121-a.md", identity: "t1", asked: "a1", enters: "intent" }
   const empty: Snapshot = { identities: new Map(), ticket, vectors: new Map() }
-  const fields = (order: readonly string[], enters = "intent", ends = "code") => new Map([["term", writeTerm(sequence(order.map(reference)))], ["enters", enters], ["ends", ends]])
+  const fields = (order: readonly string[], enters = "intent", ends = "code") => new Map([["term", writeTerm(sequence(order.map((n) => reference(n))))], ["enters", enters], ["ends", ends]])
   const orders = (rest: readonly string[]): readonly (readonly string[])[] =>
     rest.length === 0 ? [[]] : rest.flatMap((n) => orders(rest.filter((m) => m !== n)).map((o) => [n, ...o]))
   const SIX = ["write-intent", "write-product", "write-requirements", "write-design", "write-tests", "write-code"]
+  /** The fields the term's check reads, for a term over the work from `enters` to `ends`. */
+  const termFields = (t: Term, enters = "intent", ends = "code") => new Map([["term", writeTerm(t)], ["enters", enters], ["ends", ends]])
+  /** The induction confirmed on the ticket whose identity is given. */
+  const confirmed = (s: Snapshot, identity: string): Snapshot => {
+    const first = method.graph.vectors.find((v) => v.first === true)
+    return { ...s, vectors: new Map([...s.vectors, [first?.name ?? "", { checks: new Map(first?.checks.map((c) => [c.name, { result: "yes" as const }])), answer: { says: "yes" as const, on: new Map([["the ticket", identity]]) } }]]) }
+  }
 
   it("T3: of the 720 orders of the six from the intent to the code, on an empty workspace and on a built one, only the graph's order composes", () => {
     for (const workspace of [empty, built(method, ticket)]) {
@@ -386,6 +403,66 @@ describe("the laws of the terms a ticket carries (REQ-METHOD-006; CALCULUS.md se
       [["write-specification", "write-build"], "intent", "design"],
       [["write-whole"], "intent", "requirements"]
     ] as const) expect(composes(method, fields(term, enters, ends), at(enters)).result, term.join(" ")).toBe("no")
+  })
+  it("T5: a term well formed on an induction entry's stretch, put in the entry's place, leaves the whole term well formed, and the run steps on what the whole then denotes", () => {
+    // A workspace on which the entries before every stretch stand: built, and accepted after the ticket was inducted.
+    const workspace = acceptedOn(method, built(method, ticket))
+    const order = ["intent", "product", "requirements", "design", "tests", "code"]
+    const single = new Map(SIX.map((name, i) => [order[i] ?? "", name]))
+    const stretches = order.flatMap((s, i) => order.slice(i).map((e) => [s, e] as const)).filter(([s, e]) => !(s === "intent" && e === "code"))
+    const entries = ["write-specification", "write-build", "write-whole", ...SIX]
+    let held = 0
+    for (const [s, e] of stretches) {
+      const from = order.indexOf(s)
+      const to = order.indexOf(e)
+      const before = order.slice(0, from).map((n) => reference(single.get(n) ?? ""))
+      const after = order.slice(to + 1).map((n) => reference(single.get(n) ?? ""))
+      const entry = reference("induct-ticket", { enters: s, ends: e })
+      const outer = sequence([...before, entry, ...after])
+      expect(composes(method, termFields(outer), workspace), `${s} to ${e}`).toEqual({ result: "yes" })
+      // Every term of at most three entries, and of at most two where one is an induction entry over a stretch inside this one.
+      const inner = stretches.filter(([a, b]) => order.indexOf(a) >= from && order.indexOf(b) <= to && !(a === s && b === e)).map(([a, b]) => reference("induct-ticket", { enters: a, ends: b }))
+      const plain = entries.map((n) => reference(n))
+      const candidates = [
+        ...plain.map((x) => [x]),
+        ...plain.flatMap((x) => plain.map((y) => [x, y])),
+        ...plain.flatMap((x) => plain.flatMap((y) => plain.map((z) => [x, y, z]))),
+        ...inner.map((x) => [x]),
+        ...[...plain, ...inner].flatMap((x) => [...plain, ...inner].map((y) => [x, y]))
+      ]
+      for (const parts of candidates) {
+        const r = sequence(parts)
+        if (composes(method, termFields(r, s, e), workspace).result !== "yes") continue
+        held++
+        const whole = sequence([...before, r, ...after])
+        const shown = writeTerm(whole)
+        expect(composes(method, termFields(whole), workspace), shown).toEqual({ result: "yes" })
+        // The framework's check of the substitution says the same, on the ticket changed since the user confirmed the outer term.
+        expect(composes(method, termFields(whole), confirmed(workspace, "t0"), { fields: termFields(outer), asked: "a1" }), shown).toEqual({ result: "yes" })
+        // What the whole denotes is the entries before, those of the term put in, and those after, in that order (T1).
+        expect(names(whole), shown).toEqual([...before.flatMap(names), ...names(r), ...after.flatMap(names)])
+      }
+      // The reverse control: the same term put at the end, out of the entry's place, breaks the whole wherever the stretch is not the last.
+      if (to < order.length - 1) {
+        const r = sequence([reference(single.get(s) ?? ""), ...order.slice(from + 1, to + 1).map((n) => reference(single.get(n) ?? ""))])
+        expect(composes(method, termFields(sequence([...before, ...after, r])), workspace).result, `${s} to ${e} at the end`).toBe("no")
+      }
+    }
+    expect(held).toBeGreaterThan(stretches.length)
+  })
+  it("T5: after the substitution the run steps on what the new term denotes: next is the first vector of the term put in the entry's place", () => {
+    const up = confirmed(acceptedOn(method, built(method, ticket, { design: null, tests: null, code: null })), "t1")
+    const four = ["write-intent", "write-product", "write-requirements"].map((n) => reference(n))
+    for (const [inner, first] of [
+      [[reference("write-build")], "write-build"],
+      [["write-design", "write-tests", "write-code"].map((n) => reference(n)), "write-design"],
+      [[reference("write-design"), reference("induct-ticket", { enters: "tests", ends: "code" })], "write-design"]
+    ] as const) {
+      const whole = sequence([...four, ...inner])
+      const s: Snapshot = { ...up, ticket: { ...ticket, term: names(whole) } }
+      const at: Snapshot = { ...s, vectors: new Map([...s.vectors].map(([n, f]) => [n, n === "induct-ticket" ? { ...f, composes: composes(method, termFields(whole), s) } : f])) }
+      expect(next(method, at)?.name, writeTerm(whole)).toBe(first)
+    }
   })
   it("T3 on a built workspace: a need the term does not produce stands only where its own vector passes, not where it is merely there", () => {
     const changed = built(method, { ...ticket, enters: "design" }, { requirements: "requirements-2" })

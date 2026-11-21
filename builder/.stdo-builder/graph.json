@@ -57,9 +57,10 @@
       "needs": [],
       "result": [
         "The ticket gives its triage, as the method gives it: its kind (kind), its class of change (class), the node at which the work enters, the highest asset it reaches (enters), the node at which it ends (ends), and how much of the system it touches (scope); or it says that the ticket cannot be inducted, and why.",
-        "The ticket gives the term that carries its work out (term): one line, \"- term: \" and then a term in the graph language's written form, either a reference {\"term\": \"reference\", \"name\": \"<entry>\"} to an entry of the registry this packet lists, or a sequence {\"term\": \"sequence\", \"terms\": [...]} of such references, in the order the work is done.",
-        "The term is in proportion to the work: its entries produce each node from the node the work enters at to the node it ends at, once, in the graph's order, an entry producing every part of what it produces; and each asset any of its entries needs that the term does not produce, but the ticket, is there and accepted.",
+        "The ticket gives the term that carries its work out (term): one line, \"- term: \" and then a term in the graph language's written form, either a reference {\"term\": \"reference\", \"name\": \"<entry>\"} to an entry of the registry this packet lists, or a sequence {\"term\": \"sequence\", \"terms\": [...]} of such references, in the order the work is done. A reference to induct-ticket is an induction entry and names its stretch: {\"term\": \"reference\", \"name\": \"induct-ticket\", \"enters\": \"<node>\", \"ends\": \"<node>\"}.",
+        "The term is in proportion to the work: its entries produce each node from the node the work enters at to the node it ends at, once, in the graph's order, an entry producing every part of what it produces and an induction entry every node of its stretch, which is less than the work it lies in; and each asset any of its entries needs that the term does not produce, but the ticket, is there and accepted.",
         "So a new product of a few commands is write-specification then write-build; a change that enters at the requirements, write-requirements then write-build; a fault in the code, write-code alone.",
+        "Where the run has reached an induction entry, the term is the one the user confirmed with that entry alone replaced by a term for its stretch, and every other line of the ticket is as it was.",
         "Every word the user wrote in the ticket is unchanged."
       ],
       "checks": [

@@ -336,7 +336,7 @@ export const ONE_BY_ONE = ["write-intent", "write-product", "write-requirements"
 
 /** What the induction's session adds to the ticket: the triage, and the term of the graph functions named, in order, in the written form (REQ-METHOD-006). */
 export const inducted = (t: { readonly kind: string; readonly klass: string; readonly enters: string; readonly ends: string; readonly scope: string; readonly term: readonly string[] }): string =>
-  `\n- kind: ${t.kind}\n- class: ${t.klass}\n- enters: ${t.enters}\n- ends: ${t.ends}\n- scope: ${t.scope}\n- term: ${writeTerm(sequence(t.term.map(reference)))}\n`
+  `\n- kind: ${t.kind}\n- class: ${t.klass}\n- enters: ${t.enters}\n- ends: ${t.ends}\n- scope: ${t.scope}\n- term: ${writeTerm(sequence(t.term.map((n) => reference(n))))}\n`
 
 /** The files S1 leaves on main: the intent, the product definition, the requirements, the design, the tests and the code. */
 export const S1_ASSETS = [

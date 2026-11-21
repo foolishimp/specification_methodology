@@ -189,7 +189,11 @@ steps(w) = repeat(vector(w), bound = rounds(w))
 
 ⟦t⟧ is the governing graph cut to the first vector and the vectors the
 ticket's term denotes, in its order (section 10). A round steps on those and
-no other. Where there is no term to read, for the simplest ticket and on
+no other. An induction entry of t is the first vector bound to its stretch.
+Where the round reaches it, the step on the first vector is the same
+`step(v)`: its brief binds the session to the stretch, and its check holds
+the new term to t with that entry alone replaced (T5). The user is asked on
+it, so the run ends waiting, and ⟦t⟧ never changes within a run. Where there is no term to read, for the simplest ticket and on
 main, it is the method's default: every vector but those that produce an asset
 made of parts. No vector decides by a condition on the ticket whether it
 applies, so the decision each condition made is gone, and the one decision
@@ -392,7 +396,9 @@ vector. The check reads the log in three parts.
    t names may have no session, since its asset may stand already. The term
    in force at a session is the one the ticket holds in the commit of its
    step, or the registry's default where it holds none, read in git by the
-   workspace's own graph as `inForce` reads it (D129, D136).
+   workspace's own graph as `inForce` reads it (D129, D136). So a session
+   before a substitution is held to the term confirmed with the induction
+   entry, and one after it to the term that replaced it (T5).
 
 ```
 set-up  = "set-up" [ "commit made" ]
@@ -473,18 +479,24 @@ answer.
 
 The induction writes on the ticket one term of the graph language
 (REQ-GRAPH-001, REQ-METHOD-006): a reference to an entry of the registry, or
-a sequence of terms. It is read through the constructors (C14, C5), so it is
-in normal form. In the governing graph G it denotes a list of G's vectors:
+a sequence of terms. A reference to the first vector's graph function is an
+induction entry, and names its stretch: the node it enters at and the node it
+ends at, `ref n over a..b` (D140). It is read through the constructors (C14,
+C5), so it is in normal form. In the governing graph G it denotes a list of
+G's vectors:
 
 ```
-⟦t₁ ; … ; tₙ⟧ = ⟦t₁⟧ ++ … ++ ⟦tₙ⟧      the empty sequence denotes the empty list
-⟦ref n⟧       = [v]                    v the one vector of G whose graph function is ref n
-⟦ref n⟧       = ⟦def n⟧                where no vector of G carries out n; def n from the registry (C6)
+⟦t₁ ; … ; tₙ⟧    = ⟦t₁⟧ ++ … ++ ⟦tₙ⟧    the empty sequence denotes the empty list
+⟦ref n⟧          = [v]                  v the one vector of G whose graph function is ref n
+⟦ref n⟧          = ⟦def n⟧              where no vector of G carries out n; def n from the registry (C6)
+⟦ref n over a..b⟧ = [first over a..b]    the first vector, bound to the stretch from a to b
 ```
 
 A session or a workflow that no vector of G carries out, a name the registry
-does not list, a name that leads back to itself and a name two vectors carry
-out denote nothing (`denoted`, D121).
+does not list, a name that leads back to itself, a name two vectors carry out
+and a stretch on a name no vector carries out denote nothing (`denoted`,
+D121). A stretch is written only in a ticket's term: `well_formed` refuses
+one in the graph or the registry (D140).
 
 Laws:
 
@@ -497,30 +509,56 @@ Laws:
   names: `⟦ref n⟧ = ⟦def n⟧`. Where one does, `⟦ref n⟧` is that vector,
   whatever `def n` is.
 - T3. A term is well formed exactly when (a) the nodes its entries produce, a
-  node made of parts counted as its parts, taken in the term's order, are G's
-  nodes from the triage's `enters` to its `ends`, each once, in G's order,
-  with none missing and none outside; and (b) every need of any of its
-  entries that the term does not produce, but the ticket, is an asset whose
-  own vector passes on the workspace as it is: it is there, and its
-  acceptance stands. G's nodes, in G's order, are those of G's own workflow that have a
-  place and are not given, in the order written. No entry is clipped: one
-  that produces a node made of parts produces all its parts. The vector of
-  the first entry declares an evaluation or a decision (REQ-FLOW-004), and no
-  entry is the first vector's graph function (`composes`, D132). So the
-  term's order is G's order by construction: of the orders of one set of
-  entries, at most one is well formed.
+  node made of parts counted as its parts and an induction entry as every
+  node of its stretch, taken in the term's order, are G's nodes from the
+  triage's `enters` to its `ends`, each once, in G's order, with none missing
+  and none outside; and (b) every need of any of its entries that the term
+  does not produce, but the ticket, is an asset whose own vector passes on
+  the workspace as it is: it is there, and its acceptance stands. An
+  induction entry needs nothing here: the needs of its stretch are held to (b)
+  when a term takes its place. G's nodes, in G's order, are those of G's own
+  workflow that have a place and are not given, in the order written. No
+  entry is clipped: one that produces a node made of parts produces all its
+  parts. The vector of the first entry declares an evaluation or a decision
+  (REQ-FLOW-004). A reference to the first vector's graph function names a
+  stretch of G's nodes smaller than the work from `enters` to `ends`, and no
+  other reference names one (`composes`, D132, D140). So the term's order is
+  G's order by construction: of the orders of one set of entries, at most
+  one is well formed.
 - T4. A run carries out the term in force and nothing else: the confirmed
   term, or the registry's default where the ticket carries none (D134).
   `round(t)` steps on ⟦t⟧ in its order, which by T3 is G's order (section 5),
   and the log's sessions are on vectors of ⟦t⟧, in its order (section 8). A
   vector of ⟦t⟧ whose asset already stands has no session.
+- T5. Let `t = p ; ref n over a..b ; q` be well formed, and `r` well formed
+  on the stretch: T3 with `a` for `enters` and `b` for `ends`, on the
+  workspace as it is. Then `t' = p ; r ; q` is well formed, and
+  `⟦t'⟧ = ⟦p⟧ ++ ⟦r⟧ ++ ⟦q⟧` (T1) is what the run steps on once the user
+  confirms `t'` (T4). For (a): by T3 on `t` the entry stands for exactly the
+  nodes from `a` to `b` between those of `p` and of `q`, and `r` produces
+  exactly those, in G's order. For (b): the needs of `p` are unchanged; a
+  need of `q` that the entry's stretch produced, `r` produces; a need of `r`
+  that `r` does not produce is held to (b) by `r`'s own check. The first
+  entry of `r` declares an evaluation or a decision, by its own check. `r`
+  may hold an induction entry only over a stretch strictly smaller than
+  `a..b`, by the same rule on `t`, so each nested stretch is smaller than the
+  one it lies in, and the nesting ends within the number of G's nodes. This
+  is the only bound added; the session limit of a run bounds the sessions.
 
-The language lets a term name the induction itself. A ticket is inducted
-once, so `composes` refuses such a term (D124). The session limit of a run is
-the only bound on how many sessions a term may take.
+The run reaches an induction entry where the user's confirmation of the term
+stands and the vector of every entry before it passes; once the ticket has
+changed, that is judged on the ticket as confirmed. The term's check then
+says no, so the first vector is next, and its one session, on the
+induction's packet, writes `t'` in place of `t` (D142). The check holds the
+new ticket to `t` with that entry alone replaced, `r` to T3 on the stretch,
+and every other line of the ticket to what it was; the user confirms `t'` as
+they confirmed `t` (D143).
 
 `tests/graph.test.ts` tests T1 to T3 over the method's graph, with one alias
 entry added to its registry, T3 on an empty and on a built workspace
-(`tests/built_workspace.ts`); `tests/algorithms.test.ts` tests each finding
-of `composes`, from the review's traces; `tests/event_log.test.ts` and the
-scenario driver test T4.
+(`tests/built_workspace.ts`), and T5 for every stretch and every term of up
+to three entries, with the reverse control of a term put out of the entry's
+place; `tests/algorithms.test.ts` tests each finding of `composes`, from the
+review's traces; `tests/event_log.test.ts` and the scenario driver test T4,
+and `tests/induction.scenario.test.ts` a nested induction built to the merge
+and each refusal of what takes an entry's place.

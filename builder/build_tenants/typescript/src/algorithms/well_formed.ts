@@ -8,8 +8,8 @@
  */
 import { onCycles } from "../kit/dependency_order.js"
 import type { Registry } from "../graph/registry.js"
-import { nests, pathsOf, type Node, type Vector, type Workflow } from "../graph/terms.js"
-import { denoted, resolution, workflows } from "../graph/walk.js"
+import { nests, pathsOf, type Node, type Term, type Vector, type Workflow } from "../graph/terms.js"
+import { denoted, resolution, stretched, workflows } from "../graph/walk.js"
 import { readGraph, readRegistry, type Fault } from "../graph/written.js"
 import { TICKET } from "./facts.js"
 
@@ -17,8 +17,9 @@ import { TICKET } from "./facts.js"
  * The six conditions, and a seventh: `needs` every needed asset is produced by another vector or given;
  * `places` no asset's place lies inside another's; `checks` every check says what runs it; `registry` every
  * graph function named is in the registry, and what each entry needs and produces is a node of the graph or
- * the ticket (REQ-GRAPH-005); `terms` every term is one the language has, and the registry's default term
- * denotes vectors of the graph other than the first; `first` at most one first vector for a ticket; `cycle`
+ * the ticket (REQ-GRAPH-005); `terms` every term is one the language has, no reference in the graph or the
+ * registry names a stretch, and the registry's default term denotes vectors of the graph other than the
+ * first; `first` at most one first vector for a ticket; `cycle`
  * no need and no name leads back to itself.
  */
 export type Rule = "needs" | "places" | "checks" | "registry" | "terms" | "first" | "cycle"
@@ -142,14 +143,24 @@ export function well_formed(graphText: string, registryText: string, named?: Rea
     }
   }
 
+  // A stretch is written only on an induction entry of a ticket's term (REQ-METHOD-006).
+  const terms: readonly (readonly [string, Term])[] = [
+    ["the graph", graph],
+    ...reg.entries.map((e) => [`registry entry '${e.name}'`, e.definition] as const),
+    ...(reg.default === undefined ? [] : [["the registry's default term", reg.default] as const])
+  ]
+  for (const [where, t] of terms) {
+    for (const name of stretched(t)) reasons.push({ rule: "terms", where, says: `the reference to '${name}' names a stretch, which only an induction entry of a ticket's term names` })
+  }
+
   const byDefault = reg.default === undefined
-    ? { vectors: graph.vectors.filter((v) => v.first !== true) }
+    ? { entries: graph.vectors.filter((v) => v.first !== true).map((v) => ({ v })) }
     : denoted(reg.default, graph, reg)
   if ("why" in byDefault) reasons.push({ rule: "terms", where: "the registry's default term", says: byDefault.why })
-  else if (byDefault.vectors.some((v) => v.first === true)) {
+  else if (byDefault.entries.some((e) => e.v.first === true)) {
     reasons.push({ rule: "terms", where: "the registry's default term", says: "names the first vector for a ticket, which a ticket that carries no term does not take" })
   }
 
   if (reasons.length > 0 || "why" in byDefault) return { no: reasons }
-  return { yes: Object.freeze({ graph, registry: reg, byDefault: Object.freeze(byDefault.vectors.map((v) => v.name)) }) as unknown as WellFormed }
+  return { yes: Object.freeze({ graph, registry: reg, byDefault: Object.freeze(byDefault.entries.map((e) => e.v.name)) }) as unknown as WellFormed }
 }

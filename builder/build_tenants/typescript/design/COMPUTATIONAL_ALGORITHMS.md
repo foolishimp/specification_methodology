@@ -15,7 +15,7 @@ adds it to the set or does not. This section names no stack.
 
 | | Computational algorithm | What it computes | Its law | Cost |
 |---|---|---|---|---|
-| C1 | Content addressing | The identity of a file is a hash of its content. The identity of a folder is a hash of the names and identities in it | Equal identity, equal content | Follows the files that changed, not the files there are |
+| C1 | Content addressing | The identity of a file is a hash of its content. The identity of a folder is a hash of the names and identities in it. A file git holds is read back by its identity | Equal identity, equal content | Follows the files that changed, not the files there are |
 | C2 | Map difference | From two maps of path to identity: the paths added, removed and changed | Empty exactly when the maps are equal | One pass |
 | C3 | Three-valued conjunction | Of results yes, no and cannot: cannot if any is cannot, else no if any is no, else yes | The order of the results makes no difference | One pass |
 | C4 | Memo by content key | The result of a function with no effects, or of a check, which gives the same result on the same content (REQ-ALG-004), kept under the identities of all its inputs | Never read under any other key | One lookup |
@@ -46,7 +46,7 @@ the kit, and the rules of sections 3 and 6 hold for it as for an entry.
 | H2 | Order by name | Names in the order of their characters |
 | H3 | White-space test | Whether a name holds white space |
 | H4 | Pattern search | The names of a given form in a text, for the check of traceability |
-| H5 | Field lines | A ticket's fields, read from lines of the form `- field: value` |
+| H5 | Field lines | A ticket's fields, read from lines of the form `- field: value`, and a ticket without one field's lines |
 | H6 | Placing a path in a command | The brief's path put where the agent's command marks it, or added at its end |
 
 ## 2. The bind

@@ -12,7 +12,7 @@ import * as Context from "effect/Context"
 import * as Effect from "effect/Effect"
 import * as Layer from "effect/Layer"
 import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner"
-import { filesOf, identitiesOf, identityOfText, type Identities, type IdentityMap } from "../kit/content_addressing.js"
+import { filesOf, identitiesOf, identityOfText, textOf, type Identities, type IdentityMap } from "../kit/content_addressing.js"
 import * as Lines from "../kit/three_way_merge.js"
 
 /** Git could not do what the framework asked, and why. */
@@ -31,6 +31,8 @@ export class Git extends Context.Service<Git, {
   /** The files git holds in the folder or does not ignore there. */
   readonly files: (folder: string) => Effect.Effect<readonly string[], GitRefused>
   readonly identityOfText: (folder: string, text: string) => Effect.Effect<string, GitRefused>
+  /** The text of the file git holds under an identity (C1). */
+  readonly textOf: (folder: string, identity: string) => Effect.Effect<string, GitRefused>
   /** The top folder of the repository the folder lies in; none where git says it is in no repository. */
   readonly topOf: (folder: string) => Effect.Effect<string | undefined, GitRefused>
   readonly makeRepository: (folder: string, line: string) => Effect.Effect<void, GitRefused>
@@ -61,6 +63,7 @@ export const gitLive: Layer.Layer<Git, never, ChildProcessSpawner.ChildProcessSp
       identities: (folder, index, places, fresh) => lift(identitiesOf(folder, index, places, fresh)),
       files: (folder) => lift(filesOf(folder)),
       identityOfText: (folder, text) => lift(identityOfText(folder, text)),
+      textOf: (folder, identity) => lift(textOf(folder, identity)),
       topOf: (folder) => lift(Lines.topOf(folder)),
       makeRepository: (folder, line) => lift(Lines.makeRepository(folder, line)),
       currentLine: (folder) => lift(Lines.currentLine(folder)),

@@ -148,20 +148,26 @@ person accepts at once: a new product of a few commands is the specification
 and then the build, and a change to one that enters at the requirements is the
 requirements and then the build. The six fit work too large for one decision,
 and a change to one asset alone, such as a fault in the code, which is the
-code alone.
+code alone. An induction entry fits a later stretch whose right grain cannot
+be judged until the assets before it are accepted. Small work never needs one.
 
 Each name of a term is in the registry and is carried out by one vector of the
-governing graph, or names a term that is; it does not name the first vector's
-own graph function. A term composes exactly when:
+governing graph, or names a term that is. A name of the first vector's own
+graph function is an induction entry: it names its stretch, the node it enters
+at and the node it ends at, a stretch of the graph's nodes smaller than the
+work it lies in. No other name names a stretch. A term composes exactly when:
 
 1. the nodes its entries produce, an asset made of parts counted as all its
-   parts, taken in the term's order, are the nodes of the governing graph from
-   the node at which the work enters to the node at which it ends, each once,
-   in the graph's order (REQ-GRAPH-001), with none missing and none outside.
-   An entry that produces an asset made of parts produces every part of it;
+   parts and an induction entry as every node of its stretch, taken in the
+   term's order, are the nodes of the governing graph from the node at which
+   the work enters to the node at which it ends, each once, in the graph's
+   order (REQ-GRAPH-001), with none missing and none outside. An entry that
+   produces an asset made of parts produces every part of it;
 2. every asset any of its entries needs that the term does not produce, but
    the ticket, is there and its own vector passes on the workspace as it is:
-   its acceptance stands, not merely its presence;
+   its acceptance stands, not merely its presence. An induction entry needs
+   nothing: what its stretch needs is held to this rule when a term takes its
+   place;
 3. the vector of its first entry declares an evaluation or a decision
    (REQ-FLOW-004).
 
@@ -189,8 +195,21 @@ tests, so the tests are not judged before the code is written against them.
 The one evaluation therefore judges, among its grounds, whether the tests
 exercise the product as a user would and were not bent to fit the code.
 
+The run reaches an induction entry where the user's confirmation of the term
+stands and the vector of every entry before it passes. The first vector then
+runs again, bound to the stretch: its one session writes, in the entry's
+place, a term for the work from the node the stretch enters at to the node it
+ends at. The framework checks that the ticket's term is the confirmed term
+with that entry alone replaced, that the term in its place composes as the
+work of the stretch, and that every other line of the ticket is as it was.
+By the same rule, that term may hold an induction entry only over a stretch
+strictly smaller than the one it fills. The user confirms the new term as they confirm the
+induction, and it is then the term in force.
+
 A term that turns out wrong goes back when the user says no to the induction,
-or edits the ticket: the ticket is then inducted again (REQ-FLOW-004).
+or edits the ticket: the ticket is then inducted again (REQ-FLOW-004). A no
+to the term written in an induction entry's place inducts the whole ticket
+again.
 
 Acceptance:
 
@@ -221,6 +240,19 @@ Acceptance:
 - Both packets of the build name the design, the tests and the code and every
   check of each. The working one lets its session write all three, and the
   evaluating one names, among the results, the ground on the tests above.
+- A term of the intent, the product definition and the requirements one by
+  one, and then an induction entry from the design to the code, is built to
+  the merge. When the run reaches the entry, its session chooses the build,
+  the user confirms the term with the entry so replaced, and seven sessions
+  are started: the induction, the three, the induction on the stretch, the
+  build and its evaluation.
+- In an induction entry's place, a term that does not compose as the work of
+  the stretch, one that changes anything else of the confirmed term or
+  another line of the ticket, and one that holds an induction entry over the
+  same or a larger stretch are each a no, with what was found: the induction
+  does not close, and the user is not asked.
+- An induction entry that names no stretch, one over the whole work, and a
+  stretch named on any other entry do not compose.
 
 From: product definition, "Ask", "at which node it enters the graph and
 whether it is small work", and the terms "Step" and "Registry"; the method's

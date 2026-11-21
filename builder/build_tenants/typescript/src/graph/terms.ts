@@ -174,9 +174,23 @@ export interface Workflow extends Made {
   readonly nodes: readonly Node[]
   readonly vectors: readonly Vector[]
 }
+/** The stretch an induction entry of a ticket's term inducts: the node its work enters at and the node it ends at (REQ-METHOD-006). */
+export interface Stretch {
+  readonly enters: string
+  readonly ends: string
+}
+
 export interface Reference extends Made {
   readonly term: "reference"
   readonly name: string
+  /** In a ticket's term, on a reference to the first vector's graph function: the stretch it inducts. */
+  readonly enters?: string
+  readonly ends?: string
+}
+
+/** The stretch a reference names, where it names one. */
+export function stretchOf(term: Reference): Stretch | undefined {
+  return term.enters === undefined || term.ends === undefined ? undefined : { enters: term.enters, ends: term.ends }
 }
 export type Term = Session | Sequence | Workflow | Reference
 
@@ -255,9 +269,14 @@ export function sequence(terms: readonly Term[]): Sequence {
   return normal(termShape, makeSequence(terms)) as Sequence
 }
 
-export function reference(name: string): Reference {
+/** A reference; with a stretch, both its nodes named, an induction entry of a ticket's term (REQ-METHOD-006). */
+export function reference(name: string, stretch: { readonly enters?: string | undefined; readonly ends?: string | undefined } = {}): Reference {
   if (!isName(name)) throw new TermRefused("terms", `reference '${name}'`, "is not a name")
-  return freeze({ term: "reference", name }) as Reference
+  const { enters, ends } = stretch
+  if ((enters === undefined) !== (ends === undefined)) throw new TermRefused("terms", `reference '${name}'`, "names where its stretch enters or where it ends, and not both")
+  if (enters === undefined || ends === undefined) return freeze({ term: "reference", name }) as Reference
+  for (const node of [enters, ends]) if (!isName(node)) throw new TermRefused("terms", `reference '${name}'`, `'${node}' is not a name`)
+  return freeze({ term: "reference", name, enters, ends }) as Reference
 }
 
 function checkOf(check: Check, where: string): Check {

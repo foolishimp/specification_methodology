@@ -11,9 +11,11 @@
  * Every packet but that of the session that inducts the ticket says that the
  * asset holds what the ticket's work needs and no part the ticket does not ask
  * for, and that such a part is a ground for no. The packet for inducting the
- * ticket lists the entries of the registry its term may name, each with what
- * it needs, what it produces and what it is for, and gives the check of the
- * term in its form (REQ-METHOD-006).
+ * ticket lists the entries of the registry its term may name, the induction's
+ * own among them, each with what it needs, what it produces and what it is
+ * for, and gives the check of the term in its form. Where the run has reached
+ * an induction entry of the term, it names that entry's stretch, and the term
+ * is written in the entry's place (REQ-METHOD-006).
  *
  * Of the method, a packet admits only the sections its frame names, and gives
  * where the release is installed only then (D103, D104).
@@ -36,7 +38,7 @@ import type { Entry } from "../graph/registry.js"
 import { ATTEMPTS, MINUTES, pathsOf, type Check, type Frame, type Run, type Vector } from "../graph/terms.js"
 import { carries, nodesOf, vectorsOf } from "../graph/walk.js"
 import { applies, takesPart } from "./applies.js"
-import { factsOf, TICKET, type Snapshot } from "./facts.js"
+import { ASKED, factsOf, TICKET, type Snapshot } from "./facts.js"
 import { changed } from "./open.js"
 import { chain, standing, TERM } from "./passes.js"
 import { guarded, type FrameworkPlaces } from "./trespass.js"
@@ -106,6 +108,8 @@ export interface WorkBrief extends Shared {
   readonly ownTicket: boolean
   /** For the first vector: the entries of the registry the ticket's term may name (REQ-METHOD-006). */
   readonly registry?: readonly Entry[]
+  /** For the first vector, where the run has reached an induction entry of the term: its stretch, to which the session is bound (REQ-METHOD-006). */
+  readonly stretch?: { readonly enters: string; readonly ends: string }
   readonly attempts: number
 }
 
@@ -221,16 +225,19 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
   }
   const facts = factsOf(snapshot, vector.name)
   const frame = vector.frames?.work
-  // The first vector has one outcome beside its declared checks: the ticket's term is well formed (REQ-METHOD-006). Its term may name every entry but its own.
-  const inducting = carries(vector)
+  // The first vector has one outcome beside its declared checks: the ticket's term is well formed (REQ-METHOD-006). Where the run has
+  // reached an induction entry of the term, the packet is bound to its stretch: the term written in its place obeys the law there.
+  const inducts = carries(vector) ?? vector.name
+  const stretch = ticket?.inducting
+  const work = stretch === undefined ? "from the field enters to the field ends" : `from ${stretch.enters} to ${stretch.ends}`
   const composing = vector.first === true
-    ? [{ name: TERM, yes: `the ticket's field term, read from a line "- term: value", is a reference to an entry of the registry listed here, or a sequence of such references, and names not ${inducting ?? "this vector's graph function"}; the nodes its entries produce, an asset made of parts counted as all its parts, are in the term's order exactly the nodes from the field enters to the field ends, each once, in the order ${chain(graph).join(", ")}; the vector of its first entry declares an evaluation or a decision; and each need of any of its entries that the term does not produce, but the ticket, is there and accepted as it now stands` }]
+    ? [{ name: TERM, yes: `the ticket's field term, read from a line "- term: value", is a reference to an entry of the registry listed here, or a sequence of such references, where a reference to ${inducts} is an induction entry that names its stretch, {"term": "reference", "name": "${inducts}", "enters": "<node>", "ends": "<node>"}, less than the work it lies in; ${stretch === undefined ? "" : `the term is the one the user confirmed with the induction entry over ${stretch.enters} to ${stretch.ends} alone replaced, and every other field of the ticket is as it was; `}the nodes its entries ${stretch === undefined ? "produce" : "in that entry's place produce"}, an asset made of parts counted as all its parts and an induction entry as every node of its stretch, are in the term's order exactly the nodes ${work}, each once, in the order ${chain(graph).join(", ")}; the vector of its first entry declares an evaluation or a decision; and each need of any of its entries that the term does not produce, but the ticket, is there and accepted as it now stands` }]
     : []
   return {
     kind,
     ...shared,
     ...(frame === undefined ? {} : { frame }),
-    ...(ticket === undefined ? {} : { ticket: assetOf(TICKET, differs.has(TICKET)) }),
+    ...(ticket === undefined ? {} : { ticket: assetOf(TICKET, differs.has(ASKED)) }),
     write: [own, ...fenced.free],
     produce: assetOf(produced),
     needs: vector.needs.map((name) => assetOf(name, differs.has(name))),
@@ -240,7 +247,8 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
     ...(facts.answer?.says === "no" && facts.answer.at !== undefined ? { answer: facts.answer.at } : {}),
     ...(vector.evaluation === undefined ? {} : { judgedAgainst: vector.evaluation.against }),
     ownTicket: vector.first === true,
-    ...(vector.first === true ? { registry: graph.registry.entries.filter((e) => e.name !== inducting) } : {}),
+    ...(vector.first === true ? { registry: graph.registry.entries } : {}),
+    ...(vector.first === true && stretch !== undefined ? { stretch } : {}),
     attempts: vector.attempts ?? ATTEMPTS
   }
 }
@@ -329,6 +337,8 @@ export function lines(b: Brief): readonly string[] {
     ...b.needs.map((a) => `- need: ${asset(a)}`),
     // The registry grows with the graph, so it is one line (D88).
     ...(b.registry === undefined ? [] : [`- registry: ${b.registry.map((e) => `${e.name} (needs ${listed(e.needs) || "nothing"}; produces ${listed(e.produces) || "nothing"}): ${e.purpose}`).join(" ")}`]),
+    // An induction bound to a stretch writes the term for it in the place of the entry the run has reached (REQ-METHOD-006).
+    ...(b.stretch === undefined ? [] : [`- stretch: the run has reached the induction entry over ${b.stretch.enters} to ${b.stretch.ends} in the term the user confirmed. Write the term for the work from ${b.stretch.enters} to ${b.stretch.ends} in its place: the field term is that term with this entry alone replaced, and every other line of the ticket stays as it is.`]),
     ...(b.found === undefined ? [] : [`- last found: ${b.found}`]),
     ...(b.findings === undefined ? [] : [`- findings of the verdict of no: ${b.findings}`]),
     ...(b.answer === undefined ? [] : [`- answer of no: ${b.answer}`]),

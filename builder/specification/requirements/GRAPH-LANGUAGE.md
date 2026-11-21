@@ -16,7 +16,10 @@ one of four terms:
 - **a sequence**: terms one after another, in the order written;
 - **a workflow**: a graph, that is, nodes and the vectors between them, each
   vector with its own graph function;
-- **a reference**: the name of a graph function in the registry.
+- **a reference**: the name of a graph function in the registry. In a
+  ticket's term, a reference to the induction names its stretch: the node it
+  enters at and the node it ends at (REQ-METHOD-006). No other reference
+  names one.
 
 A term may hold other terms. The governing graph of a product is a workflow:
 the outermost one. The order a graph declares is the order in which its

@@ -23,7 +23,7 @@ import { fieldsOf } from "../kit/field_lines.js"
 import { difference, isEmpty } from "../kit/map_difference.js"
 import { pathsOf, type Vector } from "../graph/terms.js"
 import { factsOf, type Given, type Snapshot } from "../algorithms/facts.js"
-import { identityNow, standingKeys } from "../algorithms/passes.js"
+import { identityNow, shownTerm, standingKeys } from "../algorithms/passes.js"
 import { asking } from "../algorithms/stands.js"
 import type { Reason } from "../algorithms/well_formed.js"
 import { Files } from "../services/files.js"
@@ -46,10 +46,12 @@ export function questionFor(ws: Workspace, v: Vector, s: Snapshot, ticketText: s
   const ticket = s.ticket === "simplest" ? undefined : s.ticket
   if (v.first === true) {
     const f = fieldsOf(ticketText)
-    const term = ticket?.term ?? []
+    const term = shownTerm(ws.graph, f.get("term")) ?? []
+    const stretch = ticket?.inducting
     return [
       `Is the ticket inducted as you want it? Its file is ${ticket === undefined ? "the ticket" : seenFrom(checkout, ticket.path)}.`,
       `It says it is of kind ${f.get("kind") ?? "not given"} and class ${f.get("class") ?? "not given"}, that the work enters at ${f.get("enters") ?? "no node"} and ends at ${f.get("ends") ?? "no node"}, and that it touches ${f.get("scope") ?? "what it does not say"}.`,
+      ...(stretch === undefined ? [] : [`In the place of the induction entry over ${stretch.enters} to ${stretch.ends}, which you confirmed before, it names the work from ${stretch.enters} to ${stretch.ends}.`]),
       `It is to be carried out by ${term.length === 0 ? "no graph function" : term.join(", then ")}, one step each.`,
       "It rests on your words in the ticket, which are kept as you wrote them.",
       `Yes: the work is built by ${term.length === 1 ? "that step" : "those steps"}, in that order, and by no other.`,
@@ -118,7 +120,7 @@ const answerOn = (ws: Workspace, ticket: string, says: "yes" | "no", reason: str
         const now: Snapshot = {
           ...record,
           identities: read.identities,
-          ticket: record.ticket === "simplest" ? "simplest" : { ...record.ticket, identity: read.tree.identities.get(record.ticket.path) ?? "" }
+          ticket: record.ticket === "simplest" ? "simplest" : { ...record.ticket, identity: read.tree.identities.get(record.ticket.path) ?? "", ...(read.asked === undefined ? {} : { asked: read.asked }) }
         }
         if (!isEmpty(difference(atKeys(all, record, record), atKeys(all, record, now)))) return end(notAsked)
         const paths = all.map((w) => answerPath(w.name))

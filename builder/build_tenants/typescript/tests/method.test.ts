@@ -104,7 +104,7 @@ describe("REQ-METHOD-003 what is wanted is agreed before it is designed", () => 
     const placed = well_formed(graphText, registryText, placesNamedIn(definitionOf("Hello", "hello", RELEASE, undefined)))
     if (!("yes" in placed)) throw new Error(JSON.stringify(placed.no))
     const graph = placed.yes
-    const ticket = (enters: string) => ({ path: ".ai-workspace/tickets/active/261121-a.md", identity: "t1", enters })
+    const ticket = (enters: string) => ({ path: ".ai-workspace/tickets/active/261121-a.md", identity: "t1", asked: "a1", enters })
     const changed = (enters: string) => built(graph, ticket(enters), { requirements: "requirements-2" })
     const below = (name: string | undefined) => ["write-design", "write-build"].includes(name ?? "")
     for (const term of [["write-design", "write-tests", "write-code"], ["write-build"]]) {
@@ -163,10 +163,11 @@ describe("REQ-METHOD-006 induction chooses the graph functions", () => {
     }
   })
 
-  it("the purpose of each entry a term may name says when it fits, and none is a mode of another", () => {
-    for (const e of method.registry.entries.filter((x) => x.name !== "induct-ticket")) {
+  it("the purpose of each entry a term may name says when it fits, and none is a mode of another; the induction's says small work never needs one", () => {
+    for (const e of method.registry.entries) {
       expect(e.purpose, e.name).toContain("fits")
-      expect(e.purpose, e.name).not.toMatch(/small/i)
+      if (e.name === "induct-ticket") expect(e.purpose).toContain("Small work never needs one.")
+      else expect(e.purpose, e.name).not.toMatch(/small/i)
     }
   })
 

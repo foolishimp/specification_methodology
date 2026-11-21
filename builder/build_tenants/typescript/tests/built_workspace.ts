@@ -11,8 +11,8 @@
  * @uses C3 C4 C5 C6 C14
  * @is REQ-METHOD-006 REQ-ALG-004 REQ-VERIFY-004
  */
-import { TICKET, type BranchTicket, type Snapshot, type VectorFacts } from "../src/algorithms/facts.js"
-import { composes, standingKeys } from "../src/algorithms/passes.js"
+import { ASKED, TICKET, type BranchTicket, type Given, type Snapshot, type VectorFacts } from "../src/algorithms/facts.js"
+import { composes, isEntry, standingKeys } from "../src/algorithms/passes.js"
 import type { WellFormed } from "../src/algorithms/well_formed.js"
 import { reference, sequence } from "../src/graph/terms.js"
 import { writeTerm } from "../src/graph/written.js"
@@ -50,8 +50,27 @@ export function built(graph: WellFormed, ticket: Snapshot["ticket"], changes: Re
   return { identities: now, ticket, vectors }
 }
 
+/**
+ * The snapshot with each acceptance at the vector the ticket enters by given
+ * also on the ticket without its term as it is (D141): what the user accepted
+ * there after the ticket was inducted.
+ */
+export function acceptedOn(graph: WellFormed, s: Snapshot): Snapshot {
+  if (s.ticket === "simplest") return s
+  const asked = s.ticket.asked ?? ""
+  const give = (g: Given): Given => ({ ...g, on: new Map([...g.on, [ASKED, asked]]) })
+  return {
+    ...s,
+    vectors: new Map([...s.vectors].map(([name, f]) => {
+      const v = graph.graph.vectors.find((x) => x.name === name)
+      if (v === undefined || !isEntry(v, s)) return [name, f]
+      return [name, { ...f, ...(f.answer === undefined ? {} : { answer: give(f.answer) }), ...(f.verdict === undefined ? {} : { verdict: give(f.verdict) }) }]
+    }))
+  }
+}
+
 /** The written form of a term of the entries named, in order, as a ticket's field holds it. */
-export const termText = (names: readonly string[]): string => writeTerm(sequence(names.map(reference)))
+export const termText = (names: readonly string[]): string => writeTerm(sequence(names.map((n) => reference(n))))
 
 /** The fields the induction writes that the term's check reads. */
 export const fieldsOf = (names: readonly string[], enters: string, ends: string): ReadonlyMap<string, string> =>
@@ -64,7 +83,7 @@ export const fieldsOf = (names: readonly string[], enters: string, ends: string)
  * on the snapshot.
  */
 export function inducted(graph: WellFormed, s: Snapshot, names: readonly string[], enters: string, ends: string): Snapshot {
-  const ticket: BranchTicket = { path: ".ai-workspace/tickets/active/261121-a.md", identity: "t1", enters, term: names }
+  const ticket: BranchTicket = { path: ".ai-workspace/tickets/active/261121-a.md", identity: "t1", asked: "a1", enters, term: names }
   const at: Snapshot = { ...s, ticket }
   const first = graph.graph.vectors.find((v) => v.first === true)
   if (first === undefined) return at

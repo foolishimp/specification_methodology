@@ -1,6 +1,7 @@
 /**
  * Field lines: a text's fields, read from lines of the form `- field: value`,
- * as a ticket gives them, and those lines written for given fields.
+ * as a ticket gives them, those lines written for given fields, and a text
+ * without the lines of one field.
  *
  * @carries H5
  */
@@ -14,10 +15,18 @@
 export function fieldsOf(written: string): ReadonlyMap<string, string> {
   const fields = new Map<string, string>()
   for (const line of written.split("\n")) {
-    const m = /^(?:- )?([a-z_]+): *(.*?)\s*$/.exec(line)
+    const m = FIELD.exec(line)
     if (m?.[1] !== undefined) fields.set(m[1], m[2] ?? "")
   }
   return fields
+}
+
+/** A field line: its name and its value. */
+const FIELD = /^(?:- )?([a-z_]+): *(.*?)\s*$/
+
+/** The text without any line `fieldsOf` reads as the field `name`; every other line as it is. */
+export function withoutField(written: string, name: string): string {
+  return written.split("\n").filter((line) => FIELD.exec(line)?.[1] !== name).join("\n")
 }
 
 /** The field lines that give these fields, in this order, as `fieldsOf` reads them. */

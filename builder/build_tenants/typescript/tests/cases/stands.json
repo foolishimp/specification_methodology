@@ -13,14 +13,14 @@
           "261119-a": {
             "snapshot": {
               "identities": { "intent": "i1", "product": "p1", "requirements": "q1" },
-              "ticket": { "path": "tickets/active/261119-a.md", "identity": "t1", "enters": "intent", "term": ["write-intent", "write-product", "write-requirements", "write-design", "write-tests", "write-code"] },
+              "ticket": { "path": "tickets/active/261119-a.md", "identity": "t1", "asked": "a1", "enters": "intent", "term": ["write-intent", "write-product", "write-requirements", "write-design", "write-tests", "write-code"] },
               "vectors": {
                 "induct-ticket": {
                   "checks": { "the ticket says its kind": "yes", "the ticket says its class": "yes", "the ticket says where it enters": "yes", "the ticket says where it ends": "yes", "the ticket says how much it touches": "yes", "the ticket says its term": "yes", "the user's words are kept": "yes" },
                   "composes": "yes",
                   "answer": { "says": "yes", "on": { "the ticket": "t1" } }
                 },
-                "write-intent": { "checks": { "the intent is there": "yes" }, "answer": { "says": "yes", "on": { "intent": "i1", "the ticket": "t1" } } },
+                "write-intent": { "checks": { "the intent is there": "yes" }, "answer": { "says": "yes", "on": { "intent": "i1", "the ticket but its term": "a1" } } },
                 "write-product": { "checks": { "the product definition is there": "yes" }, "answer": { "says": "yes", "on": { "product": "p1", "intent": "i1" } } },
                 "write-requirements": { "checks": { "the requirements are there": "yes" } }
               }
@@ -109,14 +109,14 @@
           "261119-a": {
             "snapshot": {
               "identities": { "intent": "i1", "product": "p1", "requirements": "r1", "design": "d1", "tests": "s1", "code": "c2" },
-              "ticket": { "path": "tickets/active/261119-a.md", "identity": "t1", "enters": "intent", "term": ["write-intent", "write-product", "write-requirements", "write-design", "write-tests", "write-code"] },
+              "ticket": { "path": "tickets/active/261119-a.md", "identity": "t1", "asked": "a1", "enters": "intent", "term": ["write-intent", "write-product", "write-requirements", "write-design", "write-tests", "write-code"] },
               "vectors": {
                 "induct-ticket": {
                   "checks": { "the ticket says its kind": "yes", "the ticket says its class": "yes", "the ticket says where it enters": "yes", "the ticket says where it ends": "yes", "the ticket says how much it touches": "yes", "the ticket says its term": "yes", "the user's words are kept": "yes" },
                   "composes": "yes",
                   "answer": { "says": "yes", "on": { "the ticket": "t1" } }
                 },
-                "write-intent": { "checks": { "the intent is there": "yes" }, "answer": { "says": "yes", "on": { "intent": "i1", "the ticket": "t1" } } },
+                "write-intent": { "checks": { "the intent is there": "yes" }, "answer": { "says": "yes", "on": { "intent": "i1", "the ticket but its term": "a1" } } },
                 "write-product": { "checks": { "the product definition is there": "yes" }, "answer": { "says": "yes", "on": { "product": "p1", "intent": "i1" } } },
                 "write-requirements": { "checks": { "the requirements are there": "yes" }, "answer": { "says": "yes", "on": { "requirements": "r1", "intent": "i1", "product": "p1" } } },
                 "write-design": { "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" }, "verdict": { "says": "yes", "on": { "design": "d1", "requirements": "r1" } } },
@@ -265,7 +265,7 @@
           "261121-d": {
             "snapshot": {
               "identities": { "intent": "i1", "product": "p1", "requirements": "r1", "design": "d1" },
-              "ticket": { "path": "tickets/active/261121-d.md", "identity": "t5", "enters": "design", "term": ["write-design", "write-tests", "write-code"] },
+              "ticket": { "path": "tickets/active/261121-d.md", "identity": "t5", "asked": "a5", "enters": "design", "term": ["write-design", "write-tests", "write-code"] },
               "vectors": {
                 "induct-ticket": {
                   "checks": { "the ticket says its kind": "yes", "the ticket says its class": "yes", "the ticket says where it enters": "yes", "the ticket says where it ends": "yes", "the ticket says how much it touches": "yes", "the ticket says its term": "yes", "the user's words are kept": "yes" },
@@ -277,7 +277,7 @@
                 "write-requirements": { "checks": { "the requirements are there": "yes" }, "answer": { "says": "yes", "on": { "requirements": "r1", "intent": "i1", "product": "p1" } } },
                 "write-design": {
                   "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" },
-                  "verdict": { "says": "cannot", "on": { "design": "d1", "requirements": "r1", "the ticket": "t5" } },
+                  "verdict": { "says": "cannot", "on": { "design": "d1", "requirements": "r1", "the ticket but its term": "a5" } },
                   "found": ".stdo-builder/local/found/write-design.md"
                 }
               }

@@ -8,7 +8,11 @@
  * close while one of its parts is not there. A no from the
  * one evaluation reopens the build with the findings named. A term of the
  * build alone, entering at the design, starts no session on the
- * specification. A ticket whose term the user edits is inducted again.
+ * specification. A ticket whose term the user edits is inducted again. A term
+ * whose last entry is an induction entry over the build's stretch is built to
+ * the merge, its nested induction choosing the build when the run reaches it;
+ * a term put in its place that breaks the law on the stretch, changes the rest
+ * of the term or inducts the same or a larger stretch is refused (T5).
  * Interruption in the middle of the build is scenario S2.
  *
  * @uses C14 C5 C6 C7
@@ -17,8 +21,8 @@
 import { readFileSync, rmSync } from "node:fs"
 import { join } from "node:path"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
-import { build, clean, fixturesLike, inducted, inForceAt, methodGraph, ONE_BY_ONE, onMain, placesIn, S1_FIXTURES, S1_TICKET, s1ToRequirements, s1Whole, testsPass, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
-import { reference, sequence } from "../src/graph/terms.js"
+import { build, clean, fixturesLike, inducted, inForceAt, methodGraph, ONE_BY_ONE, onMain, placesIn, S1_FIXTURES, S1_TICKET, s1ToRequirements, s1Whole, testsPass, ticketFields, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
+import { reference, sequence, type Term } from "../src/graph/terms.js"
 import { writeTerm } from "../src/graph/written.js"
 import { strays } from "./event_log_terms.js"
 
@@ -321,15 +325,122 @@ describe("REQ-METHOD-006 acceptance 6: a ticket whose term the user edits is ind
     const { ticket } = await s1ToRequirements(ws, S1_FIXTURES)
     edited = ws.log().length
     const path = ws.checkout(ticket, ".ai-workspace", "tickets", "active", `${ticket}.md`)
-    write(path, `${readFileSync(path, "utf8")}- term: ${writeTerm(sequence(ONE_BY_ONE.map(reference)))}\n`)
+    write(path, `${readFileSync(path, "utf8")}- term: ${writeTerm(sequence(ONE_BY_ONE.map((n) => reference(n))))}\n`)
     said = [await ws.run(S1_FIXTURES), await ws.answer("yes"), await ws.run(S1_FIXTURES)]
     log = ws.log().slice(edited)
   }, 180_000)
 
-  it("the next run asks to confirm the induction again, with no session, and the run after it works by the new term, on the intent", () => {
+  it("the next run asks to confirm the induction again, with no session, and the run after it works by the new term, on the design: the specification accepted on the ticket without its term still stands", () => {
     expect(said.map((s) => s.code), said.map((s) => s.out).join("\n---\n")).toEqual([0, 0, 0])
     expect(said[0]?.out).toContain("waits for your answer on induct-ticket")
-    expect(sessionsIn(log)).toEqual(["write-intent work"])
-    expect(said[2]?.out).toContain("waits for your answer on write-intent")
+    expect(sessionsIn(log)).toEqual(["write-design work", "write-design evaluation", "write-tests work", "write-tests evaluation", "write-code work", "write-code evaluation"])
+    expect(said[2]?.out).toContain("waits for your answer on write-code")
   })
+})
+
+/** The term of the four entries to the requirements, and then an induction entry over the build's stretch. */
+const TO_REQUIREMENTS = ["write-intent", "write-product", "write-requirements"].map((n) => reference(n))
+const OUTER = sequence([...TO_REQUIREMENTS, reference("induct-ticket", { enters: "design", ends: "code" })])
+/** The first induction's triage, its term the outer one. */
+const OUTER_FIXTURES = (): string =>
+  fixturesLike((f) => write(join(f, "induct-ticket", "work", "append"), `\n- kind: feature\n- class: intent_reprice\n- enters: intent\n- ends: code\n- scope: a new product, whose build is judged once its requirements are accepted\n- term: ${writeTerm(OUTER)}\n`))
+/** The nested induction writes one line, the term it chooses, which the last line of the field makes the ticket's (H5). */
+const NESTED_FIXTURES = (term: Term, also = ""): string => fixturesLike((f) => write(join(f, "induct-ticket", "work", "append"), `${also}- term: ${writeTerm(term)}\n`))
+
+/** Inducted by the outer term and built to the requirements, each accepted: the next run reaches the induction entry. */
+async function toInductionEntry(ws: Workspace): Promise<{ readonly said: Said[]; readonly ticket: string }> {
+  const said: Said[] = [await ws.setup(), await ws.ticket(S1_TICKET)]
+  const ticket = /The ticket (\S+) is written/.exec(said[1]?.out ?? "")?.[1] ?? ""
+  said.push(...(await runAndAnswer(ws, OUTER_FIXTURES(), 4)))
+  return { said, ticket }
+}
+
+describe("REQ-METHOD-006 acceptance 11: a nested induction chooses the build when the run reaches it, and the ticket is built to the merge", () => {
+  let ws: Workspace
+  let ticket = ""
+  let said: Said[] = []
+  let reached: Said | undefined
+  let log: LogEntry[] = []
+  let triage: readonly string[] = []
+
+  beforeAll(async () => {
+    ws = new Workspace(program())
+    const to = await toInductionEntry(ws)
+    ticket = to.ticket
+    const path = ws.checkout(ticket, ".ai-workspace", "tickets", "active", `${ticket}.md`)
+    triage = readFileSync(path, "utf8").split("\n").filter((l) => !l.startsWith("- term: "))
+    const nested = await runAndAnswer(ws, NESTED_FIXTURES(sequence([...TO_REQUIREMENTS, reference("write-build")])), 4)
+    reached = nested[0]
+    said = [...to.said, ...nested, await ws.run(S1_FIXTURES)]
+    log = ws.log()
+  }, 240_000)
+
+  it("seven sessions: the induction, the four entries to the requirements, the nested induction, and the build with its evaluation", () => {
+    expect(said.map((s) => s.code), said.map((s) => s.out).join("\n---\n")).toEqual(said.map(() => 0).slice(0, -1).concat([2]))
+    expect(sessionsIn(log)).toEqual(["induct-ticket work", "write-intent work", "write-product work", "write-requirements work", "induct-ticket work", "write-build work", "write-build evaluation"])
+    expect(log.filter((e) => e.event === "user asked").map((e) => e.vector)).toEqual(["induct-ticket", "write-intent", "write-product", "write-requirements", "induct-ticket", "write-build"])
+    expect(ws.board().done).toHaveLength(1)
+    expect(testsPass(ws)).toBe(true)
+    expect(said.at(-1)?.out).toContain("there is nothing to build")
+  })
+
+  it("the nested induction's packet is bound to the stretch, and the user is asked on the term with that entry replaced", () => {
+    const brief = readFileSync(ws.checkout(ticket, ".stdo-builder", "local", "briefs", "induct-ticket.work.md"), "utf8").split("\n")
+    expect(lineOf(brief, "- stretch: ")).toContain("the run has reached the induction entry over design to code in the term the user confirmed")
+    expect(reached?.out).toContain("In the place of the induction entry over design to code, which you confirmed before, it names the work from design to code.")
+  })
+
+  it("on main the ticket's term is the outer one with the entry replaced by the build, and every other line is as the first induction left it", () => {
+    const text = ws.git(["show", `main:.ai-workspace/tickets/completed/${ticket}.md`])
+    expect(ticketFields(text).get("term")).toBe(writeTerm(sequence([...TO_REQUIREMENTS, reference("write-build")])))
+    expect(text.split("\n").filter((l) => !l.startsWith("- term: "))).toEqual(triage)
+  })
+
+  it("the log check holds each session to the term in force when it ran: the log passes, and a session on the build planted under the outer term is refused", () => {
+    const text = readFileSync(ws.path(".stdo-builder", "local", "events.log"), "utf8")
+    expect(strays(text, inForceAt(ws.root))).toEqual([])
+    const under = log.find((e) => e.event === "commit made" && e.vector === "write-requirements")?.commit ?? ""
+    const at = new Date().toISOString()
+    const planted = [
+      { at, event: "session started", run: "planted", ticket, vector: "write-build", kind: "work" },
+      { at, event: "commit made", run: "planted", ticket, vector: "write-build", commit: under }
+    ].map((e) => JSON.stringify(e)).join("\n")
+    expect(under).not.toBe("")
+    expect(strays(`${text}${planted}\n`, inForceAt(ws.root))).toHaveLength(1)
+  })
+})
+
+describe("REQ-METHOD-006 acceptance 12: a term in the induction entry's place is refused where it breaks the law on the stretch, changes the rest of the term or another line of the ticket, or inducts the same or a larger stretch", () => {
+  const cases: readonly (readonly [string, Term, string, string?])[] = [
+    ["breaks the law on the stretch", sequence([...TO_REQUIREMENTS, reference("write-design"), reference("write-code")]), "the work runs from design to code, and no entry of the term produces tests"],
+    ["changes the rest of the term", sequence([reference("write-specification"), reference("write-build")]), "the term is not the one the user confirmed with the induction entry over design to code alone replaced"],
+    ["changes another line of the ticket", sequence([...TO_REQUIREMENTS, reference("write-build")]), "the ticket's kind changed since the user confirmed its induction; at an induction entry only the term changes", "- kind: fault\n"],
+    ["inducts the same stretch", OUTER, "the induction entry over design to code is the whole of the work from design to code; a term for it is chosen now"],
+    ["inducts a larger stretch", sequence([...TO_REQUIREMENTS, reference("induct-ticket", { enters: "requirements", ends: "code" })]), "induct-ticket produces requirements, outside the work from design to code"]
+  ]
+  const ran = new Map<string, { readonly said: Said; readonly log: readonly LogEntry[]; readonly found: string }>()
+
+  beforeAll(async () => {
+    for (const [name, term, , also] of cases) {
+      const ws = new Workspace(program())
+      const { ticket } = await toInductionEntry(ws)
+      const from = ws.log().length
+      const said = await ws.run(NESTED_FIXTURES(term, also))
+      const found = readFileSync(ws.checkout(ticket, ".stdo-builder", "local", "found", "induct-ticket.md"), "utf8")
+      ran.set(name, { said, log: ws.log().slice(from), found })
+    }
+  }, 600_000)
+
+  for (const [name, , found] of cases) {
+    it(`a term that ${name}: the term's check says no, with its finding, the user is not asked, and the run stops on the induction`, () => {
+      const got = ran.get(name)
+      const missed = (got?.log ?? []).filter((e) => e.event === "check did not pass" && e.vector === "induct-ticket" && e.check === "the ticket's term composes")
+      expect(missed.length, got?.said.out).toBeGreaterThan(0)
+      expect(got?.found).toContain(`## the ticket's term composes: no\n\n${found}`)
+      expect(got?.said.code, got?.said.out).toBe(1)
+      expect(got?.said.out).toContain("induct-ticket could not close")
+      expect((got?.log ?? []).some((e) => e.event === "user asked")).toBe(false)
+      expect(sessionsIn(got?.log ?? []).every((s) => s === "induct-ticket work")).toBe(true)
+    })
+  }
 })

@@ -86,8 +86,8 @@
           "vectors": {
             "write-code": {
               "checks": { "the code is there": "yes", "the tests pass": "yes", "the code names every requirement and no other": "yes" },
-              "verdict": { "says": "yes", "on": { "code": "c1", "requirements": "r1", "design": "d1", "tests": "s1", "the ticket": "t1" } },
-              "answer": { "says": "yes", "on": { "code": "c1", "requirements": "r1", "design": "d1", "tests": "s1", "the ticket": "t1" } }
+              "verdict": { "says": "yes", "on": { "code": "c1", "requirements": "r1", "design": "d1", "tests": "s1", "the ticket but its term": "a1" } },
+              "answer": { "says": "yes", "on": { "code": "c1", "requirements": "r1", "design": "d1", "tests": "s1", "the ticket but its term": "a1" } }
             }
           }
         }
@@ -115,13 +115,13 @@
     },
     {
       "covers": [],
-      "says": "A ticket inducted at the requirements opens them; with no evaluation, changed is read from the answer, and names the ticket.",
+      "says": "A ticket inducted at the requirements opens them; with no evaluation, changed is read from the answer, and names the ticket without its term.",
       "given": {
         "fixture": "method",
         "vector": "write-requirements",
         "snapshot": {
           "identities": { "intent": "i1", "product": "p1", "requirements": "q1" },
-          "ticket": { "path": "tickets/active/261119-b.md", "identity": "t5", "enters": "requirements" },
+          "ticket": { "path": "tickets/active/261119-b.md", "identity": "t5", "asked": "a5", "enters": "requirements" },
           "vectors": {
             "write-requirements": {
               "checks": { "the requirements are there": "yes" },
@@ -130,7 +130,7 @@
           }
         }
       },
-      "expect": { "open": true, "changed": ["the ticket"] }
+      "expect": { "open": true, "changed": ["the ticket but its term"] }
     },
     {
       "covers": [],

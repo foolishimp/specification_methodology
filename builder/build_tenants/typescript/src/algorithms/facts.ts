@@ -11,6 +11,13 @@ import type { Tri } from "../kit/three_valued.js"
 /** The key under which the branch's ticket's identity is kept. It has a space, so it is never a node's name. */
 export const TICKET = "the ticket"
 
+/**
+ * The key under which the identity of the branch's ticket without its term is
+ * kept: what an answer or verdict at the vector the ticket enters by stands
+ * for, so a term that changes at an induction entry opens none of them (D141).
+ */
+export const ASKED = "the ticket but its term"
+
 export interface CheckResult {
   readonly result: Tri
   /** Where what the check found is kept, or a short statement of it. */
@@ -48,6 +55,10 @@ export interface BranchTicket {
   readonly enters?: string
   /** The vectors of the governing graph the ticket's term names, by name, in its order, where the term reads (REQ-METHOD-006). */
   readonly term?: readonly string[]
+  /** The identity of the ticket without its term lines (ASKED). */
+  readonly asked?: string
+  /** The stretch of the induction entry of the term the run has reached, or whose place a new term is taking (REQ-METHOD-006). */
+  readonly inducting?: { readonly enters: string; readonly ends: string }
 }
 
 /** One checkout as it is now. */

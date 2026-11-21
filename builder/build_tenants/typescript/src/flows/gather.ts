@@ -5,8 +5,11 @@
  * decision, its verdict and its answer with the identities each was given on.
  * The vectors read are those that take part, and those whose outcomes the
  * check of the ticket's term reads; that check is worked out last, on what was
- * read (REQ-METHOD-006). The flows decide nothing here; they hand the
- * snapshot to the algorithms.
+ * read (REQ-METHOD-006). The ticket's identity is read whole, and without its
+ * term lines (D141); where it changed since the user confirmed its induction,
+ * the text then confirmed is read by its identity (C1), with the identity of
+ * that text without its term. The flows decide
+ * nothing here; they hand the snapshot to the algorithms.
  * Nothing is taken from the event log (guard rail 3).
  *
  * The snapshot of a ticket's checkout is kept there, each time it is gathered,
@@ -16,14 +19,14 @@
  * @is REQ-FLOW-003 REQ-FLOW-005 REQ-ALG-001 REQ-ALG-012
  */
 import { decide, each, end, using } from "../kit/calculus.js"
-import { fieldsOf } from "../kit/field_lines.js"
+import { fieldsOf, withoutField } from "../kit/field_lines.js"
 import { read } from "../kit/lossless_encoding.js"
 import type { Identities } from "../kit/content_addressing.js"
 import { MINUTES, pathsOf, type Vector } from "../graph/terms.js"
 import { takesPart } from "../algorithms/applies.js"
 import type { Given, Snapshot, VectorFacts } from "../algorithms/facts.js"
 import { identity } from "../algorithms/identity.js"
-import { composes, readsFor, termOf } from "../algorithms/passes.js"
+import { composes, confirmedOn, inducting, readsFor, termOf, type Confirmed } from "../algorithms/passes.js"
 import { Checks, type Ran, type Site } from "../services/checks.js"
 import { Files } from "../services/files.js"
 import { Git } from "../services/git.js"
@@ -83,27 +86,41 @@ const givenOf = (answer: { readonly says: "yes" | "no"; readonly on: Readonly<Re
   at: where
 })
 
+/** The assets of a checkout now: the identities of the checkout, of each asset by its node's name, and the ticket's text with the identity of that text without its term (D141). */
+export interface Now {
+  readonly tree: Identities
+  readonly identities: ReadonlyMap<string, string>
+  readonly written?: string
+  readonly asked?: string
+}
+
 /**
  * The identity of each asset of a checkout now, by its node's name, with the
  * identities of the whole checkout and of each asset's files and the ticket
- * (C1). Reading them runs no check: `gather` reads them so, and the answer
- * reads them alone (D80).
+ * (C1), and the ticket without its term lines (H5). Reading them runs no
+ * check: `gather` reads them so, and the answer reads them alone (D80).
  */
-export const assetsNow = (ws: Workspace, here: Here): Flow<{ readonly tree: Identities; readonly identities: ReadonlyMap<string, string> }, Fault> => {
-  // A node made of parts has their paths, so each path is named once.
-  const assets = [...new Set(nodes(ws).flatMap(pathsOf))]
-  return decide(identitiesIn(here.folder, here.ticket === undefined ? assets : [...assets, here.ticket]), (tree) =>
-    end({
-      tree,
-      identities: new Map(nodes(ws).flatMap((node) => {
-        const id = identity(node, tree.identities)
-        return id === undefined ? [] : [[node.name, id] as const]
-      }))
+export const assetsNow = (ws: Workspace, here: Here): Flow<Now, Fault> =>
+  using(Files, (files) =>
+    using(Git, (git) => {
+      // A node made of parts has their paths, so each path is named once.
+      const assets = [...new Set(nodes(ws).flatMap(pathsOf))]
+      return decide(identitiesIn(here.folder, here.ticket === undefined ? assets : [...assets, here.ticket]), (tree) =>
+        decide(here.ticket === undefined ? end(undefined) : files.read(at(here.folder, here.ticket)), (written) =>
+          decide(written === undefined ? end(undefined) : git.identityOfText(here.folder, withoutField(written, "term")), (asked) =>
+            end({
+              tree,
+              identities: new Map(nodes(ws).flatMap((node) => {
+                const id = identity(node, tree.identities)
+                return id === undefined ? [] : [[node.name, id] as const]
+              })),
+              ...(written === undefined ? {} : { written }),
+              ...(asked === undefined ? {} : { asked })
+            }))))
     }))
-}
 
-/** The branch's ticket as the snapshot holds it, from its fields; the simplest ticket, or none on main, is "simplest". Its term is what the term it carries denotes (REQ-METHOD-006). */
-const ticketOf = (ws: Workspace, here: Here, tree: Identities, fields: ReadonlyMap<string, string>): Snapshot["ticket"] => {
+/** The branch's ticket as the snapshot holds it, from its fields, with the identity of its text without its term (`asked`); the simplest ticket, or none on main, is "simplest". Its term is what the term it carries denotes (REQ-METHOD-006). */
+const ticketOf = (ws: Workspace, here: Here, tree: Identities, fields: ReadonlyMap<string, string>, asked: string | undefined): Snapshot["ticket"] => {
   if (here.ticket === undefined || fields.get("simplest") === "yes") return "simplest"
   const enters = fields.get("enters")
   const term = termOf(ws.graph, fields.get("term"))
@@ -111,7 +128,8 @@ const ticketOf = (ws: Workspace, here: Here, tree: Identities, fields: ReadonlyM
     path: here.ticket,
     identity: tree.identities.get(here.ticket) ?? "",
     ...(enters === undefined ? {} : { enters }),
-    ...(term === undefined ? {} : { term })
+    ...(term === undefined ? {} : { term }),
+    ...(asked === undefined ? {} : { asked })
   }
 }
 
@@ -126,62 +144,74 @@ export const gather = (ws: Workspace, here: Here): Flow<Gathered, Fault> =>
   using(Files, (files) =>
     using(Checks, (checks) =>
       using(Questions, (questions) =>
-        decide(assetsNow(ws, here), ({ tree, identities }) =>
-          decide(here.ticket === undefined ? end(undefined) : files.read(at(here.folder, here.ticket)), (written): Flow<Gathered, Fault> => {
+        using(Git, (git) =>
+          decide(assetsNow(ws, here), ({ tree, identities, written, asked }): Flow<Gathered, Fault> => {
             const fields = fieldsOf(written ?? "")
-            const ticket = ticketOf(ws, here, tree, fields)
-            const places = placesOf(ws)
+            const first = ws.graph.graph.vectors.find((v) => v.first === true)
+            const ticket = ticketOf(ws, here, tree, fields, asked)
             const bare: Snapshot = { identities, ticket, vectors: new Map() }
-            const factsOf = (v: Vector): Flow<Read> => {
-              const asset = v.first === true ? (here.ticket === undefined ? undefined : [here.ticket]) : v.produces === undefined ? undefined : places.get(v.produces)
-              const parts = v.holds?.map((part) => places.get(part) ?? [])
-              const site: Site = {
-                checkout: here.folder,
-                main: ws.root,
-                tree,
-                ...(asset === undefined ? {} : { asset }),
-                ...(parts === undefined ? {} : { parts }),
-                ...(here.ticket === undefined ? {} : { ticket: here.ticket }),
-                ...(here.onMain === undefined ? {} : { ticketOnMain: here.onMain }),
-                places,
-                minutes: v.minutes ?? MINUTES
-              }
-              return decide(v.condition === undefined ? end(undefined) : checks.run(v.condition, site), (conditionRan) =>
-                decide(v.decision?.when === undefined ? end(undefined) : checks.run(v.decision.when, site), (asksRan) => {
-                  const condition = conditionRan?.result
-                  const asks = asksRan?.result
-                  const run = condition === undefined || condition === "yes"
-                    ? each(v.checks, (c) => decide(checks.run(c, site), (r) => end([c.name, r] as const)))
-                    : end<readonly (readonly [string, Ran])[]>([])
-                  return decide(run, (results) =>
-                    decide(v.evaluation === undefined ? end(undefined) : verdictOf(here.folder, v, verdictPlaces(ws, v)), (verdict) =>
-                      decide(questions.answerAt(at(here.folder, answerPath(v.name))), (answer) =>
-                        decide(files.exists(at(here.folder, foundPath(v.name))), (foundThere) =>
-                          end({
-                            name: v.name,
-                            results,
-                            facts: {
-                              checks: new Map(results.map(([name, r]) => [name, { result: r.result, found: r.found }])),
-                              ...(condition === undefined ? {} : { condition }),
-                              ...(asks === undefined ? {} : { asks }),
-                              ...(verdict === undefined ? {} : { verdict }),
-                              ...(answer === undefined ? {} : { answer: givenOf(answer, answerPath(v.name)) }),
-                              ...(foundThere ? { found: foundPath(v.name) } : {})
-                            }
-                          })))))
-                }))
-            }
-            const top = new Set(ws.graph.graph.vectors)
-            // The term's check reads the vectors of the needs it does not produce, whether or not they take part (REQ-METHOD-006).
-            const reads = new Set(ticket === "simplest" ? [] : readsFor(ws.graph, fields.get("term")))
-            return decide(each(vectors(ws).filter((v) => takesPart(ws.graph, v, bare, top.has(v)) || reads.has(v)), factsOf), (gathered): Flow<Gathered, Fault> => {
-              const read: Snapshot = { identities, ticket, vectors: new Map(gathered.map((g) => [g.name, g.facts])) }
-              // The first vector's outcome beside its declared checks: the ticket's term is well formed on the checkout as read.
-              const snapshot: Snapshot = ticket === "simplest"
-                ? read
-                : { ...read, vectors: new Map([...read.vectors].map(([name, f]) => [name, ws.graph.graph.vectors.some((v) => v.name === name && v.first === true) ? { ...f, composes: composes(ws.graph, fields, read) } : f])) }
-              return decide(here.ticket === undefined ? end(undefined) : keep(here.folder, snapshot), () =>
-                end({ snapshot, tree, ran: new Map(gathered.map((g) => [g.name, g.results])) }))
+            // The ticket as the user last confirmed its induction, where it has changed since, read by its identity (C1, REQ-METHOD-006).
+            return decide(ticket === "simplest" || first === undefined ? end(undefined) : questions.answerAt(at(here.folder, answerPath(first.name))), (answer) => {
+              const on = answer === undefined || first === undefined ? undefined : confirmedOn(ws.graph, { ...bare, vectors: new Map([[first.name, { checks: new Map(), answer: givenOf(answer, answerPath(first.name)) }]]) })
+              return decide(on === undefined ? end(undefined) : git.textOf(here.folder, on), (confirmedText): Flow<Gathered, Fault> =>
+                decide(confirmedText === undefined ? end(undefined) : git.identityOfText(here.folder, withoutField(confirmedText, "term")), (confirmedAsked): Flow<Gathered, Fault> => {
+                const confirmed: Confirmed | undefined = confirmedText === undefined || confirmedAsked === undefined ? undefined : { fields: fieldsOf(confirmedText), asked: confirmedAsked }
+                const places = placesOf(ws)
+                const factsOf = (v: Vector): Flow<Read> => {
+                  const asset = v.first === true ? (here.ticket === undefined ? undefined : [here.ticket]) : v.produces === undefined ? undefined : places.get(v.produces)
+                  const parts = v.holds?.map((part) => places.get(part) ?? [])
+                  const site: Site = {
+                    checkout: here.folder,
+                    main: ws.root,
+                    tree,
+                    ...(asset === undefined ? {} : { asset }),
+                    ...(parts === undefined ? {} : { parts }),
+                    ...(here.ticket === undefined ? {} : { ticket: here.ticket }),
+                    ...(here.onMain === undefined ? {} : { ticketOnMain: here.onMain }),
+                    places,
+                    minutes: v.minutes ?? MINUTES
+                  }
+                  return decide(v.condition === undefined ? end(undefined) : checks.run(v.condition, site), (conditionRan) =>
+                    decide(v.decision?.when === undefined ? end(undefined) : checks.run(v.decision.when, site), (asksRan) => {
+                      const condition = conditionRan?.result
+                      const asks = asksRan?.result
+                      const run = condition === undefined || condition === "yes"
+                        ? each(v.checks, (c) => decide(checks.run(c, site), (r) => end([c.name, r] as const)))
+                        : end<readonly (readonly [string, Ran])[]>([])
+                      return decide(run, (results) =>
+                        decide(v.evaluation === undefined ? end(undefined) : verdictOf(here.folder, v, verdictPlaces(ws, v)), (verdict) =>
+                          decide(questions.answerAt(at(here.folder, answerPath(v.name))), (given) =>
+                            decide(files.exists(at(here.folder, foundPath(v.name))), (foundThere) =>
+                              end({
+                                name: v.name,
+                                results,
+                                facts: {
+                                  checks: new Map(results.map(([name, r]) => [name, { result: r.result, found: r.found }])),
+                                  ...(condition === undefined ? {} : { condition }),
+                                  ...(asks === undefined ? {} : { asks }),
+                                  ...(verdict === undefined ? {} : { verdict }),
+                                  ...(given === undefined ? {} : { answer: givenOf(given, answerPath(v.name)) }),
+                                  ...(foundThere ? { found: foundPath(v.name) } : {})
+                                }
+                              })))))
+                    }))
+                }
+                const top = new Set(ws.graph.graph.vectors)
+                // The term's check reads the vectors of the needs it does not produce, and of the term last confirmed, whether or not they take part (REQ-METHOD-006).
+                const reads = new Set(ticket === "simplest" ? [] : readsFor(ws.graph, fields.get("term"), confirmed?.fields.get("term")))
+                return decide(each(vectors(ws).filter((v) => takesPart(ws.graph, v, bare, top.has(v)) || reads.has(v)), factsOf), (gathered): Flow<Gathered, Fault> => {
+                  const facts: Snapshot = { identities, ticket, vectors: new Map(gathered.map((g) => [g.name, g.facts])) }
+                  // The stretch an induction is bound to, where the run has reached an induction entry (REQ-METHOD-006).
+                  const stretch = ticket === "simplest" ? undefined : inducting(ws.graph, fields, facts, confirmed)
+                  const read: Snapshot = ticket === "simplest" || stretch === undefined ? facts : { ...facts, ticket: { ...ticket, inducting: stretch } }
+                  // The first vector's outcome beside its declared checks: the ticket's term is well formed on the checkout as read.
+                  const snapshot: Snapshot = ticket === "simplest"
+                    ? read
+                    : { ...read, vectors: new Map([...read.vectors].map(([name, f]) => [name, name === first?.name ? { ...f, composes: composes(ws.graph, fields, read, confirmed) } : f])) }
+                  return decide(here.ticket === undefined ? end(undefined) : keep(here.folder, snapshot), () =>
+                    end({ snapshot, tree, ran: new Map(gathered.map((g) => [g.name, g.results])) }))
+                })
+              }))
             })
           })))))
 

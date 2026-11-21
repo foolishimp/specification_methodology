@@ -220,7 +220,7 @@ const CheckShape = record({ result: TriShape, found: optional(text) })
 const GivenOnShape = record({ says: oneOf([literal("yes"), literal("no"), literal("cannot")]), on: names(text), at: optional(text) })
 const SnapshotShape = record({
   identities: names(text),
-  ticket: oneOf([literal("simplest"), record({ path: text, identity: text, enters: optional(text), term: optional(list(text)) })]),
+  ticket: oneOf([literal("simplest"), record({ path: text, identity: text, asked: optional(text), enters: optional(text), term: optional(list(text)), inducting: optional(record({ enters: text, ends: text })) })]),
   vectors: names(record({
     checks: names(CheckShape),
     condition: optional(TriShape),
@@ -244,7 +244,14 @@ export const snapshotText = (s: Snapshot): string =>
     identities: Object.fromEntries(s.identities),
     ticket: s.ticket === "simplest"
       ? "simplest"
-      : { path: s.ticket.path, identity: s.ticket.identity, ...(s.ticket.enters === undefined ? {} : { enters: s.ticket.enters }), ...(s.ticket.term === undefined ? {} : { term: s.ticket.term }) },
+      : {
+        path: s.ticket.path,
+        identity: s.ticket.identity,
+        ...(s.ticket.asked === undefined ? {} : { asked: s.ticket.asked }),
+        ...(s.ticket.enters === undefined ? {} : { enters: s.ticket.enters }),
+        ...(s.ticket.term === undefined ? {} : { term: s.ticket.term }),
+        ...(s.ticket.inducting === undefined ? {} : { inducting: { enters: s.ticket.inducting.enters, ends: s.ticket.inducting.ends } })
+      },
     vectors: Object.fromEntries([...s.vectors].map(([name, f]) => [name, {
       checks: Object.fromEntries([...f.checks].map(([check, c]) => [check, checkWritten(c)])),
       ...(f.condition === undefined ? {} : { condition: f.condition }),

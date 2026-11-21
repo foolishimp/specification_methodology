@@ -12,7 +12,7 @@
  * from what the folder's own index knows of the last commit (`read-tree -m`),
  * so it too follows what changed. The folders' identities are written as
  * trees, which hold names and identities and no content of a file. Files git
- * ignores are no part of them.
+ * ignores are no part of them. A file git holds is read back by its identity.
  *
  * @carries C1
  */
@@ -106,6 +106,10 @@ export const identitiesOf = (folder: string, index: string, places: readonly str
 /** The files git holds in the folder or does not ignore there, by path relative to it. */
 export const filesOf = (folder: string): Effect.Effect<readonly string[], IdentityRefused, ChildProcessSpawner.ChildProcessSpawner> =>
   asks(folder, ["ls-files", "-z", "--cached", "--others", "--exclude-standard"]).pipe(Effect.map((out) => parts(out).filter((p) => !p.endsWith("/"))))
+
+/** The text of the file git holds under an identity, in the repository the folder lies in. */
+export const textOf = (folder: string, identity: string): Effect.Effect<string, IdentityRefused, ChildProcessSpawner.ChildProcessSpawner> =>
+  asks(folder, ["cat-file", "blob", identity])
 
 /** The identity git gives to a text, as it would to a file holding it. Nothing is stored. */
 export const identityOfText = (folder: string, text: string): Effect.Effect<string, IdentityRefused, ChildProcessSpawner.ChildProcessSpawner> =>
