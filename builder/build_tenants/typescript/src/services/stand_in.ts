@@ -58,7 +58,7 @@ export const standInSessions = (fixtures: string): Layer.Layer<Sessions, never, 
               }
             }
             if ((yield* fs.exists(`${here}/append`)) && call.brief.kind === "work") {
-              yield* fs.writeFileString(`${call.checkout}/${call.brief.produce.place}`, yield* fs.readFileString(`${here}/append`), { flag: "a" })
+              yield* fs.writeFileString(`${call.checkout}/${call.brief.produce[0]?.place ?? ""}`, yield* fs.readFileString(`${here}/append`), { flag: "a" })
             }
             if (yield* fs.exists(`${here}/seconds`)) yield* Effect.sleep(Number((yield* fs.readFileString(`${here}/seconds`)).trim()) * 1000)
             // A gate: the session returns only once the file the gate names is there, so a driver can act while it is at work.

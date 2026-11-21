@@ -169,7 +169,7 @@
     },
     {
       "covers": ["REQ-ALG-008 acceptance 2"],
-      "says": "The build's working session writes the design, the tests and the code, the three parts of its asset. Nothing is returned.",
+      "says": "The build's working session writes the design, the tests and the code, the three nodes its vector writes. Nothing is returned.",
       "given": {
         "fixture": "method",
         "vector": "write-build",
@@ -193,7 +193,7 @@
     },
     {
       "covers": ["REQ-ALG-008 acceptance 2"],
-      "says": "The design's working session writes the design and also the code, another part of the build: the code is returned, and the design is not.",
+      "says": "The design's working session writes the design and also the code, a node the build writes and the design's vector does not: the code is returned, and the design is not.",
       "given": {
         "fixture": "method",
         "vector": "write-design",

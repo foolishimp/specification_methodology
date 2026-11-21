@@ -6,7 +6,7 @@
  * changes no byte of the workspace, and says from what the last run found that
  * the ticket waits for the answer on the code.
  *
- * @uses C14 C5 C6 C7
+ * @uses C14 C5 C6
  * @is REQ-ALG-012
  */
 import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs"

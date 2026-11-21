@@ -6,7 +6,7 @@
  * the calls each reported and their sums. A cost is given with its unit, and
  * costs are summed only where they share one (D102). Nothing is kept.
  *
- * @uses C8 C10 C7 C3 C4 C5 C6 H1
+ * @uses C8 C10 C3 C4 C5 C6 H1
  * @is REQ-ALG-012
  */
 import type { Step } from "../kit/append_only_log.js"
@@ -18,7 +18,7 @@ import { done } from "./done.js"
 import { factsOf, TICKET, type Board, type Given, type LogEntry, type Snapshot } from "./facts.js"
 import { next } from "./next.js"
 import { asksUser, standing } from "./passes.js"
-import type { WellFormed } from "./well_formed.js"
+import { placedOf, type WellFormed } from "./well_formed.js"
 
 export type Waits =
   | { readonly on: "answer"; readonly vector: string; readonly asset: string }
@@ -134,7 +134,7 @@ interface Here {
 export function asking(graph: WellFormed, snapshot: Snapshot, within: Workflow = graph.graph): Vector | undefined {
   const v = next(graph, snapshot, within)
   if (v === undefined) return undefined
-  if (asksUser(v, snapshot)) return v
+  if (asksUser(graph, v, snapshot)) return v
   for (const part of inPlace(v.function, graph.registry)) {
     if (part.term !== "workflow") continue
     const inner = asking(graph, snapshot, part)
@@ -142,8 +142,6 @@ export function asking(graph: WellFormed, snapshot: Snapshot, within: Workflow =
   }
   return undefined
 }
-
-const assetOf = (v: Vector): string => (v.first === true ? TICKET : (v.produces ?? TICKET))
 
 /** A verdict holds the ticket up where it says no, or that the evaluation cannot judge (D90). */
 const heldBy = (verdict: Given | undefined): boolean => verdict?.says === "no" || verdict?.says === "cannot"
@@ -163,19 +161,19 @@ function spent(sessions: readonly SessionSeen[]): { readonly cost?: number; read
 const waitRules: readonly Rule<Here, Waits>[] = [
   {
     holds: ({ asked }) => asked !== undefined,
-    gives: ({ asked }) => ({ on: "answer", vector: asked?.name ?? "", asset: asked === undefined ? "" : assetOf(asked) })
+    gives: ({ graph, asked }) => ({ on: "answer", vector: asked?.name ?? "", asset: asked === undefined ? "" : asked.first === true ? TICKET : placedOf(graph, asked).termination })
   },
   { holds: ({ vector }) => vector?.first === true, gives: () => ({ on: "induction" }) },
   {
-    holds: ({ vector, snapshot }) => {
+    holds: ({ graph, vector, snapshot }) => {
       if (vector === undefined) return false
       const facts = factsOf(snapshot, vector.name)
-      return [...facts.checks.values()].some((c) => c.result !== "yes") || heldBy(standing(facts.verdict, vector, snapshot))
+      return [...facts.checks.values()].some((c) => c.result !== "yes") || heldBy(standing(graph, facts.verdict, vector, snapshot))
     },
-    gives: ({ vector, snapshot }): Waits => {
+    gives: ({ graph, vector, snapshot }): Waits => {
       const facts = factsOf(snapshot, vector?.name ?? "")
       const checks = [...facts.checks].filter(([, c]) => c.result !== "yes").map(([name]) => name)
-      if (vector !== undefined && heldBy(standing(facts.verdict, vector, snapshot))) checks.push("verdict")
+      if (vector !== undefined && heldBy(standing(graph, facts.verdict, vector, snapshot))) checks.push("verdict")
       const held = { on: "held up", vector: vector?.name ?? "", checks } as const
       return facts.found === undefined ? held : { ...held, found: facts.found }
     }
@@ -193,8 +191,7 @@ function waitsOf(graph: WellFormed, snapshot: Snapshot): Waits {
 }
 
 export function stands(input: StandsInput): Standing {
-  // A node made of parts changes where its parts do, so only nodes with a place of their own are listed (REQ-GRAPH-003).
-  const nodes = nodesOf(input.graph.graph, input.graph.registry).filter((n) => n.parts === undefined)
+  const nodes = nodesOf(input.graph.graph, input.graph.registry)
   const lanes = [["backlog", input.board.backlog], ["active", input.board.active], ["done", input.board.done]] as const
   const onBoard = new Set<string>()
   const tickets: TicketStands[] = []

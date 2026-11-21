@@ -7,7 +7,7 @@
  * where the product may be set up, and leaves the folder and the repository,
  * git's own folder among them, byte for byte as they were.
  *
- * @uses C14 C5 C6 C7
+ * @uses C14 C5 C6
  * @is REQ-VERIFY-002 REQ-FLOW-002
  */
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"

@@ -34,7 +34,7 @@ export function done(graph: WellFormed, snapshot: Snapshot, within: Workflow = g
       saysNo.push({ vector: v.name, outcomes: [{ source: "condition", name: "condition", result: "cannot", found: "the condition could not be run" }] })
       continue
     }
-    const p = passes(v, snapshot)
+    const p = passes(graph, v, snapshot)
     results.push(p.result)
     if (p.result !== "yes") saysNo.push({ vector: v.name, outcomes: p.outcomes.filter((o) => o.result !== "yes") })
   }

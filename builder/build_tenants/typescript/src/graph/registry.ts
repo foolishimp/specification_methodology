@@ -1,8 +1,12 @@
 /**
  * The registry: the published list of named graph functions, one entry for
- * each name, with what it needs and produces, what it is for in one sentence,
- * and its definition as a term; and, where it declares one, the default term:
- * the term a ticket that carries none is built by (REQ-METHOD-006).
+ * each name, with its two ends, what it is for in one sentence, and its
+ * definition as a term; and, where it declares one, the default term: the
+ * term a ticket that carries none is built by (REQ-METHOD-006).
+ *
+ * Each end is a state of the work: the ticket, or a node, which stands for
+ * every node down to it accepted. What an entry writes is the nodes after its
+ * source down to its termination; what it needs is that its source holds.
  *
  * @uses C5
  * @is REQ-GRAPH-005
@@ -11,8 +15,10 @@ import { isName, TermRefused, type Term } from "./terms.js"
 
 export interface Entry {
   readonly name: string
-  readonly needs: readonly string[]
-  readonly produces: readonly string[]
+  /** The state the entry starts from: the ticket, or a node. */
+  readonly source: string
+  /** The state it brings the work to: the ticket, or a node. */
+  readonly termination: string
   /** What it is for, in one sentence. */
   readonly purpose: string
   readonly definition: Term
@@ -37,7 +43,7 @@ export function registry(entries: readonly Entry[], byDefault?: Term): Registry 
       throw new TermRefused("registry", `registry entry '${entry.name}'`, "does not say what it is for")
     }
   }
-  const list = entries.map((entry) => Object.freeze({ ...entry, needs: Object.freeze([...entry.needs]), produces: Object.freeze([...entry.produces]) }))
+  const list = entries.map((entry) => Object.freeze({ ...entry }))
   return Object.freeze({ entries: Object.freeze(list), ...(byDefault === undefined ? {} : { default: byDefault }) }) as unknown as Registry
 }
 
@@ -46,7 +52,7 @@ export function definitions(r: Registry): ReadonlyMap<string, Term> {
   return new Map(r.entries.map((entry) => [entry.name, entry.definition]))
 }
 
-/** The list a user reads: each entry's name, what it needs and produces, and what it is for. */
-export function listing(r: Registry): readonly { name: string; needs: readonly string[]; produces: readonly string[]; purpose: string }[] {
-  return r.entries.map(({ name, needs, produces, purpose }) => ({ name, needs, produces, purpose }))
+/** The list a user reads: each entry's name, its two ends, and what it is for. */
+export function listing(r: Registry): readonly { name: string; source: string; termination: string; purpose: string }[] {
+  return r.entries.map(({ name, source, termination, purpose }) => ({ name, source, termination, purpose }))
 }

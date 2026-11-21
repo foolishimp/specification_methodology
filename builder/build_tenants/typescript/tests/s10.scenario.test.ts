@@ -10,7 +10,7 @@
  * so the run writes the build, its evaluation says no, and the build is
  * written again: the third session.
  *
- * @uses C14 C5 C6 C7
+ * @uses C14 C5 C6
  * @is REQ-VERIFY-002 REQ-FLOW-005 REQ-PARAM-003
  */
 import { readFileSync, rmSync, writeFileSync } from "node:fs"

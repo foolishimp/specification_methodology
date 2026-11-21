@@ -12,7 +12,7 @@
  * asset holds what the ticket's work needs and no part the ticket does not ask
  * for, and that such a part is a ground for no. The packet for inducting the
  * ticket lists the entries of the registry its term may name, the induction's
- * own among them, each with what it needs, what it produces and what it is
+ * own among them, each with the state it starts from, the state it ends at and what it is
  * for, and gives the check of the term in its form. Where the run has reached
  * an induction entry of the term, it names that entry's stretch, and the term
  * is written in the entry's place (REQ-METHOD-006).
@@ -21,12 +21,10 @@
  * where the release is installed only then (D103, D104).
  *
  * Both give what the graph says the asset must be: its results, its checks and
- * the checks of other vectors that take part or produce a part of it, apply and run or read it (D96, D98). A
- * working packet names the findings of a verdict of no that stands (D95).
- *
- * Where the asset is made of parts, both name each part, and the checks of
- * other vectors are those that run or read a part, and every check of a vector
- * that produces a part, each once (REQ-METHOD-006).
+ * the checks of other vectors that take part, apply and run or read a node it
+ * writes, each once (D96, D98). A working packet names the findings of a
+ * verdict of no that stands (D95). The asset is every node the vector writes,
+ * and what it needs every node its source holds (REQ-METHOD-006).
  *
  * @uses C2 C4 C5 C6 H1 H3 H6
  * @is REQ-ALG-007 REQ-METHOD-006
@@ -35,14 +33,14 @@ import { withPaths } from "../kit/path_in_command.js"
 import { covers } from "../kit/place_containment.js"
 import { holdsWhiteSpace } from "../kit/white_space.js"
 import type { Entry } from "../graph/registry.js"
-import { ATTEMPTS, MINUTES, pathsOf, type Check, type Frame, type Run, type Vector } from "../graph/terms.js"
+import { ATTEMPTS, MINUTES, pathsOf, type Frame, type Run, type Vector } from "../graph/terms.js"
 import { carries, nodesOf, vectorsOf } from "../graph/walk.js"
 import { applies, takesPart } from "./applies.js"
 import { ASKED, factsOf, TICKET, type Snapshot } from "./facts.js"
 import { changed } from "./open.js"
-import { chain, standing, TERM } from "./passes.js"
+import { orderOf, standing, TERM } from "./passes.js"
 import { guarded, type FrameworkPlaces } from "./trespass.js"
-import type { WellFormed } from "./well_formed.js"
+import { placedOf, type WellFormed } from "./well_formed.js"
 
 /** The method release the definition file selects: its identity, and where the method keeps it installed, where that is known (D89). */
 export interface Release {
@@ -77,8 +75,6 @@ interface Shared {
   readonly frame?: Frame
   /** The branch's ticket, the only ticket a brief names. */
   readonly ticket?: Asset
-  /** The parts of the asset, where it is made of parts (REQ-GRAPH-003). */
-  readonly parts: readonly Asset[]
   readonly basis: Basis
   /** The places the session may write, and those it must not change (REQ-ALG-008). */
   readonly write: readonly string[]
@@ -94,7 +90,9 @@ interface Shared {
 
 export interface WorkBrief extends Shared {
   readonly kind: "work"
-  readonly produce: Asset
+  /** The nodes the vector writes, or for the first vector the ticket. */
+  readonly produce: readonly Asset[]
+  /** The nodes its source holds. */
   readonly needs: readonly Asset[]
   /** Where what the checks last found is kept. */
   readonly found?: string
@@ -115,7 +113,7 @@ export interface WorkBrief extends Shared {
 
 export interface EvaluationBrief extends Shared {
   readonly kind: "evaluation"
-  readonly judge: Asset
+  readonly judge: readonly Asset[]
   readonly against: readonly Asset[]
   readonly findings: string
   readonly verdict: string
@@ -126,12 +124,12 @@ export type Brief = WorkBrief | EvaluationBrief
 /** A word of a command as a user would type it: quoted where it holds white space. */
 const shown = (word: string): string => (holdsWhiteSpace(word) ? `"${word}"` : word)
 
-/** When a check says yes, in words, from what the graph declares of it and the paths of the assets; `parts`, the places of the parts where the asset is made of them. */
-function yesWhen(run: Run, own: string, places: ReadonlyMap<string, readonly string[]>, parts: readonly string[] = []): string {
+/** When a check says yes, in words, from what the graph declares of it and the paths of the assets; `own`, the places of the nodes the vector writes. */
+function yesWhen(run: Run, own: readonly string[], places: ReadonlyMap<string, readonly string[]>): string {
   const at = (name: string): string => (places.get(name) ?? [name]).join(", ")
   switch (run.kind) {
     case "exists":
-      return parts.length === 0 ? `${own} holds a file` : `each of ${listed(parts)} holds a file`
+      return own.length === 1 ? `${own.join("")} holds a file` : `each of ${listed(own)} holds a file`
     case "command":
       return `\`${withPaths(run.argv, places).map(shown).join(" ")}\` exits with 0, run in this folder`
     case "ticket_field": {
@@ -164,9 +162,6 @@ function reads(run: Run, asset: string): boolean {
   }
 }
 
-/** The asset a vector produces: the branch's ticket for the first vector. */
-const producedBy = (v: Vector): string => (v.first === true ? TICKET : (v.produces ?? TICKET))
-
 /** The brief, or undefined for an evaluating session on a vector that declares no evaluation. */
 export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluation", snapshot: Snapshot, basis: Basis): Brief | undefined {
   const paths = new Map(nodesOf(graph.graph, graph.registry).map((n) => [n.name, pathsOf(n)]))
@@ -175,36 +170,33 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
     const place = name === TICKET ? (ticket?.path ?? "") : (paths.get(name) ?? []).join(", ")
     return isChanged ? { name, place, changed: true } : { name, place }
   }
-  const produced = producedBy(vector)
+  // What a vector writes: the nodes after its source down to its termination; for the first vector, the ticket.
+  const writes = (v: Vector): readonly string[] => (v.first === true ? [TICKET] : placedOf(graph, v).writes)
+  const produced = writes(vector)
   const vectors = vectorsOf(graph.graph, graph.registry)
   const top = new Set(graph.graph.vectors)
-  const differs = new Set(changed(vector, snapshot))
-  const own = assetOf(produced).place
-  const parts = vector.holds ?? []
-  // A check of another vector bears on this asset where it runs or reads it or one of its parts, or the vector produces a part (D96, REQ-METHOD-006).
-  const bears = (v: Vector, c: Check): boolean =>
-    [produced, ...parts].some((name) => reads(c.run, name)) || (v.produces !== undefined && parts.includes(v.produces))
+  const differs = new Set(changed(graph, vector, snapshot))
+  const own = produced.map((name) => assetOf(name).place)
+  const placesOf = (v: Vector): readonly string[] => writes(v).map((name) => assetOf(name).place)
   const when = vector.decision?.when
   const fenced = guarded(graph, vector, kind, basis.places)
-  const partsOf = (v: Vector): readonly string[] => (v.holds ?? []).map((name) => assetOf(name).place)
-  const checks = vector.checks.map((c) => ({ name: c.name, yes: yesWhen(c.run, own, paths, partsOf(vector)) }))
+  const checks = vector.checks.map((c) => ({ name: c.name, yes: yesWhen(c.run, own, paths) }))
   // Two checks are alike where they have one name and say yes alike.
   const alike = (a: CheckForm, b: CheckForm): boolean => a.name === b.name && a.yes === b.yes
   const shared = {
     vector: vector.name,
     basis,
-    parts: parts.map((name) => assetOf(name)),
     guarded: fenced.fixed.filter((place) => !fenced.free.some((free) => covers(free, place))),
     decision: vector.decision === undefined
       ? "none by the user"
-      : `${when === undefined ? "" : `where ${yesWhen(when.run, own, paths)}, `}the user says yes or no to ${produced} once its checks pass${vector.evaluation === undefined ? "" : " and its verdict says yes"}`,
+      : `${when === undefined ? "" : `where ${yesWhen(when.run, own, paths)}, `}the user says yes or no to ${listed(produced)} once its checks pass${vector.evaluation === undefined ? "" : " and its verdict says yes"}`,
     minutes: vector.minutes ?? MINUTES,
     result: vector.result,
     checks,
-    // The checks of other vectors that take part or produce a part of this asset, apply and bear on it, each in its form, with that vector's own place (D96);
-    // none the vector itself declares, and each that two vectors declare alike once (REQ-METHOD-006).
-    others: vectors.filter((v) => v.name !== vector.name && (takesPart(graph, v, snapshot, top.has(v)) || parts.includes(v.produces ?? "")) && applies(v, snapshot) !== "no").flatMap((v) =>
-      v.checks.filter((c) => bears(v, c)).map((c) => ({ name: c.name, yes: yesWhen(c.run, assetOf(producedBy(v)).place, paths, partsOf(v)), of: v.name })))
+    // The checks of other vectors that take part, apply and run or read a node this one writes, each in its form, with that vector's own places (D96);
+    // none the vector itself declares, and each that two vectors declare alike once.
+    others: vectors.filter((v) => v.name !== vector.name && takesPart(graph, v, snapshot, top.has(v)) && applies(v, snapshot) !== "no").flatMap((v) =>
+      v.checks.filter((c) => produced.some((name) => reads(c.run, name))).map((c) => ({ name: c.name, yes: yesWhen(c.run, placesOf(v), paths), of: v.name })))
       .filter((c, i, all) => !checks.some((o) => alike(o, c)) && all.findIndex((o) => alike(o, c)) === i)
   }
   if (kind === "evaluation") {
@@ -217,7 +209,7 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
       ...(frame === undefined ? {} : { frame }),
       ...(ticket === undefined ? {} : { ticket: assetOf(TICKET) }),
       write: fenced.free,
-      judge: assetOf(produced),
+      judge: produced.map((name) => assetOf(name)),
       against: evaluation.against.map((name) => assetOf(name)),
       findings: evaluation.findings,
       verdict: evaluation.verdict
@@ -229,21 +221,21 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
   // reached an induction entry of the term, the packet is bound to its stretch: the term written in its place obeys the law there.
   const inducts = carries(vector) ?? vector.name
   const stretch = ticket?.inducting
-  const work = stretch === undefined ? "from the field enters to the field ends" : `from ${stretch.enters} to ${stretch.ends}`
+  const [enters, ends] = stretch === undefined ? ["the node the field enters names", "the node the field ends names"] : [stretch.enters, stretch.ends]
   const composing = vector.first === true
-    ? [{ name: TERM, yes: `the ticket's field term, read from a line "- term: value", is a reference to an entry of the registry listed here, or a sequence of such references, where a reference to ${inducts} is an induction entry that names its stretch, {"term": "reference", "name": "${inducts}", "enters": "<node>", "ends": "<node>"}, less than the work it lies in; ${stretch === undefined ? "" : `the term is the one the user confirmed with the induction entry over ${stretch.enters} to ${stretch.ends} alone replaced, and every other field of the ticket is as it was; `}the nodes its entries ${stretch === undefined ? "produce" : "in that entry's place produce"}, an asset made of parts counted as all its parts and an induction entry as every node of its stretch, are in the term's order exactly the nodes ${work}, each once, in the order ${chain(graph).join(", ")}; the vector of its first entry declares an evaluation or a decision; and each need of any of its entries that the term does not produce, but the ticket, is there and accepted as it now stands` }]
+    ? [{ name: TERM, yes: `the ticket's field term, read from a line "- term: value", is a reference to an entry of the registry listed here, or a sequence of such references, where a reference to ${inducts} is an induction entry that names its stretch, {"term": "reference", "name": "${inducts}", "enters": "<node>", "ends": "<node>"}, less than the work it lies in, and runs from the state above the node it enters at to the node it ends at; ${stretch === undefined ? "" : `the term is the one the user confirmed with the induction entry over ${stretch.enters} to ${stretch.ends} alone replaced; `}the term ${stretch === undefined ? "" : "in that entry's place "}composes, each entry ending at the state the next one starts from, in the order the ticket, ${orderOf(graph).join(", ")}; it starts from the state above ${enters} and ends at ${ends}; the vector of its first entry declares an evaluation or a decision; and the state it starts from holds: every node down to it is there and accepted as it now stands` }]
     : []
   return {
     kind,
     ...shared,
     ...(frame === undefined ? {} : { frame }),
     ...(ticket === undefined ? {} : { ticket: assetOf(TICKET, differs.has(ASKED)) }),
-    write: [own, ...fenced.free],
-    produce: assetOf(produced),
-    needs: vector.needs.map((name) => assetOf(name, differs.has(name))),
+    write: [...own, ...fenced.free],
+    produce: produced.map((name) => assetOf(name)),
+    needs: placedOf(graph, vector).rests.map((name) => assetOf(name, differs.has(name))),
     checks: [...shared.checks, ...composing],
     ...(facts.found === undefined ? {} : { found: facts.found }),
-    ...(vector.evaluation !== undefined && standing(facts.verdict, vector, snapshot)?.says === "no" ? { findings: vector.evaluation.findings } : {}),
+    ...(vector.evaluation !== undefined && standing(graph, facts.verdict, vector, snapshot)?.says === "no" ? { findings: vector.evaluation.findings } : {}),
     ...(facts.answer?.says === "no" && facts.answer.at !== undefined ? { answer: facts.answer.at } : {}),
     ...(vector.evaluation === undefined ? {} : { judgedAgainst: vector.evaluation.against }),
     ownTicket: vector.first === true,
@@ -257,12 +249,14 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
 export const PROPORTION = "- work: the asset holds what the ticket's work needs and no part the ticket does not ask for; a part it does not ask for is a ground for no."
 
 /** Names joined as a person writes a list: "a, b and c". */
-const listed = (names: readonly string[]): string =>
+export const listed = (names: readonly string[]): string =>
   names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1] ?? ""}`
 
 /** The brief as the lines a session reads: Markdown, under the six headings of the method's minimal activation binding. */
 export function lines(b: Brief): readonly string[] {
   const asset = (a: Asset): string => `${a.name} at ${a.place}${a.changed === true ? " (changed)" : ""}`
+  const own = b.kind === "work" ? b.produce : b.judge
+  const named = listed(own.map((a) => a.name))
   const { places, release, limits } = b.basis
   const work = b.kind === "work" ? b : undefined
   const frame = b.frame === undefined ? "- frame: none declared in the graph for this session." : `- frame: ${b.frame.name}, revision ${b.frame.revision}.`
@@ -287,7 +281,7 @@ export function lines(b: Brief): readonly string[] {
   // The checks of other vectors on this asset grow with the graph, so they are one line (D88, D96).
   const others = b.others.length === 0
     ? []
-    : [`- checks of other vectors on ${b.kind === "work" ? b.produce.name : b.judge.name}: ${b.others.map((c) => `check "${c.name}" of ${c.of ?? ""}: yes where ${c.yes}.`).join(" ")}`]
+    : [`- checks of other vectors on ${named}: ${b.others.map((c) => `check "${c.name}" of ${c.of ?? ""}: yes where ${c.yes}.`).join(" ")}`]
   const write = `- write: ${listed(b.write)}. Work in this folder only.`
   const limit = limits?.sessions !== undefined && limits.minutes !== undefined
     ? `at most ${limits.sessions} sessions and ${limits.minutes} minutes`
@@ -301,21 +295,20 @@ export function lines(b: Brief): readonly string[] {
   const exclusions = `- do not read: the framework's installation, ${places.graph}, ${places.registry}, ${places.settings} and the event log; nor anything of the method${sections.length === 0 ? "" : " but the sections named in this packet"}.`
   const evidence = "- evidence: the files of this folder. The event log is no evidence."
   const run = limit === undefined ? "- run: the settings set no limit on a run." : `- run: ${limit}, as the settings set.`
-  const madeOf = b.parts.map((a) => `- made of: ${asset(a)}`)
   if (b.kind === "evaluation") {
     // What each verdict means, one line each (D98).
     return [
       `# Reference-Frame Activation: ${b.vector}, evaluating session`, "",
       "## Frame", frame,
-      `- evaluation: judge ${b.judge.name} against ${listed(b.against.map((a) => a.name))}.`,
+      `- evaluation: judge ${named} against ${listed(b.against.map((a) => a.name))}.`,
       `- verdict: write ${b.verdict} holding exactly {"verdict": "yes"}, {"verdict": "no"} or {"verdict": "cannot"}.`,
-      `- yes means: ${b.judge.name} is what the results below say it must be.`,
-      `- no means: ${b.judge.name} goes back to be written again, with the findings as the reason.`,
+      `- yes means: ${named} ${own.length === 1 ? "is" : "are"} what the results below say ${own.length === 1 ? "it" : "they"} must be.`,
+      `- no means: ${named} ${own.length === 1 ? "goes" : "go"} back to be written again, with the findings as the reason.`,
       "- cannot means: this session could not judge, and the findings say why. It stops the run for the user.",
       `- findings: write why at ${b.findings}.`,
       "- return: the session ends, and the framework reads the verdict. It stands only for the content this session judged.",
       PROPORTION, "",
-      "## Subject And Basis", `- judge: ${asset(b.judge)}`, ...madeOf, ...ticket, ...basis, "",
+      "## Subject And Basis", ...b.judge.map((a) => `- judge: ${asset(a)}`), ...ticket, ...basis, "",
       "## Attention Surface", ...results, ...b.against.map((a) => `- against: ${asset(a)}`), exclusions, "",
       "## Actor And Authority", write, fenced,
       "- may run: any command, in this folder. What a run leaves that git does not ignore counts as a change.",
@@ -327,16 +320,16 @@ export function lines(b: Brief): readonly string[] {
   return [
     `# Reference-Frame Activation: ${b.vector}, working session`, "",
     "## Frame", frame,
-    `- evaluation: the checks below judge what this session leaves at ${b.produce.name}. Each says yes, no, or cannot where it cannot be run.`,
+    `- evaluation: the checks below judge what this session leaves at ${named}. Each says yes, no, or cannot where it cannot be run.`,
     "- return: the session ends, and the framework runs the checks on what it left.",
     // The session that inducts the ticket chooses what its work is (REQ-METHOD-006).
     ...(b.ownTicket ? [] : [PROPORTION]), "",
-    "## Subject And Basis", `- produce: ${asset(b.produce)}`, ...madeOf, ...ticket, ...basis, "",
+    "## Subject And Basis", ...b.produce.map((a) => `- produce: ${asset(a)}`), ...ticket, ...basis, "",
     "## Attention Surface",
     ...results,
     ...b.needs.map((a) => `- need: ${asset(a)}`),
     // The registry grows with the graph, so it is one line (D88).
-    ...(b.registry === undefined ? [] : [`- registry: ${b.registry.map((e) => `${e.name} (needs ${listed(e.needs) || "nothing"}; produces ${listed(e.produces) || "nothing"}): ${e.purpose}`).join(" ")}`]),
+    ...(b.registry === undefined ? [] : [`- registry: ${b.registry.map((e) => `${e.name} (from ${e.source} to ${e.termination}): ${e.purpose}`).join(" ")}`]),
     // An induction bound to a stretch writes the term for it in the place of the entry the run has reached (REQ-METHOD-006).
     ...(b.stretch === undefined ? [] : [`- stretch: the run has reached the induction entry over ${b.stretch.enters} to ${b.stretch.ends} in the term the user confirmed. Write the term for the work from ${b.stretch.enters} to ${b.stretch.ends} in its place: the field term is that term with this entry alone replaced, and every other line of the ticket stays as it is.`]),
     ...(b.found === undefined ? [] : [`- last found: ${b.found}`]),
@@ -351,12 +344,12 @@ export function lines(b: Brief): readonly string[] {
     "## Evidence And Relations",
     ...checks,
     ...others,
-    ...(b.judgedAgainst === undefined ? [] : [`- judged: then an evaluating session judges ${b.produce.name} against ${listed(b.judgedAgainst)}.`]),
+    ...(b.judgedAgainst === undefined ? [] : [`- judged: then an evaluating session judges ${named} against ${listed(b.judgedAgainst)}.`]),
     evidence, "",
     "## Stop And Change",
     `- attempts: ${b.attempts}, each session of up to ${b.minutes} minutes.`,
     run,
     // What the session needs reaches the user through what it printed, which the framework keeps and names (D81, D97).
-    `- stop: where the work needs a change this session may not make, say what change and why in what you print, and stop without writing ${b.produce.place}.`
+    `- stop: where the work needs a change this session may not make, say what change and why in what you print, and stop without writing ${listed(b.produce.map((a) => a.place))}.`
   ]
 }

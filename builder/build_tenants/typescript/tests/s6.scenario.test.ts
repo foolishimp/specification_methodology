@@ -8,7 +8,7 @@
  * of "At the end" is one test; REQ-GRAPH-006's acceptance is shown on the
  * same graph.
  *
- * @uses C14 C5 C6 C7
+ * @uses C14 C5 C6
  * @is REQ-VERIFY-002 REQ-GRAPH-004 REQ-GRAPH-005 REQ-GRAPH-006 REQ-FLOW-005 REQ-ALG-002
  */
 import { createHash } from "node:crypto"

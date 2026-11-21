@@ -5,13 +5,13 @@
  * the session has written, kills the framework and the session, and the user
  * starts a run.
  *
- * @uses C14 C5 C6 C7
+ * @uses C14 C5 C6
  * @is REQ-VERIFY-002 REQ-FLOW-003 REQ-FLOW-005 REQ-METHOD-006
  */
 import { rmSync } from "node:fs"
 import { join } from "node:path"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
-import { build, clean, gated, onMain, S1_ASKED, S1_ASSETS, s1ToRequirements, temporary, testsPass, until, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
+import { answersOf, build, clean, gated, onMain, S1_ASKED, S1_ASSETS, s1ToRequirements, temporary, testsPass, until, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
 
 const MARKER = "build_tenants/main/code/MARKER"
 let ws: Workspace
@@ -55,7 +55,7 @@ describe("S2 Interrupt and resume", () => {
   })
 
   it("as S1: every vector that applies is closed, and nothing is left to build", () => {
-    // The steps S1 takes are closed on the branch; on main, where the six vectors of the parts apply, a run finds nothing to build.
+    // The steps S1 takes are closed on the branch; on main, where the six apply, they read the same acceptance (D147), and a run finds nothing to build.
     const closed = new Set(log.filter((e) => e.event === "vector closed" && e.ticket === ticket).map((e) => e.vector))
     for (const v of S1_ASKED) expect(closed.has(v), v).toBe(true)
     expect(last.out).toContain("there is nothing to build")
@@ -64,7 +64,7 @@ describe("S2 Interrupt and resume", () => {
   it("as S1: the workspace holds every asset, tests and code that passes them, and the answers", () => {
     const files = onMain(ws)
     for (const path of S1_ASSETS) expect(files, path).toContain(path)
-    for (const vector of S1_ASKED) expect(files).toContain(`.stdo-builder/answers/${vector}.json`)
+    for (const path of answersOf(S1_ASKED)) expect(files).toContain(path)
     expect(testsPass(ws)).toBe(true)
   })
 

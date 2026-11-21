@@ -41,10 +41,8 @@ export interface Site {
   readonly main: string
   /** The identities of the whole checkout, and of the assets and the ticket (C1). */
   readonly tree: Identities
-  /** The paths of the asset the vector produces; for the first vector, the ticket's path. */
-  readonly asset?: readonly string[]
-  /** Where that asset is made of parts: the paths of each part (REQ-GRAPH-003). */
-  readonly parts?: readonly (readonly string[])[]
+  /** The paths of each node the vector writes; for the first vector, the ticket's path. */
+  readonly asset: readonly (readonly string[])[]
   /** The path of the branch's ticket, where there is one. */
   readonly ticket?: string
   /** The ticket's path on main, where main has it in another lane than the branch. */
@@ -114,12 +112,12 @@ export const checksLive: Layer.Layer<Checks, never, Files | ChildProcessSpawner.
       const run = check.run
       switch (run.kind) {
         case "exists": {
-          // An asset made of parts is there only where each part holds a file (REQ-GRAPH-003, REQ-METHOD-006).
-          const empty = (site.parts ?? (site.asset === undefined ? [] : [site.asset])).find((paths) => !paths.some((path) => site.tree.identities.has(path)))
+          // What the vector writes is there only where each node of it holds a file.
+          const empty = site.asset.find((paths) => !paths.some((path) => site.tree.identities.has(path)))
           return Effect.succeed(
-            site.asset !== undefined && empty === undefined
-              ? { result: "yes", found: `${site.asset.join(", ")} is there` }
-              : { result: "no", found: `nothing is at ${(empty ?? site.asset)?.join(", ") ?? "the asset's place"}` }
+            site.asset.length > 0 && empty === undefined
+              ? { result: "yes", found: `${site.asset.flat().join(", ")} is there` }
+              : { result: "no", found: `nothing is at ${empty?.join(", ") ?? "the asset's place"}` }
           )
         }
         case "command": {
@@ -198,7 +196,7 @@ export const checksLive: Layer.Layer<Checks, never, Files | ChildProcessSpawner.
         : run.kind === "ticket_field" ? [run.field, run.is ?? "", run.is_not ?? ""]
         : run.kind === "traced" ? [run.pattern, run.from, run.into, run.deferred, ...(run.others ?? [])]
         : []
-      return [site.tree.root, site.asset?.join("\n") ?? "", (site.parts ?? []).map((p) => p.join("\n")).join("\n\n"), site.ticket ?? "", check.name, run.kind, ...parts]
+      return [site.tree.root, site.asset.map((p) => p.join("\n")).join("\n\n"), site.ticket ?? "", check.name, run.kind, ...parts]
     }
 
     return Checks.of({

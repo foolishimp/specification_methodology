@@ -12,10 +12,10 @@
  * main judged `well_formed`, a no with no reason refused, the ticket active
  * and its checkout there, and the answer written while the ticket is held.
  *
- * The answer on an asset made of parts is also written as the answer of each
- * vector that produces a part and declares a decision (REQ-METHOD-006).
+ * The answer is written at each node the vector writes, for every node down
+ * to that one, so each vector that ends there reads it (D147).
  *
- * @uses C1 C2 C3 C4 C14 C5 C6 C7 C17 H5
+ * @uses C1 C2 C3 C4 C14 C5 C6 C17 H5
  * @is REQ-FLOW-006 REQ-METHOD-006
  */
 import { decide, each, end, held, sequence, using } from "../kit/calculus.js"
@@ -23,9 +23,10 @@ import { fieldsOf } from "../kit/field_lines.js"
 import { difference, isEmpty } from "../kit/map_difference.js"
 import { pathsOf, type Vector } from "../graph/terms.js"
 import { factsOf, type Given, type Snapshot } from "../algorithms/facts.js"
-import { identityNow, shownTerm, standingKeys } from "../algorithms/passes.js"
+import { listed } from "../algorithms/brief.js"
+import { identityNow, recordOf, recordsOf, shownTerm, standingKeys } from "../algorithms/passes.js"
 import { asking } from "../algorithms/stands.js"
-import type { Reason } from "../algorithms/well_formed.js"
+import { placedOf, type Reason, type WellFormed } from "../algorithms/well_formed.js"
 import { Files } from "../services/files.js"
 import { Hold } from "../services/hold.js"
 import { Questions, type Answer } from "../services/questions.js"
@@ -33,7 +34,7 @@ import type { Flow } from "../services/services.js"
 import { committed } from "./commit.js"
 import { note } from "./events.js"
 import { assetsNow, hereOf } from "./gather.js"
-import { answerPath, at, boardOf, checkoutOf, holdOf, keep, nodes, open, openWorkspace, recordIn, seenFrom, vectors, type Fault, type Opened, type Workspace } from "./workspace.js"
+import { answerPath, at, boardOf, checkoutOf, holdOf, keep, nodes, open, openWorkspace, recordIn, seenFrom, type Fault, type Opened, type Workspace } from "./workspace.js"
 
 /**
  * The question, in plain words: what is being decided, what it rests on and
@@ -58,28 +59,22 @@ export function questionFor(ws: Workspace, v: Vector, s: Snapshot, ticketText: s
       "No: give your reason; the ticket is inducted again, and the session is told where your reason is kept."
     ].join("\n")
   }
-  const node = v.produces === undefined ? undefined : places.get(v.produces)
-  const rests = v.needs.map((n) => `${n} at ${places.get(n)?.place ?? n}`)
+  const { rests, writes } = placedOf(ws.graph, v)
+  const one = writes.length === 1
+  const seen = (n: string): string => `${n} at ${places.get(n)?.place ?? n}`
+  const states = writes.map((n) => `${one ? "it" : n} ${places.get(n)?.state ?? "is as the vector declares"}`)
   return [
-    `Do you accept ${node?.name ?? v.name} at ${node?.place ?? "its place"}, as it now stands?`,
-    `It is to be what the graph says of it: it ${node?.state ?? "is as the vector declares"}.`,
-    rests.length === 0 ? "It rests on the ticket." : `It rests on ${rests.join(", ")}.`,
+    `Do you accept ${listed(writes.map(seen))}, as ${one ? "it now stands" : "they now stand"}?`,
+    `${one ? "It is" : "They are"} to be what the graph says of ${one ? "it" : "them"}: ${states.join("; ")}.`,
+    `${one ? "It rests" : "They rest"} on ${rests.length === 0 ? "the ticket" : rests.map(seen).join(", ")}.`,
     "Yes: the run goes on from here when you start it again.",
-    `No: give your reason; ${node?.name ?? "the asset"} is written again, and the session is told where your reason is kept.`
+    `No: give your reason; ${listed(writes)} ${one ? "is" : "are"} written again, and the session is told where your reason is kept.`
   ].join("\n")
 }
 
-/**
- * The vectors whose answer this answer is also written as: where its asset is
- * made of parts, each vector that produces a part and declares a decision
- * (REQ-METHOD-006).
- */
-function alsoGivenOn(ws: Workspace, v: Vector): readonly Vector[] {
-  return vectors(ws).filter((w) => w.produces !== undefined && w.decision !== undefined && (v.holds ?? []).includes(w.produces))
-}
-
-const onOf = (v: Vector, s: Snapshot): Readonly<Record<string, string>> =>
-  Object.fromEntries(standingKeys(v, s).flatMap((key) => {
+/** The identities an answer recorded at `node` stands for (D147). */
+const onOf = (graph: WellFormed, v: Vector, s: Snapshot, node: string): Readonly<Record<string, string>> =>
+  Object.fromEntries(standingKeys(graph, v, s, node).flatMap((key) => {
     const id = identityNow(key, s)
     return id === undefined ? [] : [[key, id] as const]
   }))
@@ -91,9 +86,9 @@ export type Answered =
 /** What the command `answer` gives: why `open` refused it, the graph's reasons where it is not well formed, or the answer. */
 export type AnswerGiven = Answered | Exclude<Opened, { readonly root: string }> | { readonly refused: readonly Reason[] }
 
-/** The identities at the standing keys of each of the vectors, in one snapshot, by key. */
-const atKeys = (vs: readonly Vector[], keysFrom: Snapshot, s: Snapshot): ReadonlyMap<string, string> =>
-  new Map(vs.flatMap((w) => standingKeys(w, keysFrom)).flatMap((key) => {
+/** The identities at the standing keys of the vector, in one snapshot, by key. */
+const atKeys = (graph: WellFormed, v: Vector, keysFrom: Snapshot, s: Snapshot): ReadonlyMap<string, string> =>
+  new Map(standingKeys(graph, v, keysFrom).flatMap((key) => {
     const id = identityNow(key, s)
     return id === undefined ? [] : [[key, id] as const]
   }))
@@ -102,8 +97,9 @@ const atKeys = (vs: readonly Vector[], keysFrom: Snapshot, s: Snapshot): Readonl
  * Writes the user's answer to the question the ticket waits on, in its
  * checkout, and commits it on its branch. It runs no check (D80): the question
  * is the one the record of the last run's gathering asks, and the answer is
- * written only where the identities now, at the standing keys of each vector
- * it is written for, are those the record holds (C2). Otherwise it is refused,
+ * written only where the identities now, at the standing keys of the vector,
+ * are those the record holds (C2). It is written at each node the vector
+ * writes, for every node down to that one (D147). Otherwise it is refused,
  * since the workspace is right where the two disagree. After the commit the
  * record is written again with the answer added.
  */
@@ -115,30 +111,28 @@ const answerOn = (ws: Workspace, ticket: string, says: "yes" | "no", reason: str
     decide(recordIn(here.folder), (record): Flow<Answered, Fault> => {
       const v = record === undefined ? undefined : asking(ws.graph, record)
       if (record === undefined || v === undefined) return end(notAsked)
-      const all = [v, ...alsoGivenOn(ws, v)]
       return decide(assetsNow(ws, here), (read): Flow<Answered, Fault> => {
         const now: Snapshot = {
           ...record,
           identities: read.identities,
           ticket: record.ticket === "simplest" ? "simplest" : { ...record.ticket, identity: read.tree.identities.get(record.ticket.path) ?? "", ...(read.asked === undefined ? {} : { asked: read.asked }) }
         }
-        if (!isEmpty(difference(atKeys(all, record, record), atKeys(all, record, now)))) return end(notAsked)
-        const paths = all.map((w) => answerPath(w.name))
+        if (!isEmpty(difference(atKeys(ws.graph, v, record, record), atKeys(ws.graph, v, record, now)))) return end(notAsked)
+        const paths = recordsOf(ws.graph, v).map(answerPath)
+        const given: Given = { says, on: new Map(Object.entries(onOf(ws.graph, v, now, recordOf(ws.graph, v)))), at: answerPath(recordOf(ws.graph, v)) }
         return using(Questions, (questions) =>
-          decide(each(all, (w) => {
-            const on = onOf(w, now)
-            const given: Given = { says, on: new Map(Object.entries(on)), at: answerPath(w.name) }
+          decide(each(recordsOf(ws.graph, v), (node) => {
+            const on = onOf(ws.graph, v, now, node)
             return sequence(
-              questions.answer(at(checkout, answerPath(w.name)), { says, ...(reason === undefined ? {} : { reason }), on } satisfies Answer),
-              note(ws.root, { event: "answer written", ticket, vector: w.name, result: says, path: answerPath(w.name) }),
-              end([w.name, given] as const)
+              questions.answer(at(checkout, answerPath(node)), { says, ...(reason === undefined ? {} : { reason }), on } satisfies Answer),
+              note(ws.root, { event: "answer written", ticket, vector: v.name, result: says, path: answerPath(node) })
             )
-          }), (given) =>
+          }), () =>
             sequence(
               decide(committed({ folder: checkout, line: here.line }, `answer: ${says} to ${v.name}`, paths), (commit) =>
                 commit === undefined ? end(undefined) : note(ws.root, { event: "commit made", ticket, vector: v.name, commit, why: "the user's answer" })),
               // The record is written again with the answer added, so `show` reads it as standing (D80); the check results stay those the run found.
-              keep(here.folder, { ...record, vectors: new Map([...record.vectors, ...given.map(([name, g]) => [name, { ...factsOf(record, name), answer: g }] as const)]) }),
+              keep(here.folder, { ...record, vectors: new Map([...record.vectors, [v.name, { ...factsOf(record, v.name), answer: given }]]) }),
               // The user is asked only when every other outcome passes, so an answer of yes closes the vector.
               says === "yes" ? note(ws.root, { event: "vector closed", ticket, vector: v.name, why: "the user accepted it, and its other checks pass" }) : end(undefined),
               end({ answered: ticket, vector: v.name, says, paths })

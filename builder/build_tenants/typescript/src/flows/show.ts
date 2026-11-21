@@ -62,6 +62,6 @@ export const show = (folder: string): Flow<Standing | OpenRefused | { readonly r
             })))))
   })
 
-/** The registry of the governing graph: each graph function by name, with what it needs, produces and is for. */
+/** The registry of the governing graph: each graph function by name, with its two ends and what it is for. */
 export const registryOf = (folder: string): Flow<readonly Entry[] | OpenRefused | { readonly refused: readonly Reason[] }, Fault> =>
   opening(folder, (ws) => end(ws.graph.registry.entries))

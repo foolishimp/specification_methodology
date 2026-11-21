@@ -17,27 +17,21 @@ interface Made {
   readonly [made]: true
 }
 
-/**
- * A node names an asset by its place in the workspace and the state it must
- * be in; or by its parts, other nodes of its workflow whose assets taken
- * together are its asset (REQ-GRAPH-003). It has one or the other.
- */
+/** A node names an asset by its place in the workspace, and the state it must be in (REQ-GRAPH-003). */
 export interface Node {
   readonly name: string
   /** A path, or `#` and a name that the definition file gives one or more paths to. */
-  readonly place?: string
-  /** The nodes of its workflow its asset is made of. Each has a place. */
-  readonly parts?: readonly string[]
+  readonly place: string
   readonly state: string
-  /** A given asset is one no vector produces, such as a ticket the user writes. */
+  /** A given asset is one no vector writes, such as a ticket the user writes. */
   readonly given?: true
-  /** Where the place is a name: the paths the definition file gives it. Where the node is made of parts: theirs. */
+  /** Where the place is a name: the paths the definition file gives it. */
   readonly paths?: readonly string[]
 }
 
-/** The paths of a node's asset: those its name or its parts give it, or its place (REQ-GRAPH-003). */
+/** The paths of a node's asset: those its name gives it, or its place (REQ-GRAPH-003). */
 export function pathsOf(node: Node): readonly string[] {
-  return node.paths ?? (node.place === undefined ? [] : [node.place])
+  return node.paths ?? [node.place]
 }
 
 /**
@@ -60,7 +54,7 @@ export function namedPlaces(definition: unknown): ReadonlyMap<string, readonly s
 
 /** A node whose place is a name, with the paths `named` gives it; any other node as it is. */
 export function placed(node: Node, named: ReadonlyMap<string, readonly string[]> | undefined): Node {
-  if (named === undefined || node.place === undefined || !node.place.startsWith("#")) return node
+  if (named === undefined || !node.place.startsWith("#")) return node
   const paths = named.get(node.place.slice(1)) ?? []
   if (paths.length === 0) throw new TermRefused("places", `node '${node.name}'`, `the definition file gives '${node.place}' no path`)
   return { ...node, paths }
@@ -68,7 +62,7 @@ export function placed(node: Node, named: ReadonlyMap<string, readonly string[]>
 
 /** What runs a check. The kinds are the graph language's whole set. */
 export type Run =
-  /** The asset of the vector has at least one file. */
+  /** Each node the vector writes has at least one file. */
   | { readonly kind: "exists" }
   /** A command, run in the checkout; yes when it exits with zero. */
   | { readonly kind: "command"; readonly argv: readonly string[] }
@@ -138,14 +132,14 @@ export interface Frames {
 export const ATTEMPTS = 3
 export const MINUTES = 60
 
-/** What a vector declares (REQ-GRAPH-002). */
+/**
+ * What a vector declares (REQ-GRAPH-002). Its two ends are those of the
+ * graph function of the registry it carries out, which its `function` names.
+ */
 export interface Vector {
   readonly name: string
-  /** The first vector for a ticket. Its asset is the branch's ticket, and it declares no `produces`. */
+  /** The first vector for a ticket. Its asset is the branch's ticket. */
   readonly first?: true
-  /** The node of the asset it produces. Absent exactly when `first`. */
-  readonly produces?: string
-  readonly needs: readonly string[]
   /** What must be true of the result. */
   readonly result: readonly string[]
   readonly checks: readonly Check[]
@@ -158,8 +152,6 @@ export interface Vector {
   /** The reference frames its sessions are activated on. */
   readonly frames?: Frames
   readonly function: Term
-  /** Not written: the parts of the node it produces, where that node is made of parts. The workflow gives it (REQ-GRAPH-003). */
-  readonly holds?: readonly string[]
 }
 
 export interface Session extends Made {
@@ -293,11 +285,8 @@ function checkOf(check: Check, where: string): Check {
 
 function vectorOf(v: Vector): Vector {
   const where = `vector '${v.name}'`
-  for (const name of [v.name, ...(v.produces === undefined ? [] : [v.produces]), ...v.needs, ...(v.evaluation?.against ?? [])]) {
+  for (const name of [v.name, ...(v.evaluation?.against ?? [])]) {
     if (!isName(name)) throw new TermRefused("terms", where, `'${name}' is not a name`)
-  }
-  if ((v.first === true) === (v.produces !== undefined)) {
-    throw new TermRefused("terms", where, "must either be the first vector for a ticket or produce a node, and not both")
   }
   const names = new Set<string>()
   for (const check of v.checks) {
@@ -329,21 +318,6 @@ function frameOf(frame: Frame, where: string): Frame {
   return frame
 }
 
-/** A node made of parts, with their paths: each part a node of the workflow that has a place (REQ-GRAPH-003). */
-function madeOf(node: Node, byName: ReadonlyMap<string, Node>): Node {
-  const where = `node '${node.name}'`
-  const parts = node.parts ?? []
-  if (parts.length === 0) throw new TermRefused("terms", where, "names no part")
-  if (new Set(parts).size !== parts.length) throw new TermRefused("terms", where, "names a part twice")
-  const paths = parts.flatMap((name) => {
-    const part = byName.get(name)
-    if (part === undefined) throw new TermRefused("terms", where, `names the part '${name}', which its workflow does not declare`)
-    if (part.place === undefined) throw new TermRefused("terms", where, `names the part '${name}', which is made of parts itself`)
-    return pathsOf(part)
-  })
-  return { ...node, paths }
-}
-
 /** A workflow: nodes and the vectors between them, each vector with its own graph function. */
 export function workflow(nodes: readonly Node[], vectors: readonly Vector[]): Workflow {
   const nodeNames = new Set<string>()
@@ -351,25 +325,15 @@ export function workflow(nodes: readonly Node[], vectors: readonly Vector[]): Wo
     if (!isName(node.name)) throw new TermRefused("terms", `node '${node.name}'`, "is not a name")
     if (nodeNames.has(node.name)) throw new TermRefused("terms", `node '${node.name}'`, "is declared twice")
     nodeNames.add(node.name)
-    if ((node.place === undefined) === (node.parts === undefined)) {
-      throw new TermRefused("terms", `node '${node.name}'`, "must have either a place or parts, and not both")
-    }
-    if (node.place !== undefined && !(isPlace(node.place) || (node.place.startsWith("#") && isName(node.place.slice(1))))) {
+    if (!(isPlace(node.place) || (node.place.startsWith("#") && isName(node.place.slice(1))))) {
       throw new TermRefused("places", `node '${node.name}'`, `'${node.place}' is not a place in the workspace`)
     }
   }
-  const byName = new Map(nodes.map((n) => [n.name, n]))
-  const whole = nodes.map((n) => (n.parts === undefined ? n : madeOf(n, byName)))
   const vectorNames = new Set<string>()
   for (const v of vectors) {
     if (vectorNames.has(v.name)) throw new TermRefused("terms", `vector '${v.name}'`, "is declared twice")
     vectorNames.add(v.name)
     vectorOf(v)
   }
-  // A vector that produces a node made of parts holds those parts: it is entered by at each of them, and may write each (REQ-GRAPH-003).
-  const parts = new Map(whole.flatMap((n) => (n.parts === undefined ? [] : [[n.name, n.parts] as const])))
-  return makeWorkflow(whole, vectors.map((v) => {
-    const holds = v.produces === undefined ? undefined : parts.get(v.produces)
-    return holds === undefined ? v : { ...v, holds }
-  }))
+  return makeWorkflow(nodes, vectors)
 }

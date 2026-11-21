@@ -5,7 +5,7 @@
  * sessions: the induction, the specification, and the build with its one
  * evaluation. A term of the six single-asset functions takes them one by one.
  * A term that ends at the specification builds nothing else, and does not
- * close while one of its parts is not there. A no from the
+ * close while one of its nodes is not there. A no from the
  * one evaluation reopens the build with the findings named. A term of the
  * build alone, entering at the design, starts no session on the
  * specification. A ticket whose term the user edits is inducted again. A term
@@ -15,7 +15,7 @@
  * of the term or inducts the same or a larger stretch is refused (T5).
  * Interruption in the middle of the build is scenario S2.
  *
- * @uses C14 C5 C6 C7
+ * @uses C14 C5 C6
  * @is REQ-METHOD-006 REQ-METHOD-003 REQ-METHOD-004 REQ-ALG-006 REQ-ALG-007 REQ-FLOW-004 REQ-VERIFY-002
  */
 import { readFileSync, rmSync } from "node:fs"
@@ -95,19 +95,18 @@ describe("REQ-METHOD-006 S1, inducted with the specification and then the build:
     expect(sessionsIn(log)).toHaveLength(4)
   })
 
-  it("the answers on the two steps are given also on the six vectors of their parts, and lie on main", () => {
+  it("the answers on the two steps are recorded at each node they write, and the one verdict at each of the design, the tests and the code, on main (D147)", () => {
     const files = onMain(ws)
-    for (const vector of ["write-specification", "write-build", "write-intent", "write-product", "write-requirements", "write-code"]) {
-      expect(files, vector).toContain(`.stdo-builder/answers/${vector}.json`)
-      expect(JSON.parse(ws.git(["show", `main:.stdo-builder/answers/${vector}.json`])).says, vector).toBe("yes")
+    for (const node of ["intent", "product", "requirements", "design", "tests", "code"]) {
+      expect(files, node).toContain(`.stdo-builder/answers/${node}.json`)
+      expect(JSON.parse(ws.git(["show", `main:.stdo-builder/answers/${node}.json`])).says, node).toBe("yes")
     }
-    // The one verdict stands for the design, the tests and the code: the framework names it for each.
-    for (const vector of ["write-build", "write-design", "write-tests", "write-code"]) {
-      expect(JSON.parse(ws.git(["show", `main:.stdo-builder/given/${vector}.json`])).verdict, vector).toBe("build_tenants/main/evaluations/build/verdict.json")
+    for (const node of ["design", "tests", "code"]) {
+      expect(JSON.parse(ws.git(["show", `main:.stdo-builder/given/${node}.json`])).verdict, node).toBe("build_tenants/main/evaluations/build/verdict.json")
     }
   })
 
-  it("acceptance 8: both packets of the build name the design, the tests and the code and every check of each; the working one lets its session write all three", () => {
+  it("acceptance 10: both packets of the build name the design, the tests and the code and every check the build declares; the working one lets its session write all three", () => {
     const places = new Map([...placesIn(ws)].map(([name, paths]) => [name, paths.join(", ")]))
     const graph = methodGraph()
     const vectorOf = (name: string) => graph.graph.vectors.find((v) => v.name === name)
@@ -115,15 +114,8 @@ describe("REQ-METHOD-006 S1, inducted with the specification and then the build:
     const judge = briefOf("write-build.evaluation.md")
     for (const b of [work, judge]) {
       expect(b.length).toBeLessThanOrEqual(100)
-      for (const part of ["design", "tests", "code"]) expect(b.join("\n"), part).toContain(`${part} at ${places.get(part) ?? ""}`)
-      // Every check of each part, in its form: the build's own, or one of the vector of that part, each named once.
-      const text = b.join("\n")
-      for (const name of ["write-design", "write-tests", "write-code"]) {
-        for (const c of vectorOf(name)?.checks ?? []) {
-          const named = [`- check "${c.name}": yes where `, `check "${c.name}" of ${name}: yes where `].filter((form) => text.includes(form))
-          expect(named, `${name}: ${c.name}`).toHaveLength(1)
-        }
-      }
+      for (const node of ["design", "tests", "code"]) expect(b.join("\n"), node).toContain(`${node} at ${places.get(node) ?? ""}`)
+      for (const c of vectorOf("write-build")?.checks ?? []) expect(lineOf(b, `- check "${c.name}": yes where `), c.name).not.toBe("")
     }
     for (const c of vectorOf("write-build")?.checks ?? []) expect(lineOf(work, `- check "${c.name}": yes where `), c.name).not.toBe("")
     expect(lineOf(work, "- frame: ")).toBe("- frame: write-build, revision 1.")
@@ -131,11 +123,11 @@ describe("REQ-METHOD-006 S1, inducted with the specification and then the build:
     expect(lineOf(work, "- must not change: ")).toContain("specification/requirements")
     expect(lineOf(work, "- must not change: ")).not.toContain(places.get("code") ?? "")
     expect(lineOf(judge, "- frame: ")).toBe("- frame: judge-build, revision 1.")
-    expect(lineOf(judge, "- evaluation: ")).toBe("- evaluation: judge build against requirements.")
+    expect(lineOf(judge, "- evaluation: ")).toBe("- evaluation: judge design, tests and code against requirements.")
     expect(lineOf(judge, "- findings: ")).toBe("- findings: write why at build_tenants/main/evaluations/build/findings.md.")
   })
 
-  it("acceptance 8: the evaluating packet names, among the results, the ground on the tests", () => {
+  it("acceptance 10: the evaluating packet names, among the results, the ground on the tests", () => {
     const ground = briefOf("write-build.evaluation.md").filter((l) => l.startsWith("- result: ") && l.includes("not bent to fit the code"))
     expect(ground).toHaveLength(1)
   })
@@ -215,7 +207,7 @@ describe("REQ-METHOD-006 acceptance 3: a term that ends at the specification sta
   })
 })
 
-describe("REQ-METHOD-006: a term of the specification alone does not close, nor merge, while one of its parts is not there", () => {
+describe("REQ-METHOD-006: a term of the specification alone does not close, nor merge, while one of the nodes it writes is not there", () => {
   let ws: Workspace
   let said: Said[] = []
   let log: LogEntry[] = []
@@ -232,8 +224,8 @@ describe("REQ-METHOD-006: a term of the specification alone does not close, nor 
     log = ws.log()
   }, 180_000)
 
-  it("the specification's check that it is there says no, naming the part that is missing, and the run stops on it", () => {
-    const missed = log.filter((e) => e.event === "check did not pass" && e.vector === "write-specification" && e.check === "the specification is there")
+  it("the specification's check that the three are there says no, naming the node that is missing, and the run stops on it", () => {
+    const missed = log.filter((e) => e.event === "check did not pass" && e.vector === "write-specification" && e.check === "the intent, the product definition and the requirements are there")
     expect(missed.length).toBeGreaterThan(0)
     expect(said.at(-1)?.code, said.at(-1)?.out).toBe(1)
     expect(said.at(-1)?.out).toContain("write-specification could not close")
@@ -410,13 +402,12 @@ describe("REQ-METHOD-006 acceptance 11: a nested induction chooses the build whe
   })
 })
 
-describe("REQ-METHOD-006 acceptance 12: a term in the induction entry's place is refused where it breaks the law on the stretch, changes the rest of the term or another line of the ticket, or inducts the same or a larger stretch", () => {
+describe("REQ-METHOD-006 acceptance 12: a term in the induction entry's place is refused where it does not compose on the stretch, changes the rest of the term, or inducts the same or a larger stretch", () => {
   const cases: readonly (readonly [string, Term, string, string?])[] = [
-    ["breaks the law on the stretch", sequence([...TO_REQUIREMENTS, reference("write-design"), reference("write-code")]), "the work runs from design to code, and no entry of the term produces tests"],
+    ["does not compose on the stretch", sequence([...TO_REQUIREMENTS, reference("write-design"), reference("write-code")]), "write-design ends at design, and write-code starts from tests"],
     ["changes the rest of the term", sequence([reference("write-specification"), reference("write-build")]), "the term is not the one the user confirmed with the induction entry over design to code alone replaced"],
-    ["changes another line of the ticket", sequence([...TO_REQUIREMENTS, reference("write-build")]), "the ticket's kind changed since the user confirmed its induction; at an induction entry only the term changes", "- kind: fault\n"],
     ["inducts the same stretch", OUTER, "the induction entry over design to code is the whole of the work from design to code; a term for it is chosen now"],
-    ["inducts a larger stretch", sequence([...TO_REQUIREMENTS, reference("induct-ticket", { enters: "requirements", ends: "code" })]), "induct-ticket produces requirements, outside the work from design to code"]
+    ["inducts a larger stretch", sequence([...TO_REQUIREMENTS, reference("induct-ticket", { enters: "requirements", ends: "code" })]), "the work enters at design, so it starts from requirements, and induct-ticket starts from product"]
   ]
   const ran = new Map<string, { readonly said: Said; readonly log: readonly LogEntry[]; readonly found: string }>()
 
@@ -443,4 +434,38 @@ describe("REQ-METHOD-006 acceptance 12: a term in the induction entry's place is
       expect(sessionsIn(got?.log ?? []).every((s) => s === "induct-ticket work")).toBe(true)
     })
   }
+})
+
+describe("REQ-METHOD-006 acceptance 14, D148: while the run waits at an induction entry, the user edits a line of the ticket other than its term: the change is the user's, and the whole ticket is inducted again", () => {
+  let atEntry: Said | undefined
+  let said: Said | undefined
+  let log: readonly LogEntry[] = []
+
+  beforeAll(async () => {
+    const ws = new Workspace(program())
+    const { ticket } = await toInductionEntry(ws)
+    const fixtures = NESTED_FIXTURES(sequence([...TO_REQUIREMENTS, reference("write-build")]))
+    atEntry = await ws.run(fixtures)
+    // The user edits the ticket's kind by hand while the run waits for the answer on the term written in the entry's place.
+    const path = ws.checkout(ticket, ".ai-workspace", "tickets", "active", `${ticket}.md`)
+    write(path, readFileSync(path, "utf8").replace("- kind: feature\n", "- kind: fault\n"))
+    const from = ws.log().length
+    said = await ws.run(fixtures)
+    log = ws.log().slice(from)
+  }, 180_000)
+
+  it("the run waits at the entry for the answer on the term written in its place", () => {
+    expect(atEntry?.code, atEntry?.out).toBe(0)
+    expect(atEntry?.out).toContain("waits for your answer on induct-ticket")
+    expect(atEntry?.out).toContain("In the place of the induction entry")
+  })
+
+  it("the next run starts no session, holds the term to the whole ticket, which passes, and asks the user to confirm the induction of the ticket as it now is, with no stretch named", () => {
+    expect(said?.code, said?.out).toBe(0)
+    expect(said?.out).toContain("waits for your answer on induct-ticket")
+    expect(said?.out).toContain("It says it is of kind fault")
+    expect(said?.out).not.toContain("In the place of the induction entry")
+    expect(sessionsIn(log)).toEqual([])
+    expect(log.some((e) => e.event === "check did not pass" && e.vector === "induct-ticket")).toBe(false)
+  })
 })

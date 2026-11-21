@@ -3,17 +3,18 @@
  * from the event log. Every answer and every verdict on main stands for the
  * content main holds: each identity it was given on is the identity git gives
  * now of that asset, or of the ticket in the done lane, whole or without its
- * term. S1's own test is left
- * as it is. S1's term is the specification and then the build: the build's one verdict is given also to the
- * vectors of the design, the tests and the code (REQ-METHOD-006).
+ * term. S1's own test is left as it is. S1's term is the specification and
+ * then the build: the build's one verdict is recorded at the design, the tests
+ * and the code, and each of the six reads it at its own node (D147).
  *
- * @uses C14 C5 C6 C7 H5
+ * @uses C14 C5 C6 H5
  * @is REQ-VERIFY-003 REQ-ALG-004 REQ-METHOD-006
  */
 import { execFileSync } from "node:child_process"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import { withoutField } from "../src/kit/field_lines.js"
 import { build, clean, methodGraph, onMain, placesIn, S1_FIXTURES, s1Whole, Workspace } from "./scenario_driver.js"
+import { placedOf } from "../src/algorithms/well_formed.js"
 
 let ws: Workspace
 let ticket = ""
@@ -50,12 +51,13 @@ describe("QA-14 S1, judged from the workspace it leaves", () => {
   })
 
   it("every vector that declares an evaluation has a verdict of yes that stands for the content main holds", () => {
-    const vectors = methodGraph().graph.vectors
-    for (const v of vectors.filter((x) => x.evaluation !== undefined)) {
-      const given = JSON.parse(ws.git(["show", `main:.stdo-builder/given/${v.name}.json`])) as { verdict: string; on: Record<string, string> }
-      // The verdict is the vector's own, or that of the vector whose asset is made of the one it produces.
-      const holder = vectors.find((w) => w.evaluation?.verdict === given.verdict)
-      expect(holder === v || (holder?.holds ?? []).includes(v.produces ?? ""), v.name).toBe(true)
+    const graph = methodGraph()
+    for (const v of graph.graph.vectors.filter((x) => x.evaluation !== undefined)) {
+      // A vector reads its verdict at its termination, where any vector that writes that node records one (D147).
+      const node = placedOf(graph, v).termination
+      const given = JSON.parse(ws.git(["show", `main:.stdo-builder/given/${node}.json`])) as { verdict: string; on: Record<string, string> }
+      const holder = graph.graph.vectors.find((w) => w.evaluation?.verdict === given.verdict)
+      expect(holder !== undefined && placedOf(graph, holder).writes.includes(node), v.name).toBe(true)
       const verdict = JSON.parse(ws.git(["show", `main:${given.verdict}`])) as { verdict: string }
       expect(verdict.verdict, v.name).toBe("yes")
       expect(Object.keys(given.on).length, v.name).toBeGreaterThan(0)

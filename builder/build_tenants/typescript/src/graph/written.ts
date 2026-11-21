@@ -39,8 +39,6 @@ import {
 interface WrittenVector {
   readonly name: string
   readonly first?: true
-  readonly produces?: string
-  readonly needs: readonly string[]
   readonly result: readonly string[]
   readonly checks: readonly Check[]
   readonly evaluation?: { readonly against: readonly string[]; readonly findings: string; readonly verdict: string }
@@ -65,13 +63,11 @@ const RunShape = oneOf([
   record({ kind: literal("traced"), pattern: text, from: text, into: text, deferred: text, others: optional(list(text)) })
 ])
 const CheckShape = record({ name: text, run: RunShape })
-const NodeShape = record({ name: text, place: optional(text), parts: optional(list(text)), state: text, given: optional(literal(true)) })
+const NodeShape = record({ name: text, place: text, state: text, given: optional(literal(true)) })
 const FrameShape = record({ name: text, revision: count, method: optional(list(record({ term: text, file: text, section: text }))) })
 const VectorShape: Shape<WrittenVector> = record({
   name: text,
   first: optional(literal(true)),
-  produces: optional(text),
-  needs: list(text),
   result: list(text),
   checks: list(CheckShape),
   evaluation: optional(record({ against: list(text), findings: text, verdict: text })),
@@ -90,7 +86,7 @@ const TermShape: Shape<WrittenTerm> = oneOf([
 ])
 const RegistryShape = record({
   entries: list(
-    record({ name: text, needs: list(text), produces: list(text), purpose: text, definition: TermShape })
+    record({ name: text, source: text, termination: text, purpose: text, definition: TermShape })
   ),
   default: optional(TermShape)
 })

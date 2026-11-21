@@ -1,12 +1,11 @@
 /**
  * Each kit module tested by its law, as section 1 of the design states it.
  *
- * @uses C2 C3 C4 C5 C6 C7 C8 C9 C14 H5
+ * @uses C2 C3 C4 C5 C6 C8 C9 C14 H5
  * @is REQ-VERIFY-004
  */
 import { describe, expect, it } from "vitest"
 import { falls, goesOn, within } from "../src/kit/bounded_loop.js"
-import { firstReady, onCycles } from "../src/kit/dependency_order.js"
 import { firstMatch } from "../src/kit/first_match.js"
 import { fieldsOf } from "../src/kit/field_lines.js"
 import { count, list, literal, oneOf, optional, read, record, text, write } from "../src/kit/lossless_encoding.js"
@@ -119,40 +118,6 @@ describe("C6 name resolution with cycle refusal", () => {
   it("law: a name that leads back to itself is refused", () => {
     expect(resolve(["self"], defs, (d) => d).cyclic).toEqual(["self"])
     expect(resolve(["loop"], defs, (d) => d).cyclic).toEqual(["loop"])
-  })
-})
-
-interface Item { readonly name: string; readonly needs: readonly string[]; readonly produces: readonly string[] }
-const deps = { needs: (i: Item) => i.needs, produces: (i: Item) => i.produces }
-
-describe("C7 dependency order", () => {
-  const items: Item[] = [
-    { name: "spec", needs: [], produces: ["s"] },
-    { name: "design", needs: ["s"], produces: ["d"] },
-    { name: "tests", needs: ["s"], produces: ["t"] },
-    { name: "code", needs: ["d", "t"], produces: ["c"] }
-  ]
-  it("takes the first open item, in declared order, whose producers are all closed", () => {
-    const closed = new Set(["spec"])
-    const isOpen = (i: Item) => !closed.has(i.name)
-    const isClosed = (i: Item) => closed.has(i.name)
-    expect(firstReady(items, deps, isOpen, isClosed)?.name).toBe("design")
-    closed.add("design")
-    expect(firstReady(items, deps, isOpen, isClosed)?.name).toBe("tests")
-    closed.add("tests")
-    expect(firstReady(items, deps, isOpen, isClosed)?.name).toBe("code")
-    closed.add("code")
-    expect(firstReady(items, deps, isOpen, isClosed)).toBeUndefined()
-  })
-  it("law: the same graph and the same states give the same item", () => {
-    const isOpen = (i: Item) => i.name !== "spec"
-    const isClosed = (i: Item) => i.name === "spec"
-    expect(firstReady(items, deps, isOpen, isClosed)).toBe(firstReady([...items], deps, isOpen, isClosed))
-  })
-  it("finds the items on a cycle of needs", () => {
-    expect(onCycles(items, deps)).toEqual([])
-    const looped: Item[] = [{ name: "p", needs: ["q"], produces: ["p"] }, { name: "q", needs: ["p"], produces: ["q"] }]
-    expect(onCycles(looped, deps).map((i) => i.name)).toEqual(["p"])
   })
 })
 

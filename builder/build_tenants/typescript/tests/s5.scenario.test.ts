@@ -4,7 +4,7 @@
  * is written in the build's step (REQ-METHOD-006). The user starts a run and,
  * when it ends, asks where the work stands.
  *
- * @uses C14 C5 C6 C7
+ * @uses C14 C5 C6
  * @is REQ-VERIFY-002 REQ-FLOW-005 REQ-ALG-009 REQ-ALG-012 REQ-METHOD-006
  */
 import { readFileSync } from "node:fs"

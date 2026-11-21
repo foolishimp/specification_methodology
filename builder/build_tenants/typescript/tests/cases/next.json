@@ -21,16 +21,16 @@
             "write-requirements": { "checks": { "the requirements are there": "yes" }, "answer": { "says": "yes", "on": { "requirements": "r1", "intent": "i1", "product": "p1" } } },
             "write-design": {
               "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" },
-              "verdict": { "says": "yes", "on": { "design": "d1", "requirements": "r1" } }
+              "verdict": { "says": "yes", "on": { "design": "d1", "requirements": "r1", "intent": "i1", "product": "p1" } }
             },
             "write-tests": {
               "checks": { "the tests are there": "yes", "the tests name every requirement and no other": "yes" },
-              "verdict": { "says": "yes", "on": { "tests": "s1", "requirements": "r1" } }
+              "verdict": { "says": "yes", "on": { "tests": "s1", "requirements": "r1", "intent": "i1", "product": "p1", "design": "d1" } }
             },
             "write-code": {
               "checks": { "the code is there": "yes", "the tests pass": "yes", "the code names every requirement and no other": "yes" },
-              "verdict": { "says": "yes", "on": { "code": "c1", "requirements": "r1", "design": "d1", "tests": "s1" } },
-              "answer": { "says": "yes", "on": { "code": "c1", "requirements": "r1", "design": "d1", "tests": "s1" } }
+              "verdict": { "says": "yes", "on": { "code": "c1", "requirements": "r1", "design": "d1", "tests": "s1", "intent": "i1", "product": "p1" } },
+              "answer": { "says": "yes", "on": { "code": "c1", "requirements": "r1", "design": "d1", "tests": "s1", "intent": "i1", "product": "p1" } }
             }
           }
         }
@@ -39,11 +39,11 @@
     },
     {
       "covers": ["REQ-ALG-006 acceptance 2"],
-      "says": "A product built by the specification and the build, and a ticket confirmed at the design with the build as its term: next is the build, whose asset holds the design, and no vector of the specification or of a part of it.",
+      "says": "A product built by the specification and the build, and a ticket confirmed at the design with the build as its term: next is the build, which writes the design, and no vector before it.",
       "given": {
         "fixture": "method",
         "snapshot": {
-          "identities": { "intent": "i1", "product": "p1", "requirements": "r1", "design": "d1", "tests": "s1", "code": "c1", "specification": "sp1", "build": "b1" },
+          "identities": { "intent": "i1", "product": "p1", "requirements": "r1", "design": "d1", "tests": "s1", "code": "c1" },
           "ticket": { "path": "tickets/active/261121-c.md", "identity": "t2", "asked": "a2", "enters": "design", "term": ["write-build"] },
           "vectors": {
             "induct-ticket": {
@@ -51,27 +51,27 @@
               "composes": "yes",
               "answer": { "says": "yes", "on": { "the ticket": "t2" } }
             },
-            "write-specification": { "checks": { "the specification is there": "yes" }, "answer": { "says": "yes", "on": { "specification": "sp1", "the ticket": "t1" } } },
+            "write-specification": { "checks": { "the intent, the product definition and the requirements are there": "yes" }, "answer": { "says": "yes", "on": { "the ticket": "t1", "intent": "i1", "product": "p1", "requirements": "r1" } } },
             "write-build": {
-              "checks": { "the build is there": "yes", "the design names every requirement and no other": "yes", "the tests name every requirement and no other": "yes", "the tests pass": "yes", "the code names every requirement and no other": "yes" },
-              "verdict": { "says": "yes", "on": { "build": "b1", "requirements": "r1" } },
-              "answer": { "says": "yes", "on": { "build": "b1", "requirements": "r1" } }
+              "checks": { "the design, the tests and the code are there": "yes", "the design names every requirement and no other": "yes", "the tests name every requirement and no other": "yes", "the tests pass": "yes", "the code names every requirement and no other": "yes" },
+              "verdict": { "says": "yes", "on": { "requirements": "r1", "intent": "i1", "product": "p1", "design": "d1", "tests": "s1", "code": "c1" } },
+              "answer": { "says": "yes", "on": { "requirements": "r1", "intent": "i1", "product": "p1", "design": "d1", "tests": "s1", "code": "c1" } }
             },
             "write-intent": { "checks": { "the intent is there": "yes" }, "answer": { "says": "yes", "on": { "intent": "i1" } } },
             "write-product": { "checks": { "the product definition is there": "yes" }, "answer": { "says": "yes", "on": { "product": "p1", "intent": "i1" } } },
             "write-requirements": { "checks": { "the requirements are there": "yes" }, "answer": { "says": "yes", "on": { "requirements": "r1", "intent": "i1", "product": "p1" } } },
             "write-design": {
               "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" },
-              "verdict": { "says": "yes", "on": { "design": "d1", "requirements": "r1" } }
+              "verdict": { "says": "yes", "on": { "design": "d1", "requirements": "r1", "intent": "i1", "product": "p1" } }
             },
             "write-tests": {
               "checks": { "the tests are there": "yes", "the tests name every requirement and no other": "yes" },
-              "verdict": { "says": "yes", "on": { "tests": "s1", "requirements": "r1" } }
+              "verdict": { "says": "yes", "on": { "tests": "s1", "requirements": "r1", "intent": "i1", "product": "p1", "design": "d1" } }
             },
             "write-code": {
               "checks": { "the code is there": "yes", "the tests pass": "yes", "the code names every requirement and no other": "yes" },
-              "verdict": { "says": "yes", "on": { "code": "c1", "requirements": "r1", "design": "d1", "tests": "s1" } },
-              "answer": { "says": "yes", "on": { "code": "c1", "requirements": "r1", "design": "d1", "tests": "s1" } }
+              "verdict": { "says": "yes", "on": { "code": "c1", "requirements": "r1", "design": "d1", "tests": "s1", "intent": "i1", "product": "p1" } },
+              "answer": { "says": "yes", "on": { "code": "c1", "requirements": "r1", "design": "d1", "tests": "s1", "intent": "i1", "product": "p1" } }
             }
           }
         }
@@ -105,15 +105,15 @@
             "write-requirements": { "checks": { "the requirements are there": "yes" }, "answer": { "says": "yes", "on": { "requirements": "r1", "intent": "i1", "product": "p1" } } },
             "write-design": {
               "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" },
-              "verdict": { "says": "yes", "on": { "design": "d1", "requirements": "r1" } }
+              "verdict": { "says": "yes", "on": { "design": "d1", "requirements": "r1", "intent": "i1", "product": "p1" } }
             },
             "write-tests": {
               "checks": { "the tests are there": "yes", "the tests name every requirement and no other": "yes" },
-              "verdict": { "says": "yes", "on": { "tests": "s1", "requirements": "r1" } }
+              "verdict": { "says": "yes", "on": { "tests": "s1", "requirements": "r1", "intent": "i1", "product": "p1", "design": "d1" } }
             },
             "write-code": {
               "checks": { "the code is there": "no", "the tests pass": "no", "the code names every requirement and no other": "no" },
-              "verdict": { "says": "yes", "on": { "code": "c1", "requirements": "r1", "design": "d1", "tests": "s1" } }
+              "verdict": { "says": "yes", "on": { "code": "c1", "requirements": "r1", "design": "d1", "tests": "s1", "intent": "i1", "product": "p1" } }
             }
           }
         }
@@ -189,7 +189,7 @@
     },
     {
       "covers": [],
-      "says": "Inside the inner workflow, with the notes taken: the polish. Its need of the draft, produced outside this workflow, counts as given.",
+      "says": "Inside the inner workflow, with the notes taken: the polish, which starts from the notes.",
       "given": {
         "fixture": "small",
         "within": "make-final",
@@ -213,7 +213,7 @@
             "write-intent": { "checks": { "the intent is there": "yes" }, "answer": { "says": "yes", "on": { "intent": "i1" } } },
             "write-product": { "checks": { "the product definition is there": "yes" }, "answer": { "says": "yes", "on": { "product": "p1", "intent": "i1" } } },
             "write-requirements": { "checks": { "the requirements are there": "yes" }, "answer": { "says": "yes", "on": { "requirements": "r1", "intent": "i1", "product": "p1" } } },
-            "write-design": { "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" }, "verdict": { "says": "yes", "on": { "design": "d1", "requirements": "r1" } } },
+            "write-design": { "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" }, "verdict": { "says": "yes", "on": { "design": "d1", "requirements": "r1", "intent": "i1", "product": "p1" } } },
             "write-tests": { "checks": { "the tests are there": "yes", "the tests name every requirement and no other": "yes" } },
             "write-code": { "checks": { "the code is there": "no", "the tests pass": "no", "the code names every requirement and no other": "no" } }
           }

@@ -14,7 +14,7 @@
  * term (REQ-METHOD-006). The four sessions it starts and their packets are
  * judged here and in `induction.scenario.test.ts`.
  *
- * @uses C14 C5 C6 C7
+ * @uses C14 C5 C6
  * @is REQ-VERIFY-002 REQ-INTERFACE-001 REQ-INTERFACE-003 REQ-FLOW-002 REQ-FLOW-003 REQ-METHOD-006
  */
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
@@ -24,7 +24,8 @@ import { join } from "node:path"
 import { PROPORTION } from "../src/algorithms/brief.js"
 import { TERM } from "../src/algorithms/passes.js"
 import { RELEASE } from "../src/library/library.js"
-import { build, clean, gated, installed, methodGraph, methodVerifies, onMain, placesIn, S1_ASKED, S1_ASSETS, S1_TICKET, s1ToRequirements, temporary, testsPass, until, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
+import { answersOf, build, clean, gated, installed, methodGraph, methodVerifies, onMain, placesIn, S1_ASKED, S1_ASSETS, S1_TICKET, s1ToRequirements, temporary, testsPass, until, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
+import { placedOf } from "../src/algorithms/well_formed.js"
 
 afterAll(clean)
 
@@ -106,7 +107,7 @@ describe(`S1 Set up and build the smallest product, on ${on}`, () => {
   })
 
   it("every vector of the method's graph that applies is closed", () => {
-    // The steps S1 takes are closed on the branch; the six vectors of their parts are closed with them, so on main nothing is left.
+    // Acceptance is of a node, whoever wrote it (D147): the six read as closed what the specification and the build accepted, so on main nothing is left.
     const closed = new Set(log.filter((e) => e.event === "vector closed" && e.ticket === ticket).map((e) => e.vector))
     for (const name of S1_ASKED) expect(closed.has(name), `${name} is closed`).toBe(true)
     // On main, with nothing left to build, a run starts no session and is refused.
@@ -118,8 +119,7 @@ describe(`S1 Set up and build the smallest product, on ${on}`, () => {
     const files = onMain(ws)
     for (const path of S1_ASSETS) expect(files, path).toContain(path)
     expect(testsPass(ws)).toBe(true)
-    for (const vector of S1_ASKED) {
-      const path = `.stdo-builder/answers/${vector}.json`
+    for (const path of answersOf(S1_ASKED)) {
       expect(files, path).toContain(path)
       expect(JSON.parse(ws.git(["show", `main:${path}`])).says).toBe("yes")
     }
@@ -199,16 +199,16 @@ describe(`S1 Set up and build the smallest product, on ${on}`, () => {
           if (c.run.kind === "command") expect(form).toContain(`\`${c.run.argv.map((w) => w.replace(/\{(\w+)\}/, (_m, n: string) => places.get(n) ?? "")).join(" ")}\` exits with 0, run in this folder`)
           if (c.run.kind === "traced") expect(form).toContain(`\`${c.run.pattern}\` that ${places.get(c.run.from) ?? ""} states is named in ${places.get(c.run.into) ?? ""}, unless the section that states it says \`${c.run.deferred}\``)
           if (c.run.kind === "ticket_field") expect(form).toContain(`read from a line "- ${c.run.field}: value"`)
-          // An asset made of parts is there where each part holds a file (REQ-GRAPH-003).
-          const parts = (v.holds ?? []).map((p) => places.get(p) ?? "")
-          if (c.run.kind === "exists") expect(form).toContain(parts.length === 0 ? `${places.get(v.produces ?? "") ?? ""} holds a file` : `each of ${parts.slice(0, -1).join(", ")} and ${parts.at(-1) ?? ""} holds a file`)
+          // What the vector writes is there where each node of it holds a file.
+          const own = placedOf(methodGraph(), v).writes.map((n) => places.get(n) ?? "")
+          if (c.run.kind === "exists") expect(form).toContain(own.length === 1 ? `${own.join("")} holds a file` : `each of ${own.slice(0, -1).join(", ")} and ${own.at(-1) ?? ""} holds a file`)
         }
         if (v.first === true) {
           expect(starts(`- check "${TERM}": yes where `), b).toHaveLength(1)
           // The registry the term may name, each entry once, on one line (D88).
           const listed = starts("- registry: ")
           expect(listed, b).toHaveLength(1)
-          for (const e of methodGraph().registry.entries.filter((x) => x.name !== v.name)) expect(listed[0], `${b}: ${e.name}`).toContain(`${e.name} (needs `)
+          for (const e of methodGraph().registry.entries.filter((x) => x.name !== v.name)) expect(listed[0], `${b}: ${e.name}`).toContain(`${e.name} (from ${e.source} to ${e.termination}): `)
           for (const m of v.frames?.work?.method ?? []) expect(said, b).toContain(`- method term ${m.term}: section "${m.section}" of ${m.file} in the method release.`)
         }
       }

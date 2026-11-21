@@ -7,16 +7,12 @@
   "vectors": [
     {
       "name": "make-plan",
-      "produces": "plan",
-      "needs": [],
       "result": ["The plan says, point by point, what the text is to say."],
       "checks": [{ "name": "the plan is there", "run": { "kind": "exists" } }],
       "function": { "term": "reference", "name": "plan-it" }
     },
     {
       "name": "make-text",
-      "produces": "text",
-      "needs": ["plan"],
       "result": ["The text says what the plan says, in finished words, and says that it follows the plan."],
       "checks": [
         { "name": "the text is there", "run": { "kind": "exists" } },

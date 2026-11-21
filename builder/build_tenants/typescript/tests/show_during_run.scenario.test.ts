@@ -7,7 +7,7 @@
  * takes it each time it updates that index, `show` ends as it should. The gate
  * is opened, and the run ends as it should, waiting for the answer on the code.
  *
- * @uses C14 C5 C6 C7
+ * @uses C14 C5 C6
  * @is REQ-ALG-012 REQ-FLOW-003
  */
 import { existsSync, readFileSync, rmSync } from "node:fs"

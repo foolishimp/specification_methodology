@@ -19,7 +19,7 @@
  * not be written. The user makes the log writable again and starts a run, and
  * that run goes on.
  *
- * @uses C14 C5 C6 C7
+ * @uses C14 C5 C6
  * @is REQ-FLOW-003 REQ-FLOW-007
  */
 import { chmodSync } from "node:fs"

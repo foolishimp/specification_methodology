@@ -26,7 +26,8 @@ import { MINUTES, pathsOf, type Vector } from "../graph/terms.js"
 import { takesPart } from "../algorithms/applies.js"
 import type { Given, Snapshot, VectorFacts } from "../algorithms/facts.js"
 import { identity } from "../algorithms/identity.js"
-import { composes, confirmedOn, inducting, readsFor, termOf, type Confirmed } from "../algorithms/passes.js"
+import { composes, confirmedOn, inducting, readsFor, recordOf, recordsOf, termOf, type Confirmed } from "../algorithms/passes.js"
+import { placedOf } from "../algorithms/well_formed.js"
 import { Checks, type Ran, type Site } from "../services/checks.js"
 import { Files } from "../services/files.js"
 import { Git } from "../services/git.js"
@@ -103,8 +104,7 @@ export interface Now {
 export const assetsNow = (ws: Workspace, here: Here): Flow<Now, Fault> =>
   using(Files, (files) =>
     using(Git, (git) => {
-      // A node made of parts has their paths, so each path is named once.
-      const assets = [...new Set(nodes(ws).flatMap(pathsOf))]
+      const assets = nodes(ws).flatMap(pathsOf)
       return decide(identitiesIn(here.folder, here.ticket === undefined ? assets : [...assets, here.ticket]), (tree) =>
         decide(here.ticket === undefined ? end(undefined) : files.read(at(here.folder, here.ticket)), (written) =>
           decide(written === undefined ? end(undefined) : git.identityOfText(here.folder, withoutField(written, "term")), (asked) =>
@@ -158,14 +158,12 @@ export const gather = (ws: Workspace, here: Here): Flow<Gathered, Fault> =>
                 const confirmed: Confirmed | undefined = confirmedText === undefined || confirmedAsked === undefined ? undefined : { fields: fieldsOf(confirmedText), asked: confirmedAsked }
                 const places = placesOf(ws)
                 const factsOf = (v: Vector): Flow<Read> => {
-                  const asset = v.first === true ? (here.ticket === undefined ? undefined : [here.ticket]) : v.produces === undefined ? undefined : places.get(v.produces)
-                  const parts = v.holds?.map((part) => places.get(part) ?? [])
+                  const record = recordOf(ws.graph, v)
                   const site: Site = {
                     checkout: here.folder,
                     main: ws.root,
                     tree,
-                    ...(asset === undefined ? {} : { asset }),
-                    ...(parts === undefined ? {} : { parts }),
+                    asset: v.first === true ? (here.ticket === undefined ? [] : [[here.ticket]]) : placedOf(ws.graph, v).writes.map((n) => places.get(n) ?? []),
                     ...(here.ticket === undefined ? {} : { ticket: here.ticket }),
                     ...(here.onMain === undefined ? {} : { ticketOnMain: here.onMain }),
                     places,
@@ -179,8 +177,8 @@ export const gather = (ws: Workspace, here: Here): Flow<Gathered, Fault> =>
                         ? each(v.checks, (c) => decide(checks.run(c, site), (r) => end([c.name, r] as const)))
                         : end<readonly (readonly [string, Ran])[]>([])
                       return decide(run, (results) =>
-                        decide(v.evaluation === undefined ? end(undefined) : verdictOf(here.folder, v, verdictPlaces(ws, v)), (verdict) =>
-                          decide(questions.answerAt(at(here.folder, answerPath(v.name))), (given) =>
+                        decide(v.evaluation === undefined ? end(undefined) : verdictOf(here.folder, record, verdictPlaces(ws, record)), (verdict) =>
+                          decide(questions.answerAt(at(here.folder, answerPath(record))), (given) =>
                             decide(files.exists(at(here.folder, foundPath(v.name))), (foundThere) =>
                               end({
                                 name: v.name,
@@ -190,15 +188,15 @@ export const gather = (ws: Workspace, here: Here): Flow<Gathered, Fault> =>
                                   ...(condition === undefined ? {} : { condition }),
                                   ...(asks === undefined ? {} : { asks }),
                                   ...(verdict === undefined ? {} : { verdict }),
-                                  ...(given === undefined ? {} : { answer: givenOf(given, answerPath(v.name)) }),
+                                  ...(given === undefined ? {} : { answer: givenOf(given, answerPath(record)) }),
                                   ...(foundThere ? { found: foundPath(v.name) } : {})
                                 }
                               })))))
                     }))
                 }
                 const top = new Set(ws.graph.graph.vectors)
-                // The term's check reads the vectors of the needs it does not produce, and of the term last confirmed, whether or not they take part (REQ-METHOD-006).
-                const reads = new Set(ticket === "simplest" ? [] : readsFor(ws.graph, fields.get("term"), confirmed?.fields.get("term")))
+                // The term's check reads the vectors that make the state its work starts from hold, and those of the term last confirmed, whether or not they take part (REQ-METHOD-006).
+                const reads = new Set(ticket === "simplest" ? [] : readsFor(ws.graph, fields, confirmed?.fields))
                 return decide(each(vectors(ws).filter((v) => takesPart(ws.graph, v, bare, top.has(v)) || reads.has(v)), factsOf), (gathered): Flow<Gathered, Fault> => {
                   const facts: Snapshot = { identities, ticket, vectors: new Map(gathered.map((g) => [g.name, g.facts])) }
                   // The stretch an induction is bound to, where the run has reached an induction entry (REQ-METHOD-006).
@@ -215,20 +213,14 @@ export const gather = (ws: Workspace, here: Here): Flow<Gathered, Fault> =>
             })
           })))))
 
-/**
- * The places a verdict for the vector may be read from: its own, and that of
- * each vector whose asset is made of the one it produces, which the framework
- * gives it when that verdict says yes (REQ-METHOD-006).
- */
-const verdictPlaces = (ws: Workspace, v: Vector): readonly string[] => [
-  ...(v.evaluation === undefined ? [] : [v.evaluation.verdict]),
-  ...vectors(ws).flatMap((w) => (w.evaluation !== undefined && v.produces !== undefined && (w.holds ?? []).includes(v.produces) ? [w.evaluation.verdict] : []))
-]
+/** The places a verdict recorded at `record` may be read from: the verdict of each vector that records there (D147). */
+const verdictPlaces = (ws: Workspace, record: string): readonly string[] =>
+  vectors(ws).flatMap((w) => (w.evaluation !== undefined && recordsOf(ws.graph, w).includes(record) ? [w.evaluation.verdict] : []))
 
-/** The verdict an evaluating session wrote, at the place the framework wrote it was given from, with the identities it was given on. */
-const verdictOf = (folder: string, v: Vector, places: readonly string[]): Flow<Given | undefined> =>
+/** The verdict an evaluating session wrote, recorded at `record`, at the place the framework wrote it was given from, with the identities it was given on. */
+const verdictOf = (folder: string, record: string, places: readonly string[]): Flow<Given | undefined> =>
   using(Files, (files) =>
-    decide(files.read(at(folder, givenPath(v.name))), (givenText): Flow<Given | undefined> => {
+    decide(files.read(at(folder, givenPath(record))), (givenText): Flow<Given | undefined> => {
       const given = givenText === undefined ? undefined : read(GivenShape, givenText)
       if (given === undefined || "refused" in given || !places.includes(given.value.verdict)) return end(undefined)
       const place = given.value.verdict

@@ -36,14 +36,17 @@ From: product definition, the term "Content identity"; intent, guard rail 5.
 
 ### REQ-ALG-002 `well_formed : {graph, registry} → yes, or the reasons`
 
-Yes when all of these hold: every asset a vector needs is produced by another
-vector or declared as given; no asset's place lies inside another's, but a
-part's inside the asset made of it (REQ-GRAPH-003); every
-check says what runs it; every graph function named is in the registry, and
-what each entry needs and produces is a node of the graph or the ticket
-(REQ-GRAPH-005); every term is one the graph language has (REQ-GRAPH-001),
-and the registry's default term denotes vectors of the graph; at most one
-vector is the first vector for a ticket.
+Yes when all of these hold: every vector carries out an entry whose ends are
+states of its workflow, every vector but the first writes at least one node
+and none a given one, and the vectors of an inner workflow, in order, run
+between the two ends of the vector that carries it out; no asset's place lies
+inside another's (REQ-GRAPH-003); every check says what runs it; every graph
+function named is in the registry, each entry's ends are the ticket or a node
+of the graph, and the definition of an entry no vector carries out runs
+between its ends (REQ-GRAPH-005); every term is one the graph language has
+(REQ-GRAPH-001), and the registry's default term denotes vectors of the graph
+and composes (REQ-METHOD-006); at most one vector is the first vector for a
+ticket, and it runs from the ticket to the ticket.
 
 Laws:
 
@@ -78,13 +81,15 @@ Laws:
 
 - No session's own report is a check.
 - A check may read the verdict of an evaluation, or the user's answer. Each
-  stands only for the content identities it was given on: those of the
-  vector's asset, of every asset the vector needs and, at a vector a ticket
-  enters by, of the branch's ticket without its term, so a new term alone
-  does not reopen it. On changed content it counts as absent.
+  stands only for the content identities it was given on: those of every
+  node down to the node it accepts and, at a vector a ticket enters by, of
+  the branch's ticket without its term, so a new term alone does not reopen
+  it. On changed content it counts as absent.
 - A check gives the same result on the same content. Its result may be used
   again for exactly that content, and for no other.
-- Who or what wrote an asset makes no difference.
+- Who or what wrote an asset makes no difference. An answer or a verdict
+  accepts each node its vector writes, and every vector that ends at that
+  node reads it there.
 
 Acceptance:
 
@@ -127,14 +132,14 @@ ticket and the vectors the term in force names: the ticket's term, or, where
 there is none to read, for the simplest ticket and on main, the method's
 default term (REQ-METHOD-006).
 
-Of the vectors that take part, apply and are open, those whose needed assets
-are each given, or produced by a vector that takes part and is closed, may
-run. `next` is the first of them in the order of the term in force. A needed
-asset that no vector taking part produces counts as given.
+`next` is the first of the vectors that take part, in the order of the term
+in force, that applies and is open. A vector whose condition cannot be run
+holds up those after it.
 
-The first vector for a ticket (REQ-FLOW-004) needs the branch's ticket and
-produces it, with what the graph declares added to it. While it is open it is
-`next`, before any other vector. It takes no part for the simplest ticket.
+The first vector for a ticket (REQ-FLOW-004) runs from the ticket to the
+ticket: it adds to the branch's ticket what the graph declares. While it is
+open it is `next`, before any other vector. It takes no part for the simplest
+ticket.
 
 Laws:
 
@@ -144,11 +149,11 @@ Laws:
 Acceptance:
 
 - For a ticket confirmed at the code with the code alone as its term, on a
-  built product, `next` never returns a vector that produces the
-  specification or the design.
+  built product, `next` never returns a vector that writes the intent, the
+  product definition, the requirements or the design.
 - For a ticket confirmed at the design with the build as its term, on a
-  built product, `next` never returns a vector that produces the
-  specification or a part of it.
+  built product, `next` never returns a vector that writes the intent, the
+  product definition or the requirements.
 
 From: intent, guard rail 1 and outcome 2; intent, model, "The graph fixes where
 the agent can be in the work and where it can go next."
@@ -186,8 +191,7 @@ to do its work. It holds:
   `changed`, where what the checks last found is kept, where the findings of a
   verdict of no that stands are kept, and where the user's answer of no is
   kept. For inducting a ticket, each entry of the registry its term may name,
-  the induction's own among them, with what it needs, what it produces and its
-  purpose; and where the run has reached an induction entry, its stretch, and
+  the induction's own among them, with its two ends and its purpose; and where the run has reached an induction entry, its stretch, and
   that the term written is the confirmed one with that entry alone replaced. For an asset that collided (REQ-ALG-013): the commit that holds main's
   content of it, the commit that holds the branch's, and the tickets on each
   side.
@@ -241,8 +245,8 @@ Acceptance:
   brief holds each check of its vector in its exact form.
 - The brief for inducting a ticket names, for the ticket's kind, its class and
   the triage, the file and the section of the method release that state them.
-  It lists each entry of the registry the term may name, with what it needs,
-  what it produces and when it fits, and gives the check of the term in its
+  It lists each entry of the registry the term may name, with its two ends
+  and when it fits, and gives the check of the term in its
   form. Where the run has reached an induction entry, it names the stretch.
 - The brief is sufficient. After the evaluation of the code says no, the
   brief for the code names where its findings are. The brief for the tests
@@ -255,7 +259,7 @@ section 11.
 ### REQ-ALG-008 `trespass : {vector, kind of session, graph, workspace at the start, workspace at the return} → files`
 
 The protected files for a working session are: the files of every asset the
-vector does not produce, but for those of its own asset; every ticket that was
+vector does not write; every ticket that was
 there at the start; the definition file, the settings file, the governing
 graph, the registry, every verdict and answer, and the framework's own files
 (REQ-FLOW-001). For an evaluating session the asset it judges is
@@ -280,9 +284,9 @@ Laws:
 Acceptance:
 
 - Scenario S7 ends as it should.
-- A working session on an asset made of parts changes each part: nothing is
-  returned. A working session on one part that changes another part of the
-  same asset: that part is returned.
+- A working session on a vector that writes three nodes changes each of
+  them: nothing is returned. A working session on a vector that writes one of
+  them and changes another: that one is returned.
 
 From: product definition, "neither writes the other's"; intent, guard rail 7
 and outcome 2.

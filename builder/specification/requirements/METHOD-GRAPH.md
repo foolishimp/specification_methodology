@@ -83,10 +83,10 @@ the code, one evaluation judges the three (REQ-METHOD-006).
 Acceptance:
 
 - In a term that names the tests and the code each on its own, the vector
-  that produces the code does not run before the tests exist and have been
+  that writes the code does not run before the tests exist and have been
   evaluated.
-- The vector that produces the tests does not name the code among the assets
-  it needs.
+- The vector that writes the tests runs from the design: the code is not
+  among what it needs.
 - A run does not end as done before the user's last decision is recorded.
 
 From: product definition, the term "Evaluation"; intent, purpose, "have an LLM
@@ -128,19 +128,20 @@ chooses the graph functions of the registry that carry the work out, in
 proportion to the work, and writes them on the ticket as one term
 (REQ-GRAPH-001): a reference to an entry of the registry, or a sequence of
 such references, in the order the work is done. The registry gives, for each
-entry, what it needs, what it produces and when it fits (REQ-GRAPH-005).
+entry, its two ends and when it fits (REQ-GRAPH-005).
 
 Beside the six graph functions that each write one asset, the method's
-registry holds two that each write an asset made of parts (REQ-GRAPH-003):
+registry holds two that each write three:
 
-1. **The specification.** One working session writes the intent, the
-   product definition and the requirements, all three. The user's one
-   decision follows (REQ-METHOD-003). There is no evaluation.
-2. **The build.** One working session writes the design, the tests and the
-   code. The checks of all three run on what it leaves. One evaluating
-   session, which did not write them, judges the three against the
-   requirements, with one verdict. The user's decision on the built product
-   follows.
+1. **The specification.** It runs from the ticket to the requirements: one
+   working session writes the intent, the product definition and the
+   requirements, all three. The user's one decision follows (REQ-METHOD-003).
+   There is no evaluation.
+2. **The build.** It runs from the requirements to the code: one working
+   session writes the design, the tests and the code. The checks of all three
+   run on what it leaves. One evaluating session, which did not write them,
+   judges the three against the requirements, with one verdict. The user's
+   decision on the built product follows.
 
 When each fits is stated here once, and each entry's purpose in the registry
 says it. The two fit work whose whole specification, and whose whole build, a
@@ -155,27 +156,33 @@ Each name of a term is in the registry and is carried out by one vector of the
 governing graph, or names a term that is. A name of the first vector's own
 graph function is an induction entry: it names its stretch, the node it enters
 at and the node it ends at, a stretch of the graph's nodes smaller than the
-work it lies in. No other name names a stretch. A term composes exactly when:
+work it lies in, and it runs from the state just above the node it enters at
+to the node it ends at. No other name names a stretch.
 
-1. the nodes its entries produce, an asset made of parts counted as all its
-   parts and an induction entry as every node of its stretch, taken in the
-   term's order, are the nodes of the governing graph from the node at which
-   the work enters to the node at which it ends, each once, in the graph's
-   order (REQ-GRAPH-001), with none missing and none outside. An entry that
-   produces an asset made of parts produces every part of it;
-2. every asset any of its entries needs that the term does not produce, but
-   the ticket, is there and its own vector passes on the workspace as it is:
-   its acceptance stands, not merely its presence. An induction entry needs
-   nothing: what its stretch needs is held to this rule when a term takes its
-   place;
-3. the vector of its first entry declares an evaluation or a decision
+Terms compose by their ends. One term then another composes exactly when the
+first one's termination is the other one's source, and the two together run
+from the first one's source to the other one's termination; the empty term
+runs from a state to itself. A ticket's term is well formed exactly when:
+
+1. it composes;
+2. it runs from the state just above the node at which the work enters to the
+   node at which it ends;
+3. its source holds on the workspace as it is (REQ-GRAPH-005), not merely
+   present;
+4. the vector of its first entry declares an evaluation or a decision
    (REQ-FLOW-004).
 
-Fine and coarse entries may be mixed, as the requirements and then the build.
-The framework reads the term through the graph language's constructors and
-checks that it composes, beside the first vector's own checks. A term that does
-not compose is a no, with what was found, and where the second rule fails, the
-node at which to enter (REQ-ALG-004).
+Every entry but the induction writes at least one node, so of the orders of
+one set of entries at most one composes, and it is the graph's order.
+Proportion is a choice among terms with the same two ends: of the terms that
+run from where the work starts to where it ends, the one in proportion to the
+work is chosen. Fine and coarse entries may be mixed, as the requirements and
+then the build. The framework reads the term through the graph language's
+constructors and checks it, beside the first vector's own checks. A term that
+is not well formed is a no, with what was found: where two entries do not
+compose, the one's termination and the other's source; where the term's ends
+are not the work's, the two that differ; and where its source does not hold,
+the node at which to enter (REQ-ALG-004).
 
 A run carries out the term in force: the vectors it names take part, in its
 order, and no other (REQ-ALG-006). The term in force is the confirmed term. A
@@ -184,11 +191,9 @@ method's default term, which the registry declares (REQ-GRAPH-005): the six
 graph functions that each write one asset, in the graph's order. The simplest
 ticket is not inducted.
 
-What closes the specification or the build closes the vectors of its parts
-with it. The user's answer is written also as the answer of each of them that
-declares a decision, and a verdict of yes as the verdict of each that declares
-an evaluation, each for the content that vector's own answer or verdict stands
-for (REQ-ALG-004). So on main they are closed.
+Acceptance is of a node, whoever wrote it (REQ-ALG-004): a product built by
+the specification and then the build is done on main under the six, and one
+built by the six is done under the two.
 
 What the build gives up: the session that writes the code also writes the
 tests, so the tests are not judged before the code is written against them.
@@ -199,17 +204,20 @@ The run reaches an induction entry where the user's confirmation of the term
 stands and the vector of every entry before it passes. The first vector then
 runs again, bound to the stretch: its one session writes, in the entry's
 place, a term for the work from the node the stretch enters at to the node it
-ends at. The framework checks that the ticket's term is the confirmed term
-with that entry alone replaced, that the term in its place composes as the
-work of the stretch, and that every other line of the ticket is as it was.
-By the same rule, that term may hold an induction entry only over a stretch
-strictly smaller than the one it fills. The user confirms the new term as they confirm the
-induction, and it is then the term in force.
+ends at. That term has the entry's two ends, so the ticket's term still
+composes. The framework checks that the ticket's term is the confirmed term
+with that entry alone replaced, and that the term in its place is well formed
+as the work of the stretch. By the same rule, that term may hold an induction
+entry only over a stretch strictly smaller than the one it fills. The user
+confirms the new term as they confirm the induction, and it is then the term
+in force.
 
 A term that turns out wrong goes back when the user says no to the induction,
-or edits the ticket: the ticket is then inducted again (REQ-FLOW-004). A no
-to the term written in an induction entry's place inducts the whole ticket
-again.
+or edits the ticket: the ticket is then inducted again (REQ-FLOW-004). Where
+the run waits at an induction entry, an edit of the term alone is held as a
+term written in the entry's place, and an edit of any other line of the
+ticket inducts the whole ticket again. A no to the term written in an
+induction entry's place inducts the whole ticket again.
 
 Acceptance:
 
@@ -228,31 +236,37 @@ Acceptance:
   specification.
 - The user edits the ticket's term: the next run asks the user to confirm the
   induction again, and the run after it works by the new term.
-- A term whose first entry does not produce the node at which the work enters
-  does not compose: the induction does not close, and the run stops on it,
-  saying why.
+- A term that does not start from the state just above the node at which the
+  work enters is not well formed: the induction does not close, and the run
+  stops on it, saying why.
 - A term with a gap, as the requirements and then the code, one out of the
-  graph's order, as the code and then the tests, and one that produces past
-  where the work ends, as the specification and the build ending at the
-  design, do not compose.
+  graph's order, as the code and then the tests, and one that runs past where
+  the work ends, as the specification and the build ending at the design, are
+  not well formed, and each finding names the two ends that do not meet.
 - A term of the specification alone whose session leaves no requirements
   does not close, and the ticket is not merged.
 - Both packets of the build name the design, the tests and the code and every
-  check of each. The working one lets its session write all three, and the
-  evaluating one names, among the results, the ground on the tests above.
+  check the build declares. The working one lets its session write all three,
+  and the evaluating one names, among the results, the ground on the tests
+  above.
 - A term of the intent, the product definition and the requirements one by
   one, and then an induction entry from the design to the code, is built to
   the merge. When the run reaches the entry, its session chooses the build,
   the user confirms the term with the entry so replaced, and seven sessions
   are started: the induction, the three, the induction on the stretch, the
   build and its evaluation.
-- In an induction entry's place, a term that does not compose as the work of
-  the stretch, one that changes anything else of the confirmed term or
-  another line of the ticket, and one that holds an induction entry over the
-  same or a larger stretch are each a no, with what was found: the induction
-  does not close, and the user is not asked.
+- In an induction entry's place, a term that is not well formed as the work
+  of the stretch, one that changes anything else of the confirmed term, and
+  one that holds an induction entry over the same or a larger stretch are
+  each a no, with what was found: the induction does not close, and the user
+  is not asked.
 - An induction entry that names no stretch, one over the whole work, and a
-  stretch named on any other entry do not compose.
+  stretch named on any other entry are not well formed.
+- While the run waits at an induction entry, the user edits a line of the
+  ticket other than its term: the next run asks the user to confirm the
+  induction of the whole ticket again.
+- A product built by the specification and then the build is done on main
+  under the six, and one built by the six is done under the two.
 
 From: product definition, "Ask", "at which node it enters the graph and
 whether it is small work", and the terms "Step" and "Registry"; the method's

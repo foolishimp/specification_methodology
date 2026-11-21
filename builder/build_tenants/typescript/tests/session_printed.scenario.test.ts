@@ -6,7 +6,7 @@
  * session printed is kept. The line is there, in the workspace, and is neither
  * in the event log nor in the history.
  *
- * @uses C14 C5 C6 C7
+ * @uses C14 C5 C6
  * @is REQ-VERIFY-002 REQ-FLOW-001
  */
 import { existsSync, readFileSync, rmSync, statSync } from "node:fs"

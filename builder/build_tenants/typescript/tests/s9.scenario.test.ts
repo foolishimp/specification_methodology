@@ -4,7 +4,7 @@
  * stand-in's code this time differs from the first by a comment, as a new
  * session's would.
  *
- * @uses C14 C5 C6 C7
+ * @uses C14 C5 C6
  * @is REQ-VERIFY-002 REQ-FLOW-003 REQ-FLOW-004 REQ-ALG-010
  */
 import { rmSync } from "node:fs"

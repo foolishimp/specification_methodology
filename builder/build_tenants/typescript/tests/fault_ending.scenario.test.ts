@@ -16,7 +16,7 @@
  * the stopped ending's exit code. The user removes the lock and starts a run
  * again, and that run goes on.
  *
- * @uses C14 C5 C6 C7
+ * @uses C14 C5 C6
  * @is REQ-FLOW-003
  */
 import { rmSync } from "node:fs"

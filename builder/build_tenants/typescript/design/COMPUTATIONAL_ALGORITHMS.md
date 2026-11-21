@@ -21,7 +21,6 @@ adds it to the set or does not. This section names no stack.
 | C4 | Memo by content key | The result of a function with no effects, or of a check, which gives the same result on the same content (REQ-ALG-004), kept under the identities of all its inputs | Never read under any other key | One lookup |
 | C5 | Structural recursion over terms, with a normal form | Every function of a graph follows the shape of its terms. Two rewrites give the normal form: a sequence inside a sequence is flattened, and a term that does nothing is dropped | The rewrites change neither the vectors nor their order | One pass over the terms |
 | C6 | Name resolution with cycle refusal | Each name of a graph function is followed to its definition in the registry | A name that leads back to itself is refused | One pass over names and references |
-| C7 | Dependency order | Vectors and the assets they need and produce form a graph without cycles. The ready vectors are the open ones whose producers are all closed. The first in declared order is taken | The same graph and workspace give the same vector | One pass over vectors and their needs |
 | C8 | First-match rule list | Rules in a fixed order. The first whose condition holds gives the result | The order is part of the definition | One pass over the rules |
 | C9 | Bounded loop with a measure | Repeat while a count strictly falls and a bound is not reached | It ends within the bound | The bound |
 | C10 | Append-only log with a fold | Entries are only added, each whole or not at all. A reader makes one pass and keeps a running result | Earlier entries never change | Adding does not grow with the log. Reading is one pass |
@@ -35,7 +34,9 @@ adds it to the set or does not. This section names no stack.
 
 C17 is the product owner's addition to the set, made by the placing of the
 ticket `261120-e8b1-every-flow-goes-through-the-calculus`, which the product
-owner answered yes.
+owner answered yes. C7, dependency order, is out of the build: a term
+composes, so the first open vector in its order is next, and no order of needs
+is computed (D149). The other numbers stand.
 
 Six named helpers are allowed beside the set. Each has one implementation, in
 the kit, and the rules of sections 3 and 6 hold for it as for an entry.
@@ -54,11 +55,11 @@ the kit, and the rules of sections 3 and 6 hold for it as for an entry.
 | Business algorithm or flow | Computational algorithms | Stack |
 |---|---|---|
 | `identity` | C1 | git, which already computes it |
-| `well_formed` | C5, C6, C7, C14 | Plain functions. Effect's schema module reads the graph |
+| `well_formed` | C5, C6, C14 | Plain functions. Effect's schema module reads the graph |
 | `applies` | C3 | Plain function over the check runner |
 | `passes` | C3, C4 | The check runner, a service. The memo is a map |
 | `open` | By `passes` | Plain function |
-| `next` | C5, C7 | Plain function |
+| `next` | C3, C4 | Plain function over `open` |
 | `brief` | C2 | Plain function |
 | `trespass` | C1, C2 | Plain function over two snapshots of the protected files |
 | `progress` | The measure of C9 | Plain function |
@@ -67,7 +68,7 @@ the kit, and the rules of sections 3 and 6 hold for it as for an entry.
 | `stands` | C8, C10 | Plain function over one fold of the log |
 | `collides` (deferred) | C13 | git |
 | Set-up | C15, C14, C17 | A term of C17 over the file and git services |
-| A run | C7 repeated under C9, C11, C17 | A term of C17 whose four endings are its results |
+| A run | `next` repeated under C9, C11, C17 | A term of C17 whose four endings are its results |
 | A ticket | C8, C13, C17 | A term of C17 over the git service |
 | A step | C12, C2, C3, C9, C17 | A term of C17 over the session, check and git services |
 | A question and its answer | C14, C1, C17 | A term of C17 over the file service |
@@ -120,7 +121,7 @@ application that embeds the library does not need Effect.
 | Parameter | Met by |
 |---|---|
 | 100,000 files in a workspace | C1 through git costs what changed. `trespass` asks git which protected files changed |
-| 200 vectors in a graph | C5, C6 and C7 are each one pass |
+| 200 vectors in a graph | C5 and C6 are each one pass, and `well_formed` places each vector once |
 | 100,000 entries in the event log, with under a second of growth | A run only adds to the log (C10) and never reads it. `stands` reads it once |
 | The framework's own time for a step, up to 10 seconds | C4: a check is not run again on content it has already judged |
 | A brief of up to 100 lines | It holds references only (C2 gives which changed) |

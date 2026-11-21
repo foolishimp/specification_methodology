@@ -18,7 +18,7 @@
  * there, is the top of its repository, is set up, and is on a line
  * (design, CALCULUS.md section 5).
  *
- * @uses C14 C5 C6 C7 C3 C4 C13 C17 H5
+ * @uses C14 C5 C6 C3 C4 C13 C17 H5
  * @is REQ-FLOW-001 REQ-FLOW-002 REQ-FLOW-004 REQ-FLOW-007 REQ-INTERFACE-002 REQ-ALG-012
  */
 import { decide, each, end, sequence, using } from "../kit/calculus.js"
@@ -393,8 +393,7 @@ export const watchedPlaces = (ws: Workspace): readonly string[] => {
   const p = frameworkPlaces(ws)
   return [
     p.definition, p.settings, p.graph, p.registry, p.answers, ...p.own, ...p.lanes,
-    // A node made of parts has their paths: each is named once.
-    ...new Set(nodes(ws).flatMap(pathsOf)),
+    ...nodes(ws).flatMap(pathsOf),
     ...vectors(ws).flatMap((v) => (v.evaluation === undefined ? [] : [v.evaluation.verdict]))
   ]
 }

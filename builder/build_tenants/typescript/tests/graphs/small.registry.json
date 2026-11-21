@@ -2,9 +2,54 @@
   "entries": [
     {
       "name": "draft-it",
-      "needs": ["brief"],
-      "produces": ["draft"],
+      "source": "brief",
+      "termination": "draft",
       "purpose": "Writes a draft from a brief.",
+      "definition": { "term": "session" }
+    },
+    {
+      "name": "finish",
+      "source": "draft",
+      "termination": "final",
+      "purpose": "Takes notes on the draft, then polishes it into the final text.",
+      "definition": {
+        "term": "workflow",
+        "nodes": [{ "name": "notes", "place": "work/notes", "state": "notes for the polish" }],
+        "vectors": [
+          {
+            "name": "take-notes",
+            "result": ["Notes on what to polish."],
+            "checks": [{ "name": "the notes are there", "run": { "kind": "exists" } }],
+            "function": { "term": "reference", "name": "note-it" }
+          },
+          {
+            "name": "polish",
+            "result": ["The draft, polished by the notes."],
+            "checks": [{ "name": "the polished text is there", "run": { "kind": "exists" } }],
+            "function": { "term": "reference", "name": "polish-it" }
+          }
+        ]
+      }
+    },
+    {
+      "name": "note-it",
+      "source": "draft",
+      "termination": "notes",
+      "purpose": "Writes notes on what to polish.",
+      "definition": { "term": "session" }
+    },
+    {
+      "name": "polish-it",
+      "source": "notes",
+      "termination": "final",
+      "purpose": "Polishes the draft by the notes.",
+      "definition": { "term": "session" }
+    },
+    {
+      "name": "add-extra",
+      "source": "final",
+      "termination": "extra",
+      "purpose": "Adds the extra part.",
       "definition": { "term": "session" }
     }
   ]

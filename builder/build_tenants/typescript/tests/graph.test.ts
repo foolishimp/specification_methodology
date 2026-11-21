@@ -41,11 +41,9 @@ const everything = {
     { name: "answer", place: "out/answer", state: "judged and accepted" }
   ],
   vectors: [
-    { name: "take", first: true, needs: [], result: ["The ticket says where it enters."], checks: [{ name: "placed", run: { kind: "ticket_field", field: "enters" } }], decision: {}, function: { term: "session" } },
+    { name: "take", first: true, result: ["The ticket says where it enters."], checks: [{ name: "placed", run: { kind: "ticket_field", field: "enters" } }], decision: {}, function: { term: "session" } },
     {
       name: "make",
-      produces: "answer",
-      needs: ["ask"],
       result: ["The answer answers the ask.", "It is short."],
       checks: [
         { name: "there", run: { kind: "exists" } },
@@ -92,8 +90,8 @@ describe("REQ-GRAPH-001 a graph function is a term", () => {
             term: "sequence",
             terms: [
               { term: "sequence", terms: [] },
-              { term: "workflow", nodes: [], vectors: [{ name: "inner-a", produces: "answer", needs: [], result: [], checks: [], function: { term: "session" } }] },
-              { term: "sequence", terms: [{ term: "workflow", nodes: [], vectors: [{ name: "inner-b", produces: "answer", needs: [], result: [], checks: [], function: { term: "session" } }] }] }
+              { term: "workflow", nodes: [], vectors: [{ name: "inner-a", result: [], checks: [], function: { term: "session" } }] },
+              { term: "sequence", terms: [{ term: "workflow", nodes: [], vectors: [{ name: "inner-b", result: [], checks: [], function: { term: "session" } }] }] }
             ]
           }
         }
@@ -111,7 +109,7 @@ describe("REQ-GRAPH-001 a graph function is a term", () => {
     expect(() => workflow([{ name: "a", place: "../a", state: "s" }], [])).toThrow(TermRefused)
     expect(() => workflow([{ name: "a", place: "a", state: "s" }, { name: "a", place: "b", state: "s" }], [])).toThrow(TermRefused)
     expect(() =>
-      workflow([], [{ name: "v", needs: [], result: [], checks: [], function: session() }])
+      workflow([], [{ name: "a v", result: [], checks: [], function: session() }])
     ).toThrow(TermRefused)
   })
 })
@@ -124,7 +122,7 @@ describe("REQ-GRAPH-002 what a vector declares", () => {
     expect(writeGraph(graphOf(written))).toBe(written)
     const make = g.vectors[1]
     expect(make && Object.keys(make)).toEqual([
-      "name", "produces", "needs", "result", "checks", "evaluation", "decision", "condition", "attempts", "minutes", "frames", "function"
+      "name", "result", "checks", "evaluation", "decision", "condition", "attempts", "minutes", "frames", "function"
     ])
   })
 
@@ -160,6 +158,8 @@ describe("REQ-GRAPH-003 an asset is declared by where it is in the workspace", (
       "specification/requirements/sub/B.md"
     ])
     expect(covered({ name: "intent", place: "specification/INTENT.md", state: "" }, files)).toEqual(["specification/INTENT.md"])
+    // Every node has a place of its own.
+    expect("faults" in readGraph(JSON.stringify({ term: "workflow", nodes: [{ name: "build", state: "" }], vectors: [] }))).toBe(true)
   })
 
   it("acceptance: the same graph, over two definition files that give different paths to the code, covers the files each one names", () => {
@@ -181,38 +181,6 @@ describe("REQ-GRAPH-003 an asset is declared by where it is in the workspace", (
     expect(placesNamedIn(own).get("code")).toEqual(["build_tenants/typescript/src", "build_tenants/typescript/scripts", "build_tenants/typescript/packaging"])
     expect(placesNamedIn(own).get("tests")).toEqual(["build_tenants/typescript/tests"])
     expect("yes" in well_formed(text("src", "method", "graph.json"), text("src", "method", "registry.json"), placesNamedIn(own))).toBe(true)
-  })
-
-  const madeOfParts = {
-    term: "workflow",
-    nodes: [
-      { name: "design", place: "d", state: "says how" },
-      { name: "tests", place: "t", state: "tests it" },
-      { name: "code", place: "c", state: "passes the tests" },
-      { name: "notes", place: "n", state: "kept apart" },
-      { name: "build", parts: ["design", "tests", "code"], state: "the three, judged as one" }
-    ],
-    vectors: []
-  }
-
-  it("acceptance: a node made of three parts covers the files the three cover, and no other", () => {
-    const g = graphOf(JSON.stringify(madeOfParts))
-    const build = g.nodes.find((n) => n.name === "build")
-    if (build === undefined) throw new Error("no node build")
-    expect(covered(build, ["d/a.md", "t/run.sh", "c/x.sh", "n/y.md", "e/z.md"])).toEqual(["d/a.md", "t/run.sh", "c/x.sh"])
-    // It is read and written back without loss, and its parts are named, not copied.
-    expect(JSON.parse(writeGraph(g))).toEqual(madeOfParts)
-  })
-
-  it("a part is a node of the same workflow made of no parts, and a node has a place or parts, not both", () => {
-    const withNode = (node: unknown) => readGraph(JSON.stringify({ ...madeOfParts, nodes: [...madeOfParts.nodes.slice(0, 4), node] }))
-    expect("faults" in withNode({ name: "build", parts: ["design", "nowhere"], state: "" })).toBe(true)
-    expect("faults" in withNode({ name: "build", parts: ["design", "build"], state: "" })).toBe(true)
-    expect("faults" in withNode({ name: "build", parts: [], state: "" })).toBe(true)
-    expect("faults" in withNode({ name: "build", place: "b", parts: ["design"], state: "" })).toBe(true)
-    expect("faults" in withNode({ name: "build", state: "" })).toBe(true)
-    const twoLevels = { ...madeOfParts, nodes: [...madeOfParts.nodes, { name: "all", parts: ["build", "notes"], state: "" }] }
-    expect("faults" in readGraph(JSON.stringify(twoLevels))).toBe(true)
   })
 
   it("a place that is a name the definition file gives no path is refused, with the reason", () => {
@@ -246,24 +214,24 @@ describe("REQ-GRAPH-004 a graph is data", () => {
 describe("REQ-GRAPH-005 every named graph function is listed in the registry", () => {
   it("acceptance: no two entries have the same name", () => {
     const r = readRegistry(
-      '{"entries":[{"name":"a","needs":[],"produces":[],"purpose":"One.","definition":{"term":"session"}},{"name":"a","needs":[],"produces":[],"purpose":"Two.","definition":{"term":"session"}}]}'
+      '{"entries":[{"name":"a","source":"the ticket","termination":"the ticket","purpose":"One.","definition":{"term":"session"}},{"name":"a","source":"the ticket","termination":"the ticket","purpose":"Two.","definition":{"term":"session"}}]}'
     )
     expect("faults" in r && r.faults.map((f) => f.fault)).toEqual(["registry"])
   })
   it("acceptance: from the list alone, a person can say what each graph function is for", () => {
-    const blank = readRegistry('{"entries":[{"name":"a","needs":[],"produces":[],"purpose":" ","definition":{"term":"session"}}]}')
+    const blank = readRegistry('{"entries":[{"name":"a","source":"the ticket","termination":"the ticket","purpose":" ","definition":{"term":"session"}}]}')
     expect("faults" in blank).toBe(true)
     const r = readRegistry(text("src", "method", "registry.json"))
     if ("faults" in r) throw new Error("registry")
     for (const entry of listing(r.registry)) {
-      expect(Object.keys(entry)).toEqual(["name", "needs", "produces", "purpose"])
+      expect(Object.keys(entry)).toEqual(["name", "source", "termination", "purpose"])
       expect(entry.purpose.endsWith(".")).toBe(true)
     }
     expect(writeRegistry(r.registry)).toBe(text("src", "method", "registry.json"))
   })
-  it("acceptance: an entry that needs or produces what is neither a node of the governing graph nor the ticket is refused", () => {
-    const registry = JSON.parse(text("src", "method", "registry.json")) as { entries: { name: string; produces: string[] }[] }
-    const wrong = { ...registry, entries: registry.entries.map((e) => (e.name === "induct-ticket" ? { ...e, produces: ["the ticket, inducted"] } : e)) }
+  it("acceptance: an entry with an end that is neither a node of the governing graph nor the ticket is refused", () => {
+    const registry = JSON.parse(text("src", "method", "registry.json")) as { entries: { name: string }[] }
+    const wrong = { ...registry, entries: registry.entries.map((e) => (e.name === "induct-ticket" ? { ...e, termination: "the ticket, inducted" } : e)) }
     const v = well_formed(text("src", "method", "graph.json"), JSON.stringify(wrong))
     expect("no" in v && v.no).toEqual([{ rule: "registry", where: "registry entry 'induct-ticket'", says: "names 'the ticket, inducted', which is no node of the graph and not the ticket" }])
   })
@@ -285,15 +253,15 @@ describe("REQ-GRAPH-005 every named graph function is listed in the registry", (
 describe("REQ-GRAPH-006 what is run in a vector's place", () => {
   const r = readRegistry(JSON.stringify({
     entries: [
-      { name: "one", needs: [], produces: [], purpose: "One session.", definition: { term: "session" } },
-      { name: "alias", needs: [], produces: [], purpose: "Another name for one.", definition: { term: "reference", name: "one" } },
-      { name: "steps", needs: [], produces: [], purpose: "A workflow of no vectors' own here.", definition: { term: "workflow", nodes: [], vectors: [{ name: "inner", produces: "x", needs: [], result: [], checks: [], function: { term: "reference", name: "one" } }] } }
+      { name: "one", source: "the ticket", termination: "x", purpose: "One session.", definition: { term: "session" } },
+      { name: "alias", source: "the ticket", termination: "x", purpose: "Another name for one.", definition: { term: "reference", name: "one" } },
+      { name: "steps", source: "the ticket", termination: "x", purpose: "A workflow of no vectors' own here.", definition: { term: "workflow", nodes: [], vectors: [{ name: "inner", result: [], checks: [], function: { term: "reference", name: "one" } }] } }
     ]
   }))
   if ("faults" in r) throw new Error(JSON.stringify(r.faults))
   const reg = r.registry
   const termOf = (written: unknown) => {
-    const g = readGraph(JSON.stringify({ term: "workflow", nodes: [{ name: "x", place: "x", state: "s" }], vectors: [{ name: "v", produces: "x", needs: [], result: [], checks: [], function: written }] }))
+    const g = readGraph(JSON.stringify({ term: "workflow", nodes: [{ name: "x", place: "x", state: "s" }], vectors: [{ name: "v", result: [], checks: [], function: written }] }))
     if ("faults" in g) throw new Error(JSON.stringify(g.faults))
     const v = g.graph.vectors[0]
     if (v === undefined) throw new Error("no vector")
@@ -319,7 +287,7 @@ describe("the laws of the terms a ticket carries (REQ-METHOD-006; CALCULUS.md se
     ...(JSON.parse(registryText) as object),
     entries: [
       ...(JSON.parse(registryText) as { entries: unknown[] }).entries,
-      { name: "write-whole", needs: ["the ticket"], produces: ["specification", "build"], purpose: "The specification and then the build.", definition: { term: "sequence", terms: [{ term: "reference", name: "write-specification" }, { term: "reference", name: "write-build" }] } }
+      { name: "write-whole", source: "the ticket", termination: "code", purpose: "The specification and then the build.", definition: { term: "sequence", terms: [{ term: "reference", name: "write-specification" }, { term: "reference", name: "write-build" }] } }
     ]
   })
   const v = well_formed(graphText, aliased)
@@ -381,7 +349,7 @@ describe("the laws of the terms a ticket carries (REQ-METHOD-006; CALCULUS.md se
       expect(composing).toEqual([SIX])
     }
   })
-  it("T3 on a built workspace: the terms that run from where the work enters to where it ends, each node once in the graph's order, compose", () => {
+  it("T3 on a built workspace: the terms that compose from the state above where the work enters to where it ends are well formed", () => {
     const at = (enters: string) => built(method, { ...ticket, enters })
     for (const [term, enters, ends] of [
       [["write-requirements", "write-build"], "requirements", "code"],
@@ -392,7 +360,7 @@ describe("the laws of the terms a ticket carries (REQ-METHOD-006; CALCULUS.md se
       [["write-product", "write-requirements"], "product", "requirements"]
     ] as const) expect(composes(method, fields(term, enters, ends), at(enters)), term.join(" ")).toEqual({ result: "yes" })
   })
-  it("T3 on a built workspace: terms with a gap, out of the graph's order, or past where the work ends are refused", () => {
+  it("T3 on a built workspace: terms that do not compose, or do not run from where the work starts to where it ends, are refused", () => {
     const at = (enters: string) => built(method, { ...ticket, enters })
     for (const [term, enters, ends] of [
       [["write-requirements", "write-code"], "requirements", "code"],
@@ -403,6 +371,9 @@ describe("the laws of the terms a ticket carries (REQ-METHOD-006; CALCULUS.md se
       [["write-specification", "write-build"], "intent", "design"],
       [["write-whole"], "intent", "requirements"]
     ] as const) expect(composes(method, fields(term, enters, ends), at(enters)).result, term.join(" ")).toBe("no")
+    // Where one entry's termination is not the next one's source, the finding says so, once.
+    expect(composes(method, fields(["write-requirements", "write-code"], "requirements"), at("requirements")).found).toBe("write-requirements ends at requirements, and write-code starts from tests")
+    expect(composes(method, fields(["write-specification", "write-build"], "intent", "design"), at("intent")).found).toBe("the work ends at design, and write-build ends at code")
   })
   it("T5: a term well formed on an induction entry's stretch, put in the entry's place, leaves the whole term well formed, and the run steps on what the whole then denotes", () => {
     // A workspace on which the entries before every stretch stand: built, and accepted after the ticket was inducted.
@@ -464,10 +435,10 @@ describe("the laws of the terms a ticket carries (REQ-METHOD-006; CALCULUS.md se
       expect(next(method, at)?.name, writeTerm(whole)).toBe(first)
     }
   })
-  it("T3 on a built workspace: a need the term does not produce stands only where its own vector passes, not where it is merely there", () => {
+  it("T3 on a built workspace: the state the work starts from holds only where every vector that ends at it or before it passes, not where its nodes are merely there", () => {
     const changed = built(method, { ...ticket, enters: "design" }, { requirements: "requirements-2" })
     expect(changed.identities.has("requirements")).toBe(true)
-    expect(composes(method, fields(["write-build"], "design"), changed).found).toBe("write-build needs requirements, which the user has not accepted as it now stands; enter at requirements")
+    expect(composes(method, fields(["write-build"], "design"), changed).found).toBe("the work starts from requirements, which does not hold: the user has not accepted requirements as it now stands; enter at requirements")
     expect(composes(method, fields(["write-requirements", "write-build"], "requirements"), built(method, { ...ticket, enters: "requirements" }, { requirements: "requirements-2" }))).toEqual({ result: "yes" })
   })
 })

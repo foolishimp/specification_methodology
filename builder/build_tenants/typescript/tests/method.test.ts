@@ -6,7 +6,7 @@
  * term may name (REQ-METHOD-006); how a run interprets a term is in
  * `induction.scenario.test.ts`.
  *
- * @uses C5 C6 C7 C14
+ * @uses C5 C6 C14
  * @is REQ-METHOD-001 REQ-METHOD-002 REQ-METHOD-003 REQ-METHOD-004 REQ-METHOD-005 REQ-METHOD-006 REQ-GRAPH-001 REQ-GRAPH-003
  */
 import { execFileSync } from "node:child_process"
@@ -15,9 +15,10 @@ import { homedir } from "node:os"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { describe, expect, it } from "vitest"
+import { done } from "../src/algorithms/done.js"
 import { next } from "../src/algorithms/next.js"
 import { composes } from "../src/algorithms/passes.js"
-import { well_formed } from "../src/algorithms/well_formed.js"
+import { placedOf, well_formed } from "../src/algorithms/well_formed.js"
 import { definitionOf } from "../src/flows/setup.js"
 import { placesNamedIn } from "../src/flows/workspace.js"
 import { pathsOf, type Vector } from "../src/graph/terms.js"
@@ -37,6 +38,7 @@ const vector = (name: string): Vector => {
   if (v === undefined) throw new Error(name)
   return v
 }
+const ends = (name: string): readonly string[] => [placedOf(method, vector(name)).source, placedOf(method, vector(name)).termination]
 
 describe("the method's graph", () => {
   it("is well formed with its registry, written in the terms of the graph language (REQ-GRAPH-001)", () => {
@@ -51,9 +53,12 @@ describe("the method's graph", () => {
 })
 
 describe("REQ-METHOD-001 the method's order", () => {
-  it("runs from a ticket through the intent, the product definition and the requirements to the design, the tests and the code", () => {
-    expect(method.graph.vectors.map((v) => v.first === true ? "the ticket" : v.produces)).toEqual([
-      "the ticket", "specification", "build", "intent", "product", "requirements", "design", "tests", "code"
+  it("runs from a ticket through the intent, the product definition and the requirements to the design, the tests and the code, and each vector between two of these states", () => {
+    expect(method.graph.nodes.map((n) => n.name)).toEqual(["intent", "product", "requirements", "design", "tests", "code"])
+    expect(method.graph.vectors.map((v) => [v.name, ...ends(v.name)])).toEqual([
+      ["induct-ticket", "the ticket", "the ticket"], ["write-specification", "the ticket", "requirements"], ["write-build", "requirements", "code"],
+      ["write-intent", "the ticket", "intent"], ["write-product", "intent", "product"], ["write-requirements", "product", "requirements"],
+      ["write-design", "requirements", "design"], ["write-tests", "design", "tests"], ["write-code", "tests", "code"]
     ])
   })
   it("builds the design, the tests and the code in a build tenant, as the definition file set-up writes for a new product declares", () => {
@@ -66,7 +71,7 @@ describe("REQ-METHOD-001 the method's order", () => {
     for (const v of method.graph.vectors) {
       expect(v.frames?.work, `${v.name} work`).toMatchObject({ name: v.name, revision: 1 })
       if (v.evaluation === undefined) expect(v.frames?.evaluation, v.name).toBeUndefined()
-      else expect(v.frames?.evaluation, `${v.name} evaluation`).toMatchObject({ name: `judge-${v.produces ?? ""}`, revision: 1 })
+      else expect(v.frames?.evaluation, `${v.name} evaluation`).toMatchObject({ name: v.name.replace("write-", "judge-"), revision: 1 })
     }
   })
 })
@@ -123,15 +128,15 @@ describe("REQ-METHOD-003 what is wanted is agreed before it is designed", () => 
 })
 
 describe("REQ-METHOD-004 the author of an asset is never its only judge", () => {
-  it("the vector that produces the tests does not name the code among the assets it needs", () => {
-    expect(vector("write-tests").needs).not.toContain("code")
-    expect(vector("write-tests").needs).toContain("requirements")
+  it("the vector that writes the tests starts from a state that holds the requirements and not the code", () => {
+    expect(placedOf(method, vector("write-tests")).rests).not.toContain("code")
+    expect(placedOf(method, vector("write-tests")).rests).toContain("requirements")
   })
   it("the design, the tests and the built product are each evaluated against the accepted requirements", () => {
     for (const name of ["write-design", "write-tests", "write-code"]) expect(vector(name).evaluation?.against).toEqual(["requirements"])
   })
-  it("the code needs the tests, and ends in the user's decision", () => {
-    expect(vector("write-code").needs).toContain("tests")
+  it("the code starts from the tests, and ends in the user's decision", () => {
+    expect(ends("write-code")).toEqual(["tests", "code"])
     expect(vector("write-code").decision).toEqual({})
   })
 })
@@ -146,21 +151,23 @@ describe("REQ-METHOD-005 nothing is orphaned", () => {
 })
 
 describe("REQ-METHOD-006 induction chooses the graph functions", () => {
-  const nodeOf = (name: string) => method.graph.nodes.find((n) => n.name === name)
-  const entryOf = (name: string) => method.registry.entries.find((e) => e.name === name)
-
-  it("the specification is made of the intent, the product definition and the requirements, and the build of the design, the tests and the code", () => {
-    expect(nodeOf("specification")?.parts).toEqual(["intent", "product", "requirements"])
-    expect(nodeOf("build")?.parts).toEqual(["design", "tests", "code"])
+  it("each vector carries out the graph function of the registry of its name; the specification writes the intent, the product definition and the requirements, and the build the design, the tests and the code", () => {
+    for (const v of method.graph.vectors) expect(v.function, v.name).toEqual({ term: "reference", name: v.name })
+    expect(placedOf(method, vector("write-specification")).writes).toEqual(["intent", "product", "requirements"])
+    expect(placedOf(method, vector("write-build")).writes).toEqual(["design", "tests", "code"])
   })
 
-  it("each vector carries out a graph function of the registry by its name, and the entry's needs and produces are the vector's; the ticket where the vector needs nothing", () => {
-    for (const v of method.graph.vectors) {
-      expect(v.function, v.name).toEqual({ term: "reference", name: v.name })
-      const entry = entryOf(v.name)
-      expect(entry?.needs, v.name).toEqual(v.needs.length === 0 ? ["the ticket"] : v.needs)
-      expect(entry?.produces, v.name).toEqual([v.first === true ? "the ticket" : v.produces])
-    }
+  it("REQ-METHOD-006 acceptance 15, D147: acceptance of a node is acceptance of that node whoever wrote it: on main, a product the specification and the build wrote is done under the six, and one the six wrote is done under the specification and the build", () => {
+    expect(done(method, built(method, "simplest", {}, ["write-specification", "write-build"]))).toEqual({ done: "yes" })
+    expect(next(method, built(method, "simplest", {}, ["write-specification", "write-build"]))).toBeUndefined()
+    const registry = JSON.parse(registryText) as Record<string, unknown>
+    const whole = well_formed(graphText, JSON.stringify({ ...registry, default: { term: "sequence", terms: [{ term: "reference", name: "write-specification" }, { term: "reference", name: "write-build" }] } }))
+    if (!("yes" in whole)) throw new Error(JSON.stringify(whole.no))
+    expect(whole.yes.byDefault).toEqual(["write-specification", "write-build"])
+    expect(done(whole.yes, built(whole.yes, "simplest", {}, method.byDefault))).toEqual({ done: "yes" })
+    expect(next(whole.yes, built(whole.yes, "simplest", {}, method.byDefault))).toBeUndefined()
+    // A change to the design reopens the build, as it reopens the six from the design down.
+    expect(next(whole.yes, built(whole.yes, "simplest", { design: "design-2" }, method.byDefault))?.name).toBe("write-build")
   })
 
   it("the purpose of each entry a term may name says when it fits, and none is a mode of another; the induction's says small work never needs one", () => {
@@ -182,7 +189,7 @@ describe("REQ-METHOD-006 induction chooses the graph functions", () => {
     expect(method.byDefault).toEqual(["write-intent", "write-product", "write-requirements", "write-design", "write-tests", "write-code"])
   })
 
-  it("the specification writes all three of its parts: no result clips it to where the ticket ends", () => {
+  it("the specification writes all three of its nodes: no result clips it to where the ticket ends", () => {
     expect(vector("write-specification").result[0]).toBe("The intent, the product definition and the requirements are each written, or amended where they are there.")
     expect(vector("write-specification").result.some((r) => /enters|ends|left as it is/.test(r))).toBe(false)
   })
@@ -193,9 +200,9 @@ describe("REQ-METHOD-006 induction chooses the graph functions", () => {
     expect(vector("write-specification").checks.map((c) => c.run.kind)).toEqual(["exists"])
   })
 
-  it("the build needs the requirements, runs every check of the design, the tests and the code but their exists, and has one evaluation and the user's decision", () => {
+  it("the build starts from the requirements, runs every check of the design, the tests and the code but their exists, and has one evaluation and the user's decision", () => {
     const build = vector("write-build")
-    expect(build.needs).toEqual(["requirements"])
+    expect(ends("write-build")).toEqual(["requirements", "code"])
     const own = build.checks.map((c) => JSON.stringify(c))
     for (const name of ["write-design", "write-tests", "write-code"]) {
       for (const c of vector(name).checks.filter((c) => c.run.kind !== "exists")) expect(own, `${name}: ${c.name}`).toContain(JSON.stringify(c))

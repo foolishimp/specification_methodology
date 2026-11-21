@@ -9,7 +9,7 @@
  * against the term the ticket held, so a scenario whose log they refuse fails
  * (design, CALCULUS.md section 8).
  *
- * @uses C14 C5 C6 C7 H5
+ * @uses C14 C5 C6 H5
  * @is REQ-VERIFY-002 REQ-FLOW-007
  */
 import { execFile, execFileSync, spawn } from "node:child_process"
@@ -20,7 +20,7 @@ import { fileURLToPath } from "node:url"
 import { fieldsOf } from "../src/kit/field_lines.js"
 import { well_formed, type WellFormed } from "../src/algorithms/well_formed.js"
 import { inForce } from "../src/algorithms/applies.js"
-import { termOf } from "../src/algorithms/passes.js"
+import { recordsOf, termOf } from "../src/algorithms/passes.js"
 import { placesNamedIn } from "../src/flows/workspace.js"
 import { pathsOf, reference, sequence } from "../src/graph/terms.js"
 import { vectorsOf } from "../src/graph/walk.js"
@@ -330,6 +330,12 @@ export async function s1ToRequirements(ws: Workspace, fixtures: string): Promise
 
 /** The answers the user gave in S1, by vector: the induction, and the steps S1's term names (REQ-METHOD-006). */
 export const S1_ASKED = ["induct-ticket", "write-specification", "write-build"]
+
+/** Where the user's answers on the vectors named are recorded: at each node a vector writes, or under the first vector's own name (D147). */
+export const answersOf = (vectors: readonly string[]): readonly string[] => {
+  const graph = methodGraph()
+  return graph.graph.vectors.filter((v) => vectors.includes(v.name)).flatMap((v) => recordsOf(graph, v)).map((r) => `.stdo-builder/answers/${r}.json`)
+}
 
 /** The six single-asset graph functions, in the method's order. */
 export const ONE_BY_ONE = ["write-intent", "write-product", "write-requirements", "write-design", "write-tests", "write-code"]

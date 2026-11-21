@@ -10,7 +10,7 @@
  * It asks the method's manager, once, where the method release the
  * definition file selects is installed, for the sessions' packets (D89).
  * Then, in the ticket's checkout, the steps are made on the governing graph
- * (`steps`: C7, under C9). When no vector may run, `done` is asked; yes merges
+ * (`steps`, under C9). When no vector may run, `done` is asked; yes merges
  * the ticket. The run
  * reads the workspace and never the event log; where the log is missing it
  * says so and starts one.
@@ -33,7 +33,7 @@
  * minutes, read before it goes again. Every entry the run adds names it by its
  * id.
  *
- * @uses C3 C4 C5 C6 C7 C8 C9 C11 C13 C14 C16 C17
+ * @uses C3 C4 C5 C6 C8 C9 C11 C13 C14 C16 C17
  * @is REQ-FLOW-001 REQ-FLOW-003 REQ-FLOW-004 REQ-FLOW-005 REQ-FLOW-008
  */
 import type { Release } from "../algorithms/brief.js"

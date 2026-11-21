@@ -50,7 +50,8 @@ REQ-VERIFY says how a scenario is run and judged.
   at the requirements, which the user accepted again; working sessions were
   started only on vectors that depend on them, and every other asset is
   byte-identical. The second entered at the code; no session was started on a
-  vector that produces the specification or the design, and those assets are
+  vector that writes the intent, the product definition, the requirements or
+  the design, and those assets are
   byte-identical. Both tickets lie in the done lane. Asked where the work
   stands, the framework names the assets each changed, and no others. After
   the change by hand, the user was asked to accept the requirements again, and

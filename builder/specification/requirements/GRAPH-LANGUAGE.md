@@ -37,7 +37,8 @@ From: product definition, the terms "Graph function", "Graph language" and
 
 ### REQ-GRAPH-002 What a vector declares
 
-- the assets it needs and the asset it produces;
+- the entry of the registry it carries out, by a reference: the vector has
+  that entry's two ends (REQ-GRAPH-005);
 - what must be true of the result;
 - its checks;
 - whether it has an evaluation, against which assets, and where the findings
@@ -58,7 +59,7 @@ From: product definition, the terms "Graph function", "Graph language" and
   rest of the frame is what the vector already declares. A frame may be left
   out.
 
-A given asset is one no vector produces, such as a ticket the user writes.
+A given asset is one no vector writes, such as a ticket the user writes.
 
 Acceptance:
 
@@ -74,12 +75,9 @@ From: product definition, the terms "Step", "Evaluation" and "Check".
 A node names its asset by the place of that asset in the workspace, and the
 state the asset must be in. The place is a path, or a name that the
 definition file gives one or more paths to. One graph so serves every
-governed product, wherever its files are. A node may instead name other nodes
-of its workflow as its parts: its asset is theirs taken together, and its
-places are theirs. A part is made of no parts, and an asset made of parts is
-there only where each of its parts is. That state is what the checks of the vector that
-produces the asset establish. An asset has one content identity, whatever its
-size.
+governed product, wherever its files are. That state is what the checks of
+the vector that writes the asset establish. An asset has one content
+identity, whatever its size.
 
 Acceptance:
 
@@ -87,7 +85,6 @@ Acceptance:
   covers.
 - The same graph, over two definition files that give different paths to the
   code, covers the files each one names.
-- A node made of three parts covers the files the three cover, and no other.
 
 From: product definition, the terms "Asset" and "Content identity"; intent,
 guard rail 5.
@@ -110,8 +107,13 @@ From: intent, model, "The graph carries the method."
 ### REQ-GRAPH-005 Every named graph function is listed in the registry
 
 A graph function that is given a name has one entry in the registry: its name,
-what it needs and produces, each a node of the governing graph or the ticket,
-and what it is for, in one sentence. A reference
+its two ends, and what it is for, in one sentence. The two ends are its source
+and its termination, each a state. A state is the ticket, which comes before
+every node, or a node of the governing graph, which stands for every node down
+to it, in the graph's order, accepted. An entry writes the nodes after its
+source down to its termination, and needs every node down to its source,
+which must hold: each is there and accepted (REQ-ALG-004). An entry that no
+vector carries out names a term that runs between its two ends. A reference
 names one, and the framework follows no reference to a graph function that is
 not listed. The registry may also declare a default term: a term over its
 entries that a ticket carrying none is built by (REQ-METHOD-006). A graph does not hold a copy of a named graph function. A graph
@@ -122,8 +124,8 @@ each entry.
 Acceptance:
 
 - No two entries have the same name.
-- An entry that needs or produces what is neither a node of the governing
-  graph nor the ticket is refused, before a step runs.
+- An entry with an end that is neither a node of the governing graph nor the
+  ticket is refused, before a step runs.
 - From the list alone, a person can say what each graph function is for.
 
 From: product definition, the terms "Graph function" and "Registry"; intent,

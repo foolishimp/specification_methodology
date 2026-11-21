@@ -14,13 +14,14 @@
  * alone. A session the framework should not start finds no fixed files, fails,
  * and shows in the log.
  *
- * @uses C14 C5 C6 C7
+ * @uses C14 C5 C6
  * @is REQ-VERIFY-002 REQ-VERIFY-003 REQ-FLOW-004 REQ-FLOW-005 REQ-ALG-005 REQ-ALG-012
  */
 import { rmSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import { build, clean, fixturesLike, inducted, methodGraph, ONE_BY_ONE, placesIn, S1_FIXTURES, s1Whole, testsPass, ticketFields, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
+import { placedOf } from "../src/algorithms/well_formed.js"
 
 const REQUIRED = "When Hello is given an argument, it is to refuse it: say on standard error that it takes none, and exit with code 2."
 const FAULT = "Hello is reported to print the greeting without its comma when it is run from another folder. The requirements already say it prints hello, world."
@@ -234,21 +235,8 @@ describe("S4 Three changes: to what is required, a fault in the code, and one by
   })
 })
 
-/** The vectors of the method's graph that produce an asset or need it, directly or through other assets. */
+/** The vectors of the method's graph whose acceptance stands on an asset: those that write it or start from a state that holds it. */
 function dependentsOf(asset: string): string[] {
-  const vectors = methodGraph().graph.vectors
-  const reached = new Set([asset])
-  const out = new Set<string>()
-  for (let changed = true; changed;) {
-    changed = false
-    for (const v of vectors) {
-      if (out.has(v.name)) continue
-      if ((v.produces !== undefined && v.produces === asset) || v.needs.some((n) => reached.has(n))) {
-        out.add(v.name)
-        if (v.produces !== undefined) reached.add(v.produces)
-        changed = true
-      }
-    }
-  }
-  return [...out]
+  const graph = methodGraph()
+  return graph.graph.vectors.filter((v) => [...placedOf(graph, v).rests, ...placedOf(graph, v).writes].includes(asset)).map((v) => v.name)
 }

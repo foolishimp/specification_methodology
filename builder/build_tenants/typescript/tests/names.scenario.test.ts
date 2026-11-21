@@ -4,7 +4,7 @@
  * the other way; their names sort in the order they were written, and a run
  * pulls the first.
  *
- * @uses C14 C5 C6 C7
+ * @uses C14 C5 C6
  * @is REQ-VERIFY-002 REQ-FLOW-004 REQ-ALG-010
  */
 import { execFileSync } from "node:child_process"

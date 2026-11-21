@@ -3,12 +3,12 @@
  * specification was accepted; the user deletes the event log, starts a run
  * and goes on as in S1.
  *
- * @uses C14 C5 C6 C7
+ * @uses C14 C5 C6
  * @is REQ-VERIFY-002 REQ-FLOW-003 REQ-FLOW-007
  */
 import { rmSync } from "node:fs"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
-import { build, clean, onMain, S1_ASKED, S1_ASSETS, S1_FIXTURES, s1ToRequirements, testsPass, Workspace, type LogEntry, type Said } from "./scenario_driver.js"
+import { answersOf, build, clean, onMain, S1_ASKED, S1_ASSETS, S1_FIXTURES, s1ToRequirements, testsPass, Workspace, type LogEntry, type Said } from "./scenario_driver.js"
 
 let ws: Workspace
 let ticket = ""
@@ -32,7 +32,7 @@ describe("S3 Go on without the event log", () => {
     expect(said.map((s) => s.code), said.map((s) => s.out).join("\n---\n")).toEqual([0, 0, 0])
     const files = onMain(ws)
     for (const path of S1_ASSETS) expect(files, path).toContain(path)
-    for (const vector of S1_ASKED) expect(files).toContain(`.stdo-builder/answers/${vector}.json`)
+    for (const path of answersOf(S1_ASKED)) expect(files).toContain(path)
     expect(testsPass(ws)).toBe(true)
     expect(ws.board()).toEqual({ backlog: [], active: [], done: [ticket] })
     expect(await ws.gitSays(["merge-base", "--is-ancestor", `stdo/${ticket}`, "main"])).toBe(0)

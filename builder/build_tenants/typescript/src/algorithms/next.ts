@@ -1,20 +1,19 @@
 /**
- * `next`: of the vectors that take part, apply and are open, those whose
- * needed assets are each given or produced by closed vectors that take part
- * may run, and the first of them is next: in the governing graph, in the order
- * of the term in force (`inForce`), the ticket's or the default; in an inner
- * workflow, in the order it declares. A need no vector that takes part
- * produces counts as given. While the first vector for a ticket is open, it is
- * next before any other.
+ * `next`: of the vectors that take part, in the order of the term in force
+ * (`inForce`), the ticket's or the default, or in an inner workflow in the
+ * order it declares, the first that applies and is open. The term composes,
+ * so each vector's source holds once every vector before it is closed or does
+ * not apply; one whose condition cannot be run holds up those after it
+ * (REQ-METHOD-006). While the first vector for a ticket is open, it is next
+ * before any other.
  *
- * @uses C7 C3 C4
+ * @uses C3 C4
  * @is REQ-ALG-006
  */
-import { firstReady } from "../kit/dependency_order.js"
 import type { Vector, Workflow } from "../graph/terms.js"
 import type { Snapshot } from "./facts.js"
-import { inForce, takesPart } from "./applies.js"
-import { closed, open } from "./open.js"
+import { applies, inForce, takesPart } from "./applies.js"
+import { open } from "./open.js"
 import type { WellFormed } from "./well_formed.js"
 
 /**
@@ -25,12 +24,8 @@ export function next(graph: WellFormed, snapshot: Snapshot, within: Workflow = g
   const top = within === graph.graph
   const taking = within.vectors.filter((v) => takesPart(graph, v, snapshot, top))
   const first = taking.find((v) => v.first === true)
-  if (first !== undefined && open(first, snapshot)) return first
-  // The governing graph is stepped on in the order of the term in force (REQ-METHOD-006).
-  return firstReady(
-    top ? inForce(graph, snapshot).flatMap((name) => taking.filter((v) => v.name === name)) : taking,
-    { needs: (v) => v.needs, produces: (v) => (v.produces === undefined ? [] : [v.produces]) },
-    (v) => open(v, snapshot),
-    (v) => closed(v, snapshot)
-  )
+  if (first !== undefined && open(graph, first, snapshot)) return first
+  const ordered = top ? inForce(graph, snapshot).flatMap((name) => taking.filter((v) => v.name === name)) : taking.filter((v) => v.first !== true)
+  const at = ordered.find((v) => applies(v, snapshot) === "cannot" || open(graph, v, snapshot))
+  return at === undefined || applies(at, snapshot) !== "yes" ? undefined : at
 }

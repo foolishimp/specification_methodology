@@ -12,7 +12,7 @@ REQ-FLOW-001 lists every effect a flow may have. A flow has no other.
 
 | Effect | Who | What |
 |---|---|---|
-| Write an asset | A working session | The asset its vector produces. Elsewhere in the workspace it does as it needs, and it may add a ticket to the backlog |
+| Write an asset | A working session | The assets its vector writes. Elsewhere in the workspace it does as it needs, and it may add a ticket to the backlog |
 | Write a verdict | An evaluating session | Its findings and its verdict, where the vector declares |
 | Write the set-up files | The framework | What REQ-FLOW-002 lists, once |
 | Start and end a session | The framework | It starts one with its brief, and ends one that runs longer than allowed |
@@ -409,7 +409,7 @@ Several tickets are active at once, up to a limit the user sets
 way takes the next ticket. Their work meets on main.
 
 1. Each time main is taken into a branch, `collides` is asked.
-2. The vector that produces each asset it returns is open, because no verdict
+2. Every vector that writes an asset it returns is open, because no verdict
    or answer was given on the merged content. The merged asset is judged
    first, as any asset that is already there (REQ-FLOW-005, step 1): by its
    checks, by its evaluation and, where the vector declares a decision, by the

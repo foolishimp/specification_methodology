@@ -10,7 +10,7 @@
  * the ticket's checkout with the content identities it was given on. Neither
  * answer runs the tests' run.sh. The run after it ends with the work done.
  *
- * @uses C14 C5 C6 C7
+ * @uses C14 C5 C6
  * @is REQ-VERIFY-002 REQ-FLOW-006
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs"
@@ -19,7 +19,8 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import { build, clean, fixturesLike, S1_FIXTURES, s1ToRequirements, temporary, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
 
 const RUN_SH = join("write-build", "work", "files", "build_tenants", "main", "tests", "run.sh")
-const ANSWER = join(".stdo-builder", "answers", "write-build.json")
+// The build records its answer at each node it writes; the code is its termination (D147).
+const ANSWER = join(".stdo-builder", "answers", "code.json")
 const CODE = join("build_tenants", "main", "code", "hello.sh")
 
 let ws: Workspace
@@ -87,7 +88,8 @@ describe("the answer runs no check (the ticket's item 2)", () => {
     expect(refused.code, refused.out).toBe(2)
     expect(answerAfterRefused).toBe(false)
     expect(tipAfterRefused).toBe(tipBefore)
-    expect(log.filter((e) => e.event === "answer written" && e.ticket === ticket && e.vector === "write-build")).toHaveLength(1)
+    // One answer, written at each node the build writes (D147).
+    expect(log.filter((e) => e.event === "answer written" && e.ticket === ticket && e.vector === "write-build").map((e) => e.path)).toEqual(["design", "tests", "code"].map((n) => join(".stdo-builder", "answers", `${n}.json`)))
   })
 
   it("the refused answer does not run the tests' run.sh", () => {

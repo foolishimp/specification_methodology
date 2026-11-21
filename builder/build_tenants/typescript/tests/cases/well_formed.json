@@ -10,36 +10,65 @@
     },
     {
       "covers": ["REQ-ALG-002 law 1", "REQ-ALG-002 acceptance 1"],
-      "says": "A vector needs an asset that no other vector produces and that is not declared given: refused, and there is no graph to traverse.",
+      "says": "A vector carries out no graph function of the registry, so it has no ends: refused, and there is no graph to traverse.",
       "given": {
         "graph": {
           "term": "workflow",
           "nodes": [
-            { "name": "in", "place": "in.md", "state": "written" },
+            { "name": "in", "place": "in.md", "state": "written", "given": true },
             { "name": "out", "place": "out", "state": "made" }
           ],
           "vectors": [
-            { "name": "make", "produces": "out", "needs": ["in"], "result": [], "checks": [{ "name": "out is there", "run": { "kind": "exists" } }], "function": { "term": "session" } }
+            { "name": "make", "result": [], "checks": [{ "name": "out is there", "run": { "kind": "exists" } }], "function": { "term": "session" } }
           ]
         },
         "registry": { "entries": [] }
       },
-      "expect": { "no": [{ "rule": "needs", "where": "vector 'make'" }] }
+      "expect": { "no": [{ "rule": "ends", "where": "vector 'make'" }] }
     },
     {
       "covers": ["REQ-ALG-002 acceptance 1"],
-      "says": "A vector needs an asset no node declares.",
+      "says": "A vector's graph function runs from a state to one before it, and so writes no node.",
       "given": {
         "graph": {
           "term": "workflow",
-          "nodes": [{ "name": "out", "place": "out", "state": "made" }],
+          "nodes": [
+            { "name": "in", "place": "in.md", "state": "written", "given": true },
+            { "name": "out", "place": "out", "state": "made" }
+          ],
           "vectors": [
-            { "name": "make", "produces": "out", "needs": ["elsewhere"], "result": [], "checks": [{ "name": "out is there", "run": { "kind": "exists" } }], "function": { "term": "session" } }
+            { "name": "make", "result": [], "checks": [{ "name": "out is there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "make" } }
           ]
         },
-        "registry": { "entries": [] }
+        "registry": {
+          "entries": [
+            { "name": "make", "source": "out", "termination": "in", "purpose": "Makes out.", "definition": { "term": "session" } }
+          ]
+        }
       },
-      "expect": { "no": [{ "rule": "needs", "where": "vector 'make'" }] }
+      "expect": { "no": [{ "rule": "ends", "where": "vector 'make'" }] }
+    },
+    {
+      "covers": ["REQ-ALG-002 acceptance 1"],
+      "says": "A vector's graph function runs from the ticket over a given node, which no graph function writes.",
+      "given": {
+        "graph": {
+          "term": "workflow",
+          "nodes": [
+            { "name": "in", "place": "in.md", "state": "written", "given": true },
+            { "name": "out", "place": "out", "state": "made" }
+          ],
+          "vectors": [
+            { "name": "make", "result": [], "checks": [{ "name": "out is there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "make" } }
+          ]
+        },
+        "registry": {
+          "entries": [
+            { "name": "make", "source": "the ticket", "termination": "out", "purpose": "Makes out.", "definition": { "term": "session" } }
+          ]
+        }
+      },
+      "expect": { "no": [{ "rule": "ends", "where": "vector 'make'" }] }
     },
     {
       "covers": ["REQ-ALG-002 acceptance 1"],
@@ -53,51 +82,16 @@
             { "name": "part", "place": "spec/part.md", "state": "made" }
           ],
           "vectors": [
-            { "name": "make", "produces": "part", "needs": ["spec", "specification"], "result": [], "checks": [{ "name": "part is there", "run": { "kind": "exists" } }], "function": { "term": "session" } }
+            { "name": "make", "result": [], "checks": [{ "name": "part is there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "make" } }
           ]
         },
-        "registry": { "entries": [] }
+        "registry": {
+          "entries": [
+            { "name": "make", "source": "specification", "termination": "part", "purpose": "Makes the part.", "definition": { "term": "session" } }
+          ]
+        }
       },
       "expect": { "no": [{ "rule": "places", "where": "nodes 'spec' and 'part'" }] }
-    },
-    {
-      "covers": ["REQ-ALG-002 acceptance 1"],
-      "says": "A node made of parts takes their places. That its places are theirs is no fault: well formed.",
-      "given": {
-        "graph": {
-          "term": "workflow",
-          "nodes": [
-            { "name": "design", "place": "d", "state": "says how", "given": true },
-            { "name": "code", "place": "c", "state": "runs", "given": true },
-            { "name": "build", "parts": ["design", "code"], "state": "the two, judged as one" }
-          ],
-          "vectors": [
-            { "name": "make-build", "produces": "build", "needs": [], "result": [], "checks": [{ "name": "the build is there", "run": { "kind": "exists" } }], "function": { "term": "session" } }
-          ]
-        },
-        "registry": { "entries": [] }
-      },
-      "expect": { "yes": true }
-    },
-    {
-      "covers": ["REQ-ALG-002 acceptance 1"],
-      "says": "A node whose place lies inside a part is refused, as inside any other node. The node made of that part is not named.",
-      "given": {
-        "graph": {
-          "term": "workflow",
-          "nodes": [
-            { "name": "design", "place": "d", "state": "says how", "given": true },
-            { "name": "code", "place": "c", "state": "runs", "given": true },
-            { "name": "inner", "place": "d/inner.md", "state": "kept", "given": true },
-            { "name": "build", "parts": ["design", "code"], "state": "the two, judged as one" }
-          ],
-          "vectors": [
-            { "name": "make-build", "produces": "build", "needs": [], "result": [], "checks": [{ "name": "the build is there", "run": { "kind": "exists" } }], "function": { "term": "session" } }
-          ]
-        },
-        "registry": { "entries": [] }
-      },
-      "expect": { "no": [{ "rule": "places", "where": "nodes 'design' and 'inner'" }] }
     },
     {
       "covers": ["REQ-ALG-002 acceptance 1"],
@@ -105,12 +99,18 @@
       "given": {
         "graph": {
           "term": "workflow",
-          "nodes": [{ "name": "out", "place": "out", "state": "made" }],
+          "nodes": [
+            { "name": "out", "place": "out", "state": "made" }
+          ],
           "vectors": [
-            { "name": "make", "produces": "out", "needs": [], "result": [], "checks": [{ "name": "out is good" }], "function": { "term": "session" } }
+            { "name": "make", "result": [], "checks": [{ "name": "out is good" }], "function": { "term": "reference", "name": "make" } }
           ]
         },
-        "registry": { "entries": [] }
+        "registry": {
+          "entries": [
+            { "name": "make", "source": "the ticket", "termination": "out", "purpose": "Makes out.", "definition": { "term": "session" } }
+          ]
+        }
       },
       "expect": { "no": [{ "rule": "checks", "where": "vectors[0].checks[0].run" }] }
     },
@@ -120,12 +120,18 @@
       "given": {
         "graph": {
           "term": "workflow",
-          "nodes": [{ "name": "out", "place": "out", "state": "made" }],
+          "nodes": [
+            { "name": "out", "place": "out", "state": "made" }
+          ],
           "vectors": [
-            { "name": "make", "produces": "out", "needs": [], "result": [], "checks": [{ "name": "out is good", "run": { "kind": "ask-a-model" } }], "function": { "term": "session" } }
+            { "name": "make", "result": [], "checks": [{ "name": "out is good", "run": { "kind": "ask-a-model" } }], "function": { "term": "reference", "name": "make" } }
           ]
         },
-        "registry": { "entries": [] }
+        "registry": {
+          "entries": [
+            { "name": "make", "source": "the ticket", "termination": "out", "purpose": "Makes out.", "definition": { "term": "session" } }
+          ]
+        }
       },
       "expect": { "no": [{ "rule": "checks", "where": "vectors[0].checks[0].run" }] }
     },
@@ -135,12 +141,18 @@
       "given": {
         "graph": {
           "term": "workflow",
-          "nodes": [{ "name": "out", "place": "out", "state": "made" }],
+          "nodes": [
+            { "name": "out", "place": "out", "state": "made" }
+          ],
           "vectors": [
-            { "name": "make", "produces": "out", "needs": [], "result": [], "checks": [{ "name": "out is there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "nowhere" } }
+            { "name": "make", "result": [], "checks": [{ "name": "out is there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "nowhere" } }
           ]
         },
-        "registry": { "entries": [{ "name": "somewhere", "needs": [], "produces": ["out"], "purpose": "Makes out.", "definition": { "term": "session" } }] }
+        "registry": {
+          "entries": [
+            { "name": "somewhere", "source": "the ticket", "termination": "out", "purpose": "Makes out.", "definition": { "term": "session" } }
+          ]
+        }
       },
       "expect": { "no": [{ "rule": "registry", "where": "reference 'nowhere'" }] }
     },
@@ -150,9 +162,11 @@
       "given": {
         "graph": {
           "term": "workflow",
-          "nodes": [{ "name": "out", "place": "out", "state": "made" }],
+          "nodes": [
+            { "name": "out", "place": "out", "state": "made" }
+          ],
           "vectors": [
-            { "name": "make", "produces": "out", "needs": [], "result": [], "checks": [{ "name": "out is there", "run": { "kind": "exists" } }], "function": { "term": "parallel", "terms": [{ "term": "session" }, { "term": "session" }] } }
+            { "name": "make", "result": [], "checks": [{ "name": "out is there", "run": { "kind": "exists" } }], "function": { "term": "parallel", "terms": [{ "term": "session" }, { "term": "session" }] } }
           ]
         },
         "registry": { "entries": [] }
@@ -165,7 +179,9 @@
       "given": {
         "graph": {
           "term": "workflow",
-          "nodes": [{ "name": "out", "place": "out", "state": "made", "colour": "blue" }],
+          "nodes": [
+            { "name": "out", "place": "out", "state": "made", "colour": "blue" }
+          ],
           "vectors": []
         },
         "registry": { "entries": [] }
@@ -180,32 +196,41 @@
           "term": "workflow",
           "nodes": [],
           "vectors": [
-            { "name": "place", "first": true, "needs": [], "result": [], "checks": [], "function": { "term": "session" } },
-            { "name": "place-again", "first": true, "needs": [], "result": [], "checks": [], "function": { "term": "session" } }
+            { "name": "place", "first": true, "result": [], "checks": [], "function": { "term": "reference", "name": "place" } },
+            { "name": "place-again", "first": true, "result": [], "checks": [], "function": { "term": "reference", "name": "place" } }
           ]
         },
-        "registry": { "entries": [] }
+        "registry": {
+          "entries": [
+            { "name": "place", "source": "the ticket", "termination": "the ticket", "purpose": "Inducts the ticket.", "definition": { "term": "session" } }
+          ]
+        }
       },
       "expect": { "no": [{ "rule": "first", "where": "vector 'place', vector 'place-again'" }] }
     },
     {
       "covers": ["REQ-ALG-002 acceptance 1"],
-      "says": "Two vectors each need what the other produces: a cycle of needs.",
+      "says": "The vectors of a graph with no default term, in the order declared, do not compose: one ends at a state the next does not start from.",
       "given": {
         "graph": {
           "term": "workflow",
           "nodes": [
-            { "name": "x", "place": "x", "state": "made" },
-            { "name": "y", "place": "y", "state": "made" }
+            { "name": "a", "place": "a", "state": "made" },
+            { "name": "b", "place": "b", "state": "made" }
           ],
           "vectors": [
-            { "name": "make-y", "produces": "y", "needs": ["x"], "result": [], "checks": [], "function": { "term": "session" } },
-            { "name": "make-x", "produces": "x", "needs": ["y"], "result": [], "checks": [], "function": { "term": "session" } }
+            { "name": "make-b", "result": [], "checks": [], "function": { "term": "reference", "name": "make-b" } },
+            { "name": "make-a", "result": [], "checks": [], "function": { "term": "reference", "name": "make-a" } }
           ]
         },
-        "registry": { "entries": [] }
+        "registry": {
+          "entries": [
+            { "name": "make-a", "source": "the ticket", "termination": "a", "purpose": "Makes a.", "definition": { "term": "session" } },
+            { "name": "make-b", "source": "a", "termination": "b", "purpose": "Makes b.", "definition": { "term": "session" } }
+          ]
+        }
       },
-      "expect": { "no": [{ "rule": "cycle", "where": "vector 'make-y'" }] }
+      "expect": { "no": [{ "rule": "terms", "where": "the vectors of the graph, its default term" }] }
     },
     {
       "covers": ["REQ-ALG-002 acceptance 1"],
@@ -213,14 +238,16 @@
       "given": {
         "graph": {
           "term": "workflow",
-          "nodes": [{ "name": "out", "place": "out", "state": "made" }],
+          "nodes": [
+            { "name": "out", "place": "out", "state": "made" }
+          ],
           "vectors": [
-            { "name": "make", "produces": "out", "needs": [], "result": [], "checks": [], "function": { "term": "reference", "name": "again" } }
+            { "name": "make", "result": [], "checks": [], "function": { "term": "reference", "name": "again" } }
           ]
         },
         "registry": {
           "entries": [
-            { "name": "again", "needs": [], "produces": ["out"], "purpose": "Does itself again.", "definition": { "term": "sequence", "terms": [{ "term": "session" }, { "term": "reference", "name": "again" }] } }
+            { "name": "again", "source": "the ticket", "termination": "out", "purpose": "Does itself again.", "definition": { "term": "sequence", "terms": [{ "term": "session" }, { "term": "reference", "name": "again" }] } }
           ]
         }
       },
@@ -228,13 +255,42 @@
     },
     {
       "covers": ["REQ-ALG-002 acceptance 1"],
-      "says": "Two registry entries have the same name.",
+      "says": "A graph function no vector carries out names a term that does not run between its two ends (T2): refused.",
       "given": {
-        "graph": { "term": "workflow", "nodes": [], "vectors": [] },
+        "graph": {
+          "term": "workflow",
+          "nodes": [
+            { "name": "a", "place": "a", "state": "made" },
+            { "name": "b", "place": "b", "state": "made" }
+          ],
+          "vectors": [
+            { "name": "a-it", "result": [], "checks": [], "function": { "term": "reference", "name": "a-it" } },
+            { "name": "b-it", "result": [], "checks": [], "function": { "term": "reference", "name": "b-it" } }
+          ]
+        },
         "registry": {
           "entries": [
-            { "name": "twice", "needs": [], "produces": [], "purpose": "One.", "definition": { "term": "session" } },
-            { "name": "twice", "needs": [], "produces": [], "purpose": "Two.", "definition": { "term": "session" } }
+            { "name": "a-it", "source": "the ticket", "termination": "a", "purpose": "Makes a.", "definition": { "term": "session" } },
+            { "name": "b-it", "source": "a", "termination": "b", "purpose": "Makes b.", "definition": { "term": "session" } },
+            { "name": "both", "source": "the ticket", "termination": "b", "purpose": "Makes a and b.", "definition": { "term": "reference", "name": "a-it" } }
+          ]
+        }
+      },
+      "expect": { "no": [{ "rule": "registry", "where": "registry entry 'both'" }] }
+    },
+    {
+      "covers": ["REQ-ALG-002 acceptance 1"],
+      "says": "Two registry entries have the same name.",
+      "given": {
+        "graph": {
+          "term": "workflow",
+          "nodes": [],
+          "vectors": []
+        },
+        "registry": {
+          "entries": [
+            { "name": "twice", "source": "the ticket", "termination": "the ticket", "purpose": "One.", "definition": { "term": "session" } },
+            { "name": "twice", "source": "the ticket", "termination": "the ticket", "purpose": "Two.", "definition": { "term": "session" } }
           ]
         }
       },
@@ -246,16 +302,19 @@
       "given": {
         "graph": {
           "term": "workflow",
-          "nodes": [{ "name": "a", "place": "a", "state": "made" }, { "name": "b", "place": "b", "state": "made" }],
+          "nodes": [
+            { "name": "a", "place": "a", "state": "made" },
+            { "name": "b", "place": "b", "state": "made" }
+          ],
           "vectors": [
-            { "name": "make-a", "produces": "a", "needs": [], "result": [], "checks": [], "function": { "term": "reference", "name": "inner", "enters": "a", "ends": "b" } },
-            { "name": "make-b", "produces": "b", "needs": ["a"], "result": [], "checks": [], "function": { "term": "reference", "name": "outer" } }
+            { "name": "make-a", "result": [], "checks": [], "function": { "term": "reference", "name": "inner", "enters": "a", "ends": "b" } },
+            { "name": "make-b", "result": [], "checks": [], "function": { "term": "reference", "name": "outer" } }
           ]
         },
         "registry": {
           "entries": [
-            { "name": "inner", "needs": [], "produces": ["a"], "purpose": "Makes a.", "definition": { "term": "session" } },
-            { "name": "outer", "needs": ["a"], "produces": ["b"], "purpose": "Makes b.", "definition": { "term": "sequence", "terms": [{ "term": "session" }, { "term": "reference", "name": "inner", "enters": "a", "ends": "b" }] } }
+            { "name": "inner", "source": "the ticket", "termination": "a", "purpose": "Makes a.", "definition": { "term": "session" } },
+            { "name": "outer", "source": "a", "termination": "b", "purpose": "Makes b.", "definition": { "term": "sequence", "terms": [{ "term": "session" }, { "term": "reference", "name": "inner", "enters": "a", "ends": "b" }] } }
           ]
         }
       },
@@ -267,12 +326,18 @@
       "given": {
         "graph": {
           "term": "workflow",
-          "nodes": [{ "name": "a", "place": "a", "state": "made" }],
+          "nodes": [
+            { "name": "a", "place": "a", "state": "made" }
+          ],
           "vectors": [
-            { "name": "make-a", "produces": "a", "needs": [], "result": [], "checks": [], "function": { "term": "reference", "name": "inner", "enters": "a" } }
+            { "name": "make-a", "result": [], "checks": [], "function": { "term": "reference", "name": "inner", "enters": "a" } }
           ]
         },
-        "registry": { "entries": [{ "name": "inner", "needs": [], "produces": ["a"], "purpose": "Makes a.", "definition": { "term": "session" } }] }
+        "registry": {
+          "entries": [
+            { "name": "inner", "source": "the ticket", "termination": "a", "purpose": "Makes a.", "definition": { "term": "session" } }
+          ]
+        }
       },
       "expect": { "no": [{ "rule": "terms", "where": "reference 'inner'" }] }
     },

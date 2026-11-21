@@ -178,7 +178,7 @@ describe("the design's checks (section 6)", () => {
   it("the globals of the platform are used only by the modules that own them", () => {
     says("src/flows/net.ts:8, uses the global fetch, which no module of the product uses")
   })
-  it("the set is the seventeen entries and the six named helpers, each carried out by one module of the kit", () => {
+  it("the set is the sixteen entries and the six named helpers, each carried out by one module of the kit", () => {
     says("src/kit:0, C5 is carried out by no module in the kit")
     says("src/kit:0, C17 is carried out by no module in the kit")
     for (const h of ["H1", "H2", "H3", "H4", "H5", "H6"]) says(`src/kit:0, ${h} is carried out by no module in the kit`)
@@ -219,9 +219,9 @@ describe("the design's checks (section 6)", () => {
 })
 
 describe("this tenant", () => {
-  it("breaks none of the design's checks, against seventeen entries and six helpers", () => {
+  it("breaks none of the design's checks, against sixteen entries and six helpers", () => {
     const got = run()
-    expect(got.stdout).toMatch(/against 17 entries, 6 helpers and \d+ requirements; no break\n$/)
+    expect(got.stdout).toMatch(/against 16 entries, 6 helpers and \d+ requirements; no break\n$/)
     expect(got.status).toBe(0)
   })
 })

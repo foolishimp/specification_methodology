@@ -5,7 +5,7 @@
  * specification and then the build, so the code step is the build's (REQ-METHOD-006). The user asks where the
  * work stands when the run ends, then starts a run.
  *
- * @uses C14 C5 C6 C7
+ * @uses C14 C5 C6
  * @is REQ-VERIFY-002 REQ-FLOW-005 REQ-ALG-008 REQ-METHOD-006
  */
 import { readFileSync } from "node:fs"

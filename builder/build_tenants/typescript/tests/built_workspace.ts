@@ -1,50 +1,59 @@
 /**
  * A snapshot of a workspace the method's graph has built and the user has
  * accepted, as the algorithms read it: every asset there, every check of every
- * vector but the first saying yes, and each verdict and answer given on the
- * identities its vector stands for (REQ-ALG-004). `changes` gives an asset
- * other content after they were given, or takes it away (null), so that what
- * stood for it no longer does. An asset made of parts has an identity made of
- * theirs. The first vector's facts are added by `inducted`, with the outcome
- * of the term's check worked out on the snapshot as `gather` works it out.
+ * vector but the first saying yes, and each verdict and answer recorded at each
+ * node its writer writes, for every node down to it, and read by each vector at
+ * its termination, as `step`, `answer` and `gather` record and read them
+ * (REQ-ALG-004, D147). `changes` gives an asset other content after they were
+ * given, or takes it away (null), so that what stood for it no longer does.
+ * The first vector's facts are added by `inducted`, with the outcome of the
+ * term's check worked out on the snapshot as `gather` works it out.
  *
  * @uses C3 C4 C5 C6 C14
  * @is REQ-METHOD-006 REQ-ALG-004 REQ-VERIFY-004
  */
 import { ASKED, TICKET, type BranchTicket, type Given, type Snapshot, type VectorFacts } from "../src/algorithms/facts.js"
-import { composes, isEntry, standingKeys } from "../src/algorithms/passes.js"
-import type { WellFormed } from "../src/algorithms/well_formed.js"
+import { composes, isEntry, recordOf, recordsOf, standingKeys } from "../src/algorithms/passes.js"
+import { placedOf, type WellFormed } from "../src/algorithms/well_formed.js"
 import { reference, sequence } from "../src/graph/terms.js"
 import { writeTerm } from "../src/graph/written.js"
 
-/** The identity of each asset, by node name: `<node>-1`, but where `changes` says otherwise; a node made of parts, theirs joined. */
+/** The identity of each asset, by node name: `<node>-1`, but where `changes` says otherwise. */
 function identitiesOf(graph: WellFormed, changes: Readonly<Record<string, string | null>>): Map<string, string> {
   const ids = new Map<string, string>()
   for (const n of graph.graph.nodes) {
-    if (n.parts !== undefined) continue
     const id = n.name in changes ? changes[n.name] : `${n.name}-1`
     if (id !== null && id !== undefined) ids.set(n.name, id)
-  }
-  for (const n of graph.graph.nodes) {
-    if (n.parts === undefined || !n.parts.some((p) => ids.has(p))) continue
-    ids.set(n.name, n.parts.map((p) => ids.get(p) ?? "").join("+"))
   }
   return ids
 }
 
-/** The workspace once built and accepted, and then changed by `changes`, with the ticket given. */
-export function built(graph: WellFormed, ticket: Snapshot["ticket"], changes: Readonly<Record<string, string | null>> = {}): Snapshot {
+/**
+ * The workspace once built by the vectors `by`, in order, by default every
+ * vector of the graph but the first, and accepted; then changed by `changes`,
+ * with the ticket given.
+ */
+export function built(graph: WellFormed, ticket: Snapshot["ticket"], changes: Readonly<Record<string, string | null>> = {}, by?: readonly string[]): Snapshot {
   const then = identitiesOf(graph, {})
   const now = identitiesOf(graph, changes)
   const was: Snapshot = { identities: then, ticket: "simplest", vectors: new Map() }
-  const parts = new Map(graph.graph.nodes.map((n) => [n.name, n.parts ?? [n.name]]))
+  const verdicts = new Map<string, Given>()
+  const answers = new Map<string, Given>()
+  for (const v of graph.graph.vectors.filter((x) => x.first !== true && (by === undefined || by.includes(x.name)))) {
+    for (const node of recordsOf(graph, v)) {
+      const given: Given = { says: "yes", on: new Map(standingKeys(graph, v, was, node).map((key) => [key, then.get(key) ?? ""])) }
+      if (v.evaluation !== undefined) verdicts.set(node, given)
+      if (v.decision !== undefined) answers.set(node, given)
+    }
+  }
   const vectors = new Map<string, VectorFacts>(graph.graph.vectors.filter((v) => v.first !== true).map((v) => {
-    const on = new Map(standingKeys(v, was).map((key) => [key, then.get(key) ?? ""]))
-    const there = (parts.get(v.produces ?? "") ?? []).every((p) => now.has(p))
+    const there = placedOf(graph, v).writes.every((n) => now.has(n))
+    const verdict = v.evaluation === undefined ? undefined : verdicts.get(recordOf(graph, v))
+    const answer = v.decision === undefined ? undefined : answers.get(recordOf(graph, v))
     return [v.name, {
       checks: new Map(v.checks.map((c) => [c.name, { result: c.run.kind === "exists" && !there ? "no" : "yes" }])),
-      ...(v.evaluation === undefined ? {} : { verdict: { says: "yes", on } }),
-      ...(v.decision === undefined ? {} : { answer: { says: "yes", on } })
+      ...(verdict === undefined ? {} : { verdict }),
+      ...(answer === undefined ? {} : { answer })
     } satisfies VectorFacts]
   }))
   return { identities: now, ticket, vectors }
@@ -63,7 +72,7 @@ export function acceptedOn(graph: WellFormed, s: Snapshot): Snapshot {
     ...s,
     vectors: new Map([...s.vectors].map(([name, f]) => {
       const v = graph.graph.vectors.find((x) => x.name === name)
-      if (v === undefined || !isEntry(v, s)) return [name, f]
+      if (v === undefined || !isEntry(graph, v, s)) return [name, f]
       return [name, { ...f, ...(f.answer === undefined ? {} : { answer: give(f.answer) }), ...(f.verdict === undefined ? {} : { verdict: give(f.verdict) }) }]
     }))
   }

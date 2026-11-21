@@ -16,7 +16,7 @@
  * The sample's names are put together when the test runs, so that this file
  * names no requirement Builder does not have.
  *
- * @uses C14 C5 C6 C7
+ * @uses C14 C5 C6
  * @is REQ-VERIFY-002 REQ-METHOD-005
  */
 import { readFileSync, writeFileSync } from "node:fs"

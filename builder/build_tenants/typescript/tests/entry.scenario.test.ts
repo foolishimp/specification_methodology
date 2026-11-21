@@ -5,7 +5,7 @@
  * the ticket enters at the intent. The induction does not close, the user is not asked
  * to confirm it, nothing is built and the ticket is not merged as done.
  *
- * @uses C14 C5 C6 C7
+ * @uses C14 C5 C6
  * @is REQ-VERIFY-002 REQ-FLOW-004 REQ-FLOW-005 REQ-METHOD-006
  */
 import { join } from "node:path"

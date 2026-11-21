@@ -20,14 +20,14 @@ import { TICKET, type Board, type BranchTicket, type Given, type LogEntry, type 
 import { identity } from "../src/algorithms/identity.js"
 import { next } from "../src/algorithms/next.js"
 import { changed, open } from "../src/algorithms/open.js"
-import { composes, inducting, passes, readsFor, TERM, type Outcome } from "../src/algorithms/passes.js"
+import { asksUser, composes, inducting, passes, readsFor, TERM, type Outcome } from "../src/algorithms/passes.js"
 import { progress } from "../src/algorithms/progress.js"
 import { logStep, startOfLog, stands, type TicketView } from "../src/algorithms/stands.js"
 import { take_up } from "../src/algorithms/take_up.js"
 import { trespass, type FrameworkPlaces } from "../src/algorithms/trespass.js"
 import { well_formed, type WellFormed } from "../src/algorithms/well_formed.js"
 import type { Node, Vector, Workflow } from "../src/graph/terms.js"
-import { vectorsOf } from "../src/graph/walk.js"
+import { inPlace, vectorsOf } from "../src/graph/walk.js"
 import { acceptedOn, built, inducted } from "./built_workspace.js"
 
 type J = any
@@ -141,9 +141,9 @@ const adapters: Record<string, Adapter> = {
   passes: {
     prepare: (g) => {
       const graph = fixture(g.fixture)
-      return { vector: vectorOf(graph, g.vector), snapshot: snapshotOf(g.snapshot) }
+      return { graph, vector: vectorOf(graph, g.vector), snapshot: snapshotOf(g.snapshot) }
     },
-    call: ({ vector, snapshot }) => passes(vector, snapshot),
+    call: ({ graph, vector, snapshot }) => passes(graph, vector, snapshot),
     compare: (actual, expected) => {
       expect(actual.result).toBe(expected.result)
       expect(actual.outcomes).toHaveLength(expected.outcomes.length)
@@ -153,15 +153,15 @@ const adapters: Record<string, Adapter> = {
   open: {
     prepare: (g) => {
       const graph = fixture(g.fixture)
-      return { vector: vectorOf(graph, g.vector), snapshot: snapshotOf(g.snapshot) }
+      return { graph, vector: vectorOf(graph, g.vector), snapshot: snapshotOf(g.snapshot) }
     },
-    call: ({ vector, snapshot }) => ({ open: open(vector, snapshot), changed: changed(vector, snapshot) }),
+    call: ({ graph, vector, snapshot }) => ({ open: open(graph, vector, snapshot), changed: changed(graph, vector, snapshot) }),
     compare: equal
   },
   next: {
     prepare: (g) => {
       const graph = fixture(g.fixture)
-      const within = g.within === undefined ? graph.graph : (vectorOf(graph, g.within).function as Workflow)
+      const within = g.within === undefined ? graph.graph : (inPlace(vectorOf(graph, g.within).function, graph.registry).find((t) => t.term === "workflow") as Workflow)
       return { graph, within, snapshot: snapshotOf(g.snapshot) }
     },
     call: ({ graph, within, snapshot }) => next(graph, snapshot, within)?.name ?? null,
@@ -310,60 +310,61 @@ describe("REQ-METHOD-006 the ticket's term is well formed, as the first vector's
     expect(composes(method, on(seq("write-specification", "write-design"), "intent", "design"), empty())).toEqual({ result: "yes" })
   })
 
-  it("a term with a gap: the requirements and then the code; the intent and then the design; the requirements, the design and the code", () => {
-    expect(composes(method, on(seq("write-requirements", "write-code"), "requirements"), whole("requirements"))).toEqual(no("the work runs from requirements to code, and no entry of the term produces design and tests"))
-    expect(composes(method, on(seq("write-intent", "write-design"), "intent", "design"), whole("intent"))).toEqual(no("the work runs from intent to design, and no entry of the term produces product and requirements"))
-    expect(composes(method, on(seq("write-requirements", "write-design", "write-code"), "requirements"), whole("requirements"))).toEqual(no("the work runs from requirements to code, and no entry of the term produces tests"))
+  // Every finding of a term that does not compose names one entry's termination and the next one's source, or the work's ends and the term's (T3).
+  it("a term that does not compose: the requirements and then the code; the intent and then the design; the requirements, the design and the code", () => {
+    expect(composes(method, on(seq("write-requirements", "write-code"), "requirements"), whole("requirements"))).toEqual(no("write-requirements ends at requirements, and write-code starts from tests"))
+    expect(composes(method, on(seq("write-intent", "write-design"), "intent", "design"), whole("intent"))).toEqual(no("write-intent ends at intent, and write-design starts from requirements"))
+    expect(composes(method, on(seq("write-requirements", "write-design", "write-code"), "requirements"), whole("requirements"))).toEqual(no("write-design ends at design, and write-code starts from tests"))
   })
-  it("a term out of the graph's order: the code before the tests, the code before the intent, the build before the specification", () => {
-    expect(composes(method, on(seq("write-code", "write-tests"), "tests"), whole("tests"))).toEqual(no("the term takes write-code before write-tests, but the graph has tests before code"))
-    expect(composes(method, on(seq("write-build", "write-specification")), empty())).toEqual(no("the term takes write-build before write-specification, but the graph has intent before code"))
+  it("a term out of the graph's order does not compose: the code before the tests, the build before the specification, the code before the intent", () => {
+    expect(composes(method, on(seq("write-code", "write-tests"), "tests"), whole("tests"))).toEqual(no(
+      "write-code ends at code, and write-tests starts from design; the work enters at tests, so it starts from design, and write-code starts from tests; the work ends at code, and write-tests ends at tests"
+    ))
+    expect(composes(method, on(seq("write-build", "write-specification")), empty())).toEqual(no(
+      "write-build ends at code, and write-specification starts from the ticket; the work enters at intent, so it starts from the ticket, and write-build starts from requirements; the work ends at code, and write-specification ends at requirements"
+    ))
     expect(composes(method, on(seq("write-code", "write-intent")), whole("intent")).found).toBe(
-      "the work runs from intent to code, and no entry of the term produces product, requirements, design and tests; the term takes write-code before write-intent, but the graph has intent before code"
+      "write-code ends at code, and write-intent starts from the ticket; the work enters at intent, so it starts from the ticket, and write-code starts from tests; the work ends at code, and write-intent ends at intent"
     )
   })
-  it("enters and ends are held to the whole term: a work that enters after it ends, and an entry that produces past where it ends", () => {
-    expect(composes(method, on(seq("write-code", "write-requirements"), "code", "requirements"), whole("code"))).toEqual(no("the work enters at code, which comes after requirements, where it ends"))
-    expect(composes(method, on(seq("write-code", "write-intent"), "code", "intent"), whole("code"))).toEqual(no("the work enters at code, which comes after intent, where it ends"))
-    expect(composes(method, on(seq("write-code", "write-tests"), "code", "tests"), whole("code"))).toEqual(no("the work enters at code, which comes after tests, where it ends"))
-    expect(composes(method, on(seq("write-specification", "write-build"), "intent", "design"), empty())).toEqual(no("write-build produces tests and code, outside the work from intent to design"))
-    expect(composes(method, on(seq("write-build"), "tests"), whole("tests", { tests: null, code: null }))).toEqual(no("write-build produces design, outside the work from tests to code"))
+  it("enters and ends are held to the whole term: a work that enters after it ends, a term that ends past where the work ends, and one that starts below where it starts", () => {
+    expect(composes(method, on(seq("write-code", "write-requirements"), "code", "requirements"), whole("code"))).toEqual(no("the work enters at code, which comes after requirements, where it ends; write-code ends at code, and write-requirements starts from product"))
+    expect(composes(method, on(seq("write-code", "write-intent"), "code", "intent"), whole("code"))).toEqual(no("the work enters at code, which comes after intent, where it ends; write-code ends at code, and write-intent starts from the ticket"))
+    expect(composes(method, on(seq("write-code", "write-tests"), "code", "tests"), whole("code"))).toEqual(no("the work enters at code, which comes after tests, where it ends; write-code ends at code, and write-tests starts from design"))
+    expect(composes(method, on(seq("write-specification", "write-build"), "intent", "design"), empty())).toEqual(no("the work ends at design, and write-build ends at code"))
+    expect(composes(method, on(seq("write-build"), "tests"), whole("tests", { tests: null, code: null }))).toEqual(no("the work enters at tests, so it starts from design, and write-build starts from requirements"))
   })
   it("no clipping: the specification ending at the product definition, and a term that stops short of where the work ends", () => {
-    expect(composes(method, on(seq("write-specification"), "intent", "product"), empty())).toEqual(no("write-specification produces requirements, outside the work from intent to product"))
-    expect(composes(method, on(seq("write-specification")), empty())).toEqual(no("the work runs from intent to code, and no entry of the term produces design, tests and code"))
+    expect(composes(method, on(seq("write-specification"), "intent", "product"), empty())).toEqual(no("the work ends at product, and write-specification ends at requirements"))
+    expect(composes(method, on(seq("write-specification")), empty())).toEqual(no("the work ends at code, and write-specification ends at requirements"))
   })
-  it("a node produced twice: no", () => {
-    expect(composes(method, on(seq("write-intent", "write-intent", "write-product"), "intent", "product"), empty())).toEqual(no("intent is produced more than once, by write-intent and write-intent"))
+  it("a node written twice does not compose: no", () => {
+    expect(composes(method, on(seq("write-intent", "write-intent", "write-product"), "intent", "product"), empty())).toEqual(no("write-intent ends at intent, and write-intent starts from the ticket"))
   })
   it("a term that begins below the node the ticket enters at: no", () => {
-    // The ticket enters at the requirements, so their answer stands for the ticket as well, and this ticket's is new.
-    expect(composes(method, on(seq("write-code"), "requirements"), whole("requirements"))).toEqual(no(
-      "the work runs from requirements to code, and no entry of the term produces requirements, design and tests; write-code needs requirements, which the user has not accepted as it now stands; enter at requirements"
-    ))
+    expect(composes(method, on(seq("write-code"), "requirements"), whole("requirements"))).toEqual(no("the work enters at requirements, so it starts from product, and write-code starts from tests"))
   })
-  it("a ticket entering at a node made of parts: no", () => {
-    expect(composes(method, on(seq("write-specification", "write-build"), "specification"), empty()).found).toBe("specification is made of parts; the work enters at one of them")
+  it("a ticket entering at a node the graph does not have: no", () => {
+    expect(composes(method, on(seq("write-specification", "write-build"), "specification"), empty()).found).toBe("no node of the graph is specification")
   })
 
   it("rule (b): the design is not written before the requirements are accepted; a finding names the node to enter at", () => {
     const term = on(seq("write-design", "write-tests", "write-code"), "design")
-    expect(composes(method, term, whole("design", { requirements: "requirements-2" }))).toEqual(no("write-design needs requirements, which the user has not accepted as it now stands; enter at requirements"))
-    expect(composes(method, on(seq("write-build"), "design"), whole("design", { requirements: "requirements-2" }))).toEqual(no("write-build needs requirements, which the user has not accepted as it now stands; enter at requirements"))
-    expect(composes(method, on(seq("write-design"), "design", "design"), empty("design"))).toEqual(no("write-design needs requirements, which is not in the workspace; enter at requirements"))
+    expect(composes(method, term, whole("design", { requirements: "requirements-2" }))).toEqual(no("the work starts from requirements, which does not hold: the user has not accepted requirements as it now stands; enter at requirements"))
+    expect(composes(method, on(seq("write-build"), "design"), whole("design", { requirements: "requirements-2" }))).toEqual(no("the work starts from requirements, which does not hold: the user has not accepted requirements as it now stands; enter at requirements"))
+    expect(composes(method, on(seq("write-design"), "design", "design"), empty("design"))).toEqual(no("the work starts from requirements, which does not hold: intent is not in the workspace; enter at intent"))
     expect(composes(method, term, whole("design"))).toEqual({ result: "yes" })
   })
-  it("rule (b): presence is not enough; the code alone needs tests whose verdict stands, and the earliest need that does not stand is where to enter", () => {
-    expect(composes(method, on(seq("write-code"), "code"), whole("code", { tests: "tests-2" }))).toEqual(no("write-code needs tests, for which no verdict of yes stands as it now is; enter at tests"))
+  it("rule (b): presence is not enough; the code alone starts from tests whose verdict stands, and the earliest vector below that does not pass is where to enter", () => {
+    expect(composes(method, on(seq("write-code"), "code"), whole("code", { tests: "tests-2" }))).toEqual(no("the work starts from tests, which does not hold: no verdict of yes stands for tests as it now is; enter at tests"))
     expect(composes(method, on(seq("write-code"), "code"), whole("code", { requirements: "requirements-2", tests: "tests-2" }))).toEqual(no(
-      // The design's verdict was given on the requirements as they were, so it no longer stands either.
-      "write-code needs requirements, which the user has not accepted as it now stands; write-code needs design, for which no verdict of yes stands as it now is; write-code needs tests, for which no verdict of yes stands as it now is; enter at requirements"
+      "the work starts from tests, which does not hold: the user has not accepted requirements as it now stands; enter at requirements"
     ))
   })
-  it("rule (b) holds every entry: the tests and then the code, the design changed after its acceptance; the code needs it and the term does not produce it", () => {
+  it("rule (b) holds every node down to the source: the tests and then the code, the design changed after its acceptance", () => {
     const term = on(seq("write-tests", "write-code"), "tests")
-    expect(composes(method, term, whole("tests", { design: "design-2" }))).toEqual(no("write-code needs design, for which no verdict of yes stands as it now is; enter at design"))
-    expect(readsFor(method, term.get("term")).map((v) => v.name)).toContain("write-design")
+    expect(composes(method, term, whole("tests", { design: "design-2" }))).toEqual(no("the work starts from design, which does not hold: no verdict of yes stands for design as it now is; enter at design"))
+    expect(readsFor(method, term).map((v) => v.name)).toContain("write-design")
   })
   it("rule (b) holds every entry: the same term, the design standing: yes", () => {
     expect(composes(method, on(seq("write-tests", "write-code"), "tests"), whole("tests"))).toEqual({ result: "yes" })
@@ -390,15 +391,15 @@ describe("REQ-METHOD-006 the ticket's term is well formed, as the first vector's
   const toRequirements = (identity = "t1"): Snapshot =>
     confirmedOn(acceptedOn(method, built(method, ticket("intent"), { design: null, tests: null, code: null })), identity)
 
-  it("an induction entry counts as producing every node of its stretch: the four entries to the design and the specification then the build's stretch: yes", () => {
+  it("an induction entry runs from the state above its stretch to the stretch's end: the entries to the requirements and then the stretch from the design, and the specification then the same stretch: yes", () => {
     expect(composes(method, on(of(...FOUR, induct("design", "code"))), empty())).toEqual({ result: "yes" })
     expect(composes(method, on(of("write-specification", induct("design", "code"))), empty())).toEqual({ result: "yes" })
     expect(composes(method, on(of(induct("intent", "product"), "write-requirements"), "intent", "requirements"), empty())).toEqual({ result: "yes" })
   })
   it("an induction entry is held to the law as any entry: a gap, a node twice, and a stretch past where the work ends", () => {
-    expect(composes(method, on(of("write-intent", "write-product", induct("design", "code"))), empty())).toEqual(no("the work runs from intent to code, and no entry of the term produces requirements"))
-    expect(composes(method, on(of(...FOUR, induct("requirements", "code"))), empty())).toEqual(no("requirements is produced more than once, by write-requirements and induct-ticket"))
-    expect(composes(method, on(of("write-specification", induct("design", "code")), "intent", "design"), empty())).toEqual(no("induct-ticket produces tests and code, outside the work from intent to design"))
+    expect(composes(method, on(of("write-intent", "write-product", induct("design", "code"))), empty())).toEqual(no("write-product ends at product, and induct-ticket starts from requirements"))
+    expect(composes(method, on(of(...FOUR, induct("requirements", "code"))), empty())).toEqual(no("write-requirements ends at requirements, and induct-ticket starts from product"))
+    expect(composes(method, on(of("write-specification", induct("design", "code")), "intent", "design"), empty())).toEqual(no("the work ends at design, and induct-ticket ends at code"))
   })
   it("acceptance 13: the induction without a stretch, a stretch on another entry, a stretch over the whole work and one that is no stretch of the graph: no", () => {
     expect(composes(method, on(seq("induct-ticket", "write-specification", "write-build")), empty()).found).toMatch(
@@ -438,20 +439,34 @@ describe("REQ-METHOD-006 the ticket's term is well formed, as the first vector's
   })
   it("substitution: a term in the entry's place that breaks the law on the stretch is a no, with its finding", () => {
     const confirmed = was(on(of(...FOUR, induct("design", "code"))))
-    expect(composes(method, on(of(...FOUR, "write-design", "write-code")), toRequirements("t0"), confirmed)).toEqual(no("the work runs from design to code, and no entry of the term produces tests; write-code needs tests, which is not in the workspace; enter at tests"))
-    expect(composes(method, on(of(...FOUR, "write-code", "write-design", "write-tests")), toRequirements("t0"), confirmed).found).toMatch(/^the term takes write-code before write-design/)
+    expect(composes(method, on(of(...FOUR, "write-design", "write-code")), toRequirements("t0"), confirmed)).toEqual(no("write-design ends at design, and write-code starts from tests"))
+    expect(composes(method, on(of(...FOUR, "write-code", "write-design", "write-tests")), toRequirements("t0"), confirmed).found).toMatch(/^write-code ends at code, and write-design starts from requirements/)
   })
-  it("substitution: a new term that changes anything else of the confirmed term, or another field of the ticket, is refused", () => {
+  it("substitution: a new term that changes anything else of the confirmed term is refused", () => {
     const confirmed = was(on(of(...FOUR, induct("design", "code"))))
     const refused = no("the term is not the one the user confirmed with the induction entry over design to code alone replaced")
     expect(composes(method, on(of("write-specification", "write-build")), toRequirements("t0"), confirmed)).toEqual(refused)
     expect(composes(method, on(of("write-intent", "write-product", "write-build")), toRequirements("t0"), confirmed)).toEqual(refused)
-    // A changed line moves the ticket's identity without its term, so the entries before are judged on the ticket as confirmed.
+  })
+  it("D148: a line other than the term changed while an induction entry waits: the change is the user's, so the term is held to the whole ticket's law, bound to no stretch, and the user is asked again", () => {
+    const confirmed = was(new Map([...on(of(...FOUR, induct("design", "code"))), ["kind", "feature"]]))
     const moved = toRequirements("t0")
     const now: Snapshot = moved.ticket === "simplest" ? moved : { ...moved, ticket: { ...moved.ticket, asked: "a2" } }
-    expect(composes(method, new Map([...on(of(...FOUR, "write-build")), ["kind", "fault"]]), now, was(new Map([...confirmed.fields, ["kind", "feature"]])))).toEqual(
-      no("the ticket's kind changed since the user confirmed its induction; at an induction entry only the term changes")
-    )
+    const fields = new Map([...on(of(...FOUR, "write-build")), ["kind", "fault"]])
+    expect(composes(method, fields, now, confirmed)).toEqual({ result: "yes" })
+    expect(inducting(method, fields, now, confirmed)).toBeUndefined()
+    expect(composes(method, new Map([...fields, ["term", of(...FOUR, "write-design", "write-code")]]), now, confirmed)).toEqual(no("write-design ends at design, and write-code starts from tests"))
+    // The confirmation was given on the ticket as it was, so it no longer stands, and the user is asked on the ticket as it now is.
+    const v = vectorOf(method, "induct-ticket")
+    const asked: Snapshot = { ...now, vectors: new Map([...now.vectors].map(([n, f]) => [n, n === v.name ? { ...f, composes: composes(method, fields, now, confirmed) } : f])) }
+    expect(asksUser(method, v, asked)).toBe(true)
+    // Where the induction entry is the term's first, no acceptance before it stands on the ticket without its term (D141), so this rule alone holds the edit to the whole ticket.
+    const firstConfirmed = was(new Map([...on(of(induct("intent", "product"), "write-requirements"), "intent", "requirements"), ["kind", "feature"]]))
+    const bare = confirmedOn(empty(), "t0")
+    const edited: Snapshot = bare.ticket === "simplest" ? bare : { ...bare, ticket: { ...bare.ticket, asked: "a2" } }
+    const written = new Map([...on(of("write-intent", "write-product", "write-requirements"), "intent", "requirements"), ["kind", "fault"]])
+    expect(inducting(method, written, edited, firstConfirmed)).toBeUndefined()
+    expect(composes(method, written, edited, firstConfirmed)).toEqual({ result: "yes" })
   })
   it("substitution: an induction entry in the entry's place only over a stretch strictly smaller than the one it fills", () => {
     const confirmed = was(on(of(...FOUR, induct("design", "code"))))
@@ -471,7 +486,7 @@ describe("REQ-METHOD-006 the ticket's term is well formed, as the first vector's
       composes: composes(method, on(seq("write-everything")), empty()),
       answer: { says: "yes", on: new Map([["the ticket", "t1"]]) }
     }
-    const got = passes(v, { identities: new Map(), ticket: { path: "tickets/active/261121-a.md", identity: "t1", enters: "intent" }, vectors: new Map([["induct-ticket", facts]]) })
+    const got = passes(method, v, { identities: new Map(), ticket: { path: "tickets/active/261121-a.md", identity: "t1", enters: "intent" }, vectors: new Map([["induct-ticket", facts]]) })
     expect(got.result).toBe("no")
     expect(got.outcomes.filter((o) => o.result !== "yes")).toEqual([{ source: "check", name: TERM, result: "no", found: "write-everything is not in the registry" }])
   })

@@ -7,7 +7,7 @@
  * build cannot close, and names where what the last working session printed
  * is kept; the words are there.
  *
- * @uses C14 C5 C6 C7
+ * @uses C14 C5 C6
  * @is REQ-FLOW-005 REQ-ALG-007
  */
 import { readFileSync, rmSync } from "node:fs"
@@ -39,7 +39,7 @@ afterAll(clean)
 describe("REQ-FLOW-005 a working session needs a change it may not make", () => {
   it("its packet tells it to say so in what it prints and to stop without writing its asset", () => {
     const brief = readFileSync(ws.checkout(ticket, ".stdo-builder", "local", "briefs", "write-build.work.md"), "utf8")
-    expect(brief).toContain("- stop: where the work needs a change this session may not make, say what change and why in what you print, and stop without writing build_tenants/main/design, build_tenants/main/tests, build_tenants/main/code.")
+    expect(brief).toContain("- stop: where the work needs a change this session may not make, say what change and why in what you print, and stop without writing build_tenants/main/design, build_tenants/main/tests and build_tenants/main/code.")
     expect(brief).not.toContain("backlog that says what and why")
   })
 

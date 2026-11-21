@@ -11,7 +11,7 @@
  * Either way the next run merges the ticket as done, and the event log has
  * lost no entry.
  *
- * @uses C14 C5 C6 C7
+ * @uses C14 C5 C6
  * @is REQ-VERIFY-002 REQ-FLOW-001 REQ-FLOW-008
  */
 import { execFileSync } from "node:child_process"

@@ -10,7 +10,7 @@
  * REQ-FLOW-005 step 3: the framework puts nothing back, and the next run goes
  * on from the workspace as it is.
  *
- * @uses C14 C5 C6 C7
+ * @uses C14 C5 C6
  * @is REQ-VERIFY-002 REQ-ALG-008 REQ-FLOW-005
  */
 import { appendFileSync, readFileSync, writeFileSync } from "node:fs"

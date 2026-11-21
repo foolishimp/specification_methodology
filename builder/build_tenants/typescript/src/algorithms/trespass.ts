@@ -20,7 +20,7 @@ import { difference, paths } from "../kit/map_difference.js"
 import { covers } from "../kit/place_containment.js"
 import { pathsOf, type Vector } from "../graph/terms.js"
 import { nodesOf, vectorsOf } from "../graph/walk.js"
-import type { WellFormed } from "./well_formed.js"
+import { placedOf, type WellFormed } from "./well_formed.js"
 
 /** The places the definition file names for the framework's files and the ticket lanes. */
 export interface FrameworkPlaces {
@@ -56,7 +56,7 @@ export const TOP_IGNORE = ".gitignore"
 /**
  * The places a session must not change in one folder, beside the tickets: the
  * files the framework and the definition file name, every asset the vector
- * does not produce and every verdict; and those it may write beside its own
+ * does not write and every verdict; and those it may write beside its own
  * asset, the findings and verdict of an evaluating session, or the top
  * `.gitignore` for a working session. `trespass` and `brief` both take them
  * from here, so a session that keeps to its brief does not trespass (D88,
@@ -70,10 +70,10 @@ export function guarded(
   side: "checkout" | "main" = "checkout"
 ): { readonly fixed: readonly string[]; readonly free: readonly string[] } {
   const onMain = side === "main"
-  // A working session may write its own asset; where that asset is made of parts, each of them (REQ-GRAPH-003). A node made of parts adds no place of its own.
-  const own = new Set([vector.produces, ...(vector.holds ?? [])])
+  // A working session may write each node its vector writes.
+  const own = new Set(placedOf(graph, vector).writes)
   const assets = nodesOf(graph.graph, graph.registry)
-    .filter((n) => n.parts === undefined && (onMain || kind === "evaluation" || !own.has(n.name)))
+    .filter((n) => onMain || kind === "evaluation" || !own.has(n.name))
     .flatMap(pathsOf)
   const verdicts = vectorsOf(graph.graph, graph.registry).flatMap((v) => (v.evaluation === undefined ? [] : [v.evaluation.verdict]))
   return {

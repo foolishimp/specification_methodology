@@ -6,7 +6,7 @@
  * verdict was given on the first design and must not stand for the new one,
  * so the design's vector stays open and the run stops on it.
  *
- * @uses C14 C5 C6 C7
+ * @uses C14 C5 C6
  * @is REQ-VERIFY-002 REQ-ALG-004 REQ-FLOW-005
  */
 import { rmSync } from "node:fs"
