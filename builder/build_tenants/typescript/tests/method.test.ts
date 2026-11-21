@@ -15,6 +15,8 @@ import { homedir } from "node:os"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { describe, expect, it } from "vitest"
+import { next } from "../src/algorithms/next.js"
+import { composes } from "../src/algorithms/passes.js"
 import { well_formed } from "../src/algorithms/well_formed.js"
 import { definitionOf } from "../src/flows/setup.js"
 import { placesNamedIn } from "../src/flows/workspace.js"
@@ -22,6 +24,7 @@ import { pathsOf, type Vector } from "../src/graph/terms.js"
 import { RELEASE } from "../src/library/library.js"
 import { nodesOf } from "../src/graph/walk.js"
 import { readGraph, writeGraph } from "../src/graph/written.js"
+import { built, fieldsOf, inducted } from "./built_workspace.js"
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..")
 const graphText = readFileSync(join(root, "src", "method", "graph.json"), "utf8")
@@ -97,9 +100,25 @@ describe("REQ-METHOD-003 what is wanted is agreed before it is designed", () => 
   it("the specification, and each of the intent, the product definition and the requirements, end in the user's decision, asked whatever the ticket says", () => {
     for (const name of ["write-specification", "write-intent", "write-product", "write-requirements"]) expect(vector(name).decision, name).toEqual({})
   })
-  it("the design and the build need the requirements, so neither runs before the user has accepted them", () => {
-    expect(vector("write-design").needs).toContain("requirements")
-    expect(vector("write-build").needs).toContain("requirements")
+  it("neither the design nor the build runs before the user has accepted the requirements as they stand: on a built product whose requirements changed after the answer, no term enters below them and `next` gives neither", () => {
+    const placed = well_formed(graphText, registryText, placesNamedIn(definitionOf("Hello", "hello", RELEASE, undefined)))
+    if (!("yes" in placed)) throw new Error(JSON.stringify(placed.no))
+    const graph = placed.yes
+    const ticket = (enters: string) => ({ path: ".ai-workspace/tickets/active/261121-a.md", identity: "t1", enters })
+    const changed = (enters: string) => built(graph, ticket(enters), { requirements: "requirements-2" })
+    const below = (name: string | undefined) => ["write-design", "write-build"].includes(name ?? "")
+    for (const term of [["write-design", "write-tests", "write-code"], ["write-build"]]) {
+      const got = composes(graph, fieldsOf(term, "design", "code"), changed("design"))
+      expect(got.result, term.join(" ")).toBe("no")
+      expect(got.found, term.join(" ")).toContain("enter at requirements")
+      expect(next(graph, inducted(graph, changed("design"), term, "design", "code"))?.name, term.join(" ")).toBe("induct-ticket")
+    }
+    // Entering at the requirements, or with no ticket, the requirements are asked for again first.
+    expect(next(graph, inducted(graph, changed("requirements"), ["write-requirements", "write-build"], "requirements", "code"))?.name).toBe("write-requirements")
+    expect(below(next(graph, built(graph, "simplest", { requirements: "requirements-2" }))?.name)).toBe(false)
+    expect(next(graph, built(graph, "simplest", { requirements: "requirements-2" }))?.name).toBe("write-requirements")
+    // Once the user accepts them as they stand, the same term composes and the design is next.
+    expect(next(graph, inducted(graph, built(graph, ticket("design")), ["write-design", "write-tests", "write-code"], "design", "code"))?.name).toBe("write-design")
   })
 })
 
@@ -140,7 +159,7 @@ describe("REQ-METHOD-006 induction chooses the graph functions", () => {
       expect(v.function, v.name).toEqual({ term: "reference", name: v.name })
       const entry = entryOf(v.name)
       expect(entry?.needs, v.name).toEqual(v.needs.length === 0 ? ["the ticket"] : v.needs)
-      if (v.first !== true) expect(entry?.produces, v.name).toEqual([v.produces])
+      expect(entry?.produces, v.name).toEqual([v.first === true ? "the ticket" : v.produces])
     }
   })
 
@@ -156,6 +175,15 @@ describe("REQ-METHOD-006 induction chooses the graph functions", () => {
       expect(v.condition, v.name).toBeUndefined()
       expect(v.decision?.when, v.name).toBeUndefined()
     }
+  })
+
+  it("the registry's default term, which the simplest ticket, main and a ticket with no term are built by, is the six single-asset functions in the graph's order", () => {
+    expect(method.byDefault).toEqual(["write-intent", "write-product", "write-requirements", "write-design", "write-tests", "write-code"])
+  })
+
+  it("the specification writes all three of its parts: no result clips it to where the ticket ends", () => {
+    expect(vector("write-specification").result[0]).toBe("The intent, the product definition and the requirements are each written, or amended where they are there.")
+    expect(vector("write-specification").result.some((r) => /enters|ends|left as it is/.test(r))).toBe(false)
   })
 
   it("the specification ends in the user's one decision and has no evaluation", () => {

@@ -39,9 +39,11 @@ From: product definition, the term "Content identity"; intent, guard rail 5.
 Yes when all of these hold: every asset a vector needs is produced by another
 vector or declared as given; no asset's place lies inside another's, but a
 part's inside the asset made of it (REQ-GRAPH-003); every
-check says what runs it; every graph function named is in the registry; every
-term is one the graph language has (REQ-GRAPH-001); at most one vector is the
-first vector for a ticket.
+check says what runs it; every graph function named is in the registry, and
+what each entry needs and produces is a node of the graph or the ticket
+(REQ-GRAPH-005); every term is one the graph language has (REQ-GRAPH-001),
+and the registry's default term denotes vectors of the graph; at most one
+vector is the first vector for a ticket.
 
 Laws:
 
@@ -120,15 +122,14 @@ workspace as it is now" and "Change"; intent, guard rail 3.
 ### REQ-ALG-006 `next : {graph, workspace} → one vector, or none`
 
 The vectors that take part in the work on a ticket are the first vector for a
-ticket and the vectors the ticket's term names (REQ-METHOD-006). Where there
-is no term to read, for the simplest ticket and on main, they are every
-vector but those that produce an asset made of parts.
+ticket and the vectors the term in force names: the ticket's term, or, where
+there is none to read, for the simplest ticket and on main, the method's
+default term (REQ-METHOD-006).
 
 Of the vectors that take part, apply and are open, those whose needed assets
 are each given, or produced by a vector that takes part and is closed, may
-run. `next` is the first of them in the order of the ticket's term, or, where
-there is none, in the order the graph declares. A needed asset that no vector
-taking part produces counts as given.
+run. `next` is the first of them in the order of the term in force. A needed
+asset that no vector taking part produces counts as given.
 
 The first vector for a ticket (REQ-FLOW-004) needs the branch's ticket and
 produces it, with what the graph declares added to it. While it is open it is
@@ -144,9 +145,9 @@ Acceptance:
 - For a ticket confirmed at the code with the code alone as its term, on a
   built product, `next` never returns a vector that produces the
   specification or the design.
-- For a ticket confirmed at the code with the build as its term, on a built
-  product, `next` never returns a vector that produces the specification or
-  a part of it.
+- For a ticket confirmed at the design with the build as its term, on a
+  built product, `next` never returns a vector that produces the
+  specification or a part of it.
 
 From: intent, guard rail 1 and outcome 2; intent, model, "The graph fixes where
 the agent can be in the work and where it can go next."

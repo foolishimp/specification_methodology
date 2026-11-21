@@ -16,9 +16,9 @@
  * The log service passes over a line it cannot read too; it reads by the full
  * shape of an entry, so it passes over a few lines more than the check does.
  *
- * Beside the grammar, `strays` refuses a session the ticket's term does not
- * denote: within a run, the sessions of a ticket are on the first vector for a
- * ticket or on the vectors its term names, in the term's order (CALCULUS.md
+ * Beside the grammar, `strays` refuses a session the term in force does not
+ * denote: the sessions of a ticket are on the first vector for a ticket or on
+ * the vectors its term names, and within a run in the term's order (CALCULUS.md
  * section 8; REQ-METHOD-006).
  *
  * @uses C14
@@ -178,29 +178,26 @@ export function refusals(log: string): readonly string[] {
 /**
  * The term in force for a ticket in a commit: the first vector for a ticket,
  * and the vectors that take part, in order, each with the vectors of the inner
- * workflows it holds, which are stepped on within it; whether the ticket
- * carries a term, or takes the default; none where it cannot be known.
+ * workflows it holds, which are stepped on within it: those of the ticket's
+ * term, or of the default (REQ-ALG-006); none where it cannot be known.
  */
-export type InForce = (ticket: string, commit: string) => { readonly first?: string; readonly order: readonly (readonly string[])[]; readonly carried?: true } | undefined
+export type InForce = (ticket: string, commit: string) => { readonly first?: string; readonly order: readonly (readonly string[])[] } | undefined
 
 /**
- * Where the sessions of a run are not those the ticket's term denotes, one
+ * Where the sessions of a run are not those the term in force denotes, one
  * line each (REQ-METHOD-006). The term in force at a session is the one the
  * ticket holds in the commit of its step, the next commit of that vector in
  * the run; else in the last commit of the ticket before it. Each session is on
  * the first vector or a vector the term names, or an inner vector of one; and
  * within a run, the sessions under one term follow its order, a vector
- * repeated as often as its attempts need. A session whose term cannot be known
- * is passed over. A ticket merged with a term it carries, whose pull the log
- * holds, had a session under that term on each vector the term names, so the
- * sessions are exactly those it denotes.
+ * repeated as often as its attempts need. A vector the term names may have
+ * no session: its work may be done already. A session whose term cannot be
+ * known is passed over.
  */
 export function strays(log: string, inForce: InForce): readonly string[] {
   const entries = entriesOf(log)
   const out: string[] = []
   const at = new Map<string, { readonly term: ReturnType<InForce>; readonly index: number; readonly vector: string }>()
-  const ran = new Set<string>()
-  const under = (ticket: string, term: ReturnType<InForce>, vector: string): string => JSON.stringify([ticket, term, vector])
   entries.forEach((e, i) => {
     if (e.event !== "session started" || e.ticket === undefined || e.vector === undefined) return
     const later = entries.slice(i + 1).find((c) => c.event === COMMIT && c.run === e.run && c.vector === e.vector && c.commit !== undefined)
@@ -220,18 +217,6 @@ export function strays(log: string, inForce: InForce): readonly string[] {
       out.push(`the entry ${i + 1}: a session on ${e.vector} for ${e.ticket} after one on ${last.vector}, out of its term's order`)
     }
     at.set(key, { term, index, vector: e.vector })
-    // A session on a vector, or on an inner vector of it, is a session on that vector of the term.
-    ran.add(under(e.ticket, term, term.order[index]?.[0] ?? ""))
-  })
-  entries.forEach((e, i) => {
-    if (e.event !== "ticket merged" || e.ticket === undefined || e.commit === undefined) return
-    // A log begun after the ticket was pulled, such as one the user deleted (S3), does not hold all its sessions.
-    if (!entries.some((p) => p.event === "ticket pulled" && p.ticket === e.ticket)) return
-    const term = inForce(e.ticket, e.commit)
-    if (term?.carried !== true) return
-    for (const group of term.order) {
-      if (!ran.has(under(e.ticket, term, group[0] ?? ""))) out.push(`the entry ${i + 1}: ${e.ticket} was merged, and no session ran on ${group[0] ?? ""}, which its term names`)
-    }
   })
   return out
 }

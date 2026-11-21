@@ -61,8 +61,9 @@ stdo-builder ticket <workspace> "<what you want, in your own words>"
 
 A ticket is one file in `.ai-workspace/tickets/backlog/`. The first step of a
 run inducts it: it adds the method's triage of the change and the steps that
-carry the work out, few for small work and one per asset otherwise, and keeps
-your words as you wrote them. You confirm that.
+carry the work out, from where the work enters to where it ends: two for a new
+product of a few commands, one for each asset for larger work. It keeps your
+words as you wrote them. You confirm that.
 
 You do not need a ticket to rebuild what the specification already says: a run
 with no ticket waiting builds the workspace to its specification as it stands.

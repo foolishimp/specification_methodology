@@ -4,7 +4,8 @@
  * whose term is the specification and then the build is built in four
  * sessions: the induction, the specification, and the build with its one
  * evaluation. A term of the six single-asset functions takes them one by one.
- * A term that ends at the specification builds nothing else. A no from the
+ * A term that ends at the specification builds nothing else, and does not
+ * close while one of its parts is not there. A no from the
  * one evaluation reopens the build with the findings named. A term of the
  * build alone, entering at the design, starts no session on the
  * specification. A ticket whose term the user edits is inducted again.
@@ -13,7 +14,7 @@
  * @uses C14 C5 C6 C7
  * @is REQ-METHOD-006 REQ-METHOD-003 REQ-METHOD-004 REQ-ALG-006 REQ-ALG-007 REQ-FLOW-004 REQ-VERIFY-002
  */
-import { readFileSync } from "node:fs"
+import { readFileSync, rmSync } from "node:fs"
 import { join } from "node:path"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import { build, clean, fixturesLike, inducted, inForceAt, methodGraph, ONE_BY_ONE, onMain, placesIn, S1_FIXTURES, S1_TICKET, s1ToRequirements, s1Whole, testsPass, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
@@ -207,6 +208,37 @@ describe("REQ-METHOD-006 acceptance 3: a term that ends at the specification sta
     expect(sessionsIn(log.slice(done))).toEqual(["write-design work", "write-design evaluation", "write-tests work", "write-tests evaluation", "write-code work", "write-code evaluation"])
     expect(said.at(-1)?.out).toContain("waits for your answer on write-code")
     expect(ws.git(["rev-parse", "main:specification"])).toBe(specification)
+  })
+})
+
+describe("REQ-METHOD-006: a term of the specification alone does not close, nor merge, while one of its parts is not there", () => {
+  let ws: Workspace
+  let said: Said[] = []
+  let log: LogEntry[] = []
+
+  beforeAll(async () => {
+    ws = new Workspace(program())
+    const fixtures = fixturesLike((f) => {
+      write(join(f, "induct-ticket", "work", "append"), inducted({ kind: "feature", klass: "intent_reprice", enters: "intent", ends: "requirements", scope: "what a new product is to do", term: ["write-specification"] }))
+      // The session writes the intent and the product definition, and no requirements.
+      rmSync(join(f, "write-specification", "work", "files", "specification", "requirements"), { recursive: true, force: true })
+    })
+    said.push(await ws.setup(), await ws.ticket("Write what Hello is to do, and build nothing yet."))
+    said.push(...(await runAndAnswer(ws, fixtures, 3)))
+    log = ws.log()
+  }, 180_000)
+
+  it("the specification's check that it is there says no, naming the part that is missing, and the run stops on it", () => {
+    const missed = log.filter((e) => e.event === "check did not pass" && e.vector === "write-specification" && e.check === "the specification is there")
+    expect(missed.length).toBeGreaterThan(0)
+    expect(said.at(-1)?.code, said.at(-1)?.out).toBe(1)
+    expect(said.at(-1)?.out).toContain("write-specification could not close")
+  })
+
+  it("the user is not asked to accept it, and the ticket is not merged", () => {
+    expect(log.filter((e) => e.event === "user asked").map((e) => e.vector)).toEqual(["induct-ticket"])
+    expect(log.some((e) => e.event === "ticket merged")).toBe(false)
+    expect(ws.board().done).toHaveLength(0)
   })
 })
 

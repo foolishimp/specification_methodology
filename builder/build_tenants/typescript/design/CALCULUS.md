@@ -386,13 +386,13 @@ vector. The check reads the log in three parts.
 3. The step entries of one run that name one vector, taken in their order,
    form a word of `{ step }`. They lie after that run's first `main taken
    in`, and before its `ticket merged` or its `run ended`.
-4. The sessions of one run on a ticket are those ⟦t⟧ gives: each is on the
-   first vector or a vector the ticket's term names, and those under one term
-   follow its order, a vector repeated as its attempts need. A ticket merged
-   with a term, whose pull the log holds, had a session under that term on
-   each vector the term names. The term in force at a session is the one the
-   ticket holds in the commit of its step, read in git by the workspace's own
-   graph (D129).
+4. The sessions of one run on a ticket are those ⟦t⟧ gives, t the term in
+   force: each is on the first vector or a vector t names, and those under
+   one term follow its order, a vector repeated as its attempts need. A vector
+   t names may have no session, since its asset may stand already. The term
+   in force at a session is the one the ticket holds in the commit of its
+   step, or the registry's default where it holds none, read in git by the
+   workspace's own graph as `inForce` reads it (D129, D136).
 
 ```
 set-up  = "set-up" [ "commit made" ]
@@ -488,22 +488,39 @@ out denote nothing (`denoted`, D121).
 
 Laws:
 
-- T1. Sequence is associative, and the empty sequence is its identity:
-  `(r ; s) ; t = r ; (s ; t)` and `[] ; t = t = t ; []`. The constructor's
-  normal form makes them equalities of the terms themselves, and ⟦ ⟧ takes
-  each sequence to `++`.
-- T2. A reference means the term it names: `⟦ref n⟧ = ⟦def n⟧`.
-- T3. A term composes only where each entry's needs are met in order: by the
-  ticket, by an asset in the workspace, or by what an entry before it
-  produces. Its first entry produces the node the work enters at, or an asset
-  made of it, and its last the node it ends at (`composes`, D122).
-- T4. A run carries out the confirmed term and nothing else: `round(t)` steps
-  on ⟦t⟧ (section 5), and the log's sessions are those it gives (section 8).
+- T1. Sequence is associative, and the empty sequence is its identity, up to
+  the normal form the constructor gives: it flattens inner sequences and drops
+  empty ones, so `(r ; s) ; t` and `r ; (s ; t)` are one term, and `[] ; t`
+  and `t ; []` are both the sequence of `t` alone, which denotes what `t`
+  does. ⟦ ⟧ takes each sequence to `++`.
+- T2. Where no vector of G carries out `n`, a reference means the term it
+  names: `⟦ref n⟧ = ⟦def n⟧`. Where one does, `⟦ref n⟧` is that vector,
+  whatever `def n` is.
+- T3. A term is well formed exactly when (a) the nodes its entries produce, a
+  node made of parts counted as its parts, taken in the term's order, are G's
+  nodes from the triage's `enters` to its `ends`, each once, in G's order,
+  with none missing and none outside; and (b) every need of its first entry
+  that the term does not produce, but the ticket, is an asset whose own
+  vector passes on the workspace as it is: it is there, and its acceptance
+  stands. G's nodes, in G's order, are those of G's own workflow that have a
+  place and are not given, in the order written. No entry is clipped: one
+  that produces a node made of parts produces all its parts. The vector of
+  the first entry declares an evaluation or a decision (REQ-FLOW-004), and no
+  entry is the first vector's graph function (`composes`, D132). So the
+  term's order is G's order by construction: of the orders of one set of
+  entries, at most one is well formed.
+- T4. A run carries out the term in force and nothing else: the confirmed
+  term, or the registry's default where the ticket carries none (D134).
+  `round(t)` steps on ⟦t⟧ in its order, which by T3 is G's order (section 5),
+  and the log's sessions are on vectors of ⟦t⟧, in its order (section 8). A
+  vector of ⟦t⟧ whose asset already stands has no session.
 
 The language lets a term name the induction itself. A ticket is inducted
 once, so `composes` refuses such a term (D124). The session limit of a run is
-the only bound on what a term may name.
+the only bound on how many sessions a term may take.
 
 `tests/graph.test.ts` tests T1 to T3 over the method's graph, with one alias
-entry added to its registry; `tests/algorithms.test.ts` tests each finding of
-`composes`; `tests/event_log.test.ts` and the scenario driver test T4.
+entry added to its registry, T3 on an empty and on a built workspace
+(`tests/built_workspace.ts`); `tests/algorithms.test.ts` tests each finding
+of `composes`, from the review's traces; `tests/event_log.test.ts` and the
+scenario driver test T4.

@@ -1,14 +1,40 @@
 {
   "entries": [
     {
-      "name": "place-ticket",
+      "name": "induct-ticket",
       "needs": [
         "the ticket"
       ],
       "produces": [
-        "the ticket, placed"
+        "the ticket"
       ],
-      "purpose": "Adds to a ticket its kind, its class, the node at which the work enters and whether it is small work, without changing the user's words.",
+      "purpose": "Triages a ticket as the method does and writes on it the term of registered graph functions that carries its work out, in proportion to it, without changing the user's words.",
+      "definition": {
+        "term": "session"
+      }
+    },
+    {
+      "name": "write-specification",
+      "needs": [
+        "the ticket"
+      ],
+      "produces": [
+        "specification"
+      ],
+      "purpose": "Writes the intent, the product definition and the requirements in one session, for one decision by the user: it fits work that enters at the intent and whose whole specification a person reads and accepts at once, such as a new product of a few commands, and write-build follows it.",
+      "definition": {
+        "term": "session"
+      }
+    },
+    {
+      "name": "write-build",
+      "needs": [
+        "requirements"
+      ],
+      "produces": [
+        "build"
+      ],
+      "purpose": "Writes the design, the tests and the code in one session, judged together by one evaluation and accepted by the user once: it fits work from the design to the code that a person judges whole, after write-specification for a new product of a few commands, or after write-requirements for a change to one.",
       "definition": {
         "term": "session"
       }
@@ -21,7 +47,7 @@
       "produces": [
         "intent"
       ],
-      "purpose": "Writes or amends the intent: what is to be built and why.",
+      "purpose": "Writes or amends the intent, what is to be built and why, for its own decision by the user: it fits work that enters at the intent and is too large to accept in one decision, and write-product follows it.",
       "definition": {
         "term": "session"
       }
@@ -34,7 +60,7 @@
       "produces": [
         "product"
       ],
-      "purpose": "Writes or amends the product definition: the product's boundary, its terms and what it does, within the intent.",
+      "purpose": "Writes or amends the product definition, the product's boundary, its terms and what it does within the intent, for its own decision by the user: it fits work that enters at the product definition, or follows write-intent.",
       "definition": {
         "term": "session"
       }
@@ -48,7 +74,7 @@
       "produces": [
         "requirements"
       ],
-      "purpose": "Writes or amends the requirements: what the product must do, each under a name of its own.",
+      "purpose": "Writes or amends the requirements, what the product must do, each under a name of its own, for its own decision by the user: it fits a change that enters at the requirements, and write-build follows it where the build is judged whole, or write-design, write-tests and write-code.",
       "definition": {
         "term": "session"
       }
@@ -61,7 +87,7 @@
       "produces": [
         "design"
       ],
-      "purpose": "Writes or amends the design: how the accepted requirements are met, naming each one.",
+      "purpose": "Writes or amends the design, how the accepted requirements are met, naming each one, judged on its own: it fits work that enters at the design and is too large to judge whole, and write-tests and write-code follow it.",
       "definition": {
         "term": "session"
       }
@@ -74,7 +100,7 @@
       "produces": [
         "tests"
       ],
-      "purpose": "Writes or amends the tests from the accepted requirements, exercising the product from end to end as a user would.",
+      "purpose": "Writes or amends the tests from the accepted requirements, exercising the product from end to end as a user would, judged before the code is written: it fits work that enters at the tests, or follows write-design, and write-code follows it.",
       "definition": {
         "term": "session"
       }
@@ -89,10 +115,39 @@
       "produces": [
         "code"
       ],
-      "purpose": "Writes or amends the code so that it passes the tests and carries out the requirements.",
+      "purpose": "Writes or amends the code so that it passes the tests and carries out the requirements, judged and accepted on its own: alone, it fits a fault in the code that the accepted requirements and the judged tests already rule out, and it ends every term of the six one by one.",
       "definition": {
         "term": "session"
       }
     }
-  ]
+  ],
+  "default": {
+    "term": "sequence",
+    "terms": [
+      {
+        "term": "reference",
+        "name": "write-intent"
+      },
+      {
+        "term": "reference",
+        "name": "write-product"
+      },
+      {
+        "term": "reference",
+        "name": "write-requirements"
+      },
+      {
+        "term": "reference",
+        "name": "write-design"
+      },
+      {
+        "term": "reference",
+        "name": "write-tests"
+      },
+      {
+        "term": "reference",
+        "name": "write-code"
+      }
+    ]
+  }
 }

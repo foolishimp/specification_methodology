@@ -199,7 +199,9 @@ describe(`S1 Set up and build the smallest product, on ${on}`, () => {
           if (c.run.kind === "command") expect(form).toContain(`\`${c.run.argv.map((w) => w.replace(/\{(\w+)\}/, (_m, n: string) => places.get(n) ?? "")).join(" ")}\` exits with 0, run in this folder`)
           if (c.run.kind === "traced") expect(form).toContain(`\`${c.run.pattern}\` that ${places.get(c.run.from) ?? ""} states is named in ${places.get(c.run.into) ?? ""}, unless the section that states it says \`${c.run.deferred}\``)
           if (c.run.kind === "ticket_field") expect(form).toContain(`read from a line "- ${c.run.field}: value"`)
-          if (c.run.kind === "exists") expect(form).toContain(`${places.get(v.produces ?? "") ?? ""} holds a file`)
+          // An asset made of parts is there where each part holds a file (REQ-GRAPH-003).
+          const parts = (v.holds ?? []).map((p) => places.get(p) ?? "")
+          if (c.run.kind === "exists") expect(form).toContain(parts.length === 0 ? `${places.get(v.produces ?? "") ?? ""} holds a file` : `each of ${parts.slice(0, -1).join(", ")} and ${parts.at(-1) ?? ""} holds a file`)
         }
         if (v.first === true) {
           expect(starts(`- check "${TERM}": yes where `), b).toHaveLength(1)

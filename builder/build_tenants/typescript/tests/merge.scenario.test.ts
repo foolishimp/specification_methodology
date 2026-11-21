@@ -82,7 +82,7 @@ describe("QA-04 an active ticket the user edited on main", () => {
     expect(markers(edited.ws)).toBe("")
   })
 
-  it("is placed again and the user is asked to confirm it again", () => {
+  it("is inducted again and the user is asked to confirm it again", () => {
     expect(edited.log.filter((e) => e.event === "session started").map((e) => e.vector)).toEqual(["induct-ticket"])
     expect(edited.ran.code, edited.ran.out).toBe(0)
     expect(edited.ran.out).toContain("The run waits for your answer on induct-ticket")

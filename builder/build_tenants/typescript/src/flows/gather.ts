@@ -3,7 +3,10 @@
  * content identity of each asset (C1, through the git service), the branch's
  * ticket, and for each vector its checks, its condition, the condition of its
  * decision, its verdict and its answer with the identities each was given on.
- * The flows decide nothing here; they hand the snapshot to the algorithms.
+ * The vectors read are those that take part, and those whose outcomes the
+ * check of the ticket's term reads; that check is worked out last, on what was
+ * read (REQ-METHOD-006). The flows decide nothing here; they hand the
+ * snapshot to the algorithms.
  * Nothing is taken from the event log (guard rail 3).
  *
  * The snapshot of a ticket's checkout is kept there, each time it is gathered,
@@ -20,7 +23,7 @@ import { MINUTES, pathsOf, type Vector } from "../graph/terms.js"
 import { takesPart } from "../algorithms/applies.js"
 import type { Given, Snapshot, VectorFacts } from "../algorithms/facts.js"
 import { identity } from "../algorithms/identity.js"
-import { composes, termOf } from "../algorithms/passes.js"
+import { composes, readsFor, termOf } from "../algorithms/passes.js"
 import { Checks, type Ran, type Site } from "../services/checks.js"
 import { Files } from "../services/files.js"
 import { Git } from "../services/git.js"
@@ -131,11 +134,13 @@ export const gather = (ws: Workspace, here: Here): Flow<Gathered, Fault> =>
             const bare: Snapshot = { identities, ticket, vectors: new Map() }
             const factsOf = (v: Vector): Flow<Read> => {
               const asset = v.first === true ? (here.ticket === undefined ? undefined : [here.ticket]) : v.produces === undefined ? undefined : places.get(v.produces)
+              const parts = v.holds?.map((part) => places.get(part) ?? [])
               const site: Site = {
                 checkout: here.folder,
                 main: ws.root,
                 tree,
                 ...(asset === undefined ? {} : { asset }),
+                ...(parts === undefined ? {} : { parts }),
                 ...(here.ticket === undefined ? {} : { ticket: here.ticket }),
                 ...(here.onMain === undefined ? {} : { ticketOnMain: here.onMain }),
                 places,
@@ -161,15 +166,20 @@ export const gather = (ws: Workspace, here: Here): Flow<Gathered, Fault> =>
                               ...(asks === undefined ? {} : { asks }),
                               ...(verdict === undefined ? {} : { verdict }),
                               ...(answer === undefined ? {} : { answer: givenOf(answer, answerPath(v.name)) }),
-                              ...(foundThere ? { found: foundPath(v.name) } : {}),
-                              ...(v.first === true && ticket !== "simplest" ? { composes: composes(ws.graph, fields, new Set(identities.keys())) } : {})
+                              ...(foundThere ? { found: foundPath(v.name) } : {})
                             }
                           })))))
                 }))
             }
             const top = new Set(ws.graph.graph.vectors)
-            return decide(each(vectors(ws).filter((v) => takesPart(v, bare, top.has(v))), factsOf), (gathered): Flow<Gathered, Fault> => {
-              const snapshot: Snapshot = { identities, ticket, vectors: new Map(gathered.map((g) => [g.name, g.facts])) }
+            // The term's check reads the vectors of the needs it does not produce, whether or not they take part (REQ-METHOD-006).
+            const reads = new Set(ticket === "simplest" ? [] : readsFor(ws.graph, fields.get("term")))
+            return decide(each(vectors(ws).filter((v) => takesPart(ws.graph, v, bare, top.has(v)) || reads.has(v)), factsOf), (gathered): Flow<Gathered, Fault> => {
+              const read: Snapshot = { identities, ticket, vectors: new Map(gathered.map((g) => [g.name, g.facts])) }
+              // The first vector's outcome beside its declared checks: the ticket's term is well formed on the checkout as read.
+              const snapshot: Snapshot = ticket === "simplest"
+                ? read
+                : { ...read, vectors: new Map([...read.vectors].map(([name, f]) => [name, ws.graph.graph.vectors.some((v) => v.name === name && v.first === true) ? { ...f, composes: composes(ws.graph, fields, read) } : f])) }
               return decide(here.ticket === undefined ? end(undefined) : keep(here.folder, snapshot), () =>
                 end({ snapshot, tree, ran: new Map(gathered.map((g) => [g.name, g.results])) }))
             })

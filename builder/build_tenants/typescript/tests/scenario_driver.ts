@@ -19,6 +19,7 @@ import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { fieldsOf } from "../src/kit/field_lines.js"
 import { well_formed, type WellFormed } from "../src/algorithms/well_formed.js"
+import { inForce } from "../src/algorithms/applies.js"
 import { termOf } from "../src/algorithms/passes.js"
 import { placesNamedIn } from "../src/flows/workspace.js"
 import { pathsOf, reference, sequence } from "../src/graph/terms.js"
@@ -93,13 +94,14 @@ export function inForceAt(root: string): InForce {
     }).find((t) => t !== undefined)
     if (text === undefined) return undefined
     const fields = fieldsOf(text)
-    const first = graph.graph.vectors.find((v) => v.first === true)?.name
-    const term = fields.get("simplest") === "yes" ? undefined : termOf(graph, fields.get("term"))
     const g = graph
-    const names = term ?? g.graph.vectors.filter((v) => v.first !== true && v.holds === undefined).map((v) => v.name)
+    const first = g.graph.vectors.find((v) => v.first === true)?.name
+    const term = fields.get("simplest") === "yes" ? undefined : termOf(g, fields.get("term"))
+    // The term in force, as `takesPart` reads it: the ticket's, or the default (REQ-ALG-006).
+    const names = inForce(g, { identities: new Map(), ticket: term === undefined ? "simplest" : { path: "", identity: "", term }, vectors: new Map() })
     // Each vector with the vectors of the inner workflows it holds, stepped on within it (REQ-ALG-006).
     const order = names.map((name) => [name, ...g.graph.vectors.filter((v) => v.name === name).flatMap((v) => vectorsOf(v.function, g.registry).map((x) => x.name))])
-    return { ...(first === undefined ? {} : { first }), order, ...(term === undefined ? {} : { carried: true as const }) }
+    return { ...(first === undefined ? {} : { first }), order }
   }
 }
 

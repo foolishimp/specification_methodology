@@ -43,6 +43,8 @@ export interface Site {
   readonly tree: Identities
   /** The paths of the asset the vector produces; for the first vector, the ticket's path. */
   readonly asset?: readonly string[]
+  /** Where that asset is made of parts: the paths of each part (REQ-GRAPH-003). */
+  readonly parts?: readonly (readonly string[])[]
   /** The path of the branch's ticket, where there is one. */
   readonly ticket?: string
   /** The ticket's path on main, where main has it in another lane than the branch. */
@@ -111,12 +113,15 @@ export const checksLive: Layer.Layer<Checks, never, Files | ChildProcessSpawner.
     const fresh = (check: Check, site: Site): Effect.Effect<Ran> => {
       const run = check.run
       switch (run.kind) {
-        case "exists":
+        case "exists": {
+          // An asset made of parts is there only where each part holds a file (REQ-GRAPH-003, REQ-METHOD-006).
+          const empty = (site.parts ?? (site.asset === undefined ? [] : [site.asset])).find((paths) => !paths.some((path) => site.tree.identities.has(path)))
           return Effect.succeed(
-            site.asset !== undefined && site.asset.some((path) => site.tree.identities.has(path))
+            site.asset !== undefined && empty === undefined
               ? { result: "yes", found: `${site.asset.join(", ")} is there` }
-              : { result: "no", found: `nothing is at ${site.asset?.join(", ") ?? "the asset's place"}` }
+              : { result: "no", found: `nothing is at ${(empty ?? site.asset)?.join(", ") ?? "the asset's place"}` }
           )
+        }
         case "command": {
           // A node's name in braces stands for the paths of its asset (REQ-GRAPH-003).
           const argv = withPaths(run.argv, site.places)
@@ -193,7 +198,7 @@ export const checksLive: Layer.Layer<Checks, never, Files | ChildProcessSpawner.
         : run.kind === "ticket_field" ? [run.field, run.is ?? "", run.is_not ?? ""]
         : run.kind === "traced" ? [run.pattern, run.from, run.into, run.deferred, ...(run.others ?? [])]
         : []
-      return [site.tree.root, site.asset?.join("\n") ?? "", site.ticket ?? "", check.name, run.kind, ...parts]
+      return [site.tree.root, site.asset?.join("\n") ?? "", (site.parts ?? []).map((p) => p.join("\n")).join("\n\n"), site.ticket ?? "", check.name, run.kind, ...parts]
     }
 
     return Checks.of({

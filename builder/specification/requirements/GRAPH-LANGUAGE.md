@@ -20,7 +20,8 @@ one of four terms:
 
 A term may hold other terms. The governing graph of a product is a workflow:
 the outermost one. The order a graph declares is the order in which its
-vectors are written. The graph language has no other term, and none that runs
+vectors are written, and the order of its nodes the order in which they are
+written. The graph language has no other term, and none that runs
 two sessions at once.
 
 Acceptance:
@@ -72,7 +73,8 @@ state the asset must be in. The place is a path, or a name that the
 definition file gives one or more paths to. One graph so serves every
 governed product, wherever its files are. A node may instead name other nodes
 of its workflow as its parts: its asset is theirs taken together, and its
-places are theirs. A part is made of no parts. That state is what the checks of the vector that
+places are theirs. A part is made of no parts, and an asset made of parts is
+there only where each of its parts is. That state is what the checks of the vector that
 produces the asset establish. An asset has one content identity, whatever its
 size.
 
@@ -108,7 +110,8 @@ A graph function that is given a name has one entry in the registry: its name,
 what it needs and produces, each a node of the governing graph or the ticket,
 and what it is for, in one sentence. A reference
 names one, and the framework follows no reference to a graph function that is
-not listed. A graph does not hold a copy of a named graph function. A graph
+not listed. The registry may also declare a default term: a term over its
+entries that a ticket carrying none is built by (REQ-METHOD-006). A graph does not hold a copy of a named graph function. A graph
 function holds no code that the framework executes. A governing graph is put
 in place together with its registry. The user can list the registry and read
 each entry.
@@ -116,6 +119,8 @@ each entry.
 Acceptance:
 
 - No two entries have the same name.
+- An entry that needs or produces what is neither a node of the governing
+  graph nor the ticket is refused, before a step runs.
 - From the list alone, a person can say what each graph function is for.
 
 From: product definition, the terms "Graph function" and "Registry"; intent,

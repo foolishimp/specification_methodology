@@ -39,12 +39,12 @@
     },
     {
       "covers": ["REQ-ALG-006 acceptance 2"],
-      "says": "A product built by the specification and the build, and a ticket confirmed at the code with the build as its term: next is the build, whose asset holds the code.",
+      "says": "A product built by the specification and the build, and a ticket confirmed at the design with the build as its term: next is the build, whose asset holds the design, and no vector of the specification or of a part of it.",
       "given": {
         "fixture": "method",
         "snapshot": {
           "identities": { "intent": "i1", "product": "p1", "requirements": "r1", "design": "d1", "tests": "s1", "code": "c1", "specification": "sp1", "build": "b1" },
-          "ticket": { "path": "tickets/active/261121-c.md", "identity": "t2", "enters": "code", "term": ["write-build"] },
+          "ticket": { "path": "tickets/active/261121-c.md", "identity": "t2", "enters": "design", "term": ["write-build"] },
           "vectors": {
             "induct-ticket": {
               "checks": { "the ticket says its kind": "yes", "the ticket says its class": "yes", "the ticket says where it enters": "yes", "the ticket says where it ends": "yes", "the ticket says how much it touches": "yes", "the ticket says its term": "yes", "the user's words are kept": "yes" },

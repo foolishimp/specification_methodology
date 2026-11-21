@@ -51,9 +51,14 @@ ticketing, design and outcome-driven development".
 Each graph function that writes the intent, the product definition or the
 requirements ends in a decision by the user: once for the three, where one
 writes them all, or once for each. No graph function that writes a design runs
-before the user has accepted the requirements.
+before the user has accepted the requirements as they stand.
 
 Acceptance:
+
+- On a built product whose requirements changed after the user accepted
+  them, a term that enters at the design or by the build does not compose,
+  and says to enter at the requirements; with no ticket, the requirements are
+  asked for again before the design.
 
 - A ticket whose term names the intent, the product definition and the
   requirements one by one waits for the user at each of the three.
@@ -129,31 +134,49 @@ Beside the six graph functions that each write one asset, the method's
 registry holds two that each write an asset made of parts (REQ-GRAPH-003):
 
 1. **The specification.** One working session writes the intent, the
-   product definition and the requirements, from the ticket's node down. The
-   user's one decision follows (REQ-METHOD-003). There is no evaluation.
+   product definition and the requirements, all three. The user's one
+   decision follows (REQ-METHOD-003). There is no evaluation.
 2. **The build.** One working session writes the design, the tests and the
    code. The checks of all three run on what it leaves. One evaluating
    session, which did not write them, judges the three against the
    requirements, with one verdict. The user's decision on the built product
    follows.
 
-The two fit work whose whole specification, and whose whole build, a person
-accepts at once, such as a new product of a few commands. The six fit work too
-large for one decision, and a change to one asset alone.
+When each fits is stated here once, and each entry's purpose in the registry
+says it. The two fit work whose whole specification, and whose whole build, a
+person accepts at once: a new product of a few commands is the specification
+and then the build, and a change to one that enters at the requirements is the
+requirements and then the build. The six fit work too large for one decision,
+and a change to one asset alone, such as a fault in the code, which is the
+code alone.
 
-A term composes where each name is in the registry and is carried out by one
-vector of the governing graph, or names a term that composes; it does not
-name the first vector's own graph function; its first entry produces the node
-at which the work enters, or an asset made of it; each entry needs only the
-ticket, assets in the workspace and what an entry before it produces; and its
-last entry produces the node at which the work ends, or an asset made of it.
+Each name of a term is in the registry and is carried out by one vector of the
+governing graph, or names a term that is; it does not name the first vector's
+own graph function. A term composes exactly when:
+
+1. the nodes its entries produce, an asset made of parts counted as all its
+   parts, taken in the term's order, are the nodes of the governing graph from
+   the node at which the work enters to the node at which it ends, each once,
+   in the graph's order (REQ-GRAPH-001), with none missing and none outside.
+   An entry that produces an asset made of parts produces every part of it;
+2. every asset its first entry needs that the term does not produce, but the
+   ticket, is there and its own vector passes on the workspace as it is: its
+   acceptance stands, not merely its presence;
+3. the vector of its first entry declares an evaluation or a decision
+   (REQ-FLOW-004).
+
+Fine and coarse entries may be mixed, as the requirements and then the build.
 The framework reads the term through the graph language's constructors and
 checks that it composes, beside the first vector's own checks. A term that does
-not compose is a no, with what was found (REQ-ALG-004).
+not compose is a no, with what was found, and where the second rule fails, the
+node at which to enter (REQ-ALG-004).
 
-A run carries out the confirmed term: the vectors it names take part, in its
-order, and no other (REQ-ALG-006). The simplest ticket is not inducted, and is
-built by the six.
+A run carries out the term in force: the vectors it names take part, in its
+order, and no other (REQ-ALG-006). The term in force is the confirmed term. A
+ticket that carries none that reads, the simplest ticket and main take the
+method's default term, which the registry declares (REQ-GRAPH-005): the six
+graph functions that each write one asset, in the graph's order. The simplest
+ticket is not inducted.
 
 What closes the specification or the build closes the vectors of its parts
 with it. The user's answer is written also as the answer of each of them that
@@ -189,6 +212,12 @@ Acceptance:
 - A term whose first entry does not produce the node at which the work enters
   does not compose: the induction does not close, and the run stops on it,
   saying why.
+- A term with a gap, as the requirements and then the code, one out of the
+  graph's order, as the code and then the tests, and one that produces past
+  where the work ends, as the specification and the build ending at the
+  design, do not compose.
+- A term of the specification alone whose session leaves no requirements
+  does not close, and the ticket is not merged.
 - Both packets of the build name the design, the tests and the code and every
   check of each. The working one lets its session write all three, and the
   evaluating one names, among the results, the ground on the tests above.

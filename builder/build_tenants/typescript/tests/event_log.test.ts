@@ -6,8 +6,8 @@
  * entry out of order, the planted breaks, and refuses each. It allows a run
  * cut off by a kill or ended by a fault, and passes over a line it cannot read
  * as an entry. The driver applies it to the log of each workspace it made,
- * before it removes the folder. Beside it, the sessions of a run are those
- * the ticket's term denotes (REQ-METHOD-006).
+ * before it removes the folder. Beside it, the sessions of a run are on the
+ * vectors the term in force denotes, in its order (REQ-METHOD-006).
  *
  * @uses C14
  * @is REQ-FLOW-007 REQ-VERIFY-003 REQ-METHOD-006
@@ -186,7 +186,7 @@ describe("REQ-METHOD-006 the sessions a run made are those the ticket's term den
   const COARSE = ["write-specification", "write-build"]
   const FINE = ["write-intent", "write-product", "write-requirements", "write-design", "write-tests", "write-code"]
   /** The term in force: the specification and the build, but in the commit `e`, which holds the user's edit, the six one by one; nothing is known of the commit `x`. */
-  const inForce: InForce = (_ticket, commit) => (commit === "x" ? undefined : { first: "induct-ticket", order: (commit === "e" ? FINE : COARSE).map((n) => [n]), carried: true })
+  const inForce: InForce = (_ticket, commit) => (commit === "x" ? undefined : { first: "induct-ticket", order: (commit === "e" ? FINE : COARSE).map((n) => [n]) })
   const merged = (run: string, commit: string): readonly string[] => [of(run)("run started"), of(run)("main taken in"), of(run)("commit made", { commit }), of(run)("ticket merged", { commit }), of(run)("run ended", { ending: "done" })]
   /** A step of one session of each kind given, and its commit. */
   const sessions = (run: string, vector: string, commit: string, kinds: readonly string[] = ["work"]): readonly string[] => {
@@ -222,18 +222,25 @@ describe("REQ-METHOD-006 the sessions a run made are those the ticket's term den
     const log = runOf("r1", sessions("r1", "make-plan", "a"), sessions("r1", "write-draft", "b"), sessions("r1", "polish-draft", "c"), sessions("r1", "make-text", "d", ["evaluation"]))
     expect(strays(text(log), within)).toEqual([])
   })
-  it("allows a ticket merged once a session ran on each vector its term names", () => {
-    expect(strays(text([...four, ...merged("r4", "m")]), inForce)).toEqual([])
-  })
-  it("refuses a ticket merged with a vector of its term on which no session ran", () => {
+  it("allows a ticket merged with a vector of its term on which no session ran: that vector's work was done already", () => {
     const log = [...pulled, ...runOf("r1", sessions("r1", "induct-ticket", "a")), ...runOf("r2", sessions("r2", "write-specification", "b")), ...merged("r3", "m")]
-    expect(strays(text(log), inForce)).toEqual([`the entry ${log.length - 1}: ${TICKET} was merged, and no session ran on write-build, which its term names`])
-    // A log that does not hold the ticket's pull, such as one the user deleted part way (S3), does not hold all its sessions.
-    expect(strays(text(log.slice(pulled.length)), inForce)).toEqual([])
+    expect(strays(text(log), inForce)).toEqual([])
   })
-  it("asks nothing of the sessions of a ticket that takes the default, such as the simplest ticket", () => {
+  it("the review's trace: a term of the design, the tests and the code, merged with no session on the tests, which stood already; the log passes both checks", () => {
+    const term: InForce = () => ({ first: "induct-ticket", order: [["write-design"], ["write-tests"], ["write-code"]] })
+    const log = [
+      ...pulled,
+      ...runOf("r1", sessions("r1", "induct-ticket", "a")),
+      ...runOf("r2", sessions("r2", "write-design", "b", ["work", "evaluation"]), sessions("r2", "write-code", "c", ["evaluation"])),
+      ...merged("r3", "m")
+    ]
+    expect(refusals(text(log))).toEqual([])
+    expect(strays(text(log), term)).toEqual([])
+  })
+  it("holds the simplest ticket's sessions to the default's names and order, as any ticket's", () => {
     const simplest: InForce = () => ({ order: FINE.map((n) => [n]) })
     expect(strays(text([...runOf("r1", sessions("r1", "write-code", "a")), ...merged("r2", "m")]), simplest)).toEqual([])
+    expect(strays(text(runOf("r1", sessions("r1", "write-code", "a"), sessions("r1", "write-design", "b"))), simplest)).toEqual([`the entry 7: a session on write-design for ${TICKET} after one on write-code, out of its term's order`])
   })
   it("passes over a session whose term cannot be known", () => {
     expect(strays(text(runOf("r1", sessions("r1", "write-code", "x"))), inForce)).toEqual([])

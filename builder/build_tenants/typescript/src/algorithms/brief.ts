@@ -38,7 +38,7 @@ import { carries, nodesOf, vectorsOf } from "../graph/walk.js"
 import { applies, takesPart } from "./applies.js"
 import { factsOf, TICKET, type Snapshot } from "./facts.js"
 import { changed } from "./open.js"
-import { standing, TERM } from "./passes.js"
+import { chain, standing, TERM } from "./passes.js"
 import { guarded, type FrameworkPlaces } from "./trespass.js"
 import type { WellFormed } from "./well_formed.js"
 
@@ -122,12 +122,12 @@ export type Brief = WorkBrief | EvaluationBrief
 /** A word of a command as a user would type it: quoted where it holds white space. */
 const shown = (word: string): string => (holdsWhiteSpace(word) ? `"${word}"` : word)
 
-/** When a check says yes, in words, from what the graph declares of it and the paths of the assets. */
-function yesWhen(run: Run, own: string, places: ReadonlyMap<string, readonly string[]>): string {
+/** When a check says yes, in words, from what the graph declares of it and the paths of the assets; `parts`, the places of the parts where the asset is made of them. */
+function yesWhen(run: Run, own: string, places: ReadonlyMap<string, readonly string[]>, parts: readonly string[] = []): string {
   const at = (name: string): string => (places.get(name) ?? [name]).join(", ")
   switch (run.kind) {
     case "exists":
-      return `${own} holds a file`
+      return parts.length === 0 ? `${own} holds a file` : `each of ${listed(parts)} holds a file`
     case "command":
       return `\`${withPaths(run.argv, places).map(shown).join(" ")}\` exits with 0, run in this folder`
     case "ticket_field": {
@@ -182,7 +182,8 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
     [produced, ...parts].some((name) => reads(c.run, name)) || (v.produces !== undefined && parts.includes(v.produces))
   const when = vector.decision?.when
   const fenced = guarded(graph, vector, kind, basis.places)
-  const checks = vector.checks.map((c) => ({ name: c.name, yes: yesWhen(c.run, own, paths) }))
+  const partsOf = (v: Vector): readonly string[] => (v.holds ?? []).map((name) => assetOf(name).place)
+  const checks = vector.checks.map((c) => ({ name: c.name, yes: yesWhen(c.run, own, paths, partsOf(vector)) }))
   // Two checks are alike where they have one name and say yes alike.
   const alike = (a: CheckForm, b: CheckForm): boolean => a.name === b.name && a.yes === b.yes
   const shared = {
@@ -198,8 +199,8 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
     checks,
     // The checks of other vectors that take part or produce a part of this asset, apply and bear on it, each in its form, with that vector's own place (D96);
     // none the vector itself declares, and each that two vectors declare alike once (REQ-METHOD-006).
-    others: vectors.filter((v) => v.name !== vector.name && (takesPart(v, snapshot, top.has(v)) || parts.includes(v.produces ?? "")) && applies(v, snapshot) !== "no").flatMap((v) =>
-      v.checks.filter((c) => bears(v, c)).map((c) => ({ name: c.name, yes: yesWhen(c.run, assetOf(producedBy(v)).place, paths), of: v.name })))
+    others: vectors.filter((v) => v.name !== vector.name && (takesPart(graph, v, snapshot, top.has(v)) || parts.includes(v.produces ?? "")) && applies(v, snapshot) !== "no").flatMap((v) =>
+      v.checks.filter((c) => bears(v, c)).map((c) => ({ name: c.name, yes: yesWhen(c.run, assetOf(producedBy(v)).place, paths, partsOf(v)), of: v.name })))
       .filter((c, i, all) => !checks.some((o) => alike(o, c)) && all.findIndex((o) => alike(o, c)) === i)
   }
   if (kind === "evaluation") {
@@ -220,12 +221,10 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
   }
   const facts = factsOf(snapshot, vector.name)
   const frame = vector.frames?.work
-  // The first vector has one outcome beside its declared checks: the ticket's term composes (REQ-METHOD-006). Its term may name every entry but its own.
+  // The first vector has one outcome beside its declared checks: the ticket's term is well formed (REQ-METHOD-006). Its term may name every entry but its own.
   const inducting = carries(vector)
-  // The nodes a ticket may enter at: those with a place of their own (REQ-METHOD-006).
-  const placed = nodesOf(graph.graph, graph.registry).filter((n) => n.parts === undefined && n.given !== true).map((n) => n.name)
   const composing = vector.first === true
-    ? [{ name: TERM, yes: `the ticket's field term, read from a line "- term: value", reads as a reference to an entry of the registry listed here, or a sequence of such references; it does not name ${inducting ?? "this vector's graph function"}; the field enters names one of ${placed.join(", ")}; its first entry produces that node, or an asset made of it, and the vector of that entry declares an evaluation or a decision; each entry needs only the ticket, assets in this folder and what an entry before it produces; and its last entry produces the node named by the field ends, or an asset made of it` }]
+    ? [{ name: TERM, yes: `the ticket's field term, read from a line "- term: value", is a reference to an entry of the registry listed here, or a sequence of such references, and names not ${inducting ?? "this vector's graph function"}; the nodes its entries produce, an asset made of parts counted as all its parts, are in the term's order exactly the nodes from the field enters to the field ends, each once, in the order ${chain(graph).join(", ")}; the vector of its first entry declares an evaluation or a decision; and each need of its first entry that the term does not produce, but the ticket, is there and accepted as it now stands` }]
     : []
   return {
     kind,

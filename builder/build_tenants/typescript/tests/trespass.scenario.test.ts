@@ -1,7 +1,7 @@
 /**
  * QA-01, REQ-ALG-008: the protected files are in the trespass snapshot in both
- * folders. While the build's working session, which writes S1's code as small
- * work (REQ-METHOD-006), is held at a stand-in gate, the
+ * folders. While the build's working session, which writes S1's code with its
+ * design and tests (REQ-METHOD-006), is held at a stand-in gate, the
  * user changes by hand the governing graph on main (one workspace) and the
  * definition file in the ticket's checkout (another). Each change is returned
  * as trespass and the run stops. A run refused meanwhile only adds to the

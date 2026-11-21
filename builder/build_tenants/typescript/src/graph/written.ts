@@ -91,7 +91,8 @@ const TermShape: Shape<WrittenTerm> = oneOf([
 const RegistryShape = record({
   entries: list(
     record({ name: text, needs: list(text), produces: list(text), purpose: text, definition: TermShape })
-  )
+  ),
+  default: optional(TermShape)
 })
 
 /** Why a written graph or registry was refused: the kind of fault, where, and what it says. */
@@ -164,7 +165,10 @@ export function readRegistry(written: string, named?: Named): { readonly registr
   const got = read(RegistryShape, written)
   if ("refused" in got) return { faults: faultsOf(got.refused, "registry") }
   const value = got.value
-  const r = made(() => registry(value.entries.map((entry) => ({ ...entry, definition: build(entry.definition, named) }))))
+  const r = made(() => registry(
+    value.entries.map((entry) => ({ ...entry, definition: build(entry.definition, named) })),
+    value.default === undefined ? undefined : build(value.default, named)
+  ))
   return "faults" in r ? r : { registry: r.value }
 }
 
@@ -173,5 +177,5 @@ export function writeGraph(graph: Term): string {
 }
 
 export function writeRegistry(r: Registry): string {
-  return write(RegistryShape, { entries: r.entries })
+  return write(RegistryShape, { entries: r.entries, ...(r.default === undefined ? {} : { default: r.default }) })
 }

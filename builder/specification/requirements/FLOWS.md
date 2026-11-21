@@ -192,8 +192,8 @@ the backlog, and never chooses what is put there.
    (REQ-FLOW-008).
 
 The simplest ticket skips steps 2 and 3: it names no change, so there is
-nothing to settle, and it is built by the six graph functions that each write
-one asset (REQ-METHOD-006). The framework writes it in the backlog and pulls it. A user
+nothing to settle, and it is built by the method's default term
+(REQ-METHOD-006). The framework writes it in the backlog and pulls it. A user
 who has changed an asset by hand starts a run, and that is the ticket.
 
 A ticket is one file, and it is the only record of the ticket. Its name is

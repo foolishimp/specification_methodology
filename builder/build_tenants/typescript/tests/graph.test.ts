@@ -20,6 +20,8 @@ import { covered, reference, sequence, session, TermRefused, workflow, type Term
 import { RELEASE } from "../src/library/library.js"
 import { denoted, inPlace, nodesOf, vectorsOf } from "../src/graph/walk.js"
 import { composes } from "../src/algorithms/passes.js"
+import type { Snapshot } from "../src/algorithms/facts.js"
+import { built } from "./built_workspace.js"
 import { readGraph, readRegistry, readTerm, writeGraph, writeRegistry, writeTerm } from "../src/graph/written.js"
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..")
@@ -258,6 +260,21 @@ describe("REQ-GRAPH-005 every named graph function is listed in the registry", (
     }
     expect(writeRegistry(r.registry)).toBe(text("src", "method", "registry.json"))
   })
+  it("acceptance: an entry that needs or produces what is neither a node of the governing graph nor the ticket is refused", () => {
+    const registry = JSON.parse(text("src", "method", "registry.json")) as { entries: { name: string; produces: string[] }[] }
+    const wrong = { ...registry, entries: registry.entries.map((e) => (e.name === "induct-ticket" ? { ...e, produces: ["the ticket, inducted"] } : e)) }
+    const v = well_formed(text("src", "method", "graph.json"), JSON.stringify(wrong))
+    expect("no" in v && v.no).toEqual([{ rule: "registry", where: "registry entry 'induct-ticket'", says: "names 'the ticket, inducted', which is no node of the graph and not the ticket" }])
+  })
+  it("the registry's default term is read and written with it, and one that denotes nothing, or names the first vector, is refused", () => {
+    const registry = JSON.parse(text("src", "method", "registry.json")) as Record<string, unknown>
+    const withDefault = (d: unknown) => well_formed(text("src", "method", "graph.json"), JSON.stringify({ ...registry, default: d }))
+    expect("no" in withDefault({ term: "reference", name: "write-everything" }) && withDefault({ term: "reference", name: "write-everything" })).toEqual({ no: [{ rule: "terms", where: "the registry's default term", says: "write-everything is not in the registry" }] })
+    const first = withDefault({ term: "reference", name: "induct-ticket" })
+    expect("no" in first && first.no.map((r) => r.where)).toEqual(["the registry's default term"])
+    const r = readRegistry(text("src", "method", "registry.json"))
+    expect("registry" in r && r.registry.default?.term).toBe("sequence")
+  })
   it("a graph holds a reference to a named graph function, never a copy of it", () => {
     const g = graphOf(text("src", "method", "graph.json"))
     for (const v of g.vectors) expect(v.function.term).toBe("reference")
@@ -298,6 +315,7 @@ describe("the laws of the terms a ticket carries (REQ-METHOD-006; CALCULUS.md se
   const registryText = text("src", "method", "registry.json")
   // The method's registry with one entry more: a name for the specification and then the build, which no vector carries out.
   const aliased = JSON.stringify({
+    ...(JSON.parse(registryText) as object),
     entries: [
       ...(JSON.parse(registryText) as { entries: unknown[] }).entries,
       { name: "write-whole", needs: ["the ticket"], produces: ["specification", "build"], purpose: "The specification and then the build.", definition: { term: "sequence", terms: [{ term: "reference", name: "write-specification" }, { term: "reference", name: "write-build" }] } }
@@ -312,7 +330,7 @@ describe("the laws of the terms a ticket carries (REQ-METHOD-006; CALCULUS.md se
   }
   const [a, b, c] = ["write-requirements", "write-design", "write-code"].map(reference) as [Term, Term, Term]
 
-  it("sequence is associative, and the empty sequence is its identity, in the terms themselves", () => {
+  it("T1: sequence is associative, and the empty sequence is its identity, up to the normal form the constructor gives", () => {
     expect(sequence([sequence([a, b]), c])).toEqual(sequence([a, sequence([b, c])]))
     expect(sequence([sequence([]), a])).toEqual(sequence([a]))
     expect(sequence([a, sequence([])])).toEqual(sequence([a]))
@@ -321,26 +339,58 @@ describe("the laws of the terms a ticket carries (REQ-METHOD-006; CALCULUS.md se
     const t = sequence([a, b, c])
     expect(readTerm(writeTerm(t))).toEqual({ term: t })
   })
-  it("the denotation of a sequence is the denotations of its terms one after the other", () => {
+  it("T1: the denotation of a sequence is the denotations of its terms one after the other", () => {
     expect(names(sequence([sequence([a, b]), c]))).toEqual([...names(a), ...names(b), ...names(c)])
     expect(names(sequence([]))).toEqual([])
   })
-  it("a reference means the term it names: an entry no vector carries out denotes its definition", () => {
+  it("T2: a reference means the term it names where no vector of the graph carries it out: then it denotes its definition", () => {
     expect(names(reference("write-whole"))).toEqual(["write-specification", "write-build"])
     expect(names(sequence([reference("write-whole")]))).toEqual(names(sequence([reference("write-specification"), reference("write-build")])))
   })
-  it("a composition is well formed only when each entry's needs are met in order: of the orders of the four between the intent and the code, those and only those compose", () => {
-    const entries = new Map(method.registry.entries.map((e) => [e.name, e]))
-    const orders = (rest: readonly string[]): readonly (readonly string[])[] =>
-      rest.length === 0 ? [[]] : rest.flatMap((n) => orders(rest.filter((m) => m !== n)).map((o) => [n, ...o]))
-    const fields = (order: readonly string[]) => new Map([["term", writeTerm(sequence(order.map(reference)))], ["enters", "intent"], ["ends", "code"]])
-    const got = orders(["write-product", "write-requirements", "write-design", "write-tests"]).map((middle) => {
-      const order = ["write-intent", ...middle, "write-code"]
-      const met = order.every((n, i) => (entries.get(n)?.needs ?? []).every((need) => need === "the ticket" || order.slice(0, i).some((m) => (entries.get(m)?.produces ?? []).includes(need))))
-      expect(composes(method, fields(order), new Set()).result, order.join(" ")).toBe(met ? "yes" : "no")
-      return met
-    })
-    // The design and the tests may come in either order; nothing else moves.
-    expect(got.filter((m) => m)).toHaveLength(2)
+  it("T2's condition: a reference to an entry a vector carries out denotes that vector, not its definition, which is a session", () => {
+    expect(names(reference("write-specification"))).toEqual(["write-specification"])
+    expect(names(session())).toEqual(["the term holds a session that no vector of the graph carries out"])
+  })
+  const ticket = { path: ".ai-workspace/tickets/active/261121-a.md", identity: "t1", enters: "intent" }
+  const empty: Snapshot = { identities: new Map(), ticket, vectors: new Map() }
+  const fields = (order: readonly string[], enters = "intent", ends = "code") => new Map([["term", writeTerm(sequence(order.map(reference)))], ["enters", enters], ["ends", ends]])
+  const orders = (rest: readonly string[]): readonly (readonly string[])[] =>
+    rest.length === 0 ? [[]] : rest.flatMap((n) => orders(rest.filter((m) => m !== n)).map((o) => [n, ...o]))
+  const SIX = ["write-intent", "write-product", "write-requirements", "write-design", "write-tests", "write-code"]
+
+  it("T3: of the 720 orders of the six from the intent to the code, on an empty workspace and on a built one, only the graph's order composes", () => {
+    for (const workspace of [empty, built(method, ticket)]) {
+      const composing = orders(SIX).filter((order) => composes(method, fields(order), workspace).result === "yes")
+      expect(composing).toEqual([SIX])
+    }
+  })
+  it("T3 on a built workspace: the terms that run from where the work enters to where it ends, each node once in the graph's order, compose", () => {
+    const at = (enters: string) => built(method, { ...ticket, enters })
+    for (const [term, enters, ends] of [
+      [["write-requirements", "write-build"], "requirements", "code"],
+      [["write-requirements", "write-design", "write-tests", "write-code"], "requirements", "code"],
+      [["write-build"], "design", "code"],
+      [["write-code"], "code", "code"],
+      [["write-whole"], "intent", "code"],
+      [["write-product", "write-requirements"], "product", "requirements"]
+    ] as const) expect(composes(method, fields(term, enters, ends), at(enters)), term.join(" ")).toEqual({ result: "yes" })
+  })
+  it("T3 on a built workspace: terms with a gap, out of the graph's order, or past where the work ends are refused", () => {
+    const at = (enters: string) => built(method, { ...ticket, enters })
+    for (const [term, enters, ends] of [
+      [["write-requirements", "write-code"], "requirements", "code"],
+      [["write-intent", "write-design"], "intent", "design"],
+      [["write-code", "write-requirements"], "requirements", "code"],
+      [["write-code", "write-intent"], "intent", "code"],
+      [["write-code", "write-tests"], "tests", "code"],
+      [["write-specification", "write-build"], "intent", "design"],
+      [["write-whole"], "intent", "requirements"]
+    ] as const) expect(composes(method, fields(term, enters, ends), at(enters)).result, term.join(" ")).toBe("no")
+  })
+  it("T3 on a built workspace: a need the term does not produce stands only where its own vector passes, not where it is merely there", () => {
+    const changed = built(method, { ...ticket, enters: "design" }, { requirements: "requirements-2" })
+    expect(changed.identities.has("requirements")).toBe(true)
+    expect(composes(method, fields(["write-build"], "design"), changed).found).toBe("write-build needs requirements, which the user has not accepted as it now stands; enter at requirements")
+    expect(composes(method, fields(["write-requirements", "write-build"], "requirements"), built(method, { ...ticket, enters: "requirements" }, { requirements: "requirements-2" }))).toEqual({ result: "yes" })
   })
 })
