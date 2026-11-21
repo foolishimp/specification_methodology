@@ -4,11 +4,13 @@
     "claude": [
       "claude",
       "-p",
-      "Read the brief at {brief}. It names what you need, what you are to produce and the checks that will be run; for an evaluation, the findings to write and the verdict file, which holds {\"verdict\": \"yes\"} or {\"verdict\": \"no\"}. Do that work in this folder.",
+      "Read the activation packet at {brief}, and do the work it binds in this folder.",
       "--permission-mode",
       "acceptEdits",
       "--allowedTools",
       "Bash,Read,Write,Edit,Glob,Grep",
+      "--output-format",
+      "json",
       "--model",
       "claude-opus-5-5",
       "--max-budget-usd",
@@ -17,6 +19,13 @@
   },
   "work": "claude",
   "evaluation": "claude",
+  "reports": {
+    "claude": {
+      "cost": "total_cost_usd",
+      "calls": "num_turns",
+      "unit": "USD"
+    }
+  },
   "limits": {
     "sessions": 12
   }
