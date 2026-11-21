@@ -4,7 +4,7 @@
  * The flows gather these facts; the algorithms only read them.
  *
  * @uses C3
- * @is REQ-ALG-003 REQ-ALG-004 REQ-ALG-005 REQ-ALG-006 REQ-ALG-010 REQ-ALG-012
+ * @is REQ-ALG-004 REQ-ALG-005 REQ-ALG-006 REQ-ALG-010 REQ-ALG-012
  */
 import type { Tri } from "../kit/three_valued.js"
 
@@ -20,10 +20,11 @@ export const ASKED = "the ticket but its term"
 
 /**
  * The key under which the identity of what a node declares of itself is kept:
- * what must be true of it, what accepts it and what it depends on (C14, C1). A
- * verdict or an answer at the node stands on it too, so a change to what
- * acceptance there means reopens it (D168). It has a space, so it is never a
- * node's name.
+ * what must be true of it, what accepts it and what it depends on (C14, C1); or
+ * of what the first vector declares of the ticket, under its name. A verdict
+ * or an answer kept there stands on it too, so a change to what acceptance
+ * there means reopens it (D168, D175). It has a space, so it is never a node's
+ * name.
  */
 export const declaration = (node: string): string => `the declaration of ${node}`
 
@@ -51,10 +52,6 @@ export interface Recorded {
 export interface VectorFacts {
   /** Each declared check's result on the workspace as it is now, by name. A check missing here was not run on it. */
   readonly checks: ReadonlyMap<string, CheckResult>
-  /** The result of the vector's condition, where it declares one. */
-  readonly condition?: Tri
-  /** The result of the condition of its decision, where it declares one. */
-  readonly asks?: Tri
   /** Where what the checks last found is kept. */
   readonly found?: string
   /** For the first vector: whether the ticket's term composes (`composes`). */
@@ -82,7 +79,7 @@ export interface BranchTicket {
 
 /** One checkout as it is now. */
 export interface Snapshot {
-  /** The content identity of each asset, by node name, and of what each node that declares what accepts it declares of itself, under `declaration`. An asset that is not there has none. */
+  /** The content identity of each asset, by node name, and of what each node that declares what accepts it declares of itself, and the first vector of the ticket, under `declaration`. An asset that is not there has none. */
   readonly identities: ReadonlyMap<string, string>
   /** The branch's ticket. On main, and for the simplest ticket, "simplest". */
   readonly ticket: "simplest" | BranchTicket

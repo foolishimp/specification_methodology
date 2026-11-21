@@ -129,8 +129,9 @@ folder that holds the product being built", guard rails 2 and 4 and outcome 5.
 The user starts a run by naming the workspace, and may name a ticket. A run
 works on one ticket, and goes on without the user until it ends.
 
-1. A graph that is not `well_formed` is refused. What is not yet committed on
-   main is committed.
+1. A graph that is not `well_formed` is refused; where the graph or its
+   registry is, the refusal names where the installed release keeps the
+   method's own. What is not yet committed on main is committed.
 2. `take_up` gives the ticket. None: the run is refused, and says which holds:
    a run already works on every active ticket, the limit is reached, or there
    is nothing to build.
@@ -224,9 +225,10 @@ not pass those checks; otherwise no session runs. A change to an active
 ticket that the framework finds before it starts a session is the user's, and
 the ticket is inducted again; a change a session makes is that session's work
 (REQ-METHOD-006). The framework binds a session to a stretch before the
-session starts, and releases it only when it judges what the session left: so
-what the session left is its work whether it returned, failed or its run was
-cut off. Where the session then runs on the user's change, the question says
+session starts, and releases it when it judges what the session left, or when
+it takes the user's edit of the ticket in from main: so what the session left
+is its work whether it returned, failed or its run was cut off, and an edit
+the user made since is the user's. Where the session then runs on the user's change, the question says
 so: the user's edit is never overwritten without the user being told.
 
 Laws:
@@ -270,9 +272,9 @@ One attempt at one vector.
 3. On its return, `trespass` is asked. Any file returned: the step does not
    close, and the run ends as stopped, naming the files. The framework puts
    nothing back. The next run goes on from the workspace as it is.
-4. Where the vector declares an evaluation and its asset is there, it is
-   made in a new session, of the agent the settings file names for it, with
-   its `brief`. Its verdict says yes, no, or that it cannot judge, with why in
+4. Where the vector declares an evaluation, its asset is there and every
+   check of the vector says yes, it is made in a new session, of the agent
+   the settings file names for it, with its `brief`. Its verdict says yes, no, or that it cannot judge, with why in
    its findings. On its return `trespass` is asked, as in step 3. The
    framework writes the content identities the verdict was given on.
 5. `passes` is asked, and the framework writes what the checks found.
@@ -322,6 +324,9 @@ Acceptance:
   before any session rewrites it.
 - An evaluating session says it cannot judge. The run stops and names where
   its findings are. The next run makes the evaluation again.
+- A check of the vector says no on an asset that is there. No evaluating
+  session is started, and the next working session's packet names what the
+  checks found.
 - Scenarios S5, S7 and S10 end as they should.
 
 From: product definition, the terms "Step", "Session" and "Evaluation", and

@@ -54,8 +54,8 @@ describe("S2 Interrupt and resume", () => {
     expect(log.filter((e) => e.event === "user asked").map((e) => e.vector)).toEqual(S1_ASKED)
   })
 
-  it("as S1: every vector that applies is closed, and nothing is left to build", () => {
-    // The steps S1 takes are closed on the branch; on main, where the six apply, they read the same acceptance (D164), and a run finds nothing to build.
+  it("as S1: every vector that takes part is closed, and nothing is left to build", () => {
+    // The steps S1 takes are closed on the branch; on main, where the six take part, they read the same acceptance (D164), and a run finds nothing to build.
     const closed = new Set(log.filter((e) => e.event === "vector closed" && e.ticket === ticket).map((e) => e.vector))
     for (const v of S1_ASKED) expect(closed.has(v), v).toBe(true)
     expect(last.out).toContain("there is nothing to build")

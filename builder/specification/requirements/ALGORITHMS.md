@@ -67,19 +67,6 @@ Acceptance:
 
 From: intent, guard rail 1.
 
-### REQ-ALG-003 `applies : {vector, workspace} → yes or no`
-
-Yes when the vector declares no condition, or its condition holds. A condition
-is a check on the workspace. A vector that does not apply is neither open nor
-closed, and takes no part in a run.
-
-Acceptance:
-
-- A vector whose condition does not hold is not run, and `done` does not
-  count it.
-
-From: product definition, "Build".
-
 ### REQ-ALG-004 `passes : {vector, workspace} → yes, no, or cannot be run; with what was found`
 
 Runs the vector's checks on the workspace. Yes only when every one passes, the
@@ -101,8 +88,9 @@ Laws:
   stands only for the content identities it was given on: those of the node
   it is recorded at, of what that node declares (REQ-GRAPH-003) and of the
   nodes it depends on and, at the node a ticket enters at, of the branch's
-  ticket without its term, so a new term alone does not reopen it. On changed
-  content it counts as absent.
+  ticket without its term, so a new term alone does not reopen it. The
+  user's confirmation of the induction stands for the ticket and for what the
+  first vector declares of it. On changed content it counts as absent.
 - A check gives the same result on the same content. Its result may be used
   again for exactly that content, and for no other.
 - Who or what wrote an asset makes no difference: a verdict or an answer at a
@@ -120,8 +108,8 @@ rail 3.
 
 ### REQ-ALG-005 `open : {vector, workspace} → yes or no`
 
-A vector that applies is open when `passes` does not say yes for it on the
-workspace as it is now. Otherwise it is closed.
+A vector is open when `passes` does not say yes for it on the workspace as it
+is now. Otherwise it is closed.
 
 `changed` is the set of nodes the vector rests on, with the branch's ticket
 without its term at the node the ticket enters at, whose content identity
@@ -153,9 +141,8 @@ there is none to read, for the simplest ticket and on main, the method's
 default term (REQ-METHOD-006).
 
 `next` is the first of the vectors that take part, in the order of the term
-in force, that applies and is open; within an inner workflow, in an order in
-which each vector comes after those that write what it rests on. A vector
-whose condition cannot be run holds up those after it.
+in force, that is open; within an inner workflow, in an order in which each
+vector comes after those that write what it rests on.
 
 The first vector for a ticket (REQ-FLOW-004) writes no node: it adds to the
 branch's ticket what the graph declares. While it is
@@ -357,8 +344,8 @@ From: product definition, "Ask" and the term "Ticket".
 
 ### REQ-ALG-011 `done : {graph, workspace} → yes, or the vectors and checks that say no`
 
-Yes when `passes` is yes for every vector that takes part (REQ-ALG-006) and
-applies, on the workspace as it then is.
+Yes when `passes` is yes for every vector that takes part (REQ-ALG-006), on
+the workspace as it then is.
 
 Laws:
 

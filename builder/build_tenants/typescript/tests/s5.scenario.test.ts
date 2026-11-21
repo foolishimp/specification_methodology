@@ -2,7 +2,8 @@
  * Scenario S5, a step that does not close: S1 under way with a stand-in whose
  * code step returns code that fails the tests. S1's term is the specification and then the build, so the code
  * is written in the build's step (REQ-METHOD-006). The user starts a run and,
- * when it ends, asks where the work stands.
+ * when it ends, asks where the work stands. No evaluation is started while a
+ * check of the build says no (D173).
  *
  * @uses C14 C5 C6
  * @is REQ-VERIFY-002 REQ-FLOW-005 REQ-ALG-009 REQ-ALG-012 REQ-METHOD-006
@@ -40,11 +41,17 @@ describe("S5 A step that does not close", () => {
     expect(failed).toEqual(["the tests pass", "the tests pass"])
   })
 
+  it("D173: no evaluation of the build was started while a check of it said no; the step went back to a working session, whose packet names what the checks found", () => {
+    expect(log.filter((e) => e.event === "session started" && e.vector === "write-build").map((e) => e.kind)).toEqual(["work", "work"])
+    expect(readFileSync(ws.checkout(ticket, ".stdo-builder", "local", "briefs", "write-build.work.md"), "utf8")).toContain(".stdo-builder/local/found/write-build.md")
+  })
+
   it("the run then ended as stopped, and said which vector could not close and which check did not pass", () => {
     expect(ran.code).toBe(1)
     expect(ran.out).toContain("The run stopped")
     expect(ran.out).toContain("write-build could not close after 2 attempts")
-    expect(ran.out).toContain("What did not pass: the tests pass.")
+    // No verdict stands, since none is given over a check that says no (D173).
+    expect(ran.out).toContain("What did not pass: the tests pass, verdict.")
     expect(log.at(-1)).toMatchObject({ event: "run ended", ending: "stopped", vector: "write-build" })
   })
 

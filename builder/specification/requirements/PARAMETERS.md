@@ -34,7 +34,7 @@ and "Several tickets may be active at once".
 |---|---|---|
 | The framework's own time for a step | up to 10 seconds | Within one run: from one session's return to the next session's start, less the time the vector's checks take |
 | Its growth with the event log | under 1 second | Between a log of 100 entries and one of 10,000 |
-| Time to answer `stands` | up to 10 seconds | Less the time the vectors' conditions take |
+| Time to answer `stands` | up to 10 seconds | From the command to its answer |
 
 Acceptance:
 

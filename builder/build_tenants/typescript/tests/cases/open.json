@@ -182,16 +182,6 @@
       "expect": { "open": true, "changed": [] }
     },
     {
-      "covers": [],
-      "says": "A vector that does not apply is neither open nor closed, even where its check says no.",
-      "given": {
-        "fixture": "small",
-        "vector": "make-extra",
-        "snapshot": { "identities": {}, "ticket": "simplest", "vectors": { "make-extra": { "checks": { "the extra part is there": "no" }, "condition": "no" } } }
-      },
-      "expect": { "open": false, "changed": [] }
-    },
-    {
       "covers": ["REQ-GRAPH-006 acceptance 1"],
       "says": "The inner vectors of make-final have closed, but its own check says no: the outer vector is open.",
       "given": {

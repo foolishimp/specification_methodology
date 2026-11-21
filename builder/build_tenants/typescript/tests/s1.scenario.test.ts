@@ -107,7 +107,7 @@ describe(`S1 Set up and build the smallest product, on ${on}`, () => {
     }
   })
 
-  it("every vector of the method's graph that applies is closed", () => {
+  it("every vector of the method's graph that takes part is closed", () => {
     // Acceptance is of a node, whoever wrote it (D164): the six read as closed what the specification and the build accepted, so on main nothing is left.
     const closed = new Set(log.filter((e) => e.event === "vector closed" && e.ticket === ticket).map((e) => e.vector))
     for (const name of S1_ASKED) expect(closed.has(name), `${name} is closed`).toBe(true)

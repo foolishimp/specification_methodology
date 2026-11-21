@@ -20,7 +20,7 @@ import { placedOf, type WellFormed } from "../src/algorithms/well_formed.js"
 import { reference, sequence } from "../src/graph/terms.js"
 import { writeTerm } from "../src/graph/written.js"
 
-/** The identity of each asset, by node name: `<node>-1`; and of what each node that declares what accepts it declares, `declared-<node>-1`; but where `changes` says otherwise. */
+/** The identity of each asset, by node name: `<node>-1`; and of what each node that declares what accepts it, and the first vector, declares, `declared-<name>-1`; but where `changes` says otherwise. */
 function identitiesOf(graph: WellFormed, changes: Readonly<Record<string, string | null>>): Map<string, string> {
   const ids = new Map<string, string>()
   const set = (key: string, first: string): void => {
@@ -31,6 +31,7 @@ function identitiesOf(graph: WellFormed, changes: Readonly<Record<string, string
     set(n.name, `${n.name}-1`)
     if ((n.accepted ?? []).length > 0) set(declaration(n.name), `declared-${n.name}-1`)
   }
+  for (const v of graph.graph.vectors.filter((x) => x.first === true)) set(declaration(v.name), `declared-${v.name}-1`)
   return ids
 }
 
@@ -93,16 +94,21 @@ export const fieldsOf = (names: readonly string[], enters: string, ends: string)
  */
 export function inducted(graph: WellFormed, s: Snapshot, names: readonly string[], enters: string, ends: string): Snapshot {
   const ticket: BranchTicket = { path: ".ai-workspace/tickets/active/261121-a.md", identity: "t1", asked: "a1", enters, term: names }
-  const at: Snapshot = { ...s, ticket }
+  const at = confirmed(graph, { ...s, ticket }, "t1")
   const first = graph.graph.vectors.find((v) => v.first === true)
   if (first === undefined) return at
-  const facts: VectorFacts = {
-    checks: new Map(first.checks.map((c) => [c.name, { result: "yes" }])),
-    composes: composes(graph, fieldsOf(names, enters, ends), at)
-  }
+  const facts: VectorFacts = { ...at.vectors.get(first.name), checks: at.vectors.get(first.name)?.checks ?? new Map(), composes: composes(graph, fieldsOf(names, enters, ends), at) }
+  return { ...at, vectors: new Map([...at.vectors, [first.name, facts]]) }
+}
+
+/** The induction confirmed on the ticket whose identity is given, and on what the first vector declares as it is (D175), its checks saying yes. */
+export function confirmed(graph: WellFormed, s: Snapshot, identity: string): Snapshot {
+  const first = graph.graph.vectors.find((v) => v.first === true)
+  if (first === undefined) return s
+  const declared = declaration(first.name)
   return {
-    ...at,
-    vectors: new Map([...at.vectors, [first.name, facts]]),
-    records: new Map([...(at.records ?? []), [first.name, { answer: { says: "yes", on: new Map([[TICKET, "t1"]]) } }]])
+    ...s,
+    vectors: new Map([...s.vectors, [first.name, { checks: new Map(first.checks.map((c) => [c.name, { result: "yes" }])) }]]),
+    records: new Map([...(s.records ?? []), [first.name, { answer: { says: "yes", on: new Map([[TICKET, identity], [declared, s.identities.get(declared) ?? ""]]) } }]])
   }
 }

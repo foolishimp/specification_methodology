@@ -13,22 +13,22 @@ import { readdirSync, readFileSync } from "node:fs"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { describe, expect, it } from "vitest"
-import { applies, takesPart } from "../src/algorithms/applies.js"
 import { brief, lines } from "../src/algorithms/brief.js"
 import { done } from "../src/algorithms/done.js"
 import { declaration, TICKET, type Board, type BranchTicket, type Given, type LogEntry, type Recorded, type Snapshot, type VectorFacts } from "../src/algorithms/facts.js"
 import { identity } from "../src/algorithms/identity.js"
-import { next } from "../src/algorithms/next.js"
+import { next, takesPart } from "../src/algorithms/next.js"
 import { changed, open } from "../src/algorithms/open.js"
-import { against, asksUser, composes, inducting, passes, recordsOf, standingKeys, TERM, type Outcome } from "../src/algorithms/passes.js"
+import { against, asksUser, composes, inducting, passes, recordsOf, standingKeys, TERM, unaccepted, type Outcome } from "../src/algorithms/passes.js"
 import { progress } from "../src/algorithms/progress.js"
 import { logStep, startOfLog, stands, type TicketView } from "../src/algorithms/stands.js"
 import { take_up } from "../src/algorithms/take_up.js"
 import { trespass, type FrameworkPlaces } from "../src/algorithms/trespass.js"
-import { well_formed, type WellFormed } from "../src/algorithms/well_formed.js"
+import { placedOf, well_formed, type WellFormed } from "../src/algorithms/well_formed.js"
 import type { Node, Vector, Workflow } from "../src/graph/terms.js"
 import { inPlace, vectorsOf } from "../src/graph/walk.js"
-import { acceptedOn, built, inducted } from "./built_workspace.js"
+import { declarationsOf } from "../src/flows/workspace.js"
+import { acceptedOn, built, confirmed, inducted } from "./built_workspace.js"
 
 type J = any
 
@@ -63,8 +63,6 @@ const given = (j: J): Given | undefined =>
 function factsOf(j: J): VectorFacts {
   return {
     checks: new Map(Object.entries(j.checks ?? {}).map(([n, r]: [string, J]) => [n, typeof r === "string" ? { result: r } : r])),
-    ...(j.condition === undefined ? {} : { condition: j.condition }),
-    ...(j.asks === undefined ? {} : { asks: j.asks }),
     ...(j.composes === undefined ? {} : { composes: typeof j.composes === "string" ? { result: j.composes } : j.composes }),
     ...(j.found === undefined ? {} : { found: j.found })
   } as VectorFacts
@@ -132,14 +130,6 @@ const adapters: Record<string, Adapter> = {
       // A graph that is not well formed gives nothing to traverse (REQ-ALG-002 law 1).
       equal(actual, { ...expected, traversable: false })
     }
-  },
-  applies: {
-    prepare: (g) => {
-      const graph = fixture(g.fixture)
-      return { vector: vectorOf(graph, g.vector), snapshot: snapshotOf(g.snapshot) }
-    },
-    call: ({ vector, snapshot }) => applies(vector, snapshot),
-    compare: equal
   },
   passes: {
     prepare: (g) => {
@@ -429,14 +419,7 @@ describe("REQ-METHOD-006 the ticket's term is well formed, as the first vector's
   const TWO = ["write-intent", "write-product"] as const
   const FOUR = ["write-intent", "write-product", "write-requirements"] as const
   /** The induction confirmed on the ticket whose identity is given, its checks passing. */
-  const confirmedOn = (s: Snapshot, identity: string): Snapshot => {
-    const v = vectorOf(method, "induct-ticket")
-    return {
-      ...s,
-      vectors: new Map([...s.vectors, ["induct-ticket", { checks: new Map(v.checks.map((c) => [c.name, { result: "yes" }])) }]]),
-      records: new Map([...(s.records ?? []), ["induct-ticket", { answer: { says: "yes", on: new Map([[TICKET, identity]]) } }]])
-    }
-  }
+  const confirmedOn = (s: Snapshot, identity: string): Snapshot => confirmed(method, s, identity)
   /** Built up to the product definition, which the user accepted after the ticket was inducted; no requirements, design, tests or code. */
   const toProduct = (identity = "t1"): Snapshot =>
     confirmedOn(acceptedOn(method, built(method, ticket("intent"), { requirements: null, design: null, tests: null, code: null })), identity)
@@ -653,10 +636,63 @@ describe("acceptance stands on what it means and on what it judges against (D168
     expect(passes(without, w, built(without, "simplest", { policy: "policy-2" })).result).toBe("yes")
   })
 
-  it("D169: for every vector that declares an evaluation, in the method's graph, the test graphs and the well-formed graphs of the cases, it is judged against no node it writes and only nodes its verdict stands on", () => {
+  /** The method's graph, the test graphs and the well-formed graphs of the cases. */
+  const everyGraph = (): readonly WellFormed[] => {
     const cases = (files.find((f) => f.file === "well_formed.json")?.data.cases ?? []) as J[]
     const inline = cases.filter((c) => c.expect.yes === true && c.given.graph !== undefined).map((c) => well_formed(JSON.stringify(c.given.graph), JSON.stringify(c.given.registry)))
-    const graphs = [fixture("method"), fixture("small"), fixture("s6"), ...inline.flatMap((v) => ("yes" in v ? [v.yes] : []))]
+    return [fixture("method"), fixture("small"), fixture("s6"), ...inline.flatMap((v) => ("yes" in v ? [v.yes] : []))]
+  }
+
+  it("T6: for a vector of the governing graph, yes is every node it writes accepted: wherever `passes` says yes, on a built workspace and on each with one node, its declaration or its record changed, none of its nodes is unaccepted; the reverse control, one record taken away at a node it writes, says no (D173)", () => {
+    let held = 0
+    let controls = 0
+    for (const g of everyGraph()) {
+      const whole = built(g, "simplest")
+      const keys = [...whole.identities.keys()]
+      const without = (at: string, field: "verdict" | "answer"): Snapshot => ({ ...whole, records: new Map([...(whole.records ?? [])].map(([n, r]) => [n, n === at ? { ...r, [field]: undefined } : r])) })
+      const states = [whole, ...keys.flatMap((k) => [built(g, "simplest", { [k]: `${k}-2` }), built(g, "simplest", { [k]: null })]), ...[...(whole.records?.keys() ?? [])].flatMap((n) => [without(n, "verdict"), without(n, "answer")])]
+      for (const s of states) {
+        for (const v of g.graph.vectors.filter((x) => x.first !== true && passes(g, x, s).result === "yes")) {
+          for (const n of placedOf(g, v).writes) expect(unaccepted(g, n, s), `${v.name} passes, and ${n} is not accepted`).toBeUndefined()
+          held += 1
+        }
+      }
+      for (const v of g.graph.vectors.filter((x) => x.first !== true && passes(g, x, whole).result === "yes")) {
+        for (const [kind, field] of [["evaluation", "verdict"], ["decision", "answer"]] as const) {
+          for (const n of recordsOf(g, v, kind)) {
+            expect(passes(g, v, without(n, field)).result, `${v.name} without the ${field} at ${n}`).toBe("no")
+            controls += 1
+          }
+        }
+      }
+    }
+    expect(held).toBeGreaterThan(20)
+    expect(controls).toBeGreaterThan(5)
+  })
+
+  it("D175: the user's confirmation of the induction stands on what the first vector declares of the ticket: a result line added gives another declaration, and with the ticket as it was the confirmation no longer stands, so the user is asked again; the reverse control, the declaration as it was, stands", () => {
+    const method = fixture("method")
+    const first = vectorOf(method, "induct-ticket")
+    const ticket: BranchTicket = { path: ".ai-workspace/tickets/active/261122-c.md", identity: "t1", asked: "a1", enters: "code" }
+    const s = inducted(method, acceptedOn(method, built(method, ticket)), ["write-code"], "code", "code")
+    expect(standingKeys(method, first.name, s)).toEqual([TICKET, declaration(first.name)])
+    expect(passes(method, first, s).result).toBe("yes")
+    expect(asksUser(method, first, s)).toBe(false)
+    // The review's P2: one line added to what the first vector declares of the ticket.
+    const graph = JSON.parse(text("src", "method", "graph.json"))
+    graph.vectors[0].result.push("The term names write-tests wherever it names write-code.")
+    const longer = well_formed(JSON.stringify(graph), text("src", "method", "registry.json"), NEW_PRODUCT)
+    if (!("yes" in longer)) throw new Error(JSON.stringify(longer.no))
+    const of = (g: WellFormed) => new Map(declarationsOf(g)).get(declaration(first.name))
+    expect(of(longer.yes)).not.toBe(of(method))
+    for (const n of ["intent", "code"]) expect(new Map(declarationsOf(longer.yes)).get(declaration(n))).toBe(new Map(declarationsOf(method)).get(declaration(n)))
+    const redeclared: Snapshot = { ...s, identities: new Map([...s.identities, [declaration(first.name), "declared-induct-ticket-2"]]) }
+    expect(passes(longer.yes, vectorOf(longer.yes, first.name), redeclared).result).toBe("no")
+    expect(asksUser(longer.yes, vectorOf(longer.yes, first.name), redeclared)).toBe(true)
+  })
+
+  it("D169: for every vector that declares an evaluation, in the method's graph, the test graphs and the well-formed graphs of the cases, it is judged against no node it writes and only nodes its verdict stands on", () => {
+    const graphs = everyGraph()
     const none: Snapshot = { identities: new Map(), ticket: "simplest", vectors: new Map() }
     let judged = 0
     for (const g of graphs) {

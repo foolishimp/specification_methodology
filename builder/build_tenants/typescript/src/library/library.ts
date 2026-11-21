@@ -37,7 +37,7 @@ import type { Services } from "../services/services.js"
 import { standInSessions } from "../services/stand_in.js"
 import { answer as answerFlow, type AnswerGiven, type Answered } from "../flows/question.js"
 import { run as runFlow, type Ending, type Ran, type RunGiven } from "../flows/run.js"
-import { setUp, type Refused, type Release, type SetUp } from "../flows/setup.js"
+import { setUp, type Method, type Refused, type Release, type SetUp } from "../flows/setup.js"
 import { registryOf, show as showFlow } from "../flows/show.js"
 import { ticket as ticketFlow, type TicketWritten, type Written } from "../flows/ticket.js"
 import { PLACES, seenFrom, type Fault, type Opened } from "../flows/workspace.js"
@@ -98,11 +98,28 @@ const openWords = (workspace: string, o: Exclude<Opened, { readonly root: string
     ? `${o.folder} is not set up. Set it up first: stdo-builder setup ${workspace} --name "<a name for the product>"`
     : `The workspace's own folder, ${o.folder}, is on no line of work: its HEAD names a commit alone. Check out main there, then try again.`
 
+/** Where the library keeps the method's graph and its registry: set-up reads them, and a refusal of the governing graph names them. */
+const methodPlaces = Effect.flatMap(Effect.service(Path.Path), (path) =>
+  Effect.map(path.fromFileUrl(new URL("../method/", import.meta.url)).pipe(Effect.orElseSucceed(() => "")), (dir): Method => ({
+    graph: path.join(dir, "graph.json"),
+    registry: path.join(dir, "registry.json")
+  })))
+
 /** The term of a command on the folder the user named, its result put in words. */
-const command = <A, B>(workspace: string, term: (folder: string) => Effect.Effect<A, Fault, Services>, words: (got: A) => Said<B>): Program<B> =>
-  Effect.flatMap(folderOf(workspace), (folder) => Effect.map(term(folder), words))
+const command = <A, B>(workspace: string, term: (folder: string, method: Method) => Effect.Effect<A, Fault, Services>, words: (got: A, method: Method) => Said<B>): Program<B> =>
+  Effect.flatMap(methodPlaces, (method) => Effect.flatMap(folderOf(workspace), (folder) => Effect.map(term(folder, method), (got) => words(got, method))))
 
 const reasonsWords = (reasons: readonly Reason[]): string => reasons.map((r) => `- ${r.where}: ${r.says}`).join("\n")
+
+/**
+ * Why the governing graph is refused, and, where the graph or its registry is,
+ * where this release keeps the method's own: a graph the workspace kept from
+ * an earlier release is refused like any other (D176).
+ */
+const notWellFormed = (reasons: readonly Reason[], method: Method): string => [
+  `The governing graph is not well formed:\n${reasonsWords(reasons)}`,
+  ...(reasons.every((r) => r.where.startsWith(PLACES.settings)) ? [] : [`The method's own graph and registry of this release are at ${method.graph} and ${method.registry}; to work by them, put them in place at ${PLACES.graph} and ${PLACES.registry}.`])
+].join("\n")
 
 // ---- Set up
 
@@ -111,17 +128,10 @@ export interface SetupOptions {
   readonly release?: Release
 }
 
-/** Where the library keeps the method's graph and its registry, for set-up to read. */
-const methodPlaces = Effect.flatMap(Effect.service(Path.Path), (path) =>
-  Effect.map(path.fromFileUrl(new URL("../method/", import.meta.url)).pipe(Effect.orElseSucceed(() => "")), (dir) => ({
-    graph: path.join(dir, "graph.json"),
-    registry: path.join(dir, "registry.json")
-  })))
-
 export const setup = (workspace: string, options: SetupOptions): Promise<Said<SetUp>> => {
   const release = options.release ?? RELEASE
-  return perform(Effect.flatMap(methodPlaces, (method) =>
-    command(workspace, (folder) => setUp(folder, options.name, release, method), (done: SetUp | Refused): Said<SetUp> => {
+  return perform(
+    command(workspace, (folder, method) => setUp(folder, options.name, release, method), (done: SetUp | Refused): Said<SetUp> => {
       if ("refused" in done) {
         return {
           exitCode: 2,
@@ -140,7 +150,7 @@ export const setup = (workspace: string, options: SetupOptions): Promise<Said<Se
         `Next: write a ticket, stdo-builder ticket ${workspace} "<what the product is to do>", then start a run, stdo-builder run ${workspace}.`
       ]
       return { exitCode: "installed" in done.method ? 0 : 1, words: lines.join("\n"), result: done }
-    })))
+    }))
 }
 
 // ---- A ticket
@@ -160,7 +170,7 @@ export const ticket = (workspace: string, words: string): Promise<Said<Written>>
 // ---- A run
 
 /** Each ending of a run names where what each session that failed in it printed is kept, one line each (D81). */
-const endingWords = (workspace: string, e: Ending, printed: readonly string[]): { readonly exitCode: number; readonly words: string } => {
+const endingWords = (workspace: string, e: Ending, printed: readonly string[], method: Method): { readonly exitCode: number; readonly words: string } => {
   const kept = printed.map((p) => `A session failed in this run. What it printed is kept at ${p}.`)
   switch (e.ending) {
     case "done":
@@ -193,7 +203,7 @@ const endingWords = (workspace: string, e: Ending, printed: readonly string[]): 
       }
     case "refused": {
       const why = {
-        "not well formed": `the governing graph is not well formed:\n${reasonsWords(e.reasons ?? [])}\nPut a graph that is well formed in place, then start a run again.`,
+        "not well formed": `${notWellFormed(e.reasons ?? [], method).replace(/^The/, "the")}\nPut a graph that is well formed in place, then start a run again.`,
         "not set up": `the workspace is not set up. Set it up first: stdo-builder setup ${workspace} --name "<a name>".`,
         held: "a run already works on every active ticket. Wait for it to end, then start a run again.",
         limit: "the limit on active tickets is reached. Finish an active ticket first.",
@@ -212,9 +222,9 @@ export interface RunOptions extends Options {
 }
 
 export const run = (workspace: string, options: RunOptions = {}): Promise<Said<Ran>> =>
-  perform(command(workspace, (folder) => runFlow(folder, options.ticket), (ran: RunGiven): Said<Ran> => {
+  perform(command(workspace, (folder) => runFlow(folder, options.ticket), (ran: RunGiven, method): Said<Ran> => {
     if ("folder" in ran) return { exitCode: 2, words: openWords(workspace, ran) }
-    const said = endingWords(workspace, ran.ending, ran.printed)
+    const said = endingWords(workspace, ran.ending, ran.printed, method)
     const words = [
       ...(ran.logStarted ? [`The event log was not found; this run starts a new one, at ${PLACES.log}.`] : []),
       // The run kept the ending it reached; the log holds nothing of it (D75).
@@ -232,12 +242,12 @@ export interface AnswerOptions {
 }
 
 export const answer = (workspace: string, says: "yes" | "no", options: AnswerOptions = {}): Promise<Said<Answered>> =>
-  perform<Answered>(command(workspace, (folder) => answerFlow(folder, says, options.reason, options.ticket), (got: AnswerGiven): Said<Answered> => {
+  perform<Answered>(command(workspace, (folder) => answerFlow(folder, says, options.reason, options.ticket), (got: AnswerGiven, method): Said<Answered> => {
     if ("folder" in got) return { exitCode: 2, words: openWords(workspace, got) }
     if ("refused" in got) {
       return typeof got.refused === "string"
         ? { exitCode: 2, words: got.refused, result: { refused: got.refused } }
-        : { exitCode: 2, words: `The governing graph is not well formed:\n${reasonsWords(got.refused)}` }
+        : { exitCode: 2, words: notWellFormed(got.refused, method) }
     }
     return {
       exitCode: 0,
@@ -278,9 +288,9 @@ const ticketWords = (t: TicketStands): string => {
 }
 
 export const show = (workspace: string): Promise<Said<Standing>> =>
-  perform(command(workspace, showFlow, (got): Said<Standing> => {
+  perform(command(workspace, showFlow, (got, method): Said<Standing> => {
     if ("folder" in got) return { exitCode: 2, words: openWords(workspace, got) }
-    if ("refused" in got) return { exitCode: 2, words: `The governing graph is not well formed:\n${reasonsWords(got.refused)}` }
+    if ("refused" in got) return { exitCode: 2, words: notWellFormed(got.refused, method) }
     const lines = [
       got.tickets.length === 0 ? "No ticket is on the board." : "The tickets:",
       ...got.tickets.map(ticketWords),
@@ -293,9 +303,9 @@ export const show = (workspace: string): Promise<Said<Standing>> =>
 // ---- The registry
 
 export const registry = (workspace: string): Promise<Said<readonly Listed[]>> =>
-  perform(command(workspace, registryOf, (got): Said<readonly Listed[]> => {
+  perform(command(workspace, registryOf, (got, method): Said<readonly Listed[]> => {
     if ("folder" in got) return { exitCode: 2, words: openWords(workspace, got) }
-    if ("refused" in got) return { exitCode: 2, words: `The governing graph is not well formed:\n${reasonsWords(got.refused)}` }
+    if ("refused" in got) return { exitCode: 2, words: notWellFormed(got.refused, method) }
     const lines = got.map((e) => `- ${e.name}: ${e.purpose}\n  writes ${e.writes.length === 0 ? "no node" : e.writes.join(", ")}; rests on ${e.rests.length === 0 ? "nothing" : e.rests.join(", ")}`)
     return { exitCode: 0, words: [`The registry holds ${got.length} graph function${got.length === 1 ? "" : "s"}:`, ...lines].join("\n"), result: got }
   }))

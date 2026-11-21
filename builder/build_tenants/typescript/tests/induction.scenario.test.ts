@@ -18,13 +18,13 @@
  * of the term while the run waits at the entry is the user's: it binds no
  * stretch (REQ-FLOW-004). The stretch's session stays bound from before it
  * starts until a reading judges what it left, whether it fails or its run is
- * killed (D165).
+ * killed (D165), or the user edits the ticket on main (D174).
  * Interruption in the middle of the build is scenario S2.
  *
  * @uses C14 C5 C6
  * @is REQ-METHOD-006 REQ-METHOD-003 REQ-METHOD-004 REQ-ALG-006 REQ-ALG-007 REQ-FLOW-004 REQ-VERIFY-002
  */
-import { existsSync, readFileSync, rmSync } from "node:fs"
+import { appendFileSync, existsSync, readFileSync, rmSync } from "node:fs"
 import { join } from "node:path"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import { build, clean, fixturesLike, inducted, inForceAt, methodGraph, ONE_BY_ONE, onMain, placesIn, S1_FIXTURES, S1_TICKET, s1ToRequirements, s1Whole, temporary, testsPass, ticketFields, until, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
@@ -550,18 +550,46 @@ describe("REQ-FLOW-004, D165: the stretch is bound before its session starts and
     const from = ws.log().length
     return { said: await ws.run(NESTED_FIXTURES(CHOSEN)), log: ws.log().slice(from) }
   }
+  /**
+   * The review's K1 and K3: the stretch's session writes its term, and its run is killed (K1) or the user is asked (K3); the user then adds a
+   * sentence to the ticket on main and starts a run, whose session writes the triage again with a term for the whole work.
+   */
+  const editedOnMain = async (kill: boolean): Promise<{ readonly said: Said; readonly log: readonly LogEntry[]; readonly packet: string; readonly text: string }> => {
+    const ws = new Workspace(program())
+    const { ticket } = await toInductionEntry(ws)
+    const path = ws.checkout(ticket, ".ai-workspace", "tickets", "active", `${ticket}.md`)
+    if (kill) {
+      const before = readFileSync(path, "utf8")
+      const gate = join(temporary("stdo-builder-gate-"), "never")
+      const running = ws.start(["run", ws.root, "--stand-in", NESTED_FIXTURES(CHOSEN, "", (f) => write(join(f, "induct-ticket", "work", "gate"), `${gate}\n`))])
+      await until(() => existsSync(path) && readFileSync(path, "utf8") !== before, 60)
+      running.kill()
+      await running.ended
+    } else await ws.run(NESTED_FIXTURES(CHOSEN))
+    appendFileSync(ws.path(".ai-workspace", "tickets", "active", `${ticket}.md`), `\n${SENTENCE}\n`)
+    const from = ws.log().length
+    const said = await ws.run(NESTED_FIXTURES(CHOSEN, TRIAGE))
+    const packet = readFileSync(ws.checkout(ticket, ".stdo-builder", "local", "briefs", "induct-ticket.work.md"), "utf8")
+    return { said, log: ws.log().slice(from), packet, text: readFileSync(path, "utf8") }
+  }
   const STRETCH = "- stretch: the run has reached the induction entry over requirements to code"
+  const SENTENCE = "It prints nothing on standard error."
+  const TRIAGE = "\n- kind: feature\n- class: intent_reprice\n- enters: intent\n- ends: code\n- scope: a new product, whose build is judged once its requirements are accepted\n"
   let otherLine: Awaited<ReturnType<typeof failing>>
   let breaksLaw: Awaited<ReturnType<typeof failing>>
   let afterKill: Awaited<ReturnType<typeof killed>>
+  let killedThenEdited: Awaited<ReturnType<typeof editedOnMain>>
+  let askedThenEdited: Awaited<ReturnType<typeof editedOnMain>>
 
   beforeAll(async () => {
-    ;[otherLine, breaksLaw, afterKill] = await Promise.all([
+    ;[otherLine, breaksLaw, afterKill, killedThenEdited, askedThenEdited] = await Promise.all([
       failing(CHOSEN, "- kind: fault\n"),
       failing(sequence([...TO_PRODUCT, reference("write-requirements"), reference("write-design"), reference("write-code")]), ""),
-      killed()
+      killed(),
+      editedOnMain(true),
+      editedOnMain(false)
     ])
-  }, 360_000)
+  }, 480_000)
 
   it("a session that changes another line of the ticket and fails: each attempt after it is bound to the same stretch, and the user is not asked", () => {
     expect(otherLine.said.code, otherLine.said.out).toBe(1)
@@ -582,5 +610,22 @@ describe("REQ-FLOW-004, D165: the stretch is bound before its session starts and
     expect(afterKill.said.out).toContain("waits for your answer on induct-ticket")
     expect(afterKill.said.out).toContain("In the place of the induction entry over requirements to code, which you confirmed before, it names the work from requirements to code.")
     expect(sessionsIn(afterKill.log)).toEqual([])
+  })
+
+  it("K1, D174: a run killed while the stretch's session was at work, and then the user's sentence added to the ticket on main: the next run inducts the whole ticket, bound to no stretch, keeps the sentence, and asks the user", () => {
+    expect(killedThenEdited.said.code, killedThenEdited.said.out).toBe(0)
+    expect(sessionsIn(killedThenEdited.log)).toEqual(["induct-ticket work"])
+    expect(killedThenEdited.packet).not.toContain("- stretch:")
+    expect(killedThenEdited.text).toContain(SENTENCE)
+    expect(killedThenEdited.said.out).toContain("waits for your answer on induct-ticket")
+    expect(killedThenEdited.said.out).not.toContain("In the place of the induction entry")
+  })
+
+  it("K3, the control: with no kill, the user asked on the stretch's term, and then the same sentence added on main: the same, one session on the whole ticket, bound to no stretch", () => {
+    expect(askedThenEdited.said.code, askedThenEdited.said.out).toBe(0)
+    expect(sessionsIn(askedThenEdited.log)).toEqual(["induct-ticket work"])
+    expect(askedThenEdited.packet).not.toContain("- stretch:")
+    expect(askedThenEdited.text).toContain(SENTENCE)
+    expect(askedThenEdited.said.out).toContain("waits for your answer on induct-ticket")
   })
 })

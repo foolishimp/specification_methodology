@@ -205,28 +205,6 @@
       "expect": "make-final"
     },
     {
-      "covers": ["REQ-ALG-003 acceptance 1"],
-      "says": "The extra part's check says no, but its condition does not hold: it is not run, and nothing else is open.",
-      "given": {
-        "fixture": "small",
-        "snapshot": {
-          "identities": { "brief": "b1", "draft": "r1", "notes": "n1", "final": "f1" },
-          "ticket": "simplest",
-          "vectors": {
-            "make-draft": { "checks": { "the draft is there": "yes" } },
-            "make-extra": { "checks": { "the extra part is there": "no" }, "condition": "no" },
-            "make-final": {
-              "checks": { "the final text is there": "yes", "the final text reads well": "yes" }
-            }
-          },
-          "records": {
-            "final": { "verdict": { "says": "yes", "on": { "final": "f1", "notes": "n1", "brief": "b1" } }, "answer": { "says": "yes", "on": { "final": "f1", "notes": "n1", "brief": "b1" } } }
-          }
-        }
-      },
-      "expect": null
-    },
-    {
       "covers": [],
       "says": "Inside the inner workflow of the final text: the notes come first.",
       "given": {

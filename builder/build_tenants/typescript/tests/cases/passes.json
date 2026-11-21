@@ -244,60 +244,6 @@
       }
     },
     {
-      "covers": [],
-      "says": "A decision asked under a condition that does not hold: no answer is needed.",
-      "given": {
-        "fixture": "small",
-        "vector": "make-extra",
-        "snapshot": {
-          "identities": { "brief": "b1", "extra": "e1", "draft": "r1", "notes": "n1", "final": "f1" },
-          "ticket": "simplest",
-          "vectors": { "make-extra": { "checks": { "the extra part is there": "yes" }, "condition": "yes", "asks": "no" } }, "records": { "final": { "verdict": { "says": "yes", "on": { "final": "f1", "notes": "n1", "brief": "b1" } }, "answer": { "says": "yes", "on": { "final": "f1", "notes": "n1", "brief": "b1" } } } }
-        }
-      },
-      "expect": { "result": "yes", "outcomes": [{ "source": "check", "name": "the extra part is there", "result": "yes" }] }
-    },
-    {
-      "covers": [],
-      "says": "A decision asked under a condition that holds: it is asked, and no answer stands yet.",
-      "given": {
-        "fixture": "small",
-        "vector": "make-extra",
-        "snapshot": {
-          "identities": { "brief": "b1", "extra": "e1", "draft": "r1", "notes": "n1", "final": "f1" },
-          "ticket": "simplest",
-          "vectors": { "make-extra": { "checks": { "the extra part is there": "yes" }, "condition": "yes", "asks": "yes" } }, "records": { "final": { "verdict": { "says": "yes", "on": { "final": "f1", "notes": "n1", "brief": "b1" } }, "answer": { "says": "yes", "on": { "final": "f1", "notes": "n1", "brief": "b1" } } } }
-        }
-      },
-      "expect": {
-        "result": "no",
-        "outcomes": [
-          { "source": "check", "name": "the extra part is there", "result": "yes" },
-          { "source": "answer", "name": "answer", "result": "no" }
-        ]
-      }
-    },
-    {
-      "covers": [],
-      "says": "The condition of the decision could not be run, and a check was not run on this content: cannot.",
-      "given": {
-        "fixture": "small",
-        "vector": "make-extra",
-        "snapshot": {
-          "identities": { "brief": "b1", "extra": "e1", "draft": "r1", "notes": "n1", "final": "f1" },
-          "ticket": "simplest",
-          "vectors": { "make-extra": { "checks": {}, "condition": "yes", "asks": "cannot" } }, "records": { "final": { "verdict": { "says": "yes", "on": { "final": "f1", "notes": "n1", "brief": "b1" } }, "answer": { "says": "yes", "on": { "final": "f1", "notes": "n1", "brief": "b1" } } } }
-        }
-      },
-      "expect": {
-        "result": "cannot",
-        "outcomes": [
-          { "source": "check", "name": "the extra part is there", "result": "cannot", "found": "not run on the content as it is now" },
-          { "source": "answer", "name": "answer", "result": "cannot" }
-        ]
-      }
-    },
-    {
       "covers": ["REQ-ALG-004 law 2"],
       "says": "The first vector: the user confirmed the ticket as t1, then edited it to t2. The confirmation no longer stands.",
       "given": {

@@ -4,9 +4,50 @@
   "cases": [
     {
       "covers": [],
-      "says": "A graph with a given asset, a condition, an evaluation, a decision, an inner workflow and a reference to its registry is well formed.",
+      "says": "A graph with a given asset, an evaluation, a decision, an inner workflow and a reference to its registry is well formed.",
       "given": { "fixture": "small" },
       "expect": { "yes": true }
+    },
+    {
+      "covers": [],
+      "says": "A vector that declares a condition is refused on reading: the graph language has none (D172).",
+      "given": {
+        "graph": {
+          "term": "workflow",
+          "nodes": [{ "name": "out", "place": "out", "result": ["made"], "accepted": ["decision"] }],
+          "vectors": [
+            {
+              "name": "make",
+              "checks": [{ "name": "out is there", "run": { "kind": "exists" } }],
+              "decision": {},
+              "condition": { "name": "asked for", "run": { "kind": "ticket_field", "field": "wants", "is": "yes" } },
+              "function": { "term": "reference", "name": "make" }
+            }
+          ]
+        },
+        "registry": { "entries": [{ "name": "make", "writes": ["out"], "purpose": "Makes out.", "definition": { "term": "session" } }] }
+      },
+      "expect": { "no": [{ "rule": "terms", "where": "vectors[0].condition" }] }
+    },
+    {
+      "covers": [],
+      "says": "A decision asked under a condition is refused on reading: a decision declares nothing, and is always asked (D172).",
+      "given": {
+        "graph": {
+          "term": "workflow",
+          "nodes": [{ "name": "out", "place": "out", "result": ["made"], "accepted": ["decision"] }],
+          "vectors": [
+            {
+              "name": "make",
+              "checks": [{ "name": "out is there", "run": { "kind": "exists" } }],
+              "decision": { "when": { "name": "asked for", "run": { "kind": "ticket_field", "field": "decide", "is": "yes" } } },
+              "function": { "term": "reference", "name": "make" }
+            }
+          ]
+        },
+        "registry": { "entries": [{ "name": "make", "writes": ["out"], "purpose": "Makes out.", "definition": { "term": "session" } }] }
+      },
+      "expect": { "no": [{ "rule": "terms", "where": "vectors[0].decision.when" }] }
     },
     {
       "covers": ["REQ-ALG-002 law 1", "REQ-ALG-002 acceptance 1"],

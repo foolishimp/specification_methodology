@@ -228,8 +228,6 @@ const SnapshotShape = record({
   ticket: oneOf([literal("simplest"), record({ path: text, identity: text, asked: optional(text), enters: optional(text), term: optional(list(text)), inducting: optional(record({ enters: text, ends: text, bound: optional(literal(true)) })) })]),
   vectors: names(record({
     checks: names(CheckShape),
-    condition: optional(TriShape),
-    asks: optional(TriShape),
     found: optional(text),
     composes: optional(CheckShape)
   })),
@@ -259,8 +257,6 @@ const snapshotText = (s: Snapshot, read: string): string =>
       },
     vectors: Object.fromEntries([...s.vectors].map(([name, f]) => [name, {
       checks: Object.fromEntries([...f.checks].map(([check, c]) => [check, checkWritten(c)])),
-      ...(f.condition === undefined ? {} : { condition: f.condition }),
-      ...(f.asks === undefined ? {} : { asks: f.asks }),
       ...(f.found === undefined ? {} : { found: f.found }),
       ...(f.composes === undefined ? {} : { composes: checkWritten(f.composes) })
     }])),
@@ -289,8 +285,6 @@ const readingOf = (written: string): Reading | undefined => {
     ticket: w.ticket,
     vectors: new Map(Object.entries(w.vectors).map(([name, f]): [string, VectorFacts] => [name, {
       checks: new Map(Object.entries(f.checks)),
-      ...(f.condition === undefined ? {} : { condition: f.condition }),
-      ...(f.asks === undefined ? {} : { asks: f.asks }),
       ...(f.found === undefined ? {} : { found: f.found }),
       ...(f.composes === undefined ? {} : { composes: f.composes })
     }])),
@@ -330,7 +324,8 @@ export interface Workspace {
   readonly graph: WellFormed
   /**
    * The identity of what each node that declares what accepts it declares of
-   * itself, by `declaration` (C14, C1; D168): made once a command, from main's
+   * itself, and of what the first vector declares of the ticket, by
+   * `declaration` (C14, C1; D168, D175): made once a command, from main's
    * graph, as the graph is read.
    */
   readonly declared: ReadonlyMap<string, string>
@@ -381,13 +376,23 @@ export const openWorkspace = (root: string, main: string): Flow<Workspace | { re
         const release = releaseNamedIn(definition ?? "")
         if ("no" in verdict) return end({ refused: verdict.no })
         const graph = verdict.yes
-        // A record is kept only at a node that declares what accepts it, so only those declarations are read (C1, D168).
-        const accepting = nodesOf(graph.graph, graph.registry).filter((n) => (n.accepted ?? []).length > 0)
         return using(Git, (git) =>
-          decide(each(accepting, (n) => decide(git.identityOfText(root, writeDeclaration(n)), (id) => end([declaration(n.name), id] as const))), (declared) =>
+          decide(each(declarationsOf(graph), ([key, written]) => decide(git.identityOfText(root, written), (id) => end([key, id] as const))), (declared) =>
             end({ root, main, settings: settings.value, graph, declared: new Map(declared), ...(release === undefined ? {} : { release }) })))
       })
     }))
+
+/**
+ * What each node that declares what accepts it declares of itself, and what
+ * the first vector declares of the ticket, by `declaration`, in their one
+ * written form: a record is kept only there, so only those are read (D168,
+ * D175).
+ */
+export const declarationsOf = (graph: WellFormed): readonly (readonly [string, string])[] => [
+  ...nodesOf(graph.graph, graph.registry).filter((n) => (n.accepted ?? []).length > 0).map((n) => [declaration(n.name), writeDeclaration(n)] as const),
+  ...graph.graph.vectors.filter((v) => v.first === true)
+    .map((v) => [declaration(v.name), writeDeclaration({ result: v.result ?? [], ...(v.decision === undefined ? {} : { accepted: ["decision"] }) })] as const)
+]
 
 export const nodes = (ws: Workspace): readonly Node[] => nodesOf(ws.graph.graph, ws.graph.registry)
 export const vectors = (ws: Workspace): readonly Vector[] => vectorsOf(ws.graph.graph, ws.graph.registry)

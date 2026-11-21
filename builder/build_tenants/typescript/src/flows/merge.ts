@@ -7,7 +7,7 @@
  * itself, the merge is left as git leaves it and the run stops, naming the
  * file. Nothing is reverted and no branch is deleted.
  *
- * @uses C13 C15 C17
+ * @uses C13 C14 C15 C17
  * @is REQ-FLOW-008
  */
 import { decide, end, sequence, using } from "../kit/calculus.js"
@@ -16,7 +16,7 @@ import type { Flow } from "../services/services.js"
 import { committed } from "./commit.js"
 import { note } from "./events.js"
 import { move } from "./ticket.js"
-import { boardOf, checkoutPlace, laneOfTicket, lineOf, ticketPath, type Fault, type Workspace } from "./workspace.js"
+import { boardOf, checkoutPlace, keep, laneOfTicket, lineOf, recordIn, ticketPath, type Fault, type Workspace } from "./workspace.js"
 
 export type Taken = { readonly taken: "yes" } | { readonly stopped: string; readonly files?: readonly string[] }
 
@@ -26,7 +26,10 @@ export type Taken = { readonly taken: "yes" } | { readonly stopped: string; read
  * first takes the ticket as main has it, by git, and commits it: the
  * induction the branch added is no longer on it, so the ticket is inducted
  * and confirmed again (REQ-FLOW-004), and the user's edit never meets the
- * induction in a conflict. The run's id names each entry.
+ * induction in a conflict. The change is the user's, so no stretch is under
+ * way: the record of the last reading is kept again bound to none, as a run
+ * killed while a session bound to a stretch was at work left it bound (D165,
+ * D174). The run's id names each entry.
  */
 export const takeMainIn = (ws: Workspace, checkout: string, ticket: string, run: string): Flow<Taken, Fault> =>
   using(Git, (git) => {
@@ -34,10 +37,17 @@ export const takeMainIn = (ws: Workspace, checkout: string, ticket: string, run:
     const active = (folder: string): Flow<boolean> => decide(boardOf(folder), (board) => end(laneOfTicket(board, ticket) === "active"))
     const edited: Flow<boolean, Fault> = decide(git.changedLines(checkout, `HEAD...${ws.main}`), (changes): Flow<boolean, Fault> =>
       !changes.some((c) => c.path === path) ? end(false) : decide(active(ws.root), (onMain) => (onMain ? active(checkout) : end(false))))
+    const unbound: Flow<void, Fault> = decide(recordIn(checkout), (reading) => {
+      const last = reading?.snapshot.ticket
+      if (reading === undefined || last === undefined || last === "simplest" || last.inducting === undefined) return end(undefined)
+      const { inducting: _, ...ticketRead } = last
+      return keep(checkout, { ...reading.snapshot, ticket: ticketRead }, reading.read)
+    })
     const takeTicket: Flow<void, Fault> = sequence(
       git.takeFrom(checkout, ws.main, path),
       decide(committed({ folder: checkout, line: lineOf(ticket) }, `board: ${ticket} as the user edited it on ${ws.main}; it is inducted again`, [path]), (commit) =>
-        commit === undefined ? end(undefined) : note(ws.root, { event: "commit made", run, ticket, commit, why: "the user edited the active ticket on main" }))
+        commit === undefined ? end(undefined) : note(ws.root, { event: "commit made", run, ticket, commit, why: "the user edited the active ticket on main" })),
+      unbound
     )
     return decide(edited, (yes) =>
       sequence(

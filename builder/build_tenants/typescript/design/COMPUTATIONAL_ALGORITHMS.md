@@ -59,7 +59,6 @@ the kit, and the rules of sections 3 and 6 hold for it as for an entry.
 |---|---|---|
 | `identity` | C1 | git, which already computes it |
 | `well_formed` | C5, C6, C7, C14 | Plain functions. Effect's schema module reads the graph |
-| `applies` | C3 | Plain function over the check runner |
 | `passes` | C3, C4 | The check runner, a service. The memo is a map |
 | `open` | By `passes` | Plain function |
 | `next` | C3, C4 | Plain function over `open` |

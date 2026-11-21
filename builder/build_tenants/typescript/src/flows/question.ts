@@ -24,7 +24,7 @@ import { fieldsOf } from "../kit/field_lines.js"
 import { difference, isEmpty } from "../kit/map_difference.js"
 import { pathsOf, type Vector } from "../graph/terms.js"
 import type { Given, Recorded, Snapshot } from "../algorithms/facts.js"
-import { listed } from "../algorithms/brief.js"
+import { keptAt, listed } from "../algorithms/brief.js"
 import { identityNow, recordsOf, shownTerm, standingKeys } from "../algorithms/passes.js"
 import { asking } from "../algorithms/stands.js"
 import { placedOf, type Reason, type WellFormed } from "../algorithms/well_formed.js"
@@ -69,8 +69,11 @@ export function questionFor(ws: Workspace, v: Vector, s: Snapshot, ticketText: s
   const seen = (n: string): string => `${n} at ${places.get(n)?.place ?? n}`
   // What must be true of each is its node's (D168).
   const results = writes.flatMap((n) => places.get(n)?.result ?? [])
+  // Where the answer is kept at fewer nodes than are asked about, the question says at which (D164).
+  const kept = keptAt(recordsOf(ws.graph, v, "decision"), writes)
   return [
     `Do you accept ${listed(writes.map(seen))}, as ${one ? "it now stands" : "they now stand"}?`,
+    ...(kept === undefined ? [] : [`Your answer is ${kept}.`]),
     `${one ? "It is" : "They are"} to be what the graph says of ${one ? "it" : "them"}: ${results.join(" ")}`,
     `${one ? "It rests" : "They rest"} on ${rests.length === 0 ? "the ticket" : rests.map(seen).join(", ")}.`,
     "Yes: the run goes on from here when you start it again.",

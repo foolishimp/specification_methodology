@@ -300,13 +300,6 @@ describe("REQ-METHOD-006 induction chooses the graph functions", () => {
     }
   })
 
-  it("no vector applies under a condition, and no decision is asked under one: what runs is the term's, and no ticket field chooses it", () => {
-    for (const v of method.graph.vectors) {
-      expect(v.condition, v.name).toBeUndefined()
-      expect(v.decision?.when, v.name).toBeUndefined()
-    }
-  })
-
   it("the registry's default term, which the simplest ticket, main and a ticket with no term are built by, is the six single-asset functions, each after those that write what it rests on", () => {
     expect(method.byDefault).toEqual(["write-intent", "write-product", "write-requirements", "write-design", "write-tests", "write-code"])
   })

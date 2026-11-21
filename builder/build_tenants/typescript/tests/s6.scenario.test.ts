@@ -2,14 +2,15 @@
  * Scenario S6, a second graph, the registry and an inner workflow: in an empty
  * folder the user sets up a governed product, lists the registry, puts in
  * place a second copy of a graph of three nodes that names a graph function
- * not in its registry and starts a run, then puts the first copy in place and
- * starts a run. One vector of the graph is carried out through an inner
- * workflow, a graph function of the registry (REQ-FLOW-005 step 2). Each line
+ * not in its registry and starts a run, whose refusal names where the release
+ * keeps the method's own graph and registry (D176), then puts the first copy
+ * in place and starts a run. One vector of the graph is carried out through an
+ * inner workflow, a graph function of the registry (REQ-FLOW-005 step 2). Each line
  * of "At the end" is one test; REQ-GRAPH-006's acceptance is shown on the
  * same graph.
  *
  * @uses C14 C5 C6
- * @is REQ-VERIFY-002 REQ-GRAPH-004 REQ-GRAPH-005 REQ-GRAPH-006 REQ-FLOW-005 REQ-ALG-002
+ * @is REQ-VERIFY-002 REQ-GRAPH-004 REQ-GRAPH-005 REQ-GRAPH-006 REQ-FLOW-003 REQ-FLOW-005 REQ-ALG-002
  */
 import { createHash } from "node:crypto"
 import { cpSync, readdirSync, readFileSync, rmSync } from "node:fs"
@@ -49,6 +50,7 @@ let ws: Workspace
 let listed: Said
 let listedAfter: Said
 let firstRun: Said
+let shownRefused: Said
 let secondRun: Said
 let log: readonly LogEntry[] = []
 let fromFirst = 0
@@ -63,6 +65,7 @@ beforeAll(async () => {
   putInPlace(ws, "s6-unlisted.graph.json")
   fromFirst = ws.log().length
   firstRun = await ws.run(S6_FIXTURES)
+  shownRefused = await ws.show()
   putInPlace(ws, "s6.graph.json")
   fromSecond = ws.log().length
   secondRun = await ws.run(S6_FIXTURES)
@@ -88,6 +91,15 @@ describe("S6 A second graph, the registry and an inner workflow", () => {
     const during = log.slice(fromFirst, fromSecond)
     expect(during.filter((e) => e.event === "run ended").map((e) => [e.ending, e.why])).toEqual([["refused", "not well formed"]])
     expect(during.filter((e) => e.event === "session started" || e.event === "commit made" || e.event === "ticket pulled")).toEqual([])
+  })
+
+  it("D176: the refusal names where the release keeps the method's own graph and registry, on a run and on show", () => {
+    const method = join(dirname(dirname(cli)), "method")
+    const named = `The method's own graph and registry of this release are at ${join(method, "graph.json")} and ${join(method, "registry.json")}; to work by them, put them in place at .stdo-builder/graph.json and .stdo-builder/registry.json.`
+    expect(firstRun.out).toContain(named)
+    expect(shownRefused.code, shownRefused.out).toBe(2)
+    expect(shownRefused.out).toContain(named)
+    for (const f of ["graph.json", "registry.json"]) expect(readFileSync(join(method, f), "utf8"), f).toBe(readFileSync(join(tenant, "src", "method", f), "utf8"))
   })
 
   it("the second reached the three nodes", () => {

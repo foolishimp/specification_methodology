@@ -1,8 +1,7 @@
 /**
- * The checks service: the framework runs a vector's checks, its condition and
- * the condition of its decision against a checkout as it is now (REQ-FLOW-001,
- * and the term "Check": no language model, the same result on the same
- * workspace). A command is started through the supervised child (C12); a
+ * The checks service: the framework runs a vector's checks against a checkout
+ * as it is now (REQ-FLOW-001, and the term "Check": no language model, the
+ * same result on the same workspace). A command is started through the supervised child (C12); a
  * result is kept under the content identities it was given on and used again
  * only for exactly that content (C4). A check that cannot be run says so.
  *

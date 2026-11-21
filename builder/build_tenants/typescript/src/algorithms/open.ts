@@ -1,6 +1,6 @@
 /**
- * `open` and `changed`: a vector that applies is open when `passes` does not
- * say yes for it on the workspace as it is now, and closed when it does.
+ * `open` and `changed`: a vector is open when `passes` does not say yes for
+ * it on the workspace as it is now, and closed when it does.
  * `changed` names the nodes it rests on, and the ticket without its term at
  * the node the ticket enters at, whose identity differs from the one its
  * verdict (or, with no evaluation, its answer) was given on, at any node it is
@@ -12,13 +12,12 @@
  */
 import { difference, paths } from "../kit/map_difference.js"
 import type { Vector } from "../graph/terms.js"
-import { applies } from "./applies.js"
 import { ASKED, type Snapshot } from "./facts.js"
 import { identityNow, passes, recordAt, recordsOf, standingKeys } from "./passes.js"
 import { placedOf, type WellFormed } from "./well_formed.js"
 
 export function open(graph: WellFormed, vector: Vector, snapshot: Snapshot): boolean {
-  return applies(vector, snapshot) === "yes" && passes(graph, vector, snapshot).result !== "yes"
+  return passes(graph, vector, snapshot).result !== "yes"
 }
 
 /** The nodes it rests on, and the ticket without its term under ASKED, whose content changed since its verdict or answer was given, each compared on what that record stands for. */

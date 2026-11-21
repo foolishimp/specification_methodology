@@ -25,8 +25,8 @@
  *
  * Both give what the graph says the asset must be: the results each node it
  * writes declares (for the first vector, the ticket's, which it declares), its
- * checks and the checks of other vectors that take part, apply and run or read
- * a node it writes, each once (D96, D98, D168). A working packet names the
+ * checks and the checks of other vectors that take part and run or read a node
+ * it writes, each once (D96, D98, D168). A working packet names the
  * findings of a verdict of no that stands (D95). The asset is every node the
  * vector writes, and what it rests on every node those depend on that it does
  * not write; an evaluation judges it against every node its verdict stands on
@@ -41,8 +41,8 @@ import { holdsWhiteSpace } from "../kit/white_space.js"
 import { listing, type Listed } from "../graph/registry.js"
 import { ATTEMPTS, MINUTES, pathsOf, type Frame, type Run, type Vector } from "../graph/terms.js"
 import { carries, nodesOf, vectorsOf } from "../graph/walk.js"
-import { applies, takesPart } from "./applies.js"
 import { ASKED, factsOf, TICKET, type Snapshot } from "./facts.js"
+import { takesPart } from "./next.js"
 import { changed } from "./open.js"
 import { against, recordAt, recordsOf, standsFor, TERM } from "./passes.js"
 import { guarded, type FrameworkPlaces } from "./trespass.js"
@@ -187,8 +187,8 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
   const differs = new Set(changed(graph, vector, snapshot))
   const own = produced.map((name) => assetOf(name).place)
   const placesOf = (v: Vector): readonly string[] => writes(v).map((name) => assetOf(name).place)
-  const when = vector.decision?.when
   const fenced = guarded(graph, vector, kind, basis.places)
+  const kept = keptAt(recordsOf(graph, vector, "decision"), produced)
   const checks = vector.checks.map((c) => ({ name: c.name, yes: yesWhen(c.run, own, paths) }))
   // Two checks are alike where they have one name and say yes alike.
   const alike = (a: CheckForm, b: CheckForm): boolean => a.name === b.name && a.yes === b.yes
@@ -198,14 +198,14 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
     guarded: fenced.fixed.filter((place) => !fenced.free.some((free) => covers(free, place))),
     decision: vector.decision === undefined
       ? "none by the user"
-      : `${when === undefined ? "" : `where ${yesWhen(when.run, own, paths)}, `}the user says yes or no to ${listed(produced)} once its checks pass${vector.evaluation === undefined ? "" : " and its verdict says yes"}`,
+      : `the user says yes or no to ${listed(produced)} once its checks pass${vector.evaluation === undefined ? "" : " and its verdict says yes"}${kept === undefined ? "" : `; the answer is ${kept}`}`,
     minutes: vector.minutes ?? MINUTES,
     // What must be true of each node it writes is that node's; the ticket's, which no node declares, the first vector's (D168).
     result: vector.first === true ? (vector.result ?? []) : produced.flatMap((name) => nodes.find((n) => n.name === name)?.result ?? []),
     checks,
-    // The checks of other vectors that take part, apply and run or read a node this one writes, each in its form, with that vector's own places (D96);
+    // The checks of other vectors that take part and run or read a node this one writes, each in its form, with that vector's own places (D96);
     // none the vector itself declares, and each that two vectors declare alike once.
-    others: vectors.filter((v) => v.name !== vector.name && takesPart(graph, v, snapshot, top.has(v)) && applies(v, snapshot) !== "no").flatMap((v) =>
+    others: vectors.filter((v) => v.name !== vector.name && takesPart(graph, v, snapshot, top.has(v))).flatMap((v) =>
       v.checks.filter((c) => produced.some((name) => reads(c.run, name))).map((c) => ({ name: c.name, yes: yesWhen(c.run, placesOf(v), paths), of: v.name })))
       .filter((c, i, all) => !checks.some((o) => alike(o, c)) && all.findIndex((o) => alike(o, c)) === i)
   }
@@ -219,7 +219,8 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
       ...(frame === undefined ? {} : { frame }),
       ...(ticket === undefined ? {} : { ticket: assetOf(TICKET) }),
       write: fenced.free,
-      judge: produced.map((name) => assetOf(name)),
+      // The nodes it judges are those its verdict is recorded at (D164).
+      judge: recordsOf(graph, vector, "evaluation").map((name) => assetOf(name)),
       against: against(graph, vector).map((name) => assetOf(name)),
       findings: evaluation.findings,
       verdict: evaluation.verdict
@@ -268,6 +269,10 @@ export const PROPORTION = "- work: the asset holds what the ticket's work needs 
 /** Names joined as a person writes a list: "a, b and c". */
 export const listed = (names: readonly string[]): string =>
   names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1] ?? ""}`
+
+/** Where the user's answer is kept, where that is not every node asked about: at the nodes a decision accepts, each for itself and the nodes it depends on (D164). */
+export const keptAt = (at: readonly string[], asked: readonly string[]): string | undefined =>
+  at.length === asked.length ? undefined : `kept at ${listed(at)}, for ${at.length === 1 ? "it and the nodes it depends" : "each and the nodes each depends"} on`
 
 /** The brief as the lines a session reads: Markdown, under the six headings of the method's minimal activation binding. */
 export function lines(b: Brief): readonly string[] {

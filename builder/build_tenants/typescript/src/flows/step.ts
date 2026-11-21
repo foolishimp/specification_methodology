@@ -11,12 +11,12 @@
  * reported, which go into the log and into no decision (D91). Files it
  * returns stop the run; the framework puts nothing back. What a session printed is kept in the ticket's
  * checkout when it returns or fails, and the run keeps where it is for each
- * session that failed (D81). Where the vector declares an evaluation and its
- * asset is there (D97), and its verdict does not stand, or says that it cannot
- * judge, a new session makes it, and the framework writes the identities the
- * verdict was given on, at each node the vector writes that an evaluation
- * accepts, for that node, what it declares and the nodes it depends on (D164,
- * D168).
+ * session that failed (D81). Where the vector declares an evaluation, its
+ * asset is there (D97) and each of its checks says yes (D173), and its verdict
+ * does not stand, or says that it cannot judge, a new session makes it, and
+ * the framework writes the identities the verdict was given on, at each node
+ * the vector writes that an evaluation accepts, for that node, what it
+ * declares and the nodes it depends on (D164, D168).
  * A verdict that says it cannot judge stops the run, which names where the
  * findings are (D90). Then `passes` is asked and
  * what the checks found is written; where a decision is declared and no answer
@@ -396,15 +396,20 @@ const judging = (on: On, v: Vector, state: RunState, worked: boolean, before: Sn
   })
 }
 
-/** The evaluating part of a step, where the vector declares an evaluation and a session worked, or no verdict stands, or the one that stands says it cannot judge (D90), and its asset is there (D97); then the judging part. */
+/**
+ * The evaluating part of a step, where the vector declares an evaluation and a session worked, or no verdict stands, or the one that stands says it
+ * cannot judge (D90), its asset is there (D97) and each of its checks says yes; then the judging part. Where a check says no, the step is left open
+ * with what the checks found, for the next working session, so no verdict is given over a check that fails (D173).
+ */
 const evaluating = (on: On, v: Vector, first: Gathered, wrote: boolean, state: RunState): Flow<Stepped, Fault> => {
   const { ws, here, ticket, run } = on
   const evaluation = v.evaluation
   const stands = standsFor(ws.graph, v, "evaluation", first.snapshot)
   if (evaluation === undefined || !(wrote || stands === undefined || stands.says === "cannot")) return judging(on, v, state, wrote, first.snapshot)
+  const checked = (s: Snapshot): boolean => passes(ws.graph, v, s).outcomes.every((o) => o.source !== "check" || o.result === "yes")
   return decide(wrote ? gather(ws, here) : end(first), (now) =>
-    // An asset that is not there is not judged: the checks say what is missing (D97).
-    !assetThere(ws, v, now.snapshot) ? judging(on, v, state, wrote, first.snapshot) : decide(session(on, v, "evaluation", now.snapshot, state), ({ ran, state: after }): Flow<Stepped, Fault> => {
+    // An asset that is not there is not judged: the checks say what is missing (D97); nor is one a check says no of (D173).
+    !assetThere(ws, v, now.snapshot) || !checked(now.snapshot) ? judging(on, v, state, wrote, first.snapshot) : decide(session(on, v, "evaluation", now.snapshot, state), ({ ran, state: after }): Flow<Stepped, Fault> => {
       const left = leftBy(on, v, ran, after, "evaluating session")
       if (left !== undefined) return left
       // A verdict stands only for content this session judged: where it wrote none, the one that was there keeps the identities it was given on.
@@ -434,7 +439,7 @@ export const step = (on: On, v: Vector, state: RunState): Flow<Stepped, Fault> =
     const p = passes(on.ws.graph, v, s)
     const there = assetThere(on.ws, v, s)
     const checkSays = (r: "no" | "cannot") => p.outcomes.some((o) => o.source === "check" && o.result === r)
-    // A check, or the condition of a decision, that cannot be run stops the run (REQ-FLOW-005). A verdict that says it cannot judge is made again (D90).
+    // A check that cannot be run stops the run (REQ-FLOW-005). A verdict that says it cannot judge is made again (D90).
     const cannot = p.outcomes.filter((o) => o.source !== "verdict" && o.result === "cannot")
     if (there && cannot.length > 0) {
       return end({ end: { step: "stopped", why: `a check of ${v.name} could not be run: ${cannot.map((o) => `${o.name} (${o.found ?? ""})`).join("; ")}` }, state })

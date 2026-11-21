@@ -11,6 +11,7 @@ import {
   later,
   list,
   literal,
+  names,
   oneOf,
   optional,
   read,
@@ -42,8 +43,7 @@ interface WrittenVector {
   readonly result?: readonly string[]
   readonly checks: readonly Check[]
   readonly evaluation?: { readonly findings: string; readonly verdict: string }
-  readonly decision?: { readonly when?: Check }
-  readonly condition?: Check
+  readonly decision?: Readonly<Record<string, never>>
   readonly attempts?: number
   readonly minutes?: number
   readonly frames?: Frames
@@ -81,8 +81,8 @@ const VectorShape: Shape<WrittenVector> = record({
   result: optional(list(text)),
   checks: list(CheckShape),
   evaluation: optional(record({ findings: text, verdict: text })),
-  decision: optional(record({ when: optional(CheckShape) })),
-  condition: optional(CheckShape),
+  // A decision declares nothing: a record that holds no field, so a key on it is refused (an empty record would let one through).
+  decision: optional(names(oneOf([]))),
   attempts: optional(count),
   minutes: optional(count),
   frames: optional(record({ work: optional(FrameShape), evaluation: optional(FrameShape) })),
@@ -183,9 +183,10 @@ export function readRegistry(written: string, named?: Named): { readonly registr
  * it, what accepts it and what it depends on, on one line (C14). Its identity
  * is what a verdict or an answer at the node stands on beside the content
  * (REQ-ALG-004); its place, its name and the vectors that write it are no part
- * of it.
+ * of it. The first vector declares the same of the ticket, which is no node:
+ * its results, and the user's yes where it ends in a decision (D175).
  */
-export function writeDeclaration(node: Node): string {
+export function writeDeclaration(node: Pick<Node, "result" | "accepted" | "depends">): string {
   return writeLine(DeclarationShape, {
     result: node.result,
     ...(node.accepted === undefined ? {} : { accepted: node.accepted }),

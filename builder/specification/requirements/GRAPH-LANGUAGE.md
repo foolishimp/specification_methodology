@@ -43,10 +43,7 @@ From: product definition, the terms "Graph function", "Graph language" and
   evaluation accepts against every node those depend on that the vector does
   not write;
 - how many attempts and how much time are allowed;
-- whether it ends in a decision by the user, and the condition under which
-  the decision is asked, where it has one;
-- the condition under which it applies, where it has one, as a check on the
-  workspace;
+- whether it ends in a decision by the user, which is then always asked;
 - whether it is the first vector for a ticket. A graph has at most one. Its
   asset is the ticket, which is no node, so it alone declares what must be
   true of its asset;

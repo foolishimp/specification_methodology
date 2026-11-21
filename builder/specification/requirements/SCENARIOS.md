@@ -14,8 +14,8 @@ REQ-VERIFY says how a scenario is run and judged.
   the user asks for a second run.
 - At the end: the second run was refused, since a run already worked on the
   only ticket. Every question the user was asked is
-  one the graph declares. Every vector of the method's graph that applies is
-  closed. The workspace holds the intent, the product definition, the
+  one the graph declares. Every vector of the method's graph that takes part
+  is closed. The workspace holds the intent, the product definition, the
   requirements, the design, the tests and code that passes them, and the
   user's answers. The ticket lies in the done lane on main, and its branch is
   merged. The event log names every step.

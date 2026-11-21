@@ -121,10 +121,8 @@ export interface Evaluation {
   readonly verdict: string
 }
 
-export interface Decision {
-  /** The condition under which the decision is asked. Without one it is always asked. */
-  readonly when?: Check
-}
+/** A decision by the user, which is always asked: it declares nothing more (REQ-GRAPH-002). */
+export type Decision = Readonly<Record<string, never>>
 
 /** A term of the method a session needs: the file of the method release that states it, and the words of the section's heading. */
 export interface MethodTerm {
@@ -168,8 +166,6 @@ export interface Vector {
   readonly checks: readonly Check[]
   readonly evaluation?: Evaluation
   readonly decision?: Decision
-  /** The condition under which the vector applies. Without one it always applies. */
-  readonly condition?: Check
   readonly attempts?: number
   readonly minutes?: number
   /** The reference frames its sessions are activated on. */
@@ -316,8 +312,6 @@ function vectorOf(v: Vector): Vector {
     if (names.has(check.name)) throw new TermRefused("checks", where, `has two checks named '${check.name}'`)
     names.add(check.name)
   }
-  if (v.condition !== undefined) checkOf(v.condition, `condition of ${where}`)
-  if (v.decision?.when !== undefined) checkOf(v.decision.when, `decision of ${where}`)
   if (v.evaluation !== undefined) {
     for (const place of [v.evaluation.findings, v.evaluation.verdict]) {
       if (!isPlace(place)) throw new TermRefused("places", where, `'${place}' is not a place in the workspace`)

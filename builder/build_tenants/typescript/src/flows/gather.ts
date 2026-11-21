@@ -1,8 +1,8 @@
 /**
  * Gathering the facts of one checkout as it is now, for the algorithms: the
  * content identity of each asset (C1, through the git service), the branch's
- * ticket, for each vector that takes part its checks, its condition and the
- * condition of its decision, and at each node, and under the first vector's
+ * ticket, for each vector that takes part its checks, and at each node, and
+ * under the first vector's
  * name, the verdict and the answer recorded there with the identities each was
  * given on. The check of the ticket's term is worked out last, on what was read
  * (REQ-METHOD-006). The ticket's identity is read whole, and without its term
@@ -14,7 +14,8 @@
  * bound to a stretch, and the ticket is as that reading found it, or a session
  * bound to the stretch was started after it and has not been judged (D165).
  * Only then is the text then confirmed read by its identity (C1), with the
- * identity of that text without its term. The flows decide nothing here; they hand the
+ * identity of that text without its term. Taking the user's edit in from main
+ * keeps the record bound to none (D174). The flows decide nothing here; they hand the
  * snapshot to the algorithms. Nothing is taken from the event log (guard
  * rail 3).
  *
@@ -29,9 +30,9 @@ import { fieldsOf, withoutField } from "../kit/field_lines.js"
 import { read } from "../kit/lossless_encoding.js"
 import type { Identities } from "../kit/content_addressing.js"
 import { MINUTES, pathsOf, type Vector } from "../graph/terms.js"
-import { takesPart } from "../algorithms/applies.js"
 import type { Given, Recorded, Snapshot, VectorFacts } from "../algorithms/facts.js"
 import { identity } from "../algorithms/identity.js"
+import { takesPart } from "../algorithms/next.js"
 import { composes, confirmedOn, inducting, recordsOf, termOf, type Confirmed } from "../algorithms/passes.js"
 import { placedOf } from "../algorithms/well_formed.js"
 import { Checks, type Ran, type Site } from "../services/checks.js"
@@ -180,26 +181,16 @@ export const gather = (ws: Workspace, here: Here): Flow<Gathered, Fault> =>
                     places,
                     minutes: v.minutes ?? MINUTES
                   }
-                  return decide(v.condition === undefined ? end(undefined) : checks.run(v.condition, site), (conditionRan) =>
-                    decide(v.decision?.when === undefined ? end(undefined) : checks.run(v.decision.when, site), (asksRan) => {
-                      const condition = conditionRan?.result
-                      const asks = asksRan?.result
-                      const run = condition === undefined || condition === "yes"
-                        ? each(v.checks, (c) => decide(checks.run(c, site), (r) => end([c.name, r] as const)))
-                        : end<readonly (readonly [string, Ran])[]>([])
-                      return decide(run, (results) =>
-                        decide(files.exists(at(here.folder, foundPath(v.name))), (foundThere) =>
-                          end({
-                            name: v.name,
-                            results,
-                            facts: {
-                              checks: new Map(results.map(([name, r]) => [name, { result: r.result, found: r.found }])),
-                              ...(condition === undefined ? {} : { condition }),
-                              ...(asks === undefined ? {} : { asks }),
-                              ...(foundThere ? { found: foundPath(v.name) } : {})
-                            }
-                          })))
-                    }))
+                  return decide(each(v.checks, (c) => decide(checks.run(c, site), (r) => end([c.name, r] as const))), (results) =>
+                    decide(files.exists(at(here.folder, foundPath(v.name))), (foundThere) =>
+                      end({
+                        name: v.name,
+                        results,
+                        facts: {
+                          checks: new Map(results.map(([name, r]) => [name, { result: r.result, found: r.found }])),
+                          ...(foundThere ? { found: foundPath(v.name) } : {})
+                        }
+                      })))
                 }
                 // What is recorded at each node, and under the first vector's name: the acceptance the algorithms read (D164).
                 const recordOf = (name: string): Flow<readonly [string, Recorded]> =>

@@ -76,7 +76,7 @@ K1 to K4 are plain functions and are not part of C17.
 |---|---|---|
 | L1 | A pure term given equal inputs gives an equal value | REQ-ALG laws of each algorithm |
 | L2 | `memo(t)` equals `t`. The key holds the identity of every input `t` reads, so a check that reads past the identities of the checkout is not kept | REQ-ALG-004 |
-| L3 | `all` gives the same value in any order. `first` does not: its order is part of its definition | REQ-ALG-003, REQ-ALG-010 |
+| L3 | `all` gives the same value in any order. `first` does not: its order is part of its definition | REQ-ALG-004, REQ-ALG-010 |
 | L4 | In K6, the inputs of `p` are only what the user's command gave, what was read in that term or in a term enclosing it, and what the enclosing `repeat` carries. A `repeat` carries only the counts and measures for its bounds, and, for the ending's words, where the run is and where what failed sessions printed is kept (D75, D81). Nothing else passes from one step to the next, and nothing is read from the log | Guard rails 3 and 5; REQ-FLOW-003, "reads the workspace and not the event log" |
 | L5 | Removing every `note` from a term changes no decision it takes and no file it writes outside the log | REQ-FLOW-007 |
 | L6 | Every `repeat` ends within its bound. The round of `build` is bounded by the run's limit of minutes; where the settings set none, REQ-PARAM-003 sets none, and the round goes again only while main has moved. The `steps` of a workflow are bounded by `rounds(w)` (section 5). A round closes a vector, spends one of its attempts or ends the steps, so they reach that bound only where a vector that closed in them opens again. The `steps` of an inner workflow follow the graph's terms (C5), and C6 refuses a name that leads back to itself, so they end | REQ-PARAM-003 |
@@ -91,15 +91,14 @@ K1 to K4 are plain functions and are not part of C17.
 | Algorithm | Term |
 |---|---|
 | `well_formed` | `decode ; resolve names ; place each vector: the nodes it writes and the nodes it rests on` (C14 ; C6, over C5; section 10) |
-| `applies` | `all(condition results)` |
 | `passes` | `all(check results, verdict, answer, nodes)`. The verdict and the answer are each read at the nodes the vector records them at, under the identities they were given on (C4, `standing`); each node it writes is there, and each node it rests on is accepted (section 10, T6) |
 | `open` | `not passes`, with C2 for what changed |
-| `next` | `first of ⟦t⟧ open and applying` (section 10, T4) |
+| `next` | `first of ⟦t⟧ open` (section 10, T4) |
 | `brief` | C5 over the vector, with C2 for what changed |
 | `trespass` | `difference(protected at start, protected at return)` (C2) |
 | `progress` | the measure of C9 over two sets of check results |
 | `take_up` | `first(rule…)` |
-| `done` | `all(passes of every vector that applies)` |
+| `done` | `all(passes of every vector that takes part)` |
 | `stands` | `first(rule…)` over one fold of the log and one reading of the board |
 
 ## 5. The flows as effect terms
@@ -198,9 +197,9 @@ Where the round reaches it, the step on the first vector is the same
 the new term to t with that entry alone replaced (T5). The user is asked on
 it, so the run ends waiting, and ⟦t⟧ never changes within a run. Where there
 is no term to read, for the simplest ticket and on main, it is the registry's
-default term. No vector decides by a condition on the ticket whether it
-applies: the one decision on which vectors take part is the term's, the
-user's confirmation of the induction.
+default term. The one decision on which vectors take part is the term's, the
+user's confirmation of the induction; the graph language has no condition
+(D172).
 
 vector(w) = read snapshot >> decide(next among the vectors of w) {
               none → leave, with the snapshot
@@ -211,12 +210,12 @@ vector(w) = read snapshot >> decide(next among the vectors of w) {
                        failed            → decide(within v's attempts) { yes → again; no → end stopped }
                        open              → decide(progress, within v's attempts) { yes → again; no → end stopped }}}
 
-step(v)  = read snapshot >> decide(a check or condition cannot be run, on an asset that is there) { yes → end stopped }
+step(v)  = read snapshot >> decide(a check cannot be run, on an asset that is there) { yes → end stopped }
            >> decide(a working session is needed) {
                 yes → each part of v's function, in the order written (C5, C6): decide(the part) {
                         a session  → session(work, v)
                         a workflow → steps(it) >> decide(how they ended) { ended → end } }}
-           >> decide(v declares an evaluation; a session worked, or no verdict stands, or it says cannot; and v's asset is there, D97) {
+           >> decide(v declares an evaluation; a session worked, or no verdict stands, or it says cannot; v's asset is there, D97; and each of v's checks says yes, D173) {
                 yes → session(evaluation, v) >> read whether it wrote the verdict >> decide(it did) {
                         yes → read snapshot >> at each node v writes that an evaluation accepts, write the identities the verdict is given on (D164)
                         no  → note(verdict not written) }}
@@ -573,7 +572,7 @@ Laws:
   else: the confirmed term, or the registry's default where the ticket
   carries none (D134). `round(t)` steps on ⟦t⟧ in its order (section 5), and
   the log's sessions are on vectors of ⟦t⟧, in its order (section 8). `next`
-  is the first vector of ⟦t⟧ that applies and is open, so every vector of
+  is the first vector of ⟦t⟧ that is open, so every vector of
   ⟦t⟧ before it is closed; where no term gives an order, as in an inner
   workflow, the edges give one (C7, D162). A vector of ⟦t⟧ whose nodes
   already stand has no session. Broken if a session ran on a vector outside
@@ -596,7 +595,11 @@ Laws:
 - T6. Acceptance is the node's. A vector passes where its checks pass, the
   verdict and the answer stand at the nodes it records them at, each node it
   writes is there and each node it rests on is accepted; for a vector of G,
-  that is every node it writes accepted. No vector is asked to end at a node.
+  that is every node it writes accepted, since a vector of G records each
+  record that a node it writes declares. A node's acceptance reads its
+  records and the nodes it depends on, and no check: a check is the vector's,
+  and an evaluation is not started while one of the vector's checks says no,
+  so no verdict is given over a check that fails (D173). No vector is asked to end at a node.
   An edit leaves every node that depends on the edited one unaccepted at
   once; stepping through the default term, the vectors written again are
   those whose own records stand on the edited node: the intent, the product
@@ -612,7 +615,11 @@ Laws:
   no node it writes depends on all the others: the D164 tests of
   `tests/method.test.ts`, each with its reverse control; or if a node stayed
   accepted over a new declaration of it: the D168 tests of
-  `tests/algorithms.test.ts` and `tests/redeclared.scenario.test.ts`.
+  `tests/algorithms.test.ts` and `tests/redeclared.scenario.test.ts`; or if
+  a vector of G passed while a node it writes is not accepted: the T6 test of
+  `tests/algorithms.test.ts`, over every graph the tests hold and every
+  workspace with one node, declaration or record changed, with the reverse
+  control of a record taken away.
 
 The run reaches an induction entry where the user's confirmation of the term
 stands and the vector of every entry before it passes. The term's check then
@@ -627,7 +634,10 @@ a reading that judges what the session left releases it, so what a session
 that failed, or whose run was killed, left is held to the substitution check
 as its own (D165). A change to the ticket that no session bound to the
 stretch made is the user's: it binds no stretch, the term is held to T3 on
-the whole work, and the user confirms the induction again (D151).
+the whole work, and the user confirms the induction again (D151). The
+user's edit taken in from main releases a binding a killed run left (D174).
+The confirmation stands on the ticket and on what the first vector declares
+of it, so a new line there asks the user again (D175).
 
 `tests/method.test.ts` tests the method's edges, what an edit of each node
 reopens under either default, that acceptance of a node is read alike
@@ -636,5 +646,5 @@ vector is asked to end at a node. `tests/algorithms.test.ts` tests each
 finding of `composes`, from the reviews' traces; `tests/induction.scenario.test.ts`
 a nested induction built to the merge, each refusal of what takes an entry's
 place, the user's edit of the term while the run waits at an entry (D151),
-and the binding of a stretch whose session fails or whose run is killed
-(D165); `tests/s12.scenario.test.ts` the life of one ticket.
+and the binding of a stretch whose session fails or whose run is killed,
+and its release by the user's edit on main (D165, D174); `tests/s12.scenario.test.ts` the life of one ticket.

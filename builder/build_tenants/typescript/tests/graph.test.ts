@@ -22,7 +22,7 @@ import { denoted, inPlace, nodesOf, vectorsOf } from "../src/graph/walk.js"
 import { composes } from "../src/algorithms/passes.js"
 import { next } from "../src/algorithms/next.js"
 import type { Snapshot } from "../src/algorithms/facts.js"
-import { acceptedOn, built } from "./built_workspace.js"
+import { acceptedOn, built, confirmed as confirmedOn } from "./built_workspace.js"
 import { readGraph, readRegistry, readTerm, writeGraph, writeRegistry, writeTerm } from "../src/graph/written.js"
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..")
@@ -52,8 +52,7 @@ const everything = {
         { name: "traced", run: { kind: "traced", pattern: "ASK-[0-9]+", from: "ask", into: "answer", deferred: "Later" } }
       ],
       evaluation: { findings: "reviews/answer/findings.md", verdict: "reviews/answer/verdict.json" },
-      decision: { when: { name: "not urgent", run: { kind: "ticket_field", field: "urgent", is_not: "yes" } } },
-      condition: { name: "asked for", run: { kind: "ticket_field", field: "wants", is: "answer" } },
+      decision: {},
       attempts: 2,
       minutes: 15,
       frames: {
@@ -121,7 +120,7 @@ describe("REQ-GRAPH-002 what a vector declares", () => {
     expect(writeGraph(graphOf(written))).toBe(written)
     const make = g.vectors[1]
     expect(make && Object.keys(make)).toEqual([
-      "name", "checks", "evaluation", "decision", "condition", "attempts", "minutes", "frames", "function"
+      "name", "checks", "evaluation", "decision", "attempts", "minutes", "frames", "function"
     ])
   })
 
@@ -354,14 +353,7 @@ describe("the laws of the terms a ticket carries (REQ-METHOD-006; CALCULUS.md se
   /** The fields the term's check reads, for a term over the work from `enters` to `ends`. */
   const termFields = (t: Term, enters = "intent", ends = "code") => new Map([["term", writeTerm(t)], ["enters", enters], ["ends", ends]])
   /** The induction confirmed on the ticket whose identity is given. */
-  const confirmed = (s: Snapshot, identity: string): Snapshot => {
-    const first = method.graph.vectors.find((v) => v.first === true)
-    return {
-      ...s,
-      vectors: new Map([...s.vectors, [first?.name ?? "", { checks: new Map(first?.checks.map((c) => [c.name, { result: "yes" as const }])) }]]),
-      records: new Map([...(s.records ?? []), [first?.name ?? "", { answer: { says: "yes" as const, on: new Map([["the ticket", identity]]) } }]])
-    }
-  }
+  const confirmed = (s: Snapshot, identity: string): Snapshot => confirmedOn(method, s, identity)
 
   /** What each of the six writes, and what it rests on, by name. */
   const arrows = new Map(method.graph.vectors.map((x) => [x.name, placedOf(method, x)]))

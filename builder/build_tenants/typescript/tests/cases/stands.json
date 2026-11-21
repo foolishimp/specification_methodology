@@ -243,7 +243,6 @@
               "ticket": "simplest",
               "vectors": {
                 "make-draft": { "checks": { "the draft is there": "yes" } },
-                "make-extra": { "checks": {}, "condition": "no" },
                 "make-final": {
                   "checks": { "the final text is there": "yes", "the final text reads well": "yes" }
                 }

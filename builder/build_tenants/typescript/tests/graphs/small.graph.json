@@ -3,8 +3,7 @@
   "nodes": [
     { "name": "brief", "place": "input/brief.md", "result": ["The brief is written by the user."], "given": true },
     { "name": "draft", "place": "work/draft", "result": ["The draft covers every point of the brief."], "depends": ["brief"] },
-    { "name": "final", "place": "work/final", "result": ["The final text is the draft, polished."], "depends": ["notes", "brief"], "accepted": ["evaluation", "decision"] },
-    { "name": "extra", "place": "work/extra", "result": ["The extra part is there."], "depends": ["final"], "accepted": ["decision"] }
+    { "name": "final", "place": "work/final", "result": ["The final text is the draft, polished."], "depends": ["notes", "brief"], "accepted": ["evaluation", "decision"] }
   ],
   "vectors": [
     {
@@ -21,13 +20,6 @@
       "evaluation": { "findings": "reviews/final/findings.md", "verdict": "reviews/final/verdict.json" },
       "decision": {},
       "function": { "term": "reference", "name": "finish" }
-    },
-    {
-      "name": "make-extra",
-      "checks": [{ "name": "the extra part is there", "run": { "kind": "exists" } }],
-      "decision": { "when": { "name": "the ticket asks to decide on the extra part", "run": { "kind": "ticket_field", "field": "decide", "is": "yes" } } },
-      "condition": { "name": "the ticket asks for the extra part", "run": { "kind": "ticket_field", "field": "extra", "is": "yes" } },
-      "function": { "term": "reference", "name": "add-extra" }
     }
   ]
 }
