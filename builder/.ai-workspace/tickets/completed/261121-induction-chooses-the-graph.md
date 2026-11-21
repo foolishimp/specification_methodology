@@ -55,3 +55,25 @@ reviewed or committed. Open for the product owner: D123 (the default leaves
 out the two steps), D124 (nested induction refused), D126 (the proportion
 line on every packet), D130 (REQ-FLOW-008's acceptance amended), D131 (his
 own graph and registry need the change by hand).
+
+## Result
+
+Built in `776434fbb`, repaired after an independent review in `d02c5c3d1` and
+`b843c037f` (decisions D120 to D139). The five Hello products were built again
+on the release `b843c037f6`, each judged outside the framework. Every induction
+chose `write-specification ; write-build`, entering at the intent and ending at
+the code, with no hint of size from the framework.
+
+| Product | Small-work path (`2def0593b`) | Induction (`b843c037f`) |
+|---|---|---|
+| basic-cli | 4 sessions, 7 min, 3.28 USD | 4 sessions, 8 min, 3.37 USD |
+| js-tenant-test | 4 sessions, 8 min, 3.54 USD | 4 sessions, 9 min, 3.76 USD |
+| rust-cli | 4 sessions, 8 min, 3.08 USD | 4 sessions, 12 min, 4.49 USD |
+| rust-service | 4 sessions, 15 min, 4.41 USD | 4 sessions, 13 min, 4.51 USD |
+| parallel-js | 4 sessions, 9 min, 3.72 USD | 4 sessions, 9 min, 3.72 USD |
+| In all | 47 min, 18.03 USD | 51 min, 19.85 USD |
+
+Open for the product owner: D123 (which entries the default term names), D124
+(a term that names the induction is refused), D126 (the proportion line on
+every packet), D130 (a ticket that ends above the code leaves the rest to the
+simplest ticket, which is never inducted).
