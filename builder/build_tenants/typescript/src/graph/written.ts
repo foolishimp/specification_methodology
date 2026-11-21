@@ -17,6 +17,7 @@ import {
   record,
   text,
   write,
+  writeLine,
   type Refusal,
   type Shape
 } from "../kit/lossless_encoding.js"
@@ -144,6 +145,19 @@ export function readGraph(written: string, named?: Named): { readonly graph: Wor
     return { faults: [{ fault: "terms", where: "the whole", says: "a governing graph is a workflow" }] }
   }
   return { graph: term.value }
+}
+
+/** Reads one term, such as the term a ticket carries (REQ-METHOD-006), each part made by its constructor. */
+export function readTerm(written: string): { readonly term: Term } | { readonly faults: readonly Fault[] } {
+  const got = read(TermShape, written)
+  if ("refused" in got) return { faults: faultsOf(got.refused, "terms") }
+  const term = made(() => build(got.value, undefined))
+  return "faults" in term ? term : { term: term.value }
+}
+
+/** One term in the written form, on one line, as a ticket's field holds it. */
+export function writeTerm(term: Term): string {
+  return writeLine(TermShape, term)
 }
 
 export function readRegistry(written: string, named?: Named): { readonly registry: Registry } | { readonly faults: readonly Fault[] } {

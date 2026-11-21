@@ -11,7 +11,7 @@
         "snapshot": {
           "identities": { "requirements": "r1" },
           "ticket": "simplest",
-          "vectors": { "write-design": { "condition": "yes", "checks": { "the design is there": "no", "the design names every requirement and no other": "no" } } }
+          "vectors": { "write-design": { "checks": { "the design is there": "no", "the design names every requirement and no other": "no" } } }
         }
       },
       "expect": {
@@ -34,7 +34,6 @@
           "ticket": "simplest",
           "vectors": {
             "write-design": {
-              "condition": "yes",
               "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" },
               "verdict": { "says": "yes", "on": { "design": "d1", "requirements": "r1" } }
             }
@@ -61,7 +60,6 @@
           "ticket": { "path": "tickets/active/261119-a.md", "identity": "t1", "enters": "design" },
           "vectors": {
             "write-design": {
-              "condition": "yes",
               "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" },
               "verdict": { "says": "yes", "on": { "design": "d1", "requirements": "r1" } }
             }
@@ -88,7 +86,6 @@
           "ticket": { "path": "tickets/active/261119-a.md", "identity": "t1", "enters": "code" },
           "vectors": {
             "write-design": {
-              "condition": "yes",
               "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" },
               "verdict": { "says": "yes", "on": { "design": "d1", "requirements": "r1" }, "at": "build_tenants/main/evaluations/design/verdict.json" }
             }
@@ -115,7 +112,6 @@
           "ticket": "simplest",
           "vectors": {
             "write-code": {
-              "condition": "yes",
               "checks": { "the code is there": "yes", "the tests pass": "yes", "the code names every requirement and no other": "yes" },
               "verdict": { "says": "yes", "on": { "code": "c1", "requirements": "r1", "design": "d1", "tests": "s1", "the ticket": "t1" } },
               "answer": { "says": "yes", "on": { "code": "c1", "requirements": "r1", "design": "d1", "tests": "s1", "the ticket": "t1" } }
@@ -145,7 +141,6 @@
           "ticket": "simplest",
           "vectors": {
             "write-requirements": {
-              "condition": "yes",
               "checks": { "the requirements are there": "yes" },
               "answer": { "says": "yes", "on": { "requirements": "q1", "intent": "i1", "product": "p1" } }
             }
@@ -171,7 +166,6 @@
           "ticket": "simplest",
           "vectors": {
             "write-design": {
-              "condition": "yes",
               "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" },
               "verdict": { "says": "yes", "on": { "design": "d9", "requirements": "r1" } }
             }
@@ -198,7 +192,6 @@
           "ticket": "simplest",
           "vectors": {
             "write-design": {
-              "condition": "yes",
               "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" },
               "verdict": { "says": "no", "on": { "design": "d1", "requirements": "r1" }, "at": "build_tenants/main/evaluations/design/verdict.json" }
             }
@@ -216,34 +209,34 @@
     },
     {
       "covers": [],
-      "says": "Small work: the decision on the intent is not asked, so no answer is needed.",
+      "says": "A decision asked under a condition that does not hold: no answer is needed.",
       "given": {
-        "fixture": "method",
-        "vector": "write-intent",
+        "fixture": "small",
+        "vector": "make-extra",
         "snapshot": {
-          "identities": { "intent": "i1" },
-          "ticket": { "path": "tickets/active/261119-a.md", "identity": "t1", "enters": "intent" },
-          "vectors": { "write-intent": { "checks": { "the intent is there": "yes" }, "asks": "no" } }
+          "identities": { "brief": "b1", "extra": "e1" },
+          "ticket": "simplest",
+          "vectors": { "make-extra": { "checks": { "the extra part is there": "yes" }, "condition": "yes", "asks": "no" } }
         }
       },
-      "expect": { "result": "yes", "outcomes": [{ "source": "check", "name": "the intent is there", "result": "yes" }] }
+      "expect": { "result": "yes", "outcomes": [{ "source": "check", "name": "the extra part is there", "result": "yes" }] }
     },
     {
       "covers": [],
-      "says": "Work that is not small: the decision on the intent is asked, and no answer stands yet.",
+      "says": "A decision asked under a condition that holds: it is asked, and no answer stands yet.",
       "given": {
-        "fixture": "method",
-        "vector": "write-intent",
+        "fixture": "small",
+        "vector": "make-extra",
         "snapshot": {
-          "identities": { "intent": "i1" },
-          "ticket": { "path": "tickets/active/261119-a.md", "identity": "t1", "enters": "intent" },
-          "vectors": { "write-intent": { "checks": { "the intent is there": "yes" }, "asks": "yes" } }
+          "identities": { "brief": "b1", "extra": "e1" },
+          "ticket": "simplest",
+          "vectors": { "make-extra": { "checks": { "the extra part is there": "yes" }, "condition": "yes", "asks": "yes" } }
         }
       },
       "expect": {
         "result": "no",
         "outcomes": [
-          { "source": "check", "name": "the intent is there", "result": "yes" },
+          { "source": "check", "name": "the extra part is there", "result": "yes" },
           { "source": "answer", "name": "answer", "result": "no" }
         ]
       }
@@ -252,18 +245,18 @@
       "covers": [],
       "says": "The condition of the decision could not be run, and a check was not run on this content: cannot.",
       "given": {
-        "fixture": "method",
-        "vector": "write-intent",
+        "fixture": "small",
+        "vector": "make-extra",
         "snapshot": {
-          "identities": { "intent": "i1" },
+          "identities": { "brief": "b1", "extra": "e1" },
           "ticket": "simplest",
-          "vectors": { "write-intent": { "checks": {}, "asks": "cannot" } }
+          "vectors": { "make-extra": { "checks": {}, "condition": "yes", "asks": "cannot" } }
         }
       },
       "expect": {
         "result": "cannot",
         "outcomes": [
-          { "source": "check", "name": "the intent is there", "result": "cannot", "found": "not run on the content as it is now" },
+          { "source": "check", "name": "the extra part is there", "result": "cannot", "found": "not run on the content as it is now" },
           { "source": "answer", "name": "answer", "result": "cannot" }
         ]
       }
@@ -273,14 +266,14 @@
       "says": "The first vector: the user confirmed the ticket as t1, then edited it to t2. The confirmation no longer stands.",
       "given": {
         "fixture": "method",
-        "vector": "place-ticket",
+        "vector": "induct-ticket",
         "snapshot": {
           "identities": {},
           "ticket": { "path": "tickets/active/261119-a.md", "identity": "t2", "enters": "requirements" },
           "vectors": {
-            "place-ticket": {
-              "checks": { "the ticket says its kind": "yes", "the ticket says its class": "yes", "the ticket says where it enters": "yes", "the ticket says whether it is small": "yes", "the user's words are kept": "yes" },
-              "entry": "yes",
+            "induct-ticket": {
+              "checks": { "the ticket says its kind": "yes", "the ticket says its class": "yes", "the ticket says where it enters": "yes", "the ticket says where it ends": "yes", "the ticket says how much it touches": "yes", "the ticket says its term": "yes", "the user's words are kept": "yes" },
+              "composes": "yes",
               "answer": { "says": "yes", "on": { "the ticket": "t1" } }
             }
           }
@@ -292,9 +285,11 @@
           { "source": "check", "name": "the ticket says its kind", "result": "yes" },
           { "source": "check", "name": "the ticket says its class", "result": "yes" },
           { "source": "check", "name": "the ticket says where it enters", "result": "yes" },
-          { "source": "check", "name": "the ticket says whether it is small", "result": "yes" },
+          { "source": "check", "name": "the ticket says where it ends", "result": "yes" },
+          { "source": "check", "name": "the ticket says how much it touches", "result": "yes" },
+          { "source": "check", "name": "the ticket says its term", "result": "yes" },
           { "source": "check", "name": "the user's words are kept", "result": "yes" },
-          { "source": "check", "name": "the ticket enters by a vector that declares an evaluation or a decision", "result": "yes" },
+          { "source": "check", "name": "the ticket's term composes", "result": "yes" },
           { "source": "answer", "name": "answer", "result": "no" }
         ]
       }
@@ -310,7 +305,6 @@
           "ticket": "simplest",
           "vectors": {
             "write-design": {
-              "condition": "yes",
               "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" },
               "verdict": { "says": "cannot", "on": { "design": "d1", "requirements": "r1" }, "at": "build_tenants/main/evaluations/design/verdict.json" }
             }

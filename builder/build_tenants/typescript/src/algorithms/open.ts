@@ -11,16 +11,16 @@
  */
 import { difference, paths } from "../kit/map_difference.js"
 import type { Vector } from "../graph/terms.js"
-import { applies, takesPart } from "./applies.js"
+import { applies } from "./applies.js"
 import { factsOf, TICKET, type Snapshot } from "./facts.js"
 import { identityNow, isEntry, passes } from "./passes.js"
 
 export function open(vector: Vector, snapshot: Snapshot): boolean {
-  return takesPart(vector, snapshot) && applies(vector, snapshot) === "yes" && passes(vector, snapshot).result !== "yes"
+  return applies(vector, snapshot) === "yes" && passes(vector, snapshot).result !== "yes"
 }
 
 export function closed(vector: Vector, snapshot: Snapshot): boolean {
-  return takesPart(vector, snapshot) && applies(vector, snapshot) === "yes" && passes(vector, snapshot).result === "yes"
+  return applies(vector, snapshot) === "yes" && passes(vector, snapshot).result === "yes"
 }
 
 /** The needed assets, and the ticket under TICKET at the entry vector, whose content changed since the verdict or answer. */

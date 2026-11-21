@@ -20,7 +20,7 @@ import type { Board, Given, LogEntry, Snapshot, VectorFacts } from "../src/algor
 import { identity } from "../src/algorithms/identity.js"
 import { next } from "../src/algorithms/next.js"
 import { changed, open } from "../src/algorithms/open.js"
-import { ENTERS, entryOf, passes, type Outcome } from "../src/algorithms/passes.js"
+import { composes, passes, TERM, type Outcome } from "../src/algorithms/passes.js"
 import { progress } from "../src/algorithms/progress.js"
 import { logStep, startOfLog, stands, type TicketView } from "../src/algorithms/stands.js"
 import { take_up } from "../src/algorithms/take_up.js"
@@ -66,7 +66,7 @@ function factsOf(j: J): VectorFacts {
     checks: new Map(Object.entries(j.checks ?? {}).map(([n, r]: [string, J]) => [n, typeof r === "string" ? { result: r } : r])),
     ...(j.condition === undefined ? {} : { condition: j.condition }),
     ...(j.asks === undefined ? {} : { asks: j.asks }),
-    ...(j.entry === undefined ? {} : { entry: typeof j.entry === "string" ? { result: j.entry } : j.entry }),
+    ...(j.composes === undefined ? {} : { composes: typeof j.composes === "string" ? { result: j.composes } : j.composes }),
     ...(verdict === undefined ? {} : { verdict }),
     ...(answer === undefined ? {} : { answer }),
     ...(j.found === undefined ? {} : { found: j.found })
@@ -82,7 +82,7 @@ function snapshotOf(j: J): Snapshot {
         path: j.ticket.path,
         identity: j.ticket.identity,
         ...(j.ticket.enters === undefined ? {} : { enters: j.ticket.enters }),
-        ...(j.ticket.small === true ? { small: true as const } : {})
+        ...(j.ticket.term === undefined ? {} : { term: j.ticket.term })
       },
     vectors: new Map(Object.entries(j.vectors ?? {}).map(([n, f]) => [n, factsOf(f)]))
   }
@@ -272,33 +272,67 @@ for (const { file, data } of files) {
   })
 }
 
-describe("QA-03 a ticket enters only by a vector that declares an evaluation or a decision (REQ-FLOW-004)", () => {
-  const method = vectorsOf(fixture("method").graph, fixture("method").registry)
-  it("the node a vector with a decision or an evaluation produces: yes", () => {
-    expect(entryOf(method, "intent")).toEqual({ result: "yes" })
-    expect(entryOf(method, "design")).toEqual({ result: "yes" })
+describe("REQ-METHOD-006 the ticket's term composes, as the first vector's own check", () => {
+  const method = fixture("method")
+  const seq = (...names: readonly string[]): string => JSON.stringify({ term: "sequence", terms: names.map((name) => ({ term: "reference", name })) })
+  const on = (term: string | undefined, enters = "intent", ends = "code"): ReadonlyMap<string, string> =>
+    new Map([...(term === undefined ? [] : [["term", term] as const]), ["enters", enters], ["ends", ends]])
+  const empty = new Set<string>()
+  const built = new Set(["intent", "product", "requirements", "design", "tests", "code", "specification", "build"])
+  it("the specification and then the build, on an empty workspace: yes", () => {
+    expect(composes(method, on(seq("write-specification", "write-build")), empty)).toEqual({ result: "yes" })
   })
-  it("a node the graph does not have, or none: no, and why", () => {
-    expect(entryOf(method, "elsewhere")).toEqual({ result: "no", found: "no vector of the graph produces elsewhere" })
-    expect(entryOf(method, undefined)).toEqual({ result: "no", found: "the ticket names no node at which the work enters" })
+  it("the six single-asset functions in the method's order, on an empty workspace: yes", () => {
+    expect(composes(method, on(seq("write-intent", "write-product", "write-requirements", "write-design", "write-tests", "write-code")), empty)).toEqual({ result: "yes" })
   })
-  it("a node made of parts: no, a ticket enters at one of its parts (REQ-METHOD-006)", () => {
-    expect(entryOf(method, "specification")).toEqual({ result: "no", found: "specification is made of parts; a ticket enters at one of them" })
+  it("the code alone on a built product, entering and ending at the code; one reference, not in a sequence: yes", () => {
+    expect(composes(method, on('{"term": "reference", "name": "write-code"}', "code"), built)).toEqual({ result: "yes" })
   })
-  it("a vector that declares neither: no", () => {
-    const bare = { ...vectorOf(fixture("method"), "write-design"), evaluation: undefined, decision: undefined } as unknown as Vector
-    expect(entryOf([bare], "design")).toEqual({ result: "no", found: "write-design, which produces design, declares neither an evaluation nor a decision" })
+  it("the specification alone, ending at the product definition: yes", () => {
+    expect(composes(method, on(seq("write-specification"), "intent", "product"), empty)).toEqual({ result: "yes" })
   })
-  it("the placing vector does not pass while its entry does not, though every declared check and the answer do", () => {
-    const v = vectorOf(fixture("method"), "place-ticket")
+  it("needs met out of order: no, with the need named", () => {
+    expect(composes(method, on(seq("write-build", "write-specification")), empty)).toEqual({
+      result: "no",
+      found: "the term begins at write-build, which does not produce intent, the node the ticket enters at; write-build needs requirements, which is not in the workspace and no entry before it produces; the term ends at write-specification, which does not produce code, the node the ticket ends at"
+    })
+  })
+  it("a term that stops short of the node the ticket ends at: no", () => {
+    expect(composes(method, on(seq("write-specification")), empty)).toEqual({ result: "no", found: "the term ends at write-specification, which does not produce code, the node the ticket ends at" })
+  })
+  it("a term that begins below the node the ticket enters at: no", () => {
+    expect(composes(method, on(seq("write-code"), "requirements"), built)).toEqual({ result: "no", found: "the term begins at write-code, which does not produce requirements, the node the ticket enters at" })
+  })
+  it("a ticket entering at a node made of parts: no", () => {
+    expect(composes(method, on(seq("write-specification", "write-build"), "specification"), empty).found).toBe("specification is made of parts; a ticket enters at one of them")
+  })
+  it("a name the registry does not list, a session of its own and a term that does not read: no", () => {
+    expect(composes(method, on(seq("write-everything")), empty)).toEqual({ result: "no", found: "write-everything is not in the registry" })
+    expect(composes(method, on('{"term": "session"}'), empty)).toEqual({ result: "no", found: "the term holds a session that no vector of the graph carries out" })
+    expect(composes(method, on("write-specification, write-build"), empty).found).toMatch(/^the ticket's term does not read: /)
+    expect(composes(method, on(undefined), empty)).toEqual({ result: "no", found: "the ticket gives no term" })
+  })
+  it("a term that holds the induction itself: no, a ticket is inducted once", () => {
+    expect(composes(method, on(seq("induct-ticket", "write-specification", "write-build")), empty)).toEqual({
+      result: "no",
+      found: "the term names induct-ticket, the graph function of the first vector for a ticket, and a ticket is inducted once; the term begins at induct-ticket, which does not produce intent, the node the ticket enters at"
+    })
+  })
+  it("a ticket enters only by a vector that declares an evaluation or a decision (REQ-FLOW-004)", () => {
+    const bare = { ...vectorOf(method, "write-code"), evaluation: undefined, decision: undefined } as unknown as Vector
+    const graph = { ...method, graph: { ...method.graph, vectors: method.graph.vectors.map((v) => (v.name === "write-code" ? bare : v)) } } as unknown as WellFormed
+    expect(composes(graph, on(seq("write-code"), "code"), built)).toEqual({ result: "no", found: "write-code, by which the ticket enters, declares neither an evaluation nor a decision" })
+  })
+  it("the induction does not pass while its term does not compose, though every declared check and the answer do", () => {
+    const v = vectorOf(method, "induct-ticket")
     const facts: VectorFacts = {
       checks: new Map(v.checks.map((c) => [c.name, { result: "yes" }])),
-      entry: entryOf(method, "elsewhere"),
+      composes: composes(method, on(seq("write-everything")), empty),
       answer: { says: "yes", on: new Map([["the ticket", "t1"]]) }
     }
-    const got = passes(v, { identities: new Map(), ticket: { path: "tickets/active/261119-a.md", identity: "t1", enters: "elsewhere" }, vectors: new Map([["place-ticket", facts]]) })
+    const got = passes(v, { identities: new Map(), ticket: { path: "tickets/active/261121-a.md", identity: "t1", enters: "intent" }, vectors: new Map([["induct-ticket", facts]]) })
     expect(got.result).toBe("no")
-    expect(got.outcomes.filter((o) => o.result !== "yes")).toEqual([{ source: "check", name: ENTERS, result: "no", found: "no vector of the graph produces elsewhere" }])
+    expect(got.outcomes.filter((o) => o.result !== "yes")).toEqual([{ source: "check", name: TERM, result: "no", found: "write-everything is not in the registry" }])
   })
 })
 

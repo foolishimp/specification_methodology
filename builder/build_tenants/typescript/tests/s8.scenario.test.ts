@@ -18,7 +18,7 @@ import { execFileSync } from "node:child_process"
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
 import { join } from "node:path"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
-import { build, clean, methodVerifies, onMain, temporary, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
+import { build, clean, inducted, methodVerifies, onMain, temporary, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
 
 const AGENTS = "# Agents\n\nThis is Hello. Run its tests with `sh tests/run.sh`.\n"
 const SYSTEM: Record<string, string> = {
@@ -35,23 +35,23 @@ const CHANGE = "Run with no name, hello greets the one who runs it as there: it 
 /** The files of the system the change concerns: the greeting's code and its test. */
 const CONCERNED = ["bin/hello", "tests/hello.test.sh"]
 
-/** The stand-in's fixed files for the first ticket: its placing, the intent and the product definition, and nothing else. */
+/** The stand-in's fixed files for the first ticket: its induction, the intent and the product definition, and nothing else. */
 const firstFixtures = (): string => {
   const f = join(temporary("stdo-builder-fx-"), "fixtures")
-  write(join(f, "place-ticket", "work", "append"), "\n- kind: feature\n- class: intent_reprice\n- enters: intent\n- small: no\n- ends: product\n")
+  write(join(f, "induct-ticket", "work", "append"), inducted({ kind: "feature", klass: "intent_reprice", enters: "intent", ends: "product", scope: "what the system is and does", term: ["write-intent", "write-product"] }))
   write(join(f, "write-intent", "work", "files", "specification", "INTENT.md"), "# Intent\n\nHello greets the one who runs it, and bids them goodbye, at the terminal.\n")
   write(join(f, "write-product", "work", "files", "specification", "PRODUCT.md"), "# Hello\n\nTwo commands: hello prints a greeting, goodbye a farewell, each to the name given or to the world.\n")
   return f
 }
 
-/** The stand-in's fixed files for the change: its placing, and the requirements, the design, the tests and the code of the greeting. */
+/** The stand-in's fixed files for the change: its induction, and the requirements, the design, the tests and the code of the greeting. */
 const changeFixtures = (): string => {
   const f = join(temporary("stdo-builder-fx-"), "fixtures")
   const verdict = (vector: string, node: string) => {
     write(join(f, vector, "evaluation", "files", "build_tenants", "main", "evaluations", node, "findings.md"), `# Findings\n\nThe ${node} meets REQ-HELLO-001.\n`)
     write(join(f, vector, "evaluation", "files", "build_tenants", "main", "evaluations", node, "verdict.json"), "{\"verdict\": \"yes\"}\n")
   }
-  write(join(f, "place-ticket", "work", "append"), "\n- kind: feature\n- class: requirement_reprice\n- enters: requirements\n- small: no\n")
+  write(join(f, "induct-ticket", "work", "append"), inducted({ kind: "feature", klass: "requirement_reprice", enters: "requirements", ends: "code", scope: "the greeting", term: ["write-requirements", "write-design", "write-tests", "write-code"] }))
   write(join(f, "write-requirements", "work", "files", "specification", "requirements", "HELLO.md"), "# Requirements\n\n### REQ-HELLO-001 The greeting\n\nRun with no name, hello prints the line `hello, there`; given a name, it prints `hello, ` and the name.\n")
   write(join(f, "write-design", "work", "files", "design", "DESIGN.md"), "# Design\n\nREQ-HELLO-001 is met by `bin/hello`, whose default name is `there`.\n")
   verdict("write-design", "design")
@@ -142,18 +142,18 @@ describe("S8 An existing system", () => {
     expect(methodVerifies(ws)).toEqual({ valid: true, failures: [] })
   }, 60_000)
 
-  it("set-up wrote a first ticket, to write the intent and the product definition of what is there, and the first run placed it for the user to confirm", () => {
+  it("set-up wrote a first ticket, to write the intent and the product definition of what is there, and the first run inducted it for the user to confirm", () => {
     expect(setUp.out).toContain("A first ticket is written")
     expect(first[0]?.code, first[0]?.out).toBe(0)
-    expect(first[0]?.out).toContain("waits for your answer on place-ticket")
+    expect(first[0]?.out).toContain("waits for your answer on induct-ticket")
   })
 
   it("the intent and the product definition of what was there were written and accepted before any change was built", () => {
     expect(first.map((s) => s.code), first.map((s) => s.out).join("\n---\n")).toEqual([0, 0, 0, 0, 0, 0, 0])
-    expect(first.filter((_, i) => i % 2 === 0).map((s) => /waits for your answer on ([\w-]+)/.exec(s.out)?.[1] ?? "done")).toEqual(["place-ticket", "write-intent", "write-product", "done"])
+    expect(first.filter((_, i) => i % 2 === 0).map((s) => /waits for your answer on ([\w-]+)/.exec(s.out)?.[1] ?? "done")).toEqual(["induct-ticket", "write-intent", "write-product", "done"])
     expect(first[6]?.out).toContain(`The work on the ticket ${firstTicket} is done`)
-    // The first ticket's sessions were on the placing, the intent and the product definition alone.
-    expect(sessions(firstTicket)).toEqual(["place-ticket work", "write-intent work", "write-product work"])
+    // The first ticket's sessions were on the induction, the intent and the product definition alone.
+    expect(sessions(firstTicket)).toEqual(["induct-ticket work", "write-intent work", "write-product work"])
     for (const vector of ["write-intent", "write-product"]) {
       const answer = JSON.parse(ws.git(["show", `main:.stdo-builder/answers/${vector}.json`])) as { says: string }
       expect(answer.says, vector).toBe("yes")
@@ -167,9 +167,9 @@ describe("S8 An existing system", () => {
 
   it("for the change, the requirements, the design and the tests of the part of the system it concerns were written, and the change was built", () => {
     expect(change.map((s) => s.code), change.map((s) => s.out).join("\n---\n")).toEqual([0, 0, 0, 0, 0, 0, 0])
-    expect(change.filter((_, i) => i % 2 === 0).map((s) => /waits for your answer on ([\w-]+)/.exec(s.out)?.[1] ?? "done")).toEqual(["place-ticket", "write-requirements", "write-code", "done"])
+    expect(change.filter((_, i) => i % 2 === 0).map((s) => /waits for your answer on ([\w-]+)/.exec(s.out)?.[1] ?? "done")).toEqual(["induct-ticket", "write-requirements", "write-code", "done"])
     expect(sessions(changeTicket)).toEqual([
-      "place-ticket work", "write-requirements work", "write-design work", "write-design evaluation",
+      "induct-ticket work", "write-requirements work", "write-design work", "write-design evaluation",
       "write-tests work", "write-tests evaluation", "write-code work", "write-code evaluation"
     ])
     const main = onMain(ws)

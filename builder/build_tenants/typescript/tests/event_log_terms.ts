@@ -16,8 +16,13 @@
  * The log service passes over a line it cannot read too; it reads by the full
  * shape of an entry, so it passes over a few lines more than the check does.
  *
+ * Beside the grammar, `strays` refuses a session the ticket's term does not
+ * denote: within a run, the sessions of a ticket are on the first vector for a
+ * ticket or on the vectors its term names, in the term's order (CALCULUS.md
+ * section 8; REQ-METHOD-006).
+ *
  * @uses C14
- * @is REQ-FLOW-007 REQ-VERIFY-003
+ * @is REQ-FLOW-007 REQ-VERIFY-003 REQ-METHOD-006
  */
 import { anything, names, read } from "../src/kit/lossless_encoding.js"
 
@@ -108,11 +113,13 @@ export const STEPS = any(step)
 /** The events of a step, besides a commit that names a vector. */
 const STEP_EVENTS = new Set(["session started", "session returned", "session failed", "verdict not written", "check passed", "check did not pass", "vector closed", "vector left open", "user asked"])
 
-/** One entry as the check reads it: what happened, and the run and vector it names. */
+/** One entry as the check reads it: what happened, and the run, vector, ticket and commit it names. */
 export interface Read {
   readonly event: string
   readonly run?: string
   readonly vector?: string
+  readonly ticket?: string
+  readonly commit?: string
 }
 
 const isStep = (e: Read): boolean => STEP_EVENTS.has(e.event) || (e.event === COMMIT && e.vector !== undefined)
@@ -122,10 +129,16 @@ export function entriesOf(log: string): readonly Read[] {
   return log.split("\n").flatMap((line) => {
     const got = read(names(anything), line)
     if (!("value" in got)) return []
-    const { at, event, run, vector } = got.value
+    const { at, event, run, vector, ticket, commit } = got.value
     const named = (v: unknown) => v === undefined || typeof v === "string"
     if (typeof at !== "string" || typeof event !== "string" || !named(run) || !named(vector)) return []
-    return [{ event, ...(typeof run === "string" ? { run } : {}), ...(typeof vector === "string" ? { vector } : {}) }]
+    return [{
+      event,
+      ...(typeof run === "string" ? { run } : {}),
+      ...(typeof vector === "string" ? { vector } : {}),
+      ...(typeof ticket === "string" ? { ticket } : {}),
+      ...(typeof commit === "string" ? { commit } : {})
+    }]
   })
 }
 
@@ -159,5 +172,66 @@ export function refusals(log: string): readonly string[] {
       if (!begins(STEPS, word)) out.push(`the step entries of ${v ?? "no vector"} in the run ${id} are not a word of { step }: ${word.join(", ")}`)
     }
   }
+  return out
+}
+
+/**
+ * The term in force for a ticket in a commit: the first vector for a ticket,
+ * and the vectors that take part, in order, each with the vectors of the inner
+ * workflows it holds, which are stepped on within it; whether the ticket
+ * carries a term, or takes the default; none where it cannot be known.
+ */
+export type InForce = (ticket: string, commit: string) => { readonly first?: string; readonly order: readonly (readonly string[])[]; readonly carried?: true } | undefined
+
+/**
+ * Where the sessions of a run are not those the ticket's term denotes, one
+ * line each (REQ-METHOD-006). The term in force at a session is the one the
+ * ticket holds in the commit of its step, the next commit of that vector in
+ * the run; else in the last commit of the ticket before it. Each session is on
+ * the first vector or a vector the term names, or an inner vector of one; and
+ * within a run, the sessions under one term follow its order, a vector
+ * repeated as often as its attempts need. A session whose term cannot be known
+ * is passed over. A ticket merged with a term it carries, whose pull the log
+ * holds, had a session under that term on each vector the term names, so the
+ * sessions are exactly those it denotes.
+ */
+export function strays(log: string, inForce: InForce): readonly string[] {
+  const entries = entriesOf(log)
+  const out: string[] = []
+  const at = new Map<string, { readonly term: ReturnType<InForce>; readonly index: number; readonly vector: string }>()
+  const ran = new Set<string>()
+  const under = (ticket: string, term: ReturnType<InForce>, vector: string): string => JSON.stringify([ticket, term, vector])
+  entries.forEach((e, i) => {
+    if (e.event !== "session started" || e.ticket === undefined || e.vector === undefined) return
+    const later = entries.slice(i + 1).find((c) => c.event === COMMIT && c.run === e.run && c.vector === e.vector && c.commit !== undefined)
+    const before = entries.slice(0, i).reverse().find((c) => c.event === COMMIT && c.ticket === e.ticket && c.commit !== undefined)
+    const commit = later?.commit ?? before?.commit
+    const term = commit === undefined ? undefined : inForce(e.ticket, commit)
+    if (term === undefined) return
+    if (e.vector === term.first) return
+    const index = term.order.findIndex((group) => group.includes(e.vector ?? ""))
+    if (index < 0) {
+      out.push(`the entry ${i + 1}: a session on ${e.vector} for ${e.ticket}, which its term does not name (${term.order.map((group) => group[0] ?? "").join(", ")})`)
+      return
+    }
+    const key = `${e.run ?? ""} ${e.ticket}`
+    const last = at.get(key)
+    if (last !== undefined && JSON.stringify(last.term) === JSON.stringify(term) && index < last.index) {
+      out.push(`the entry ${i + 1}: a session on ${e.vector} for ${e.ticket} after one on ${last.vector}, out of its term's order`)
+    }
+    at.set(key, { term, index, vector: e.vector })
+    // A session on a vector, or on an inner vector of it, is a session on that vector of the term.
+    ran.add(under(e.ticket, term, term.order[index]?.[0] ?? ""))
+  })
+  entries.forEach((e, i) => {
+    if (e.event !== "ticket merged" || e.ticket === undefined || e.commit === undefined) return
+    // A log begun after the ticket was pulled, such as one the user deleted (S3), does not hold all its sessions.
+    if (!entries.some((p) => p.event === "ticket pulled" && p.ticket === e.ticket)) return
+    const term = inForce(e.ticket, e.commit)
+    if (term?.carried !== true) return
+    for (const group of term.order) {
+      if (!ran.has(under(e.ticket, term, group[0] ?? ""))) out.push(`the entry ${i + 1}: ${e.ticket} was merged, and no session ran on ${group[0] ?? ""}, which its term names`)
+    }
+  })
   return out
 }

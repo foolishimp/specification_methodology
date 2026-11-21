@@ -257,8 +257,8 @@ const ticketWords = (t: TicketStands): string => {
     ? `, held up at ${t.waits.vector}: ${t.waits.checks.join(", ")} did not pass${t.waits.found === undefined ? "" : `; what was found is at ${seenFrom(t.lane === "active" ? t.name : undefined, t.waits.found)}`}`
     : t.waits.on === "work"
     ? `, to be built at ${t.waits.vector}`
-    : t.waits.on === "placing"
-    ? ", to be placed"
+    : t.waits.on === "induction"
+    ? ", to be inducted"
     : ", ready to merge"
   const changed = t.changed.length === 0 ? "" : `\n  changed: ${t.changed.map((c) => `${c.asset} (${c.lines} lines)`).join(", ")}`
   const last = t.runs?.last === undefined ? "" : `\n  last run: ${t.runs.last.ending}, ${t.runs.last.why}`

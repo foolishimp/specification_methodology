@@ -89,7 +89,7 @@ describe("a run that cannot write its first entry ends as refused (F9)", () => {
 
   it("with the log writable again, a run started again goes on", () => {
     expect(again.code, again.out).toBe(0)
-    expect(again.out).toContain("waits for your answer on place-ticket")
+    expect(again.out).toContain("waits for your answer on induct-ticket")
   })
 })
 

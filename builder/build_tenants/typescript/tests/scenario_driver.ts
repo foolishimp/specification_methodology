@@ -5,8 +5,9 @@
  * the stand-in agent. It reads what a scenario judges from the workspace: its
  * files, its git history and the event log. Every git command it runs is
  * against that temporary workspace. Before it removes a workspace's folder,
- * it checks the event log there against the flow terms, so a scenario whose
- * log they refuse fails (design, CALCULUS.md section 8).
+ * it checks the event log there against the flow terms, and each session
+ * against the term the ticket held, so a scenario whose log they refuse fails
+ * (design, CALCULUS.md section 8).
  *
  * @uses C14 C5 C6 C7 H5
  * @is REQ-VERIFY-002 REQ-FLOW-007
@@ -18,9 +19,12 @@ import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { fieldsOf } from "../src/kit/field_lines.js"
 import { well_formed, type WellFormed } from "../src/algorithms/well_formed.js"
+import { termOf } from "../src/algorithms/passes.js"
 import { placesNamedIn } from "../src/flows/workspace.js"
-import { pathsOf } from "../src/graph/terms.js"
-import { refusals } from "./event_log_terms.js"
+import { pathsOf, reference, sequence } from "../src/graph/terms.js"
+import { vectorsOf } from "../src/graph/walk.js"
+import { writeTerm } from "../src/graph/written.js"
+import { refusals, strays, type InForce } from "./event_log_terms.js"
 
 export const tenant = join(dirname(fileURLToPath(import.meta.url)), "..")
 export const S1_FIXTURES = join(tenant, "tests", "fixtures", "stand-in", "s1")
@@ -63,13 +67,51 @@ export function temporary(prefix: string): string {
   return f
 }
 
+/**
+ * The term in force for a ticket of the workspace at `root`, in a commit: from
+ * the ticket's text in that commit, read by the workspace's own graph, as
+ * `gather` reads it (REQ-ALG-006). None where the graph is not well formed or
+ * the commit holds no such ticket.
+ */
+export function inForceAt(root: string): InForce {
+  const own = (...path: string[]): string => readFileSync(join(root, ...path), "utf8")
+  let graph: WellFormed | undefined
+  try {
+    const v = well_formed(own(".stdo-builder", "graph.json"), own(".stdo-builder", "registry.json"), placesNamedIn(own("stdo_hello.json")))
+    graph = "yes" in v ? v.yes : undefined
+  } catch {
+    graph = undefined
+  }
+  return (ticket, commit) => {
+    if (graph === undefined) return undefined
+    const text = ["active", "completed"].map((lane) => {
+      try {
+        return execFileSync("git", ["-C", root, "show", `${commit}:.ai-workspace/tickets/${lane}/${ticket}.md`], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] })
+      } catch {
+        return undefined
+      }
+    }).find((t) => t !== undefined)
+    if (text === undefined) return undefined
+    const fields = fieldsOf(text)
+    const first = graph.graph.vectors.find((v) => v.first === true)?.name
+    const term = fields.get("simplest") === "yes" ? undefined : termOf(graph, fields.get("term"))
+    const g = graph
+    const names = term ?? g.graph.vectors.filter((v) => v.first !== true && v.holds === undefined).map((v) => v.name)
+    // Each vector with the vectors of the inner workflows it holds, stepped on within it (REQ-ALG-006).
+    const order = names.map((name) => [name, ...g.graph.vectors.filter((v) => v.name === name).flatMap((v) => vectorsOf(v.function, g.registry).map((x) => x.name))])
+    return { ...(first === undefined ? {} : { first }), order, ...(term === undefined ? {} : { carried: true as const }) }
+  }
+}
+
 /** Checks the event log of each workspace made, then removes every folder made, and fails where a log was refused. */
 export function clean(): void {
   let refused: readonly string[] = []
   try {
     refused = workspaces.splice(0).flatMap((root) => {
       const log = join(root, ".stdo-builder", "local", "events.log")
-      return existsSync(log) ? refusals(readFileSync(log, "utf8")).map((r) => `${root}: ${r}`) : []
+      if (!existsSync(log)) return []
+      const text = readFileSync(log, "utf8")
+      return [...refusals(text), ...strays(text, inForceAt(root))].map((r) => `${root}: ${r}`)
     })
   } finally {
     for (const f of made.splice(0)) rmSync(f, { recursive: true, force: true })
@@ -232,7 +274,7 @@ export async function until(ready: () => boolean, seconds: number): Promise<void
   }
 }
 
-/** Fixtures whose build step, once it has written its files, waits for the driver: it returns when the file `opens` is there. S1 is small work, so its code is written by the build (REQ-METHOD-006). */
+/** Fixtures whose build step, once it has written its files, waits for the driver: it returns when the file `opens` is there. S1's term is the specification and then the build, so its code is written by the build (REQ-METHOD-006). */
 export function gated(opens: string): string {
   return fixturesLike((f) => write(join(f, "write-build", "work", "gate"), `${opens}\n`))
 }
@@ -284,8 +326,15 @@ export async function s1ToRequirements(ws: Workspace, fixtures: string): Promise
   return { said, ticket }
 }
 
-/** The answers the user gave in S1, by vector: the decisions the graph declares in force for small work, which are also the steps S1 takes (REQ-METHOD-006). */
-export const S1_ASKED = ["place-ticket", "write-specification", "write-build"]
+/** The answers the user gave in S1, by vector: the induction, and the steps S1's term names (REQ-METHOD-006). */
+export const S1_ASKED = ["induct-ticket", "write-specification", "write-build"]
+
+/** The six single-asset graph functions, in the method's order. */
+export const ONE_BY_ONE = ["write-intent", "write-product", "write-requirements", "write-design", "write-tests", "write-code"]
+
+/** What the induction's session adds to the ticket: the triage, and the term of the graph functions named, in order, in the written form (REQ-METHOD-006). */
+export const inducted = (t: { readonly kind: string; readonly klass: string; readonly enters: string; readonly ends: string; readonly scope: string; readonly term: readonly string[] }): string =>
+  `\n- kind: ${t.kind}\n- class: ${t.klass}\n- enters: ${t.enters}\n- ends: ${t.ends}\n- scope: ${t.scope}\n- term: ${writeTerm(sequence(t.term.map(reference)))}\n`
 
 /** The files S1 leaves on main: the intent, the product definition, the requirements, the design, the tests and the code. */
 export const S1_ASSETS = [

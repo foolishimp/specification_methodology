@@ -52,12 +52,13 @@
   ],
   "vectors": [
     {
-      "name": "place-ticket",
+      "name": "induct-ticket",
       "first": true,
       "needs": [],
       "result": [
-        "The ticket says its kind (kind), its class of change (class), the node at which the work enters (enters) and whether it is small work, whose whole specification the user can accept in one decision (small: yes or no); or that it cannot be placed, and why.",
-        "Where the ticket asks for the intent and the product definition alone, it says that the work ends at the product definition (ends: product).",
+        "The ticket gives its triage, as the method gives it: its kind (kind), its class of change (class), the node at which the work enters, the highest asset it reaches (enters), the node at which it ends (ends), and how much of the system it touches (scope); or it says that the ticket cannot be inducted, and why.",
+        "The ticket gives the term that carries its work out (term): one line, \"- term: \" and then a term in the graph language's written form, either a reference {\"term\": \"reference\", \"name\": \"<entry>\"} to an entry of the registry this packet lists, or a sequence {\"term\": \"sequence\", \"terms\": [...]} of such references, in the order the work is done.",
+        "The term is in proportion to the work: the purpose of each entry says when it fits.",
         "Every word the user wrote in the ticket is unchanged."
       ],
       "checks": [
@@ -83,10 +84,24 @@
           }
         },
         {
-          "name": "the ticket says whether it is small",
+          "name": "the ticket says where it ends",
           "run": {
             "kind": "ticket_field",
-            "field": "small"
+            "field": "ends"
+          }
+        },
+        {
+          "name": "the ticket says how much it touches",
+          "run": {
+            "kind": "ticket_field",
+            "field": "scope"
+          }
+        },
+        {
+          "name": "the ticket says its term",
+          "run": {
+            "kind": "ticket_field",
+            "field": "term"
           }
         },
         {
@@ -99,7 +114,7 @@
       "decision": {},
       "frames": {
         "work": {
-          "name": "place-ticket",
+          "name": "induct-ticket",
           "revision": 1,
           "method": [
             {
@@ -111,13 +126,18 @@
               "term": "class",
               "file": "standards/SPEC_METHOD.md",
               "section": "Change classes"
+            },
+            {
+              "term": "triage",
+              "file": "standards/SPEC_METHOD.md",
+              "section": "Universal intake triage"
             }
           ]
         }
       },
       "function": {
         "term": "reference",
-        "name": "place-ticket"
+        "name": "induct-ticket"
       }
     },
     {
@@ -125,7 +145,7 @@
       "produces": "specification",
       "needs": [],
       "result": [
-        "The parts from the node the ticket enters at down to the requirements are written; a part above it is left as it is.",
+        "The parts from the node the ticket enters at down to the node it ends at, or to the requirements, are written; a part outside them is left as it is.",
         "The intent states what is to be built and why, in the user's terms.",
         "The product definition states the product's boundary, its terms and what it does, within the intent.",
         "Each requirement has a name of the form REQ-<FAMILY>-<NUMBER> and says what the product must do.",
@@ -140,14 +160,6 @@
         }
       ],
       "decision": {},
-      "condition": {
-        "name": "the work is small",
-        "run": {
-          "kind": "ticket_field",
-          "field": "small",
-          "is": "yes"
-        }
-      },
       "frames": {
         "work": {
           "name": "write-specification",
@@ -230,14 +242,6 @@
         "verdict": "build_tenants/main/evaluations/build/verdict.json"
       },
       "decision": {},
-      "condition": {
-        "name": "the work is small",
-        "run": {
-          "kind": "ticket_field",
-          "field": "small",
-          "is": "yes"
-        }
-      },
       "frames": {
         "work": {
           "name": "write-build",
@@ -268,16 +272,7 @@
           }
         }
       ],
-      "decision": {
-        "when": {
-          "name": "the work is not small",
-          "run": {
-            "kind": "ticket_field",
-            "field": "small",
-            "is_not": "yes"
-          }
-        }
-      },
+      "decision": {},
       "frames": {
         "work": {
           "name": "write-intent",
@@ -306,16 +301,7 @@
           }
         }
       ],
-      "decision": {
-        "when": {
-          "name": "the work is not small",
-          "run": {
-            "kind": "ticket_field",
-            "field": "small",
-            "is_not": "yes"
-          }
-        }
-      },
+      "decision": {},
       "frames": {
         "work": {
           "name": "write-product",
@@ -347,14 +333,6 @@
         }
       ],
       "decision": {},
-      "condition": {
-        "name": "the work goes on past the product definition",
-        "run": {
-          "kind": "ticket_field",
-          "field": "ends",
-          "is_not": "product"
-        }
-      },
       "frames": {
         "work": {
           "name": "write-requirements",
@@ -399,14 +377,6 @@
         ],
         "findings": "build_tenants/main/evaluations/design/findings.md",
         "verdict": "build_tenants/main/evaluations/design/verdict.json"
-      },
-      "condition": {
-        "name": "the work goes on past the product definition",
-        "run": {
-          "kind": "ticket_field",
-          "field": "ends",
-          "is_not": "product"
-        }
       },
       "frames": {
         "work": {
@@ -458,14 +428,6 @@
         ],
         "findings": "build_tenants/main/evaluations/tests/findings.md",
         "verdict": "build_tenants/main/evaluations/tests/verdict.json"
-      },
-      "condition": {
-        "name": "the work goes on past the product definition",
-        "run": {
-          "kind": "ticket_field",
-          "field": "ends",
-          "is_not": "product"
-        }
       },
       "frames": {
         "work": {
@@ -530,14 +492,6 @@
         "verdict": "build_tenants/main/evaluations/code/verdict.json"
       },
       "decision": {},
-      "condition": {
-        "name": "the work goes on past the product definition",
-        "run": {
-          "kind": "ticket_field",
-          "field": "ends",
-          "is_not": "product"
-        }
-      },
       "frames": {
         "work": {
           "name": "write-code",

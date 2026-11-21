@@ -4,13 +4,19 @@
  * content identities it was given on; on changed content it counts as absent.
  * A verdict that says the evaluation cannot judge gives cannot (D90).
  *
- * @uses C3 C4
- * @is REQ-ALG-004
+ * The first vector for a ticket has one outcome besides its declared checks:
+ * the ticket's term composes (`composes`, REQ-METHOD-006).
+ *
+ * @uses C3 C4 C5 C6 C14
+ * @is REQ-ALG-004 REQ-METHOD-006 REQ-FLOW-004
  */
 import { memo } from "../kit/memo.js"
 import { all, type Tri } from "../kit/three_valued.js"
 import type { Vector } from "../graph/terms.js"
+import { carries, denoted, nodesOf } from "../graph/walk.js"
+import { readTerm } from "../graph/written.js"
 import { factsOf, TICKET, type CheckResult, type Given, type Snapshot } from "./facts.js"
+import type { WellFormed } from "./well_formed.js"
 
 export interface Outcome {
   /** A declared check, the evaluation's verdict, the user's answer, or the vector's condition. */
@@ -31,17 +37,72 @@ export function isEntry(vector: Vector, snapshot: Snapshot): boolean {
   return vector.produces === snapshot.ticket.enters || (vector.holds ?? []).includes(snapshot.ticket.enters)
 }
 
-/** The outcome the first vector has besides its declared checks: a ticket enters only by a vector that declares an evaluation or a decision (REQ-FLOW-004). */
-export const ENTERS = "the ticket enters by a vector that declares an evaluation or a decision"
+/** The outcome the first vector for a ticket has besides its declared checks (REQ-METHOD-006). */
+export const TERM = "the ticket's term composes"
 
-/** Whether the node a ticket names to enter at is produced by a vector that declares an evaluation or a decision, and if not, why. */
-export function entryOf(vectors: readonly Vector[], enters: string | undefined): CheckResult {
-  if (enters === undefined) return { result: "no", found: "the ticket names no node at which the work enters" }
-  const by = vectors.find((v) => v.produces === enters)
-  if (by === undefined) return { result: "no", found: `no vector of the graph produces ${enters}` }
-  if (by.holds !== undefined) return { result: "no", found: `${enters} is made of parts; a ticket enters at one of them` }
-  if (by.evaluation === undefined && by.decision === undefined) return { result: "no", found: `${by.name}, which produces ${enters}, declares neither an evaluation nor a decision` }
-  return { result: "yes" }
+/** The ticket's term, read through the constructors (C14, C5), and what it denotes in the governing graph; or why it denotes nothing. */
+function termIn(graph: WellFormed, written: string | undefined): { readonly vectors: readonly Vector[] } | { readonly why: string } {
+  if (written === undefined || written.trim() === "") return { why: "the ticket gives no term" }
+  const read = readTerm(written)
+  if ("faults" in read) return { why: `the ticket's term does not read: ${read.faults.map((f) => `${f.where}: ${f.says}`).join("; ")}` }
+  return denoted(read.term, graph.graph, graph.registry)
+}
+
+/** The vectors the ticket's term names, by name, in its order; none where it does not read or denotes nothing. */
+export function termOf(graph: WellFormed, written: string | undefined): readonly string[] | undefined {
+  const d = termIn(graph, written)
+  return "why" in d ? undefined : d.vectors.map((v) => v.name)
+}
+
+/**
+ * Whether the term a ticket carries composes, and every reason it does not:
+ * it reads as references to the registry, alone or in sequence, each carried
+ * out by one vector of the graph (`denoted`); it does not name the first
+ * vector for a ticket, since a ticket is inducted once; its first entry
+ * produces the node the ticket enters at, or an asset made of it, and the
+ * vector of that entry declares an evaluation or a decision (REQ-FLOW-004);
+ * each entry's needs are the ticket, an asset in the workspace (`there`, by
+ * node name) or what an entry before it produces; and its last entry produces
+ * the node the ticket ends at, or an asset made of it. An entry's needs and
+ * produces are those the registry lists, which its packet shows.
+ */
+export function composes(graph: WellFormed, fields: ReadonlyMap<string, string>, there: ReadonlySet<string>): CheckResult {
+  const d = termIn(graph, fields.get("term"))
+  if ("why" in d) return { result: "no", found: d.why }
+  const nodes = new Map(nodesOf(graph.graph, graph.registry).map((n) => [n.name, n]))
+  const entries = new Map(graph.registry.entries.map((e) => [e.name, e]))
+  const steps = d.vectors.map((v) => ({ v, name: carries(v) ?? v.name, needs: entries.get(carries(v) ?? "")?.needs ?? [], produces: entries.get(carries(v) ?? "")?.produces ?? [] }))
+  // An entry makes a node where it produces it, or an asset made of it (REQ-GRAPH-003).
+  const makes = (produces: readonly string[], node: string): boolean => produces.some((p) => p === node || (nodes.get(p)?.parts ?? []).includes(node))
+  const enters = fields.get("enters")
+  const ends = fields.get("ends")
+  const head = steps[0]
+  const last = steps[steps.length - 1]
+  const why: readonly string[] = [
+    ...(head === undefined ? ["the term names no graph function"] : []),
+    ...steps.filter((s) => s.v.first === true).map((s) => `the term names ${s.name}, the graph function of the first vector for a ticket, and a ticket is inducted once`),
+    ...(enters === undefined
+      ? ["the ticket names no node at which the work enters"]
+      : !nodes.has(enters)
+      ? [`no node of the graph is ${enters}`]
+      : nodes.get(enters)?.parts !== undefined
+      ? [`${enters} is made of parts; a ticket enters at one of them`]
+      : head !== undefined && !makes(head.produces, enters)
+      ? [`the term begins at ${head.name}, which does not produce ${enters}, the node the ticket enters at`]
+      : []),
+    ...(head !== undefined && head.v.evaluation === undefined && head.v.decision === undefined
+      ? [`${head.v.name}, by which the ticket enters, declares neither an evaluation nor a decision`]
+      : []),
+    ...steps.flatMap((s, i) =>
+      s.needs.filter((need) => need !== TICKET && !there.has(need) && !steps.slice(0, i).some((b) => makes(b.produces, need)))
+        .map((need) => `${s.name} needs ${need}, which is not in the workspace and no entry before it produces`)),
+    ...(ends === undefined
+      ? ["the ticket names no node at which the work ends"]
+      : last !== undefined && !makes(last.produces, ends)
+      ? [`the term ends at ${last.name}, which does not produce ${ends}, the node the ticket ends at`]
+      : [])
+  ]
+  return why.length === 0 ? { result: "yes" } : { result: "no", found: why.join("; ") }
 }
 
 /** The identity of an asset by node name, or of the branch's ticket under TICKET, now. */
@@ -103,11 +164,11 @@ export function passes(vector: Vector, snapshot: Snapshot): Passes {
       : { source: "check", name: check.name, result: got.result, found: got.found }
   })
   if (vector.first === true && snapshot.ticket !== "simplest") {
-    const got = facts.entry
+    const got = facts.composes
     outcomes.push(
       got === undefined
-        ? { source: "check", name: ENTERS, result: "cannot", found: "not run on the content as it is now" }
-        : { source: "check", name: ENTERS, result: got.result, ...(got.found === undefined ? {} : { found: got.found }) }
+        ? { source: "check", name: TERM, result: "cannot", found: "not run on the content as it is now" }
+        : { source: "check", name: TERM, result: got.result, ...(got.found === undefined ? {} : { found: got.found }) }
     )
   }
   if (vector.evaluation !== undefined) {

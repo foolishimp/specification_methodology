@@ -22,7 +22,7 @@ import type { WellFormed } from "./well_formed.js"
 
 export type Waits =
   | { readonly on: "answer"; readonly vector: string; readonly asset: string }
-  | { readonly on: "placing" }
+  | { readonly on: "induction" }
   | { readonly on: "held up"; readonly vector: string; readonly checks: readonly string[]; readonly found?: string }
   | { readonly on: "work"; readonly vector: string }
   | { readonly on: "merge" }
@@ -165,7 +165,7 @@ const waitRules: readonly Rule<Here, Waits>[] = [
     holds: ({ asked }) => asked !== undefined,
     gives: ({ asked }) => ({ on: "answer", vector: asked?.name ?? "", asset: asked === undefined ? "" : assetOf(asked) })
   },
-  { holds: ({ vector }) => vector?.first === true, gives: () => ({ on: "placing" }) },
+  { holds: ({ vector }) => vector?.first === true, gives: () => ({ on: "induction" }) },
   {
     holds: ({ vector, snapshot }) => {
       if (vector === undefined) return false

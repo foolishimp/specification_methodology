@@ -2,7 +2,7 @@
  * QA-04, REQ-FLOW-004 and REQ-FLOW-008: a run never commits an unresolved
  * merge or a file with conflict markers.
  *
- * One workspace: once the user has confirmed the placing, they edit the
+ * One workspace: once the user has confirmed the induction, they edit the
  * active ticket's words on main. The next run takes the ticket as the user
  * edited it, places it again and asks to confirm it again; no commit holds a
  * conflict marker.
@@ -83,9 +83,9 @@ describe("QA-04 an active ticket the user edited on main", () => {
   })
 
   it("is placed again and the user is asked to confirm it again", () => {
-    expect(edited.log.filter((e) => e.event === "session started").map((e) => e.vector)).toEqual(["place-ticket"])
+    expect(edited.log.filter((e) => e.event === "session started").map((e) => e.vector)).toEqual(["induct-ticket"])
     expect(edited.ran.code, edited.ran.out).toBe(0)
-    expect(edited.ran.out).toContain("The run waits for your answer on place-ticket")
+    expect(edited.ran.out).toContain("The run waits for your answer on induct-ticket")
   })
 })
 

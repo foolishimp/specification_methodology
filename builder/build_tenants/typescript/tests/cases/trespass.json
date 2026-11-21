@@ -106,10 +106,10 @@
     },
     {
       "covers": [],
-      "says": "The first vector's working session adds its placing to the branch's own ticket, which is its asset; another ticket it may not change.",
+      "says": "The first vector's working session adds its induction to the branch's own ticket, which is its asset; another ticket it may not change.",
       "given": {
         "fixture": "method",
-        "vector": "place-ticket",
+        "vector": "induct-ticket",
         "kind": "work",
         "ticket": "tickets/active/261119-a.md",
         "start": { "tickets/active/261119-a.md": "t1", "tickets/done/261101-x.md": "t0" },
@@ -169,7 +169,7 @@
     },
     {
       "covers": ["REQ-ALG-008 acceptance 2"],
-      "says": "Small work: the build's working session writes the design, the tests and the code, the three parts of its asset. Nothing is returned.",
+      "says": "The build's working session writes the design, the tests and the code, the three parts of its asset. Nothing is returned.",
       "given": {
         "fixture": "method",
         "vector": "write-build",

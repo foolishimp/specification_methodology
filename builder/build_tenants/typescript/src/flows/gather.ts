@@ -20,7 +20,7 @@ import { MINUTES, pathsOf, type Vector } from "../graph/terms.js"
 import { takesPart } from "../algorithms/applies.js"
 import type { Given, Snapshot, VectorFacts } from "../algorithms/facts.js"
 import { identity } from "../algorithms/identity.js"
-import { entryOf } from "../algorithms/passes.js"
+import { composes, termOf } from "../algorithms/passes.js"
 import { Checks, type Ran, type Site } from "../services/checks.js"
 import { Files } from "../services/files.js"
 import { Git } from "../services/git.js"
@@ -99,17 +99,16 @@ export const assetsNow = (ws: Workspace, here: Here): Flow<{ readonly tree: Iden
     }))
 }
 
-/** The branch's ticket as the snapshot holds it, from its text; the simplest ticket, or none on main, is "simplest". */
-const ticketOf = (here: Here, tree: Identities, written: string): Snapshot["ticket"] => {
-  if (here.ticket === undefined) return "simplest"
-  const fields = fieldsOf(written)
-  if (fields.get("simplest") === "yes") return "simplest"
+/** The branch's ticket as the snapshot holds it, from its fields; the simplest ticket, or none on main, is "simplest". Its term is what the term it carries denotes (REQ-METHOD-006). */
+const ticketOf = (ws: Workspace, here: Here, tree: Identities, fields: ReadonlyMap<string, string>): Snapshot["ticket"] => {
+  if (here.ticket === undefined || fields.get("simplest") === "yes") return "simplest"
   const enters = fields.get("enters")
+  const term = termOf(ws.graph, fields.get("term"))
   return {
     path: here.ticket,
     identity: tree.identities.get(here.ticket) ?? "",
     ...(enters === undefined ? {} : { enters }),
-    ...(fields.get("small") === "yes" ? { small: true as const } : {})
+    ...(term === undefined ? {} : { term })
   }
 }
 
@@ -126,7 +125,8 @@ export const gather = (ws: Workspace, here: Here): Flow<Gathered, Fault> =>
       using(Questions, (questions) =>
         decide(assetsNow(ws, here), ({ tree, identities }) =>
           decide(here.ticket === undefined ? end(undefined) : files.read(at(here.folder, here.ticket)), (written): Flow<Gathered, Fault> => {
-            const ticket = ticketOf(here, tree, written ?? "")
+            const fields = fieldsOf(written ?? "")
+            const ticket = ticketOf(ws, here, tree, fields)
             const places = placesOf(ws)
             const bare: Snapshot = { identities, ticket, vectors: new Map() }
             const factsOf = (v: Vector): Flow<Read> => {
@@ -162,12 +162,13 @@ export const gather = (ws: Workspace, here: Here): Flow<Gathered, Fault> =>
                               ...(verdict === undefined ? {} : { verdict }),
                               ...(answer === undefined ? {} : { answer: givenOf(answer, answerPath(v.name)) }),
                               ...(foundThere ? { found: foundPath(v.name) } : {}),
-                              ...(v.first === true && ticket !== "simplest" ? { entry: entryOf(vectors(ws), ticket.enters) } : {})
+                              ...(v.first === true && ticket !== "simplest" ? { composes: composes(ws.graph, fields, new Set(identities.keys())) } : {})
                             }
                           })))))
                 }))
             }
-            return decide(each(vectors(ws).filter((v) => takesPart(v, bare)), factsOf), (gathered): Flow<Gathered, Fault> => {
+            const top = new Set(ws.graph.graph.vectors)
+            return decide(each(vectors(ws).filter((v) => takesPart(v, bare, top.has(v))), factsOf), (gathered): Flow<Gathered, Fault> => {
               const snapshot: Snapshot = { identities, ticket, vectors: new Map(gathered.map((g) => [g.name, g.facts])) }
               return decide(here.ticket === undefined ? end(undefined) : keep(here.folder, snapshot), () =>
                 end({ snapshot, tree, ran: new Map(gathered.map((g) => [g.name, g.results])) }))

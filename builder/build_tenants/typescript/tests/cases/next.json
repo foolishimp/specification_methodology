@@ -4,33 +4,30 @@
   "cases": [
     {
       "covers": ["REQ-ALG-006 acceptance 1"],
-      "says": "A built product, and a ticket confirmed at the code: the specification and the design stand, and next is the code.",
+      "says": "A built product, and a ticket confirmed at the code with the code alone as its term: next is the code, and no vector the term does not name.",
       "given": {
         "fixture": "method",
         "snapshot": {
           "identities": { "intent": "i1", "product": "p1", "requirements": "r1", "design": "d1", "tests": "s1", "code": "c1" },
-          "ticket": { "path": "tickets/active/261119-c.md", "identity": "t1", "enters": "code" },
+          "ticket": { "path": "tickets/active/261119-c.md", "identity": "t1", "enters": "code", "term": ["write-code"] },
           "vectors": {
-            "place-ticket": {
-              "checks": { "the ticket says its kind": "yes", "the ticket says its class": "yes", "the ticket says where it enters": "yes", "the ticket says whether it is small": "yes", "the user's words are kept": "yes" },
-              "entry": "yes",
+            "induct-ticket": {
+              "checks": { "the ticket says its kind": "yes", "the ticket says its class": "yes", "the ticket says where it enters": "yes", "the ticket says where it ends": "yes", "the ticket says how much it touches": "yes", "the ticket says its term": "yes", "the user's words are kept": "yes" },
+              "composes": "yes",
               "answer": { "says": "yes", "on": { "the ticket": "t1" } }
             },
-            "write-intent": { "checks": { "the intent is there": "yes" }, "asks": "no" },
-            "write-product": { "checks": { "the product definition is there": "yes" }, "asks": "no" },
-            "write-requirements": { "condition": "yes", "checks": { "the requirements are there": "yes" }, "answer": { "says": "yes", "on": { "requirements": "r1", "intent": "i1", "product": "p1" } } },
+            "write-intent": { "checks": { "the intent is there": "yes" } },
+            "write-product": { "checks": { "the product definition is there": "yes" } },
+            "write-requirements": { "checks": { "the requirements are there": "yes" }, "answer": { "says": "yes", "on": { "requirements": "r1", "intent": "i1", "product": "p1" } } },
             "write-design": {
-              "condition": "yes",
               "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" },
               "verdict": { "says": "yes", "on": { "design": "d1", "requirements": "r1" } }
             },
             "write-tests": {
-              "condition": "yes",
               "checks": { "the tests are there": "yes", "the tests name every requirement and no other": "yes" },
               "verdict": { "says": "yes", "on": { "tests": "s1", "requirements": "r1" } }
             },
             "write-code": {
-              "condition": "yes",
               "checks": { "the code is there": "yes", "the tests pass": "yes", "the code names every requirement and no other": "yes" },
               "verdict": { "says": "yes", "on": { "code": "c1", "requirements": "r1", "design": "d1", "tests": "s1" } },
               "answer": { "says": "yes", "on": { "code": "c1", "requirements": "r1", "design": "d1", "tests": "s1" } }
@@ -42,40 +39,36 @@
     },
     {
       "covers": ["REQ-ALG-006 acceptance 2"],
-      "says": "A product built as small work, and a small ticket confirmed at the code: the specification and its parts stand, and next is the build, whose asset holds the code.",
+      "says": "A product built by the specification and the build, and a ticket confirmed at the code with the build as its term: next is the build, whose asset holds the code.",
       "given": {
         "fixture": "method",
         "snapshot": {
           "identities": { "intent": "i1", "product": "p1", "requirements": "r1", "design": "d1", "tests": "s1", "code": "c1", "specification": "sp1", "build": "b1" },
-          "ticket": { "path": "tickets/active/261121-c.md", "identity": "t2", "enters": "code", "small": true },
+          "ticket": { "path": "tickets/active/261121-c.md", "identity": "t2", "enters": "code", "term": ["write-build"] },
           "vectors": {
-            "place-ticket": {
-              "checks": { "the ticket says its kind": "yes", "the ticket says its class": "yes", "the ticket says where it enters": "yes", "the ticket says whether it is small": "yes", "the user's words are kept": "yes" },
-              "entry": "yes",
+            "induct-ticket": {
+              "checks": { "the ticket says its kind": "yes", "the ticket says its class": "yes", "the ticket says where it enters": "yes", "the ticket says where it ends": "yes", "the ticket says how much it touches": "yes", "the ticket says its term": "yes", "the user's words are kept": "yes" },
+              "composes": "yes",
               "answer": { "says": "yes", "on": { "the ticket": "t2" } }
             },
-            "write-specification": { "condition": "yes", "checks": { "the specification is there": "yes" }, "answer": { "says": "yes", "on": { "specification": "sp1", "the ticket": "t1" } } },
+            "write-specification": { "checks": { "the specification is there": "yes" }, "answer": { "says": "yes", "on": { "specification": "sp1", "the ticket": "t1" } } },
             "write-build": {
-              "condition": "yes",
               "checks": { "the build is there": "yes", "the design names every requirement and no other": "yes", "the tests name every requirement and no other": "yes", "the tests pass": "yes", "the code names every requirement and no other": "yes" },
               "verdict": { "says": "yes", "on": { "build": "b1", "requirements": "r1" } },
               "answer": { "says": "yes", "on": { "build": "b1", "requirements": "r1" } }
             },
-            "write-intent": { "checks": { "the intent is there": "yes" }, "asks": "no", "answer": { "says": "yes", "on": { "intent": "i1" } } },
-            "write-product": { "checks": { "the product definition is there": "yes" }, "asks": "no", "answer": { "says": "yes", "on": { "product": "p1", "intent": "i1" } } },
-            "write-requirements": { "condition": "yes", "checks": { "the requirements are there": "yes" }, "answer": { "says": "yes", "on": { "requirements": "r1", "intent": "i1", "product": "p1" } } },
+            "write-intent": { "checks": { "the intent is there": "yes" }, "answer": { "says": "yes", "on": { "intent": "i1" } } },
+            "write-product": { "checks": { "the product definition is there": "yes" }, "answer": { "says": "yes", "on": { "product": "p1", "intent": "i1" } } },
+            "write-requirements": { "checks": { "the requirements are there": "yes" }, "answer": { "says": "yes", "on": { "requirements": "r1", "intent": "i1", "product": "p1" } } },
             "write-design": {
-              "condition": "yes",
               "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" },
               "verdict": { "says": "yes", "on": { "design": "d1", "requirements": "r1" } }
             },
             "write-tests": {
-              "condition": "yes",
               "checks": { "the tests are there": "yes", "the tests name every requirement and no other": "yes" },
               "verdict": { "says": "yes", "on": { "tests": "s1", "requirements": "r1" } }
             },
             "write-code": {
-              "condition": "yes",
               "checks": { "the code is there": "yes", "the tests pass": "yes", "the code names every requirement and no other": "yes" },
               "verdict": { "says": "yes", "on": { "code": "c1", "requirements": "r1", "design": "d1", "tests": "s1" } },
               "answer": { "says": "yes", "on": { "code": "c1", "requirements": "r1", "design": "d1", "tests": "s1" } }
@@ -87,7 +80,7 @@
     },
     {
       "covers": [],
-      "says": "A new ticket, not yet placed: the first vector is next before any other, though nothing is built.",
+      "says": "A new ticket, not yet inducted: the first vector is next before any other, though nothing is built.",
       "given": {
         "fixture": "method",
         "snapshot": {
@@ -96,7 +89,7 @@
           "vectors": {}
         }
       },
-      "expect": "place-ticket"
+      "expect": "induct-ticket"
     },
     {
       "covers": [],
@@ -107,21 +100,18 @@
           "identities": { "intent": "i1", "product": "p1", "requirements": "r1", "design": "d1", "tests": "s1" },
           "ticket": "simplest",
           "vectors": {
-            "write-intent": { "checks": { "the intent is there": "yes" }, "asks": "yes", "answer": { "says": "yes", "on": { "intent": "i1" } } },
-            "write-product": { "checks": { "the product definition is there": "yes" }, "asks": "yes", "answer": { "says": "yes", "on": { "product": "p1", "intent": "i1" } } },
-            "write-requirements": { "condition": "yes", "checks": { "the requirements are there": "yes" }, "answer": { "says": "yes", "on": { "requirements": "r1", "intent": "i1", "product": "p1" } } },
+            "write-intent": { "checks": { "the intent is there": "yes" }, "answer": { "says": "yes", "on": { "intent": "i1" } } },
+            "write-product": { "checks": { "the product definition is there": "yes" }, "answer": { "says": "yes", "on": { "product": "p1", "intent": "i1" } } },
+            "write-requirements": { "checks": { "the requirements are there": "yes" }, "answer": { "says": "yes", "on": { "requirements": "r1", "intent": "i1", "product": "p1" } } },
             "write-design": {
-              "condition": "yes",
               "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" },
               "verdict": { "says": "yes", "on": { "design": "d1", "requirements": "r1" } }
             },
             "write-tests": {
-              "condition": "yes",
               "checks": { "the tests are there": "yes", "the tests name every requirement and no other": "yes" },
               "verdict": { "says": "yes", "on": { "tests": "s1", "requirements": "r1" } }
             },
             "write-code": {
-              "condition": "yes",
               "checks": { "the code is there": "no", "the tests pass": "no", "the code names every requirement and no other": "no" },
               "verdict": { "says": "yes", "on": { "code": "c1", "requirements": "r1", "design": "d1", "tests": "s1" } }
             }
@@ -220,12 +210,12 @@
           "identities": { "intent": "i1", "product": "p1", "requirements": "r1", "design": "d1", "tests": "s1" },
           "ticket": "simplest",
           "vectors": {
-            "write-intent": { "checks": { "the intent is there": "yes" }, "asks": "yes", "answer": { "says": "yes", "on": { "intent": "i1" } } },
-            "write-product": { "checks": { "the product definition is there": "yes" }, "asks": "yes", "answer": { "says": "yes", "on": { "product": "p1", "intent": "i1" } } },
-            "write-requirements": { "condition": "yes", "checks": { "the requirements are there": "yes" }, "answer": { "says": "yes", "on": { "requirements": "r1", "intent": "i1", "product": "p1" } } },
-            "write-design": { "condition": "yes", "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" }, "verdict": { "says": "yes", "on": { "design": "d1", "requirements": "r1" } } },
-            "write-tests": { "condition": "yes", "checks": { "the tests are there": "yes", "the tests name every requirement and no other": "yes" } },
-            "write-code": { "condition": "yes", "checks": { "the code is there": "no", "the tests pass": "no", "the code names every requirement and no other": "no" } }
+            "write-intent": { "checks": { "the intent is there": "yes" }, "answer": { "says": "yes", "on": { "intent": "i1" } } },
+            "write-product": { "checks": { "the product definition is there": "yes" }, "answer": { "says": "yes", "on": { "product": "p1", "intent": "i1" } } },
+            "write-requirements": { "checks": { "the requirements are there": "yes" }, "answer": { "says": "yes", "on": { "requirements": "r1", "intent": "i1", "product": "p1" } } },
+            "write-design": { "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" }, "verdict": { "says": "yes", "on": { "design": "d1", "requirements": "r1" } } },
+            "write-tests": { "checks": { "the tests are there": "yes", "the tests name every requirement and no other": "yes" } },
+            "write-code": { "checks": { "the code is there": "no", "the tests pass": "no", "the code names every requirement and no other": "no" } }
           }
         }
       },
@@ -233,20 +223,20 @@
     },
     {
       "covers": ["REQ-METHOD-003 acceptance 1"],
-      "says": "New work that is not small: the intent is written but the user has not accepted it, so the product definition does not run.",
+      "says": "New work by the six single-asset functions: the intent is written but the user has not accepted it, so the product definition does not run.",
       "given": {
         "fixture": "method",
         "snapshot": {
           "identities": { "intent": "i1" },
-          "ticket": { "path": "tickets/active/261119-a.md", "identity": "t1", "enters": "intent" },
+          "ticket": { "path": "tickets/active/261119-a.md", "identity": "t1", "enters": "intent", "term": ["write-intent", "write-product", "write-requirements", "write-design", "write-tests", "write-code"] },
           "vectors": {
-            "place-ticket": {
-              "checks": { "the ticket says its kind": "yes", "the ticket says its class": "yes", "the ticket says where it enters": "yes", "the ticket says whether it is small": "yes", "the user's words are kept": "yes" },
-              "entry": "yes",
+            "induct-ticket": {
+              "checks": { "the ticket says its kind": "yes", "the ticket says its class": "yes", "the ticket says where it enters": "yes", "the ticket says where it ends": "yes", "the ticket says how much it touches": "yes", "the ticket says its term": "yes", "the user's words are kept": "yes" },
+              "composes": "yes",
               "answer": { "says": "yes", "on": { "the ticket": "t1" } }
             },
-            "write-intent": { "checks": { "the intent is there": "yes" }, "asks": "yes" },
-            "write-product": { "checks": { "the product definition is there": "no" }, "asks": "yes" }
+            "write-intent": { "checks": { "the intent is there": "yes" } },
+            "write-product": { "checks": { "the product definition is there": "no" } }
           }
         }
       },

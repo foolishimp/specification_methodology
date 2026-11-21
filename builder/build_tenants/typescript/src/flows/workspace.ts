@@ -220,7 +220,7 @@ const CheckShape = record({ result: TriShape, found: optional(text) })
 const GivenOnShape = record({ says: oneOf([literal("yes"), literal("no"), literal("cannot")]), on: names(text), at: optional(text) })
 const SnapshotShape = record({
   identities: names(text),
-  ticket: oneOf([literal("simplest"), record({ path: text, identity: text, enters: optional(text), small: optional(literal(true)) })]),
+  ticket: oneOf([literal("simplest"), record({ path: text, identity: text, enters: optional(text), term: optional(list(text)) })]),
   vectors: names(record({
     checks: names(CheckShape),
     condition: optional(TriShape),
@@ -228,7 +228,7 @@ const SnapshotShape = record({
     verdict: optional(GivenOnShape),
     answer: optional(GivenOnShape),
     found: optional(text),
-    entry: optional(CheckShape)
+    composes: optional(CheckShape)
   }))
 })
 type Written = typeof SnapshotShape.Type
@@ -244,7 +244,7 @@ export const snapshotText = (s: Snapshot): string =>
     identities: Object.fromEntries(s.identities),
     ticket: s.ticket === "simplest"
       ? "simplest"
-      : { path: s.ticket.path, identity: s.ticket.identity, ...(s.ticket.enters === undefined ? {} : { enters: s.ticket.enters }), ...(s.ticket.small === undefined ? {} : { small: s.ticket.small }) },
+      : { path: s.ticket.path, identity: s.ticket.identity, ...(s.ticket.enters === undefined ? {} : { enters: s.ticket.enters }), ...(s.ticket.term === undefined ? {} : { term: s.ticket.term }) },
     vectors: Object.fromEntries([...s.vectors].map(([name, f]) => [name, {
       checks: Object.fromEntries([...f.checks].map(([check, c]) => [check, checkWritten(c)])),
       ...(f.condition === undefined ? {} : { condition: f.condition }),
@@ -252,7 +252,7 @@ export const snapshotText = (s: Snapshot): string =>
       ...(f.verdict === undefined ? {} : { verdict: givenWritten(f.verdict) }),
       ...(f.answer === undefined ? {} : { answer: givenWritten(f.answer) }),
       ...(f.found === undefined ? {} : { found: f.found }),
-      ...(f.entry === undefined ? {} : { entry: checkWritten(f.entry) })
+      ...(f.composes === undefined ? {} : { composes: checkWritten(f.composes) })
     }]))
   } satisfies Written)
 
@@ -271,7 +271,7 @@ export const snapshotOf = (written: string): Snapshot | undefined => {
       ...(f.verdict === undefined ? {} : { verdict: givenOf(f.verdict) }),
       ...(f.answer === undefined ? {} : { answer: givenOf(f.answer) }),
       ...(f.found === undefined ? {} : { found: f.found }),
-      ...(f.entry === undefined ? {} : { entry: f.entry })
+      ...(f.composes === undefined ? {} : { composes: f.composes })
     }]))
   }
 }

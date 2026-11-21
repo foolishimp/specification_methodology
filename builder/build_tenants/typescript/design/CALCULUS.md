@@ -7,7 +7,7 @@ carries (C17 of the computational algorithms page). The build's checks refuse
 a flow built any other way (section 6). A check reads the event log each
 scenario leaves and refuses one the flow terms do not allow (section 8).
 Section 9 lists where the code and the terms differed, and which side was
-corrected.
+corrected. Section 10 writes the terms a ticket carries and their laws.
 
 The page of computational algorithms lists what the build may use. This page
 says how the entries may be combined, what each combination keeps, and writes
@@ -176,7 +176,7 @@ take-in(t) = decide(the user edited t on main) { yes → take t as main has it >
                   yes      → note(main taken in) }
              >> read board >> decide(t lies in the active lane on main) { no → end stopped }
 
-round(t) = steps(the governing graph) >> decide(done) {
+round(t) = steps(⟦t⟧) >> decide(done over ⟦t⟧) {
              no  → end stopped
              yes → read the branch >> decide(it holds all of main) {
                      no  → take-in(t) >> go round again
@@ -186,6 +186,14 @@ round(t) = steps(the governing graph) >> decide(done) {
                                 yes                 → note(ticket merged) >> end done }}}
 
 steps(w) = repeat(vector(w), bound = rounds(w))
+
+⟦t⟧ is the governing graph cut to the first vector and the vectors the
+ticket's term denotes, in its order (section 10). A round steps on those and
+no other. Where there is no term to read, for the simplest ticket and on
+main, it is the method's default: every vector but those that produce an asset
+made of parts. No vector decides by a condition on the ticket whether it
+applies, so the decision each condition made is gone, and the one decision
+left is the term's: the user's confirmation of the induction.
 
 vector(w) = read snapshot >> decide(next among the vectors of w) {
               none → leave, with the snapshot
@@ -378,6 +386,13 @@ vector. The check reads the log in three parts.
 3. The step entries of one run that name one vector, taken in their order,
    form a word of `{ step }`. They lie after that run's first `main taken
    in`, and before its `ticket merged` or its `run ended`.
+4. The sessions of one run on a ticket are those ⟦t⟧ gives: each is on the
+   first vector or a vector the ticket's term names, and those under one term
+   follow its order, a vector repeated as its attempts need. A ticket merged
+   with a term, whose pull the log holds, had a session under that term on
+   each vector the term names. The term in force at a session is the one the
+   ticket holds in the commit of its step, read in git by the workspace's own
+   graph (D129).
 
 ```
 set-up  = "set-up" [ "commit made" ]
@@ -450,5 +465,45 @@ answer.
 | `answer` | It is refused before the hold where a no has no reason, the ticket is not active or has no checkout, and where a run holds the ticket | The page |
 | `show`, `registry` | Each is refused where the graph is not `well_formed`; printing is the program's | The page |
 | Every run | Only the entries `run` adds itself name the run | The code (section 8) |
+| `round` | The vectors a round stepped on were chosen by conditions on the ticket's fields, `small` and `ends`, each a decision of `applies` (D71, D109) | Both. The page: `round(t)` steps on ⟦t⟧ (section 10). The code: the conditions are gone, and `takesPart` reads the term (D123, D125) |
 | Every flow | The check of how a flow is written passed `x .pipe (1)`, `x["pipe"](1)` and `Array.prototype.push.call(xs, 1)`, where section 6 said each refused form is refused from one line | Both. The code: the check refuses the three, and its self-test plants them. The page: section 6 says which spellings a line refuses, and names those it cannot |
 | Every flow | A flow reads the clock by a plain call to C16's `now()`, as for a run's id, a ticket's name, the bound of `build`'s round, the limits `session` reads and the stamp `note` gives each entry. Section 1 put C16 among the effect terms, and the page did not say a plain call reads it | The page: section 1, `decide`, `using`, L9 and section 6 say so. The code's header of C16, which still said the clock enters no decision but a deadline, is corrected to L9 |
+
+## 10. The terms a ticket carries
+
+The induction writes on the ticket one term of the graph language
+(REQ-GRAPH-001, REQ-METHOD-006): a reference to an entry of the registry, or
+a sequence of terms. It is read through the constructors (C14, C5), so it is
+in normal form. In the governing graph G it denotes a list of G's vectors:
+
+```
+⟦t₁ ; … ; tₙ⟧ = ⟦t₁⟧ ++ … ++ ⟦tₙ⟧      the empty sequence denotes the empty list
+⟦ref n⟧       = [v]                    v the one vector of G whose graph function is ref n
+⟦ref n⟧       = ⟦def n⟧                where no vector of G carries out n; def n from the registry (C6)
+```
+
+A session or a workflow that no vector of G carries out, a name the registry
+does not list, a name that leads back to itself and a name two vectors carry
+out denote nothing (`denoted`, D121).
+
+Laws:
+
+- T1. Sequence is associative, and the empty sequence is its identity:
+  `(r ; s) ; t = r ; (s ; t)` and `[] ; t = t = t ; []`. The constructor's
+  normal form makes them equalities of the terms themselves, and ⟦ ⟧ takes
+  each sequence to `++`.
+- T2. A reference means the term it names: `⟦ref n⟧ = ⟦def n⟧`.
+- T3. A term composes only where each entry's needs are met in order: by the
+  ticket, by an asset in the workspace, or by what an entry before it
+  produces. Its first entry produces the node the work enters at, or an asset
+  made of it, and its last the node it ends at (`composes`, D122).
+- T4. A run carries out the confirmed term and nothing else: `round(t)` steps
+  on ⟦t⟧ (section 5), and the log's sessions are those it gives (section 8).
+
+The language lets a term name the induction itself. A ticket is inducted
+once, so `composes` refuses such a term (D124). The session limit of a run is
+the only bound on what a term may name.
+
+`tests/graph.test.ts` tests T1 to T3 over the method's graph, with one alias
+entry added to its registry; `tests/algorithms.test.ts` tests each finding of
+`composes`; `tests/event_log.test.ts` and the scenario driver test T4.

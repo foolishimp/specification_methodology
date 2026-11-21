@@ -2,8 +2,9 @@
  * The method's graph as shipped: well formed, written in its one form, and
  * declaring what REQ-METHOD-001 to 005 require of it. These are checks of the
  * graph's declarations; how a run follows them is in the algorithms' cases.
- * The method's graph also declares the two steps of small work
- * (REQ-METHOD-006); how a run takes them is in `small_work.scenario.test.ts`.
+ * The method's graph and registry also give the graph functions a ticket's
+ * term may name (REQ-METHOD-006); how a run interprets a term is in
+ * `induction.scenario.test.ts`.
  *
  * @uses C5 C6 C7 C14
  * @is REQ-METHOD-001 REQ-METHOD-002 REQ-METHOD-003 REQ-METHOD-004 REQ-METHOD-005 REQ-METHOD-006 REQ-GRAPH-001 REQ-GRAPH-003
@@ -73,17 +74,17 @@ const installedRelease = (): string => {
   return (JSON.parse(said) as { path: string }).path
 }
 
-describe("REQ-METHOD-002 the first vector for a ticket says what the method requires", () => {
-  it("there is one first vector, and its checks ask the ticket for its kind, its class and the node it enters at", () => {
+describe("REQ-METHOD-002 the first vector for a ticket inducts it", () => {
+  it("there is one first vector, and its checks ask the ticket for its triage and its term, and keep the user's words", () => {
     const firsts = method.graph.vectors.filter((v) => v.first === true)
-    expect(firsts.map((v) => v.name)).toEqual(["place-ticket"])
-    const fields = vector("place-ticket").checks.flatMap((c) => (c.run.kind === "ticket_field" ? [c.run.field] : []))
-    expect(fields).toEqual(expect.arrayContaining(["kind", "class", "enters", "small"]))
-    expect(vector("place-ticket").checks.some((c) => c.run.kind === "ticket_kept")).toBe(true)
+    expect(firsts.map((v) => v.name)).toEqual(["induct-ticket"])
+    const fields = vector("induct-ticket").checks.flatMap((c) => (c.run.kind === "ticket_field" ? [c.run.field] : []))
+    expect(fields).toEqual(["kind", "class", "enters", "ends", "scope", "term"])
+    expect(vector("induct-ticket").checks.some((c) => c.run.kind === "ticket_kept")).toBe(true)
   })
-  it("acceptance: the file and the section the frame names for the kind and for the class are there in the method release the product selects", () => {
-    const named = vector("place-ticket").frames?.work?.method ?? []
-    expect(named.map((m) => m.term)).toEqual(["kind", "class"])
+  it("acceptance: the file and the section the frame names for the kind, the class and the triage are there in the method release the product selects", () => {
+    const named = vector("induct-ticket").frames?.work?.method ?? []
+    expect(named.map((m) => m.term)).toEqual(["kind", "class", "triage"])
     const release = installedRelease()
     for (const m of named) {
       const headings = readFileSync(join(release, m.file), "utf8").split("\n").filter((l) => /^#+ /.test(l)).map((l) => l.replace(/^#+ /, "").trim())
@@ -93,20 +94,12 @@ describe("REQ-METHOD-002 the first vector for a ticket says what the method requ
 })
 
 describe("REQ-METHOD-003 what is wanted is agreed before it is designed", () => {
-  it("the intent, the product definition and the requirements end in a decision; for small work only the requirements' is asked", () => {
-    for (const name of ["write-intent", "write-product"]) {
-      const when = vector(name).decision?.when?.run
-      expect(when).toEqual({ kind: "ticket_field", field: "small", is_not: "yes" })
-    }
-    expect(vector("write-requirements").decision).toEqual({})
+  it("the specification, and each of the intent, the product definition and the requirements, end in the user's decision, asked whatever the ticket says", () => {
+    for (const name of ["write-specification", "write-intent", "write-product", "write-requirements"]) expect(vector(name).decision, name).toEqual({})
   })
-  it("in scenario S1, small work, the user is asked three times: the ticket, the specification and the built product", () => {
-    const always = method.graph.vectors.filter((v) => v.decision !== undefined && v.decision.when === undefined)
-    // For small work the two steps of REQ-METHOD-006 ask, and the six are closed with them.
-    expect(always.map((v) => v.name)).toEqual(["place-ticket", "write-specification", "write-build", "write-requirements", "write-code"])
-  })
-  it("the design needs the requirements, so no design runs before the user has accepted them", () => {
+  it("the design and the build need the requirements, so neither runs before the user has accepted them", () => {
     expect(vector("write-design").needs).toContain("requirements")
+    expect(vector("write-build").needs).toContain("requirements")
   })
 })
 
@@ -133,21 +126,35 @@ describe("REQ-METHOD-005 nothing is orphaned", () => {
   })
 })
 
-describe("REQ-METHOD-006 small work takes four sessions", () => {
+describe("REQ-METHOD-006 induction chooses the graph functions", () => {
   const nodeOf = (name: string) => method.graph.nodes.find((n) => n.name === name)
-  const small = { kind: "ticket_field", field: "small", is: "yes" }
+  const entryOf = (name: string) => method.registry.entries.find((e) => e.name === name)
 
   it("the specification is made of the intent, the product definition and the requirements, and the build of the design, the tests and the code", () => {
     expect(nodeOf("specification")?.parts).toEqual(["intent", "product", "requirements"])
     expect(nodeOf("build")?.parts).toEqual(["design", "tests", "code"])
   })
 
-  it("its two steps come before the six, apply only to small work, and each is a graph function of the registry", () => {
-    expect(method.graph.vectors.slice(1, 3).map((v) => v.name)).toEqual(["write-specification", "write-build"])
-    for (const name of ["write-specification", "write-build"]) {
-      expect(vector(name).condition?.run, name).toEqual(small)
-      expect(vector(name).function, name).toEqual({ term: "reference", name })
-      expect(method.registry.entries.some((e) => e.name === name), name).toBe(true)
+  it("each vector carries out a graph function of the registry by its name, and the entry's needs and produces are the vector's; the ticket where the vector needs nothing", () => {
+    for (const v of method.graph.vectors) {
+      expect(v.function, v.name).toEqual({ term: "reference", name: v.name })
+      const entry = entryOf(v.name)
+      expect(entry?.needs, v.name).toEqual(v.needs.length === 0 ? ["the ticket"] : v.needs)
+      if (v.first !== true) expect(entry?.produces, v.name).toEqual([v.produces])
+    }
+  })
+
+  it("the purpose of each entry a term may name says when it fits, and none is a mode of another", () => {
+    for (const e of method.registry.entries.filter((x) => x.name !== "induct-ticket")) {
+      expect(e.purpose, e.name).toContain("fits")
+      expect(e.purpose, e.name).not.toMatch(/small/i)
+    }
+  })
+
+  it("no vector applies under a condition, and no decision is asked under one: what runs is the term's, and no ticket field chooses it", () => {
+    for (const v of method.graph.vectors) {
+      expect(v.condition, v.name).toBeUndefined()
+      expect(v.decision?.when, v.name).toBeUndefined()
     }
   })
 

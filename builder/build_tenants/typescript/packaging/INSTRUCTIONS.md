@@ -60,8 +60,9 @@ stdo-builder ticket <workspace> "<what you want, in your own words>"
 ```
 
 A ticket is one file in `.ai-workspace/tickets/backlog/`. The first step of a
-run places it: it adds where the work enters the method's graph and whether it
-is small work, and keeps your words as you wrote them. You confirm that.
+run inducts it: it adds the method's triage of the change and the steps that
+carry the work out, few for small work and one per asset otherwise, and keeps
+your words as you wrote them. You confirm that.
 
 You do not need a ticket to rebuild what the specification already says: a run
 with no ticket waiting builds the workspace to its specification as it stands.
@@ -144,7 +145,7 @@ and says why.
 
 To withdraw a ticket, delete its file on main. To put one back, move it to the
 backlog. To change what you asked, edit the ticket on main; you are asked to
-confirm its placing again.
+confirm its induction again.
 
 ## The settings
 
@@ -186,7 +187,7 @@ The fixtures folder holds, for each step and kind of session
 
 - `files/...`: files written into the ticket's checkout at the same paths;
 - `append`: text added to the end of the file the step produces (for the
-  placing step, the ticket);
+  induction, the ticket);
 - `seconds`: how long the session goes on after writing;
 - `gate`: the path of a file the session waits for before it returns.
 

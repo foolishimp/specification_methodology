@@ -1,7 +1,8 @@
 /**
- * `done`: yes when `passes` says yes for every vector that applies, on the
- * workspace as it is; otherwise the vectors and the checks that say no. A
- * vector whose condition could not be run is among them.
+ * `done`: yes when `passes` says yes for every vector that takes part and
+ * applies, on the workspace as it is; otherwise the vectors and the checks
+ * that say no. A vector whose condition could not be run is among them. For
+ * a ticket, the vectors that take part are those of its term (REQ-ALG-006).
  *
  * @uses C3 C4
  * @is REQ-ALG-011
@@ -24,7 +25,7 @@ export function done(graph: WellFormed, snapshot: Snapshot, within: Workflow = g
   const saysNo: SaysNo[] = []
   const results: Tri[] = []
   for (const v of within.vectors) {
-    if (!takesPart(v, snapshot)) continue
+    if (!takesPart(v, snapshot, within === graph.graph)) continue
     const a = applies(v, snapshot)
     if (a === "no") continue
     if (a === "cannot") {

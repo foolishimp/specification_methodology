@@ -1,11 +1,12 @@
 /**
  * The graph language: terms made only by their constructors, in normal form
  * and unchangeable; every declaration of a vector read and written back
- * without loss; the files a node covers; the registry; and traversal code
- * that names nothing of the method's graph.
+ * without loss; the files a node covers; the registry; traversal code
+ * that names nothing of the method's graph; and the laws of the terms a
+ * ticket carries (design, CALCULUS.md section 10).
  *
  * @uses C5 C6 C14
- * @is REQ-GRAPH-001 REQ-GRAPH-002 REQ-GRAPH-003 REQ-GRAPH-004 REQ-GRAPH-005 REQ-GRAPH-006
+ * @is REQ-GRAPH-001 REQ-GRAPH-002 REQ-GRAPH-003 REQ-GRAPH-004 REQ-GRAPH-005 REQ-GRAPH-006 REQ-METHOD-006
  */
 import { readdirSync, readFileSync } from "node:fs"
 import { dirname, join } from "node:path"
@@ -15,10 +16,11 @@ import { well_formed } from "../src/algorithms/well_formed.js"
 import { definitionOf, systemPlaces } from "../src/flows/setup.js"
 import { placesNamedIn } from "../src/flows/workspace.js"
 import { listing } from "../src/graph/registry.js"
-import { covered, sequence, session, TermRefused, workflow, type Workflow } from "../src/graph/terms.js"
+import { covered, reference, sequence, session, TermRefused, workflow, type Term, type Workflow } from "../src/graph/terms.js"
 import { RELEASE } from "../src/library/library.js"
-import { inPlace, nodesOf, vectorsOf } from "../src/graph/walk.js"
-import { readGraph, readRegistry, writeGraph, writeRegistry } from "../src/graph/written.js"
+import { denoted, inPlace, nodesOf, vectorsOf } from "../src/graph/walk.js"
+import { composes } from "../src/algorithms/passes.js"
+import { readGraph, readRegistry, readTerm, writeGraph, writeRegistry, writeTerm } from "../src/graph/written.js"
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..")
 const text = (...path: string[]): string => readFileSync(join(root, ...path), "utf8")
@@ -46,11 +48,11 @@ const everything = {
         { name: "there", run: { kind: "exists" } },
         { name: "runs", run: { kind: "command", argv: ["sh", "check.sh", "--all"] } },
         { name: "kept", run: { kind: "ticket_kept" } },
-        { name: "small", run: { kind: "ticket_field", field: "small", is: "yes" } },
+        { name: "urgent", run: { kind: "ticket_field", field: "urgent", is: "yes" } },
         { name: "traced", run: { kind: "traced", pattern: "ASK-[0-9]+", from: "ask", into: "answer", deferred: "Later" } }
       ],
       evaluation: { against: ["ask"], findings: "reviews/answer/findings.md", verdict: "reviews/answer/verdict.json" },
-      decision: { when: { name: "not small", run: { kind: "ticket_field", field: "small", is_not: "yes" } } },
+      decision: { when: { name: "not urgent", run: { kind: "ticket_field", field: "urgent", is_not: "yes" } } },
       condition: { name: "asked for", run: { kind: "ticket_field", field: "wants", is: "answer" } },
       attempts: 2,
       minutes: 15,
@@ -288,5 +290,57 @@ describe("REQ-GRAPH-006 what is run in a vector's place", () => {
     expect(got.map((t) => t.term)).toEqual(["session", "workflow", "session"])
     const w = got[1]
     expect(w?.term === "workflow" ? w.vectors.map((v) => v.name) : []).toEqual(["inner"])
+  })
+})
+
+describe("the laws of the terms a ticket carries (REQ-METHOD-006; CALCULUS.md section 10)", () => {
+  const graphText = text("src", "method", "graph.json")
+  const registryText = text("src", "method", "registry.json")
+  // The method's registry with one entry more: a name for the specification and then the build, which no vector carries out.
+  const aliased = JSON.stringify({
+    entries: [
+      ...(JSON.parse(registryText) as { entries: unknown[] }).entries,
+      { name: "write-whole", needs: ["the ticket"], produces: ["specification", "build"], purpose: "The specification and then the build.", definition: { term: "sequence", terms: [{ term: "reference", name: "write-specification" }, { term: "reference", name: "write-build" }] } }
+    ]
+  })
+  const v = well_formed(graphText, aliased)
+  if (!("yes" in v)) throw new Error(JSON.stringify(v.no))
+  const method = v.yes
+  const names = (t: Term): readonly string[] => {
+    const d = denoted(t, method.graph, method.registry)
+    return "vectors" in d ? d.vectors.map((x) => x.name) : [d.why]
+  }
+  const [a, b, c] = ["write-requirements", "write-design", "write-code"].map(reference) as [Term, Term, Term]
+
+  it("sequence is associative, and the empty sequence is its identity, in the terms themselves", () => {
+    expect(sequence([sequence([a, b]), c])).toEqual(sequence([a, sequence([b, c])]))
+    expect(sequence([sequence([]), a])).toEqual(sequence([a]))
+    expect(sequence([a, sequence([])])).toEqual(sequence([a]))
+  })
+  it("a term reads back from its one written line as the term it was", () => {
+    const t = sequence([a, b, c])
+    expect(readTerm(writeTerm(t))).toEqual({ term: t })
+  })
+  it("the denotation of a sequence is the denotations of its terms one after the other", () => {
+    expect(names(sequence([sequence([a, b]), c]))).toEqual([...names(a), ...names(b), ...names(c)])
+    expect(names(sequence([]))).toEqual([])
+  })
+  it("a reference means the term it names: an entry no vector carries out denotes its definition", () => {
+    expect(names(reference("write-whole"))).toEqual(["write-specification", "write-build"])
+    expect(names(sequence([reference("write-whole")]))).toEqual(names(sequence([reference("write-specification"), reference("write-build")])))
+  })
+  it("a composition is well formed only when each entry's needs are met in order: of the orders of the four between the intent and the code, those and only those compose", () => {
+    const entries = new Map(method.registry.entries.map((e) => [e.name, e]))
+    const orders = (rest: readonly string[]): readonly (readonly string[])[] =>
+      rest.length === 0 ? [[]] : rest.flatMap((n) => orders(rest.filter((m) => m !== n)).map((o) => [n, ...o]))
+    const fields = (order: readonly string[]) => new Map([["term", writeTerm(sequence(order.map(reference)))], ["enters", "intent"], ["ends", "code"]])
+    const got = orders(["write-product", "write-requirements", "write-design", "write-tests"]).map((middle) => {
+      const order = ["write-intent", ...middle, "write-code"]
+      const met = order.every((n, i) => (entries.get(n)?.needs ?? []).every((need) => need === "the ticket" || order.slice(0, i).some((m) => (entries.get(m)?.produces ?? []).includes(need))))
+      expect(composes(method, fields(order), new Set()).result, order.join(" ")).toBe(met ? "yes" : "no")
+      return met
+    })
+    // The design and the tests may come in either order; nothing else moves.
+    expect(got.filter((m) => m)).toHaveLength(2)
   })
 })

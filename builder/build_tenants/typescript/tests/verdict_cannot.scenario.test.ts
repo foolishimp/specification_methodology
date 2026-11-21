@@ -1,7 +1,7 @@
 /**
  * REQ-FLOW-005, an evaluation that cannot judge (D90). S1 runs to the
- * specification the user accepted. S1 is small work (REQ-METHOD-006): the
- * build's evaluating session then writes a verdict that says it cannot judge,
+ * specification the user accepted. S1's term is the specification and then
+ * the build (REQ-METHOD-006): the build's evaluating session then writes a verdict that says it cannot judge,
  * with why in its findings. The run stops and names where the findings are,
  * and the log holds none of the evaluator's words. The next run makes the
  * evaluation again, and starts no new working session on the build, whose

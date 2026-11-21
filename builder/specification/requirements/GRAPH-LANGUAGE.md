@@ -105,7 +105,8 @@ From: intent, model, "The graph carries the method."
 ### REQ-GRAPH-005 Every named graph function is listed in the registry
 
 A graph function that is given a name has one entry in the registry: its name,
-what it needs and produces, and what it is for, in one sentence. A reference
+what it needs and produces, each a node of the governing graph or the ticket,
+and what it is for, in one sentence. A reference
 names one, and the framework follows no reference to a graph function that is
 not listed. A graph does not hold a copy of a named graph function. A graph
 function holds no code that the framework executes. A governing graph is put

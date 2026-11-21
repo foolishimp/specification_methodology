@@ -3,7 +3,7 @@
  * from the event log. Every answer and every verdict on main stands for the
  * content main holds: each identity it was given on is the identity git gives
  * now of that asset, or of the ticket in the done lane. S1's own test is left
- * as it is. S1 is small work: the build's one verdict is given also to the
+ * as it is. S1's term is the specification and then the build: the build's one verdict is given also to the
  * vectors of the design, the tests and the code (REQ-METHOD-006).
  *
  * @uses C14 C5 C6 C7

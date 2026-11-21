@@ -1,10 +1,11 @@
 /**
  * Walking a graph: the names of graph functions it uses, how they resolve in
  * the registry, every workflow it holds, following each reference to its
- * definition, and what is run in a vector's place.
+ * definition, what is run in a vector's place, and what a ticket's term
+ * denotes.
  *
  * @uses C5 C6
- * @is REQ-GRAPH-001 REQ-GRAPH-005 REQ-GRAPH-006
+ * @is REQ-GRAPH-001 REQ-GRAPH-005 REQ-GRAPH-006 REQ-METHOD-006
  */
 import { definitionOf, resolve, type Resolution } from "../kit/name_resolution.js"
 import { fold, type Shape } from "../kit/term_recursion.js"
@@ -80,4 +81,50 @@ export function inPlace(term: Term, r: Registry): readonly (Session | Workflow)[
   return fold<Term, readonly (Session | Workflow)[]>(outer, term, (t, inner) =>
     t.term === "session" || t.term === "workflow" ? [t] : inner.flat()
   )
+}
+
+/** The vector carries out the graph function a reference names: its own graph function is that reference. */
+export function carries(v: Vector): string | undefined {
+  return v.function.term === "reference" ? v.function.name : undefined
+}
+
+/** What a ticket's term denotes: the vectors of the graph it names, in the order written; or why it denotes none. */
+export type Denoted = { readonly vectors: readonly Vector[] } | { readonly why: string }
+
+/**
+ * What a ticket's term denotes (REQ-METHOD-006): the vectors of `graph`, the
+ * governing graph, that it names, in the order written. A reference names the
+ * one vector of the graph that carries out the graph function it names. A
+ * reference to an entry that no vector of the graph carries out means the term
+ * that entry names, followed through the registry (C6). A sequence denotes its
+ * terms one after another, so its normal form denotes what it does (C5). A
+ * name the registry does not list, one that leads back to itself, one two
+ * vectors carry out, and a session or a workflow that no vector carries out
+ * denote nothing, and the reason is given.
+ */
+export function denoted(term: Term, graph: Workflow, r: Registry): Denoted {
+  const defs = definitions(r)
+  const found = resolve(namesUsed(term), defs, namesUsed)
+  if (found.unknown.length > 0) return { why: `${found.unknown.join(", ")} ${found.unknown.length === 1 ? "is" : "are"} not in the registry` }
+  if (found.cyclic.length > 0) return { why: `${found.cyclic.join(", ")} ${found.cyclic.length === 1 ? "leads" : "lead"} back to itself` }
+  const carrying = (name: string): readonly Vector[] => graph.vectors.filter((v) => carries(v) === name)
+  const following: Shape<Term> = {
+    ...termShape,
+    parts: (t) => {
+      if (t.term !== "reference") return termShape.parts(t)
+      const definition = carrying(t.name).length === 0 ? defs.get(t.name) : undefined
+      return definition === undefined ? [] : [definition]
+    }
+  }
+  const joined = (inner: readonly Denoted[]): Denoted =>
+    inner.find((d) => "why" in d) ?? { vectors: inner.flatMap((d) => ("vectors" in d ? d.vectors : [])) }
+  return fold<Term, Denoted>(following, term, (t, inner) => {
+    if (t.term === "sequence") return joined(inner)
+    if (t.term !== "reference") return { why: `the term holds a ${t.term} that no vector of the graph carries out` }
+    const by = carrying(t.name)
+    if (by.length > 1) return { why: `${t.name} is carried out by ${by.length} vectors of the graph, and a term names one` }
+    if (by[0] !== undefined) return { vectors: [by[0]] }
+    const definition = defs.get(t.name)
+    return definition?.term === "session" || definition?.term === "workflow" ? { why: `${t.name} is carried out by no vector of the graph` } : joined(inner)
+  })
 }

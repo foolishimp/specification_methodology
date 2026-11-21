@@ -37,17 +37,17 @@ export interface VectorFacts {
   readonly answer?: Given
   /** Where what the checks last found is kept. */
   readonly found?: string
-  /** For the first vector: whether the ticket enters by a vector that declares an evaluation or a decision (`entryOf`). */
-  readonly entry?: CheckResult
+  /** For the first vector: whether the ticket's term composes (`composes`). */
+  readonly composes?: CheckResult
 }
 
 export interface BranchTicket {
   readonly path: string
   readonly identity: string
-  /** The node at which the work enters, once the ticket is placed. */
+  /** The node at which the work enters, once the ticket is inducted. */
   readonly enters?: string
-  /** The ticket is placed as small work, whose whole specification the user can accept in one decision. */
-  readonly small?: true
+  /** The vectors of the governing graph the ticket's term names, by name, in its order, where the term reads (REQ-METHOD-006). */
+  readonly term?: readonly string[]
 }
 
 /** One checkout as it is now. */

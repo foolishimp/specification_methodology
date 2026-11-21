@@ -1,8 +1,8 @@
 /**
  * Scenario S7, a session writes outside its vector: S1 under way with a
  * stand-in that, during the code step, changes an accepted requirement and
- * writes a scratch file in a place the graph does not name. S1 is small work,
- * so the code step is the build's (REQ-METHOD-006). The user asks where the
+ * writes a scratch file in a place the graph does not name. S1's term is the
+ * specification and then the build, so the code step is the build's (REQ-METHOD-006). The user asks where the
  * work stands when the run ends, then starts a run.
  *
  * @uses C14 C5 C6 C7

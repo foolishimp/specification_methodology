@@ -10,9 +10,9 @@
  * service is Deferred, as REQ-INTERFACE-002 says, and no test covers that
  * half.
  *
- * S1 is small work, so it takes the two steps of small work: the specification
- * and the build (REQ-METHOD-006). The four sessions it starts and their
- * packets are judged here and in `small_work.scenario.test.ts`.
+ * S1's ticket is inducted with the specification and then the build as its
+ * term (REQ-METHOD-006). The four sessions it starts and their packets are
+ * judged here and in `induction.scenario.test.ts`.
  *
  * @uses C14 C5 C6 C7
  * @is REQ-VERIFY-002 REQ-INTERFACE-001 REQ-INTERFACE-003 REQ-FLOW-002 REQ-FLOW-003 REQ-METHOD-006
@@ -21,6 +21,8 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import { execFileSync } from "node:child_process"
 import { readdirSync, readFileSync } from "node:fs"
 import { join } from "node:path"
+import { PROPORTION } from "../src/algorithms/brief.js"
+import { TERM } from "../src/algorithms/passes.js"
 import { RELEASE } from "../src/library/library.js"
 import { build, clean, gated, installed, methodGraph, methodVerifies, onMain, placesIn, S1_ASKED, S1_ASSETS, S1_TICKET, s1ToRequirements, temporary, testsPass, until, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
 
@@ -73,7 +75,7 @@ describe(`S1 Set up and build the smallest product, on ${on}`, () => {
   it("the user's commands end as the scenario says", () => {
     expect(said.map((s) => s.code), said.map((s) => s.out).join("\n---\n")).toEqual([0, 0, 0, 0, 0, 0, 0, 0, 0])
     expect(said[0]?.out).toContain("is installed and verified")
-    expect(said[2]?.out).toContain("waits for your answer on place-ticket")
+    expect(said[2]?.out).toContain("waits for your answer on induct-ticket")
     expect(said[4]?.out).toContain("waits for your answer on write-specification")
     expect(said[6]?.out).toContain("waits for your answer on write-build")
     expect(said[8]?.out).toContain(`The work on the ticket ${ticket} is done`)
@@ -135,18 +137,17 @@ describe(`S1 Set up and build the smallest product, on ${on}`, () => {
     expect(ws.git(["rev-list", "--merges", "main"]).trim().split("\n")).toHaveLength(1)
   })
 
-  it("REQ-ALG-007 acceptance 1: every brief once the placing is confirmed names the work as small, says the asset holds no part the ticket does not ask for, and that such a part is a ground for no", () => {
+  it("REQ-ALG-007 acceptance 1: every brief after the induction says the asset holds what the ticket's work needs and no part the ticket does not ask for, and that such a part is a ground for no", () => {
     const folder = ws.checkout(ticket, ".stdo-builder", "local", "briefs")
     const briefs = readdirSync(folder).filter((f) => f.endsWith(".md")).sort()
     const graph = methodGraph()
     const sessions = graph.graph.vectors.filter((v) => S1_ASKED.includes(v.name)).flatMap((v) => [`${v.name}.work.md`, ...(v.evaluation === undefined ? [] : [`${v.name}.evaluation.md`])]).sort()
     expect(briefs).toEqual(sessions)
-    const small = "- work: confirmed as small work. The asset holds what the ticket's work needs and no part the ticket does not ask for; a part it does not ask for is a ground for no."
     for (const b of briefs) {
       const said = readFileSync(join(folder, b), "utf8").split("\n")
-      // The placing's own session decides whether the work is small, so its brief says nothing of it (D101).
-      if (b === "place-ticket.work.md") expect(said.filter((l) => l.startsWith("- work: ")), b).toEqual([])
-      else expect(said, b).toContain(small)
+      // The induction's own session chooses what the work is, so its brief says nothing of it.
+      if (b === "induct-ticket.work.md") expect(said.filter((l) => l.startsWith("- work: ")), b).toEqual([])
+      else expect(said, b).toContain(PROPORTION)
     }
   })
 
@@ -201,7 +202,11 @@ describe(`S1 Set up and build the smallest product, on ${on}`, () => {
           if (c.run.kind === "exists") expect(form).toContain(`${places.get(v.produces ?? "") ?? ""} holds a file`)
         }
         if (v.first === true) {
-          expect(starts('- check "the ticket enters by a vector that declares an evaluation or a decision": yes where '), b).toHaveLength(1)
+          expect(starts(`- check "${TERM}": yes where `), b).toHaveLength(1)
+          // The registry the term may name, each entry once, on one line (D88).
+          const listed = starts("- registry: ")
+          expect(listed, b).toHaveLength(1)
+          for (const e of methodGraph().registry.entries.filter((x) => x.name !== v.name)) expect(listed[0], `${b}: ${e.name}`).toContain(`${e.name} (needs `)
           for (const m of v.frames?.work?.method ?? []) expect(said, b).toContain(`- method term ${m.term}: section "${m.section}" of ${m.file} in the method release.`)
         }
       }

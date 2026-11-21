@@ -21,6 +21,7 @@
       "needs": ["brief"],
       "result": ["The extra part is there."],
       "checks": [{ "name": "the extra part is there", "run": { "kind": "exists" } }],
+      "decision": { "when": { "name": "the ticket asks to decide on the extra part", "run": { "kind": "ticket_field", "field": "decide", "is": "yes" } } },
       "condition": { "name": "the ticket asks for the extra part", "run": { "kind": "ticket_field", "field": "extra", "is": "yes" } },
       "function": { "term": "session" }
     },

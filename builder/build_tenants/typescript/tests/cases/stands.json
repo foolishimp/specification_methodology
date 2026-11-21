@@ -4,7 +4,7 @@
   "cases": [
     {
       "covers": ["REQ-ALG-012 law 1", "REQ-ALG-012 law 3", "REQ-ALG-012 acceptance 1"],
-      "says": "Small work, with the intent and the product definition written and the requirements written but not yet accepted. Without an event log: all but the last item, and the log was not found. In the graph's own names, the ticket waits for the user's answer on the requirements.",
+      "says": "Work by the six single-asset functions, with the intent and the product definition written and accepted, and the requirements written but not yet accepted. Without an event log: all but the last item, and the log was not found. In the graph's own names, the ticket waits for the user's answer on the requirements.",
       "given": {
         "fixture": "method",
         "board": { "backlog": [{ "name": "261120-b" }], "active": [{ "name": "261119-a" }], "done": [] },
@@ -13,16 +13,16 @@
           "261119-a": {
             "snapshot": {
               "identities": { "intent": "i1", "product": "p1", "requirements": "q1" },
-              "ticket": { "path": "tickets/active/261119-a.md", "identity": "t1", "enters": "intent" },
+              "ticket": { "path": "tickets/active/261119-a.md", "identity": "t1", "enters": "intent", "term": ["write-intent", "write-product", "write-requirements", "write-design", "write-tests", "write-code"] },
               "vectors": {
-                "place-ticket": {
-                  "checks": { "the ticket says its kind": "yes", "the ticket says its class": "yes", "the ticket says where it enters": "yes", "the ticket says whether it is small": "yes", "the user's words are kept": "yes" },
-                  "entry": "yes",
+                "induct-ticket": {
+                  "checks": { "the ticket says its kind": "yes", "the ticket says its class": "yes", "the ticket says where it enters": "yes", "the ticket says where it ends": "yes", "the ticket says how much it touches": "yes", "the ticket says its term": "yes", "the user's words are kept": "yes" },
+                  "composes": "yes",
                   "answer": { "says": "yes", "on": { "the ticket": "t1" } }
                 },
-                "write-intent": { "checks": { "the intent is there": "yes" }, "asks": "no" },
-                "write-product": { "checks": { "the product definition is there": "yes" }, "asks": "no" },
-                "write-requirements": { "condition": "yes", "checks": { "the requirements are there": "yes" } }
+                "write-intent": { "checks": { "the intent is there": "yes" }, "answer": { "says": "yes", "on": { "intent": "i1", "the ticket": "t1" } } },
+                "write-product": { "checks": { "the product definition is there": "yes" }, "answer": { "says": "yes", "on": { "product": "p1", "intent": "i1" } } },
+                "write-requirements": { "checks": { "the requirements are there": "yes" } }
               }
             },
             "changes": [
@@ -109,20 +109,19 @@
           "261119-a": {
             "snapshot": {
               "identities": { "intent": "i1", "product": "p1", "requirements": "r1", "design": "d1", "tests": "s1", "code": "c2" },
-              "ticket": { "path": "tickets/active/261119-a.md", "identity": "t1", "enters": "intent" },
+              "ticket": { "path": "tickets/active/261119-a.md", "identity": "t1", "enters": "intent", "term": ["write-intent", "write-product", "write-requirements", "write-design", "write-tests", "write-code"] },
               "vectors": {
-                "place-ticket": {
-                  "checks": { "the ticket says its kind": "yes", "the ticket says its class": "yes", "the ticket says where it enters": "yes", "the ticket says whether it is small": "yes", "the user's words are kept": "yes" },
-                  "entry": "yes",
+                "induct-ticket": {
+                  "checks": { "the ticket says its kind": "yes", "the ticket says its class": "yes", "the ticket says where it enters": "yes", "the ticket says where it ends": "yes", "the ticket says how much it touches": "yes", "the ticket says its term": "yes", "the user's words are kept": "yes" },
+                  "composes": "yes",
                   "answer": { "says": "yes", "on": { "the ticket": "t1" } }
                 },
-                "write-intent": { "checks": { "the intent is there": "yes" }, "asks": "no" },
-                "write-product": { "checks": { "the product definition is there": "yes" }, "asks": "no" },
-                "write-requirements": { "condition": "yes", "checks": { "the requirements are there": "yes" }, "answer": { "says": "yes", "on": { "requirements": "r1", "intent": "i1", "product": "p1" } } },
-                "write-design": { "condition": "yes", "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" }, "verdict": { "says": "yes", "on": { "design": "d1", "requirements": "r1" } } },
-                "write-tests": { "condition": "yes", "checks": { "the tests are there": "yes", "the tests name every requirement and no other": "yes" }, "verdict": { "says": "yes", "on": { "tests": "s1", "requirements": "r1" } } },
+                "write-intent": { "checks": { "the intent is there": "yes" }, "answer": { "says": "yes", "on": { "intent": "i1", "the ticket": "t1" } } },
+                "write-product": { "checks": { "the product definition is there": "yes" }, "answer": { "says": "yes", "on": { "product": "p1", "intent": "i1" } } },
+                "write-requirements": { "checks": { "the requirements are there": "yes" }, "answer": { "says": "yes", "on": { "requirements": "r1", "intent": "i1", "product": "p1" } } },
+                "write-design": { "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" }, "verdict": { "says": "yes", "on": { "design": "d1", "requirements": "r1" } } },
+                "write-tests": { "checks": { "the tests are there": "yes", "the tests name every requirement and no other": "yes" }, "verdict": { "says": "yes", "on": { "tests": "s1", "requirements": "r1" } } },
                 "write-code": {
-                  "condition": "yes",
                   "checks": { "the code is there": "yes", "the tests pass": "no", "the code names every requirement and no other": "yes" },
                   "found": ".stdo-builder/found/write-code.json"
                 }
@@ -166,7 +165,7 @@
     },
     {
       "covers": ["REQ-ALG-012 law 2"],
-      "says": "A ticket just pulled, not yet placed: it waits to be placed.",
+      "says": "A ticket just pulled, not yet inducted: it waits to be inducted.",
       "given": {
         "fixture": "method",
         "board": { "backlog": [], "active": [{ "name": "261121-c" }], "done": [] },
@@ -179,11 +178,11 @@
         },
         "log": null
       },
-      "expect": { "tickets": [{ "name": "261121-c", "lane": "active", "waits": { "on": "placing" }, "changed": [] }], "withdrawn": [], "log": "not found" }
+      "expect": { "tickets": [{ "name": "261121-c", "lane": "active", "waits": { "on": "induction" }, "changed": [] }], "withdrawn": [], "log": "not found" }
     },
     {
       "covers": ["REQ-ALG-012 law 2"],
-      "says": "The same ticket, asked again once placed and confirmed at the design, whose checks have not run on its content: worked out afresh, it is in build, with the design. A ticket with a branch that is not on the board is withdrawn.",
+      "says": "The same ticket, asked again once inducted and confirmed at the design, with the design, the tests and the code as its term, whose checks have not run on its content: worked out afresh, it is in build, with the design. A ticket with a branch that is not on the board is withdrawn.",
       "given": {
         "fixture": "method",
         "board": { "backlog": [], "active": [{ "name": "261121-c" }], "done": [] },
@@ -192,19 +191,16 @@
           "261121-c": {
             "snapshot": {
               "identities": { "intent": "i1", "product": "p1", "requirements": "r1", "design": "d1" },
-              "ticket": { "path": "tickets/active/261121-c.md", "identity": "t4", "enters": "design" },
+              "ticket": { "path": "tickets/active/261121-c.md", "identity": "t4", "enters": "design", "term": ["write-design", "write-tests", "write-code"] },
               "vectors": {
-                "place-ticket": {
-                  "checks": { "the ticket says its kind": "yes", "the ticket says its class": "yes", "the ticket says where it enters": "yes", "the ticket says whether it is small": "yes", "the user's words are kept": "yes" },
-                  "entry": "yes",
+                "induct-ticket": {
+                  "checks": { "the ticket says its kind": "yes", "the ticket says its class": "yes", "the ticket says where it enters": "yes", "the ticket says where it ends": "yes", "the ticket says how much it touches": "yes", "the ticket says its term": "yes", "the user's words are kept": "yes" },
+                  "composes": "yes",
                   "answer": { "says": "yes", "on": { "the ticket": "t4" } }
                 },
-                "write-intent": { "checks": { "the intent is there": "yes" }, "asks": "no" },
-                "write-product": { "checks": { "the product definition is there": "yes" }, "asks": "no" },
-                "write-requirements": { "condition": "yes", "checks": { "the requirements are there": "yes" }, "answer": { "says": "yes", "on": { "requirements": "r1", "intent": "i1", "product": "p1" } } },
-                "write-design": { "condition": "yes" },
-                "write-tests": { "condition": "yes" },
-                "write-code": { "condition": "yes" }
+                "write-intent": { "checks": { "the intent is there": "yes" } },
+                "write-product": { "checks": { "the product definition is there": "yes" } },
+                "write-requirements": { "checks": { "the requirements are there": "yes" }, "answer": { "says": "yes", "on": { "requirements": "r1", "intent": "i1", "product": "p1" } } }
               }
             },
             "changes": []
@@ -269,24 +265,21 @@
           "261121-d": {
             "snapshot": {
               "identities": { "intent": "i1", "product": "p1", "requirements": "r1", "design": "d1" },
-              "ticket": { "path": "tickets/active/261121-d.md", "identity": "t5", "enters": "design" },
+              "ticket": { "path": "tickets/active/261121-d.md", "identity": "t5", "enters": "design", "term": ["write-design", "write-tests", "write-code"] },
               "vectors": {
-                "place-ticket": {
-                  "checks": { "the ticket says its kind": "yes", "the ticket says its class": "yes", "the ticket says where it enters": "yes", "the ticket says whether it is small": "yes", "the user's words are kept": "yes" },
-                  "entry": "yes",
+                "induct-ticket": {
+                  "checks": { "the ticket says its kind": "yes", "the ticket says its class": "yes", "the ticket says where it enters": "yes", "the ticket says where it ends": "yes", "the ticket says how much it touches": "yes", "the ticket says its term": "yes", "the user's words are kept": "yes" },
+                  "composes": "yes",
                   "answer": { "says": "yes", "on": { "the ticket": "t5" } }
                 },
-                "write-intent": { "checks": { "the intent is there": "yes" }, "asks": "no" },
-                "write-product": { "checks": { "the product definition is there": "yes" }, "asks": "no" },
-                "write-requirements": { "condition": "yes", "checks": { "the requirements are there": "yes" }, "answer": { "says": "yes", "on": { "requirements": "r1", "intent": "i1", "product": "p1" } } },
+                "write-intent": { "checks": { "the intent is there": "yes" } },
+                "write-product": { "checks": { "the product definition is there": "yes" } },
+                "write-requirements": { "checks": { "the requirements are there": "yes" }, "answer": { "says": "yes", "on": { "requirements": "r1", "intent": "i1", "product": "p1" } } },
                 "write-design": {
-                  "condition": "yes",
                   "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" },
                   "verdict": { "says": "cannot", "on": { "design": "d1", "requirements": "r1", "the ticket": "t5" } },
                   "found": ".stdo-builder/local/found/write-design.md"
-                },
-                "write-tests": { "condition": "yes" },
-                "write-code": { "condition": "yes" }
+                }
               }
             },
             "changes": [{ "path": "build_tenants/main/design/DESIGN.md", "lines": 30 }]
@@ -294,8 +287,8 @@
         },
         "log": [
           { "event": "run started", "ticket": "261121-d" },
-          { "event": "session started", "ticket": "261121-d", "vector": "place-ticket", "kind": "work", "agent": "claude" },
-          { "event": "session returned", "ticket": "261121-d", "vector": "place-ticket", "kind": "work", "seconds": 40, "cost": "0.5", "calls": 3 },
+          { "event": "session started", "ticket": "261121-d", "vector": "induct-ticket", "kind": "work", "agent": "claude" },
+          { "event": "session returned", "ticket": "261121-d", "vector": "induct-ticket", "kind": "work", "seconds": 40, "cost": "0.5", "calls": 3 },
           { "event": "session started", "ticket": "261121-d", "vector": "write-design", "kind": "work", "agent": "claude" },
           { "event": "session returned", "ticket": "261121-d", "vector": "write-design", "kind": "work", "seconds": 300, "cost": "1.25", "calls": 12 },
           { "event": "session started", "ticket": "261121-d", "vector": "write-design", "kind": "evaluation", "agent": "claude" },
@@ -313,11 +306,11 @@
             "runs": {
               "last": { "ending": "stopped", "why": "the evaluation of write-design cannot judge; why is in its findings at build_tenants/main/evaluations/design/findings.md" },
               "sessions": [
-                { "vector": "place-ticket", "kind": "work", "agent": "claude", "ended": "returned", "seconds": 40, "cost": "0.5", "calls": 3 },
+                { "vector": "induct-ticket", "kind": "work", "agent": "claude", "ended": "returned", "seconds": 40, "cost": "0.5", "calls": 3 },
                 { "vector": "write-design", "kind": "work", "agent": "claude", "ended": "returned", "seconds": 300, "cost": "1.25", "calls": 12 },
                 { "vector": "write-design", "kind": "evaluation", "agent": "claude", "ended": "failed", "seconds": 90, "cost": "0.40 USD" }
               ],
-              "attempts": { "place-ticket": 1, "write-design": 1 },
+              "attempts": { "induct-ticket": 1, "write-design": 1 },
               "cost": 1.75,
               "calls": 15
             }

@@ -1,12 +1,13 @@
 /**
- * Small work takes four sessions (REQ-METHOD-006), driven through the
- * command-line program with the stand-in agent, as scenario S1 is. A small
- * ticket entering at the intent is built by the placing, one session for the
- * specification, and one for the build with its one evaluation. A ticket not
- * confirmed as small takes the six vectors one by one. A no from the one
- * evaluation reopens the build with the findings named. A small ticket that
- * enters at the design starts no session on the specification. A small
- * ticket the user edits to say it is not small goes back to the placing.
+ * Induction chooses the graph functions (REQ-METHOD-006), driven through the
+ * command-line program with the stand-in agent, as scenario S1 is. A ticket
+ * whose term is the specification and then the build is built in four
+ * sessions: the induction, the specification, and the build with its one
+ * evaluation. A term of the six single-asset functions takes them one by one.
+ * A term that ends at the specification builds nothing else. A no from the
+ * one evaluation reopens the build with the findings named. A term of the
+ * build alone, entering at the design, starts no session on the
+ * specification. A ticket whose term the user edits is inducted again.
  * Interruption in the middle of the build is scenario S2.
  *
  * @uses C14 C5 C6 C7
@@ -15,7 +16,10 @@
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
-import { build, clean, fixturesLike, methodGraph, onMain, placesIn, S1_FIXTURES, s1ToRequirements, s1Whole, testsPass, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
+import { build, clean, fixturesLike, inducted, inForceAt, methodGraph, ONE_BY_ONE, onMain, placesIn, S1_FIXTURES, S1_TICKET, s1ToRequirements, s1Whole, testsPass, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
+import { reference, sequence } from "../src/graph/terms.js"
+import { writeTerm } from "../src/graph/written.js"
+import { strays } from "./event_log_terms.js"
 
 afterAll(clean)
 
@@ -42,7 +46,7 @@ const runAndAnswer = async (ws: Workspace, fixtures: string, steps: number): Pro
 
 const lineOf = (said: readonly string[], prefix: string): string => said.find((l) => l.startsWith(prefix)) ?? ""
 
-describe("REQ-METHOD-006 S1 as small work: four sessions", () => {
+describe("REQ-METHOD-006 S1, inducted with the specification and then the build: four sessions", () => {
   let ws: Workspace
   let ticket = ""
   let said: Said[] = []
@@ -59,10 +63,21 @@ describe("REQ-METHOD-006 S1 as small work: four sessions", () => {
     log = ws.log()
   }, 180_000)
 
-  it("acceptance 1: four sessions are started, the placing, the specification, the build and its evaluation", () => {
+  it("acceptance 1: four sessions are started, the induction, the specification, the build and its evaluation", () => {
     expect(said.map((s) => s.code), said.map((s) => s.out).join("\n---\n")).toEqual([0, 0, 0, 0, 0, 0, 0, 0, 0])
-    expect(sessionsIn(log)).toEqual(["place-ticket work", "write-specification work", "write-build work", "write-build evaluation"])
-    expect(log.filter((e) => e.event === "user asked").map((e) => e.vector)).toEqual(["place-ticket", "write-specification", "write-build"])
+    expect(sessionsIn(log)).toEqual(["induct-ticket work", "write-specification work", "write-build work", "write-build evaluation"])
+    expect(log.filter((e) => e.event === "user asked").map((e) => e.vector)).toEqual(["induct-ticket", "write-specification", "write-build"])
+  })
+
+  it("the log check reads, in git, the term each session ran under: S1's log passes, and a session planted on write-code is refused", () => {
+    const text = readFileSync(ws.path(".stdo-builder", "local", "events.log"), "utf8")
+    expect(strays(text, inForceAt(ws.root))).toEqual([])
+    const at = new Date().toISOString()
+    const planted = [
+      { at, event: "session started", run: "planted", ticket, vector: "write-code", kind: "work" },
+      { at, event: "commit made", run: "planted", ticket, vector: "write-code", commit: ws.git(["rev-parse", "main"]).trim() }
+    ].map((e) => JSON.stringify(e)).join("\n")
+    expect(strays(`${text}${planted}\n`, inForceAt(ws.root))).toHaveLength(1)
   })
 
   it("acceptance 1: every check of the design, the tests and the code passes, and a run started after the merge is refused, with nothing to build", () => {
@@ -87,7 +102,7 @@ describe("REQ-METHOD-006 S1 as small work: four sessions", () => {
     }
   })
 
-  it("acceptance 5: both packets of the build name the design, the tests and the code and every check of each; the working one lets its session write all three", () => {
+  it("acceptance 8: both packets of the build name the design, the tests and the code and every check of each; the working one lets its session write all three", () => {
     const places = new Map([...placesIn(ws)].map(([name, paths]) => [name, paths.join(", ")]))
     const graph = methodGraph()
     const vectorOf = (name: string) => graph.graph.vectors.find((v) => v.name === name)
@@ -115,7 +130,7 @@ describe("REQ-METHOD-006 S1 as small work: four sessions", () => {
     expect(lineOf(judge, "- findings: ")).toBe("- findings: write why at build_tenants/main/evaluations/build/findings.md.")
   })
 
-  it("acceptance 5: the evaluating packet names, among the results, the ground on the tests", () => {
+  it("acceptance 8: the evaluating packet names, among the results, the ground on the tests", () => {
     const ground = briefOf("write-build.evaluation.md").filter((l) => l.startsWith("- result: ") && l.includes("not bent to fit the code"))
     expect(ground).toHaveLength(1)
   })
@@ -130,34 +145,72 @@ describe("REQ-METHOD-006 S1 as small work: four sessions", () => {
   })
 })
 
-describe("REQ-METHOD-006 acceptance 2: a ticket not confirmed as small takes the six vectors one by one", () => {
+describe("REQ-METHOD-006 acceptance 2: a term of the six single-asset functions takes them one by one", () => {
   let ws: Workspace
   let said: Said[] = []
   let log: LogEntry[] = []
 
   beforeAll(async () => {
     ws = new Workspace(program())
-    const fixtures = fixturesLike((f) => write(join(f, "place-ticket", "work", "append"), "\n- kind: feature\n- class: intent_reprice\n- enters: intent\n- small: no\n"))
-    said.push(await ws.setup(), await ws.ticket("Hello is a command-line program. Run with no arguments, it prints the line hello, world and exits with code 0."))
+    const fixtures = fixturesLike((f) => write(join(f, "induct-ticket", "work", "append"), inducted({ kind: "feature", klass: "intent_reprice", enters: "intent", ends: "code", scope: "a new product", term: ONE_BY_ONE })))
+    said.push(await ws.setup(), await ws.ticket(S1_TICKET))
     said.push(...(await runAndAnswer(ws, fixtures, 8)))
     said.push(await ws.run(fixtures))
     log = ws.log()
   }, 180_000)
 
-  it("no session is started on either step of small work, and one on each of the six", () => {
+  it("no session is started on the specification or the build, and one on each of the six", () => {
     const started = sessionsIn(log)
     expect(started.some((s) => s.startsWith("write-specification ") || s.startsWith("write-build "))).toBe(false)
     expect(started).toEqual([
-      "place-ticket work", "write-intent work", "write-product work", "write-requirements work",
+      "induct-ticket work", "write-intent work", "write-product work", "write-requirements work",
       "write-design work", "write-design evaluation", "write-tests work", "write-tests evaluation", "write-code work", "write-code evaluation"
     ])
-    expect(log.filter((e) => e.event === "user asked").map((e) => e.vector)).toEqual(["place-ticket", "write-intent", "write-product", "write-requirements", "write-code"])
+    expect(log.filter((e) => e.event === "user asked").map((e) => e.vector)).toEqual(["induct-ticket", "write-intent", "write-product", "write-requirements", "write-code"])
     expect(said.at(-2)?.out).toContain("is done")
     expect(said.at(-1)?.out).toContain("there is nothing to build")
   })
 })
 
-describe("REQ-METHOD-006 acceptance 3: a no from the one evaluation reopens the build with the findings named", () => {
+describe("REQ-METHOD-006 acceptance 3: a term that ends at the specification starts no session after it, and the next run builds what is missing", () => {
+  let ws: Workspace
+  let said: Said[] = []
+  let log: LogEntry[] = []
+  let done = 0
+  let specification = ""
+
+  beforeAll(async () => {
+    ws = new Workspace(program())
+    const fixtures = fixturesLike((f) => write(join(f, "induct-ticket", "work", "append"), inducted({ kind: "feature", klass: "intent_reprice", enters: "intent", ends: "requirements", scope: "what a new product is to do", term: ["write-specification"] })))
+    said.push(await ws.setup(), await ws.ticket("Write what Hello is to do, and build nothing yet."))
+    said.push(...(await runAndAnswer(ws, fixtures, 3)))
+    done = ws.log().length
+    specification = ws.git(["rev-parse", "main:specification"])
+    said.push(await ws.run(fixtures))
+    log = ws.log()
+  }, 180_000)
+
+  it("the induction and the specification are the only sessions on the ticket, and the user is asked on each", () => {
+    expect(said.map((s) => s.code), said.map((s) => s.out).join("\n---\n")).toEqual([0, 0, 0, 0, 0, 0, 0, 0])
+    expect(sessionsIn(log.slice(0, done))).toEqual(["induct-ticket work", "write-specification work"])
+    expect(log.slice(0, done).filter((e) => e.event === "user asked").map((e) => e.vector)).toEqual(["induct-ticket", "write-specification"])
+    expect(said.at(-2)?.out).toContain("is done")
+  })
+
+  it("the ticket lies in the done lane, and main then held the specification and no build", () => {
+    expect(ws.board().done).toHaveLength(1)
+    expect(specification).not.toBe("")
+    expect(log.slice(0, done).some((e) => e.event === "session started" && ["write-design", "write-tests", "write-code", "write-build"].includes(e.vector ?? ""))).toBe(false)
+  })
+
+  it("the next run takes up the simplest ticket and builds the design, the tests and the code, one by one, on the specification as it is", () => {
+    expect(sessionsIn(log.slice(done))).toEqual(["write-design work", "write-design evaluation", "write-tests work", "write-tests evaluation", "write-code work", "write-code evaluation"])
+    expect(said.at(-1)?.out).toContain("waits for your answer on write-code")
+    expect(ws.git(["rev-parse", "main:specification"])).toBe(specification)
+  })
+})
+
+describe("REQ-METHOD-006 acceptance 4: a no from the one evaluation reopens the build with the findings named", () => {
   let ws: Workspace
   let ticket = ""
   let ran: Said
@@ -189,7 +242,7 @@ describe("REQ-METHOD-006 acceptance 3: a no from the one evaluation reopens the 
   })
 })
 
-describe("REQ-METHOD-006 acceptance 4: small work that enters at the design starts no session on the specification", () => {
+describe("REQ-METHOD-006 acceptance 5: a term of the build alone, entering at the design, starts no session on the specification", () => {
   let ws: Workspace
   let second = ""
   let log: LogEntry[] = []
@@ -201,7 +254,7 @@ describe("REQ-METHOD-006 acceptance 4: small work that enters at the design star
     await s1Whole(ws, S1_FIXTURES)
     specBefore = ws.git(["rev-parse", "main:specification"])
     const fixtures = fixturesLike((f) => {
-      write(join(f, "place-ticket", "work", "append"), "\n- kind: change\n- class: design_reframe\n- enters: design\n- small: yes\n")
+      write(join(f, "induct-ticket", "work", "append"), inducted({ kind: "change", klass: "design_reframe", enters: "design", ends: "code", scope: "the design's one sentence", term: ["write-build"] }))
       write(join(f, "write-build", "work", "files", "build_tenants", "main", "design", "DESIGN.md"), "# Design\n\nREQ-HELLO-001 is met by one POSIX shell script, `code/hello.sh`, which prints\nthe line with `printf` and ends, so the shell exits with code 0. It reads no\nfile and no setting.\n")
     })
     const written = await ws.ticket("The design is to say that Hello reads no file and no setting.")
@@ -212,10 +265,10 @@ describe("REQ-METHOD-006 acceptance 4: small work that enters at the design star
     log = ws.log().slice(from)
   }, 180_000)
 
-  it("the ticket is built by the placing and the build, and the user is asked twice", () => {
+  it("the ticket is built by the induction and the build, and the user is asked twice", () => {
     expect(said.at(-2)?.out).toContain(`The work on the ticket ${second} is done`)
-    expect(sessionsIn(log)).toEqual(["place-ticket work", "write-build work", "write-build evaluation"])
-    expect(log.filter((e) => e.event === "user asked").map((e) => e.vector)).toEqual(["place-ticket", "write-build"])
+    expect(sessionsIn(log)).toEqual(["induct-ticket work", "write-build work", "write-build evaluation"])
+    expect(log.filter((e) => e.event === "user asked").map((e) => e.vector)).toEqual(["induct-ticket", "write-build"])
     expect(said.at(-1)?.out).toContain("there is nothing to build")
   })
 
@@ -225,7 +278,7 @@ describe("REQ-METHOD-006 acceptance 4: small work that enters at the design star
   })
 })
 
-describe("REQ-METHOD-006 acceptance 6: a small ticket edited to say it is not small goes back to the placing", () => {
+describe("REQ-METHOD-006 acceptance 6: a ticket whose term the user edits is inducted again", () => {
   let ws: Workspace
   let said: Said[] = []
   let log: LogEntry[] = []
@@ -236,14 +289,14 @@ describe("REQ-METHOD-006 acceptance 6: a small ticket edited to say it is not sm
     const { ticket } = await s1ToRequirements(ws, S1_FIXTURES)
     edited = ws.log().length
     const path = ws.checkout(ticket, ".ai-workspace", "tickets", "active", `${ticket}.md`)
-    write(path, readFileSync(path, "utf8").replace("\n- small: yes\n", "\n- small: no\n"))
+    write(path, `${readFileSync(path, "utf8")}- term: ${writeTerm(sequence(ONE_BY_ONE.map(reference)))}\n`)
     said = [await ws.run(S1_FIXTURES), await ws.answer("yes"), await ws.run(S1_FIXTURES)]
     log = ws.log().slice(edited)
   }, 180_000)
 
-  it("the next run asks to confirm the placing again, with no session, and the run after it works on the intent", () => {
+  it("the next run asks to confirm the induction again, with no session, and the run after it works by the new term, on the intent", () => {
     expect(said.map((s) => s.code), said.map((s) => s.out).join("\n---\n")).toEqual([0, 0, 0])
-    expect(said[0]?.out).toContain("waits for your answer on place-ticket")
+    expect(said[0]?.out).toContain("waits for your answer on induct-ticket")
     expect(sessionsIn(log)).toEqual(["write-intent work"])
     expect(said[2]?.out).toContain("waits for your answer on write-intent")
   })

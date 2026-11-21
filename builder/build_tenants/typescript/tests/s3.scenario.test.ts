@@ -50,7 +50,7 @@ describe("S3 Go on without the event log", () => {
 
   it("it shows no session started on a vector that was closed", () => {
     const on = new Set(log.filter((e) => e.event === "session started").map((e) => e.vector))
-    // S1 is small work: after the specification only the build's step is left (REQ-METHOD-006).
+    // S1's term is the specification and then the build: after the specification only the build's step is left (REQ-METHOD-006).
     expect([...on].sort()).toEqual(["write-build"])
   })
 

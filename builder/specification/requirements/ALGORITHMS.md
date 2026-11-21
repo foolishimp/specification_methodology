@@ -119,9 +119,16 @@ workspace as it is now" and "Change"; intent, guard rail 3.
 
 ### REQ-ALG-006 `next : {graph, workspace} → one vector, or none`
 
-Of the vectors that apply and are open, those whose needed assets are each
-given or produced by a vector that is closed may run. `next` is the first of
-them in the order the graph declares.
+The vectors that take part in the work on a ticket are the first vector for a
+ticket and the vectors the ticket's term names (REQ-METHOD-006). Where there
+is no term to read, for the simplest ticket and on main, they are every
+vector but those that produce an asset made of parts.
+
+Of the vectors that take part, apply and are open, those whose needed assets
+are each given, or produced by a vector that takes part and is closed, may
+run. `next` is the first of them in the order of the ticket's term, or, where
+there is none, in the order the graph declares. A needed asset that no vector
+taking part produces counts as given.
 
 The first vector for a ticket (REQ-FLOW-004) needs the branch's ticket and
 produces it, with what the graph declares added to it. While it is open it is
@@ -134,11 +141,12 @@ Laws:
 
 Acceptance:
 
-- For a ticket confirmed at the code and not as small work, on a built
+- For a ticket confirmed at the code with the code alone as its term, on a
+  built product, `next` never returns a vector that produces the
+  specification or the design.
+- For a ticket confirmed at the code with the build as its term, on a built
   product, `next` never returns a vector that produces the specification or
-  the design.
-- For a ticket confirmed at the code as small work, on a built product, `next`
-  never returns a vector that produces the specification or a part of it.
+  a part of it.
 
 From: intent, guard rail 1 and outcome 2; intent, model, "The graph fixes where
 the agent can be in the work and where it can go next."
@@ -161,11 +169,10 @@ to do its work. It holds:
   verdict, and what each verdict means. Yes: the asset is what the graph
   declares it must be. No: the asset is written again, with the findings as
   the reason. Cannot: the session could not judge, the findings say why, and
-  the run stops for the user. For both, but for placing the ticket, whose
-  session decides it: whether the ticket was confirmed as small work
-  (REQ-FLOW-004). For small work the brief says that the asset holds what the
-  ticket's work needs and no part the ticket does not ask for, and that such a
-  part is a ground for no.
+  the run stops for the user. For both, but for inducting the ticket, whose
+  session chooses the work: that the asset holds what the ticket's work needs
+  and no part the ticket does not ask for, and that such a part is a ground
+  for no.
 - **The subject and the basis.** The asset's place, the branch's ticket, the
   definition file and the method release. For each term of the method that
   the frame names, the file and the section of the release that state it.
@@ -176,7 +183,8 @@ to do its work. It holds:
   asset. The places of the assets needed or judged against, which of them are
   `changed`, where what the checks last found is kept, where the findings of a
   verdict of no that stands are kept, and where the user's answer of no is
-  kept. For an asset that collided (REQ-ALG-013): the commit that holds main's
+  kept. For inducting a ticket, each entry of the registry its term may name,
+  with what it needs, what it produces and its purpose. For an asset that collided (REQ-ALG-013): the commit that holds main's
   content of it, the commit that holds the branch's, and the tickets on each
   side.
 - **The checks, each in its exact form:** those of the vector, and those of
@@ -187,8 +195,7 @@ to do its work. It holds:
   `ticket_kept`, what is compared. For `traced`, the pattern, the places it
   reads from and into, the word that marks a requirement as deferred, and the
   families of another product. For the first vector's working session, also
-  that the ticket enters by a vector that declares an evaluation or a
-  decision, with the nodes that allows.
+  that the ticket's term composes (REQ-METHOD-006).
 - **The authority and the territory.** What the session may write: a working
   session its asset and the workspace's own `.gitignore`. The protected
   files, which it must not change (REQ-ALG-008). For a working session, that
@@ -219,18 +226,20 @@ Laws:
 
 Acceptance:
 
-- Every brief of scenario S1 after the ticket is confirmed, for a working and
-  for an evaluating session, names the work as small, says the asset holds no
-  part the ticket does not ask for, and that such a part is a ground for no.
-  The brief for placing the ticket
-  does not say whether the work is confirmed as small: its session decides
-  that.
+- Every brief of scenario S1 after the induction, for a working and for an
+  evaluating session, says the asset holds what the ticket's work needs and
+  no part the ticket does not ask for, and that such a part is a ground for
+  no. The brief for inducting the ticket does not: its session chooses the
+  work.
 - The brief for the code step of scenario S1 holds no line of any asset. After
   ten more tickets are done, the brief for the same step is no longer.
 - Every brief of scenario S1 holds each part listed above. Every working
   brief holds each check of its vector in its exact form.
-- The brief for placing a ticket names, for the ticket's kind and its class,
-  the file and the section of the method release that state them.
+- The brief for inducting a ticket names, for the ticket's kind, its class and
+  the triage, the file and the section of the method release that state them.
+  It lists each entry of the registry the term may name, with what it needs,
+  what it produces and when it fits, and gives the check of the term in its
+  form.
 - The brief is sufficient. After the evaluation of the code says no, the
   brief for the code names where its findings are. The brief for the tests
   gives the command the code's check runs them by, and the folder it is run
@@ -315,8 +324,8 @@ From: product definition, "Ask" and the term "Ticket".
 
 ### REQ-ALG-011 `done : {graph, workspace} → yes, or the vectors and checks that say no`
 
-Yes when `passes` is yes for every vector that applies, on the workspace as it
-then is.
+Yes when `passes` is yes for every vector that takes part (REQ-ALG-006) and
+applies, on the workspace as it then is.
 
 Laws:
 
@@ -335,7 +344,7 @@ In the graph's own names:
 
 - For each ticket on the board, its lane, and for an active one what it waits
   on, the first of these that holds: the user's answer, and to what; to be
-  placed; held up, with the vector, the checks that say no and where what they
+  inducted; held up, with the vector, the checks that say no and where what they
   found is kept; in build, with the vector `next` gives; to be merged.
 - A ticket that has a branch and is not on the board: withdrawn.
 - For a ticket, active or done: every asset it changed and how many lines of

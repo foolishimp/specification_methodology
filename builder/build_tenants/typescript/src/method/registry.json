@@ -1,14 +1,14 @@
 {
   "entries": [
     {
-      "name": "place-ticket",
+      "name": "induct-ticket",
       "needs": [
         "the ticket"
       ],
       "produces": [
-        "the ticket, placed"
+        "the ticket, inducted"
       ],
-      "purpose": "Adds to a ticket its kind, its class, the node at which the work enters and whether it is small work, without changing the user's words.",
+      "purpose": "Triages a ticket as the method does and writes on it the term of registered graph functions that carries its work out, in proportion to it, without changing the user's words.",
       "definition": {
         "term": "session"
       }
@@ -21,7 +21,7 @@
       "produces": [
         "specification"
       ],
-      "purpose": "For small work: writes in one session the parts of the specification the ticket opens, of the intent, the product definition and the requirements.",
+      "purpose": "In one session, writes the intent, the product definition and the requirements from the ticket's node down, for one decision by the user: it fits work whose whole specification a person reads and accepts at once, such as a new product of a few commands.",
       "definition": {
         "term": "session"
       }
@@ -34,7 +34,7 @@
       "produces": [
         "build"
       ],
-      "purpose": "For small work: writes in one session the design, the tests and the code.",
+      "purpose": "In one session, writes the design, the tests and the code, judged together by one evaluation and accepted by the user once: it fits a build a person judges whole, such as a product of a few commands, or a change to one.",
       "definition": {
         "term": "session"
       }
@@ -47,7 +47,7 @@
       "produces": [
         "intent"
       ],
-      "purpose": "Writes or amends the intent: what is to be built and why.",
+      "purpose": "Writes or amends the intent, what is to be built and why, for its own decision by the user: with write-product and write-requirements it fits a specification too large to accept in one decision.",
       "definition": {
         "term": "session"
       }
@@ -60,7 +60,7 @@
       "produces": [
         "product"
       ],
-      "purpose": "Writes or amends the product definition: the product's boundary, its terms and what it does, within the intent.",
+      "purpose": "Writes or amends the product definition, the product's boundary, its terms and what it does within the intent, for its own decision by the user: it fits a specification too large to accept in one decision.",
       "definition": {
         "term": "session"
       }
@@ -74,7 +74,7 @@
       "produces": [
         "requirements"
       ],
-      "purpose": "Writes or amends the requirements: what the product must do, each under a name of its own.",
+      "purpose": "Writes or amends the requirements, what the product must do, each under a name of its own, for its own decision by the user: it fits a specification too large to accept in one decision, and a change to the requirements of a product too large to judge whole.",
       "definition": {
         "term": "session"
       }
@@ -87,7 +87,7 @@
       "produces": [
         "design"
       ],
-      "purpose": "Writes or amends the design: how the accepted requirements are met, naming each one.",
+      "purpose": "Writes or amends the design, how the accepted requirements are met, naming each one, judged on its own: with write-tests and write-code it fits a build too large to judge whole.",
       "definition": {
         "term": "session"
       }
@@ -100,7 +100,7 @@
       "produces": [
         "tests"
       ],
-      "purpose": "Writes or amends the tests from the accepted requirements, exercising the product from end to end as a user would.",
+      "purpose": "Writes or amends the tests from the accepted requirements, exercising the product from end to end as a user would, judged before the code is written: it fits a build too large to judge whole.",
       "definition": {
         "term": "session"
       }
@@ -115,7 +115,7 @@
       "produces": [
         "code"
       ],
-      "purpose": "Writes or amends the code so that it passes the tests and carries out the requirements.",
+      "purpose": "Writes or amends the code so that it passes the tests and carries out the requirements, judged and accepted on its own: it fits a build too large to judge whole, and a fault in the code that the requirements and the tests already rule out.",
       "definition": {
         "term": "session"
       }

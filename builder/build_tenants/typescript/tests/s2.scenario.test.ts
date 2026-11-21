@@ -1,7 +1,7 @@
 /**
  * Scenario S2, interrupt and resume: S1 under way with the code step running;
- * S1 is small work, so that is the build, which writes the design, the tests
- * and the code (REQ-METHOD-006). The driver places a marker beside the files
+ * S1's term is the specification and then the build, so that is the build,
+ * which writes the design, the tests and the code (REQ-METHOD-006). The driver places a marker beside the files
  * the session has written, kills the framework and the session, and the user
  * starts a run.
  *

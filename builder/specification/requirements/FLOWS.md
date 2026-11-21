@@ -179,22 +179,21 @@ the backlog, and never chooses what is put there.
 1. **Pull.** The framework moves the ticket to the active lane on main, and
    opens a branch for it, or takes up the branch it already has. All work on
    the ticket is done in the checkout of that branch.
-2. **Place.** The first vector for a ticket, which the graph declares, runs.
-   Its session adds to the ticket at which node the work enters and whether it
-   is small work, which is work whose whole specification the user can accept
-   in one decision; or that the ticket cannot be placed, and why. It changes
-   none of the user's words.
-3. **Confirm.** The user confirms the ticket as placed (REQ-FLOW-006).
-4. **Build.** The confirmed ticket opens the vectors it enters by: the one
-   that produces the asset of its node and, where there is one, the one that
-   produces an asset made of it (REQ-ALG-005, REQ-METHOD-006). The run builds
-   from there.
+2. **Induct.** The first vector for a ticket, which the graph declares, runs.
+   Its session adds to the ticket the method's triage of the change and the
+   term of graph functions that carries the work out (REQ-METHOD-006); or that
+   the ticket cannot be inducted, and why. It changes none of the user's
+   words.
+3. **Confirm.** The user confirms the ticket as inducted (REQ-FLOW-006).
+4. **Build.** The run builds by the confirmed term: the vectors it names, in
+   its order, and no other (REQ-ALG-006).
 5. **Merge.** When `done` says yes in the checkout, the ticket moves to the
    done lane on its branch, and the branch is merged into main
    (REQ-FLOW-008).
 
 The simplest ticket skips steps 2 and 3: it names no change, so there is
-nothing to settle. The framework writes it in the backlog and pulls it. A user
+nothing to settle, and it is built by the six graph functions that each write
+one asset (REQ-METHOD-006). The framework writes it in the backlog and pulls it. A user
 who has changed an asset by hand starts a run, and that is the ticket.
 
 A ticket is one file, and it is the only record of the ticket. Its name is
@@ -211,10 +210,10 @@ learns of it when main is next taken in (REQ-FLOW-008):
 - **Withdraw a ticket.** The user deletes its file. No run takes it. Its
   branch stays as it is, and nothing of it reaches main.
 - **Edit an active ticket.** The confirmation no longer stands: the ticket is
-  placed and confirmed again.
-- **Say no at the confirmation, with a reason.** The ticket is placed again,
-  and the session's brief names the reason. Where a ticket cannot be placed,
-  the user edits it or withdraws it.
+  inducted and confirmed again.
+- **Say no at the confirmation, with a reason.** The ticket is inducted
+  again, and the session's brief names the reason. Where a ticket cannot be
+  inducted, the user edits it or withdraws it.
 
 Laws:
 
@@ -390,7 +389,9 @@ Laws:
 
 Acceptance:
 
-- After any merge the framework made, `done` says yes on main.
+- After any merge the framework made of a ticket whose term ends at the code,
+  `done` says yes on main. Where the term ends above the code, the next run
+  takes up the simplest ticket and builds what is missing.
 - A ticket the user edits on main while it is being built is merged with the
   edit in it.
 

@@ -3,7 +3,7 @@
  * or `show` names is one the user can open as written from the workspace's
  * folder. The work on a ticket lies in its checkout, so a path of the
  * checkout is given from the workspace's folder. On S1's way, the questions
- * on the placing and on the requirements are read; with S5's failing code,
+ * on the induction and on the requirements are read; with S5's failing code,
  * the stopped run and `show`.
  *
  * @uses C14 C5 C6 C7
@@ -17,7 +17,7 @@ import { build, clean, fixturesLike, S1_TICKET, Workspace, write, type Said } fr
 const FAILING = "#!/bin/sh\n# Hello. Carries out REQ-HELLO-001.\nprintf 'hello\\n'\n"
 let ws: Workspace
 let ticket = ""
-const said: Record<"placing" | "requirements" | "stopped" | "shown", Said> = {} as never
+const said: Record<"induction" | "requirements" | "stopped" | "shown", Said> = {} as never
 
 /** The paths the words name: what follows "at", "is" or "in" and looks like a path of the workspace. */
 const named = (words: string): string[] =>
@@ -28,7 +28,7 @@ beforeAll(async () => {
   const fixtures = fixturesLike((f) => write(join(f, "write-build", "work", "files", "build_tenants", "main", "code", "hello.sh"), FAILING))
   await ws.setup()
   ticket = /The ticket (\S+) is written/.exec((await ws.ticket(S1_TICKET)).out)?.[1] ?? ""
-  said.placing = await ws.run(fixtures)
+  said.induction = await ws.run(fixtures)
   await ws.answer("yes")
   said.requirements = await ws.run(fixtures)
   await ws.answer("yes")
@@ -39,7 +39,7 @@ beforeAll(async () => {
 afterAll(clean)
 
 describe("QA-06 the paths the framework names are ones the user can open as written", () => {
-  for (const which of ["placing", "requirements", "stopped", "shown"] as const) {
+  for (const which of ["induction", "requirements", "stopped", "shown"] as const) {
     it(`${which}: every path named lies in the workspace's folder as written`, () => {
       const paths = named(said[which].out)
       expect(paths.length, said[which].out).toBeGreaterThan(0)
@@ -49,7 +49,7 @@ describe("QA-06 the paths the framework names are ones the user can open as writ
 
   it("the questions name the ticket's checkout", () => {
     const checkout = `.stdo-builder/local/checkouts/${ticket}`
-    expect(said.placing.out).toContain(`${checkout}/.ai-workspace/tickets/active/${ticket}.md`)
+    expect(said.induction.out).toContain(`${checkout}/.ai-workspace/tickets/active/${ticket}.md`)
     expect(said.requirements.out).toContain(`${checkout}/specification/requirements`)
     expect(said.shown.out).toContain(`${checkout}/.stdo-builder/local/found/write-build.md`)
   })

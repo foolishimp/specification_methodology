@@ -23,10 +23,10 @@ export type Taken = { readonly taken: "yes" } | { readonly stopped: string; read
 /**
  * Takes main into the ticket's branch, in its checkout. Where the user edited
  * the active ticket on main since the branch last took main in, the branch
- * first takes the ticket as main has it, by git, and commits it: the placing
- * the branch added is no longer on it, so the ticket is placed and confirmed
- * again (REQ-FLOW-004), and the user's edit never meets the placing in a
- * conflict. The run's id names each entry.
+ * first takes the ticket as main has it, by git, and commits it: the
+ * induction the branch added is no longer on it, so the ticket is inducted
+ * and confirmed again (REQ-FLOW-004), and the user's edit never meets the
+ * induction in a conflict. The run's id names each entry.
  */
 export const takeMainIn = (ws: Workspace, checkout: string, ticket: string, run: string): Flow<Taken, Fault> =>
   using(Git, (git) => {
@@ -36,7 +36,7 @@ export const takeMainIn = (ws: Workspace, checkout: string, ticket: string, run:
       !changes.some((c) => c.path === path) ? end(false) : decide(active(ws.root), (onMain) => (onMain ? active(checkout) : end(false))))
     const takeTicket: Flow<void, Fault> = sequence(
       git.takeFrom(checkout, ws.main, path),
-      decide(committed({ folder: checkout, line: lineOf(ticket) }, `board: ${ticket} as the user edited it on ${ws.main}; it is placed again`, [path]), (commit) =>
+      decide(committed({ folder: checkout, line: lineOf(ticket) }, `board: ${ticket} as the user edited it on ${ws.main}; it is inducted again`, [path]), (commit) =>
         commit === undefined ? end(undefined) : note(ws.root, { event: "commit made", run, ticket, commit, why: "the user edited the active ticket on main" }))
     )
     return decide(edited, (yes) =>

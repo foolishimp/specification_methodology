@@ -8,18 +8,18 @@
  * of an asset; what it takes from the graph, such as a check's form, is the
  * graph's. Tickets are named by lane, so it does not grow with tickets done.
  *
- * Both kinds of packet say whether the ticket was confirmed as small work:
- * placed as small, with the user's answer of yes on the placing standing
- * (REQ-FLOW-004). For small work they say that the asset holds no part the
- * ticket does not ask for, and that such a part is a ground for no (D105). The
- * packet for placing the ticket says nothing of it, since that session decides
- * it (D101).
+ * Every packet but that of the session that inducts the ticket says that the
+ * asset holds what the ticket's work needs and no part the ticket does not ask
+ * for, and that such a part is a ground for no. The packet for inducting the
+ * ticket lists the entries of the registry its term may name, each with what
+ * it needs, what it produces and what it is for, and gives the check of the
+ * term in its form (REQ-METHOD-006).
  *
  * Of the method, a packet admits only the sections its frame names, and gives
  * where the release is installed only then (D103, D104).
  *
  * Both give what the graph says the asset must be: its results, its checks and
- * the checks of other vectors that apply and run or read it (D96, D98). A
+ * the checks of other vectors that take part or produce a part of it, apply and run or read it (D96, D98). A
  * working packet names the findings of a verdict of no that stands (D95).
  *
  * Where the asset is made of parts, both name each part, and the checks of
@@ -27,17 +27,18 @@
  * that produces a part, each once (REQ-METHOD-006).
  *
  * @uses C2 C4 C5 C6 H1 H3 H6
- * @is REQ-ALG-007
+ * @is REQ-ALG-007 REQ-METHOD-006
  */
 import { withPaths } from "../kit/path_in_command.js"
 import { covers } from "../kit/place_containment.js"
 import { holdsWhiteSpace } from "../kit/white_space.js"
+import type { Entry } from "../graph/registry.js"
 import { ATTEMPTS, MINUTES, pathsOf, type Check, type Frame, type Run, type Vector } from "../graph/terms.js"
-import { nodesOf, vectorsOf } from "../graph/walk.js"
-import { applies } from "./applies.js"
+import { carries, nodesOf, vectorsOf } from "../graph/walk.js"
+import { applies, takesPart } from "./applies.js"
 import { factsOf, TICKET, type Snapshot } from "./facts.js"
 import { changed } from "./open.js"
-import { ENTERS, entryOf, standing } from "./passes.js"
+import { standing, TERM } from "./passes.js"
 import { guarded, type FrameworkPlaces } from "./trespass.js"
 import type { WellFormed } from "./well_formed.js"
 
@@ -72,8 +73,6 @@ interface Shared {
   readonly vector: string
   /** The frame the vector declares for this kind of session, where it declares one. */
   readonly frame?: Frame
-  /** The ticket was confirmed as small work. */
-  readonly small: boolean
   /** The branch's ticket, the only ticket a brief names. */
   readonly ticket?: Asset
   /** The parts of the asset, where it is made of parts (REQ-GRAPH-003). */
@@ -105,6 +104,8 @@ export interface WorkBrief extends Shared {
   readonly judgedAgainst?: readonly string[]
   /** The session may change the branch's ticket: it is the first vector's asset. */
   readonly ownTicket: boolean
+  /** For the first vector: the entries of the registry the ticket's term may name (REQ-METHOD-006). */
+  readonly registry?: readonly Entry[]
   readonly attempts: number
 }
 
@@ -172,9 +173,7 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
   }
   const produced = producedBy(vector)
   const vectors = vectorsOf(graph.graph, graph.registry)
-  // Confirmed as small work: placed as small, and the user's answer of yes on the placing stands.
-  const placing = vectors.find((v) => v.first === true)
-  const small = ticket?.small === true && placing !== undefined && standing(factsOf(snapshot, placing.name).answer, placing, snapshot)?.says === "yes"
+  const top = new Set(graph.graph.vectors)
   const differs = new Set(changed(vector, snapshot))
   const own = assetOf(produced).place
   const parts = vector.holds ?? []
@@ -188,7 +187,6 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
   const alike = (a: CheckForm, b: CheckForm): boolean => a.name === b.name && a.yes === b.yes
   const shared = {
     vector: vector.name,
-    small,
     basis,
     parts: parts.map((name) => assetOf(name)),
     guarded: fenced.fixed.filter((place) => !fenced.free.some((free) => covers(free, place))),
@@ -198,9 +196,9 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
     minutes: vector.minutes ?? MINUTES,
     result: vector.result,
     checks,
-    // The checks of other vectors that apply and bear on this asset, each in its form, with that vector's own place (D96);
+    // The checks of other vectors that take part or produce a part of this asset, apply and bear on it, each in its form, with that vector's own place (D96);
     // none the vector itself declares, and each that two vectors declare alike once (REQ-METHOD-006).
-    others: vectors.filter((v) => v.name !== vector.name && applies(v, snapshot) !== "no").flatMap((v) =>
+    others: vectors.filter((v) => v.name !== vector.name && (takesPart(v, snapshot, top.has(v)) || parts.includes(v.produces ?? "")) && applies(v, snapshot) !== "no").flatMap((v) =>
       v.checks.filter((c) => bears(v, c)).map((c) => ({ name: c.name, yes: yesWhen(c.run, assetOf(producedBy(v)).place, paths), of: v.name })))
       .filter((c, i, all) => !checks.some((o) => alike(o, c)) && all.findIndex((o) => alike(o, c)) === i)
   }
@@ -222,11 +220,13 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
   }
   const facts = factsOf(snapshot, vector.name)
   const frame = vector.frames?.work
-  // The first vector has one outcome beside its declared checks: the node its ticket enters at (REQ-FLOW-004).
-  const enters: readonly Check[] = vector.first === true
-    ? [{ name: ENTERS, run: { kind: "ticket_field", field: "enters" } }]
+  // The first vector has one outcome beside its declared checks: the ticket's term composes (REQ-METHOD-006). Its term may name every entry but its own.
+  const inducting = carries(vector)
+  // The nodes a ticket may enter at: those with a place of their own (REQ-METHOD-006).
+  const placed = nodesOf(graph.graph, graph.registry).filter((n) => n.parts === undefined && n.given !== true).map((n) => n.name)
+  const composing = vector.first === true
+    ? [{ name: TERM, yes: `the ticket's field term, read from a line "- term: value", reads as a reference to an entry of the registry listed here, or a sequence of such references; it does not name ${inducting ?? "this vector's graph function"}; the field enters names one of ${placed.join(", ")}; its first entry produces that node, or an asset made of it, and the vector of that entry declares an evaluation or a decision; each entry needs only the ticket, assets in this folder and what an entry before it produces; and its last entry produces the node named by the field ends, or an asset made of it` }]
     : []
-  const allowed = [...new Set(vectors.flatMap((v) => (v.produces === undefined ? [] : [v.produces])))].filter((node) => entryOf(vectors, node).result === "yes")
   return {
     kind,
     ...shared,
@@ -235,22 +235,19 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
     write: [own, ...fenced.free],
     produce: assetOf(produced),
     needs: vector.needs.map((name) => assetOf(name, differs.has(name))),
-    checks: [
-      ...shared.checks,
-      ...enters.map((c) => ({ name: c.name, yes: `the ticket's field enters names one of ${allowed.join(", ")}` }))
-    ],
+    checks: [...shared.checks, ...composing],
     ...(facts.found === undefined ? {} : { found: facts.found }),
     ...(vector.evaluation !== undefined && standing(facts.verdict, vector, snapshot)?.says === "no" ? { findings: vector.evaluation.findings } : {}),
     ...(facts.answer?.says === "no" && facts.answer.at !== undefined ? { answer: facts.answer.at } : {}),
     ...(vector.evaluation === undefined ? {} : { judgedAgainst: vector.evaluation.against }),
     ownTicket: vector.first === true,
+    ...(vector.first === true ? { registry: graph.registry.entries.filter((e) => e.name !== inducting) } : {}),
     attempts: vector.attempts ?? ATTEMPTS
   }
 }
 
-/** What a brief says of small work: whether the ticket was confirmed as such, and for small work what the asset holds and what is a ground for no (D105). */
-export const SMALL = "- work: confirmed as small work. The asset holds what the ticket's work needs and no part the ticket does not ask for; a part it does not ask for is a ground for no."
-export const NOT_SMALL = "- work: not confirmed as small work."
+/** What every packet but the induction's says the asset holds, and what is a ground for no (REQ-ALG-007). */
+export const PROPORTION = "- work: the asset holds what the ticket's work needs and no part the ticket does not ask for; a part it does not ask for is a ground for no."
 
 /** Names joined as a person writes a list: "a, b and c". */
 const listed = (names: readonly string[]): string =>
@@ -297,7 +294,6 @@ export function lines(b: Brief): readonly string[] {
   const exclusions = `- do not read: the framework's installation, ${places.graph}, ${places.registry}, ${places.settings} and the event log; nor anything of the method${sections.length === 0 ? "" : " but the sections named in this packet"}.`
   const evidence = "- evidence: the files of this folder. The event log is no evidence."
   const run = limit === undefined ? "- run: the settings set no limit on a run." : `- run: ${limit}, as the settings set.`
-  const small = b.small ? SMALL : NOT_SMALL
   const madeOf = b.parts.map((a) => `- made of: ${asset(a)}`)
   if (b.kind === "evaluation") {
     // What each verdict means, one line each (D98).
@@ -311,7 +307,7 @@ export function lines(b: Brief): readonly string[] {
       "- cannot means: this session could not judge, and the findings say why. It stops the run for the user.",
       `- findings: write why at ${b.findings}.`,
       "- return: the session ends, and the framework reads the verdict. It stands only for the content this session judged.",
-      small, "",
+      PROPORTION, "",
       "## Subject And Basis", `- judge: ${asset(b.judge)}`, ...madeOf, ...ticket, ...basis, "",
       "## Attention Surface", ...results, ...b.against.map((a) => `- against: ${asset(a)}`), exclusions, "",
       "## Actor And Authority", write, fenced,
@@ -326,12 +322,14 @@ export function lines(b: Brief): readonly string[] {
     "## Frame", frame,
     `- evaluation: the checks below judge what this session leaves at ${b.produce.name}. Each says yes, no, or cannot where it cannot be run.`,
     "- return: the session ends, and the framework runs the checks on what it left.",
-    // The placing's own session decides whether the work is small (D101).
-    ...(b.ownTicket ? [] : [small]), "",
+    // The session that inducts the ticket chooses what its work is (REQ-METHOD-006).
+    ...(b.ownTicket ? [] : [PROPORTION]), "",
     "## Subject And Basis", `- produce: ${asset(b.produce)}`, ...madeOf, ...ticket, ...basis, "",
     "## Attention Surface",
     ...results,
     ...b.needs.map((a) => `- need: ${asset(a)}`),
+    // The registry grows with the graph, so it is one line (D88).
+    ...(b.registry === undefined ? [] : [`- registry: ${b.registry.map((e) => `${e.name} (needs ${listed(e.needs) || "nothing"}; produces ${listed(e.produces) || "nothing"}): ${e.purpose}`).join(" ")}`]),
     ...(b.found === undefined ? [] : [`- last found: ${b.found}`]),
     ...(b.findings === undefined ? [] : [`- findings of the verdict of no: ${b.findings}`]),
     ...(b.answer === undefined ? [] : [`- answer of no: ${b.answer}`]),

@@ -1,6 +1,6 @@
 /**
  * REQ-FLOW-005, a working session whose work needs a change it may not make
- * (D97). S1 runs to the specification the user accepted. S1 is small work, so
+ * (D97). S1 runs to the specification the user accepted. S1's term is the specification and then the build, so
  * the build's working session comes next (REQ-METHOD-006); it writes nothing,
  * and prints what change it needs and why, as its packet says. No evaluating
  * session is started on a build that is not there. The run stops when the

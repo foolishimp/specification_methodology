@@ -6,14 +6,15 @@
  * entry out of order, the planted breaks, and refuses each. It allows a run
  * cut off by a kill or ended by a fault, and passes over a line it cannot read
  * as an entry. The driver applies it to the log of each workspace it made,
- * before it removes the folder.
+ * before it removes the folder. Beside it, the sessions of a run are those
+ * the ticket's term denotes (REQ-METHOD-006).
  *
  * @uses C14
- * @is REQ-FLOW-007 REQ-VERIFY-003
+ * @is REQ-FLOW-007 REQ-VERIFY-003 REQ-METHOD-006
  */
 import { existsSync } from "node:fs"
 import { afterAll, describe, expect, it } from "vitest"
-import { entriesOf, isWord, refusals, RUN } from "./event_log_terms.js"
+import { entriesOf, isWord, refusals, RUN, strays, type InForce } from "./event_log_terms.js"
 import { clean, Workspace, write } from "./scenario_driver.js"
 
 afterAll(clean)
@@ -45,14 +46,14 @@ const S1: readonly string[] = [
   of("r1")("commit made"),
   of("r1")("ticket pulled"),
   of("r1")("main taken in"),
-  of("r1", "place-ticket")("session started", { kind: "work" }),
-  of("r1", "place-ticket")("session returned"),
-  of("r1", "place-ticket")("check passed"),
-  of("r1", "place-ticket")("check passed"),
-  of("r1", "place-ticket")("commit made"),
-  of("r1", "place-ticket")("user asked"),
+  of("r1", "induct-ticket")("session started", { kind: "work" }),
+  of("r1", "induct-ticket")("session returned"),
+  of("r1", "induct-ticket")("check passed"),
+  of("r1", "induct-ticket")("check passed"),
+  of("r1", "induct-ticket")("commit made"),
+  of("r1", "induct-ticket")("user asked"),
   of("r1")("run ended", { ending: "waiting" }),
-  ...answered("place-ticket"),
+  ...answered("induct-ticket"),
   of("r2")("run started"),
   of("r2")("main taken in"),
   ...stepOf("r2", "write-requirements", "user asked"),
@@ -106,11 +107,11 @@ describe("ticket item 3, the check of the event log against the flow terms", () 
 
   describe("planted breaks: one entry out of order, and the check refuses the log", () => {
     const breaks: readonly (readonly [string, number, number])[] = [
-      ["a session's return before its start", at(S1, "session returned", "r1", "place-ticket"), at(S1, "session started", "r1", "place-ticket")],
+      ["a session's return before its start", at(S1, "session returned", "r1", "induct-ticket"), at(S1, "session started", "r1", "induct-ticket")],
       ["a step's entry before its run's first main taken in", at(S1, "session started", "r2", "write-requirements"), at(S1, "main taken in", "r2")],
       ["the ticket merged before main is taken in", at(S1, "ticket merged", "r5"), at(S1, "main taken in", "r5")],
       ["a run started after its own first entry", at(S1, "run started", "r2"), at(S1, "session started", "r2", "write-requirements")],
-      ["a vector closed by an answer before the answer is written", at(S1, "vector closed", undefined, "place-ticket"), at(S1, "answer written", undefined, "place-ticket")],
+      ["a vector closed by an answer before the answer is written", at(S1, "vector closed", undefined, "induct-ticket"), at(S1, "answer written", undefined, "induct-ticket")],
       ["a check before the first session of the step it judges", at(S1, "check passed", "r2", "write-requirements"), at(S1, "session started", "r2", "write-requirements")]
     ]
     for (const [what, from, to] of breaks) {
@@ -157,7 +158,7 @@ describe("ticket item 3, the check of the event log against the flow terms", () 
     const upTo = S1.slice(0, at(S1, "session started", "r3", "write-code") + 1)
     const fault = [...upTo, of("r3", "write-code")("session returned"), of("r3")("run ended", { ending: "stopped" })]
     expect(refusals(text(fault))).toEqual([])
-    const beforeStep = [...S1.slice(0, at(S1, "answer written", undefined, "place-ticket")), of("r7")("run started"), of("r7")("run ended", { ending: "refused" })]
+    const beforeStep = [...S1.slice(0, at(S1, "answer written", undefined, "induct-ticket")), of("r7")("run started"), of("r7")("run ended", { ending: "refused" })]
     expect(refusals(text(beforeStep))).toEqual([])
   })
 
@@ -178,5 +179,63 @@ describe("ticket item 3, the check of the event log against the flow terms", () 
     write(refused.path(".stdo-builder", "local", "events.log"), text(moved(S1, at(S1, "ticket merged", "r5"), at(S1, "main taken in", "r5"))))
     expect(() => clean()).toThrow(/the flow terms refuse the event log/)
     expect(existsSync(refused.root)).toBe(false)
+  })
+})
+
+describe("REQ-METHOD-006 the sessions a run made are those the ticket's term denotes", () => {
+  const COARSE = ["write-specification", "write-build"]
+  const FINE = ["write-intent", "write-product", "write-requirements", "write-design", "write-tests", "write-code"]
+  /** The term in force: the specification and the build, but in the commit `e`, which holds the user's edit, the six one by one; nothing is known of the commit `x`. */
+  const inForce: InForce = (_ticket, commit) => (commit === "x" ? undefined : { first: "induct-ticket", order: (commit === "e" ? FINE : COARSE).map((n) => [n]), carried: true })
+  const merged = (run: string, commit: string): readonly string[] => [of(run)("run started"), of(run)("main taken in"), of(run)("commit made", { commit }), of(run)("ticket merged", { commit }), of(run)("run ended", { ending: "done" })]
+  /** A step of one session of each kind given, and its commit. */
+  const sessions = (run: string, vector: string, commit: string, kinds: readonly string[] = ["work"]): readonly string[] => {
+    const e = of(run, vector)
+    return [...kinds.flatMap((kind) => [e("session started", { kind }), e("session returned")]), e("commit made", { commit }), e("user asked")]
+  }
+  const runOf = (run: string, ...steps: readonly (readonly string[])[]): readonly string[] =>
+    [of(run)("run started"), of(run)("main taken in"), ...steps.flat(), of(run)("run ended", { ending: "waiting" })]
+  const pulled = [of("r0")("run started"), of("r0")("ticket pulled"), of("r0")("run ended", { ending: "waiting" })]
+  const four = [
+    ...pulled,
+    ...runOf("r1", sessions("r1", "induct-ticket", "a")),
+    ...runOf("r2", sessions("r2", "write-specification", "b")),
+    ...runOf("r3", sessions("r3", "write-build", "c", ["work", "evaluation", "work", "evaluation"]))
+  ]
+
+  it("allows the four sessions of S1 under its term, the build attempted twice", () => {
+    expect(strays(text(four), inForce)).toEqual([])
+  })
+  it("refuses a session on a vector the term does not name", () => {
+    const log = [...four, ...runOf("r4", sessions("r4", "write-code", "d"))]
+    expect(strays(text(log), inForce)).toEqual([`the entry ${four.length + 3}: a session on write-code for ${TICKET}, which its term does not name (write-specification, write-build)`])
+  })
+  it("refuses, within a run, a session out of the term's order", () => {
+    const log = runOf("r1", sessions("r1", "write-build", "c"), sessions("r1", "write-specification", "c"))
+    expect(strays(text(log), inForce)).toEqual([`the entry 7: a session on write-specification for ${TICKET} after one on write-build, out of its term's order`])
+  })
+  it("reads each session under the term its step's commit holds, so a term the user edited rules the sessions after it", () => {
+    expect(strays(text([...four, ...runOf("r4", sessions("r4", "write-intent", "e"))]), inForce)).toEqual([])
+  })
+  it("allows a session on an inner vector of a vector the term names, within that vector's place in its order", () => {
+    const within: InForce = () => ({ first: "induct-ticket", order: [["make-plan"], ["make-text", "write-draft", "polish-draft"]] })
+    const log = runOf("r1", sessions("r1", "make-plan", "a"), sessions("r1", "write-draft", "b"), sessions("r1", "polish-draft", "c"), sessions("r1", "make-text", "d", ["evaluation"]))
+    expect(strays(text(log), within)).toEqual([])
+  })
+  it("allows a ticket merged once a session ran on each vector its term names", () => {
+    expect(strays(text([...four, ...merged("r4", "m")]), inForce)).toEqual([])
+  })
+  it("refuses a ticket merged with a vector of its term on which no session ran", () => {
+    const log = [...pulled, ...runOf("r1", sessions("r1", "induct-ticket", "a")), ...runOf("r2", sessions("r2", "write-specification", "b")), ...merged("r3", "m")]
+    expect(strays(text(log), inForce)).toEqual([`the entry ${log.length - 1}: ${TICKET} was merged, and no session ran on write-build, which its term names`])
+    // A log that does not hold the ticket's pull, such as one the user deleted part way (S3), does not hold all its sessions.
+    expect(strays(text(log.slice(pulled.length)), inForce)).toEqual([])
+  })
+  it("asks nothing of the sessions of a ticket that takes the default, such as the simplest ticket", () => {
+    const simplest: InForce = () => ({ order: FINE.map((n) => [n]) })
+    expect(strays(text([...runOf("r1", sessions("r1", "write-code", "a")), ...merged("r2", "m")]), simplest)).toEqual([])
+  })
+  it("passes over a session whose term cannot be known", () => {
+    expect(strays(text(runOf("r1", sessions("r1", "write-code", "x"))), inForce)).toEqual([])
   })
 })

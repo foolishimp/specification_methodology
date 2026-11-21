@@ -20,7 +20,7 @@
 import { rmSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
-import { build, clean, fixturesLike, methodGraph, placesIn, S1_FIXTURES, s1Whole, testsPass, ticketFields, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
+import { build, clean, fixturesLike, inducted, methodGraph, ONE_BY_ONE, placesIn, S1_FIXTURES, s1Whole, testsPass, ticketFields, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
 
 const REQUIRED = "When Hello is given an argument, it is to refuse it: say on standard error that it takes none, and exit with code 2."
 const FAULT = "Hello is reported to print the greeting without its comma when it is run from another folder. The requirements already say it prints hello, world."
@@ -40,13 +40,12 @@ standard error that it takes no arguments, and exits with code 2.
 const CODE = "#!/bin/sh\n# Hello. Carries out REQ-HELLO-001 and REQ-HELLO-002.\nif [ \"$#\" -gt 0 ]; then echo 'hello takes no arguments' >&2; exit 2; fi\nprintf 'hello, world\\n'\n"
 const FIXED = "#!/bin/sh\n# Hello. Carries out REQ-HELLO-001 and REQ-HELLO-002. It reads no file, so it prints the same from any folder.\nif [ \"$#\" -gt 0 ]; then echo 'hello takes no arguments' >&2; exit 2; fi\nprintf 'hello, world\\n'\n"
 
-// The tickets are placed as not small work, so S4 takes the vectors one by one; small work is in `small_work.scenario.test.ts` (REQ-METHOD-006).
-const placed = (kind: string, klass: string, enters: string) => `\n- kind: ${kind}\n- class: ${klass}\n- enters: ${enters}\n- small: no\n`
+// The tickets are inducted with terms of the single-asset graph functions, so S4 takes the vectors one by one; the specification and the build are in `induction.scenario.test.ts` (REQ-METHOD-006).
 
 /** The first ticket: a second requirement, and the design, tests and code that meet it. */
 const requiredFixtures = () =>
   fixturesLike((f) => {
-    write(join(f, "place-ticket", "work", "append"), placed("feature", "requirement_reprice", "requirements"))
+    write(join(f, "induct-ticket", "work", "append"), inducted({ kind: "feature", klass: "requirement_reprice", enters: "requirements", ends: "code", scope: "the greeting", term: ONE_BY_ONE.slice(2) }))
     write(join(f, "write-requirements", "work", "files", "specification", "requirements", "HELLO.md"), HELLO_MD)
     write(join(f, "write-design", "work", "files", "build_tenants", "main", "design", "DESIGN.md"), "# Design\n\nREQ-HELLO-001 is met by one POSIX shell script, `code/hello.sh`, which prints\nthe line with `printf` and ends, so the shell exits with code 0. REQ-HELLO-002\nis met by a test of the number of arguments before anything is printed.\n")
     write(join(f, "write-tests", "work", "files", "build_tenants", "main", "tests", "arguments.test.sh"), "#!/bin/sh\n# REQ-HELLO-002: run with an argument, the program prints nothing on standard output and exits with code 2.\nout=$(sh ../code/hello.sh extra 2>/dev/null)\ncode=$?\n[ \"$code\" -eq 2 ] || { echo \"exit code $code, not 2\"; exit 1; }\n[ -z \"$out\" ] || { echo \"printed '$out'\"; exit 1; }\n")
@@ -55,16 +54,16 @@ const requiredFixtures = () =>
 
 /** Only these vectors and kinds have fixed files: any other session fails. */
 const only = (keep: readonly string[]) => (f: string) => {
-  for (const vector of ["place-ticket", "write-specification", "write-build", "write-intent", "write-product", "write-requirements", "write-design", "write-tests", "write-code"]) {
+  for (const vector of ["induct-ticket", "write-specification", "write-build", "write-intent", "write-product", "write-requirements", "write-design", "write-tests", "write-code"]) {
     for (const kind of ["work", "evaluation"]) if (!keep.includes(`${vector}/${kind}`)) rmSync(join(f, vector, kind), { recursive: true, force: true })
   }
 }
 
-/** The second ticket: the placing at the code, and the code alone. */
+/** The second ticket: the induction at the code, and the code alone. */
 const faultFixtures = () =>
   fixturesLike((f) => {
-    only(["place-ticket/work", "write-code/work", "write-code/evaluation"])(f)
-    write(join(f, "place-ticket", "work", "append"), placed("bug", "realization_refactor", "code"))
+    only(["induct-ticket/work", "write-code/work", "write-code/evaluation"])(f)
+    write(join(f, "induct-ticket", "work", "append"), inducted({ kind: "bug", klass: "realization_refactor", enters: "code", ends: "code", scope: "the greeting's code", term: ["write-code"] }))
     write(join(f, "write-code", "work", "files", "build_tenants", "main", "code", "hello.sh"), FIXED)
   })
 
@@ -182,15 +181,15 @@ describe("S4 Three changes: to what is required, a fault in the code, and one by
   it("the first entered at the requirements, which the user accepted again", () => {
     expect(ticketFields(ws.git(["show", `main:.ai-workspace/tickets/completed/${ticket1}.md`])).get("enters")).toBe("requirements")
     const asked = log.filter((e) => e.event === "user asked" && e.ticket === ticket1).map((e) => e.vector)
-    expect(asked).toEqual(["place-ticket", "write-requirements", "write-code"])
+    expect(asked).toEqual(["induct-ticket", "write-requirements", "write-code"])
     expect(log.some((e) => e.event === "answer written" && e.ticket === ticket1 && e.vector === "write-requirements" && e.result === "yes")).toBe(true)
   })
 
-  it("for the first, working sessions were started only on vectors that depend on the requirements, beside the placing", () => {
+  it("for the first, working sessions were started only on vectors that depend on the requirements, beside the induction", () => {
     const worked = new Set(sessions(log, ticket1, "work").map((e) => e.vector))
-    expect([...worked].sort()).toEqual(["place-ticket", "write-code", "write-design", "write-requirements", "write-tests"])
+    expect([...worked].sort()).toEqual(["induct-ticket", "write-code", "write-design", "write-requirements", "write-tests"])
     const dependents = dependentsOf("requirements")
-    for (const v of worked) if (v !== "place-ticket") expect(dependents, v).toContain(v)
+    for (const v of worked) if (v !== "induct-ticket") expect(dependents, v).toContain(v)
   })
 
   it("for the first, every other asset is byte-identical", () => {
@@ -203,7 +202,7 @@ describe("S4 Three changes: to what is required, a fault in the code, and one by
     expect(ticketFields(ws.git(["show", `main:.ai-workspace/tickets/completed/${ticket2}.md`])).get("enters")).toBe("code")
     const on = new Set(sessions(log, ticket2).map((e) => e.vector))
     for (const v of ["write-intent", "write-product", "write-requirements", "write-design"]) expect(on.has(v), v).toBe(false)
-    expect([...on].sort()).toEqual(["place-ticket", "write-code"])
+    expect([...on].sort()).toEqual(["induct-ticket", "write-code"])
     for (const a of ["intent", "product", "requirements", "design"] as const) expect(ids.afterSecond[a], a).toBe(ids.afterFirst[a])
     expect(changedFrom(ids.afterFirst, ids.afterSecond)).toEqual(["code"])
   })

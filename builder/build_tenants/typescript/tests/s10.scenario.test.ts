@@ -6,7 +6,7 @@
  * comment, as a new session's would (D41).
  *
  * Beside it, REQ-PARAM-003's acceptance: a run the settings limit to three
- * sessions ends as stopped after the third. S1 is small work (REQ-METHOD-006),
+ * sessions ends as stopped after the third. S1's term is the specification and then the build (REQ-METHOD-006),
  * so the run writes the build, its evaluation says no, and the build is
  * written again: the third session.
  *

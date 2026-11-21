@@ -1,6 +1,6 @@
 /**
  * Scenario S5, a step that does not close: S1 under way with a stand-in whose
- * code step returns code that fails the tests. S1 is small work, so the code
+ * code step returns code that fails the tests. S1's term is the specification and then the build, so the code
  * is written in the build's step (REQ-METHOD-006). The user starts a run and,
  * when it ends, asks where the work stands.
  *
@@ -49,7 +49,7 @@ describe("S5 A step that does not close", () => {
   })
 
   it("no session wrote a ticket", () => {
-    const placed = readFileSync(join(S1_FIXTURES, "place-ticket", "work", "append"), "utf8")
+    const placed = readFileSync(join(S1_FIXTURES, "induct-ticket", "work", "append"), "utf8")
     expect(ws.read(".stdo-builder", "local", "checkouts", ticket, ".ai-workspace", "tickets", "active", `${ticket}.md`)).toBe(`${S1_TICKET}\n${placed}`)
     const tickets = ws.git(["-C", ws.checkout(ticket), "ls-files", ".ai-workspace"]).trim().split("\n")
     expect(tickets).toEqual([`.ai-workspace/tickets/active/${ticket}.md`])

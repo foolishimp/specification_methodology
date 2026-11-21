@@ -25,35 +25,38 @@ Acceptance:
 
 From: product definition, "Product boundary"; intent, purpose.
 
-### REQ-METHOD-002 The first vector for a ticket says what the method requires
+### REQ-METHOD-002 The first vector for a ticket inducts it
 
 The method's graph declares the first vector for a ticket (REQ-FLOW-004). Its
-session adds to the ticket what the method requires it to say of the change: its
-kind, its class, and the node at which it enters, which is the method's
-re-entry point. The frame of its session names the file and the section of
-the method release that state the kinds of ticket and the classes of change.
+session inducts the ticket: it adds to the ticket the method's triage of the
+change and the term that carries the work out (REQ-METHOD-006). The triage
+gives the change's kind, its class, the node at which the work enters, which
+is the method's re-entry point and the highest asset the change reaches, the
+node at which it ends, and how much of the system it touches. The frame of
+the session names the file and the section of the method release that state
+the kinds of ticket, the classes of change and the triage.
 
 Acceptance:
 
-- After the first step for a ticket, the ticket holds each of the three.
-- The file and the section the frame names for the kind and for the class
-  are there in the method release the product selects.
+- After the first step for a ticket, the ticket holds each of the five and
+  the term.
+- The file and the section the frame names for the kind, the class and the
+  triage are there in the method release the product selects.
 
 From: product definition, the term "Ticket"; intent, purpose, "specification,
 ticketing, design and outcome-driven development".
 
 ### REQ-METHOD-003 What is wanted is agreed before it is designed
 
-The vectors that produce the intent, the product definition and the
-requirements each end in a decision by the user. For work confirmed as small
-(REQ-FLOW-004), the user is asked once, after the specification is written
-(REQ-METHOD-006), and that answer is given on all three. No vector that
-produces a design runs before the user has accepted the requirements.
+Each graph function that writes the intent, the product definition or the
+requirements ends in a decision by the user: once for the three, where one
+writes them all, or once for each. No graph function that writes a design runs
+before the user has accepted the requirements.
 
 Acceptance:
 
-- A run of a new governed product that is not small work waits for the user at
-  each of the three.
+- A ticket whose term names the intent, the product definition and the
+  requirements one by one waits for the user at each of the three.
 - In scenario S1, where no vector fails and the user says yes each time, the
   user is asked three times: to confirm the ticket, to accept the
   specification and to accept the built product.
@@ -63,18 +66,20 @@ designed, and designed before it is built"; product definition, "Ask".
 
 ### REQ-METHOD-004 The author of an asset is never its only judge
 
-The tests are written from the accepted requirements, in a vector of their own,
-before the vector that produces the code. They exercise the product from end to
-end, as a user of it would. The design, the tests and the built product are
-each evaluated against the accepted requirements. The vector that produces the
-code ends in a decision by the user, who accepts the built product against the
-requirements. Small work is the exception: one session writes the design, the
-tests and the code, and one evaluation judges them (REQ-METHOD-006).
+The tests are written from the accepted requirements and exercise the product
+from end to end, as a user of it would. The design, the tests and the built
+product are each judged against the accepted requirements by an evaluation,
+which did not write them. The user accepts the built product against the
+requirements. Where the tests are written by a graph function of their own, it
+runs before the one that writes the code, and the tests are evaluated before
+the code is written. Where one graph function writes the design, the tests and
+the code, one evaluation judges the three (REQ-METHOD-006).
 
 Acceptance:
 
-- For work not confirmed as small, the vector that produces the code does not
-  run before the tests exist and have been evaluated.
+- In a term that names the tests and the code each on its own, the vector
+  that produces the code does not run before the tests exist and have been
+  evaluated.
 - The vector that produces the tests does not name the code among the assets
   it needs.
 - A run does not end as done before the user's last decision is recorded.
@@ -111,13 +116,20 @@ Acceptance:
 From: product definition, "Build", "until the two agree"; the method's rule
 that requirements are traced into the design, the tests and the code.
 
-### REQ-METHOD-006 Small work takes four sessions
+### REQ-METHOD-006 Induction chooses the graph functions
 
-Work confirmed as small (REQ-FLOW-004) is carried out by two graph functions
-of the registry of its own, one step each, after the placing:
+Induction is the first step for a ticket (REQ-METHOD-002). From its triage it
+chooses the graph functions of the registry that carry the work out, in
+proportion to the work, and writes them on the ticket as one term
+(REQ-GRAPH-001): a reference to an entry of the registry, or a sequence of
+such references, in the order the work is done. The registry gives, for each
+entry, what it needs, what it produces and when it fits (REQ-GRAPH-005).
 
-1. **The specification.** One working session writes whichever of the intent,
-   the product definition and the requirements the ticket's node opens. The
+Beside the six graph functions that each write one asset, the method's
+registry holds two that each write an asset made of parts (REQ-GRAPH-003):
+
+1. **The specification.** One working session writes the intent, the
+   product definition and the requirements, from the ticket's node down. The
    user's one decision follows (REQ-METHOD-003). There is no evaluation.
 2. **The build.** One working session writes the design, the tests and the
    code. The checks of all three run on what it leaves. One evaluating
@@ -125,48 +137,62 @@ of the registry of its own, one step each, after the placing:
    requirements, with one verdict. The user's decision on the built product
    follows.
 
-Each step produces one asset, made of the assets it writes (REQ-GRAPH-003).
-The method's graph declares the two steps before the six vectors of
-REQ-METHOD-003 and REQ-METHOD-004, and they apply only where the work is
-small. A small ticket enters by the step whose asset holds its node, so one
-that enters at the design, the tests or the code starts no session on the
-specification. A step's session may write the whole of its asset: in
-confirming the work as small, the user accepts that this may reach above the
-ticket's node.
+The two fit work whose whole specification, and whose whole build, a person
+accepts at once, such as a new product of a few commands. The six fit work too
+large for one decision, and a change to one asset alone.
 
-What closes a step closes the six vectors of its parts with it. The user's
-answer is written also as the answer of each of them that declares a
-decision, and a verdict of yes as the verdict of each that declares an
-evaluation, each for the content that vector's own answer or verdict stands
-for (REQ-ALG-004). So, where every part is there, no session is started on
-the six, and on main, where there is no ticket, they are closed.
+A term composes where each name is in the registry and is carried out by one
+vector of the governing graph, or names a term that composes; it does not
+name the first vector's own graph function; its first entry produces the node
+at which the work enters, or an asset made of it; each entry needs only the
+ticket, assets in the workspace and what an entry before it produces; and its
+last entry produces the node at which the work ends, or an asset made of it.
+The framework reads the term through the graph language's constructors and
+checks that it composes, beside the first vector's own checks. A term that does
+not compose is a no, with what was found (REQ-ALG-004).
 
-What is given up: the session that writes the code also writes the tests, so
-the tests are not judged before the code is written against them. The one
-evaluation therefore judges, among its grounds, whether the tests exercise
-the product as a user would and were not bent to fit the code.
+A run carries out the confirmed term: the vectors it names take part, in its
+order, and no other (REQ-ALG-006). The simplest ticket is not inducted, and is
+built by the six.
 
-A ticket placed as small that turns out not to be goes back when the user
-says no to the placing, or edits the ticket: the placing is then asked again
-(REQ-FLOW-004).
+What closes the specification or the build closes the vectors of its parts
+with it. The user's answer is written also as the answer of each of them that
+declares a decision, and a verdict of yes as the verdict of each that declares
+an evaluation, each for the content that vector's own answer or verdict stands
+for (REQ-ALG-004). So on main they are closed.
+
+What the build gives up: the session that writes the code also writes the
+tests, so the tests are not judged before the code is written against them.
+The one evaluation therefore judges, among its grounds, whether the tests
+exercise the product as a user would and were not bent to fit the code.
+
+A term that turns out wrong goes back when the user says no to the induction,
+or edits the ticket: the ticket is then inducted again (REQ-FLOW-004).
 
 Acceptance:
 
-- In scenario S1, where no vector fails and the user says yes each time, four
-  sessions are started: the placing, the specification, the build and its
-  evaluation. Every check of the design, the tests and the code passes, and a
-  run started after the merge is refused, with nothing to build.
-- A ticket not confirmed as small starts no session on either step.
+- In scenario S1, where no vector fails and the user says yes each time, the
+  term is the specification and then the build, and four sessions are
+  started: the induction, the specification, the build and its evaluation.
+  Every check of the design, the tests and the code passes, and a run started
+  after the merge is refused, with nothing to build.
+- A term of the six, one by one, starts one session on each and none on the
+  specification or the build.
+- A term that ends at the specification starts no session after it. The
+  ticket is done, and the next run builds what is missing.
 - The evaluation of the build says no: the next working session on the build
   is told where the findings are.
-- Small work that enters at the design starts no session on the
+- A term of the build alone, entering at the design, starts no session on the
   specification.
-- The user edits a ticket confirmed as small to say it is not: the next run
-  asks the user to confirm the placing again, and the run after it starts its
-  next session on one of the six vectors.
+- The user edits the ticket's term: the next run asks the user to confirm the
+  induction again, and the run after it works by the new term.
+- A term whose first entry does not produce the node at which the work enters
+  does not compose: the induction does not close, and the run stops on it,
+  saying why.
 - Both packets of the build name the design, the tests and the code and every
   check of each. The working one lets its session write all three, and the
   evaluating one names, among the results, the ground on the tests above.
 
-From: product definition, "Ask", "whether it is small work", and the terms
-"Step" and "Registry"; the method's REFERENCE_FRAME standard, RF-017.
+From: product definition, "Ask", "at which node it enters the graph and
+whether it is small work", and the terms "Step" and "Registry"; the method's
+REFERENCE_FRAME standard, RF-017.

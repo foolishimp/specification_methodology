@@ -92,7 +92,7 @@ describe("a fault ends the run as one of the four endings (QA-13)", () => {
 
   it("with the lock removed, a run started again goes on", () => {
     expect(again.code, again.out).toBe(0)
-    expect(again.out).toContain("waits for your answer on place-ticket")
+    expect(again.out).toContain("waits for your answer on induct-ticket")
   })
 })
 

@@ -5,7 +5,7 @@
  * product that a test builds, under a family S1's requirements do not have.
  * In three workspaces the user sets up, puts the method's graph back in place
  * with one change to the tests' check, and goes through S1 to the code, which
- * S1, as small work, writes in the build's step with the tests:
+ * S1, by its term, writes in the build's step with the tests:
  *
  * - the check declares the sample product's family to be another product's:
  *   the sample's names do not make it say no, and the build waits only for
@@ -75,7 +75,7 @@ async function s1ToCode(cli: string, fixtures: string, others: readonly string[]
   return { check: changed.name, said, last, log: ws.log() }
 }
 
-// S1 is small work: the tests are written and checked in the build's step (REQ-METHOD-006).
+// S1's term is the specification and then the build: the tests are written and checked in the build's step (REQ-METHOD-006).
 const ofTheCheck = (c: Case, event: string): readonly LogEntry[] => c.log.filter((e) => e.event === event && e.vector === "write-build" && e.check === c.check)
 const vectorEvents = (c: Case, event: string): readonly LogEntry[] => c.log.filter((e) => e.event === event && e.vector === "write-build")
 

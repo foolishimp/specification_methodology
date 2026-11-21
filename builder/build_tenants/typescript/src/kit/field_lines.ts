@@ -8,7 +8,7 @@
 /**
  * The field lines of a text: each line of the form `- name: value` or
  * `name: value`, where the name is a word. The last line for a name gives its
- * value, so a ticket placed again reads as its last placing. Every other line
+ * value, so a ticket inducted again reads as its last induction. Every other line
  * is the text's own and is read as nothing.
  */
 export function fieldsOf(written: string): ReadonlyMap<string, string> {

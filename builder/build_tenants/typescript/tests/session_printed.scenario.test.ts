@@ -1,7 +1,7 @@
 /**
  * Item 3 of the ticket `261120-9636-findings-of-the-first-use-on-itself`: what
  * a failed session printed is kept. The user sets up, writes S1's ticket and
- * starts a run. The stand-in's working session on the placing prints a line
+ * starts a run. The stand-in's working session on the induction prints a line
  * and fails, at every attempt, so the run ends. The run names where what that
  * session printed is kept. The line is there, in the workspace, and is neither
  * in the event log nor in the history.
@@ -36,9 +36,9 @@ const filesNamed = (words: string, root: string): string[] =>
 beforeAll(async () => {
   const fixtures = fixturesLike((f) => {
     // The session writes nothing, so each attempt is a new session and each fails.
-    rmSync(join(f, "place-ticket", "work", "append"))
-    write(join(f, "place-ticket", "work", "print"), `${LINE}\n`)
-    write(join(f, "place-ticket", "work", "fails"), "")
+    rmSync(join(f, "induct-ticket", "work", "append"))
+    write(join(f, "induct-ticket", "work", "print"), `${LINE}\n`)
+    write(join(f, "induct-ticket", "work", "fails"), "")
   })
   ws = new Workspace(build())
   await ws.setup()
@@ -52,10 +52,10 @@ beforeAll(async () => {
 afterAll(clean)
 
 describe("what a failed session printed is kept (the ticket's item 3)", () => {
-  it("the session on the placing failed, and the run ended", () => {
+  it("the session on the induction failed, and the run ended", () => {
     expect(ticket).not.toBe("")
-    expect(log.filter((e) => e.event === "session failed").map((e) => e.vector)).toContain("place-ticket")
-    expect(log.filter((e) => e.event === "session returned" && e.vector === "place-ticket")).toEqual([])
+    expect(log.filter((e) => e.event === "session failed").map((e) => e.vector)).toContain("induct-ticket")
+    expect(log.filter((e) => e.event === "session returned" && e.vector === "induct-ticket")).toEqual([])
     const ended = log.filter((e) => e.event === "run ended")
     expect(ended, ran.out).toHaveLength(1)
     expect(ended[0]?.ending).toBe("stopped")

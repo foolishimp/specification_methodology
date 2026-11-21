@@ -147,7 +147,7 @@ Tests REQ-FLOW-009, which is deferred.
   with a reason, starts a run and confirms. After accepting the requirements,
   edits the ticket on main and starts a run. Confirms, then deletes the
   ticket and starts a run.
-- At the end: after the no, the ticket was placed again, and what was added
+- At the end: after the no, the ticket was inducted again, and what was added
   to it answers the reason. After the edit, the user was asked to confirm again, and
   the requirements were built again. After the ticket was deleted, the run was
   refused with nothing to build. Main is as S1 left it, apart from the board.

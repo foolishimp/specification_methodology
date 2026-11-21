@@ -207,10 +207,12 @@ describe("C14 lossless encoding", () => {
     const got = read(shape, write(shape, value))
     expect(got).toEqual({ value })
   })
-  it("QA-10: a ticket placed again gives the fields of its last placing", () => {
-    const placedTwice = "Hello is a command.\n\n- kind: feature\n- small: yes\n\n- kind: feature\n- small: no\n"
-    expect(fieldsOf(placedTwice).get("small")).toBe("no")
-    expect(fieldsOf(placedTwice).get("kind")).toBe("feature")
+  it("QA-10: a ticket inducted again gives the fields of its last induction, a term in the written form among them", () => {
+    const term = '{"term": "sequence", "terms": [{"term": "reference", "name": "write-code"}]}'
+    const inductedTwice = `Hello is a command.\n\n- kind: feature\n- enters: intent\n\n- kind: feature\n- enters: code\n- term: ${term}\n`
+    expect(fieldsOf(inductedTwice).get("enters")).toBe("code")
+    expect(fieldsOf(inductedTwice).get("kind")).toBe("feature")
+    expect(fieldsOf(inductedTwice).get("term")).toBe(term)
   })
   it("law: one value has one written form", () => {
     const one = write(shape, { name: "x", kind: "a", tags: [], times: 1 })
