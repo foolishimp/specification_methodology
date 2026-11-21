@@ -71,20 +71,23 @@ export function temporary(prefix: string): string {
 /**
  * The term in force for a ticket of the workspace at `root`, in a commit: from
  * the ticket's text in that commit, read by the workspace's own graph, as
- * `gather` reads it (REQ-ALG-006). None where the graph is not well formed or
- * the commit holds no such ticket.
+ * `gather` reads it (REQ-ALG-006). None where the commit holds no such
+ * ticket. Where the workspace's graph does not read, the check fails at the
+ * first session it is asked of, since no session could then be checked.
  */
 export function inForceAt(root: string): InForce {
   const own = (...path: string[]): string => readFileSync(join(root, ...path), "utf8")
   let graph: WellFormed | undefined
+  let why = ""
   try {
     const v = well_formed(own(".stdo-builder", "graph.json"), own(".stdo-builder", "registry.json"), placesNamedIn(own("stdo_hello.json")))
-    graph = "yes" in v ? v.yes : undefined
-  } catch {
-    graph = undefined
+    if ("yes" in v) graph = v.yes
+    else why = v.no.map((r) => `${r.where}: ${r.says}`).join("; ")
+  } catch (e) {
+    why = String(e)
   }
   return (ticket, commit) => {
-    if (graph === undefined) return undefined
+    if (graph === undefined) throw new Error(`the graph of the workspace at ${root} does not read, so its sessions cannot be checked: ${why}`)
     const text = ["active", "completed"].map((lane) => {
       try {
         return execFileSync("git", ["-C", root, "show", `${commit}:.ai-workspace/tickets/${lane}/${ticket}.md`], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] })
@@ -96,12 +99,13 @@ export function inForceAt(root: string): InForce {
     const fields = fieldsOf(text)
     const g = graph
     const first = g.graph.vectors.find((v) => v.first === true)?.name
-    const term = fields.get("simplest") === "yes" ? undefined : termOf(g, fields.get("term"))
+    const simplest = fields.get("simplest") === "yes"
+    const term = simplest ? undefined : termOf(g, fields.get("term"))
     // The term in force, as `takesPart` reads it: the ticket's, or the default (REQ-ALG-006).
     const names = inForce(g, { identities: new Map(), ticket: term === undefined ? "simplest" : { path: "", identity: "", term }, vectors: new Map() })
     // Each vector with the vectors of the inner workflows it holds, stepped on within it (REQ-ALG-006).
     const order = names.map((name) => [name, ...g.graph.vectors.filter((v) => v.name === name).flatMap((v) => vectorsOf(v.function, g.registry).map((x) => x.name))])
-    return { ...(first === undefined ? {} : { first }), order }
+    return { ...(first === undefined ? {} : { first }), simplest, order }
   }
 }
 

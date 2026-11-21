@@ -128,7 +128,8 @@ describe("REQ-METHOD-003 what is wanted is agreed before it is designed", () => 
 })
 
 describe("REQ-METHOD-004 the author of an asset is never its only judge", () => {
-  it("the vector that writes the tests starts from a state that holds the requirements and not the code", () => {
+  it("acceptance: the vector that writes the tests runs from the design, a state that holds the accepted requirements: the code is not among what it rests on", () => {
+    expect(ends("write-tests")[0]).toBe("design")
     expect(placedOf(method, vector("write-tests")).rests).not.toContain("code")
     expect(placedOf(method, vector("write-tests")).rests).toContain("requirements")
   })

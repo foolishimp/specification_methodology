@@ -79,6 +79,47 @@
       "expect": "write-build"
     },
     {
+      "covers": ["REQ-ALG-006 law 2"],
+      "says": "A built product whose requirements were changed by hand, and a ticket confirmed at the requirements with the term write-requirements ; write-build: both are open, and next is write-requirements, by the term's order, though the graph declares write-build before it.",
+      "given": {
+        "fixture": "method",
+        "snapshot": {
+          "identities": { "intent": "i1", "product": "p1", "requirements": "r2", "design": "d1", "tests": "s1", "code": "c1" },
+          "ticket": { "path": "tickets/active/261121-c.md", "identity": "t2", "asked": "a2", "enters": "requirements", "term": ["write-requirements", "write-build"] },
+          "vectors": {
+            "induct-ticket": {
+              "checks": { "the ticket says its kind": "yes", "the ticket says its class": "yes", "the ticket says where it enters": "yes", "the ticket says where it ends": "yes", "the ticket says how much it touches": "yes", "the ticket says its term": "yes", "the user's words are kept": "yes" },
+              "composes": "yes",
+              "answer": { "says": "yes", "on": { "the ticket": "t2" } }
+            },
+            "write-specification": { "checks": { "the intent, the product definition and the requirements are there": "yes" }, "answer": { "says": "yes", "on": { "the ticket": "t1", "intent": "i1", "product": "p1", "requirements": "r1" } } },
+            "write-build": {
+              "checks": { "the design, the tests and the code are there": "yes", "the design names every requirement and no other": "yes", "the tests name every requirement and no other": "yes", "the tests pass": "yes", "the code names every requirement and no other": "yes" },
+              "verdict": { "says": "yes", "on": { "requirements": "r1", "intent": "i1", "product": "p1", "design": "d1", "tests": "s1", "code": "c1" } },
+              "answer": { "says": "yes", "on": { "requirements": "r1", "intent": "i1", "product": "p1", "design": "d1", "tests": "s1", "code": "c1" } }
+            },
+            "write-intent": { "checks": { "the intent is there": "yes" }, "answer": { "says": "yes", "on": { "intent": "i1" } } },
+            "write-product": { "checks": { "the product definition is there": "yes" }, "answer": { "says": "yes", "on": { "product": "p1", "intent": "i1" } } },
+            "write-requirements": { "checks": { "the requirements are there": "yes" }, "answer": { "says": "yes", "on": { "requirements": "r1", "intent": "i1", "product": "p1" } } },
+            "write-design": {
+              "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" },
+              "verdict": { "says": "yes", "on": { "design": "d1", "requirements": "r1", "intent": "i1", "product": "p1" } }
+            },
+            "write-tests": {
+              "checks": { "the tests are there": "yes", "the tests name every requirement and no other": "yes" },
+              "verdict": { "says": "yes", "on": { "tests": "s1", "requirements": "r1", "intent": "i1", "product": "p1", "design": "d1" } }
+            },
+            "write-code": {
+              "checks": { "the code is there": "yes", "the tests pass": "yes", "the code names every requirement and no other": "yes" },
+              "verdict": { "says": "yes", "on": { "code": "c1", "requirements": "r1", "design": "d1", "tests": "s1", "intent": "i1", "product": "p1" } },
+              "answer": { "says": "yes", "on": { "code": "c1", "requirements": "r1", "design": "d1", "tests": "s1", "intent": "i1", "product": "p1" } }
+            }
+          }
+        }
+      },
+      "expect": "write-requirements"
+    },
+    {
       "covers": [],
       "says": "A new ticket, not yet inducted: the first vector is next before any other, though nothing is built.",
       "given": {

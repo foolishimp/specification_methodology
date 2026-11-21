@@ -237,10 +237,11 @@ describe("REQ-METHOD-006 the sessions a run made are those the ticket's term den
     expect(refusals(text(log))).toEqual([])
     expect(strays(text(log), term)).toEqual([])
   })
-  it("holds the simplest ticket's sessions to the default's names and order, as any ticket's", () => {
-    const simplest: InForce = () => ({ order: FINE.map((n) => [n]) })
+  it("holds the simplest ticket's sessions to the default's names and order, as any ticket's, and refuses an induction session for it", () => {
+    const simplest: InForce = () => ({ first: "induct-ticket", simplest: true, order: FINE.map((n) => [n]) })
     expect(strays(text([...runOf("r1", sessions("r1", "write-code", "a")), ...merged("r2", "m")]), simplest)).toEqual([])
     expect(strays(text(runOf("r1", sessions("r1", "write-code", "a"), sessions("r1", "write-design", "b"))), simplest)).toEqual([`the entry 7: a session on write-design for ${TICKET} after one on write-code, out of its term's order`])
+    expect(strays(text(runOf("r1", sessions("r1", "induct-ticket", "a"), sessions("r1", "write-code", "b"))), simplest)).toEqual([`the entry 3: a session on induct-ticket for ${TICKET}, the simplest ticket, which is never inducted`])
   })
   it("passes over a session whose term cannot be known", () => {
     expect(strays(text(runOf("r1", sessions("r1", "write-code", "x"))), inForce)).toEqual([])

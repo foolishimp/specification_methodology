@@ -57,7 +57,7 @@ export interface BranchTicket {
   readonly term?: readonly string[]
   /** The identity of the ticket without its term lines (ASKED). */
   readonly asked?: string
-  /** The stretch of the induction entry of the term the run has reached, or whose place a new term is taking (REQ-METHOD-006). */
+  /** The stretch of the induction entry of the term the run has reached, or whose place the session bound to it is filling (REQ-METHOD-006). Kept in the record of the reading, it says the next reading that a change to the ticket it finds is that session's, where the ticket is as this reading found it (REQ-FLOW-004). */
   readonly inducting?: { readonly enters: string; readonly ends: string }
 }
 

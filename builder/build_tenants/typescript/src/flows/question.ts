@@ -40,9 +40,12 @@ import { answerPath, at, boardOf, checkoutOf, holdOf, keep, nodes, open, openWor
  * The question, in plain words: what is being decided, what it rests on and
  * what follows from each answer. The work on a ticket lies in its checkout,
  * so where `checkout` names the ticket each path is given from the
- * workspace's folder, as the user opens it.
+ * workspace's folder, as the user opens it. `overturned` is what the
+ * induction's checks found where the user changed the ticket after confirming
+ * it and it no longer passed them, so the induction ran again: the question
+ * says so (REQ-FLOW-004).
  */
-export function questionFor(ws: Workspace, v: Vector, s: Snapshot, ticketText: string, checkout?: string): string {
+export function questionFor(ws: Workspace, v: Vector, s: Snapshot, ticketText: string, checkout?: string, overturned?: string): string {
   const places = new Map(nodes(ws).map((n) => [n.name, { ...n, place: pathsOf(n).map((p) => seenFrom(checkout, p)).join(", ") }]))
   const ticket = s.ticket === "simplest" ? undefined : s.ticket
   if (v.first === true) {
@@ -53,6 +56,7 @@ export function questionFor(ws: Workspace, v: Vector, s: Snapshot, ticketText: s
       `Is the ticket inducted as you want it? Its file is ${ticket === undefined ? "the ticket" : seenFrom(checkout, ticket.path)}.`,
       `It says it is of kind ${f.get("kind") ?? "not given"} and class ${f.get("class") ?? "not given"}, that the work enters at ${f.get("enters") ?? "no node"} and ends at ${f.get("ends") ?? "no node"}, and that it touches ${f.get("scope") ?? "what it does not say"}.`,
       ...(stretch === undefined ? [] : [`In the place of the induction entry over ${stretch.enters} to ${stretch.ends}, which you confirmed before, it names the work from ${stretch.enters} to ${stretch.ends}.`]),
+      ...(overturned === undefined ? [] : [`The ticket changed after you confirmed it, and did not pass the induction's checks: ${overturned}. The induction ran again on the ticket as it now is.`]),
       `It is to be carried out by ${term.length === 0 ? "no graph function" : term.join(", then ")}, one step each.`,
       "It rests on your words in the ticket, which are kept as you wrote them.",
       `Yes: the work is built by ${term.length === 1 ? "that step" : "those steps"}, in that order, and by no other.`,

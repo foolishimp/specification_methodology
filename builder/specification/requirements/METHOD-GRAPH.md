@@ -59,7 +59,6 @@ Acceptance:
   them, a term that enters at the design or by the build does not compose,
   and says to enter at the requirements; with no ticket, the requirements are
   asked for again before the design.
-
 - A ticket whose term names the intent, the product definition and the
   requirements one by one waits for the user at each of the three.
 - In scenario S1, where no vector fails and the user says yes each time, the
@@ -71,14 +70,15 @@ designed, and designed before it is built"; product definition, "Ask".
 
 ### REQ-METHOD-004 The author of an asset is never its only judge
 
-The tests are written from the accepted requirements and exercise the product
-from end to end, as a user of it would. The design, the tests and the built
-product are each judged against the accepted requirements by an evaluation,
-which did not write them. The user accepts the built product against the
-requirements. Where the tests are written by a graph function of their own, it
-runs before the one that writes the code, and the tests are evaluated before
-the code is written. Where one graph function writes the design, the tests and
-the code, one evaluation judges the three (REQ-METHOD-006).
+The tests are written from a state that holds the accepted requirements, and
+exercise the product from end to end, as a user of it would. The design, the
+tests and the built product are each judged against the accepted
+requirements by an evaluation, which did not write them. The user accepts the
+built product against the requirements. Where the tests are written by a
+graph function of their own, it runs from the design and before the one that
+writes the code, and the tests are evaluated before the code is written.
+Where one graph function writes the design, the tests and the code, one
+evaluation judges the three (REQ-METHOD-006).
 
 Acceptance:
 
@@ -86,7 +86,7 @@ Acceptance:
   that writes the code does not run before the tests exist and have been
   evaluated.
 - The vector that writes the tests runs from the design: the code is not
-  among what it needs.
+  among what it rests on.
 - A run does not end as done before the user's last decision is recorded.
 
 From: product definition, the term "Evaluation"; intent, purpose, "have an LLM
@@ -108,12 +108,12 @@ requirements have cannot be run.
 
 Acceptance:
 
-- A requirement with no test leaves the vector that produces the tests open.
+- A requirement with no test leaves the vector that writes the tests open.
 - Code that names a requirement which does not exist leaves the vector that
-  produces the code open.
+  writes the code open.
 - The tests name requirements of another product, of a family that the check
   of the tests declares to be another product's. Those names do not make that
-  check say no. Without the declaration, they leave the vector that produces
+  check say no. Without the declaration, they leave the vector that writes
   the tests open.
 - A check that declares a family the requirements have to be another
   product's cannot be run.
@@ -157,7 +157,8 @@ governing graph, or names a term that is. A name of the first vector's own
 graph function is an induction entry: it names its stretch, the node it enters
 at and the node it ends at, a stretch of the graph's nodes smaller than the
 work it lies in, and it runs from the state just above the node it enters at
-to the node it ends at. No other name names a stretch.
+to the node it ends at. It is never a term's first entry. No other name names
+a stretch.
 
 Terms compose by their ends. One term then another composes exactly when the
 first one's termination is the other one's source, and the two together run
@@ -205,19 +206,19 @@ stands and the vector of every entry before it passes. The first vector then
 runs again, bound to the stretch: its one session writes, in the entry's
 place, a term for the work from the node the stretch enters at to the node it
 ends at. That term has the entry's two ends, so the ticket's term still
-composes. The framework checks that the ticket's term is the confirmed term
-with that entry alone replaced, and that the term in its place is well formed
-as the work of the stretch. By the same rule, that term may hold an induction
-entry only over a stretch strictly smaller than the one it fills. The user
-confirms the new term as they confirm the induction, and it is then the term
-in force.
+composes. The session changes nothing else of the ticket. The framework
+checks that the ticket's term is the confirmed term with that entry alone
+replaced, that every other line is as the user confirmed it, and that the term
+in its place is well formed as the work of the stretch; the session's packet
+and each finding name the ticket as the user confirmed it, by the identity git
+holds it under. By the same rule, that term may hold an induction entry only
+over a stretch strictly smaller than the one it fills. The user confirms the
+new term as they confirm the induction, and it is then the term in force.
 
 A term that turns out wrong goes back when the user says no to the induction,
-or edits the ticket: the ticket is then inducted again (REQ-FLOW-004). Where
-the run waits at an induction entry, an edit of the term alone is held as a
-term written in the entry's place, and an edit of any other line of the
-ticket inducts the whole ticket again. A no to the term written in an
-induction entry's place inducts the whole ticket again.
+or edits the ticket: the ticket is then inducted again (REQ-FLOW-004). The
+user's change, an edit of the term alone included, binds no stretch. A no to
+the term written in an induction entry's place inducts the whole ticket again.
 
 Acceptance:
 
@@ -258,13 +259,17 @@ Acceptance:
 - In an induction entry's place, a term that is not well formed as the work
   of the stretch, one that changes anything else of the confirmed term, and
   one that holds an induction entry over the same or a larger stretch are
-  each a no, with what was found: the induction does not close, and the user
-  is not asked.
-- An induction entry that names no stretch, one over the whole work, and a
-  stretch named on any other entry are not well formed.
-- While the run waits at an induction entry, the user edits a line of the
-  ticket other than its term: the next run asks the user to confirm the
-  induction of the whole ticket again.
+  each a no, with what was found; so is a session that changes any other line
+  of the ticket. The induction does not close, and the user is not asked.
+- An induction entry that names no stretch, one over the whole work, one that
+  is the term's first entry, and a stretch named on any other entry are not
+  well formed.
+- While the run waits at an induction entry, before or after its session,
+  the user edits the ticket's term: the next run holds the edit as the
+  user's, binds no stretch, and asks the user to confirm the induction of the
+  whole ticket again, with no session where the term is well formed. Where it
+  is not, the induction runs again on the whole ticket, and the question says
+  so.
 - A product built by the specification and then the build is done on main
   under the six, and one built by the six is done under the two.
 

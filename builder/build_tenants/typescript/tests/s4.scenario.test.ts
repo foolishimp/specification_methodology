@@ -199,7 +199,7 @@ describe("S4 Three changes: to what is required, a fault in the code, and one by
     expect(ids.afterFirst.product).toBe(ids.before.product)
   })
 
-  it("the second entered at the code; no session was started on a vector that produces the specification or the design, and those assets are byte-identical", () => {
+  it("the second entered at the code; no session was started on a vector that writes the intent, the product definition, the requirements or the design, and those assets are byte-identical", () => {
     expect(ticketFields(ws.git(["show", `main:.ai-workspace/tickets/completed/${ticket2}.md`])).get("enters")).toBe("code")
     const on = new Set(sessions(log, ticket2).map((e) => e.vector))
     for (const v of ["write-intent", "write-product", "write-requirements", "write-design"]) expect(on.has(v), v).toBe(false)

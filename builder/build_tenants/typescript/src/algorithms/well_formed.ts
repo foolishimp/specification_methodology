@@ -23,13 +23,16 @@ import { readGraph, readRegistry, type Fault } from "../graph/written.js"
 import { TICKET } from "./facts.js"
 
 /**
- * The six conditions, and a seventh: `ends` every vector carries out a graph function of the registry whose
- * two ends are states of its workflow, it writes at least one node and no given one, and what it is judged
- * against is a node; `places` no asset's place lies inside another's; `checks` every check says what runs it;
- * `registry` every graph function named is in the registry, and each entry's ends are the ticket or nodes of
- * the graph (REQ-GRAPH-005); `terms` every term is one the language has, no reference in the graph or the
- * registry names a stretch, the registry's default term denotes vectors of the graph other than the first and
- * composes, and so do the vectors of each inner workflow; `first` at most one first vector for a ticket;
+ * The conditions: `ends` every vector carries out a graph function of the registry whose two ends are states
+ * of its workflow, it writes at least one node and no given one, what it is judged against is a node, and no
+ * vector of an inner workflow that ends where the vector holding it ends declares an evaluation, or a
+ * decision, where that vector declares one too; `places` no asset's place lies inside another's; `checks`
+ * every check says what runs it; `registry` every graph function named is in the registry, each entry's ends
+ * are the ticket or nodes of the graph, and the definition of each entry no vector carries out denotes vectors
+ * of the graph that run between its ends (REQ-GRAPH-005); `terms` every term is one the language has, no two
+ * nodes and no two vectors of the graph, inner workflows included, share a name, no reference in the graph or
+ * the registry names a stretch, the registry's default term denotes vectors of the graph other than the first
+ * and composes, and so do the vectors of each inner workflow; `first` at most one first vector for a ticket;
  * `cycle` no name leads back to itself.
  */
 export type Rule = "ends" | "places" | "checks" | "registry" | "terms" | "first" | "cycle"
@@ -129,6 +132,12 @@ export function well_formed(graphText: string, registryText: string, named?: Rea
     if (byName.has(node.name)) reasons.push({ rule: "terms", where: `node '${node.name}'`, says: "is declared twice" })
     else byName.set(node.name, node)
   }
+  // A vector's name is its place in the order of its workflow, its records and its standing keys: one name, one vector in the whole graph (D10).
+  const vectorNames = new Set<string>()
+  for (const v of vectors) {
+    if (vectorNames.has(v.name)) reasons.push({ rule: "terms", where: `vector '${v.name}'`, says: "is declared twice in the graph, inner workflows included" })
+    else vectorNames.add(v.name)
+  }
 
   for (let i = 0; i < nodes.length; i++) {
     for (let j = i + 1; j < nodes.length; j++) {
@@ -172,7 +181,8 @@ export function well_formed(graphText: string, registryText: string, named?: Rea
   // Where each vector lies in the order of its workflow: an inner workflow lies after the source of the vector it carries out, before what that vector writes.
   const entries = new Map(reg.entries.map((e) => [e.name, e]))
   const placed = new Map<string, Placed>()
-  const place = (w: Workflow, rests: readonly string[], writes: readonly string[]): void => {
+  // `holding`: the vectors that hold this workflow, the nearest last, each with where it lies.
+  const place = (w: Workflow, rests: readonly string[], writes: readonly string[], holding: readonly (readonly [Vector, Placed])[]): void => {
     const order = [...rests, ...w.nodes.map((n) => n.name), ...writes]
     const states = [rests[rests.length - 1] ?? TICKET, ...order.slice(rests.length)]
     for (const v of w.vectors) {
@@ -193,10 +203,15 @@ export function well_formed(graphText: string, registryText: string, named?: Rea
         reasons.push({ rule: "ends", where, says: v.first === true ? "is the first vector for a ticket, which runs from the ticket to the ticket" : `runs from ${entry.source} to ${entry.termination}, and so writes no node` })
       }
       for (const node of p.writes.filter((n) => byName.get(n)?.given === true)) reasons.push({ rule: "ends", where, says: `writes ${node}, which is given` })
+      // An inner vector that ends where a vector holding it ends would record its verdict or answer where that vector reads its own, and close it (REQ-GRAPH-006).
+      for (const [outer] of holding.filter(([, q]) => q.termination === p.termination)) {
+        const both = [...(v.evaluation !== undefined && outer.evaluation !== undefined ? ["an evaluation"] : []), ...(v.decision !== undefined && outer.decision !== undefined ? ["a decision"] : [])]
+        if (both.length > 0) reasons.push({ rule: "ends", where, says: `ends at ${p.termination}, as '${outer.name}', which holds it, does, and both declare ${both.join(" and ")}: its record there would close '${outer.name}'` })
+      }
       placed.set(v.name, p)
       for (const inner of inPlace(v.function, reg)) {
         if (inner.term !== "workflow" || inner.vectors.length === 0) continue
-        place(inner, p.rests, p.writes)
+        place(inner, p.rests, p.writes, [...holding, [v, p]])
         const arrows = inner.vectors.map((x) => ({ name: x.name, source: placed.get(x.name)?.source ?? "", termination: placed.get(x.name)?.termination ?? "" }))
         const [head] = arrows
         const last = arrows[arrows.length - 1]
@@ -205,7 +220,7 @@ export function well_formed(graphText: string, registryText: string, named?: Rea
       }
     }
   }
-  place(graph, [], [])
+  place(graph, [], [], [])
   const arrowIn = (e: TermEntry): Arrow => ({ name: carries(e.v) ?? e.v.name, source: placed.get(e.v.name)?.source ?? "", termination: placed.get(e.v.name)?.termination ?? "" })
 
   // A stretch is written only on an induction entry of a ticket's term (REQ-METHOD-006).
@@ -220,12 +235,20 @@ export function well_formed(graphText: string, registryText: string, named?: Rea
 
   // An entry no vector carries out means its definition: what that denotes runs between the entry's ends (T2).
   for (const entry of reg.entries) {
-    if (graph.vectors.some((v) => carries(v) === entry.name)) continue
+    if (vectors.some((v) => carries(v) === entry.name)) continue
+    const where = `registry entry '${entry.name}'`
     const d = denoted(entry.definition, graph, reg)
-    if ("why" in d || d.entries.length === 0) continue
+    if ("why" in d) {
+      reasons.push({ rule: "registry", where, says: `no vector carries it out, and its definition denotes nothing: ${d.why}` })
+      continue
+    }
+    if (d.entries.length === 0) {
+      reasons.push({ rule: "registry", where, says: `no vector carries it out, and its definition is empty, so it writes nothing from ${entry.source} to ${entry.termination}` })
+      continue
+    }
     const arrows = d.entries.map(arrowIn)
     const ends = arrows[0]?.source === entry.source && arrows[arrows.length - 1]?.termination === entry.termination ? [] : [`runs from ${entry.source} to ${entry.termination}, and its definition from ${arrows[0]?.source ?? ""} to ${arrows[arrows.length - 1]?.termination ?? ""}`]
-    for (const says of [...breaks(arrows), ...ends]) reasons.push({ rule: "registry", where: `registry entry '${entry.name}'`, says })
+    for (const says of [...breaks(arrows), ...ends]) reasons.push({ rule: "registry", where, says })
   }
 
   const byDefault = reg.default === undefined

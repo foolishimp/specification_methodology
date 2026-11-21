@@ -394,7 +394,6 @@ describe("REQ-METHOD-006 the ticket's term is well formed, as the first vector's
   it("an induction entry runs from the state above its stretch to the stretch's end: the entries to the requirements and then the stretch from the design, and the specification then the same stretch: yes", () => {
     expect(composes(method, on(of(...FOUR, induct("design", "code"))), empty())).toEqual({ result: "yes" })
     expect(composes(method, on(of("write-specification", induct("design", "code"))), empty())).toEqual({ result: "yes" })
-    expect(composes(method, on(of(induct("intent", "product"), "write-requirements"), "intent", "requirements"), empty())).toEqual({ result: "yes" })
   })
   it("an induction entry is held to the law as any entry: a gap, a node twice, and a stretch past where the work ends", () => {
     expect(composes(method, on(of("write-intent", "write-product", induct("design", "code"))), empty())).toEqual(no("write-product ends at product, and induct-ticket starts from requirements"))
@@ -406,7 +405,7 @@ describe("REQ-METHOD-006 the ticket's term is well formed, as the first vector's
       /^the term names induct-ticket, the graph function of the first vector for a ticket, with no stretch: an induction entry names the node it enters at and the node it ends at/
     )
     expect(composes(method, on(of("write-specification", { term: "reference", name: "write-build", enters: "design", ends: "code" })), empty())).toEqual(no("write-build names a stretch, and only an induction entry names one"))
-    expect(composes(method, on(of(induct("intent", "code"))), empty())).toEqual(no("the induction entry over intent to code is the whole of the work from intent to code; a term for it is chosen now"))
+    expect(composes(method, on(of(induct("intent", "code"))), empty()).found).toMatch(/^the induction entry over intent to code is the whole of the work from intent to code; a term for it is chosen now/)
     expect(composes(method, on(of("write-specification", induct("code", "design"))), empty()).found).toMatch(/^the induction entry over code to design names no stretch of the graph's nodes /)
     expect(composes(method, on(of(induct("specification", "code")), "intent", "code"), empty()).found).toMatch(/^the induction entry over specification to code names no stretch of the graph's nodes /)
   })
@@ -421,12 +420,15 @@ describe("REQ-METHOD-006 the ticket's term is well formed, as the first vector's
     expect(inducting(method, term, confirmedOn(short, "t1"))).toBeUndefined()
     expect(composes(method, term, acceptedOn(method, built(method, ticket("intent"), { design: null, tests: null, code: null })))).toEqual({ result: "yes" })
   })
-  it("an induction entry at the head of the term is reached once the user confirms the term, and not before", () => {
-    const term = on(of(induct("intent", "product"), "write-requirements"), "intent", "requirements")
-    expect(composes(method, term, empty())).toEqual({ result: "yes" })
-    expect(composes(method, term, confirmedOn(empty(), "t1")).found).toBe("the run has reached the induction entry over intent to product: a term for that stretch is to take its place")
+  it("R2: an induction entry is never the term's first entry, on the whole work or on a stretch: no, with the finding", () => {
+    const begins = "the term begins with the induction entry over intent to product: an induction entry fits only a later stretch, once the entries before it are accepted"
+    expect(composes(method, on(of(induct("intent", "product"), "write-requirements"), "intent", "requirements"), empty())).toEqual(no(begins))
+    expect(composes(method, on(of(induct("intent", "product"), "write-requirements"), "intent", "requirements"), confirmedOn(empty(), "t1"))).toEqual(no(begins))
+    expect(composes(method, on(of(induct("intent", "code"))), empty()).found).toContain("the term begins with the induction entry over intent to code")
+    // In an entry's place too: the term put there starts no stretch of its own.
+    expect(composes(method, on(of(...FOUR, induct("design", "tests"), "write-code")), toRequirements("t0"), was(on(of(...FOUR, induct("design", "code")))))).toEqual(no("the term begins with the induction entry over design to tests: an induction entry fits only a later stretch, once the entries before it are accepted"))
   })
-  /** The ticket as the user confirmed it, with the outer term: its text without its term is the one the acceptances at the entry stand on. */
+  /** The ticket as the user confirmed it, with the outer term, where the session bound to its stretch has changed it since: its text without its term is the one the acceptances at the entry stand on. */
   const was = (fields: ReadonlyMap<string, string>) => ({ fields, asked: "a1" })
   it("substitution: the confirmed term with exactly the entry replaced, by a term that obeys the law on its stretch: yes; the whole term then obeys it (T5)", () => {
     const confirmed = was(on(of(...FOUR, induct("design", "code"))))
@@ -442,35 +444,47 @@ describe("REQ-METHOD-006 the ticket's term is well formed, as the first vector's
     expect(composes(method, on(of(...FOUR, "write-design", "write-code")), toRequirements("t0"), confirmed)).toEqual(no("write-design ends at design, and write-code starts from tests"))
     expect(composes(method, on(of(...FOUR, "write-code", "write-design", "write-tests")), toRequirements("t0"), confirmed).found).toMatch(/^write-code ends at code, and write-design starts from requirements/)
   })
-  it("substitution: a new term that changes anything else of the confirmed term is refused", () => {
+  it("substitution: a new term that changes anything else of the confirmed term is refused, naming the ticket the user confirmed by git's blob (R3)", () => {
     const confirmed = was(on(of(...FOUR, induct("design", "code"))))
-    const refused = no("the term is not the one the user confirmed with the induction entry over design to code alone replaced")
+    const refused = no("the term is not the one the user confirmed with the induction entry over design to code alone replaced; the ticket the user confirmed is the blob t0 in git")
     expect(composes(method, on(of("write-specification", "write-build")), toRequirements("t0"), confirmed)).toEqual(refused)
     expect(composes(method, on(of("write-intent", "write-product", "write-build")), toRequirements("t0"), confirmed)).toEqual(refused)
   })
-  it("D148: a line other than the term changed while an induction entry waits: the change is the user's, so the term is held to the whole ticket's law, bound to no stretch, and the user is asked again", () => {
+  it("R1, E6: the session bound to the stretch changes a line other than the term: a no for that session, with the finding, also where its term is a lawful substitution", () => {
     const confirmed = was(new Map([...on(of(...FOUR, induct("design", "code"))), ["kind", "feature"]]))
     const moved = toRequirements("t0")
     const now: Snapshot = moved.ticket === "simplest" ? moved : { ...moved, ticket: { ...moved.ticket, asked: "a2" } }
-    const fields = new Map([...on(of(...FOUR, "write-build")), ["kind", "fault"]])
-    expect(composes(method, fields, now, confirmed)).toEqual({ result: "yes" })
-    expect(inducting(method, fields, now, confirmed)).toBeUndefined()
-    expect(composes(method, new Map([...fields, ["term", of(...FOUR, "write-design", "write-code")]]), now, confirmed)).toEqual(no("write-design ends at design, and write-code starts from tests"))
-    // The confirmation was given on the ticket as it was, so it no longer stands, and the user is asked on the ticket as it now is.
+    const line = "a line of the ticket other than its term is not as the user confirmed it, and the session writes only the term in the entry's place; the ticket the user confirmed is the blob t0 in git"
+    // The changed line also reopens the entry at the intent (D141), so the stretch's source no longer holds; the stretch stays under way.
+    const kind = composes(method, new Map([...on(of(...FOUR, "write-build")), ["kind", "fault"]]), now, confirmed)
+    expect(kind.result).toBe("no")
+    expect(kind.found?.endsWith(line)).toBe(true)
+    expect(inducting(method, new Map([...on(of(...FOUR, "write-build")), ["kind", "fault"]]), now, confirmed)).toEqual({ enters: "design", ends: "code" })
+    // E6: the kind changed and a whole new term written: both are found, and the stretch is still the one under way.
+    const e6 = new Map([...on(of("write-specification", "write-build")), ["kind", "fault"]])
+    expect(composes(method, e6, now, confirmed)).toEqual(no(`the term is not the one the user confirmed with the induction entry over design to code alone replaced; the ticket the user confirmed is the blob t0 in git; ${line}`))
+    expect(inducting(method, e6, now, confirmed)).toEqual({ enters: "design", ends: "code" })
+    // The user is not asked: the term's check says no.
     const v = vectorOf(method, "induct-ticket")
-    const asked: Snapshot = { ...now, vectors: new Map([...now.vectors].map(([n, f]) => [n, n === v.name ? { ...f, composes: composes(method, fields, now, confirmed) } : f])) }
-    expect(asksUser(method, v, asked)).toBe(true)
-    // Where the induction entry is the term's first, no acceptance before it stands on the ticket without its term (D141), so this rule alone holds the edit to the whole ticket.
-    const firstConfirmed = was(new Map([...on(of(induct("intent", "product"), "write-requirements"), "intent", "requirements"), ["kind", "feature"]]))
-    const bare = confirmedOn(empty(), "t0")
-    const edited: Snapshot = bare.ticket === "simplest" ? bare : { ...bare, ticket: { ...bare.ticket, asked: "a2" } }
-    const written = new Map([...on(of("write-intent", "write-product", "write-requirements"), "intent", "requirements"), ["kind", "fault"]])
-    expect(inducting(method, written, edited, firstConfirmed)).toBeUndefined()
-    expect(composes(method, written, edited, firstConfirmed)).toEqual({ result: "yes" })
+    const at: Snapshot = { ...now, vectors: new Map([...now.vectors].map(([n, f]) => [n, n === v.name ? { ...f, composes: composes(method, e6, now, confirmed) } : f])) }
+    expect(asksUser(method, v, at)).toBe(false)
+  })
+  it("R1, E3b: a change no session bound to a stretch made is the user's: the whole ticket is held to the law, bound to no stretch, and the user is asked, with no session where its term holds", () => {
+    const moved = toRequirements("t0")
+    const v = vectorOf(method, "induct-ticket")
+    const judged = (fields: ReadonlyMap<string, string>): Snapshot => ({ ...moved, vectors: new Map([...moved.vectors].map(([n, f]) => [n, n === v.name ? { ...f, composes: composes(method, fields, moved) } : f])) })
+    // The user's term changes the entries before the stretch: it is held as the whole ticket's, which it is, and no stretch is under way.
+    const users = on(of("write-specification", "write-build"))
+    expect(composes(method, users, moved)).toEqual({ result: "yes" })
+    expect(inducting(method, users, moved)).toBeUndefined()
+    expect(asksUser(method, v, judged(users))).toBe(true)
+    // A user's term that does not hold is a no on the whole work, so the induction runs again, bound to no stretch.
+    expect(composes(method, on(of("write-intent", "write-code")), moved).found).toMatch(/^write-intent ends at intent, and write-code starts from tests/)
+    expect(inducting(method, on(of("write-intent", "write-code")), moved)).toBeUndefined()
   })
   it("substitution: an induction entry in the entry's place only over a stretch strictly smaller than the one it fills", () => {
     const confirmed = was(on(of(...FOUR, induct("design", "code"))))
-    expect(composes(method, on(of(...FOUR, induct("design", "code"))), toRequirements("t0"), confirmed)).toEqual(no("the induction entry over design to code is the whole of the work from design to code; a term for it is chosen now"))
+    expect(composes(method, on(of(...FOUR, induct("design", "code"))), toRequirements("t0"), confirmed).found).toMatch(/^the induction entry over design to code is the whole of the work from design to code; a term for it is chosen now/)
     expect(composes(method, on(of(...FOUR, induct("requirements", "code"))), toRequirements("t0"), confirmed).result).toBe("no")
     expect(composes(method, on(of(...FOUR, "write-design", induct("tests", "code"))), toRequirements("t0"), confirmed)).toEqual({ result: "yes" })
   })

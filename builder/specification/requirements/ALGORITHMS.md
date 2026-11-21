@@ -39,14 +39,19 @@ From: product definition, the term "Content identity"; intent, guard rail 5.
 Yes when all of these hold: every vector carries out an entry whose ends are
 states of its workflow, every vector but the first writes at least one node
 and none a given one, and the vectors of an inner workflow, in order, run
-between the two ends of the vector that carries it out; no asset's place lies
-inside another's (REQ-GRAPH-003); every check says what runs it; every graph
+between the two ends of the vector that carries it out; no vector of an inner
+workflow that ends where the vector holding it ends declares an evaluation
+where that vector does, or a decision where that vector does
+(REQ-GRAPH-006); no two nodes and no two vectors of the graph, inner
+workflows included, have the same name; no asset's place lies inside
+another's (REQ-GRAPH-003); every check says what runs it; every graph
 function named is in the registry, each entry's ends are the ticket or a node
-of the graph, and the definition of an entry no vector carries out runs
-between its ends (REQ-GRAPH-005); every term is one the graph language has
-(REQ-GRAPH-001), and the registry's default term denotes vectors of the graph
-and composes (REQ-METHOD-006); at most one vector is the first vector for a
-ticket, and it runs from the ticket to the ticket.
+of the graph, and the definition of each entry no vector carries out names
+only entries of the registry and runs between its ends (REQ-GRAPH-005);
+every term is one the graph language has (REQ-GRAPH-001), and the registry's
+default term denotes vectors of the graph and composes (REQ-METHOD-006); at
+most one vector is the first vector for a ticket, and it runs from the ticket
+to the ticket.
 
 Laws:
 
@@ -54,7 +59,7 @@ Laws:
 
 Acceptance:
 
-- A graph that fails any one of the six is refused, with the reason, before a
+- A graph that fails any one of these is refused, with the reason, before a
   step runs.
 
 From: intent, guard rail 1.
@@ -104,7 +109,7 @@ rail 3.
 A vector that applies is open when `passes` does not say yes for it on the
 workspace as it is now. Otherwise it is closed.
 
-`changed` is the set of assets the vector needs, with the branch's ticket
+`changed` is the set of nodes down to the vector's source, with the branch's ticket
 without its term at a vector the ticket enters by, whose content identity
 differs from the one the vector's verdict was given on, or its answer where
 it declares no evaluation. Where it has neither yet, `changed` is empty.
@@ -191,8 +196,10 @@ to do its work. It holds:
   `changed`, where what the checks last found is kept, where the findings of a
   verdict of no that stands are kept, and where the user's answer of no is
   kept. For inducting a ticket, each entry of the registry its term may name,
-  the induction's own among them, with its two ends and its purpose; and where the run has reached an induction entry, its stretch, and
-  that the term written is the confirmed one with that entry alone replaced. For an asset that collided (REQ-ALG-013): the commit that holds main's
+  the induction's own among them, with its two ends and its purpose; and where the run has reached an induction entry, its stretch,
+  that the term written is the confirmed one with that entry alone replaced,
+  and where the ticket as the user confirmed it is kept, by the identity git
+  holds it under. For an asset that collided (REQ-ALG-013): the commit that holds main's
   content of it, the commit that holds the branch's, and the tickets on each
   side.
 - **The checks, each in its exact form:** those of the vector, and those of

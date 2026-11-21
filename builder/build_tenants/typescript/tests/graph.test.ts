@@ -41,7 +41,7 @@ const everything = {
     { name: "answer", place: "out/answer", state: "judged and accepted" }
   ],
   vectors: [
-    { name: "take", first: true, result: ["The ticket says where it enters."], checks: [{ name: "placed", run: { kind: "ticket_field", field: "enters" } }], decision: {}, function: { term: "session" } },
+    { name: "take", first: true, result: ["The ticket says where it enters."], checks: [{ name: "enters", run: { kind: "ticket_field", field: "enters" } }], decision: {}, function: { term: "session" } },
     {
       name: "make",
       result: ["The answer answers the ask.", "It is short."],
@@ -380,7 +380,8 @@ describe("the laws of the terms a ticket carries (REQ-METHOD-006; CALCULUS.md se
     const workspace = acceptedOn(method, built(method, ticket))
     const order = ["intent", "product", "requirements", "design", "tests", "code"]
     const single = new Map(SIX.map((name, i) => [order[i] ?? "", name]))
-    const stretches = order.flatMap((s, i) => order.slice(i).map((e) => [s, e] as const)).filter(([s, e]) => !(s === "intent" && e === "code"))
+    // An induction entry is never a term's first entry (R2), so every stretch but those that enter at the intent.
+    const stretches = order.flatMap((s, i) => order.slice(i).map((e) => [s, e] as const)).filter(([s]) => s !== "intent")
     const entries = ["write-specification", "write-build", "write-whole", ...SIX]
     let held = 0
     for (const [s, e] of stretches) {
@@ -391,7 +392,7 @@ describe("the laws of the terms a ticket carries (REQ-METHOD-006; CALCULUS.md se
       const entry = reference("induct-ticket", { enters: s, ends: e })
       const outer = sequence([...before, entry, ...after])
       expect(composes(method, termFields(outer), workspace), `${s} to ${e}`).toEqual({ result: "yes" })
-      // Every term of at most three entries, and of at most two where one is an induction entry over a stretch inside this one.
+      // Every term of at most three entries, and of at most two where one is an induction entry over a stretch inside this one; one that begins with an induction entry is refused on its own (R2).
       const inner = stretches.filter(([a, b]) => order.indexOf(a) >= from && order.indexOf(b) <= to && !(a === s && b === e)).map(([a, b]) => reference("induct-ticket", { enters: a, ends: b }))
       const plain = entries.map((n) => reference(n))
       const candidates = [

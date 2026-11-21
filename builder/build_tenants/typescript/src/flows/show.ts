@@ -12,7 +12,7 @@
  * @uses C3 C4 C8 C10 C13 C14 C17
  * @is REQ-FLOW-001 REQ-ALG-012 REQ-GRAPH-005
  */
-import type { Entry } from "../graph/registry.js"
+import { listing, type Listed } from "../graph/registry.js"
 import { logStep, startOfLog, stands, type Standing, type TicketView } from "../algorithms/stands.js"
 import type { Reason } from "../algorithms/well_formed.js"
 import { decide, each, end, using } from "../kit/calculus.js"
@@ -63,5 +63,5 @@ export const show = (folder: string): Flow<Standing | OpenRefused | { readonly r
   })
 
 /** The registry of the governing graph: each graph function by name, with its two ends and what it is for. */
-export const registryOf = (folder: string): Flow<readonly Entry[] | OpenRefused | { readonly refused: readonly Reason[] }, Fault> =>
-  opening(folder, (ws) => end(ws.graph.registry.entries))
+export const registryOf = (folder: string): Flow<readonly Listed[] | OpenRefused | { readonly refused: readonly Reason[] }, Fault> =>
+  opening(folder, (ws) => end(listing(ws.graph.registry)))

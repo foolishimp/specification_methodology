@@ -52,7 +52,15 @@ export function definitions(r: Registry): ReadonlyMap<string, Term> {
   return new Map(r.entries.map((entry) => [entry.name, entry.definition]))
 }
 
-/** The list a user reads: each entry's name, its two ends, and what it is for. */
-export function listing(r: Registry): readonly { name: string; source: string; termination: string; purpose: string }[] {
+/** One entry as the user lists it: its name, its two ends, and what it is for. */
+export interface Listed {
+  readonly name: string
+  readonly source: string
+  readonly termination: string
+  readonly purpose: string
+}
+
+/** The list a user reads, which the registry command gives: each entry's name, its two ends, and what it is for. */
+export function listing(r: Registry): readonly Listed[] {
   return r.entries.map(({ name, source, termination, purpose }) => ({ name, source, termination, purpose }))
 }

@@ -187,8 +187,8 @@ the backlog, and never chooses what is put there.
 3. **Confirm.** The user confirms the ticket as inducted (REQ-FLOW-006).
 4. **Build.** The run builds by the confirmed term: the vectors it names, in
    its order, and no other (REQ-ALG-006). Where it reaches an induction entry
-   of the term, the ticket is inducted for that stretch and confirmed again
-   (REQ-METHOD-006).
+   of the term, the first vector runs for that entry's stretch alone, and the
+   user confirms the term it writes in the entry's place (REQ-METHOD-006).
 5. **Merge.** When `done` says yes in the checkout, the ticket moves to the
    done lane on its branch, and the branch is merged into main
    (REQ-FLOW-008).
@@ -212,10 +212,20 @@ learns of it when main is next taken in (REQ-FLOW-008):
 - **Withdraw a ticket.** The user deletes its file. No run takes it. Its
   branch stays as it is, and nothing of it reaches main.
 - **Edit an active ticket.** The confirmation no longer stands: the ticket is
-  inducted and confirmed again.
+  inducted again.
 - **Say no at the confirmation, with a reason.** The ticket is inducted
   again, and the session's brief names the reason. Where a ticket cannot be
   inducted, the user edits it or withdraws it.
+
+To induct a ticket again is to hold the whole ticket, as it now is, to the
+checks of its first induction, and to ask the user to confirm it as it then
+is. The first vector's session runs where the user said no or the ticket does
+not pass those checks; otherwise no session runs. A change to an active
+ticket that the framework finds before it starts a session is the user's, and
+the ticket is inducted again; a change a session makes is that session's work
+(REQ-METHOD-006). Where the session then runs on the user's change, the
+question says so: the user's edit is never overwritten without the user being
+told.
 
 Laws:
 

@@ -49,7 +49,7 @@ export const PLACES = {
   log: `${LOCAL}/events.log`,
   question: `${LOCAL}/question.md`,
   found: `${LOCAL}/found`,
-  /** The snapshot a run last gathered of a ticket's checkout, in that checkout, which `show` reads (D74). */
+  /** The snapshot a run last gathered of a ticket's checkout, in that checkout, which `show` and the answer read (D74, D80), and the next reading, for whether the session bound to a stretch changed the ticket since (REQ-FLOW-004). */
   snapshot: `${LOCAL}/found/snapshot.json`,
   briefs: `${LOCAL}/briefs`,
   /** What the last session of each vector and kind printed, in the ticket's checkout (D81). */
@@ -86,8 +86,9 @@ export const checkoutOf = (root: string, ticket: string): string => at(root, che
 export const seenFrom = (ticket: string | undefined, path: string): string => (ticket === undefined ? path : `${checkoutPlace(ticket)}/${path}`)
 export const ticketPath = (lane: Lane, ticket: string): string => `${PLACES.lanes[lane]}/${ticket}.md`
 export const holdOf = (root: string, ticket: string): string => at(root, `${PLACES.holds}/${ticket}`)
-export const answerPath = (vector: string): string => `${PLACES.answers}/${vector}.json`
-export const givenPath = (vector: string): string => `${PLACES.given}/${vector}.json`
+/** Where an answer, and the identities a verdict was given on, are recorded at a node, or under the first vector's own name (D147). */
+export const answerPath = (record: string): string => `${PLACES.answers}/${record}.json`
+export const givenPath = (record: string): string => `${PLACES.given}/${record}.json`
 export const foundPath = (vector: string): string => `${PLACES.found}/${vector}.md`
 export const printedPath = (vector: string, kind: "work" | "evaluation"): string => `${PLACES.printed}/${vector}.${kind}.txt`
 

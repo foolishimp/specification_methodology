@@ -11,7 +11,10 @@
  * The first vector for a ticket has one outcome besides its declared checks:
  * the ticket's term composes (`composes`, REQ-METHOD-006). It reads `passes`
  * of the vectors that end at or before the state the work starts from, and of
- * the entries before an induction entry of the term.
+ * the entries before an induction entry of the term. A change to the ticket
+ * since the user confirmed it is the user's, and the whole ticket is held to
+ * the law, unless the session bound to a stretch of the confirmed term made
+ * it; that session may change nothing but the entry's place (REQ-FLOW-004).
  *
  * @uses C3 C4 C5 C6 C14
  * @is REQ-ALG-004 REQ-METHOD-006 REQ-FLOW-004
@@ -176,6 +179,7 @@ function law(graph: WellFormed, steps: readonly Step[], enters: string | undefin
     ...breaks(steps),
     ...(head !== undefined && source !== undefined && head.source !== source ? [`the work enters at ${enters ?? ""}, so it starts from ${source}, and ${head.name} starts from ${head.source}`] : []),
     ...(last !== undefined && work && last.termination !== ends ? [`the work ends at ${ends ?? ""}, and ${last.name} ends at ${last.termination}`] : []),
+    ...(head?.stretch === undefined ? [] : [`the term begins with ${over(head.stretch)}: an induction entry fits only a later stretch, once the entries before it are accepted`]),
     ...(head !== undefined && head.v.evaluation === undefined && head.v.decision === undefined
       ? [`${head.v.name}, by which the ticket enters, declares neither an evaluation nor a decision`]
       : []),
@@ -192,9 +196,9 @@ const confirmation = (graph: WellFormed, snapshot: Snapshot): { readonly first: 
 
 /**
  * The identity of the ticket as the user last confirmed its induction, where
- * the ticket has changed since: the term then confirmed is what a term in the
- * place of an induction entry is held to (REQ-METHOD-006). `gather` reads that
- * ticket's text by it (C1).
+ * the ticket has changed since: git holds that ticket's text under it (C1),
+ * and a term in the place of an induction entry is held to the term then
+ * confirmed (REQ-METHOD-006).
  */
 export function confirmedOn(graph: WellFormed, snapshot: Snapshot): string | undefined {
   const c = confirmation(graph, snapshot)
@@ -204,65 +208,88 @@ export function confirmedOn(graph: WellFormed, snapshot: Snapshot): string | und
 }
 
 /**
- * The ticket as the user last confirmed its induction, where it has changed
- * since: its fields, and the identity of its text without its term (D141),
- * which `gather` reads by the identity the confirmation holds (C1).
+ * The ticket as the user last confirmed its induction, where the session
+ * bound to a stretch of its term has changed it since: its fields, and the
+ * identity of its text without its term (D141), which `gather` reads by the
+ * identity the confirmation holds (C1). A change no such session made is the
+ * user's, and is given no `Confirmed` (REQ-FLOW-004).
  */
 export interface Confirmed {
   readonly fields: ReadonlyMap<string, string>
   readonly asked: string
 }
 
-/** Where the induction of a stretch is under way: the entry the run has reached, at `at` in the confirmed term `steps`; `changed` where the term has changed since that confirmation. */
+/** Where the induction of a stretch is under way: the entry the run has reached, at `at` in the confirmed term `steps`; `changed` where the session bound to it has changed the ticket since that confirmation, which git holds as `confirmed`. */
 interface Inducting {
   readonly stretch: Stretch
   readonly at: number
   readonly steps: readonly Step[]
   readonly changed: boolean
+  readonly confirmed: string
 }
 
 /**
  * The induction entry of the confirmed term the run has reached: the entries
- * before it each pass on the workspace as it is. Where the ticket has changed
- * since the confirmation in a line other than its term, the change is the
- * user's, and none is under way: the whole ticket is inducted again (D148).
+ * before it each pass on the workspace as it is. Once the session bound to its
+ * stretch has changed the ticket, the stretch stays under way, whatever that
+ * change reopened. Where the ticket has changed since the confirmation and no
+ * such session made the change, the change is the user's, and none is under
+ * way: the whole ticket is held to the law and confirmed again (REQ-FLOW-004).
  */
 function inductingIn(graph: WellFormed, fields: ReadonlyMap<string, string>, snapshot: Snapshot, confirmed: Confirmed | undefined): Inducting | undefined {
   const c = confirmation(graph, snapshot)
-  if (c === undefined || snapshot.ticket === "simplest") return undefined
+  const on = c?.given.on.get(TICKET)
+  if (c === undefined || on === undefined || snapshot.ticket === "simplest") return undefined
   const changed = standing(graph, c.given, c.first, snapshot) === undefined
-  if (changed && confirmed?.asked !== snapshot.ticket.asked) return undefined
+  if (changed && confirmed === undefined) return undefined
   const d = termIn(graph, (changed ? confirmed?.fields : fields)?.get("term"))
   if ("why" in d) return undefined
   const steps = stepsOf(graph, d.entries)
   const at = steps.findIndex((s) => s.stretch !== undefined)
   const stretch = steps[at]?.stretch
-  return stretch === undefined || !steps.slice(0, at).every((s) => passes(graph, s.v, snapshot).result === "yes") ? undefined : { stretch, at, steps, changed }
+  const reached = changed || steps.slice(0, at).every((s) => passes(graph, s.v, snapshot).result === "yes")
+  // An induction entry is never a term's first, so one at the head is no stretch to reach: the term's law refuses it.
+  return stretch === undefined || at === 0 || !reached ? undefined : { stretch, at, steps, changed, confirmed: on }
 }
 
 /**
  * The stretch of the induction entry of the confirmed term that the run has
- * reached, or whose place a new term is taking; `confirmed` the ticket as the
- * user last confirmed it, where it has changed since. The
- * induction's packet is bound to it (REQ-ALG-007).
+ * reached, or whose place the session bound to it is filling; `confirmed` the
+ * ticket as the user last confirmed it, where that session has changed it
+ * since. The induction's packet is bound to it (REQ-ALG-007).
  */
 export function inducting(graph: WellFormed, fields: ReadonlyMap<string, string>, snapshot: Snapshot, confirmed?: Confirmed): Stretch | undefined {
   return inductingIn(graph, fields, snapshot, confirmed)?.stretch
 }
 
 /**
+ * What the induction's checks found where the ticket had changed since the
+ * user confirmed its induction, no session bound to a stretch made the
+ * change, and a check of the first vector, its term's among them, said no:
+ * the induction then runs again on the whole ticket, and the question says so
+ * (REQ-FLOW-004). None otherwise.
+ */
+export function overturned(graph: WellFormed, snapshot: Snapshot): string | undefined {
+  const c = confirmation(graph, snapshot)
+  if (c === undefined || snapshot.ticket === "simplest" || snapshot.ticket.inducting !== undefined) return undefined
+  if (standing(graph, c.given, c.first, snapshot) !== undefined) return undefined
+  const failed = passes(graph, c.first, snapshot).outcomes.filter((o) => o.source === "check" && o.result === "no")
+  return failed.length === 0 ? undefined : failed.map((o) => (o.found === undefined ? o.name : `${o.name} (${o.found})`)).join("; ")
+}
+
+/**
  * Whether the term a ticket carries is well formed, and every reason it is
  * not (REQ-METHOD-006; CALCULUS.md section 10, T3 and T5). `confirmed` is
- * the ticket as the user last confirmed its induction, where it has changed
- * since.
+ * the ticket as the user last confirmed its induction, where the session
+ * bound to a stretch has changed it since (REQ-FLOW-004).
  *
  * Where the confirmation stands and the run has reached an induction entry of
  * the term, it says no, so that the induction runs again, bound to that
- * entry's stretch. Where only the term changed since a confirmation whose term
- * the run had so reached, the new term is the confirmed one with exactly that
- * entry replaced, by a term with the entry's two ends that obeys the law on
- * its stretch (T5). Otherwise the term obeys the law on the work from the
- * triage's `enters` to its `ends`.
+ * entry's stretch. Where the session so bound has changed the ticket since,
+ * the new term is the confirmed one with exactly that entry replaced, by a
+ * term with the entry's two ends that obeys the law on its stretch (T5), and
+ * every other line of the ticket is as the user confirmed it. Otherwise the
+ * term obeys the law on the work from the triage's `enters` to its `ends`.
  */
 export function composes(graph: WellFormed, fields: ReadonlyMap<string, string>, snapshot: Snapshot, confirmed?: Confirmed): CheckResult {
   const d = termIn(graph, fields.get("term"))
@@ -273,21 +300,34 @@ export function composes(graph: WellFormed, fields: ReadonlyMap<string, string>,
     ? law(graph, steps, fields.get("enters"), fields.get("ends"), snapshot)
     : !at.changed
     ? [`the run has reached the induction entry over ${at.stretch.enters} to ${at.stretch.ends}: a term for that stretch is to take its place`]
-    : substituted(graph, at, steps, snapshot)
+    : substituted(graph, at, steps, snapshot, confirmed)
   return why.length === 0 ? { result: "yes" } : { result: "no", found: why.join("; ") }
 }
 
-/** The findings on a term written in the place of the induction entry `at` of the confirmed term (REQ-METHOD-006, T5). */
-function substituted(graph: WellFormed, at: Inducting, steps: readonly Step[], snapshot: Snapshot): readonly string[] {
+/**
+ * The findings on what the session bound to the induction entry `at` of the
+ * confirmed term wrote in the ticket (REQ-METHOD-006, T5): the term is the
+ * confirmed one with that entry alone replaced, the term in its place obeys
+ * the law on the stretch, and no other line changed. Each finding names the
+ * ticket the user confirmed by the identity git holds it under.
+ */
+function substituted(graph: WellFormed, at: Inducting, steps: readonly Step[], snapshot: Snapshot, confirmed: Confirmed | undefined): readonly string[] {
   const before = at.steps.slice(0, at.at)
   const after = at.steps.slice(at.at + 1)
   const same = (a: Step | undefined, b: Step | undefined): boolean =>
     a !== undefined && b !== undefined && a.v === b.v && a.stretch?.enters === b.stretch?.enters && a.stretch?.ends === b.stretch?.ends
   const kept = steps.length >= before.length + after.length &&
     before.every((s, i) => same(s, steps[i])) && after.every((s, i) => same(s, steps[steps.length - after.length + i]))
-  return kept
-    ? law(graph, steps.slice(before.length, steps.length - after.length), at.stretch.enters, at.stretch.ends, snapshot)
-    : [`the term is not the one the user confirmed with the induction entry over ${at.stretch.enters} to ${at.stretch.ends} alone replaced`]
+  const blob = `the ticket the user confirmed is the blob ${at.confirmed} in git`
+  const lines = snapshot.ticket !== "simplest" && confirmed !== undefined && confirmed.asked !== snapshot.ticket.asked
+    ? [`a line of the ticket other than its term is not as the user confirmed it, and the session writes only the term in the entry's place; ${blob}`]
+    : []
+  return [
+    ...(kept
+      ? law(graph, steps.slice(before.length, steps.length - after.length), at.stretch.enters, at.stretch.ends, snapshot)
+      : [`the term is not the one the user confirmed with the induction entry over ${at.stretch.enters} to ${at.stretch.ends} alone replaced; ${blob}`]),
+    ...lines
+  ]
 }
 
 /** The identity of an asset by node name, of the branch's ticket under TICKET, or of that ticket without its term under ASKED, now. */

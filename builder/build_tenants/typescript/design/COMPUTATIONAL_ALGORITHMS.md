@@ -32,7 +32,7 @@ adds it to the set or does not. This section names no stack.
 | C16 | The clock | The present time, read in one place | It enters no decision but a bound and the order of tickets by name, and no content identity but the simplest ticket's (L9 of [the calculus page](CALCULUS.md)) | Constant |
 | C17 | The combinators of the calculus | K5 to K8 of [the calculus page](CALCULUS.md), section 2: a sequence, a decision on what was read, a repeat under C9 and a hold through the hold service, with the terms that do nothing | A flow built from them and the services alone is one term of the calculus page, and keeps its laws | Nothing beyond the terms it combines |
 
-C17 is the product owner's addition to the set, made by the placing of the
+C17 is the product owner's addition to the set, made by the induction of the
 ticket `261120-e8b1-every-flow-goes-through-the-calculus`, which the product
 owner answered yes. C7, dependency order, is out of the build: a term
 composes, so the first open vector in its order is next, and no order of needs

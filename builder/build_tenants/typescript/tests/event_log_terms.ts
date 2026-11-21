@@ -181,14 +181,15 @@ export function refusals(log: string): readonly string[] {
  * workflows it holds, which are stepped on within it: those of the ticket's
  * term, or of the default (REQ-ALG-006); none where it cannot be known.
  */
-export type InForce = (ticket: string, commit: string) => { readonly first?: string; readonly order: readonly (readonly string[])[] } | undefined
+export type InForce = (ticket: string, commit: string) => { readonly first?: string; readonly simplest?: boolean; readonly order: readonly (readonly string[])[] } | undefined
 
 /**
  * Where the sessions of a run are not those the term in force denotes, one
  * line each (REQ-METHOD-006). The term in force at a session is the one the
  * ticket holds in the commit of its step, the next commit of that vector in
  * the run; else in the last commit of the ticket before it. Each session is on
- * the first vector or a vector the term names, or an inner vector of one; and
+ * the first vector, but for the simplest ticket, or a vector the term names,
+ * or an inner vector of one; and
  * within a run, the sessions under one term follow its order, a vector
  * repeated as often as its attempts need. A vector the term names may have
  * no session: its work may be done already. A session whose term cannot be
@@ -205,7 +206,11 @@ export function strays(log: string, inForce: InForce): readonly string[] {
     const commit = later?.commit ?? before?.commit
     const term = commit === undefined ? undefined : inForce(e.ticket, commit)
     if (term === undefined) return
-    if (e.vector === term.first) return
+    // The simplest ticket is never inducted (REQ-METHOD-006): a session on the first vector for it strays.
+    if (e.vector === term.first) {
+      if (term.simplest === true) out.push(`the entry ${i + 1}: a session on ${e.vector} for ${e.ticket}, the simplest ticket, which is never inducted`)
+      return
+    }
     const index = term.order.findIndex((group) => group.includes(e.vector ?? ""))
     if (index < 0) {
       out.push(`the entry ${i + 1}: a session on ${e.vector} for ${e.ticket}, which its term does not name (${term.order.map((group) => group[0] ?? "").join(", ")})`)

@@ -23,7 +23,7 @@ import * as NodeServices from "@effect/platform-node/NodeServices"
 import * as Effect from "effect/Effect"
 import * as Layer from "effect/Layer"
 import * as Path from "effect/Path"
-import type { Entry } from "../graph/registry.js"
+import type { Listed } from "../graph/registry.js"
 import type { Standing, TicketStands } from "../algorithms/stands.js"
 import type { Reason } from "../algorithms/well_formed.js"
 import { checksLive } from "../services/checks.js"
@@ -290,8 +290,8 @@ export const show = (workspace: string): Promise<Said<Standing>> =>
 
 // ---- The registry
 
-export const registry = (workspace: string): Promise<Said<readonly Entry[]>> =>
-  perform(command(workspace, registryOf, (got): Said<readonly Entry[]> => {
+export const registry = (workspace: string): Promise<Said<readonly Listed[]>> =>
+  perform(command(workspace, registryOf, (got): Said<readonly Listed[]> => {
     if ("folder" in got) return { exitCode: 2, words: openWords(workspace, got) }
     if ("refused" in got) return { exitCode: 2, words: `The governing graph is not well formed:\n${reasonsWords(got.refused)}` }
     const lines = got.map((e) => `- ${e.name}: ${e.purpose}\n  from ${e.source} to ${e.termination}`)

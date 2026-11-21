@@ -65,6 +65,12 @@ carry the work out, from where the work enters to where it ends: two for a new
 product of a few commands, one for each asset for larger work. It keeps your
 words as you wrote them. You confirm that.
 
+A step may instead be an induction entry, for a later stretch whose steps are
+best chosen once the work before it is accepted; it is never the first step.
+When the run reaches it, the induction writes the steps for that stretch in
+its place and changes nothing else of the ticket, and you confirm the ticket
+again.
+
 You do not need a ticket to rebuild what the specification already says: a run
 with no ticket waiting builds the workspace to its specification as it stands.
 
@@ -114,7 +120,7 @@ stdo-builder show <workspace>
 ```
 
 For each ticket: its lane, and for an active one what it waits on (your
-answer, to be placed, held up at a step and why, in build, or ready to merge);
+answer, to be inducted, held up at a step and why, in build, or ready to merge);
 the parts of the product it changed, with how many lines; how its last run
 ended and the sessions it took. The event log is at
 `.stdo-builder/local/events.log`; it says what the framework did, and is never
@@ -145,8 +151,11 @@ and says why.
   and start a run again.
 
 To withdraw a ticket, delete its file on main. To put one back, move it to the
-backlog. To change what you asked, edit the ticket on main; you are asked to
-confirm its induction again.
+backlog. To change what you asked, edit the ticket on main; to change its
+steps, edit them in the ticket's file that the question names. Either change
+is yours, and you are asked to confirm the whole ticket again. Where the
+ticket no longer passes the induction's checks, its steps among them, the
+induction runs again first, and the question says so.
 
 ## The settings
 

@@ -52,7 +52,7 @@ import { brief, lines, type Basis, type Release } from "../algorithms/brief.js"
 import { ASKED, factsOf, type Snapshot } from "../algorithms/facts.js"
 import { changed } from "../algorithms/open.js"
 import { next } from "../algorithms/next.js"
-import { asksUser, identityNow, passes, recordsOf, standing, standingKeys, type Outcome } from "../algorithms/passes.js"
+import { asksUser, identityNow, overturned, passes, recordsOf, standing, standingKeys, type Outcome } from "../algorithms/passes.js"
 import { again } from "../algorithms/progress.js"
 import { trespass } from "../algorithms/trespass.js"
 import { placedOf, type Reason } from "../algorithms/well_formed.js"
@@ -329,7 +329,8 @@ const working = (on: On, v: Vector, s: Snapshot, state: RunState): Flow<Stepped 
         return decide(steps(on, part, st), (inner) =>
           end("ended" in inner.traversed ? { leave: { end: { step: "ended", ending: inner.traversed.ended }, state: inner.state } } : { again: { i: i + 1, state: { ...inner.state, vector: v.name } } }))
       }
-      return decide(i === 0 ? end(s) : decide(gather(on.ws, on.here), (g) => end(g.snapshot)), (now) =>
+      // After a session of this step, a change to the ticket is that session's (REQ-FLOW-004).
+      return decide(i === 0 ? end(s) : decide(gather(on.ws, on.here, true), (g) => end(g.snapshot)), (now) =>
         decide(session(on, v, "work", now, st), ({ ran, state: after }): Flow<Round<Parts, Stepped | { readonly worked: RunState }>, Fault> => {
           const left = "limit" in ran && i === 0 ? end(stepped({ step: "stopped", why: ran.limit }, after)) : leftBy(on, v, ran, after, "working session")
           return left === undefined ? end({ again: { i: i + 1, state: after } }) : decide(left, (stepped) => end({ leave: stepped }))
@@ -339,10 +340,13 @@ const working = (on: On, v: Vector, s: Snapshot, state: RunState): Flow<Stepped 
   )
 }
 
-/** The judging part of a step: what the checks found is written and logged, and the step ends by what `passes` says. `worked` says a working session worked in the step. */
-const judging = (on: On, v: Vector, state: RunState, worked: boolean): Flow<Stepped, Fault> => {
+/**
+ * The judging part of a step: what the checks found is written and logged, and the step ends by what `passes` says. `worked` says a working session
+ * worked in the step, so a change it made to the ticket is its own (REQ-FLOW-004); `before` is the step's first reading.
+ */
+const judging = (on: On, v: Vector, state: RunState, worked: boolean, before: Snapshot): Flow<Stepped, Fault> => {
   const { ws, here, ticket, run } = on
-  return decide(gather(ws, here), (last): Flow<Stepped, Fault> => {
+  return decide(gather(ws, here, worked), (last): Flow<Stepped, Fault> => {
     const result = passes(ws.graph, v, last.snapshot)
     const found = seenFrom(here.folder === ws.root ? undefined : ticket, foundPath(v.name))
     const printed = seenFrom(here.folder === ws.root ? undefined : ticket, printedPath(v.name, "work"))
@@ -361,7 +365,9 @@ const judging = (on: On, v: Vector, state: RunState, worked: boolean): Flow<Step
       ? using(Files, (files) =>
         using(Questions, (questions) =>
           decide(here.ticket === undefined ? end(undefined) : files.read(at(here.folder, here.ticket)), (text) => {
-            const question = questionFor(ws, v, last.snapshot, text ?? "", here.folder === ws.root ? undefined : ticket)
+            // Where the user's change left a ticket the induction's checks did not pass, the induction ran again, and the question says so (REQ-FLOW-004).
+            const told = worked && v.first === true ? overturned(ws.graph, before) : undefined
+            const question = questionFor(ws, v, last.snapshot, text ?? "", here.folder === ws.root ? undefined : ticket, told)
             return sequence(
               questions.ask(at(ws.root, PLACES.question), `${question}\n`),
               commitStep(on, v, "the user is asked"),
@@ -384,10 +390,10 @@ const evaluating = (on: On, v: Vector, first: Gathered, wrote: boolean, state: R
   const { ws, here, ticket, run } = on
   const evaluation = v.evaluation
   const stands = standing(ws.graph, factsOf(first.snapshot, v.name).verdict, v, first.snapshot)
-  if (evaluation === undefined || !(wrote || stands === undefined || stands.says === "cannot")) return judging(on, v, state, wrote)
-  return decide(wrote ? gather(ws, here) : end(first), (now) =>
+  if (evaluation === undefined || !(wrote || stands === undefined || stands.says === "cannot")) return judging(on, v, state, wrote, first.snapshot)
+  return decide(wrote ? gather(ws, here, true) : end(first), (now) =>
     // An asset that is not there is not judged: the checks say what is missing (D97).
-    !assetThere(ws, v, now.snapshot) ? judging(on, v, state, wrote) : decide(session(on, v, "evaluation", now.snapshot, state), ({ ran, state: after }): Flow<Stepped, Fault> => {
+    !assetThere(ws, v, now.snapshot) ? judging(on, v, state, wrote, first.snapshot) : decide(session(on, v, "evaluation", now.snapshot, state), ({ ran, state: after }): Flow<Stepped, Fault> => {
       const left = leftBy(on, v, ran, after, "evaluating session")
       if (left !== undefined) return left
       // A verdict stands only for content this session judged: where it wrote none, the one that was there keeps the identities it was given on.
@@ -403,7 +409,7 @@ const evaluating = (on: On, v: Vector, first: Gathered, wrote: boolean, state: R
               return files.write(at(here.folder, givenPath(node)), write(GivenShape, { verdict: evaluation.verdict, on: identities }))
             })))
         : note(ws.root, { event: "verdict not written", run, ticket, vector: v.name, path: evaluation.verdict, why: "the evaluating session wrote no verdict, so none stands for the content as it is now" })
-      return keeping(after, sequence(given, judging(on, v, after, wrote)))
+      return keeping(after, sequence(given, judging(on, v, after, wrote, first.snapshot)))
     }))
 }
 

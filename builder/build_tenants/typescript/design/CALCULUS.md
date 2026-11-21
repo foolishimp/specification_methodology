@@ -193,10 +193,11 @@ no other. An induction entry of t is the first vector bound to its stretch.
 Where the round reaches it, the step on the first vector is the same
 `step(v)`: its brief binds the session to the stretch, and its check holds
 the new term to t with that entry alone replaced (T5). The user is asked on
-it, so the run ends waiting, and ⟦t⟧ never changes within a run. Where there is no term to read, for the simplest ticket and on
-main, it is the registry's default term. No vector decides by a condition on the ticket whether it
-applies, so the decision each condition made is gone, and the one decision
-left is the term's: the user's confirmation of the induction.
+it, so the run ends waiting, and ⟦t⟧ never changes within a run. Where there
+is no term to read, for the simplest ticket and on main, it is the registry's
+default term. No vector decides by a condition on the ticket whether it
+applies: the one decision on which vectors take part is the term's, the
+user's confirmation of the induction.
 
 vector(w) = read snapshot >> decide(next among the vectors of w) {
               none → leave, with the snapshot
@@ -470,7 +471,6 @@ answer.
 | `answer` | It is refused before the hold where a no has no reason, the ticket is not active or has no checkout, and where a run holds the ticket | The page |
 | `show`, `registry` | Each is refused where the graph is not `well_formed`; printing is the program's | The page |
 | Every run | Only the entries `run` adds itself name the run | The code (section 8) |
-| `round` | The vectors a round stepped on were chosen by conditions on the ticket's fields, `small` and `ends`, each a decision of `applies` (D71, D109) | Both. The page: `round(t)` steps on ⟦t⟧ (section 10). The code: the conditions are gone, and `takesPart` reads the term (D123, D125) |
 | Every flow | The check of how a flow is written passed `x .pipe (1)`, `x["pipe"](1)` and `Array.prototype.push.call(xs, 1)`, where section 6 said each refused form is refused from one line | Both. The code: the check refuses the three, and its self-test plants them. The page: section 6 says which spellings a line refuses, and names those it cannot |
 | Every flow | A flow reads the clock by a plain call to C16's `now()`, as for a run's id, a ticket's name, the bound of `build`'s round, the limits `session` reads and the stamp `note` gives each entry. Section 1 put C16 among the effect terms, and the page did not say a plain call reads it | The page: section 1, `decide`, `using`, L9 and section 6 say so. The code's header of C16, which still said the clock enters no decision but a deadline, is corrected to L9 |
 
@@ -525,8 +525,9 @@ Laws:
   form: it flattens inner sequences and drops empty ones. ⟦ ⟧ takes each
   sequence to `++`.
 - T2. Reference. Where no vector of G carries out `n`, `⟦ref n⟧ = ⟦def n⟧`,
-  and `well_formed` holds `def n` to run from `n`'s source to its
-  termination. Where one does, `⟦ref n⟧` is that vector, whatever `def n` is.
+  and `well_formed` holds `def n` to denote vectors of G that run from `n`'s
+  source to its termination, for every such entry (D155). Where one does,
+  `⟦ref n⟧` is that vector, whatever `def n` is.
 - T3. Composition is the law. `s ; t` is defined exactly when `s`'s
   termination is `t`'s source: `s : R → S` and `t : S → T` give
   `s ; t : R → T`. A ticket's term is well formed exactly when it composes, it
@@ -534,7 +535,8 @@ Laws:
   and its source holds on the workspace as it is. The vector of its first
   entry declares an evaluation or a decision (REQ-FLOW-004). A reference to
   the first vector's graph function names a stretch smaller than the work it
-  lies in, and no other reference names one (`composes`). Each finding where
+  lies in and is never the term's first entry, and no other reference names
+  one (`composes`, D152). Each finding where
   a term does not compose names one break: `X ends at A, and Y starts from B`,
   or the work's start or end against the term's, or the source that does not
   hold and the node to enter at (D149). Every entry but the first vector's
@@ -561,15 +563,15 @@ Laws:
   the sessions.
 
 The run reaches an induction entry where the user's confirmation of the term
-stands and the vector of every entry before it passes; once the term has
-changed, that is judged on the ticket as confirmed. The term's check then
+stands and the vector of every entry before it passes. The term's check then
 says no, so the first vector is next, and its one session, on the
-induction's packet, writes `t'` in place of `t` (D142). The check holds the
-new ticket to `t` with that entry alone replaced, and `r` to T3 on the
-stretch; the user confirms `t'` as they confirmed `t` (D143). Where a line of
-the ticket other than its term has changed since, the change is the user's:
-no entry is under way, and the term is held to T3 on the whole work, and the
-user confirms the induction again (D148).
+induction's packet, writes `t'` in place of `t` (D142). The packet names the
+ticket the user confirmed by its blob in git (D153). The check holds the new
+ticket to `t` with that entry alone replaced and every other line as
+confirmed, and `r` to T3 on the stretch; the user confirms `t'` as they
+confirmed `t` (D143). A change to the ticket that no session bound to the
+stretch made is the user's: it binds no stretch, the term is held to T3 on
+the whole work, and the user confirms the induction again (D151).
 
 `tests/graph.test.ts` tests T1 to T3 over the method's graph, with one alias
 entry added to its registry: T3 by the 720 orders of the six, of which only
@@ -580,4 +582,6 @@ read alike whoever wrote it, in both directions. `tests/algorithms.test.ts`
 tests each finding of `composes`, from the review's traces;
 `tests/event_log.test.ts` and the scenario driver test T4, and
 `tests/induction.scenario.test.ts` a nested induction built to the merge,
-each refusal of what takes an entry's place, and D148.
+each refusal of what takes an entry's place, and the user's edit of the term
+while the run waits at an entry (D151); `tests/s12.scenario.test.ts` the
+life of one ticket.

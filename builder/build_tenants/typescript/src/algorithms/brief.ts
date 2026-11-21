@@ -15,7 +15,9 @@
  * own among them, each with the state it starts from, the state it ends at and what it is
  * for, and gives the check of the term in its form. Where the run has reached
  * an induction entry of the term, it names that entry's stretch, and the term
- * is written in the entry's place (REQ-METHOD-006).
+ * is written in the entry's place; it names the ticket the user confirmed by
+ * the identity git holds it under, so a session after a failed attempt reads
+ * the confirmed term there (REQ-METHOD-006, REQ-ALG-007).
  *
  * Of the method, a packet admits only the sections its frame names, and gives
  * where the release is installed only then (D103, D104).
@@ -24,7 +26,7 @@
  * the checks of other vectors that take part, apply and run or read a node it
  * writes, each once (D96, D98). A working packet names the findings of a
  * verdict of no that stands (D95). The asset is every node the vector writes,
- * and what it needs every node its source holds (REQ-METHOD-006).
+ * and what it rests on every node its source holds (REQ-METHOD-006).
  *
  * @uses C2 C4 C5 C6 H1 H3 H6
  * @is REQ-ALG-007 REQ-METHOD-006
@@ -92,8 +94,8 @@ export interface WorkBrief extends Shared {
   readonly kind: "work"
   /** The nodes the vector writes, or for the first vector the ticket. */
   readonly produce: readonly Asset[]
-  /** The nodes its source holds. */
-  readonly needs: readonly Asset[]
+  /** The nodes its source holds: what the asset rests on. */
+  readonly rests: readonly Asset[]
   /** Where what the checks last found is kept. */
   readonly found?: string
   /** Where the findings of a verdict of no that stands are kept (D95). */
@@ -108,6 +110,8 @@ export interface WorkBrief extends Shared {
   readonly registry?: readonly Entry[]
   /** For the first vector, where the run has reached an induction entry of the term: its stretch, to which the session is bound (REQ-METHOD-006). */
   readonly stretch?: { readonly enters: string; readonly ends: string }
+  /** With a stretch: the identity git holds the ticket under as the user confirmed it, by which the session reads the confirmed term (REQ-ALG-007). */
+  readonly confirmed?: string
   readonly attempts: number
 }
 
@@ -223,7 +227,7 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
   const stretch = ticket?.inducting
   const [enters, ends] = stretch === undefined ? ["the node the field enters names", "the node the field ends names"] : [stretch.enters, stretch.ends]
   const composing = vector.first === true
-    ? [{ name: TERM, yes: `the ticket's field term, read from a line "- term: value", is a reference to an entry of the registry listed here, or a sequence of such references, where a reference to ${inducts} is an induction entry that names its stretch, {"term": "reference", "name": "${inducts}", "enters": "<node>", "ends": "<node>"}, less than the work it lies in, and runs from the state above the node it enters at to the node it ends at; ${stretch === undefined ? "" : `the term is the one the user confirmed with the induction entry over ${stretch.enters} to ${stretch.ends} alone replaced; `}the term ${stretch === undefined ? "" : "in that entry's place "}composes, each entry ending at the state the next one starts from, in the order the ticket, ${orderOf(graph).join(", ")}; it starts from the state above ${enters} and ends at ${ends}; the vector of its first entry declares an evaluation or a decision; and the state it starts from holds: every node down to it is there and accepted as it now stands` }]
+    ? [{ name: TERM, yes: `the ticket's field term, read from a line "- term: value", is a reference to an entry of the registry listed here, or a sequence of such references, where a reference to ${inducts} is an induction entry that names its stretch, {"term": "reference", "name": "${inducts}", "enters": "<node>", "ends": "<node>"}, less than the work it lies in and never the term's first entry, and runs from the state above the node it enters at to the node it ends at; ${stretch === undefined ? "" : `the term is the one the user confirmed with the induction entry over ${stretch.enters} to ${stretch.ends} alone replaced, and every other line of the ticket is as the user confirmed it; `}the term ${stretch === undefined ? "" : "in that entry's place "}composes, each entry ending at the state the next one starts from, in the order the ticket, ${orderOf(graph).join(", ")}; it starts from the state above ${enters} and ends at ${ends}; the vector of its first entry declares an evaluation or a decision; and the state it starts from holds: every node down to it is there and accepted as it now stands` }]
     : []
   return {
     kind,
@@ -232,7 +236,7 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
     ...(ticket === undefined ? {} : { ticket: assetOf(TICKET, differs.has(ASKED)) }),
     write: [...own, ...fenced.free],
     produce: produced.map((name) => assetOf(name)),
-    needs: placedOf(graph, vector).rests.map((name) => assetOf(name, differs.has(name))),
+    rests: placedOf(graph, vector).rests.map((name) => assetOf(name, differs.has(name))),
     checks: [...shared.checks, ...composing],
     ...(facts.found === undefined ? {} : { found: facts.found }),
     ...(vector.evaluation !== undefined && standing(graph, facts.verdict, vector, snapshot)?.says === "no" ? { findings: vector.evaluation.findings } : {}),
@@ -241,6 +245,7 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
     ownTicket: vector.first === true,
     ...(vector.first === true ? { registry: graph.registry.entries } : {}),
     ...(vector.first === true && stretch !== undefined ? { stretch } : {}),
+    ...(vector.first === true && stretch !== undefined && facts.answer?.says === "yes" && facts.answer.on.get(TICKET) !== undefined ? { confirmed: facts.answer.on.get(TICKET) ?? "" } : {}),
     attempts: vector.attempts ?? ATTEMPTS
   }
 }
@@ -327,11 +332,11 @@ export function lines(b: Brief): readonly string[] {
     "## Subject And Basis", ...b.produce.map((a) => `- produce: ${asset(a)}`), ...ticket, ...basis, "",
     "## Attention Surface",
     ...results,
-    ...b.needs.map((a) => `- need: ${asset(a)}`),
+    ...b.rests.map((a) => `- rests on: ${asset(a)}`),
     // The registry grows with the graph, so it is one line (D88).
     ...(b.registry === undefined ? [] : [`- registry: ${b.registry.map((e) => `${e.name} (from ${e.source} to ${e.termination}): ${e.purpose}`).join(" ")}`]),
     // An induction bound to a stretch writes the term for it in the place of the entry the run has reached (REQ-METHOD-006).
-    ...(b.stretch === undefined ? [] : [`- stretch: the run has reached the induction entry over ${b.stretch.enters} to ${b.stretch.ends} in the term the user confirmed. Write the term for the work from ${b.stretch.enters} to ${b.stretch.ends} in its place: the field term is that term with this entry alone replaced, and every other line of the ticket stays as it is.`]),
+    ...(b.stretch === undefined ? [] : [`- stretch: the run has reached the induction entry over ${b.stretch.enters} to ${b.stretch.ends} in the term the user confirmed. Write the term for the work from ${b.stretch.enters} to ${b.stretch.ends} in its place: the field term is that term with this entry alone replaced, and every other line of the ticket is as the user confirmed it.${b.confirmed === undefined ? "" : ` The ticket as the user confirmed it is the blob ${b.confirmed} in git: \`git cat-file blob ${b.confirmed}\`.`}`]),
     ...(b.found === undefined ? [] : [`- last found: ${b.found}`]),
     ...(b.findings === undefined ? [] : [`- findings of the verdict of no: ${b.findings}`]),
     ...(b.answer === undefined ? [] : [`- answer of no: ${b.answer}`]),

@@ -6,11 +6,17 @@
  * The vectors read are those that take part, and those whose outcomes the
  * check of the ticket's term reads; that check is worked out last, on what was
  * read (REQ-METHOD-006). The ticket's identity is read whole, and without its
- * term lines (D141); where it changed since the user confirmed its induction,
- * the text then confirmed is read by its identity (C1), with the identity of
- * that text without its term. The flows decide
- * nothing here; they hand the snapshot to the algorithms.
- * Nothing is taken from the event log (guard rail 3).
+ * term lines (D141).
+ *
+ * Where the ticket changed since the user confirmed its induction, the change
+ * is the user's unless the session bound to a stretch of the confirmed term
+ * made it (REQ-FLOW-004): the last reading of the checkout, its record, was
+ * bound to a stretch, and the ticket is as that reading found it, or this
+ * reading follows a working session of the same step. Only then
+ * is the text then confirmed read by its identity (C1), with the identity of
+ * that text without its term. The flows decide nothing here; they hand the
+ * snapshot to the algorithms. Nothing is taken from the event log (guard
+ * rail 3).
  *
  * The snapshot of a ticket's checkout is kept there, each time it is gathered,
  * as the record `show` reads in place of gathering (D74).
@@ -33,7 +39,7 @@ import { Files } from "../services/files.js"
 import { Git } from "../services/git.js"
 import { Questions } from "../services/questions.js"
 import type { Flow } from "../services/services.js"
-import { answerPath, at, boardOf, checkoutOf, foundPath, givenPath, GivenShape, keep, laneOfTicket, LOCAL, lineOf, nodes, PLACES, placesOf, ticketPath, VerdictShape, vectors, type Fault, type Workspace } from "./workspace.js"
+import { answerPath, at, boardOf, checkoutOf, foundPath, givenPath, GivenShape, keep, laneOfTicket, LOCAL, lineOf, nodes, PLACES, placesOf, recordIn, ticketPath, VerdictShape, vectors, type Fault, type Workspace } from "./workspace.js"
 
 /** One checkout: main's, or a ticket's with its ticket. */
 export interface Here {
@@ -140,7 +146,12 @@ interface Read {
   readonly results: readonly (readonly [string, Ran])[]
 }
 
-export const gather = (ws: Workspace, here: Here): Flow<Gathered, Fault> =>
+/**
+ * `afterSession` is true for a reading that follows a working session of the
+ * same step: a change to the ticket since the last reading is then that
+ * session's.
+ */
+export const gather = (ws: Workspace, here: Here, afterSession?: boolean): Flow<Gathered, Fault> =>
   using(Files, (files) =>
     using(Checks, (checks) =>
       using(Questions, (questions) =>
@@ -150,10 +161,14 @@ export const gather = (ws: Workspace, here: Here): Flow<Gathered, Fault> =>
             const first = ws.graph.graph.vectors.find((v) => v.first === true)
             const ticket = ticketOf(ws, here, tree, fields, asked)
             const bare: Snapshot = { identities, ticket, vectors: new Map() }
-            // The ticket as the user last confirmed its induction, where it has changed since, read by its identity (C1, REQ-METHOD-006).
             return decide(ticket === "simplest" || first === undefined ? end(undefined) : questions.answerAt(at(here.folder, answerPath(first.name))), (answer) => {
               const on = answer === undefined || first === undefined ? undefined : confirmedOn(ws.graph, { ...bare, vectors: new Map([[first.name, { checks: new Map(), answer: givenOf(answer, answerPath(first.name)) }]]) })
-              return decide(on === undefined ? end(undefined) : git.textOf(here.folder, on), (confirmedText): Flow<Gathered, Fault> =>
+              // Who changed the ticket since the user confirmed it: the session bound to a stretch, where the last reading was so bound and found the ticket as it is, or its session has just returned; otherwise the user (REQ-FLOW-004).
+              return decide(on === undefined ? end(undefined) : recordIn(here.folder), (last): Flow<Gathered, Fault> => {
+                const bound = ticket !== "simplest" && last !== undefined && last.ticket !== "simplest" && last.ticket.inducting !== undefined &&
+                  (afterSession === true || last.ticket.identity === ticket.identity)
+                // The ticket as the user last confirmed its induction, read by its identity (C1, REQ-METHOD-006).
+                return decide(on === undefined || !bound ? end(undefined) : git.textOf(here.folder, on), (confirmedText): Flow<Gathered, Fault> =>
                 decide(confirmedText === undefined ? end(undefined) : git.identityOfText(here.folder, withoutField(confirmedText, "term")), (confirmedAsked): Flow<Gathered, Fault> => {
                 const confirmed: Confirmed | undefined = confirmedText === undefined || confirmedAsked === undefined ? undefined : { fields: fieldsOf(confirmedText), asked: confirmedAsked }
                 const places = placesOf(ws)
@@ -210,6 +225,7 @@ export const gather = (ws: Workspace, here: Here): Flow<Gathered, Fault> =>
                     end({ snapshot, tree, ran: new Map(gathered.map((g) => [g.name, g.results])) }))
                 })
               }))
+              })
             })
           })))))
 
