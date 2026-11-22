@@ -6,11 +6,23 @@ import os
 import re
 import stat
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
-from .constants import MANIFEST_KIND, MANIFEST_VERSION
+from .constants import (
+    LINE_MANIFEST_KIND,
+    LINE_MANIFEST_VERSION,
+    MANIFEST_KIND,
+    MANIFEST_VERSION,
+)
 from .errors import StdoError
-from .git_source import GitSnapshot, STABLE_PROFILE, is_stable_cut, normalize_cut
+from .git_source import (
+    GitSnapshot,
+    LineSnapshot,
+    STABLE_PROFILE,
+    is_stable_cut,
+    normalize_cut,
+    normalize_namespace,
+)
 from .util import (
     canonical_json_bytes,
     ensure_relative_member,
@@ -22,6 +34,9 @@ STANDARDS_SOURCE_ROOT = "specification/standards"
 STANDARDS_INSTALL_ROOT = "standards"
 PLUGIN_SOURCE_ROOT = "plugins/spec"
 PLUGIN_INSTALL_ROOT = "plugins/spec"
+LINE_SOURCE_ROOT = "."
+LINE_REQUIRED_MEMBERS = ("LICENSE", "release/release-note.md")
+LINE_GIT_MODES = {"100644", "100755"}
 
 
 def _members(snapshot: GitSnapshot, source_root: str) -> list[dict[str, str]]:
@@ -40,12 +55,20 @@ def _members(snapshot: GitSnapshot, source_root: str) -> list[dict[str, str]]:
     return values
 
 
-def standards_member_set_sha256(members: list[dict[str, str]]) -> str:
-    """Reproduce the release's canonical path-sensitive shasum recipe."""
+def standards_member_set_sha256(
+    members: list[dict[str, str]], source_root: str = STANDARDS_SOURCE_ROOT
+) -> str:
+    """Reproduce the release's canonical path-sensitive shasum recipe.
 
+    Paths are written relative to the directory the recipe runs in: the
+    repository root for the method's standards, the package root (`.`) for a
+    product release line.
+    """
+
+    prefix = "" if source_root == LINE_SOURCE_ROOT else f"{source_root}/"
     lines = bytearray()
     for member in sorted(members, key=lambda value: value["path"]):
-        source_path = f"{STANDARDS_SOURCE_ROOT}/{member['path']}"
+        source_path = f"{prefix}{member['path']}"
         lines.extend(f"{member['sha256']}  {source_path}\n".encode("utf-8"))
     return sha256_bytes(bytes(lines))
 
@@ -166,6 +189,55 @@ def materialize_snapshot(
     (destination / "manifest.json").write_bytes(manifest_bytes(manifest))
 
 
+def build_line_manifest(snapshot: LineSnapshot) -> dict[str, Any]:
+    members = []
+    for path, mode in snapshot.members():
+        if path == "manifest.json":
+            raise StdoError(
+                f"Product cut {snapshot.name} cannot carry a root manifest.json: "
+                "the store reserves manifest.json for the installed manifest"
+            )
+        members.append(
+            {"path": path, "mode": mode, "sha256": sha256_bytes(snapshot.read_file(path))}
+        )
+    missing = sorted(set(LINE_REQUIRED_MEMBERS) - {member["path"] for member in members})
+    if missing:
+        raise StdoError(
+            f"Product cut {snapshot.name} is missing required members: {', '.join(missing)}"
+        )
+    return {
+        "kind": LINE_MANIFEST_KIND,
+        "schema_version": LINE_MANIFEST_VERSION,
+        "release": {
+            "namespace": snapshot.namespace,
+            "cut": snapshot.cut,
+            "tag_object": snapshot.tag_object,
+            "commit": snapshot.commit,
+            "tree": snapshot.tree,
+            "frozen_source": dict(snapshot.frozen_source),
+        },
+        "members": {
+            "source_root": LINE_SOURCE_ROOT,
+            "member_count": len(members),
+            "member_set_sha256": standards_member_set_sha256(members, LINE_SOURCE_ROOT),
+            "members": members,
+        },
+    }
+
+
+def materialize_line(
+    snapshot: LineSnapshot, manifest: dict[str, Any], destination: Path
+) -> None:
+    destination.mkdir(parents=True, exist_ok=False)
+    for member in manifest["members"]["members"]:
+        target = destination / ensure_relative_member(member["path"])
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(snapshot.read_file(member["path"]))
+        if member["mode"] == "100755":
+            target.chmod(0o755)
+    (destination / "manifest.json").write_bytes(manifest_bytes(manifest))
+
+
 def _is_reparse(stat_result: os.stat_result) -> bool:
     flag = getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0)
     attributes = getattr(stat_result, "st_file_attributes", 0)
@@ -223,7 +295,8 @@ def _actual_entries(root: Path) -> dict[str, str]:
     return entries
 
 
-def _expected_installed_entries(manifest: dict[str, Any]) -> dict[str, str]:
+def _expected_entries() -> tuple[dict[str, str], Callable[[str], None]]:
+    """An expected installed tree and the function that adds one file to it."""
     expected: dict[str, str] = {}
 
     def add_file(relative: str) -> None:
@@ -239,6 +312,39 @@ def _expected_installed_entries(manifest: dict[str, Any]) -> dict[str, str]:
             raise StdoError(f"Manifest path collides with a directory: {normalized}")
 
     add_file("manifest.json")
+    return expected, add_file
+
+
+def _tree_failures(
+    release_root: Path, expected_entries: dict[str, str]
+) -> tuple[list[str], dict[str, str]]:
+    """Missing, extra and retyped entries of an installed tree, without following links."""
+    failures: list[str] = []
+    actual_entries = _actual_entries(release_root)
+    for relative in sorted(expected_entries.keys() - actual_entries.keys()):
+        expected_kind = expected_entries[relative]
+        failures.append(f"missing installed release {expected_kind}: {relative}")
+    for relative in sorted(actual_entries.keys() - expected_entries.keys()):
+        actual_kind = actual_entries[relative]
+        if actual_kind == "file":
+            failures.append(f"extra installed release member: {relative}")
+        else:
+            failures.append(
+                f"extra installed release entry: {relative} ({actual_kind})"
+            )
+    for relative in sorted(expected_entries.keys() & actual_entries.keys()):
+        expected_kind = expected_entries[relative]
+        actual_kind = actual_entries[relative]
+        if expected_kind != actual_kind:
+            failures.append(
+                f"installed release entry type mismatch: {relative} "
+                f"(expected {expected_kind}, found {actual_kind})"
+            )
+    return failures, actual_entries
+
+
+def _expected_installed_entries(manifest: dict[str, Any]) -> dict[str, str]:
+    expected, add_file = _expected_entries()
     standards = manifest["standards"]
     standards_root = ensure_relative_member(standards["installed_root"])
     for member in standards["members"]:
@@ -265,12 +371,15 @@ def _verify_members(
     label: str,
 ) -> list[str]:
     failures: list[str] = []
-    normalized_root = ensure_relative_member(installed_root)
+    # A product line installs its package at the release root itself.
+    normalized_root = (
+        "" if installed_root == LINE_SOURCE_ROOT else ensure_relative_member(installed_root)
+    )
     payload_root = ensure_within(release_root, release_root / normalized_root)
     expected = {ensure_relative_member(member["path"]) for member in members}
     digests = {member["path"]: member["sha256"] for member in members}
     for relative in sorted(expected):
-        installed_relative = f"{normalized_root}/{relative}"
+        installed_relative = "/".join(part for part in (normalized_root, relative) if part)
         if actual_entries.get(installed_relative) != "file":
             continue
         member_path = ensure_within(payload_root, payload_root / relative)
@@ -344,27 +453,10 @@ def verify_materialization(release_root: Path, manifest: dict[str, Any]) -> list
         ):
             failures.append("invalid Project Subtree tree object")
 
-    expected_entries = _expected_installed_entries(manifest)
-    actual_entries = _actual_entries(release_root)
-    for relative in sorted(expected_entries.keys() - actual_entries.keys()):
-        expected_kind = expected_entries[relative]
-        failures.append(f"missing installed release {expected_kind}: {relative}")
-    for relative in sorted(actual_entries.keys() - expected_entries.keys()):
-        actual_kind = actual_entries[relative]
-        if actual_kind == "file":
-            failures.append(f"extra installed release member: {relative}")
-        else:
-            failures.append(
-                f"extra installed release entry: {relative} ({actual_kind})"
-            )
-    for relative in sorted(expected_entries.keys() & actual_entries.keys()):
-        expected_kind = expected_entries[relative]
-        actual_kind = actual_entries[relative]
-        if expected_kind != actual_kind:
-            failures.append(
-                f"installed release entry type mismatch: {relative} "
-                f"(expected {expected_kind}, found {actual_kind})"
-            )
+    tree_failures, actual_entries = _tree_failures(
+        release_root, _expected_installed_entries(manifest)
+    )
+    failures.extend(tree_failures)
 
     standards = manifest.get("standards", {})
     members = standards.get("members", [])
@@ -413,4 +505,64 @@ def verify_materialization(release_root: Path, manifest: dict[str, Any]) -> list
             if actual_digest != entry.get("sha256"):
                 failures.append(f"changed {label}: {relative}")
 
+    return failures
+
+
+def verify_line_materialization(
+    release_root: Path, manifest: dict[str, Any]
+) -> list[str]:
+    root_kind = _filesystem_entry_kind(release_root)
+    if root_kind != "directory":
+        return [
+            f"installed release root must be a physical directory, found {root_kind or 'missing'}"
+        ]
+    failures: list[str] = []
+    if manifest.get("kind") != LINE_MANIFEST_KIND:
+        failures.append(f"unexpected manifest kind: {manifest.get('kind')!r}")
+    if manifest.get("schema_version") != LINE_MANIFEST_VERSION:
+        failures.append(
+            f"unexpected manifest schema version: {manifest.get('schema_version')!r}"
+        )
+    release = manifest.get("release", {})
+    try:
+        normalize_namespace(release.get("namespace"))
+        if normalize_cut(release.get("cut")) != release.get("cut"):
+            raise StdoError("non-canonical cut")
+    except (StdoError, AttributeError):
+        failures.append("invalid product release line namespace or cut")
+
+    payload = manifest.get("members", {})
+    members = payload.get("members", [])
+    if payload.get("source_root") != LINE_SOURCE_ROOT:
+        failures.append("product members must be rooted at the package root")
+    if payload.get("member_count") != len(members):
+        failures.append("product member_count does not match manifest members")
+    elif payload.get("member_set_sha256") != standards_member_set_sha256(
+        members, LINE_SOURCE_ROOT
+    ):
+        failures.append("product member-set digest does not reproduce")
+    paths = [ensure_relative_member(member["path"]) for member in members]
+    for required in LINE_REQUIRED_MEMBERS:
+        if required not in paths:
+            failures.append(f"missing required product member: {required}")
+    if "manifest.json" in paths:
+        failures.append("product member collides with the installed manifest")
+
+    expected, add_file = _expected_entries()
+    for relative in paths:
+        add_file(relative)
+    tree_failures, actual_entries = _tree_failures(release_root, expected)
+    failures.extend(tree_failures)
+    failures.extend(
+        _verify_members(
+            release_root, LINE_SOURCE_ROOT, members, actual_entries, label="product"
+        )
+    )
+    for relative, member in zip(paths, members, strict=True):
+        if member.get("mode") not in LINE_GIT_MODES:
+            failures.append(f"invalid product member mode: {relative}")
+        elif actual_entries.get(relative) == "file":
+            executable = bool((release_root / relative).lstat().st_mode & 0o111)
+            if executable != (member["mode"] == "100755"):
+                failures.append(f"changed product member mode: {relative}")
     return failures

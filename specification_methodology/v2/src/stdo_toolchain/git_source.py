@@ -9,7 +9,15 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .errors import StdoError
+from .util import ensure_relative_member
 
+# RELEASE_METHOD's Project Release Namespace: no dot, no slash.
+_NAMESPACE_RE = re.compile(r"^[a-z0-9]+(?:[-_][a-z0-9]+)*$")
+_FROZEN_SOURCE_KEYS = {
+    "Frozen-Source-Commit": "commit",
+    "Frozen-Source-Path": "path",
+    "Frozen-Source-Tree": "tree",
+}
 _CUT_RE = re.compile(
     r"^v(?!.*-rc\..*-rc\.)[0-9A-Za-z][0-9A-Za-z._+-]*-rc\.[1-9][0-9]*$"
 )
@@ -156,6 +164,41 @@ def normalize_cut(cut: str) -> str:
             f"vMAJOR.MINOR.PATCH profile, got {cut!r}"
         )
     return value
+
+
+def normalize_namespace(namespace: object) -> str:
+    if not isinstance(namespace, str) or _NAMESPACE_RE.fullmatch(namespace) is None:
+        raise StdoError(
+            "Product release line namespace must match "
+            f"[a-z0-9]+(?:[-_][a-z0-9]+)*, got {namespace!r}"
+        )
+    return namespace
+
+
+def split_cut_argument(value: str) -> tuple[str | None, str]:
+    """A method cut as today, or `<namespace>/<cut>` naming a product release line."""
+    try:
+        return None, normalize_cut(value)
+    except StdoError:
+        if value.count("/") != 1:
+            raise
+    namespace, cut = value.split("/")
+    if normalize_cut(cut) != cut:
+        raise StdoError(f"Product release line cut must be exact, got {value!r}")
+    return normalize_namespace(namespace), cut
+
+
+def fetch_annotated_tag(git_dir: Path, repository: str, ref: str, cut: str) -> str:
+    """Fetch exactly one tag ref into a new bare object store; return its tag object."""
+    _git(["init", "--bare", str(git_dir)])
+    arguments = ["--git-dir", str(git_dir)]
+    _git([*arguments, "fetch", "--quiet", "--no-tags", repository, f"+{ref}:{ref}"])
+    object_type = str(_git([*arguments, "cat-file", "-t", ref])).strip()
+    if object_type != "tag":
+        raise StdoError(
+            f"Immutable cut {cut} must be an annotated tag; found {object_type}"
+        )
+    return str(_git([*arguments, "rev-parse", ref])).strip()
 
 
 def normalize_version_line(version_line: str) -> str:
@@ -423,61 +466,56 @@ class GitSnapshot:
         self._temporary = tempfile.TemporaryDirectory(prefix="stdo-git-")
         self.git_dir = Path(self._temporary.name) / "objects.git"
         try:
-            self.ref = _resolve_cut_ref(self.repository, self.cut)
-            qualified_prefix = f"refs/tags/{_PROJECT_RELEASE_NAMESPACE}/"
-            if self.ref.startswith(qualified_prefix):
-                self.project_release_namespace = _PROJECT_RELEASE_NAMESPACE
-            _git(["init", "--bare", str(self.git_dir)])
-            _git(
-                [
-                    "--git-dir",
-                    str(self.git_dir),
-                    "fetch",
-                    "--quiet",
-                    "--no-tags",
-                    self.repository,
-                    f"+{self.ref}:{self.ref}",
-                ]
-            )
-            object_type = self._text(["cat-file", "-t", self.ref]).strip()
-            if object_type != "tag":
-                raise StdoError(
-                    f"Immutable cut {self.cut} must be an annotated tag; "
-                    f"found {object_type}"
-                )
-            self.tag_object = self._text(["rev-parse", self.ref]).strip()
-            if is_stable_cut(self.cut):
-                raw_tag = self._text(["cat-file", "tag", self.tag_object])
-                headers, _separator, message = raw_tag.partition("\n\n")
-                profile_lines = _profile_lines(message)
-                if profile_lines != [STABLE_TAG_MARKER]:
-                    raise StdoError(
-                        f"Stable cut {self.cut} requires exactly one explicit "
-                        f"tag-message marker: {STABLE_TAG_MARKER}"
-                    )
-                if "type commit" not in headers.splitlines():
-                    raise StdoError(f"Stable cut {self.cut} must directly annotate a commit")
-                if f"tag {_PROJECT_RELEASE_NAMESPACE}/{self.cut}" not in headers.splitlines():
-                    raise StdoError(f"Stable cut {self.cut} tag name does not match its exact ref")
-                self.release_profile = STABLE_PROFILE
-            self.commit = self._text(["rev-parse", f"{self.ref}^{{commit}}"]).strip()
-            self.tree = self._text(["rev-parse", f"{self.commit}^{{tree}}"]).strip()
-            self.project_root, self._standards_root = self._detect_project_layout()
-            self.project_tree = (
-                self.tree
-                if not self.project_root
-                else self._text(
-                    ["rev-parse", f"{self.commit}:{self.project_root}"]
-                ).strip()
-            )
-            standards_path = self._repository_path(_STANDARDS_ROOT)
-            self.standards_tree = self._text(
-                ["rev-parse", f"{self.commit}:{standards_path}"]
-            ).strip()
+            self._open()
             return self
         except BaseException:
             self.__exit__(None, None, None)
             raise
+
+    def _open(self) -> None:
+        assert self.git_dir is not None
+        self.ref = _resolve_cut_ref(self.repository, self.cut)
+        qualified_prefix = f"refs/tags/{_PROJECT_RELEASE_NAMESPACE}/"
+        if self.ref.startswith(qualified_prefix):
+            self.project_release_namespace = _PROJECT_RELEASE_NAMESPACE
+        self.tag_object = fetch_annotated_tag(
+            self.git_dir, self.repository, self.ref, self.cut
+        )
+        if is_stable_cut(self.cut):
+            headers, message = self._tag_parts()
+            profile_lines = _profile_lines(message)
+            if profile_lines != [STABLE_TAG_MARKER]:
+                raise StdoError(
+                    f"Stable cut {self.cut} requires exactly one explicit "
+                    f"tag-message marker: {STABLE_TAG_MARKER}"
+                )
+            if "type commit" not in headers:
+                raise StdoError(f"Stable cut {self.cut} must directly annotate a commit")
+            if f"tag {_PROJECT_RELEASE_NAMESPACE}/{self.cut}" not in headers:
+                raise StdoError(f"Stable cut {self.cut} tag name does not match its exact ref")
+            self.release_profile = STABLE_PROFILE
+        self._read_identity()
+        self.project_root, self._standards_root = self._detect_project_layout()
+        self.project_tree = (
+            self.tree
+            if not self.project_root
+            else self._text(
+                ["rev-parse", f"{self.commit}:{self.project_root}"]
+            ).strip()
+        )
+        standards_path = self._repository_path(_STANDARDS_ROOT)
+        self.standards_tree = self._text(
+            ["rev-parse", f"{self.commit}:{standards_path}"]
+        ).strip()
+
+    def _tag_parts(self) -> tuple[list[str], str]:
+        raw_tag = self._text(["cat-file", "tag", self.tag_object])
+        headers, _separator, message = raw_tag.partition("\n\n")
+        return headers.splitlines(), message
+
+    def _read_identity(self) -> None:
+        self.commit = self._text(["rev-parse", f"{self.ref}^{{commit}}"]).strip()
+        self.tree = self._text(["rev-parse", f"{self.commit}^{{tree}}"]).strip()
 
     def __exit__(self, exc_type: object, exc: object, traceback: object) -> None:
         if self._temporary is not None:
@@ -635,3 +673,55 @@ class GitSnapshot:
             stderr=subprocess.DEVNULL,
         )
         return completed.returncode == 0
+
+
+class LineSnapshot(GitSnapshot):
+    """Exact annotated tag `refs/tags/<namespace>/<cut>`; its whole tree is the package."""
+
+    def __init__(self, repository: str, namespace: str, cut: str):
+        super().__init__(repository, cut)
+        self.namespace = normalize_namespace(namespace)
+        self.name = f"{self.namespace}/{self.cut}"
+        self.frozen_source: dict[str, str] = {}
+
+    def _open(self) -> None:
+        assert self.git_dir is not None
+        self.ref = f"refs/tags/{self.name}"
+        self.tag_object = fetch_annotated_tag(
+            self.git_dir, self.repository, self.ref, self.name
+        )
+        headers, message = self._tag_parts()
+        if "type commit" not in headers or f"tag {self.name}" not in headers:
+            raise StdoError(
+                f"Product cut {self.name} must directly annotate a commit "
+                "under its exact tag name"
+            )
+        for line in message.splitlines():
+            key, separator, value = line.partition(":")
+            field = _FROZEN_SOURCE_KEYS.get(key) if separator else None
+            if field is None:
+                continue
+            if field in self.frozen_source or not value.strip():
+                raise StdoError(
+                    f"Product cut {self.name} needs at most one non-empty {key} line"
+                )
+            self.frozen_source[field] = value.strip()
+        self._read_identity()
+        self.project_tree = self.tree
+
+    def members(self) -> list[tuple[str, str]]:
+        """Every (path, git mode) of the tagged tree; symlinks and submodules refuse."""
+        output = self._text(["ls-tree", "-r", "-z", "--full-tree", self.commit])
+        values = []
+        for row in output.split("\0"):
+            if not row:
+                continue
+            meta, path = row.split("\t", 1)
+            mode, kind, _object = meta.split()
+            if kind != "blob" or mode not in {"100644", "100755"}:
+                raise StdoError(
+                    f"Product cut {self.name} member {path} is not a regular file "
+                    f"(git mode {mode})"
+                )
+            values.append((ensure_relative_member(path), mode))
+        return sorted(values)
