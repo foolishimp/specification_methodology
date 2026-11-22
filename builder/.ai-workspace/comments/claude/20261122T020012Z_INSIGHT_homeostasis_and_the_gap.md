@@ -26,6 +26,13 @@ reading and what is not built.
 
 ## 2. Terms
 
+The laws are defined once, in `build_tenants/typescript/design/CALCULUS.md`:
+section 11, "The gap", with K6, K7, L2, L3, L8, L11 and L12. Sections 2 to 7
+here are a reading aid in other notation. Where the two differ, the calculus
+is right. One known difference: the gap is whatever the `done` test says no
+to, which can include a failing test on a file outside every asset; the nodes
+not accepted, `Γ` below, are the part of it a record can close.
+
 - `G = (N, E)`: a graph. `N` is its nodes. `E ⊆ N × N` is its edges, with no
   cycle. `dep(n) = { m : (n, m) ∈ E }` is what node `n` depends on.
 - `w`: a workspace state. `w(n)` is the content at node `n`, or `⊥` where
@@ -146,13 +153,14 @@ record in one workspace stands on another.
 
 | Part | State |
 |---|---|
-| Sections 3 and 5: gap, acceptance, records, R1 | built (D164, D168) |
-| Section 4: the one form of a step's packet | built in `d39c33bea` (D177 to D179); live on a Hello, one sentence added to the intent went from 5 sessions to 2 |
-| S3 judged by the evaluation | not built |
-| After a no inside a change, the packet names the findings but not `δ_n` from the last yes | open (D177) |
-| Section 6: work that cannot be closed comes back to the user as a ticket | stated in the product definition; the build's compliance not yet checked |
+| The gap, acceptance, records | built; stated in the calculus, section 11 |
+| The one form of a step's packet | built (`d39c33bea`); live on a Hello, one sentence added to the intent went from 5 sessions to 2 |
+| A check is done only where it can change what happens next; checks declared on nodes | built (`88dcf3d7d`, `17df7b5e9`, `2c5a23295`) |
+| "Changes nothing beyond the gap" judged by the evaluation | not built |
+| After a no inside a change, the packet names the findings but not what changed since the last yes | open (D177) |
+| Work that cannot be closed comes back to the user | the ticket stays active and the run names the step and the findings; no new ticket is written |
 | Section 8 | nothing to build; it describes how products relate |
-| Set-up of a product in a folder inside another repository | refused today (requirements, set-up); so a sub-project is its own repository |
+| Set-up of a product in a folder inside another repository | refused today; so a sub-project is its own repository |
 
 My readings, not the owner's words:
 
