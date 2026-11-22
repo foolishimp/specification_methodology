@@ -34,8 +34,12 @@ This product adds:
 - **Ticket.** A work order: it says how the workspace is to be amended. The
   simplest ticket says only that the workspace be built to the specification as
   it stands. Any other says what is wanted, in the user's words, and, once its
-  first step is done, at which node of the graph the work enters. A ticket lies
-  in one of the method's three ticket lanes: backlog, active or done.
+  first step is done, at which node of the graph the work enters. As the work
+  goes on, the ticket also holds a checklist of what has been delivered, each
+  resolution made, and each ruling recorded on the way that binds the rest of
+  the work. It stays at that level: the detail is in git. The ticket is the
+  context a session starts from. A ticket lies in one of the method's three
+  ticket lanes: backlog, active or done.
 - **Session.** One start of the agent, from its start to its return. A session
   knows of earlier sessions only what is in the workspace.
 - **Step.** One attempt at one vector: a session that does the vector's work,
@@ -117,5 +121,12 @@ particular:
   workspace as it is now.
   The event log records that decision; it is not the proof.
 - The event log names files in the workspace and holds none of their content.
+- There is one event log. It is the record of what the framework did. The
+  ticket is the record of the work done under the framework. The workspace is
+  the result. What happened is recovered from these three, and the framework
+  keeps no other record of history or of where the work stands.
+- Where something the framework did cannot be recovered from the event log
+  and the workspace, the log lacks an event or a detail, and that is added to
+  the log. It is not recovered another way.
 - The framework may run a step again over the workspace as it stands. It never
   rolls the workspace back.
