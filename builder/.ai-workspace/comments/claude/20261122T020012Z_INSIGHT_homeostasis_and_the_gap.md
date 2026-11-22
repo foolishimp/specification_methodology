@@ -125,15 +125,22 @@ intent: `R_s(c, ι₀)`. Every later intent is measured inside, by section 6.
 
 ## 8. Recursion and composition
 
-A node's content may itself be a workspace `w_n` over a graph `G_n`. Then:
+This section describes how products relate. It is not something the framework
+does: every framework instance has exactly one workspace, as the intent says.
+The owner confirmed this reading on 22 November 2026.
 
-    closed_n(w)  ⇔  Γ_{G_n}(w_n) = ∅  ∧  R_n(w_n, w|dep(n))
-    ι₀(n)        =  the parent's gap at n
+A project `P` is a governed product: its own workspace `w_P`, its own graph
+`G_P`, its own intent, its own set-up. Projects compose in a graph `C` whose
+nodes are projects and whose edges are dependencies between them.
 
-A sub-project is such a node. A composition of projects is a graph whose
-nodes are projects, and `accepted` in section 3 applies to it unchanged. A
-child that cannot reach `Γ = ∅` leaves `closed_n` false in its parent: that
-is how a gap travels upward, and it arrives there as intent.
+    done(P)   ⇔  Γ_{G_P}(w_P) = ∅
+    ι₀(P)     =  the gap of P's parent environment at P
+
+Sections 3 to 7 hold inside each project unchanged. Between projects, the
+carrier is a person or a ticket: a parent's gap is handed to the child as its
+first intent, and a gap the child cannot close comes back to the parent's user
+as a ticket (product definition, "Ask"). No run crosses a workspace, and no
+record in one workspace stands on another.
 
 ## 9. Status
 
@@ -143,13 +150,17 @@ is how a gap travels upward, and it arrives there as intent.
 | Section 4: the one form of a step's packet | built in `d39c33bea` (D177 to D179), not yet measured live |
 | S3 judged by the evaluation | not built |
 | After a no inside a change, the packet names the findings but not `δ_n` from the last yes | open (D177) |
-| Section 6: the framework raising intent from a gap it finds | built only for a hand edit |
-| Sections 7 and 8 across projects | not built; the product definition speaks of one workspace and one product |
+| Section 6: work that cannot be closed comes back to the user as a ticket | stated in the product definition; the build's compliance not yet checked |
+| Section 8 | nothing to build; it describes how products relate |
+| Set-up of a product in a folder inside another repository | refused today (requirements, set-up); so a sub-project is its own repository |
 
 My readings, not the owner's words:
 
 - `INTENT.md` is `ι₀`, and a ticket is a later `ι`.
-- Between projects an edge stands on a released cut of the dependency, not on
-  its working files; the rule is still section 5, over a release's identity.
+- Between projects, a project builds on a released cut of another, not on its
+  working files.
 - "homeostasis" and "gap" appear in neither the intent nor the product
   definition.
+
+Guard: this model describes the system. It is not a list of machinery to add.
+Anything built from it is first tested against the intent's seven guard rails.
