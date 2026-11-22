@@ -39,12 +39,13 @@ This product adds:
 - **Session.** One start of the agent, from its start to its return. A session
   knows of earlier sessions only what is in the workspace.
 - **Step.** One attempt at one vector: a session that does the vector's work,
-  then an evaluation where the vector declares one, then the vector's checks.
+  then an evaluation where the vector declares one, then the checks of the
+  assets the vector writes.
 - **Evaluation.** A judgement of an asset against the assets it was made from,
   by a session that did not produce it. Its findings and its verdict are
   written in the workspace.
-- **Check.** A test that a vector declares and the framework runs against the
-  workspace. It uses no language model, and it gives the same result on the
+- **Check.** A test that the graph declares of an asset, or of the ticket, and
+  the framework runs against the workspace. It uses no language model, and it gives the same result on the
   same workspace. What it finds is written in the workspace. A check may read
   the verdict of an evaluation.
 - **Content identity.** The identity git gives to the exact content of a file,
@@ -112,7 +113,8 @@ it describes a runtime by name and makes a ledger the judge of the work.
 Neither binds this product. The intent's guard rails govern, and in
 particular:
 
-- A vector is closed when its checks pass against the workspace as it is now.
+- A vector is closed when the checks of the assets it writes pass against the
+  workspace as it is now.
   The event log records that decision; it is not the proof.
 - The event log names files in the workspace and holds none of their content.
 - The framework may run a step again over the workspace as it stands. It never

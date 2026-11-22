@@ -18,6 +18,7 @@
  */
 import * as Effect from "effect/Effect"
 import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner"
+import { covers } from "./place_containment.js"
 import { supervise } from "./supervised_child.js"
 
 /** Content identities by path. */
@@ -31,6 +32,8 @@ export interface Identities {
   readonly identities: IdentityMap
   /** The paths of the files alone at the places, in git's order. */
   readonly files: readonly string[]
+  /** All the content but the places asked to be left apart, where some are: the entries at the top and in each folder that holds one of them, but those, each with its identity. */
+  readonly beside?: string
 }
 
 /** Git could not give the identities, and why. */
@@ -70,12 +73,12 @@ const asks = (folder: string, args: readonly string[], extra?: { input?: string 
 const parts = (output: string): readonly string[] => output.split("\0").filter((p) => p !== "")
 
 /**
- * The identities of the folder as it is now: of the whole folder, and of each
- * file and folder at `places`. `index` is where git keeps them, in a place git
- * ignores; `fresh` says there is none there yet. An index git cannot read is
- * started again.
+ * The identities of the folder as it is now: of the whole folder, of each
+ * file and folder at `places`, and of the folder beside the places `apart`.
+ * `index` is where git keeps them, in a place git ignores; `fresh` says there
+ * is none there yet. An index git cannot read is started again.
  */
-export const identitiesOf = (folder: string, index: string, places: readonly string[], fresh: boolean): Effect.Effect<Identities, IdentityRefused, ChildProcessSpawner.ChildProcessSpawner> =>
+export const identitiesOf = (folder: string, index: string, places: readonly string[], fresh: boolean, apart: readonly string[] = []): Effect.Effect<Identities, IdentityRefused, ChildProcessSpawner.ChildProcessSpawner> =>
   Effect.gen(function*() {
     // From the folder's own index, where git can read it against the last commit; otherwise empty.
     const start = asks(folder, ["read-tree", "-m", "HEAD", `--index-output=${index}`]).pipe(
@@ -100,7 +103,11 @@ export const identitiesOf = (folder: string, index: string, places: readonly str
       identities.set(path, identity)
       if (type === "blob") files.push(path)
     }
-    return { root, identities, files }
+    if (apart.length === 0) return { root, identities, files }
+    // Git lists the entries at the top and in each folder that holds a place apart, and not the folders it passes through on the way.
+    const holding = [...new Set(apart.flatMap((p) => (p.includes("/") ? [`${p.slice(0, p.lastIndexOf("/"))}/`] : [])))]
+    const beside = parts(yield* asks(folder, ["ls-tree", "-z", "--full-tree", root, "--", ".", ...holding])).filter((line) => !apart.some((p) => covers(p, line.slice(line.indexOf("\t") + 1))))
+    return { root, identities, files, beside: beside.join("\n") }
   })
 
 /** The files git holds in the folder or does not ignore there, by path relative to it. */

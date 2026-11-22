@@ -41,7 +41,7 @@ interface WrittenVector {
   readonly name: string
   readonly first?: true
   readonly result?: readonly string[]
-  readonly checks: readonly Check[]
+  readonly checks?: readonly Check[]
   readonly evaluation?: { readonly findings: string; readonly verdict: string }
   readonly decision?: Readonly<Record<string, never>>
   readonly attempts?: number
@@ -68,6 +68,7 @@ const NodeShape = record({
   name: text,
   place: text,
   result: list(text),
+  checks: optional(list(CheckShape)),
   depends: optional(list(text)),
   given: optional(literal(true)),
   accepted: optional(AcceptedShape)
@@ -79,7 +80,7 @@ const VectorShape: Shape<WrittenVector> = record({
   name: text,
   first: optional(literal(true)),
   result: optional(list(text)),
-  checks: list(CheckShape),
+  checks: optional(list(CheckShape)),
   evaluation: optional(record({ findings: text, verdict: text })),
   // A decision declares nothing: a record that holds no field, so a key on it is refused (an empty record would let one through).
   decision: optional(names(oneOf([]))),

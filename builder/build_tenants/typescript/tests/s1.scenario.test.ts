@@ -26,7 +26,7 @@ import { listing } from "../src/graph/registry.js"
 import { TERM } from "../src/algorithms/passes.js"
 import { RELEASE } from "../src/library/library.js"
 import { answersOf, build, clean, gated, installed, methodGraph, methodVerifies, onMain, placesIn, S1_ASKED, S1_ASSETS, S1_TICKET, s1ToRequirements, temporary, testsPass, until, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
-import { placedOf } from "../src/algorithms/well_formed.js"
+import { checksOf, placedOf } from "../src/algorithms/well_formed.js"
 
 afterAll(clean)
 
@@ -195,16 +195,16 @@ describe(`S1 Set up and build the smallest product, on ${on}`, () => {
         }
         expect(starts("- write: ")[0], b).toContain(" and .gitignore.")
         expect(starts("- commits: ")[0], b).toContain(".gitignore")
-        for (const c of v.checks) {
+        for (const c of checksOf(methodGraph(), v)) {
           const line = starts(`- check "${c.name}": yes where `)
           expect(line, `${b}: ${c.name}`).toHaveLength(1)
           const form = line[0] ?? ""
           if (c.run.kind === "command") expect(form).toContain(`\`${c.run.argv.map((w) => w.replace(/\{(\w+)\}/, (_m, n: string) => places.get(n) ?? "")).join(" ")}\` exits with 0, run in this folder`)
           if (c.run.kind === "traced") expect(form).toContain(`\`${c.run.pattern}\` that ${places.get(c.run.from) ?? ""} states is named in ${places.get(c.run.into) ?? ""}, unless the section that states it says \`${c.run.deferred}\``)
           if (c.run.kind === "ticket_field") expect(form).toContain(`read from a line "- ${c.run.field}: value"`)
-          // What the vector writes is there where each node of it holds a file.
-          const own = placedOf(methodGraph(), v).writes.map((n) => places.get(n) ?? "")
-          if (c.run.kind === "exists") expect(form).toContain(own.length === 1 ? `${own.join("")} holds a file` : `each of ${own.slice(0, -1).join(", ")} and ${own.at(-1) ?? ""} holds a file`)
+          // The node a check of kind exists is declared of is there where it holds a file.
+          const own = placedOf(methodGraph(), v).writes.find((n) => methodGraph().graph.nodes.find((x) => x.name === n)?.checks?.includes(c))
+          if (c.run.kind === "exists") expect(form).toContain(`${places.get(own ?? "") ?? ""} holds a file`)
         }
         if (v.first === true) {
           expect(starts(`- check "${TERM}": yes where `), b).toHaveLength(1)

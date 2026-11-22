@@ -226,8 +226,8 @@ const SnapshotShape = record({
   read: text,
   identities: names(text),
   ticket: oneOf([literal("simplest"), record({ path: text, identity: text, asked: optional(text), enters: optional(text), term: optional(list(text)), inducting: optional(record({ enters: text, ends: text, bound: optional(literal(true)) })) })]),
+  checks: optional(names(CheckShape)),
   vectors: names(record({
-    checks: names(CheckShape),
     found: optional(text),
     composes: optional(CheckShape)
   })),
@@ -255,8 +255,8 @@ const snapshotText = (s: Snapshot, read: string): string =>
         ...(s.ticket.term === undefined ? {} : { term: s.ticket.term }),
         ...(s.ticket.inducting === undefined ? {} : { inducting: { enters: s.ticket.inducting.enters, ends: s.ticket.inducting.ends, ...(s.ticket.inducting.bound === true ? { bound: true as const } : {}) } })
       },
+    ...(s.checks === undefined ? {} : { checks: Object.fromEntries([...s.checks].map(([check, c]) => [check, checkWritten(c)])) }),
     vectors: Object.fromEntries([...s.vectors].map(([name, f]) => [name, {
-      checks: Object.fromEntries([...f.checks].map(([check, c]) => [check, checkWritten(c)])),
       ...(f.found === undefined ? {} : { found: f.found }),
       ...(f.composes === undefined ? {} : { composes: checkWritten(f.composes) })
     }])),
@@ -283,8 +283,8 @@ const readingOf = (written: string): Reading | undefined => {
   return { read: w.read, snapshot: {
     identities: new Map(Object.entries(w.identities)),
     ticket: w.ticket,
+    ...(w.checks === undefined ? {} : { checks: new Map(Object.entries(w.checks)) }),
     vectors: new Map(Object.entries(w.vectors).map(([name, f]): [string, VectorFacts] => [name, {
-      checks: new Map(Object.entries(f.checks)),
       ...(f.found === undefined ? {} : { found: f.found }),
       ...(f.composes === undefined ? {} : { composes: f.composes })
     }])),
@@ -421,6 +421,7 @@ const releaseNamedIn = (definition: string): Release | undefined => {
 
 /** The places `trespass` protects that are the framework's and the method's, not the graph's: those of its own files that git holds. */
 export const frameworkPlaces = (ws: Workspace): FrameworkPlaces => ({
+  folder: OWN,
   definition: ws.settings.definition,
   settings: PLACES.settings,
   graph: PLACES.graph,

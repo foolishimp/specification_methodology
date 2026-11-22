@@ -19,7 +19,7 @@ import { done } from "../src/algorithms/done.js"
 import { next } from "../src/algorithms/next.js"
 import { open } from "../src/algorithms/open.js"
 import { against, composes, identityNow, passes, recordsOf, standingKeys } from "../src/algorithms/passes.js"
-import { placedOf, well_formed, type WellFormed } from "../src/algorithms/well_formed.js"
+import { checksOf, placedOf, well_formed, type WellFormed } from "../src/algorithms/well_formed.js"
 import { definitionOf } from "../src/flows/setup.js"
 import { placesNamedIn } from "../src/flows/workspace.js"
 import { pathsOf, type Vector } from "../src/graph/terms.js"
@@ -91,9 +91,9 @@ describe("REQ-METHOD-002 the first vector for a ticket inducts it", () => {
   it("there is one first vector, and its checks ask the ticket for its triage and its term, and keep the user's words", () => {
     const firsts = method.graph.vectors.filter((v) => v.first === true)
     expect(firsts.map((v) => v.name)).toEqual(["induct-ticket"])
-    const fields = vector("induct-ticket").checks.flatMap((c) => (c.run.kind === "ticket_field" ? [c.run.field] : []))
+    const fields = checksOf(method, vector("induct-ticket")).flatMap((c) => (c.run.kind === "ticket_field" ? [c.run.field] : []))
     expect(fields).toEqual(["kind", "class", "enters", "ends", "scope", "term"])
-    expect(vector("induct-ticket").checks.some((c) => c.run.kind === "ticket_kept")).toBe(true)
+    expect(checksOf(method, vector("induct-ticket")).some((c) => c.run.kind === "ticket_kept")).toBe(true)
   })
   it("acceptance: the file and the section the frame names for the kind, the class and the triage are there in the method release the product selects", () => {
     const named = vector("induct-ticket").frames?.work?.method ?? []
@@ -150,7 +150,7 @@ describe("REQ-METHOD-004 the author of an asset is never its only judge", () => 
 describe("REQ-METHOD-005 nothing is orphaned", () => {
   it("the design, the tests and the code each have a check that traces the requirements into them", () => {
     for (const [name, into] of [["write-design", "design"], ["write-tests", "tests"], ["write-code", "code"]] as const) {
-      const traced = vector(name).checks.find((c) => c.run.kind === "traced")?.run
+      const traced = checksOf(method, vector(name)).find((c) => c.run.kind === "traced")?.run
       expect(traced).toMatchObject({ kind: "traced", from: "requirements", into })
     }
   })
@@ -315,16 +315,13 @@ describe("REQ-METHOD-006 induction chooses the graph functions", () => {
   it("the specification ends in the user's one decision and has no evaluation", () => {
     expect(vector("write-specification").decision).toEqual({})
     expect(vector("write-specification").evaluation).toBeUndefined()
-    expect(vector("write-specification").checks.map((c) => c.run.kind)).toEqual(["exists"])
+    expect(checksOf(method, vector("write-specification")).map((c) => c.run.kind)).toEqual(["exists", "exists", "exists"])
   })
 
-  it("the build rests on the requirements, runs every check of the design, the tests and the code but their exists, and has one evaluation and the user's decision", () => {
+  it("the build rests on the requirements, runs the checks of the design, the tests and the code, as the vectors that write each alone do, and has one evaluation and the user's decision", () => {
     const build = vector("write-build")
     expect(arrow("write-build")).toEqual([["design", "tests", "code"], ["requirements"]])
-    const own = build.checks.map((c) => JSON.stringify(c))
-    for (const name of ["write-design", "write-tests", "write-code"]) {
-      for (const c of vector(name).checks.filter((c) => c.run.kind !== "exists")) expect(own, `${name}: ${c.name}`).toContain(JSON.stringify(c))
-    }
+    expect(checksOf(method, build)).toEqual(["write-design", "write-tests", "write-code"].flatMap((name) => checksOf(method, vector(name))))
     expect(against(method, build)).toEqual(["requirements"])
     expect(build.decision).toEqual({})
     expect(build.frames).toEqual({ work: { name: "write-build", revision: 1 }, evaluation: { name: "judge-build", revision: 1 } })

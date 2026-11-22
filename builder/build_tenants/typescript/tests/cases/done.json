@@ -10,16 +10,8 @@
         "snapshot": {
           "identities": { "intent": "i1", "product": "p1", "requirements": "r1", "design": "d1", "tests": "s1", "code": "c1" },
           "ticket": "simplest",
-          "vectors": {
-            "write-intent": { "checks": { "the intent is there": "yes" } },
-            "write-product": { "checks": { "the product definition is there": "yes" } },
-            "write-requirements": { "checks": { "the requirements are there": "yes" } },
-            "write-design": { "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" } },
-            "write-tests": { "checks": { "the tests are there": "yes", "the tests name every requirement and no other": "yes" } },
-            "write-code": {
-              "checks": { "the code is there": "yes", "the tests pass": "yes", "the code names every requirement and no other": "yes" }
-            }
-          },
+          "checks": { "the intent is there": "yes", "the product definition is there": "yes", "the requirements are there": "yes", "the design is there": "yes", "the design names every requirement and no other": "yes", "the tests are there": "yes", "the tests name every requirement and no other": "yes", "the code is there": "yes", "the tests pass": "yes", "the code names every requirement and no other": "yes" },
+          "vectors": {},
           "records": {
             "intent": { "answer": { "says": "yes", "on": { "intent": "i1" } } },
             "product": { "answer": { "says": "yes", "on": { "product": "p1", "intent": "i1" } } },
@@ -40,16 +32,8 @@
         "snapshot": {
           "identities": { "intent": "i1", "product": "p1", "requirements": "r1", "design": "d1", "tests": "s1", "code": "c1" },
           "ticket": "simplest",
-          "vectors": {
-            "write-intent": { "checks": { "the intent is there": "yes" } },
-            "write-product": { "checks": { "the product definition is there": "yes" } },
-            "write-requirements": { "checks": { "the requirements are there": "yes" } },
-            "write-design": { "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" } },
-            "write-tests": { "checks": { "the tests are there": "yes", "the tests name every requirement and no other": "yes" } },
-            "write-code": {
-              "checks": { "the code is there": "yes", "the tests pass": { "result": "no", "found": ".stdo-builder/found/write-code.json" }, "the code names every requirement and no other": "yes" }
-            }
-          },
+          "checks": { "the intent is there": "yes", "the product definition is there": "yes", "the requirements are there": "yes", "the design is there": "yes", "the design names every requirement and no other": "yes", "the tests are there": "yes", "the tests name every requirement and no other": "yes", "the code is there": "yes", "the tests pass": { "result": "no", "found": ".stdo-builder/found/write-code.json" }, "the code names every requirement and no other": "yes" },
+          "vectors": {},
           "records": {
             "intent": { "answer": { "says": "yes", "on": { "intent": "i1" } } },
             "product": { "answer": { "says": "yes", "on": { "product": "p1", "intent": "i1" } } },

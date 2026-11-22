@@ -19,7 +19,7 @@ import { done } from "./done.js"
 import { factsOf, TICKET, type Board, type Given, type LogEntry, type Snapshot } from "./facts.js"
 import { next } from "./next.js"
 import { asksUser, recordsOf, standsFor } from "./passes.js"
-import { placedOf, type WellFormed } from "./well_formed.js"
+import { checksOf, placedOf, type WellFormed } from "./well_formed.js"
 
 export type Waits =
   | { readonly on: "answer"; readonly vector: string; readonly asset: string }
@@ -149,6 +149,10 @@ export function asking(graph: WellFormed, snapshot: Snapshot, within: Workflow =
   return undefined
 }
 
+/** The checks of the vector the reading did that do not say yes. */
+const saidNo = (graph: WellFormed, vector: Vector, snapshot: Snapshot): readonly string[] =>
+  checksOf(graph, vector).flatMap((c) => (snapshot.checks?.get(c.name) ?? { result: "yes" }).result === "yes" ? [] : [c.name])
+
 /** A verdict holds the ticket up where it says no, or that the evaluation cannot judge (D90). */
 const heldBy = (verdict: Given | undefined): boolean => verdict?.says === "no" || verdict?.says === "cannot"
 
@@ -173,12 +177,11 @@ const waitRules: readonly Rule<Here, Waits>[] = [
   {
     holds: ({ graph, vector, snapshot }) => {
       if (vector === undefined) return false
-      const facts = factsOf(snapshot, vector.name)
-      return [...facts.checks.values()].some((c) => c.result !== "yes") || heldBy(standsFor(graph, vector, "evaluation", snapshot))
+      return saidNo(graph, vector, snapshot).length > 0 || heldBy(standsFor(graph, vector, "evaluation", snapshot))
     },
     gives: ({ graph, vector, snapshot }): Waits => {
       const facts = factsOf(snapshot, vector?.name ?? "")
-      const checks = [...facts.checks].filter(([, c]) => c.result !== "yes").map(([name]) => name)
+      const checks = vector === undefined ? [] : [...saidNo(graph, vector, snapshot)]
       if (vector !== undefined && heldBy(standsFor(graph, vector, "evaluation", snapshot))) checks.push("verdict")
       const held = { on: "held up", vector: vector?.name ?? "", checks } as const
       return facts.found === undefined ? held : { ...held, found: facts.found }

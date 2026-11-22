@@ -24,9 +24,9 @@
  * where the release is installed only then (D103, D104).
  *
  * Both give what the graph says the asset must be: the results each node it
- * writes declares (for the first vector, the ticket's, which it declares), its
- * checks and the checks of other vectors that take part and run or read a node
- * it writes, each once (D96, D98, D168). The asset is every node the
+ * writes declares (for the first vector, the ticket's, which it declares), their
+ * checks, and the checks of the other assets the vectors that take part write
+ * that run or read one of them (D96, D98, D168, D181). The asset is every node the
  * vector writes, and what it rests on every node those depend on that it does
  * not write; an evaluation judges it against every node its verdict stands on
  * that the vector does not write (REQ-METHOD-006, D169).
@@ -43,7 +43,7 @@ import { withPaths } from "../kit/path_in_command.js"
 import { covers } from "../kit/place_containment.js"
 import { holdsWhiteSpace } from "../kit/white_space.js"
 import { listing, type Listed } from "../graph/registry.js"
-import { ATTEMPTS, MINUTES, pathsOf, type Frame, type Run, type Vector } from "../graph/terms.js"
+import { ATTEMPTS, MINUTES, pathsOf, type Check, type Frame, type Run, type Vector } from "../graph/terms.js"
 import { carries, nodesOf, vectorsOf } from "../graph/walk.js"
 import { factsOf, TICKET, type Given, type Snapshot } from "./facts.js"
 import { byPath } from "./identity.js"
@@ -51,7 +51,7 @@ import { takesPart } from "./next.js"
 import { since } from "./open.js"
 import { against, identityNow, recordAt, recordsOf, TERM } from "./passes.js"
 import { guarded, type FrameworkPlaces } from "./trespass.js"
-import { placedOf, type WellFormed } from "./well_formed.js"
+import { declaredAt, placedOf, type WellFormed } from "./well_formed.js"
 
 /** The method release the definition file selects: its identity, and where the method keeps it installed, where that is known (D89). */
 export interface Release {
@@ -118,7 +118,7 @@ interface Shared {
   /** Who decides on the asset, in words. */
   readonly decision: string
   readonly minutes: number
-  /** What the graph says the asset must be: the results of the nodes it writes, the vector's checks, and the checks of other vectors that run or read it (D96, D98, D168). */
+  /** What the graph says the asset must be: the results of the nodes it writes, their checks, and the checks of other assets that run or read them (D96, D98, D168, D181). */
   readonly result: readonly string[]
   readonly checks: readonly CheckForm[]
   readonly others: readonly CheckForm[]
@@ -160,12 +160,12 @@ export type Brief = WorkBrief | EvaluationBrief
 /** A word of a command as a user would type it: quoted where it holds white space. */
 const shown = (word: string): string => (holdsWhiteSpace(word) ? `"${word}"` : word)
 
-/** When a check says yes, in words, from what the graph declares of it and the paths of the assets; `own`, the places of the nodes the vector writes. */
-function yesWhen(run: Run, own: readonly string[], places: ReadonlyMap<string, readonly string[]>): string {
+/** When a check says yes, in words, from what the graph declares of it and the paths of the assets; `own`, the place of the asset it is declared of. */
+function yesWhen(run: Run, own: string, places: ReadonlyMap<string, readonly string[]>): string {
   const at = (name: string): string => (places.get(name) ?? [name]).join(", ")
   switch (run.kind) {
     case "exists":
-      return own.length === 1 ? `${own.join("")} holds a file` : `each of ${listed(own)} holds a file`
+      return `${own} holds a file`
     case "command":
       return `\`${withPaths(run.argv, places).map(shown).join(" ")}\` exits with 0, run in this folder`
     case "ticket_field": {
@@ -240,13 +240,14 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
       })
     }
   }
-  const own = produced.map((name) => assetOf(name).place)
-  const placesOf = (v: Vector): readonly string[] => writes(v).map((name) => assetOf(name).place)
   const fenced = guarded(graph, vector, kind, basis.places)
   const kept = keptAt(recordsOf(graph, vector, "decision"), produced)
-  const checks = vector.checks.map((c) => ({ name: c.name, yes: yesWhen(c.run, own, paths) }))
-  // Two checks are alike where they have one name and say yes alike.
-  const alike = (a: CheckForm, b: CheckForm): boolean => a.name === b.name && a.yes === b.yes
+  const own = produced.map((name) => assetOf(name).place)
+  const first = graph.graph.vectors.find((v) => v.first === true)
+  // The checks the graph declares of an asset, those `keep` keeps, each in its form with the asset's place (REQ-GRAPH-002).
+  const formsOf = (name: string, keep: (c: Check) => boolean = () => true): readonly CheckForm[] =>
+    declaredAt(graph, name === TICKET ? (first?.name ?? "") : name).filter(keep).map((c) => ({ name: c.name, yes: yesWhen(c.run, assetOf(name).place, paths) }))
+  const checks = produced.flatMap((name) => formsOf(name))
   const shared = {
     vector: vector.name,
     basis,
@@ -258,11 +259,9 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
     // What must be true of each node it writes is that node's; the ticket's, which no node declares, the first vector's (D168).
     result: vector.first === true ? (vector.result ?? []) : produced.flatMap((name) => nodes.find((n) => n.name === name)?.result ?? []),
     checks,
-    // The checks of other vectors that take part and run or read a node this one writes, each in its form, with that vector's own places (D96);
-    // none the vector itself declares, and each that two vectors declare alike once.
-    others: vectors.filter((v) => v.name !== vector.name && takesPart(graph, v, snapshot, top.has(v))).flatMap((v) =>
-      v.checks.filter((c) => produced.some((name) => reads(c.run, name))).map((c) => ({ name: c.name, yes: yesWhen(c.run, placesOf(v), paths), of: v.name })))
-      .filter((c, i, all) => !checks.some((o) => alike(o, c)) && all.findIndex((o) => alike(o, c)) === i)
+    // The checks of the other assets the vectors that take part write that run or read one this vector writes, each in its form (D96).
+    others: [...new Set(vectors.filter((v) => takesPart(graph, v, snapshot, top.has(v))).flatMap(writes))].filter((name) => !produced.includes(name))
+      .flatMap((name) => formsOf(name, (c) => produced.some((p) => reads(c.run, p))).map((c) => ({ ...c, of: name })))
   }
   if (kind === "evaluation") {
     const evaluation = vector.evaluation
@@ -288,7 +287,7 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
   const yes = vector.first === true ? recordAt(vector.name, "decision", snapshot) : undefined
   const confirmed = yes?.says === "yes" ? yes.on.get(TICKET) : undefined
   const frame = vector.frames?.work
-  // The first vector has one outcome beside its declared checks: the ticket's term is well formed (REQ-METHOD-006). Where the run has
+  // The first vector has one outcome beside the ticket's checks: the ticket's term is well formed (REQ-METHOD-006). Where the run has
   // reached an induction entry of the term, the packet is bound to its stretch: the term written in its place obeys the law there.
   const inducts = carries(vector) ?? vector.name
   const stretch = ticket?.inducting
@@ -375,10 +374,10 @@ export function lines(b: Brief): readonly string[] {
   ]
   const results = b.result.map((r) => `- result: ${r}`)
   const checks = b.checks.map((c) => `- check "${c.name}": yes where ${c.yes}.`)
-  // The checks of other vectors on this asset grow with the graph, so they are one line (D88, D96).
+  // The checks of other assets on this one grow with the graph, so they are one line (D88, D96).
   const others = b.others.length === 0
     ? []
-    : [`- checks of other vectors on ${named}: ${b.others.map((c) => `check "${c.name}" of ${c.of ?? ""}: yes where ${c.yes}.`).join(" ")}`]
+    : [`- checks of other assets on ${named}: ${b.others.map((c) => `check "${c.name}" of ${c.of ?? ""}: yes where ${c.yes}.`).join(" ")}`]
   const write = `- write: ${listed(b.write)}. Work in this folder only.`
   const limit = limits?.sessions !== undefined && limits.minutes !== undefined
     ? `at most ${limits.sessions} sessions and ${limits.minutes} minutes`

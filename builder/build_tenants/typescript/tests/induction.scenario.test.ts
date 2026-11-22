@@ -28,6 +28,7 @@ import { appendFileSync, existsSync, readFileSync, rmSync } from "node:fs"
 import { join } from "node:path"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import { build, clean, fixturesLike, inducted, inForceAt, methodGraph, ONE_BY_ONE, onMain, placesIn, S1_FIXTURES, S1_TICKET, s1ToRequirements, s1Whole, temporary, testsPass, ticketFields, until, Workspace, write, wroteAll, type LogEntry, type Said } from "./scenario_driver.js"
+import { checksOf } from "../src/algorithms/well_formed.js"
 import { reference, sequence, type Term } from "../src/graph/terms.js"
 import { writeTerm } from "../src/graph/written.js"
 import { strays } from "./event_log_terms.js"
@@ -94,7 +95,8 @@ describe("REQ-METHOD-006 S1, inducted with the specification and then the build:
   it("acceptance 1: every check of the design, the tests and the code passes, and a run started after the merge is refused, with nothing to build", () => {
     const build = methodGraph().graph.vectors.find((v) => v.name === "write-build")
     const passed = new Set(log.filter((e) => e.event === "check passed" && e.vector === "write-build").map((e) => e.check))
-    for (const c of build?.checks ?? []) expect(passed.has(c.name), c.name).toBe(true)
+    expect(build === undefined ? [] : checksOf(methodGraph(), build)).toHaveLength(7)
+    for (const c of build === undefined ? [] : checksOf(methodGraph(), build)) expect(passed.has(c.name), c.name).toBe(true)
     expect(testsPass(ws)).toBe(true)
     expect(last.code).toBe(2)
     expect(last.out).toContain("there is nothing to build")
@@ -113,18 +115,19 @@ describe("REQ-METHOD-006 S1, inducted with the specification and then the build:
     }
   })
 
-  it("acceptance 10: both packets of the build name the design, the tests and the code and every check the build declares; the working one lets its session write all three", () => {
+  it("acceptance 10: both packets of the build name the design, the tests and the code and every check of them; the working one lets its session write all three", () => {
     const places = new Map([...placesIn(ws)].map(([name, paths]) => [name, paths.join(", ")]))
     const graph = methodGraph()
-    const vectorOf = (name: string) => graph.graph.vectors.find((v) => v.name === name)
+    const build = graph.graph.vectors.find((v) => v.name === "write-build")
+    const checks = build === undefined ? [] : checksOf(graph, build)
+    expect(checks).toHaveLength(7)
     const work = briefOf("write-build.work.md")
     const judge = briefOf("write-build.evaluation.md")
     for (const b of [work, judge]) {
       expect(b.length).toBeLessThanOrEqual(100)
       for (const node of ["design", "tests", "code"]) expect(b.join("\n"), node).toContain(`${node} at ${places.get(node) ?? ""}`)
-      for (const c of vectorOf("write-build")?.checks ?? []) expect(lineOf(b, `- check "${c.name}": yes where `), c.name).not.toBe("")
+      for (const c of checks) expect(lineOf(b, `- check "${c.name}": yes where `), c.name).not.toBe("")
     }
-    for (const c of vectorOf("write-build")?.checks ?? []) expect(lineOf(work, `- check "${c.name}": yes where `), c.name).not.toBe("")
     expect(lineOf(work, "- frame: ")).toBe("- frame: write-build, revision 1.")
     expect(lineOf(work, "- write: ")).toBe(`- write: ${places.get("design") ?? ""}, ${places.get("tests") ?? ""}, ${places.get("code") ?? ""} and .gitignore. Work in this folder only.`)
     expect(lineOf(work, "- must not change: ")).toContain("specification/requirements")
@@ -231,9 +234,12 @@ describe("REQ-METHOD-006: a term of the specification alone does not close, nor 
     log = ws.log()
   }, 180_000)
 
-  it("the specification's check that the three are there says no, naming the node that is missing, and the run stops on it", () => {
-    const missed = log.filter((e) => e.event === "check did not pass" && e.vector === "write-specification" && e.check === "the intent, the product definition and the requirements are there")
-    expect(missed.length).toBeGreaterThan(0)
+  it("the vector is left open naming the requirements, which are not there, their check is not done, and the run stops on the specification", () => {
+    const open = log.filter((e) => e.event === "vector left open" && e.vector === "write-specification")
+    expect(open.length).toBeGreaterThan(0)
+    for (const e of open) expect(e.why?.split(", ")).toContain("requirements")
+    // A node that is not there gives no check an answer that can change what is done next (CALCULUS L3).
+    expect(log.filter((e) => e.vector === "write-specification" && e.check === "the requirements are there").map((e) => e.result)).toEqual(open.map(() => "cannot"))
     expect(said.at(-1)?.code, said.at(-1)?.out).toBe(1)
     expect(said.at(-1)?.out).toContain("write-specification could not close")
   })

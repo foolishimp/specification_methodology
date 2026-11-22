@@ -24,6 +24,8 @@ import { placedOf, type WellFormed } from "./well_formed.js"
 
 /** The places the definition file names for the framework's files and the ticket lanes. */
 export interface FrameworkPlaces {
+  /** The framework's own folder. */
+  readonly folder: string
   readonly definition: string
   readonly settings: string
   readonly graph: string
@@ -80,6 +82,11 @@ export function guarded(
     fixed: [places.definition, places.settings, places.graph, places.registry, places.answers, ...places.own, ...assets, ...verdicts],
     free: onMain ? [] : kind === "work" ? [TOP_IGNORE] : vector.evaluation === undefined ? [] : [vector.evaluation.findings, vector.evaluation.verdict]
   }
+}
+
+/** What the framework and an evaluating session write between two readings: its own folder, and what `guarded` leaves free to each evaluating session (CALCULUS L2). */
+export function apart(graph: WellFormed, places: FrameworkPlaces): readonly string[] {
+  return [places.folder, ...vectorsOf(graph.graph, graph.registry).flatMap((v) => guarded(graph, v, "evaluation", places).free)]
 }
 
 export function trespass(s: Session): readonly string[] {

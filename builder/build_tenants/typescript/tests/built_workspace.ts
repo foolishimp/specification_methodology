@@ -1,7 +1,7 @@
 /**
  * A snapshot of a workspace the method's graph has built and the user has
  * accepted, as the algorithms read it: every asset there, every check of every
- * vector but the first saying yes, and each verdict and answer recorded at each
+ * node saying yes, and each verdict and answer recorded at each
  * node that declares it, for that node, what it declares of itself and the
  * nodes it depends on, as `step`, `answer` and `gather` record and read them
  * (REQ-ALG-004, D164, D168). `changes` gives an asset other content after they
@@ -14,9 +14,9 @@
  * @uses C3 C4 C5 C6 C14
  * @is REQ-METHOD-006 REQ-ALG-004 REQ-VERIFY-004
  */
-import { ASKED, declaration, TICKET, type BranchTicket, type Given, type Recorded, type Snapshot, type VectorFacts } from "../src/algorithms/facts.js"
+import { ASKED, declaration, TICKET, type BranchTicket, type CheckResult, type Given, type Recorded, type Snapshot, type VectorFacts } from "../src/algorithms/facts.js"
 import { composes, recordsOf, standingKeys } from "../src/algorithms/passes.js"
-import { placedOf, type WellFormed } from "../src/algorithms/well_formed.js"
+import type { WellFormed } from "../src/algorithms/well_formed.js"
 import { reference, sequence } from "../src/graph/terms.js"
 import { writeTerm } from "../src/graph/written.js"
 
@@ -53,11 +53,8 @@ export function built(graph: WellFormed, ticket: Snapshot["ticket"], changes: Re
       }
     }
   }
-  const vectors = new Map<string, VectorFacts>(graph.graph.vectors.filter((v) => v.first !== true).map((v) => {
-    const there = placedOf(graph, v).writes.every((n) => now.has(n))
-    return [v.name, { checks: new Map(v.checks.map((c) => [c.name, { result: c.run.kind === "exists" && !there ? "no" : "yes" }])) } satisfies VectorFacts]
-  }))
-  return { identities: now, ticket, vectors, records }
+  const checks = new Map(graph.graph.nodes.flatMap((n) => (n.checks ?? []).map((c) => [c.name, { result: c.run.kind === "exists" && !now.has(n.name) ? "no" as const : "yes" as const }] as const)))
+  return { identities: now, ticket, checks, vectors: new Map(), records }
 }
 
 /**
@@ -97,7 +94,7 @@ export function inducted(graph: WellFormed, s: Snapshot, names: readonly string[
   const at = confirmed(graph, { ...s, ticket }, "t1")
   const first = graph.graph.vectors.find((v) => v.first === true)
   if (first === undefined) return at
-  const facts: VectorFacts = { ...at.vectors.get(first.name), checks: at.vectors.get(first.name)?.checks ?? new Map(), composes: composes(graph, fieldsOf(names, enters, ends), at) }
+  const facts: VectorFacts = { ...at.vectors.get(first.name), composes: composes(graph, fieldsOf(names, enters, ends), at) }
   return { ...at, vectors: new Map([...at.vectors, [first.name, facts]]) }
 }
 
@@ -108,7 +105,8 @@ export function confirmed(graph: WellFormed, s: Snapshot, identity: string): Sna
   const declared = declaration(first.name)
   return {
     ...s,
-    vectors: new Map([...s.vectors, [first.name, { checks: new Map(first.checks.map((c) => [c.name, { result: "yes" }])) }]]),
+    checks: new Map<string, CheckResult>([...(s.checks ?? []), ...(first.checks ?? []).map((c) => [c.name, { result: "yes" }] as const)]),
+    vectors: new Map([...s.vectors, [first.name, s.vectors.get(first.name) ?? {}]]),
     records: new Map([...(s.records ?? []), [first.name, { answer: { says: "yes", on: new Map([[TICKET, identity], [declared, s.identities.get(declared) ?? ""]]) } }]])
   }
 }

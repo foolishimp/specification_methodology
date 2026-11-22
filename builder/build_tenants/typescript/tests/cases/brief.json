@@ -67,10 +67,7 @@
             ]
           },
           "vectors": {
-            "write-code": {
-              "checks": {},
-              "found": ".stdo-builder/found/write-code.json"
-            }
+            "write-code": { "found": ".stdo-builder/found/write-code.json" }
           }
         }
       },
@@ -149,10 +146,7 @@
             ]
           },
           "vectors": {
-            "write-code": {
-              "checks": {},
-              "found": ".stdo-builder/found/write-code.json"
-            }
+            "write-code": { "found": ".stdo-builder/found/write-code.json" }
           }
         }
       },
@@ -216,11 +210,7 @@
             "design": "d1"
           },
           "ticket": "simplest",
-          "vectors": {
-            "write-design": {
-              "checks": {}
-            }
-          },
+          "vectors": {},
           "records": {
             "design": {
               "verdict": {
@@ -302,11 +292,7 @@
               "write-code"
             ]
           },
-          "vectors": {
-            "write-requirements": {
-              "checks": {}
-            }
-          },
+          "vectors": {},
           "records": {
             "requirements": {
               "answer": {
@@ -356,7 +342,7 @@
           "",
           "## Evidence And Relations",
           "- check \"the requirements are there\": yes where specification/requirements holds a file.",
-          "- checks of other vectors on requirements: check \"the design names every requirement and no other\" of write-design: yes where every name matching `REQ-[A-Z]+-[0-9]+` that specification/requirements states is named in build_tenants/main/design, unless the section that states it says `Deferred`; and build_tenants/main/design names none that specification/requirements does not state. check \"the tests name every requirement and no other\" of write-tests: yes where every name matching `REQ-[A-Z]+-[0-9]+` that specification/requirements states is named in build_tenants/main/tests, unless the section that states it says `Deferred`; and build_tenants/main/tests names none that specification/requirements does not state. check \"the code names every requirement and no other\" of write-code: yes where every name matching `REQ-[A-Z]+-[0-9]+` that specification/requirements states is named in build_tenants/main/code, unless the section that states it says `Deferred`; and build_tenants/main/code names none that specification/requirements does not state.",
+          "- checks of other assets on requirements: check \"the design names every requirement and no other\" of design: yes where every name matching `REQ-[A-Z]+-[0-9]+` that specification/requirements states is named in build_tenants/main/design, unless the section that states it says `Deferred`; and build_tenants/main/design names none that specification/requirements does not state. check \"the tests name every requirement and no other\" of tests: yes where every name matching `REQ-[A-Z]+-[0-9]+` that specification/requirements states is named in build_tenants/main/tests, unless the section that states it says `Deferred`; and build_tenants/main/tests names none that specification/requirements does not state. check \"the code names every requirement and no other\" of code: yes where every name matching `REQ-[A-Z]+-[0-9]+` that specification/requirements states is named in build_tenants/main/code, unless the section that states it says `Deferred`; and build_tenants/main/code names none that specification/requirements does not state.",
           "- evidence: the files of this folder. The event log is no evidence.",
           "",
           "## Stop And Change",
@@ -549,11 +535,7 @@
               "ends": "code"
             }
           },
-          "vectors": {
-            "induct-ticket": {
-              "checks": {}
-            }
-          },
+          "vectors": {},
           "records": {
             "induct-ticket": {
               "answer": {
@@ -691,7 +673,8 @@
           "- decision: the user says yes or no to notes and final once its checks pass and its verdict says yes; the answer is kept at final, for it and the nodes it depends on.",
           "",
           "## Evidence And Relations",
-          "- check \"the final text is there\": yes where each of work/notes and work/final holds a file.",
+          "- check \"the notes are there\": yes where work/notes holds a file.",
+          "- check \"the final text is there\": yes where work/final holds a file.",
           "- check \"the final text reads well\": yes where `sh check-final.sh` exits with 0, run in this folder.",
           "- judged: then an evaluating session judges notes and final against brief.",
           "- evidence: the files of this folder. The event log is no evidence.",
@@ -736,10 +719,7 @@
             ]
           },
           "vectors": {
-            "write-code": {
-              "checks": {},
-              "found": ".stdo-builder/found/write-code.json"
-            }
+            "write-code": { "found": ".stdo-builder/found/write-code.json" }
           },
           "records": {
             "code": {
@@ -868,7 +848,7 @@
           "## Evidence And Relations",
           "- check \"the tests are there\": yes where build_tenants/main/tests holds a file.",
           "- check \"the tests name every requirement and no other\": yes where every name matching `REQ-[A-Z]+-[0-9]+` that specification/requirements states is named in build_tenants/main/tests, unless the section that states it says `Deferred`; and build_tenants/main/tests names none that specification/requirements does not state.",
-          "- checks of other vectors on tests: check \"the tests pass\" of write-code: yes where `sh build_tenants/main/tests/run.sh` exits with 0, run in this folder.",
+          "- checks of other assets on tests: check \"the tests pass\" of code: yes where `sh build_tenants/main/tests/run.sh` exits with 0, run in this folder.",
           "- judged: then an evaluating session judges tests against requirements.",
           "- evidence: the files of this folder. The event log is no evidence.",
           "",

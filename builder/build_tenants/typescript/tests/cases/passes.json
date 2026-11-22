@@ -11,7 +11,7 @@
         "snapshot": {
           "identities": { "requirements": "r1", "intent": "i1", "product": "p1" },
           "ticket": "simplest",
-          "vectors": { "write-design": { "checks": { "the design is there": "no", "the design names every requirement and no other": "no" } } }, "records": { "intent": { "answer": { "says": "yes", "on": { "intent": "i1" } } }, "product": { "answer": { "says": "yes", "on": { "product": "p1", "intent": "i1" } } }, "requirements": { "answer": { "says": "yes", "on": { "requirements": "r1", "intent": "i1", "product": "p1" } } } }
+          "checks": { "the intent is there": "yes", "the product definition is there": "yes", "the requirements are there": "yes", "the design is there": "no", "the design names every requirement and no other": "no" }, "vectors": {}, "records": { "intent": { "answer": { "says": "yes", "on": { "intent": "i1" } } }, "product": { "answer": { "says": "yes", "on": { "product": "p1", "intent": "i1" } } }, "requirements": { "answer": { "says": "yes", "on": { "requirements": "r1", "intent": "i1", "product": "p1" } } } }
         }
       },
       "expect": {
@@ -33,11 +33,8 @@
         "snapshot": {
           "identities": { "requirements": "r2", "design": "d1", "intent": "i1", "product": "p1" },
           "ticket": "simplest",
-          "vectors": {
-            "write-design": {
-              "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" }
-            }
-          },
+          "checks": { "the intent is there": "yes", "the product definition is there": "yes", "the requirements are there": "yes", "the design is there": "yes", "the design names every requirement and no other": "yes" },
+          "vectors": {},
           "records": {
             "intent": { "answer": { "says": "yes", "on": { "intent": "i1" } } },
             "product": { "answer": { "says": "yes", "on": { "product": "p1", "intent": "i1" } } },
@@ -64,11 +61,8 @@
         "snapshot": {
           "identities": { "requirements": "r1", "design": "d1", "intent": "i1", "product": "p1" },
           "ticket": { "path": "tickets/active/261119-a.md", "identity": "t1", "asked": "a1", "enters": "design" },
-          "vectors": {
-            "write-design": {
-              "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" }
-            }
-          },
+          "checks": { "the intent is there": "yes", "the product definition is there": "yes", "the requirements are there": "yes", "the design is there": "yes", "the design names every requirement and no other": "yes" },
+          "vectors": {},
           "records": {
             "intent": { "answer": { "says": "yes", "on": { "intent": "i1" } } },
             "product": { "answer": { "says": "yes", "on": { "product": "p1", "intent": "i1" } } },
@@ -95,11 +89,8 @@
         "snapshot": {
           "identities": { "requirements": "r1", "design": "d1", "intent": "i1", "product": "p1" },
           "ticket": { "path": "tickets/active/261119-a.md", "identity": "t1", "enters": "code" },
-          "vectors": {
-            "write-design": {
-              "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" }
-            }
-          },
+          "checks": { "the intent is there": "yes", "the product definition is there": "yes", "the requirements are there": "yes", "the design is there": "yes", "the design names every requirement and no other": "yes" },
+          "vectors": {},
           "records": {
             "intent": { "answer": { "says": "yes", "on": { "intent": "i1" } } },
             "product": { "answer": { "says": "yes", "on": { "product": "p1", "intent": "i1" } } },
@@ -126,11 +117,8 @@
         "snapshot": {
           "identities": { "requirements": "r1", "design": "d1", "tests": "s1", "code": "c1", "intent": "i1", "product": "p1" },
           "ticket": "simplest",
-          "vectors": {
-            "write-code": {
-              "checks": { "the code is there": "yes", "the tests pass": "yes", "the code names every requirement and no other": "yes" }
-            }
-          },
+          "checks": { "the intent is there": "yes", "the product definition is there": "yes", "the requirements are there": "yes", "the design is there": "yes", "the design names every requirement and no other": "yes", "the tests are there": "yes", "the tests name every requirement and no other": "yes", "the code is there": "yes", "the tests pass": "yes", "the code names every requirement and no other": "yes" },
+          "vectors": {},
           "records": {
             "intent": { "answer": { "says": "yes", "on": { "intent": "i1" } } },
             "product": { "answer": { "says": "yes", "on": { "product": "p1", "intent": "i1" } } },
@@ -161,11 +149,8 @@
         "snapshot": {
           "identities": { "intent": "i1", "product": "p2", "requirements": "q1" },
           "ticket": "simplest",
-          "vectors": {
-            "write-requirements": {
-              "checks": { "the requirements are there": "yes" }
-            }
-          },
+          "checks": { "the intent is there": "yes", "the product definition is there": "yes", "the requirements are there": "yes" },
+          "vectors": {},
           "records": {
             "intent": { "answer": { "says": "yes", "on": { "intent": "i1" } } },
             "product": { "answer": { "says": "yes", "on": { "product": "p2", "intent": "i1" } } },
@@ -190,11 +175,8 @@
         "snapshot": {
           "identities": { "requirements": "r1", "design": "d9", "intent": "i1", "product": "p1" },
           "ticket": "simplest",
-          "vectors": {
-            "write-design": {
-              "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" }
-            }
-          },
+          "checks": { "the intent is there": "yes", "the product definition is there": "yes", "the requirements are there": "yes", "the design is there": "yes", "the design names every requirement and no other": "yes" },
+          "vectors": {},
           "records": {
             "intent": { "answer": { "says": "yes", "on": { "intent": "i1" } } },
             "product": { "answer": { "says": "yes", "on": { "product": "p1", "intent": "i1" } } },
@@ -221,11 +203,8 @@
         "snapshot": {
           "identities": { "requirements": "r1", "design": "d1", "intent": "i1", "product": "p1" },
           "ticket": "simplest",
-          "vectors": {
-            "write-design": {
-              "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" }
-            }
-          },
+          "checks": { "the intent is there": "yes", "the product definition is there": "yes", "the requirements are there": "yes", "the design is there": "yes", "the design names every requirement and no other": "yes" },
+          "vectors": {},
           "records": {
             "intent": { "answer": { "says": "yes", "on": { "intent": "i1" } } },
             "product": { "answer": { "says": "yes", "on": { "product": "p1", "intent": "i1" } } },
@@ -252,11 +231,9 @@
         "snapshot": {
           "identities": {},
           "ticket": { "path": "tickets/active/261119-a.md", "identity": "t2", "enters": "requirements" },
+          "checks": { "the ticket says its kind": "yes", "the ticket says its class": "yes", "the ticket says where it enters": "yes", "the ticket says where it ends": "yes", "the ticket says how much it touches": "yes", "the ticket says its term": "yes", "the user's words are kept": "yes" },
           "vectors": {
-            "induct-ticket": {
-              "checks": { "the ticket says its kind": "yes", "the ticket says its class": "yes", "the ticket says where it enters": "yes", "the ticket says where it ends": "yes", "the ticket says how much it touches": "yes", "the ticket says its term": "yes", "the user's words are kept": "yes" },
-              "composes": "yes"
-            }
+            "induct-ticket": { "composes": "yes" }
           },
           "records": {
             "induct-ticket": { "answer": { "says": "yes", "on": { "the ticket": "t1" } } }
@@ -287,11 +264,8 @@
         "snapshot": {
           "identities": { "requirements": "r1", "design": "d1", "intent": "i1", "product": "p1" },
           "ticket": "simplest",
-          "vectors": {
-            "write-design": {
-              "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" }
-            }
-          },
+          "checks": { "the intent is there": "yes", "the product definition is there": "yes", "the requirements are there": "yes", "the design is there": "yes", "the design names every requirement and no other": "yes" },
+          "vectors": {},
           "records": {
             "intent": { "answer": { "says": "yes", "on": { "intent": "i1" } } },
             "product": { "answer": { "says": "yes", "on": { "product": "p1", "intent": "i1" } } },
@@ -318,7 +292,7 @@
         "snapshot": {
           "identities": { "intent": "i1", "product": "p1", "requirements": "r1", "design": "d1" },
           "ticket": "simplest",
-          "vectors": { "write-design": { "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" } } },
+          "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" }, "vectors": {},
           "records": {
             "intent": { "answer": { "says": "no", "on": { "intent": "i1" } } },
             "product": { "answer": { "says": "yes", "on": { "product": "p1", "intent": "i1" } } },
@@ -339,22 +313,22 @@
     },
     {
       "covers": ["REQ-ALG-004 law 5"],
-      "says": "Every asset is there and nothing is recorded, so the intent is not accepted, and no check of the code was run: each says neither yes nor no, and says why, and the code does not pass.",
+      "says": "Every asset is there and nothing is recorded, so the intent is not accepted, and no check of the code was done: each says neither yes nor no, and that no answer of it can change what is done next, and the code does not pass.",
       "given": {
         "fixture": "method",
         "vector": "write-code",
         "snapshot": {
           "identities": { "intent": "i1", "product": "p1", "requirements": "r1", "design": "d1", "tests": "t1", "code": "c1" },
           "ticket": "simplest",
-          "vectors": { "write-code": { "checks": {} } }
+          "vectors": {}
         }
       },
       "expect": {
         "result": "cannot",
         "outcomes": [
-          { "source": "check", "name": "the code is there", "result": "cannot", "found": "not run while a node it rests on is not accepted" },
-          { "source": "check", "name": "the tests pass", "result": "cannot", "found": "not run while a node it rests on is not accepted" },
-          { "source": "check", "name": "the code names every requirement and no other", "result": "cannot", "found": "not run while a node it rests on is not accepted" },
+          { "source": "check", "name": "the code is there", "result": "cannot", "found": "not done: no answer of it can change what is done next" },
+          { "source": "check", "name": "the tests pass", "result": "cannot", "found": "not done: no answer of it can change what is done next" },
+          { "source": "check", "name": "the code names every requirement and no other", "result": "cannot", "found": "not done: no answer of it can change what is done next" },
           { "source": "verdict", "name": "verdict", "result": "no" },
           { "source": "answer", "name": "answer", "result": "no" },
           { "source": "node", "name": "requirements", "result": "no", "found": "the user has not accepted intent as it now stands" },
@@ -368,7 +342,7 @@
     {
       "covers": ["REQ-ALG-004 law 5"],
       "in": "checks_where_they_count.scenario.test.ts",
-      "says": "The tests' run.sh is in the ticket's checkout from the first run on, and the code's check that runs it is not run until the requirements are accepted; it is then run before the user is asked about the build, and again before the merge."
+      "says": "The tests' run.sh is in the ticket's checkout from the first run on, and the code's check that runs it is not run while the code is not there; it is then run once before the user is asked about the build, and once in the run that merges."
     }
   ]
 }

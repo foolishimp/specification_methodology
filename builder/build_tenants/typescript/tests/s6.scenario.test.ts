@@ -120,7 +120,7 @@ describe("S6 A second graph, the registry and an inner workflow", () => {
       expect(after.some((e) => e.event === "check passed" && e.vector === v), v).toBe(true)
       expect(after.some((e) => e.event === "commit made" && e.vector === v), v).toBe(true)
     }
-    // The outer vector is closed by its own checks, after its inner vectors.
+    // The outer vector is closed by the checks of the nodes it writes, after its inner vectors.
     const outer = after.findIndex((e) => e.event === "check passed" && e.vector === "make-text" && e.check === "the text says it follows the plan")
     const inner = after.findIndex((e) => e.event === "vector closed" && e.vector === "polish-draft")
     expect(outer).toBeGreaterThan(inner)
@@ -144,7 +144,7 @@ async function s6With(change: (fixtures: string) => void): Promise<{ readonly ra
   return { ran, log: w.log().slice(from) }
 }
 
-describe("REQ-GRAPH-006 an outer vector is closed only by its own checks", () => {
+describe("REQ-GRAPH-006 an outer vector is closed only by the nodes it writes", () => {
   let unpolished: { readonly ran: Said; readonly log: readonly LogEntry[] }
   let undrafted: { readonly ran: Said; readonly log: readonly LogEntry[] }
   beforeAll(async () => {
@@ -152,13 +152,13 @@ describe("REQ-GRAPH-006 an outer vector is closed only by its own checks", () =>
     undrafted = await s6With((f) => rmSync(join(f, "write-draft"), { recursive: true }))
   }, 180_000)
 
-  it("inner terms that run to their end without the outer vector's checks passing leave the outer vector open", () => {
+  it("where a check of a node the outer vector writes says no, the inner vector that writes the node does not close, and neither does the outer vector", () => {
     expect(unpolished.ran.code, unpolished.ran.out).toBe(1)
-    expect(unpolished.ran.out).toContain("at make-text: make-text could not close after 2 attempts")
+    expect(unpolished.ran.out).toContain("at polish-draft: polish-draft could not close after 2 attempts")
     expect(unpolished.ran.out).toContain("What did not pass: the text says it follows the plan.")
     const closed = unpolished.log.filter((e) => e.event === "vector closed").map((e) => e.vector)
-    expect(closed).toEqual(["make-plan", "write-draft", "polish-draft"])
-    expect(unpolished.log.filter((e) => e.event === "vector left open").map((e) => e.vector)).toEqual(["make-text", "make-text"])
+    expect(closed).toEqual(["make-plan", "write-draft"])
+    expect(unpolished.log.filter((e) => e.event === "vector left open").map((e) => e.vector)).toEqual(["polish-draft", "polish-draft"])
   })
 
   it("an inner vector that cannot close stops the run, which names the inner vector", () => {

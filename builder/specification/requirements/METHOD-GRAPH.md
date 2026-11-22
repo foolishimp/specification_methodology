@@ -251,7 +251,7 @@ Acceptance:
 - A term of the specification alone whose session leaves no requirements
   does not close, and the ticket is not merged.
 - Both packets of the build name the design, the tests and the code and every
-  check the build declares. The working one lets its session write all three,
+  check of them. The working one lets its session write all three,
   and the evaluating one names, among the results, the ground on the tests
   above.
 - A term of the intent and the product definition one by one, and then an

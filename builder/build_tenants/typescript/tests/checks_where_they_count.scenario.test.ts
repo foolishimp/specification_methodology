@@ -1,16 +1,17 @@
 /**
  * A check is run only where its answer can change what the framework does
- * next (REQ-ALG-004 law 5, D180). The workspace holds an existing system: the
- * tests' run.sh is on main before the first run, and it adds a line to a file
- * outside the workspace each time it is run. S1 is then run by hand: the
- * ticket, the induction and its answer, the specification and its answer.
- * Until that last answer the intent is not accepted, so no node the build
- * rests on is, and the code's check "the tests pass", of the default term's
- * `write-code` before the induction and of `write-build` after it, is not run,
- * though its run.sh is in the ticket's checkout; no answer runs a check (D80).
- * The next run, with the requirements accepted, runs it before it asks the
- * user about the build, and the run after the answer runs it again before the
- * merge. Without the rule, run.sh is run four times before the build.
+ * next, and its result is kept for what it reads (REQ-ALG-004 law 5, CALCULUS
+ * L2 and L3, D180, D181). The workspace holds an existing system: the tests'
+ * run.sh is on main before the first run, and each time it is run it adds a
+ * line to a file outside the workspace, which says whether the code was
+ * there. S1 is then run by hand: the ticket, the induction and its answer, the
+ * specification and its answer. The code's check "the tests pass" is not run
+ * while the code is not there, though its run.sh is in the ticket's checkout;
+ * no answer runs a check (D80). The run that builds runs it once, after the
+ * working session wrote the code: the evaluation's findings and verdict and
+ * what the framework records are not what it reads, so the readings after the
+ * evaluation use its result again. The run after the answer, a new process,
+ * runs it once more before the merge.
  *
  * @uses C14 C5 C6
  * @is REQ-ALG-004 REQ-PARAM-002
@@ -26,7 +27,7 @@ const RUN_SH = join("write-build", "work", "files", TESTS_RUN)
 let ws: Workspace
 let ticket = ""
 let counter = ""
-const count = (): number => readFileSync(counter, "utf8").split("\n").filter((l) => l === "ran").length
+const count = (line = "ran"): number => readFileSync(counter, "utf8").split("\n").filter((l) => l === line).length
 
 const said: Said[] = []
 let ranBeforeBuild = -1
@@ -42,8 +43,9 @@ let log: readonly LogEntry[] = []
 beforeAll(async () => {
   counter = join(temporary("stdo-builder-count-"), "ran")
   writeFileSync(counter, "")
-  // The tests' run.sh of S1, with one more line: it notes each time it is run.
-  const counted = readFileSync(join(S1_FIXTURES, RUN_SH), "utf8").replace("\nfailed=0\n", `\necho ran >> '${counter}'\nfailed=0\n`)
+  // The tests' run.sh of S1, with one more line: it notes each time it is run, and whether the code was there.
+  const counted = readFileSync(join(S1_FIXTURES, RUN_SH), "utf8")
+    .replace("\nfailed=0\n", `\nif [ -f ../code/hello.sh ]; then echo ran >> '${counter}'; else echo 'ran without the code' >> '${counter}'; fi\nfailed=0\n`)
   const fixtures = fixturesLike((f) => write(join(f, RUN_SH), counted))
   ws = new Workspace(build())
   said.push(await ws.setup())
@@ -67,35 +69,36 @@ beforeAll(async () => {
 
 afterAll(clean)
 
-describe("REQ-ALG-004 law 5: a check is run only where its answer can change what the framework does next (D180)", () => {
+describe("REQ-ALG-004 law 5: a check is run only where its answer can change what the framework does next, and once for what it reads (D180, D181)", () => {
   it("the runs up to the user's answer on the specification ask about the induction and then the specification", () => {
     expect(said.map((s) => s.code), said.map((s) => s.out).join("\n---\n")).toEqual([0, 0, 0, 0, 0, 0])
     expect(said[2]?.out).toContain("waits for your answer on induct-ticket")
     expect(said[4]?.out).toContain("waits for your answer on write-specification")
   })
 
-  it("while the intent is not accepted, the tests' run.sh is in the ticket's checkout and is not run", () => {
+  it("while the code is not there, the tests' run.sh is in the ticket's checkout and is not run, before the build and in it", () => {
     expect(inCheckout).toBe(true)
     expect(ranBeforeBuild).toBe(0)
+    expect(count("ran without the code")).toBe(0)
   })
 
   it("no check of the build or of the code is logged before the requirements are accepted", () => {
     expect(before.filter((e) => (e.event === "check passed" || e.event === "check did not pass") && (e.vector === "write-build" || e.vector === "write-code"))).toEqual([])
   })
 
-  it("with the requirements accepted, the run runs the tests before it asks the user about the build", () => {
+  it("the run that builds runs the tests once, after the working session, and before it asks the user about the build", () => {
     expect(built.code, built.out).toBe(0)
     expect(built.out).toContain("waits for your answer on write-build")
-    expect(ranAtBuild).toBeGreaterThan(0)
+    expect(ranAtBuild).toBe(1)
     const passed = atBuild.findIndex((e) => e.event === "check passed" && e.vector === "write-build" && e.check === "the tests pass")
     const asked = atBuild.findIndex((e) => e.event === "user asked" && e.vector === "write-build")
     expect(passed).toBeGreaterThanOrEqual(0)
     expect(asked).toBeGreaterThan(passed)
   })
 
-  it("after the answer, the run runs the tests again before the ticket is merged", () => {
+  it("after the answer, the run runs the tests once more before the ticket is merged", () => {
     expect(last.code, last.out).toBe(0)
-    expect(ranAtMerge).toBeGreaterThan(ranAtBuild)
+    expect(ranAtMerge).toBe(2)
     expect(log.filter((e) => e.event === "ticket merged").map((e) => e.ticket)).toEqual([ticket])
   })
 })

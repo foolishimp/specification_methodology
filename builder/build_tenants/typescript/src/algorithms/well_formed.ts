@@ -4,9 +4,9 @@
  * traversed: the other algorithms take what this one gives.
  *
  * A graph is its nodes and the nodes each depends on, and each node declares
- * what must be true of it and what accepts it; only the first vector, whose
- * asset is the ticket, declares results of its own, which reading refuses on
- * any other (C5). Every vector carries out a graph function of the registry,
+ * what must be true of it, its checks and what accepts it; only the first
+ * vector, whose asset is the ticket, declares results and checks of its own,
+ * which reading refuses on any other (C5). No two checks share a name. Every vector carries out a graph function of the registry,
  * which names the nodes it writes; what it rests on is every node those depend
  * on that it does not write (`restsOn`). A vector records its verdict and its
  * answer at each node it writes that declares them, so it declares an
@@ -22,8 +22,8 @@
  */
 import { ordered } from "../kit/dependency_order.js"
 import type { Registry } from "../graph/registry.js"
-import { nests, pathsOf, restsOn, type Node, type Term, type Vector, type Workflow } from "../graph/terms.js"
-import { carries, denoted, inPlace, resolution, stretched, workflows, type TermEntry } from "../graph/walk.js"
+import { nests, pathsOf, restsOn, type Check, type Node, type Term, type Vector, type Workflow } from "../graph/terms.js"
+import { carries, denoted, inPlace, nodesOf, resolution, stretched, workflows, type TermEntry } from "../graph/walk.js"
 import { readGraph, readRegistry, type Fault } from "../graph/written.js"
 
 /**
@@ -31,7 +31,7 @@ import { readGraph, readRegistry, type Fault } from "../graph/written.js"
  * one node and no given one, the first vector writes none, a vector
  * declares an evaluation, or a decision, only where a node it writes declares one, and a vector of the
  * governing graph declares each that a node it writes declares; `places` no asset's place lies inside
- * another's; `checks` every check says what runs it; `registry` every graph function named is in the
+ * another's; `checks` every check says what runs it, and no two checks of the graph share a name; `registry` every graph function named is in the
  * registry, each entry writes nodes of the graph, and the definition of each entry no vector carries out
  * denotes vectors of the graph that compose from what it rests on and write exactly what it writes
  * (REQ-GRAPH-005); `terms` every term is one the language has, every node a node depends on is declared, no
@@ -81,6 +81,13 @@ export type Verdict = { readonly yes: WellFormed } | { readonly no: readonly Rea
 export function placedOf(graph: WellFormed, v: Vector): Placed {
   return graph.placed.get(v.name) ?? { writes: [], rests: [] }
 }
+
+/** The checks the graph declares of `at`: of a node, or, under the first vector's name, of the ticket, which that vector declares (REQ-GRAPH-003). */
+export const declaredAt = (graph: WellFormed, at: string): readonly Check[] =>
+  graph.graph.vectors.find((v) => v.first === true && v.name === at)?.checks ?? nodesOf(graph.graph, graph.registry).find((n) => n.name === at)?.checks ?? []
+
+/** A vector's checks, which it does not declare: those of the nodes it writes; for the first vector, the ticket's (REQ-GRAPH-002). */
+export const checksOf = (graph: WellFormed, v: Vector): readonly Check[] => (v.first === true ? [v.name] : placedOf(graph, v).writes).flatMap((at) => declaredAt(graph, at))
 
 /** A term's entry: its name, the nodes it writes and the nodes it rests on. */
 export interface Arrow {
@@ -161,17 +168,13 @@ export function well_formed(graphText: string, registryText: string, named?: Rea
   const vectors: Vector[] = held.flatMap((w) => w.vectors)
   const reasons: Reason[] = []
 
-  const byName = new Map<string, Node>()
-  for (const node of nodes) {
-    if (byName.has(node.name)) reasons.push({ rule: "terms", where: `node '${node.name}'`, says: "is declared twice" })
-    else byName.set(node.name, node)
-  }
-  // A vector's name keys its attempts, records, packets and log entries: one name, one vector in the whole graph (D154).
-  const vectorNames = new Set<string>()
-  for (const v of vectors) {
-    if (vectorNames.has(v.name)) reasons.push({ rule: "terms", where: `vector '${v.name}'`, says: "is declared twice in the graph, inner workflows included" })
-    else vectorNames.add(v.name)
-  }
+  // One name, one term in the whole graph, inner workflows included: a node's names its asset; a check's keys its result in a reading, the
+  // log and what was found; a vector's keys its attempts, records, packets and log entries (D154).
+  const twice = (names: readonly string[]): readonly string[] => [...new Set(names.filter((n, i) => names.indexOf(n) !== i))]
+  for (const n of twice(nodes.map((x) => x.name))) reasons.push({ rule: "terms", where: `node '${n}'`, says: "is declared twice" })
+  for (const n of twice([...nodes, ...vectors].flatMap((x) => x.checks ?? []).map((c) => c.name))) reasons.push({ rule: "checks", where: `check '${n}'`, says: "is declared twice in the graph, inner workflows included" })
+  for (const n of twice(vectors.map((v) => v.name))) reasons.push({ rule: "terms", where: `vector '${n}'`, says: "is declared twice in the graph, inner workflows included" })
+  const byName = new Map(nodes.map((n) => [n.name, n] as const).reverse())
 
   // The edges: every node a node depends on is declared, and no node depends on itself, directly or through others (C7).
   for (const node of nodes) {

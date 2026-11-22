@@ -22,9 +22,9 @@ export type Acceptance = "evaluation" | "decision"
 
 /**
  * A node names an asset by its place in the workspace, what must be true of
- * it, the nodes it depends on: those its asset is made from, and what accepts
- * it. Nothing else in a graph states a dependency, and nothing else states what
- * must be true of an asset (REQ-GRAPH-003).
+ * it and its checks, the nodes it depends on: those its asset is made from, and
+ * what accepts it. Nothing else in a graph states a dependency, and nothing
+ * else states what must be true of an asset or checks it (REQ-GRAPH-003).
  */
 export interface Node {
   readonly name: string
@@ -32,6 +32,8 @@ export interface Node {
   readonly place: string
   /** What must be true of its asset, whichever vector writes it: its results, one sentence each. */
   readonly result: readonly string[]
+  /** The checks of its asset, whichever vector writes it; none where it is left out. */
+  readonly checks?: readonly Check[]
   /** The nodes it depends on, by name; none where it is left out. */
   readonly depends?: readonly string[]
   /** A given asset is one no vector writes, such as a ticket the user writes. */
@@ -85,7 +87,7 @@ export function placed(node: Node, named: ReadonlyMap<string, readonly string[]>
 
 /** What runs a check. The kinds are the graph language's whole set. */
 export type Run =
-  /** Each node the vector writes has at least one file. */
+  /** The asset it is declared of has at least one file. */
   | { readonly kind: "exists" }
   /** A command, run in the checkout; yes when it exits with zero. */
   | { readonly kind: "command"; readonly argv: readonly string[] }
@@ -155,15 +157,16 @@ export const MINUTES = 60
 /**
  * What a vector declares (REQ-GRAPH-002). It writes the nodes the graph
  * function of the registry it carries out writes, which its `function` names.
- * What must be true of them is theirs: each node declares it.
+ * What must be true of them, and their checks, are theirs: each node declares
+ * them.
  */
 export interface Vector {
   readonly name: string
   /** The first vector for a ticket. Its asset is the branch's ticket. */
   readonly first?: true
-  /** Only on the first vector: what must be true of the ticket, its asset, which no node declares. */
+  /** Only on the first vector: what must be true of the ticket, its asset, which no node declares, and the ticket's checks. */
   readonly result?: readonly string[]
-  readonly checks: readonly Check[]
+  readonly checks?: readonly Check[]
   readonly evaluation?: Evaluation
   readonly decision?: Decision
   readonly attempts?: number
@@ -306,12 +309,8 @@ function vectorOf(v: Vector): Vector {
   const where = `vector '${v.name}'`
   if (!isName(v.name)) throw new TermRefused("terms", where, `'${v.name}' is not a name`)
   if (v.result !== undefined && v.first !== true) throw new TermRefused("terms", where, "declares what must be true of its result: each node it writes declares that of itself")
-  const names = new Set<string>()
-  for (const check of v.checks) {
-    checkOf(check, `check of ${where}`)
-    if (names.has(check.name)) throw new TermRefused("checks", where, `has two checks named '${check.name}'`)
-    names.add(check.name)
-  }
+  if (v.checks !== undefined && v.first !== true) throw new TermRefused("checks", where, "declares checks: each node it writes declares its own")
+  for (const check of v.checks ?? []) checkOf(check, `check of ${where}`)
   if (v.evaluation !== undefined) {
     for (const place of [v.evaluation.findings, v.evaluation.verdict]) {
       if (!isPlace(place)) throw new TermRefused("places", where, `'${place}' is not a place in the workspace`)
@@ -348,6 +347,7 @@ export function workflow(nodes: readonly Node[], vectors: readonly Vector[]): Wo
     const accepted = node.accepted ?? []
     if (new Set(accepted).size < accepted.length) throw new TermRefused("terms", `node '${node.name}'`, "declares what accepts it twice")
     if (node.given === true && accepted.length > 0) throw new TermRefused("terms", `node '${node.name}'`, "is given, and declares what accepts it, which no vector records")
+    for (const check of node.checks ?? []) checkOf(check, `check of node '${node.name}'`)
   }
   const vectorNames = new Set<string>()
   for (const v of vectors) {

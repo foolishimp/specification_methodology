@@ -14,14 +14,9 @@
             "snapshot": {
               "identities": { "intent": "i1", "product": "p1", "requirements": "q1" },
               "ticket": { "path": "tickets/active/261119-a.md", "identity": "t1", "asked": "a1", "enters": "intent", "term": ["write-intent", "write-product", "write-requirements", "write-design", "write-tests", "write-code"] },
+              "checks": { "the ticket says its kind": "yes", "the ticket says its class": "yes", "the ticket says where it enters": "yes", "the ticket says where it ends": "yes", "the ticket says how much it touches": "yes", "the ticket says its term": "yes", "the user's words are kept": "yes", "the intent is there": "yes", "the product definition is there": "yes", "the requirements are there": "yes" },
               "vectors": {
-                "induct-ticket": {
-                  "checks": { "the ticket says its kind": "yes", "the ticket says its class": "yes", "the ticket says where it enters": "yes", "the ticket says where it ends": "yes", "the ticket says how much it touches": "yes", "the ticket says its term": "yes", "the user's words are kept": "yes" },
-                  "composes": "yes"
-                },
-                "write-intent": { "checks": { "the intent is there": "yes" } },
-                "write-product": { "checks": { "the product definition is there": "yes" } },
-                "write-requirements": { "checks": { "the requirements are there": "yes" } }
+                "induct-ticket": { "composes": "yes" }
               },
               "records": {
                 "induct-ticket": { "answer": { "says": "yes", "on": { "the ticket": "t1" } } },
@@ -114,20 +109,10 @@
             "snapshot": {
               "identities": { "intent": "i1", "product": "p1", "requirements": "r1", "design": "d1", "tests": "s1", "code": "c2" },
               "ticket": { "path": "tickets/active/261119-a.md", "identity": "t1", "asked": "a1", "enters": "intent", "term": ["write-intent", "write-product", "write-requirements", "write-design", "write-tests", "write-code"] },
+              "checks": { "the ticket says its kind": "yes", "the ticket says its class": "yes", "the ticket says where it enters": "yes", "the ticket says where it ends": "yes", "the ticket says how much it touches": "yes", "the ticket says its term": "yes", "the user's words are kept": "yes", "the intent is there": "yes", "the product definition is there": "yes", "the requirements are there": "yes", "the design is there": "yes", "the design names every requirement and no other": "yes", "the tests are there": "yes", "the tests name every requirement and no other": "yes", "the code is there": "yes", "the tests pass": "no", "the code names every requirement and no other": "yes" },
               "vectors": {
-                "induct-ticket": {
-                  "checks": { "the ticket says its kind": "yes", "the ticket says its class": "yes", "the ticket says where it enters": "yes", "the ticket says where it ends": "yes", "the ticket says how much it touches": "yes", "the ticket says its term": "yes", "the user's words are kept": "yes" },
-                  "composes": "yes"
-                },
-                "write-intent": { "checks": { "the intent is there": "yes" } },
-                "write-product": { "checks": { "the product definition is there": "yes" } },
-                "write-requirements": { "checks": { "the requirements are there": "yes" } },
-                "write-design": { "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" } },
-                "write-tests": { "checks": { "the tests are there": "yes", "the tests name every requirement and no other": "yes" } },
-                "write-code": {
-                  "checks": { "the code is there": "yes", "the tests pass": "no", "the code names every requirement and no other": "yes" },
-                  "found": ".stdo-builder/found/write-code.json"
-                }
+                "induct-ticket": { "composes": "yes" },
+                "write-code": { "found": ".stdo-builder/found/write-code.json" }
               },
               "records": {
                 "induct-ticket": { "answer": { "says": "yes", "on": { "the ticket": "t1" } } },
@@ -204,14 +189,9 @@
             "snapshot": {
               "identities": { "intent": "i1", "product": "p1", "requirements": "r1", "design": "d1" },
               "ticket": { "path": "tickets/active/261121-c.md", "identity": "t4", "enters": "design", "term": ["write-design", "write-code"] },
+              "checks": { "the ticket says its kind": "yes", "the ticket says its class": "yes", "the ticket says where it enters": "yes", "the ticket says where it ends": "yes", "the ticket says how much it touches": "yes", "the ticket says its term": "yes", "the user's words are kept": "yes", "the intent is there": "yes", "the product definition is there": "yes", "the requirements are there": "yes" },
               "vectors": {
-                "induct-ticket": {
-                  "checks": { "the ticket says its kind": "yes", "the ticket says its class": "yes", "the ticket says where it enters": "yes", "the ticket says where it ends": "yes", "the ticket says how much it touches": "yes", "the ticket says its term": "yes", "the user's words are kept": "yes" },
-                  "composes": "yes"
-                },
-                "write-intent": { "checks": { "the intent is there": "yes" } },
-                "write-product": { "checks": { "the product definition is there": "yes" } },
-                "write-requirements": { "checks": { "the requirements are there": "yes" } }
+                "induct-ticket": { "composes": "yes" }
               },
               "records": {
                 "induct-ticket": { "answer": { "says": "yes", "on": { "the ticket": "t4" } } },
@@ -241,12 +221,8 @@
             "snapshot": {
               "identities": { "brief": "b1", "draft": "r1", "notes": "n1", "final": "f1" },
               "ticket": "simplest",
-              "vectors": {
-                "make-draft": { "checks": { "the draft is there": "yes" } },
-                "make-final": {
-                  "checks": { "the final text is there": "yes", "the final text reads well": "yes" }
-                }
-              },
+              "checks": { "the draft is there": "yes", "the notes are there": "yes", "the final text is there": "yes", "the final text reads well": "yes" },
+              "vectors": {},
               "records": {
                 "final": { "verdict": { "says": "yes", "on": { "final": "f1", "notes": "n1", "brief": "b1" } }, "answer": { "says": "yes", "on": { "final": "f1", "notes": "n1", "brief": "b1" } } }
               }
@@ -281,18 +257,10 @@
             "snapshot": {
               "identities": { "intent": "i1", "product": "p1", "requirements": "r1", "design": "d1" },
               "ticket": { "path": "tickets/active/261121-d.md", "identity": "t5", "asked": "a5", "enters": "design", "term": ["write-design", "write-code"] },
+              "checks": { "the ticket says its kind": "yes", "the ticket says its class": "yes", "the ticket says where it enters": "yes", "the ticket says where it ends": "yes", "the ticket says how much it touches": "yes", "the ticket says its term": "yes", "the user's words are kept": "yes", "the intent is there": "yes", "the product definition is there": "yes", "the requirements are there": "yes", "the design is there": "yes", "the design names every requirement and no other": "yes" },
               "vectors": {
-                "induct-ticket": {
-                  "checks": { "the ticket says its kind": "yes", "the ticket says its class": "yes", "the ticket says where it enters": "yes", "the ticket says where it ends": "yes", "the ticket says how much it touches": "yes", "the ticket says its term": "yes", "the user's words are kept": "yes" },
-                  "composes": "yes"
-                },
-                "write-intent": { "checks": { "the intent is there": "yes" } },
-                "write-product": { "checks": { "the product definition is there": "yes" } },
-                "write-requirements": { "checks": { "the requirements are there": "yes" } },
-                "write-design": {
-                  "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" },
-                  "found": ".stdo-builder/local/found/write-design.md"
-                }
+                "induct-ticket": { "composes": "yes" },
+                "write-design": { "found": ".stdo-builder/local/found/write-design.md" }
               },
               "records": {
                 "induct-ticket": { "answer": { "says": "yes", "on": { "the ticket": "t5" } } },

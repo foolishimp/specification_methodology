@@ -37,7 +37,6 @@ From: product definition, the terms "Graph function", "Graph language" and
 
 - the entry of the registry it carries out, by a reference: the vector writes
   the nodes that entry writes (REQ-GRAPH-005);
-- its checks;
 - whether it has an evaluation, and where the findings and the verdict are
   written. The evaluation judges each node the vector writes that an
   evaluation accepts against every node those depend on that the vector does
@@ -46,7 +45,7 @@ From: product definition, the terms "Graph function", "Graph language" and
 - whether it ends in a decision by the user, which is then always asked;
 - whether it is the first vector for a ticket. A graph has at most one. Its
   asset is the ticket, which is no node, so it alone declares what must be
-  true of its asset;
+  true of its asset, and its checks;
 - the reference frame each of its sessions is activated on: one for its
   working session and, where it has an evaluation, one for its evaluating
   session. A reference frame is the bounded context of one session, as the
@@ -75,9 +74,9 @@ From: product definition, the terms "Step", "Evaluation" and "Check".
 ### REQ-GRAPH-003 An asset is declared by where it is in the workspace
 
 A node declares its asset: the place of that asset in the workspace, what
-must be true of it, the nodes it depends on, which are those its asset is
-made from, and what accepts it: an evaluation's yes, the user's yes, both, or
-neither (REQ-ALG-004). The place is a path, or a name that the definition
+must be true of it, its checks, the nodes it depends on, which are those its
+asset is made from, and what accepts it: an evaluation's yes, the user's yes,
+both, or neither (REQ-ALG-004). The place is a path, or a name that the definition
 file gives one or more paths to. One graph so serves every governed product,
 wherever its files are. What must be true of the asset holds whichever vector
 writes it: each session that writes it or judges it is given it, and nothing
@@ -143,16 +142,16 @@ Acceptance:
 From: product definition, the terms "Graph function" and "Registry"; intent,
 outcome 5.
 
-### REQ-GRAPH-006 An outer vector is closed only by its own checks
+### REQ-GRAPH-006 An outer vector is closed only by the nodes it writes
 
-Where a vector's graph function is a sequence or a workflow, each inner vector
-has its own checks, and each of its steps appears in the event log as any
-other (REQ-FLOW-005, step 2). The outer vector is still closed only by its own
-checks and the acceptance of the nodes it writes (REQ-ALG-004).
+Where a vector's graph function is a sequence or a workflow, each step of its
+inner vectors appears in the event log as any other (REQ-FLOW-005, step 2).
+The outer vector is still closed only by the checks and the acceptance of the
+nodes it writes (REQ-ALG-004).
 
 Acceptance:
 
-- Inner terms that run to their end without the outer vector's checks passing
-  leave the outer vector open.
+- Where a check of a node the outer vector writes says no, the inner vector
+  that writes the node does not close, and neither does the outer vector.
 
 From: intent, guard rail 3.

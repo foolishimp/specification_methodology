@@ -11,11 +11,8 @@
         "snapshot": {
           "identities": { "requirements": "r1", "design": "d1" },
           "ticket": "simplest",
-          "vectors": {
-            "write-design": {
-              "checks": { "the design is there": "no", "the design names every requirement and no other": "yes" }
-            }
-          },
+          "checks": { "the design is there": "no", "the design names every requirement and no other": "yes" },
+          "vectors": {},
           "records": {
             "design": { "verdict": { "says": "yes", "on": { "design": "d1", "requirements": "r1" } } }
           }
@@ -32,11 +29,8 @@
         "snapshot": {
           "identities": { "requirements": "r2", "design": "d1" },
           "ticket": "simplest",
-          "vectors": {
-            "write-design": {
-              "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" }
-            }
-          },
+          "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" },
+          "vectors": {},
           "records": {
             "design": { "verdict": { "says": "yes", "on": { "design": "d1", "requirements": "r1" } } }
           }
@@ -53,11 +47,8 @@
         "snapshot": {
           "identities": { "requirements": "r2", "design": "d1", "tests": "s1", "code": "c1" },
           "ticket": "simplest",
-          "vectors": {
-            "write-code": {
-              "checks": { "the code is there": "yes", "the tests pass": "yes", "the code names every requirement and no other": "yes" }
-            }
-          },
+          "checks": { "the code is there": "yes", "the tests pass": "yes", "the code names every requirement and no other": "yes" },
+          "vectors": {},
           "records": {
             "code": { "verdict": { "says": "yes", "on": { "code": "c1", "requirements": "r1", "design": "d1", "tests": "s1" } }, "answer": { "says": "yes", "on": { "code": "c1", "requirements": "r1", "design": "d1", "tests": "s1" } } }
           }
@@ -74,7 +65,7 @@
         "snapshot": {
           "identities": { "intent": "i1", "requirements": "r2" },
           "ticket": "simplest",
-          "vectors": { "write-intent": { "checks": { "the intent is there": "yes" } } }, "records": { "intent": { "answer": { "says": "yes", "on": { "intent": "i1" } } } }
+          "checks": { "the intent is there": "yes" }, "vectors": {}, "records": { "intent": { "answer": { "says": "yes", "on": { "intent": "i1" } } } }
         }
       },
       "expect": { "open": false, "changed": [] }
@@ -88,11 +79,8 @@
         "snapshot": {
           "identities": { "requirements": "r1", "design": "d1", "tests": "s1", "code": "c1", "intent": "i1", "product": "p1" },
           "ticket": "simplest",
-          "vectors": {
-            "write-code": {
-              "checks": { "the code is there": "yes", "the tests pass": "yes", "the code names every requirement and no other": "yes" }
-            }
-          },
+          "checks": { "the intent is there": "yes", "the product definition is there": "yes", "the requirements are there": "yes", "the design is there": "yes", "the design names every requirement and no other": "yes", "the tests are there": "yes", "the tests name every requirement and no other": "yes", "the code is there": "yes", "the tests pass": "yes", "the code names every requirement and no other": "yes" },
+          "vectors": {},
           "records": {
             "intent": { "answer": { "says": "yes", "on": { "intent": "i1" } } },
             "product": { "answer": { "says": "yes", "on": { "product": "p1", "intent": "i1" } } },
@@ -114,11 +102,8 @@
         "snapshot": {
           "identities": { "requirements": "r1", "design": "d1", "intent": "i1", "product": "p1" },
           "ticket": { "path": "tickets/active/261119-b.md", "identity": "t5" },
-          "vectors": {
-            "write-design": {
-              "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" }
-            }
-          },
+          "checks": { "the intent is there": "yes", "the product definition is there": "yes", "the requirements are there": "yes", "the design is there": "yes", "the design names every requirement and no other": "yes" },
+          "vectors": {},
           "records": {
             "intent": { "answer": { "says": "yes", "on": { "intent": "i1" } } },
             "product": { "answer": { "says": "yes", "on": { "product": "p1", "intent": "i1" } } },
@@ -138,11 +123,8 @@
         "snapshot": {
           "identities": { "intent": "i1", "product": "p1", "requirements": "q1" },
           "ticket": { "path": "tickets/active/261119-b.md", "identity": "t5", "asked": "a5", "enters": "requirements" },
-          "vectors": {
-            "write-requirements": {
-              "checks": { "the requirements are there": "yes" }
-            }
-          },
+          "checks": { "the requirements are there": "yes" },
+          "vectors": {},
           "records": {
             "requirements": { "answer": { "says": "yes", "on": { "requirements": "q1", "intent": "i1", "product": "p1" } } }
           }
@@ -159,11 +141,8 @@
         "snapshot": {
           "identities": { "requirements": "r1", "design": "d2" },
           "ticket": "simplest",
-          "vectors": {
-            "write-design": {
-              "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" }
-            }
-          },
+          "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" },
+          "vectors": {},
           "records": {
             "design": { "verdict": { "says": "yes", "on": { "design": "d1", "requirements": "r1" } } }
           }
@@ -177,26 +156,21 @@
       "given": {
         "fixture": "method",
         "vector": "write-design",
-        "snapshot": { "identities": { "requirements": "r1" }, "ticket": "simplest", "vectors": { "write-design": { "checks": { "the design is there": "no", "the design names every requirement and no other": "no" } } } }
+        "snapshot": { "identities": { "requirements": "r1" }, "ticket": "simplest", "checks": { "the design is there": "no", "the design names every requirement and no other": "no" }, "vectors": {} }
       },
       "expect": { "open": true, "changed": [] }
     },
     {
       "covers": ["REQ-GRAPH-006 acceptance 1"],
-      "says": "The inner vectors of make-final have closed, but its own check says no: the outer vector is open.",
+      "says": "Every record make-final declares stands, but a check of the final text, which its inner polish writes, says no: the outer vector is open.",
       "given": {
         "fixture": "small",
         "vector": "make-final",
         "snapshot": {
           "identities": { "brief": "b1", "draft": "r1", "notes": "n1", "final": "f1" },
           "ticket": "simplest",
-          "vectors": {
-            "take-notes": { "checks": { "the notes are there": "yes" } },
-            "polish": { "checks": { "the polished text is there": "yes" } },
-            "make-final": {
-              "checks": { "the final text is there": "yes", "the final text reads well": "no" }
-            }
-          },
+          "checks": { "the draft is there": "yes", "the notes are there": "yes", "the final text is there": "yes", "the final text reads well": "no" },
+          "vectors": {},
           "records": {
             "final": { "verdict": { "says": "yes", "on": { "final": "f1", "notes": "n1", "brief": "b1" } }, "answer": { "says": "yes", "on": { "final": "f1", "notes": "n1", "brief": "b1" } } }
           }
@@ -213,11 +187,8 @@
         "snapshot": {
           "identities": { "requirements": "r1", "tests": "s1" },
           "ticket": "simplest",
-          "vectors": {
-            "write-tests": {
-              "checks": { "the tests are there": "yes", "the tests name every requirement and no other": "no" }
-            }
-          },
+          "checks": { "the tests are there": "yes", "the tests name every requirement and no other": "no" },
+          "vectors": {},
           "records": {
             "tests": { "verdict": { "says": "yes", "on": { "tests": "s1", "requirements": "r1" } } }
           }
@@ -234,11 +205,8 @@
         "snapshot": {
           "identities": { "requirements": "r1", "design": "d1", "tests": "s1", "code": "c1" },
           "ticket": "simplest",
-          "vectors": {
-            "write-code": {
-              "checks": { "the code is there": "yes", "the tests pass": "yes", "the code names every requirement and no other": "no" }
-            }
-          },
+          "checks": { "the code is there": "yes", "the tests pass": "yes", "the code names every requirement and no other": "no" },
+          "vectors": {},
           "records": {
             "code": { "verdict": { "says": "yes", "on": { "code": "c1", "requirements": "r1", "design": "d1", "tests": "s1" } }, "answer": { "says": "yes", "on": { "code": "c1", "requirements": "r1", "design": "d1", "tests": "s1" } } }
           }

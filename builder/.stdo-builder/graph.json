@@ -7,6 +7,14 @@
       "result": [
         "The intent states what is to be built and why, in the user's terms."
       ],
+      "checks": [
+        {
+          "name": "the intent is there",
+          "run": {
+            "kind": "exists"
+          }
+        }
+      ],
       "accepted": [
         "decision"
       ]
@@ -16,6 +24,14 @@
       "place": "specification/PRODUCT.md",
       "result": [
         "The product definition states the product's boundary, its terms and what it does, within the intent."
+      ],
+      "checks": [
+        {
+          "name": "the product definition is there",
+          "run": {
+            "kind": "exists"
+          }
+        }
       ],
       "depends": [
         "intent"
@@ -31,6 +47,14 @@
         "Each requirement has a name of the form REQ-<FAMILY>-<NUMBER> and says what the product must do.",
         "A requirement that is put off says Deferred in its own section."
       ],
+      "checks": [
+        {
+          "name": "the requirements are there",
+          "run": {
+            "kind": "exists"
+          }
+        }
+      ],
       "depends": [
         "intent",
         "product"
@@ -44,6 +68,27 @@
       "place": "#design",
       "result": [
         "The design says how each requirement that is not deferred is met, and names it."
+      ],
+      "checks": [
+        {
+          "name": "the design is there",
+          "run": {
+            "kind": "exists"
+          }
+        },
+        {
+          "name": "the design names every requirement and no other",
+          "run": {
+            "kind": "traced",
+            "pattern": "REQ-[A-Z]+-[0-9]+",
+            "from": "requirements",
+            "into": "design",
+            "deferred": "Deferred",
+            "others": [
+              "HELLO"
+            ]
+          }
+        }
       ],
       "depends": [
         "requirements"
@@ -60,6 +105,27 @@
         "Each test names the requirements it tests.",
         "The tests' place holds run.sh, which runs every test and exits with zero only when all pass."
       ],
+      "checks": [
+        {
+          "name": "the tests are there",
+          "run": {
+            "kind": "exists"
+          }
+        },
+        {
+          "name": "the tests name every requirement and no other",
+          "run": {
+            "kind": "traced",
+            "pattern": "REQ-[A-Z]+-[0-9]+",
+            "from": "requirements",
+            "into": "tests",
+            "deferred": "Deferred",
+            "others": [
+              "HELLO"
+            ]
+          }
+        }
+      ],
       "depends": [
         "requirements"
       ],
@@ -73,6 +139,37 @@
       "result": [
         "The code passes the tests.",
         "The code names the requirements it carries out."
+      ],
+      "checks": [
+        {
+          "name": "the code is there",
+          "run": {
+            "kind": "exists"
+          }
+        },
+        {
+          "name": "the tests pass",
+          "run": {
+            "kind": "command",
+            "argv": [
+              "sh",
+              "{tests}/run.sh"
+            ]
+          }
+        },
+        {
+          "name": "the code names every requirement and no other",
+          "run": {
+            "kind": "traced",
+            "pattern": "REQ-(?!VERIFY-)[A-Z]+-[0-9]+",
+            "from": "requirements",
+            "into": "code",
+            "deferred": "Deferred",
+            "others": [
+              "HELLO"
+            ]
+          }
+        }
       ],
       "depends": [
         "requirements",
@@ -176,14 +273,6 @@
     },
     {
       "name": "write-specification",
-      "checks": [
-        {
-          "name": "the intent, the product definition and the requirements are there",
-          "run": {
-            "kind": "exists"
-          }
-        }
-      ],
       "decision": {},
       "frames": {
         "work": {
@@ -198,63 +287,6 @@
     },
     {
       "name": "write-build",
-      "checks": [
-        {
-          "name": "the design, the tests and the code are there",
-          "run": {
-            "kind": "exists"
-          }
-        },
-        {
-          "name": "the design names every requirement and no other",
-          "run": {
-            "kind": "traced",
-            "pattern": "REQ-[A-Z]+-[0-9]+",
-            "from": "requirements",
-            "into": "design",
-            "deferred": "Deferred",
-            "others": [
-              "HELLO"
-            ]
-          }
-        },
-        {
-          "name": "the tests name every requirement and no other",
-          "run": {
-            "kind": "traced",
-            "pattern": "REQ-[A-Z]+-[0-9]+",
-            "from": "requirements",
-            "into": "tests",
-            "deferred": "Deferred",
-            "others": [
-              "HELLO"
-            ]
-          }
-        },
-        {
-          "name": "the tests pass",
-          "run": {
-            "kind": "command",
-            "argv": [
-              "sh",
-              "{tests}/run.sh"
-            ]
-          }
-        },
-        {
-          "name": "the code names every requirement and no other",
-          "run": {
-            "kind": "traced",
-            "pattern": "REQ-(?!VERIFY-)[A-Z]+-[0-9]+",
-            "from": "requirements",
-            "into": "code",
-            "deferred": "Deferred",
-            "others": [
-              "HELLO"
-            ]
-          }
-        }
-      ],
       "evaluation": {
         "findings": "build_tenants/main/evaluations/build/findings.md",
         "verdict": "build_tenants/main/evaluations/build/verdict.json"
@@ -277,14 +309,6 @@
     },
     {
       "name": "write-intent",
-      "checks": [
-        {
-          "name": "the intent is there",
-          "run": {
-            "kind": "exists"
-          }
-        }
-      ],
       "decision": {},
       "frames": {
         "work": {
@@ -299,14 +323,6 @@
     },
     {
       "name": "write-product",
-      "checks": [
-        {
-          "name": "the product definition is there",
-          "run": {
-            "kind": "exists"
-          }
-        }
-      ],
       "decision": {},
       "frames": {
         "work": {
@@ -321,14 +337,6 @@
     },
     {
       "name": "write-requirements",
-      "checks": [
-        {
-          "name": "the requirements are there",
-          "run": {
-            "kind": "exists"
-          }
-        }
-      ],
       "decision": {},
       "frames": {
         "work": {
@@ -343,27 +351,6 @@
     },
     {
       "name": "write-design",
-      "checks": [
-        {
-          "name": "the design is there",
-          "run": {
-            "kind": "exists"
-          }
-        },
-        {
-          "name": "the design names every requirement and no other",
-          "run": {
-            "kind": "traced",
-            "pattern": "REQ-[A-Z]+-[0-9]+",
-            "from": "requirements",
-            "into": "design",
-            "deferred": "Deferred",
-            "others": [
-              "HELLO"
-            ]
-          }
-        }
-      ],
       "evaluation": {
         "findings": "build_tenants/main/evaluations/design/findings.md",
         "verdict": "build_tenants/main/evaluations/design/verdict.json"
@@ -385,27 +372,6 @@
     },
     {
       "name": "write-tests",
-      "checks": [
-        {
-          "name": "the tests are there",
-          "run": {
-            "kind": "exists"
-          }
-        },
-        {
-          "name": "the tests name every requirement and no other",
-          "run": {
-            "kind": "traced",
-            "pattern": "REQ-[A-Z]+-[0-9]+",
-            "from": "requirements",
-            "into": "tests",
-            "deferred": "Deferred",
-            "others": [
-              "HELLO"
-            ]
-          }
-        }
-      ],
       "evaluation": {
         "findings": "build_tenants/main/evaluations/tests/findings.md",
         "verdict": "build_tenants/main/evaluations/tests/verdict.json"
@@ -427,37 +393,6 @@
     },
     {
       "name": "write-code",
-      "checks": [
-        {
-          "name": "the code is there",
-          "run": {
-            "kind": "exists"
-          }
-        },
-        {
-          "name": "the tests pass",
-          "run": {
-            "kind": "command",
-            "argv": [
-              "sh",
-              "{tests}/run.sh"
-            ]
-          }
-        },
-        {
-          "name": "the code names every requirement and no other",
-          "run": {
-            "kind": "traced",
-            "pattern": "REQ-(?!VERIFY-)[A-Z]+-[0-9]+",
-            "from": "requirements",
-            "into": "code",
-            "deferred": "Deferred",
-            "others": [
-              "HELLO"
-            ]
-          }
-        }
-      ],
       "evaluation": {
         "findings": "build_tenants/main/evaluations/code/findings.md",
         "verdict": "build_tenants/main/evaluations/code/verdict.json"

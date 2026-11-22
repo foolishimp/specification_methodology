@@ -139,9 +139,9 @@ works on one ticket, and goes on without the user until it ends.
    (REQ-FLOW-004), and takes main into its branch (REQ-FLOW-008).
 4. `next` gives the vector, in the ticket's checkout. None: go to step 6.
 5. One step is made on that vector (REQ-FLOW-005). Then step 4 again.
-6. `done` is asked, in the checkout. Yes: the ticket is merged
-   (REQ-FLOW-008), and the run ends with the work done. No: the run ends as
-   stopped.
+6. The ticket is merged (REQ-FLOW-008), and the run ends with the work done:
+   where `next` gives none, no vector that takes part is open, so `done` says
+   yes in the checkout.
 
 A run ends in exactly one of four ways:
 
@@ -273,8 +273,8 @@ One attempt at one vector.
    close, and the run ends as stopped, naming the files. The framework puts
    nothing back. The next run goes on from the workspace as it is.
 4. Where the vector declares an evaluation, its asset is there and every
-   check of the vector says yes, it is made in a new session, of the agent
-   the settings file names for it, with its `brief`. Its verdict says yes, no, or that it cannot judge, with why in
+   check of the assets it writes says yes, it is made in a new session, of
+   the agent the settings file names for it, with its `brief`. Its verdict says yes, no, or that it cannot judge, with why in
    its findings. On its return `trespass` is asked, as in step 3. The
    framework writes the content identities the verdict was given on.
 5. `passes` is asked, and the framework writes what the checks found.
@@ -324,9 +324,9 @@ Acceptance:
   before any session rewrites it.
 - An evaluating session says it cannot judge. The run stops and names where
   its findings are. The next run makes the evaluation again.
-- A check of the vector says no on an asset that is there. No evaluating
-  session is started, and the next working session's packet names what the
-  checks found.
+- A check of an asset the vector writes says no, and the asset is there. No
+  evaluating session is started, and the next working session's packet names
+  what the checks found.
 - Scenarios S5, S7 and S10 end as they should.
 
 From: product definition, the terms "Step", "Session" and "Evaluation", and

@@ -18,7 +18,6 @@
           "vectors": [
             {
               "name": "make",
-              "checks": [{ "name": "out is there", "run": { "kind": "exists" } }],
               "decision": {},
               "condition": { "name": "asked for", "run": { "kind": "ticket_field", "field": "wants", "is": "yes" } },
               "function": { "term": "reference", "name": "make" }
@@ -39,7 +38,6 @@
           "vectors": [
             {
               "name": "make",
-              "checks": [{ "name": "out is there", "run": { "kind": "exists" } }],
               "decision": { "when": { "name": "asked for", "run": { "kind": "ticket_field", "field": "decide", "is": "yes" } } },
               "function": { "term": "reference", "name": "make" }
             }
@@ -60,7 +58,7 @@
             { "name": "out", "place": "out", "result": ["made"] }
           ],
           "vectors": [
-            { "name": "make", "checks": [{ "name": "out is there", "run": { "kind": "exists" } }], "function": { "term": "session" } }
+            { "name": "make", "function": { "term": "session" } }
           ]
         },
         "registry": { "entries": [] }
@@ -78,7 +76,7 @@
             { "name": "out", "place": "out", "result": ["made"] }
           ],
           "vectors": [
-            { "name": "make", "checks": [{ "name": "out is there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "make" } }
+            { "name": "make", "function": { "term": "reference", "name": "make" } }
           ]
         },
         "registry": {
@@ -100,7 +98,7 @@
             { "name": "out", "place": "out", "result": ["made"] }
           ],
           "vectors": [
-            { "name": "make", "checks": [{ "name": "out is there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "make" } }
+            { "name": "make", "function": { "term": "reference", "name": "make" } }
           ]
         },
         "registry": {
@@ -123,7 +121,7 @@
             { "name": "part", "place": "spec/part.md", "result": ["made"] }
           ],
           "vectors": [
-            { "name": "make", "checks": [{ "name": "part is there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "make" } }
+            { "name": "make", "function": { "term": "reference", "name": "make" } }
           ]
         },
         "registry": {
@@ -141,10 +139,10 @@
         "graph": {
           "term": "workflow",
           "nodes": [
-            { "name": "out", "place": "out", "result": ["made"] }
+            { "name": "out", "place": "out", "result": ["made"], "checks": [{ "name": "out is good" }] }
           ],
           "vectors": [
-            { "name": "make", "checks": [{ "name": "out is good" }], "function": { "term": "reference", "name": "make" } }
+            { "name": "make", "function": { "term": "reference", "name": "make" } }
           ]
         },
         "registry": {
@@ -153,7 +151,29 @@
           ]
         }
       },
-      "expect": { "no": [{ "rule": "checks", "where": "vectors[0].checks[0].run" }] }
+      "expect": { "no": [{ "rule": "checks", "where": "nodes[0].checks[0].run" }] }
+    },
+    {
+      "covers": ["REQ-ALG-002 acceptance 1"],
+      "says": "Two nodes declare a check of one name: a check's name is used twice in the graph, and is refused.",
+      "given": {
+        "graph": {
+          "term": "workflow",
+          "nodes": [
+            { "name": "out", "place": "out", "result": ["made"], "checks": [{ "name": "it is there", "run": { "kind": "exists" } }] },
+            { "name": "more", "place": "more", "result": ["made"], "checks": [{ "name": "it is there", "run": { "kind": "exists" } }] }
+          ],
+          "vectors": [
+            { "name": "make", "function": { "term": "reference", "name": "make" } }
+          ]
+        },
+        "registry": {
+          "entries": [
+            { "name": "make", "writes": ["out", "more"], "purpose": "Makes out and more.", "definition": { "term": "session" } }
+          ]
+        }
+      },
+      "expect": { "no": [{ "rule": "checks", "where": "check 'it is there'" }] }
     },
     {
       "covers": ["REQ-ALG-002 acceptance 1"],
@@ -162,10 +182,10 @@
         "graph": {
           "term": "workflow",
           "nodes": [
-            { "name": "out", "place": "out", "result": ["made"] }
+            { "name": "out", "place": "out", "result": ["made"], "checks": [{ "name": "out is good", "run": { "kind": "ask-a-model" } }] }
           ],
           "vectors": [
-            { "name": "make", "checks": [{ "name": "out is good", "run": { "kind": "ask-a-model" } }], "function": { "term": "reference", "name": "make" } }
+            { "name": "make", "function": { "term": "reference", "name": "make" } }
           ]
         },
         "registry": {
@@ -174,7 +194,7 @@
           ]
         }
       },
-      "expect": { "no": [{ "rule": "checks", "where": "vectors[0].checks[0].run" }] }
+      "expect": { "no": [{ "rule": "checks", "where": "nodes[0].checks[0].run" }] }
     },
     {
       "covers": ["REQ-ALG-002 acceptance 1"],
@@ -186,7 +206,7 @@
             { "name": "out", "place": "out", "result": ["made"] }
           ],
           "vectors": [
-            { "name": "make", "checks": [{ "name": "out is there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "nowhere" } }
+            { "name": "make", "function": { "term": "reference", "name": "nowhere" } }
           ]
         },
         "registry": {
@@ -207,7 +227,7 @@
             { "name": "out", "place": "out", "result": ["made"] }
           ],
           "vectors": [
-            { "name": "make", "checks": [{ "name": "out is there", "run": { "kind": "exists" } }], "function": { "term": "parallel", "terms": [{ "term": "session" }, { "term": "session" }] } }
+            { "name": "make", "function": { "term": "parallel", "terms": [{ "term": "session" }, { "term": "session" }] } }
           ]
         },
         "registry": { "entries": [] }
@@ -260,8 +280,8 @@
             { "name": "b", "place": "b", "result": ["made"], "depends": ["a"] }
           ],
           "vectors": [
-            { "name": "make-b", "checks": [], "function": { "term": "reference", "name": "make-b" } },
-            { "name": "make-a", "checks": [], "function": { "term": "reference", "name": "make-a" } }
+            { "name": "make-b", "function": { "term": "reference", "name": "make-b" } },
+            { "name": "make-a", "function": { "term": "reference", "name": "make-a" } }
           ]
         },
         "registry": {
@@ -285,8 +305,8 @@
             { "name": "c", "place": "c", "result": ["made"], "depends": ["a", "b"] }
           ],
           "vectors": [
-            { "name": "make-ac", "checks": [], "function": { "term": "reference", "name": "make-ac" } },
-            { "name": "make-b", "checks": [], "function": { "term": "reference", "name": "make-b" } }
+            { "name": "make-ac", "function": { "term": "reference", "name": "make-ac" } },
+            { "name": "make-b", "function": { "term": "reference", "name": "make-b" } }
           ]
         },
         "registry": {
@@ -325,7 +345,7 @@
             { "name": "b", "place": "b", "result": ["made"] }
           ],
           "vectors": [
-            { "name": "make", "checks": [], "function": { "term": "reference", "name": "make-both" } }
+            { "name": "make", "function": { "term": "reference", "name": "make-both" } }
           ]
         },
         "registry": {
@@ -346,7 +366,7 @@
             { "name": "out", "place": "out", "result": ["made"] }
           ],
           "vectors": [
-            { "name": "make", "checks": [], "function": { "term": "reference", "name": "again" } }
+            { "name": "make", "function": { "term": "reference", "name": "again" } }
           ]
         },
         "registry": {
@@ -368,8 +388,8 @@
             { "name": "b", "place": "b", "result": ["made"], "depends": ["a"] }
           ],
           "vectors": [
-            { "name": "a-it", "checks": [], "function": { "term": "reference", "name": "a-it" } },
-            { "name": "b-it", "checks": [], "function": { "term": "reference", "name": "b-it" } }
+            { "name": "a-it", "function": { "term": "reference", "name": "a-it" } },
+            { "name": "b-it", "function": { "term": "reference", "name": "b-it" } }
           ]
         },
         "registry": {
@@ -411,8 +431,8 @@
             { "name": "b", "place": "b", "result": ["made"], "depends": ["a"] }
           ],
           "vectors": [
-            { "name": "make-a", "checks": [], "function": { "term": "reference", "name": "inner", "enters": "a", "ends": "b" } },
-            { "name": "make-b", "checks": [], "function": { "term": "reference", "name": "outer" } }
+            { "name": "make-a", "function": { "term": "reference", "name": "inner", "enters": "a", "ends": "b" } },
+            { "name": "make-b", "function": { "term": "reference", "name": "outer" } }
           ]
         },
         "registry": {
@@ -434,7 +454,7 @@
             { "name": "a", "place": "a", "result": ["made"] }
           ],
           "vectors": [
-            { "name": "make-a", "checks": [], "function": { "term": "reference", "name": "inner", "enters": "a" } }
+            { "name": "make-a", "function": { "term": "reference", "name": "inner", "enters": "a" } }
           ]
         },
         "registry": {
@@ -463,9 +483,9 @@
             { "name": "final", "place": "final.md", "result": ["s"], "depends": ["text", "d2"] }
           ],
           "vectors": [
-            { "name": "make-plan", "checks": [{ "name": "there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "plan-it" } },
-            { "name": "make-text", "checks": [{ "name": "there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "text-it" } },
-            { "name": "make-final", "checks": [{ "name": "there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "final-it" } }
+            { "name": "make-plan", "function": { "term": "reference", "name": "plan-it" } },
+            { "name": "make-text", "function": { "term": "reference", "name": "text-it" } },
+            { "name": "make-final", "function": { "term": "reference", "name": "final-it" } }
           ]
         },
         "registry": {
@@ -475,8 +495,8 @@
             { "name": "p1-it", "writes": ["text"], "purpose": "p.", "definition": { "term": "session" } },
             { "name": "d2-it", "writes": ["d2"], "purpose": "p.", "definition": { "term": "session" } },
             { "name": "p2-it", "writes": ["final"], "purpose": "p.", "definition": { "term": "session" } },
-            { "name": "text-it", "writes": ["d1", "text"], "purpose": "p.", "definition": { "term": "workflow", "nodes": [{ "name": "d1", "place": "d1.md", "result": ["s"], "depends": ["plan"] }], "vectors": [{ "name": "write-d1", "checks": [{ "name": "there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "d1-it" } }, { "name": "polish", "checks": [{ "name": "there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "p1-it" } }] } },
-            { "name": "final-it", "writes": ["d2", "final"], "purpose": "p.", "definition": { "term": "workflow", "nodes": [{ "name": "d2", "place": "d2.md", "result": ["s"], "depends": ["text"] }], "vectors": [{ "name": "write-d2", "checks": [{ "name": "there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "d2-it" } }, { "name": "polish", "checks": [{ "name": "there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "p2-it" } }] } }
+            { "name": "text-it", "writes": ["d1", "text"], "purpose": "p.", "definition": { "term": "workflow", "nodes": [{ "name": "d1", "place": "d1.md", "result": ["s"], "depends": ["plan"] }], "vectors": [{ "name": "write-d1", "function": { "term": "reference", "name": "d1-it" } }, { "name": "polish", "function": { "term": "reference", "name": "p1-it" } }] } },
+            { "name": "final-it", "writes": ["d2", "final"], "purpose": "p.", "definition": { "term": "workflow", "nodes": [{ "name": "d2", "place": "d2.md", "result": ["s"], "depends": ["text"] }], "vectors": [{ "name": "write-d2", "function": { "term": "reference", "name": "d2-it" } }, { "name": "polish", "function": { "term": "reference", "name": "p2-it" } }] } }
           ]
         }
       },
@@ -493,8 +513,8 @@
             { "name": "b", "place": "b", "result": ["made"], "depends": ["a"] }
           ],
           "vectors": [
-            { "name": "make-a", "checks": [], "function": { "term": "reference", "name": "a-it" } },
-            { "name": "make-b", "checks": [], "function": { "term": "reference", "name": "b-it" } }
+            { "name": "make-a", "function": { "term": "reference", "name": "a-it" } },
+            { "name": "make-b", "function": { "term": "reference", "name": "b-it" } }
           ]
         },
         "registry": {
@@ -518,8 +538,8 @@
             { "name": "b", "place": "b", "result": ["made"], "depends": ["a"] }
           ],
           "vectors": [
-            { "name": "make-a", "checks": [], "function": { "term": "reference", "name": "a-it" } },
-            { "name": "make-b", "checks": [], "function": { "term": "reference", "name": "b-it" } }
+            { "name": "make-a", "function": { "term": "reference", "name": "a-it" } },
+            { "name": "make-b", "function": { "term": "reference", "name": "b-it" } }
           ]
         },
         "registry": {
@@ -543,8 +563,8 @@
             { "name": "b", "place": "b", "result": ["made"], "depends": ["a"] }
           ],
           "vectors": [
-            { "name": "make-a", "checks": [], "function": { "term": "reference", "name": "a-it" } },
-            { "name": "make-b", "checks": [], "function": { "term": "reference", "name": "b-it" } }
+            { "name": "make-a", "function": { "term": "reference", "name": "a-it" } },
+            { "name": "make-b", "function": { "term": "reference", "name": "b-it" } }
           ]
         },
         "registry": {
@@ -568,8 +588,8 @@
             { "name": "final", "place": "final.md", "result": ["judged and accepted"], "depends": ["notes"], "accepted": ["evaluation", "decision"] }
           ],
           "vectors": [
-            { "name": "make-draft", "checks": [{ "name": "there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "draft-it" } },
-            { "name": "make-final", "checks": [{ "name": "there", "run": { "kind": "exists" } }], "evaluation": { "findings": "reviews/final/findings.md", "verdict": "reviews/final/verdict.json" }, "decision": {}, "function": { "term": "reference", "name": "finish" } }
+            { "name": "make-draft", "function": { "term": "reference", "name": "draft-it" } },
+            { "name": "make-final", "evaluation": { "findings": "reviews/final/findings.md", "verdict": "reviews/final/verdict.json" }, "decision": {}, "function": { "term": "reference", "name": "finish" } }
           ]
         },
         "registry": {
@@ -577,7 +597,7 @@
             { "name": "draft-it", "writes": ["draft"], "purpose": "p.", "definition": { "term": "session" } },
             { "name": "note-it", "writes": ["notes"], "purpose": "p.", "definition": { "term": "session" } },
             { "name": "polish-it", "writes": ["final"], "purpose": "p.", "definition": { "term": "session" } },
-            { "name": "finish", "writes": ["notes", "final"], "purpose": "p.", "definition": { "term": "workflow", "nodes": [{ "name": "notes", "place": "notes.md", "result": ["s"], "depends": ["draft"] }], "vectors": [{ "name": "take-notes", "checks": [{ "name": "there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "note-it" } }, { "name": "polish", "checks": [{ "name": "there", "run": { "kind": "exists" } }], "evaluation": { "findings": "reviews/polish/findings.md", "verdict": "reviews/polish/verdict.json" }, "function": { "term": "reference", "name": "polish-it" } }] } }
+            { "name": "finish", "writes": ["notes", "final"], "purpose": "p.", "definition": { "term": "workflow", "nodes": [{ "name": "notes", "place": "notes.md", "result": ["s"], "depends": ["draft"] }], "vectors": [{ "name": "take-notes", "function": { "term": "reference", "name": "note-it" } }, { "name": "polish", "evaluation": { "findings": "reviews/polish/findings.md", "verdict": "reviews/polish/verdict.json" }, "function": { "term": "reference", "name": "polish-it" } }] } }
           ]
         }
       },
@@ -594,8 +614,8 @@
             { "name": "final", "place": "final.md", "result": ["judged and accepted"], "depends": ["notes"], "accepted": ["evaluation"] }
           ],
           "vectors": [
-            { "name": "make-draft", "checks": [{ "name": "there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "draft-it" } },
-            { "name": "make-final", "checks": [{ "name": "there", "run": { "kind": "exists" } }], "evaluation": { "findings": "reviews/final/findings.md", "verdict": "reviews/final/verdict.json" }, "decision": {}, "function": { "term": "reference", "name": "finish" } }
+            { "name": "make-draft", "function": { "term": "reference", "name": "draft-it" } },
+            { "name": "make-final", "evaluation": { "findings": "reviews/final/findings.md", "verdict": "reviews/final/verdict.json" }, "decision": {}, "function": { "term": "reference", "name": "finish" } }
           ]
         },
         "registry": {
@@ -603,7 +623,7 @@
             { "name": "draft-it", "writes": ["draft"], "purpose": "p.", "definition": { "term": "session" } },
             { "name": "note-it", "writes": ["notes"], "purpose": "p.", "definition": { "term": "session" } },
             { "name": "polish-it", "writes": ["final"], "purpose": "p.", "definition": { "term": "session" } },
-            { "name": "finish", "writes": ["notes", "final"], "purpose": "p.", "definition": { "term": "workflow", "nodes": [{ "name": "notes", "place": "notes.md", "result": ["s"], "depends": ["draft"] }], "vectors": [{ "name": "take-notes", "checks": [{ "name": "there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "note-it" } }, { "name": "polish", "checks": [{ "name": "there", "run": { "kind": "exists" } }], "decision": {}, "function": { "term": "reference", "name": "polish-it" } }] } }
+            { "name": "finish", "writes": ["notes", "final"], "purpose": "p.", "definition": { "term": "workflow", "nodes": [{ "name": "notes", "place": "notes.md", "result": ["s"], "depends": ["draft"] }], "vectors": [{ "name": "take-notes", "function": { "term": "reference", "name": "note-it" } }, { "name": "polish", "decision": {}, "function": { "term": "reference", "name": "polish-it" } }] } }
           ]
         }
       },
@@ -620,8 +640,8 @@
             { "name": "final", "place": "final.md", "result": ["judged and accepted"], "depends": ["notes"], "accepted": ["evaluation", "decision"] }
           ],
           "vectors": [
-            { "name": "make-draft", "checks": [{ "name": "there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "draft-it" } },
-            { "name": "make-final", "checks": [{ "name": "there", "run": { "kind": "exists" } }], "evaluation": { "findings": "reviews/final/findings.md", "verdict": "reviews/final/verdict.json" }, "function": { "term": "reference", "name": "finish" } }
+            { "name": "make-draft", "function": { "term": "reference", "name": "draft-it" } },
+            { "name": "make-final", "evaluation": { "findings": "reviews/final/findings.md", "verdict": "reviews/final/verdict.json" }, "function": { "term": "reference", "name": "finish" } }
           ]
         },
         "registry": {
@@ -629,7 +649,7 @@
             { "name": "draft-it", "writes": ["draft"], "purpose": "p.", "definition": { "term": "session" } },
             { "name": "note-it", "writes": ["notes"], "purpose": "p.", "definition": { "term": "session" } },
             { "name": "polish-it", "writes": ["final"], "purpose": "p.", "definition": { "term": "session" } },
-            { "name": "finish", "writes": ["notes", "final"], "purpose": "p.", "definition": { "term": "workflow", "nodes": [{ "name": "notes", "place": "notes.md", "result": ["s"], "depends": ["draft"] }], "vectors": [{ "name": "take-notes", "checks": [{ "name": "there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "note-it" } }, { "name": "polish", "checks": [{ "name": "there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "polish-it" } }] } }
+            { "name": "finish", "writes": ["notes", "final"], "purpose": "p.", "definition": { "term": "workflow", "nodes": [{ "name": "notes", "place": "notes.md", "result": ["s"], "depends": ["draft"] }], "vectors": [{ "name": "take-notes", "function": { "term": "reference", "name": "note-it" } }, { "name": "polish", "function": { "term": "reference", "name": "polish-it" } }] } }
           ]
         }
       },
@@ -646,8 +666,8 @@
             { "name": "final", "place": "final.md", "result": ["judged and accepted"], "depends": ["notes"], "accepted": ["evaluation", "decision"] }
           ],
           "vectors": [
-            { "name": "make-draft", "checks": [{ "name": "there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "draft-it" } },
-            { "name": "make-final", "checks": [{ "name": "there", "run": { "kind": "exists" } }], "evaluation": { "findings": "reviews/final/findings.md", "verdict": "reviews/final/verdict.json" }, "decision": {}, "function": { "term": "reference", "name": "finish" } }
+            { "name": "make-draft", "function": { "term": "reference", "name": "draft-it" } },
+            { "name": "make-final", "evaluation": { "findings": "reviews/final/findings.md", "verdict": "reviews/final/verdict.json" }, "decision": {}, "function": { "term": "reference", "name": "finish" } }
           ]
         },
         "registry": {
@@ -655,7 +675,7 @@
             { "name": "draft-it", "writes": ["draft"], "purpose": "p.", "definition": { "term": "session" } },
             { "name": "note-it", "writes": ["notes"], "purpose": "p.", "definition": { "term": "session" } },
             { "name": "polish-it", "writes": ["final"], "purpose": "p.", "definition": { "term": "session" } },
-            { "name": "finish", "writes": ["notes", "final"], "purpose": "p.", "definition": { "term": "workflow", "nodes": [{ "name": "notes", "place": "notes.md", "result": ["s"], "depends": ["draft"], "accepted": ["evaluation", "decision"] }], "vectors": [{ "name": "take-notes", "checks": [{ "name": "there", "run": { "kind": "exists" } }], "evaluation": { "findings": "reviews/notes/findings.md", "verdict": "reviews/notes/verdict.json" }, "decision": {}, "function": { "term": "reference", "name": "note-it" } }, { "name": "polish", "checks": [{ "name": "there", "run": { "kind": "exists" } }], "function": { "term": "reference", "name": "polish-it" } }] } }
+            { "name": "finish", "writes": ["notes", "final"], "purpose": "p.", "definition": { "term": "workflow", "nodes": [{ "name": "notes", "place": "notes.md", "result": ["s"], "depends": ["draft"], "accepted": ["evaluation", "decision"] }], "vectors": [{ "name": "take-notes", "evaluation": { "findings": "reviews/notes/findings.md", "verdict": "reviews/notes/verdict.json" }, "decision": {}, "function": { "term": "reference", "name": "note-it" } }, { "name": "polish", "function": { "term": "reference", "name": "polish-it" } }] } }
           ]
         }
       },

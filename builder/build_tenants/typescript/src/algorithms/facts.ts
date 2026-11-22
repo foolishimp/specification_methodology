@@ -32,6 +32,8 @@ export interface CheckResult {
   readonly result: Tri
   /** Where what the check found is kept, or a short statement of it. */
   readonly found?: string
+  /** What its command printed, its last lines, as the reading ran it; no record keeps it. */
+  readonly detail?: string
 }
 
 /** A verdict or an answer, as written, with the content identities it was given on. A verdict may say that the evaluation cannot judge (D90); an answer says yes or no. */
@@ -50,8 +52,6 @@ export interface Recorded {
 }
 
 export interface VectorFacts {
-  /** Each declared check's result on the workspace as it is now, by name. A check missing here was not run on it. */
-  readonly checks: ReadonlyMap<string, CheckResult>
   /** Where what the checks last found is kept. */
   readonly found?: string
   /** For the first vector: whether the ticket's term composes (`composes`). */
@@ -83,12 +83,14 @@ export interface Snapshot {
   readonly identities: ReadonlyMap<string, string>
   /** The branch's ticket. On main, and for the simplest ticket, "simplest". */
   readonly ticket: "simplest" | BranchTicket
+  /** Each check's result on the workspace as it is now, by name, where the reading did it (CALCULUS L3). A check missing here was not done. */
+  readonly checks?: ReadonlyMap<string, CheckResult>
   readonly vectors: ReadonlyMap<string, VectorFacts>
   /** What is recorded at each node, and under the first vector's name; none where nothing is. */
   readonly records?: ReadonlyMap<string, Recorded>
 }
 
-const noFacts: VectorFacts = { checks: new Map() }
+const noFacts: VectorFacts = {}
 
 export function factsOf(snapshot: Snapshot, vector: string): VectorFacts {
   return snapshot.vectors.get(vector) ?? noFacts

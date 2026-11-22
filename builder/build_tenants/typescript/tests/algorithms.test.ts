@@ -24,7 +24,7 @@ import { progress } from "../src/algorithms/progress.js"
 import { logStep, startOfLog, stands, type TicketView } from "../src/algorithms/stands.js"
 import { take_up } from "../src/algorithms/take_up.js"
 import { trespass, type FrameworkPlaces } from "../src/algorithms/trespass.js"
-import { placedOf, well_formed, type WellFormed } from "../src/algorithms/well_formed.js"
+import { checksOf, placedOf, well_formed, type WellFormed } from "../src/algorithms/well_formed.js"
 import type { Node, Vector, Workflow } from "../src/graph/terms.js"
 import { inPlace, vectorsOf } from "../src/graph/walk.js"
 import { declarationsOf } from "../src/flows/workspace.js"
@@ -61,9 +61,10 @@ function vectorOf(graph: WellFormed, name: string): Vector {
 const given = (j: J): Given | undefined =>
   j === undefined ? undefined : { says: j.says, on: new Map(Object.entries(j.on)), ...(j.at === undefined ? {} : { at: j.at }) }
 
+const resultOf = (r: J): J => (typeof r === "string" ? { result: r } : r)
+
 function factsOf(j: J): VectorFacts {
   return {
-    checks: new Map(Object.entries(j.checks ?? {}).map(([n, r]: [string, J]) => [n, typeof r === "string" ? { result: r } : r])),
     ...(j.composes === undefined ? {} : { composes: typeof j.composes === "string" ? { result: j.composes } : j.composes }),
     ...(j.found === undefined ? {} : { found: j.found })
   } as VectorFacts
@@ -88,6 +89,7 @@ function snapshotOf(j: J): Snapshot {
         ...(j.ticket.term === undefined ? {} : { term: j.ticket.term }),
         ...(j.ticket.inducting === undefined ? {} : { inducting: j.ticket.inducting })
       },
+    ...(j.checks === undefined ? {} : { checks: new Map(Object.entries(j.checks).map(([n, r]: [string, J]) => [n, resultOf(r)])) }),
     vectors: new Map(Object.entries(j.vectors ?? {}).map(([n, f]) => [n, factsOf(f)])),
     ...(j.records === undefined ? {} : { records: new Map(Object.entries(j.records).map(([n, r]) => [n, recordedOf(r)])) })
   }
@@ -534,13 +536,11 @@ describe("REQ-METHOD-006 the ticket's term is well formed, as the first vector's
   })
   it("the induction does not pass while its term does not compose, though every declared check and the answer do", () => {
     const v = vectorOf(method, "induct-ticket")
-    const facts: VectorFacts = {
-      checks: new Map(v.checks.map((c) => [c.name, { result: "yes" }])),
-      composes: composes(method, on(seq("write-everything")), empty())
-    }
+    const facts: VectorFacts = { composes: composes(method, on(seq("write-everything")), empty()) }
     const got = passes(method, v, {
       identities: new Map(),
       ticket: { path: "tickets/active/261121-a.md", identity: "t1", enters: "intent" },
+      checks: new Map(checksOf(method, v).map((c) => [c.name, { result: "yes" }])),
       vectors: new Map([["induct-ticket", facts]]),
       records: new Map([["induct-ticket", { answer: { says: "yes", on: new Map([["the ticket", "t1"]]) } }]])
     })
@@ -587,12 +587,12 @@ describe("acceptance stands on what it means and on what it judges against (D168
   const node = (name: string, depends: readonly string[] = [], accepted: readonly Kind[] = ["decision"]): Node =>
     ({ name, place: `${name}.md`, result: [`${name} is as asked.`], ...(depends.length === 0 ? {} : { depends }), ...(accepted.length === 0 ? {} : { accepted }) })
   const given = (name: string): Node => ({ name, place: `${name}.md`, result: [`${name} is given.`], given: true })
-  /** The graph of the nodes given, each written by a vector of its own that declares what its node's acceptance asks for, with its registry. */
-  const example = (nodes: readonly Node[]): WellFormed => {
+  /** The graph of the nodes given, each with a check that it is there and written by a vector of its own that declares what its node's acceptance asks for, with its registry. */
+  const example = (declared: readonly Node[]): WellFormed => {
+    const nodes = declared.map((n) => (n.given === true ? n : { ...n, checks: [{ name: `${n.name} is there`, run: { kind: "exists" as const } }] }))
     const written = nodes.filter((n) => n.given !== true)
     const vectors = written.map((n) => ({
       name: `write-${n.name}`,
-      checks: [{ name: "there", run: { kind: "exists" } }],
       ...((n.accepted ?? []).includes("evaluation") ? { evaluation: { findings: `reviews/${n.name}/findings.md`, verdict: `reviews/${n.name}/verdict.json` } } : {}),
       ...((n.accepted ?? []).includes("decision") ? { decision: {} } : {}),
       function: { term: "reference", name: `write-${n.name}` }

@@ -136,7 +136,8 @@ const FRAME = `# How work on this product is done and accepted
 Work on this product is done by STDO Builder, under the governing graph at
 \`${PLACES.graph}\` and its registry at \`${PLACES.registry}\`. The graph fixes
 where the agent can be in the work and where it can go next. A vector is closed
-when its checks pass against the workspace as it is now. Where the graph calls
+when the checks of the assets it writes pass against the workspace as it is
+now. Where the graph calls
 for a decision, the user makes it with the product's command for an answer.
 
 A session started with an activation packet takes its frame and its basis from

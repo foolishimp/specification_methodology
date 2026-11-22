@@ -10,8 +10,9 @@
  * It asks the method's manager, once, where the method release the
  * definition file selects is installed, for the sessions' packets (D89).
  * Then, in the ticket's checkout, the steps are made on the governing graph
- * (`steps`, under C9). When no vector may run, `done` is asked; yes merges
- * the ticket. The run
+ * (`steps`, under C9). When no vector may run, `done` holds, for `next` and
+ * `done` read one snapshot over the vectors that take part, and the ticket is
+ * merged (CALCULUS section 5, round). The run
  * reads the workspace and never the event log; where the log is missing it
  * says so and starts one.
  *
@@ -37,7 +38,7 @@
  * @is REQ-FLOW-001 REQ-FLOW-003 REQ-FLOW-004 REQ-FLOW-005 REQ-FLOW-008
  */
 import type { Release } from "../algorithms/brief.js"
-import { done, type SaysNo } from "../algorithms/done.js"
+import { done } from "../algorithms/done.js"
 import type { Board } from "../algorithms/facts.js"
 import { take_up, type TakeUp } from "../algorithms/take_up.js"
 import { decide, end, held, outcome, repeat, sequence, using, type Round } from "../kit/calculus.js"
@@ -80,9 +81,6 @@ interface Built {
 
 const built = (ending: Ending, printed?: readonly string[]): Built => ({ ending, printed: printed ?? [] })
 
-const saysNoText = (saysNo: readonly SaysNo[]): readonly string[] =>
-  saysNo.flatMap((s) => s.outcomes.map((o) => `${s.vector}: ${o.name}`))
-
 /** What the ticket and the run are, read in the terms that enclose `build`, with the method release once the run has found where it is installed (D89). */
 interface Building {
   readonly ws: Workspace
@@ -107,12 +105,10 @@ const takeIn = (b: Building): Flow<Ending | undefined, Fault> =>
       : decide(boardOf(b.ws.root), (board) =>
         end(laneOfTicket(board, b.ticket) !== "active" ? { ending: "stopped", ticket: b.ticket, why: `the ticket ${b.ticket} no longer lies in the active lane on main` } : undefined)))
 
-/** One round of `build`: the steps on the governing graph, then `done`; main taken in again where it moved, or the ticket merged. */
+/** One round of `build`: the steps on the governing graph, until none may run, where `done` holds; main taken in again where it moved, or the ticket merged. */
 const round = (b: Building, here: Parameters<typeof steps>[0]["here"]) => (state: RunState): Flow<Round<RunState, Built>> =>
   decide(steps({ ws: b.ws, here, ticket: b.ticket, run: b.run, ...(b.release === undefined ? {} : { release: b.release }) }, b.ws.graph.graph, state), ({ traversed, state: after }): Flow<Round<RunState, Built>> => {
     if ("ended" in traversed) return end({ leave: built(traversed.ended, after.failed) })
-    const d = done(b.ws.graph, traversed.none)
-    if (d.done === "no") return end({ leave: built({ ending: "stopped", ticket: b.ticket, why: "no vector may run next, and done says no", checks: saysNoText(d.saysNo) }, after.failed) })
     const merging: Flow<Round<RunState, Built>, Fault> = using(Git, (git) =>
       decide(git.holdsAll(b.checkout, b.ws.main), (holds): Flow<Round<RunState, Built>, Fault> =>
         !holds
@@ -192,7 +188,7 @@ const runOn = (root: string, main: string, named: string | undefined, run: strin
             const first = take_up({ ...input, mainDone: true })
             // Only where the first two rules give nothing does the third rule of take_up turn on what done says on main.
             const taken: Flow<TakeUp, Fault> = first.take === "none" && board.active.length === 0 && named === undefined
-              ? decide(gather(ws, { folder: root, line: main }), (g) => end(take_up({ ...input, mainDone: done(ws.graph, g.snapshot).done === "yes" })))
+              ? decide(gather(ws, { folder: root, line: main }), (g) => end(take_up({ ...input, mainDone: done(ws.graph, g).done === "yes" })))
               : end(first)
             return decide(taken, (t): Flow<Built, Fault> => {
               if (t.take === "none") return end(built({ ending: "refused", why: t.why }))

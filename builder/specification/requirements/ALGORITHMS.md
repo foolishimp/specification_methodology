@@ -44,8 +44,8 @@ one and no given one; a vector declares an evaluation, or a decision, only
 where a node it writes is accepted by one, and a vector of the governing graph
 declares each that a node it writes is accepted by (REQ-GRAPH-003); the
 vectors of an inner workflow compose from what the vector holding it rests on
-and write exactly what it writes; no two nodes and no two vectors of the graph,
-inner workflows included, have the same name; no asset's place lies inside
+and write exactly what it writes; no two nodes, no two vectors and no two
+checks of the graph, inner workflows included, have the same name; no asset's place lies inside
 another's (REQ-GRAPH-003); every check says what runs it; every graph
 function named is in the registry, each entry writes nodes of the graph, and
 the definition of each entry no vector carries out names only entries of the
@@ -69,14 +69,16 @@ From: intent, guard rail 1.
 
 ### REQ-ALG-004 `passes : {vector, workspace} → yes, no, or cannot be run; with what was found`
 
-Runs the vector's checks on the workspace. Yes only when every one passes, the
+Runs the checks of the nodes the vector writes on the workspace, or for the
+first vector the ticket's. Yes only when every one passes, the
 verdict and the answer at the nodes it writes stand, each node it writes is
 there and each node it rests on is accepted. A verdict that says the
 evaluation cannot judge gives cannot.
 
-A node is accepted where it is there, a verdict of yes stands for it where an
-evaluation accepts it and an answer of yes where the user's yes does
-(REQ-GRAPH-003), and every node it depends on is accepted. A vector records
+A node is accepted where it is there, its records stand, its checks say yes,
+and every node it depends on is accepted. Its records are a verdict of yes
+where an evaluation accepts it and an answer of yes where the user's yes does
+(REQ-GRAPH-003). A vector records
 its verdict and its answer at each node it writes that they accept; so, for a
 vector of the governing graph, yes means that every node it writes is
 accepted.
@@ -92,13 +94,15 @@ Laws:
   user's confirmation of the induction stands for the ticket and for what the
   first vector declares of it. On changed content it counts as absent.
 - A check gives the same result on the same content. Its result may be used
-  again for exactly that content, and for no other.
+  again for exactly the content it reads, and for no other.
 - Who or what wrote an asset makes no difference: a verdict or an answer at a
   node accepts it, whichever vector wrote it.
-- A vector's checks are run only where their answer can change what the
-  framework does next: for the vector a step is on, and for any other that
-  takes part once every node it rests on is accepted; until then it cannot
-  pass, whatever they find. A check not run says neither yes nor no.
+- A node's checks are run only where their answer can change what the
+  framework does next: where the node is there, its records stand or the step
+  is on a vector that writes it, and every node it depends on is accepted or
+  written by that vector. The ticket's are run where the user's confirmation
+  stands or the step is on the first vector. A check not run says neither yes
+  nor no.
 
 Acceptance:
 
@@ -124,7 +128,7 @@ has neither yet, `changed` is empty.
 
 Laws:
 
-- No record makes a vector closed. Only its checks do.
+- No record makes a vector closed. Only the checks of the assets it writes do.
 - A changed asset opens the vector: its verdict and its answer no longer stand
   (REQ-ALG-004).
 - The event log plays no part, and nor does a ticket that is done.
@@ -135,8 +139,9 @@ Acceptance:
   on it are open, without the framework being told what changed.
 - In a checkout just opened from main, every vector closed on main is closed.
 
-From: product definition, "A vector is closed when its checks pass against the
-workspace as it is now" and "Change"; intent, guard rail 3.
+From: product definition, "A vector is closed when the checks of the assets it
+writes pass against the workspace as it is now" and "Change"; intent, guard
+rail 3.
 
 ### REQ-ALG-006 `next : {graph, workspace} → one vector, or none`
 
@@ -217,8 +222,8 @@ to do its work. It holds:
   holds it under. For an asset that collided (REQ-ALG-013): the commit that holds main's
   content of it, the commit that holds the branch's, and the tickets on each
   side.
-- **The checks, each in its exact form:** those of the vector, and those of
-  other vectors that run or read its asset. For `exists`, the place. For
+- **The checks, each in its exact form:** those of the assets the vector
+  writes, and those of other assets that run or read them. For `exists`, the place. For
   `command`, the command line as it is run, and the folder it is run in. For
   `ticket_field`, the field, that it is read from a line `- field: value`, and
   the value it must have or must not have, where the graph gives one. For
@@ -264,7 +269,7 @@ Acceptance:
 - The brief for the code step of scenario S1 holds no line of any asset. After
   ten more tickets are done, the brief for the same step is no longer.
 - Every brief of scenario S1 holds each part listed above. Every working
-  brief holds each check of its vector in its exact form.
+  brief holds each check of the assets its vector writes in its exact form.
 - The brief for inducting a ticket names, for the ticket's kind, its class and
   the triage, the file and the section of the method release that state them.
   It lists each entry of the registry the term may name, with the nodes it

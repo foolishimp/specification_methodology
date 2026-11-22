@@ -26,8 +26,8 @@ export type Merged = Lines.Merged
 export type Committed = Lines.Committed
 
 export class Git extends Context.Service<Git, {
-  /** The identity of a whole folder and of each file and folder at `places`, from git's index of identities at `index`, which follows what changed; `fresh` where there is none there yet (C1). */
-  readonly identities: (folder: string, index: string, places: readonly string[], fresh: boolean) => Effect.Effect<Identities, GitRefused>
+  /** The identity of a whole folder, of each file and folder at `places` and of the folder beside the places `apart`, from git's index of identities at `index`, which follows what changed; `fresh` where there is none there yet (C1). */
+  readonly identities: (folder: string, index: string, places: readonly string[], fresh: boolean, apart?: readonly string[]) => Effect.Effect<Identities, GitRefused>
   /** The files git holds in the folder or does not ignore there. */
   readonly files: (folder: string) => Effect.Effect<readonly string[], GitRefused>
   readonly identityOfText: (folder: string, text: string) => Effect.Effect<string, GitRefused>
@@ -60,7 +60,7 @@ export const gitLive: Layer.Layer<Git, never, ChildProcessSpawner.ChildProcessSp
     const lift = <A>(e: Effect.Effect<A, { readonly folder: string; readonly why: string }, ChildProcessSpawner.ChildProcessSpawner>) =>
       e.pipe(Effect.mapError((r) => new GitRefused(r.folder, r.why)), Effect.provideContext(context))
     return Git.of({
-      identities: (folder, index, places, fresh) => lift(identitiesOf(folder, index, places, fresh)),
+      identities: (folder, index, places, fresh, apart) => lift(identitiesOf(folder, index, places, fresh, apart)),
       files: (folder) => lift(filesOf(folder)),
       identityOfText: (folder, text) => lift(identityOfText(folder, text)),
       textOf: (folder, identity) => lift(textOf(folder, identity)),

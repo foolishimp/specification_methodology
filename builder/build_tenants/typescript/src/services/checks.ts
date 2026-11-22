@@ -1,9 +1,10 @@
 /**
- * The checks service: the framework runs a vector's checks against a checkout
- * as it is now (REQ-FLOW-001, and the term "Check": no language model, the
- * same result on the same workspace). A command is started through the supervised child (C12); a
- * result is kept under the content identities it was given on and used again
- * only for exactly that content (C4). A check that cannot be run says so.
+ * The checks service: the framework runs the checks the graph declares of an
+ * asset against a checkout as it is now (REQ-FLOW-001, and the term "Check":
+ * no language model, the same result on the same workspace). A command is
+ * started through the supervised child (C12); a result is kept under the
+ * identities of what the check reads, and used again only for exactly that
+ * content (C4, CALCULUS L2). A check that cannot be run says so.
  *
  * Finding the names a `traced` check follows is the pattern search of H4. A
  * `traced` check leaves out of the names it finds in `into` those of each
@@ -40,14 +41,16 @@ export interface Site {
   readonly main: string
   /** The identities of the whole checkout, and of the assets and the ticket (C1). */
   readonly tree: Identities
-  /** The paths of each node the vector writes; for the first vector, the ticket's path. */
-  readonly asset: readonly (readonly string[])[]
+  /** The paths of the asset the check is declared of: a node's, or the ticket's. */
+  readonly asset: readonly string[]
   /** The path of the branch's ticket, where there is one. */
   readonly ticket?: string
   /** The ticket's path on main, where main has it in another lane than the branch. */
   readonly ticketOnMain?: string
   /** The paths of each node's asset, by the node's name. */
   readonly places: ReadonlyMap<string, readonly string[]>
+  /** What the framework and an evaluating session write between readings (`apart` of trespass). */
+  readonly apart: readonly string[]
   /** How long a command may run. */
   readonly minutes: number
 }
@@ -110,15 +113,12 @@ export const checksLive: Layer.Layer<Checks, never, Files | ChildProcessSpawner.
     const fresh = (check: Check, site: Site): Effect.Effect<Ran> => {
       const run = check.run
       switch (run.kind) {
-        case "exists": {
-          // What the vector writes is there only where each node of it holds a file.
-          const empty = site.asset.find((paths) => !paths.some((path) => site.tree.identities.has(path)))
+        case "exists":
           return Effect.succeed(
-            site.asset.length > 0 && empty === undefined
-              ? { result: "yes", found: `${site.asset.flat().join(", ")} is there` }
-              : { result: "no", found: `nothing is at ${empty?.join(", ") ?? "the asset's place"}` }
+            site.asset.some((path) => site.tree.identities.has(path))
+              ? { result: "yes", found: `${site.asset.join(", ")} is there` }
+              : { result: "no", found: `nothing is at ${site.asset.join(", ") || "the asset's place"}` }
           )
-        }
         case "command": {
           // A node's name in braces stands for the paths of its asset (REQ-GRAPH-003).
           const argv = withPaths(run.argv, site.places)
@@ -189,13 +189,16 @@ export const checksLive: Layer.Layer<Checks, never, Files | ChildProcessSpawner.
       }
     }
 
+    // A check's key is what it reads: each path with its identity, beside what decides its answer (CALCULUS L2).
     const keyOf = (check: Check, site: Site): readonly string[] => {
       const run = check.run
-      const parts = run.kind === "command" ? run.argv
-        : run.kind === "ticket_field" ? [run.field, run.is ?? "", run.is_not ?? ""]
-        : run.kind === "traced" ? [run.pattern, run.from, run.into, run.deferred, ...(run.others ?? [])]
-        : []
-      return [site.tree.root, site.asset.map((p) => p.join("\n")).join("\n\n"), site.ticket ?? "", check.name, run.kind, ...parts]
+      const read = (paths: readonly string[]) => paths.flatMap((p) => [p, site.tree.identities.get(p) ?? ""])
+      if (run.kind === "exists") return [run.kind, ...read(site.asset)]
+      if (run.kind === "ticket_field") return [run.kind, run.field, run.is ?? "", run.is_not ?? "", ...read(site.ticket === undefined ? [] : [site.ticket])]
+      if (run.kind === "traced") return [run.kind, run.pattern, run.deferred, ...(run.others ?? []), ...read(site.places.get(run.from) ?? []), "", ...read(site.places.get(run.into) ?? [])]
+      // A command may read any file of the checkout: all of it but what lies apart, or all of it where it names a place apart.
+      const argv = run.kind === "command" ? withPaths(run.argv, site.places) : []
+      return [run.kind, ...argv, "", site.apart.some((p) => argv.some((a) => covers(a, p) || covers(p, a))) ? site.tree.root : site.tree.beside ?? site.tree.root]
     }
 
     return Checks.of({

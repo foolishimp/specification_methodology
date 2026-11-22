@@ -15,7 +15,7 @@
  * returns stop the run; the framework puts nothing back. What a session printed is kept in the ticket's
  * checkout when it returns or fails, and the run keeps where it is for each
  * session that failed (D81). Where the vector declares an evaluation, its
- * asset is there (D97) and each of its checks says yes (D173), and its verdict
+ * asset is there (D97) and each check of the nodes it writes says yes (D173), and its verdict
  * does not stand, or says that it cannot judge, a new session makes it, and
  * the framework writes the identities the verdict was given on, at each node
  * the vector writes that an evaluation accepts, for that node, what it
@@ -60,7 +60,7 @@ import { brief, lines, type Basis, type Release } from "../algorithms/brief.js"
 import { ASKED, type Snapshot } from "../algorithms/facts.js"
 import { changed } from "../algorithms/open.js"
 import { next } from "../algorithms/next.js"
-import { asksUser, identityNow, overturned, passes, recordsOf, standingKeys, standsFor, type Outcome } from "../algorithms/passes.js"
+import { asksUser, cannotRun, identityNow, overturned, passes, recordsOf, standingKeys, standsFor, type Outcome } from "../algorithms/passes.js"
 import { again } from "../algorithms/progress.js"
 import { trespass } from "../algorithms/trespass.js"
 import { placedOf, type Reason } from "../algorithms/well_formed.js"
@@ -74,7 +74,7 @@ import type { Flow, Services } from "../services/services.js"
 import { write } from "../kit/lossless_encoding.js"
 import { committed } from "./commit.js"
 import { logOf, note } from "./events.js"
-import { gather, givenOn, identitiesIn, type Gathered, type Here } from "./gather.js"
+import { gather, givenOn, identitiesIn, type Here } from "./gather.js"
 import { questionFor } from "./question.js"
 import { agentFor, at, checkoutPlace, foundPath, frameworkPlaces, givenPath, GivenShape, keep, PLACES, printedPath, reported, seenFrom, watchedPlaces, type Fault, type Workspace } from "./workspace.js"
 
@@ -316,10 +316,9 @@ const leftBy = (on: On, v: Vector, ran: Ran, state: RunState, session: "working 
 }
 
 /** What the checks found, written for the user and the next session to read. */
-function foundText(v: Vector, g: Gathered, outcomes: readonly Outcome[]): string {
-  const ran = new Map(g.ran.get(v.name) ?? [])
+function foundText(v: Vector, s: Snapshot, outcomes: readonly Outcome[]): string {
   const parts = outcomes.map((o) => {
-    const detail = o.source === "check" ? ran.get(o.name)?.detail : undefined
+    const detail = o.source === "check" ? s.checks?.get(o.name)?.detail : undefined
     return `## ${o.name}: ${o.result}\n\n${o.found ?? ""}\n${detail === undefined || detail.trim() === "" ? "" : `\n\`\`\`\n${detail}\n\`\`\`\n`}`
   })
   return `# What the checks of ${v.name} found\n\n${parts.join("\n")}`
@@ -344,7 +343,7 @@ const working = (on: On, v: Vector, s: Snapshot, state: RunState): Flow<Stepped 
           end("ended" in inner.traversed ? { leave: { end: { step: "ended", ending: inner.traversed.ended }, state: inner.state } } : { again: { i: i + 1, state: { ...inner.state, vector: v.name } } }))
       }
       // Between parts, the checkout is read again; a change to the ticket stays that session's while the reading is bound (D165).
-      return decide(i === 0 ? end(s) : decide(gather(on.ws, on.here), (g) => end(g.snapshot)), (now) =>
+      return decide(i === 0 ? end(s) : gather(on.ws, on.here), (now) =>
         decide(session(on, v, "work", now, st), ({ ran, state: after }): Flow<Round<Parts, Stepped | { readonly worked: RunState }>, Fault> => {
           const left = "limit" in ran && i === 0 ? end(stepped({ step: "stopped", why: ran.limit }, after)) : leftBy(on, v, ran, after, "working session")
           return left === undefined ? end({ again: { i: i + 1, state: after } }) : decide(left, (stepped) => end({ leave: stepped }))
@@ -361,27 +360,27 @@ const working = (on: On, v: Vector, s: Snapshot, state: RunState): Flow<Stepped 
 const judging = (on: On, v: Vector, state: RunState, worked: boolean, before: Snapshot): Flow<Stepped, Fault> => {
   const { ws, here, ticket, run } = on
   return decide(gather(ws, here, v.name), (last): Flow<Stepped, Fault> => {
-    const result = passes(ws.graph, v, last.snapshot)
+    const result = passes(ws.graph, v, last)
     const found = seenFrom(here.folder === ws.root ? undefined : ticket, foundPath(v.name))
     const printed = seenFrom(here.folder === ws.root ? undefined : ticket, printedPath(v.name, "work"))
     const closing = (how: string, event: "vector closed" | "vector left open", why: string, stepEnd: StepEnd): Flow<Stepped, Fault> =>
       sequence(commitStep(on, v, how), note(ws.root, { event, run, ticket, vector: v.name, why }), end({ end: stepEnd, state }))
     const failing = result.outcomes.filter((o) => o.source !== "answer" && o.result !== "yes")
     const findings = seenFrom(here.folder === ws.root ? undefined : ticket, v.evaluation?.findings ?? "")
-    const judged: Flow<Stepped, Fault> = result.outcomes.some((o) => o.source !== "verdict" && o.result === "cannot")
+    const judged: Flow<Stepped, Fault> = cannotRun(result).length > 0
       ? closing("a check could not be run", "vector left open", "a check could not be run", { step: "stopped", why: `a check of ${v.name} could not be run; what it found is kept at ${found}` })
       : result.outcomes.some((o) => o.source === "verdict" && o.result === "cannot")
       // The evaluator's words stay in its findings: the ending names where they are, and the log holds none of them (D90).
       ? closing("the evaluation cannot judge", "vector left open", "the evaluation cannot judge", { step: "stopped", why: `the evaluation of ${v.name} cannot judge; why is in its findings at ${findings}` })
       : result.result === "yes"
       ? closing("closed", "vector closed", "its checks pass on the checkout as it is", { step: "closed" })
-      : asksUser(ws.graph, v, last.snapshot)
+      : asksUser(ws.graph, v, last)
       ? using(Files, (files) =>
         using(Questions, (questions) =>
           decide(here.ticket === undefined ? end(undefined) : files.read(at(here.folder, here.ticket)), (text) => {
             // Where the user's change left a ticket the induction's checks did not pass, the induction ran again, and the question says so (REQ-FLOW-004).
             const told = worked && v.first === true ? overturned(ws.graph, before) : undefined
-            const question = questionFor(ws, v, last.snapshot, text ?? "", here.folder === ws.root ? undefined : ticket, told)
+            const question = questionFor(ws, v, last, text ?? "", here.folder === ws.root ? undefined : ticket, told)
             return sequence(
               questions.ask(at(ws.root, PLACES.question), `${question}\n`),
               commitStep(on, v, "the user is asked"),
@@ -401,18 +400,18 @@ const judging = (on: On, v: Vector, state: RunState, worked: boolean, before: Sn
 
 /**
  * The evaluating part of a step, where the vector declares an evaluation and a session worked, or no verdict stands, or the one that stands says it
- * cannot judge (D90), its asset is there (D97) and each of its checks says yes; then the judging part. Where a check says no, the step is left open
+ * cannot judge (D90), its asset is there (D97) and each check of the nodes it writes says yes; then the judging part. Where a check says no, the step is left open
  * with what the checks found, for the next working session, so no verdict is given over a check that fails (D173).
  */
-const evaluating = (on: On, v: Vector, first: Gathered, wrote: boolean, state: RunState): Flow<Stepped, Fault> => {
+const evaluating = (on: On, v: Vector, first: Snapshot, wrote: boolean, state: RunState): Flow<Stepped, Fault> => {
   const { ws, here, ticket, run } = on
   const evaluation = v.evaluation
-  const stands = standsFor(ws.graph, v, "evaluation", first.snapshot)
-  if (evaluation === undefined || !(wrote || stands === undefined || stands.says === "cannot")) return judging(on, v, state, wrote, first.snapshot)
+  const stands = standsFor(ws.graph, v, "evaluation", first)
+  if (evaluation === undefined || !(wrote || stands === undefined || stands.says === "cannot")) return judging(on, v, state, wrote, first)
   const checked = (s: Snapshot): boolean => passes(ws.graph, v, s).outcomes.every((o) => o.source !== "check" || o.result === "yes")
   return decide(wrote ? gather(ws, here, v.name) : end(first), (now) =>
     // An asset that is not there is not judged: the checks say what is missing (D97); nor is one a check says no of (D173).
-    !assetThere(ws, v, now.snapshot) || !checked(now.snapshot) ? judging(on, v, state, wrote, first.snapshot) : decide(session(on, v, "evaluation", now.snapshot, state), ({ ran, state: after }): Flow<Stepped, Fault> => {
+    !assetThere(ws, v, now) || !checked(now) ? judging(on, v, state, wrote, first) : decide(session(on, v, "evaluation", now, state), ({ ran, state: after }): Flow<Stepped, Fault> => {
       const left = leftBy(on, v, ran, after, "evaluating session")
       if (left !== undefined) return left
       // A verdict stands only for content this session judged: where it wrote none, the one that was there keeps the identities it was given on.
@@ -428,7 +427,7 @@ const evaluating = (on: On, v: Vector, first: Gathered, wrote: boolean, state: R
               return files.write(at(here.folder, givenPath(node)), write(GivenShape, { verdict: evaluation.verdict, on: identities }))
             })))
         : note(ws.root, { event: "verdict not written", run, ticket, vector: v.name, path: evaluation.verdict, why: "the evaluating session wrote no verdict, so none stands for the content as it is now" })
-      return keeping(after, sequence(given, judging(on, v, after, wrote, first.snapshot)))
+      return keeping(after, sequence(given, judging(on, v, after, wrote, first)))
     }))
 }
 
@@ -437,29 +436,26 @@ const assetThere = (ws: Workspace, v: Vector, s: Snapshot): boolean => v.first =
 
 /** One attempt at one vector. */
 export const step = (on: On, v: Vector, state: RunState): Flow<Stepped, Fault> =>
-  decide(gather(on.ws, on.here, v.name), (first): Flow<Stepped, Fault> => {
-    const s = first.snapshot
+  decide(gather(on.ws, on.here, v.name), (s): Flow<Stepped, Fault> => {
     const p = passes(on.ws.graph, v, s)
-    const there = assetThere(on.ws, v, s)
-    const checkSays = (r: "no" | "cannot") => p.outcomes.some((o) => o.source === "check" && o.result === r)
     // A check that cannot be run stops the run (REQ-FLOW-005). A verdict that says it cannot judge is made again (D90).
-    const cannot = p.outcomes.filter((o) => o.source !== "verdict" && o.result === "cannot")
-    if (there && cannot.length > 0) {
+    const cannot = cannotRun(p)
+    if (cannot.length > 0) {
       return end({ end: { step: "stopped", why: `a check of ${v.name} could not be run: ${cannot.map((o) => `${o.name} (${o.found ?? ""})`).join("; ")}` }, state })
     }
     const differs = changed(on.ws.graph, v, s)
-    const work = !there || checkSays("no") ||
+    const work = !assetThere(on.ws, v, s) || p.outcomes.some((o) => o.source === "check" && o.result === "no") ||
       standsFor(on.ws.graph, v, "evaluation", s)?.says === "no" ||
       standsFor(on.ws.graph, v, "decision", s)?.says === "no" ||
       differs.includes(ASKED) ||
       (v.evaluation === undefined && differs.some((k) => k !== ASKED))
     const worked: Flow<Stepped | { readonly worked: RunState | undefined }, Fault> = work ? working(on, v, s, state) : end({ worked: undefined })
     return decide(worked, (w): Flow<Stepped, Fault> =>
-      "end" in w ? end(w) : evaluating(on, v, first, w.worked !== undefined, w.worked ?? state))
+      "end" in w ? end(w) : evaluating(on, v, s, w.worked !== undefined, w.worked ?? state))
   })
 
-/** How the steps on one workflow ended: the run ended, or no vector of it may run, on the checkout as it then is. */
-export type Traversed = { readonly ended: Ending } | { readonly none: Snapshot }
+/** How the steps on one workflow ended: the run ended, or no vector of it may run. */
+export type Traversed = { readonly ended: Ending } | { readonly none: true }
 
 /** The attempts at each vector with those at `name`, in `workflow`, replaced. */
 const withTried = (state: RunState, workflow: Workflow, name: string, tried: Tried): RunState => ({
@@ -533,8 +529,8 @@ export const steps = (on: On, workflow: Workflow, state: RunState): Flow<{ reado
     (st) =>
       decide(outcome(gather(on.ws, on.here)), (g): Flow<Round<RunState, Left>> => {
         if ("fault" in g) return end(faulted(g.fault, st))
-        const v = next(on.ws.graph, g.value.snapshot, workflow)
-        if (v === undefined) return end({ leave: { traversed: { none: g.value.snapshot }, state: st } })
+        const v = next(on.ws.graph, g.value, workflow)
+        if (v === undefined) return end({ leave: { traversed: { none: true }, state: st } })
         const stepping: RunState = { ...st, vector: v.name }
         return decide(outcome(step(on, v, stepping)), (o) => end("fault" in o ? faulted(o.fault, stepping) : afterStep(on, workflow, v, o.value)))
       }),

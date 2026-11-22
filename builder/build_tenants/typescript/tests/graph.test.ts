@@ -38,12 +38,10 @@ const everything = {
   term: "workflow",
   nodes: [
     { name: "ask", place: "in/ask.md", result: ["The ask is written by the user."], given: true },
-    { name: "answer", place: "out/answer", result: ["The answer answers the ask.", "It is short."], depends: ["ask"], accepted: ["evaluation", "decision"] }
-  ],
-  vectors: [
-    { name: "take", first: true, result: ["The ticket says where it enters."], checks: [{ name: "enters", run: { kind: "ticket_field", field: "enters" } }], decision: {}, function: { term: "session" } },
     {
-      name: "make",
+      name: "answer",
+      place: "out/answer",
+      result: ["The answer answers the ask.", "It is short."],
       checks: [
         { name: "there", run: { kind: "exists" } },
         { name: "runs", run: { kind: "command", argv: ["sh", "check.sh", "--all"] } },
@@ -51,6 +49,14 @@ const everything = {
         { name: "urgent", run: { kind: "ticket_field", field: "urgent", is: "yes" } },
         { name: "traced", run: { kind: "traced", pattern: "ASK-[0-9]+", from: "ask", into: "answer", deferred: "Later" } }
       ],
+      depends: ["ask"],
+      accepted: ["evaluation", "decision"]
+    }
+  ],
+  vectors: [
+    { name: "take", first: true, result: ["The ticket says where it enters."], checks: [{ name: "enters", run: { kind: "ticket_field", field: "enters" } }], decision: {}, function: { term: "session" } },
+    {
+      name: "make",
       evaluation: { findings: "reviews/answer/findings.md", verdict: "reviews/answer/verdict.json" },
       decision: {},
       attempts: 2,
@@ -88,8 +94,8 @@ describe("REQ-GRAPH-001 a graph function is a term", () => {
             term: "sequence",
             terms: [
               { term: "sequence", terms: [] },
-              { term: "workflow", nodes: [], vectors: [{ name: "inner-a", checks: [], function: { term: "session" } }] },
-              { term: "sequence", terms: [{ term: "workflow", nodes: [], vectors: [{ name: "inner-b", checks: [], function: { term: "session" } }] }] }
+              { term: "workflow", nodes: [], vectors: [{ name: "inner-a", function: { term: "session" } }] },
+              { term: "sequence", terms: [{ term: "workflow", nodes: [], vectors: [{ name: "inner-b", function: { term: "session" } }] }] }
             ]
           }
         }
@@ -107,7 +113,7 @@ describe("REQ-GRAPH-001 a graph function is a term", () => {
     expect(() => workflow([{ name: "a", place: "../a", result: ["s"] }], [])).toThrow(TermRefused)
     expect(() => workflow([{ name: "a", place: "a", result: ["s"] }, { name: "a", place: "b", result: ["s"] }], [])).toThrow(TermRefused)
     expect(() =>
-      workflow([], [{ name: "a v", checks: [], function: session() }])
+      workflow([], [{ name: "a v", function: session() }])
     ).toThrow(TermRefused)
   })
 })
@@ -120,14 +126,16 @@ describe("REQ-GRAPH-002 what a vector declares", () => {
     expect(writeGraph(graphOf(written))).toBe(written)
     const make = g.vectors[1]
     expect(make && Object.keys(make)).toEqual([
-      "name", "checks", "evaluation", "decision", "attempts", "minutes", "frames", "function"
+      "name", "evaluation", "decision", "attempts", "minutes", "frames", "function"
     ])
   })
 
-  it("D168: what must be true of an asset is its node's: a vector other than the first that declares results of its own is refused on reading; the first keeps the ticket's, which no node declares", () => {
+  it("D168, D181: what must be true of an asset and its checks are its node's: a vector other than the first that declares results or checks of its own is refused on reading; the first keeps the ticket's, which no node declares", () => {
     const make = everything.vectors[1]
     const g = readGraph(JSON.stringify({ ...everything, vectors: [everything.vectors[0], { ...make, result: ["The answer is short."] }] }))
     expect("faults" in g && g.faults).toEqual([{ fault: "terms", where: "vector 'make'", says: "declares what must be true of its result: each node it writes declares that of itself" }])
+    const checked = readGraph(JSON.stringify({ ...everything, vectors: [everything.vectors[0], { ...make, checks: [{ name: "short", run: { kind: "exists" } }] }] }))
+    expect("faults" in checked && checked.faults).toEqual([{ fault: "checks", where: "vector 'make'", says: "declares checks: each node it writes declares its own" }])
     expect(graphOf(JSON.stringify(everything)).vectors[0]?.result).toEqual(["The ticket says where it enters."])
     expect(graphOf(JSON.stringify(everything)).nodes[1]?.result).toEqual(["The answer answers the ask.", "It is short."])
   })
@@ -270,13 +278,13 @@ describe("REQ-GRAPH-006 what is run in a vector's place", () => {
     entries: [
       { name: "one", writes: ["x"], purpose: "One session.", definition: { term: "session" } },
       { name: "alias", writes: ["x"], purpose: "Another name for one.", definition: { term: "reference", name: "one" } },
-      { name: "steps", writes: ["x"], purpose: "A workflow of no vectors' own here.", definition: { term: "workflow", nodes: [], vectors: [{ name: "inner", checks: [], function: { term: "reference", name: "one" } }] } }
+      { name: "steps", writes: ["x"], purpose: "A workflow of no vectors' own here.", definition: { term: "workflow", nodes: [], vectors: [{ name: "inner", function: { term: "reference", name: "one" } }] } }
     ]
   }))
   if ("faults" in r) throw new Error(JSON.stringify(r.faults))
   const reg = r.registry
   const termOf = (written: unknown) => {
-    const g = readGraph(JSON.stringify({ term: "workflow", nodes: [{ name: "x", place: "x", result: ["s"] }], vectors: [{ name: "v", checks: [], function: written }] }))
+    const g = readGraph(JSON.stringify({ term: "workflow", nodes: [{ name: "x", place: "x", result: ["s"] }], vectors: [{ name: "v", function: written }] }))
     if ("faults" in g) throw new Error(JSON.stringify(g.faults))
     const v = g.graph.vectors[0]
     if (v === undefined) throw new Error("no vector")

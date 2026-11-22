@@ -43,7 +43,7 @@ There are eight ways to combine terms, and no others. `p` is a pure term and
 | | Written | Meaning | Built from |
 |---|---|---|---|
 | K1 | `p1 ; p2` | Apply `p2` to the value of `p1`. The result is pure | A plain function |
-| K2 | `memo(t)` | The value of `t`, kept under the identities of its inputs. `t` is a pure term, or a check, which gives the same result on the same content (REQ-ALG-004) | C4 |
+| K2 | `memo(t)` | The value of `t`, kept under the identities of what it reads (L2). `t` is a pure term, or a check, which gives the same result on the same content (REQ-ALG-004) | C4 |
 | K3 | `all(p…)` | The three-valued conjunction of results | C3 |
 | K4 | `first(rule…)` | The result of the first rule that holds | C8 |
 | K5 | `e1 >> e2` | Do `e1`, then `e2`. It is associative, so `>>` over a finite list of terms, in the list's order, is K5 too | C17 `sequence`, `each` |
@@ -76,8 +76,8 @@ K1 to K4 are plain functions and are not part of C17.
 | | Law | Guard rail or requirement it carries |
 |---|---|---|
 | L1 | A pure term given equal inputs gives an equal value | REQ-ALG laws of each algorithm |
-| L2 | `memo(t)` equals `t`. The key holds the identity of every input `t` reads, so a check that reads past the identities of the checkout is not kept | REQ-ALG-004 |
-| L3 | `all` gives the same value in any order, and says yes only where each of its terms does: where its pure terms already say other than yes, no effect term beside them can make it yes. So a reading does an effect term of `all`, a check (L10), only where its answer can change what the framework does next (`snapshot`, section 5), and one not done gives cannot and says it was not done (D18). `first` does not give the same value in any order: its order is part of its definition | REQ-ALG-004, REQ-ALG-010; the product definition, "The framework's own work for a step is small and does not grow with the history of the work" |
+| L2 | `memo(t)` equals `t`. Its key is what `t` reads, each place with its identity (C1). A check reads: for `exists`, its asset; for `ticket_field`, the ticket; for `traced`, the two assets it names; for a command, the checkout but what lies apart, or all of it where its command names a place apart. Apart lie what the framework and an evaluating session write between readings: the framework's own folder, and the findings and verdict L12 leaves free to each evaluating session (`apart`, from `guarded`). A check that reads past the checkout, `ticket_kept`, is not kept | REQ-ALG-004 |
+| L3 | `all` gives the same value in any order, and says yes only where each of its terms does: where its pure terms already say other than yes, no effect term beside them can make it yes. So a reading does a check (L10) only where its value can change `passes` for the node it is declared of or for the step being decided (`counts`): a node's where the node is there, its records stand or the step's vector writes it, and each node it depends on is accepted or written by that vector; the ticket's where the user's confirmation stands or the step is on the first vector. One not done gives cannot and says it was not done (D18), and stops no step. `first` does not give the same value in any order: its order is part of its definition | REQ-ALG-004, REQ-ALG-010; the product definition, "The framework's own work for a step is small and does not grow with the history of the work" |
 | L4 | In K6, the inputs of `p` are only what the user's command gave, what was read in that term or in a term enclosing it, and what the enclosing `repeat` carries. A `repeat` carries only the counts and measures for its bounds, and, for the ending's words, where the run is and where what failed sessions printed is kept (D75, D81). Nothing else passes from one step to the next, and nothing is read from the log | Guard rails 3 and 5; REQ-FLOW-003, "reads the workspace and not the event log" |
 | L5 | Removing every `note` from a term changes no decision it takes and no file it writes outside the log | REQ-FLOW-007 |
 | L6 | Every `repeat` ends within its bound. The round of `build` is bounded by the run's limit of minutes; where the settings set none, REQ-PARAM-003 sets none, and the round goes again only while main has moved. The `steps` of a workflow are bounded by `rounds(w)` (section 5). A round closes a vector, spends one of its attempts or ends the steps, so they reach that bound only where a vector that closed in them opens again. The `steps` of an inner workflow follow the graph's terms (C5), and C6 refuses a name that leads back to itself, so they end | REQ-PARAM-003 |
@@ -86,14 +86,14 @@ K1 to K4 are plain functions and are not part of C17.
 | L9 | A value of the clock enters only a bound, a `note`, a run's id, a ticket's name, the simplest ticket's `written` field and the time a reading of a checkout is kept with, which `show` gives (D35, D59, D170). So it decides the order in which `take_up` takes tickets by name (H2), and reaches one content identity: that of the simplest ticket's text, which its name takes. It enters no other decision and no other identity. It is read by a plain call (section 1), in a flow or a service, and in no pure module | REQ-ALG-001 |
 | L10 | A session and a check command are effect terms. Beside the workspace after it, a session gives its outcome (C12) and what it printed, and a check gives its result. These enter only the step they are in: its decisions on that session or check, the log, and the files of what was printed and found. No value passes from one session to the next | REQ-FLOW-005, "nothing passes from one session to the next except the workspace" |
 | L11 | An effect term may be cut off after any effect. A run started on the workspace it left reaches the end the uncut term would have reached | REQ-FLOW-005, "the next attempt and the next run judge them as they stand"; scenarios S2 and S3 |
-| L12 | A session that changes a file `trespass` protects, an asset its vector does not write among them, ends its step stopped (`session`, section 5), and nothing is put back. So a step that goes on has changed no asset but those its vector writes | REQ-ALG-008; guard rail 2 |
+| L12 | `trespass` protects, in the ticket's checkout, the definition file, the framework's files, every verdict, every asset and the tickets there at a session's start, but what `guarded` leaves free: to a working session, the nodes its vector writes and the top `.gitignore`, and to the first vector's, its ticket; to an evaluating session, its findings and verdict. In main's own folder it protects the same files for either kind, the nodes and the findings and verdict too, and no ticket. A session that changes a protected file ends its step stopped (`session`, section 5), and nothing is put back. So a step that goes on has changed no asset but those its vector writes | REQ-ALG-008; guard rail 2 |
 
 ## 4. The business algorithms as pure terms
 
 | Algorithm | Term |
 |---|---|
 | `well_formed` | `decode ; resolve names ; place each vector: the nodes it writes and the nodes it rests on` (C14 ; C6, over C5; section 10) |
-| `passes` | `all(check results, verdict, answer, nodes)`, its checks done as L3 lets (section 5). The verdict and the answer are each read at the nodes the vector records them at, under the identities they were given on (C4, `standing`); each node it writes is there, and each node it rests on is accepted (section 10, T6) |
+| `passes` | `all(the checks of the nodes it writes, verdict, answer, nodes)`, each check done as L3 lets. The verdict and the answer are each read at the nodes the vector records them at, under the identities they were given on (C4, `standing`); each node it writes is there, and each node it rests on is accepted (section 10, T6) |
 | `open` | `not passes`, with C2 for what changed |
 | `next` | `first of ⟦t⟧ open` (section 10, T4) |
 | `brief` | C5 over the vector, with C2 for what changed |
@@ -106,16 +106,11 @@ K1 to K4 are plain functions and are not part of C17.
 ## 5. The flows as effect terms
 
 `snapshot` is the reading of a checkout: identities (C1) and check results,
-each `memo(check)` in the check runner (C4), and the identity of what each
-accepting node declares, once for the command (D168). It does a vector's
-checks as L3 lets. `snapshot(v)`, a reading for a step on `v`, does `v`'s,
-since the step decides on their values. Any reading does a vector's checks
-where each node the vector rests on is accepted: that term of `passes` reads
-records alone, and the vector's own step does not write it. Where it says
-no, the vector cannot pass, and neither `next`, nor `done`, nor the record
-`show` and `answer` read needs its checks, since the vector `next` gives has
-what it rests on accepted wherever a vector before it, or the ticket's term,
-put it there (T4, T6). Reading it keeps it, with
+each `memo(check)` in the check runner (C4, L2), and the identity of what
+each accepting node declares, once for the command (D168). It does the
+checks of the ticket and of the nodes in the order of the edges (C7), each
+as L3 lets on what it read before them; `snapshot(v)`, a reading for a step
+on `v`, does them for that step. Reading it keeps it, with
 the time of the reading, as the record `show` reads and gives as the last
 reading (D74, D170). `commit` makes no commit
 where nothing changed, and is noted where it makes one, but in set-up, which
@@ -181,21 +176,23 @@ build(t) = decide(outcome(held(t,
                another run holds t → end refused
                ended               → end }
 
-take-in(t) = decide(the user edited t on main) { yes → take t as main has it >> commit }
+take-in(t) = decide(the user edited t on main) { yes → take t as main has it >> commit >> keep the reading, bound to no stretch (D174) }
              >> merge main in >> decide(merged) {
                   conflict → note(main taken in) >> end stopped
                   refused  → end stopped
                   yes      → note(main taken in) }
              >> read board >> decide(t lies in the active lane on main) { no → end stopped }
 
-round(t) = steps(⟦t⟧) >> decide(done over ⟦t⟧) {
-             no  → end stopped
-             yes → read the branch >> decide(it holds all of main) {
-                     no  → take-in(t) >> go round again
-                     yes → decide(t lies in the active lane of the branch) { yes → move it to done >> commit }
-                           >> merge into main >> decide(merged) {
-                                conflict or refused → end stopped
-                                yes                 → note(ticket merged) >> end done }}}
+round(t) = steps(⟦t⟧) >> read the branch >> decide(it holds all of main) {
+             no  → take-in(t) >> go round again
+             yes → decide(t lies in the active lane of the branch) { yes → move it to done >> commit }
+                   >> merge into main >> decide(merged) {
+                        conflict or refused → end stopped
+                        yes                 → note(ticket merged) >> end done }}
+
+On a workflow, `done` holds where `next` gives none: both read one snapshot,
+over the vectors that take part, and `next` gives none only where each of
+them passes (T4). So `steps` leaves only where `done` holds.
 
 steps(w) = repeat(vector(w), bound = rounds(w))
 
@@ -220,18 +217,20 @@ vector(w) = read snapshot >> decide(next among the vectors of w) {
                        failed            → decide(within v's attempts) { yes → again; no → end stopped }
                        open              → decide(progress, within v's attempts) { yes → again; no → end stopped }}}
 
-step(v)  = read snapshot(v) >> decide(a check cannot be run, on an asset that is there) { yes → end stopped }
+step(v)  = read snapshot(v) >> decide(a check it did cannot be run) { yes → end stopped }
            >> decide(a working session is needed) {
                 yes → each part of v's function, in the order written (C5, C6): decide(the part) {
-                        a session  → session(work, v)
+                        a session  → decide(a part ran before it) { yes → read snapshot (D165) } >> session(work, v)
                         a workflow → steps(it) >> decide(how they ended) { ended → end } }}
-           >> decide(v declares an evaluation; a session worked, or no verdict stands, or it says cannot; v's asset is there, D97; and each of v's checks says yes, D173) {
-                yes → session(evaluation, v) >> read whether it wrote the verdict >> decide(it did) {
-                        yes → read identities >> at each node v writes that an evaluation accepts, write the identities the verdict is given on (D164)
-                        no  → note(verdict not written) }}
+           >> decide(v declares an evaluation; a part ran, or no verdict stands, or it says cannot) {
+                yes → decide(a part ran) { yes → read snapshot(v) }
+                      >> decide(v's asset is there, D97; and each check of v's nodes says yes, D173) {
+                           yes → session(evaluation, v) >> read whether it wrote the verdict >> decide(it did) {
+                                   yes → read identities >> at each node v writes that an evaluation accepts, write the identities the verdict is given on (D164)
+                                   no  → note(verdict not written) }}}
            >> read snapshot(v) >> write what the checks found >> each check: note(check passed or not)
            >> decide(passes, asks the user) {
-                cannot → commit >> note(vector left open) >> end stopped
+                a check it did cannot be run → commit >> note(vector left open) >> end stopped
                 the verdict says cannot → commit >> note(vector left open) >> end stopped (D90)
                 closed → commit >> note(vector closed) >> end closed
                 ask    → write question >> commit >> note(user asked) >> end asks
@@ -526,10 +525,11 @@ work(a, b) = {a, b} ∪ { n | n depends on a, and b depends on n }    (through a
 and rests on what that depends on (`workOf`, D158).
 
 Each node declares what must be true of it and what accepts it: an
-evaluation's yes, the user's yes, both, or neither (REQ-GRAPH-003). A node is
-accepted on a workspace where it is there, each record of what it declares
-stands for it as it is, and every node it depends on is accepted, through any
-others (`unaccepted`). A vector records its verdict at each node it writes
+evaluation's yes, the user's yes, both, or neither (REQ-GRAPH-003), and its
+checks. A node is accepted on a workspace where it is there, its records
+stand, its checks say yes, and every node it depends on is accepted, through
+any others (`unaccepted`): its records are those of what it declares, each
+standing for it as it is. A vector records its verdict at each node it writes
 that an evaluation accepts, and its answer at each one the user's yes
 accepts, each for that node, its declaration and the nodes it depends on. An
 evaluation judges those nodes against the nodes they depend on that the
@@ -602,14 +602,14 @@ Laws:
   test of `tests/graph.test.ts`, over every stretch and every term of up to
   three entries, with the reverse control of a term put out of the entry's
   place; and each refusal of `substituted` in `tests/algorithms.test.ts`.
-- T6. Acceptance is the node's. A vector passes where its checks pass, the
-  verdict and the answer stand at the nodes it records them at, each node it
-  writes is there and each node it rests on is accepted; for a vector of G,
-  that is every node it writes accepted, since a vector of G records each
-  record that a node it writes declares. A node's acceptance reads its
-  records and the nodes it depends on, and no check: a check is the vector's,
-  and an evaluation is not started while one of the vector's checks says no,
-  so no verdict is given over a check that fails (D173). No vector is asked to end at a node.
+- T6. Acceptance is the node's, as this section states it. A vector passes
+  where the checks of the nodes it writes pass, the verdict and the answer
+  stand at the nodes it records them at, each node it writes is there and
+  each node it rests on is accepted; for a vector of G, that is every node it
+  writes accepted, since a vector of G records each record that a node it
+  writes declares. An evaluation is not started while a check of a node its
+  vector writes says no, so no verdict is given over a check that fails
+  (D173). No vector is asked to end at a node.
   An edit leaves every node that depends on the edited one unaccepted at
   once; stepping through the default term, the vectors written again are
   those whose own records stand on the edited node: the intent, the product
@@ -668,8 +668,8 @@ commentary, sections 3 to 6). In the terms of this page:
 
 - **The gap** is what `done` says no for: the vectors that take part and do
   not pass, on the workspace as it is (REQ-ALG-011). `Γ`, the nodes not
-  accepted (section 10, `unaccepted`), is the part a record closes; a check
-  that says no holds a vector open over accepted nodes. Every reading reads
+  accepted (section 10, `unaccepted`), is the gap at the nodes; at the
+  ticket, it is what the first vector does not pass. Every reading reads
   both again, and nothing carries them (L4).
 - **A step** is K6: it reads the workspace, decides on `passes` and what of
   it says no, and does the session, evaluation or question that selects
@@ -697,4 +697,4 @@ commentary, sections 3 to 6). In the terms of this page:
   nothing to build. Runs repeated to that point are the model's homeostasis;
   whether a ticket or an edit opened the gap is not asked.
 - **The cost of a step** follows the gap: a check is done only where its
-  answer can change what is done next (L3). **Resumption** is L11.
+  value can change `passes` (L3), and once for what it reads (L2). **Resumption** is L11.
