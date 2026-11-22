@@ -147,7 +147,7 @@ record in one workspace stands on another.
 | Part | State |
 |---|---|
 | Sections 3 and 5: gap, acceptance, records, R1 | built (D164, D168) |
-| Section 4: the one form of a step's packet | built in `d39c33bea` (D177 to D179), not yet measured live |
+| Section 4: the one form of a step's packet | built in `d39c33bea` (D177 to D179); live on a Hello, one sentence added to the intent went from 5 sessions to 2 |
 | S3 judged by the evaluation | not built |
 | After a no inside a change, the packet names the findings but not `δ_n` from the last yes | open (D177) |
 | Section 6: work that cannot be closed comes back to the user as a ticket | stated in the product definition; the build's compliance not yet checked |
