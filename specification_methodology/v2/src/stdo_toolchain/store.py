@@ -15,14 +15,11 @@ from urllib.parse import unquote, urlparse
 
 from .constants import REGISTRY_KIND, REGISTRY_VERSION
 from .errors import StdoError
-from .git_source import GitSnapshot, LineSnapshot, normalize_cut, normalize_namespace
+from .git_source import GitSnapshot, normalize_cut
 from .manifest import (
-    build_line_manifest,
     build_manifest,
     manifest_sha256,
-    materialize_line,
     materialize_snapshot,
-    verify_line_materialization,
     verify_materialization,
 )
 from .util import (
@@ -72,38 +69,6 @@ def default_store_path() -> Path:
     return Path.home() / ".local" / "share" / "stdo"
 
 
-def _address_parts(uri: str) -> list[str]:
-    parsed = urlparse(uri)
-    if parsed.scheme != "stdo" or parsed.netloc != "releases":
-        raise StdoError(
-            f"Only immutable stdo://releases/<cut>/ URIs can be resolved, got {uri!r}"
-        )
-    if parsed.query or parsed.fragment:
-        raise StdoError(
-            f"STDO installation URI cannot contain query or fragment: {uri!r}"
-        )
-    parts = [unquote(part) for part in parsed.path.split("/") if part]
-    if not parts:
-        raise StdoError(f"STDO release URI does not name a cut: {uri!r}")
-    return parts
-
-
-def address_line(uri: str) -> str | None:
-    """The product release line an address names; None for a method address.
-
-    A cut always contains a dot and a namespace never does.
-    """
-    first = _address_parts(uri)[0]
-    return None if "." in first else normalize_namespace(first)
-
-
-def _seal(root: Path) -> None:
-    """Make staged files read-only, keeping only their executable distinction."""
-    for path in root.rglob("*"):
-        if path.is_file():
-            path.chmod(0o555 if path.stat().st_mode & 0o100 else 0o444)
-
-
 @dataclass(frozen=True)
 class InstallResult:
     cut: str
@@ -115,45 +80,13 @@ class InstallResult:
 
 
 class Store:
-    """The method's cuts, or with `line` one product release line's cuts."""
-
-    def __init__(self, root: Path | str | None = None, *, line: str | None = None):
+    def __init__(self, root: Path | str | None = None):
         selected = Path(root) if root is not None else default_store_path()
         self.root = Path(os.path.abspath(selected.expanduser()))
-        self.line = None if line is None else normalize_namespace(line)
-        self.line_root = (
-            self.root if self.line is None else self.root / "lines" / self.line
-        )
-        self.registry_path = self.line_root / "registry.json"
-        self.releases_root = self.line_root / "releases"
+        self.registry_path = self.root / "registry.json"
+        self.releases_root = self.root / "releases"
         self.staging_root = self.root / ".staging"
         self.lock_path = self.root / ".registry.lock"
-        if self.line is None:
-            self._build, self._materialize, self._check = (
-                build_manifest, materialize_snapshot, verify_materialization
-            )
-        else:
-            self._build, self._materialize, self._check = (
-                build_line_manifest, materialize_line, verify_line_materialization
-            )
-
-    def _snapshot(self, repository: str, cut: str) -> GitSnapshot:
-        if self.line is None:
-            return GitSnapshot(repository, cut)
-        return LineSnapshot(repository, self.line, cut)
-
-    def _name(self, cut: str) -> str:
-        return cut if self.line is None else f"{self.line}/{cut}"
-
-    def _release_directories(self) -> list[Path]:
-        """Managed directories from the store root down to this line's releases."""
-        if self.line is None:
-            return [self.releases_root]
-        return [self.root / "lines", self.line_root, self.releases_root]
-
-    def derive_manifest(self, repository: str, cut: str) -> dict[str, Any]:
-        with self._snapshot(repository, normalize_cut(cut)) as snapshot:
-            return self._build(snapshot)
 
     def _store_root(self, *, create: bool = False) -> Path:
         kind = _entry_kind(self.root)
@@ -269,9 +202,6 @@ class Store:
         normalized = normalize_cut(cut)
         return f"stdo://releases/{normalized}/"
 
-    def uri(self, cut: str) -> str:
-        return f"stdo://releases/{self._name(normalize_cut(cut))}/"
-
     def _release_path(self, cut: str) -> Path:
         normalized = normalize_cut(cut)
         return self.releases_root / normalized
@@ -285,9 +215,8 @@ class Store:
             raise StdoError(
                 f"STDO registry entry for {cut} has an unexpected path: {relative!r}"
             )
-        for directory in self._release_directories():
-            self._managed_directory(directory)
-        release_path = self.line_root / relative
+        self._managed_directory(self.releases_root)
+        release_path = self.root / relative
         self._managed_directory(release_path)
         return release_path
 
@@ -301,9 +230,8 @@ class Store:
         expected_commit: str | None = None,
     ) -> InstallResult:
         normalized = normalize_cut(cut)
-        name = self._name(normalized)
-        with self._snapshot(repository, normalized) as snapshot:
-            manifest = self._build(snapshot)
+        with GitSnapshot(repository, normalized) as snapshot:
+            manifest = build_manifest(snapshot)
             digest = manifest_sha256(manifest)
             release = manifest["release"]
             if (
@@ -311,26 +239,24 @@ class Store:
                 and release["tag_object"] != expected_tag_object
             ):
                 raise StdoError(
-                    f"Cut {name} tag object moved during resolution "
+                    f"Cut {normalized} tag object moved during resolution "
                     f"(expected {expected_tag_object}, got {release['tag_object']})"
                 )
             if expected_commit is not None and release["commit"] != expected_commit:
                 raise StdoError(
-                    f"Cut {name} commit moved during resolution "
+                    f"Cut {normalized} commit moved during resolution "
                     f"(expected {expected_commit}, got {release['commit']})"
                 )
             if (
                 expected_manifest_sha256 is not None
                 and digest != expected_manifest_sha256
             ):
-                pin = "the Product Definition" if self.line is None else "--manifest-sha256"
                 raise StdoError(
-                    f"Cut {name} manifest digest differs from {pin} "
+                    f"Cut {normalized} manifest digest differs from the Product Definition "
                     f"(expected {expected_manifest_sha256}, got {digest})"
                 )
             with self._locked():
-                for directory in self._release_directories():
-                    self._managed_directory(directory, create=True)
+                self._managed_directory(self.releases_root, create=True)
                 self._managed_directory(self.staging_root, create=True)
                 final_path = self._release_path(normalized)
                 registry = self._load_registry()
@@ -344,12 +270,12 @@ class Store:
                     existing_digest = sha256_bytes(existing_manifest_path.read_bytes())
                     if existing_digest != digest or existing_manifest != manifest:
                         raise StdoError(
-                            f"Installed cut {name} differs from the requested immutable release"
+                            f"Installed cut {normalized} differs from the requested immutable release"
                         )
-                    failures = self._check(final_path, existing_manifest)
+                    failures = verify_materialization(final_path, existing_manifest)
                     if failures:
                         raise StdoError(
-                            f"Installed cut {name} is damaged: {'; '.join(failures)}"
+                            f"Installed cut {normalized} is damaged: {'; '.join(failures)}"
                         )
                     registry["releases"][normalized] = {
                         "path": f"releases/{normalized}",
@@ -358,7 +284,7 @@ class Store:
                     self._write_registry(registry)
                     return InstallResult(
                         cut=normalized,
-                        uri=self.uri(normalized),
+                        uri=self.release_uri(normalized),
                         path=final_path,
                         manifest_sha256=digest,
                         status="already_installed",
@@ -370,13 +296,15 @@ class Store:
                 )
                 staged_release = stage_container / "release"
                 try:
-                    self._materialize(snapshot, manifest, staged_release)
-                    failures = self._check(staged_release, manifest)
+                    materialize_snapshot(snapshot, manifest, staged_release)
+                    failures = verify_materialization(staged_release, manifest)
                     if failures:
                         raise StdoError(
-                            f"Staged cut {name} failed verification: {'; '.join(failures)}"
+                            f"Staged cut {normalized} failed verification: {'; '.join(failures)}"
                         )
-                    _seal(staged_release)
+                    for path in staged_release.rglob("*"):
+                        if path.is_file():
+                            path.chmod(0o444)
                     if _entry_kind(final_path) is not None:
                         raise StdoError(
                             f"Installed cut path appeared during staging: {final_path}"
@@ -393,7 +321,7 @@ class Store:
                 self._write_registry(registry)
                 return InstallResult(
                     cut=normalized,
-                    uri=self.uri(normalized),
+                    uri=self.release_uri(normalized),
                     path=final_path,
                     manifest_sha256=digest,
                     status="installed",
@@ -409,7 +337,7 @@ class Store:
             values.append(
                 {
                     "cut": normalized,
-                    "uri": self.uri(normalized),
+                    "uri": self.release_uri(normalized),
                     "path": str(path),
                     "manifest_sha256": entry.get("manifest_sha256"),
                     "present": path.is_dir(),
@@ -422,7 +350,7 @@ class Store:
         registry = self._load_registry()
         entry = registry["releases"].get(normalized)
         if entry is None:
-            raise StdoError(f"STDO release is not installed: {self._name(normalized)}")
+            raise StdoError(f"STDO release is not installed: {normalized}")
         self._record_path(normalized, entry)
         return entry
 
@@ -453,19 +381,18 @@ class Store:
             expected_manifest_sha256 is not None
             and expected_manifest_sha256 != actual_manifest_digest
         ):
-            pin = "Product Definition" if self.line is None else "--manifest-sha256"
-            failures.append(f"{pin} manifest digest does not match installed manifest")
+            failures.append(
+                "Product Definition manifest digest does not match installed manifest"
+            )
         if manifest.get("release", {}).get("cut") != normalized:
             failures.append("installed manifest cut does not match registry cut")
-        if self.line is not None and manifest.get("release", {}).get("namespace") != self.line:
-            failures.append("installed manifest namespace does not match its line")
         try:
-            failures.extend(self._check(release_root, manifest))
+            failures.extend(verify_materialization(release_root, manifest))
         except (KeyError, TypeError, StdoError) as exc:
             failures.append(f"invalid installed manifest structure: {exc}")
         return {
             "cut": normalized,
-            "uri": self.uri(normalized),
+            "uri": self.release_uri(normalized),
             "path": str(release_root),
             "manifest_sha256": actual_manifest_digest,
             "valid": not failures,
@@ -474,20 +401,23 @@ class Store:
         }
 
     def resolve(self, uri: str) -> Path:
-        """Resolve a method address, or with `line` an address in that line only."""
-        parts = _address_parts(uri)
-        if self.line is not None:
-            if parts[0] != self.line or len(parts) < 2:
-                raise StdoError(
-                    f"STDO address does not name a cut of line {self.line}: {uri!r}"
-                )
-            parts = parts[1:]
+        parsed = urlparse(uri)
+        if parsed.scheme != "stdo" or parsed.netloc != "releases":
+            raise StdoError(
+                f"Only immutable stdo://releases/<cut>/ URIs can be resolved, got {uri!r}"
+            )
+        if parsed.query or parsed.fragment:
+            raise StdoError(
+                f"STDO installation URI cannot contain query or fragment: {uri!r}"
+            )
+        parts = [unquote(part) for part in parsed.path.split("/") if part]
+        if not parts:
+            raise StdoError(f"STDO release URI does not name a cut: {uri!r}")
         cut = normalize_cut(parts[0])
         report = self.verify(cut)
         if not report["valid"]:
             raise StdoError(
-                f"STDO release {self._name(cut)} failed verification: "
-                f"{'; '.join(report['failures'])}"
+                f"STDO release {cut} failed verification: {'; '.join(report['failures'])}"
             )
         release_root = Path(report["path"])
         relative_parts = [ensure_relative_member(part) for part in parts[1:]]

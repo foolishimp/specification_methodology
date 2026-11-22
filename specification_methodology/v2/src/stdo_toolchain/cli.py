@@ -12,8 +12,8 @@ from .constants import OFFICIAL_REPOSITORY
 from .cohort_update import cohort_update
 from .composition import verify_fleet_composition
 from .errors import StdoError
-from .git_source import split_cut_argument
-from .manifest import manifest_sha256
+from .git_source import GitSnapshot
+from .manifest import build_manifest, manifest_sha256
 from .product_definition import (
     adopt_definition,
     definition_status,
@@ -22,7 +22,7 @@ from .product_definition import (
     load_binding,
     sync_definition,
 )
-from .store import Store, address_line, default_store_path
+from .store import Store, default_store_path
 from .util import canonical_json_bytes, sha256_bytes
 
 
@@ -53,9 +53,6 @@ def _parser() -> argparse.ArgumentParser:
 
     list_parser = subparsers.add_parser(
         "list", help="List installed immutable STDO cuts"
-    )
-    list_parser.add_argument(
-        "line", nargs="?", help="List one product release line instead of method cuts"
     )
     list_parser.set_defaults(command="list")
 
@@ -274,41 +271,29 @@ def _run_fleet(arguments: argparse.Namespace, store: Store) -> tuple[Any, int]:
 
 
 def run(arguments: argparse.Namespace) -> tuple[Any, int]:
-    # `<namespace>/<cut>` and stdo://releases/<namespace>/<cut>/ name a product
-    # release line; every other argument keeps its method meaning.
-    line = None
-    if arguments.command in {"install", "verify", "manifest"}:
-        line, arguments.cut = split_cut_argument(arguments.cut)
-    elif arguments.command == "resolve":
-        line = address_line(arguments.uri)
-    elif arguments.command == "list":
-        line = arguments.line
-    store = Store(arguments.store, line=line)
-    labelled = {} if line is None else {"line": line}
+    store = Store(arguments.store)
     if arguments.command == "install":
         installed = store.install(
             arguments.repository,
             arguments.cut,
             expected_manifest_sha256=arguments.manifest_sha256,
         )
-        payload = "standards" if line is None else "members"
         return {
-            **labelled,
             "cut": installed.cut,
             "uri": installed.uri,
             "path": str(installed.path),
             "manifest_sha256": installed.manifest_sha256,
             "status": installed.status,
             "release": installed.manifest["release"],
-            payload: {
-                "member_count": installed.manifest[payload]["member_count"],
-                "member_set_sha256": installed.manifest[payload][
+            "standards": {
+                "member_count": installed.manifest["standards"]["member_count"],
+                "member_set_sha256": installed.manifest["standards"][
                     "member_set_sha256"
                 ],
             },
         }, 0
     if arguments.command == "list":
-        return {**labelled, "store": str(store.root), "releases": store.list_releases()}, 0
+        return {"store": str(store.root), "releases": store.list_releases()}, 0
     if arguments.command == "resolve":
         return {"uri": arguments.uri, "path": str(store.resolve(arguments.uri))}, 0
     if arguments.command == "verify":
@@ -318,7 +303,8 @@ def run(arguments: argparse.Namespace) -> tuple[Any, int]:
         )
         return report, 0 if report["valid"] else 1
     if arguments.command == "manifest":
-        manifest = store.derive_manifest(arguments.repository, arguments.cut)
+        with GitSnapshot(arguments.repository, arguments.cut) as snapshot:
+            manifest = build_manifest(snapshot)
         return {
             "manifest_sha256": manifest_sha256(manifest),
             "manifest": manifest,

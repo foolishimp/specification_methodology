@@ -190,51 +190,6 @@ does not establish that every declared locator resolves. The
 [V3 installation guide](../V3_INSTALLATION.md) identifies the changed built-in
 entrypoints without introducing automatic route rewriting.
 
-## Product Release Lines
-
-Manager 3.0.5rc1.post1 adds product release lines. A product release line holds the
-immutable cuts of one product other than the method, kept apart from the
-method's cuts and from every other line. The manager names no product: the
-product's release authority assigns the line's namespace.
-
-- **Namespace**: a Project Release Namespace as RELEASE_METHOD defines it,
-  `[a-z0-9]+(?:[-_][a-z0-9]+)*`. It never contains a dot or a slash.
-- **Tag**: the argument `<namespace>/<cut>` fetches exactly the annotated tag
-  `refs/tags/<namespace>/<cut>`, with no fallback to a bare tag. `<cut>` uses
-  the method's cut syntax. The tag must directly annotate a commit and carry
-  its own name. An argument without `<namespace>/` keeps its method meaning.
-- **Payload**: the whole tree of the tagged commit is the package. Executable
-  files install as 0o555 and all other files as 0o444. Symlinks and submodules
-  refuse. `LICENSE` and `release/release-note.md` are required. A root
-  `manifest.json` refuses, because the store keeps the installed manifest
-  under that name.
-- **Manifest**: kind `stdo.installed-product-manifest`, schema version 1.
-  `release` records the namespace, cut, tag object, commit and tree. Its
-  `frozen_source` field records the values of any unindented
-  `Frozen-Source-Commit`, `Frozen-Source-Path` and `Frozen-Source-Tree` lines
-  in the tag message; each line may appear at most once. `members` records
-  each file's path, git mode and sha256, the member count, and the member-set
-  digest. That digest uses the method's shasum recipe with paths relative to
-  the package root; it covers paths and bytes, not modes. The manifest digest
-  is the sha256 of the manifest's canonical JSON, so it also covers modes. The
-  method manifest uses the same functions for canonical JSON and digests.
-  `--manifest-sha256` pins the manifest digest on `install` and `verify`.
-- **Store**: `<store>/lines/<namespace>/registry.json` and
-  `<store>/lines/<namespace>/releases/<cut>/`, holding `manifest.json` beside
-  the package tree. Registry kind, read-only modes, create-if-absent and
-  refuse-if-different follow the method store. Product-line commands never
-  write the method's `registry.json` or `releases/`.
-- **Address**: `stdo://releases/<namespace>/<cut>/<path>` resolves, after
-  verification, to `<path>` inside the installed cut. A cut always contains a
-  dot and a namespace never does, so the address cannot be read as a method
-  address. Product Definition and composition resolution still accept method
-  addresses only.
-- **Commands**: `install`, `verify` and `manifest` accept `<namespace>/<cut>`,
-  `list <namespace>` lists one line, and `resolve` accepts line addresses.
-  `sync`, `adopt`, `status`, `fleet`, `bootstrap`, `cohort-update` and
-  composition bind only a Product Definition's method basis. Earlier managers
-  refuse the new arguments and addresses.
-
 ## Store
 
 The logical layout is:

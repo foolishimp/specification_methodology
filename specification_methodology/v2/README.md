@@ -185,20 +185,6 @@ Authority congruence, context sufficiency, compatibility and work admission
 still require their owning contracts and evidence. `status --verify` and
 `fleet status` retain their basis-status scope.
 
-### Product release lines with manager 3.0.5rc1.post1
-
-The manager also installs immutable cuts of other products, one line per
-Project Release Namespace, under `<store>/lines/<namespace>/`. The tagged
-commit's whole tree is the package. See
-[product release lines](design/TOOLCHAIN_MANAGER.md#product-release-lines).
-
-```sh
-stdo install <namespace>/<cut> --manifest-sha256 <digest>
-stdo verify <namespace>/<cut> --manifest-sha256 <digest>
-stdo list <namespace>
-stdo resolve "stdo://releases/<namespace>/<cut>/release/release-note.md"
-```
-
 Initial provenance:
 
 - `SPEC_METHOD.md` first appeared in `genesis_sdlc` at commit `e27e895e7e6e1f80aaa337da52c23a6ea4669980` on 2026-03-27.

@@ -5,8 +5,6 @@ REGISTRY_KIND = "stdo.install-registry"
 REGISTRY_VERSION = 1
 MANIFEST_KIND = "stdo.installed-release-manifest"
 MANIFEST_VERSION = 1
-LINE_MANIFEST_KIND = "stdo.installed-product-manifest"
-LINE_MANIFEST_VERSION = 1
 PRODUCT_DEFINITION_KIND = "stdo.product-definition"
 
 BOOTSTRAP_START = "<!-- STDO_BOOTSTRAP_START -->"
