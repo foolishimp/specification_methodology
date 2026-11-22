@@ -216,12 +216,12 @@ interface Trespassed {
 }
 
 /** The files a session changed that it may not, named where the user finds them: the paths from the workspace's own folder. */
-export const trespassWords = (ticket: string, t: Trespassed): { readonly says: string; readonly files: readonly string[] } => ({
+export const trespassWords = (ticket: string, t: Trespassed, within: string): { readonly says: string; readonly files: readonly string[] } => ({
   says: [
-    ...(t.checkout.length === 0 ? [] : [`${t.checkout.join(", ")} in the ticket's checkout, ${checkoutPlace(ticket)}`]),
+    ...(t.checkout.length === 0 ? [] : [`${t.checkout.join(", ")} in the ticket's checkout, ${checkoutPlace(ticket, within)}`]),
     ...(t.main.length === 0 ? [] : [`${t.main.join(", ")} in the workspace's own folder`])
   ].join("; and "),
-  files: [...t.checkout.map((f) => `${checkoutPlace(ticket)}/${f}`), ...t.main]
+  files: [...t.checkout.map((f) => `${checkoutPlace(ticket, within)}/${f}`), ...t.main]
 })
 
 /** What one session gave the step. */
@@ -245,7 +245,7 @@ const session = (on: On, v: Vector, kind: "work" | "evaluation", s: Snapshot, st
   const agent = agentFor(ws.settings, v.name, kind)
   const verdict = kind === "evaluation" && v.evaluation !== undefined ? at(here.folder, v.evaluation.verdict) : undefined
   const printed = printedPath(v.name, kind)
-  const kept = seenFrom(here.folder === ws.root ? undefined : ticket, printed)
+  const kept = seenFrom(here.folder === ws.root ? undefined : ticket, printed, ws.within)
   // A working session on a stretch holds the binding until a reading judges what it left (D165).
   const stretch = kind === "work" && v.first === true && s.ticket !== "simplest" ? s.ticket.inducting : undefined
   const binding: Flow<void, Fault> = stretch === undefined || s.ticket === "simplest" || here.ticket === undefined
@@ -307,7 +307,7 @@ const leftBy = (on: On, v: Vector, ran: Ran, state: RunState, session: "working 
   if ("limit" in ran) return keeping(state, sequence(commitStep(on, v, "a limit of the run was reached"), end(stepped({ step: "stopped", why: ran.limit }, state))))
   if ("failed" in ran) return keeping(state, sequence(commitStep(on, v, `${how} failed`), end(stepped({ step: "failed", why: ran.failed }, state))))
   if ("trespassed" in ran) {
-    const said = trespassWords(on.ticket, ran.trespassed)
+    const said = trespassWords(on.ticket, ran.trespassed, on.ws.within)
     return keeping(state, sequence(
       commitStep(on, v, `${how} changed files it may not`),
       end(stepped({ step: "stopped", why: `the ${session} of ${v.name} changed protected files: ${said.says}`, files: said.files }, state))
@@ -362,13 +362,13 @@ const judging = (on: On, v: Vector, state: RunState, worked: boolean, before: Sn
   const { ws, here, ticket, run } = on
   return decide(gather(ws, here, v.name), (last): Flow<Stepped, Fault> => {
     const result = passes(ws.graph, v, last)
-    const found = seenFrom(here.folder === ws.root ? undefined : ticket, foundPath(v.name))
-    const printed = seenFrom(here.folder === ws.root ? undefined : ticket, printedPath(v.name, "work"))
+    const found = seenFrom(here.folder === ws.root ? undefined : ticket, foundPath(v.name), ws.within)
+    const printed = seenFrom(here.folder === ws.root ? undefined : ticket, printedPath(v.name, "work"), ws.within)
     const closing = (how: string, event: "vector closed" | "vector left open", why: string, stepEnd: StepEnd): Flow<Stepped, Fault> =>
       sequence(commitStep(on, v, how), note(ws.root, { event, run, ticket, vector: v.name, why }), end({ end: stepEnd, state }))
     const done = result.outcomes.filter(isDone) // a check not done is neither logged as run nor failing (CALCULUS L3)
     const failing = done.filter((o) => o.source !== "answer" && o.result !== "yes")
-    const findings = seenFrom(here.folder === ws.root ? undefined : ticket, v.evaluation?.findings ?? "")
+    const findings = seenFrom(here.folder === ws.root ? undefined : ticket, v.evaluation?.findings ?? "", ws.within)
     const judged: Flow<Stepped, Fault> = cannotRun(result).length > 0
       ? closing("a check could not be run", "vector left open", "a check could not be run", { step: "stopped", why: `a check of ${v.name} could not be run; what it found is kept at ${found}` })
       : result.outcomes.some((o) => o.source === "verdict" && o.result === "cannot")

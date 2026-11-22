@@ -14,6 +14,12 @@
  * trees, which hold names and identities and no content of a file. Files git
  * ignores are no part of them. A file git holds is read back by its identity.
  *
+ * Git is started in the folder, so the files are those under it, by their
+ * paths from it. Where the folder lies below the top of its repository, its
+ * identity is that of the folder within git's tree of the whole, and the
+ * places are read in it, so a file outside the folder is part of no identity
+ * (REQ-ALG-001, D201).
+ *
  * A release of this product names its manifest by the sha256 of the
  * manifest's bytes, which git does not give: that identity is computed here
  * too, by Effect's digest module on the platform's WebCrypto (D197).
@@ -93,7 +99,13 @@ export const identitiesOf = (folder: string, index: string, places: readonly str
       // A path that ends in "/" is a repository of its own inside the folder; it is no file of this one.
       const changed = [...new Set(parts(yield* asks(folder, ["ls-files", "-z", "--modified", "--deleted", "--others", "--exclude-standard"], { index })))].filter((p) => !p.endsWith("/"))
       if (changed.length > 0) yield* asks(folder, ["update-index", "-z", "--add", "--remove", "--info-only", "--stdin"], { input: changed.map((p) => `${p}\0`).join(""), index })
-      return (yield* asks(folder, ["write-tree", "--missing-ok"], { index })).trim()
+      const whole = (yield* asks(folder, ["write-tree", "--missing-ok"], { index })).trim()
+      const prefix = (yield* asks(folder, ["rev-parse", "--show-prefix"])).trim().replace(/\/$/, "")
+      if (prefix === "") return whole
+      // The folder within the whole; a folder that holds no file git keeps is the empty one.
+      const found = yield* asks(folder, ["ls-tree", "-z", "--full-tree", whole, "--", prefix]).pipe(Effect.map(parts))
+      const entry = found.find((line) => line.slice(line.indexOf("\t") + 1) === prefix)
+      return entry === undefined ? (yield* asks(folder, ["hash-object", "-t", "tree", "--stdin"], { input: "" })).trim() : (entry.split(" ")[2]?.split("\t")[0] ?? "")
     })
     if (fresh) yield* start
     const root = yield* update.pipe(Effect.catch(() => start.pipe(Effect.andThen(update))))

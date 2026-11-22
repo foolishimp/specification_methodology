@@ -48,14 +48,14 @@ import { answerPath, at, boardOf, checkoutOf, holdOf, keep, nodes, open, openWor
  * says so (REQ-FLOW-004).
  */
 export function questionFor(ws: Workspace, v: Vector, s: Snapshot, ticketText: string, checkout?: string, overturned?: string): string {
-  const places = new Map(nodes(ws).map((n) => [n.name, { ...n, place: pathsOf(n).map((p) => seenFrom(checkout, p)).join(", ") }]))
+  const places = new Map(nodes(ws).map((n) => [n.name, { ...n, place: pathsOf(n).map((p) => seenFrom(checkout, p, ws.within)).join(", ") }]))
   const ticket = s.ticket === "simplest" ? undefined : s.ticket
   if (v.first === true) {
     const f = fieldsOf(ticketText)
     const term = shownTerm(ws.graph, f.get("term")) ?? []
     const stretch = ticket?.inducting
     return [
-      `Is the ticket inducted as you want it? Its file is ${ticket === undefined ? "the ticket" : seenFrom(checkout, ticket.path)}.`,
+      `Is the ticket inducted as you want it? Its file is ${ticket === undefined ? "the ticket" : seenFrom(checkout, ticket.path, ws.within)}.`,
       `It says it is of kind ${f.get("kind") ?? "not given"} and class ${f.get("class") ?? "not given"}, that the work enters at ${f.get("enters") ?? "no node"} and ends at ${f.get("ends") ?? "no node"}, and that it touches ${f.get("scope") ?? "what it does not say"}.`,
       ...(stretch === undefined ? [] : [`In the place of the induction entry over ${stretch.enters} to ${stretch.ends}, which you confirmed before, it names the work from ${stretch.enters} to ${stretch.ends}.`]),
       ...(overturned === undefined ? [] : [`The ticket changed after you confirmed it, and did not pass the induction's checks: ${overturned}. The induction ran again on the ticket as it now is.`]),
@@ -101,7 +101,7 @@ export type AnswerGiven = Answered | Exclude<Opened, { readonly root: string }> 
  * record is written again with the answer added.
  */
 const answerOn = (ws: Workspace, ticket: string, says: "yes" | "no", reason: string | undefined): Flow<Answered, Fault> => {
-  const checkout = checkoutOf(ws.root, ticket)
+  const checkout = checkoutOf(ws.root, ticket, ws.within)
   const notAsked: Answered = { refused: `Nothing is asked on the ticket ${ticket} as it now stands. Start a run, and you are asked again.` }
   // What the run last found, read from the workspace within this term (L4).
   const inHold: Flow<Answered, Fault> = decide(hereOf(ws, ticket), (here) =>
@@ -143,14 +143,14 @@ export const answer = (folder: string, says: "yes" | "no", reason: string | unde
   decide(open(folder), (opened): Flow<AnswerGiven, Fault> =>
     "refused" in opened
       ? end(opened)
-      : decide(openWorkspace(opened.root, opened.main), (ws): Flow<AnswerGiven, Fault> => {
+      : decide(openWorkspace(opened.root, opened.main, opened.within), (ws): Flow<AnswerGiven, Fault> => {
         if ("refused" in ws) return end(ws)
         if (says === "no" && (reason === undefined || reason.trim() === "")) return end({ refused: "An answer of no comes with your reason. Give it with --reason." })
         return decide(boardOf(ws.root), (board): Flow<AnswerGiven, Fault> => {
           const ticket = board.active.filter((t) => named === undefined || t.name === named)[0]?.name
           if (ticket === undefined) return end({ refused: named === undefined ? "No ticket is active, so nothing is asked." : `The ticket ${named} is not active, so nothing is asked of it.` })
           return using(Files, (files) =>
-            decide(files.exists(checkoutOf(ws.root, ticket)), (there) =>
+            decide(files.exists(checkoutOf(ws.root, ticket, ws.within)), (there) =>
               there ? answerOn(ws, ticket, says, reason) : end({ refused: `The ticket ${ticket} has no checkout yet: start a run first.` })))
         })
       }))

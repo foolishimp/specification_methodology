@@ -1,9 +1,10 @@
 /**
  * Set-up (REQ-FLOW-002): the user names a workspace, a name for the product
  * and a method release, and set-up asks for nothing else. A workspace that
- * lies inside a git repository whose top folder is above it is refused before
- * anything is written (D79). Otherwise it puts the workspace under git where
- * it is in no repository, writes the definition file the method requires and has
+ * lies inside a git repository whose top folder is above it is set up there,
+ * and set-up names that repository; where that repository ignores the folder,
+ * set-up is refused before anything is written (D201). It puts the workspace
+ * under git where it is in no repository, writes the definition file the method requires and has
  * the method's release manager install and verify that release, writes the
  * page that says how work is done, the settings, with the record of the
  * release of this product that is running as the one that builds the product
@@ -62,6 +63,8 @@ export interface SetUp {
   readonly unfound?: readonly string[]
   /** The release of this product that is running, which the settings record where set-up wrote them (REQ-FLOW-010). */
   readonly builder: Builder
+  /** The top folder of the larger git repository the workspace lies inside, where it lies below that top (D201). */
+  readonly inside?: string
 }
 
 /** The paths set-up gives the system's design, tests and code, each by that name (REQ-GRAPH-003). */
@@ -169,7 +172,7 @@ ${END}
 
 const FIRST_TICKET = "Write the intent and the product definition of the system that is here, as it is, for the user to accept.\n"
 
-/** Set-up refused before it wrote anything: the folder lies inside the git repository whose top folder is `top`, above it. */
+/** Set-up refused before it wrote anything: the folder lies inside the git repository whose top folder is `top`, above it, and that repository ignores it (D201). */
 export interface Refused {
   readonly refused: { readonly folder: string; readonly top: string }
 }
@@ -194,10 +197,12 @@ type Put = { readonly wrote: string } | { readonly there: string }
  *
  * Before it writes anything, it asks git where the folder lies: in the folder,
  * or, where it is not there yet, in the nearest folder on its path that is. A
- * folder below the top of a repository is refused, and one not yet there lies
- * below the top of any repository its nearest folder lies in (D79). A folder
- * in no repository is made where it is not there, and put under git; the top
- * folder of one is set up in the repository as it is.
+ * folder not yet there lies below the top of any repository its nearest
+ * folder lies in. Below the top, git is asked whether that repository ignores
+ * the folder; if it does, set-up is refused. A folder in no repository is made
+ * where it is not there, and put under git; the top folder of one is set up in
+ * the repository as it is; a folder below the top is made where it is not
+ * there and set up in the larger repository, which set-up names (D201).
  */
 export const setUp = (folder: string, name: string, release: Release, method: Method): Flow<SetUp | Refused, Fault> =>
   using(Files, (files) =>
@@ -216,9 +221,14 @@ export const setUp = (folder: string, name: string, release: Release, method: Me
           return decide(files.exists(folder), (present) =>
             decide(nearestThere, (nearest) =>
               decide(git.topOf(nearest), (top) =>
-                decide(top === undefined || !present ? end(undefined) : files.real(top), (realTop) =>
-                  decide(top === undefined || !present ? end(undefined) : files.real(folder), (realFolder): Flow<SetUp | Refused, Fault> => {
-                    if (top !== undefined && (!present || realTop !== realFolder)) return end({ refused: { folder, top } })
+                decide(top === undefined ? end(undefined) : files.real(top), (realTop) =>
+                  decide(top === undefined ? end(undefined) : files.real(nearest), (realNearest) => {
+                    // The folder with every link followed: its nearest folder that is there, and the rest of its path.
+                    const rest = folder.slice(nearest.length).replace(/^\//, "")
+                    const realFolder = realNearest === undefined ? undefined : rest === "" ? realNearest : `${realNearest.replace(/\/$/, "")}/${rest}`
+                    const inside = realTop !== undefined && realFolder !== undefined && realFolder !== realTop ? realTop : undefined
+                    return decide(inside === undefined || realFolder === undefined ? end(false) : git.ignores(inside, realFolder.slice(inside.length + 1)), (ignored): Flow<SetUp | Refused, Fault> => {
+                    if (ignored && inside !== undefined) return end({ refused: { folder, top: inside } })
                     return sequence(
                       present ? end(undefined) : files.makeFolder(folder),
                       decide(files.real(folder), (root) =>
@@ -228,14 +238,15 @@ export const setUp = (folder: string, name: string, release: Release, method: Me
                             decide(git.currentLine(root), (line): Flow<SetUp, Fault> =>
                               line === undefined
                                 ? fault(new GitRefused(root, "the workspace's own folder is on no line of work; check one out there first"))
-                                : decide(running(method.manifest), (builder) => setUpOn(root, line, listed.filter((f) => f !== ".git"), name, release, graph, registry, builder)))
+                                : decide(running(method.manifest), (builder) => setUpOn(root, line, listed.filter((f) => f !== ".git"), name, release, graph, registry, builder, inside)))
                           )))
                     )
+                    })
                   })))))
         }))))
 
 /** `set-up'`: the files written where there are none, the method installed, the first ticket over an existing system, the commit and the log. */
-const setUpOn = (root: string, line: string, before: readonly string[], name: string, release: Release, graph: string, registry: string, builder: Builder): Flow<SetUp, Fault> =>
+const setUpOn = (root: string, line: string, before: readonly string[], name: string, release: Release, graph: string, registry: string, builder: Builder, inside: string | undefined): Flow<SetUp, Fault> =>
   using(Files, (files) =>
     using(Git, (git) => {
       const put = (path: string, written: string): Flow<Put, Fault> => decide(files.create(at(root, path), written), (got) => end(got === "written" ? { wrote: path } : { there: path }))
@@ -280,7 +291,7 @@ const setUpOn = (root: string, line: string, before: readonly string[], name: st
                             why: "refused" in method ? `the method release was not installed: ${method.refused}` : `the method release ${release.uri} is installed and verified`
                           }),
                           commit === undefined ? end(undefined) : note(root, { event: "commit made", commit, why: "set-up" }),
-                          end({ root, wrote, there, method, builder, ...(ticket === undefined ? {} : { ticket }), ...(unfound.length === 0 ? {} : { unfound }) })
+                          end({ root, wrote, there, method, builder, ...(ticket === undefined ? {} : { ticket }), ...(unfound.length === 0 ? {} : { unfound }), ...(inside === undefined ? {} : { inside }) })
                         ))
                     })))))
           })

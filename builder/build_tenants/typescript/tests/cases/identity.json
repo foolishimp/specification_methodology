@@ -40,6 +40,7 @@
     }
   ],
   "elsewhere": [
+    {"covers": ["REQ-ALG-001 acceptance 2"], "in": "setup_inside_repository.scenario.test.ts", "says": "In S13, files outside the workspace's folder are changed while the build is asked, two at assets' places from the repository's top among them, and the answer on the content asked is taken: no identity changed."},
     {
       "covers": ["REQ-ALG-001 law 1", "REQ-ALG-001 acceptance 1"],
       "in": "kit_effects.test.ts",

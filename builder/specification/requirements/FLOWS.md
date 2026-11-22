@@ -20,7 +20,7 @@ REQ-FLOW-001 lists every effect a flow may have. A flow has no other.
 | Keep what a session printed | The framework | When a session returns or fails, what it printed, or why it could not be started, as one of its own files. The last of each vector and kind of session is kept |
 | Move a ticket | The framework | From lane to lane. It also writes the simplest ticket, and names a ticket |
 | Open a branch | The framework | For a ticket it pulls: a branch from main, and a checkout of that branch |
-| Commit | The framework | On a ticket's branch: the result of each step, and each answer. On main: a move on the board, and what the user left uncommitted when a run starts |
+| Commit | The framework | On a ticket's branch: the result of each step, and each answer. On main: a move on the board, and what the user left uncommitted in the workspace when a run starts |
 | Merge | The framework | Main into a ticket's branch, and a ticket's branch into main (REQ-FLOW-008) |
 | Add to the event log | The framework | One entry (REQ-FLOW-007) |
 | Hold | The framework | While a run works on a ticket no second run takes that ticket |
@@ -32,6 +32,17 @@ found, what the sessions printed and the event log are in the workspace and
 outside the history. A run that ends after a session failed names where what
 that session printed is kept.
 
+Main is the line the workspace's own checkout is on, at the folder the user
+named, whatever its name. The workspace may lie inside a larger git repository, below its top
+folder (REQ-FLOW-002). It is still one workspace: that folder. Every effect
+then concerns only files under it: each file the framework writes, each commit
+and merge it makes and each identity it reads. A ticket's branch and main are
+the repository's, since git has no other. The framework leaves every other
+file of the repository as it is, and what the user has not committed elsewhere
+in it, and changes none of the repository's other branches. Main that has
+moved only outside the folder has not changed for the product. A product in a
+repository of its own is the case where the folder is the repository's top.
+
 Laws:
 
 - The framework never reverts, resets or rewrites anything, puts no file back,
@@ -39,9 +50,11 @@ Laws:
   does with the history is theirs: the framework works from the workspace as
   it then is.
 - The framework adds to main in three ways only: a move on the board, what the
-  user changed by hand or by the command to record the release, and the merge
-  of a ticket on whose branch `done` said yes.
-- The framework keeps nothing outside the workspace.
+  user changed by hand in the workspace or by the command to record the
+  release, and the merge of a ticket on whose branch `done` said yes.
+- The framework keeps nothing outside the workspace. Inside a larger
+  repository, git keeps the history, the branches and the record of each
+  checkout where it keeps them for the whole repository.
 - The framework makes no copy of the workspace or of any part of it. A branch
   and its checkout are made by git and by nothing else, and work moves between
   a branch and main only by a merge.
@@ -60,9 +73,11 @@ Acceptance:
 - A session prints a line and fails, and the run ends. The run names where
   what that session printed is kept. The line is there, in the workspace, and
   is neither in the event log nor in the history.
+- Scenario S13 ends as it should.
 
 From: intent, guard rails 1, 2, 4, 6 and 7; product definition, "The agent
-writes the product's assets and the framework writes its own files".
+writes the product's assets and the framework writes its own files"; the user,
+in ticket 261123-001543-eae1.
 
 ### REQ-FLOW-002 Set-up
 
@@ -70,10 +85,14 @@ The user names a workspace by its URI, a name for the product and a method
 release. Set-up asks for nothing else.
 
 Where the workspace lies inside a git repository whose top folder is above it,
-set-up is refused before it writes anything. It names that repository, and
-says that the user may set the product up in a folder that is in no
-repository, or in the top folder of one. A workspace that is the top folder of
-a repository, or is in none, is set up. Set-up then:
+set-up says that the product lies inside a larger repository, and names that
+repository by its top folder (REQ-FLOW-001). Where that repository ignores the
+workspace's folder, set-up is refused before it writes anything. It names the
+repository, says that the repository ignores the folder, and says that the
+user may set the product up in a folder the repository does not ignore, in a
+folder that is in no repository, or in the top folder of one. A workspace that
+is in no repository, is the top folder of one, or lies inside one that does
+not ignore it, is set up. Set-up then:
 
 1. puts the workspace under git, if it is in no repository;
 2. installs the method release where the method keeps its releases, and
@@ -110,7 +129,8 @@ Laws:
   their places from it (REQ-GRAPH-003).
 - Run again on a workspace already set up, it changes nothing but the event
   log.
-- It writes only in the workspace, apart from step 2.
+- It writes only in the workspace, apart from step 2 and what git keeps of its
+  commit in a larger repository (REQ-FLOW-001).
 
 Acceptance:
 
@@ -118,13 +138,17 @@ Acceptance:
 - Scenario S1 runs with the settings as set-up wrote them.
 - An agent started in the workspace and asked in plain words to start a run
   does so with no other instruction.
-- Scenario S8 ends as it should.
-- Set-up in a folder that lies inside another git repository is refused,
-  names that repository, and leaves the folder and the repository as they
-  were.
+- Scenarios S8 and S13 end as they should.
+- Set-up in a folder that lies inside a larger git repository says so and
+  names that repository. Every file of the repository outside the folder,
+  what the user has not committed there and the repository's other branches
+  are as they were.
+- Set-up in a folder that a larger git repository ignores is refused, names
+  that repository, and leaves the folder and the repository as they were.
 
 From: product definition, "Set up"; intent, model, "in one workspace: the
-folder that holds the product being built", guard rails 2 and 4 and outcome 5.
+folder that holds the product being built", guard rails 2 and 4 and outcome 5;
+the user, in ticket 261123-001543-eae1.
 
 ### REQ-FLOW-003 A run
 
@@ -404,11 +428,13 @@ From: intent, model and guard rails 5 and 6.
 ### REQ-FLOW-008 Merging a ticket's work
 
 1. Main is taken into the ticket's branch at the start of each run on the
-   ticket, and again where main has moved by the time `done` says yes. Where
-   the ticket then no longer lies in the active lane, the run ends as stopped
-   and says so.
-2. When `done` says yes on a branch that holds all of main, the ticket moves
-   to the done lane on the branch, and the branch is merged into main.
+   ticket, and again where main has moved by the time `done` says yes. Main
+   that has moved only outside the workspace's folder is not taken in
+   (REQ-FLOW-001). Where the ticket then no longer lies in the active lane,
+   the run ends as stopped and says so.
+2. When `done` says yes on a branch that holds all of main under the
+   workspace's folder, the ticket moves to the done lane on the branch, and
+   the branch is merged into main.
 3. Where git cannot merge a file by itself, the run ends as stopped and names
    the file.
 
@@ -417,6 +443,9 @@ Laws:
 - Ticket files do not collide: each has a name of its own, and a branch moves
   no ticket but its own.
 - What a done ticket changed can be read from the history.
+- Inside a larger repository, a ticket's branch and its merge change no file
+  outside the workspace's folder: after the merge, each such file on main is
+  as main had it before.
 
 Acceptance:
 
@@ -426,9 +455,13 @@ Acceptance:
   missing.
 - A ticket the user edits on main while it is being built is merged with the
   edit in it.
+- Inside a larger repository, a file outside the workspace's folder is
+  changed and committed on main while a ticket is active. The next run does
+  not take main into the ticket's branch, and after the merge that file is on
+  main as the user committed it.
 
 From: product definition, "Each is built on a branch of its own and merged
-into main when its work is done".
+into main when its work is done"; the user, in ticket 261123-001543-eae1.
 
 ### REQ-FLOW-009 Several tickets at once
 

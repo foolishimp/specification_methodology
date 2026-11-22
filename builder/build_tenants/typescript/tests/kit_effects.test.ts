@@ -41,9 +41,9 @@ const repository = async (): Promise<string> => {
   return f
 }
 
-/** Commits the whole folder on `line`, as the commit flow does. Gives the commit, or undefined where nothing changed. */
+/** Commits the whole folder on `line`, as the commit flow does, with the commit's own index, where it needs one, kept outside the folder. Gives the commit, or undefined where nothing changed. */
 const commitAll = (f: string, line: string, message: string) =>
-  Lines.commit(f, line, message).pipe(Effect.map((c) => ("commit" in c ? c.commit : undefined)))
+  Lines.commit(f, join(folder(), "commit.index"), line, message).pipe(Effect.map((c) => ("commit" in c ? c.commit : undefined)))
 
 /** The identities at the assets' places, as `gather` asks for them, from an index of identities kept outside the folder. */
 const indexes = new Map<string, string>()

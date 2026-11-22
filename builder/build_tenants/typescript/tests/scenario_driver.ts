@@ -90,7 +90,7 @@ export function inForceAt(root: string): InForce {
     if (graph === undefined) throw new Error(`the graph of the workspace at ${root} does not read, so its sessions cannot be checked: ${why}`)
     const text = ["active", "completed"].map((lane) => {
       try {
-        return execFileSync("git", ["-C", root, "show", `${commit}:.ai-workspace/tickets/${lane}/${ticket}.md`], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] })
+        return execFileSync("git", ["-C", root, "show", `${commit}:./.ai-workspace/tickets/${lane}/${ticket}.md`], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] })
       } catch {
         return undefined
       }
@@ -202,11 +202,19 @@ export interface Running {
 }
 
 export class Workspace {
+  /** The temporary folder made for the workspace: its root, or the top of the larger repository it lies inside (S13). */
+  readonly top: string
   readonly root: string
   readonly env: NodeJS.ProcessEnv
-  /** `cli` is the built program's file, run by node; or, with `bin`, the installed command's name, found on the path. */
-  constructor(readonly cli: string, readonly bin?: string) {
-    this.root = temporary("stdo-builder-s-")
+  /**
+   * `cli` is the built program's file, run by node; or, with `bin`, the
+   * installed command's name, found on the path. `within` is the workspace's
+   * folder from the temporary folder's top, where the scenario puts it inside
+   * a larger repository there; none puts it at the top.
+   */
+  constructor(readonly cli: string, readonly bin?: string, readonly within: readonly string[] = []) {
+    this.top = temporary("stdo-builder-s-")
+    this.root = join(this.top, ...within)
     workspaces.push(this.root)
     this.env = environment(bin)
   }
@@ -261,7 +269,7 @@ export class Workspace {
   /** The tickets on main's board, by lane. */
   board(): { readonly backlog: string[]; readonly active: string[]; readonly done: string[] } {
     const lane = (name: string) =>
-      this.git(["ls-tree", "--name-only", `main:.ai-workspace/tickets/${name}/`]).split("\n").filter((l) => l.endsWith(".md")).map((l) => l.slice(0, -3))
+      this.git(["ls-tree", "--full-tree", "--name-only", `main:./.ai-workspace/tickets/${name}/`]).split("\n").filter((l) => l.endsWith(".md")).map((l) => l.slice(0, -3))
     const safe = (name: string) => {
       try {
         return lane(name)
@@ -272,7 +280,7 @@ export class Workspace {
     return { backlog: safe("backlog"), active: safe("active"), done: safe("completed") }
   }
   checkout(ticket: string, ...parts: string[]): string {
-    return this.path(".stdo-builder", "local", "checkouts", ticket, ...parts)
+    return this.path(".stdo-builder", "local", "checkouts", ticket, ...this.within, ...parts)
   }
 }
 

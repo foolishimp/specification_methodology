@@ -122,14 +122,16 @@ services, runs it and puts its ending in words. It reads and decides nothing
 itself.
 
 ```
-open     = read the folder >> decide(it is there, is the top of its repository, is set up, and is on a line) {
-             no → end refused }
+open     = read the folder >> decide(it is there, lies in a repository, is set up, and is on a line) {
+             no → end refused }   (the folder's place from the repository's top is read with it, D201)
 
 set-up   = read the method at the place the library gives >> decide(it is there) { no → fault }
            >> repeat(read the parent, measure = the path's length, bound = its depth)
              to the nearest folder that is there
            >> read the repository that folder lies in >> decide(where the folder lies) {
-             below its top → end refused, naming the repository
+             below its top → read whether the repository ignores the folder >> decide(it does) {
+                               yes → end refused, naming the repository
+                               no  → make the folder where it is not there >> set-up', naming the repository (D201) }
              in none       → make the folder >> make the repository >> set-up'
              its top       → set-up' }
 
@@ -179,14 +181,16 @@ build(t) = decide(outcome(held(t,
                another run holds t → end refused
                ended               → end }
 
-take-in(t) = decide(the user edited t on main) { yes → take t as main has it >> commit >> keep the reading, bound to no stretch (D174) }
-             >> merge main in >> decide(merged) {
-                  conflict → note(main taken in) >> end stopped
-                  refused  → end stopped
-                  yes      → note(main taken in) }
+take-in(t) = read the branch >> decide(it holds all of main under the folder) {
+               yes → note(main taken in, already held)
+               no  → decide(the user edited t on main) { yes → take t as main has it >> commit >> keep the reading, bound to no stretch (D174) }
+                     >> merge main in >> decide(merged) {
+                          conflict → note(main taken in) >> end stopped
+                          refused  → end stopped
+                          yes      → note(main taken in) }}
              >> read board >> decide(t lies in the active lane on main) { no → end stopped }
 
-round(t) = steps(⟦t⟧) >> read the branch >> decide(it holds all of main) {
+round(t) = steps(⟦t⟧) >> read the branch >> decide(it holds all of main under the folder) {
              no  → take-in(t) >> go round again
              yes → decide(t lies in the active lane of the branch) { yes → move it to done >> commit }
                    >> merge into main >> decide(merged) {
@@ -476,13 +480,14 @@ answer.
 | Every flow | A session's outcome and what it printed are decided on and kept, where L10 said a session's only result is the workspace | The page: L10 says where they go |
 | Every flow | A run's state carries where it is and where failed sessions' output is kept, beside its counts (D75, D81) | The page: L4 says what a `repeat` carries |
 | `ticket`, `run` | A ticket's name and a run's id are made from the clock (D35). The simplest ticket's text holds the clock's `written` value, and its name takes the identity of that text (D59). So the clock orders tickets by name and reaches one content identity, where L9 and C16 said it entered no identity and no decision but a deadline | The page: L9 and C16 name both |
-| Every command | The library finds the workspace, and refuses where there is none, where it is not set up at the top of its repository, or where it is on no line. It refuses an answer where the graph is not `well_formed` and a ticket with no words, and reads the method set-up installs. These are decisions on what was read, made outside C17, and no term had them | Both. The page writes them as `open` and as branches of `answer`, `ticket` and `set-up`. The code moves them into `src/flows/`, and the library keeps only what section 5 gives it |
+| Every command | The library finds the workspace, and refuses where there is none, where it is not set up in a repository, or where it is on no line. It refuses an answer where the graph is not `well_formed` and a ticket with no words, and reads the method set-up installs. These are decisions on what was read, made outside C17, and no term had them | Both. The page writes them as `open` and as branches of `answer`, `ticket` and `set-up`. The code moves them into `src/flows/`, and the library keeps only what section 5 gives it |
 | `set-up` | The nearest folder there is is found first; a folder on no line is a fault; the first ticket is written after the framework files; an agent file is added to, not only created. The term noted the commit before `note(set-up)`; the code notes set-up first | The page |
 | `run` | Main is not committed while another run holds a ticket (D57), and a merge left unresolved there refuses the run (D47) | The page |
 | `run` | `take_up` reads main's snapshot only where nothing else gives a ticket (D38); the simplest ticket is committed | The page |
 | `run` | A fault ends the run as refused, or stopped where a step has started (D75); no combinator expressed it. The term written for it left `open`, `run started` and the `run ended` of an ending that met no fault outside every `outcome`; the code followed it, and a fault there gave exit 4 | The page and D75. K6 reads an effect term's outcome, and `run` decides on the outcome of each (section 5). For a fault in writing `run ended`, D75 is corrected: the run keeps the ending it reached, as L5 asks, and its words say that the log could not be written. D75 gave the fault ending there, stopped at the last vector or refused, as the code did before the calculus build. Everywhere else the term is corrected towards D75. The code is corrected to follow the term |
 | `build` | It makes the checkout, stops on a merge left unresolved, takes main in again where main moved by the time `done` says yes, and stops where the ticket left the active lane (D47, D48; REQ-FLOW-008) | The page |
 | `build` | A run held by another is refused | The page |
+| `take-in`, `round` | The term merged main in whatever main had changed. The code first asks whether the branch holds all of main under the workspace's folder, and where it does, notes `already held` and merges nothing, so main moved only outside the folder is not taken in (REQ-FLOW-008 step 1, D201) | The page |
 | `build` | The round that takes main in again reads no limit of the run. A run whose round goes again with no session passes the minutes the settings set (REQ-PARAM-003) | The code: the round is bounded by the run's limit of minutes, read before it goes again (section 5). L6 holds for it |
 | `steps` | Its `repeat` carried neither the bound nor the measure the term named. It ended only through `vector`'s decisions and the limits `session` reads, and a round that closes a vector spends no attempt | Both. The term leaves the measure out (K7) and names the bound `rounds(w)`. The code gives the `repeat` of `steps` that bound, so L6 holds for it |
 | `vector` | Inner terms run inside a step, as parts of its work, not in its place (D65); a failed session is tried again by the bound alone (D51) | The page; K7's measure may be left out |

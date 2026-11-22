@@ -154,11 +154,12 @@ export const setup = (workspace: string, options: SetupOptions): Promise<Said<Se
       if ("refused" in done) {
         return {
           exitCode: 2,
-          words: `Set-up is refused: ${done.refused.folder} lies inside the git repository at ${done.refused.top}. Set the product up in a folder that is in no git repository, or in the top folder of one.`
+          words: `Set-up is refused: ${done.refused.folder} lies inside the git repository at ${done.refused.top}, and that repository ignores it. Set the product up in a folder the repository does not ignore, in a folder that is in no git repository, or in the top folder of one.`
         }
       }
       const lines = [
         `Set up ${options.name} in ${done.root}.`,
+        ...(done.inside === undefined ? [] : [`The product lies inside a larger git repository, at ${done.inside}. The framework's commits, checkouts and merges concern only the files under ${done.root}; the repository's other files, what is not committed outside the folder and its other branches are left as they are.`]),
         done.wrote.length === 0 ? "It wrote nothing: the workspace was already set up." : `It wrote: ${done.wrote.join(", ")}.`,
         ...(done.there.length === 0 ? [] : [`These were there already and were left as they are: ${done.there.join(", ")}.`]),
         "installed" in done.method
@@ -299,13 +300,13 @@ export const answer = (workspace: string, says: "yes" | "no", options: AnswerOpt
 
 // ---- Where the work stands
 
-const ticketWords = (t: TicketStands): string => {
+const ticketWords = (within: string) => (t: TicketStands): string => {
   const waits = t.waits === undefined
     ? ""
     : t.waits.on === "answer"
     ? `, waits for your answer on ${t.waits.vector}`
     : t.waits.on === "held up"
-    ? `, held up at ${t.waits.vector}: ${t.waits.checks.join(", ")} did not pass${t.waits.found === undefined ? "" : `; what was found is at ${seenFrom(t.lane === "active" ? t.name : undefined, t.waits.found)}`}`
+    ? `, held up at ${t.waits.vector}: ${t.waits.checks.join(", ")} did not pass${t.waits.found === undefined ? "" : `; what was found is at ${seenFrom(t.lane === "active" ? t.name : undefined, t.waits.found, within)}`}`
     : t.waits.on === "work"
     ? `, to be built at ${t.waits.vector}`
     : t.waits.on === "induction"
@@ -334,7 +335,7 @@ export const show = (workspace: string): Promise<Said<Standing>> =>
     if ("refused" in got) return { exitCode: 2, words: notWellFormed(got.refused, method) }
     const lines = [
       got.tickets.length === 0 ? "No ticket is on the board." : "The tickets:",
-      ...got.tickets.map(ticketWords),
+      ...got.tickets.map(ticketWords(got.within ?? "")),
       ...(got.withdrawn.length === 0 ? [] : [`Withdrawn: ${got.withdrawn.join(", ")}.`]),
       got.log === "found" ? `The event log is at ${PLACES.log}.` : "The event log was not found."
     ]

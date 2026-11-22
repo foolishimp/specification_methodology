@@ -66,7 +66,7 @@ export interface Here {
  * ticket lies in the active lane.
  */
 export const hereOf = (ws: Workspace, ticket: string): Flow<Here> => {
-  const folder = checkoutOf(ws.root, ticket)
+  const folder = checkoutOf(ws.root, ticket, ws.within)
   return decide(boardOf(folder), (board): Flow<Here> => {
     const lane = laneOfTicket(board, ticket) ?? "active"
     return end({ folder, line: lineOf(ticket), ticket: ticketPath(lane, ticket), name: ticket, ...(lane === "active" ? {} : { onMain: ticketPath("active", ticket) }) })

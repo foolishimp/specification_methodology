@@ -10,8 +10,10 @@ named inputs, and the output they determine. Three laws hold for every one:
 - The same inputs give the same output.
 - It calls no language model.
 - It reads nothing but its inputs. "Workspace" as an input means the workspace
-  as it is now: for work on a ticket, the ticket's checkout (REQ-FLOW-004).
-  Only `stands` reads the event log.
+  as it is now: for work on a ticket, the workspace as the ticket's checkout
+  holds it (REQ-FLOW-004). Main and a branch, as inputs, are their files under
+  the workspace's folder, so main that has moved only outside the folder is
+  the same input (REQ-FLOW-001). Only `stands` reads the event log.
 
 A person working by hand from the same inputs reaches the same output. That is
 the test of each (REQ-VERIFY-004). The [flows](FLOWS.md) say when each is used.
@@ -19,7 +21,9 @@ the test of each (REQ-VERIFY-004). The [flows](FLOWS.md) say when each is used.
 ### REQ-ALG-001 `identity : {asset, workspace} → content identity`
 
 The identity git gives to the asset's content: of a file, or of a folder and
-all it holds. Files that git is set to ignore are no part of an asset.
+all it holds. Files that git is set to ignore are no part of an asset. Only
+files under the workspace's folder are part of one, each at its place from
+that folder, as the graph and the definition file name places (REQ-FLOW-001).
 
 Laws:
 
@@ -31,8 +35,12 @@ Acceptance:
 
 - A file changed by one byte has another identity. Changed back, it has the
   first again.
+- Inside a larger repository, files outside the workspace's folder are
+  changed, among them one at an asset's place from the repository's top: no
+  asset's identity changes.
 
-From: product definition, the term "Content identity"; intent, guard rail 5.
+From: product definition, the term "Content identity"; intent, guard rail 5;
+the user, in ticket 261123-001543-eae1.
 
 ### REQ-ALG-002 `well_formed : {graph, registry} → yes, or the reasons`
 
@@ -366,8 +374,12 @@ Acceptance:
 - With the limit at one, a second ticket waits and is built after the first.
 - No ticket waits, and a file that is part of no asset is changed by hand so
   that a test fails. The run writes the simplest ticket and works under it.
+- Inside a larger repository, no ticket waits and `done` says yes on main. A
+  file outside the workspace's folder is changed and committed on main:
+  `take_up` gives none.
 
-From: product definition, "Ask" and the term "Ticket".
+From: product definition, "Ask" and the term "Ticket"; the user, in ticket
+261123-001543-eae1.
 
 ### REQ-ALG-011 `done : {graph, workspace} → yes, or the vectors and checks that say no`
 
@@ -432,9 +444,12 @@ Acceptance:
   given as `0.33 USD`, and the ticket's sum as `1.00 USD`.
 - After the code in an active ticket's checkout is deleted, it gives what the
   ticket waits on as the last run found it, at the time of that run's reading.
+- Inside a larger repository, a file changed outside the workspace's folder,
+  on main or on a ticket's branch, is named for no ticket and adds to no
+  count of lines.
 
-From: product definition, "Show"; intent, outcome 5; the user, in ticket
-261122-232152-1198.
+From: product definition, "Show"; intent, outcome 5; the user, in tickets
+261122-232152-1198 and 261123-001543-eae1.
 
 ### REQ-ALG-013 `collides : {branch, main, graph} → assets`
 

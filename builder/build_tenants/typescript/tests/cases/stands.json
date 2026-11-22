@@ -468,6 +468,7 @@
     }
   ],
   "elsewhere": [
+    {"covers": ["REQ-ALG-012 acceptance 7"], "in": "setup_inside_repository.scenario.test.ts", "says": "In S13, files changed outside the workspace's folder on main are named for no ticket by show, and the code's count of lines is that of the folder's file alone. A second workspace inside a larger repository has the user commit files outside the folder on the active ticket's branch, one at the code's place from the repository's top: show, read while the ticket is active, names neither, and the code's count of lines is that of the folder's file alone."},
     {
       "covers": ["REQ-ALG-012 acceptance 6"],
       "in": "show_runs_no_check.scenario.test.ts",

@@ -18,10 +18,11 @@
  * (REQ-FLOW-010, D197).
  *
  * Every command but set-up begins with `open`: the folder the user named is
- * there, is the top of its repository, is set up, and is on a line
+ * there, lies in a repository, at its top or below it (D201), is set up, and
+ * is on a line
  * (design, CALCULUS.md section 5).
  *
- * @uses C14 C5 C6 C3 C4 C13 C16 C17 H5
+ * @uses C14 C5 C6 C3 C4 C13 C16 C17 H5 H1
  * @is REQ-FLOW-001 REQ-FLOW-002 REQ-FLOW-004 REQ-FLOW-007 REQ-FLOW-010 REQ-INTERFACE-002 REQ-ALG-012
  */
 import { decide, each, end, sequence, using } from "../kit/calculus.js"
@@ -29,6 +30,7 @@ import { now } from "../kit/clock.js"
 import { fieldsOf } from "../kit/field_lines.js"
 import { anything, count, list, literal, names, oneOf, optional, read, record, text, write, writeLine } from "../kit/lossless_encoding.js"
 import { namedPlaces, pathsOf, type Node, type Vector } from "../graph/terms.js"
+import { covers } from "../kit/place_containment.js"
 import { nodesOf, vectorsOf } from "../graph/walk.js"
 import { writeDeclaration } from "../graph/written.js"
 import { declaration, type Board, type CheckResult, type Given, type Recorded, type Snapshot, type TicketOnBoard, type VectorFacts } from "../algorithms/facts.js"
@@ -61,6 +63,8 @@ export const PLACES = {
   printed: `${LOCAL}/printed`,
   holds: `${LOCAL}/holds`,
   index: `${LOCAL}/identity.index`,
+  /** Where a commit that cannot stage in the folder's own index stages, in the folder committed (C13, D201). */
+  commitIndex: `${LOCAL}/commit.index`,
   checkouts: `${LOCAL}/checkouts`,
   agentFiles: ["AGENTS.md", "CLAUDE.md"],
   lanes: {
@@ -84,11 +88,18 @@ export const at = (folder: string, path: string): string => `${folder}/${path}`
 export const LINES = "stdo"
 /** A ticket's branch, and where its checkout is. */
 export const lineOf = (ticket: string): string => `${LINES}/${ticket}`
-/** Where a ticket's checkout lies in the workspace's own folder: the path the user opens it by. */
-export const checkoutPlace = (ticket: string): string => `${PLACES.checkouts}/${ticket}`
-export const checkoutOf = (root: string, ticket: string): string => at(root, checkoutPlace(ticket))
+/** Where git makes a ticket's checkout in the workspace's own folder. */
+export const checkoutTop = (ticket: string): string => `${PLACES.checkouts}/${ticket}`
+/**
+ * Where the workspace lies in a ticket's checkout, from the workspace's own
+ * folder: the path the user opens it by. `within` is the workspace's folder
+ * from the top of its repository, empty at the top; the checkout holds that
+ * folder alone, at that place in it (D201).
+ */
+export const checkoutPlace = (ticket: string, within: string): string => `${checkoutTop(ticket)}${within === "" ? "" : `/${within}`}`
+export const checkoutOf = (root: string, ticket: string, within: string): string => at(root, checkoutPlace(ticket, within))
 /** A path of a ticket's checkout as the user opens it from the workspace's folder; a path of main's, where there is no ticket, as it is. */
-export const seenFrom = (ticket: string | undefined, path: string): string => (ticket === undefined ? path : `${checkoutPlace(ticket)}/${path}`)
+export const seenFrom = (ticket: string | undefined, path: string, within: string): string => (ticket === undefined ? path : `${checkoutPlace(ticket, within)}/${path}`)
 export const ticketPath = (lane: Lane, ticket: string): string => `${PLACES.lanes[lane]}/${ticket}.md`
 export const holdOf = (root: string, ticket: string): string => at(root, `${PLACES.holds}/${ticket}`)
 /** Where an answer, and the identities a verdict was given on, are recorded at a node, or under the first vector's own name (D164). */
@@ -392,6 +403,8 @@ export interface Workspace {
   readonly root: string
   /** The name of main's line of work. */
   readonly main: string
+  /** The workspace's folder from the top of the git repository it lies in, empty where it is the top (REQ-FLOW-001, D201). */
+  readonly within: string
   readonly settings: Settings
   readonly graph: WellFormed
   /**
@@ -405,18 +418,19 @@ export interface Workspace {
   readonly release?: Release
 }
 
-/** Why a command is refused before anything else: the folder is not there, is not set up at the top of its repository, or is on no line. */
+/** Why a command is refused before anything else: the folder is not there, is not set up in a repository, or is on no line. */
 export type Opened =
-  | { readonly root: string; readonly main: string }
+  | { readonly root: string; readonly main: string; readonly within: string }
   | { readonly refused: "absent" | "not set up" | "no line"; readonly folder: string }
 
 const refusedAt = (refused: "absent" | "not set up" | "no line", folder: string): Opened => ({ refused, folder })
 
 /**
  * `open` (design, CALCULUS.md section 5): reads the folder the user named and
- * decides whether it is there, is the top of its repository, is set up, and is
- * on a line. It gives the folder with every link followed and the line it is
- * on, or why it is refused.
+ * decides whether it is there, lies in a repository, is set up, and is on a
+ * line. It gives the folder with every link followed, the line it is on and
+ * its place from the repository's top, or why it is refused. A folder below
+ * the top of a larger repository is a workspace where it is set up (D201).
  */
 export const open = (folder: string): Flow<Opened, Fault> =>
   using(Files, (files) =>
@@ -428,12 +442,13 @@ export const open = (folder: string): Flow<Opened, Fault> =>
             decide(git.topOf(root), (top) =>
               decide(top === undefined ? end(undefined) : files.real(top), (realTop) =>
                 decide(files.exists(at(root, PLACES.settings)), (setUp): Flow<Opened, Fault> =>
-                  realTop !== root || !setUp
+                  realTop === undefined || !covers(realTop, root) || !setUp
                     ? end(refusedAt("not set up", root))
-                    : decide(git.currentLine(root), (main) => end(main === undefined ? refusedAt("no line", root) : { root, main })))))))))
+                    : decide(git.currentLine(root), (main) =>
+                      end(main === undefined ? refusedAt("no line", root) : { root, main, within: realTop === root ? "" : root.slice(realTop.length + 1) })))))))))
 
 /** The settings and the governing graph as main has them, with the identity of what each node declares of itself (D168), or why they cannot be used. */
-export const openWorkspace = (root: string, main: string): Flow<Workspace | { readonly refused: readonly Reason[] }, Fault> =>
+export const openWorkspace = (root: string, main: string, within: string): Flow<Workspace | { readonly refused: readonly Reason[] }, Fault> =>
   using(Files, (files) =>
     decide(each([PLACES.settings, PLACES.graph, PLACES.registry], (place) => files.read(at(root, place))), ([settingsText, graphText, registryText]): Flow<Workspace | { readonly refused: readonly Reason[] }, Fault> => {
       if (settingsText === undefined || graphText === undefined || registryText === undefined) {
@@ -450,7 +465,7 @@ export const openWorkspace = (root: string, main: string): Flow<Workspace | { re
         const graph = verdict.yes
         return using(Git, (git) =>
           decide(each(declarationsOf(graph), ([key, written]) => decide(git.identityOfText(root, written), (id) => end([key, id] as const))), (declared) =>
-            end({ root, main, settings: settings.value, graph, declared: new Map(declared), ...(release === undefined ? {} : { release }) })))
+            end({ root, main, within, settings: settings.value, graph, declared: new Map(declared), ...(release === undefined ? {} : { release }) })))
       })
     }))
 

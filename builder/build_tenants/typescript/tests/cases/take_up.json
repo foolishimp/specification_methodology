@@ -161,5 +161,8 @@
       },
       "expect": { "take": "ticket", "name": "261119-s", "lane": "active" }
     }
+  ],
+  "elsewhere": [
+    {"covers": ["REQ-ALG-010 acceptance 3"], "in": "setup_inside_repository.scenario.test.ts", "says": "In S13, after the merge no ticket waits; a file outside the workspace's folder is changed and committed on main, and the run finds nothing to build."}
   ]
 }

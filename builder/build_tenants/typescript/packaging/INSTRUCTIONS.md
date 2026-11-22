@@ -45,10 +45,10 @@ stdo-builder setup <workspace> --name "<a name for the product>"
 ```
 
 The workspace is the folder that holds the product: an empty folder, or one
-that holds an existing system, which is left where it is. It is in no git
-repository, or it is the top folder of one: set-up in a folder below the top of
-another git repository is refused, and changes nothing. Set-up puts a folder in
-no repository under git, installs and verifies the method release, and writes:
+that holds an existing system, which is left where it is. It may be in no git
+repository, the top folder of one, or a folder inside a larger git repository.
+Set-up puts a folder in no repository under git, installs and verifies the
+method release, and writes:
 
 - the definition file, `stdo_<name>.json`, and
   `specification/REFERENCE_FRAME_BASIS.md`;
@@ -57,6 +57,36 @@ no repository under git, installs and verifies the method release, and writes:
   Builder builds the product (the one that set it up), and the method's graph;
 - a block of the product's commands in `AGENTS.md` and `CLAUDE.md`, so that an
   agent started in the folder can run them for you.
+
+### Inside a larger git repository
+
+Where the folder lies below the top of a larger git repository, set-up says so
+and names that repository by its top folder. The workspace is still the one
+folder. Everything the framework does for the product concerns only files under
+it: each file it writes, each commit and merge it makes and each identity it
+reads. It leaves every other file of the repository as it is, and what you have
+not committed or have staged elsewhere in it, and changes none of the
+repository's other branches.
+
+- Main is the branch the repository's own folder has checked out, whatever its
+  name. A ticket's branch is a branch of the repository, made from main and
+  merged into it.
+- A ticket's checkout, under `.stdo-builder/local/checkouts/<ticket>/`, holds
+  the folder alone, at its place from the repository's top: for a folder
+  `apps/product`, the ticket's workspace is
+  `.stdo-builder/local/checkouts/<ticket>/apps/product/`. The agent works there.
+- Where main has moved only outside the folder, nothing is taken into the
+  ticket's branch, and it is no change to the product.
+- A file you commit outside the folder on a ticket's branch stays on that
+  branch: the merge into main takes the folder alone, and outside it main keeps
+  its own files.
+- Git keeps the history, the branches and the record of each checkout where it
+  keeps them for the whole repository.
+- It needs git 2.38 or later.
+
+Where the repository ignores the folder, set-up is refused and changes nothing:
+set the product up in a folder the repository does not ignore, in a folder in
+no repository, or in the top folder of one.
 
 A file that is there already is left as it is. Set-up asks for nothing else.
 

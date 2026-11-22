@@ -121,6 +121,8 @@ export interface TicketStands {
 
 export interface Standing {
   readonly tickets: readonly TicketStands[]
+  /** The workspace's folder from the top of its repository, which `show` adds, so a path in a ticket's checkout is named where it is (D201). */
+  readonly within?: string
   readonly withdrawn: readonly string[]
   readonly log: "found" | "not found"
 }

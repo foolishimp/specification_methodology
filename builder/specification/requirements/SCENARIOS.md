@@ -155,3 +155,23 @@ Tests REQ-FLOW-009, which is deferred.
   The ticket's branch is still there. At each point, asked where the work
   stands, the framework gave the ticket's state: in the backlog, waiting for
   the user, withdrawn.
+
+## S13 A product inside a larger repository
+
+- Before: the product installed from its release, and a git repository with
+  files of its own and a second branch. Inside it, an empty folder that the
+  repository does not ignore. Outside the folder, one file is changed and not
+  committed, and another is changed and staged. The driver records the
+  content identity of every file of the repository outside the folder, and
+  the commit each branch is on.
+- The user: sets up a governed product in the folder and goes on as in S1.
+  While the ticket is being built, changes a file outside the folder by hand
+  and commits it on main.
+- At the end: set-up said that the product lies inside a larger repository,
+  and named it. Within the folder, the workspace is as S1 leaves it. Outside
+  the folder, every file is as the driver recorded it but the one the user
+  committed, which is on main as the user committed it. The two files the user
+  left uncommitted are still uncommitted, and the staged one is still staged.
+  The second branch is on the commit it was on. No commit the framework made
+  changes a file outside the folder. The ticket's branch is a branch of the
+  repository, merged into main.

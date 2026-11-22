@@ -55,7 +55,7 @@ import { gather, hereOf } from "./gather.js"
 import { mergeIntoMain, takeMainIn } from "./merge.js"
 import { faultEnding, minutesReached, steps, type Ending, type RunState } from "./step.js"
 import { move, writeSimplest } from "./ticket.js"
-import { at, boardOf, builds, checkoutOf, checkoutPlace, holdOf, laneOfTicket, lineOf, open, openWorkspace, PLACES, recordedIn, running, ticketPath, type Fault, type Opened, type Workspace } from "./workspace.js"
+import { at, boardOf, builds, checkoutOf, checkoutPlace, checkoutTop, holdOf, laneOfTicket, lineOf, open, openWorkspace, PLACES, recordedIn, running, ticketPath, type Fault, type Opened, type Workspace } from "./workspace.js"
 
 /** The limit on active tickets while REQ-FLOW-009 is not in force (REQ-PARAM-001). */
 const LIMIT = 1
@@ -127,12 +127,12 @@ const round = (b: Building, here: Parameters<typeof steps>[0]["here"]) => (state
 
 /** `build(t)`: the ticket held, pulled where it lies in the backlog, its checkout made, what an interrupted step left committed, main taken in, and the rounds. */
 const build = (ws: Workspace, ticket: string, lane: "active" | "backlog", run: string): Flow<Built, Fault> => {
-  const checkout = checkoutOf(ws.root, ticket)
+  const checkout = checkoutOf(ws.root, ticket, ws.within)
   const b: Building = { ws, ticket, run, checkout }
   const inHold: Flow<Built, Fault> = using(Git, (git) =>
     sequence(
       lane === "backlog" ? sequence(move(ws, ws.root, ticket, "backlog", "active", run), note(ws.root, { event: "ticket pulled", run, ticket })) : end(undefined),
-      git.checkoutOf(ws.root, lineOf(ticket), ws.main, checkout),
+      git.checkoutOf(ws.root, lineOf(ticket), ws.main, at(ws.root, checkoutTop(ticket))),
       // What an interrupted step left in the checkout is the result of that step: it is committed, not changed.
       // A merge git could not make is the user's to resolve: the run stays stopped, and commits nothing, until they have.
       decide(commitOf({ folder: checkout, line: lineOf(ticket) }, "the result of an interrupted step"), (left): Flow<Built, Fault> => {
@@ -141,8 +141,8 @@ const build = (ws: Workspace, ticket: string, lane: "active" | "backlog", run: s
           return end(built({
             ending: "stopped",
             ticket,
-            why: `git could not merge ${unresolved.join(", ")}, and the merge is not resolved. Resolve ${unresolved.length === 1 ? "it" : "them"} in the ticket's checkout, ${checkoutPlace(ticket)}, and commit there`,
-            files: unresolved.map((f) => `${checkoutPlace(ticket)}/${f}`)
+            why: `git could not merge ${unresolved.join(", ")}, and the merge is not resolved. Resolve ${unresolved.length === 1 ? "it" : "them"} in the ticket's checkout, ${checkoutPlace(ticket, ws.within)}, and commit there`,
+            files: unresolved.map((f) => `${checkoutPlace(ticket, ws.within)}/${f}`)
           }))
         }
         return sequence(
@@ -178,12 +178,12 @@ const releaseRefused = (root: string, manifest: string): Flow<Ending | undefined
       })))
 
 /** `run'`: refused where the release recorded is not what is running; then main read and judged, what the user left on main committed where no run holds a ticket, the ticket taken up, and built. */
-const runOn = (root: string, main: string, named: string | undefined, run: string, manifest: string): Flow<Built, Fault> =>
-  decide(releaseRefused(root, manifest), (refused): Flow<Built, Fault> => refused !== undefined ? end(built(refused)) : runOnMain(root, main, named, run))
+const runOn = (root: string, main: string, within: string, named: string | undefined, run: string, manifest: string): Flow<Built, Fault> =>
+  decide(releaseRefused(root, manifest), (refused): Flow<Built, Fault> => refused !== undefined ? end(built(refused)) : runOnMain(root, main, within, named, run))
 
 /** `run'` past the release check: main read and judged, what the user left on main committed where no run holds a ticket, the ticket taken up, and built. */
-const runOnMain = (root: string, main: string, named: string | undefined, run: string): Flow<Built, Fault> =>
-  decide(openWorkspace(root, main), (opened): Flow<Built, Fault> => {
+const runOnMain = (root: string, main: string, within: string, named: string | undefined, run: string): Flow<Built, Fault> =>
+  decide(openWorkspace(root, main, within), (opened): Flow<Built, Fault> => {
     if ("refused" in opened) {
       return end(built({ ending: "refused", why: opened.refused.some((r) => r.where === ".stdo-builder") ? "not set up" : "not well formed", reasons: opened.refused }))
     }
@@ -257,7 +257,7 @@ export const run = (folder: string, named: string | undefined, manifest: string)
     if ("fault" in o) return end(refusedFor(folder, o.fault, false))
     const opened = o.value
     if ("refused" in opened) return end(opened)
-    const { root, main } = opened
+    const { root, main, within } = opened
     const runId = now().written
     const started: Flow<boolean, Fault> = decide(logFound(root), (found) =>
       sequence(
@@ -268,7 +268,7 @@ export const run = (folder: string, named: string | undefined, manifest: string)
       // A fault before `run started` is written ends the run as refused, and the log holds nothing of it.
       if ("fault" in s) return end(refusedFor(root, s.fault, false))
       const logStarted = s.value
-      return decide(outcome(runOn(root, main, named, runId, manifest)), (r): Flow<RunGiven> =>
+      return decide(outcome(runOn(root, main, within, named, runId, manifest)), (r): Flow<RunGiven> =>
         "fault" in r
           // A fault met outside every repeat ends the run as refused; where it is in writing the log, the log holds nothing of it.
           ? r.fault._tag === "LogRefused" ? end(refusedFor(root, r.fault, logStarted)) : closing(root, runId, refusedFor(root, r.fault, logStarted))

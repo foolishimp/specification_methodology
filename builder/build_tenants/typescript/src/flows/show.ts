@@ -34,7 +34,7 @@ type View = readonly [string, TicketView]
 /** `open`, then main judged `well_formed`, then `then` on the workspace. */
 const opening = <A>(folder: string, then: (ws: Workspace) => Flow<A, Fault>): Flow<A | OpenRefused | { readonly refused: readonly Reason[] }, Fault> =>
   decide(open(folder), (opened): Flow<A | OpenRefused | { readonly refused: readonly Reason[] }, Fault> =>
-    "refused" in opened ? end(opened) : decide(openWorkspace(opened.root, opened.main), (ws): Flow<A | { readonly refused: readonly Reason[] }, Fault> => ("refused" in ws ? end(ws) : then(ws))))
+    "refused" in opened ? end(opened) : decide(openWorkspace(opened.root, opened.main, opened.within), (ws): Flow<A | { readonly refused: readonly Reason[] }, Fault> => ("refused" in ws ? end(ws) : then(ws))))
 
 export const show = (folder: string): Flow<Standing | OpenRefused | { readonly refused: readonly Reason[] }, Fault> =>
   opening(folder, (ws): Flow<Standing, Fault> => {
@@ -46,7 +46,7 @@ export const show = (folder: string): Flow<Standing | OpenRefused | { readonly r
             decide(git.linesNamed(root, [LINES]), (lines) => {
               const branches = lines.filter((b) => b.startsWith(PREFIX)).map((b) => b.slice(PREFIX.length))
               const active = each(board.active, (t): Flow<View, Fault> => {
-                const checkout = checkoutOf(root, t.name)
+                const checkout = checkoutOf(root, t.name, ws.within)
                 return decide(branches.includes(t.name) ? files.exists(checkout) : end(false), (has) =>
                   decide(has ? recordIn(checkout) : end(undefined), (reading) =>
                     decide(has ? git.changedLines(root, `${main}...${lineOf(t.name)}`) : end([]), (changes) =>
@@ -61,7 +61,7 @@ export const show = (folder: string): Flow<Standing | OpenRefused | { readonly r
                       return decide(merge === undefined || first === undefined ? end([]) : git.changedLines(root, first, merge.commit), (changes) => end<View>([t.name, { changes }]))
                     })), (doneViews) =>
                     decide(log.fold(logOf(root), startOfLog(), logStep), (logged) =>
-                      end(stands({ graph: ws.graph, board, branches, views: new Map<string, TicketView>([...activeViews, ...doneViews]), ...(logged === undefined ? {} : { log: logged }) }))))))
+                      end({ ...stands({ graph: ws.graph, board, branches, views: new Map<string, TicketView>([...activeViews, ...doneViews]), ...(logged === undefined ? {} : { log: logged }) }), within: ws.within })))))
             })))))
   })
 

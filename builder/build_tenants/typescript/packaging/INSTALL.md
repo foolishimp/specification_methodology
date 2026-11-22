@@ -4,8 +4,9 @@ This folder is one release of STDO Builder, `stdo-builder-<version>`. Its
 release note, `RELEASE_NOTE.md`, gives the version and what it ships.
 
 To install it you need Node.js 24 or later on your PATH. To use it you also
-need git, the method's release manager `stdo`, and an LLM agent that runs from
-the command line, as `INSTRUCTIONS.md` says.
+need git 2.31 or later (2.38 or later for a product inside a larger git
+repository), the method's release manager `stdo`, and an LLM agent that runs
+from the command line, as `INSTRUCTIONS.md` says.
 
 Install it into a folder of your choice, from this folder:
 

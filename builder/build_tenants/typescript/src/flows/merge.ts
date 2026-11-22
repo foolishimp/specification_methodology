@@ -1,7 +1,9 @@
 /**
  * Merging a ticket's work (REQ-FLOW-008), by git's three-way merge (C13).
  * Main is taken into the ticket's branch at the start of each run on it, and
- * again where main has moved by the time `done` says yes. When `done` says yes
+ * again where main has moved by the time `done` says yes. Main that has moved
+ * only outside the workspace's folder is held already, and is not taken in
+ * (D201). When `done` says yes
  * on a branch that holds all of main, the ticket moves to the done lane on the
  * branch and the branch is merged into main. Where git cannot merge a file by
  * itself, the merge is left as git leaves it and the run stops, naming the
@@ -49,7 +51,8 @@ export const takeMainIn = (ws: Workspace, checkout: string, ticket: string, run:
         commit === undefined ? end(undefined) : note(ws.root, { event: "commit made", run, ticket, commit, why: "the user edited the active ticket on main" })),
       unbound
     )
-    return decide(edited, (yes) =>
+    const already: Flow<Taken, Fault> = sequence(note(ws.root, { event: "main taken in", run, ticket, result: "already held", files: [] }), end({ taken: "yes" as const }))
+    return decide(git.holdsAll(checkout, ws.main), (holds): Flow<Taken, Fault> => holds ? already : decide(edited, (yes) =>
       sequence(
         yes ? takeTicket : end(undefined),
         decide(git.merge(checkout, lineOf(ticket), ws.main, `merge ${ws.main} into ${lineOf(ticket)}`, true), (m): Flow<Taken, Fault> => {
@@ -57,26 +60,26 @@ export const takeMainIn = (ws: Workspace, checkout: string, ticket: string, run:
             return sequence(
               note(ws.root, { event: "main taken in", run, ticket, result: "conflict", files: m.files }),
               end({
-                stopped: `git could not merge ${m.files.join(", ")} by itself when main was taken into the ticket's branch. Resolve ${m.files.length === 1 ? "it" : "them"} in the ticket's checkout, ${checkoutPlace(ticket)}, and commit there`,
-                files: m.files.map((f) => `${checkoutPlace(ticket)}/${f}`)
+                stopped: `git could not merge ${m.files.join(", ")} by itself when main was taken into the ticket's branch. Resolve ${m.files.length === 1 ? "it" : "them"} in the ticket's checkout, ${checkoutPlace(ticket, ws.within)}, and commit there`,
+                files: m.files.map((f) => `${checkoutPlace(ticket, ws.within)}/${f}`)
               })
             )
           }
           if (m.merged === "refused") return end({ stopped: `git would not take main into the ticket's branch: ${m.why}` })
           return sequence(note(ws.root, { event: "main taken in", run, ticket, result: m.changed ? "merged" : "already held", files: [] }), end({ taken: "yes" as const }))
         })
-      ))
+      )))
   })
 
 export type Merged = { readonly merged: string } | { readonly stopped: string; readonly files?: readonly string[] }
 
-/** Moves the ticket to the done lane on its branch and merges the branch into main. */
+/** Moves the ticket to the done lane on its branch and merges the branch into main, leaving what the user has not committed outside what the merge changes as it is (D201). */
 export const mergeIntoMain = (ws: Workspace, checkout: string, ticket: string, run: string): Flow<Merged, Fault> =>
   using(Git, (git) =>
     sequence(
       // A run stopped after this move, or main returned to a commit before the merge, leaves the ticket done on the branch already.
       decide(boardOf(checkout), (board) => (laneOfTicket(board, ticket) === "active" ? move(ws, checkout, ticket, "active", "done", run) : end(undefined))),
-      decide(git.merge(ws.root, ws.main, lineOf(ticket), `merge ${lineOf(ticket)}: ${ticket} is done`, false), (m): Flow<Merged, Fault> => {
+      decide(git.mergeInto(ws.root, ws.main, lineOf(ticket), `merge ${lineOf(ticket)}: ${ticket} is done`), (m): Flow<Merged, Fault> => {
         if (m.merged === "conflict") return end({ stopped: `git could not merge ${m.files.join(", ")} by itself into main`, files: m.files })
         if (m.merged === "refused") return end({ stopped: `git would not merge the ticket's branch into main: ${m.why}` })
         return decide(git.tipOf(ws.root, "HEAD"), (tip) => sequence(note(ws.root, { event: "ticket merged", run, ticket, commit: tip ?? "" }), end({ merged: tip ?? "" })))
