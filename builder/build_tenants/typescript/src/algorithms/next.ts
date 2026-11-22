@@ -5,7 +5,10 @@
  * respects the edges: each vector comes after those that write what it rests
  * on, so what it rests on is accepted once every vector before it is closed
  * (REQ-METHOD-006). While the first vector for a ticket is open, it is next
- * before any other.
+ * before any other. So no vector is next before every node it rests on is
+ * accepted as it stands, the user's decisions the graph declares there among
+ * them: in the method's graph, the design is never next before the user has
+ * accepted the requirements (REQ-METHOD-003, D189).
  *
  * Which vectors take part in the work on a ticket is read here too: those the
  * term in force denotes, beside the first vector for a ticket. The term in
@@ -14,7 +17,7 @@
  * (REQ-ALG-006, REQ-METHOD-006).
  *
  * @uses C3
- * @is REQ-ALG-006
+ * @is REQ-ALG-006 REQ-METHOD-003
  */
 import type { Vector, Workflow } from "../graph/terms.js"
 import type { Snapshot } from "./facts.js"

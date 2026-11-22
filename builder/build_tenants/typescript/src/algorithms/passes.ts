@@ -5,7 +5,8 @@
  * rests on is accepted. So where it says yes, every node it writes is accepted
  * (CALCULUS T6). A verdict or an answer stands only where `since` finds
  * nothing it was given on that differs now (C2); otherwise it counts as
- * absent. A verdict that says the evaluation cannot judge gives cannot (D90).
+ * absent: requirements changed after the user's yes are not accepted
+ * (REQ-METHOD-003). A verdict that says the evaluation cannot judge gives cannot (D90).
  * A check is done where `counts` says, and one not done gives cannot and says
  * so (CALCULUS L3; D18).
  *
@@ -27,7 +28,7 @@
  * session may change nothing but the entry's place (REQ-FLOW-004).
  *
  * @uses C2 C3 C5 C6 C7 C14
- * @is REQ-ALG-004 REQ-METHOD-006 REQ-FLOW-004
+ * @is REQ-ALG-004 REQ-METHOD-006 REQ-FLOW-004 REQ-METHOD-003
  */
 import { difference, paths } from "../kit/map_difference.js"
 import { all, type Tri } from "../kit/three_valued.js"

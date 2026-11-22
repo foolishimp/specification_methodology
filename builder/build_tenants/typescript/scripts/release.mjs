@@ -12,7 +12,8 @@
 //   install.sh         the one command: sh install.sh <folder>
 //   INSTRUCTIONS.md    how to install, set up, write a ticket, run, answer, show
 //   RELEASE.json       the release's name, version and the commit it was built from
-//   lib/               the program: src/ (built), package.json, node_modules/ (runtime only)
+//   lib/               the library and the program: src/ (built), package.json, node_modules/ (runtime only);
+//                      package.json names the library as its entry and the program as its bin
 
 import { execFileSync } from "node:child_process"
 import { chmodSync, cpSync, existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, readlinkSync, realpathSync, renameSync, rmSync, writeFileSync } from "node:fs"
@@ -44,6 +45,8 @@ writeFileSync(join(lib, "package.json"), `${JSON.stringify({
   private: true,
   type: "module",
   engines: pkg.engines,
+  // The library is the release's entry, so an application imports it by the product's name (REQ-INTERFACE-001, D190).
+  exports: { ".": "./src/library/library.js" },
   bin: { "stdo-builder": "src/programs/cli.js" },
   dependencies: pkg.dependencies
 }, null, 2)}\n`)

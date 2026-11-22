@@ -223,3 +223,36 @@ A step and kind with no folder is a session that cannot be started.
 
 0: done, or waiting for your answer. 1: stopped. 2: refused, or the command
 was not given what it needs. 4: the workspace could not be read or written.
+
+## Use it as a library
+
+The command `stdo-builder` is a thin program over a library, which the
+release carries and names as its entry. An application of your own may hold
+the library instead of running the command. Make the installed folder,
+`<folder>/lib/stdo-builder/<release>`, a dependency of your application under
+the name `stdo-builder`, for example as `node_modules/stdo-builder`, and
+import it:
+
+```
+import { setup, ticket, run, answer, show, registry } from "stdo-builder"
+
+const said = await setup("<workspace>", { name: "<a name for the product>" })
+console.log(said.words)
+```
+
+There is one function for each command. Each names the workspace by its path
+or a `file:` URI, and gives a promise of `{ exitCode, words, result }`: the
+exit code the command gives, what it prints, and the same result as data.
+
+- `setup(workspace, { name, release })`: set up a product. `release` is the
+  method release, `{ uri, manifest }`; where it is not given, `RELEASE`, also
+  exported, is used.
+- `ticket(workspace, words)`: write a ticket in your own words.
+- `run(workspace, { ticket, standIn })`: start a run. `ticket` names the
+  ticket to work on; `standIn` is a fixtures folder, as `--stand-in` gives.
+- `answer(workspace, "yes" | "no", { reason, ticket })`: answer the question
+  a run waits on.
+- `show(workspace)`: where the work stands.
+- `registry(workspace)`: list the registry.
+
+Each gives the same result as the command, on the same workspace.

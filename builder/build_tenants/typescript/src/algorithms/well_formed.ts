@@ -11,14 +11,16 @@
  * on that it does not write (`restsOn`). A vector records its verdict and its
  * answer at each node it writes that declares them, so it declares an
  * evaluation or a decision only where a node it writes declares one, and a
- * vector of the governing graph declares each that a node it writes declares.
+ * vector of the governing graph declares each that a node it writes declares:
+ * in the method's graph, whose nodes of the specification each declare the
+ * user's decision, each vector that writes one ends in it (REQ-METHOD-003).
  * Entries compose exactly where each rests on nodes written before it or held
  * at the start, and none writes a node twice. Where no term gives an order, as
  * in an inner workflow, the edges give one (C7) (REQ-METHOD-006; CALCULUS.md
  * section 10).
  *
  * @uses C5 C6 C7 C14
- * @is REQ-ALG-002
+ * @is REQ-ALG-002 REQ-METHOD-003
  */
 import { needed, ordered, type Dependencies } from "../kit/dependency_order.js"
 import type { Registry } from "../graph/registry.js"

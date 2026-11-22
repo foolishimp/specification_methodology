@@ -47,7 +47,13 @@ const env = {
   GIT_TERMINAL_PROMPT: "0",
   GIT_EDITOR: "true"
 }
-const settings = ["-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null"]
+/**
+ * Git starts no upkeep of its own after a merge, either: that runs detached,
+ * past the child's return and its deadline (C12), and at 100,000 files
+ * (REQ-PARAM-001) it is still writing in the workspace when the command has
+ * ended. The user's own git commands keep the repository as its settings say.
+ */
+const settings = ["-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null", "-c", "gc.auto=0", "-c", "maintenance.auto=false"]
 
 type Returned = Extract<Outcome, { outcome: "returned" }>
 type Env = Readonly<Record<string, string>>
@@ -68,6 +74,26 @@ const must = (folder: string, args: readonly string[], extra: Env = {}): Effect.
   )
 
 const parts = (output: string): readonly string[] => output.split("\0").filter((p) => p !== "")
+
+/** The most bytes of paths one call of git is given, well within what a system lets one command line hold. */
+const PATH_BYTES = 64 * 1024
+
+/** The paths in groups, each within PATH_BYTES, in their order: a commit may change every file of a workspace of 100,000 (REQ-PARAM-001). */
+const inGroups = (paths: readonly string[]): readonly (readonly string[])[] => {
+  const groups: string[][] = []
+  let bytes = PATH_BYTES
+  for (const path of paths) {
+    // A UTF-16 unit of a path is at most three bytes on the command line.
+    const size = 3 * path.length + 1
+    if (bytes + size > PATH_BYTES) {
+      groups.push([])
+      bytes = 0
+    }
+    groups[groups.length - 1]?.push(path)
+    bytes += size
+  }
+  return groups
+}
 
 /**
  * The top folder of the repository the folder lies in, as git gives it; none
@@ -140,7 +166,8 @@ export const commit = (folder: string, line: string, message: string, paths?: re
     yield* must(folder, ["add", "-A", ...only], index)
     const tree = (yield* must(folder, ["write-tree"], index)).trim()
     const changed = parts(yield* must(folder, head === undefined ? ["ls-tree", "-r", "-z", "--name-only", tree] : ["diff-tree", "-r", "-z", "--name-only", "--no-renames", head, tree]))
-    const marked = changed.length === 0 ? [] : parts((yield* git(folder, ["grep", "-l", "-z", "-I", "-E", MARKER, tree, "--", ...changed])).output).map((p) => p.slice(tree.length + 1))
+    const found = yield* Effect.forEach(inGroups(changed), (group) => git(folder, ["grep", "-l", "-z", "-I", "-E", MARKER, tree, "--", ...group]))
+    const marked = found.flatMap((o) => parts(o.output)).map((p) => p.slice(tree.length + 1))
     if (marked.length > 0) return { unresolved: byName(new Set(marked)) }
     const merging = paths === undefined ? yield* tipOf(folder, "MERGE_HEAD") : undefined
     if (changed.length === 0 && merging === undefined) return { commit: undefined }

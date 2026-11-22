@@ -1,169 +1,186 @@
-# Evaluation of the code: findings of the calculus build
+# Evaluation of the code: the simplest ticket
 
-Subject: `build_tenants/typescript/src`, `scripts` and `packaging` as they
-stand in the checkout over HEAD `8c7cecd`. The code is not committed. Six
-files differ from HEAD. Their blobs, from `git hash-object` (nothing written):
+Subject: `build_tenants/typescript/src`, `scripts` and `packaging` as the
+working session left them, over HEAD `3f337ee`. At HEAD they are trees
+`ea77596`, `4ae1c3c` and `dbbed84`. Six files differ from HEAD and are not
+committed. `git diff --stat` gives 78 insertions and 9 deletions. Their
+blobs, from `git hash-object` (nothing written):
 
-- `src/flows/run.ts` `537e234`, `src/flows/step.ts` `b20e40c`
-- `src/kit/clock.ts` `c6a8520`, `src/library/library.ts` `0171925`
-- `scripts/compliance.mjs` `ed2ea66`, `scripts/compliance.test.mjs` `dd31710`
+- `packaging/INSTRUCTIONS.md` `cd11f35`
+- `scripts/release.mjs` `344ea00`
+- `src/algorithms/next.ts` `2dd273c`
+- `src/algorithms/passes.ts` `81c1275`
+- `src/algorithms/well_formed.ts` `98eb91d`
+- `src/kit/three_way_merge.ts` `6101a3f`
 
-`packaging/` is as at HEAD (tree `01fb0ff`).
+Ticket: `261122-181715-ffa2-build-the-workspace-to`, the simplest ticket:
+build the workspace to the specification as it stands.
 
-The meaning was tested against:
+Tested against these, each unchanged from HEAD:
 
-- `specification/requirements/` at tree `3d3e227`: REQ-FLOW-003 (its four
-  endings and "Each ending is shown to the user in plain words, with what the
-  user can do next"), REQ-FLOW-007 and REQ-INTERFACE-002.
-- The design at tree `1fb645c`: `CALCULUS.md` sections 1, 2, 5 (`run`,
-  `closing`, `steps`, "Where a fault is decided", "How `steps` ends"), 6, 8
-  and 9, with L5, L6 and L9; D75 in `DECISIONS.md`; section 6 of
-  `COMPUTATIONAL_ALGORITHMS.md`.
-- The ticket, `git hash-object` `adf2485`: items 1 to 5 and the acceptance.
-- T6 of the tests evaluation, which leaves to this review whether the run
-  keeps an ending that was not itself a fault ending.
-- The intent's guard rails 1, 3 and 6.
+- `specification/requirements/`, tree `dfe05db`;
+- `build_tenants/typescript/design/`, tree `7ce761a`: D182, and D189 to D194
+  of "Each requirement met" in `DECISIONS.md`;
+- `build_tenants/typescript/tests/`, tree `60c6c47`.
 
-The code is judged as small work: does it cover what the ticket asks, and no
-more?
+The old `findings.md` here belonged to another ticket, over HEAD `8c7cecd`.
+Nothing of it is carried.
+
+## Scope
+
+Nothing is recorded at the code, so the whole of it is the subject.
+
+- **Judged against the meaning.**
+  - The six changed files, in full.
+  - The design decisions this ticket added that the code must carry: D189
+    (REQ-METHOD-003), D190 (REQ-INTERFACE-001), D193 (REQ-METHOD-005,
+    REQ-ALG-007) and D194 (REQ-INTERFACE-002).
+  - The 11 failures the tests evaluation recorded on the code at HEAD.
+  - A sweep for deferred parts built anyway.
+- **Judged by form only.** The rest of the code, about 100 modules unchanged
+  from HEAD. The evidence is the full test run, the compliance script and the
+  trace check below. I did not read those modules against the meaning in
+  this session.
 
 ## Check of form
 
-"The code names every requirement and no other" was run as my own search,
-with the graph's pattern `REQ-(?!VERIFY-)[A-Z]+-[0-9]+` and its `others:
-["HELLO"]`. The requirements state 39 names. The code's three places name 38
-of them and no other. The one not named, REQ-ALG-013, is Deferred.
-REQ-INTERFACE-002 is still named where it was, in `flows/workspace.ts`,
-`library/library.ts` and `services/files.ts`. The search is mine, not the
-framework's run of the check. This is a check of form.
+"The code names every requirement and no other": I ran my own search from
+the checkout's folder:
+
+`grep -rhoE 'REQ-[A-Z]+-[0-9]+' <folder> | grep -v '^REQ-VERIFY-' | grep -v '^REQ-HELLO-' | sort -u`
+
+It ran over the requirements and over the code's three folders, followed by
+`comm`.
+
+- The requirements state 39 such names. The code names 38 of them and no
+  other.
+- The one not named, REQ-ALG-013, is in a section that says
+  `Deferred, with REQ-FLOW-009` (`ALGORITHMS.md:430`).
+- REQ-FLOW-009, also deferred, is named once, at `src/flows/run.ts:58`. That
+  line is the limit that holds while it is not in force. This is allowed
+  (D193).
+- The code names no REQ-HELLO name.
+- At HEAD the code named no REQ-METHOD-003 (`git grep` over the three
+  folders at HEAD gives nothing). The three new `@is` lines close that gap.
+
+The search is mine, not the framework's run of the check. This is a check of
+form.
 
 ## What was run
 
-- `sh build_tenants/typescript/tests/run.sh` exited 0. `tsc --noEmit`
-  passed. Vitest ran 35 files and 424 tests, and all passed, among them
-  `log_fault.scenario.test.ts`. `compliance.mjs` checked 98 modules against 17
-  entries, 6 helpers and 43 requirements, and found no break. `git status`
-  was the same before and after.
-- Two probes, in two copies of the tenant outside the checkout: one with
-  HEAD's `src`, one with today's. In each copy I planted two faults, each
-  switched on for one run only:
-  - the log service refuses the entry `run ended` and no other;
-  - `git.currentLine`, which `open` calls, fails with `GitRefused`.
-
-  For each fault a workspace was set up, given S1's ticket, and run with the
-  S1 stand-in.
-  - `run ended` refused. HEAD: exit 4, "The event log could not be added to:
-    planted: run ended refused". Today: exit 0, "The event log could not be
-    written at .stdo-builder/local/events.log, so it holds nothing of how this
-    run ended. Put that right before you start the next run.", then "The run
-    waits for your answer on place-ticket". In both copies the log ends at
-    `user asked` with no `run ended`.
-  - `open` refused. HEAD: exit 4, "git refused in <folder>: …". Today: exit 2,
-    "The run is refused before any step: git refused: planted: currentLine
-    refused. Put right what it names, then start a run again." The log holds
-    nothing of it. A run started after it went on to place-ticket.
-- Planted breaks, in a third copy. I added to a real flow,
-  `src/flows/events.ts`, one line each of: `x .pipe (1)`, `x["pipe"](1)`,
-  `Array.prototype.push.call(xs, 1)`, `x . then (1)`,
-  `xs.sort.apply(xs, [])`, `xs.push?.(1)`, `x[name](1)`, and `xs` with
-  `.push(1)` on the next line. `compliance.mjs <copy>` refused the first five
-  and the last. It passed `xs.push?.(1)` and `x[name](1)`, which section 6 of
-  the calculus page names as forms a line cannot tell. The last plant splits
-  the object from its `.`, not the name from its `.` or its `(`, so its
-  refusal does not contradict the page.
-- `grep` of every import of `kit/clock.js` and every call of it in `src/`.
-- I removed the copies and the probes' workspaces afterwards.
+- `sh build_tenants/typescript/tests/run.sh`, in this folder, exited 0, in
+  3 min 3 s.
+  - `tsc --noEmit` passed.
+  - Vitest ran 46 files and 644 tests, and all passed. That is the 633 the
+    tests evaluation saw pass and its 11 failures in
+    `scale.scenario.test.ts` and `library.scenario.test.ts`, which now pass.
+  - `compliance.mjs` checked 109 modules against 17 entries, 6 helpers and 43
+    requirements, and found no break.
+- `git status --porcelain --ignored` was the same before and after the run.
+  No `release/` or `dist/` output was left.
 
 ## Tested against the meaning
 
-- **Item 1, F9. Met.** `run` is typed `Flow<RunGiven>` and fails with nothing
-  (`run.ts:222`). It follows the term:
-  - `open` is decided on by its outcome. A fault there ends the run as
-    refused (`run.ts:223-225`).
-  - The log's read and `run started` are decided on by their outcome. A fault
-    there ends the run as refused, and the log holds nothing of it
-    (`run.ts:230-237`).
-  - `run'` is decided on by its outcome, as before (`run.ts:239-243`).
-  - `closing` decides on the outcome of `run ended` (`run.ts:215-216`). A
-    fault there keeps the ending the run reached and sets `logUnwritten`. The
-    library puts that in D75's words (`library.ts:219`).
+- **REQ-PARAM-001, the run at 100,000 files. Met.** At HEAD the run was
+  refused with `spawn E2BIG`. `commit` gave `git grep` every changed path on
+  one command line. Now `inGroups` (`three_way_merge.ts:78-96`) splits the
+  paths into calls of at most 64 KiB:
+  - a UTF-16 unit counts as 3 bytes, an upper bound for UTF-8;
+  - the order of the paths is kept;
+  - no paths gives no call, as `changed.length === 0` did before.
 
-  The first probe tells the corrected rule from D75's old one. The run had
-  reached waiting, not a fault ending. Today it keeps waiting with exit 0;
-  the old rule would have given stopped at place-ticket. So T6 is closed by
-  review and probe. The probe's words also hold D75's added sentence, that
-  the user puts the log right before the next run. The tests evaluation
-  noted that no test checks it. The second probe shows that a fault in
-  `open` is now refused, where HEAD gave exit 4. That also closes F7 of an
-  earlier evaluation.
-- **Item 2, F10. Met.** Section 5 writes `steps(w) = repeat(vector(w), bound
-  = rounds(w))`. `rounds` (`step.ts:466`) is, over the vectors of `w`, each
-  one's attempts and one more, and one more again, as "How `steps` ends" says.
-  The `repeat` is given that bound and no measure (`step.ts:492-495`). It
-  leaves as stopped at the state's vector, with "the steps reached their
-  bound". C17's `repeat` runs its body at most `rounds` times
-  (`calculus.ts:76`, `goesOn`). A round closes a vector, spends an attempt or
-  leaves, and a vector's last allowed attempt leaves. So the bound is reached
-  only where a vector that closed opens again, as L6 says. Section 9's `steps`
-  row says both sides were corrected.
-- **Item 3, F11. Met.** `compliance.mjs:132-161` refuses the three spellings,
-  and also `.call`, `.apply` and `.bind` of a promise or `.pipe`. A new rule
-  refuses any member named by a string in brackets and called. Its comment
-  names what a line cannot tell, in the words of section 6. The self-test
-  plants the three spellings (`compliance.test.mjs:92-93`, `:198-203`). The
-  plants above agree with the page on both sides: what it refuses and what it
-  says it cannot tell. Section 9's row says both sides were corrected.
-- **Item 4, F12. Met.** Only flows (`step.ts`, `events.ts`, `ticket.ts`,
-  `run.ts`) and services (`sessions.ts`, `stand_in.ts`) import or call the
-  clock. Its value goes only where L9 lets it:
-  - a bound (`run.ts:144`, `step.ts:149`, `stand_in.ts:67`);
-  - a note: its stamp (`events.ts:24`), and a session's seconds within it
-    (`sessions.ts:66`, `stand_in.ts:71`);
-  - a run's id (`run.ts:229`);
-  - a ticket's name (`ticket.ts:47`);
-  - the simplest ticket's `written` field (`ticket.ts:62`).
-
-  The header of C16 (`clock.ts:1-11`) and the comment on `BOUND`
-  (`compliance.mjs:98-102`) now say that, so they agree with sections 1
-  and 9.
-- **Item 5.** It changes no code. REQ-INTERFACE-002 is still named in the
-  code, as above.
-- **No more than the ticket asks. Met.** Each changed file serves one item:
-  `run.ts` and `library.ts` item 1, `step.ts` item 2, the two compliance
-  scripts item 3, and `clock.ts` with `compliance.mjs`'s `BOUND` comment
-  item 4.
+  The marked files are read from all the groups, as before. I did not trace
+  where every other git call gets its paths. What I have is that the scale
+  tests pass at 100,000 files, so no other git call overflows at that size.
+  The step's time and the time to answer `stands` pass among them
+  (REQ-PARAM-002).
+- **The git settings `gc.auto=0` and `maintenance.auto=false`. Within the
+  ticket, judged by reading, not by probe.** No design decision names them.
+  They sit in C13, beside the settings the framework already gives git, and
+  their comment gives the reason: git's upkeep runs detached, past C12's
+  deadline, and at 100,000 files it is still writing in the workspace after
+  the command has ended. They serve REQ-PARAM-001. The framework makes git do
+  no less of what it is asked. Upkeep is left to the user's own git commands.
+- **REQ-INTERFACE-001, D190. Met.**
+  - `release.mjs:48-49` names `./src/library/library.js` as the release's
+    `exports` entry, beside its `bin`.
+  - `INSTRUCTIONS.md` gains "Use it as a library". I compared it with
+    `src/library/library.ts`, line by line:
+    - The six functions and their inputs match the exports at
+      `library.ts:131-305`: `setup(workspace, { name, release })`,
+      `ticket(workspace, words)`, `run(workspace, { ticket, standIn })`,
+      `answer(workspace, "yes" | "no", { reason, ticket })`, `show` and
+      `registry`.
+    - `RELEASE` is exported (`:53`).
+    - `Said` is `{ exitCode, words, result? }` (`:46-50`).
+    - The installed path, `<folder>/lib/stdo-builder/<release>`, is where
+      `install.sh:33` puts it.
+  - `library.scenario.test.ts` passes. In it, an application of one module
+    that imports only `stdo-builder` sets a product up, writes a ticket and
+    starts a run, which waits at the induction. The library and the
+    command-line program give the same `show` and `registry`.
+- **REQ-METHOD-003, D189. Met.** D189 says the code holds no rule about any
+  node: the graph and the existing laws carry it. The code adds only comments
+  and `@is` lines to `next.ts`, `passes.ts` and `well_formed.ts`, one for
+  each law D189 cites: T4 and the order, `since`, and the rule `writes`. I
+  checked that the comments are true:
+  - In `src/method/graph.json`, `write-specification`, `write-intent`,
+    `write-product` and `write-requirements` each declare a decision.
+  - The REQ-METHOD-003 block of `tests/method.test.ts:109-134` passes. It
+    holds the first acceptance line: over changed requirements, the terms
+    entering at the design, at the tests or at the build do not compose and
+    say "enter at requirements", and `next` gives `write-requirements`.
+- **D193, `traced` and a requirement put off. Met, as it stood at HEAD.**
+  - `written.ts:62` reads `deferred`.
+  - `checks.ts:170` counts as not missing a name whose section holds the
+    word. A deferred name that is named is not counted as extra (`:171`).
+  - The method's graph gives `"deferred": "Deferred"` on its three checks.
+  - `traced_deferred.scenario.test.ts` passes.
+- **D194, REQ-INTERFACE-002. Met, as it stood at HEAD.** The library takes
+  each workspace by a path or a `file:` URI. S1's tests pass on a workspace
+  in a folder.
+- **D191 and D192, REQ-VERIFY-002 and 003. Nothing new asked of the code.**
+  They bind live runs made outside `pnpm check`, and how their records and
+  verdicts are kept. The code already starts the sessions of the agent the
+  settings name, by `commandSessions` in the library's layer
+  (`library.ts:66`).
+- **Nothing deferred is built.** No `collides` in `src/` (REQ-ALG-013).
+  `src/programs/` holds `cli.ts` alone: neither the program for the Model
+  Context Protocol nor the service.
+- **No part the ticket does not ask for. Met.** Each change closes a gap at
+  HEAD between the code and the specification as it stands:
+  - `three_way_merge.ts` closes the six scale failures;
+  - `release.mjs` and `INSTRUCTIONS.md` close the five library failures and
+    D190;
+  - the three comments close the missing trace of REQ-METHOD-003.
 
 ## Findings
 
-Severity is on the frame basis's scale.
+Severity is on the frame basis's scale. As the packet asks, these are kept in
+this file alone.
 
-No new finding.
+- **C1. Severity 5. The instructions say every function gives `result`.**
+  `INSTRUCTIONS.md:244-245` says each function "gives a promise of
+  `{ exitCode, words, result }` … and the same result as data". `Said.result`
+  is optional (`library.ts:49`). A refused `run` returns no result:
+  `{ exitCode: 2, words }` (`library.ts:226`). The way round: an application
+  reads `exitCode` first, as the commands' exit codes already tell it to.
 
-Closed from the last evaluation of the code: F9, F10, F11 and F12, on the
-evidence above.
+Count: one of severity 5. None of severity 1 to 4. None breaks a guard rail,
+the steel thread or the ticket's acceptance.
 
-Carried, and outside this ticket. They were not tested again. Only F2's place
-was read again, because it moved.
+## Housekeeping
 
-- **F2. Severity 5.** A fault after take-up and before any step is logged
-  without its ticket. `refusedFor` (`run.ts:219`) gives `faultEnding` no
-  ticket.
-- **F3. Severity 5.** When a run stops on a vector's first attempt, the
-  record names no found file.
-- **F5. Severity 5.** A fault after the last step ends as stopped at that
-  step's vector (`run.ts:115`). D75 accepts this.
-- **F6. Severity 5.** An active ticket with no record is shown only as
-  active. D74 and D80 choose this.
-- **F8. Severity 5.** The comment at `checks.ts:14-15` overstates what the
-  memo keeps.
-
-Count: none of severity 1 to 4. Five of severity 5, all carried. No finding
-breaks a guard rail, the steel thread or the ticket's acceptance.
+The run's scratch files and this session's notes under `/tmp` were removed.
+In this folder this session wrote only this file and `verdict.json`.
 
 ## Verdict
 
-The verdict is yes. The code carries items 1 to 4 as the corrected page and
-D75 state them, and item 5 needs none. Every test passes. The two cases of
-item 1 that no test holds were shown by probe: a run keeps a waiting ending
-when `run ended` cannot be written, and a fault in `open` ends the run as
-refused.
+The verdict is yes, for the content named above.
+
+- The tests pass: `run.sh` exits 0, and the 11 failures the tests evaluation
+  recorded are closed.
+- The code names every requirement that is not deferred, and no other.
+- The changed code carries D189, D190 and the scale of REQ-PARAM-001, and
+  nothing the ticket does not ask for.
+- The rest of the code was judged by form only, by that run and that trace.

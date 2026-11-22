@@ -1,114 +1,149 @@
-# Evaluation of the design: findings of the calculus build
+# Evaluation of the design: the simplest ticket, second pass
 
-Subject: `build_tenants/typescript/design/`, as the working session left it,
-uncommitted. Its tree is `1fb645c`, as `snapshot.json` records it. Against
-`HEAD` (tree `38fec39`, the subject of the last evaluation), only
-`CALCULUS.md` and `DECISIONS.md` changed, and every hunk is item 1's case of
-`run ended`.
+Subject: `build_tenants/typescript/design/` as the working session left it,
+uncommitted.
 
-The design was judged as small work: on whether it covers what the ticket
-asks, and no more.
+Baseline: tree `692f921`, the design the last evaluation said no to. It is the
+design at `HEAD` (`413c142`), and `.stdo-builder/given/design.json` records
+it.
+
+Ticket: `261122-181715-ffa2-build-the-workspace-to`, the simplest ticket:
+build the workspace to the specification as it stands.
 
 Tested against:
 
-- `specification/requirements/` at tree `3d3e227`. It differs from main only
-  in REQ-INTERFACE-002. Read: REQ-FLOW-003, REQ-FLOW-007 and REQ-INTERFACE-002.
-- The ticket, `git hash-object` `adf2485`: items 1 to 5, its acceptance and
-  its placing. Since `e5d826e`, the ticket of the last evaluation, the user
-  added one paragraph to item 1: where the fault is in writing a run's last
-  log entry, the run keeps the ending it reached and its words say the log
-  could not be written; D75 is corrected for that case, and the page says so;
-  elsewhere the term is corrected towards D75. Items 2 to 5 did not change.
-- J5 of the last evaluation of this vector (its findings are in commit
-  `703b839`).
+- `specification/requirements/` as it stands, tree `dfe05db`. This is the
+  tree the last no was given on, so the requirements have not changed since.
+- The meaning was tested in full against `VERIFICATION.md` (REQ-VERIFY-003),
+  `INTERFACE.md` (REQ-INTERFACE-002) and `SCENARIOS.md`. SCENARIOS was read
+  for what the lines of "At the end" need a record to hold.
 
-What was done:
+## What changed since `692f921`
 
-- Read all of `git diff` on the design, all of section 5 of `CALCULUS.md`,
-  sections 8 and 9, and D75 (`DECISIONS.md:115`).
-- Read the code the new text points to:
-  - the `run` flow today (`run.ts:194-224`);
-  - the same flow before the calculus build (`eebcc75^1`, `run.ts:131-153`);
-  - how the library puts a new log in words (`library.ts:216`).
+Only `DECISIONS.md` changed, in three places:
 
-The tests were not run and nothing was built.
+1. The header of "Each requirement met" gained one sentence: the design named
+   REQ-INTERFACE-002 only where it spoke of tests or of what is not built.
+2. D192 is rewritten.
+3. D194 is added.
+
+`README.md`, `CALCULUS.md` and `COMPUTATIONAL_ALGORITHMS.md` are unchanged.
+
+## Scope
+
+- Judged against the meaning in this session:
+  - D192 against REQ-VERIFY-003;
+  - D194 against REQ-INTERFACE-002;
+  - the new header sentence.
+- Not tested again: the rest of the design. Neither it nor the requirements
+  changed since the last evaluation judged the whole design. The packet names
+  the design alone as changed since, so the design's declaration, the third
+  thing the last record stands on, is unchanged too. That evaluation
+  found two grounds, F1 and F2. It found every other requirement that is not
+  deferred met, and the work within the ticket.
+- A sweep of form on the unchanged rest: each requirement that is not
+  deferred is still named at a decision or a line of the calculus. This
+  checks form only.
+
+Nothing was built and no test was run.
 
 ## Check of form
 
-Run from the checkout's folder:
+Run from the checkout's folder over each of the two folders:
+`grep -rhoE 'REQ-[A-Z]+-[0-9]+' <folder> | grep -v '^REQ-HELLO-' | sort -u`
 
-```
-grep -rhoE 'REQ-[A-Z]+-[0-9]+' <folder> | grep -v '^REQ-HELLO-' | sort -u
-```
+- The requirements and the design give the same 43 names, and `diff` finds
+  none in one list and not the other.
+- The design names no REQ-HELLO name of that form. D78's `REQ-HELLO-` holds
+  no number, so it does not match.
+- REQ-ALG-013 and REQ-FLOW-009, which are deferred, are named only under
+  "Not built".
 
-Over the requirements and over the design this gives the same 43 names. This
-is a check of form only.
+This is a check of form only.
 
 ## Tested against the meaning
 
-- **Item 1. Covered.** J5 is settled as the ticket now says, not by the
-  repair J5 proposed.
-  - `closing` (`CALCULUS.md:148-150`): `run ended` written ends the run as it
-    reached. A fault in writing it also keeps that ending, "saying the log
-    could not be written".
-  - The fault paragraph (`:259-265`) says:
-    - the ending stands because the log changes no decision (L5);
-    - the log holds nothing of the fault;
-    - the words name the log's path and say the user puts it right before
-      the next run.
-    That meets REQ-FLOW-003: one of the four endings, shown in plain words
-    with what the user can do next.
-  - The run gives this beside its ending, and the library puts it in words
-    "as it does where the run started a new log". That mechanism exists:
-    `Ran.logStarted` (`run.ts:57`) is worded with the log's path at
-    `library.ts:216`.
-  - The other faults of item 1 are unchanged from the last evaluation. A
-    fault in `open`, in reading whether the log is there, or in writing
-    `run started` ends the run as refused (`:139-146`). This is D75's ending.
-  - D75 (`DECISIONS.md:115`) has a head note naming this ticket and item 1.
-    Its earlier sentence now covers "any other entry of the log". A new
-    sentence gives the `run ended` case as the term does. The term and D75
-    now agree.
-  - The `run` row of section 9 (`:441`) says what item 1 asks:
-    - D75 is corrected for a fault in writing `run ended`;
-    - everywhere else the term is corrected towards D75;
-    - the code follows the term.
-  - The row says that D75, and the code before the calculus build, gave the
-    fault ending there. This is true: `run ended` was written inside the
-    `catch`, and a `LogRefused` became `faultEnding` (`eebcc75^1`,
-    `run.ts:131-153`).
-  - Section 8 (`:404-408`) still allows a run with no `run ended`.
-- **Items 2 to 5. Covered, as the last evaluation found.** Neither the
-  ticket's text for them nor the design's text for them changed since.
-  - Item 2: `steps(w) = repeat(vector(w), bound = rounds(w))` (`:187`), with
-    `rounds` at `:273-281`, L6 at `:82` and the row at `:445`.
-  - Item 3: section 6 says which spellings a line refuses (`:301-315`) and
-    what a line cannot tell (`:317-331`), with the row at `:451`.
-  - Item 4: section 1 says the clock is read by a plain call (`:31-35`),
-    with the row at `:452`.
-  - Item 5: `DECISIONS.md:165` lists the service half of REQ-INTERFACE-002
-    as not built.
-- **No more than the ticket asks. Met.** Every changed line is the case of
-  `run ended` in item 1.
+### F1, last pass (D192 gave the second person the first verdict): repaired
+
+REQ-VERIFY-003's acceptance (`VERIFICATION.md:50-51`): "A second person,
+given only that workspace and what the driver recorded, reaches the same
+verdict."
+
+D192 (`DECISIONS.md:334-340`) now says:
+
+- The record holds the earlier state (identities or the marker's place) and
+  what each command printed. It "holds no verdict".
+- The driver writes its verdict in a file of its own.
+- The second person is given "only the scenario's workspace and the record's
+  file, each by its path", and "They have seen nothing of the driver's
+  verdict."
+- The two verdicts are compared line by line only "once both are written".
+  Where they disagree, that line is a finding.
+
+So the second verdict is reached from the workspace and the record, not
+copied. This is the repair F1 asked for.
+
+Agreement of the two verdicts is now evidence. The second person is kept apart
+from the driver's verdict, as D191 keeps the second S1 driver apart from the
+first run.
+
+The record also holds what each command printed. That is no ground for no:
+
+- the acceptance gives the second person "what the driver recorded";
+- some lines of "At the end" are about what a run said, such as S3's "The run
+  said the log was not found" and S5's "said which vector could not close".
+
+Met.
+
+### F2, last pass (nothing said how REQ-INTERFACE-002's active part is met): repaired
+
+REQ-INTERFACE-002 (`INTERFACE.md:42-58`) is active for a workspace on a
+mounted file system: "The framework reaches the workspace only by the URI the
+user named, to read and write files and to use git." Its acceptance is S1 on
+such a workspace.
+
+D194 (`DECISIONS.md:346-351`) names the requirement and says how its active
+part is met:
+
+- **The name.** The user gives each library function the workspace by a path
+  or a `file:` URI. D182 lists those functions and that input.
+- **The folder.** The library turns the name into a folder and gives it to
+  the command's term. `CALCULUS.md:118-122` says this: `open` gives the
+  folder to the rest of the term, and the library turns the named workspace
+  into a folder.
+- **Files and git.** The term reads and writes files and uses git only
+  through the services. The "Services and layers" row of
+  `COMPUTATIONAL_ALGORITHMS.md` section 4 says a flow can use no other
+  service. D33 confines git to C1 and C13 through C12.
+- **The test.** S1's test (D78). The scenarios run in new folders
+  (D183).
+- **The deferred part.** A workspace reached through a service is named as
+  deferred and listed under "Not built" (`DECISIONS.md:386`).
+
+Every reference D194 makes exists and says what D194 takes from it. Met.
+
+### No part the ticket does not ask for: met
+
+Each of the three changes answers one of the last evaluation's findings, and
+the section header names the gap each one closes. Nothing else changed.
 
 ## Findings
 
-Count: none.
+Count: 0. F1 and F2 of the last pass are repaired, as above.
 
-## Note for the tests step
+## Housekeeping
 
-This is not a finding on the design. The placing proposes, as item 1's test,
-a log that cannot be written after the merge. That test does not reach the
-case. In `round` (`:185`), `note(ticket merged)` comes before `end done`, so
-that write fails first, and the run ends as stopped under D75. The test has to
-fail only the `run ended` entry, for example through a log service that
-refuses that one entry. The working session said the same.
+This session wrote scratch copies under `/tmp`, outside this folder, and
+removed them before writing this file. In this folder it wrote only this file
+and `verdict.json`.
 
 ## Verdict
 
 The verdict is yes.
 
-- The design covers items 1 to 5 and goes no further than the ticket.
-- J5 is closed in the way the ticket's new text for item 1 chose. The term,
-  the section 5 paragraph, the row of section 9 and D75 give the same ending
-  and the same words for a fault in writing `run ended`.
+- Both grounds of the last no are repaired.
+- The design says how each requirement that is not deferred is met, and names
+  it. REQ-VERIFY-003 and REQ-INTERFACE-002 were tested against the meaning in
+  this session. The rest are as the last pass found them, on the same
+  requirements and an unchanged design.
+- The work stays within the ticket.
