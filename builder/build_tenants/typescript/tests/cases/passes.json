@@ -336,6 +336,39 @@
           { "source": "node", "name": "requirements", "result": "no", "found": "the user has not accepted intent as it now stands" }
         ]
       }
+    },
+    {
+      "covers": ["REQ-ALG-004 law 5"],
+      "says": "Every asset is there and nothing is recorded, so the intent is not accepted, and no check of the code was run: each says neither yes nor no, and says why, and the code does not pass.",
+      "given": {
+        "fixture": "method",
+        "vector": "write-code",
+        "snapshot": {
+          "identities": { "intent": "i1", "product": "p1", "requirements": "r1", "design": "d1", "tests": "t1", "code": "c1" },
+          "ticket": "simplest",
+          "vectors": { "write-code": { "checks": {} } }
+        }
+      },
+      "expect": {
+        "result": "cannot",
+        "outcomes": [
+          { "source": "check", "name": "the code is there", "result": "cannot", "found": "not run while a node it rests on is not accepted" },
+          { "source": "check", "name": "the tests pass", "result": "cannot", "found": "not run while a node it rests on is not accepted" },
+          { "source": "check", "name": "the code names every requirement and no other", "result": "cannot", "found": "not run while a node it rests on is not accepted" },
+          { "source": "verdict", "name": "verdict", "result": "no" },
+          { "source": "answer", "name": "answer", "result": "no" },
+          { "source": "node", "name": "requirements", "result": "no", "found": "the user has not accepted intent as it now stands" },
+          { "source": "node", "name": "design", "result": "no", "found": "the user has not accepted intent as it now stands" },
+          { "source": "node", "name": "tests", "result": "no", "found": "the user has not accepted intent as it now stands" }
+        ]
+      }
+    }
+  ],
+  "elsewhere": [
+    {
+      "covers": ["REQ-ALG-004 law 5"],
+      "in": "checks_where_they_count.scenario.test.ts",
+      "says": "The tests' run.sh is in the ticket's checkout from the first run on, and the code's check that runs it is not run until the requirements are accepted; it is then run before the user is asked about the build, and again before the merge."
     }
   ]
 }

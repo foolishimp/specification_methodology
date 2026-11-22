@@ -1,10 +1,9 @@
 /**
  * Gathering the facts of one checkout as it is now, for the algorithms: the
  * content identity of each asset (C1, through the git service), the branch's
- * ticket, for each vector that takes part its checks, and at each node, and
- * under the first vector's
- * name, the verdict and the answer recorded there with the identities each was
- * given on. The check of the ticket's term is worked out last, on what was read
+ * ticket, at each node, and under the first vector's name, the verdict and the
+ * answer recorded there with the identities each was given on, and for each
+ * vector that takes part its checks, as CALCULUS L3 lets. The check of the ticket's term is worked out last, on what was read
  * (REQ-METHOD-006). The ticket's identity is read whole, and without its term
  * lines (D141).
  *
@@ -27,13 +26,14 @@
  */
 import { decide, each, end, using } from "../kit/calculus.js"
 import { fieldsOf, withoutField } from "../kit/field_lines.js"
+import { all } from "../kit/three_valued.js"
 import { read } from "../kit/lossless_encoding.js"
 import type { Identities } from "../kit/content_addressing.js"
 import { MINUTES, pathsOf, type Vector } from "../graph/terms.js"
 import type { Given, Recorded, Snapshot, VectorFacts } from "../algorithms/facts.js"
 import { identity } from "../algorithms/identity.js"
 import { takesPart } from "../algorithms/next.js"
-import { composes, confirmedOn, inducting, recordsOf, termOf, type Confirmed } from "../algorithms/passes.js"
+import { composes, confirmedOn, inducting, recordsOf, restsUnaccepted, termOf, type Confirmed } from "../algorithms/passes.js"
 import { placedOf } from "../algorithms/well_formed.js"
 import { Checks, type Ran, type Site } from "../services/checks.js"
 import { Files } from "../services/files.js"
@@ -148,7 +148,17 @@ interface Read {
   readonly results: readonly (readonly [string, Ran])[]
 }
 
-export const gather = (ws: Workspace, here: Here): Flow<Gathered, Fault> =>
+/**
+ * The checkout's identities and its ticket, as `gather` reads them, with no
+ * record read and no check run: what a verdict is given on (D164). It reads
+ * no check result, so it does no check (CALCULUS L3).
+ */
+export const givenOn = (ws: Workspace, here: Here): Flow<Snapshot, Fault> =>
+  decide(assetsNow(ws, here), ({ tree, identities, written, asked }): Flow<Snapshot, Fault> =>
+    end({ identities, ticket: ticketOf(ws, here, tree, fieldsOf(written ?? ""), asked), vectors: new Map() }))
+
+/** The reading of a checkout, `snapshot` of CALCULUS section 5; with `stepping`, `snapshot(v)` for a step on that vector. Its checks are done as L3 lets. */
+export const gather = (ws: Workspace, here: Here, stepping?: string): Flow<Gathered, Fault> =>
   using(Files, (files) =>
     using(Checks, (checks) =>
       using(Questions, (questions) =>
@@ -170,7 +180,7 @@ export const gather = (ws: Workspace, here: Here): Flow<Gathered, Fault> =>
                 decide(confirmedText === undefined ? end(undefined) : git.identityOfText(here.folder, withoutField(confirmedText, "term")), (confirmedAsked): Flow<Gathered, Fault> => {
                 const confirmed: Confirmed | undefined = confirmedText === undefined || confirmedAsked === undefined ? undefined : { fields: fieldsOf(confirmedText), asked: confirmedAsked }
                 const places = placesOf(ws)
-                const factsOf = (v: Vector): Flow<Read> => {
+                const factsOf = (v: Vector, run: boolean): Flow<Read> => {
                   const site: Site = {
                     checkout: here.folder,
                     main: ws.root,
@@ -181,7 +191,7 @@ export const gather = (ws: Workspace, here: Here): Flow<Gathered, Fault> =>
                     places,
                     minutes: v.minutes ?? MINUTES
                   }
-                  return decide(each(v.checks, (c) => decide(checks.run(c, site), (r) => end([c.name, r] as const))), (results) =>
+                  return decide(each(run ? v.checks : [], (c) => decide(checks.run(c, site), (r) => end([c.name, r] as const))), (results) =>
                     decide(files.exists(at(here.folder, foundPath(v.name))), (foundThere) =>
                       end({
                         name: v.name,
@@ -198,14 +208,13 @@ export const gather = (ws: Workspace, here: Here): Flow<Gathered, Fault> =>
                     decide(questions.answerAt(at(here.folder, answerPath(name))), (given) =>
                       end([name, { ...(verdict === undefined ? {} : { verdict }), ...(given === undefined ? {} : { answer: givenOf(given, answerPath(name)) }) }] as const)))
                 const top = new Set(ws.graph.graph.vectors)
-                return decide(each(vectors(ws).filter((v) => takesPart(ws.graph, v, bare, top.has(v))), factsOf), (gathered): Flow<Gathered, Fault> =>
-                  decide(each([...nodes(ws).map((n) => n.name), ...(first === undefined ? [] : [first.name])], recordOf), (recorded): Flow<Gathered, Fault> => {
-                  const facts: Snapshot = {
-                    identities,
-                    ticket,
-                    vectors: new Map(gathered.map((g) => [g.name, g.facts])),
-                    records: new Map(recorded.filter(([, r]) => r.verdict !== undefined || r.answer !== undefined))
-                  }
+                return decide(each([...nodes(ws).map((n) => n.name), ...(first === undefined ? [] : [first.name])], recordOf), (recorded): Flow<Gathered, Fault> => {
+                  const records = new Map(recorded.filter(([, r]) => r.verdict !== undefined || r.answer !== undefined))
+                  // The term of `passes` that reads records alone is read first; a vector's checks are done where it says yes, or for its own step (CALCULUS L3, section 5).
+                  const accepted: Snapshot = { ...bare, records }
+                  const runs = (v: Vector): boolean => v.name === stepping || all(restsUnaccepted(ws.graph, v, accepted).map((o) => o.result)) === "yes"
+                  return decide(each(vectors(ws).filter((v) => takesPart(ws.graph, v, bare, top.has(v))), (v) => factsOf(v, runs(v))), (gathered): Flow<Gathered, Fault> => {
+                  const facts: Snapshot = { ...accepted, vectors: new Map(gathered.map((g) => [g.name, g.facts])) }
                   // The stretch an induction is bound to, where the run has reached an induction entry (REQ-METHOD-006).
                   const stretch = ticket === "simplest" ? undefined : inducting(ws.graph, fields, facts, confirmed)
                   const read: Snapshot = ticket === "simplest" || stretch === undefined ? facts : { ...facts, ticket: { ...ticket, inducting: stretch } }
@@ -215,7 +224,8 @@ export const gather = (ws: Workspace, here: Here): Flow<Gathered, Fault> =>
                     : { ...read, vectors: new Map([...read.vectors].map(([name, f]) => [name, name === first?.name ? { ...f, composes: composes(ws.graph, fields, read, confirmed) } : f])) }
                   return decide(here.ticket === undefined ? end(undefined) : keep(here.folder, snapshot), () =>
                     end({ snapshot, tree, ran: new Map(gathered.map((g) => [g.name, g.results])) }))
-                }))
+                  })
+                })
               }))
               })
             })

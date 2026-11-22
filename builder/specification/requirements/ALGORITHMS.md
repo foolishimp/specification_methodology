@@ -95,6 +95,10 @@ Laws:
   again for exactly that content, and for no other.
 - Who or what wrote an asset makes no difference: a verdict or an answer at a
   node accepts it, whichever vector wrote it.
+- A vector's checks are run only where their answer can change what the
+  framework does next: for the vector a step is on, and for any other that
+  takes part once every node it rests on is accepted; until then it cannot
+  pass, whatever they find. A check not run says neither yes nor no.
 
 Acceptance:
 
@@ -103,8 +107,9 @@ Acceptance:
 - The user says no to the intent, and no content changes: no vector that
   writes a node depending on the intent passes.
 
-From: product definition, the terms "Check" and "Evaluation"; intent, guard
-rail 3.
+From: product definition, the terms "Check" and "Evaluation", and "The
+framework's own work for a step is small and does not grow with the history of
+the work"; intent, guard rail 3.
 
 ### REQ-ALG-005 `open : {vector, workspace} → yes or no`
 

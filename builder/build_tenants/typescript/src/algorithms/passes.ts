@@ -6,7 +6,9 @@
  * T6). A verdict or an
  * answer is read only under the content identities it was given on; on
  * changed content it counts as absent. A verdict that says the evaluation
- * cannot judge gives cannot (D90).
+ * cannot judge gives cannot (D90). A check not run gives cannot and says it
+ * was not run, and why where a node the vector rests on is not accepted
+ * (CALCULUS L3; D18).
  *
  * Acceptance is the node's (REQ-GRAPH-003): a node declares what must be true
  * of it and what accepts it, and is accepted where it is there, each record of
@@ -477,11 +479,26 @@ export function asksUser(graph: WellFormed, vector: Vector, snapshot: Snapshot):
   return passes(graph, vector, snapshot).outcomes.every((o) => o.source === "answer" || o.result === "yes")
 }
 
+/**
+ * The term of `passes` that reads records alone: each node the vector rests
+ * on that is not accepted on the workspace as it is, with why. Where it says
+ * no, no check can make `passes` say yes (CALCULUS L3, section 5).
+ */
+export function restsUnaccepted(graph: WellFormed, vector: Vector, snapshot: Snapshot): readonly Outcome[] {
+  return placedOf(graph, vector).rests.flatMap((n): Outcome[] => {
+    const not = unaccepted(graph, n, snapshot)
+    return not === undefined ? [] : [{ source: "node", name: n, result: "no", found: not.why }]
+  })
+}
+
 export function passes(graph: WellFormed, vector: Vector, snapshot: Snapshot): Passes {
   const facts = factsOf(snapshot, vector.name)
+  const held = restsUnaccepted(graph, vector, snapshot)
+  // A check not run says neither yes nor no (CALCULUS L3; D18).
+  const notRun = held.length === 0 ? "not run on the content as it is now" : "not run while a node it rests on is not accepted"
   const outcomes: Outcome[] = vector.checks.map((check): Outcome => {
     const got = facts.checks.get(check.name)
-    if (got === undefined) return { source: "check", name: check.name, result: "cannot", found: "not run on the content as it is now" }
+    if (got === undefined) return { source: "check", name: check.name, result: "cannot", found: notRun }
     return got.found === undefined
       ? { source: "check", name: check.name, result: got.result }
       : { source: "check", name: check.name, result: got.result, found: got.found }
@@ -499,11 +516,7 @@ export function passes(graph: WellFormed, vector: Vector, snapshot: Snapshot): P
   }
   if (vector.decision !== undefined) outcomes.push(judged("answer", standsFor(graph, vector, "decision", snapshot), undefined))
   // Each node it writes is there, and each node it rests on is accepted: named where it is not (REQ-ALG-004).
-  const { writes, rests } = placedOf(graph, vector)
-  for (const n of writes.filter((x) => !snapshot.identities.has(x))) outcomes.push({ source: "node", name: n, result: "no", found: `${n} is not in the workspace` })
-  for (const n of rests) {
-    const not = unaccepted(graph, n, snapshot)
-    if (not !== undefined) outcomes.push({ source: "node", name: n, result: "no", found: not.why })
-  }
+  for (const n of placedOf(graph, vector).writes.filter((x) => !snapshot.identities.has(x))) outcomes.push({ source: "node", name: n, result: "no", found: `${n} is not in the workspace` })
+  outcomes.push(...held)
   return { result: all(outcomes.map((o) => o.result)), outcomes }
 }

@@ -1,6 +1,9 @@
 /**
  * A step (REQ-FLOW-005): one attempt at one vector, in the ticket's checkout.
  *
+ * Each reading the step decides on is `snapshot(v)`, and the one a verdict's
+ * identities are taken from runs no check (CALCULUS L3, section 5).
+ *
  * Where the vector's asset is there, `passes` is asked first, and a working
  * session follows only where a check says no, a verdict or the user's answer
  * says no, the ticket without its term is `changed`, or an asset is `changed` and the vector
@@ -71,7 +74,7 @@ import type { Flow, Services } from "../services/services.js"
 import { write } from "../kit/lossless_encoding.js"
 import { committed } from "./commit.js"
 import { logOf, note } from "./events.js"
-import { gather, identitiesIn, type Gathered, type Here } from "./gather.js"
+import { gather, givenOn, identitiesIn, type Gathered, type Here } from "./gather.js"
 import { questionFor } from "./question.js"
 import { agentFor, at, checkoutPlace, foundPath, frameworkPlaces, givenPath, GivenShape, keep, PLACES, printedPath, reported, seenFrom, watchedPlaces, type Fault, type Workspace } from "./workspace.js"
 
@@ -357,7 +360,7 @@ const working = (on: On, v: Vector, s: Snapshot, state: RunState): Flow<Stepped 
  */
 const judging = (on: On, v: Vector, state: RunState, worked: boolean, before: Snapshot): Flow<Stepped, Fault> => {
   const { ws, here, ticket, run } = on
-  return decide(gather(ws, here), (last): Flow<Stepped, Fault> => {
+  return decide(gather(ws, here, v.name), (last): Flow<Stepped, Fault> => {
     const result = passes(ws.graph, v, last.snapshot)
     const found = seenFrom(here.folder === ws.root ? undefined : ticket, foundPath(v.name))
     const printed = seenFrom(here.folder === ws.root ? undefined : ticket, printedPath(v.name, "work"))
@@ -407,7 +410,7 @@ const evaluating = (on: On, v: Vector, first: Gathered, wrote: boolean, state: R
   const stands = standsFor(ws.graph, v, "evaluation", first.snapshot)
   if (evaluation === undefined || !(wrote || stands === undefined || stands.says === "cannot")) return judging(on, v, state, wrote, first.snapshot)
   const checked = (s: Snapshot): boolean => passes(ws.graph, v, s).outcomes.every((o) => o.source !== "check" || o.result === "yes")
-  return decide(wrote ? gather(ws, here) : end(first), (now) =>
+  return decide(wrote ? gather(ws, here, v.name) : end(first), (now) =>
     // An asset that is not there is not judged: the checks say what is missing (D97); nor is one a check says no of (D173).
     !assetThere(ws, v, now.snapshot) || !checked(now.snapshot) ? judging(on, v, state, wrote, first.snapshot) : decide(session(on, v, "evaluation", now.snapshot, state), ({ ran, state: after }): Flow<Stepped, Fault> => {
       const left = leftBy(on, v, ran, after, "evaluating session")
@@ -415,11 +418,11 @@ const evaluating = (on: On, v: Vector, first: Gathered, wrote: boolean, state: R
       // A verdict stands only for content this session judged: where it wrote none, the one that was there keeps the identities it was given on.
       // It is given at each node the vector writes that an evaluation accepts, for that node, what it declares and the nodes it depends on, so that it is read alike whoever wrote the node (D164, D168).
       const given: Flow<unknown, Fault> = "returned" in ran && ran.wroteVerdict
-        ? decide(gather(ws, here), (judged) =>
+        ? decide(givenOn(ws, here), (judged) =>
           using(Files, (files) =>
             each(recordsOf(ws.graph, v, "evaluation"), (node) => {
-              const identities = Object.fromEntries(standingKeys(ws.graph, node, judged.snapshot).flatMap((key) => {
-                const id = identityNow(key, judged.snapshot)
+              const identities = Object.fromEntries(standingKeys(ws.graph, node, judged).flatMap((key) => {
+                const id = identityNow(key, judged)
                 return id === undefined ? [] : [[key, id] as const]
               }))
               return files.write(at(here.folder, givenPath(node)), write(GivenShape, { verdict: evaluation.verdict, on: identities }))
@@ -434,7 +437,7 @@ const assetThere = (ws: Workspace, v: Vector, s: Snapshot): boolean => v.first =
 
 /** One attempt at one vector. */
 export const step = (on: On, v: Vector, state: RunState): Flow<Stepped, Fault> =>
-  decide(gather(on.ws, on.here), (first): Flow<Stepped, Fault> => {
+  decide(gather(on.ws, on.here, v.name), (first): Flow<Stepped, Fault> => {
     const s = first.snapshot
     const p = passes(on.ws.graph, v, s)
     const there = assetThere(on.ws, v, s)
