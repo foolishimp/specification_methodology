@@ -402,7 +402,11 @@ In the graph's own names:
   branch; for a done one, what its merge brought to main.
 - From the event log: how the last run on each ticket ended and why, the
   sessions and attempts so far, how long each took, and the cost and the
-  calls the agent reported for each, with their sums for the ticket.
+  calls the agent reported for each, with their sums for the ticket. A cost
+  reported as a number, and the ticket's sum of such costs, is given with two
+  places after the decimal point, rounded to the nearest, then its unit where
+  one is named: `0.65 USD`, or `0.65` where none is. The sum is of the costs as
+  reported, not as given.
 
 Laws:
 
@@ -420,6 +424,10 @@ Acceptance:
   changed, and no others.
 - For a ticket whose sessions reported their cost and their calls, it gives
   each session's, and their sums.
+- A session that reported a cost of `0.6511950000000001` with the unit USD is
+  given as `0.65 USD`; one that reported it with no unit, as `0.65`.
+- Three sessions that each reported a cost of `0.334` with the unit USD are each
+  given as `0.33 USD`, and the ticket's sum as `1.00 USD`.
 - After the code in an active ticket's checkout is deleted, it gives what the
   ticket waits on as the last run found it, at the time of that run's reading.
 

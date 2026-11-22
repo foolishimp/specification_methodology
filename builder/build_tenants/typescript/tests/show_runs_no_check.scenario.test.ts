@@ -100,7 +100,7 @@ describe("show runs no check (QA-08)", () => {
     expect(Date.parse(at)).toBeLessThanOrEqual(Date.parse(runTo))
   })
 
-  it("BDR-03, REQ-ALG-012 acceptance 4: with the code deleted in the checkout, show still gives the last reading, at the same time", () => {
+  it("BDR-03, REQ-ALG-012 acceptance 6: with the code deleted in the checkout, show still gives the last reading, at the same time", () => {
     expect(deleted.code, deleted.out).toBe(0)
     expect(readAt(deleted), deleted.out).toBe(readAt(shown[0] ?? deleted))
   })

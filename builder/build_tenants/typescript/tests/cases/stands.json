@@ -247,7 +247,7 @@
     },
     {
       "covers": ["REQ-ALG-012 acceptance 3"],
-      "says": "The design's evaluation said that it cannot judge: the ticket is held up on the verdict. The sessions reported their cost and their calls, one of them in an older form: each session's is given, and the sums of those that are numbers.",
+      "says": "The design's evaluation said that it cannot judge: the ticket is held up on the verdict. The sessions reported their cost and their calls, one of them in an older form: each session's is given, a number to the cent and the older form as reported, and the sums of those that are numbers.",
       "given": {
         "fixture": "method",
         "board": { "backlog": [], "active": [{ "name": "261121-d" }], "done": [] },
@@ -292,12 +292,12 @@
             "runs": {
               "last": { "ending": "stopped", "why": "the evaluation of write-design cannot judge; why is in its findings at build_tenants/main/evaluations/design/findings.md" },
               "sessions": [
-                { "vector": "induct-ticket", "kind": "work", "agent": "claude", "ended": "returned", "seconds": 40, "cost": "0.5", "calls": 3 },
+                { "vector": "induct-ticket", "kind": "work", "agent": "claude", "ended": "returned", "seconds": 40, "cost": "0.50", "calls": 3 },
                 { "vector": "write-design", "kind": "work", "agent": "claude", "ended": "returned", "seconds": 300, "cost": "1.25", "calls": 12 },
                 { "vector": "write-design", "kind": "evaluation", "agent": "claude", "ended": "failed", "seconds": 90, "cost": "0.40 USD" }
               ],
               "attempts": { "induct-ticket": 1, "write-design": 1 },
-              "cost": 1.75,
+              "cost": "1.75",
               "calls": 15
             }
           }
@@ -330,10 +330,10 @@
             "runs": {
               "sessions": [
                 { "vector": "write-code", "kind": "work", "agent": "claude", "ended": "returned", "seconds": 60, "cost": "0.25", "unit": "USD", "calls": 7 },
-                { "vector": "write-code", "kind": "evaluation", "agent": "claude", "ended": "returned", "seconds": 30, "cost": "0.5", "unit": "USD", "calls": 2 }
+                { "vector": "write-code", "kind": "evaluation", "agent": "claude", "ended": "returned", "seconds": 30, "cost": "0.50", "unit": "USD", "calls": 2 }
               ],
               "attempts": { "write-code": 1 },
-              "cost": 0.75,
+              "cost": "0.75",
               "unit": "USD",
               "calls": 9
             }
@@ -367,10 +367,98 @@
             "runs": {
               "sessions": [
                 { "vector": "write-code", "kind": "work", "agent": "claude", "ended": "returned", "seconds": 60, "cost": "0.25", "unit": "USD", "calls": 7 },
-                { "vector": "write-code", "kind": "evaluation", "agent": "other", "ended": "returned", "seconds": 30, "cost": "0.5", "calls": 2 }
+                { "vector": "write-code", "kind": "evaluation", "agent": "other", "ended": "returned", "seconds": 30, "cost": "0.50", "calls": 2 }
               ],
               "attempts": { "write-code": 1 },
               "calls": 9
+            }
+          }
+        ],
+        "withdrawn": [],
+        "log": "found"
+      }
+    },
+    {
+      "covers": ["REQ-ALG-012 acceptance 4"],
+      "says": "A session reported a cost of 0.6511950000000001 with the unit USD, and on another ticket one reported it with no unit: each is given to the cent, as 0.65 with USD and as 0.65 with none, and so is each ticket's sum.",
+      "given": {
+        "fixture": "method",
+        "board": { "backlog": [], "active": [], "done": [{ "name": "261122-g" }, { "name": "261122-h" }] },
+        "branches": [],
+        "views": {},
+        "log": [
+          { "event": "session started", "ticket": "261122-g", "vector": "write-code", "kind": "work", "agent": "claude" },
+          { "event": "session returned", "ticket": "261122-g", "vector": "write-code", "kind": "work", "seconds": 60, "cost": "0.6511950000000001", "unit": "USD", "calls": 7 },
+          { "event": "session started", "ticket": "261122-h", "vector": "write-code", "kind": "work", "agent": "other" },
+          { "event": "session returned", "ticket": "261122-h", "vector": "write-code", "kind": "work", "seconds": 60, "cost": "0.6511950000000001", "calls": 7 }
+        ]
+      },
+      "expect": {
+        "tickets": [
+          {
+            "name": "261122-g",
+            "lane": "done",
+            "changed": [],
+            "runs": {
+              "sessions": [
+                { "vector": "write-code", "kind": "work", "agent": "claude", "ended": "returned", "seconds": 60, "cost": "0.65", "unit": "USD", "calls": 7 }
+              ],
+              "attempts": { "write-code": 1 },
+              "cost": "0.65",
+              "unit": "USD",
+              "calls": 7
+            }
+          },
+          {
+            "name": "261122-h",
+            "lane": "done",
+            "changed": [],
+            "runs": {
+              "sessions": [
+                { "vector": "write-code", "kind": "work", "agent": "other", "ended": "returned", "seconds": 60, "cost": "0.65", "calls": 7 }
+              ],
+              "attempts": { "write-code": 1 },
+              "cost": "0.65",
+              "calls": 7
+            }
+          }
+        ],
+        "withdrawn": [],
+        "log": "found"
+      }
+    },
+    {
+      "covers": ["REQ-ALG-012 acceptance 5"],
+      "says": "Three sessions each reported a cost of 0.334 with the unit USD: each is given as 0.33, and the ticket's sum, of the costs as reported, as 1.00.",
+      "given": {
+        "fixture": "method",
+        "board": { "backlog": [], "active": [], "done": [{ "name": "261122-i" }] },
+        "branches": [],
+        "views": {},
+        "log": [
+          { "event": "session started", "ticket": "261122-i", "vector": "write-design", "kind": "work", "agent": "claude" },
+          { "event": "session returned", "ticket": "261122-i", "vector": "write-design", "kind": "work", "seconds": 60, "cost": "0.334", "unit": "USD" },
+          { "event": "session started", "ticket": "261122-i", "vector": "write-tests", "kind": "work", "agent": "claude" },
+          { "event": "session returned", "ticket": "261122-i", "vector": "write-tests", "kind": "work", "seconds": 60, "cost": "0.334", "unit": "USD" },
+          { "event": "session started", "ticket": "261122-i", "vector": "write-code", "kind": "work", "agent": "claude" },
+          { "event": "session returned", "ticket": "261122-i", "vector": "write-code", "kind": "work", "seconds": 60, "cost": "0.334", "unit": "USD" }
+        ]
+      },
+      "expect": {
+        "tickets": [
+          {
+            "name": "261122-i",
+            "lane": "done",
+            "changed": [],
+            "runs": {
+              "sessions": [
+                { "vector": "write-design", "kind": "work", "agent": "claude", "ended": "returned", "seconds": 60, "cost": "0.33", "unit": "USD" },
+                { "vector": "write-tests", "kind": "work", "agent": "claude", "ended": "returned", "seconds": 60, "cost": "0.33", "unit": "USD" },
+                { "vector": "write-code", "kind": "work", "agent": "claude", "ended": "returned", "seconds": 60, "cost": "0.33", "unit": "USD" }
+              ],
+              "attempts": { "write-design": 1, "write-tests": 1, "write-code": 1 },
+              "cost": "1.00",
+              "unit": "USD"
             }
           }
         ],
@@ -381,9 +469,14 @@
   ],
   "elsewhere": [
     {
-      "covers": ["REQ-ALG-012 acceptance 4"],
+      "covers": ["REQ-ALG-012 acceptance 6"],
       "in": "show_runs_no_check.scenario.test.ts",
       "says": "With the code deleted in the ticket's checkout, show gives what the ticket waits on as the last run found it, with the time of that reading."
+    },
+    {
+      "covers": ["REQ-ALG-012 acceptance 4", "REQ-ALG-012 acceptance 5"],
+      "in": "show_cost.scenario.test.ts",
+      "says": "Sessions of S1 report their cost by what the stand-in prints, and show prints each to the cent, with its unit or with none, and the ticket's sum."
     }
   ]
 }

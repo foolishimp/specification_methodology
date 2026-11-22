@@ -5,7 +5,9 @@
  * withdrawn; the assets each ticket changed; and, from one fold of the event
  * log, how each ticket's last run ended and its sessions, with the cost and
  * the calls each reported and their sums. A cost is given with its unit, and
- * costs are summed only where they share one (D102). Nothing is kept.
+ * costs are summed only where they share one (D102). A cost that is a number,
+ * and the sum, are given to the cent; the sum is of the costs as reported
+ * (D195). Nothing is kept.
  *
  * @uses C8 C10 C3 C5 C6 H1
  * @is REQ-ALG-012
@@ -33,7 +35,7 @@ export interface SessionSeen {
   readonly agent?: string
   readonly ended: "returned" | "failed" | "under way"
   readonly seconds?: number
-  /** What the agent reported the session cost, as it reported it (D91), and its unit as the settings name it (D102). */
+  /** What the agent reported the session cost (D91), and its unit as the settings name it (D102). The fold keeps it as reported; `stands` gives one that is a number to the cent, and any other as reported (D195). */
   readonly cost?: string
   readonly unit?: string
   /** How many calls the agent reported the session made. */
@@ -45,8 +47,8 @@ export interface TicketRuns {
   readonly sessions: readonly SessionSeen[]
   /** Working sessions started, by vector. */
   readonly attempts: Readonly<Record<string, number>>
-  /** The sum of the costs its sessions reported that are plain numbers, where one did and all of them have the same unit, or none; and that unit. */
-  readonly cost?: number
+  /** The sum of the costs its sessions reported that are plain numbers, where one did and all of them have the same unit, or none, given to the cent (D195); and that unit. */
+  readonly cost?: string
   readonly unit?: string
   /** The sum of the calls its sessions reported, where one did. */
   readonly calls?: number
@@ -155,14 +157,33 @@ const saidNo = (graph: WellFormed, vector: Vector, snapshot: Snapshot): readonly
 /** A verdict holds the ticket up where it says no, or that the evaluation cannot judge (D90). */
 const heldBy = (verdict: Given | undefined): boolean => verdict?.says === "no" || verdict?.says === "cannot"
 
-/** The sums of what a ticket's sessions reported: the costs that are plain numbers, where they share one unit or none (D102), and the calls (D91). Neither enters a decision. */
-function spent(sessions: readonly SessionSeen[]): { readonly cost?: number; readonly unit?: string; readonly calls?: number } {
-  const priced = sessions.filter((s) => s.cost !== undefined && s.cost.trim() !== "" && Number.isFinite(Number(s.cost)))
-  const units = new Set(priced.map((s) => s.unit))
+/** A cost as reported, where it is a plain number: text that reads as a finite number (D91). An older cost such as `0.40 USD` is none. */
+function plainNumber(cost: string | undefined): number | undefined {
+  if (cost === undefined || cost.trim() === "") return undefined
+  const n = Number(cost)
+  return Number.isFinite(n) ? n : undefined
+}
+
+/** A cost as given: two places after the decimal point, rounded to the nearest (D195). */
+const toCent = (n: number): string => n.toFixed(2)
+
+/** A session as `stands` gives it: a cost that is a plain number to the cent, any other as reported (D195). */
+function given(session: SessionSeen): SessionSeen {
+  const n = plainNumber(session.cost)
+  return n === undefined ? session : { ...session, cost: toCent(n) }
+}
+
+/** The sums of what a ticket's sessions reported: the costs that are plain numbers, where they share one unit or none (D102), summed as reported and the sum given to the cent (D195); and the calls (D91). Neither enters a decision. */
+function spent(sessions: readonly SessionSeen[]): { readonly cost?: string; readonly unit?: string; readonly calls?: number } {
+  const priced = sessions.flatMap((s) => {
+    const n = plainNumber(s.cost)
+    return n === undefined ? [] : [{ n, unit: s.unit }]
+  })
+  const units = new Set(priced.map((p) => p.unit))
   const [unit] = units
   const calls = sessions.flatMap((s) => (s.calls === undefined ? [] : [s.calls]))
   return {
-    ...(priced.length === 0 || units.size > 1 ? {} : { cost: Math.round(priced.reduce((sum, s) => sum + Number(s.cost), 0) * 1e6) / 1e6, ...(unit === undefined ? {} : { unit }) }),
+    ...(priced.length === 0 || units.size > 1 ? {} : { cost: toCent(priced.reduce((sum, p) => sum + p.n, 0)), ...(unit === undefined ? {} : { unit }) }),
     ...(calls.length === 0 ? {} : { calls: calls.reduce((sum, c) => sum + c, 0) })
   }
 }
@@ -217,7 +238,7 @@ export function stands(input: StandsInput): Standing {
         lane,
         ...(lane === "active" && view?.snapshot !== undefined ? { waits: waitsOf(input.graph, view.snapshot), ...(view.read === undefined ? {} : { read: view.read }) } : {}),
         changed,
-        ...(runs === undefined ? {} : { runs: { ...(runs.last === undefined ? {} : { last: runs.last }), sessions: runs.sessions, attempts: runs.attempts, ...spent(runs.sessions) } })
+        ...(runs === undefined ? {} : { runs: { ...(runs.last === undefined ? {} : { last: runs.last }), sessions: runs.sessions.map(given), attempts: runs.attempts, ...spent(runs.sessions) } })
       })
     }
   }
