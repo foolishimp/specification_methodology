@@ -16,12 +16,18 @@ You need:
 
 ## Install
 
-The release is a folder, `stdo-builder-<version>-<commit>`. Install it into a
-folder of your choice with one command:
+The release is a folder, `stdo-builder-<version>`. Its installation page,
+`INSTALL.md`, says what installing needs and does. Install it into a folder of
+your choice with one command:
 
 ```
 sh <release>/install.sh <folder>
 ```
+
+Before it writes anything, the install checks every file of the release
+against the release's manifest, `manifest.json`. Where a file is missing or
+differs, or the release holds a file the manifest does not name, it says which
+and installs nothing.
 
 The command `stdo-builder` is then in `<folder>/bin`. Put that folder on your
 PATH, as the install says, so that you can type `stdo-builder` alone:

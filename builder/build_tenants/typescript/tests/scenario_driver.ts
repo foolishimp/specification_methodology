@@ -154,14 +154,18 @@ export function installCommand(instructions: string): readonly string[] {
   return line.split(" ")
 }
 
+/** The version the tests give the release command, as the person who cuts a release gives one (REQ-INTERFACE-004). */
+export const RELEASE_VERSION = "9.8.7-test.1"
+
 /**
- * Builds the release from the source by its one script, into a new temporary
- * folder, and installs it as its instructions say, into another, outside this
- * repository: no module the installed program loads can be found in the tenant.
+ * Cuts the release from the source by its one script, given its version, into
+ * a new temporary folder, and installs it as its instructions say, into
+ * another, outside this repository: no module the installed program loads can
+ * be found in the tenant.
  */
 export function installed(): Installed {
   const out = temporary("stdo-builder-release-")
-  execFileSync(process.execPath, [join(tenant, "scripts", "release.mjs"), out], { stdio: "pipe" })
+  execFileSync(process.execPath, [join(tenant, "scripts", "release.mjs"), RELEASE_VERSION, out], { stdio: "pipe" })
   const name = readdirSync(out).find((n) => n.startsWith("stdo-builder-"))
   if (name === undefined) throw new Error("the release script made no release")
   const release = join(out, name)

@@ -17,7 +17,7 @@ technology stack: that is bound last, in the build
 | REQ-PARAM-* | [PARAMETERS.md](PARAMETERS.md) | Every number: scale, cost and limits |
 | REQ-GRAPH-* | [GRAPH-LANGUAGE.md](GRAPH-LANGUAGE.md) | The graph language and the registry |
 | REQ-METHOD-* | [METHOD-GRAPH.md](METHOD-GRAPH.md) | The method's own work as a graph |
-| REQ-INTERFACE-* | [INTERFACE.md](INTERFACE.md) | The library and the four ways it is instanced; the workspace; installing |
+| REQ-INTERFACE-* | [INTERFACE.md](INTERFACE.md) | The library and the four ways it is instanced; the workspace; releasing and installing |
 | REQ-VERIFY-* | [VERIFICATION.md](VERIFICATION.md) | How the product is shown to work |
 
 The scenarios are in [SCENARIOS.md](SCENARIOS.md).

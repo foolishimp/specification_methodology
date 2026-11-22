@@ -70,3 +70,67 @@ Acceptance:
   scenario S1.
 
 From: goals, "First build"; intent, outcome 5.
+
+### REQ-INTERFACE-004 The product is released as its sibling products are
+
+A release of the product has the form stated here. The reason for this form
+is that the product's sibling products in the method's repository are released
+in it, each under a profile of its own, and so a release of the product can
+join a release of the method as one more product. Nothing else is defined for
+it: no other kind of manifest, no registry of releases, no form of address and
+no new term.
+
+The person who cuts a release gives its version to the release command. The
+release command cuts no release without one, and the release carries the
+version given.
+
+The release command writes a public manifest. It names its profile as
+`stdo-builder.release-package/1`, the product, the version, the entry points
+(the library and each program the release holds) and the version of the
+runtime the product needs. It gives every file of the release but the manifest
+itself as `path`, `bytes` and `sha256`: the file's path in the release, its
+size in bytes and the sha256 of its content.
+
+A release holds an installation page, a release note, and the licence of each
+thing the product depends on that it ships. Apart from these, the instructions
+REQ-INTERFACE-003 asks for, the manifest and the command that installs it, a
+release holds only what is needed to run the product. Of what the product
+depends on, it holds no map from built code to its source, no declaration of
+types and no source that code was built from.
+
+The one command that installs the product (REQ-INTERFACE-003) checks every
+file of the release against the manifest before it installs anything. Where a
+file the manifest names is missing or differs from it in size or sha256, or the
+release holds a file other than the manifest that the manifest does not name,
+it installs nothing.
+
+Acceptance:
+
+- A release cut with the version given as V carries V in its manifest. The
+  release command given no version cuts no release.
+- The manifest names its profile as `stdo-builder.release-package/1`, the
+  product, the version, the entry points and the version of the runtime
+  needed, and gives every file of the release but the manifest itself as
+  `path`, `bytes` and `sha256`. The release holds no file other than the
+  manifest that the manifest does not name.
+- The release holds an installation page, a release note and the licence of
+  each thing it ships that the product depends on.
+- Of what the product depends on, the release holds no map from built code to
+  its source, no declaration of types and no source that code was built from.
+- Where one file of a release is changed, removed or added after the release
+  is cut, the install refuses and writes nothing where it would install.
+
+From: the user, in ticket 261122-210140-bf19; product definition, "The library
+is published with the product"; intent, outcome 5.
+
+### REQ-INTERFACE-005 A release holds the product's own licence
+
+**Status**: Deferred. It is built once the user names the product's licence.
+
+A release holds the product's own licence beside those of what it ships.
+
+Acceptance:
+
+- The release holds the licence the user named for the product.
+
+From: the user, in ticket 261122-210140-bf19, "the licences of what it ships".
