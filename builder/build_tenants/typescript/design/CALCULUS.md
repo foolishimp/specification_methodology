@@ -655,7 +655,9 @@ stretch made is the user's: it binds no stretch, the term is held to T3 on
 the whole work, and the user confirms the induction again (D151). The
 user's edit taken in from main releases a binding a killed run left (D174).
 The confirmation stands on the ticket and on what the first vector declares
-of it, so a new line there asks the user again (D175).
+of it, so a new line there asks the user again (D175). It is that ticket's
+alone: the answer names its ticket, and a reading takes none that names
+another, such as one a merge carried in (D200).
 
 `tests/method.test.ts` tests the method's edges, what an edit of each node
 reopens under either default, that acceptance of a node is read alike

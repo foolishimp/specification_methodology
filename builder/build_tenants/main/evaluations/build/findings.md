@@ -1,106 +1,129 @@
-# Build evaluation: a governed product records the Builder release that builds it
+# Build evaluation: three small findings from using the product on itself
 
 Verdict: yes.
 
-Ticket: `261122-220203-6a87-a-governed-product-records`.
+Ticket: `261122-232152-1198-three-small-findings-from`.
 
-## What changed and was judged
+## What was judged, and against what
 
-The last evaluation said no. Both of its grounds were in the tests. Since
-then, only the tests have changed. These working-tree changes are against the
-tests tree `f59e842`, the one judged before:
+The subject is the working tree as it stands on `HEAD` `cb0976f`. It holds
+uncommitted changes to the design (`CALCULUS.md`, `DECISIONS.md`), the
+packaging (`INSTRUCTIONS.md`), the code (`algorithms/passes.ts`,
+`flows/gather.ts`, `flows/question.ts`, `flows/workspace.ts`,
+`library/library.ts`, `services/questions.ts`) and the tests
+(`s1.scenario.test.ts`). It also holds two new test files,
+`tests/new_ticket.scenario.test.ts` and
+`tests/setup_agent_command.scenario.test.ts`. `scripts` is unchanged.
 
-- `tests/release_record.scenario.test.ts` has two new tests in its third
-  `describe`. Its header comment is amended.
-- `tests/kit_effects.test.ts`: the sha256 test's name now names REQ-FLOW-010,
-  and so does the file's `@is`.
-
-Design and code are what the last evaluation judged. `git diff HEAD` over
-`design`, `src`, `scripts`, `packaging` and `specification` is empty, and no
-untracked file lies there. The requirements tree is still `c5d5dfa`. The last
-evaluation's "What holds" for design and code rested on that content, and
-none of it has changed. Per the packet's gap rule, this evaluation judges the
-changed tests, and judges the code against them.
+The meaning was tested against `specification/requirements` as of `172c0bc`
+and against the ticket. Per the packet's gap rule, this evaluation judges what
+changed since the last no: whether the changes meet the two new lines of
+REQ-ALG-012 and REQ-FLOW-004 and the ticket's three items, and whether they
+add any part the ticket does not ask for.
 
 ## Checks of form
 
-- The design, the tests and the code each name every requirement that is not
-  Deferred, and no other. Deferred: REQ-ALG-013, REQ-FLOW-009,
-  REQ-INTERFACE-005, and REQ-INTERFACE-002 in part. REQ-INTERFACE-002 is
-  named in the design, the tests and the code anyway. The HELLO family is left
-  out, and so is REQ-VERIFY-* for the code. All three checks pass.
-- `sh build_tenants/typescript/tests/run.sh` exits with 0. It ran tsc, then
-  vitest, where 48 of 48 files and 676 of 676 tests passed, then compliance:
-  "112 modules checked against 17 entries, 6 helpers and 46 requirements; no
-  break". There are 676 tests, up from 674 at the last evaluation, so vitest
-  ran the two new tests. Afterwards, `git status --porcelain` and
-  `git diff --stat` were the same as before the run.
+- The design, the tests and the code each name every requirement whose
+  section does not say `Deferred`, and name none that the requirements do not
+  state. The HELLO family is left out. REQ-VERIFY is left out for the code.
+  The deferred sections are REQ-ALG-013, REQ-FLOW-009, REQ-INTERFACE-002 and
+  REQ-INTERFACE-005.
+- `sh build_tenants/typescript/tests/run.sh` exits with 0. It ran the
+  typecheck, 50 test files with 687 tests (11 more than at the last no), and
+  the compliance check (114 modules, 46 requirements, no break). The run left
+  no change that git does not ignore.
 
-## Meaning
+## The earlier findings, each closed
 
-Tested against REQ-FLOW-010 as it now stands, chiefly its laws "A record the
-user edits by hand is read as it stands" and "Only a run is refused for its
-release". Also tested against the REQ-FLOW-001 law on main, and against the
-ticket's scope for the packet's `work` rule.
+1. **REQ-ALG-012: show says the calls are the agent's own report.**
+   - Code: `spent` (`src/library/library.ts:320`) gives
+     `N calls by the agent's own report`. That covers each session's line and
+     the ticket's `in all:` line. The cost and its words are unchanged.
+   - Design: D199 (`design/DECISIONS.md:410`) says how the line is met, and
+     D91 points to it.
+   - Tests: `tests/s1.scenario.test.ts:240-241` checks the words on the
+     session's line and on the `in all:` line. The test names REQ-ALG-012.
+2. **REQ-FLOW-004: a new ticket after an earlier one was confirmed and merged.**
+   - Code: the answer on the first vector names its ticket
+     (`services/questions.ts:26`). The answer flow writes it
+     (`flows/question.ts:123`). `gather` reads the first vector's answer only
+     where it names the branch's ticket (`ownAnswer`, `flows/gather.ts:97`,
+     with `Here.name` set by `hereOf` at line 72). The answer reaches
+     `recordOf` the same way (line 196). A search of `src` finds no other
+     reader of an answer file. So `confirmation`, `confirmedOn`, `inducting`,
+     `overturned`, the question, the step, the brief and `stands` read only
+     this ticket's confirmation. On main, the ticket reads as `simplest`, so
+     the first vector takes no part there (`next.ts:45`) and the change does
+     not reach `take_up`.
+   - Design: D200 (`design/DECISIONS.md:416`) and CALCULUS.md. D37, D143, D151
+     and D165 point to D200.
+   - Tests: `tests/new_ticket.scenario.test.ts` runs the program from end to
+     end. It first checks that the precondition holds: the earlier ticket is in
+     the done lane on main, with a yes at `answers/induct-ticket.json`. The
+     first question on the new ticket does not say that the ticket changed
+     after the user confirmed it (line 81). After the user's yes, the run
+     builds by the new ticket's term.
+   - The test follows the requirement and is not bent to fit the code. Under
+     the code as it was, `confirmation` took any yes. The new ticket's identity
+     differs from the answer's `on`, and the ticket before its induction fails
+     a check of the first vector. So `overturned` would have spoken, and the
+     test would fail. The tests where the user edits a ticket they confirmed
+     still pass: acceptance 14 and the D165 block of the induction tests, and
+     S12.
+3. **Ticket item (1): the default agent command.**
+   - Code: `defaultSettings` gives `--tools` and `--allowedTools`, both with
+     the same six tools from `TOOLS` (`flows/workspace.ts:138`, 157).
+     `packaging/INSTRUCTIONS.md:203` gives the same command, and says what
+     each option does and that the command is the user's.
+   - Design: D198 settles both open questions:
+     - Both options stay: under `-p` with `acceptEdits`, Bash would otherwise
+       wait for an answer that no one gives.
+     - `--tools` names built-in tools only, so the tools of the user's MCP
+       servers stay as the user's configuration gives them.
 
-### The last evaluation's grounds
+     The agent's help (Claude Code 2.1.329, run here) confirms both: `--tools`
+     is "Built-in tools to make available", and `--allowedTools` is "tool
+     names to allow". D198 adds no check of what a session does.
+   - Tests: `tests/setup_agent_command.scenario.test.ts` runs set-up through
+     the program and reads the settings it wrote. It checks that:
+     - `--tools` names the six, and neither `Agent` nor `Task`;
+     - `--allowedTools` names the same six;
+     - `--output-format json` comes last;
+     - the instructions give the same command.
 
-1. **`answer` under a record that names another release: now tested.** In
-   the third `describe`, the user records the second release with
-   `record-release` and runs it, which leaves the ticket waiting on
-   induct-ticket. The run by the first release is then refused. After that,
-   the user gives `answer yes` with the first release, the one the record does
-   not name. The test "law: only a run is refused for its release; an answer
-   given by a release the record does not name is not" checks four things:
-   - the answer exits with 0;
-   - it does not say the run is refused, and does not name `record-release`;
-   - the log gains one "answer written" entry, for induct-ticket, yes;
-   - the record still names the second release.
+     What the agent does with these options is not tested. D198 says so: it
+     shows only in a live session.
+4. **The ticket's open question on the brief.** D200 says the fix at the cause
+   also corrects the brief (REQ-ALG-007). `tests/new_ticket.scenario.test.ts:88`
+   checks that the induction's packet on the new ticket says
+   `nothing is recorded at it`.
 
-   With the second `describe`'s show, registry and ticket, all four commands
-   the law and the ticket name are now given while the record does not match
-   what is running.
-2. **The sha256 test now names its requirement.** Its name begins
-   "REQ-FLOW-010:" and its file's `@is` adds REQ-FLOW-010. The test checks
-   C1's sha256 against FIPS 180-2's values. That digest is the one by which
-   the record names a release's manifest. The result "Each test names the
-   requirements it tests" holds for it.
+## Scope
 
-### Also added
+- The ticket lists `passes.ts`, `question.ts` and `step.ts` for item (3). The
+  fix also changes `flows/gather.ts` and `services/questions.ts`, and in
+  `passes.ts` it changes a comment only.
+- These files fall within the ticket's scope line, "how a confirmation is tied
+  to the ticket it confirms". Its triage also says "the fix lies in how a
+  confirmation is tied to its ticket". An answer that names its ticket, and a
+  reading that takes only such an answer, is that tie.
+- The ticket names CALCULUS.md nowhere. Its change there is the design's own
+  statement of D200.
+- No change touches what the event log records, the calls among it, the
+  settings' `reports`, the cost show gives, any other command, or any check of
+  what a session does.
+- No part was found that the ticket does not ask for.
 
-The test "law: a record the user edits by hand is read as it stands; edited
-to what is running, a run goes on ..." was a note at the last evaluation. The
-user edits the record by hand to the first release, which is running, and
-runs the first. The test checks four things:
-- the run exits with 0 and does not name `record-release`;
-- the log holds no "run ended" entry for the release, and does hold a
-  "session started";
-- the settings on main hold the edited record;
-- the latest "what the user changed by hand on main" commit includes the
-  settings.
+## For the user's decision
 
-The law is now tested both ways: an edit that refuses a run and an edit that
-lets one go on. In `run.ts`, `releaseRefused` reads the settings as they stand
-in main's folder, and `commitMain` commits them as the user's change. The
-tests reach that through the command-line program alone.
+These two consequences of the changes do not block a yes. They are for the
+user to weigh at the decision on the code.
 
-### Work
-
-Each change tests what REQ-FLOW-010 states and the ticket's scope names: "Only
-a run is refused; ticket, answer, show and registry are not touched", and the
-hand-edit law. Nothing in them falls outside the ticket.
-
-### Noted, not grounds
-
-- `byHandAfterEdit` finds the newest "what the user changed by hand on main"
-  commit with `git log -1 --grep`. The earlier by-hand commit from `ranSecond`
-  also holds the settings, so these two assertions alone cannot tell the two
-  commits apart. The assertion that main's settings hold the edited record
-  shows the edit reached main. `commitMain` is the only path that commits
-  main's folder, so that assertion pins the by-hand commit. The second
-  `describe` already tests that commit precisely, with the settings and
-  `NOTES.md` in it. The law asks only that the record be read as it stands.
-- The last evaluation's note still stands. `record-release` writes the whole
-  settings file back in its one written form (C14). Settings the user
-  formatted otherwise would have their other lines rewritten, with values
-  unchanged. D197 states this.
+- **Each active ticket is asked about its induction once more.** An answer
+  written before this build names no ticket, so it no longer counts as a
+  confirmation. This includes Builder's own active ticket. Where the ticket
+  passes the induction's checks, no session runs (D200, "For the PO"). This
+  follows from fixing the cause. It is not an added part.
+- **Settings already written keep their command.** Builder's own
+  `.stdo-builder/settings.json` keeps `--allowedTools` alone until the user
+  adds `--tools` by hand (D198, "For the PO").

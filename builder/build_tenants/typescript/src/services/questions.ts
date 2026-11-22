@@ -4,10 +4,13 @@
  * was given on (REQ-FLOW-001, "Wait" and "Write its own files";
  * REQ-FLOW-006). An answer is written and read in its one written form (C14).
  * A session's answer is never taken for the user's: only this service writes
- * one, and sessions may not change it (REQ-ALG-008).
+ * one, and sessions may not change it (REQ-ALG-008). The answer on the first
+ * vector for a ticket names that ticket, so a confirmation that a merge carries
+ * onto another ticket's branch is read as no confirmation of that ticket
+ * (REQ-FLOW-004, D200).
  *
  * @uses C14
- * @is REQ-FLOW-001 REQ-FLOW-006
+ * @is REQ-FLOW-001 REQ-FLOW-006 REQ-FLOW-004
  */
 import * as Context from "effect/Context"
 import * as Effect from "effect/Effect"
@@ -19,11 +22,13 @@ export interface Answer {
   readonly says: "yes" | "no"
   /** The user's reason, with an answer of no. */
   readonly reason?: string
+  /** On the first vector for a ticket, the name of the ticket it confirms or refuses (D200). */
+  readonly ticket?: string
   /** The content identities it was given on, by node name, and the ticket under its key. */
   readonly on: Readonly<Record<string, string>>
 }
 
-const AnswerShape = record({ says: oneOf([literal("yes"), literal("no")]), reason: optional(text), on: names(text) })
+const AnswerShape = record({ says: oneOf([literal("yes"), literal("no")]), reason: optional(text), ticket: optional(text), on: names(text) })
 
 export class Questions extends Context.Service<Questions, {
   /** Puts the question where the user reads it. */

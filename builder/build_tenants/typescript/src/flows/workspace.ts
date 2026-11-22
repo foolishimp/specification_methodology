@@ -134,6 +134,16 @@ export const SettingsShape = record({
   reports: optional(names(record({ cost: optional(text), calls: optional(text), unit: optional(text) })))
 })
 
+/** The tools of the default agent's session: the agent's own, for reading, writing and running commands, and none that starts another agent (D198). */
+const TOOLS = "Bash,Read,Write,Edit,Glob,Grep"
+
+/**
+ * The settings set-up writes, which work as they are (REQ-FLOW-002 step 5).
+ * The default command makes only the tools it names available to the session
+ * (`--tools`), so one session is one start of the agent, and lets the same
+ * tools run without asking, since no one answers a session's question
+ * (`--allowedTools`). The user owns the command and may change it (D198).
+ */
 export const defaultSettings = (definition: string, builder: Builder): Settings => ({
   definition,
   builder,
@@ -144,8 +154,10 @@ export const defaultSettings = (definition: string, builder: Builder): Settings 
       "Read the activation packet at {brief}, and do the work it binds in this folder.",
       "--permission-mode",
       "acceptEdits",
+      "--tools",
+      TOOLS,
       "--allowedTools",
-      "Bash,Read,Write,Edit,Glob,Grep",
+      TOOLS,
       "--output-format",
       "json"
     ]

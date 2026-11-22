@@ -406,7 +406,8 @@ In the graph's own names:
   reported as a number, and the ticket's sum of such costs, is given with two
   places after the decimal point, rounded to the nearest, then its unit where
   one is named: `0.65 USD`, or `0.65` where none is. The sum is of the costs as
-  reported, not as given.
+  reported, not as given. It says that the calls, of each session and their
+  sum for the ticket, are the agent's own report.
 
 Laws:
 
@@ -423,7 +424,8 @@ Acceptance:
 - After two tickets are done, it names for each the assets that ticket
   changed, and no others.
 - For a ticket whose sessions reported their cost and their calls, it gives
-  each session's, and their sums.
+  each session's, and their sums, and says that the calls and their sum are
+  the agent's own report.
 - A session that reported a cost of `0.6511950000000001` with the unit USD is
   given as `0.65 USD`; one that reported it with no unit, as `0.65`.
 - Three sessions that each reported a cost of `0.334` with the unit USD are each
@@ -431,7 +433,8 @@ Acceptance:
 - After the code in an active ticket's checkout is deleted, it gives what the
   ticket waits on as the last run found it, at the time of that run's reading.
 
-From: product definition, "Show"; intent, outcome 5.
+From: product definition, "Show"; intent, outcome 5; the user, in ticket
+261122-232152-1198.
 
 ### REQ-ALG-013 `collides : {branch, main, graph} → assets`
 

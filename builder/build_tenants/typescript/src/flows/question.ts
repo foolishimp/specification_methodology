@@ -14,10 +14,12 @@
  *
  * The answer is written at each node the vector writes that the user's yes
  * accepts, for that node, what it declares of itself and the nodes it depends
- * on, so it is read alike whoever wrote the node (D164, D168).
+ * on, so it is read alike whoever wrote the node (D164, D168). The answer on
+ * the first vector for a ticket also names the ticket, so it confirms that
+ * ticket alone (REQ-FLOW-004, D200).
  *
  * @uses C1 C2 C3 C4 C14 C5 C6 C17 H5
- * @is REQ-FLOW-006 REQ-METHOD-006
+ * @is REQ-FLOW-006 REQ-METHOD-006 REQ-FLOW-004
  */
 import { decide, each, end, held, sequence, using } from "../kit/calculus.js"
 import { fieldsOf } from "../kit/field_lines.js"
@@ -117,7 +119,8 @@ const answerOn = (ws: Workspace, ticket: string, says: "yes" | "no", reason: str
         return using(Questions, (questions) =>
           decide(each(names, (node) =>
             sequence(
-              questions.answer(at(checkout, answerPath(node)), { says, ...(reason === undefined ? {} : { reason }), on: Object.fromEntries(given(node).on) } satisfies Answer),
+              // The answer on the first vector names the ticket it is on, so it is read for no other ticket (D200).
+              questions.answer(at(checkout, answerPath(node)), { says, ...(reason === undefined ? {} : { reason }), ...(v.first === true ? { ticket } : {}), on: Object.fromEntries(given(node).on) } satisfies Answer),
               note(ws.root, { event: "answer written", ticket, vector: v.name, result: says, path: answerPath(node) })
             )), () =>
             sequence(

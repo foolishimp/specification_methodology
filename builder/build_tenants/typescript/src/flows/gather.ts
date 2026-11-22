@@ -15,7 +15,10 @@
  * bound to the stretch was started after it and has not been judged (D165).
  * Only then is the text then confirmed read by its identity (C1), with the
  * identity of that text without its term. Taking the user's edit in from main
- * keeps the record bound to none (D174). The flows decide nothing here; they hand the
+ * keeps the record bound to none (D174). An answer on the first vector is read
+ * only where it names the branch's ticket: one a merge carried in from another
+ * ticket, or one that names none, is no confirmation of this ticket, so no
+ * algorithm and no packet reads it as one (REQ-FLOW-004, D200). The flows decide nothing here; they hand the
  * snapshot to the algorithms. Nothing is taken from the event log (guard
  * rail 3).
  *
@@ -23,7 +26,7 @@
  * as the record `show` reads in place of gathering (D74).
  *
  * @uses C1 C4 C7 C14 C5 C6 C17 H5
- * @is REQ-FLOW-003 REQ-FLOW-005 REQ-ALG-001 REQ-ALG-012
+ * @is REQ-FLOW-003 REQ-FLOW-005 REQ-ALG-001 REQ-ALG-012 REQ-FLOW-004
  */
 import { decide, each, end, repeat, using, type Round } from "../kit/calculus.js"
 import { fieldsOf, withoutField } from "../kit/field_lines.js"
@@ -39,7 +42,7 @@ import { declaredAt, placedOf } from "../algorithms/well_formed.js"
 import { Checks, type Ran, type Site } from "../services/checks.js"
 import { Files } from "../services/files.js"
 import { Git } from "../services/git.js"
-import { Questions } from "../services/questions.js"
+import { Questions, type Answer } from "../services/questions.js"
 import type { Flow, Services } from "../services/services.js"
 import { answerPath, at, boardOf, checkoutOf, foundPath, frameworkPlaces, givenPath, GivenShape, keep, laneOfTicket, LOCAL, lineOf, nodes, PLACES, placesOf, recordIn, ticketPath, VerdictShape, vectors, type Fault, type Workspace } from "./workspace.js"
 
@@ -50,6 +53,8 @@ export interface Here {
   readonly line: string
   /** The branch's ticket, by its path in the checkout. */
   readonly ticket?: string
+  /** The branch's ticket, by its name, which an answer on the first vector names (D200). */
+  readonly name?: string
   /** The ticket's path on main, where it lies in another lane there than on the branch. */
   readonly onMain?: string
 }
@@ -64,7 +69,7 @@ export const hereOf = (ws: Workspace, ticket: string): Flow<Here> => {
   const folder = checkoutOf(ws.root, ticket)
   return decide(boardOf(folder), (board): Flow<Here> => {
     const lane = laneOfTicket(board, ticket) ?? "active"
-    return end({ folder, line: lineOf(ticket), ticket: ticketPath(lane, ticket), ...(lane === "active" ? {} : { onMain: ticketPath("active", ticket) }) })
+    return end({ folder, line: lineOf(ticket), ticket: ticketPath(lane, ticket), name: ticket, ...(lane === "active" ? {} : { onMain: ticketPath("active", ticket) }) })
   })
 }
 
@@ -87,6 +92,10 @@ const givenOf = (answer: { readonly says: "yes" | "no"; readonly on: Readonly<Re
   on: new Map(Object.entries(answer.on)),
   at: where
 })
+
+/** The answer on the first vector, where it names the branch's ticket: one on another ticket, or one that names none, is none of this ticket's (D200). */
+const ownAnswer = (here: Here, answer: Answer | undefined): Answer | undefined =>
+  answer !== undefined && here.name !== undefined && answer.ticket === here.name ? answer : undefined
 
 /** The assets of a checkout now: the identities of the checkout, of each asset by its node's name and of each node's declaration (D168), and the ticket's text with the identity of that text without its term (D141). */
 export interface Now {
@@ -156,7 +165,8 @@ export const gather = (ws: Workspace, here: Here, stepping?: string): Flow<Snaps
             const first = ws.graph.graph.vectors.find((v) => v.first === true)
             const ticket = ticketOf(ws, here, tree, fields, asked)
             const bare: Snapshot = { identities, ticket, vectors: new Map() }
-            return decide(ticket === "simplest" || first === undefined ? end(undefined) : questions.answerAt(at(here.folder, answerPath(first.name))), (answer) => {
+            return decide(ticket === "simplest" || first === undefined ? end(undefined) : questions.answerAt(at(here.folder, answerPath(first.name))), (written) => {
+              const answer = ownAnswer(here, written)
               const on = answer === undefined || first === undefined ? undefined : confirmedOn(ws.graph, { ...bare, records: new Map([[first.name, { answer: givenOf(answer, answerPath(first.name)) }]]) })
               // Who changed the ticket since the user confirmed it: the session bound to a stretch, where the last reading was so bound and found the ticket as it is, or a session bound to it was started after that reading and not judged; otherwise the user (REQ-FLOW-004).
               return decide(on === undefined ? end(undefined) : recordIn(here.folder), (reading): Flow<Snapshot, Fault> => {
@@ -182,7 +192,8 @@ export const gather = (ws: Workspace, here: Here, stepping?: string): Flow<Snaps
                 // What is recorded at each node, and under the first vector's name: the acceptance the algorithms read (D164).
                 const recordOf = (name: string): Flow<readonly [string, Recorded]> =>
                   decide(verdictPlaces(ws, name).length === 0 ? end(undefined) : verdictOf(here.folder, name, verdictPlaces(ws, name)), (verdict) =>
-                    decide(questions.answerAt(at(here.folder, answerPath(name))), (given) =>
+                    // Under the first vector's name, the answer read above, which is this ticket's alone; at a node, the node's (D164, D200).
+                    decide(name === first?.name ? end(answer) : questions.answerAt(at(here.folder, answerPath(name))), (given) =>
                       end([name, { ...(verdict === undefined ? {} : { verdict }), ...(given === undefined ? {} : { answer: givenOf(given, answerPath(name)) }) }] as const)))
                 const top = new Set(ws.graph.graph.vectors)
                 const taking = vectors(ws).filter((v) => takesPart(ws.graph, v, bare, top.has(v)))

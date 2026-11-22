@@ -315,9 +315,9 @@ const ticketWords = (t: TicketStands): string => {
   const asOf = t.waits === undefined ? "" : `, as a run last found it${t.read === undefined ? "" : ` at ${t.read}`}; a run reads the workspace again`
   const changed = t.changed.length === 0 ? "" : `\n  changed: ${t.changed.map((c) => `${c.asset} (${c.lines} lines)`).join(", ")}`
   const last = t.runs?.last === undefined ? "" : `\n  last run: ${t.runs.last.ending}, ${t.runs.last.why}`
-  // What the agents reported each session cost, with its unit as the settings name it, and the sums for the ticket (D91, D102); a cost that is a number, to the cent as `stands` gives it (D195).
+  // What the agents reported each session cost, with its unit as the settings name it, and the sums for the ticket (D91, D102); a cost that is a number, to the cent as `stands` gives it (D195). The calls, of a session and their sum, are said to be the agent's own report, which leaves out what further agents did (REQ-ALG-012, D199).
   const spent = (cost: string | undefined, unit: string | undefined, calls: number | undefined): string =>
-    [...(cost === undefined ? [] : [`cost ${cost}${unit === undefined ? "" : ` ${unit}`}`]), ...(calls === undefined ? [] : [`${calls} call${calls === 1 ? "" : "s"}`])].join(", ")
+    [...(cost === undefined ? [] : [`cost ${cost}${unit === undefined ? "" : ` ${unit}`}`]), ...(calls === undefined ? [] : [`${calls} call${calls === 1 ? "" : "s"} by the agent's own report`])].join(", ")
   const sessions = t.runs === undefined || t.runs.sessions.length === 0
     ? ""
     : `\n  sessions: ${t.runs.sessions.map((s) => {

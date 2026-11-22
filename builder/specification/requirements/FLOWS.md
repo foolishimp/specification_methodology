@@ -256,8 +256,12 @@ Acceptance:
 - A session bound to a stretch writes the ticket and then fails, or its run is
   cut off before what it wrote is judged: the next reading holds what it left
   to the check of the stretch's term, as that session's work.
+- A ticket is confirmed and merged, and a new ticket is then written and
+  pulled: the first question on the new ticket does not say that the ticket
+  changed after the user confirmed it.
 
-From: product definition, "Ask" and the term "Ticket".
+From: product definition, "Ask" and the term "Ticket"; the user, in ticket
+261122-232152-1198.
 
 ### REQ-FLOW-005 A step
 

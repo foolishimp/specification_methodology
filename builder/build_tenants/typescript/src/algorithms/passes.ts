@@ -245,7 +245,7 @@ function law(graph: WellFormed, steps: readonly Step[], enters: string | undefin
   ]
 }
 
-/** The first vector for a ticket, and the user's confirmation of the induction where one is written. */
+/** The first vector for a ticket, and the user's confirmation of the induction where one is written. The snapshot holds an answer there only where it names this ticket, so one a merge carried in from another ticket is none (REQ-FLOW-004, D200). */
 const confirmation = (graph: WellFormed, snapshot: Snapshot): { readonly first: Vector; readonly given: Given } | undefined => {
   const first = graph.graph.vectors.find((v) => v.first === true)
   const given = first === undefined ? undefined : snapshot.records?.get(first.name)?.answer

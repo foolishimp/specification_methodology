@@ -19,7 +19,7 @@
  * an unreleased build where it runs from the build, and no run is refused for
  * its release (REQ-FLOW-010).
  *
- * @is REQ-VERIFY-002 REQ-INTERFACE-001 REQ-INTERFACE-003 REQ-FLOW-002 REQ-FLOW-003 REQ-FLOW-010 REQ-METHOD-006
+ * @is REQ-VERIFY-002 REQ-INTERFACE-001 REQ-INTERFACE-003 REQ-FLOW-002 REQ-FLOW-003 REQ-FLOW-010 REQ-METHOD-006 REQ-ALG-012
  */
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import { execFileSync } from "node:child_process"
@@ -231,14 +231,14 @@ describe(`S1 Set up and build the smallest product, on ${on}`, () => {
     }
   })
 
-  it("REQ-FLOW-007: the session that reported its cost and its calls is logged with them, and show gives them with their sums", async () => {
+  it("REQ-FLOW-007, REQ-ALG-012: the session that reported its cost and its calls is logged with them, and show gives them with their sums, and says that the calls and their sum are the agent's own report", async () => {
     const code = log.filter((e) => e.event === "session returned" && e.vector === "write-build" && e.kind === "work")
     expect(code.map((e) => [e.cost, e.calls])).toEqual([["0.25", 7]])
     expect(log.filter((e) => e.event === "session returned" && !(e.vector === "write-build" && e.kind === "work")).every((e) => e.cost === undefined && e.calls === undefined)).toBe(true)
     const shown = await ws.show()
     expect(shown.out).toContain("write-build work returned")
-    expect(shown.out).toContain("cost 0.25 USD, 7 calls")
-    expect(shown.out).toContain("in all: cost 0.25 USD, 7 calls")
+    expect(shown.out).toMatch(/write-build work returned( [\d.]+s)?, cost 0\.25 USD, 7 calls by the agent's own report/)
+    expect(shown.out).toContain("in all: cost 0.25 USD, 7 calls by the agent's own report")
   })
 
   it("the event log names every step", () => {
