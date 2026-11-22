@@ -1,6 +1,7 @@
 /**
- * Memo by content key: the result of a function with no effects, kept under
- * the identities of all its inputs and read under exactly that key.
+ * Memo by content key: the result of a function with no effects, or of a
+ * check, which gives the same result on the same content, kept under the
+ * identities of all its inputs and read under exactly that key.
  *
  * @carries C4
  */

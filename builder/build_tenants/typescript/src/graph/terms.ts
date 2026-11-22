@@ -87,8 +87,6 @@ export function placed(node: Node, named: ReadonlyMap<string, readonly string[]>
 
 /** What runs a check. The kinds are the graph language's whole set. */
 export type Run =
-  /** The asset it is declared of has at least one file. */
-  | { readonly kind: "exists" }
   /** A command, run in the checkout; yes when it exits with zero. */
   | { readonly kind: "command"; readonly argv: readonly string[] }
   /** A field of the branch's ticket: present; or equal to `is`; or not equal to `is_not` (absent counts as not equal). */
@@ -242,9 +240,9 @@ export function nests(a: string, b: string): boolean {
   return covers(a, b) || covers(b, a)
 }
 
-/** The files of the workspace that a node covers (REQ-GRAPH-003). */
-export function covered(node: Node, files: readonly string[]): readonly string[] {
-  return files.filter((file) => pathsOf(node).some((path) => covers(path, file)))
+/** The files of the workspace that an asset at `paths` covers (REQ-GRAPH-003). */
+export function covered(paths: readonly string[], files: readonly string[]): readonly string[] {
+  return files.filter((file) => paths.some((path) => covers(path, file)))
 }
 
 function makeSequence(terms: readonly Term[]): Sequence {

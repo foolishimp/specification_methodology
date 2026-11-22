@@ -45,9 +45,9 @@ This product adds:
   by a session that did not produce it. Its findings and its verdict are
   written in the workspace.
 - **Check.** A test that the graph declares of an asset, or of the ticket, and
-  the framework runs against the workspace. It uses no language model, and it gives the same result on the
-  same workspace. What it finds is written in the workspace. A check may read
-  the verdict of an evaluation.
+  the framework runs against the workspace. It uses no language model, and it
+  gives the same result on the same workspace. What it finds is written in the
+  workspace. A check may read the verdict of an evaluation.
 - **Content identity.** The identity git gives to the exact content of a file,
   or of a folder and all it holds. It names content and is not a copy of it.
 - **Run.** One execution of a build, from its start until it ends.

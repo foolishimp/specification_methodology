@@ -160,8 +160,8 @@
         "graph": {
           "term": "workflow",
           "nodes": [
-            { "name": "out", "place": "out", "result": ["made"], "checks": [{ "name": "it is there", "run": { "kind": "exists" } }] },
-            { "name": "more", "place": "more", "result": ["made"], "checks": [{ "name": "it is there", "run": { "kind": "exists" } }] }
+            { "name": "out", "place": "out", "result": ["made"], "checks": [{ "name": "it is kept", "run": { "kind": "ticket_kept" } }] },
+            { "name": "more", "place": "more", "result": ["made"], "checks": [{ "name": "it is kept", "run": { "kind": "ticket_kept" } }] }
           ],
           "vectors": [
             { "name": "make", "function": { "term": "reference", "name": "make" } }
@@ -173,7 +173,7 @@
           ]
         }
       },
-      "expect": { "no": [{ "rule": "checks", "where": "check 'it is there'" }] }
+      "expect": { "no": [{ "rule": "checks", "where": "check 'it is kept'" }] }
     },
     {
       "covers": ["REQ-ALG-002 acceptance 1"],

@@ -7,14 +7,6 @@
       "result": [
         "The intent states what is to be built and why, in the user's terms."
       ],
-      "checks": [
-        {
-          "name": "the intent is there",
-          "run": {
-            "kind": "exists"
-          }
-        }
-      ],
       "accepted": [
         "decision"
       ]
@@ -24,14 +16,6 @@
       "place": "specification/PRODUCT.md",
       "result": [
         "The product definition states the product's boundary, its terms and what it does, within the intent."
-      ],
-      "checks": [
-        {
-          "name": "the product definition is there",
-          "run": {
-            "kind": "exists"
-          }
-        }
       ],
       "depends": [
         "intent"
@@ -46,14 +30,6 @@
       "result": [
         "Each requirement has a name of the form REQ-<FAMILY>-<NUMBER> and says what the product must do.",
         "A requirement that is put off says Deferred in its own section."
-      ],
-      "checks": [
-        {
-          "name": "the requirements are there",
-          "run": {
-            "kind": "exists"
-          }
-        }
       ],
       "depends": [
         "intent",
@@ -70,12 +46,6 @@
         "The design says how each requirement that is not deferred is met, and names it."
       ],
       "checks": [
-        {
-          "name": "the design is there",
-          "run": {
-            "kind": "exists"
-          }
-        },
         {
           "name": "the design names every requirement and no other",
           "run": {
@@ -104,12 +74,6 @@
       ],
       "checks": [
         {
-          "name": "the tests are there",
-          "run": {
-            "kind": "exists"
-          }
-        },
-        {
           "name": "the tests name every requirement and no other",
           "run": {
             "kind": "traced",
@@ -135,12 +99,6 @@
         "The code names the requirements it carries out."
       ],
       "checks": [
-        {
-          "name": "the code is there",
-          "run": {
-            "kind": "exists"
-          }
-        },
         {
           "name": "the tests pass",
           "run": {

@@ -202,9 +202,6 @@ describe(`S1 Set up and build the smallest product, on ${on}`, () => {
           if (c.run.kind === "command") expect(form).toContain(`\`${c.run.argv.map((w) => w.replace(/\{(\w+)\}/, (_m, n: string) => places.get(n) ?? "")).join(" ")}\` exits with 0, run in this folder`)
           if (c.run.kind === "traced") expect(form).toContain(`\`${c.run.pattern}\` that ${places.get(c.run.from) ?? ""} states is named in ${places.get(c.run.into) ?? ""}, unless the section that states it says \`${c.run.deferred}\``)
           if (c.run.kind === "ticket_field") expect(form).toContain(`read from a line "- ${c.run.field}: value"`)
-          // The node a check of kind exists is declared of is there where it holds a file.
-          const own = placedOf(methodGraph(), v).writes.find((n) => methodGraph().graph.nodes.find((x) => x.name === n)?.checks?.includes(c))
-          if (c.run.kind === "exists") expect(form).toContain(`${places.get(own ?? "") ?? ""} holds a file`)
         }
         if (v.first === true) {
           expect(starts(`- check "${TERM}": yes where `), b).toHaveLength(1)

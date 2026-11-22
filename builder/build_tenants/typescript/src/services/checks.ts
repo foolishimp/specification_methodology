@@ -30,7 +30,7 @@ import { withPaths } from "../kit/path_in_command.js"
 import { covers } from "../kit/place_containment.js"
 import { supervise } from "../kit/supervised_child.js"
 import type { Tri } from "../kit/three_valued.js"
-import type { Check } from "../graph/terms.js"
+import { covered, type Check } from "../graph/terms.js"
 import { Files } from "./files.js"
 
 /** Where a check is run: a checkout as it is now. */
@@ -41,8 +41,6 @@ export interface Site {
   readonly main: string
   /** The identities of the whole checkout, and of the assets and the ticket (C1). */
   readonly tree: Identities
-  /** The paths of the asset the check is declared of: a node's, or the ticket's. */
-  readonly asset: readonly string[]
   /** The path of the branch's ticket, where there is one. */
   readonly ticket?: string
   /** The ticket's path on main, where main has it in another lane than the branch. */
@@ -106,19 +104,13 @@ export const checksLive: Layer.Layer<Checks, never, Files | ChildProcessSpawner.
     const kept = memo<Ran>()
 
     const textsUnder = (site: Site, places: readonly string[]) =>
-      Effect.forEach(site.tree.files.filter((f) => places.some((place) => covers(place, f))), (f) => files.read(`${site.checkout}/${f}`)).pipe(
+      Effect.forEach(covered(places, site.tree.files), (f) => files.read(`${site.checkout}/${f}`)).pipe(
         Effect.map((texts) => texts.map((t) => t ?? ""))
       )
 
     const fresh = (check: Check, site: Site): Effect.Effect<Ran> => {
       const run = check.run
       switch (run.kind) {
-        case "exists":
-          return Effect.succeed(
-            site.asset.some((path) => site.tree.identities.has(path))
-              ? { result: "yes", found: `${site.asset.join(", ")} is there` }
-              : { result: "no", found: `nothing is at ${site.asset.join(", ") || "the asset's place"}` }
-          )
         case "command": {
           // A node's name in braces stands for the paths of its asset (REQ-GRAPH-003).
           const argv = withPaths(run.argv, site.places)
@@ -193,7 +185,6 @@ export const checksLive: Layer.Layer<Checks, never, Files | ChildProcessSpawner.
     const keyOf = (check: Check, site: Site): readonly string[] => {
       const run = check.run
       const read = (paths: readonly string[]) => paths.flatMap((p) => [p, site.tree.identities.get(p) ?? ""])
-      if (run.kind === "exists") return [run.kind, ...read(site.asset)]
       if (run.kind === "ticket_field") return [run.kind, run.field, run.is ?? "", run.is_not ?? "", ...read(site.ticket === undefined ? [] : [site.ticket])]
       if (run.kind === "traced") return [run.kind, run.pattern, run.deferred, ...(run.others ?? []), ...read(site.places.get(run.from) ?? []), "", ...read(site.places.get(run.into) ?? [])]
       // A command may read any file of the checkout: all of it but what lies apart, or all of it where it names a place apart.

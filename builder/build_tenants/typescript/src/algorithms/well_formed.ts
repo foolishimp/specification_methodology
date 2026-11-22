@@ -20,7 +20,7 @@
  * @uses C5 C6 C7 C14
  * @is REQ-ALG-002
  */
-import { ordered } from "../kit/dependency_order.js"
+import { needed, ordered, type Dependencies } from "../kit/dependency_order.js"
 import type { Registry } from "../graph/registry.js"
 import { nests, pathsOf, restsOn, type Check, type Node, type Term, type Vector, type Workflow } from "../graph/terms.js"
 import { carries, denoted, inPlace, nodesOf, resolution, stretched, workflows, type TermEntry } from "../graph/walk.js"
@@ -73,6 +73,8 @@ export interface WellFormed {
   readonly placed: ReadonlyMap<string, Placed>
   /** The vectors of each inner workflow, by name, in the order the edges give (C7). */
   readonly orders: ReadonlyMap<Workflow, readonly string[]>
+  /** Each node, inner workflows' included, in the order of the edges, with every node it depends on, through any others (C7's `needed`). */
+  readonly below: ReadonlyMap<string, ReadonlySet<string>>
 }
 
 export type Verdict = { readonly yes: WellFormed } | { readonly no: readonly Reason[] }
@@ -81,6 +83,11 @@ export type Verdict = { readonly yes: WellFormed } | { readonly no: readonly Rea
 export function placedOf(graph: WellFormed, v: Vector): Placed {
   return graph.placed.get(v.name) ?? { writes: [], rests: [] }
 }
+
+const NONE: ReadonlySet<string> = new Set()
+
+/** Every node a node depends on, through any others (C7). */
+export const below = (graph: WellFormed, node: string): ReadonlySet<string> => graph.below.get(node) ?? NONE
 
 /** The checks the graph declares of `at`: of a node, or, under the first vector's name, of the ticket, which that vector declares (REQ-GRAPH-003). */
 export const declaredAt = (graph: WellFormed, at: string): readonly Check[] =>
@@ -180,12 +187,13 @@ export function well_formed(graphText: string, registryText: string, named?: Rea
   for (const node of nodes) {
     for (const d of (node.depends ?? []).filter((x) => !byName.has(x))) reasons.push({ rule: "terms", where: `node '${node.name}'`, says: `depends on '${d}', which no node declares` })
   }
-  const looped = ordered(nodes, { needs: (n) => n.depends ?? [], produces: (n) => [n.name] }).left
+  const edges: Dependencies<Node> = { needs: (n) => n.depends ?? [], produces: (n) => [n.name] }
+  const { order: byEdges, left: looped } = ordered(nodes, edges)
   if (looped.length > 0) {
     reasons.push({ rule: "cycle", where: looped.map((n) => `node '${n.name}'`).join(", "), says: "depend on themselves, directly or through other nodes, or on a node that does" })
     return { no: reasons }
   }
-  const dependsOf = (name: string): readonly string[] => byName.get(name)?.depends ?? []
+  const under = new Map([...needed(byEdges, edges)].map(([n, ns]) => [n.name, new Set([...ns].map((x) => x.name))] as const))
   const given = (name: string): boolean => byName.get(name)?.given === true
 
   for (let i = 0; i < nodes.length; i++) {
@@ -315,5 +323,5 @@ export function well_formed(graphText: string, registryText: string, named?: Rea
   }
 
   if (reasons.length > 0 || "why" in byDefault) return { no: reasons }
-  return { yes: Object.freeze({ graph, registry: reg, byDefault: Object.freeze(byDefault.entries.map((e) => e.v.name)), placed, orders }) as unknown as WellFormed }
+  return { yes: Object.freeze({ graph, registry: reg, byDefault: Object.freeze(byDefault.entries.map((e) => e.v.name)), placed, orders, below: under }) as unknown as WellFormed }
 }

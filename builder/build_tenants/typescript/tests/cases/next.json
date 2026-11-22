@@ -10,7 +10,7 @@
         "snapshot": {
           "identities": { "intent": "i1", "product": "p1", "requirements": "r1", "design": "d1", "tests": "s1", "code": "c1" },
           "ticket": { "path": "tickets/active/261119-c.md", "identity": "t1", "asked": "a1", "enters": "code", "term": ["write-code"] },
-          "checks": { "the ticket says its kind": "yes", "the ticket says its class": "yes", "the ticket says where it enters": "yes", "the ticket says where it ends": "yes", "the ticket says how much it touches": "yes", "the ticket says its term": "yes", "the user's words are kept": "yes", "the intent is there": "yes", "the product definition is there": "yes", "the requirements are there": "yes", "the design is there": "yes", "the design names every requirement and no other": "yes", "the tests are there": "yes", "the tests name every requirement and no other": "yes", "the code is there": "yes", "the tests pass": "yes", "the code names every requirement and no other": "yes" },
+          "checks": { "the ticket says its kind": "yes", "the ticket says its class": "yes", "the ticket says where it enters": "yes", "the ticket says where it ends": "yes", "the ticket says how much it touches": "yes", "the ticket says its term": "yes", "the user's words are kept": "yes", "the design names every requirement and no other": "yes", "the tests name every requirement and no other": "yes", "the tests pass": "yes", "the code names every requirement and no other": "yes" },
           "vectors": {
             "induct-ticket": { "composes": "yes" }
           },
@@ -33,7 +33,7 @@
         "snapshot": {
           "identities": { "intent": "i1", "product": "p1", "requirements": "r1", "design": "d1", "tests": "s1", "code": "c1" },
           "ticket": { "path": "tickets/active/261121-c.md", "identity": "t2", "asked": "a2", "enters": "design", "term": ["write-design", "write-code"] },
-          "checks": { "the ticket says its kind": "yes", "the ticket says its class": "yes", "the ticket says where it enters": "yes", "the ticket says where it ends": "yes", "the ticket says how much it touches": "yes", "the ticket says its term": "yes", "the user's words are kept": "yes", "the design names every requirement and no other": "yes", "the tests name every requirement and no other": "yes", "the tests pass": "yes", "the code names every requirement and no other": "yes", "the intent is there": "yes", "the product definition is there": "yes", "the requirements are there": "yes", "the design is there": "yes", "the tests are there": "yes", "the code is there": "yes" },
+          "checks": { "the ticket says its kind": "yes", "the ticket says its class": "yes", "the ticket says where it enters": "yes", "the ticket says where it ends": "yes", "the ticket says how much it touches": "yes", "the ticket says its term": "yes", "the user's words are kept": "yes", "the design names every requirement and no other": "yes", "the tests name every requirement and no other": "yes", "the tests pass": "yes", "the code names every requirement and no other": "yes" },
           "vectors": {
             "induct-ticket": { "composes": "yes" }
           },
@@ -58,7 +58,7 @@
         "snapshot": {
           "identities": { "intent": "i1", "product": "p1", "requirements": "r2", "design": "d1", "tests": "s1", "code": "c1" },
           "ticket": { "path": "tickets/active/261121-c.md", "identity": "t2", "asked": "a2", "enters": "requirements", "term": ["write-requirements", "write-build"] },
-          "checks": { "the ticket says its kind": "yes", "the ticket says its class": "yes", "the ticket says where it enters": "yes", "the ticket says where it ends": "yes", "the ticket says how much it touches": "yes", "the ticket says its term": "yes", "the user's words are kept": "yes", "the design names every requirement and no other": "yes", "the tests name every requirement and no other": "yes", "the tests pass": "yes", "the code names every requirement and no other": "yes", "the intent is there": "yes", "the product definition is there": "yes", "the requirements are there": "yes", "the design is there": "yes", "the tests are there": "yes", "the code is there": "yes" },
+          "checks": { "the ticket says its kind": "yes", "the ticket says its class": "yes", "the ticket says where it enters": "yes", "the ticket says where it ends": "yes", "the ticket says how much it touches": "yes", "the ticket says its term": "yes", "the user's words are kept": "yes", "the design names every requirement and no other": "yes", "the tests name every requirement and no other": "yes", "the tests pass": "yes", "the code names every requirement and no other": "yes" },
           "vectors": {
             "induct-ticket": { "composes": "yes" }
           },
@@ -96,7 +96,7 @@
         "snapshot": {
           "identities": { "intent": "i1", "product": "p1", "requirements": "r1", "design": "d1", "tests": "s1" },
           "ticket": "simplest",
-          "checks": { "the intent is there": "yes", "the product definition is there": "yes", "the requirements are there": "yes", "the design is there": "yes", "the design names every requirement and no other": "yes", "the tests are there": "yes", "the tests name every requirement and no other": "yes", "the code is there": "no", "the tests pass": "no", "the code names every requirement and no other": "no" },
+          "checks": { "the design names every requirement and no other": "yes", "the tests name every requirement and no other": "yes", "the tests pass": "no", "the code names every requirement and no other": "no" },
           "vectors": {},
           "records": {
             "intent": { "answer": { "says": "yes", "on": { "intent": "i1" } } },
@@ -118,7 +118,7 @@
         "snapshot": {
           "identities": { "brief": "b1" },
           "ticket": "simplest",
-          "checks": { "the draft is there": "no", "the final text is there": "no", "the final text reads well": "no" },
+          "checks": { "the final text reads well": "no" },
           "vectors": {}
         }
       },
@@ -132,7 +132,7 @@
         "snapshot": {
           "identities": { "brief": "b1", "draft": "r1" },
           "ticket": "simplest",
-          "checks": { "the draft is there": "yes", "the final text is there": "no", "the final text reads well": "no" },
+          "checks": { "the final text reads well": "no" },
           "vectors": {}
         }
       },
@@ -147,7 +147,7 @@
         "snapshot": {
           "identities": { "brief": "b1", "draft": "r1" },
           "ticket": "simplest",
-          "checks": { "the notes are there": "no", "the final text is there": "no" }, "vectors": {}
+          "checks": {}, "vectors": {}
         }
       },
       "expect": "take-notes"
@@ -161,7 +161,7 @@
         "snapshot": {
           "identities": { "brief": "b1", "draft": "r1", "notes": "n1" },
           "ticket": "simplest",
-          "checks": { "the draft is there": "yes", "the notes are there": "yes", "the final text is there": "no" }, "vectors": {}
+          "checks": {}, "vectors": {}
         }
       },
       "expect": "polish"
@@ -174,7 +174,7 @@
         "snapshot": {
           "identities": { "intent": "i1", "product": "p1", "requirements": "r1", "design": "d1", "tests": "s1" },
           "ticket": "simplest",
-          "checks": { "the intent is there": "yes", "the product definition is there": "yes", "the requirements are there": "yes", "the design is there": "yes", "the design names every requirement and no other": "yes", "the tests are there": "yes", "the tests name every requirement and no other": "yes", "the code is there": "no", "the tests pass": "no", "the code names every requirement and no other": "no" },
+          "checks": { "the design names every requirement and no other": "yes", "the tests name every requirement and no other": "yes", "the tests pass": "no", "the code names every requirement and no other": "no" },
           "vectors": {},
           "records": {
             "intent": { "answer": { "says": "yes", "on": { "intent": "i1" } } },
@@ -194,7 +194,7 @@
         "snapshot": {
           "identities": { "intent": "i1" },
           "ticket": { "path": "tickets/active/261119-a.md", "identity": "t1", "enters": "intent", "term": ["write-intent", "write-product", "write-requirements", "write-design", "write-tests", "write-code"] },
-          "checks": { "the ticket says its kind": "yes", "the ticket says its class": "yes", "the ticket says where it enters": "yes", "the ticket says where it ends": "yes", "the ticket says how much it touches": "yes", "the ticket says its term": "yes", "the user's words are kept": "yes", "the intent is there": "yes", "the product definition is there": "no" },
+          "checks": { "the ticket says its kind": "yes", "the ticket says its class": "yes", "the ticket says where it enters": "yes", "the ticket says where it ends": "yes", "the ticket says how much it touches": "yes", "the ticket says its term": "yes", "the user's words are kept": "yes" },
           "vectors": {
             "induct-ticket": { "composes": "yes" }
           },

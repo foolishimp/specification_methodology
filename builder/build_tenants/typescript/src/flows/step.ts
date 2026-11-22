@@ -60,7 +60,7 @@ import { brief, lines, type Basis, type Release } from "../algorithms/brief.js"
 import { ASKED, type Snapshot } from "../algorithms/facts.js"
 import { changed } from "../algorithms/open.js"
 import { next } from "../algorithms/next.js"
-import { asksUser, cannotRun, identityNow, overturned, passes, recordsOf, standingKeys, standsFor, type Outcome } from "../algorithms/passes.js"
+import { asksUser, cannotRun, identitiesAt, isDone, overturned, passes, recordsOf, standsFor, type Outcome } from "../algorithms/passes.js"
 import { again } from "../algorithms/progress.js"
 import { trespass } from "../algorithms/trespass.js"
 import { placedOf, type Reason } from "../algorithms/well_formed.js"
@@ -236,7 +236,6 @@ const session = (on: On, v: Vector, kind: "work" | "evaluation", s: Snapshot, st
   const limits = ws.settings.limits
   const basis: Basis = { places: frameworkPlaces(ws), ...(on.release === undefined ? {} : { release: on.release }), ...(limits === undefined ? {} : { limits }) }
   const b = brief(ws.graph, v, kind, s, basis)
-  if (b === undefined) return end({ ran: { failed: "the vector declares no evaluation" }, state })
   const limit = limitReached(ws, state)
   if (limit !== undefined) return end({ ran: { limit }, state })
   const counted: RunState = { ...state, sessions: state.sessions + 1 }
@@ -365,7 +364,8 @@ const judging = (on: On, v: Vector, state: RunState, worked: boolean, before: Sn
     const printed = seenFrom(here.folder === ws.root ? undefined : ticket, printedPath(v.name, "work"))
     const closing = (how: string, event: "vector closed" | "vector left open", why: string, stepEnd: StepEnd): Flow<Stepped, Fault> =>
       sequence(commitStep(on, v, how), note(ws.root, { event, run, ticket, vector: v.name, why }), end({ end: stepEnd, state }))
-    const failing = result.outcomes.filter((o) => o.source !== "answer" && o.result !== "yes")
+    const done = result.outcomes.filter(isDone) // a check not done is neither logged as run nor failing (CALCULUS L3)
+    const failing = done.filter((o) => o.source !== "answer" && o.result !== "yes")
     const findings = seenFrom(here.folder === ws.root ? undefined : ticket, v.evaluation?.findings ?? "")
     const judged: Flow<Stepped, Fault> = cannotRun(result).length > 0
       ? closing("a check could not be run", "vector left open", "a check could not be run", { step: "stopped", why: `a check of ${v.name} could not be run; what it found is kept at ${found}` })
@@ -391,7 +391,7 @@ const judging = (on: On, v: Vector, state: RunState, worked: boolean, before: Sn
       : closing("left open", "vector left open", failing.map((o) => o.name).join(", "), { step: "open", failing, found, ...(worked ? { printed } : {}) })
     return sequence(
       using(Files, (files) => files.write(at(here.folder, foundPath(v.name)), foundText(v, last, result.outcomes))),
-      each(result.outcomes.filter((o) => o.source === "check"), (o) =>
+      each(done.filter((o) => o.source === "check"), (o) =>
         note(ws.root, { event: o.result === "yes" ? "check passed" : "check did not pass", run, ticket, vector: v.name, check: o.name, result: o.result })),
       judged
     )
@@ -419,13 +419,8 @@ const evaluating = (on: On, v: Vector, first: Snapshot, wrote: boolean, state: R
       const given: Flow<unknown, Fault> = "returned" in ran && ran.wroteVerdict
         ? decide(givenOn(ws, here), (judged) =>
           using(Files, (files) =>
-            each(recordsOf(ws.graph, v, "evaluation"), (node) => {
-              const identities = Object.fromEntries(standingKeys(ws.graph, node, judged).flatMap((key) => {
-                const id = identityNow(key, judged)
-                return id === undefined ? [] : [[key, id] as const]
-              }))
-              return files.write(at(here.folder, givenPath(node)), write(GivenShape, { verdict: evaluation.verdict, on: identities }))
-            })))
+            each(recordsOf(ws.graph, v, "evaluation"), (node) =>
+              files.write(at(here.folder, givenPath(node)), write(GivenShape, { verdict: evaluation.verdict, on: Object.fromEntries(identitiesAt(ws.graph, node, judged)) })))))
         : note(ws.root, { event: "verdict not written", run, ticket, vector: v.name, path: evaluation.verdict, why: "the evaluating session wrote no verdict, so none stands for the content as it is now" })
       return keeping(after, sequence(given, judging(on, v, after, wrote, first)))
     }))

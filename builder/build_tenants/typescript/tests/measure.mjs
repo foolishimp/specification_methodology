@@ -9,8 +9,7 @@
 // The product measured is the one a user installs: the release is built from
 // the source and installed into the temporary folder. Each workspace is set up
 // by it, holds a governing graph of
-// `vectors` vectors in a chain, each with one check of kind `exists` (so the
-// checks take next to no time), `files` more files committed on main, in a
+// `vectors` vectors in a chain, with no checks, `files` more files committed on main, in a
 // folder no node names, and an event log padded to `log` entries. One run then
 // builds the chain with the stand-in, which writes one file per vector, up to
 // a limit of one session fewer than the chain, so that the ticket is still
@@ -77,7 +76,6 @@ function measure({ vectors, files, log }, index) {
     produces: n.name,
     needs: i === 0 ? [] : [nodes[i - 1].name],
     result: [`${n.place} is there.`],
-    checks: [{ name: "it is there", run: { kind: "exists" } }],
     function: { term: "session" }
   }))
   writeFileSync(join(ws, ".stdo-builder", "graph.json"), `${JSON.stringify({ term: "workflow", nodes, vectors: chain }, null, 2)}\n`)

@@ -39,7 +39,9 @@ owner answered yes. C7 orders what no term orders: the nodes, to find a
 cycle of what they depend on; the vectors of an inner workflow; and the
 vectors of a graph whose registry declares no default term. A ticket's term
 and a registry's default give their own order, which composes only where it
-respects the edges (D162).
+respects the edges (D162). Over the order of the nodes, C7 gives in one pass
+each node with every node it depends on, through any others (`needed`): its
+law puts exactly those before the node in every order.
 
 Six named helpers are allowed beside the set. Each has one implementation, in
 the kit, and the rules of sections 3 and 6 hold for it as for an entry.
@@ -59,9 +61,9 @@ the kit, and the rules of sections 3 and 6 hold for it as for an entry.
 |---|---|---|
 | `identity` | C1 | git, which already computes it |
 | `well_formed` | C5, C6, C7, C14 | Plain functions. Effect's schema module reads the graph |
-| `passes` | C3, C4 | The check runner, a service. The memo is a map |
+| `passes` | C2, C3, C7 | Plain function. The check runner, a service, keeps check results by C4 in a map |
 | `open` | By `passes` | Plain function |
-| `next` | C3, C4 | Plain function over `open` |
+| `next` | C3 | Plain function over `open` |
 | `brief` | C2 | Plain function |
 | `trespass` | C1, C2 | Plain function over two snapshots of the protected files |
 | `progress` | The measure of C9 | Plain function |

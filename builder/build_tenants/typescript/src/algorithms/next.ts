@@ -13,7 +13,7 @@
  * ticket, on main and for a ticket with none, the registry's default term
  * (REQ-ALG-006, REQ-METHOD-006).
  *
- * @uses C3 C4
+ * @uses C3
  * @is REQ-ALG-006
  */
 import type { Vector, Workflow } from "../graph/terms.js"

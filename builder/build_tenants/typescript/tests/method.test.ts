@@ -18,7 +18,7 @@ import { describe, expect, it } from "vitest"
 import { done } from "../src/algorithms/done.js"
 import { next } from "../src/algorithms/next.js"
 import { open } from "../src/algorithms/open.js"
-import { against, composes, identityNow, passes, recordsOf, standingKeys } from "../src/algorithms/passes.js"
+import { against, composes, identitiesAt, passes, recordsOf } from "../src/algorithms/passes.js"
 import { checksOf, placedOf, well_formed, type WellFormed } from "../src/algorithms/well_formed.js"
 import { definitionOf } from "../src/flows/setup.js"
 import { placesNamedIn } from "../src/flows/workspace.js"
@@ -191,8 +191,7 @@ describe("REQ-METHOD-006 induction chooses the graph functions", () => {
       const records = new Map(s.records)
       for (const kind of ["evaluation", "decision"] as const) {
         for (const at of recordsOf(graph, v, kind)) {
-          const on = new Map(standingKeys(graph, at, s).flatMap((k) => { const id = identityNow(k, s); return id === undefined ? [] : [[k, id] as const] }))
-          records.set(at, { ...records.get(at), [kind === "evaluation" ? "verdict" : "answer"]: { says: "yes", on } })
+          records.set(at, { ...records.get(at), [kind === "evaluation" ? "verdict" : "answer"]: { says: "yes", on: identitiesAt(graph, at, s) } })
         }
       }
       s = { ...s, records }
@@ -312,10 +311,10 @@ describe("REQ-METHOD-006 induction chooses the graph functions", () => {
     }
   })
 
-  it("the specification ends in the user's one decision and has no evaluation", () => {
+  it("the specification ends in the user's one decision and has no evaluation and no check", () => {
     expect(vector("write-specification").decision).toEqual({})
     expect(vector("write-specification").evaluation).toBeUndefined()
-    expect(checksOf(method, vector("write-specification")).map((c) => c.run.kind)).toEqual(["exists", "exists", "exists"])
+    expect(checksOf(method, vector("write-specification"))).toEqual([])
   })
 
   it("the build rests on the requirements, runs the checks of the design, the tests and the code, as the vectors that write each alone do, and has one evaluation and the user's decision", () => {

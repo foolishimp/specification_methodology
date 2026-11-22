@@ -1,7 +1,8 @@
 /**
  * `progress`: yes when fewer checks fail now than failed at the last attempt.
- * The first attempt in a run counts as progress. A check that could not be run
- * counts as failing.
+ * The first attempt in a run counts as progress. A check done that could not
+ * be run counts as failing; one not done is neither, and is not given here
+ * (`isDone`, CALCULUS L3).
  *
  * @uses C9 C3
  * @is REQ-ALG-009

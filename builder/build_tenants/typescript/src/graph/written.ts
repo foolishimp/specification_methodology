@@ -56,7 +56,6 @@ type WrittenTerm =
   | { readonly term: "reference"; readonly name: string; readonly enters?: string; readonly ends?: string }
 
 const RunShape = oneOf([
-  record({ kind: literal("exists") }),
   record({ kind: literal("command"), argv: list(text) }),
   record({ kind: literal("ticket_field"), field: text, is: optional(text), is_not: optional(text) }),
   record({ kind: literal("ticket_kept") }),

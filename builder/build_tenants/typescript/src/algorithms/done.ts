@@ -4,7 +4,7 @@
  * ticket, the vectors that take part are those of the term in force: its own,
  * or the default (REQ-ALG-006).
  *
- * @uses C3 C4
+ * @uses C3
  * @is REQ-ALG-011
  */
 import { all, type Tri } from "../kit/three_valued.js"

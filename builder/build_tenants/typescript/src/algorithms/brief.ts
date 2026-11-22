@@ -36,7 +36,7 @@
  * given on that differs now, each with the identity git holds its content
  * under as it was. What the gap then is, REQ-ALG-007 states.
  *
- * @uses C1 C2 C4 C5 C6 H1 H3 H6
+ * @uses C1 C2 C5 C6 H1 H3 H6
  * @is REQ-ALG-007 REQ-METHOD-006
  */
 import { withPaths } from "../kit/path_in_command.js"
@@ -45,11 +45,11 @@ import { holdsWhiteSpace } from "../kit/white_space.js"
 import { listing, type Listed } from "../graph/registry.js"
 import { ATTEMPTS, MINUTES, pathsOf, type Check, type Frame, type Run, type Vector } from "../graph/terms.js"
 import { carries, nodesOf, vectorsOf } from "../graph/walk.js"
+import { difference, paths as differing } from "../kit/map_difference.js"
 import { factsOf, TICKET, type Given, type Snapshot } from "./facts.js"
 import { byPath } from "./identity.js"
 import { takesPart } from "./next.js"
-import { since } from "./open.js"
-import { against, identityNow, recordAt, recordsOf, TERM } from "./passes.js"
+import { against, identityNow, recordAt, recordsOf, since, TERM } from "./passes.js"
 import { guarded, type FrameworkPlaces } from "./trespass.js"
 import { declaredAt, placedOf, type WellFormed } from "./well_formed.js"
 
@@ -160,12 +160,10 @@ export type Brief = WorkBrief | EvaluationBrief
 /** A word of a command as a user would type it: quoted where it holds white space. */
 const shown = (word: string): string => (holdsWhiteSpace(word) ? `"${word}"` : word)
 
-/** When a check says yes, in words, from what the graph declares of it and the paths of the assets; `own`, the place of the asset it is declared of. */
-function yesWhen(run: Run, own: string, places: ReadonlyMap<string, readonly string[]>): string {
+/** When a check says yes, in words, from what the graph declares of it and the paths of the assets. */
+function yesWhen(run: Run, places: ReadonlyMap<string, readonly string[]>): string {
   const at = (name: string): string => (places.get(name) ?? [name]).join(", ")
   switch (run.kind) {
-    case "exists":
-      return `${own} holds a file`
     case "command":
       return `\`${withPaths(run.argv, places).map(shown).join(" ")}\` exits with 0, run in this folder`
     case "ticket_field": {
@@ -193,13 +191,11 @@ function reads(run: Run, asset: string): boolean {
     case "ticket_field":
     case "ticket_kept":
       return asset === TICKET
-    case "exists":
-      return false
   }
 }
 
-/** The brief, or undefined for an evaluating session on a vector that declares no evaluation. */
-export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluation", snapshot: Snapshot, basis: Basis): Brief | undefined {
+/** The brief: of the evaluating session where it is asked for and the vector declares an evaluation, which is where a step starts one; else of the working session. */
+export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluation", snapshot: Snapshot, basis: Basis): Brief {
   const nodes = nodesOf(graph.graph, graph.registry)
   const paths = new Map(nodes.map((n) => [n.name, pathsOf(n)]))
   const ticket = snapshot.ticket === "simplest" ? undefined : snapshot.ticket
@@ -213,14 +209,15 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
   const findingsOf = (verdict: Given): string | undefined => vectors.find((v) => v.evaluation !== undefined && v.evaluation.verdict === verdict.at)?.evaluation?.findings
   const saidOf = (by: Said["by"], g: Given | undefined, at: string | undefined): readonly Said[] =>
     g === undefined ? [] : [{ by, says: g.says, ...(g.says === "yes" || at === undefined ? {} : { at }) }]
-  // What git holds a key's content under as it was: for the ticket its identity, for a node the identity at each of its paths that differs now (C1); none for a declaration or the ticket without its term, which git keeps no content of.
+  // What git holds a key's content under as it was: for the ticket its identity, for a node the identity at each of its paths that differs now (C1, C2); none for a declaration or the ticket without its term, which git keeps no content of.
   const wasOf = (key: string, id: string): Since["was"] => {
     if (key === TICKET) return [{ identity: id }]
     const node = nodes.find((n) => n.name === key)
     if (node === undefined) return []
-    const now = byPath(node, identityNow(key, snapshot))
+    const was = byPath(node, id)
+    const differs = new Set(differing(difference(was, byPath(node, identityNow(key, snapshot)))))
     const several = pathsOf(node).length > 1
-    return [...byPath(node, id)].filter(([path, was]) => now.get(path) !== was).map(([path, identity]) => (several ? { path, identity } : { identity }))
+    return [...was].filter(([path]) => differs.has(path)).map(([path, identity]) => (several ? { path, identity } : { identity }))
   }
   // The one form of the gap (D177): the node as it stands, what is recorded at it, and what the verdict, or else the answer, was given on that differs now.
   const standOf = (name: string): Stand => {
@@ -233,7 +230,7 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
       there: name === TICKET ? ticket !== undefined : snapshot.identities.has(name),
       said: [...saidOf("evaluation", verdict, verdict === undefined ? undefined : findingsOf(verdict)), ...saidOf("user", answer, answer?.at)],
       ...(base === undefined ? {} : {
-        since: since(graph, at, base, snapshot).map((key) => {
+        since: since(graph, at, base.on, snapshot).map((key) => {
           const was = base.on.get(key)
           return { name: key, was: was === undefined ? [] : wasOf(key, was) }
         })
@@ -246,7 +243,7 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
   const first = graph.graph.vectors.find((v) => v.first === true)
   // The checks the graph declares of an asset, those `keep` keeps, each in its form with the asset's place (REQ-GRAPH-002).
   const formsOf = (name: string, keep: (c: Check) => boolean = () => true): readonly CheckForm[] =>
-    declaredAt(graph, name === TICKET ? (first?.name ?? "") : name).filter(keep).map((c) => ({ name: c.name, yes: yesWhen(c.run, assetOf(name).place, paths) }))
+    declaredAt(graph, name === TICKET ? (first?.name ?? "") : name).filter(keep).map((c) => ({ name: c.name, yes: yesWhen(c.run, paths) }))
   const checks = produced.flatMap((name) => formsOf(name))
   const shared = {
     vector: vector.name,
@@ -263,14 +260,13 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
     others: [...new Set(vectors.filter((v) => takesPart(graph, v, snapshot, top.has(v))).flatMap(writes))].filter((name) => !produced.includes(name))
       .flatMap((name) => formsOf(name, (c) => produced.some((p) => reads(c.run, p))).map((c) => ({ ...c, of: name })))
   }
-  if (kind === "evaluation") {
-    const evaluation = vector.evaluation
-    if (evaluation === undefined) return undefined
+  const evaluation = kind === "evaluation" ? vector.evaluation : undefined
+  if (evaluation !== undefined) {
     const frame = vector.frames?.evaluation
     // The nodes it judges are those its verdict is recorded at (D164).
     const judged = recordsOf(graph, vector, "evaluation")
     return {
-      kind,
+      kind: "evaluation",
       ...shared,
       ...(frame === undefined ? {} : { frame }),
       ...(ticket === undefined ? {} : { ticket: assetOf(TICKET) }),
@@ -298,7 +294,7 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
     ? [{ name: TERM, yes: `the ticket's field term, read from a line "- term: value", is a reference to an entry of the registry listed here, or a sequence of such references, where a reference to ${inducts} is an induction entry that names its stretch, {"term": "reference", "name": "${inducts}", "enters": "<node>", "ends": "<node>"}, writes the work of that stretch, less than the work it lies in, and is never the term's first entry; ${stretch === undefined ? "" : `the term is the one the user confirmed with the induction entry over ${stretch.enters} to ${stretch.ends} alone replaced, and every other line of the ticket is as the user confirmed it; `}the term ${stretch === undefined ? "" : "in that entry's place "}composes: each entry rests on nodes an entry before it writes, or that are accepted as they now stand and written by no entry of the term, and no node is written twice; it writes exactly the work from ${enters} to ${ends}: those two nodes and every node that depends on the first and on which the second depends, where the nodes depend so: ${edges}; and the vector of its first entry declares an evaluation or a decision` }]
     : []
   return {
-    kind,
+    kind: "work",
     ...shared,
     ...(frame === undefined ? {} : { frame }),
     ...(ticket === undefined ? {} : { ticket: assetOf(TICKET) }),

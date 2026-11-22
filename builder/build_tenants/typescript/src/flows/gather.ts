@@ -100,10 +100,9 @@ export interface Now {
  * The identity of each asset of a checkout now, by its node's name, with the
  * identities of the whole checkout and of each asset's files and the ticket
  * (C1), and the ticket without its term lines (H5); with `aside`, of the
- * checkout beside those places. Reading them runs no check: `gather` reads
- * them so, and the answer reads them alone (D80).
+ * checkout beside those places. Reading them runs no check.
  */
-export const assetsNow = (ws: Workspace, here: Here, aside?: readonly string[]): Flow<Now, Fault> =>
+const assetsNow = (ws: Workspace, here: Here, aside?: readonly string[]): Flow<Now, Fault> =>
   using(Files, (files) =>
     using(Git, (git) => {
       const assets = nodes(ws).flatMap(pathsOf)
@@ -139,8 +138,8 @@ const ticketOf = (ws: Workspace, here: Here, tree: Identities, fields: ReadonlyM
 
 /**
  * The checkout's identities and its ticket, as `gather` reads them, with no
- * record read and no check run: what a verdict is given on (D164). It reads
- * no check result, so it does no check (CALCULUS L3).
+ * record read and no check run: what a verdict or an answer is given on (D80,
+ * D164). It reads no check result, so it does no check (CALCULUS L3).
  */
 export const givenOn = (ws: Workspace, here: Here): Flow<Snapshot, Fault> =>
   decide(assetsNow(ws, here), ({ tree, identities, written, asked }): Flow<Snapshot, Fault> =>
@@ -174,7 +173,6 @@ export const gather = (ws: Workspace, here: Here, stepping?: string): Flow<Snaps
                   checkout: here.folder,
                   main: ws.root,
                   tree,
-                  asset: place === first?.name ? (here.ticket === undefined ? [] : [here.ticket]) : (places.get(place) ?? []),
                   ...(here.ticket === undefined ? {} : { ticket: here.ticket }),
                   ...(here.onMain === undefined ? {} : { ticketOnMain: here.onMain }),
                   places,

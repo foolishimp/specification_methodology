@@ -19,7 +19,7 @@ import { declaration, TICKET, type Board, type BranchTicket, type Given, type Lo
 import { byPath, identity } from "../src/algorithms/identity.js"
 import { next, takesPart } from "../src/algorithms/next.js"
 import { changed, open } from "../src/algorithms/open.js"
-import { against, asksUser, composes, inducting, passes, recordsOf, standingKeys, TERM, unaccepted, type Outcome } from "../src/algorithms/passes.js"
+import { against, asksUser, composes, inducting, passes, recordsOf, since, standingKeys, TERM, unaccepted, type Outcome } from "../src/algorithms/passes.js"
 import { progress } from "../src/algorithms/progress.js"
 import { logStep, startOfLog, stands, type TicketView } from "../src/algorithms/stands.js"
 import { take_up } from "../src/algorithms/take_up.js"
@@ -182,7 +182,7 @@ const adapters: Record<string, Adapter> = {
     },
     call: ({ graph, vector, kind, snapshot, basis }) => {
       const b = brief(graph, vector, kind, snapshot, basis)
-      return { brief: b ?? null, lines: b === undefined ? null : lines(b) }
+      return { brief: b, lines: lines(b) }
     },
     compare: (actual, expected) => {
       if (expected.brief !== undefined) equal(actual.brief, expected.brief)
@@ -587,9 +587,8 @@ describe("acceptance stands on what it means and on what it judges against (D168
   const node = (name: string, depends: readonly string[] = [], accepted: readonly Kind[] = ["decision"]): Node =>
     ({ name, place: `${name}.md`, result: [`${name} is as asked.`], ...(depends.length === 0 ? {} : { depends }), ...(accepted.length === 0 ? {} : { accepted }) })
   const given = (name: string): Node => ({ name, place: `${name}.md`, result: [`${name} is given.`], given: true })
-  /** The graph of the nodes given, each with a check that it is there and written by a vector of its own that declares what its node's acceptance asks for, with its registry. */
-  const example = (declared: readonly Node[]): WellFormed => {
-    const nodes = declared.map((n) => (n.given === true ? n : { ...n, checks: [{ name: `${n.name} is there`, run: { kind: "exists" as const } }] }))
+  /** The graph of the nodes given, each written by a vector of its own that declares what its node's acceptance asks for, with its registry. */
+  const example = (nodes: readonly Node[]): WellFormed => {
     const written = nodes.filter((n) => n.given !== true)
     const vectors = written.map((n) => ({
       name: `write-${n.name}`,
@@ -673,6 +672,16 @@ describe("acceptance stands on what it means and on what it judges against (D168
     }
     expect(held).toBeGreaterThan(20)
     expect(controls).toBeGreaterThan(5)
+  })
+
+  it("D185: a record stands exactly where `since` finds nothing it was given on that differs now; a key with no content has no identity, so a record without it stands while it is still absent, as an empty identity is, and not once it is there; the reverse control, a record on content now gone, does not stand", () => {
+    const method = fixture("method")
+    const first = vectorOf(method, "induct-ticket").name
+    const s = (identity: string): Snapshot => ({ identities: new Map([[declaration(first), "d1"]]), ticket: { path: "t.md", identity }, vectors: new Map() })
+    const without = new Map([[declaration(first), "d1"]])
+    expect(since(method, first, without, s(""))).toEqual([])
+    expect(since(method, first, without, s("t1"))).toEqual([TICKET])
+    expect(since(method, first, new Map([[TICKET, "t1"], [declaration(first), "d1"]]), s(""))).toEqual([TICKET])
   })
 
   it("D175: the user's confirmation of the induction stands on what the first vector declares of the ticket: a result line added gives another declaration, and with the ticket as it was the confirmation no longer stands, so the user is asked again; the reverse control, the declaration as it was, stands", () => {

@@ -105,7 +105,6 @@
           "- decision: the user says yes or no to code once its checks pass and its verdict says yes.",
           "",
           "## Evidence And Relations",
-          "- check \"the code is there\": yes where build_tenants/main/code holds a file.",
           "- check \"the tests pass\": yes where `sh build_tenants/main/tests/run.sh` exits with 0, run in this folder.",
           "- check \"the code names every requirement and no other\": yes where every name matching `REQ-[A-Z]+-[0-9]+` that specification/requirements states is named in build_tenants/main/code, unless the section that states it says `Deferred`; and build_tenants/main/code names none that specification/requirements does not state.",
           "- judged: then an evaluating session judges code against requirements, design and tests.",
@@ -184,7 +183,6 @@
           "- decision: the user says yes or no to code once its checks pass and its verdict says yes.",
           "",
           "## Evidence And Relations",
-          "- check \"the code is there\": yes where build_tenants/main/code holds a file.",
           "- check \"the tests pass\": yes where `sh build_tenants/main/tests/run.sh` exits with 0, run in this folder.",
           "- check \"the code names every requirement and no other\": yes where every name matching `REQ-[A-Z]+-[0-9]+` that specification/requirements states is named in build_tenants/main/code, unless the section that states it says `Deferred`; and build_tenants/main/code names none that specification/requirements does not state.",
           "- judged: then an evaluating session judges code against requirements, design and tests.",
@@ -253,7 +251,6 @@
           "- decision: none by the user.",
           "",
           "## Evidence And Relations",
-          "- check \"the design is there\": yes where build_tenants/main/design holds a file.",
           "- check \"the design names every requirement and no other\": yes where every name matching `REQ-[A-Z]+-[0-9]+` that specification/requirements states is named in build_tenants/main/design, unless the section that states it says `Deferred`; and build_tenants/main/design names none that specification/requirements does not state.",
           "- judged: then an evaluating session judges design against requirements.",
           "- evidence: the files of this folder. The event log is no evidence.",
@@ -341,7 +338,6 @@
           "- decision: the user says yes or no to requirements once its checks pass.",
           "",
           "## Evidence And Relations",
-          "- check \"the requirements are there\": yes where specification/requirements holds a file.",
           "- checks of other assets on requirements: check \"the design names every requirement and no other\" of design: yes where every name matching `REQ-[A-Z]+-[0-9]+` that specification/requirements states is named in build_tenants/main/design, unless the section that states it says `Deferred`; and build_tenants/main/design names none that specification/requirements does not state. check \"the tests name every requirement and no other\" of tests: yes where every name matching `REQ-[A-Z]+-[0-9]+` that specification/requirements states is named in build_tenants/main/tests, unless the section that states it says `Deferred`; and build_tenants/main/tests names none that specification/requirements does not state. check \"the code names every requirement and no other\" of code: yes where every name matching `REQ-[A-Z]+-[0-9]+` that specification/requirements states is named in build_tenants/main/code, unless the section that states it says `Deferred`; and build_tenants/main/code names none that specification/requirements does not state.",
           "- evidence: the files of this folder. The event log is no evidence.",
           "",
@@ -417,7 +413,6 @@
           "- decision: the user says yes or no to code once its checks pass and its verdict says yes.",
           "",
           "## Evidence And Relations",
-          "- check \"the code is there\": yes where build_tenants/main/code holds a file.",
           "- check \"the tests pass\": yes where `sh build_tenants/main/tests/run.sh` exits with 0, run in this folder.",
           "- check \"the code names every requirement and no other\": yes where every name matching `REQ-[A-Z]+-[0-9]+` that specification/requirements states is named in build_tenants/main/code, unless the section that states it says `Deferred`; and build_tenants/main/code names none that specification/requirements does not state.",
           "- evidence: the files of this folder. The event log is no evidence.",
@@ -427,23 +422,6 @@
           "- run: at most 20 sessions and 120 minutes, as the settings set.",
           "- stop: where this session cannot judge, write cannot and stop."
         ]
-      }
-    },
-    {
-      "covers": [],
-      "says": "There is no evaluating session for a vector that declares no evaluation.",
-      "given": {
-        "fixture": "method",
-        "vector": "write-intent",
-        "kind": "evaluation",
-        "snapshot": {
-          "identities": {},
-          "ticket": "simplest",
-          "vectors": {}
-        }
-      },
-      "expect": {
-        "brief": null
       }
     },
     {
@@ -673,8 +651,6 @@
           "- decision: the user says yes or no to notes and final once its checks pass and its verdict says yes; the answer is kept at final, for it and the nodes it depends on.",
           "",
           "## Evidence And Relations",
-          "- check \"the notes are there\": yes where work/notes holds a file.",
-          "- check \"the final text is there\": yes where work/final holds a file.",
           "- check \"the final text reads well\": yes where `sh check-final.sh` exits with 0, run in this folder.",
           "- judged: then an evaluating session judges notes and final against brief.",
           "- evidence: the files of this folder. The event log is no evidence.",
@@ -773,7 +749,6 @@
           "- decision: the user says yes or no to code once its checks pass and its verdict says yes.",
           "",
           "## Evidence And Relations",
-          "- check \"the code is there\": yes where build_tenants/main/code holds a file.",
           "- check \"the tests pass\": yes where `sh build_tenants/main/tests/run.sh` exits with 0, run in this folder.",
           "- check \"the code names every requirement and no other\": yes where every name matching `REQ-[A-Z]+-[0-9]+` that specification/requirements states is named in build_tenants/main/code, unless the section that states it says `Deferred`; and build_tenants/main/code names none that specification/requirements does not state.",
           "- judged: then an evaluating session judges code against requirements, design and tests.",
@@ -846,7 +821,6 @@
           "- decision: none by the user.",
           "",
           "## Evidence And Relations",
-          "- check \"the tests are there\": yes where build_tenants/main/tests holds a file.",
           "- check \"the tests name every requirement and no other\": yes where every name matching `REQ-[A-Z]+-[0-9]+` that specification/requirements states is named in build_tenants/main/tests, unless the section that states it says `Deferred`; and build_tenants/main/tests names none that specification/requirements does not state.",
           "- checks of other assets on tests: check \"the tests pass\" of code: yes where `sh build_tenants/main/tests/run.sh` exits with 0, run in this folder.",
           "- judged: then an evaluating session judges tests against requirements.",
@@ -1059,7 +1033,6 @@
           "- decision: the user says yes or no to code once its checks pass and its verdict says yes.",
           "",
           "## Evidence And Relations",
-          "- check \"the code is there\": yes where build_tenants/main/code, build_tenants/main/bin holds a file.",
           "- check \"the tests pass\": yes where `sh build_tenants/main/tests/run.sh` exits with 0, run in this folder.",
           "- check \"the code names every requirement and no other\": yes where every name matching `REQ-[A-Z]+-[0-9]+` that specification/requirements states is named in build_tenants/main/code, build_tenants/main/bin, unless the section that states it says `Deferred`; and build_tenants/main/code, build_tenants/main/bin names none that specification/requirements does not state.",
           "- evidence: the files of this folder. The event log is no evidence.",

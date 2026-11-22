@@ -11,7 +11,7 @@
  * are added by `inducted`, with the outcome of the term's check worked out on
  * the snapshot as `gather` works it out.
  *
- * @uses C3 C4 C5 C6 C14
+ * @uses C3 C5 C6 C14
  * @is REQ-METHOD-006 REQ-ALG-004 REQ-VERIFY-004
  */
 import { ASKED, declaration, TICKET, type BranchTicket, type CheckResult, type Given, type Recorded, type Snapshot, type VectorFacts } from "../src/algorithms/facts.js"
@@ -53,7 +53,7 @@ export function built(graph: WellFormed, ticket: Snapshot["ticket"], changes: Re
       }
     }
   }
-  const checks = new Map(graph.graph.nodes.flatMap((n) => (n.checks ?? []).map((c) => [c.name, { result: c.run.kind === "exists" && !now.has(n.name) ? "no" as const : "yes" as const }] as const)))
+  const checks = new Map(graph.graph.nodes.flatMap((n) => (n.checks ?? []).map((c) => [c.name, { result: "yes" as const }] as const)))
   return { identities: now, ticket, checks, vectors: new Map(), records }
 }
 

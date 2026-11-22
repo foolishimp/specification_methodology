@@ -76,8 +76,8 @@ K1 to K4 are plain functions and are not part of C17.
 | | Law | Guard rail or requirement it carries |
 |---|---|---|
 | L1 | A pure term given equal inputs gives an equal value | REQ-ALG laws of each algorithm |
-| L2 | `memo(t)` equals `t`. Its key is what `t` reads, each place with its identity (C1). A check reads: for `exists`, its asset; for `ticket_field`, the ticket; for `traced`, the two assets it names; for a command, the checkout but what lies apart, or all of it where its command names a place apart. Apart lie what the framework and an evaluating session write between readings: the framework's own folder, and the findings and verdict L12 leaves free to each evaluating session (`apart`, from `guarded`). A check that reads past the checkout, `ticket_kept`, is not kept | REQ-ALG-004 |
-| L3 | `all` gives the same value in any order, and says yes only where each of its terms does: where its pure terms already say other than yes, no effect term beside them can make it yes. So a reading does a check (L10) only where its value can change `passes` for the node it is declared of or for the step being decided (`counts`): a node's where the node is there, its records stand or the step's vector writes it, and each node it depends on is accepted or written by that vector; the ticket's where the user's confirmation stands or the step is on the first vector. One not done gives cannot and says it was not done (D18), and stops no step. `first` does not give the same value in any order: its order is part of its definition | REQ-ALG-004, REQ-ALG-010; the product definition, "The framework's own work for a step is small and does not grow with the history of the work" |
+| L2 | `memo(t)` equals `t`. Its key is what `t` reads, each place with its identity (C1). A check reads: for `ticket_field`, the ticket; for `traced`, the two assets it names; for a command, the checkout but what lies apart, or all of it where its command names a place apart. Apart lie what the framework and an evaluating session write between readings: the framework's own folder, and the findings and verdict L12 leaves free to each evaluating session (`apart`, from `guarded`). A check that reads past the checkout, `ticket_kept`, is not kept | REQ-ALG-004 |
+| L3 | `all` gives the same value in any order, and says yes only where each of its terms does: where its pure terms already say other than yes, no effect term beside them can make it yes. So a reading does a check (L10) only where its value can change `passes` for the node it is declared of or for the step being decided (`counts`): a node's where the node is there, its records stand or the step's vector writes it, and each node it depends on is accepted or written by that vector; the ticket's where the user's confirmation stands or the step is on the first vector. One not done gives cannot and says it was not done (D18); it stops no step, is not logged as run and fails in no measure (`isDone`). `first` does not give the same value in any order: its order is part of its definition | REQ-ALG-004, REQ-ALG-010; the product definition, "The framework's own work for a step is small and does not grow with the history of the work" |
 | L4 | In K6, the inputs of `p` are only what the user's command gave, what was read in that term or in a term enclosing it, and what the enclosing `repeat` carries. A `repeat` carries only the counts and measures for its bounds, and, for the ending's words, where the run is and where what failed sessions printed is kept (D75, D81). Nothing else passes from one step to the next, and nothing is read from the log | Guard rails 3 and 5; REQ-FLOW-003, "reads the workspace and not the event log" |
 | L5 | Removing every `note` from a term changes no decision it takes and no file it writes outside the log | REQ-FLOW-007 |
 | L6 | Every `repeat` ends within its bound. The round of `build` is bounded by the run's limit of minutes; where the settings set none, REQ-PARAM-003 sets none, and the round goes again only while main has moved. The `steps` of a workflow are bounded by `rounds(w)` (section 5). A round closes a vector, spends one of its attempts or ends the steps, so they reach that bound only where a vector that closed in them opens again. The `steps` of an inner workflow follow the graph's terms (C5), and C6 refuses a name that leads back to itself, so they end | REQ-PARAM-003 |
@@ -93,7 +93,7 @@ K1 to K4 are plain functions and are not part of C17.
 | Algorithm | Term |
 |---|---|
 | `well_formed` | `decode ; resolve names ; place each vector: the nodes it writes and the nodes it rests on` (C14 ; C6, over C5; section 10) |
-| `passes` | `all(the checks of the nodes it writes, verdict, answer, nodes)`, each check done as L3 lets. The verdict and the answer are each read at the nodes the vector records them at, under the identities they were given on (C4, `standing`); each node it writes is there, and each node it rests on is accepted (section 10, T6) |
+| `passes` | `all(the checks of the nodes it writes, verdict, answer, nodes)`, each check done as L3 lets. The verdict and the answer are each read at the nodes the vector records them at, and stand exactly where nothing they were given on differs now: `since`, C2 over the identities at their standing keys as given and as now (`identitiesAt`). A key with no content has no identity and is in neither map, so it differs only where it is in one. Each node it writes is there, and each node it rests on is accepted (section 10, T6) |
 | `open` | `not passes`, with C2 for what changed |
 | `next` | `first of ⟦t⟧ open` (section 10, T4) |
 | `brief` | C5 over the vector, with C2 for what changed |
@@ -326,7 +326,7 @@ names entries of the set. These establish the calculus:
 
 A flow, here, is every module of `src/flows/`. It imports nothing of Effect,
 and no kit module whose value changes after it is made: C4 alone is one, and
-only the check runner and `standing` use it. It has no generator, `async` or
+only the check runner uses it. It has no generator, `async` or
 `await`, promise, `.pipe`, loop statement, `let` or `var`, assignment after a
 declaration, or call that changes an array, map, set or object in place. Each
 of these is refused from a flow's imports or from one line of its text, where
@@ -452,13 +452,11 @@ answer.
 2. The memo is the check runner's. One map, held by the check service, keeps
    each check's result under the identities of what the check reads
    (`services/checks.ts`). The check that reads main's copy of the ticket
-   reads past them and is not kept. `standing` makes a memo of one entry, so
-   that a verdict or an answer is read only under the identities it was given
-   on. The page put C4 over a pure term alone, where REQ-ALG-004 lets a
-   check's result be used again on the same content. The page is corrected:
-   K2, L2, the reading of `snapshot` and the row of C4 cover a check. The other
-   algorithms that name C4 name it for the results of `passes` they read,
-   directly or through `open`.
+   reads past them and is not kept. A verdict or an answer is no memo: it
+   stands by `since` (section 4). The page put C4 over a pure term alone,
+   where REQ-ALG-004 lets a check's result be used again on the same content.
+   The page is corrected: K2, L2, the reading of `snapshot` and the row of C4
+   cover a check.
 3. The terms of section 5 have been read line by line against the flows of
    `src/flows/`. Where they differed, this table says which side is
    corrected.
@@ -511,11 +509,12 @@ one in the graph or the registry (D140).
 
 G is its nodes and its edges: each node declares once the nodes it depends on
 (REQ-GRAPH-003), and nothing else states a dependency; no node depends on
-itself, through any others (C7). An entry of the registry says only which
-nodes it writes, `W(e)`. What it rests on is derived:
-`R(e) = deps(W(e)) \ W(e)` (`restsOn`). A vector carries out one entry and
-has its `W` and `R`; the first vector writes none. A state is a set of
-accepted nodes, and an entry is an arrow `e : S → S ∪ W(e)` from any state
+itself, through any others (C7). What each node depends on, through any
+others, is C7's `needed`, once for the graph (`below`). An entry of the
+registry says only which nodes it writes, `W(e)`. What it rests on is
+derived: `R(e) = deps(W(e)) \ W(e)` (`restsOn`). A vector carries out one
+entry and has its `W` and `R`; the first vector writes none. A state is a set
+of accepted nodes, and an entry is an arrow `e : S → S ∪ W(e)` from any state
 `S ⊇ R(e)`. An induction entry over `a..b` writes the work of its stretch,
 
 ```
@@ -678,10 +677,9 @@ commentary, sections 3 to 6). In the terms of this page:
   writes only the nodes of its vector (L12), and its work is the gap of each
   of them, one form for an empty node, a node after a no and an accepted node
   under a change (D177).
-- **A judgement stands** while what it was given on is unchanged: L2, applied
-  to a verdict or an answer (`standing`, section 9, item 2). So a gap at an
-  accepted node opens only where an identity it was given on differs now
-  (`since`, C2).
+- **A judgement stands** while nothing it was given on differs now (`since`,
+  C2, section 4). So a gap at an accepted node opens only where an identity
+  it was given on differs now.
 - **Changes compose.** A step reads a change as the difference from the
   record to the workspace now (L2, L4), never a state between, so two changes
   made one after the other are read as one.

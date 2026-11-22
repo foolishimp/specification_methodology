@@ -5,7 +5,8 @@
  * sessions: the induction, the specification, and the build with its one
  * evaluation. A term of the six single-asset functions takes them one by one.
  * A term that ends at the specification builds nothing else, and does not
- * close while one of its nodes is not there. A no from the
+ * close while one of its nodes is not there; where the build writes no code,
+ * the code's checks are not done, and are neither logged as run nor failing. A no from the
  * one evaluation reopens the build with the findings named. A term of the
  * design and the code, entering at the design, starts no session on the
  * specification or the tests. A ticket whose term the user edits is inducted
@@ -95,7 +96,7 @@ describe("REQ-METHOD-006 S1, inducted with the specification and then the build:
   it("acceptance 1: every check of the design, the tests and the code passes, and a run started after the merge is refused, with nothing to build", () => {
     const build = methodGraph().graph.vectors.find((v) => v.name === "write-build")
     const passed = new Set(log.filter((e) => e.event === "check passed" && e.vector === "write-build").map((e) => e.check))
-    expect(build === undefined ? [] : checksOf(methodGraph(), build)).toHaveLength(7)
+    expect(build === undefined ? [] : checksOf(methodGraph(), build)).toHaveLength(4)
     for (const c of build === undefined ? [] : checksOf(methodGraph(), build)) expect(passed.has(c.name), c.name).toBe(true)
     expect(testsPass(ws)).toBe(true)
     expect(last.code).toBe(2)
@@ -120,7 +121,7 @@ describe("REQ-METHOD-006 S1, inducted with the specification and then the build:
     const graph = methodGraph()
     const build = graph.graph.vectors.find((v) => v.name === "write-build")
     const checks = build === undefined ? [] : checksOf(graph, build)
-    expect(checks).toHaveLength(7)
+    expect(checks).toHaveLength(4)
     const work = briefOf("write-build.work.md")
     const judge = briefOf("write-build.evaluation.md")
     for (const b of [work, judge]) {
@@ -234,12 +235,10 @@ describe("REQ-METHOD-006: a term of the specification alone does not close, nor 
     log = ws.log()
   }, 180_000)
 
-  it("the vector is left open naming the requirements, which are not there, their check is not done, and the run stops on the specification", () => {
+  it("the vector is left open naming the requirements, which are not there, and the run stops on the specification", () => {
     const open = log.filter((e) => e.event === "vector left open" && e.vector === "write-specification")
     expect(open.length).toBeGreaterThan(0)
     for (const e of open) expect(e.why?.split(", ")).toContain("requirements")
-    // A node that is not there gives no check an answer that can change what is done next (CALCULUS L3).
-    expect(log.filter((e) => e.vector === "write-specification" && e.check === "the requirements are there").map((e) => e.result)).toEqual(open.map(() => "cannot"))
     expect(said.at(-1)?.code, said.at(-1)?.out).toBe(1)
     expect(said.at(-1)?.out).toContain("write-specification could not close")
   })
@@ -248,6 +247,38 @@ describe("REQ-METHOD-006: a term of the specification alone does not close, nor 
     expect(log.filter((e) => e.event === "user asked").map((e) => e.vector)).toEqual(["induct-ticket"])
     expect(log.some((e) => e.event === "ticket merged")).toBe(false)
     expect(ws.board().done).toHaveLength(0)
+  })
+})
+
+describe("CALCULUS L3, D188: where the build writes no code, the code's checks are not done: none is logged as run, none is failing, and the run stops on the build", () => {
+  let ws: Workspace
+  let ran: Said
+  let log: LogEntry[] = []
+
+  beforeAll(async () => {
+    ws = new Workspace(program())
+    // The session writes the design and the tests, and no code.
+    const fixtures = fixturesLike((f) => rmSync(join(f, "write-build", "work", "files", "build_tenants", "main", "code"), { recursive: true, force: true }))
+    await s1ToRequirements(ws, fixtures)
+    const from = ws.log().length
+    ran = await ws.run(fixtures)
+    log = ws.log().slice(from)
+  }, 180_000)
+
+  it("the design's and the tests' checks are logged as run, and the code's are not; each time the build is left open it names the code and none of the code's checks", () => {
+    const build = methodGraph().graph.vectors.find((v) => v.name === "write-build")
+    const ofCode = new Set((build === undefined ? [] : checksOf(methodGraph(), build)).map((c) => c.name).filter((n) => n.startsWith("the tests pass") || n.startsWith("the code ")))
+    expect(ofCode.size).toBe(2)
+    const run = new Set(log.filter((e) => e.vector === "write-build" && e.check !== undefined).map((e) => e.check))
+    expect([...run].sort()).toEqual(["the design names every requirement and no other", "the tests name every requirement and no other"])
+    const open = log.filter((e) => e.event === "vector left open" && e.vector === "write-build")
+    expect(open.length).toBeGreaterThan(0)
+    for (const e of open) {
+      expect(e.why?.split(", ")).toContain("code")
+      for (const c of ofCode) expect(e.why?.split(", ")).not.toContain(c)
+    }
+    expect(ran.code, ran.out).toBe(1)
+    expect(ran.out).toContain("write-build could not close")
   })
 })
 

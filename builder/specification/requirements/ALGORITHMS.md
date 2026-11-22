@@ -223,8 +223,8 @@ to do its work. It holds:
   content of it, the commit that holds the branch's, and the tickets on each
   side.
 - **The checks, each in its exact form:** those of the assets the vector
-  writes, and those of other assets that run or read them. For `exists`, the place. For
-  `command`, the command line as it is run, and the folder it is run in. For
+  writes, and those of other assets that run or read them. For `command`, the
+  command line as it is run, and the folder it is run in. For
   `ticket_field`, the field, that it is read from a line `- field: value`, and
   the value it must have or must not have, where the graph gives one. For
   `ticket_kept`, what is compared. For `traced`, the pattern, the places it

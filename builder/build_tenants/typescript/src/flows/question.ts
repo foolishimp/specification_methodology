@@ -21,20 +21,19 @@
  */
 import { decide, each, end, held, sequence, using } from "../kit/calculus.js"
 import { fieldsOf } from "../kit/field_lines.js"
-import { difference, isEmpty } from "../kit/map_difference.js"
 import { pathsOf, type Vector } from "../graph/terms.js"
 import type { Given, Recorded, Snapshot } from "../algorithms/facts.js"
 import { keptAt, listed } from "../algorithms/brief.js"
-import { identityNow, recordsOf, shownTerm, standingKeys } from "../algorithms/passes.js"
+import { identitiesAt, recordsOf, shownTerm, since } from "../algorithms/passes.js"
 import { asking } from "../algorithms/stands.js"
-import { placedOf, type Reason, type WellFormed } from "../algorithms/well_formed.js"
+import { placedOf, type Reason } from "../algorithms/well_formed.js"
 import { Files } from "../services/files.js"
 import { Hold } from "../services/hold.js"
 import { Questions, type Answer } from "../services/questions.js"
 import type { Flow } from "../services/services.js"
 import { committed } from "./commit.js"
 import { note } from "./events.js"
-import { assetsNow, hereOf } from "./gather.js"
+import { givenOn, hereOf } from "./gather.js"
 import { answerPath, at, boardOf, checkoutOf, holdOf, keep, nodes, open, openWorkspace, recordIn, seenFrom, type Fault, type Opened, type Workspace } from "./workspace.js"
 
 /**
@@ -81,13 +80,6 @@ export function questionFor(ws: Workspace, v: Vector, s: Snapshot, ticketText: s
   ].join("\n")
 }
 
-/** The identities an answer recorded at `node` stands for (D164). */
-const onOf = (graph: WellFormed, s: Snapshot, node: string): Readonly<Record<string, string>> =>
-  Object.fromEntries(standingKeys(graph, node, s).flatMap((key) => {
-    const id = identityNow(key, s)
-    return id === undefined ? [] : [[key, id] as const]
-  }))
-
 export type Answered =
   | { readonly answered: string; readonly vector: string; readonly says: "yes" | "no"; readonly paths: readonly string[] }
   | { readonly refused: string }
@@ -95,19 +87,12 @@ export type Answered =
 /** What the command `answer` gives: why `open` refused it, the graph's reasons where it is not well formed, or the answer. */
 export type AnswerGiven = Answered | Exclude<Opened, { readonly root: string }> | { readonly refused: readonly Reason[] }
 
-/** The identities at the standing keys of each name the vector's answer is recorded under, in one snapshot, by key. */
-const atKeys = (graph: WellFormed, v: Vector, keysFrom: Snapshot, s: Snapshot): ReadonlyMap<string, string> =>
-  new Map(recordsOf(graph, v, "decision").flatMap((node) => standingKeys(graph, node, keysFrom)).flatMap((key) => {
-    const id = identityNow(key, s)
-    return id === undefined ? [] : [[key, id] as const]
-  }))
-
 /**
  * Writes the user's answer to the question the ticket waits on, in its
  * checkout, and commits it on its branch. It runs no check (D80): the question
  * is the one the record of the last run's gathering asks, and the answer is
- * written only where the identities now, at the standing keys of the vector,
- * are those the record holds (C2). It is written at each node the vector
+ * written only where, at each name it is recorded under, what the record holds
+ * stands now (`since`, C2). It is written at each node the vector
  * writes that the user's yes accepts, for that node and the nodes it depends
  * on (D164). Otherwise it is refused,
  * since the workspace is right where the two disagree. After the commit the
@@ -122,25 +107,19 @@ const answerOn = (ws: Workspace, ticket: string, says: "yes" | "no", reason: str
       const record = reading?.snapshot
       const v = record === undefined ? undefined : asking(ws.graph, record)
       if (reading === undefined || record === undefined || v === undefined) return end(notAsked)
-      return decide(assetsNow(ws, here), (read): Flow<Answered, Fault> => {
-        const now: Snapshot = {
-          ...record,
-          identities: read.identities,
-          ticket: record.ticket === "simplest" ? "simplest" : { ...record.ticket, identity: read.tree.identities.get(record.ticket.path) ?? "", ...(read.asked === undefined ? {} : { asked: read.asked }) }
-        }
-        if (!isEmpty(difference(atKeys(ws.graph, v, record, record), atKeys(ws.graph, v, record, now)))) return end(notAsked)
+      return decide(givenOn(ws, here), (read): Flow<Answered, Fault> => {
+        const now: Snapshot = { ...record, identities: read.identities, ticket: read.ticket }
         const names = recordsOf(ws.graph, v, "decision")
+        if (names.some((node) => since(ws.graph, node, identitiesAt(ws.graph, node, record), now).length > 0)) return end(notAsked)
         const paths = names.map(answerPath)
-        const given = (node: string): Given => ({ says, on: new Map(Object.entries(onOf(ws.graph, now, node))), at: answerPath(node) })
+        const given = (node: string): Given => ({ says, on: identitiesAt(ws.graph, node, now), at: answerPath(node) })
         const records = new Map<string, Recorded>([...(record.records ?? []), ...names.map((node) => [node, { ...record.records?.get(node), answer: given(node) }] as const)])
         return using(Questions, (questions) =>
-          decide(each(names, (node) => {
-            const on = onOf(ws.graph, now, node)
-            return sequence(
-              questions.answer(at(checkout, answerPath(node)), { says, ...(reason === undefined ? {} : { reason }), on } satisfies Answer),
+          decide(each(names, (node) =>
+            sequence(
+              questions.answer(at(checkout, answerPath(node)), { says, ...(reason === undefined ? {} : { reason }), on: Object.fromEntries(given(node).on) } satisfies Answer),
               note(ws.root, { event: "answer written", ticket, vector: v.name, result: says, path: answerPath(node) })
-            )
-          }), () =>
+            )), () =>
             sequence(
               decide(committed({ folder: checkout, line: here.line }, `answer: ${says} to ${v.name}`, paths), (commit) =>
                 commit === undefined ? end(undefined) : note(ws.root, { event: "commit made", ticket, vector: v.name, commit, why: "the user's answer" })),

@@ -7,19 +7,18 @@
  * the calls each reported and their sums. A cost is given with its unit, and
  * costs are summed only where they share one (D102). Nothing is kept.
  *
- * @uses C8 C10 C3 C4 C5 C6 H1
+ * @uses C8 C10 C3 C5 C6 H1
  * @is REQ-ALG-012
  */
 import type { Step } from "../kit/append_only_log.js"
 import { firstMatch, type Rule } from "../kit/first_match.js"
-import { covers } from "../kit/place_containment.js"
-import { pathsOf, type Vector, type Workflow } from "../graph/terms.js"
+import { covered, pathsOf, type Vector, type Workflow } from "../graph/terms.js"
 import { inPlace, nodesOf } from "../graph/walk.js"
 import { done } from "./done.js"
 import { factsOf, TICKET, type Board, type Given, type LogEntry, type Snapshot } from "./facts.js"
 import { next } from "./next.js"
-import { asksUser, recordsOf, standsFor } from "./passes.js"
-import { checksOf, placedOf, type WellFormed } from "./well_formed.js"
+import { asksUser, isDone, passes, recordsOf, standsFor } from "./passes.js"
+import type { WellFormed } from "./well_formed.js"
 
 export type Waits =
   | { readonly on: "answer"; readonly vector: string; readonly asset: string }
@@ -149,9 +148,9 @@ export function asking(graph: WellFormed, snapshot: Snapshot, within: Workflow =
   return undefined
 }
 
-/** The checks of the vector the reading did that do not say yes. */
+/** The checks of the vector the reading did that do not say yes (`isDone`). */
 const saidNo = (graph: WellFormed, vector: Vector, snapshot: Snapshot): readonly string[] =>
-  checksOf(graph, vector).flatMap((c) => (snapshot.checks?.get(c.name) ?? { result: "yes" }).result === "yes" ? [] : [c.name])
+  passes(graph, vector, snapshot).outcomes.flatMap((o) => (o.source === "check" && isDone(o) && o.result !== "yes" ? [o.name] : []))
 
 /** A verdict holds the ticket up where it says no, or that the evaluation cannot judge (D90). */
 const heldBy = (verdict: Given | undefined): boolean => verdict?.says === "no" || verdict?.says === "cannot"
@@ -209,8 +208,8 @@ export function stands(input: StandsInput): Standing {
       onBoard.add(t.name)
       const view = input.views.get(t.name)
       const changed = nodes.flatMap((node) => {
-        const touched = (view?.changes ?? []).filter((c) => pathsOf(node).some((path) => covers(path, c.path)))
-        return touched.length === 0 ? [] : [{ asset: node.name, lines: touched.reduce((sum, c) => sum + c.lines, 0) }]
+        const touched = covered(pathsOf(node), (view?.changes ?? []).map((c) => c.path))
+        return touched.length === 0 ? [] : [{ asset: node.name, lines: (view?.changes ?? []).filter((c) => touched.includes(c.path)).reduce((sum, c) => sum + c.lines, 0) }]
       })
       const runs = input.log?.get(t.name)
       tickets.push({

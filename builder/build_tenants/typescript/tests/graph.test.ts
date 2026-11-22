@@ -16,7 +16,7 @@ import { placedOf, well_formed } from "../src/algorithms/well_formed.js"
 import { definitionOf, systemPlaces } from "../src/flows/setup.js"
 import { placesNamedIn } from "../src/flows/workspace.js"
 import { listing } from "../src/graph/registry.js"
-import { covered, reference, sequence, session, TermRefused, workflow, type Term, type Workflow } from "../src/graph/terms.js"
+import { covered, pathsOf, reference, sequence, session, TermRefused, workflow, type Term, type Workflow } from "../src/graph/terms.js"
 import { RELEASE } from "../src/library/library.js"
 import { denoted, inPlace, nodesOf, vectorsOf } from "../src/graph/walk.js"
 import { composes } from "../src/algorithms/passes.js"
@@ -43,7 +43,6 @@ const everything = {
       place: "out/answer",
       result: ["The answer answers the ask.", "It is short."],
       checks: [
-        { name: "there", run: { kind: "exists" } },
         { name: "runs", run: { kind: "command", argv: ["sh", "check.sh", "--all"] } },
         { name: "kept", run: { kind: "ticket_kept" } },
         { name: "urgent", run: { kind: "ticket_field", field: "urgent", is: "yes" } },
@@ -134,7 +133,7 @@ describe("REQ-GRAPH-002 what a vector declares", () => {
     const make = everything.vectors[1]
     const g = readGraph(JSON.stringify({ ...everything, vectors: [everything.vectors[0], { ...make, result: ["The answer is short."] }] }))
     expect("faults" in g && g.faults).toEqual([{ fault: "terms", where: "vector 'make'", says: "declares what must be true of its result: each node it writes declares that of itself" }])
-    const checked = readGraph(JSON.stringify({ ...everything, vectors: [everything.vectors[0], { ...make, checks: [{ name: "short", run: { kind: "exists" } }] }] }))
+    const checked = readGraph(JSON.stringify({ ...everything, vectors: [everything.vectors[0], { ...make, checks: [{ name: "short", run: { kind: "ticket_kept" } }] }] }))
     expect("faults" in checked && checked.faults).toEqual([{ fault: "checks", where: "vector 'make'", says: "declares checks: each node it writes declares its own" }])
     expect(graphOf(JSON.stringify(everything)).vectors[0]?.result).toEqual(["The ticket says where it enters."])
     expect(graphOf(JSON.stringify(everything)).nodes[1]?.result).toEqual(["The answer answers the ask.", "It is short."])
@@ -173,11 +172,11 @@ describe("REQ-GRAPH-003 an asset is declared by where it is in the workspace", (
       "specification/requirements/sub/B.md",
       "specification/INTENT.md"
     ]
-    expect(covered({ name: "requirements", place: "specification/requirements", result: [] }, files)).toEqual([
+    expect(covered(["specification/requirements"], files)).toEqual([
       "specification/requirements/A.md",
       "specification/requirements/sub/B.md"
     ])
-    expect(covered({ name: "intent", place: "specification/INTENT.md", result: [] }, files)).toEqual(["specification/INTENT.md"])
+    expect(covered(["specification/INTENT.md"], files)).toEqual(["specification/INTENT.md"])
     // Every node has a place of its own.
     expect("faults" in readGraph(JSON.stringify({ term: "workflow", nodes: [{ name: "build", result: [] }], vectors: [] }))).toBe(true)
   })
@@ -188,7 +187,7 @@ describe("REQ-GRAPH-003 an asset is declared by where it is in the workspace", (
       const v = well_formed(text("src", "method", "graph.json"), text("src", "method", "registry.json"), placesNamedIn(definition))
       if (!("yes" in v)) throw new Error(JSON.stringify(v.no))
       const code = nodesOf(v.yes.graph, v.yes.registry).find((n) => n.name === "code")
-      return code === undefined ? [] : covered(code, files)
+      return code === undefined ? [] : covered(pathsOf(code), files)
     }
     // A new product's definition file, and one over an existing system whose code is a file and a folder at the top.
     expect(codeOver(definitionOf("Hello", "hello", RELEASE, undefined))).toEqual(["build_tenants/main/code/hello.sh"])

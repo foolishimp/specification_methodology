@@ -4,20 +4,19 @@
   "cases": [
     {
       "covers": ["REQ-ALG-004 law 1", "REQ-ALG-004 acceptance 1"],
-      "says": "The session reported success but wrote no design. Its report is no input: the checks find no design, no verdict stands, and the design it writes is not there.",
+      "says": "The session reported success but wrote no design. Its report is no input: the design it writes is not there, its check says no and no verdict stands.",
       "given": {
         "fixture": "method",
         "vector": "write-design",
         "snapshot": {
           "identities": { "requirements": "r1", "intent": "i1", "product": "p1" },
           "ticket": "simplest",
-          "checks": { "the intent is there": "yes", "the product definition is there": "yes", "the requirements are there": "yes", "the design is there": "no", "the design names every requirement and no other": "no" }, "vectors": {}, "records": { "intent": { "answer": { "says": "yes", "on": { "intent": "i1" } } }, "product": { "answer": { "says": "yes", "on": { "product": "p1", "intent": "i1" } } }, "requirements": { "answer": { "says": "yes", "on": { "requirements": "r1", "intent": "i1", "product": "p1" } } } }
+          "checks": { "the design names every requirement and no other": "no" }, "vectors": {}, "records": { "intent": { "answer": { "says": "yes", "on": { "intent": "i1" } } }, "product": { "answer": { "says": "yes", "on": { "product": "p1", "intent": "i1" } } }, "requirements": { "answer": { "says": "yes", "on": { "requirements": "r1", "intent": "i1", "product": "p1" } } } }
         }
       },
       "expect": {
         "result": "no",
         "outcomes": [
-          { "source": "check", "name": "the design is there", "result": "no" },
           { "source": "check", "name": "the design names every requirement and no other", "result": "no" },
           { "source": "verdict", "name": "verdict", "result": "no", "found": "no verdict stands for the content as it is now" },
           { "source": "node", "name": "design", "result": "no", "found": "design is not in the workspace" }
@@ -33,7 +32,7 @@
         "snapshot": {
           "identities": { "requirements": "r2", "design": "d1", "intent": "i1", "product": "p1" },
           "ticket": "simplest",
-          "checks": { "the intent is there": "yes", "the product definition is there": "yes", "the requirements are there": "yes", "the design is there": "yes", "the design names every requirement and no other": "yes" },
+          "checks": { "the design names every requirement and no other": "yes" },
           "vectors": {},
           "records": {
             "intent": { "answer": { "says": "yes", "on": { "intent": "i1" } } },
@@ -46,7 +45,6 @@
       "expect": {
         "result": "no",
         "outcomes": [
-          { "source": "check", "name": "the design is there", "result": "yes" },
           { "source": "check", "name": "the design names every requirement and no other", "result": "yes" },
           { "source": "verdict", "name": "verdict", "result": "no", "found": "no verdict stands for the content as it is now" }
         ]
@@ -61,7 +59,7 @@
         "snapshot": {
           "identities": { "requirements": "r1", "design": "d1", "intent": "i1", "product": "p1" },
           "ticket": { "path": "tickets/active/261119-a.md", "identity": "t1", "asked": "a1", "enters": "design" },
-          "checks": { "the intent is there": "yes", "the product definition is there": "yes", "the requirements are there": "yes", "the design is there": "yes", "the design names every requirement and no other": "yes" },
+          "checks": { "the design names every requirement and no other": "yes" },
           "vectors": {},
           "records": {
             "intent": { "answer": { "says": "yes", "on": { "intent": "i1" } } },
@@ -74,7 +72,6 @@
       "expect": {
         "result": "no",
         "outcomes": [
-          { "source": "check", "name": "the design is there", "result": "yes" },
           { "source": "check", "name": "the design names every requirement and no other", "result": "yes" },
           { "source": "verdict", "name": "verdict", "result": "no" }
         ]
@@ -89,7 +86,7 @@
         "snapshot": {
           "identities": { "requirements": "r1", "design": "d1", "intent": "i1", "product": "p1" },
           "ticket": { "path": "tickets/active/261119-a.md", "identity": "t1", "enters": "code" },
-          "checks": { "the intent is there": "yes", "the product definition is there": "yes", "the requirements are there": "yes", "the design is there": "yes", "the design names every requirement and no other": "yes" },
+          "checks": { "the design names every requirement and no other": "yes" },
           "vectors": {},
           "records": {
             "intent": { "answer": { "says": "yes", "on": { "intent": "i1" } } },
@@ -102,7 +99,6 @@
       "expect": {
         "result": "yes",
         "outcomes": [
-          { "source": "check", "name": "the design is there", "result": "yes" },
           { "source": "check", "name": "the design names every requirement and no other", "result": "yes" },
           { "source": "verdict", "name": "verdict", "result": "yes", "found": "build_tenants/main/evaluations/design/verdict.json" }
         ]
@@ -117,7 +113,7 @@
         "snapshot": {
           "identities": { "requirements": "r1", "design": "d1", "tests": "s1", "code": "c1", "intent": "i1", "product": "p1" },
           "ticket": "simplest",
-          "checks": { "the intent is there": "yes", "the product definition is there": "yes", "the requirements are there": "yes", "the design is there": "yes", "the design names every requirement and no other": "yes", "the tests are there": "yes", "the tests name every requirement and no other": "yes", "the code is there": "yes", "the tests pass": "yes", "the code names every requirement and no other": "yes" },
+          "checks": { "the design names every requirement and no other": "yes", "the tests name every requirement and no other": "yes", "the tests pass": "yes", "the code names every requirement and no other": "yes" },
           "vectors": {},
           "records": {
             "intent": { "answer": { "says": "yes", "on": { "intent": "i1" } } },
@@ -132,7 +128,6 @@
       "expect": {
         "result": "yes",
         "outcomes": [
-          { "source": "check", "name": "the code is there", "result": "yes" },
           { "source": "check", "name": "the tests pass", "result": "yes" },
           { "source": "check", "name": "the code names every requirement and no other", "result": "yes" },
           { "source": "verdict", "name": "verdict", "result": "yes" },
@@ -149,7 +144,7 @@
         "snapshot": {
           "identities": { "intent": "i1", "product": "p2", "requirements": "q1" },
           "ticket": "simplest",
-          "checks": { "the intent is there": "yes", "the product definition is there": "yes", "the requirements are there": "yes" },
+          "checks": {},
           "vectors": {},
           "records": {
             "intent": { "answer": { "says": "yes", "on": { "intent": "i1" } } },
@@ -161,7 +156,6 @@
       "expect": {
         "result": "no",
         "outcomes": [
-          { "source": "check", "name": "the requirements are there", "result": "yes" },
           { "source": "answer", "name": "answer", "result": "no", "found": "no answer stands for the content as it is now" }
         ]
       }
@@ -175,7 +169,7 @@
         "snapshot": {
           "identities": { "requirements": "r1", "design": "d9", "intent": "i1", "product": "p1" },
           "ticket": "simplest",
-          "checks": { "the intent is there": "yes", "the product definition is there": "yes", "the requirements are there": "yes", "the design is there": "yes", "the design names every requirement and no other": "yes" },
+          "checks": { "the design names every requirement and no other": "yes" },
           "vectors": {},
           "records": {
             "intent": { "answer": { "says": "yes", "on": { "intent": "i1" } } },
@@ -188,7 +182,6 @@
       "expect": {
         "result": "yes",
         "outcomes": [
-          { "source": "check", "name": "the design is there", "result": "yes" },
           { "source": "check", "name": "the design names every requirement and no other", "result": "yes" },
           { "source": "verdict", "name": "verdict", "result": "yes" }
         ]
@@ -203,7 +196,7 @@
         "snapshot": {
           "identities": { "requirements": "r1", "design": "d1", "intent": "i1", "product": "p1" },
           "ticket": "simplest",
-          "checks": { "the intent is there": "yes", "the product definition is there": "yes", "the requirements are there": "yes", "the design is there": "yes", "the design names every requirement and no other": "yes" },
+          "checks": { "the design names every requirement and no other": "yes" },
           "vectors": {},
           "records": {
             "intent": { "answer": { "says": "yes", "on": { "intent": "i1" } } },
@@ -216,7 +209,6 @@
       "expect": {
         "result": "no",
         "outcomes": [
-          { "source": "check", "name": "the design is there", "result": "yes" },
           { "source": "check", "name": "the design names every requirement and no other", "result": "yes" },
           { "source": "verdict", "name": "verdict", "result": "no", "found": "build_tenants/main/evaluations/design/verdict.json" }
         ]
@@ -264,7 +256,7 @@
         "snapshot": {
           "identities": { "requirements": "r1", "design": "d1", "intent": "i1", "product": "p1" },
           "ticket": "simplest",
-          "checks": { "the intent is there": "yes", "the product definition is there": "yes", "the requirements are there": "yes", "the design is there": "yes", "the design names every requirement and no other": "yes" },
+          "checks": { "the design names every requirement and no other": "yes" },
           "vectors": {},
           "records": {
             "intent": { "answer": { "says": "yes", "on": { "intent": "i1" } } },
@@ -277,7 +269,6 @@
       "expect": {
         "result": "cannot",
         "outcomes": [
-          { "source": "check", "name": "the design is there", "result": "yes" },
           { "source": "check", "name": "the design names every requirement and no other", "result": "yes" },
           { "source": "verdict", "name": "verdict", "result": "cannot", "found": "build_tenants/main/evaluations/design/verdict.json" }
         ]
@@ -292,7 +283,7 @@
         "snapshot": {
           "identities": { "intent": "i1", "product": "p1", "requirements": "r1", "design": "d1" },
           "ticket": "simplest",
-          "checks": { "the design is there": "yes", "the design names every requirement and no other": "yes" }, "vectors": {},
+          "checks": { "the design names every requirement and no other": "yes" }, "vectors": {},
           "records": {
             "intent": { "answer": { "says": "no", "on": { "intent": "i1" } } },
             "product": { "answer": { "says": "yes", "on": { "product": "p1", "intent": "i1" } } },
@@ -304,7 +295,6 @@
       "expect": {
         "result": "no",
         "outcomes": [
-          { "source": "check", "name": "the design is there", "result": "yes" },
           { "source": "check", "name": "the design names every requirement and no other", "result": "yes" },
           { "source": "verdict", "name": "verdict", "result": "yes" },
           { "source": "node", "name": "requirements", "result": "no", "found": "the user has not accepted intent as it now stands" }
@@ -326,7 +316,6 @@
       "expect": {
         "result": "cannot",
         "outcomes": [
-          { "source": "check", "name": "the code is there", "result": "cannot", "found": "not done: no answer of it can change what is done next" },
           { "source": "check", "name": "the tests pass", "result": "cannot", "found": "not done: no answer of it can change what is done next" },
           { "source": "check", "name": "the code names every requirement and no other", "result": "cannot", "found": "not done: no answer of it can change what is done next" },
           { "source": "verdict", "name": "verdict", "result": "no" },
