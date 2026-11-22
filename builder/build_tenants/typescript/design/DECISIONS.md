@@ -367,7 +367,7 @@ By a working session on the ticket `261122-201744-c1b4-show-prints-a-cost`, 22 N
 
 By a working session on the ticket `261122-210140-bf19-builder-is-released-the`, 22 November 2026. REQ-INTERFACE-004 states the form of a release: the version given by whoever cuts it, a public manifest under the profile `stdo-builder.release-package/1`, an installation page, a release note, the licences of what it ships, otherwise only what runs, and an install that checks every file before it writes. REQ-INTERFACE-005, the product's own licence, is deferred and not built.
 
-- D196. REQ-INTERFACE-004: the release in the form of its siblings. `scripts/release.mjs` cuts it, and `packaging/install.sh` installs it.
+- D196. *(The getting-started guide among the pages the release holds and the install copies: D207.)* REQ-INTERFACE-004: the release in the form of its siblings. `scripts/release.mjs` cuts it, and `packaging/install.sh` installs it.
   - **The version.** The command is `node scripts/release.mjs <version> [folder]`, or `pnpm release <version> [folder]`; the folder is still the ignored `release/` by default. The version names the release's folder, so it is one word of letters, digits, `.`, `+` and `-`, and begins with a letter or a digit. Given none, or another, the script exits with 2 before it writes anything. The release is the folder `stdo-builder-<version>`; the commit and `-modified` are no longer in its name. The version given is in the manifest and in `lib/package.json`. It also replaces the version the source's program states, `{ version: "0.0.0" }`, which is `package.json`'s, in the built program, so `stdo-builder --version` reports it. The script refuses where the built program does not state that version exactly once.
   - **The manifest.** `manifest.json`, at the release's top, written last. It holds `profile`, which is `stdo-builder.release-package/1`, then `product` (`stdo-builder`) and `version`. It holds `entry_points`: `library` is the file `lib/package.json` exports (D190), and `programs` gives each command of its `bin` by its file. It holds `runtime`, `{ "node": ">=24" }`, from `engines`. It holds `files`: every other file of the release as `{ path, bytes, sha256 }`, its path from the release's top with `/` between names, in the order of the paths. It replaces `RELEASE.json`, and names no commit and no versions of packages. The release holds no link, since a link is not a file the manifest can vouch for, and the script refuses one.
   - **The pages.** `INSTALL.md`, the installation page, is copied from `packaging/`. It gives what installing needs, the one command run from the release's folder, the check, where it installs and its exit codes. The script writes `RELEASE_NOTE.md`, the release note. It gives the product, the version and the runtime, where to read on, and each package shipped with its version and the licence its `package.json` names. `INSTRUCTIONS.md` names the folder `stdo-builder-<version>`, the installation page and the check.
@@ -476,6 +476,35 @@ By a working session on the ticket `261123-021212-4e94-the-product-definition-no
   - `user asked` no longer names a file.
 - D206. REQ-INTERFACE-003. `packaging/INSTRUCTIONS.md` says where the user reads a question, how to give the reason of a no and a ruling (`--reason`, `--ruling`), and what the ticket holds as the work goes on, and that the `framework` lines are the framework's.
 - Tests. `tests/one_log.scenario.test.ts`: after S1, no file of the framework's but the tickets holds a resolution, `answers/`, `given/`, the snapshot and the question file are not there, and each resolution's commit holds what it was given on (REQ-FLOW-001, REQ-FLOW-005); the ticket holds the checklist and resolutions with their commits, and no finding (REQ-FLOW-004); a ruling given with an answer is named in every later brief (REQ-FLOW-006, REQ-ALG-007); an answer after the asset changed is refused (REQ-FLOW-006); the log holds each new entry and detail (REQ-FLOW-007); show with the log deleted gives the question from the ticket (REQ-ALG-012). `tests/resolutions.scenario.test.ts`: a resolution whose commit git does not hold counts as absent, and a no in the next ticket outranks a done ticket's yes on the same content (REQ-ALG-004). `tests/new_ticket.scenario.test.ts`: a ticket that changes the code alone finds the rest accepted by the done ticket's resolutions (REQ-ALG-004). The case files gain the new law and acceptance lines of REQ-ALG-004, 007, 008 and 012: the brief names the ticket as context and its rulings, and each resolution with its ticket and commit; `stands` reads what a ticket waits on from the ticket or the log, and says which; `trespass` returns the ticket where its framework part changed.
+
+## The getting-started guide
+
+By a working session on the ticket `261123-054924-2092-add-a-getting-started`, 23 November 2026. REQ-INTERFACE-003 has the release carry a getting-started guide, a page of its own beside the installation page and the instructions, named by both and written from one real run of the product. REQ-INTERFACE-004 lists it among what a release holds.
+
+- D207. REQ-INTERFACE-003 and REQ-INTERFACE-004: the getting-started guide.
+  - **The page.** `packaging/GETTING_STARTED.md`. `scripts/release.mjs` copies it to the release's top, beside `INSTALL.md` and `INSTRUCTIONS.md`, and its header lists it among what the release holds. The manifest gives it as every other file, so the install's check covers it.
+  - **Named by both.** `INSTALL.md` names it where it sends the reader on to the instructions. `INSTRUCTIONS.md` names it after its opening paragraph. Neither restates it, and the release note is unchanged.
+  - **Installed.** `packaging/install.sh` copies it beside `lib/` with the other pages, so the instructions kept there name a page that lies beside them. Nothing the install prints changes.
+  - **Written from one run.** The run is the one ticket `261123-054924-2092` records: release 0.1.0-rc.5, on 23 November 2026. The guide names that release and that date. Its commands are the run's, and its parts are the ticket's nine, in the ticket's order. Where it quotes what the product printed, it quotes only output the ticket says was printed, and takes the words from the code (`src/library/library.ts`): set-up's lines on the larger repository and the files it wrote, a run that waits, the run that stopped at the limit, and the run refused with nothing to build. Set-up's eight files are named as the code writes them for the name `HelloCli`. Where printed output holds a path, a ticket's name, a commit, a time or a number the run did not give, the guide writes `<...>`. So it states no figure the ticket does not give: not the versions installing needs, not the method release, not the limit set and not a sum of the costs. Its one sentence on cost: what a run costs depends on the agent and the size of the product.
+  - **Each detail in the instructions.** Each part ends with a line, ``More in `INSTRUCTIONS.md`: "<section>"``, naming the sections of the instructions that hold its details.
+  - **Tests, and what is judged by reading.** `tests/release.test.ts`, on the release `installed()` cuts and installs.
+    - Under REQ-INTERFACE-003:
+      - both pages name the guide, and it lies beside each, in the release and as installed;
+      - it names the run's release and date;
+      - each version, date, count of sessions and cost it states is one the run gave, and the costs come in the order of the parts. The run's figures are held in the test as the ticket records them;
+      - the parts come in the requirement's order, each found by the command or the printed words that begin it, and what a refused run prints is the product's words;
+      - each `stdo-builder` command it gives is one the instructions give;
+      - each part names sections of the instructions that are there;
+      - it holds at most 1,500 words, which a person reads in ten minutes at 150 words a minute;
+      - it holds none of the words only a reader of the source knows.
+    - Under REQ-INTERFACE-004: the release's top and its manifest hold the guide, by its bytes and its sha256, and the release's top holds nothing else new.
+    - Judged by reading, and not tested:
+      - that it reads as one page for a person who has never used the product;
+      - that its order is the one a person meets things in;
+      - that each figure belongs to the part it is given with;
+      - that it restates no detail the instructions give.
+  - D191 is unchanged: the requirements do not give the guide to a scenario's driver.
+  - Amends D196.
 
 ## Ruled by the product owner (`72135463c`)
 

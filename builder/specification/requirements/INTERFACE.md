@@ -58,7 +58,7 @@ Acceptance:
 From: product definition, "Its workspace is named by a URI"; intent, guard
 rails 2 and 5.
 
-### REQ-INTERFACE-003 The product is installed from a release, with instructions for users
+### REQ-INTERFACE-003 The product is installed from a release, with instructions and a getting-started guide for users
 
 The product is installed from a release, by one command. The release holds the
 product's instructions for users: how to install it, set up a governed
@@ -71,13 +71,38 @@ gives. They say what the ticket holds as the work goes on, and which part of
 it is the framework's (REQ-FLOW-004). They assume no knowledge of the
 framework's source.
 
+The release also carries a getting-started guide: a page of its own at the
+top of the release, beside the installation page and the instructions, and
+named by both. It is for a person who has never used the product, and it is
+one page that person reads in ten minutes. It walks one small product from
+nothing to a change, in the order a person meets things, in the parts the
+user gives in ticket 261123-054924-2092: installing the product; setting the
+product up in a folder inside a larger git repository; a first ticket in the
+user's words, through each question a run ends at, with a ruling given with
+the first answer; what the ticket then holds; a change by a second ticket; a
+change by hand with no ticket; a run with nothing changed, which is refused;
+what `show` gives; and the three places what happened is read from. It gives
+the exact commands and what the product printed. It is written from one real
+run of the product, which it names by its release and its date, and it states
+no figure that run did not give. It says in one sentence what the costs
+depend on: the agent and the size of the product. For every detail it points
+to the instructions instead of restating them.
+
 Acceptance:
 
 - A person who has only the instructions installs the product and completes
   scenario S1.
+- The installation page and the instructions each name the getting-started
+  guide.
+- The guide names the release and the date of the run it is written from, and
+  each figure it states is one that run gave, as the user records it in ticket
+  261123-054924-2092.
+- A person who has never used the product reads the guide in ten minutes. It
+  takes the parts above in their order, gives each command and what the
+  product printed, and leaves every detail to the instructions.
 
 From: goals, "First build"; intent, outcome 5; the user, in tickets
-261123-001543-eae1 and 261123-021212-4e94.
+261123-001543-eae1, 261123-021212-4e94 and 261123-054924-2092.
 
 ### REQ-INTERFACE-004 The product is released as its sibling products are
 
@@ -99,12 +124,13 @@ runtime the product needs. It gives every file of the release but the manifest
 itself as `path`, `bytes` and `sha256`: the file's path in the release, its
 size in bytes and the sha256 of its content.
 
-A release holds an installation page, a release note, and the licence of each
-thing the product depends on that it ships. Apart from these, the instructions
-REQ-INTERFACE-003 asks for, the manifest and the command that installs it, a
-release holds only what is needed to run the product. Of what the product
-depends on, it holds no map from built code to its source, no declaration of
-types and no source that code was built from.
+A release holds an installation page, a getting-started guide
+(REQ-INTERFACE-003), a release note, and the licence of each thing the product
+depends on that it ships. Apart from these, the instructions REQ-INTERFACE-003
+asks for, the manifest and the command that installs it, a release holds only
+what is needed to run the product. Of what the product depends on, it holds no
+map from built code to its source, no declaration of types and no source that
+code was built from.
 
 The one command that installs the product (REQ-INTERFACE-003) checks every
 file of the release against the manifest before it installs anything. Where a
@@ -121,15 +147,15 @@ Acceptance:
   needed, and gives every file of the release but the manifest itself as
   `path`, `bytes` and `sha256`. The release holds no file other than the
   manifest that the manifest does not name.
-- The release holds an installation page, a release note and the licence of
-  each thing it ships that the product depends on.
+- The release holds an installation page, a getting-started guide, a release
+  note and the licence of each thing it ships that the product depends on.
 - Of what the product depends on, the release holds no map from built code to
   its source, no declaration of types and no source that code was built from.
 - Where one file of a release is changed, removed or added after the release
   is cut, the install refuses and writes nothing where it would install.
 
-From: the user, in ticket 261122-210140-bf19; product definition, "The library
-is published with the product"; intent, outcome 5.
+From: the user, in tickets 261122-210140-bf19 and 261123-054924-2092; product
+definition, "The library is published with the product"; intent, outcome 5.
 
 ### REQ-INTERFACE-005 A release holds the product's own licence
 

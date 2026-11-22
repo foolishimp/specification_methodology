@@ -97,7 +97,7 @@ lib="$place/lib/stdo-builder/$name"
 rm -rf "$lib"
 mkdir -p "$place/lib/stdo-builder" "$place/bin"
 cp -R "$release/lib" "$lib"
-cp -R "$release/INSTALL.md" "$release/INSTRUCTIONS.md" "$release/RELEASE_NOTE.md" "$release/manifest.json" "$release/licenses" "$lib/"
+cp -R "$release/INSTALL.md" "$release/GETTING_STARTED.md" "$release/INSTRUCTIONS.md" "$release/RELEASE_NOTE.md" "$release/manifest.json" "$release/licenses" "$lib/"
 {
   echo "#!/bin/sh"
   echo "# STDO Builder $name, installed by its install.sh."

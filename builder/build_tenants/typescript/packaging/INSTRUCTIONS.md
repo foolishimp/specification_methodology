@@ -6,6 +6,11 @@ the method's graph one step at a time, starts the agent on each step, checks
 the result against the folder as it is, and asks you where the graph calls
 for your decision.
 
+If you have not used the product before, read the getting-started guide,
+`GETTING_STARTED.md`, beside this page, first. It takes one small product from
+nothing to a change, with the commands and what the product printed. This page
+gives the details.
+
 You need:
 
 - Node.js 24 or later, and git, on your PATH;

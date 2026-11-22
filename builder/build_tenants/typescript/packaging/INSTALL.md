@@ -31,7 +31,9 @@ command's folder on your PATH, so that you can type `stdo-builder` alone:
 export PATH="<folder>/bin:$PATH"
 ```
 
-Then go on with `INSTRUCTIONS.md`, at "Set up a product".
+Then go on with `INSTRUCTIONS.md`, at "Set up a product". If you have not
+used the product before, read the getting-started guide, `GETTING_STARTED.md`,
+in this folder, first: it takes one small product from nothing to a change.
 
 The install exits with 0 once it has installed; 2 where no folder is named; 3
 where Node.js 24 or later is not on your PATH; 5 where the release is not as

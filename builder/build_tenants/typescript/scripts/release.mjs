@@ -12,6 +12,8 @@
 // What the release holds:
 //   install.sh            the one command, sh install.sh <folder>; it checks every file against manifest.json first
 //   INSTALL.md            the installation page
+//   GETTING_STARTED.md    the getting-started guide: one small product from nothing to a change, written from one
+//                         run of the product, which it names (REQ-INTERFACE-003)
 //   INSTRUCTIONS.md       how to install, set up, write a ticket, run, answer, show, list the registry and
 //                         record the release that builds a product (REQ-INTERFACE-003)
 //   RELEASE_NOTE.md       the release note: the version, what it needs, and the packages it ships with their licences
@@ -105,7 +107,7 @@ while (queue.length > 0) {
 
 cpSync(join(tenant, "packaging", "install.sh"), join(stage, "install.sh"))
 chmodSync(join(stage, "install.sh"), 0o755)
-for (const f of ["INSTALL.md", "INSTRUCTIONS.md"]) cpSync(join(tenant, "packaging", f), join(stage, f))
+for (const f of ["INSTALL.md", "GETTING_STARTED.md", "INSTRUCTIONS.md"]) cpSync(join(tenant, "packaging", f), join(stage, f))
 writeFileSync(join(stage, "RELEASE_NOTE.md"), releaseNote())
 
 // The manifest, written last: every file of the release but itself. A link would name a file the manifest cannot

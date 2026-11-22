@@ -2,9 +2,9 @@
  * The release and its install (REQ-INTERFACE-003, REQ-INTERFACE-004): the
  * release is cut from the source by one script, given its version by whoever
  * cuts it, in the form of a release package under the product's own profile.
- * It holds the instructions for users, an installation page, a release note,
- * the licences of what it ships and a public manifest of every file, and
- * otherwise only what runs. It installs by one command into the folder the
+ * It holds the instructions for users, an installation page, a getting-started
+ * guide, a release note, the licences of what it ships and a public manifest
+ * of every file, and otherwise only what runs. It installs by one command into the folder the
  * user names, and nowhere else, once every file agrees with the manifest.
  * Scenario S1 on the installed product is run in `s1.scenario.test.ts`.
  *
@@ -29,11 +29,30 @@ interface Manifest {
 
 let made: Installed
 let instructions = ""
+let guide = ""
 let manifest: Manifest
+
+/** The getting-started guide's file, at the top of the release (REQ-INTERFACE-003). */
+const GUIDE = "GETTING_STARTED.md"
+
+/**
+ * The run the guide is written from, and the figures it gave, as the user
+ * records them in ticket 261123-054924-2092 (REQ-INTERFACE-003): the release
+ * and the date, what `--version` printed, the sessions and the costs of the
+ * two tickets and of the change by hand.
+ */
+const RUN = {
+  release: "0.1.0-rc.5",
+  date: "23 November 2026",
+  versions: ["0.1.0-rc.5"],
+  sessions: ["4", "2"],
+  costs: ["6.10", "6.60", "2.10"]
+} as const
 
 beforeAll(() => {
   made = installed()
   instructions = readFileSync(join(made.release, "INSTRUCTIONS.md"), "utf8")
+  guide = readFileSync(join(made.release, GUIDE), "utf8")
   manifest = JSON.parse(readFileSync(join(made.release, "manifest.json"), "utf8")) as Manifest
 }, 120_000)
 
@@ -93,10 +112,10 @@ const installChanged = (change: (copy: string) => void, into?: string): { status
   return { status: r.status, stderr: r.stderr, target }
 }
 
-describe("REQ-INTERFACE-003 the product is installed from a release, with instructions for users", () => {
+describe("REQ-INTERFACE-003 the product is installed from a release, with instructions and a getting-started guide for users", () => {
   it("the release is one folder, named by the product and its version, cut by one script", () => {
     expect(basename(made.release)).toBe(`stdo-builder-${RELEASE_VERSION}`)
-    for (const f of ["install.sh", "INSTRUCTIONS.md", "manifest.json", "lib/package.json", "lib/src/programs/cli.js", "lib/src/library/library.js", "lib/src/method/graph.json", "lib/src/method/registry.json"]) {
+    for (const f of ["install.sh", "INSTRUCTIONS.md", GUIDE, "manifest.json", "lib/package.json", "lib/src/programs/cli.js", "lib/src/library/library.js", "lib/src/method/graph.json", "lib/src/method/registry.json"]) {
       expect(existsSync(join(made.release, f)), f).toBe(true)
     }
     expect((JSON.parse(readFileSync(join(made.release, "lib", "package.json"), "utf8")) as { type: string }).type).toBe("module")
@@ -114,8 +133,89 @@ describe("REQ-INTERFACE-003 the product is installed from a release, with instru
     for (const command of ["setup", "ticket", "run", "answer", "show", "registry", "record-release"]) expect(instructions, command).toContain(`stdo-builder ${command} <workspace>`)
   })
 
-  it("the instructions assume no knowledge of the framework's source", () => {
-    for (const word of SOURCE_WORDS) expect(instructions, word).not.toContain(word)
+  it("the instructions and the guide assume no knowledge of the framework's source", () => {
+    for (const word of SOURCE_WORDS) {
+      expect(instructions, word).not.toContain(word)
+      expect(guide, word).not.toContain(word)
+    }
+  })
+
+  it("the installation page and the instructions each name the getting-started guide, which lies beside each, in the release and as installed", () => {
+    const page = readFileSync(join(made.release, "INSTALL.md"), "utf8")
+    expect(page).toContain(GUIDE)
+    expect(instructions).toContain(GUIDE)
+    expect(lstatSync(join(made.release, GUIDE)).isFile()).toBe(true)
+    // The install keeps the instructions beside lib/, and the guide they name with them.
+    const kept = join(made.place, "lib", "stdo-builder", basename(made.release))
+    expect(readFileSync(join(kept, "INSTRUCTIONS.md"), "utf8")).toContain(GUIDE)
+    expect(readFileSync(join(kept, GUIDE), "utf8")).toBe(guide)
+  })
+
+  it("the guide names the release and the date of the run it is written from, and each figure it states is one that run gave", () => {
+    expect(guide).toContain(`release ${RUN.release}`)
+    expect(guide).toContain(RUN.date)
+    const found = (pattern: RegExp): string[] => [...guide.matchAll(pattern)].map((m) => m[1] ?? "")
+    // Each version, date, count of sessions and cost the guide states.
+    const versions = found(/\bv?(\d+\.\d+\.\d+(?:-[0-9A-Za-z.]*[0-9A-Za-z])?)/g)
+    const dates = found(/\b(\d{1,2} (?:January|February|March|April|May|June|July|August|September|October|November|December) \d{4})\b/g)
+    const sessions = found(/\b(\d+) sessions?\b/g)
+    const costs = found(/\b(\d+(?:\.\d+)?) USD\b/g)
+    expect(versions.length).toBeGreaterThan(0)
+    expect(sessions.length).toBeGreaterThan(0)
+    expect(costs.length).toBeGreaterThan(0)
+    for (const v of versions) expect(RUN.versions, v).toContain(v)
+    for (const d of dates) expect(d).toBe(RUN.date)
+    for (const s of sessions) expect(RUN.sessions, `${s} sessions`).toContain(s)
+    for (const c of costs) expect(RUN.costs, `${c} USD`).toContain(c)
+    // The cost of each part of the run is given with that part, in the order of the parts.
+    expect(costs).toEqual(RUN.costs)
+  })
+
+  it("the guide takes the parts in their order, gives each command and what the product printed, leaves every detail to the instructions, and is read in ten minutes", () => {
+    // Each part, by the command or the words that begin it, in the order REQ-INTERFACE-003 gives the parts.
+    const parts: readonly (readonly [string, string])[] = [
+      ["installing the product", "sh install.sh <folder>"],
+      ["setting it up", "stdo-builder setup "],
+      ["inside a larger git repository", "inside a larger git repository"],
+      ["a first ticket", "stdo-builder ticket "],
+      ["a question a run ends at", "The run waits for your answer"],
+      ["the first answer", "stdo-builder answer "],
+      ["a ruling given with it", "--ruling "],
+      ["what the ticket then holds", "- framework: "],
+      ["a change by a second ticket", "stdo-builder ticket "],
+      ["a change by hand with no ticket", "INTENT.md"],
+      ["a run with nothing changed, refused", "there is nothing to build"],
+      ["what show gives", "stdo-builder show "],
+      ["the three places what happened is read from", ".stdo-builder/local/events.log"]
+    ]
+    let from = 0
+    for (const [part, words] of parts) {
+      const at = guide.indexOf(words, from)
+      expect(at, `${part}: ${words}`).toBeGreaterThanOrEqual(from)
+      from = at + words.length
+    }
+    // What a run with nothing changed printed is what the product prints for it.
+    expect(guide).toContain("The run is refused before any step: there is nothing to build.")
+
+    // Each command of the product the guide gives is one the instructions give.
+    const commands = [...guide.matchAll(/^stdo-builder ([a-z][a-z-]*) /gm)].map((m) => m[1] ?? "")
+    expect(new Set(commands)).toEqual(new Set(["setup", "ticket", "run", "answer", "show"]))
+    for (const command of commands) expect(instructions, command).toContain(`stdo-builder ${command} <workspace>`)
+
+    // It points to the instructions for the details: each part names sections of the instructions that are there.
+    const sections = guide.split(/^## /m).slice(1)
+    expect(sections.length).toBeGreaterThan(0)
+    const headings = instructions.split("\n").filter((l) => /^#{2,3} /.test(l)).map((l) => l.replace(/^#+ /, ""))
+    for (const section of sections) {
+      const pointer = section.split("\n").find((l) => l.startsWith("More in `INSTRUCTIONS.md`: "))
+      expect(pointer, section.split("\n")[0]).toBeDefined()
+      const named = [...(pointer ?? "").matchAll(/"([^"]+)"/g)].map((m) => m[1] ?? "")
+      expect(named.length, section.split("\n")[0]).toBeGreaterThan(0)
+      for (const title of named) expect(headings, title).toContain(title)
+    }
+
+    // One page, read in ten minutes at a slow pace of 150 words a minute.
+    expect(guide.split(/\s+/).filter((w) => w !== "").length).toBeLessThanOrEqual(1500)
   })
 
   it("one command installs it into the folder the user names, and writes nothing else there", () => {
@@ -189,7 +289,14 @@ describe("REQ-INTERFACE-004 the product is released as its sibling products are"
     }
   })
 
-  it("the release holds an installation page, a release note and the licence of each thing it ships that the product depends on", () => {
+  it("the release holds an installation page, a getting-started guide, a release note and the licence of each thing it ships that the product depends on", () => {
+    // The getting-started guide: at the release's top, and given by the manifest as it is.
+    const held = manifest.files.find((f) => f.path === GUIDE)
+    expect(held, GUIDE).toBeDefined()
+    expect(held?.bytes).toBe(statSync(join(made.release, GUIDE)).size)
+    expect(held?.sha256).toBe(sha256(join(made.release, GUIDE)))
+    expect(readFileSync(join(made.release, GUIDE), "utf8")).toBe(readFileSync(join(tenant, "packaging", GUIDE), "utf8"))
+
     // The installation page: the install command it gives, run from the release's folder as it says, installs.
     const page = readFileSync(join(made.release, "INSTALL.md"), "utf8")
     const line = page.split("\n").find((l) => /^sh \S*install\.sh /.test(l))
@@ -235,9 +342,10 @@ describe("REQ-INTERFACE-004 the product is released as its sibling products are"
     expect(all.filter((f) => /\.d\.[cm]?ts$/.test(f))).toEqual([])
     expect(all.filter((f) => /\.[cm]?tsx?$/.test(f))).toEqual([])
 
-    // Beside the instructions, the installation page, the release note, the licences, the manifest and the install,
-    // the release holds lib/ alone, and in it only code, the package.json files node reads, and the method's graph.
-    expect(readdirSync(made.release).sort()).toEqual(["INSTALL.md", "INSTRUCTIONS.md", "RELEASE_NOTE.md", "install.sh", "lib", "licenses", "manifest.json"])
+    // Beside the instructions, the installation page, the getting-started guide, the release note, the licences, the
+    // manifest and the install, the release holds lib/ alone, and in it only code, the package.json files node reads,
+    // and the method's graph.
+    expect(readdirSync(made.release).sort()).toEqual(["GETTING_STARTED.md", "INSTALL.md", "INSTRUCTIONS.md", "RELEASE_NOTE.md", "install.sh", "lib", "licenses", "manifest.json"])
     const lib = filesUnder(join(made.release, "lib"))
     const runs = (f: string): boolean => /\.(js|mjs|cjs|node|wasm)$/.test(f) || basename(f) === "package.json" || f === "src/method/graph.json" || f === "src/method/registry.json"
     expect(lib.filter((f) => !runs(f))).toEqual([])
