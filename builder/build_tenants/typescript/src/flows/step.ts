@@ -76,7 +76,7 @@ import { committed } from "./commit.js"
 import { logOf, note } from "./events.js"
 import { gather, givenOn, identitiesIn, type Here } from "./gather.js"
 import { questionFor } from "./question.js"
-import { agentFor, at, checkoutPlace, foundPath, frameworkPlaces, givenPath, GivenShape, keep, PLACES, printedPath, reported, seenFrom, watchedPlaces, type Fault, type Workspace } from "./workspace.js"
+import { agentFor, at, checkoutPlace, foundPath, frameworkPlaces, givenPath, GivenShape, keep, PLACES, printedPath, reported, seenFrom, watchedPlaces, type Builder, type BuilderRecord, type Fault, type Workspace } from "./workspace.js"
 
 /** How a run ends: in exactly one of four ways (REQ-FLOW-003). */
 export type Ending =
@@ -95,7 +95,9 @@ export type Ending =
   }
   | {
     readonly ending: "refused"
-    readonly why: "not well formed" | "held" | "limit" | "nothing" | "not set up" | "unresolved" | "fault"
+    readonly why: "release" | "not well formed" | "held" | "limit" | "nothing" | "not set up" | "unresolved" | "fault"
+    /** For "release": what the settings record, and what is running (REQ-FLOW-010). */
+    readonly release?: { readonly recorded: BuilderRecord; readonly running: Builder }
     readonly reasons?: readonly Reason[]
     /** For "unresolved": the files on main git could not merge. */
     readonly files?: readonly string[]

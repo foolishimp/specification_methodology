@@ -17,7 +17,11 @@
  * CALCULUS.md section 5).
  *
  * @uses C1 C3 C4 C10 C11 C12 C13 C14 C15
- * @is REQ-INTERFACE-001 REQ-INTERFACE-002 REQ-FLOW-001 REQ-FLOW-002 REQ-FLOW-003 REQ-FLOW-004 REQ-FLOW-006 REQ-ALG-012
+ * The library says where the manifest of the release that is running would
+ * be: beside its code, where the install puts it. A command that reads what
+ * is running reads it there (REQ-FLOW-010, D197).
+ *
+ * @is REQ-INTERFACE-001 REQ-INTERFACE-002 REQ-FLOW-001 REQ-FLOW-002 REQ-FLOW-003 REQ-FLOW-004 REQ-FLOW-006 REQ-FLOW-010 REQ-ALG-012
  */
 import * as NodeServices from "@effect/platform-node/NodeServices"
 import * as Effect from "effect/Effect"
@@ -36,11 +40,12 @@ import { commandSessions } from "../services/sessions.js"
 import type { Services } from "../services/services.js"
 import { standInSessions } from "../services/stand_in.js"
 import { answer as answerFlow, type AnswerGiven, type Answered } from "../flows/question.js"
+import { recordRelease as recordFlow, type RecordGiven } from "../flows/record.js"
 import { run as runFlow, type Ending, type Ran, type RunGiven } from "../flows/run.js"
 import { setUp, type Method, type Refused, type Release, type SetUp } from "../flows/setup.js"
 import { registryOf, show as showFlow } from "../flows/show.js"
 import { ticket as ticketFlow, type TicketWritten, type Written } from "../flows/ticket.js"
-import { PLACES, seenFrom, type Fault, type Opened } from "../flows/workspace.js"
+import { PLACES, seenFrom, UNRELEASED, type Builder, type BuilderRecord, type Fault, type Opened } from "../flows/workspace.js"
 
 /** What every command gives back: its result, the same in plain words, and the exit code a program gives. */
 export interface Said<A> {
@@ -98,12 +103,26 @@ const openWords = (workspace: string, o: Exclude<Opened, { readonly root: string
     ? `${o.folder} is not set up. Set it up first: stdo-builder setup ${workspace} --name "<a name for the product>"`
     : `The workspace's own folder, ${o.folder}, is on no line of work: its HEAD names a commit alone. Check out main there, then try again.`
 
-/** Where the library keeps the method's graph and its registry: set-up reads them, and a refusal of the governing graph names them. */
+/**
+ * Where the library keeps the method's graph and its registry: set-up reads
+ * them, and a refusal of the governing graph names them. And where the
+ * manifest of the release that is running would be: at the top of the
+ * installed release, two folders above them (D197).
+ */
 const methodPlaces = Effect.flatMap(Effect.service(Path.Path), (path) =>
   Effect.map(path.fromFileUrl(new URL("../method/", import.meta.url)).pipe(Effect.orElseSucceed(() => "")), (dir): Method => ({
     graph: path.join(dir, "graph.json"),
-    registry: path.join(dir, "registry.json")
+    registry: path.join(dir, "registry.json"),
+    manifest: path.join(dir, "..", "..", "manifest.json")
   })))
+
+/** A release of STDO Builder, or a build that is no release, in words (REQ-FLOW-010). */
+const builderWords = (b: Builder): string =>
+  b === UNRELEASED ? "an unreleased build of STDO Builder" : `release ${b.version} of STDO Builder, whose manifest's sha256 is ${b.manifest_sha256}`
+
+/** What the settings record, in words: no release, the release it names, or the record as written where it names none. */
+const recordedWords = (r: BuilderRecord): string =>
+  "none" in r ? "no release of STDO Builder" : "builder" in r ? builderWords(r.builder) : `${r.written}, which names no release of STDO Builder`
 
 /** The term of a command on the folder the user named, its result put in words. */
 const command = <A, B>(workspace: string, term: (folder: string, method: Method) => Effect.Effect<A, Fault, Services>, words: (got: A, method: Method) => Said<B>): Program<B> =>
@@ -145,6 +164,7 @@ export const setup = (workspace: string, options: SetupOptions): Promise<Said<Se
         "installed" in done.method
           ? `The method release ${release.uri} is installed and verified.`
           : `The method release ${release.uri} could not be installed or verified: ${done.method.refused}`,
+        ...(done.wrote.includes(PLACES.settings) ? [`The settings record ${builderWords(done.builder)} as the one that builds this product.`] : []),
         ...(done.ticket === undefined ? [] : [`A first ticket is written: ${done.ticket}, to write the intent and the product definition of what is here.`]),
         ...(done.unfound ?? []).map((key) => `Set-up found no ${key} of the system here, so the definition file gives it the folder ${key}, which is not there yet. Where it lies elsewhere, give its paths in the definition file instead.`),
         `Next: write a ticket, stdo-builder ticket ${workspace} "<what the product is to do>", then start a run, stdo-builder run ${workspace}.`
@@ -203,6 +223,7 @@ const endingWords = (workspace: string, e: Ending, printed: readonly string[], m
       }
     case "refused": {
       const why = {
+        release: `the settings record ${recordedWords(e.release?.recorded ?? { none: true })} as the one that builds this product, and this is ${e.release === undefined ? "another" : builderWords(e.release.running)}. To have this one build it, record it: stdo-builder record-release ${workspace}. Then start a run again.`,
         "not well formed": `${notWellFormed(e.reasons ?? [], method).replace(/^The/, "the")}\nPut a graph that is well formed in place, then start a run again.`,
         "not set up": `the workspace is not set up. Set it up first: stdo-builder setup ${workspace} --name "<a name>".`,
         held: "a run already works on every active ticket. Wait for it to end, then start a run again.",
@@ -222,7 +243,7 @@ export interface RunOptions extends Options {
 }
 
 export const run = (workspace: string, options: RunOptions = {}): Promise<Said<Ran>> =>
-  perform(command(workspace, (folder) => runFlow(folder, options.ticket), (ran: RunGiven, method): Said<Ran> => {
+  perform(command(workspace, (folder, method) => runFlow(folder, options.ticket, method.manifest), (ran: RunGiven, method): Said<Ran> => {
     if ("folder" in ran) return { exitCode: 2, words: openWords(workspace, ran) }
     const said = endingWords(workspace, ran.ending, ran.printed, method)
     const words = [
@@ -233,6 +254,26 @@ export const run = (workspace: string, options: RunOptions = {}): Promise<Said<R
     ].join("\n")
     return { exitCode: said.exitCode, words, result: ran }
   }), options)
+
+// ---- The release that builds the product
+
+/** What the command to record the release gives: what is now recorded, what was, and whether the settings changed (REQ-FLOW-010). */
+export type ReleaseRecorded = Extract<RecordGiven, { readonly recorded: Builder }>
+
+export const recordRelease = (workspace: string): Promise<Said<ReleaseRecorded>> =>
+  perform<ReleaseRecorded>(command(workspace, (folder, method) => recordFlow(folder, method.manifest), (got: RecordGiven): Said<ReleaseRecorded> => {
+    if ("folder" in got) return { exitCode: 2, words: openWords(workspace, got) }
+    if ("refused" in got) return { exitCode: 2, words: `The settings, at ${PLACES.settings}, do not read as an object, so the record cannot be written there. Put them right, then record the release again.` }
+    if (!got.changed) return { exitCode: 0, words: `The settings already record ${builderWords(got.recorded)} as the one that builds this product. Nothing is changed.`, result: got }
+    return {
+      exitCode: 0,
+      words: [
+        `The settings now record ${builderWords(got.recorded)} as the one that builds this product, in place of ${recordedWords(got.was)}.`,
+        `Nothing is committed: the next run commits it as your change on main. Next: start a run, stdo-builder run ${workspace}.`
+      ].join("\n"),
+      result: got
+    }
+  }))
 
 // ---- An answer
 

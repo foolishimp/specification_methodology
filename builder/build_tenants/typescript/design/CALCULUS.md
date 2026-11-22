@@ -134,8 +134,9 @@ set-up   = read the method at the place the library gives >> decide(it is there)
              its top       → set-up' }
 
 set-up'  = read the line the folder is on >> decide(there is one) { no → fault }
+           >> read what is running, from the manifest at the place the library gives (D197)
            >> create(definition, naming an existing system's places where there is one)
-           >> install the method >> create(each framework file)
+           >> install the method >> create(each framework file, the settings recording what is running)
            >> each agent file: read >> decide(what it holds) {
                 nothing         → create(it)
                 not the block   → add the block
@@ -156,7 +157,9 @@ closing(x) = decide(outcome(note(run ended))) {
                noted → end x
                fault → end x, saying the log could not be written (D75) }
 
-run'     = read main >> decide(well_formed) {
+run'     = read the record in main's settings >> read what is running (D197)
+           >> decide(the record is there and is what is running) { no → end refused }
+           >> read main >> decide(well_formed) {
              no  → end refused
              yes → read the holds >> decide(a ticket is held) {
                      no → commit main >> decide(unresolved) { files → end refused } }
@@ -268,6 +271,11 @@ registry = open >> read main >> decide(well_formed) { no → end refused; yes �
 
 ticket   = open >> decide(words are given) { no → end refused }
            >> read the identity of its text, and the clock >> create(ticket file)
+
+record   = open >> read the settings >> read what is running (D197)
+           >> decide(the settings read as an object) { no → end refused }
+           >> decide(the record is what is running) { yes → end }
+           >> write the settings, with the record in its place >> end
 ```
 
 Every run ends at exactly one `end`: done, waiting, stopped or refused. The
@@ -388,7 +396,8 @@ order, and the check refuses it.
 Every entry a run adds names the run by its id (`run`). Today only some of
 them do; the code is corrected to name it in all. The entries that name no run
 are set-up's and the answers'. These never overlap: an answer holds its
-ticket, and set-up writes before any run. Two runs started in the same
+ticket, and set-up writes before any run. `record` adds no entry (D197), so
+the grammar has no word for it. Two runs started in the same
 millisecond share an id (D75), and the check refuses a log where they did. An
 entry the check cannot read is passed over, as the log service passes over it
 (REQ-FLOW-007).

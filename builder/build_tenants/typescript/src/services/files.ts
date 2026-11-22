@@ -10,14 +10,19 @@
  * once, where it keeps that release, for the activation packets (D89); what it
  * prints is read through C14.
  *
- * @uses C15 C12 C14 H2
- * @is REQ-FLOW-001 REQ-FLOW-002 REQ-INTERFACE-002
+ * It also reads the manifest of the release of this product that is running,
+ * where the library says it would be, with the sha256 of its bytes (C1), for
+ * the record of the release that builds the product (REQ-FLOW-010).
+ *
+ * @uses C15 C12 C14 C1 H2
+ * @is REQ-FLOW-001 REQ-FLOW-002 REQ-FLOW-010 REQ-INTERFACE-002
  */
 import * as Context from "effect/Context"
 import * as Effect from "effect/Effect"
 import * as FileSystem from "effect/FileSystem"
 import * as Layer from "effect/Layer"
 import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner"
+import { sha256Of } from "../kit/content_addressing.js"
 import { createIfAbsent } from "../kit/create_if_absent.js"
 import { anything, read } from "../kit/lossless_encoding.js"
 import { byName } from "../kit/order_by_name.js"
@@ -43,6 +48,8 @@ export class FileRefused {
 export class Files extends Context.Service<Files, {
   /** The text of a file, or undefined where there is none. */
   readonly read: (path: string) => Effect.Effect<string | undefined>
+  /** The text of a file and the sha256 of its bytes (C1), or undefined where there is none. */
+  readonly hashed: (path: string) => Effect.Effect<{ readonly text: string; readonly sha256: string } | undefined>
   /** When a file was last written and which node of the disk holds it, or undefined where there is none. */
   readonly stamp: (path: string) => Effect.Effect<Stamp | undefined>
   /** Writes a file of the framework's own, making its folder. */
@@ -74,6 +81,12 @@ export const filesLive: Layer.Layer<Files, never, FileSystem.FileSystem | ChildP
     const refused = (path: string) => (e: { readonly message: string }) => new FileRefused(path, e.message)
     return Files.of({
       read: (path) => fs.readFileString(path).pipe(Effect.orElseSucceed(() => undefined)),
+      hashed: (path) =>
+        fs.readFile(path).pipe(
+          Effect.flatMap((bytes) => Effect.all([fs.readFileString(path), sha256Of(bytes)])),
+          Effect.map(([text, sha256]) => ({ text, sha256 })),
+          Effect.orElseSucceed(() => undefined)
+        ),
       stamp: (path) =>
         fs.stat(path).pipe(
           Effect.map((info): Stamp => ({

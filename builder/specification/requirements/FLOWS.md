@@ -14,7 +14,7 @@ REQ-FLOW-001 lists every effect a flow may have. A flow has no other.
 |---|---|---|
 | Write an asset | A working session | The assets its vector writes. Elsewhere in the workspace it does as it needs, and it may add a ticket to the backlog |
 | Write a verdict | An evaluating session | Its findings and its verdict, where the vector declares |
-| Write the set-up files | The framework | What REQ-FLOW-002 lists, once |
+| Write the set-up files | The framework | What REQ-FLOW-002 lists, once. Afterwards, at the user's command, the record of the release that builds the product (REQ-FLOW-010) |
 | Start and end a session | The framework | It starts one with its brief, and ends one that runs longer than allowed |
 | Write its own files | The framework | What its checks found; with each verdict, and with each answer of the user, the content identities it was given on |
 | Keep what a session printed | The framework | When a session returns or fails, what it printed, or why it could not be started, as one of its own files. The last of each vector and kind of session is kept |
@@ -39,8 +39,8 @@ Laws:
   does with the history is theirs: the framework works from the workspace as
   it then is.
 - The framework adds to main in three ways only: a move on the board, what the
-  user changed by hand, and the merge of a ticket on whose branch `done` said
-  yes.
+  user changed by hand or by the command to record the release, and the merge
+  of a ticket on whose branch `done` said yes.
 - The framework keeps nothing outside the workspace.
 - The framework makes no copy of the workspace or of any part of it. A branch
   and its checkout are made by git and by nothing else, and work moves between
@@ -86,12 +86,14 @@ a repository, or is in none, is set up. Set-up then:
    this product, under the governing graph;
 5. writes the settings file: which LLM agent does each vector's work and each
    evaluation, and for each agent which fields of what it prints report its
-   cost and its calls. Its defaults work as they are;
+   cost and its calls; and the record of the release that builds the product
+   (REQ-FLOW-010). Its defaults work as they are;
 6. puts the governing graph and its registry in the workspace. By default it
    is the method's graph, and the user may put another in its place;
 7. writes the product's commands into the agent instruction files the
    definition file names: to write a ticket, start a run, give an answer, show where the work
-   stands and list the registry. It writes nothing else there;
+   stands, list the registry and record the release that builds the product.
+   It writes nothing else there;
 8. where it finds a system with no specification, writes a first ticket: to
    write the intent and the product definition of what is there, for the user
    to accept;
@@ -129,9 +131,11 @@ folder that holds the product being built", guard rails 2 and 4 and outcome 5.
 The user starts a run by naming the workspace, and may name a ticket. A run
 works on one ticket, and goes on without the user until it ends.
 
-1. A graph that is not `well_formed` is refused; where the graph or its
+1. Where no record of the release is there, or the record is not what is
+   running, the run is refused (REQ-FLOW-010).
+   Then a graph that is not `well_formed` is refused; where the graph or its
    registry is, the refusal names where the installed release keeps the
-   method's own. What is not yet committed on main is committed.
+   method's own. Then what is not yet committed on main is committed.
 2. `take_up` gives the ticket. None: the run is refused, and says which holds:
    a run already works on every active ticket, the limit is reached, or there
    is nothing to build.
@@ -453,3 +457,45 @@ Acceptance:
 
 From: product definition, "Several tickets may be active at once, up to a
 limit the user sets".
+
+### REQ-FLOW-010 The release that builds a product
+
+The settings file records which release of this product builds the governed
+product: the release's version and the sha256 of its manifest
+(REQ-INTERFACE-004). Where the product runs from a build that is no release,
+the record says that it is an unreleased build. What is running is stated in
+the same form, and compared with the record in that form.
+
+- Set-up writes the record from what is running (REQ-FLOW-002, step 5).
+- The user's command to record the release writes it from what is running,
+  in place of the record there was. It changes nothing else and commits
+  nothing: the next run commits it as the user's, with what else the user
+  left uncommitted on main.
+- A run where no record is there, or where the record is not what is running,
+  is refused first (REQ-FLOW-003, step 1). It says what is recorded, or that
+  nothing is, and what is running, and names the command to record the
+  release.
+
+Laws:
+
+- The framework writes the record only at set-up and by that command.
+  Set-up run again does not change it.
+- A record the user edits by hand is read as it stands.
+- Only a run is refused for its release.
+
+Acceptance:
+
+- Set-up from a release records that release's version and the sha256 of its
+  manifest. Set-up from a build that is no release records an unreleased
+  build, and a run from such a build is not refused for its release.
+- A run by another release than the one recorded, and a run where nothing is
+  recorded, each start no session, commit nothing and are refused, saying
+  what is recorded, or that nothing is, and what is running.
+- After the user gives the command to record the release, a run by the
+  release that gave it is not refused for its release.
+- In scenario S1, the settings file records the release the product was
+  installed from, and no run is refused for its release.
+
+From: the user, in ticket 261122-220203-6a87 and in the answer on its
+requirements; product definition, "Set up" and "it does not guard its own
+records against the user"; intent, guard rail 3.

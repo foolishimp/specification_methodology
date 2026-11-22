@@ -50,6 +50,7 @@ const EFFECT_PARTS = [
   "effect/Path",
   "effect/process", // platform: processes
   "effect/cli", // the command-line module
+  "effect/crypto", // the digest module, in C1 alone: the sha256 of a release's manifest (D197)
   "@effect/platform-node/NodeFileSystem",
   "@effect/platform-node/NodePath",
   "@effect/platform-node/NodeChildProcessSpawner",
@@ -57,7 +58,7 @@ const EFFECT_PARTS = [
   "@effect/platform-node/NodeRuntime" // the Node runtime
 ]
 // Parts of Effect section 4 allows in one entry of the kit alone.
-const CONFINED_PARTS = new Map([["effect/Stream", "C12"]])
+const CONFINED_PARTS = new Map([["effect/Stream", "C12"], ["effect/crypto", "C1"]])
 const partOfEffect = (spec) => EFFECT_PARTS.some((p) => spec === p || spec.startsWith(`${p}/`))
 
 // The parts of Effect each entry of the kit may use: the platform module whose one
@@ -65,7 +66,7 @@ const partOfEffect = (spec) => EFFECT_PARTS.some((p) => spec === p || spec.start
 const KIT_EFFECT = {
   C14: SCHEMA,
   C12: ["effect/Effect", "effect/process/ChildProcess", "effect/process/ChildProcessSpawner", "effect/Stream"],
-  C1: ["effect/Effect", "effect/process/ChildProcessSpawner"],
+  C1: ["effect/Effect", "effect/process/ChildProcessSpawner", "effect/crypto"],
   C13: ["effect/Effect", "effect/process/ChildProcessSpawner"],
   C10: ["effect/Effect", "effect/FileSystem"],
   C11: ["effect/Effect", "effect/FileSystem"],
@@ -97,11 +98,12 @@ const GLOBALS = new Map([
 
 // The entries of the kit with effects, and the modules that may run their code
 // (section 2), by entry, module or layer: each is wrapped by one service; C12 is
-// also run by the entries that start git, and C15 by the hold. The clock, C16,
+// also run by the entries that start git, C15 by the hold, and C1 by the files
+// service for the sha256 of a release's manifest (D197). The clock, C16,
 // is read by a plain call, and only by the flows and the services: no pure
 // module reads it. Its value goes only where L9 of the calculus page lets it.
 const BOUND = {
-  C1: ["services/git.ts"],
+  C1: ["services/git.ts", "services/files.ts"],
   C10: ["services/log.ts"],
   C11: ["services/hold.ts"],
   C12: ["C1", "C13", "services/checks.ts", "services/files.ts", "services/sessions.ts"],

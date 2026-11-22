@@ -12,7 +12,8 @@
 // What the release holds:
 //   install.sh            the one command, sh install.sh <folder>; it checks every file against manifest.json first
 //   INSTALL.md            the installation page
-//   INSTRUCTIONS.md       how to install, set up, write a ticket, run, answer, show (REQ-INTERFACE-003)
+//   INSTRUCTIONS.md       how to install, set up, write a ticket, run, answer, show, list the registry and
+//                         record the release that builds a product (REQ-INTERFACE-003)
 //   RELEASE_NOTE.md       the release note: the version, what it needs, and the packages it ships with their licences
 //   licenses/<package>/   the licence files of each package it ships, each at its path in the package
 //   lib/                  what runs: src/ (built), with the method's graph and registry, package.json, and of each

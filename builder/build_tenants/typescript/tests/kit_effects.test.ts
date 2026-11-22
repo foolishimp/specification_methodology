@@ -6,7 +6,7 @@
  * one in a temporary folder outside this repository.
  *
  * @uses C1 C10 C11 C12 C13 C15
- * @is REQ-VERIFY-004 REQ-ALG-001
+ * @is REQ-VERIFY-004 REQ-ALG-001 REQ-FLOW-010
  */
 import * as NodeServices from "@effect/platform-node/NodeServices"
 import * as Effect from "effect/Effect"
@@ -16,7 +16,7 @@ import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { afterAll, describe, expect, it } from "vitest"
 import { append, exists, fold } from "../src/kit/append_only_log.js"
-import { identitiesOf } from "../src/kit/content_addressing.js"
+import { identitiesOf, sha256Of } from "../src/kit/content_addressing.js"
 import { createIfAbsent } from "../src/kit/create_if_absent.js"
 import { held, holding } from "../src/kit/exclusive_hold.js"
 import { supervise } from "../src/kit/supervised_child.js"
@@ -54,6 +54,14 @@ const assets = (f: string, places: readonly string[]) => {
 }
 
 describe("C1 content addressing", () => {
+  it("REQ-FLOW-010: the sha256 of a file's bytes, by which the record names a release's manifest, is the value worked out by hand for FIPS 180-2's examples (D197)", async () => {
+    const bytes = (text: string): Uint8Array => new Uint8Array([...text].map((c) => c.charCodeAt(0)))
+    expect(await on(sha256Of(bytes("abc")))).toBe("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")
+    expect(await on(sha256Of(bytes("")))).toBe("e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855")
+    // Equal identity, equal content: one byte changed gives another.
+    expect(await on(sha256Of(bytes("abd")))).not.toBe(await on(sha256Of(bytes("abc"))))
+  })
+
   it("REQ-ALG-001 acceptance 1: a file changed by one byte has another identity; changed back, it has the first again", async () => {
     const f = await repository()
     writeFileSync(join(f, "a.txt"), "hello\n")

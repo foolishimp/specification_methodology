@@ -12,19 +12,22 @@
  *
  * The settings name, for each agent, the fields of what it prints that report
  * a session's cost and its calls, and the cost's unit (D91, D102). The definition file names the method
- * release by its identity (D89).
+ * release by its identity (D89). The settings also record which release of
+ * this product builds the governed product, read as it stands, and what is
+ * running is read from the manifest at the place the library gives
+ * (REQ-FLOW-010, D197).
  *
  * Every command but set-up begins with `open`: the folder the user named is
  * there, is the top of its repository, is set up, and is on a line
  * (design, CALCULUS.md section 5).
  *
  * @uses C14 C5 C6 C3 C4 C13 C16 C17 H5
- * @is REQ-FLOW-001 REQ-FLOW-002 REQ-FLOW-004 REQ-FLOW-007 REQ-INTERFACE-002 REQ-ALG-012
+ * @is REQ-FLOW-001 REQ-FLOW-002 REQ-FLOW-004 REQ-FLOW-007 REQ-FLOW-010 REQ-INTERFACE-002 REQ-ALG-012
  */
 import { decide, each, end, sequence, using } from "../kit/calculus.js"
 import { now } from "../kit/clock.js"
 import { fieldsOf } from "../kit/field_lines.js"
-import { anything, count, list, literal, names, oneOf, optional, read, record, text, write } from "../kit/lossless_encoding.js"
+import { anything, count, list, literal, names, oneOf, optional, read, record, text, write, writeLine } from "../kit/lossless_encoding.js"
 import { namedPlaces, pathsOf, type Node, type Vector } from "../graph/terms.js"
 import { nodesOf, vectorsOf } from "../graph/walk.js"
 import { writeDeclaration } from "../graph/written.js"
@@ -99,6 +102,8 @@ export const printedPath = (vector: string, kind: "work" | "evaluation"): string
 export interface Settings {
   /** The definition file the method requires. */
   readonly definition: string
+  /** The record of the release of this product that builds the governed product, as it stands: any value, which only a run reads (REQ-FLOW-010, D197). */
+  readonly builder?: unknown
   /** Each agent by name, with the command that starts it; `{brief}` is the path of the brief. */
   readonly agents: Readonly<Record<string, readonly string[]>>
   /** The agent for each vector's work and for each evaluation, unless a vector names its own. */
@@ -120,6 +125,7 @@ export interface Reports {
 
 export const SettingsShape = record({
   definition: text,
+  builder: optional(anything),
   agents: names(list(text)),
   work: text,
   evaluation: text,
@@ -128,8 +134,9 @@ export const SettingsShape = record({
   reports: optional(names(record({ cost: optional(text), calls: optional(text), unit: optional(text) })))
 })
 
-export const defaultSettings = (definition: string): Settings => ({
+export const defaultSettings = (definition: string, builder: Builder): Settings => ({
   definition,
+  builder,
   agents: {
     claude: [
       "claude",
@@ -148,6 +155,59 @@ export const defaultSettings = (definition: string): Settings => ({
   // The agent reports its cost in US dollars, as its field's name says (D102).
   reports: { claude: { cost: "total_cost_usd", calls: "num_turns", unit: "USD" } }
 })
+
+// ---- The release of this product that builds the governed product (REQ-FLOW-010)
+
+/** Said of a build of this product that is no release, in the record and of what is running (D197). */
+export const UNRELEASED = "unreleased build"
+
+/** A release of this product, by its version and the sha256 of its manifest (REQ-INTERFACE-004), or a build that is no release: what the settings record, and what is running, in one form (D197). */
+export type Builder = { readonly version: string; readonly manifest_sha256: string } | typeof UNRELEASED
+
+const BuilderShape = oneOf([literal(UNRELEASED), record({ version: text, manifest_sha256: text })])
+
+/** The record in the settings as it stands: none, a release or an unreleased build, or a value that names neither, by its written form (C14). */
+export type BuilderRecord = { readonly none: true } | { readonly builder: Builder } | { readonly written: string }
+
+/** The field of a value read as any value, where it is an object that has it. */
+const fieldOf = (value: unknown, name: string): unknown =>
+  typeof value === "object" && value !== null && !Array.isArray(value) ? new Map(Object.entries(value)).get(name) : undefined
+
+/** The record the settings' text holds, read as it stands: none where the text does not read as data or holds no record (D197). */
+export const recordedIn = (settings: string): BuilderRecord => {
+  const got = read(anything, settings)
+  const value = "value" in got ? fieldOf(got.value, "builder") : undefined
+  if (value === undefined) return { none: true }
+  const builder = read(BuilderShape, write(anything, value))
+  return "value" in builder ? { builder: builder.value } : { written: writeLine(anything, value) }
+}
+
+/** Whether two are the same release, or both a build that is no release: compared in their one form (D197). */
+export const sameBuilder = (a: Builder, b: Builder): boolean =>
+  typeof a === "string" || typeof b === "string" ? a === b : a.version === b.version && a.manifest_sha256 === b.manifest_sha256
+
+/** Whether what is recorded is what is running, so a run is not refused for its release (REQ-FLOW-010). */
+export const builds = (recorded: BuilderRecord, running: Builder): boolean => "builder" in recorded && sameBuilder(recorded.builder, running)
+
+/** The profile and the product a manifest of a release of this product names (REQ-INTERFACE-004). */
+const PROFILE = "stdo-builder.release-package/1"
+const PRODUCT = "stdo-builder"
+
+/**
+ * What is running, from the manifest at the place the library gives: the
+ * release it names, where a manifest of a release of this product is there,
+ * with the sha256 of its bytes (C1); an unreleased build where none is (D197).
+ */
+export const running = (manifest: string): Flow<Builder> =>
+  using(Files, (files) =>
+    decide(files.hashed(manifest), (got) => {
+      const parsed = got === undefined ? undefined : read(anything, got.text)
+      const value = parsed !== undefined && "value" in parsed ? parsed.value : undefined
+      const version = fieldOf(value, "version")
+      return end(got !== undefined && fieldOf(value, "profile") === PROFILE && fieldOf(value, "product") === PRODUCT && typeof version === "string"
+        ? { version, manifest_sha256: got.sha256 }
+        : UNRELEASED)
+    }))
 
 /** The agent the settings give a vector's session of this kind, with the fields that report its cost and its calls, where they name any. */
 export function agentFor(settings: Settings, vector: string, kind: "work" | "evaluation"): { readonly name: string; readonly command: readonly string[]; readonly reports?: Reports } {
@@ -411,11 +471,9 @@ export const placesNamedIn = (definition: string): ReadonlyMap<string, readonly 
 /** The method release the definition file selects: `constitution.stdo.basis`, its `uri` and `manifest_sha256`, read as any value (D73, D89); none where it names none. */
 const releaseNamedIn = (definition: string): Release | undefined => {
   const got = read(anything, definition)
-  const field = (value: unknown, name: string): unknown =>
-    typeof value === "object" && value !== null && !Array.isArray(value) ? new Map(Object.entries(value)).get(name) : undefined
-  const basis = field(field(field("value" in got ? got.value : undefined, "constitution"), "stdo"), "basis")
-  const uri = field(basis, "uri")
-  const manifest = field(basis, "manifest_sha256")
+  const basis = fieldOf(fieldOf(fieldOf("value" in got ? got.value : undefined, "constitution"), "stdo"), "basis")
+  const uri = fieldOf(basis, "uri")
+  const manifest = fieldOf(basis, "manifest_sha256")
   return typeof uri === "string" && typeof manifest === "string" ? { uri, manifest } : undefined
 }
 

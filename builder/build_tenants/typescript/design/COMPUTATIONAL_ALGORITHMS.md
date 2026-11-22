@@ -76,6 +76,7 @@ the kit, and the rules of sections 3 and 6 hold for it as for an entry.
 | A ticket | C8, C13, C17 | A term of C17 over the git service |
 | A step | C12, C2, C3, C9, C17 | A term of C17 over the session, check and git services |
 | A question and its answer | C14, C1, C17 | A term of C17 over the file service |
+| The release that builds a product: set-up's record, a run's check and the command to record it | C1, C14, C15, C17 | Terms of C17 over the file service. The sha256 of the running release's manifest is C1's, by Effect's digest module (D197) |
 | The event log | C10 | The log service |
 | Merging | C13 | The git service |
 
@@ -109,6 +110,7 @@ Effect is pinned to one exact release of version 4.
 | The command-line module | The command-line program |
 | The Node platform layer and runtime | To run a flow from a program, and to carry the file and process services on Node |
 | The stream module | In C12 alone: to read a child's output and give it input |
+| The digest module | In C1 alone: the sha256 of the manifest of the release that is running (REQ-FLOW-010, D197) |
 
 Of Node itself, beside its file and process modules: the process global, in
 C11 for whether a holder's process lives, and in the command-line program for

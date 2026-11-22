@@ -9,8 +9,9 @@ These requirements cover how the user reaches the product and its workspace.
 ### REQ-INTERFACE-001 One library, instanced in four ways
 
 The product's commands are functions of one library: to set a product up, start
-a run, give an answer, show where the work stands and list the registry. The
-library can be instanced in four ways:
+a run, give an answer, show where the work stands, list the registry and
+record the release that builds a product (REQ-FLOW-010). The library can be
+instanced in four ways:
 
 - within a command-line program;
 - within a program that serves the commands as tools an agent calls over the
@@ -61,8 +62,9 @@ rails 2 and 5.
 
 The product is installed from a release, by one command. The release holds the
 product's instructions for users: how to install it, set up a governed
-product, write a ticket, start a run, give an answer and see where the work
-stands. They assume no knowledge of the framework's source.
+product, write a ticket, start a run, give an answer, see where the work
+stands and record the release that builds a product. They assume no knowledge
+of the framework's source.
 
 Acceptance:
 

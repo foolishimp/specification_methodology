@@ -15,22 +15,27 @@
  * judged here and in `induction.scenario.test.ts`.
  *
  * @uses C14 C5 C6
- * @is REQ-VERIFY-002 REQ-INTERFACE-001 REQ-INTERFACE-003 REQ-FLOW-002 REQ-FLOW-003 REQ-METHOD-006
+ * In S1 the settings record the release the product was installed from, or
+ * an unreleased build where it runs from the build, and no run is refused for
+ * its release (REQ-FLOW-010).
+ *
+ * @is REQ-VERIFY-002 REQ-INTERFACE-001 REQ-INTERFACE-003 REQ-FLOW-002 REQ-FLOW-003 REQ-FLOW-010 REQ-METHOD-006
  */
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import { execFileSync } from "node:child_process"
+import { createHash } from "node:crypto"
 import { readdirSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 import { listed as listedNames, PROPORTION } from "../src/algorithms/brief.js"
 import { listing } from "../src/graph/registry.js"
 import { TERM } from "../src/algorithms/passes.js"
 import { RELEASE } from "../src/library/library.js"
-import { answersOf, build, clean, gated, installed, methodGraph, methodVerifies, onMain, placesIn, S1_ASKED, S1_ASSETS, S1_TICKET, s1ToRequirements, temporary, testsPass, until, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
+import { answersOf, build, clean, gated, installed, methodGraph, methodVerifies, onMain, placesIn, RELEASE_VERSION, S1_ASKED, S1_ASSETS, S1_TICKET, s1ToRequirements, temporary, testsPass, until, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
 import { checksOf, placedOf } from "../src/algorithms/well_formed.js"
 
 afterAll(clean)
 
-const programs: readonly (readonly [string, () => { readonly cli: string; readonly bin?: string }])[] = [
+const programs: readonly (readonly [string, () => { readonly cli: string; readonly bin?: string; readonly release?: string }])[] = [
   ["the program built from the source", () => ({ cli: build() })],
   ["the product installed from its release", installed]
 ]
@@ -43,9 +48,11 @@ describe(`S1 Set up and build the smallest product, on ${on}`, () => {
   let last: Said
   const said: Said[] = []
   let log: LogEntry[] = []
+  let installedFrom: string | undefined
 
   beforeAll(async () => {
     const p = program()
+    installedFrom = p.release
     ws = new Workspace(p.cli, p.bin)
     // The build's working session waits, once it has written its files, until the user has asked for the second run.
     const opens = join(temporary("stdo-builder-gate-"), "open")
@@ -68,6 +75,15 @@ describe(`S1 Set up and build the smallest product, on ${on}`, () => {
     const found = execFileSync("sh", ["-c", "command -v stdo-builder || true"], { env: ws.env, encoding: "utf8" }).trim()
     if (ws.bin === undefined) expect(ws.cli).toMatch(/cli\.js$/)
     else expect(found).toBe(join(ws.bin, "stdo-builder"))
+  })
+
+  it("REQ-FLOW-010 acceptance 4: the settings record the release the product was installed from, and no run is refused for its release", () => {
+    const recorded = (JSON.parse(ws.git(["show", "main:.stdo-builder/settings.json"])) as { readonly builder?: unknown }).builder
+    expect(recorded).toEqual(installedFrom === undefined
+      ? "unreleased build"
+      : { version: RELEASE_VERSION, manifest_sha256: createHash("sha256").update(readFileSync(join(installedFrom, "manifest.json"))).digest("hex") })
+    expect(log.filter((e) => e.event === "run ended" && e.why === "release")).toEqual([])
+    expect(said.every((s) => !s.out.includes("record-release"))).toBe(true)
   })
 
   it("REQ-FLOW-002 acceptance 1: the method's own verification of the definition file passes", () => {

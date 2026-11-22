@@ -8,7 +8,7 @@
  * @is REQ-FLOW-002 REQ-FLOW-007
  */
 import { describe, expect, it } from "vitest"
-import { agentFor, defaultSettings, reported } from "../src/flows/workspace.js"
+import { agentFor, defaultSettings, UNRELEASED, reported } from "../src/flows/workspace.js"
 
 const CLAUDE = { cost: "total_cost_usd", calls: "num_turns" }
 const IN_USD = { ...CLAUDE, unit: "USD" }
@@ -44,14 +44,14 @@ describe("REQ-FLOW-007 the cost and the calls an agent reports", () => {
 
 describe("REQ-FLOW-002 step 5: the settings name, for each agent, the fields that report its cost and its calls", () => {
   it("set-up's default agent prints one object, and its settings name the two fields and the cost's unit", () => {
-    const settings = defaultSettings("stdo_hello.json")
+    const settings = defaultSettings("stdo_hello.json", UNRELEASED)
     const agent = agentFor(settings, "write-code", "work")
     expect(agent.command).toContain("--output-format")
     expect(agent.command[agent.command.indexOf("--output-format") + 1]).toBe("json")
     expect(agent.reports).toEqual(IN_USD)
   })
   it("an agent the settings give no fields reports nothing", () => {
-    const settings = { ...defaultSettings("stdo_hello.json"), agents: { other: ["other"] }, work: "other" }
+    const settings = { ...defaultSettings("stdo_hello.json", UNRELEASED), agents: { other: ["other"] }, work: "other" }
     expect(agentFor(settings, "write-code", "work").reports).toBeUndefined()
   })
 })

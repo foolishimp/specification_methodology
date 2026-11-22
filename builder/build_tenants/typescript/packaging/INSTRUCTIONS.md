@@ -53,7 +53,8 @@ no repository under git, installs and verifies the method release, and writes:
 - the definition file, `stdo_<name>.json`, and
   `specification/REFERENCE_FRAME_BASIS.md`;
 - `.stdo-builder/settings.json`, `.stdo-builder/graph.json` and
-  `.stdo-builder/registry.json`: which agent works, and the method's graph;
+  `.stdo-builder/registry.json`: which agent works, which release of STDO
+  Builder builds the product (the one that set it up), and the method's graph;
 - a block of the product's commands in `AGENTS.md` and `CLAUDE.md`, so that an
   agent started in the folder can run them for you.
 
@@ -94,7 +95,8 @@ four ways, which it tells you in plain words with what you can do next:
 - waiting for your answer;
 - stopped: it names the step and why;
 - refused before any step: it says why, for example that a run is already at
-  work, or that there is nothing to build.
+  work, that there is nothing to build, or that another release of STDO
+  Builder is recorded as the one that builds the product.
 
 Where a session failed in the run, the run names where what it printed is
 kept: the last of each step and kind of session, under
@@ -146,6 +148,25 @@ of the method's, in `.stdo-builder/graph.json` and
 `.stdo-builder/registry.json`; a run refuses a graph that is not well formed,
 and says why.
 
+## Record the release that builds the product
+
+```
+stdo-builder record-release <workspace>
+```
+
+The settings record which release of STDO Builder builds the product: its
+version and the sha256 of its manifest, or `"unreleased build"` for a build
+that is no release. Set-up records the release that set the product up, and
+setting up again does not change it. A run by any other release, or where
+nothing is recorded, is refused before any step: it says what is recorded and
+what is running. Only a run is refused; the other commands work as before.
+
+To have the release you now run build the product, for example after you
+install a new one, give this command with it. It writes that release in place
+of the one recorded, changes nothing else, and commits nothing: the next run
+commits it as your change on main. You may also edit the record by hand; it is
+read as it stands.
+
 ## When a run stops
 
 - A step could not close after the attempts the graph allows: the run names
@@ -173,6 +194,7 @@ evaluation:
 ```
 {
   "definition": "stdo_<name>.json",
+  "builder": { "version": "<version>", "manifest_sha256": "<sha256 of its manifest.json>" },
   "agents": {
     "claude": [
       "claude", "-p",
@@ -188,7 +210,8 @@ evaluation:
 }
 ```
 
-`agents` gives each agent's command; `{brief}` is replaced by the path of the
+`builder` is the release of STDO Builder that builds the product (see
+"Record the release that builds the product"). `agents` gives each agent's command; `{brief}` is replaced by the path of the
 brief the framework writes for the session, or the path is added at the end.
 `work` and `evaluation` name the agent for all work and for all evaluations;
 `vectors` may name another for one step, as
@@ -240,7 +263,7 @@ the name `stdo-builder`, for example as `node_modules/stdo-builder`, and
 import it:
 
 ```
-import { setup, ticket, run, answer, show, registry } from "stdo-builder"
+import { setup, ticket, run, answer, show, registry, recordRelease } from "stdo-builder"
 
 const said = await setup("<workspace>", { name: "<a name for the product>" })
 console.log(said.words)
@@ -260,5 +283,7 @@ exit code the command gives, what it prints, and the same result as data.
   a run waits on.
 - `show(workspace)`: where the work stands.
 - `registry(workspace)`: list the registry.
+- `recordRelease(workspace)`: record the release that runs it as the one that
+  builds the product.
 
 Each gives the same result as the command, on the same workspace.

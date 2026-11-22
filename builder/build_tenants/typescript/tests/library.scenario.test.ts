@@ -113,6 +113,6 @@ describe("REQ-INTERFACE-001 one library, built into an application of the user's
 
   it("the library is published with the product and documented for use: the instructions say how an application imports it, and give each command", () => {
     expect(instructions).toContain(`from ${JSON.stringify(PRODUCT)}`)
-    for (const command of ["setup", "ticket", "run", "answer", "show", "registry"]) expect(instructions, command).toMatch(new RegExp(`\\b${command}\\(`))
+    for (const command of ["setup", "ticket", "run", "answer", "show", "registry", "recordRelease"]) expect(instructions, command).toMatch(new RegExp(`\\b${command}\\(`))
   })
 })

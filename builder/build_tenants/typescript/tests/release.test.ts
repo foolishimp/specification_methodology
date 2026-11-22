@@ -109,9 +109,9 @@ describe("REQ-INTERFACE-003 the product is installed from a release, with instru
     expect(existsSync(join(made.release, "lib", "tests"))).toBe(false)
   })
 
-  it("the instructions say how to install it, set up a product, write a ticket, start a run, give an answer, see where the work stands and list the registry", () => {
+  it("the instructions say how to install it, set up a product, write a ticket, start a run, give an answer, see where the work stands, list the registry and record the release that builds a product", () => {
     expect(installCommand(instructions)).toEqual(["sh", "<release>/install.sh", "<folder>"])
-    for (const command of ["setup", "ticket", "run", "answer", "show", "registry"]) expect(instructions, command).toContain(`stdo-builder ${command} <workspace>`)
+    for (const command of ["setup", "ticket", "run", "answer", "show", "registry", "record-release"]) expect(instructions, command).toContain(`stdo-builder ${command} <workspace>`)
   })
 
   it("the instructions assume no knowledge of the framework's source", () => {

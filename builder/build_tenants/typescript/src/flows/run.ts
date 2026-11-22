@@ -4,8 +4,10 @@
  * the work is done, it waits for the user, it has stopped, or it was refused
  * before any step.
  *
- * A graph that is not `well_formed` is refused, and what is not yet committed
- * on main is committed. `take_up` gives the ticket; the run holds it (C11),
+ * Where the settings record no release of this product, or one that is not
+ * what is running, the run is refused first, and commits nothing
+ * (REQ-FLOW-010). Then a graph that is not `well_formed` is refused, and what
+ * is not yet committed on main is committed. `take_up` gives the ticket; the run holds it (C11),
  * pulls it if it lies in the backlog, and takes main into its branch (C13).
  * It asks the method's manager, once, where the method release the
  * definition file selects is installed, for the sessions' packets (D89).
@@ -35,7 +37,7 @@
  * id.
  *
  * @uses C3 C4 C5 C6 C8 C9 C11 C13 C14 C16 C17
- * @is REQ-FLOW-001 REQ-FLOW-003 REQ-FLOW-004 REQ-FLOW-005 REQ-FLOW-008
+ * @is REQ-FLOW-001 REQ-FLOW-003 REQ-FLOW-004 REQ-FLOW-005 REQ-FLOW-008 REQ-FLOW-010
  */
 import type { Release } from "../algorithms/brief.js"
 import { done } from "../algorithms/done.js"
@@ -53,7 +55,7 @@ import { gather, hereOf } from "./gather.js"
 import { mergeIntoMain, takeMainIn } from "./merge.js"
 import { faultEnding, minutesReached, steps, type Ending, type RunState } from "./step.js"
 import { move, writeSimplest } from "./ticket.js"
-import { boardOf, checkoutOf, checkoutPlace, holdOf, laneOfTicket, lineOf, open, openWorkspace, ticketPath, type Fault, type Opened, type Workspace } from "./workspace.js"
+import { at, boardOf, builds, checkoutOf, checkoutPlace, holdOf, laneOfTicket, lineOf, open, openWorkspace, PLACES, recordedIn, running, ticketPath, type Fault, type Opened, type Workspace } from "./workspace.js"
 
 /** The limit on active tickets while REQ-FLOW-009 is not in force (REQ-PARAM-001). */
 const LIMIT = 1
@@ -161,8 +163,26 @@ const build = (ws: Workspace, ticket: string, lane: "active" | "backlog", run: s
   return using(Hold, (hold) => decide(held(hold, holdOf(ws.root, ticket), inHold), (h) => end(h === "held" ? built({ ending: "refused", why: "held" }) : h.done)))
 }
 
-/** `run'`: main read and judged, what the user left on main committed where no run holds a ticket, the ticket taken up, and built. */
-const runOn = (root: string, main: string, named: string | undefined, run: string): Flow<Built, Fault> =>
+/**
+ * The release check of `run'` (REQ-FLOW-010): the record the settings on main
+ * hold, as it stands, and what is running, from the manifest at the place the
+ * library gives. The ending where the record is not there or is not what is
+ * running; nothing where it is.
+ */
+const releaseRefused = (root: string, manifest: string): Flow<Ending | undefined> =>
+  using(Files, (files) =>
+    decide(files.read(at(root, PLACES.settings)), (settings) =>
+      decide(running(manifest), (now) => {
+        const recorded = recordedIn(settings ?? "")
+        return end(builds(recorded, now) ? undefined : { ending: "refused", why: "release", release: { recorded, running: now } })
+      })))
+
+/** `run'`: refused where the release recorded is not what is running; then main read and judged, what the user left on main committed where no run holds a ticket, the ticket taken up, and built. */
+const runOn = (root: string, main: string, named: string | undefined, run: string, manifest: string): Flow<Built, Fault> =>
+  decide(releaseRefused(root, manifest), (refused): Flow<Built, Fault> => refused !== undefined ? end(built(refused)) : runOnMain(root, main, named, run))
+
+/** `run'` past the release check: main read and judged, what the user left on main committed where no run holds a ticket, the ticket taken up, and built. */
+const runOnMain = (root: string, main: string, named: string | undefined, run: string): Flow<Built, Fault> =>
   decide(openWorkspace(root, main), (opened): Flow<Built, Fault> => {
     if ("refused" in opened) {
       return end(built({ ending: "refused", why: opened.refused.some((r) => r.where === ".stdo-builder") ? "not set up" : "not well formed", reasons: opened.refused }))
@@ -226,8 +246,12 @@ const closing = (root: string, run: string, ran: Ran): Flow<Ran> =>
 /** The run refused for a fault met outside every repeat (D75). */
 const refusedFor = (root: string, f: Fault, logStarted: boolean): Ran => ({ ending: faultEnding(root, f, undefined, undefined), logStarted, printed: [] })
 
-/** A run on the workspace in `folder`, on the ticket the user names or the one `take_up` gives. It fails with nothing (D75). */
-export const run = (folder: string, named: string | undefined): Flow<RunGiven> =>
+/**
+ * A run on the workspace in `folder`, on the ticket the user names or the one
+ * `take_up` gives, by the release whose manifest would be at `manifest`. It
+ * fails with nothing (D75).
+ */
+export const run = (folder: string, named: string | undefined, manifest: string): Flow<RunGiven> =>
   decide(outcome(open(folder)), (o): Flow<RunGiven> => {
     // `open` writes nothing to the log, so its fault names its own path, and the folder named stands for the root.
     if ("fault" in o) return end(refusedFor(folder, o.fault, false))
@@ -244,7 +268,7 @@ export const run = (folder: string, named: string | undefined): Flow<RunGiven> =
       // A fault before `run started` is written ends the run as refused, and the log holds nothing of it.
       if ("fault" in s) return end(refusedFor(root, s.fault, false))
       const logStarted = s.value
-      return decide(outcome(runOn(root, main, named, runId)), (r): Flow<RunGiven> =>
+      return decide(outcome(runOn(root, main, named, runId, manifest)), (r): Flow<RunGiven> =>
         "fault" in r
           // A fault met outside every repeat ends the run as refused; where it is in writing the log, the log holds nothing of it.
           ? r.fault._tag === "LogRefused" ? end(refusedFor(root, r.fault, logStarted)) : closing(root, runId, refusedFor(root, r.fault, logStarted))

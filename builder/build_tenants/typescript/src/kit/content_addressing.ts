@@ -14,8 +14,13 @@
  * trees, which hold names and identities and no content of a file. Files git
  * ignores are no part of them. A file git holds is read back by its identity.
  *
+ * A release of this product names its manifest by the sha256 of the
+ * manifest's bytes, which git does not give: that identity is computed here
+ * too, by Effect's digest module on the platform's WebCrypto (D197).
+ *
  * @carries C1
  */
+import { Digest } from "effect/crypto"
 import * as Effect from "effect/Effect"
 import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner"
 import { covers } from "./place_containment.js"
@@ -121,3 +126,10 @@ export const textOf = (folder: string, identity: string): Effect.Effect<string, 
 /** The identity git gives to a text, as it would to a file holding it. Nothing is stored. */
 export const identityOfText = (folder: string, text: string): Effect.Effect<string, IdentityRefused, ChildProcessSpawner.ChildProcessSpawner> =>
   asks(folder, ["hash-object", "--stdin"], { input: text }).pipe(Effect.map((out) => out.trim()))
+
+/** The sha256 of a file's bytes, in lowercase hex, as a release's manifest is named by it (D197). */
+export const sha256Of = (bytes: Uint8Array): Effect.Effect<string> =>
+  Effect.gen(function*() {
+    const digest = yield* Digest.Digest
+    return yield* digest.digestHex(Digest.sha256, bytes)
+  }).pipe(Effect.provide(Digest.layerWebCrypto))

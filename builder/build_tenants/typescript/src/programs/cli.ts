@@ -3,10 +3,11 @@
  * The command-line program (REQ-INTERFACE-001): it reads a command and its
  * inputs, passes them to the library, prints the words the library gives back
  * and exits with its exit code. It holds no check, no decision and no step of
- * a run.
+ * a run. Its commands: set up, write a ticket, run, answer, show, list the
+ * registry, and record the release that builds the product (REQ-FLOW-010).
  *
  * @uses C14
- * @is REQ-INTERFACE-001
+ * @is REQ-INTERFACE-001 REQ-FLOW-010
  */
 import * as NodeRuntime from "@effect/platform-node/NodeRuntime"
 import * as NodeServices from "@effect/platform-node/NodeServices"
@@ -57,7 +58,8 @@ const answer = Command.make("answer", {
 
 const show = Command.make("show", { workspace }, (c) => say(() => Library.show(c.workspace)))
 const registry = Command.make("registry", { workspace }, (c) => say(() => Library.registry(c.workspace)))
+const recordRelease = Command.make("record-release", { workspace }, (c) => say(() => Library.recordRelease(c.workspace)))
 
-const program = Command.make("stdo-builder").pipe(Command.withSubcommands([setup, ticket, run, answer, show, registry]))
+const program = Command.make("stdo-builder").pipe(Command.withSubcommands([setup, ticket, run, answer, show, registry, recordRelease]))
 
 Command.run(program, { version: "0.0.0" }).pipe(Effect.provide(NodeServices.layer), NodeRuntime.runMain)
