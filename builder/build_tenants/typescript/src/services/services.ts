@@ -13,10 +13,9 @@ import type { Files } from "./files.js"
 import type { Git } from "./git.js"
 import type { Hold } from "./hold.js"
 import type { EventLog } from "./log.js"
-import type { Questions } from "./questions.js"
 import type { Sessions } from "./sessions.js"
 
-export type Services = Sessions | Checks | Files | Git | EventLog | Hold | Questions
+export type Services = Sessions | Checks | Files | Git | EventLog | Hold
 
 /** A flow: an effect whose only needs are the services. */
 export type Flow<A, E = never> = Effect.Effect<A, E, Services>

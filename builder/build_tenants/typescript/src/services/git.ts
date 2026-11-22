@@ -14,7 +14,7 @@ import * as Context from "effect/Context"
 import * as Effect from "effect/Effect"
 import * as Layer from "effect/Layer"
 import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner"
-import { filesOf, identitiesOf, identityOfText, textOf, type Identities, type IdentityMap } from "../kit/content_addressing.js"
+import { filesOf, identitiesOf, identityOfText, textAt, textOf, underCommit, type Identities, type IdentityMap } from "../kit/content_addressing.js"
 import * as Lines from "../kit/three_way_merge.js"
 
 /** Git could not do what the framework asked, and why. */
@@ -35,6 +35,12 @@ export class Git extends Context.Service<Git, {
   readonly identityOfText: (folder: string, text: string) => Effect.Effect<string, GitRefused>
   /** The text of the file git holds under an identity (C1). */
   readonly textOf: (folder: string, identity: string) => Effect.Effect<string, GitRefused>
+  /** The identity of each place that is there under a commit, from the folder; none where git does not hold the commit (REQ-ALG-004). */
+  readonly underCommit: (folder: string, commit: string, places: readonly string[]) => Effect.Effect<ReadonlyMap<string, string> | undefined, GitRefused>
+  /** The text of a file under a commit, from the folder; none where there is none. */
+  readonly textAt: (folder: string, commit: string, path: string) => Effect.Effect<string | undefined>
+  /** The subject of each merge a line holds, newest first. */
+  readonly mergeSubjects: (folder: string, line: string) => Effect.Effect<readonly string[], GitRefused>
   /** The top folder of the repository the folder lies in; none where git says it is in no repository. */
   readonly topOf: (folder: string) => Effect.Effect<string | undefined, GitRefused>
   /** Whether the repository whose top folder is `top` ignores the folder at `path`, from that top. */
@@ -70,6 +76,9 @@ export const gitLive: Layer.Layer<Git, never, ChildProcessSpawner.ChildProcessSp
       files: (folder) => lift(filesOf(folder)),
       identityOfText: (folder, text) => lift(identityOfText(folder, text)),
       textOf: (folder, identity) => lift(textOf(folder, identity)),
+      underCommit: (folder, commit, places) => lift(underCommit(folder, commit, places)),
+      textAt: (folder, commit, path) => textAt(folder, commit, path).pipe(Effect.provideContext(context)),
+      mergeSubjects: (folder, line) => lift(Lines.mergeSubjects(folder, line)),
       topOf: (folder) => lift(Lines.topOf(folder)),
       ignores: (top, path) => lift(Lines.ignores(top, path)),
       makeRepository: (folder, line) => lift(Lines.makeRepository(folder, line)),

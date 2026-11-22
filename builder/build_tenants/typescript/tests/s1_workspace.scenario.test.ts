@@ -12,10 +12,11 @@
  * @uses C14 C5 C6 H5
  * @is REQ-VERIFY-003 REQ-ALG-004 REQ-METHOD-006
  */
+import { existsSync } from "node:fs"
 import { execFileSync } from "node:child_process"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import { withoutField } from "../src/kit/field_lines.js"
-import { build, clean, methodGraph, onMain, placesIn, S1_FIXTURES, s1Whole, Workspace } from "./scenario_driver.js"
+import { build, clean, methodGraph, onMain, placesIn, S1_FIXTURES, s1Whole, Workspace, resolvedOnMain } from "./scenario_driver.js"
 import { placedOf, well_formed } from "../src/algorithms/well_formed.js"
 import { declarationsOf } from "../src/flows/workspace.js"
 
@@ -50,27 +51,31 @@ const now = (key: string): string => {
 }
 
 describe("QA-14 S1, judged from the workspace it leaves", () => {
-  it("every answer on main says yes and stands for the content main holds", () => {
-    const answers = onMain(ws).filter((p) => p.startsWith(".stdo-builder/answers/"))
-    expect(answers.length).toBeGreaterThan(0)
-    for (const path of answers) {
-      const a = JSON.parse(ws.git(["show", `main:${path}`])) as { says: string; on: Record<string, string> }
-      expect(a.says, path).toBe("yes")
-      for (const [key, id] of Object.entries(a.on)) expect(id, `${path}: ${key}`).toBe(now(key))
+  it("every answer on main is a resolution in a ticket that says yes, and the commit it names holds the content main holds (REQ-FLOW-001, REQ-FLOW-005)", () => {
+    const graph = methodGraph()
+    const nodes = graph.graph.nodes.filter((n) => n.accepted?.includes("decision") === true).map((n) => n.name)
+    for (const node of nodes) {
+      const got = resolvedOnMain(ws, node)
+      expect(got.length, node).toBeGreaterThan(0)
+      const place = placesIn(ws).get(node) ?? []
+      for (const path of place) expect(ws.git(["rev-parse", `${got.at(-1)?.commit ?? ""}:./${path}`]), `${node} ${path}`).toBe(ws.git(["rev-parse", `main:./${path}`]))
     }
+    // No other file of the framework's holds one, nor a record of a reading or a question (REQ-FLOW-001).
+    expect(onMain(ws).filter((p) => p.startsWith(".stdo-builder/answers/") || p.startsWith(".stdo-builder/given/"))).toEqual([])
+    expect(existsSync(`${ws.root}/.stdo-builder/local/question.md`)).toBe(false)
   })
 
-  it("every node that an evaluation accepts has a verdict of yes that stands for the content main holds", () => {
+  it("every node that an evaluation accepts has a resolution of yes in a ticket, naming the verdict, and its commit holds the content main holds", () => {
     const graph = methodGraph()
     for (const node of graph.graph.nodes.filter((n) => n.accepted?.includes("evaluation") === true).map((n) => n.name)) {
       // A verdict is recorded at each node its vector writes that an evaluation accepts, whoever wrote it (D164).
-      const given = JSON.parse(ws.git(["show", `main:.stdo-builder/given/${node}.json`])) as { verdict: string; on: Record<string, string> }
-      const holder = graph.graph.vectors.find((w) => w.evaluation?.verdict === given.verdict)
+      const got = resolvedOnMain(ws, node, "evaluation").at(-1)
+      expect(got, node).toBeDefined()
+      const verdict = /; verdict ([^;]+)/.exec(got?.line ?? "")?.[1] ?? ""
+      const holder = graph.graph.vectors.find((w) => w.evaluation?.verdict === verdict)
       expect(holder !== undefined && placedOf(graph, holder).writes.includes(node), node).toBe(true)
-      const verdict = JSON.parse(ws.git(["show", `main:${given.verdict}`])) as { verdict: string }
-      expect(verdict.verdict, node).toBe("yes")
-      expect(Object.keys(given.on).length, node).toBeGreaterThan(0)
-      for (const [key, id] of Object.entries(given.on)) expect(id, `${node}: ${key}`).toBe(now(key))
+      expect(JSON.parse(ws.git(["show", `${got?.commit ?? ""}:./${verdict}`])).verdict, node).toBe("yes")
+      for (const path of placesIn(ws).get(node) ?? []) expect(ws.git(["rev-parse", `${got?.commit ?? ""}:./${path}`]), `${node} ${path}`).toBe(ws.git(["rev-parse", `main:./${path}`]))
     }
   })
 })

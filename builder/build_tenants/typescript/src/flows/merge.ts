@@ -13,12 +13,14 @@
  * @is REQ-FLOW-008
  */
 import { decide, end, sequence, using } from "../kit/calculus.js"
+import { bindingOf, type TicketLine } from "../algorithms/facts.js"
+import { Files } from "../services/files.js"
 import { Git } from "../services/git.js"
 import type { Flow } from "../services/services.js"
 import { committed } from "./commit.js"
 import { note } from "./events.js"
 import { move } from "./ticket.js"
-import { boardOf, checkoutPlace, keep, laneOfTicket, lineOf, recordIn, ticketPath, type Fault, type Workspace } from "./workspace.js"
+import { addLines, at, boardOf, checkoutPlace, laneOfTicket, lineOf, ticketLines, ticketPath, type Fault, type Workspace } from "./workspace.js"
 
 export type Taken = { readonly taken: "yes" } | { readonly stopped: string; readonly files?: readonly string[] }
 
@@ -29,9 +31,10 @@ export type Taken = { readonly taken: "yes" } | { readonly stopped: string; read
  * induction the branch added is no longer on it, so the ticket is inducted
  * and confirmed again (REQ-FLOW-004), and the user's edit never meets the
  * induction in a conflict. The change is the user's, so no stretch is under
- * way: the record of the last reading is kept again bound to none, as a run
- * killed while a session bound to a stretch was at work left it bound (D165,
- * D174). The run's id names each entry.
+ * way: after the merge the framework's lines the branch's ticket held are
+ * added back, with `unbound at <commit>` where a binding held, as a run killed
+ * while a session bound to a stretch was at work left it (REQ-FLOW-004,
+ * D202). The run's id names each entry.
  */
 export const takeMainIn = (ws: Workspace, checkout: string, ticket: string, run: string): Flow<Taken, Fault> =>
   using(Git, (git) => {
@@ -39,25 +42,35 @@ export const takeMainIn = (ws: Workspace, checkout: string, ticket: string, run:
     const active = (folder: string): Flow<boolean> => decide(boardOf(folder), (board) => end(laneOfTicket(board, ticket) === "active"))
     const edited: Flow<boolean, Fault> = decide(git.changedLines(checkout, `HEAD...${ws.main}`), (changes): Flow<boolean, Fault> =>
       !changes.some((c) => c.path === path) ? end(false) : decide(active(ws.root), (onMain) => (onMain ? active(checkout) : end(false))))
-    const unbound: Flow<void, Fault> = decide(recordIn(checkout), (reading) => {
-      const last = reading?.snapshot.ticket
-      if (reading === undefined || last === undefined || last === "simplest" || last.inducting === undefined) return end(undefined)
-      const { inducting: _, ...ticketRead } = last
-      return keep(checkout, { ...reading.snapshot, ticket: ticketRead }, reading.read)
-    })
+    // The framework's lines the branch's ticket holds, kept across the take-in of the user's edit (D202).
+    const kept: Flow<string | undefined> = using(Files, (files) => files.read(at(checkout, path)))
     const takeTicket: Flow<void, Fault> = sequence(
       git.takeFrom(checkout, ws.main, path),
       decide(committed({ folder: checkout, line: lineOf(ticket) }, `board: ${ticket} as the user edited it on ${ws.main}; it is inducted again`, [path]), (commit) =>
-        commit === undefined ? end(undefined) : note(ws.root, { event: "commit made", run, ticket, commit, why: "the user edited the active ticket on main" })),
-      unbound
+        commit === undefined ? end(undefined) : note(ws.root, { event: "commit made", run, ticket, commit, why: "the user edited the active ticket on main" }))
     )
+    /** After the merge, the branch's framework lines are added back, with the end of a binding that held, and committed (D202). */
+    const restore = (before: string | undefined, merged: boolean): Flow<void, Fault> => {
+      const lines = before === undefined ? [] : ticketLines(before)
+      const b = bindingOf(lines)
+      return lines.length === 0 ? end(undefined) : decide(git.tipOf(checkout, lineOf(ticket)), (tip) =>
+        sequence(
+          addLines(checkout, path, [...lines, ...(b !== undefined && b.ended === undefined && tip !== undefined ? [{ line: "unbound", commit: tip } satisfies TicketLine] : [])]),
+          merged
+            ? decide(committed({ folder: checkout, line: lineOf(ticket) }, `ticket ${ticket}: the framework's part kept after the user's edit`, [path]), (commit) =>
+              commit === undefined ? end(undefined) : note(ws.root, { event: "commit made", run, ticket, commit, why: "the framework's part of the ticket, kept after the user's edit" }))
+            : end(undefined)
+        ))
+    }
     const already: Flow<Taken, Fault> = sequence(note(ws.root, { event: "main taken in", run, ticket, result: "already held", files: [] }), end({ taken: "yes" as const }))
     return decide(git.holdsAll(checkout, ws.main), (holds): Flow<Taken, Fault> => holds ? already : decide(edited, (yes) =>
+      decide(yes ? kept : end(undefined), (before) =>
       sequence(
         yes ? takeTicket : end(undefined),
         decide(git.merge(checkout, lineOf(ticket), ws.main, `merge ${ws.main} into ${lineOf(ticket)}`, true), (m): Flow<Taken, Fault> => {
           if (m.merged === "conflict") {
             return sequence(
+              yes ? restore(before, false) : end(undefined),
               note(ws.root, { event: "main taken in", run, ticket, result: "conflict", files: m.files }),
               end({
                 stopped: `git could not merge ${m.files.join(", ")} by itself when main was taken into the ticket's branch. Resolve ${m.files.length === 1 ? "it" : "them"} in the ticket's checkout, ${checkoutPlace(ticket, ws.within)}, and commit there`,
@@ -66,9 +79,9 @@ export const takeMainIn = (ws: Workspace, checkout: string, ticket: string, run:
             )
           }
           if (m.merged === "refused") return end({ stopped: `git would not take main into the ticket's branch: ${m.why}` })
-          return sequence(note(ws.root, { event: "main taken in", run, ticket, result: m.changed ? "merged" : "already held", files: [] }), end({ taken: "yes" as const }))
+          return sequence(yes ? restore(before, true) : end(undefined), note(ws.root, { event: "main taken in", run, ticket, result: m.changed ? "merged" : "already held", files: [] }), end({ taken: "yes" as const }))
         })
-      )))
+      ))))
   })
 
 export type Merged = { readonly merged: string } | { readonly stopped: string; readonly files?: readonly string[] }

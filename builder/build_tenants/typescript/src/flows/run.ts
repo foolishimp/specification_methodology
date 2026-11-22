@@ -55,7 +55,7 @@ import { gather, hereOf } from "./gather.js"
 import { mergeIntoMain, takeMainIn } from "./merge.js"
 import { faultEnding, minutesReached, steps, type Ending, type RunState } from "./step.js"
 import { move, writeSimplest } from "./ticket.js"
-import { at, boardOf, builds, checkoutOf, checkoutPlace, checkoutTop, holdOf, laneOfTicket, lineOf, open, openWorkspace, PLACES, recordedIn, running, ticketPath, type Fault, type Opened, type Workspace } from "./workspace.js"
+import { at, boardOf, builds, checkoutOf, checkoutPlace, checkoutTop, holdOf, laneOfTicket, lineOf, open, openWorkspace, PLACES, recordedIn, releaseWords, running, ticketPath, type Fault, type Opened, type Workspace } from "./workspace.js"
 
 /** The limit on active tickets while REQ-FLOW-009 is not in force (REQ-PARAM-001). */
 const LIMIT = 1
@@ -160,7 +160,12 @@ const build = (ws: Workspace, ticket: string, lane: "active" | "backlog", run: s
         )
       })
     ))
-  return using(Hold, (hold) => decide(held(hold, holdOf(ws.root, ticket), inHold), (h) => end(h === "held" ? built({ ending: "refused", why: "held" }) : h.done)))
+  // A hold left by a run whose process ended says that run was cut off, with any session it started that neither returned nor failed (REQ-FLOW-007).
+  return using(Hold, (hold) =>
+    decide(hold.left(holdOf(ws.root, ticket)), (left) =>
+      sequence(
+        left ? note(ws.root, { event: "run cut off", run: b.run, ticket, why: "this run found the hold the cut-off run left; a session it started that neither returned nor failed was cut off with it" }) : end(undefined),
+        decide(held(hold, holdOf(ws.root, ticket), inHold), (h) => end(h === "held" ? built({ ending: "refused", why: "held" }) : h.done)))))
 }
 
 /**
@@ -260,10 +265,12 @@ export const run = (folder: string, named: string | undefined, manifest: string)
     const { root, main, within } = opened
     const runId = now().written
     const started: Flow<boolean, Fault> = decide(logFound(root), (found) =>
-      sequence(
-        note(root, { event: "run started", run: runId, ...(named === undefined ? {} : { ticket: named }), ...(found ? {} : { why: "the event log was not found; this run starts a new one" }) }),
-        end(!found)
-      ))
+      using(Files, (files) =>
+        decide(files.read(at(root, PLACES.settings)), (settings) =>
+          sequence(
+            note(root, { event: "run started", run: runId, release: releaseWords(recordedIn(settings ?? "")), ...(named === undefined ? {} : { ticket: named }), ...(found ? {} : { why: "the event log was not found; this run starts a new one" }) }),
+            end(!found)
+          ))))
     return decide(outcome(started), (s): Flow<RunGiven> => {
       // A fault before `run started` is written ends the run as refused, and the log holds nothing of it.
       if ("fault" in s) return end(refusedFor(root, s.fault, false))

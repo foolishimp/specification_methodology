@@ -135,6 +135,35 @@ export const filesOf = (folder: string): Effect.Effect<readonly string[], Identi
 export const textOf = (folder: string, identity: string): Effect.Effect<string, IdentityRefused, ChildProcessSpawner.ChildProcessSpawner> =>
   asks(folder, ["cat-file", "blob", identity])
 
+/**
+ * The identity of each of `places` that is there under `commit`, from the
+ * folder, as git holds it in that commit's tree: the same identity the index of
+ * identities gives the same content. None where git does not hold the commit
+ * (REQ-ALG-004). It reads no index.
+ */
+export const underCommit = (folder: string, commit: string, places: readonly string[]): Effect.Effect<ReadonlyMap<string, string> | undefined, IdentityRefused, ChildProcessSpawner.ChildProcessSpawner> =>
+  asks(folder, ["cat-file", "-e", `${commit}^{commit}`]).pipe(
+    Effect.matchEffect({
+      onFailure: () => Effect.succeed(undefined),
+      onSuccess: () =>
+        places.length === 0
+          ? Effect.succeed(new Map<string, string>())
+          : asks(folder, ["ls-tree", "-z", commit, "--", ...places]).pipe(
+            Effect.map((out) =>
+              new Map(out.split("\0").filter((l) => l !== "").flatMap((l) => {
+                const [meta = "", path = ""] = l.split("\t")
+                const id = meta.split(" ")[2]
+                return id === undefined ? [] : [[path, id] as const]
+              }))
+            )
+          )
+    })
+  )
+
+/** The text of the file at `path`, from the folder, under `commit`; none where git holds no such file there. */
+export const textAt = (folder: string, commit: string, path: string): Effect.Effect<string | undefined, never, ChildProcessSpawner.ChildProcessSpawner> =>
+  asks(folder, ["cat-file", "blob", `${commit}:./${path}`]).pipe(Effect.orElseSucceed(() => undefined))
+
 /** The identity git gives to a text, as it would to a file holding it. Nothing is stored. */
 export const identityOfText = (folder: string, text: string): Effect.Effect<string, IdentityRefused, ChildProcessSpawner.ChildProcessSpawner> =>
   asks(folder, ["hash-object", "--stdin"], { input: text }).pipe(Effect.map((out) => out.trim()))

@@ -7,7 +7,8 @@
  * The user then changes the code by hand and answers. The answer is not on the
  * content its question was asked on, so it is refused and nothing is written.
  * The next run asks again. The user answers yes, and the answer is written in
- * the ticket's checkout with the content identities it was given on. Neither
+ * the ticket in its checkout, as a `resolved user` line that names a commit
+ * (REQ-FLOW-006 step 3, D202). Neither
  * answer runs the tests' run.sh. The run after it ends with the work done.
  *
  * @uses C14 C5 C6
@@ -20,7 +21,12 @@ import { build, clean, fixturesLike, S1_FIXTURES, s1ToRequirements, temporary, W
 
 const RUN_SH = join("write-build", "work", "files", "build_tenants", "main", "tests", "run.sh")
 // The build records its answer at each node it writes that the user's yes accepts: the code alone (D164).
-const ANSWER = join(".stdo-builder", "answers", "code.json")
+/** The user's resolution at the code, as the ticket's framework part holds it (D202). */
+const resolvedAt = (file: string): { says: string; on?: string } | undefined => {
+  const line = (existsSync(file) ? readFileSync(file, "utf8") : "").split("\n").findLast((l) => l.startsWith("- framework: resolved user ") && l.includes(" at code on "))
+  const m = line === undefined ? undefined : /^- framework: resolved user (yes|no) at code on (\w+)/.exec(line)
+  return m === null || m === undefined ? undefined : { says: m[1] ?? "", on: m[2] ?? "" }
+}
 const CODE = join("build_tenants", "main", "code", "hello.sh")
 
 let ws: Workspace
@@ -39,7 +45,7 @@ let askedAgain: Said
 let ranBeforeAnswer = 0
 let answered: Said
 let ranAfterAnswer = 0
-let answer: { says?: string; on?: Record<string, string> } = {}
+let answer: { says?: string; on?: string } = {}
 let last: Said
 let log: readonly LogEntry[] = []
 
@@ -63,14 +69,14 @@ beforeAll(async () => {
   tipBefore = tip()
   refused = await ws.answer("yes")
   ranAfterRefused = count()
-  answerAfterRefused = existsSync(ws.checkout(ticket, ANSWER))
+  answerAfterRefused = resolvedAt(ws.checkout(ticket, ".ai-workspace", "tickets", "active", `${ticket}.md`)) !== undefined
   tipAfterRefused = tip()
 
   askedAgain = await ws.run(fixtures)
   ranBeforeAnswer = count()
   answered = await ws.answer("yes")
   ranAfterAnswer = count()
-  answer = JSON.parse(readFileSync(ws.checkout(ticket, ANSWER), "utf8")) as typeof answer
+  answer = resolvedAt(ws.checkout(ticket, ".ai-workspace", "tickets", "active", `${ticket}.md`)) ?? {}
   last = await ws.run(fixtures)
   log = ws.log()
 }, 240_000)
@@ -88,8 +94,8 @@ describe("the answer runs no check (the ticket's item 2)", () => {
     expect(refused.code, refused.out).toBe(2)
     expect(answerAfterRefused).toBe(false)
     expect(tipAfterRefused).toBe(tipBefore)
-    // One answer, written at the one node the build writes that the user's yes accepts (D164).
-    expect(log.filter((e) => e.event === "answer written" && e.ticket === ticket && e.vector === "write-build").map((e) => e.path)).toEqual([join(".stdo-builder", "answers", "code.json")])
+    // One answer, written in the ticket that holds it as the user's resolution (REQ-FLOW-006, REQ-FLOW-007).
+    expect(log.filter((e) => e.event === "answer written" && e.ticket === ticket && e.vector === "write-build").map((e) => e.path)).toEqual([join(".ai-workspace", "tickets", "active", `${ticket}.md`)])
   })
 
   it("the refused answer does not run the tests' run.sh", () => {
@@ -106,9 +112,9 @@ describe("the answer runs no check (the ticket's item 2)", () => {
     expect(ranAfterAnswer).toBe(ranBeforeAnswer)
   })
 
-  it("the answer is written in the ticket's checkout, with the content identities it was given on", () => {
+  it("the answer is written in the ticket in its checkout, as the user's resolution, naming a commit", () => {
     expect(answer.says).toBe("yes")
-    expect(Object.keys(answer.on ?? {}).length).toBeGreaterThan(0)
+    expect((answer.on ?? "").length).toBeGreaterThan(0)
   })
 
   it("with the answer written, the next run ends with the work done", () => {

@@ -14,13 +14,14 @@
  * It is the term `record` of the calculus page (section 5).
  *
  * @uses C14 C17
- * @is REQ-FLOW-010 REQ-FLOW-001
+ * @is REQ-FLOW-010 REQ-FLOW-001 REQ-FLOW-007
  */
 import { decide, end, sequence, using } from "../kit/calculus.js"
 import { anything, read, write } from "../kit/lossless_encoding.js"
 import { Files } from "../services/files.js"
 import type { Flow } from "../services/services.js"
-import { at, open, PLACES, recordedIn, running, sameBuilder, type Builder, type BuilderRecord, type Fault, type Opened } from "./workspace.js"
+import { note } from "./events.js"
+import { at, open, PLACES, recordedIn, releaseWords, running, sameBuilder, type Builder, type BuilderRecord, type Fault, type Opened } from "./workspace.js"
 
 /** What the command gives: why `open` refused it; that the settings do not read as an object; or what is now recorded, what was, and whether the file changed. */
 export type RecordGiven =
@@ -54,6 +55,7 @@ export const recordRelease = (folder: string, manifest: string): Flow<RecordGive
           if ("builder" in was && sameBuilder(was.builder, now)) return end({ recorded: now, was, changed: false })
           return sequence(
             files.write(place, write(anything, Object.fromEntries(withRecord(Object.entries(value), now)))),
+            note(opened.root, { event: "release recorded", path: PLACES.settings, release: releaseWords({ builder: now }) }),
             end({ recorded: now, was, changed: true })
           )
         })))

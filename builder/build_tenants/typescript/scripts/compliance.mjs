@@ -129,7 +129,7 @@ const PROGRAM_NAMESPACES = new Set(["Library", "Command", "Argument", "Flag", "E
 const PROGRAM_CALLS = new Set(["given", "say"])
 
 // The services of section 4, one for each kind of effect of REQ-FLOW-001.
-const SERVICES = ["Sessions", "Checks", "Files", "Git", "EventLog", "Hold", "Questions"]
+const SERVICES = ["Sessions", "Checks", "Files", "Git", "EventLog", "Hold"]
 
 // How a flow is written (CALCULUS.md section 6): in C17's terms alone. Each rule
 // is read from one line of a flow's code, its comments and strings blanked. A

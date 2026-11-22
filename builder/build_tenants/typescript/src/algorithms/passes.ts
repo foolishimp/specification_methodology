@@ -262,7 +262,7 @@ export function confirmedOn(graph: WellFormed, snapshot: Snapshot): string | und
   const c = confirmation(graph, snapshot)
   if (c === undefined || snapshot.ticket === "simplest") return undefined
   const on = c.given.on.get(TICKET)
-  return on === undefined || on === snapshot.ticket.identity ? undefined : on
+  return on === undefined || on === snapshot.ticket.identity ? undefined : c.given.commit
 }
 
 /**
@@ -307,7 +307,7 @@ function inductingIn(graph: WellFormed, fields: ReadonlyMap<string, string>, sna
   const stretch = steps[at]?.stretch
   const reached = changed || steps.slice(0, at).every((s) => passes(graph, s.v, snapshot).result === "yes")
   // An induction entry is never a term's first, so one at the head is no stretch to reach: the term's law refuses it.
-  return stretch === undefined || at === 0 || !reached ? undefined : { stretch, at, steps, changed, confirmed: on }
+  return stretch === undefined || at === 0 || !reached ? undefined : { stretch, at, steps, changed, confirmed: c.given.commit ?? on }
 }
 
 /**
@@ -376,7 +376,7 @@ function substituted(graph: WellFormed, at: Inducting, steps: readonly Step[], s
     a !== undefined && b !== undefined && a.v === b.v && a.stretch?.enters === b.stretch?.enters && a.stretch?.ends === b.stretch?.ends
   const kept = steps.length >= before.length + after.length &&
     before.every((s, i) => same(s, steps[i])) && after.every((s, i) => same(s, steps[steps.length - after.length + i]))
-  const blob = `the ticket the user confirmed is the blob ${at.confirmed} in git`
+  const blob = `the ticket the user confirmed is held by the commit ${at.confirmed} in git`
   const lines = snapshot.ticket !== "simplest" && confirmed !== undefined && confirmed.asked !== snapshot.ticket.asked
     ? [`a line of the ticket other than its term is not as the user confirmed it, and the session writes only the term in the entry's place; ${blob}`]
     : []

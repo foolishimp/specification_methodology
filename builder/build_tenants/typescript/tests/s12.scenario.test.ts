@@ -59,7 +59,7 @@ beforeAll(async () => {
   await step("again", () => ws.run(ANSWERED))
   afterNo = readFileSync(ws.checkout(ticket, ".ai-workspace", "tickets", "active", `${ticket}.md`), "utf8")
   briefAfterNo = readFileSync(ws.checkout(ticket, ".stdo-builder", "local", "briefs", "induct-ticket.work.md"), "utf8").split("\n")
-  const at = /^- as it stands, the ticket: .*the user said no to it, with the reason at (.+?)(?:; |\.$)/.exec(briefAfterNo.find((l) => l.startsWith("- as it stands, the ticket: ")) ?? "")?.[1]
+  const at = /^- as it stands, the ticket: .*the user said no to it(?: \(in the ticket \S+ on the commit [0-9a-f]+\))?, with the reason at (.+?)(?:; |\.$)/.exec(briefAfterNo.find((l) => l.startsWith("- as it stands, the ticket: ")) ?? "")?.[1]
   keptNo = at === undefined ? "" : readFileSync(ws.checkout(ticket, at), "utf8")
   await step("confirmed", () => ws.answer("yes"))
   await step("requirements", () => ws.run(S1_FIXTURES))
@@ -98,7 +98,8 @@ describe("S12 the life of one ticket", () => {
     expect(said.get("no")?.code, said.get("no")?.out).toBe(0)
     expect(sessionsAt.get("again")).toEqual(["induct-ticket work"])
     expect(keptNo).toContain(REASON)
-    expect(afterNo.endsWith(ANSWER)).toBe(true)
+    // What the session added ends the ticket but for the framework's part (REQ-FLOW-004).
+    expect(afterNo.split("\n").filter((l) => !l.startsWith("- framework: ")).join("\n").endsWith(ANSWER)).toBe(true)
     expect(ticketFields(afterNo).get("scope")).toContain("the product definition names")
     expect(said.get("again")?.out).toContain("waits for your answer on induct-ticket")
   })

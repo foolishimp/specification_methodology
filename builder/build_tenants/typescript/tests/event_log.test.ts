@@ -34,7 +34,7 @@ const answered = (vector: string): readonly string[] => [
 /** A step that runs a working and an evaluating session, and ends as `how`. */
 const stepOf = (run: string, vector: string, how: string): readonly string[] => {
   const e = of(run, vector)
-  return [e("session started", { kind: "work" }), e("session returned"), e("session started", { kind: "evaluation" }), e("session returned"), e("check passed"), e("commit made"), e(how)]
+  return [e("session started", { kind: "work" }), e("session returned"), e("session started", { kind: "evaluation" }), e("session returned"), e("check run", { result: "yes" }), e("commit made"), e(how)]
 }
 
 /** A log written as S1 leaves it: set-up, four runs that end waiting or done, one more refused while the third holds the ticket, and three answers. */
@@ -48,8 +48,8 @@ const S1: readonly string[] = [
   of("r1")("main taken in"),
   of("r1", "induct-ticket")("session started", { kind: "work" }),
   of("r1", "induct-ticket")("session returned"),
-  of("r1", "induct-ticket")("check passed"),
-  of("r1", "induct-ticket")("check passed"),
+  of("r1", "induct-ticket")("check run", { result: "yes" }),
+  of("r1", "induct-ticket")("check run", { result: "yes" }),
   of("r1", "induct-ticket")("commit made"),
   of("r1", "induct-ticket")("user asked"),
   of("r1")("run ended", { ending: "waiting" }),
@@ -112,7 +112,7 @@ describe("ticket item 3, the check of the event log against the flow terms", () 
       ["the ticket merged before main is taken in", at(S1, "ticket merged", "r5"), at(S1, "main taken in", "r5")],
       ["a run started after its own first entry", at(S1, "run started", "r2"), at(S1, "session started", "r2", "write-requirements")],
       ["a vector closed by an answer before the answer is written", at(S1, "vector closed", undefined, "induct-ticket"), at(S1, "answer written", undefined, "induct-ticket")],
-      ["a check before the first session of the step it judges", at(S1, "check passed", "r2", "write-requirements"), at(S1, "session started", "r2", "write-requirements")]
+      ["a check before the first session of the step it judges", at(S1, "check run", "r2", "write-requirements"), at(S1, "session started", "r2", "write-requirements")]
     ]
     for (const [what, from, to] of breaks) {
       it(what, () => {
@@ -143,10 +143,11 @@ describe("ticket item 3, the check of the event log against the flow terms", () 
       ...killed,
       of("r6")("run started"),
       of("r6")("commit made"),
+      of("r6")("run cut off"),
       of("r6")("main taken in"),
       of("r6", "write-code")("session started", { kind: "evaluation" }),
       of("r6", "write-code")("session returned"),
-      of("r6", "write-code")("check passed"),
+      of("r6", "write-code")("check run", { result: "yes" }),
       of("r6", "write-code")("commit made"),
       of("r6", "write-code")("user asked"),
       of("r6")("run ended", { ending: "waiting" })

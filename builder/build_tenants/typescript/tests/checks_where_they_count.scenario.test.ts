@@ -83,14 +83,14 @@ describe("REQ-ALG-004 law 5: a check is run only where its answer can change wha
   })
 
   it("no check of the build or of the code is logged before the requirements are accepted", () => {
-    expect(before.filter((e) => (e.event === "check passed" || e.event === "check did not pass") && (e.vector === "write-build" || e.vector === "write-code"))).toEqual([])
+    expect(before.filter((e) => e.event === "check run" && (e.vector === "write-build" || e.vector === "write-code"))).toEqual([])
   })
 
   it("the run that builds runs the tests once, after the working session, and before it asks the user about the build", () => {
     expect(built.code, built.out).toBe(0)
     expect(built.out).toContain("waits for your answer on write-build")
     expect(ranAtBuild).toBe(1)
-    const passed = atBuild.findIndex((e) => e.event === "check passed" && e.vector === "write-build" && e.check === "the tests pass")
+    const passed = atBuild.findIndex((e) => (e.event === "check run" && e.result === "yes") && e.vector === "write-build" && e.check === "the tests pass")
     const asked = atBuild.findIndex((e) => e.event === "user asked" && e.vector === "write-build")
     expect(passed).toBeGreaterThanOrEqual(0)
     expect(asked).toBeGreaterThan(passed)

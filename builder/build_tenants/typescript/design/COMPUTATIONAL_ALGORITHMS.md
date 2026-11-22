@@ -30,7 +30,7 @@ adds it to the set or does not. This section names no stack.
 | C13 | Three-way merge from a common ancestor | Git's merge of two lines of work. Deferred: the assets changed on both sides are the intersection of two C2 results | It decides nothing about which side is right | Follows what changed |
 | C14 | Lossless encoding | A value written as text and read back is equal to the value. One value has one written form | Reading refuses anything it does not know | One pass |
 | C15 | Create if absent | Write a file only where there is none. Otherwise report it | Done twice, it changes nothing the second time | Constant for each file |
-| C16 | The clock | The present time, read in one place | It enters no decision but a bound and the order of tickets by name, and no content identity but the simplest ticket's; `show` gives the time a reading was kept with (L9 of [the calculus page](CALCULUS.md)) | Constant |
+| C16 | The clock | The present time, read in one place | It enters no decision but a bound and the order of tickets by name, and no content identity but the simplest ticket's; `show` gives the time the line of the ticket or the entry of the log it read was written with (L9 of [the calculus page](CALCULUS.md), D204) | Constant |
 | C17 | The combinators of the calculus | K5 to K8 of [the calculus page](CALCULUS.md), section 2: a sequence, a decision on what was read, a repeat under C9 and a hold through the hold service, with the terms that do nothing | A flow built from them and the services alone is one term of the calculus page, and keeps its laws | Nothing beyond the terms it combines |
 
 C17 is the product owner's addition to the set, made by the induction of the
@@ -103,9 +103,9 @@ Effect is pinned to one exact release of version 4.
 | Part | Used for |
 |---|---|
 | The effect type, with typed failures | The effect entries of the kit, the services, and C17, through which each flow uses it. A flow imports nothing of Effect itself. A failure of a session, a check that cannot run and a file git cannot merge are distinct types |
-| Services and layers | One service for each kind of effect the requirements allow (REQ-FLOW-001): sessions, checks, files, git, the event log, the hold, the user's questions. A flow can use no other. Each service is carried out by kit modules |
+| Services and layers | One service for each kind of effect the requirements allow (REQ-FLOW-001): sessions, checks, files, git, the event log, the hold. A flow can use no other. Each service is carried out by kit modules |
 | A second layer for sessions | The stand-in agent of the scenarios, with no change to a flow |
-| The schema module | C14: the graph, the registry, the settings, the tickets' fields, verdicts and answers; and, read as any value, the definition file, what an agent prints and what the method's manager prints (D73, D89, D91) |
+| The schema module | C14: the graph, the registry, the settings, the tickets' fields and verdicts; and, read as any value, the definition file, what an agent prints and what the method's manager prints (D73, D89, D91) |
 | The platform modules for files and processes | C12 and the file service |
 | The command-line module | The command-line program |
 | The Node platform layer and runtime | To run a flow from a program, and to carry the file and process services on Node |

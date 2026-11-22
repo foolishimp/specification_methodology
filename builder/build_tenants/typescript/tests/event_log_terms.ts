@@ -80,8 +80,8 @@ export const isWord = (t: Term, events: readonly string[]): boolean => nullable(
 // The grammar of section 8, as the page writes it.
 const COMMIT = "commit made"
 
-// set-up  = "set-up" [ "commit made" ]
-const setUp = seq("set-up", maybe(COMMIT))
+// set-up  = "set-up" [ "commit made" ] | "ticket written" | "release recorded"
+const setUp = either(seq("set-up", maybe(COMMIT)), "ticket written", "release recorded")
 // answer  = "answer written" { "answer written" } [ "commit made" ] [ "vector closed" ]
 const answer = seq("answer written", any("answer written"), maybe(COMMIT), maybe("vector closed"))
 
@@ -90,28 +90,28 @@ const merge = seq(maybe(COMMIT), "ticket merged")
 // last    = "commit made" | merge
 const last = either(COMMIT, merge)
 // take-in = [ "commit made" ] "main taken in"
-const takeIn = seq(maybe(COMMIT), "main taken in")
+const takeIn = seq(any(COMMIT), "main taken in")
 // build   = [ "commit made" ] ( take-in { take-in } [ last ] | [ "commit made" ] )
 const build = seq(maybe(COMMIT), either(seq(takeIn, any(takeIn), maybe(last)), maybe(COMMIT)))
 // pull    = [ "commit made" ] "ticket pulled"
 const pull = seq(maybe(COMMIT), "ticket pulled")
-// run     = "run started" [ "commit made" ] [ "commit made" ] [ pull ] [ build ] "run ended"
-export const RUN = seq("run started", maybe(COMMIT), maybe(COMMIT), maybe(pull), maybe(build), "run ended")
+// run     = "run started" [ "commit made" ] [ "commit made" ] [ "run cut off" ] [ pull ] [ build ] "run ended"
+export const RUN = seq("run started", maybe(COMMIT), maybe(COMMIT), maybe("run cut off"), maybe(pull), maybe(build), "run ended")
 
 // session = "session started" ( "session returned" | "session failed" )
 const session = seq("session started", either("session returned", "session failed"))
-// judged  = { "check passed" | "check did not pass" } [ "commit made" ]
+// judged  = { "check run" } { "commit made" }
 //           ( "vector closed" | "vector left open" | "user asked" )
-const judged = seq(any(either("check passed", "check did not pass")), maybe(COMMIT), either("vector closed", "vector left open", "user asked"))
-// step    = { session [ "verdict not written" ] | "commit made" } [ judged ]
-const step = seq(any(either(seq(session, maybe("verdict not written")), COMMIT)), maybe(judged))
+const judged = seq(any("check run"), any(COMMIT), either("vector closed", "vector left open", "user asked"))
+// step    = { session [ "verdict not written" | "verdict read" ] | "commit made" } [ judged ]
+const step = seq(any(either(seq(session, maybe(either("verdict not written", "verdict read"))), COMMIT)), maybe(judged))
 
 /** The three parts of the log, each as a word of its terms. */
 export const NO_RUN = any(either(setUp, answer))
 export const STEPS = any(step)
 
 /** The events of a step, besides a commit that names a vector. */
-const STEP_EVENTS = new Set(["session started", "session returned", "session failed", "verdict not written", "check passed", "check did not pass", "vector closed", "vector left open", "user asked"])
+const STEP_EVENTS = new Set(["session started", "session returned", "session failed", "verdict not written", "verdict read", "check run", "vector closed", "vector left open", "user asked"])
 
 /** One entry as the check reads it: what happened, and the run, vector, ticket and commit it names. */
 export interface Read {

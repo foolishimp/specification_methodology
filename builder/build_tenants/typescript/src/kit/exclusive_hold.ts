@@ -116,6 +116,16 @@ export const holding = <A, E, R>(file: string, body: Effect.Effect<A, E, R>): Ef
     )
   })
 
+/** Whether the hold was left by a process that has ended: its greatest file names a process, not free, that no longer runs (REQ-FLOW-007, a run cut off). */
+export const left = (file: string): Effect.Effect<boolean, never, Fs> =>
+  Effect.gen(function*() {
+    const fs = yield* FileSystem.FileSystem
+    const top = (yield* numbers(file)).at(-1)
+    if (top === undefined) return false
+    const text = yield* fs.readFileString(numbered(file, top)).pipe(Effect.orElseSucceed(() => "free"))
+    return text.trim() !== "free" && (yield* holderAt(file, top)) === undefined
+  })
+
 /** Of the files named, those a running process holds. */
 export const held = (files: readonly string[]): Effect.Effect<readonly string[], never, Fs> =>
   Effect.gen(function*() {

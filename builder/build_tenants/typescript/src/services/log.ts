@@ -36,6 +36,14 @@ export interface Entry {
   readonly path?: string
   readonly commit?: string
   readonly files?: readonly string[]
+  /** The release of this product in force, as the settings record it (REQ-FLOW-007, D205). */
+  readonly release?: string
+  /** The agent's command as it was run. */
+  readonly command?: readonly string[]
+  /** Where what a session printed is kept. */
+  readonly printed?: string
+  /** Where a verdict's findings are. */
+  readonly findings?: string
 }
 
 const EntryShape = record({
@@ -56,7 +64,11 @@ const EntryShape = record({
   why: optional(text),
   path: optional(text),
   commit: optional(text),
-  files: optional(list(text))
+  files: optional(list(text)),
+  release: optional(text),
+  command: optional(list(text)),
+  printed: optional(text),
+  findings: optional(text)
 })
 
 /** The log could not be added to, and why. */

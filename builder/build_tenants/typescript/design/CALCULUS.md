@@ -83,7 +83,7 @@ K1 to K4 are plain functions and are not part of C17.
 | L6 | Every `repeat` ends within its bound. The round of `build` is bounded by the run's limit of minutes; where the settings set none, REQ-PARAM-003 sets none, and the round goes again only while main has moved. The `steps` of a workflow are bounded by `rounds(w)` (section 5). A round closes a vector, spends one of its attempts or ends the steps, so they reach that bound only where a vector that closed in them opens again. The `steps` of an inner workflow follow the graph's terms (C5), and C6 refuses a name that leads back to itself, so they end | REQ-PARAM-003 |
 | L7 | Two terms held under one name never overlap, and a hold ends when its process ends | REQ-FLOW-003 |
 | L8 | Create if absent, done twice, changes nothing the second time | REQ-FLOW-002 |
-| L9 | A value of the clock enters only a bound, a `note`, a run's id, a ticket's name, the simplest ticket's `written` field and the time a reading of a checkout is kept with, which `show` gives (D35, D59, D170). So it decides the order in which `take_up` takes tickets by name (H2), and reaches one content identity: that of the simplest ticket's text, which its name takes. It enters no other decision and no other identity. It is read by a plain call (section 1), in a flow or a service, and in no pure module | REQ-ALG-001 |
+| L9 | A value of the clock enters only a bound, a `note`, a run's id, a ticket's name, the simplest ticket's `written` field and the time a `delivered` line of the ticket's checklist holds, which `show` gives (D35, D59, D204). The identities a record stands for are of the ticket without the framework's part, so that time reaches none of them. So it decides the order in which `take_up` takes tickets by name (H2), and reaches one content identity: that of the simplest ticket's text, which its name takes. It enters no other decision and no other identity. It is read by a plain call (section 1), in a flow or a service, and in no pure module | REQ-ALG-001 |
 | L10 | A session and a check command are effect terms. Beside the workspace after it, a session gives its outcome (C12) and what it printed, and a check gives its result. These enter only the step they are in: its decisions on that session or check, the log, and the files of what was printed and found. No value passes from one session to the next | REQ-FLOW-005, "nothing passes from one session to the next except the workspace" |
 | L11 | An effect term may be cut off after any effect. A run started on the workspace it left reaches the end the uncut term would have reached | REQ-FLOW-005, "the next attempt and the next run judge them as they stand"; scenarios S2 and S3 |
 | L12 | `trespass` protects, in the ticket's checkout, the definition file, the framework's files, every verdict, every asset and the tickets there at a session's start, but what `guarded` leaves free: to a working session, the nodes its vector writes and the top `.gitignore`, and to the first vector's, its ticket; to an evaluating session, its findings and verdict. In main's own folder it protects the same files for either kind, the nodes and the findings and verdict too, and no ticket. A session that changes a protected file ends its step stopped (`session`, section 5), and nothing is put back. So a step that goes on has changed no asset but those its vector writes | REQ-ALG-008; guard rail 2 |
@@ -110,9 +110,9 @@ each `memo(check)` in the check runner (C4, L2), and the identity of what
 each accepting node declares, once for the command (D168). It does the
 checks of the ticket and of the nodes in the order of the edges (C7), each
 as L3 lets on what it read before them; `snapshot(v)`, a reading for a step
-on `v`, does them for that step. Reading it keeps it, with
-the time of the reading, as the record `show` reads and gives as the last
-reading (D74, D170). `commit` makes no commit
+on `v`, does them for that step. Nothing keeps a reading: what a
+later term needs of it is in the ticket's framework part or the log, and
+`show` reads the ticket and the log (D204). `commit` makes no commit
 where nothing changed, and is noted where it makes one, but in set-up, which
 notes itself first. `end stopped` and `end waiting` name the vector of the
 step they end in. Every command but set-up begins with `open`, which gives
@@ -172,7 +172,8 @@ run'     = read the record in main's settings >> read what is running (D197)
                      simplest → create(the simplest ticket) >> commit >> build(it)
                      ticket   → build(it) }}
 
-build(t) = decide(outcome(held(t,
+build(t) = read whether t's hold was left by a process that has ended (C11) >> decide(it was) { yes → note(run cut off) (D205) }
+           >> decide(outcome(held(t,
              decide(t lies in the backlog) { yes → move it to the active lane >> commit >> note(ticket pulled) }
              >> make the checkout >> commit what an interrupted step left
              >> decide(unresolved) { files → end stopped }
@@ -183,11 +184,12 @@ build(t) = decide(outcome(held(t,
 
 take-in(t) = read the branch >> decide(it holds all of main under the folder) {
                yes → note(main taken in, already held)
-               no  → decide(the user edited t on main) { yes → take t as main has it >> commit >> keep the reading, bound to no stretch (D174) }
+               no  → decide(the user edited t on main) { yes → read the framework's part of t >> take t as main has it >> commit }
                      >> merge main in >> decide(merged) {
-                          conflict → note(main taken in) >> end stopped
+                          conflict → add back the framework's part, where t was taken >> note(main taken in) >> end stopped
                           refused  → end stopped
-                          yes      → note(main taken in) }}
+                          yes      → add back the framework's part, where t was taken, with `unbound` where a binding held >> commit (D202)
+                                     >> note(main taken in) }}
              >> read board >> decide(t lies in the active lane on main) { no → end stopped }
 
 round(t) = steps(⟦t⟧) >> read the branch >> decide(it holds all of main under the folder) {
@@ -227,24 +229,26 @@ vector(w) = read snapshot >> decide(next among the vectors of w) {
 step(v)  = read snapshot(v) >> decide(a check it did cannot be run) { yes → end stopped }
            >> decide(a working session is needed) {
                 yes → each part of v's function, in the order written (C5, C6): decide(the part) {
-                        a session  → decide(a part ran before it) { yes → read snapshot (D165) } >> session(work, v)
+                        a session  → decide(a part ran before it) { yes → read snapshot (D165, D204) } >> session(work, v)
                         a workflow → steps(it) >> decide(how they ended) { ended → end } }}
            >> decide(v declares an evaluation; a part ran, or no verdict stands, or it says cannot) {
                 yes → decide(a part ran) { yes → read snapshot(v) }
                       >> decide(v's asset is there, D97; and each check of v's nodes says yes, D173) {
                            yes → session(evaluation, v) >> read whether it wrote the verdict >> decide(it did) {
-                                   yes → read identities >> at each node v writes that an evaluation accepts, write the identities the verdict is given on (D164)
+                                   yes → note(verdict read) >> decide(it says yes or no) {
+                                           yes → commit >> at each node the verdict is recorded at, add its resolution to t >> commit (D164, D203) }
                                    no  → note(verdict not written) }}}
-           >> read snapshot(v) >> write what the checks found >> each check: note(check passed or not)
+           >> read snapshot(v) >> write what the checks found >> each check it did: note(check run)
            >> decide(passes, asks the user) {
                 a check it did cannot be run → commit >> note(vector left open) >> end stopped
                 the verdict says cannot → commit >> note(vector left open) >> end stopped (D90)
-                closed → commit >> note(vector closed) >> end closed
-                ask    → write question >> commit >> note(user asked) >> end asks
+                closed → commit >> add `delivered` to t's checklist >> commit (D202) >> note(vector closed) >> end closed
+                ask    → commit >> add `delivered for the user's decision` to t's checklist >> commit >> note(user asked)
+                         >> end asks, with the question; no file holds it (D204)
                 open   → commit >> note(vector left open) >> end open }
 
 session(k, v) = decide(a limit of the run is reached) { yes → commit, where a part of the step ran before it >> end stopped }
-           >> write the brief >> decide(a working session bound to a stretch) { yes → keep the reading, bound to it (D165) }
+           >> write the brief >> decide(a working session bound to a stretch) { yes → add the binding to t's checklist >> commit (D204) }
            >> note(session started) >> read the protected files
            >> session(k) >> keep what it printed (D81) >> read the protected files
            >> note(session returned or failed, with the cost and calls it printed, D91) >> decide(trespass, its outcome) {
@@ -256,30 +260,30 @@ answer   = open >> read main >> decide(well_formed) { no → end refused }
            >> read board >> decide(the ticket is active) { no → end refused }
            >> read whether its checkout is there >> decide(it is) { no → end refused }
            >> decide(outcome(held(ticket,
-                read what the last run found >> read identities >> decide(asking, and
-                the identities are those the record holds) {
+                read the ticket >> read identities, and those under the commit of the last delivery for the user's decision (D204)
+                >> decide(that delivery has no answer of the user after it, and nothing the answer would stand for differs now from that commit) {
                   no → end refused
-                  v  → at each node v writes that the user's yes accepts, or under the first vector's name (D164): write answer on them >> note(answer written)
-                       >> commit >> write what the last run found, with the answer
+                  v  → at each node v writes that the user's yes accepts, or under the first vector's name (D164): add the user's resolution to the ticket,
+                       with the ruling where one is given >> note(answer written) >> commit
                        >> decide(the answer is yes) { yes → note(vector closed) } }))) {
                 another run holds the ticket → end refused
                 ended                        → end }
 
 show     = open >> read main >> decide(well_formed) { no → end refused }
            >> read board >> read git's lines and merges
-           >> each active ticket: read what the last run found >> read what its branch changed
+           >> each active ticket: read its ticket, and what git holds under the commit its confirmation names (D204) >> read what its branch changed
            >> each done ticket: read what its merge brought
            >> read log (one fold) >> stands
 
 registry = open >> read main >> decide(well_formed) { no → end refused; yes → end(its registry) }
 
 ticket   = open >> decide(words are given) { no → end refused }
-           >> read the identity of its text, and the clock >> create(ticket file)
+           >> read the identity of its text, and the clock >> create(ticket file) >> note(ticket written)
 
 record   = open >> read the settings >> read what is running (D197)
            >> decide(the settings read as an object) { no → end refused }
            >> decide(the record is what is running) { yes → end }
-           >> write the settings, with the record in its place >> end
+           >> write the settings, with the record in its place >> note(release recorded) >> end
 ```
 
 Every run ends at exactly one `end`: done, waiting, stopped or refused. The
@@ -376,8 +380,8 @@ the log of each scenario against the terms.
 | Scenario | The term and law that carry it | In the first draft |
 |---|---|---|
 | S1 smallest product | `set-up`, `ticket`, `run`, `answer`; the second run is refused by `take_up` under L7 | Covered |
-| S2 interrupt and resume | L11, L7; `build` commits what the cut-off step left | The law was missing |
-| S3 no event log | L5; `run` says the log is not there and starts one | That branch was missing |
+| S2 interrupt and resume | L11, L7; `build` notes the run cut off and commits what the cut-off step left | The law was missing |
+| S3 no event log | L5; `show` and `run` say the log is not there, and `run` starts one | That branch was missing |
 | S4 three changes | `passes` holds an answer only on the identities it was given on; `show` names what each ticket changed from git | `show` did not read git |
 | S5 a step that does not close | The `open` branch of `vector`, by `progress` and the vector's attempts | One loop stood for two |
 | S6 second graph, registry, inner workflow | `well_formed` refuses; `registry`; the workflow part of `step` | `registry` and inner terms were missing |
@@ -399,9 +403,9 @@ order, and the check refuses it.
 
 Every entry a run adds names the run by its id (`run`). Today only some of
 them do; the code is corrected to name it in all. The entries that name no run
-are set-up's and the answers'. These never overlap: an answer holds its
-ticket, and set-up writes before any run. `record` adds no entry (D197), so
-the grammar has no word for it. Two runs started in the same
+are set-up's, the answers', `ticket written` and `release recorded` (D205).
+These never overlap: an answer holds its ticket, set-up writes before any
+run, and `ticket` and `record` each add one entry. Two runs started in the same
 millisecond share an id (D75), and the check refuses a log where they did. An
 entry the check cannot read is passed over, as the log service passes over it
 (REQ-FLOW-007).
@@ -426,19 +430,19 @@ vector. The check reads the log in three parts.
    entry, and one after it to the term that replaced it (T5).
 
 ```
-set-up  = "set-up" [ "commit made" ]
+set-up  = "set-up" [ "commit made" ] | "ticket written" | "release recorded"
 answer  = "answer written" { "answer written" } [ "commit made" ] [ "vector closed" ]
 
-run     = "run started" [ "commit made" ] [ "commit made" ] [ pull ] [ build ] "run ended"
+run     = "run started" [ "commit made" ] [ "commit made" ] [ "run cut off" ] [ pull ] [ build ] "run ended"
 pull    = [ "commit made" ] "ticket pulled"
 build   = [ "commit made" ] ( take-in { take-in } [ last ] | [ "commit made" ] )
 take-in = [ "commit made" ] "main taken in"
 last    = "commit made" | merge
 merge   = [ "commit made" ] "ticket merged"
 
-step    = { session [ "verdict not written" ] | "commit made" } [ judged ]
+step    = { session [ "verdict not written" | "verdict read" ] | "commit made" } [ judged ]
 session = "session started" ( "session returned" | "session failed" )
-judged  = { "check passed" | "check did not pass" } [ "commit made" ]
+judged  = { "check run" } { "commit made" }
           ( "vector closed" | "vector left open" | "user asked" )
 ```
 
@@ -459,9 +463,10 @@ answer.
 
 ## 9. Where the code and the terms differed
 
-1. Repaired by D80. `answer` read a snapshot, which ran every check. It now
-   reads what the last run found and the identities, and runs no check, as
-   section 5 writes it. `show` was repaired before it (D74).
+1. Repaired by D80, then by D204. `answer` read a snapshot, which ran every
+   check. It now reads the ticket and the identities, now and under the
+   commit of the delivery it answers, and runs no check, as section 5 writes
+   it. `show` reads the ticket and the log, and no record of a reading.
 2. The memo is the check runner's. One map, held by the check service, keeps
    each check's result under the identities of what the check reads
    (`services/checks.ts`). The check that reads main's copy of the ticket
@@ -652,17 +657,18 @@ ticket the user confirmed by its blob in git (D153). The check holds the new
 ticket to `t` with that entry alone replaced and every other line as
 confirmed, and `r` to T3 on the stretch; the user confirms `t'` as they
 confirmed `t` (D143). The stretch is bound before its session starts: the
-record of the reading is kept bound to it as the packet is written, and only
-a reading that judges what the session left releases it, so what a session
-that failed, or whose run was killed, left is held to the substitution check
-as its own (D165). A change to the ticket that no session bound to the
-stretch made is the user's: it binds no stretch, the term is held to T3 on
-the whole work, and the user confirms the induction again (D151). The
-user's edit taken in from main releases a binding a killed run left (D174).
+framework adds the binding to the ticket's checklist and commits it, and the
+binding ends at the first vector's next `delivered` line or at an `unbound`
+line, so what a session that failed, or whose run was killed, left is held
+to the substitution check as its own (D165, D204). A change to the ticket
+that no session bound to the stretch made is the user's: it binds no
+stretch, the term is held to T3 on the whole work, and the user confirms the
+induction again (D151). The user's edit taken in from main ends a binding a
+killed run left, by an `unbound` line (D202).
 The confirmation stands on the ticket and on what the first vector declares
 of it, so a new line there asks the user again (D175). It is that ticket's
-alone: the answer names its ticket, and a reading takes none that names
-another, such as one a merge carried in (D200).
+alone: the first vector's resolution is read from the branch's ticket alone,
+so one a merge carried in confirms nothing (D200, D203).
 
 `tests/method.test.ts` tests the method's edges, what an edit of each node
 reopens under either default, that acceptance of a node is read alike
@@ -672,7 +678,7 @@ finding of `composes`, from the reviews' traces; `tests/induction.scenario.test.
 a nested induction built to the merge, each refusal of what takes an entry's
 place, the user's edit of the term while the run waits at an entry (D151),
 and the binding of a stretch whose session fails or whose run is killed,
-and its release by the user's edit on main (D165, D174); `tests/s12.scenario.test.ts` the life of one ticket.
+and its end by the user's edit on main (D165, D202); `tests/s12.scenario.test.ts` the life of one ticket.
 
 ## 11. The gap
 

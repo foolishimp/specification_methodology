@@ -4,11 +4,11 @@
  * settings, and the board. Every place is a path relative to a checkout.
  *
  * Under git, travelling with a branch: the definition file, the settings, the
- * graph and its registry, the answers and the identities each verdict and
- * answer was given on. In the workspace and outside the history, under
- * `.stdo-builder/local/`: the event log, what the checks found and the record
- * of the snapshot the last run gathered, the briefs, what the sessions
- * printed, the holds, git's index of identities and the tickets' checkouts.
+ * graph and its registry, and the tickets, whose framework's part holds the
+ * checklist, the resolutions and the rulings (D202). In the workspace and
+ * outside the history, under `.stdo-builder/local/`: the event log, what the
+ * checks found, the briefs, what the sessions printed, the holds, git's index
+ * of identities and the tickets' checkouts.
  *
  * The settings name, for each agent, the fields of what it prints that report
  * a session's cost and its calls, and the cost's unit (D91, D102). The definition file names the method
@@ -27,13 +27,13 @@
  */
 import { decide, each, end, sequence, using } from "../kit/calculus.js"
 import { now } from "../kit/clock.js"
-import { fieldsOf } from "../kit/field_lines.js"
+import { fieldsOf, valuesOf, withoutField } from "../kit/field_lines.js"
 import { anything, count, list, literal, names, oneOf, optional, read, record, text, write, writeLine } from "../kit/lossless_encoding.js"
 import { namedPlaces, pathsOf, type Node, type Vector } from "../graph/terms.js"
 import { covers } from "../kit/place_containment.js"
 import { nodesOf, vectorsOf } from "../graph/walk.js"
 import { writeDeclaration } from "../graph/written.js"
-import { declaration, type Board, type CheckResult, type Given, type Recorded, type Snapshot, type TicketOnBoard, type VectorFacts } from "../algorithms/facts.js"
+import { declaration, FRAMEWORK, lineText, readLine, type Board, type TicketLine, type TicketOnBoard } from "../algorithms/facts.js"
 import type { Release } from "../algorithms/brief.js"
 import type { FrameworkPlaces } from "../algorithms/trespass.js"
 import { well_formed, type Reason, type WellFormed } from "../algorithms/well_formed.js"
@@ -49,15 +49,10 @@ export const PLACES = {
   settings: `${OWN}/settings.json`,
   graph: `${OWN}/graph.json`,
   registry: `${OWN}/registry.json`,
-  answers: `${OWN}/answers`,
-  given: `${OWN}/given`,
   ignore: `${OWN}/.gitignore`,
   frame: "specification/REFERENCE_FRAME_BASIS.md",
   log: `${LOCAL}/events.log`,
-  question: `${LOCAL}/question.md`,
   found: `${LOCAL}/found`,
-  /** The snapshot a run last gathered of a ticket's checkout, with when it gathered it, in that checkout, which `show` and the answer read (D74, D80, D170), and the next reading, for whether the session bound to a stretch changed the ticket since (REQ-FLOW-004). */
-  snapshot: `${LOCAL}/found/snapshot.json`,
   briefs: `${LOCAL}/briefs`,
   /** What the last session of each vector and kind printed, in the ticket's checkout (D81). */
   printed: `${LOCAL}/printed`,
@@ -102,9 +97,6 @@ export const checkoutOf = (root: string, ticket: string, within: string): string
 export const seenFrom = (ticket: string | undefined, path: string, within: string): string => (ticket === undefined ? path : `${checkoutPlace(ticket, within)}/${path}`)
 export const ticketPath = (lane: Lane, ticket: string): string => `${PLACES.lanes[lane]}/${ticket}.md`
 export const holdOf = (root: string, ticket: string): string => at(root, `${PLACES.holds}/${ticket}`)
-/** Where an answer, and the identities a verdict was given on, are recorded at a node, or under the first vector's own name (D164). */
-export const answerPath = (record: string): string => `${PLACES.answers}/${record}.json`
-export const givenPath = (record: string): string => `${PLACES.given}/${record}.json`
 export const foundPath = (vector: string): string => `${PLACES.found}/${vector}.md`
 export const printedPath = (vector: string, kind: "work" | "evaluation"): string => `${PLACES.printed}/${vector}.${kind}.txt`
 
@@ -205,6 +197,9 @@ export const recordedIn = (settings: string): BuilderRecord => {
   return "value" in builder ? { builder: builder.value } : { written: writeLine(anything, value) }
 }
 
+/** The release a record names, in words for the event log: its version and the sha256 of its manifest, `unreleased build`, or that none is recorded (REQ-FLOW-007, D205). */
+export const releaseWords = (recorded: BuilderRecord): string =>
+  "builder" in recorded ? (typeof recorded.builder === "string" ? recorded.builder : `${recorded.builder.version} ${recorded.builder.manifest_sha256}`) : "none" in recorded ? "none recorded" : recorded.written
 /** Whether two are the same release, or both a build that is no release: compared in their one form (D197). */
 export const sameBuilder = (a: Builder, b: Builder): boolean =>
   typeof a === "string" || typeof b === "string" ? a === b : a.version === b.version && a.manifest_sha256 === b.manifest_sha256
@@ -297,105 +292,25 @@ export const DefinitionShape = record({
 
 /** A verdict says yes, no, or that the evaluation cannot judge (D90). */
 export const VerdictShape = record({ verdict: oneOf([literal("yes"), literal("no"), literal("cannot")]) })
-export const GivenShape = record({ verdict: text, on: names(text) })
-
-// ---- The record of a snapshot (D74)
-
-const TriShape = oneOf([literal("yes"), literal("no"), literal("cannot")])
-const CheckShape = record({ result: TriShape, found: optional(text) })
-const GivenOnShape = record({ says: oneOf([literal("yes"), literal("no"), literal("cannot")]), on: names(text), at: optional(text) })
-const SnapshotShape = record({
-  /** When the reading was made, by the clock (C16): `show` says so, and no decision reads it (D170). */
-  read: text,
-  identities: names(text),
-  ticket: oneOf([literal("simplest"), record({ path: text, identity: text, asked: optional(text), enters: optional(text), term: optional(list(text)), inducting: optional(record({ enters: text, ends: text, bound: optional(literal(true)) })) })]),
-  checks: optional(names(CheckShape)),
-  vectors: names(record({
-    found: optional(text),
-    composes: optional(CheckShape)
-  })),
-  records: optional(names(record({ verdict: optional(GivenOnShape), answer: optional(GivenOnShape) })))
-})
-type Written = typeof SnapshotShape.Type
-type WrittenGiven = typeof GivenOnShape.Type
-
-const checkWritten = (c: CheckResult) => ({ result: c.result, ...(c.found === undefined ? {} : { found: c.found }) })
-const givenWritten = (g: Given): WrittenGiven => ({ says: g.says, on: Object.fromEntries(g.on), ...(g.at === undefined ? {} : { at: g.at }) })
-const givenOf = (g: WrittenGiven): Given => ({ says: g.says, on: new Map(Object.entries(g.on)), ...(g.at === undefined ? {} : { at: g.at }) })
-
-/** The one written form of a snapshot of a checkout, with when it was read. */
-const snapshotText = (s: Snapshot, read: string): string =>
-  write(SnapshotShape, {
-    read,
-    identities: Object.fromEntries(s.identities),
-    ticket: s.ticket === "simplest"
-      ? "simplest"
-      : {
-        path: s.ticket.path,
-        identity: s.ticket.identity,
-        ...(s.ticket.asked === undefined ? {} : { asked: s.ticket.asked }),
-        ...(s.ticket.enters === undefined ? {} : { enters: s.ticket.enters }),
-        ...(s.ticket.term === undefined ? {} : { term: s.ticket.term }),
-        ...(s.ticket.inducting === undefined ? {} : { inducting: { enters: s.ticket.inducting.enters, ends: s.ticket.inducting.ends, ...(s.ticket.inducting.bound === true ? { bound: true as const } : {}) } })
-      },
-    ...(s.checks === undefined ? {} : { checks: Object.fromEntries([...s.checks].map(([check, c]) => [check, checkWritten(c)])) }),
-    vectors: Object.fromEntries([...s.vectors].map(([name, f]) => [name, {
-      ...(f.found === undefined ? {} : { found: f.found }),
-      ...(f.composes === undefined ? {} : { composes: checkWritten(f.composes) })
-    }])),
-    ...(s.records === undefined ? {} : {
-      records: Object.fromEntries([...s.records].map(([at, r]) => [at, {
-        ...(r.verdict === undefined ? {} : { verdict: givenWritten(r.verdict) }),
-        ...(r.answer === undefined ? {} : { answer: givenWritten(r.answer) })
-      }]))
-    })
-  } satisfies Written)
-
-/** The last reading a run made of a checkout, as its record holds it: the snapshot, and when it was read (D170). */
-export interface Reading {
-  readonly snapshot: Snapshot
-  /** When the reading was made, in UTC (C16). */
-  readonly read: string
-}
-
-/** The reading a record holds, or undefined where reading refuses it. */
-const readingOf = (written: string): Reading | undefined => {
-  const got = read(SnapshotShape, written)
-  if ("refused" in got) return undefined
-  const w = got.value
-  return { read: w.read, snapshot: {
-    identities: new Map(Object.entries(w.identities)),
-    ticket: w.ticket,
-    ...(w.checks === undefined ? {} : { checks: new Map(Object.entries(w.checks)) }),
-    vectors: new Map(Object.entries(w.vectors).map(([name, f]): [string, VectorFacts] => [name, {
-      ...(f.found === undefined ? {} : { found: f.found }),
-      ...(f.composes === undefined ? {} : { composes: f.composes })
-    }])),
-    ...(w.records === undefined ? {} : {
-      records: new Map(Object.entries(w.records).map(([at, r]): [string, Recorded] => [at, {
-        ...(r.verdict === undefined ? {} : { verdict: givenOf(r.verdict) }),
-        ...(r.answer === undefined ? {} : { answer: givenOf(r.answer) })
-      }]))
-    })
-  } }
-}
-
-/** The last reading a run made of a checkout, as its record holds it; none where there is no record, or reading refuses it (D74). */
-export const recordIn = (checkout: string): Flow<Reading | undefined> =>
-  using(Files, (files) => decide(files.read(at(checkout, PLACES.snapshot)), (written) => end(written === undefined ? undefined : readingOf(written))))
-
-/**
- * Keeps a ticket's checkout's snapshot there, with when it was read: now, by
- * the clock, or the time of the reading it keeps again (D170). It is written
- * beside its place and renamed onto it, so a reader finds the old record or
- * the new one, whole.
- */
-export const keep = (folder: string, snapshot: Snapshot, read?: string): Flow<void, Fault> =>
-  using(Files, (files) => {
-    const place = at(folder, PLACES.snapshot)
-    return sequence(files.write(`${place}.new`, snapshotText(snapshot, read ?? now().written)), files.move(`${place}.new`, place))
+// ---- The framework's part of a ticket (D202)
+/** The framework's lines of a ticket's text, read back in order; a line of another form is passed over. */
+export const ticketLines = (written: string): readonly TicketLine[] =>
+  valuesOf(written, FRAMEWORK).flatMap((words) => {
+    const l = readLine(words)
+    return l === undefined ? [] : [l]
   })
-
+/** A ticket's text without the framework's part: what the ticket's identities are of (REQ-ALG-004). */
+export const userPart = (written: string): string => withoutField(written, FRAMEWORK)
+/** The text of the framework's lines of a ticket, as written, in order: what `trespass` compares (REQ-ALG-008). */
+export const frameworkPart = (written: string): string => valuesOf(written, FRAMEWORK).join("\n")
+/** Adds lines to the framework's part of the ticket at `path` in `folder`, at its end. */
+export const addLines = (folder: string, path: string, lines: readonly TicketLine[]): Flow<void, Fault> =>
+  using(Files, (files) =>
+    decide(files.read(at(folder, path)), (written) => {
+      const text = written ?? ""
+      const added = lines.map((l) => `- ${FRAMEWORK}: ${lineText(l)}\n`).join("")
+      return lines.length === 0 ? end(undefined) : files.write(at(folder, path), `${text}${text === "" || text.endsWith("\n") ? "" : "\n"}${added}`)
+    }))
 // ---- The workspace opened for a flow
 
 export interface Workspace {
@@ -416,6 +331,8 @@ export interface Workspace {
   readonly declared: ReadonlyMap<string, string>
   /** The method release the definition file selects, by its identity, where it names one (D89). */
   readonly release?: Release
+  /** The identities of main's graph, registry and definition file, by path, from their texts: a record under a commit where they are the same declares as `declared` gives (D203). */
+  readonly basis: ReadonlyMap<string, string>
 }
 
 /** Why a command is refused before anything else: the folder is not there, is not set up in a repository, or is on no line. */
@@ -465,7 +382,8 @@ export const openWorkspace = (root: string, main: string, within: string): Flow<
         const graph = verdict.yes
         return using(Git, (git) =>
           decide(each(declarationsOf(graph), ([key, written]) => decide(git.identityOfText(root, written), (id) => end([key, id] as const))), (declared) =>
-            end({ root, main, within, settings: settings.value, graph, declared: new Map(declared), ...(release === undefined ? {} : { release }) })))
+            decide(each([[PLACES.graph, graphText], [PLACES.registry, registryText], [settings.value.definition, definition ?? ""]] as const, ([path, text]) => decide(git.identityOfText(root, text), (id) => end([path, id] as const))), (basis) =>
+              end({ root, main, within, settings: settings.value, graph, declared: new Map(declared), basis: new Map(basis), ...(release === undefined ? {} : { release }) }))))
       })
     }))
 
@@ -511,8 +429,7 @@ export const frameworkPlaces = (ws: Workspace): FrameworkPlaces => ({
   settings: PLACES.settings,
   graph: PLACES.graph,
   registry: PLACES.registry,
-  answers: PLACES.answers,
-  own: [PLACES.given, PLACES.ignore, PLACES.frame],
+  own: [PLACES.ignore, PLACES.frame],
   lanes: Object.values(PLACES.lanes)
 })
 
@@ -520,7 +437,7 @@ export const frameworkPlaces = (ws: Workspace): FrameworkPlaces => ({
 export const watchedPlaces = (ws: Workspace): readonly string[] => {
   const p = frameworkPlaces(ws)
   return [
-    p.definition, p.settings, p.graph, p.registry, p.answers, ...p.own, ...p.lanes,
+    p.definition, p.settings, p.graph, p.registry, ...p.own, ...p.lanes,
     ...nodes(ws).flatMap(pathsOf),
     ...vectors(ws).flatMap((v) => (v.evaluation === undefined ? [] : [v.evaluation.verdict]))
   ]

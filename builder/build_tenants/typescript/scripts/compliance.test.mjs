@@ -150,7 +150,7 @@ describe("the design's checks (section 6)", () => {
   })
   it("a flow's type names only the services of section 4", () => {
     says("src/flows/f.ts:8, the flow f is not typed as a Flow, whose type names only the services of section 4")
-    says("src/services/services.ts:1, the services a flow may use are Files, Git, not those of section 4: Sessions, Checks, Files, Git, EventLog, Hold, Questions")
+    says("src/services/services.ts:1, the services a flow may use are Files, Git, not those of section 4: Sessions, Checks, Files, Git, EventLog, Hold")
     says("src/services/services.ts:1, the type of a flow does not name the services and nothing else")
   })
   it("the library's public surface holds nothing of Effect in its types", () => {

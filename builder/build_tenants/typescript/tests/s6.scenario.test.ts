@@ -120,9 +120,9 @@ describe("S6 A second graph, the registry and an inner workflow", () => {
       expect(after.some((e) => e.event === "commit made" && e.vector === v), v).toBe(true)
     }
     // The draft declares no check; the text, which the polish writes, does.
-    expect(after.some((e) => e.event === "check passed" && e.vector === "polish-draft")).toBe(true)
+    expect(after.some((e) => (e.event === "check run" && e.result === "yes") && e.vector === "polish-draft")).toBe(true)
     // The outer vector is closed by the checks of the nodes it writes, after its inner vectors.
-    const outer = after.findIndex((e) => e.event === "check passed" && e.vector === "make-text" && e.check === "the text says it follows the plan")
+    const outer = after.findIndex((e) => (e.event === "check run" && e.result === "yes") && e.vector === "make-text" && e.check === "the text says it follows the plan")
     const inner = after.findIndex((e) => e.event === "vector closed" && e.vector === "polish-draft")
     expect(outer).toBeGreaterThan(inner)
   })

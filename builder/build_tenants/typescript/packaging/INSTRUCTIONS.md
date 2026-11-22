@@ -138,18 +138,32 @@ the work while it is under way. Only one run works on a ticket at a time.
 
 ## Answer a question
 
-When a run waits, it prints the question, and keeps it in
-`.stdo-builder/local/question.md`. It says what is being decided, the files it
-rests on, and what follows from each answer. Read the files it names, then:
+When a run waits, it prints the question as it ends; `stdo-builder show` gives
+it again. No file keeps it. It says what is being decided, the files it rests
+on, and what follows from each answer. Read the files it names, then:
 
 ```
 stdo-builder answer <workspace> yes
 stdo-builder answer <workspace> no --reason "<why>"
+stdo-builder answer <workspace> no --reason "<why>" --ruling "<what binds>"
 ```
 
-Then start a run again. An answer stands for the files as they were when you
-gave it; if they change, you are asked again. An answer given after the files
-changed since the question is refused: start a run, and you are asked again.
+A no comes with your reason. With either answer you may give a ruling: it binds
+every later session on the ticket. Then start a run again. An answer stands for
+the files as they were when you gave it; if they change, you are asked again.
+An answer given after the files changed since the question is refused: start a
+run, and you are asked again.
+
+## What the ticket holds
+
+The ticket is the work order. Your words are yours; the induction's session adds
+the triage and the term. As the work goes on, the framework adds lines that
+start `- framework: `: the checklist of what has been delivered, each yes or no
+of an evaluation or of yours, with your reason, and each ruling, each with the
+commit it was given on. Those lines are the framework's part. It names findings
+and what a session printed by path, and copies none of them. Editing your part
+of an active ticket has it inducted again; an edit of the framework's part is
+read as it stands.
 
 ## See where the work stands
 
@@ -160,11 +174,14 @@ stdo-builder show <workspace>
 For each ticket: its lane, and for an active one what it waits on (your
 answer, to be inducted, held up at a step and why, in build, or ready to merge);
 the parts of the product it changed, with how many lines; how its last run
-ended and the sessions it took. What an active ticket waits on is what the
-last run found, at the time it gives: `show` runs no check, so a change made
-since then shows once a run reads the workspace again. The event log is at
-`.stdo-builder/local/events.log`; it says what the framework did, and is never
-the proof of the work. The proof is the folder itself.
+ended and the sessions it took. Whether an active ticket waits on your answer
+or on its induction is read from the ticket; the rest is read from the event
+log. `show` says which it read, with when that was written, and runs no check,
+so a change made since then shows once a run reads the workspace again.
+Without the event log it says so, and for a ticket that waits on neither your
+answer nor its induction it says that a run finds what it waits on. The event
+log is at `.stdo-builder/local/events.log`; it says what the framework did,
+and is never the proof of the work. The proof is the folder itself.
 
 ## List the registry
 
@@ -315,8 +332,8 @@ exit code the command gives, what it prints, and the same result as data.
 - `ticket(workspace, words)`: write a ticket in your own words.
 - `run(workspace, { ticket, standIn })`: start a run. `ticket` names the
   ticket to work on; `standIn` is a fixtures folder, as `--stand-in` gives.
-- `answer(workspace, "yes" | "no", { reason, ticket })`: answer the question
-  a run waits on.
+- `answer(workspace, "yes" | "no", { reason, ruling, ticket })`: answer the
+  question a run waits on, with the reason of a no and a ruling.
 - `show(workspace)`: where the work stands.
 - `registry(workspace)`: list the registry.
 - `recordRelease(workspace)`: record the release that runs it as the one that

@@ -1,7 +1,7 @@
 /**
  * `stands`: where the work stands, in the graph's own names. For each ticket
- * on the board its lane and, if active, what it waits on, as the last reading
- * a run made of its checkout found it, with when that was (D170); the tickets
+ * on the board its lane and, if active, what it waits on, as its ticket shows
+ * or else as the event log shows, with when that was written (D204); the tickets
  * withdrawn; the assets each ticket changed; and, from one fold of the event
  * log, how each ticket's last run ended and its sessions, with the cost and
  * the calls each reported and their sums. A cost is given with its unit, and
@@ -22,12 +22,14 @@ import { next } from "./next.js"
 import { asksUser, isDone, passes, recordsOf, standsFor } from "./passes.js"
 import type { WellFormed } from "./well_formed.js"
 
+/** What an active ticket waits on, and what it was read from: the ticket, or the event log, with when that was written (D204). Without the log, the rest is what a run finds. */
 export type Waits =
-  | { readonly on: "answer"; readonly vector: string; readonly asset: string }
-  | { readonly on: "induction" }
-  | { readonly on: "held up"; readonly vector: string; readonly checks: readonly string[]; readonly found?: string }
-  | { readonly on: "work"; readonly vector: string }
-  | { readonly on: "merge" }
+  | { readonly on: "answer"; readonly vector: string; readonly asset: string; readonly question?: string; readonly from: "ticket"; readonly when?: string }
+  | { readonly on: "induction"; readonly from: "ticket" }
+  | { readonly on: "held up"; readonly vector: string; readonly checks: readonly string[]; readonly found?: string; readonly from: "log"; readonly when?: string }
+  | { readonly on: "work"; readonly vector: string; readonly from: "log"; readonly when?: string }
+  | { readonly on: "merge"; readonly from: "log"; readonly when?: string }
+  | { readonly on: "unknown" }
 
 export interface SessionSeen {
   readonly vector: string
@@ -55,7 +57,7 @@ export interface TicketRuns {
 }
 
 /** The running result of one fold of the log. The pass over the log is the event log's reader (C10). */
-export type LogFold = Map<string, { last?: { ending: string; why: string }; sessions: SessionSeen[]; attempts: Record<string, number> }>
+export type LogFold = Map<string, { last?: { ending: string; why: string; at?: string }; step?: { vector: string; failing: string[] }; sessions: SessionSeen[]; attempts: Record<string, number> }>
 
 export function startOfLog(): LogFold {
   return new Map()
@@ -68,8 +70,19 @@ export const logStep: Step<LogFold, LogEntry> = (fold, entry) => {
   const runs = fold.get(ticket) ?? { sessions: [], attempts: {} }
   fold.set(ticket, runs)
   if (entry.event === "run ended" && entry.ending !== undefined) {
-    runs.last = { ending: entry.ending, why: entry.why ?? "" }
+    runs.last = { ending: entry.ending, why: entry.why ?? "", ...(entry.at === undefined ? {} : { at: entry.at }) }
+  } else if ((entry.event === "check run" || entry.event === "check passed" || entry.event === "check did not pass") && entry.vector !== undefined && entry.check !== undefined) {
+    // The last step's vector, and the checks that did not say yes in it.
+    if (runs.step?.vector !== entry.vector) runs.step = { vector: entry.vector, failing: [] }
+    if (entry.result !== "yes" && !runs.step.failing.includes(entry.check)) runs.step.failing.push(entry.check)
+  } else if (entry.event === "verdict read" && entry.vector !== undefined) {
+    // A verdict that does not say yes is among what said no in the step (D204).
+    if (runs.step?.vector !== entry.vector) runs.step = { vector: entry.vector, failing: [] }
+    if (entry.result !== "yes" && !runs.step.failing.includes("verdict")) runs.step.failing.push("verdict")
+  } else if ((entry.event === "vector closed" || entry.event === "vector left open") && entry.vector !== undefined) {
+    if (runs.step?.vector !== entry.vector) runs.step = { vector: entry.vector, failing: [] }
   } else if (entry.event === "session started" && entry.vector !== undefined && entry.kind !== undefined) {
+    if (runs.step?.vector !== entry.vector) runs.step = { vector: entry.vector, failing: [] }
     runs.sessions.push({ vector: entry.vector, kind: entry.kind, ended: "under way", ...(entry.agent === undefined ? {} : { agent: entry.agent }) })
     if (entry.kind === "work") runs.attempts[entry.vector] = (runs.attempts[entry.vector] ?? 0) + 1
   } else if ((entry.event === "session returned" || entry.event === "session failed") && entry.vector !== undefined) {
@@ -89,11 +102,17 @@ export const logStep: Step<LogFold, LogEntry> = (fold, entry) => {
   return fold
 }
 
+/** What an active ticket shows, read from it alone (REQ-ALG-012, D204). */
+export interface TicketShows {
+  /** The vector whose work its checklist shows delivered for the user's decision with no answer of the user after it: the asset asked on, the question, and when it was asked. */
+  readonly asked?: { readonly vector: string; readonly asset: string; readonly question?: string; readonly when?: string }
+  /** Whether a confirmation of its induction in it stands (REQ-ALG-004), or it needs none. */
+  readonly inducted: boolean
+}
+
 export interface TicketView {
-  /** For an active ticket, its checkout as the last reading a run made found it. */
-  readonly snapshot?: Snapshot
-  /** When that reading was made (D170). */
-  readonly read?: string
+  /** For an active ticket with a checkout, what its ticket shows. */
+  readonly ticket?: TicketShows
   /** The files the ticket changed and how many lines of each: main against its branch, or what its merge brought. */
   readonly changes: readonly { readonly path: string; readonly lines: number }[]
 }
@@ -106,15 +125,15 @@ export interface StandsInput {
   readonly views: ReadonlyMap<string, TicketView>
   /** One fold of the event log, or undefined when the log was not found. */
   readonly log?: LogFold
+  /** Where what the checks of a vector last found is kept. */
+  readonly foundOf?: (vector: string) => string
 }
 
 export interface TicketStands {
   readonly name: string
   readonly lane: "backlog" | "active" | "done"
-  /** For an active ticket, what it waits on, as the last reading a run made of its checkout found it. */
+  /** For an active ticket, what it waits on, as the ticket or the event log shows it. */
   readonly waits?: Waits
-  /** When that reading was made: a run reads the checkout again (D170). */
-  readonly read?: string
   readonly changed: readonly { readonly asset: string; readonly lines: number }[]
   readonly runs?: TicketRuns
 }
@@ -126,38 +145,6 @@ export interface Standing {
   readonly withdrawn: readonly string[]
   readonly log: "found" | "not found"
 }
-
-interface Here {
-  readonly graph: WellFormed
-  readonly snapshot: Snapshot
-  readonly vector: Vector | undefined
-  /** The vector the user is asked on, if any. */
-  readonly asked: Vector | undefined
-}
-
-/**
- * The vector the user is asked on: the one `next` gives, where it asks; or,
- * where its graph function runs inner workflows in its place, the one asked on
- * within them, in the order a run steps on them (REQ-FLOW-005 step 2).
- */
-export function asking(graph: WellFormed, snapshot: Snapshot, within: Workflow = graph.graph): Vector | undefined {
-  const v = next(graph, snapshot, within)
-  if (v === undefined) return undefined
-  if (asksUser(graph, v, snapshot)) return v
-  for (const part of inPlace(v.function, graph.registry)) {
-    if (part.term !== "workflow") continue
-    const inner = asking(graph, snapshot, part)
-    if (inner !== undefined) return inner
-  }
-  return undefined
-}
-
-/** The checks of the vector the reading did that do not say yes (`isDone`). */
-const saidNo = (graph: WellFormed, vector: Vector, snapshot: Snapshot): readonly string[] =>
-  passes(graph, vector, snapshot).outcomes.flatMap((o) => (o.source === "check" && isDone(o) && o.result !== "yes" ? [o.name] : []))
-
-/** A verdict holds the ticket up where it says no, or that the evaluation cannot judge (D90). */
-const heldBy = (verdict: Given | undefined): boolean => verdict?.says === "no" || verdict?.says === "cannot"
 
 /** A cost as reported, where it is a plain number: text that reads as a finite number (D91). An older cost such as `0.40 USD` is none. */
 function plainNumber(cost: string | undefined): number | undefined {
@@ -190,35 +177,25 @@ function spent(sessions: readonly SessionSeen[]): { readonly cost?: string; read
   }
 }
 
-const waitRules: readonly Rule<Here, Waits>[] = [
-  {
-    holds: ({ asked }) => asked !== undefined,
-    gives: ({ graph, asked }) => ({ on: "answer", vector: asked?.name ?? "", asset: asked === undefined ? "" : asked.first === true ? TICKET : recordsOf(graph, asked, "decision").join(", ") })
-  },
-  { holds: ({ vector }) => vector?.first === true, gives: () => ({ on: "induction" }) },
-  {
-    holds: ({ graph, vector, snapshot }) => {
-      if (vector === undefined) return false
-      return saidNo(graph, vector, snapshot).length > 0 || heldBy(standsFor(graph, vector, "evaluation", snapshot))
-    },
-    gives: ({ graph, vector, snapshot }): Waits => {
-      const facts = factsOf(snapshot, vector?.name ?? "")
-      const checks = vector === undefined ? [] : [...saidNo(graph, vector, snapshot)]
-      if (vector !== undefined && heldBy(standsFor(graph, vector, "evaluation", snapshot))) checks.push("verdict")
-      const held = { on: "held up", vector: vector?.name ?? "", checks } as const
-      return facts.found === undefined ? held : { ...held, found: facts.found }
-    }
-  },
-  { holds: ({ vector }) => vector !== undefined, gives: ({ vector }) => ({ on: "work", vector: vector?.name ?? "" }) },
-  { holds: ({ graph, snapshot }) => done(graph, snapshot).done === "yes", gives: () => ({ on: "merge" }) }
-]
-
-function waitsOf(graph: WellFormed, snapshot: Snapshot): Waits {
-  return firstMatch(waitRules, { graph, snapshot, vector: next(graph, snapshot), asked: asking(graph, snapshot) }, ({ graph, snapshot }): Waits => {
-    const d = done(graph, snapshot)
-    const first = d.done === "no" ? d.saysNo[0] : undefined
-    return { on: "held up", vector: first?.vector ?? "", checks: first?.outcomes.map((o) => o.name) ?? [] }
-  })
+/**
+ * What an active ticket waits on: the user's answer, or its induction, as the
+ * ticket shows; otherwise as the event log shows the last run on it: held up
+ * where it ended stopped, to be merged where it ended done, and otherwise in
+ * build at the vector of its last step. Without the log, what a run finds.
+ */
+function waitsOf(shows: TicketShows | undefined, runs: LogFold extends Map<string, infer R> ? R | undefined : never, logFound: boolean, foundOf: ((vector: string) => string) | undefined): Waits {
+  if (shows?.asked !== undefined) {
+    const a = shows.asked
+    return { on: "answer", vector: a.vector, asset: a.asset, from: "ticket", ...(a.question === undefined ? {} : { question: a.question }), ...(a.when === undefined ? {} : { when: a.when }) }
+  }
+  if (shows !== undefined && !shows.inducted) return { on: "induction", from: "ticket" }
+  const step = runs?.step
+  const last = runs?.last
+  const when = last?.at === undefined ? {} : { when: last.at }
+  if (!logFound || step === undefined) return { on: "unknown" }
+  if (last?.ending === "stopped") return { on: "held up", vector: step.vector, checks: step.failing, ...(foundOf === undefined ? {} : { found: foundOf(step.vector) }), from: "log", ...when }
+  if (last?.ending === "done") return { on: "merge", from: "log", ...when }
+  return { on: "work", vector: step.vector, from: "log", ...when }
 }
 
 export function stands(input: StandsInput): Standing {
@@ -238,7 +215,7 @@ export function stands(input: StandsInput): Standing {
       tickets.push({
         name: t.name,
         lane,
-        ...(lane === "active" && view?.snapshot !== undefined ? { waits: waitsOf(input.graph, view.snapshot), ...(view.read === undefined ? {} : { read: view.read }) } : {}),
+        ...(lane === "active" ? { waits: waitsOf(view?.ticket, input.log?.get(t.name), input.log !== undefined, input.foundOf) } : {}),
         changed,
         ...(runs === undefined ? {} : { runs: { ...(runs.last === undefined ? {} : { last: runs.last }), sessions: runs.sessions.map(given), attempts: runs.attempts, ...spent(runs.sessions) } })
       })

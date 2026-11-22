@@ -30,9 +30,7 @@ export interface FrameworkPlaces {
   readonly settings: string
   readonly graph: string
   readonly registry: string
-  /** Where the user's answers are kept. */
-  readonly answers: string
-  /** The framework's own files that git holds: the identities each verdict and answer was given on, its ignore file and the reference-frame basis. */
+  /** The framework's own files that git holds: its ignore file and the reference-frame basis. */
   readonly own: readonly string[]
   /** The three ticket lanes. */
   readonly lanes: readonly string[]
@@ -79,7 +77,7 @@ export function guarded(
     .flatMap(pathsOf)
   const verdicts = vectorsOf(graph.graph, graph.registry).flatMap((v) => (v.evaluation === undefined ? [] : [v.evaluation.verdict]))
   return {
-    fixed: [places.definition, places.settings, places.graph, places.registry, places.answers, ...places.own, ...assets, ...verdicts],
+    fixed: [places.definition, places.settings, places.graph, places.registry, ...places.own, ...assets, ...verdicts],
     free: onMain ? [] : kind === "work" ? [TOP_IGNORE] : vector.evaluation === undefined ? [] : [vector.evaluation.findings, vector.evaluation.verdict]
   }
 }
@@ -88,6 +86,9 @@ export function guarded(
 export function apart(graph: WellFormed, places: FrameworkPlaces): readonly string[] {
   return [places.folder, ...vectorsOf(graph.graph, graph.registry).flatMap((v) => guarded(graph, v, "evaluation", places).free)]
 }
+
+/** The key of the framework's part of the branch's ticket, beside the ticket's path, under which a snapshot holds the identity of that part alone (D202). */
+export const PART = "#framework"
 
 export function trespass(s: Session): readonly string[] {
   const { graph, vector, kind, places } = s
@@ -101,5 +102,6 @@ export function trespass(s: Session): readonly string[] {
     !free.some((place) => covers(place, path)) && (tickets.has(path) || fixed.some((place) => covers(place, path)))
   const only = (m: ReadonlyMap<string, string>): ReadonlyMap<string, string> =>
     new Map([...m].filter(([path]) => isProtected(path)))
-  return paths(difference(only(s.start), only(s.end)))
+  // Where the framework's part of the branch's ticket differs, the ticket is returned (REQ-ALG-008).
+  return [...new Set(paths(difference(only(s.start), only(s.end))).map((path) => (path.endsWith(PART) ? path.slice(0, -PART.length) : path)))]
 }

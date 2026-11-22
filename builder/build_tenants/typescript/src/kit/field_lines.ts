@@ -25,6 +25,14 @@ export function fieldsOf(written: string): ReadonlyMap<string, string> {
 const FIELD = /^(?:- )?([a-z_]+): *(.*?)\s*$/
 
 /** The text without any line `fieldsOf` reads as the field `name`; every other line as it is. */
+/** Every value of the field `name`, in the order its lines are written. */
+export function valuesOf(written: string, name: string): readonly string[] {
+  return written.split("\n").flatMap((line) => {
+    const m = FIELD.exec(line)
+    return m?.[1] === name ? [m[2] ?? ""] : []
+  })
+}
+
 export function withoutField(written: string, name: string): string {
   return written.split("\n").filter((line) => FIELD.exec(line)?.[1] !== name).join("\n")
 }

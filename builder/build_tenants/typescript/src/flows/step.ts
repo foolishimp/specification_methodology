@@ -16,19 +16,22 @@
  * checkout when it returns or fails, and the run keeps where it is for each
  * session that failed (D81). Where the vector declares an evaluation, its
  * asset is there (D97) and each check of the nodes it writes says yes (D173), and its verdict
- * does not stand, or says that it cannot judge, a new session makes it, and
- * the framework writes the identities the verdict was given on, at each node
- * the vector writes that an evaluation accepts, for that node, what it
- * declares and the nodes it depends on (D164, D168).
+ * does not stand, or says that it cannot judge, a new session makes it. A
+ * yes or a no is committed, and the framework then adds a `resolved
+ * evaluation` line to the ticket at each node the vector writes that an
+ * evaluation accepts, on the commit that holds what the verdict judged
+ * (D164, D203).
  * A verdict that says it cannot judge stops the run, which names where the
  * findings are (D90). Then `passes` is asked and
  * what the checks found is written; where a decision is declared and no answer
  * stands, the user is asked. The result is committed whether or not the
  * vector closed (C13), and the event log is added to.
  *
- * The record of the reading is kept bound to a stretch when the packet of a
- * session bound to it is written, so the next reading holds what that session
- * left as its own, whether it returned, failed or was killed (D165).
+ * Before a working session bound to a stretch starts, `session` adds a
+ * `bound` line to the ticket's checklist and commits it. The next reading
+ * finds the binding from that line (`boundNow`, `gather.ts`), and holds what
+ * that session left as its own, whether it returned, failed or was killed
+ * (D204).
  *
  * Where the vector's graph function is not a single session, its inner terms
  * are run in its place, in the order written (C5): a session is a working
@@ -51,32 +54,33 @@
  * ends the run as stopped, naming the vector of the state it carries, or
  * refused where that state names none. Every entry names the run.
  *
- * @uses C1 C2 C3 C4 C5 C6 C9 C12 C13 C14 C16 C17 H1
+ * @uses C1 C2 C3 C4 C5 C6 C9 C12 C13 C14 C16 C17 H1 H6
  * @is REQ-FLOW-001 REQ-FLOW-005 REQ-FLOW-006 REQ-FLOW-007 REQ-ALG-007 REQ-ALG-008 REQ-GRAPH-006 REQ-PARAM-003 REQ-METHOD-006
  */
 import { ATTEMPTS, MINUTES, type Vector, type Workflow } from "../graph/terms.js"
 import { inPlace } from "../graph/walk.js"
 import { brief, lines, type Basis, type Release } from "../algorithms/brief.js"
-import { ASKED, type Snapshot } from "../algorithms/facts.js"
+import { ASKED, type Given, type Recorded, type Snapshot, type TicketLine } from "../algorithms/facts.js"
 import { changed } from "../algorithms/open.js"
 import { next } from "../algorithms/next.js"
 import { asksUser, cannotRun, identitiesAt, isDone, overturned, passes, recordsOf, standsFor, type Outcome } from "../algorithms/passes.js"
 import { again } from "../algorithms/progress.js"
-import { trespass } from "../algorithms/trespass.js"
+import { PART, trespass } from "../algorithms/trespass.js"
 import { placedOf, type Reason } from "../algorithms/well_formed.js"
 import { within } from "../kit/bounded_loop.js"
 import { decide, each, end, outcome, repeat, sequence, using, type Round } from "../kit/calculus.js"
 import { now as clock } from "../kit/clock.js"
 import { Files } from "../services/files.js"
-import { Questions } from "../services/questions.js"
+import { Git } from "../services/git.js"
 import { Sessions } from "../services/sessions.js"
 import type { Flow, Services } from "../services/services.js"
-import { write } from "../kit/lossless_encoding.js"
+import { read } from "../kit/lossless_encoding.js"
+import { withPath } from "../kit/path_in_command.js"
 import { committed } from "./commit.js"
 import { logOf, note } from "./events.js"
 import { gather, givenOn, identitiesIn, type Here } from "./gather.js"
 import { questionFor } from "./question.js"
-import { agentFor, at, checkoutPlace, foundPath, frameworkPlaces, givenPath, GivenShape, keep, PLACES, printedPath, reported, seenFrom, watchedPlaces, type Builder, type BuilderRecord, type Fault, type Workspace } from "./workspace.js"
+import { addLines, agentFor, at, checkoutPlace, foundPath, frameworkPlaces, frameworkPart, PLACES, VerdictShape, printedPath, reported, seenFrom, watchedPlaces, type Builder, type BuilderRecord, type Fault, type Workspace } from "./workspace.js"
 
 /** How a run ends: in exactly one of four ways (REQ-FLOW-003). */
 export type Ending =
@@ -205,8 +209,13 @@ const heldNow = (ws: Workspace, here: Here): Flow<Held, Fault> => {
   const watched = watchedPlaces(ws)
   const filesIn = (folder: string): Flow<ReadonlyMap<string, string>, Fault> =>
     decide(identitiesIn(folder, watched), (t) => end(new Map(t.files.map((f) => [f, t.identities.get(f) ?? ""]))))
+  // The framework's lines of the branch's ticket are compared on their own, so the first vector's session, which may change the ticket, may not change them (REQ-ALG-008).
+  const part: Flow<readonly (readonly [string, string])[], Fault> = here.ticket === undefined ? end([]) : using(Files, (files) =>
+    decide(files.read(at(here.folder, here.ticket ?? "")), (written) =>
+      using(Git, (git) => decide(git.identityOfText(here.folder, frameworkPart(written ?? "")), (id) => end([[`${here.ticket ?? ""}${PART}`, id] as const])))))
   return decide(filesIn(here.folder), (checkout) =>
-    decide(here.folder === ws.root ? end(new Map<string, string>()) : filesIn(ws.root), (main) => end({ checkout, main })))
+    decide(part, (framework) =>
+      decide(here.folder === ws.root ? end(new Map<string, string>()) : filesIn(ws.root), (main) => end({ checkout: new Map([...checkout, ...framework]), main }))))
 }
 
 /** The protected files a session changed: in the ticket's checkout, and in main's own folder. */
@@ -246,11 +255,11 @@ const session = (on: On, v: Vector, kind: "work" | "evaluation", s: Snapshot, st
   const verdict = kind === "evaluation" && v.evaluation !== undefined ? at(here.folder, v.evaluation.verdict) : undefined
   const printed = printedPath(v.name, kind)
   const kept = seenFrom(here.folder === ws.root ? undefined : ticket, printed, ws.within)
-  // A working session on a stretch holds the binding until a reading judges what it left (D165).
+  // A working session on a stretch is bound to it by a line of the checklist, committed before the session starts (REQ-FLOW-004, D204).
   const stretch = kind === "work" && v.first === true && s.ticket !== "simplest" ? s.ticket.inducting : undefined
-  const binding: Flow<void, Fault> = stretch === undefined || s.ticket === "simplest" || here.ticket === undefined
+  const binding: Flow<unknown, Fault> = stretch === undefined || s.ticket === "simplest" || here.ticket === undefined
     ? end(undefined)
-    : keep(here.folder, { ...s, ticket: { ...s.ticket, inducting: { enters: stretch.enters, ends: stretch.ends, bound: true } } })
+    : recorded(on, v, "a session is bound to a stretch", (commit) => [{ line: "bound", vector: v.name, enters: stretch.enters, ends: stretch.ends, commit }])
   return using(Files, (files) =>
     using(Sessions, (sessions) => {
       const named = sessions.agentOf(agent.name)
@@ -258,7 +267,9 @@ const session = (on: On, v: Vector, kind: "work" | "evaluation", s: Snapshot, st
       return sequence(
         files.write(at(here.folder, briefFile), `${lines(b).join("\n")}\n`),
         binding,
-        note(ws.root, { event: "session started", run, ticket, vector: v.name, kind, agent: named, path: briefFile }),
+        // The agent's command as it is run, and the commit the session starts from (REQ-FLOW-007).
+        using(Git, (git) => decide(git.tipOf(here.folder, here.line), (from) =>
+          note(ws.root, { event: "session started", run, ticket, vector: v.name, kind, agent: named, path: briefFile, command: withPath(agent.command, at(here.folder, briefFile)), ...(from === undefined ? {} : { commit: from }) }))),
         decide(heldNow(ws, here), (before) =>
           decide(stamp, (stampBefore) =>
             decide(sessions.start({ vector: v.name, kind, checkout: here.folder, brief: b, briefPath: at(here.folder, briefFile), agent, minutes: v.minutes ?? MINUTES }), (ended) => {
@@ -269,8 +280,8 @@ const session = (on: On, v: Vector, kind: "work" | "evaluation", s: Snapshot, st
               const rest: Flow<Ran, Fault> = decide(stamp, (stampAfter) =>
                 decide(heldNow(ws, here), (after) => {
                   const said = ended.ended === "failed"
-                    ? note(ws.root, { event: "session failed", run, ticket, vector: v.name, kind, agent: named, seconds: ended.seconds, why: ended.why, ...spent })
-                    : note(ws.root, { event: "session returned", run, ticket, vector: v.name, kind, agent: named, seconds: ended.seconds, ...spent })
+                    ? note(ws.root, { event: "session failed", run, ticket, vector: v.name, kind, agent: named, seconds: ended.seconds, why: ended.why, printed, ...spent })
+                    : note(ws.root, { event: "session returned", run, ticket, vector: v.name, kind, agent: named, seconds: ended.seconds, printed, ...spent })
                   const asked = { graph: ws.graph, vector: v, kind, places: frameworkPlaces(ws), ...(here.ticket === undefined ? {} : { ticket: here.ticket }) }
                   const trespassed: Trespassed = {
                     checkout: trespass({ ...asked, start: before.checkout, end: after.checkout }),
@@ -299,6 +310,29 @@ const session = (on: On, v: Vector, kind: "work" | "evaluation", s: Snapshot, st
 const commitStep = (on: On, v: Vector, how: string): Flow<void, Fault> =>
   decide(committed({ folder: on.here.folder, line: on.here.line }, `step ${v.name}: ${how}`), (commit) =>
     commit === undefined ? end(undefined) : note(on.ws.root, { event: "commit made", run: on.run, ticket: on.ticket, vector: v.name, commit, why: `the result of the step: ${how}` }))
+
+/**
+ * Commits what the step left, then adds to the framework's part of the
+ * branch's ticket the lines that name that commit, and commits them: what a
+ * line names is committed before the line names it (REQ-FLOW-001, D202). It
+ * gives the commit the lines name.
+ */
+const recorded = (on: On, v: Vector, how: string, lines: (commit: string) => readonly TicketLine[]): Flow<string | undefined, Fault> => {
+  const { ws, here, run, ticket } = on
+  return sequence(
+    commitStep(on, v, how),
+    using(Git, (git) =>
+      decide(git.tipOf(here.folder, here.line), (tip): Flow<string | undefined, Fault> =>
+        tip === undefined || here.ticket === undefined
+          ? end(tip)
+          : sequence(
+            addLines(here.folder, here.ticket, lines(tip)),
+            decide(committed({ folder: here.folder, line: here.line }, `ticket ${ticket}: ${how}, at ${tip.slice(0, 12)}`, [here.ticket]), (commit) =>
+              commit === undefined ? end(undefined) : note(ws.root, { event: "commit made", run, ticket, vector: v.name, commit, why: `the framework's part of the ticket: ${how}` })),
+            end(tip)
+          )))
+  )
+}
 
 /** The step's end after a session that did not return as it should: what it did is committed, and the step ends. */
 const leftBy = (on: On, v: Vector, ran: Ran, state: RunState, session: "working session" | "evaluating session"): Flow<Stepped, Fault> | undefined => {
@@ -343,7 +377,7 @@ const working = (on: On, v: Vector, s: Snapshot, state: RunState): Flow<Stepped 
         return decide(steps(on, part, st), (inner) =>
           end("ended" in inner.traversed ? { leave: { end: { step: "ended", ending: inner.traversed.ended }, state: inner.state } } : { again: { i: i + 1, state: { ...inner.state, vector: v.name } } }))
       }
-      // Between parts, the checkout is read again; a change to the ticket stays that session's while the reading is bound (D165).
+      // Between parts, the checkout is read again; a change to the ticket stays that session's while the last `bound` line is not ended (D204).
       return decide(i === 0 ? end(s) : gather(on.ws, on.here), (now) =>
         decide(session(on, v, "work", now, st), ({ ran, state: after }): Flow<Round<Parts, Stepped | { readonly worked: RunState }>, Fault> => {
           const left = "limit" in ran && i === 0 ? end(stepped({ step: "stopped", why: ran.limit }, after)) : leftBy(on, v, ran, after, "working session")
@@ -358,14 +392,23 @@ const working = (on: On, v: Vector, s: Snapshot, state: RunState): Flow<Stepped 
  * The judging part of a step: what the checks found is written and logged, and the step ends by what `passes` says. `worked` says a working session
  * worked in the step; `before` is the step's first reading.
  */
-const judging = (on: On, v: Vector, state: RunState, worked: boolean, before: Snapshot): Flow<Stepped, Fault> => {
+const judging = (on: On, v: Vector, state: RunState, worked: boolean, before: Snapshot, cannot?: string): Flow<Stepped, Fault> => {
   const { ws, here, ticket, run } = on
-  return decide(gather(ws, here, v.name), (last): Flow<Stepped, Fault> => {
+  return decide(gather(ws, here, v.name), (read): Flow<Stepped, Fault> => {
+    // A verdict that says the evaluation cannot judge is no resolution: it gives cannot in the step that read it (REQ-ALG-004, D203).
+    const last: Snapshot = cannot === undefined ? read : {
+      ...read,
+      records: new Map<string, Recorded>([...(read.records ?? []), ...recordsOf(ws.graph, v, "evaluation").map((node) => [node, { ...read.records?.get(node), verdict: { says: "cannot", on: identitiesAt(ws.graph, node, read), at: cannot } satisfies Given }] as const)])
+    }
     const result = passes(ws.graph, v, last)
     const found = seenFrom(here.folder === ws.root ? undefined : ticket, foundPath(v.name), ws.within)
     const printed = seenFrom(here.folder === ws.root ? undefined : ticket, printedPath(v.name, "work"), ws.within)
     const closing = (how: string, event: "vector closed" | "vector left open", why: string, stepEnd: StepEnd): Flow<Stepped, Fault> =>
-      sequence(commitStep(on, v, how), note(ws.root, { event, run, ticket, vector: v.name, why }), end({ end: stepEnd, state }))
+      sequence(
+        // A vector that closes is delivered: the checklist names the commit that holds its work (REQ-FLOW-004).
+        event === "vector closed" ? recorded(on, v, how, (commit) => [{ line: "delivered", vector: v.name, commit }]) : commitStep(on, v, how),
+        note(ws.root, { event, run, ticket, vector: v.name, why }),
+        end({ end: stepEnd, state }))
     const done = result.outcomes.filter(isDone) // a check not done is neither logged as run nor failing (CALCULUS L3)
     const failing = done.filter((o) => o.source !== "answer" && o.result !== "yes")
     const findings = seenFrom(here.folder === ws.root ? undefined : ticket, v.evaluation?.findings ?? "", ws.within)
@@ -378,23 +421,22 @@ const judging = (on: On, v: Vector, state: RunState, worked: boolean, before: Sn
       ? closing("closed", "vector closed", "its checks pass on the checkout as it is", { step: "closed" })
       : asksUser(ws.graph, v, last)
       ? using(Files, (files) =>
-        using(Questions, (questions) =>
           decide(here.ticket === undefined ? end(undefined) : files.read(at(here.folder, here.ticket)), (text) => {
             // Where the user's change left a ticket the induction's checks did not pass, the induction ran again, and the question says so (REQ-FLOW-004).
             const told = worked && v.first === true ? overturned(ws.graph, before) : undefined
             const question = questionFor(ws, v, last, text ?? "", here.folder === ws.root ? undefined : ticket, told)
+            // The question is given in the run's ending, and no file holds it; the checklist shows the work delivered for the user's decision (REQ-FLOW-006).
             return sequence(
-              questions.ask(at(ws.root, PLACES.question), `${question}\n`),
-              commitStep(on, v, "the user is asked"),
-              note(ws.root, { event: "user asked", run, ticket, vector: v.name, path: PLACES.question }),
+              recorded(on, v, "the user is asked", (commit) => [{ line: "delivered", vector: v.name, commit, decision: true, when: clock().written }]),
+              note(ws.root, { event: "user asked", run, ticket, vector: v.name }),
               end({ end: { step: "asks" as const, question }, state })
             )
-          })))
+          }))
       : closing("left open", "vector left open", failing.map((o) => o.name).join(", "), { step: "open", failing, found, ...(worked ? { printed } : {}) })
     return sequence(
       using(Files, (files) => files.write(at(here.folder, foundPath(v.name)), foundText(v, last, result.outcomes))),
       each(done.filter((o) => o.source === "check"), (o) =>
-        note(ws.root, { event: o.result === "yes" ? "check passed" : "check did not pass", run, ticket, vector: v.name, check: o.name, result: o.result })),
+        note(ws.root, { event: "check run", run, ticket, vector: v.name, check: o.name, result: o.result, ...(last.checks?.get(o.name)?.seconds === undefined ? {} : { seconds: last.checks.get(o.name)?.seconds ?? 0 }) })),
       judged
     )
   })
@@ -416,15 +458,22 @@ const evaluating = (on: On, v: Vector, first: Snapshot, wrote: boolean, state: R
     !assetThere(ws, v, now) || !checked(now) ? judging(on, v, state, wrote, first) : decide(session(on, v, "evaluation", now, state), ({ ran, state: after }): Flow<Stepped, Fault> => {
       const left = leftBy(on, v, ran, after, "evaluating session")
       if (left !== undefined) return left
-      // A verdict stands only for content this session judged: where it wrote none, the one that was there keeps the identities it was given on.
+      // A verdict stands only for content this session judged: where it wrote none, no resolution is added, and the last one in the ticket stays on the commit it names (D203).
       // It is given at each node the vector writes that an evaluation accepts, for that node, what it declares and the nodes it depends on, so that it is read alike whoever wrote the node (D164, D168).
-      const given: Flow<unknown, Fault> = "returned" in ran && ran.wroteVerdict
-        ? decide(givenOn(ws, here), (judged) =>
-          using(Files, (files) =>
-            each(recordsOf(ws.graph, v, "evaluation"), (node) =>
-              files.write(at(here.folder, givenPath(node)), write(GivenShape, { verdict: evaluation.verdict, on: Object.fromEntries(identitiesAt(ws.graph, node, judged)) })))))
-        : note(ws.root, { event: "verdict not written", run, ticket, vector: v.name, path: evaluation.verdict, why: "the evaluating session wrote no verdict, so none stands for the content as it is now" })
-      return keeping(after, sequence(given, judging(on, v, after, wrote, first)))
+      // A yes or a no is the evaluation's resolution, added to the ticket with the commit that holds what it judged (REQ-FLOW-005 step 4, D203).
+      const given: Flow<string | undefined, Fault> = "returned" in ran && ran.wroteVerdict
+        ? using(Files, (files) =>
+          decide(files.read(at(here.folder, evaluation.verdict)), (text): Flow<string | undefined, Fault> => {
+            const got = text === undefined ? undefined : read(VerdictShape, text)
+            const says = got === undefined || "refused" in got ? undefined : got.value.verdict
+            const seen = note(ws.root, { event: "verdict read", run, ticket, vector: v.name, result: says ?? "not readable", path: evaluation.verdict, findings: evaluation.findings })
+            if (says === "cannot") return sequence(seen, end(evaluation.verdict))
+            if (says === undefined) return sequence(seen, end(undefined))
+            return sequence(seen, recorded(on, v, "the evaluation judged", (commit) =>
+              recordsOf(ws.graph, v, "evaluation").map((node): TicketLine => ({ line: "resolved", by: "evaluation", says, at: node, commit, verdict: evaluation.verdict, findings: evaluation.findings }))), end(undefined))
+          }))
+        : sequence(note(ws.root, { event: "verdict not written", run, ticket, vector: v.name, path: evaluation.verdict, why: "the evaluating session wrote no verdict, so none stands for the content as it is now" }), end(undefined))
+      return keeping(after, decide(given, (cannot) => judging(on, v, after, wrote, first, cannot)))
     }))
 }
 

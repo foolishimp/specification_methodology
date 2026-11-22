@@ -62,10 +62,13 @@ rails 2 and 5.
 
 The product is installed from a release, by one command. The release holds the
 product's instructions for users: how to install it, set up a governed
-product, write a ticket, start a run, give an answer, see where the work
-stands and record the release that builds a product. They say where a product
-may be set up, and what the framework does in a larger git repository that the
-workspace lies inside (REQ-FLOW-001). They assume no knowledge of the
+product, write a ticket, start a run, give an answer, with the reason of a no
+and a ruling, see where the work stands and record the release that builds a
+product. They say where a product may be set up, and what the framework does
+in a larger git repository that the workspace lies inside (REQ-FLOW-001). They
+say where the user reads a question: in the run's ending, and in what `show`
+gives. They say what the ticket holds as the work goes on, and which part of
+it is the framework's (REQ-FLOW-004). They assume no knowledge of the
 framework's source.
 
 Acceptance:
@@ -73,8 +76,8 @@ Acceptance:
 - A person who has only the instructions installs the product and completes
   scenario S1.
 
-From: goals, "First build"; intent, outcome 5; the user, in ticket
-261123-001543-eae1.
+From: goals, "First build"; intent, outcome 5; the user, in tickets
+261123-001543-eae1 and 261123-021212-4e94.
 
 ### REQ-INTERFACE-004 The product is released as its sibling products are
 

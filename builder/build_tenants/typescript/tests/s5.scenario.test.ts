@@ -37,7 +37,7 @@ describe("S5 A step that does not close", () => {
   it("the code step was attempted twice and failed the same checks", () => {
     const attempts = log.filter((e) => e.event === "session started" && e.vector === "write-build" && e.kind === "work")
     expect(attempts).toHaveLength(2)
-    const failed = log.filter((e) => e.event === "check did not pass" && e.vector === "write-build").map((e) => e.check)
+    const failed = log.filter((e) => (e.event === "check run" && e.result !== "yes") && e.vector === "write-build").map((e) => e.check)
     expect(failed).toEqual(["the tests pass", "the tests pass"])
   })
 
@@ -57,7 +57,9 @@ describe("S5 A step that does not close", () => {
 
   it("no session wrote a ticket", () => {
     const placed = readFileSync(join(S1_FIXTURES, "induct-ticket", "work", "append"), "utf8")
-    expect(ws.read(".stdo-builder", "local", "checkouts", ticket, ".ai-workspace", "tickets", "active", `${ticket}.md`)).toBe(`${S1_TICKET}\n${placed}`)
+    // The framework's part of the ticket is the framework's (REQ-FLOW-001, REQ-FLOW-004); the rest is the user's words and the induction's.
+    const written = ws.read(".stdo-builder", "local", "checkouts", ticket, ".ai-workspace", "tickets", "active", `${ticket}.md`)
+    expect((written ?? "").split("\n").filter((l) => !l.startsWith("- framework: ")).join("\n")).toBe(`${S1_TICKET}\n${placed}`)
     const tickets = ws.git(["-C", ws.checkout(ticket), "ls-files", ".ai-workspace"]).trim().split("\n")
     expect(tickets).toEqual([`.ai-workspace/tickets/active/${ticket}.md`])
   })

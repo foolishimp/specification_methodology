@@ -76,7 +76,7 @@ async function s1ToCode(cli: string, fixtures: string, others: readonly string[]
 }
 
 // S1's term is the specification and then the build: the tests are written and checked in the build's step (REQ-METHOD-006).
-const ofTheCheck = (c: Case, event: string): readonly LogEntry[] => c.log.filter((e) => e.event === event && e.vector === "write-build" && e.check === c.check)
+const ofTheCheck = (c: Case, passed: boolean): readonly LogEntry[] => c.log.filter((e) => e.event === "check run" && (e.result === "yes") === passed && e.vector === "write-build" && e.check === c.check)
 const vectorEvents = (c: Case, event: string): readonly LogEntry[] => c.log.filter((e) => e.event === event && e.vector === "write-build")
 
 let declared: Case
@@ -102,8 +102,8 @@ describe("a traced check leaves out another product's names (the ticket's item 5
   })
 
   it("declared to be another product's, the sample's names do not make the tests' check say no, and the build waits only for the user's answer", () => {
-    expect(ofTheCheck(declared, "check did not pass"), declared.last.out).toEqual([])
-    expect(ofTheCheck(declared, "check passed").length).toBeGreaterThan(0)
+    expect(ofTheCheck(declared, false), declared.last.out).toEqual([])
+    expect(ofTheCheck(declared, true).length).toBeGreaterThan(0)
     // The user is asked only when every other outcome of the build passes.
     expect(vectorEvents(declared, "user asked").length).toBeGreaterThan(0)
     expect(declared.last.code, declared.last.out).toBe(0)
@@ -111,7 +111,7 @@ describe("a traced check leaves out another product's names (the ticket's item 5
   })
 
   it("without the declaration, the sample's names leave the tests' vector open", () => {
-    const said = ofTheCheck(undeclared, "check did not pass")
+    const said = ofTheCheck(undeclared, false)
     expect(said.length, undeclared.last.out).toBeGreaterThan(0)
     expect(said.every((e) => e.result === "no")).toBe(true)
     expect(vectorEvents(undeclared, "vector left open").length).toBeGreaterThan(0)
@@ -120,7 +120,7 @@ describe("a traced check leaves out another product's names (the ticket's item 5
   })
 
   it("a check that declares a family the requirements have to be another product's cannot be run", () => {
-    const said = ofTheCheck(own, "check did not pass")
+    const said = ofTheCheck(own, false)
     expect(said.length, own.last.out).toBeGreaterThan(0)
     expect(said.every((e) => e.result === "cannot")).toBe(true)
     expect(vectorEvents(own, "vector closed")).toEqual([])

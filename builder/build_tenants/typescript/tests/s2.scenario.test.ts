@@ -6,12 +6,12 @@
  * starts a run.
  *
  * @uses C14 C5 C6
- * @is REQ-VERIFY-002 REQ-FLOW-003 REQ-FLOW-005 REQ-METHOD-006
+ * @is REQ-VERIFY-002 REQ-FLOW-003 REQ-FLOW-005 REQ-FLOW-007 REQ-METHOD-006
  */
 import { rmSync } from "node:fs"
 import { join } from "node:path"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
-import { answersOf, build, clean, gated, onMain, S1_ASKED, S1_ASSETS, s1ToRequirements, temporary, testsPass, until, Workspace, write, wroteAll, type LogEntry, type Said } from "./scenario_driver.js"
+import { answersOf, resolvedOnMain, build, clean, gated, onMain, S1_ASKED, S1_ASSETS, s1ToRequirements, temporary, testsPass, until, Workspace, write, wroteAll, type LogEntry, type Said } from "./scenario_driver.js"
 
 const MARKER = "build_tenants/main/code/MARKER"
 let ws: Workspace
@@ -51,6 +51,22 @@ describe("S2 Interrupt and resume", () => {
     expect(after.some((e) => e.event === "session started" && e.vector === "write-build" && e.kind === "evaluation")).toBe(true)
   })
 
+  it("REQ-FLOW-007: the log holds that the interrupted run was cut off, added by the run after it", () => {
+    const after = log.slice(killedAt)
+    const next = after.findIndex((e) => e.event === "run started")
+    expect(next, after.map((e) => e.event).join(", ")).toBeGreaterThanOrEqual(0)
+    const run = after[next]?.run
+    const cut = after.findIndex((e) => e.event === "run cut off")
+    expect(cut, after.map((e) => e.event).join(", ")).toBeGreaterThan(next)
+    expect(after[cut]?.ticket).toBe(ticket)
+    expect(after[cut]?.run).toBe(run)
+    // It is added before that run starts any session, and only once.
+    const firstSession = after.findIndex((e) => e.event === "session started")
+    expect(firstSession).toBeGreaterThan(cut)
+    expect(log.filter((e) => e.event === "run cut off")).toHaveLength(1)
+    expect(log.slice(0, killedAt).some((e) => e.event === "run cut off")).toBe(false)
+  })
+
   it("as S1: every question asked is one the graph declares", () => {
     expect(log.filter((e) => e.event === "user asked").map((e) => e.vector)).toEqual(S1_ASKED)
   })
@@ -65,7 +81,7 @@ describe("S2 Interrupt and resume", () => {
   it("as S1: the workspace holds every asset, tests and code that passes them, and the answers", () => {
     const files = onMain(ws)
     for (const path of S1_ASSETS) expect(files, path).toContain(path)
-    for (const path of answersOf(S1_ASKED)) expect(files).toContain(path)
+    for (const name of answersOf(S1_ASKED)) expect(resolvedOnMain(ws, name).length, name).toBeGreaterThan(0)
     expect(testsPass(ws)).toBe(true)
   })
 

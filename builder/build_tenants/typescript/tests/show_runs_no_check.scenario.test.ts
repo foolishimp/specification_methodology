@@ -3,11 +3,12 @@
  * waits for the user's answer on the code. The tests' run.sh, which the code's
  * check "the tests pass" runs, adds a line to a file outside the workspace each
  * time it is run. `show`, asked twice, leaves that file as the run left it,
- * changes no byte of the workspace, and says from what the last run found that
- * the ticket waits for the answer on the code: in those words, with when that
- * run read the workspace (BDR-03, D170). The driver then deletes the code in
- * the ticket's checkout; `show` still says what the last reading found, with
- * the same time, since it runs no check and reads no asset.
+ * changes no byte of the workspace, and says that the ticket waits for the
+ * answer on the code, as the ticket shows, with when the question was asked:
+ * the time of the ticket's line that delivers the code for the user's decision
+ * (BDR-03, D204). The driver then deletes the code in the ticket's checkout;
+ * `show` still says that, as the ticket shows, with the same time, since it
+ * runs no check and reads no asset.
  *
  * @uses C14 C5 C6
  * @is REQ-ALG-012
@@ -82,25 +83,25 @@ describe("show runs no check (QA-08)", () => {
     expect(changed).toEqual([])
   })
 
-  it("show says, from what the last run found, that the ticket waits for the answer on the code", () => {
+  it("show says, from the ticket, that the ticket waits for the answer on the code", () => {
     for (const s of shown) {
       expect(s.out).toContain(ticket)
       expect(s.out).toContain("waits for your answer on write-build")
     }
   })
 
-  /** When show says the last run read the workspace, from its line for the ticket. */
+  /** When show says the question was asked, as the ticket shows it, from its line for the ticket (REQ-ALG-012). */
   const readAt = (s: Said): string | undefined =>
-    new RegExp(`- ${ticket}: active, waits for your answer on write-build, as a run last found it at (\\S+); a run reads the workspace again`).exec(s.out)?.[1]
+    new RegExp(`- ${ticket}: active, waits for your answer on write-build, as the ticket shows \\(written at (\\S+)\\); a run reads the workspace again`).exec(s.out)?.[1]
 
-  it("BDR-03: show says in plain words that this is what a run last found, and when that run read the workspace", () => {
+  it("BDR-03: show says in plain words that this is what the ticket shows, and when the question was asked", () => {
     for (const s of shown) expect(readAt(s), s.out).toBeDefined()
     const at = readAt(shown[0] ?? deleted) ?? ""
     expect(Date.parse(at)).toBeGreaterThanOrEqual(Date.parse(runFrom))
     expect(Date.parse(at)).toBeLessThanOrEqual(Date.parse(runTo))
   })
 
-  it("BDR-03, REQ-ALG-012 acceptance 6: with the code deleted in the checkout, show still gives the last reading, at the same time", () => {
+  it("BDR-03, REQ-ALG-012 acceptance 6: with the code deleted in the checkout, show still gives that the ticket waits for the answer, as the ticket shows, with when it was asked", () => {
     expect(deleted.code, deleted.out).toBe(0)
     expect(readAt(deleted), deleted.out).toBe(readAt(shown[0] ?? deleted))
   })

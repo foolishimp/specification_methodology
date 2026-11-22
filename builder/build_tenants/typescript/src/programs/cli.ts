@@ -49,11 +49,13 @@ const answer = Command.make("answer", {
   workspace,
   says: Argument.Literals("answer", ["yes", "no"]),
   reason: Flag.String("reason").pipe(Flag.withDescription("Why, for an answer of no"), Flag.withDefault("")),
-  ticket: Flag.String("ticket").pipe(Flag.withDescription("The ticket the answer is for"), Flag.withDefault(""))
+  ticket: Flag.String("ticket").pipe(Flag.withDescription("The ticket the answer is for"), Flag.withDefault("")),
+  ruling: Flag.String("ruling").pipe(Flag.withDescription("A ruling that binds every later session of the ticket"), Flag.withDefault(""))
 }, (c) => {
   const reason = given(c.reason)
   const ticket = given(c.ticket)
-  return say(() => Library.answer(c.workspace, c.says, { ...(reason === undefined ? {} : { reason }), ...(ticket === undefined ? {} : { ticket }) }))
+  const ruling = given(c.ruling)
+  return say(() => Library.answer(c.workspace, c.says, { ...(reason === undefined ? {} : { reason }), ...(ticket === undefined ? {} : { ticket }), ...(ruling === undefined ? {} : { ruling }) }))
 })
 
 const show = Command.make("show", { workspace }, (c) => say(() => Library.show(c.workspace)))

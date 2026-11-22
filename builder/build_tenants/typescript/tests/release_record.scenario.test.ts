@@ -227,7 +227,7 @@ describe("REQ-FLOW-010 a run by another release than the one recorded, or with n
     }
   })
 
-  it("the command to record the release writes it in place of the record there was, changes nothing else, commits nothing and adds nothing to the log", () => {
+  it("the command to record the release writes it in place of the record there was, changes nothing else, commits nothing, and adds one entry to the log, the release recorded (REQ-FLOW-007)", () => {
     expect(recorded.code, recorded.out).toBe(0)
     expect(recorded.out).toContain(`The settings now record ${releaseWords(released.version, released.manifest_sha256)} as the one that builds this product, in place of no release of STDO Builder.`)
     expect(recorded.out).toContain("Nothing is committed")
@@ -235,7 +235,7 @@ describe("REQ-FLOW-010 a run by another release than the one recorded, or with n
     expect(diff).toEqual(['+  "builder": {', `+    "version": "${released.version}",`, `+    "manifest_sha256": "${released.manifest_sha256}"`, "+  },"])
     expect(settingsRecorded).toBe(settingsSetUp)
     expect(afterRecord.main).toBe(beforeRecord.main)
-    expect(afterRecord.entries).toBe(beforeRecord.entries)
+    expect(afterRecord.entries).toBe(beforeRecord.entries + 1)
     // Given again where the settings already record what is running, it changes nothing.
     expect(recordedAgain.code, recordedAgain.out).toBe(0)
     expect(recordedAgain.out).toContain("already record")
@@ -320,7 +320,8 @@ describe("REQ-FLOW-010 a run by another release than the one recorded, and the c
       `+    "manifest_sha256": "${second.manifest_sha256}"`
     ])
     expect(afterRecord.main).toBe(beforeRecord.main)
-    expect(afterRecord.entries).toBe(beforeRecord.entries)
+    // The log gains one entry, the release recorded (REQ-FLOW-007).
+    expect(afterRecord.entries).toBe(beforeRecord.entries + 1)
   })
 
   it("acceptance 3: after the user gives the command, a run by the release that gave it is not refused for its release, and commits the record as the user's change on main; a run by the first is now refused", () => {

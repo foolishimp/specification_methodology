@@ -77,6 +77,9 @@ export interface Said {
   readonly by: "evaluation" | "user"
   readonly says: "yes" | "no" | "cannot"
   readonly at?: string
+  /** The ticket that holds the resolution, and the commit it names (REQ-ALG-007, D204). */
+  readonly ticket?: string
+  readonly commit?: string
 }
 
 /** One thing a record was given on that differs now, with the identity git holds its content under as it was, by path where the asset has several; none for what git holds no content of. */
@@ -111,6 +114,8 @@ interface Shared {
   readonly frame?: Frame
   /** The branch's ticket, the only ticket a brief names. */
   readonly ticket?: Asset
+  /** The ticket holds a ruling of the user, which binds the session (REQ-FLOW-004). */
+  readonly ruled?: true
   readonly basis: Basis
   /** The places the session may write, and those it must not change (REQ-ALG-008). */
   readonly write: readonly string[]
@@ -208,7 +213,7 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
   // Where the findings of a verdict are kept: those of the evaluation that writes it there.
   const findingsOf = (verdict: Given): string | undefined => vectors.find((v) => v.evaluation !== undefined && v.evaluation.verdict === verdict.at)?.evaluation?.findings
   const saidOf = (by: Said["by"], g: Given | undefined, at: string | undefined): readonly Said[] =>
-    g === undefined ? [] : [{ by, says: g.says, ...(g.says === "yes" || at === undefined ? {} : { at }) }]
+    g === undefined ? [] : [{ by, says: g.says, ...(g.says === "yes" || at === undefined ? {} : { at }), ...(g.ticket === undefined ? {} : { ticket: g.ticket }), ...(g.commit === undefined ? {} : { commit: g.commit }) }]
   // What git holds a key's content under as it was: for the ticket its identity, for a node the identity at each of its paths that differs now (C1, C2); none for a declaration or the ticket without its term, which git keeps no content of.
   const wasOf = (key: string, id: string): Since["was"] => {
     if (key === TICKET) return [{ identity: id }]
@@ -232,7 +237,9 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
       ...(base === undefined ? {} : {
         since: since(graph, at, base.on, snapshot).map((key) => {
           const was = base.on.get(key)
-          return { name: key, was: was === undefined ? [] : wasOf(key, was) }
+          // The ticket as it was is read under the commit the resolution names, since git keeps no content of it without the framework's part (D203).
+          const shown = key === TICKET && base.commit !== undefined && snapshot.ticket !== "simplest" ? [{ identity: `${base.commit}:./${snapshot.ticket.path}` }] : undefined
+          return { name: key, was: shown ?? (was === undefined ? [] : wasOf(key, was)) }
         })
       })
     }
@@ -269,7 +276,7 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
       kind: "evaluation",
       ...shared,
       ...(frame === undefined ? {} : { frame }),
-      ...(ticket === undefined ? {} : { ticket: assetOf(TICKET) }),
+      ...(ticket === undefined ? {} : { ticket: assetOf(TICKET), ...(ticket.ruled === true ? { ruled: true as const } : {}) }),
       write: fenced.free,
       judge: judged.map((name) => assetOf(name)),
       against: against(graph, vector).map((name) => assetOf(name)),
@@ -297,7 +304,7 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
     kind: "work",
     ...shared,
     ...(frame === undefined ? {} : { frame }),
-    ...(ticket === undefined ? {} : { ticket: assetOf(TICKET) }),
+    ...(ticket === undefined ? {} : { ticket: assetOf(TICKET), ...(ticket.ruled === true ? { ruled: true as const } : {}) }),
     write: [...own, ...fenced.free],
     produce: produced.map((name) => assetOf(name)),
     rests: placedOf(graph, vector).rests.map((name) => assetOf(name)),
@@ -324,10 +331,13 @@ const GAP = {
 
 /** A node as it stands, in one line (D177). */
 const stood = (s: Stand): string => {
-  const said = s.said.map((r) =>
-    r.by === "evaluation"
+  const held = (r: Said): string => (r.commit === undefined ? "" : ` (in the ticket ${r.ticket ?? ""} on the commit ${r.commit})`)
+  const said = s.said.map((r) => sayOf(r).replace(" to it", ` to it${held(r)}`))
+  function sayOf(r: Said): string {
+    return r.by === "evaluation"
       ? r.says === "yes" ? "the evaluation said yes to it" : r.says === "no" ? `the evaluation said no to it${r.at === undefined ? "" : `, with its findings at ${r.at}`}` : `the evaluation could not judge it${r.at === undefined ? "" : `, with why at ${r.at}`}`
-      : r.says === "yes" ? "the user said yes to it" : `the user said no to it${r.at === undefined ? "" : `, with the reason at ${r.at}`}`)
+      : r.says === "yes" ? "the user said yes to it" : `the user said no to it${r.at === undefined ? "" : `, with the reason at ${r.at}`}`
+  }
   const was = (c: Since): string => c.was.length === 0
     ? c.name
     : `${c.name} (${c.was.map((w) => `${w.path === undefined ? "" : `at ${w.path} `}as it was: \`git show ${w.identity}\``).join("; ")})`
@@ -351,7 +361,8 @@ export function lines(b: Brief): readonly string[] {
   const { places, release, limits } = b.basis
   const work = b.kind === "work" ? b : undefined
   const frame = b.frame === undefined ? "- frame: none declared in the graph for this session." : `- frame: ${b.frame.name}, revision ${b.frame.revision}.`
-  const ticket = b.ticket === undefined ? [] : [`- ticket: ${b.ticket.place}`]
+  // The ticket is the context the session starts from, and its rulings bind the session; the packet names them and copies no line of either (REQ-ALG-007).
+  const ticket = b.ticket === undefined ? [] : [`- ticket: ${b.ticket.place}, the context this session starts from${b.ruled === true ? "; the rulings in it bind this session" : ""}.`]
   const stands = b.stands.map(stood)
   // A frame that names no term of the method gets the release by its identity alone (D104). Where it names terms
   // and the release could not be found on this machine, the packet says so and points to no section of it (D100).

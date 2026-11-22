@@ -39,6 +39,11 @@ export interface Said {
 }
 
 export interface LogEntry {
+  readonly release?: string
+  readonly command?: readonly string[]
+  readonly printed?: string
+  readonly findings?: string
+  readonly seconds?: number
   readonly at: string
   readonly event: string
   readonly run?: string
@@ -363,10 +368,18 @@ export async function s1ToRequirements(ws: Workspace, fixtures: string): Promise
 /** The answers the user gave in S1, by vector: the induction, and the steps S1's term names (REQ-METHOD-006). */
 export const S1_ASKED = ["induct-ticket", "write-specification", "write-build"]
 
-/** Where the user's answers on the vectors named are recorded: at each node a vector writes that the user's yes accepts, or under the first vector's own name (D164). */
+/** The names the user's answers on the vectors named are recorded under: each node a vector writes that the user's yes accepts, or the first vector's own name (D164). */
 export const answersOf = (vectors: readonly string[]): readonly string[] => {
   const graph = methodGraph()
-  return graph.graph.vectors.filter((v) => vectors.includes(v.name)).flatMap((v) => recordsOf(graph, v, "decision")).map((r) => `.stdo-builder/answers/${r}.json`)
+  return graph.graph.vectors.filter((v) => vectors.includes(v.name)).flatMap((v) => recordsOf(graph, v, "decision"))
+}
+
+/** The resolutions of a kind that say yes at a name, as main's tickets hold them in the framework's part, each with the commit it names (REQ-FLOW-004, D202). */
+export const resolvedOnMain = (ws: Workspace, name: string, by: "user" | "evaluation" = "user"): readonly { readonly ticket: string; readonly commit: string; readonly line: string }[] => {
+  const lanes = ".ai-workspace/tickets"
+  const listed = ws.git(["ls-tree", "-r", "--name-only", "main", "--", lanes]).split("\n").filter((p) => p.endsWith(".md"))
+  const prefix = `- framework: resolved ${by} yes at ${name} on `
+  return listed.flatMap((ticket) => ws.git(["show", `main:${ticket}`]).split("\n").filter((l) => l.startsWith(prefix)).map((line) => ({ ticket, commit: line.slice(prefix.length).split(";")[0]?.trim() ?? "", line })))
 }
 
 /** The six single-asset graph functions, in the method's order. */

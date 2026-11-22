@@ -35,7 +35,6 @@ import { filesLive } from "../services/files.js"
 import { gitLive } from "../services/git.js"
 import { holdLive } from "../services/hold.js"
 import { eventLogLive } from "../services/log.js"
-import { questionsLive } from "../services/questions.js"
 import { commandSessions } from "../services/sessions.js"
 import type { Services } from "../services/services.js"
 import { standInSessions } from "../services/stand_in.js"
@@ -70,7 +69,7 @@ const layerOf = (options: Options): Layer.Layer<Services> => {
   const files = filesLive.pipe(Layer.provide(base))
   const sessions = options.standIn === undefined ? commandSessions : standInSessions(options.standIn)
   const own = Layer.mergeAll(gitLive, eventLogLive, holdLive, sessions).pipe(Layer.provide(base))
-  const onFiles = Layer.mergeAll(questionsLive, checksLive).pipe(Layer.provide(Layer.merge(files, base)))
+  const onFiles = checksLive.pipe(Layer.provide(Layer.merge(files, base)))
   return Layer.mergeAll(files, own, onFiles)
 }
 
@@ -200,12 +199,12 @@ const endingWords = (workspace: string, e: Ending, printed: readonly string[], m
       return {
         exitCode: 0,
         words: [
-          `The run waits for your answer on ${e.vector}, for the ticket ${e.ticket}. The question is also at ${PLACES.question}:`,
+          `The run waits for your answer on ${e.vector}, for the ticket ${e.ticket}. The question is given here, and stdo-builder show gives it again:`,
           "",
           e.question,
           "",
           ...kept,
-          `Answer: stdo-builder answer ${workspace} yes, or stdo-builder answer ${workspace} no --reason "<why>". Then start a run again.`
+          `Answer: stdo-builder answer ${workspace} yes, or stdo-builder answer ${workspace} no --reason "<why>"; with either you may add --ruling "<a ruling that binds every later session of the ticket>". Then start a run again.`
         ].join("\n")
       }
     case "stopped":
@@ -281,10 +280,12 @@ export const recordRelease = (workspace: string): Promise<Said<ReleaseRecorded>>
 export interface AnswerOptions {
   readonly reason?: string
   readonly ticket?: string
+  /** A ruling the user gives with the answer, which binds every later session of the ticket (REQ-FLOW-006). */
+  readonly ruling?: string
 }
 
 export const answer = (workspace: string, says: "yes" | "no", options: AnswerOptions = {}): Promise<Said<Answered>> =>
-  perform<Answered>(command(workspace, (folder) => answerFlow(folder, says, options.reason, options.ticket), (got: AnswerGiven, method): Said<Answered> => {
+  perform<Answered>(command(workspace, (folder) => answerFlow(folder, says, options.reason, options.ticket, options.ruling), (got: AnswerGiven, method): Said<Answered> => {
     if ("folder" in got) return { exitCode: 2, words: openWords(workspace, got) }
     if ("refused" in got) {
       return typeof got.refused === "string"
@@ -311,9 +312,14 @@ const ticketWords = (within: string) => (t: TicketStands): string => {
     ? `, to be built at ${t.waits.vector}`
     : t.waits.on === "induction"
     ? ", to be inducted"
-    : ", ready to merge"
-  // What an active ticket waits on is as the last run's reading found it; a run reads the checkout again (D170).
-  const asOf = t.waits === undefined ? "" : `, as a run last found it${t.read === undefined ? "" : ` at ${t.read}`}; a run reads the workspace again`
+    : t.waits.on === "merge"
+    ? ", ready to merge"
+    : ", and the event log was not found: a run finds what it waits on"
+  // Each says what it was read from, the ticket or the event log, with when that was written; a run reads the workspace again (D204).
+  const asOf = t.waits === undefined || t.waits.on === "unknown"
+    ? ""
+    : `, as ${t.waits.from === "ticket" ? "the ticket shows" : "the event log shows"}${"when" in t.waits && t.waits.when !== undefined ? ` (written at ${t.waits.when})` : ""}; a run reads the workspace again`
+  const question = t.waits?.on === "answer" && t.waits.question !== undefined ? `\n  asked:\n${t.waits.question.split("\n").map((l) => `    ${l}`).join("\n")}` : ""
   const changed = t.changed.length === 0 ? "" : `\n  changed: ${t.changed.map((c) => `${c.asset} (${c.lines} lines)`).join(", ")}`
   const last = t.runs?.last === undefined ? "" : `\n  last run: ${t.runs.last.ending}, ${t.runs.last.why}`
   // What the agents reported each session cost, with its unit as the settings name it, and the sums for the ticket (D91, D102); a cost that is a number, to the cent as `stands` gives it (D195). The calls, of a session and their sum, are said to be the agent's own report, which leaves out what further agents did (REQ-ALG-012, D199).
@@ -326,7 +332,7 @@ const ticketWords = (within: string) => (t: TicketStands): string => {
       return `${s.vector} ${s.kind} ${s.ended}${s.seconds === undefined ? "" : ` ${s.seconds}s`}${reported === "" ? "" : `, ${reported}`}`
     }).join("; ")}`
   const sums = t.runs === undefined ? "" : spent(t.runs.cost, t.runs.unit, t.runs.calls)
-  return `- ${t.name}: ${t.lane}${waits}${asOf}${changed}${last}${sessions}${sums === "" ? "" : `\n  in all: ${sums}`}`
+  return `- ${t.name}: ${t.lane}${waits}${asOf}${question}${changed}${last}${sessions}${sums === "" ? "" : `\n  in all: ${sums}`}`
 }
 
 export const show = (workspace: string): Promise<Said<Standing>> =>

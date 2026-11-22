@@ -29,7 +29,7 @@
  * judged before the code (REQ-METHOD-004).
  *
  * @uses C15 C14 C13 C1 C9 C17
- * @is REQ-FLOW-002 REQ-FLOW-010
+ * @is REQ-FLOW-002 REQ-FLOW-010 REQ-FLOW-007
  */
 import { decide, each, end, fault, repeat, sequence, using } from "../kit/calculus.js"
 import { write } from "../kit/lossless_encoding.js"
@@ -39,7 +39,7 @@ import type { Flow } from "../services/services.js"
 import { committed } from "./commit.js"
 import { note } from "./events.js"
 import { writeTicket } from "./ticket.js"
-import { at, defaultSettings, DefinitionShape, IGNORE, PLACES, running, SettingsShape, type Builder, type Fault } from "./workspace.js"
+import { at, defaultSettings, DefinitionShape, IGNORE, PLACES, running, SettingsShape, type Builder, type Fault, releaseWords } from "./workspace.js"
 
 /** A method release, by its exact identity. */
 export interface Release {
@@ -287,6 +287,7 @@ const setUpOn = (root: string, line: string, before: readonly string[], name: st
                           note(root, {
                             event: "set-up",
                             files: wrote,
+                            release: releaseWords({ builder }),
                             ...(commit === undefined ? {} : { commit }),
                             why: "refused" in method ? `the method release was not installed: ${method.refused}` : `the method release ${release.uri} is installed and verified`
                           }),

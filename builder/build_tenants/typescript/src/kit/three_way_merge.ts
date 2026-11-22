@@ -386,6 +386,10 @@ export const linesNamed = (folder: string, names: readonly string[]): Effect.Eff
   )
 
 /** The merge commits on `line`, newest first, each with its parents. */
+/** The subject of each merge the line holds, newest first. */
+export const mergeSubjects = (folder: string, line: string): Effect.Effect<readonly string[], LineRefused, Spawner> =>
+  must(folder, ["log", "--merges", "--format=%s", refOf(line)]).pipe(Effect.map((out) => out.split("\n").filter((l) => l !== "")))
+
 export const mergesOn = (folder: string, line: string): Effect.Effect<readonly { readonly commit: string; readonly parents: readonly string[] }[], LineRefused, Spawner> =>
   must(folder, ["rev-list", "--merges", "--parents", refOf(line)]).pipe(
     Effect.map((out) =>

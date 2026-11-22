@@ -1,22 +1,29 @@
 /**
  * Where the work stands, and the registry (REQ-ALG-012, REQ-GRAPH-005). The
  * flow gathers the board on main, the tickets' branches, for each active
- * ticket the record of the last reading a run made of its checkout, with when
- * it was made (C14; D74, D170), the files each ticket changed (C13: main
- * against its branch, or what its merge brought) and one fold of the event log
- * (C10), and hands them to `stands`. So what an active ticket waits on is as
- * that reading found it, and says so. It gathers no checkout, so it runs no
- * check and makes no identity of a file; the identities of the graph's
- * declarations, made with the graph from their text (D168), touch no index,
- * and its git calls read lines and commits alone, so it writes no index of
- * git's (D76). It writes nothing. Each command begins with `open` and refuses
- * a graph that is not `well_formed` (design, CALCULUS.md section 5).
+ * ticket what its file in its checkout shows (`shownBy`: the vector delivered
+ * for the user's decision with no answer after it, its question and when it
+ * was asked, and whether a confirmation in it stands), the files each ticket
+ * changed (C13: main against its branch, or what its merge brought) and one
+ * fold of the event log (C10), and hands them to `stands`, which says for each
+ * wait whether the ticket or the log gave it (D204). It reads no other record.
+ * It gathers no checkout, so it runs no check and makes no identity of a file;
+ * the identities of the graph's declarations, made with the graph from their
+ * text (D168), and of the ticket's text (`hash-object`) touch no index, and
+ * its git calls read lines and commits alone, so it writes no index of git's
+ * (D76). It writes nothing. Each command begins with `open` and refuses a
+ * graph that is not `well_formed` (design, CALCULUS.md section 5).
  *
- * @uses C3 C4 C8 C10 C13 C14 C17
+ * @uses C3 C4 C8 C10 C13 C14 C17 H5
  * @is REQ-FLOW-001 REQ-ALG-012 REQ-GRAPH-005
  */
 import { listing, type Listed } from "../graph/registry.js"
-import { logStep, startOfLog, stands, type Standing, type TicketView } from "../algorithms/stands.js"
+import { awaiting, bindingOf, declaration, TICKET, type Snapshot } from "../algorithms/facts.js"
+import { recordsOf } from "../algorithms/passes.js"
+import { logStep, startOfLog, stands, type Standing, type TicketShows, type TicketView } from "../algorithms/stands.js"
+import { fieldsOf } from "../kit/field_lines.js"
+import { hereOf, onCommit } from "./gather.js"
+import { questionFor } from "./question.js"
 import type { Reason } from "../algorithms/well_formed.js"
 import { decide, each, end, using } from "../kit/calculus.js"
 import { Files } from "../services/files.js"
@@ -24,7 +31,7 @@ import { Git } from "../services/git.js"
 import { EventLog } from "../services/log.js"
 import type { Flow } from "../services/services.js"
 import { logOf } from "./events.js"
-import { boardOf, checkoutOf, lineOf, LINES, nodes, open, openWorkspace, recordIn, type Fault, type Opened, type Workspace } from "./workspace.js"
+import { at, boardOf, checkoutOf, foundPath, lineOf, LINES, nodes, open, openWorkspace, ticketLines, userPart, vectors, type Fault, type Opened, type Workspace } from "./workspace.js"
 
 const PREFIX = lineOf("")
 
@@ -35,6 +42,44 @@ type View = readonly [string, TicketView]
 const opening = <A>(folder: string, then: (ws: Workspace) => Flow<A, Fault>): Flow<A | OpenRefused | { readonly refused: readonly Reason[] }, Fault> =>
   decide(open(folder), (opened): Flow<A | OpenRefused | { readonly refused: readonly Reason[] }, Fault> =>
     "refused" in opened ? end(opened) : decide(openWorkspace(opened.root, opened.main, opened.within), (ws): Flow<A | { readonly refused: readonly Reason[] }, Fault> => ("refused" in ws ? end(ws) : then(ws))))
+
+/**
+ * What an active ticket shows, read from its file in its checkout alone
+ * (REQ-ALG-012, D204): the vector delivered for the user's decision with no
+ * answer after it, with its question and when it was asked; and whether a
+ * confirmation in it stands, by the identities git holds under its commit
+ * and of the ticket's text now (`hash-object`), so no index is written (D76).
+ */
+const shownBy = (ws: Workspace, checkout: string, name: string): Flow<TicketShows | undefined, Fault> =>
+  using(Files, (files) =>
+    using(Git, (git) =>
+      decide(hereOf(ws, name), (here) =>
+        decide(here.ticket === undefined ? end(undefined) : files.read(at(checkout, here.ticket)), (written): Flow<TicketShows | undefined, Fault> => {
+          if (written === undefined || here.ticket === undefined) return end(undefined)
+          const lines = ticketLines(written)
+          const first = ws.graph.graph.vectors.find((v) => v.first === true)
+          const names = (vector: string): readonly string[] => {
+            const v = vectors(ws).find((w) => w.name === vector)
+            return v === undefined ? [] : recordsOf(ws.graph, v, "decision")
+          }
+          const delivered = awaiting(lines, names)
+          const v = delivered === undefined ? undefined : vectors(ws).find((w) => w.name === delivered.vector)
+          const b = bindingOf(lines)
+          const stretch = b !== undefined && v?.first === true && b.ended?.line === "delivered" ? { inducting: { enters: b.bound.enters, ends: b.bound.ends } } : {}
+          const seen: Snapshot = { identities: new Map(), ticket: { path: here.ticket, identity: "", ...stretch }, vectors: new Map() }
+          const asked = v === undefined || delivered === undefined ? undefined : {
+            vector: v.name,
+            asset: v.first === true ? TICKET : names(v.name).join(", "),
+            question: questionFor(ws, v, seen, written, name),
+            ...(delivered.when === undefined ? {} : { when: delivered.when })
+          }
+          const confirmation = first === undefined ? undefined : lines.findLast((l) => l.line === "resolved" && l.by === "user" && l.at === first.name)
+          if (first === undefined || fieldsOf(written).get("simplest") === "yes") return end({ inducted: true, ...(asked === undefined ? {} : { asked }) })
+          if (confirmation === undefined || confirmation.line !== "resolved" || confirmation.says !== "yes") return end({ inducted: false, ...(asked === undefined ? {} : { asked }) })
+          return decide(onCommit(ws, checkout, confirmation.commit, name), (then) =>
+            decide(git.identityOfText(checkout, userPart(written)), (whole) =>
+              end({ inducted: then !== undefined && then.get(TICKET) === whole && then.get(declaration(first.name)) === ws.declared.get(declaration(first.name)), ...(asked === undefined ? {} : { asked }) })))
+        }))))
 
 export const show = (folder: string): Flow<Standing | OpenRefused | { readonly refused: readonly Reason[] }, Fault> =>
   opening(folder, (ws): Flow<Standing, Fault> => {
@@ -48,9 +93,9 @@ export const show = (folder: string): Flow<Standing | OpenRefused | { readonly r
               const active = each(board.active, (t): Flow<View, Fault> => {
                 const checkout = checkoutOf(root, t.name, ws.within)
                 return decide(branches.includes(t.name) ? files.exists(checkout) : end(false), (has) =>
-                  decide(has ? recordIn(checkout) : end(undefined), (reading) =>
+                  decide(has ? shownBy(ws, checkout, t.name) : end(undefined), (shows) =>
                     decide(has ? git.changedLines(root, `${main}...${lineOf(t.name)}`) : end([]), (changes) =>
-                      end<View>([t.name, { ...(reading === undefined ? {} : { snapshot: reading.snapshot, read: reading.read }), changes }]))))
+                      end<View>([t.name, { ...(shows === undefined ? {} : { ticket: shows }), changes }]))))
               })
               return decide(git.mergesOn(root, main), (merges) =>
                 decide(active, (activeViews) =>
@@ -61,7 +106,7 @@ export const show = (folder: string): Flow<Standing | OpenRefused | { readonly r
                       return decide(merge === undefined || first === undefined ? end([]) : git.changedLines(root, first, merge.commit), (changes) => end<View>([t.name, { changes }]))
                     })), (doneViews) =>
                     decide(log.fold(logOf(root), startOfLog(), logStep), (logged) =>
-                      end({ ...stands({ graph: ws.graph, board, branches, views: new Map<string, TicketView>([...activeViews, ...doneViews]), ...(logged === undefined ? {} : { log: logged }) }), within: ws.within })))))
+                      end({ ...stands({ graph: ws.graph, board, branches, views: new Map<string, TicketView>([...activeViews, ...doneViews]), foundOf: foundPath, ...(logged === undefined ? {} : { log: logged }) }), within: ws.within })))))
             })))))
   })
 

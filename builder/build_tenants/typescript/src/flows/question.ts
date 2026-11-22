@@ -2,41 +2,37 @@
  * A question and its answer (REQ-FLOW-006). The framework asks the user where
  * a vector declares a decision, no answer stands and every other check
  * passes; the run then ends as waiting. The user answers with the product's
- * command, and the framework writes the answer in the ticket's checkout with
- * the content identities it was given on (C1), in its one written form (C14),
- * and commits it on the ticket's branch. The answer runs no check: it reads
- * the record of the last run's gathering and the identities now, and writes
- * the record again with the answer added, which `show` reads (D80).
+ * command, and the framework adds the answer to the ticket as the user's
+ * resolution, with the commit it was given on, and commits it on the ticket's
+ * branch. The answer runs no check, and reads no record but the ticket (D204).
  *
  * The command is the term `answer` of the calculus page (section 5): `open`,
  * main judged `well_formed`, a no with no reason refused, the ticket active
  * and its checkout there, and the answer written while the ticket is held.
  *
- * The answer is written at each node the vector writes that the user's yes
+ * The answer is added at each node the vector writes that the user's yes
  * accepts, for that node, what it declares of itself and the nodes it depends
  * on, so it is read alike whoever wrote the node (D164, D168). The answer on
- * the first vector for a ticket also names the ticket, so it confirms that
- * ticket alone (REQ-FLOW-004, D200).
+ * the first vector is read from the branch's ticket alone, so it confirms that
+ * ticket alone (REQ-FLOW-004, D203).
  *
- * @uses C1 C2 C3 C4 C14 C5 C6 C17 H5
- * @is REQ-FLOW-006 REQ-METHOD-006 REQ-FLOW-004
+ * @uses C1 C2 C3 C5 C6 C17 H5
+ * @is REQ-FLOW-006 REQ-METHOD-006 REQ-FLOW-004 REQ-FLOW-007
  */
 import { decide, each, end, held, sequence, using } from "../kit/calculus.js"
 import { fieldsOf } from "../kit/field_lines.js"
 import { pathsOf, type Vector } from "../graph/terms.js"
-import type { Given, Recorded, Snapshot } from "../algorithms/facts.js"
+import { awaiting, type Snapshot, type TicketLine } from "../algorithms/facts.js"
 import { keptAt, listed } from "../algorithms/brief.js"
 import { identitiesAt, recordsOf, shownTerm, since } from "../algorithms/passes.js"
-import { asking } from "../algorithms/stands.js"
 import { placedOf, type Reason } from "../algorithms/well_formed.js"
 import { Files } from "../services/files.js"
 import { Hold } from "../services/hold.js"
-import { Questions, type Answer } from "../services/questions.js"
 import type { Flow } from "../services/services.js"
 import { committed } from "./commit.js"
 import { note } from "./events.js"
-import { givenOn, hereOf } from "./gather.js"
-import { answerPath, at, boardOf, checkoutOf, holdOf, keep, nodes, open, openWorkspace, recordIn, seenFrom, type Fault, type Opened, type Workspace } from "./workspace.js"
+import { givenOn, hereOf, onCommit } from "./gather.js"
+import { addLines, at, boardOf, checkoutOf, holdOf, nodes, open, openWorkspace, seenFrom, ticketLines, vectors, type Fault, type Opened, type Workspace } from "./workspace.js"
 
 /**
  * The question, in plain words: what is being decided, what it rests on and
@@ -90,56 +86,54 @@ export type Answered =
 export type AnswerGiven = Answered | Exclude<Opened, { readonly root: string }> | { readonly refused: readonly Reason[] }
 
 /**
- * Writes the user's answer to the question the ticket waits on, in its
- * checkout, and commits it on its branch. It runs no check (D80): the question
- * is the one the record of the last run's gathering asks, and the answer is
- * written only where, at each name it is recorded under, what the record holds
- * stands now (`since`, C2). It is written at each node the vector
- * writes that the user's yes accepts, for that node and the nodes it depends
- * on (D164). Otherwise it is refused,
- * since the workspace is right where the two disagree. After the commit the
- * record is written again with the answer added.
+ * Adds the user's answer to the ticket as the user's resolution, with the
+ * ruling where the user gave one, and commits it on its branch (REQ-FLOW-006,
+ * D204). It runs no check and reads no record but the ticket: the answer is
+ * for the vector whose work the checklist shows delivered for the user's
+ * decision with no answer of the user after it, and is given on the commit
+ * that delivery names, where at each name it is kept under the content it
+ * stands for is as that commit holds it (`since`, C2). Otherwise it is
+ * refused, since the workspace is right where the two disagree.
  */
-const answerOn = (ws: Workspace, ticket: string, says: "yes" | "no", reason: string | undefined): Flow<Answered, Fault> => {
+const answerOn = (ws: Workspace, ticket: string, says: "yes" | "no", reason: string | undefined, ruling: string | undefined): Flow<Answered, Fault> => {
   const checkout = checkoutOf(ws.root, ticket, ws.within)
   const notAsked: Answered = { refused: `Nothing is asked on the ticket ${ticket} as it now stands. Start a run, and you are asked again.` }
-  // What the run last found, read from the workspace within this term (L4).
   const inHold: Flow<Answered, Fault> = decide(hereOf(ws, ticket), (here) =>
-    decide(recordIn(here.folder), (reading): Flow<Answered, Fault> => {
-      const record = reading?.snapshot
-      const v = record === undefined ? undefined : asking(ws.graph, record)
-      if (reading === undefined || record === undefined || v === undefined) return end(notAsked)
-      return decide(givenOn(ws, here), (read): Flow<Answered, Fault> => {
-        const now: Snapshot = { ...record, identities: read.identities, ticket: read.ticket }
-        const names = recordsOf(ws.graph, v, "decision")
-        if (names.some((node) => since(ws.graph, node, identitiesAt(ws.graph, node, record), now).length > 0)) return end(notAsked)
-        const paths = names.map(answerPath)
-        const given = (node: string): Given => ({ says, on: identitiesAt(ws.graph, node, now), at: answerPath(node) })
-        const records = new Map<string, Recorded>([...(record.records ?? []), ...names.map((node) => [node, { ...record.records?.get(node), answer: given(node) }] as const)])
-        return using(Questions, (questions) =>
-          decide(each(names, (node) =>
-            sequence(
-              // The answer on the first vector names the ticket it is on, so it is read for no other ticket (D200).
-              questions.answer(at(checkout, answerPath(node)), { says, ...(reason === undefined ? {} : { reason }), ...(v.first === true ? { ticket } : {}), on: Object.fromEntries(given(node).on) } satisfies Answer),
-              note(ws.root, { event: "answer written", ticket, vector: v.name, result: says, path: answerPath(node) })
-            )), () =>
-            sequence(
-              decide(committed({ folder: checkout, line: here.line }, `answer: ${says} to ${v.name}`, paths), (commit) =>
+    using(Files, (files) =>
+      decide(here.ticket === undefined ? end(undefined) : files.read(at(here.folder, here.ticket)), (written): Flow<Answered, Fault> => {
+        const names = (vector: string): readonly string[] => {
+          const v = vectors(ws).find((w) => w.name === vector)
+          return v === undefined ? [] : recordsOf(ws.graph, v, "decision")
+        }
+        const delivered = written === undefined ? undefined : awaiting(ticketLines(written), names)
+        const v = delivered === undefined ? undefined : vectors(ws).find((w) => w.name === delivered.vector)
+        if (delivered === undefined || v === undefined || here.ticket === undefined) return end(notAsked)
+        const path = here.ticket
+        const kept = names(v.name)
+        return decide(givenOn(ws, here), (now) =>
+          decide(onCommit(ws, here.folder, delivered.commit, ticket), (then): Flow<Answered, Fault> => {
+            if (then === undefined || kept.some((node) => since(ws.graph, node, identitiesAt(ws.graph, node, now, (key) => then.get(key)), now).length > 0)) return end(notAsked)
+            const lines: readonly TicketLine[] = [
+              ...kept.map((node): TicketLine => ({ line: "resolved", by: "user", says, at: node, commit: delivered.commit, ...(reason === undefined ? {} : { reason }) })),
+              ...(ruling === undefined || ruling.trim() === "" ? [] : [{ line: "ruling", commit: delivered.commit, words: ruling } satisfies TicketLine])
+            ]
+            return sequence(
+              addLines(here.folder, path, lines),
+              note(ws.root, { event: "answer written", ticket, vector: v.name, result: says, path, ...(says === "no" ? { why: "the reason is in the ticket" } : {}) }),
+              decide(committed({ folder: checkout, line: here.line }, `answer: ${says} to ${v.name}`, [path]), (commit) =>
                 commit === undefined ? end(undefined) : note(ws.root, { event: "commit made", ticket, vector: v.name, commit, why: "the user's answer" })),
-              // The record is written again with the answer added, so `show` reads it as standing (D80); the check results and the time of the reading stay those the run found (D170).
-              keep(here.folder, { ...record, records }, reading.read),
               // The user is asked only when every other outcome passes, so an answer of yes closes the vector.
               says === "yes" ? note(ws.root, { event: "vector closed", ticket, vector: v.name, why: "the user accepted it, and its other checks pass" }) : end(undefined),
-              end({ answered: ticket, vector: v.name, says, paths })
-            )))
-      })
-    }))
+              end({ answered: ticket, vector: v.name, says, paths: [path] })
+            )
+          }))
+      })))
   return using(Hold, (hold) =>
     decide(held(hold, holdOf(ws.root, ticket), inHold), (h) => end(h === "held" ? { refused: `A run is at work on the ticket ${ticket}. Answer when it has ended.` } : h.done)))
 }
 
 /** The command `answer` on the folder the library gives. */
-export const answer = (folder: string, says: "yes" | "no", reason: string | undefined, named: string | undefined): Flow<AnswerGiven, Fault> =>
+export const answer = (folder: string, says: "yes" | "no", reason: string | undefined, named: string | undefined, ruling?: string): Flow<AnswerGiven, Fault> =>
   decide(open(folder), (opened): Flow<AnswerGiven, Fault> =>
     "refused" in opened
       ? end(opened)
@@ -151,6 +145,6 @@ export const answer = (folder: string, says: "yes" | "no", reason: string | unde
           if (ticket === undefined) return end({ refused: named === undefined ? "No ticket is active, so nothing is asked." : `The ticket ${named} is not active, so nothing is asked of it.` })
           return using(Files, (files) =>
             decide(files.exists(checkoutOf(ws.root, ticket, ws.within)), (there) =>
-              there ? answerOn(ws, ticket, says, reason) : end({ refused: `The ticket ${ticket} has no checkout yet: start a run first.` })))
+              there ? answerOn(ws, ticket, says, reason, ruling) : end({ refused: `The ticket ${ticket} has no checkout yet: start a run first.` })))
         })
       }))

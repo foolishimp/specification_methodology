@@ -14,9 +14,10 @@
  * A check is not run again on content it has already judged, which keeps
  * the framework's own time for a step within REQ-PARAM-002.
  *
- * @uses C1 C2 C3 C4 C5 C12 H1 H4 H5 H6
+ * @uses C1 C2 C3 C4 C5 C12 C16 H1 H4 H5 H6
  * @is REQ-FLOW-001 REQ-FLOW-005 REQ-ALG-004 REQ-METHOD-005
  */
+import { now } from "../kit/clock.js"
 import * as Context from "effect/Context"
 import * as Effect from "effect/Effect"
 import * as Layer from "effect/Layer"
@@ -59,6 +60,8 @@ export interface Ran {
   readonly found: string
   /** What the command printed, its last lines, where there was a command. */
   readonly detail?: string
+  /** How long the check took when it ran, in seconds (REQ-FLOW-007). */
+  readonly seconds?: number
 }
 
 export class Checks extends Context.Service<Checks, {
@@ -194,12 +197,18 @@ export const checksLive: Layer.Layer<Checks, never, Files | ChildProcessSpawner.
 
     return Checks.of({
       run: (check, site) => {
+        // How long it took, by the clock (C16), is given with what it found (REQ-FLOW-007).
+        const timed = (): Effect.Effect<Ran> =>
+          Effect.suspend(() => {
+            const start = now().millis
+            return fresh(check, site).pipe(Effect.map((ran): Ran => ({ ...ran, seconds: (now().millis - start) / 1000 })))
+          })
         // What main holds of the ticket lies outside the checkout's identities, so that check is never kept.
-        if (check.run.kind === "ticket_kept") return fresh(check, site)
+        if (check.run.kind === "ticket_kept") return timed()
         const key = keyOf(check, site)
         const got = kept.lookup(key)
         if (got !== undefined) return Effect.succeed(got)
-        return fresh(check, site).pipe(Effect.tap((ran) => Effect.sync(() => kept.keep(key, ran))))
+        return timed().pipe(Effect.tap((ran) => Effect.sync(() => kept.keep(key, ran))))
       }
     })
   })

@@ -18,7 +18,7 @@ import { execFileSync } from "node:child_process"
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
 import { join } from "node:path"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
-import { answersOf, build, clean, inducted, methodVerifies, onMain, temporary, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
+import { answersOf, resolvedOnMain, build, clean, inducted, methodVerifies, onMain, temporary, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
 
 const AGENTS = "# Agents\n\nThis is Hello. Run its tests with `sh tests/run.sh`.\n"
 const SYSTEM: Record<string, string> = {
@@ -154,10 +154,7 @@ describe("S8 An existing system", () => {
     expect(first[6]?.out).toContain(`The work on the ticket ${firstTicket} is done`)
     // The first ticket's sessions were on the induction, the intent and the product definition alone.
     expect(sessions(firstTicket)).toEqual(["induct-ticket work", "write-intent work", "write-product work"])
-    for (const path of answersOf(["write-intent", "write-product"])) {
-      const answer = JSON.parse(ws.git(["show", `main:${path}`])) as { says: string }
-      expect(answer.says, path).toBe("yes")
-    }
+    for (const name of answersOf(["write-intent", "write-product"])) expect(resolvedOnMain(ws, name).length, name).toBeGreaterThan(0)
     const accepted = log.findIndex((e) => e.event === "ticket merged" && e.ticket === firstTicket)
     const changeStarts = log.findIndex((e) => e.event === "session started" && e.ticket === changeTicket)
     expect(accepted).toBeGreaterThan(-1)

@@ -9,12 +9,12 @@
  * user confirms it, the run builds by its term and does not ask again.
  *
  * @uses C14 C5 C6
- * @is REQ-FLOW-004 REQ-ALG-007 REQ-FLOW-006 REQ-VERIFY-002
+ * @is REQ-FLOW-004 REQ-ALG-007 REQ-FLOW-006 REQ-VERIFY-002 REQ-ALG-004
  */
 import { readFileSync, rmSync } from "node:fs"
 import { join } from "node:path"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
-import { build, clean, fixturesLike, inducted, S1_FIXTURES, s1Whole, write, Workspace, type LogEntry, type Said } from "./scenario_driver.js"
+import { build, clean, fixturesLike, inducted, S1_FIXTURES, s1Whole, write, Workspace, type LogEntry, type Said, resolvedOnMain } from "./scenario_driver.js"
 
 afterAll(clean)
 
@@ -66,7 +66,7 @@ describe("REQ-FLOW-004: a ticket is confirmed and merged, and a new ticket is th
 
   it("the earlier ticket was confirmed and merged, and the new one is another ticket", () => {
     expect(ws.git(["ls-tree", "--name-only", "main", ".ai-workspace/tickets/completed/"])).toContain(`${earlier}.md`)
-    expect(JSON.parse(ws.git(["show", "main:.stdo-builder/answers/induct-ticket.json"])).says).toBe("yes")
+    expect(resolvedOnMain(ws, "induct-ticket").length).toBeGreaterThan(0)
     expect(ticket).not.toBe("")
     expect(ticket).not.toBe(earlier)
   })
@@ -94,5 +94,13 @@ describe("REQ-FLOW-004: a ticket is confirmed and merged, and a new ticket is th
     expect(sessionsIn(nextLog)).toEqual(["write-code work", "write-code evaluation"])
     expect(next.out).toContain("waits for your answer on write-code")
     expect(next.out).not.toContain("Is the ticket inducted as you want it?")
+  })
+
+  it("REQ-ALG-004 acceptance 4: the new ticket, which changes the code alone, finds the intent, the product definition, the requirements, the design and the tests accepted by the resolutions of the done ticket", () => {
+    for (const name of ["intent", "product", "requirements"]) expect(resolvedOnMain(ws, name).map((r) => r.ticket), name).toEqual([`.ai-workspace/tickets/completed/${earlier}.md`])
+    for (const name of ["design", "tests"]) expect(resolvedOnMain(ws, name, "evaluation").map((r) => r.ticket), name).toEqual([`.ai-workspace/tickets/completed/${earlier}.md`])
+    // No session ran on what the done ticket's resolutions accept, and the user was asked on the code alone.
+    expect(sessionsIn(nextLog).every((s) => s.startsWith("write-code "))).toBe(true)
+    expect(nextLog.filter((e) => e.event === "user asked").map((e) => e.vector)).toEqual(["write-code"])
   })
 })

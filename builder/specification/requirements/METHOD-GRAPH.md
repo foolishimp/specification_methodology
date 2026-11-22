@@ -213,12 +213,14 @@ place, a term for the work from the node the stretch enters at to the node it
 ends at. That term writes what the entry writes, so the ticket's term still
 composes. The session changes nothing else of the ticket. The framework
 checks that the ticket's term is the confirmed term with that entry alone
-replaced, that every other line is as the user confirmed it, and that the term
-in its place is well formed as the work of the stretch; the session's packet
-and each finding name the ticket as the user confirmed it, by the identity git
-holds it under. By the same rule, that term may hold an induction entry only
-over a stretch strictly smaller than the one it fills. The user confirms the
-new term as they confirm the induction, and it is then the term in force.
+replaced, that every other line but the framework's part is as the user
+confirmed it, and that the term in its place is well formed as the work of
+the stretch; the session's packet and each finding name the ticket as the
+user confirmed it, by the commit the user's confirmation names. By the same
+rule, that term may hold an induction entry only over a stretch strictly
+smaller than the one it fills. The user confirms the new term as they confirm
+the induction, by a resolution in the ticket (REQ-FLOW-004), and it is then
+the term in force. What a confirmation stands for is in REQ-ALG-004.
 
 A term that turns out wrong goes back when the user says no to the induction,
 or edits the ticket: the ticket is then inducted again (REQ-FLOW-004). The

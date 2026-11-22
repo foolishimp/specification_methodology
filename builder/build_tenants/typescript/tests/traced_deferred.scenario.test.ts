@@ -72,8 +72,8 @@ async function s1ToBuild(cli: string, deferred: boolean): Promise<Case> {
   return { said, last, log: ws.log(), traced }
 }
 
-const ofCheck = (c: Case, into: string, event: string): readonly LogEntry[] =>
-  c.log.filter((e) => e.event === event && e.vector === "write-build" && e.check === c.traced.get(into))
+const ofCheck = (c: Case, into: string, passed: boolean): readonly LogEntry[] =>
+  c.log.filter((e) => e.event === "check run" && (e.result === "yes") === passed && e.vector === "write-build" && e.check === c.traced.get(into))
 
 let deferred: Case
 let due: Case
@@ -95,21 +95,21 @@ describe("REQ-METHOD-005 nothing is orphaned, and a requirement marked as deferr
 
   it("marked as deferred in the requirements the user accepted, a requirement the design and the code do not name leaves no check saying no, and the build waits only for the user's answer", () => {
     for (const into of ["design", "tests", "code"]) {
-      expect(ofCheck(deferred, into, "check did not pass"), `${into}: ${deferred.last.out}`).toEqual([])
-      expect(ofCheck(deferred, into, "check passed").length, into).toBeGreaterThan(0)
+      expect(ofCheck(deferred, into, false), `${into}: ${deferred.last.out}`).toEqual([])
+      expect(ofCheck(deferred, into, true).length, into).toBeGreaterThan(0)
     }
     expect(deferred.last.code, deferred.last.out).toBe(0)
     expect(deferred.last.out).toContain("waits for your answer on write-build")
   })
 
   it("a test that names a requirement put off names one that is there: the tests' check says yes", () => {
-    expect(ofCheck(due, "tests", "check did not pass"), due.last.out).toEqual([])
-    expect(ofCheck(due, "tests", "check passed").length).toBeGreaterThan(0)
+    expect(ofCheck(due, "tests", false), due.last.out).toEqual([])
+    expect(ofCheck(due, "tests", true).length).toBeGreaterThan(0)
   })
 
   it("not marked as deferred, a requirement the design and the code do not name makes their checks say no, and the build does not close", () => {
     for (const into of ["design", "code"]) {
-      const said = ofCheck(due, into, "check did not pass")
+      const said = ofCheck(due, into, false)
       expect(said.length, `${into}: ${due.last.out}`).toBeGreaterThan(0)
       expect(said.every((e) => e.result === "no"), into).toBe(true)
     }

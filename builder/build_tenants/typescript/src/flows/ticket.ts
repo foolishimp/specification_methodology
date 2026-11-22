@@ -13,7 +13,7 @@
  * then the ticket file created (design, CALCULUS.md section 5).
  *
  * @uses C1 C15 C14 C16 C17 H5
- * @is REQ-FLOW-004
+ * @is REQ-FLOW-004 REQ-FLOW-007
  */
 import { decide, end, sequence, using } from "../kit/calculus.js"
 import { now as clock, type Instant } from "../kit/clock.js"
@@ -45,7 +45,10 @@ export const writeTicket = (root: string, words: string): Flow<Written, Fault> =
   const text = words.endsWith("\n") ? words : `${words}\n`
   return using(Files, (files) =>
     decide(nameFor(root, text, clock()), (name) =>
-      decide(files.create(at(root, ticketPath("backlog", name)), text), (got) => end(got === "written" ? { written: name } : { there: name }))))
+      decide(files.create(at(root, ticketPath("backlog", name)), text), (got): Flow<Written, Fault> =>
+        got === "written"
+          ? sequence(note(root, { event: "ticket written", ticket: name, path: ticketPath("backlog", name) }), end({ written: name }))
+          : end({ there: name }))))
 }
 
 /** What the command `ticket` gives: why it is refused, or the ticket it wrote or found there. */

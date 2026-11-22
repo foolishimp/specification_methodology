@@ -30,7 +30,7 @@ import { listed as listedNames, PROPORTION } from "../src/algorithms/brief.js"
 import { listing } from "../src/graph/registry.js"
 import { TERM } from "../src/algorithms/passes.js"
 import { RELEASE } from "../src/library/library.js"
-import { answersOf, build, clean, gated, installed, methodGraph, methodVerifies, onMain, placesIn, RELEASE_VERSION, S1_ASKED, S1_ASSETS, S1_TICKET, s1ToRequirements, temporary, testsPass, until, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
+import { answersOf, resolvedOnMain, build, clean, gated, installed, methodGraph, methodVerifies, onMain, placesIn, RELEASE_VERSION, S1_ASKED, S1_ASSETS, S1_TICKET, s1ToRequirements, temporary, testsPass, until, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
 import { checksOf, placedOf } from "../src/algorithms/well_formed.js"
 
 afterAll(clean)
@@ -136,10 +136,8 @@ describe(`S1 Set up and build the smallest product, on ${on}`, () => {
     const files = onMain(ws)
     for (const path of S1_ASSETS) expect(files, path).toContain(path)
     expect(testsPass(ws)).toBe(true)
-    for (const path of answersOf(S1_ASKED)) {
-      expect(files, path).toContain(path)
-      expect(JSON.parse(ws.git(["show", `main:${path}`])).says).toBe("yes")
-    }
+    // Each answer is a resolution in the ticket (REQ-FLOW-001, D202).
+    for (const name of answersOf(S1_ASKED)) expect(resolvedOnMain(ws, name).length, name).toBeGreaterThan(0)
   })
 
   it("REQ-FLOW-002: the page on how work is done says that a session started with an activation packet takes its frame and its basis from that packet (D106)", () => {

@@ -59,7 +59,16 @@ function vectorOf(graph: WellFormed, name: string): Vector {
 }
 
 const given = (j: J): Given | undefined =>
-  j === undefined ? undefined : { says: j.says, on: new Map(Object.entries(j.on)), ...(j.at === undefined ? {} : { at: j.at }) }
+  j === undefined
+    ? undefined
+    : {
+      says: j.says,
+      on: new Map(Object.entries(j.on)),
+      ...(j.at === undefined ? {} : { at: j.at }),
+      // A resolution names the ticket that holds it and the commit it was given on (REQ-ALG-004, REQ-ALG-007).
+      ...(j.commit === undefined ? {} : { commit: j.commit }),
+      ...(j.ticket === undefined ? {} : { ticket: j.ticket })
+    }
 
 const resultOf = (r: J): J => (typeof r === "string" ? { result: r } : r)
 
@@ -87,7 +96,8 @@ function snapshotOf(j: J): Snapshot {
         ...(j.ticket.asked === undefined ? {} : { asked: j.ticket.asked }),
         ...(j.ticket.enters === undefined ? {} : { enters: j.ticket.enters }),
         ...(j.ticket.term === undefined ? {} : { term: j.ticket.term }),
-        ...(j.ticket.inducting === undefined ? {} : { inducting: j.ticket.inducting })
+        ...(j.ticket.inducting === undefined ? {} : { inducting: j.ticket.inducting }),
+        ...(j.ticket.ruled === true ? { ruled: true as const } : {})
       },
     ...(j.checks === undefined ? {} : { checks: new Map(Object.entries(j.checks).map(([n, r]: [string, J]) => [n, resultOf(r)])) }),
     vectors: new Map(Object.entries(j.vectors ?? {}).map(([n, f]) => [n, factsOf(f)])),
@@ -228,12 +238,21 @@ const adapters: Record<string, Adapter> = {
       const views = new Map<string, TicketView>(
         Object.entries(g.views).map(([name, v]: [string, J]) => [
           name,
-          { changes: v.changes, ...(v.snapshot === undefined ? {} : { snapshot: snapshotOf(v.snapshot) }), ...(v.read === undefined ? {} : { read: v.read }) }
+          // What the ticket shows, read from it alone (REQ-ALG-012).
+          { changes: v.changes ?? [], ...(v.ticket === undefined ? {} : { ticket: v.ticket }) }
         ])
       )
       // The one pass over the log is the event log's reader (C10); here the runner makes it.
       const log = g.log === null ? undefined : (g.log as LogEntry[]).reduce(logStep, startOfLog())
-      return { graph: fixture(g.fixture), board: g.board as Board, branches: g.branches, views, ...(log === undefined ? {} : { log }) }
+      const found = g.found as string | undefined
+      return {
+        graph: fixture(g.fixture),
+        board: g.board as Board,
+        branches: g.branches,
+        views,
+        ...(log === undefined ? {} : { log }),
+        ...(found === undefined ? {} : { foundOf: (vector: string) => found.replace("{vector}", vector) })
+      }
     },
     call: (inputs) => stands(inputs),
     compare: equal
@@ -486,8 +505,8 @@ describe("REQ-METHOD-006 the ticket's term is well formed, as the first vector's
     expect(composes(method, on(of(...TWO, "write-requirements", "write-design", "write-code")), toProduct("t0"), outer)).toEqual(found(needs("write-code", "tests", "tests is not in the workspace; enter at requirements"), ...covers("requirements to code", "tests")))
     expect(composes(method, on(of(...TWO, "write-code", "write-requirements", "write-design", "write-tests")), toProduct("t0"), outer).found).toMatch(/^write-code rests on requirements, which is neither accepted nor written before it/)
   })
-  it("substitution: a new term that changes anything else of the confirmed term is refused, naming the ticket the user confirmed by git's blob (R3)", () => {
-    const refused = no("the term is not the one the user confirmed with the induction entry over requirements to code alone replaced; the ticket the user confirmed is the blob t0 in git")
+  it("substitution: a new term that changes anything else of the confirmed term is refused, naming the ticket the user confirmed by the commit that holds it (R3)", () => {
+    const refused = no("the term is not the one the user confirmed with the induction entry over requirements to code alone replaced; the ticket the user confirmed is held by the commit t0 in git")
     expect(composes(method, on(of("write-specification", "write-build")), toProduct("t0"), outer)).toEqual(refused)
     expect(composes(method, on(of("write-intent", "write-requirements", "write-build")), toProduct("t0"), outer)).toEqual(refused)
   })
@@ -495,7 +514,7 @@ describe("REQ-METHOD-006 the ticket's term is well formed, as the first vector's
     const confirmed = was(new Map([...on(of(...TWO, induct("requirements", "code"))), ["kind", "feature"]]))
     const moved = toProduct("t0")
     const now: Snapshot = moved.ticket === "simplest" ? moved : { ...moved, ticket: { ...moved.ticket, asked: "a2" } }
-    const line = "a line of the ticket other than its term is not as the user confirmed it, and the session writes only the term in the entry's place; the ticket the user confirmed is the blob t0 in git"
+    const line = "a line of the ticket other than its term is not as the user confirmed it, and the session writes only the term in the entry's place; the ticket the user confirmed is held by the commit t0 in git"
     // The changed line also reopens the entry at the intent (D141), so a node the stretch rests on no longer stands; the stretch stays under way.
     const lawful = new Map([...on(of(...TWO, "write-requirements", "write-build")), ["kind", "fault"]])
     const kind = composes(method, lawful, now, confirmed)
@@ -504,7 +523,7 @@ describe("REQ-METHOD-006 the ticket's term is well formed, as the first vector's
     expect(inducting(method, lawful, now, confirmed)).toEqual({ enters: "requirements", ends: "code" })
     // E6: the kind changed and a whole new term written: both are found, and the stretch is still the one under way.
     const e6 = new Map([...on(of("write-specification", "write-build")), ["kind", "fault"]])
-    expect(composes(method, e6, now, confirmed)).toEqual(no(`the term is not the one the user confirmed with the induction entry over requirements to code alone replaced; the ticket the user confirmed is the blob t0 in git; ${line}`))
+    expect(composes(method, e6, now, confirmed)).toEqual(no(`the term is not the one the user confirmed with the induction entry over requirements to code alone replaced; the ticket the user confirmed is held by the commit t0 in git; ${line}`))
     expect(inducting(method, e6, now, confirmed)).toEqual({ enters: "requirements", ends: "code" })
     // The user is not asked: the term's check says no.
     const v = vectorOf(method, "induct-ticket")

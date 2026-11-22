@@ -79,32 +79,38 @@ From: intent, guard rail 1.
 
 Runs the checks of the nodes the vector writes on the workspace, or for the
 first vector the ticket's. Yes only when every one passes, the
-verdict and the answer at the nodes it writes stand, each node it writes is
+records at the nodes it writes stand, each node it writes is
 there and each node it rests on is accepted. A verdict that says the
-evaluation cannot judge gives cannot.
+evaluation cannot judge gives cannot in the step that read it, and is no
+resolution (REQ-FLOW-005).
 
 A node is accepted where it is there, its records stand, its checks say yes,
-and every node it depends on is accepted. Its records are a verdict of yes
-where an evaluation accepts it and an answer of yes where the user's yes does
-(REQ-GRAPH-003). A vector records
-its verdict and its answer at each node it writes that they accept; so, for a
-vector of the governing graph, yes means that every node it writes is
-accepted.
+and every node it depends on is accepted. Its records are the last resolution
+at it of an evaluation, where an evaluation accepts it, and of the user, where
+the user's yes does (REQ-GRAPH-003); each must say yes. The resolutions of a
+vector are at each node it writes that they accept; so, for a vector of the
+governing graph, yes means that every node it writes is accepted. The last
+resolution of each kind at a node is read from the branch's ticket; where it
+holds none of that kind there, from the done ticket merged last that holds
+one.
 
 Laws:
 
 - No session's own report is a check.
-- A check may read the verdict of an evaluation, or the user's answer. Each
-  stands only for the content identities it was given on: those of the node
-  it is recorded at, of what that node declares (REQ-GRAPH-003) and of the
-  nodes it depends on and, at the node a ticket enters at, of the branch's
-  ticket without its term, so a new term alone does not reopen it. The
-  user's confirmation of the induction stands for the ticket and for what the
-  first vector declares of it. On changed content it counts as absent.
+- A check may read a resolution of an evaluation, or of the user. Each stands
+  only for the content identities it was given on, which git gives under the
+  commit it names: those of the node it is recorded at, of what that node
+  declares (REQ-GRAPH-003) and of the nodes it depends on and, at the node a
+  ticket enters at, of the branch's ticket without its term and without the
+  framework's part, so neither a new term nor a line the framework adds
+  reopens it. The user's confirmation of the induction stands for the ticket
+  without the framework's part, and for what the first vector declares of it.
+  On changed content, or where git does not hold the commit, it counts as
+  absent.
 - A check gives the same result on the same content. Its result may be used
   again for exactly the content it reads, and for no other.
-- Who or what wrote an asset makes no difference: a verdict or an answer at a
-  node accepts it, whichever vector wrote it.
+- Who or what wrote an asset makes no difference: a resolution at a node
+  accepts it, whichever vector or ticket wrote it.
 - A node's checks are run only where their answer can change what the
   framework does next: where the node is there, its records stand or the step
   is on a vector that writes it, and every node it depends on is accepted or
@@ -118,10 +124,17 @@ Acceptance:
 - An asset the user wrote by hand is judged as one a session wrote.
 - The user says no to the intent, and no content changes: no vector that
   writes a node depending on the intent passes.
+- After a ticket is done, a new ticket that changes the code alone finds the
+  intent, the product definition, the requirements, the design and the tests
+  accepted by the resolutions of the done tickets.
+- The user says yes to the requirements in one ticket, and no to the same
+  content in the next: the requirements are not accepted.
+- A resolution whose commit git no longer holds counts as absent, and the
+  user is asked again.
 
-From: product definition, the terms "Check" and "Evaluation", and "The
-framework's own work for a step is small and does not grow with the history of
-the work"; intent, guard rail 3.
+From: product definition, the terms "Check", "Evaluation" and "Ticket", and
+"The framework's own work for a step is small and does not grow with the
+history of the work"; intent, guard rail 3.
 
 ### REQ-ALG-005 `open : {vector, workspace} → yes or no`
 
@@ -129,17 +142,20 @@ A vector is open when `passes` does not say yes for it on the workspace as it
 is now. Otherwise it is closed.
 
 `changed` is the set of nodes the vector rests on, with the branch's ticket
-without its term at the node the ticket enters at, whose content identity
-differs from the one the vector's verdict was given on at a node it is
-recorded at, or its answer where the vector declares no evaluation. Where it
-has neither yet, `changed` is empty.
+without its term and without the framework's part at the node the ticket
+enters at, whose content identity differs from the one under the commit of
+the last resolution of the vector's evaluation at a node it is recorded at,
+or of the user's where the vector declares no evaluation. Where it has
+neither yet, `changed` is empty.
 
 Laws:
 
 - No record makes a vector closed. Only the checks of the assets it writes do.
-- A changed asset opens the vector: its verdict and its answer no longer stand
+  The ticket's checklist plays no part.
+- A changed asset opens the vector: its resolutions no longer stand
   (REQ-ALG-004).
-- The event log plays no part, and nor does a ticket that is done.
+- The event log plays no part. A ticket that is done plays a part only by the
+  resolutions it holds.
 
 Acceptance:
 
@@ -206,18 +222,21 @@ to do its work. It holds:
   session chooses the work: that the asset holds what the ticket's work needs
   and no part the ticket does not ask for, and that such a part is a ground
   for no.
-- **The subject and the basis.** The asset's place, the branch's ticket, the
-  definition file and the method release. For each term of the method that
+- **The subject and the basis.** The asset's place; the branch's ticket, as
+  the context the session starts from, and that the rulings in it bind the
+  session; the definition file and the method release. For each term of the method that
   the frame names, the file and the section of the release that state it.
   Where the frame names terms and the release is not found on this machine,
   the brief says so, names it by its identity alone, and says that the session
   judges by the brief alone.
 - **The attention surface.** What the graph declares must be true of the
   asset, and the asset as it stands: for each node the session writes or
-  judges, whether it is there; what the verdict and the answer recorded at it
-  said, with where the findings of a no and the user's reason are kept; and
-  each identity they were given on that differs now, with the command that
-  reads git's content under the old one. The work is the gap between the asset
+  judges, whether it is there; what the last resolutions at it of the
+  evaluation and of the user said (REQ-ALG-004), the ticket that holds each
+  and the commit it names, with where the findings of a no are kept and, for
+  the user's no, that its reason is in that ticket; and each identity under
+  that commit that differs now, with the command that reads git's content
+  under the old one. The work is the gap between the asset
   as it stands and what is required of it, against what it rests on as it now
   is: with nothing there, all of it; after a no, what was found; after a change
   to what an accepted asset rests on, what the change requires, which may be
@@ -226,8 +245,7 @@ to do its work. It holds:
   the induction's own among them, with the nodes it writes, what it rests on
   and its purpose; and where the run has reached an induction entry, its stretch,
   that the term written is the confirmed one with that entry alone replaced,
-  and where the ticket as the user confirmed it is kept, by the identity git
-  holds it under. For an asset that collided (REQ-ALG-013): the commit that holds main's
+  and the commit that holds the ticket as the user confirmed it. For an asset that collided (REQ-ALG-013): the commit that holds main's
   content of it, the commit that holds the branch's, and the tickets on each
   side.
 - **The checks, each in its exact form:** those of the assets the vector
@@ -241,7 +259,8 @@ to do its work. It holds:
   that the ticket's term composes (REQ-METHOD-006).
 - **The authority and the territory.** What the session may write: a working
   session its asset and the workspace's own `.gitignore`. The protected
-  files, which it must not change (REQ-ALG-008). For a working session, that
+  files and the protected part of the ticket, which it must not change
+  (REQ-ALG-008). For a working session, that
   the framework commits every file git does not ignore, so what a build
   leaves that is no part of the product is listed in that `.gitignore`. For
   an evaluating session, that it may run commands, and that what a run leaves
@@ -262,10 +281,12 @@ Laws:
 - Everything is given by name, by path or by the identity git holds it under.
   A brief holds no line of an asset. What it takes from the graph, such as a
   check's form, is the graph's and not an asset's.
-- Of tickets, it names only the branch's own, and those of a collision.
+- Of tickets, it names only the branch's own, a done ticket that holds a
+  resolution it names, and those of a collision.
+- It names the ticket and its rulings, and copies no line of either.
 - A brief says nothing on how the session is to do its work.
 - Its size is bounded (REQ-PARAM-001), whatever the size of the assets, the
-  length of the event log or the number of earlier steps.
+  length of the ticket or of the event log, or the number of earlier steps.
 
 Acceptance:
 
@@ -299,20 +320,24 @@ Acceptance:
   session is started on the design, the tests or the code. After the
   requirements are reworded, the evaluating brief for the design names what
   they were in the same way.
+- Every brief names the branch's ticket as the context its session starts
+  from. After the user gives a ruling with an answer, every later brief on
+  the ticket says that the rulings in the ticket bind its session.
 
-From: product definition, "Change"; intent, guard rails 5 and 7; the method's
-REFERENCE_FRAME standard, section 11.
+From: product definition, "Change" and the term "Ticket"; intent, guard rails
+5 and 7; the method's REFERENCE_FRAME standard, section 11.
 
 ### REQ-ALG-008 `trespass : {vector, kind of session, graph, workspace at the start, workspace at the return} → files`
 
 The protected files for a working session are: the files of every asset the
 vector does not write; every ticket that was
-there at the start; the definition file, the settings file, the governing
-graph, the registry, every verdict and answer, and the framework's own files
-(REQ-FLOW-001). For an evaluating session the asset it judges is
+there at the start, but for the first vector's session the branch's ticket,
+of which only the framework's part is protected; the definition file, the
+settings file, the governing graph, the registry, every verdict, and the
+framework's own files (REQ-FLOW-001). For an evaluating session the asset it judges is
 protected too, and the places for its findings and verdict are not. `trespass`
 returns the protected files whose identity differs between the start and the
-return.
+return, and the branch's ticket where its protected part differs.
 
 Laws:
 
@@ -334,6 +359,8 @@ Acceptance:
 - A working session on a vector that writes three nodes changes each of
   them: nothing is returned. A working session on a vector that writes one of
   them and changes another: that one is returned.
+- The first vector's session changes the triage and the term: nothing is
+  returned. It changes a resolution: the ticket is returned.
 
 From: product definition, "neither writes the other's"; intent, guard rail 7
 and outcome 2.
@@ -403,11 +430,14 @@ In the graph's own names:
 
 - For each ticket on the board, its lane, and for an active one what it waits
   on, the first of these that holds: the user's answer, and to what; to be
-  inducted; held up, with the vector, the checks that say no and where what they
-  found is kept; in build, with the vector `next` gives; to be merged. What an
-  active ticket waits on is as the last run's reading of its checkout found
-  it, and it says so, with when that reading was made, and that a run reads
-  the workspace again.
+  inducted; held up, with the vector, the checks that said no and where what
+  they found is kept; in build, with the vector of the last step; to be
+  merged. The first two are read from the ticket: a vector's work that its
+  checklist shows delivered for the user's decision, with no answer of the
+  user after it, and whether a confirmation in it stands (REQ-ALG-004). The
+  rest are read from the event log: how the last run on the ticket ended, and
+  its last step. It says which it read each from, with when that was written,
+  and that a run reads the workspace again.
 - A ticket that has a branch and is not on the board: withdrawn.
 - For a ticket, active or done: every asset it changed and how many lines of
   each. For an active ticket that is the difference between main and its
@@ -425,9 +455,12 @@ Laws:
 
 - It starts no session and changes nothing in the workspace.
 - It runs no check and keeps nothing. It works out what it gives, when asked,
-  from the board, git, the event log and the last reading a run kept.
-- Without an event log it gives all but the last item, and says the log was
-  not found.
+  from the board, the tickets, git and the event log, and from no other
+  record.
+- Without an event log it gives what the board, the tickets and git give, and
+  says the log was not found. For an active ticket that waits on neither the
+  user's answer nor its induction, it then says that a run finds what it
+  waits on.
 
 Acceptance:
 
@@ -442,14 +475,19 @@ Acceptance:
   given as `0.65 USD`; one that reported it with no unit, as `0.65`.
 - Three sessions that each reported a cost of `0.334` with the unit USD are each
   given as `0.33 USD`, and the ticket's sum as `1.00 USD`.
-- After the code in an active ticket's checkout is deleted, it gives what the
-  ticket waits on as the last run found it, at the time of that run's reading.
+- A run ends waiting for the user's answer on a vector, and the code in the
+  ticket's checkout is then deleted: it still gives that the ticket waits for
+  the user's answer on that vector, as the ticket shows, with when the
+  question was asked.
+- With the event log deleted, it gives what a ticket waiting for the user's
+  answer is asked, from the ticket, and says the log was not found.
 - Inside a larger repository, a file changed outside the workspace's folder,
   on main or on a ticket's branch, is named for no ticket and adds to no
   count of lines.
 
-From: product definition, "Show"; intent, outcome 5; the user, in tickets
-261122-232152-1198 and 261123-001543-eae1.
+From: product definition, "Show" and "What happened is recovered from these
+three"; intent, outcome 5; the user, in tickets 261122-232152-1198,
+261123-001543-eae1 and 261123-021212-4e94.
 
 ### REQ-ALG-013 `collides : {branch, main, graph} → assets`
 

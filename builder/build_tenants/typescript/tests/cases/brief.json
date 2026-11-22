@@ -8,9 +8,7 @@
         "settings": ".stdo-builder/settings.json",
         "graph": ".stdo-builder/graph.json",
         "registry": ".stdo-builder/registry.json",
-        "answers": ".stdo-builder/answers",
         "own": [
-          ".stdo-builder/given",
           ".stdo-builder/.gitignore",
           "specification/REFERENCE_FRAME_BASIS.md"
         ],
@@ -67,7 +65,9 @@
             ]
           },
           "vectors": {
-            "write-code": { "found": ".stdo-builder/found/write-code.json" }
+            "write-code": {
+              "found": ".stdo-builder/found/write-code.json"
+            }
           }
         }
       },
@@ -84,7 +84,7 @@
           "",
           "## Subject And Basis",
           "- produce: code at build_tenants/main/code",
-          "- ticket: tickets/active/261119-a.md",
+          "- ticket: tickets/active/261119-a.md, the context this session starts from.",
           "- definition: stdo_hello.json",
           "- method release: stdo://releases/v3.1.0-rc.2/, manifest sha256 b691b0249c82ff39033ae636c4eaa0ab44bafee3732c79a227eb9409d53776c4.",
           "",
@@ -100,7 +100,7 @@
           "",
           "## Actor And Authority",
           "- write: build_tenants/main/code and .gitignore. Work in this folder only.",
-          "- must not change: stdo_hello.json, .stdo-builder/settings.json, .stdo-builder/graph.json, .stdo-builder/registry.json, .stdo-builder/answers, .stdo-builder/given, .stdo-builder/.gitignore, specification/REFERENCE_FRAME_BASIS.md, specification/INTENT.md, specification/PRODUCT.md, specification/requirements, build_tenants/main/design, build_tenants/main/tests, build_tenants/main/evaluations/build/verdict.json, build_tenants/main/evaluations/design/verdict.json, build_tenants/main/evaluations/tests/verdict.json, build_tenants/main/evaluations/code/verdict.json; nor the tickets in .ai-workspace/tickets/backlog, .ai-workspace/tickets/active and .ai-workspace/tickets/completed that were there at the start.",
+          "- must not change: stdo_hello.json, .stdo-builder/settings.json, .stdo-builder/graph.json, .stdo-builder/registry.json, .stdo-builder/.gitignore, specification/REFERENCE_FRAME_BASIS.md, specification/INTENT.md, specification/PRODUCT.md, specification/requirements, build_tenants/main/design, build_tenants/main/tests, build_tenants/main/evaluations/build/verdict.json, build_tenants/main/evaluations/design/verdict.json, build_tenants/main/evaluations/tests/verdict.json, build_tenants/main/evaluations/code/verdict.json; nor the tickets in .ai-workspace/tickets/backlog, .ai-workspace/tickets/active and .ai-workspace/tickets/completed that were there at the start.",
           "- commits: the framework commits every file git does not ignore. What the work or its build leaves that is no part of the product, such as compiled output, is listed in the .gitignore at the top of this folder.",
           "- decision: the user says yes or no to code once its checks pass and its verdict says yes.",
           "",
@@ -145,7 +145,9 @@
             ]
           },
           "vectors": {
-            "write-code": { "found": ".stdo-builder/found/write-code.json" }
+            "write-code": {
+              "found": ".stdo-builder/found/write-code.json"
+            }
           }
         }
       },
@@ -162,7 +164,7 @@
           "",
           "## Subject And Basis",
           "- produce: code at build_tenants/main/code",
-          "- ticket: tickets/active/261130-k.md",
+          "- ticket: tickets/active/261130-k.md, the context this session starts from.",
           "- definition: stdo_hello.json",
           "- method release: stdo://releases/v3.1.0-rc.2/, manifest sha256 b691b0249c82ff39033ae636c4eaa0ab44bafee3732c79a227eb9409d53776c4.",
           "",
@@ -178,7 +180,7 @@
           "",
           "## Actor And Authority",
           "- write: build_tenants/main/code and .gitignore. Work in this folder only.",
-          "- must not change: stdo_hello.json, .stdo-builder/settings.json, .stdo-builder/graph.json, .stdo-builder/registry.json, .stdo-builder/answers, .stdo-builder/given, .stdo-builder/.gitignore, specification/REFERENCE_FRAME_BASIS.md, specification/INTENT.md, specification/PRODUCT.md, specification/requirements, build_tenants/main/design, build_tenants/main/tests, build_tenants/main/evaluations/build/verdict.json, build_tenants/main/evaluations/design/verdict.json, build_tenants/main/evaluations/tests/verdict.json, build_tenants/main/evaluations/code/verdict.json; nor the tickets in .ai-workspace/tickets/backlog, .ai-workspace/tickets/active and .ai-workspace/tickets/completed that were there at the start.",
+          "- must not change: stdo_hello.json, .stdo-builder/settings.json, .stdo-builder/graph.json, .stdo-builder/registry.json, .stdo-builder/.gitignore, specification/REFERENCE_FRAME_BASIS.md, specification/INTENT.md, specification/PRODUCT.md, specification/requirements, build_tenants/main/design, build_tenants/main/tests, build_tenants/main/evaluations/build/verdict.json, build_tenants/main/evaluations/design/verdict.json, build_tenants/main/evaluations/tests/verdict.json, build_tenants/main/evaluations/code/verdict.json; nor the tickets in .ai-workspace/tickets/backlog, .ai-workspace/tickets/active and .ai-workspace/tickets/completed that were there at the start.",
           "- commits: the framework commits every file git does not ignore. What the work or its build leaves that is no part of the product, such as compiled output, is listed in the .gitignore at the top of this folder.",
           "- decision: the user says yes or no to code once its checks pass and its verdict says yes.",
           "",
@@ -246,7 +248,7 @@
           "",
           "## Actor And Authority",
           "- write: build_tenants/main/design and .gitignore. Work in this folder only.",
-          "- must not change: stdo_hello.json, .stdo-builder/settings.json, .stdo-builder/graph.json, .stdo-builder/registry.json, .stdo-builder/answers, .stdo-builder/given, .stdo-builder/.gitignore, specification/REFERENCE_FRAME_BASIS.md, specification/INTENT.md, specification/PRODUCT.md, specification/requirements, build_tenants/main/tests, build_tenants/main/code, build_tenants/main/evaluations/build/verdict.json, build_tenants/main/evaluations/design/verdict.json, build_tenants/main/evaluations/tests/verdict.json, build_tenants/main/evaluations/code/verdict.json; nor the tickets in .ai-workspace/tickets/backlog, .ai-workspace/tickets/active and .ai-workspace/tickets/completed that were there at the start.",
+          "- must not change: stdo_hello.json, .stdo-builder/settings.json, .stdo-builder/graph.json, .stdo-builder/registry.json, .stdo-builder/.gitignore, specification/REFERENCE_FRAME_BASIS.md, specification/INTENT.md, specification/PRODUCT.md, specification/requirements, build_tenants/main/tests, build_tenants/main/code, build_tenants/main/evaluations/build/verdict.json, build_tenants/main/evaluations/design/verdict.json, build_tenants/main/evaluations/tests/verdict.json, build_tenants/main/evaluations/code/verdict.json; nor the tickets in .ai-workspace/tickets/backlog, .ai-workspace/tickets/active and .ai-workspace/tickets/completed that were there at the start.",
           "- commits: the framework commits every file git does not ignore. What the work or its build leaves that is no part of the product, such as compiled output, is listed in the .gitignore at the top of this folder.",
           "- decision: none by the user.",
           "",
@@ -300,7 +302,9 @@
                   "product": "p1",
                   "the ticket but its term": "a1"
                 },
-                "at": ".stdo-builder/answers/write-requirements.json"
+                "at": "tickets/active/261119-a.md",
+                "ticket": "261119-a",
+                "commit": "k1"
               }
             }
           }
@@ -319,21 +323,21 @@
           "",
           "## Subject And Basis",
           "- produce: requirements at specification/requirements",
-          "- ticket: tickets/active/261119-a.md",
+          "- ticket: tickets/active/261119-a.md, the context this session starts from.",
           "- definition: stdo_hello.json",
           "- method release: stdo://releases/v3.1.0-rc.2/, manifest sha256 b691b0249c82ff39033ae636c4eaa0ab44bafee3732c79a227eb9409d53776c4.",
           "",
           "## Attention Surface",
           "- result: Each requirement has a name of the form REQ-<FAMILY>-<NUMBER> and says what the product must do.",
           "- result: A requirement that is put off says Deferred in its own section.",
-          "- as it stands, requirements: there; the user said no to it, with the reason at .stdo-builder/answers/write-requirements.json; nothing it was given on has changed since.",
+          "- as it stands, requirements: there; the user said no to it (in the ticket 261119-a on the commit k1), with the reason at tickets/active/261119-a.md; nothing it was given on has changed since.",
           "- rests on: intent at specification/INTENT.md",
           "- rests on: product at specification/PRODUCT.md",
           "- do not read: the framework's installation, .stdo-builder/graph.json, .stdo-builder/registry.json, .stdo-builder/settings.json and the event log; nor anything of the method.",
           "",
           "## Actor And Authority",
           "- write: specification/requirements and .gitignore. Work in this folder only.",
-          "- must not change: stdo_hello.json, .stdo-builder/settings.json, .stdo-builder/graph.json, .stdo-builder/registry.json, .stdo-builder/answers, .stdo-builder/given, .stdo-builder/.gitignore, specification/REFERENCE_FRAME_BASIS.md, specification/INTENT.md, specification/PRODUCT.md, build_tenants/main/design, build_tenants/main/tests, build_tenants/main/code, build_tenants/main/evaluations/build/verdict.json, build_tenants/main/evaluations/design/verdict.json, build_tenants/main/evaluations/tests/verdict.json, build_tenants/main/evaluations/code/verdict.json; nor the tickets in .ai-workspace/tickets/backlog, .ai-workspace/tickets/active and .ai-workspace/tickets/completed that were there at the start.",
+          "- must not change: stdo_hello.json, .stdo-builder/settings.json, .stdo-builder/graph.json, .stdo-builder/registry.json, .stdo-builder/.gitignore, specification/REFERENCE_FRAME_BASIS.md, specification/INTENT.md, specification/PRODUCT.md, build_tenants/main/design, build_tenants/main/tests, build_tenants/main/code, build_tenants/main/evaluations/build/verdict.json, build_tenants/main/evaluations/design/verdict.json, build_tenants/main/evaluations/tests/verdict.json, build_tenants/main/evaluations/code/verdict.json; nor the tickets in .ai-workspace/tickets/backlog, .ai-workspace/tickets/active and .ai-workspace/tickets/completed that were there at the start.",
           "- commits: the framework commits every file git does not ignore. What the work or its build leaves that is no part of the product, such as compiled output, is listed in the .gitignore at the top of this folder.",
           "- decision: the user says yes or no to requirements once its checks pass.",
           "",
@@ -393,7 +397,7 @@
           "",
           "## Subject And Basis",
           "- judge: code at build_tenants/main/code",
-          "- ticket: tickets/active/261119-a.md",
+          "- ticket: tickets/active/261119-a.md, the context this session starts from.",
           "- definition: stdo_hello.json",
           "- method release: stdo://releases/v3.1.0-rc.2/, manifest sha256 b691b0249c82ff39033ae636c4eaa0ab44bafee3732c79a227eb9409d53776c4.",
           "",
@@ -408,7 +412,7 @@
           "",
           "## Actor And Authority",
           "- write: build_tenants/main/evaluations/code/findings.md and build_tenants/main/evaluations/code/verdict.json. Work in this folder only.",
-          "- must not change: stdo_hello.json, .stdo-builder/settings.json, .stdo-builder/graph.json, .stdo-builder/registry.json, .stdo-builder/answers, .stdo-builder/given, .stdo-builder/.gitignore, specification/REFERENCE_FRAME_BASIS.md, specification/INTENT.md, specification/PRODUCT.md, specification/requirements, build_tenants/main/design, build_tenants/main/tests, build_tenants/main/code, build_tenants/main/evaluations/build/verdict.json, build_tenants/main/evaluations/design/verdict.json, build_tenants/main/evaluations/tests/verdict.json; nor the tickets in .ai-workspace/tickets/backlog, .ai-workspace/tickets/active and .ai-workspace/tickets/completed that were there at the start.",
+          "- must not change: stdo_hello.json, .stdo-builder/settings.json, .stdo-builder/graph.json, .stdo-builder/registry.json, .stdo-builder/.gitignore, specification/REFERENCE_FRAME_BASIS.md, specification/INTENT.md, specification/PRODUCT.md, specification/requirements, build_tenants/main/design, build_tenants/main/tests, build_tenants/main/code, build_tenants/main/evaluations/build/verdict.json, build_tenants/main/evaluations/design/verdict.json, build_tenants/main/evaluations/tests/verdict.json; nor the tickets in .ai-workspace/tickets/backlog, .ai-workspace/tickets/active and .ai-workspace/tickets/completed that were there at the start.",
           "- may run: any command, in this folder. What a run leaves that git does not ignore counts as a change.",
           "- decision: the user says yes or no to code once its checks pass and its verdict says yes.",
           "",
@@ -454,7 +458,7 @@
           "",
           "## Subject And Basis",
           "- produce: the ticket at tickets/active/261119-a.md",
-          "- ticket: tickets/active/261119-a.md",
+          "- ticket: tickets/active/261119-a.md, the context this session starts from.",
           "- definition: stdo_hello.json",
           "- method release: stdo://releases/v3.1.0-rc.2/, manifest sha256 b691b0249c82ff39033ae636c4eaa0ab44bafee3732c79a227eb9409d53776c4, installed at \"/Library/Application Support/STDO/releases/v3.1.0-rc.2\"",
           "- method term kind: section \"Types\" of standards/TICKETS.md in the method release.",
@@ -472,7 +476,7 @@
           "",
           "## Actor And Authority",
           "- write: tickets/active/261119-a.md and .gitignore. Work in this folder only.",
-          "- must not change: stdo_hello.json, .stdo-builder/settings.json, .stdo-builder/graph.json, .stdo-builder/registry.json, .stdo-builder/answers, .stdo-builder/given, .stdo-builder/.gitignore, specification/REFERENCE_FRAME_BASIS.md, specification/INTENT.md, specification/PRODUCT.md, specification/requirements, build_tenants/main/design, build_tenants/main/tests, build_tenants/main/code, build_tenants/main/evaluations/build/verdict.json, build_tenants/main/evaluations/design/verdict.json, build_tenants/main/evaluations/tests/verdict.json, build_tenants/main/evaluations/code/verdict.json; nor the tickets in .ai-workspace/tickets/backlog, .ai-workspace/tickets/active and .ai-workspace/tickets/completed that were there at the start, but for the ticket above.",
+          "- must not change: stdo_hello.json, .stdo-builder/settings.json, .stdo-builder/graph.json, .stdo-builder/registry.json, .stdo-builder/.gitignore, specification/REFERENCE_FRAME_BASIS.md, specification/INTENT.md, specification/PRODUCT.md, specification/requirements, build_tenants/main/design, build_tenants/main/tests, build_tenants/main/code, build_tenants/main/evaluations/build/verdict.json, build_tenants/main/evaluations/design/verdict.json, build_tenants/main/evaluations/tests/verdict.json, build_tenants/main/evaluations/code/verdict.json; nor the tickets in .ai-workspace/tickets/backlog, .ai-workspace/tickets/active and .ai-workspace/tickets/completed that were there at the start, but for the ticket above.",
           "- commits: the framework commits every file git does not ignore. What the work or its build leaves that is no part of the product, such as compiled output, is listed in the .gitignore at the top of this folder.",
           "- decision: the user says yes or no to the ticket once its checks pass.",
           "",
@@ -538,7 +542,7 @@
           "",
           "## Subject And Basis",
           "- produce: the ticket at tickets/active/261119-a.md",
-          "- ticket: tickets/active/261119-a.md",
+          "- ticket: tickets/active/261119-a.md, the context this session starts from.",
           "- definition: stdo_hello.json",
           "- method release: stdo://releases/v3.1.0-rc.2/, manifest sha256 b691b0249c82ff39033ae636c4eaa0ab44bafee3732c79a227eb9409d53776c4, installed at \"/Library/Application Support/STDO/releases/v3.1.0-rc.2\"",
           "- method term kind: section \"Types\" of standards/TICKETS.md in the method release.",
@@ -557,7 +561,7 @@
           "",
           "## Actor And Authority",
           "- write: tickets/active/261119-a.md and .gitignore. Work in this folder only.",
-          "- must not change: stdo_hello.json, .stdo-builder/settings.json, .stdo-builder/graph.json, .stdo-builder/registry.json, .stdo-builder/answers, .stdo-builder/given, .stdo-builder/.gitignore, specification/REFERENCE_FRAME_BASIS.md, specification/INTENT.md, specification/PRODUCT.md, specification/requirements, build_tenants/main/design, build_tenants/main/tests, build_tenants/main/code, build_tenants/main/evaluations/build/verdict.json, build_tenants/main/evaluations/design/verdict.json, build_tenants/main/evaluations/tests/verdict.json, build_tenants/main/evaluations/code/verdict.json; nor the tickets in .ai-workspace/tickets/backlog, .ai-workspace/tickets/active and .ai-workspace/tickets/completed that were there at the start, but for the ticket above.",
+          "- must not change: stdo_hello.json, .stdo-builder/settings.json, .stdo-builder/graph.json, .stdo-builder/registry.json, .stdo-builder/.gitignore, specification/REFERENCE_FRAME_BASIS.md, specification/INTENT.md, specification/PRODUCT.md, specification/requirements, build_tenants/main/design, build_tenants/main/tests, build_tenants/main/code, build_tenants/main/evaluations/build/verdict.json, build_tenants/main/evaluations/design/verdict.json, build_tenants/main/evaluations/tests/verdict.json, build_tenants/main/evaluations/code/verdict.json; nor the tickets in .ai-workspace/tickets/backlog, .ai-workspace/tickets/active and .ai-workspace/tickets/completed that were there at the start, but for the ticket above.",
           "- commits: the framework commits every file git does not ignore. What the work or its build leaves that is no part of the product, such as compiled output, is listed in the .gitignore at the top of this folder.",
           "- decision: the user says yes or no to the ticket once its checks pass.",
           "",
@@ -592,7 +596,6 @@
             "settings": "s.json",
             "graph": "g.json",
             "registry": "r.json",
-            "answers": "answers",
             "own": [],
             "lanes": [
               "lanes/backlog",
@@ -631,7 +634,7 @@
           "## Subject And Basis",
           "- produce: notes at work/notes",
           "- produce: final at work/final",
-          "- ticket: lanes/active/a.md",
+          "- ticket: lanes/active/a.md, the context this session starts from.",
           "- definition: def.json",
           "- method release: stdo://releases/v3.1.0-rc.2/, manifest sha256 b691b0249c82ff39033ae636c4eaa0ab44bafee3732c79a227eb9409d53776c4.",
           "",
@@ -646,7 +649,7 @@
           "",
           "## Actor And Authority",
           "- write: work/notes, work/final and .gitignore. Work in this folder only.",
-          "- must not change: def.json, s.json, g.json, r.json, answers, input/brief.md, work/draft, reviews/final/verdict.json; nor the tickets in lanes/backlog, lanes/active and lanes/done that were there at the start.",
+          "- must not change: def.json, s.json, g.json, r.json, input/brief.md, work/draft, reviews/final/verdict.json; nor the tickets in lanes/backlog, lanes/active and lanes/done that were there at the start.",
           "- commits: the framework commits every file git does not ignore. What the work or its build leaves that is no part of the product, such as compiled output, is listed in the .gitignore at the top of this folder.",
           "- decision: the user says yes or no to notes and final once its checks pass and its verdict says yes; the answer is kept at final, for it and the nodes it depends on.",
           "",
@@ -695,7 +698,9 @@
             ]
           },
           "vectors": {
-            "write-code": { "found": ".stdo-builder/found/write-code.json" }
+            "write-code": {
+              "found": ".stdo-builder/found/write-code.json"
+            }
           },
           "records": {
             "code": {
@@ -728,7 +733,7 @@
           "",
           "## Subject And Basis",
           "- produce: code at build_tenants/main/code",
-          "- ticket: tickets/active/261119-a.md",
+          "- ticket: tickets/active/261119-a.md, the context this session starts from.",
           "- definition: stdo_hello.json",
           "- method release: stdo://releases/v3.1.0-rc.2/, manifest sha256 b691b0249c82ff39033ae636c4eaa0ab44bafee3732c79a227eb9409d53776c4.",
           "",
@@ -744,7 +749,7 @@
           "",
           "## Actor And Authority",
           "- write: build_tenants/main/code and .gitignore. Work in this folder only.",
-          "- must not change: stdo_hello.json, .stdo-builder/settings.json, .stdo-builder/graph.json, .stdo-builder/registry.json, .stdo-builder/answers, .stdo-builder/given, .stdo-builder/.gitignore, specification/REFERENCE_FRAME_BASIS.md, specification/INTENT.md, specification/PRODUCT.md, specification/requirements, build_tenants/main/design, build_tenants/main/tests, build_tenants/main/evaluations/build/verdict.json, build_tenants/main/evaluations/design/verdict.json, build_tenants/main/evaluations/tests/verdict.json, build_tenants/main/evaluations/code/verdict.json; nor the tickets in .ai-workspace/tickets/backlog, .ai-workspace/tickets/active and .ai-workspace/tickets/completed that were there at the start.",
+          "- must not change: stdo_hello.json, .stdo-builder/settings.json, .stdo-builder/graph.json, .stdo-builder/registry.json, .stdo-builder/.gitignore, specification/REFERENCE_FRAME_BASIS.md, specification/INTENT.md, specification/PRODUCT.md, specification/requirements, build_tenants/main/design, build_tenants/main/tests, build_tenants/main/evaluations/build/verdict.json, build_tenants/main/evaluations/design/verdict.json, build_tenants/main/evaluations/tests/verdict.json, build_tenants/main/evaluations/code/verdict.json; nor the tickets in .ai-workspace/tickets/backlog, .ai-workspace/tickets/active and .ai-workspace/tickets/completed that were there at the start.",
           "- commits: the framework commits every file git does not ignore. What the work or its build leaves that is no part of the product, such as compiled output, is listed in the .gitignore at the top of this folder.",
           "- decision: the user says yes or no to code once its checks pass and its verdict says yes.",
           "",
@@ -802,7 +807,7 @@
           "",
           "## Subject And Basis",
           "- produce: tests at build_tenants/main/tests",
-          "- ticket: tickets/active/261119-a.md",
+          "- ticket: tickets/active/261119-a.md, the context this session starts from.",
           "- definition: stdo_hello.json",
           "- method release: stdo://releases/v3.1.0-rc.2/, manifest sha256 b691b0249c82ff39033ae636c4eaa0ab44bafee3732c79a227eb9409d53776c4.",
           "",
@@ -816,7 +821,7 @@
           "",
           "## Actor And Authority",
           "- write: build_tenants/main/tests and .gitignore. Work in this folder only.",
-          "- must not change: stdo_hello.json, .stdo-builder/settings.json, .stdo-builder/graph.json, .stdo-builder/registry.json, .stdo-builder/answers, .stdo-builder/given, .stdo-builder/.gitignore, specification/REFERENCE_FRAME_BASIS.md, specification/INTENT.md, specification/PRODUCT.md, specification/requirements, build_tenants/main/design, build_tenants/main/code, build_tenants/main/evaluations/build/verdict.json, build_tenants/main/evaluations/design/verdict.json, build_tenants/main/evaluations/tests/verdict.json, build_tenants/main/evaluations/code/verdict.json; nor the tickets in .ai-workspace/tickets/backlog, .ai-workspace/tickets/active and .ai-workspace/tickets/completed that were there at the start.",
+          "- must not change: stdo_hello.json, .stdo-builder/settings.json, .stdo-builder/graph.json, .stdo-builder/registry.json, .stdo-builder/.gitignore, specification/REFERENCE_FRAME_BASIS.md, specification/INTENT.md, specification/PRODUCT.md, specification/requirements, build_tenants/main/design, build_tenants/main/code, build_tenants/main/evaluations/build/verdict.json, build_tenants/main/evaluations/design/verdict.json, build_tenants/main/evaluations/tests/verdict.json, build_tenants/main/evaluations/code/verdict.json; nor the tickets in .ai-workspace/tickets/backlog, .ai-workspace/tickets/active and .ai-workspace/tickets/completed that were there at the start.",
           "- commits: the framework commits every file git does not ignore. What the work or its build leaves that is no part of the product, such as compiled output, is listed in the .gitignore at the top of this folder.",
           "- decision: none by the user.",
           "",
@@ -854,9 +859,7 @@
             "settings": ".stdo-builder/settings.json",
             "graph": ".stdo-builder/graph.json",
             "registry": ".stdo-builder/registry.json",
-            "answers": ".stdo-builder/answers",
             "own": [
-              ".stdo-builder/given",
               ".stdo-builder/.gitignore",
               "specification/REFERENCE_FRAME_BASIS.md"
             ],
@@ -888,7 +891,7 @@
           "",
           "## Subject And Basis",
           "- produce: the ticket at tickets/active/261119-a.md",
-          "- ticket: tickets/active/261119-a.md",
+          "- ticket: tickets/active/261119-a.md, the context this session starts from.",
           "- definition: stdo_hello.json",
           "- method release: stdo://releases/v3.1.0-rc.2/, manifest sha256 b691b0249c82ff39033ae636c4eaa0ab44bafee3732c79a227eb9409d53776c4. It could not be found on this machine, so judge by this packet alone.",
           "",
@@ -903,7 +906,7 @@
           "",
           "## Actor And Authority",
           "- write: tickets/active/261119-a.md and .gitignore. Work in this folder only.",
-          "- must not change: stdo_hello.json, .stdo-builder/settings.json, .stdo-builder/graph.json, .stdo-builder/registry.json, .stdo-builder/answers, .stdo-builder/given, .stdo-builder/.gitignore, specification/REFERENCE_FRAME_BASIS.md, specification/INTENT.md, specification/PRODUCT.md, specification/requirements, build_tenants/main/design, build_tenants/main/tests, build_tenants/main/code, build_tenants/main/evaluations/build/verdict.json, build_tenants/main/evaluations/design/verdict.json, build_tenants/main/evaluations/tests/verdict.json, build_tenants/main/evaluations/code/verdict.json; nor the tickets in .ai-workspace/tickets/backlog, .ai-workspace/tickets/active and .ai-workspace/tickets/completed that were there at the start, but for the ticket above.",
+          "- must not change: stdo_hello.json, .stdo-builder/settings.json, .stdo-builder/graph.json, .stdo-builder/registry.json, .stdo-builder/.gitignore, specification/REFERENCE_FRAME_BASIS.md, specification/INTENT.md, specification/PRODUCT.md, specification/requirements, build_tenants/main/design, build_tenants/main/tests, build_tenants/main/code, build_tenants/main/evaluations/build/verdict.json, build_tenants/main/evaluations/design/verdict.json, build_tenants/main/evaluations/tests/verdict.json, build_tenants/main/evaluations/code/verdict.json; nor the tickets in .ai-workspace/tickets/backlog, .ai-workspace/tickets/active and .ai-workspace/tickets/completed that were there at the start, but for the ticket above.",
           "- commits: the framework commits every file git does not ignore. What the work or its build leaves that is no part of the product, such as compiled output, is listed in the .gitignore at the top of this folder.",
           "- decision: the user says yes or no to the ticket once its checks pass.",
           "",
@@ -977,7 +980,9 @@
                   "design": "d1",
                   "tests": "s1"
                 },
-                "at": ".stdo-builder/answers/code.json"
+                "at": "tickets/active/261119-a.md",
+                "ticket": "261119-a",
+                "commit": "k1"
               }
             }
           }
@@ -1013,14 +1018,14 @@
           "",
           "## Subject And Basis",
           "- judge: code at build_tenants/main/code, build_tenants/main/bin",
-          "- ticket: tickets/active/261119-a.md",
+          "- ticket: tickets/active/261119-a.md, the context this session starts from.",
           "- definition: stdo_hello.json",
           "- method release: stdo://releases/v3.1.0-rc.2/, manifest sha256 b691b0249c82ff39033ae636c4eaa0ab44bafee3732c79a227eb9409d53776c4.",
           "",
           "## Attention Surface",
           "- result: The code passes the tests.",
           "- result: The code names the requirements it carries out.",
-          "- as it stands, code: there; the evaluation said yes to it; the user said yes to it; changed since: code (at build_tenants/main/bin as it was: `git show b1`) and requirements (as it was: `git show r1`).",
+          "- as it stands, code: there; the evaluation said yes to it; the user said yes to it (in the ticket 261119-a on the commit k1); changed since: code (at build_tenants/main/bin as it was: `git show b1`) and requirements (as it was: `git show r1`).",
           "- against: requirements at specification/requirements",
           "- against: design at build_tenants/main/design",
           "- against: tests at build_tenants/main/tests",
@@ -1028,7 +1033,7 @@
           "",
           "## Actor And Authority",
           "- write: build_tenants/main/evaluations/code/findings.md and build_tenants/main/evaluations/code/verdict.json. Work in this folder only.",
-          "- must not change: stdo_hello.json, .stdo-builder/settings.json, .stdo-builder/graph.json, .stdo-builder/registry.json, .stdo-builder/answers, .stdo-builder/given, .stdo-builder/.gitignore, specification/REFERENCE_FRAME_BASIS.md, specification/INTENT.md, specification/PRODUCT.md, specification/requirements, build_tenants/main/design, build_tenants/main/tests, build_tenants/main/code, build_tenants/main/bin, build_tenants/main/evaluations/build/verdict.json, build_tenants/main/evaluations/design/verdict.json, build_tenants/main/evaluations/tests/verdict.json; nor the tickets in .ai-workspace/tickets/backlog, .ai-workspace/tickets/active and .ai-workspace/tickets/completed that were there at the start.",
+          "- must not change: stdo_hello.json, .stdo-builder/settings.json, .stdo-builder/graph.json, .stdo-builder/registry.json, .stdo-builder/.gitignore, specification/REFERENCE_FRAME_BASIS.md, specification/INTENT.md, specification/PRODUCT.md, specification/requirements, build_tenants/main/design, build_tenants/main/tests, build_tenants/main/code, build_tenants/main/bin, build_tenants/main/evaluations/build/verdict.json, build_tenants/main/evaluations/design/verdict.json, build_tenants/main/evaluations/tests/verdict.json; nor the tickets in .ai-workspace/tickets/backlog, .ai-workspace/tickets/active and .ai-workspace/tickets/completed that were there at the start.",
           "- may run: any command, in this folder. What a run leaves that git does not ignore counts as a change.",
           "- decision: the user says yes or no to code once its checks pass and its verdict says yes.",
           "",
@@ -1041,6 +1046,91 @@
           "- time: up to 60 minutes.",
           "- run: at most 20 sessions and 120 minutes, as the settings set.",
           "- stop: where this session cannot judge, write cannot and stop."
+        ]
+      }
+    },
+    {
+      "covers": [
+        "REQ-ALG-007 law 5",
+        "REQ-ALG-007 acceptance 8"
+      ],
+      "says": "After the user gave a ruling with an answer, the packet names the branch's ticket as the context the session starts from and says that the rulings in it bind the session; it copies no line of the ticket or of a ruling.",
+      "given": {
+        "fixture": "method",
+        "vector": "write-code",
+        "kind": "work",
+        "snapshot": {
+          "identities": {
+            "intent": "i1",
+            "product": "p1",
+            "requirements": "r1",
+            "design": "d1",
+            "tests": "s1"
+          },
+          "ticket": {
+            "path": "tickets/active/261119-a.md",
+            "identity": "t1",
+            "enters": "intent",
+            "term": [
+              "write-intent",
+              "write-product",
+              "write-requirements",
+              "write-design",
+              "write-tests",
+              "write-code"
+            ],
+            "ruled": true
+          },
+          "vectors": {
+            "write-code": {
+              "found": ".stdo-builder/found/write-code.json"
+            }
+          }
+        }
+      },
+      "expect": {
+        "lines": [
+          "# Reference-Frame Activation: write-code, working session",
+          "",
+          "## Frame",
+          "- frame: write-code, revision 1.",
+          "- evaluation: the checks below judge what this session leaves at code. Each says yes, no, or cannot where it cannot be run.",
+          "- return: the session ends, and the framework runs the checks on what it left.",
+          "- work: the asset holds what the ticket's work needs and no part the ticket does not ask for; a part it does not ask for is a ground for no.",
+          "- gap: the work is the gap between each asset as it stands, below, and what its results require against what it rests on as it now is. What the gap does not concern stays as it stands.",
+          "",
+          "## Subject And Basis",
+          "- produce: code at build_tenants/main/code",
+          "- ticket: tickets/active/261119-a.md, the context this session starts from; the rulings in it bind this session.",
+          "- definition: stdo_hello.json",
+          "- method release: stdo://releases/v3.1.0-rc.2/, manifest sha256 b691b0249c82ff39033ae636c4eaa0ab44bafee3732c79a227eb9409d53776c4.",
+          "",
+          "## Attention Surface",
+          "- result: The code passes the tests.",
+          "- result: The code names the requirements it carries out.",
+          "- as it stands, code: not there; nothing is recorded at it.",
+          "- rests on: requirements at specification/requirements",
+          "- rests on: design at build_tenants/main/design",
+          "- rests on: tests at build_tenants/main/tests",
+          "- last found: .stdo-builder/found/write-code.json",
+          "- do not read: the framework's installation, .stdo-builder/graph.json, .stdo-builder/registry.json, .stdo-builder/settings.json and the event log; nor anything of the method.",
+          "",
+          "## Actor And Authority",
+          "- write: build_tenants/main/code and .gitignore. Work in this folder only.",
+          "- must not change: stdo_hello.json, .stdo-builder/settings.json, .stdo-builder/graph.json, .stdo-builder/registry.json, .stdo-builder/.gitignore, specification/REFERENCE_FRAME_BASIS.md, specification/INTENT.md, specification/PRODUCT.md, specification/requirements, build_tenants/main/design, build_tenants/main/tests, build_tenants/main/evaluations/build/verdict.json, build_tenants/main/evaluations/design/verdict.json, build_tenants/main/evaluations/tests/verdict.json, build_tenants/main/evaluations/code/verdict.json; nor the tickets in .ai-workspace/tickets/backlog, .ai-workspace/tickets/active and .ai-workspace/tickets/completed that were there at the start.",
+          "- commits: the framework commits every file git does not ignore. What the work or its build leaves that is no part of the product, such as compiled output, is listed in the .gitignore at the top of this folder.",
+          "- decision: the user says yes or no to code once its checks pass and its verdict says yes.",
+          "",
+          "## Evidence And Relations",
+          "- check \"the tests pass\": yes where `sh build_tenants/main/tests/run.sh` exits with 0, run in this folder.",
+          "- check \"the code names every requirement and no other\": yes where every name matching `REQ-[A-Z]+-[0-9]+` that specification/requirements states is named in build_tenants/main/code, unless the section that states it says `Deferred`; and build_tenants/main/code names none that specification/requirements does not state.",
+          "- judged: then an evaluating session judges code against requirements, design and tests.",
+          "- evidence: the files of this folder. The event log is no evidence.",
+          "",
+          "## Stop And Change",
+          "- attempts: 3, each session of up to 60 minutes.",
+          "- run: at most 20 sessions and 120 minutes, as the settings set.",
+          "- stop: where the work needs a change this session may not make, say what change and why in what you print, and stop without writing build_tenants/main/code."
         ]
       }
     }

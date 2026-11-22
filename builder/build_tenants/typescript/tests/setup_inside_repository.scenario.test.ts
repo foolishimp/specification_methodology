@@ -195,7 +195,7 @@ describe("S13 A product inside a larger repository", () => {
     }
   })
 
-  it("REQ-ALG-012 acceptance 7: a file changed outside the folder is named for no ticket and adds to no count of lines", () => {
+  it("REQ-ALG-012 acceptance 8: a file changed outside the folder is named for no ticket and adds to no count of lines", () => {
     expect(shown.code, shown.out).toBe(0)
     const code = readFileSync(join(S1_FIXTURES, "write-build", "work", "files", "build_tenants", "main", "code", "hello.sh"), "utf8").split("\n").filter((l) => l !== "").length
     expect(shown.out).toMatch(new RegExp(`code \\(${code} lines\\)`))
@@ -253,7 +253,7 @@ describe("S13, files committed outside the folder on the active ticket's branch"
     mergedHere = await inner.run(S1_FIXTURES)
   }, 240_000)
 
-  it("REQ-ALG-012 acceptance 7: while the ticket is active, files changed outside the folder on its branch are named for no ticket and add to no count of lines", () => {
+  it("REQ-ALG-012 acceptance 8: while the ticket is active, files changed outside the folder on its branch are named for no ticket and add to no count of lines", () => {
     expect(shownActive.code, shownActive.out).toBe(0)
     expect(shownActive.out).toContain(t)
     expect(shownActive.out).toMatch(new RegExp(`code \\(${codeLines()} lines\\)`))

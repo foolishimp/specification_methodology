@@ -1,121 +1,145 @@
-# Build evaluation: a product inside a larger repository
+# Build evaluation: one event log, and the ticket as the work order
 
 Verdict: yes.
 
-Ticket: `261123-001543-eae1-a-product-can-be`.
+Ticket: `261123-021212-4e94-the-product-definition-now`.
 
 ## What was judged, and against what
 
-The subject is the working tree on `HEAD` `05949cb`. Its uncommitted changes
-are to the design (`CALCULUS.md`, `DECISIONS.md`), the packaging (`INSTALL.md`,
-`INSTRUCTIONS.md`), the code (`flows/commit.ts`, `flows/workspace.ts`,
-`kit/three_way_merge.ts`, `services/git.ts`) and the tests
-(`cases/stands.json`, `kit_effects.test.ts`,
-`setup_inside_repository.scenario.test.ts`). `scripts` is unchanged. These
-changes are what changed since the trees the packet gives as they were
-(`28a2f5f`, `05717ba`, `4dbd25f`, `0ea50f4`), which are `HEAD`'s. The last
-evaluation said no to them, with four grounds.
+The subject is the working tree on `HEAD` `e26630b`. HEAD's trees are the ones
+the packet gives as they were: design `5258e2dc`, tests `43752683`, src
+`d69fe3cb` and packaging `ed182ab7`. These are what the last build evaluation
+said no to. Scripts (`caf7cbac`) have not changed since. On top of HEAD are
+uncommitted changes to eight files: `CALCULUS.md`, `DECISIONS.md`,
+`INSTRUCTIONS.md`, `facts.ts`, `step.ts`, and the tests `answer_runs_no_check`,
+`induction` and `show_runs_no_check`. They answer the last evaluation's one
+ground. That ground was text in the design, the code and the tests that still
+described the record of a reading and the answer and verdict files.
 
-The meaning was tested against `specification/requirements` as it stands,
-chiefly REQ-FLOW-001, 002 and 008, REQ-ALG-001, 010 and 012,
-REQ-INTERFACE-003 and S13, and against the ticket.
+The meaning was tested against `specification/requirements` as it now is. The
+main sources were:
+
+- REQ-FLOW-001's acceptance: no file holds a record of a reading or a
+  question, and no other file holds a resolution;
+- REQ-FLOW-004: the checklist and the binding;
+- REQ-FLOW-006 step 3;
+- REQ-ALG-012: what is read from the ticket and what from the log, its laws,
+  and its acceptance;
+- REQ-INTERFACE-003: where the user reads a question.
+
+Each rewritten passage was also read against the code it describes.
 
 ## Checks of form
 
-- The design, the tests and the code each name every requirement whose
-  section does not say `Deferred`. None of them names a requirement that the
-  requirements do not state. HELLO is left out, and REQ-VERIFY is left out for
-  the code.
-- `sh build_tenants/typescript/tests/run.sh` exits with 0. It ran the
-  typecheck, 50 test files with 701 tests, and the compliance check (114
-  modules, 46 requirements, no break). The run left no change that git does
-  not ignore.
+- **Names.** The design, the tests and the code each name every requirement
+  whose own section does not say `Deferred`. None of them names a requirement
+  that the requirements do not state. HELLO was left out of all three, and
+  REQ-VERIFY was left out of the code.
+  - The tests do not name REQ-FLOW-009, and the code does not name
+    REQ-ALG-013. Each is stated in its own section, and that section says
+    `Deferred`. Elsewhere they are only referred to: FLOWS.md:305,
+    PARAMETERS.md:16, SCENARIOS.md:132 and ALGORITHMS.md:248.
+- **Tests.** `sh build_tenants/typescript/tests/run.sh` exits with 0. It ran:
+  - the typecheck;
+  - 52 test files with 732 tests;
+  - the compliance check: 115 modules, 46 requirements, no break.
 
-## The last evaluation's grounds
+  It took 292 s. Afterwards `git status --porcelain` was the same as before
+  the run.
 
-1. **Closed: REQ-ALG-012 acceptance 7 on a ticket's branch.** A second
-   workspace inside a larger repository has the user commit two files on the
-   active ticket's branch, outside the folder. One is at the code's place from
-   the repository's top. `show` is then read while the ticket is active. The
-   assertion discriminates. The code's count is the fixture's 3 lines. Read
-   from the top, the code would count 8 (7 added and 1 removed); in the first
-   describe it would count 6. The file at no asset's place is not named.
-2. **Closed: CALCULUS `take-in`.** The term now asks first whether the branch
-   holds all of main under the folder. Where it does, it notes `already held`
-   and merges nothing. That is `takeMainIn`'s order: `holdsAll`, then the
-   edited ticket, then the merge. `round` asks the same, and section 5's table
-   records the difference.
-3. **Closed: pointers to D201.** D33, D47, D62 and D68 now point to D201, and
-   D79 already did. D47's pointer says that, below the top, a merge in
-   progress in the repository's own folder is the user's. D68's pointer says
-   the root is the folder's tree within the whole, and gives where the
-   commit's own index is kept.
-4. **Closed: nothing kept outside the workspace.** `commitOf` makes
-   `.stdo-builder/local/` and passes `.stdo-builder/local/commit.index` in the
-   folder committed. `.stdo-builder/.gitignore` ignores that place on main and
-   in every checkout. `git-path` is no longer called. The only git-folder path
-   the code reads is `--git-dir` / `--git-common-dir`, which tells a checkout
-   from the repository's own folder. S13 scans the larger repository's
-   `.git`. The scan would have found the old `stdo-builder-commit.index`, and
-   it now finds nothing of the framework's.
+## The last evaluation's ground: closed
 
-The last evaluation's observations are also met. D201 quotes set-up's whole
-message, as `library.ts` gives it. `INSTALL.md` and D201 give git 2.31, and
-2.38 below the top. S13 now runs on the installed product. REQ-ALG-001
-acceptance 2 is now named on the assertion that tells: `done` says yes on
-main after files at the assets' places from the top have changed.
+Each item the last findings gave "to close", and where it now holds:
 
-## Newly judged
+1. **CALCULUS section 5 on `snapshot`.** Lines 112 to 114 now say "Nothing
+   keeps a reading … `show` reads the ticket and the log (D204)". This agrees
+   with the `show` term and with line 469.
+2. **The `step.ts` header.**
+   - Lines 19 to 23 now say: a yes or a no is committed, then a `resolved
+     evaluation` line is added at each node an evaluation accepts. This is
+     `recorded` (lines 320 to 335), called at line 472: it commits the step
+     first, then the line.
+   - Lines 30 to 34 now say: `session` adds a `bound` line and commits it, and
+     `boundNow` reads it. This is lines 258 to 262 and 269, and
+     `gather.ts:269`.
+   - The comment at line 380 now names the last `bound` line that has not
+     ended. This is `bindingOf` (`facts.ts:208`).
+3. **The comment on `inducting` (`facts.ts:78-80`).** It now says nothing
+   keeps the stretch, and that the binding is the checklist's `bound` line,
+   read by `boundNow`. This matches the code.
+4. **The `show` paragraph of `INSTRUCTIONS.md` (lines 177 to 184).** It now
+   says:
+   - whether the ticket waits on the user's answer or on its induction is read
+     from the ticket;
+   - the rest is read from the log;
+   - `show` says which it read, with when that was written;
+   - a run reads the workspace again;
+   - without the log it says so, and for a ticket that waits on neither it
+     says that a run finds what it waits on.
 
-- **The merge into main takes the folder alone (`mergeInto`, `graft`).** This
-  is what REQ-FLOW-008's law asks: after the merge, each file outside the
-  folder on main is as main had it. Main's own tree gets the folder's tree
-  from git's merge, and each tree on the way is rewritten by `mktree`.
-  `ls-tree --full-tree` reads the trees whatever folder git starts in. A
-  conflict outside the folder is not a conflict of the merge. The second
-  describe tests it. Main keeps its own copy of a file that both lines
-  changed outside the folder. A file only the branch has outside the folder
-  does not reach main. The merge changes nothing outside the folder against
-  its first parent.
-- **`merge` names conflicts with `--relative`.** A conflicted file under the
-  folder is named from the folder. `checkoutPlace` + `/` + file is then the
-  right path. Before, it was the path from the top, put under the checkout's
-  workspace.
-- The instructions' new bullet and D201's note for the PO say the same as
-  the code: a file the user commits outside the folder on a ticket's branch
-  stays on that branch.
-- No part goes beyond the ticket. The graft is needed by REQ-FLOW-008's law,
-  `--relative` by step 3, the commit index's place by REQ-FLOW-001's law, and
-  the git version by REQ-INTERFACE-003.
+   This is REQ-ALG-012's first bullet and last law. It is also what
+   `library.ts:304-321` prints. REQ-INTERFACE-003's "where the user reads a
+   question" holds at lines 141 and 142: in the run's ending and in `show`,
+   and no file keeps it.
+5. **The two tests' words.**
+   - The header of `show_runs_no_check` now says "as the ticket shows, with
+     when the question was asked", which is what its tests assert (lines 86 to
+     106).
+   - The header of `answer_runs_no_check` and the test at line 115 now name a
+     `resolved user` line that names a commit, which is what `resolvedAt`
+     (line 25) reads.
+6. **Pointers in DECISIONS.**
+   - D68, D157, D164 and D185 now each open with a pointer to D202, D203 or
+     D204.
+   - D76 and D141 got pointers too.
+   - Every entry that names `answers/`, `given/`, `answerPath`, `givenPath`,
+     `question.md`, `snapshot.json`, `recordIn` or the record of a reading now
+     has a pointer: D34, D45, D68, D74, D151, D157, D164, D165, D170 and D174.
+     D200 and D202 to D206 replace these entries.
+
+A grep of src, scripts, packaging and tests for those names, for "last
+reading", "record of a reading" and "content identities" finds three kinds of
+hit:
+
+- tests that assert the files are absent (`one_log`, `s1_workspace`);
+- text that is still true (`facts.ts:41`; see the observations);
+- unrelated uses (C1's identities, the record of the release).
+
+## What holds
+
+The changes since the last evaluation are text only. Nothing in them adds a
+part the ticket does not ask for. What the last evaluation found to hold of
+the behaviour still holds, and its tests pass:
+
+- the framework's part of the ticket (D202);
+- resolutions read from the ticket (D203);
+- `onCommit`;
+- the answer reads the ticket alone;
+- the binding in the checklist;
+- `show` reads the ticket and the log;
+- the log's entries and details (D205);
+- `trespass` protects the framework's part;
+- the brief names the ticket and its rulings.
 
 ## Observations, not grounds
 
-- **A take-in conflict outside the folder.** This was probed with plain git
-  2.50.1, using C13's settings, in a sparse checkout like `checkoutOf`'s. The
-  user commits `other/x.txt` on the ticket's branch, outside the folder. Main
-  changes that file and a file under the folder.
-  - Taking main in conflicts on `other/x.txt`. `diff --diff-filter=U
-    --relative` lists nothing, so `merge` gives `refused`. Its `why` is git's
-    stdout, which names the file. Stderr was empty.
-  - The run ends as stopped, and the file is named. REQ-FLOW-008 step 3
-    holds.
-  - The file is not on disk in the sparse checkout. In the next run,
-    `commit`'s `ls-files -u` is started in the subfolder and does not see
-    the unmerged entry. `write-tree` then fails ("error building trees"), so
-    every later run is refused (a fault) until the user resolves the merge.
-  - The instructions now describe the user's commit outside the folder on a
-    ticket's branch, so a documented action can reach this case. No
-    acceptance line covers it.
-  - For the PO: whether to handle it in a later ticket, for instance by
-    taking main in for the folder alone, or by listing unmerged entries from
-    the top.
-- D34's list of untracked files under `.stdo-builder/local/` does not name
-  `commit.index`. That list was not kept complete before this ticket either:
-  `printed` (D81) and `found/snapshot.json` are not in it and have no pointer
-  to it.
-- S13 asserts that `.stdo-builder/local/commit.index` exists. That checks the
-  design's choice of place, not a requirement.
-- The S13 assertion now named REQ-FLOW-001, "the answer on the content asked
-  is taken", reads the ticket's checkout. It would hold whatever main did.
-- `kit_effects.test.ts` changes only the call to `commit`, for its new
-  argument. Its assertions are as they were. This is a check of form.
+- **`induction.scenario.test.ts:22-23`.** It says the user's edit on main
+  "adds an `unbound` line". It is the framework that adds the line, at the
+  take-in after the edit (`merge.ts:58`). No test asserts the `unbound` line;
+  K1 and K3 assert its effect.
+- **`CALCULUS.md:113-114`.** "What a later term needs of it is in the ticket's
+  framework part or the log" is loose. Only `show` and `stands` read the log,
+  and the page states elsewhere that no decision does (L4, L5).
+- **`facts.ts:41`.** It says "as written, with the content identities it was
+  given on". `on` is still the identities, now built under the commit
+  (`onCommit`). Only "as written" is loose.
+- **`tests/cases/brief.json` (`elsewhere/2/says`).** It says "the record at
+  their node and what it was given on". The test it points to,
+  `gap.scenario.test.ts:103` and 122, asserts the resolution "in the ticket …
+  on the commit".
+- **Carried from the last evaluation, unchanged:**
+  - REQ-FLOW-004's "after each step" is checked once, at the end of `one_log`;
+  - `closing` adds `delivered` in a case no scenario reaches;
+  - `answer_runs_no_check` checks only that the commit is named;
+  - for the PO: under D203, a workspace built before this change counts each
+    record as absent once.

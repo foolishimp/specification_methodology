@@ -100,7 +100,7 @@ describe("REQ-ALG-007 acceptance 7: a change flows through what depends on it, a
   it("the requirements' working packet names the user's yes and the product definition as it was, which git shows in the checkout", () => {
     const lines = standing(packet(tickets[0] ?? "", "write-requirements.work.md"))
     expect(lines).toHaveLength(1)
-    expect(lines[0]).toMatch(/^- as it stands, requirements: there; the user said yes to it; changed since: product \(as it was: `git show [0-9a-f]+`\)\.$/)
+    expect(lines[0]).toMatch(/^- as it stands, requirements: there; the user said yes to it \(in the ticket \S+ on the commit [0-9a-f]{40}\); changed since: product \(as it was: `git show [0-9a-f]+`\)\.$/)
     expect(shown(tickets[0] ?? "", lines[0] ?? "").out).toBe(productWas)
   })
 
@@ -119,7 +119,7 @@ describe("REQ-ALG-007 acceptance 7: a change flows through what depends on it, a
   it("the design's evaluating packet names the evaluation's yes and the requirements as they were, which git shows in the checkout", () => {
     const lines = standing(packet(tickets[1] ?? "", "write-design.evaluation.md"))
     expect(lines).toHaveLength(1)
-    expect(lines[0]).toMatch(/^- as it stands, design: there; the evaluation said yes to it; changed since: requirements \(as it was: `git show [0-9a-f]+`\)\.$/)
+    expect(lines[0]).toMatch(/^- as it stands, design: there; the evaluation said yes to it \(in the ticket \S+ on the commit [0-9a-f]{40}\); changed since: requirements \(as it was: `git show [0-9a-f]+`\)\.$/)
     const { id } = shown(tickets[1] ?? "", lines[0] ?? "")
     expect(id).toBe(requirementsOnMain)
     expect(shown(tickets[1] ?? "", lines[0] ?? "", ":HELLO.md").out).toBe(requirementsWas)

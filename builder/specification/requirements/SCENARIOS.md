@@ -31,11 +31,13 @@ REQ-VERIFY says how a scenario is run and judged.
 ## S3 Go on without the event log
 
 - Before: S1 stopped after the specification was accepted.
-- The user: deletes the event log, then starts a run and goes on as in S1.
-- At the end: the workspace is as S1 leaves it. The run said the log was not
-  found. The new log starts at that run. It shows no session started on a
-  vector that was closed, and the user was asked for nothing the workspace
-  already records.
+- The user: deletes the event log, asks where the work stands, then starts a
+  run and goes on as in S1.
+- At the end: the workspace is as S1 leaves it. Asked where the work stood,
+  the framework gave the ticket's lane and what its ticket shows, and said the
+  log was not found. The run said the log was not found. The new log starts at
+  that run. It shows no session started on a vector that was closed, and the
+  user was asked for nothing the workspace already records.
 
 ## S4 Three changes: to what is required, a fault in the code, and one by hand
 
