@@ -267,7 +267,7 @@ describe("REQ-METHOD-006 acceptance 4: a no from the one evaluation reopens the 
   it("the build is written again after the no, and its working packet names where the findings are", () => {
     expect(sessionsIn(log)).toEqual(["write-build work", "write-build evaluation", "write-build work", "write-build evaluation"])
     const brief = readFileSync(ws.checkout(ticket, ".stdo-builder", "local", "briefs", "write-build.work.md"), "utf8").split("\n")
-    expect(brief).toContain("- findings of the verdict of no: build_tenants/main/evaluations/build/findings.md")
+    expect(brief.filter((l) => l.startsWith("- as it stands, ")).some((l) => l.includes("the evaluation said no to it, with its findings at build_tenants/main/evaluations/build/findings.md"))).toBe(true)
   })
 
   it("the same no twice ends the attempts, and the run stops on the build", () => {

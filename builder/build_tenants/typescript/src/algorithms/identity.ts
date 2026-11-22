@@ -21,3 +21,11 @@ export function identity(asset: Node, tree: IdentityMap): string | undefined {
   const there = paths.flatMap((path) => (tree.has(path) ? [`${path} ${tree.get(path) ?? ""}`] : []))
   return there.length === 0 ? undefined : there.join("\n")
 }
+
+/** The identity git gives the file or folder at each path of an asset, read back from the asset's identity: the inverse of `identity`. */
+export function byPath(asset: Node, id: string | undefined): IdentityMap {
+  if (id === undefined) return new Map()
+  const paths = pathsOf(asset)
+  if (paths.length === 1) return new Map([[paths[0] ?? "", id]])
+  return new Map(id.split("\n").map((line) => [line.slice(0, line.lastIndexOf(" ")), line.slice(line.lastIndexOf(" ") + 1)]))
+}

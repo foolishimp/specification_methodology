@@ -9,7 +9,7 @@
         "asset": { "name": "intent", "place": "specification/INTENT.md" },
         "tree": { "specification": "f1", "specification/INTENT.md": "a1", "specification/PRODUCT.md": "a2" }
       },
-      "expect": "a1"
+      "expect": { "identity": "a1", "byPath": { "specification/INTENT.md": "a1" } }
     },
     {
       "covers": ["REQ-ALG-001 law 2"],
@@ -18,7 +18,7 @@
         "asset": { "name": "requirements", "place": "specification/requirements" },
         "tree": { "specification/requirements": "d7", "specification/requirements/A.md": "a3" }
       },
-      "expect": "d7"
+      "expect": { "identity": "d7", "byPath": { "specification/requirements": "d7" } }
     },
     {
       "covers": ["REQ-ALG-001 law 2"],
@@ -27,7 +27,16 @@
         "asset": { "name": "code", "place": "build_tenants/main/code" },
         "tree": { "specification/INTENT.md": "a1" }
       },
-      "expect": null
+      "expect": { "identity": null, "byPath": {} }
+    },
+    {
+      "covers": ["REQ-ALG-001 law 2"],
+      "says": "An asset at several paths has the identity of each that is there, after its path, one to a line; read back, it gives each path's identity.",
+      "given": {
+        "asset": { "name": "code", "place": "build_tenants/main/code", "paths": ["build_tenants/main/code", "build_tenants/main/bin", "build_tenants/main/lib"] },
+        "tree": { "build_tenants/main/code": "c1", "build_tenants/main/bin": "b1", "specification/INTENT.md": "a1" }
+      },
+      "expect": { "identity": "build_tenants/main/code c1\nbuild_tenants/main/bin b1", "byPath": { "build_tenants/main/code": "c1", "build_tenants/main/bin": "b1" } }
     }
   ],
   "elsewhere": [

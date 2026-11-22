@@ -12,7 +12,7 @@ technology stack: that is bound last, in the build
 
 | Family | File | Covers |
 |---|---|---|
-| REQ-ALG-* | [ALGORITHMS.md](ALGORITHMS.md) | What the product decides, as thirteen algorithms |
+| REQ-ALG-* | [ALGORITHMS.md](ALGORITHMS.md) | What the product decides, as twelve algorithms |
 | REQ-FLOW-* | [FLOWS.md](FLOWS.md) | What happens and in what order: set-up, a run, a ticket, a step, a question, the event log, merging, several tickets at once |
 | REQ-PARAM-* | [PARAMETERS.md](PARAMETERS.md) | Every number: scale, cost and limits |
 | REQ-GRAPH-* | [GRAPH-LANGUAGE.md](GRAPH-LANGUAGE.md) | The graph language and the registry |

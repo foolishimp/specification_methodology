@@ -37,7 +37,8 @@
         "REQ-ALG-007 law 1",
         "REQ-ALG-007 law 2",
         "REQ-ALG-007 law 3",
-        "REQ-ALG-007 acceptance 2"
+        "REQ-ALG-007 acceptance 2",
+        "REQ-ALG-007 acceptance 6"
       ],
       "says": "The packet for the code step of the first ticket: names, paths, the graph's statements of the result and each check in its form; no line of any asset, one ticket, and nothing on how to work. Its frame names no term of the method, so it names the release by its identity alone and admits nothing of the method.",
       "given": {
@@ -82,6 +83,7 @@
           "- evaluation: the checks below judge what this session leaves at code. Each says yes, no, or cannot where it cannot be run.",
           "- return: the session ends, and the framework runs the checks on what it left.",
           "- work: the asset holds what the ticket's work needs and no part the ticket does not ask for; a part it does not ask for is a ground for no.",
+          "- gap: the work is the gap between each asset as it stands, below, and what its results require against what it rests on as it now is. What the gap does not concern stays as it stands.",
           "",
           "## Subject And Basis",
           "- produce: code at build_tenants/main/code",
@@ -92,6 +94,7 @@
           "## Attention Surface",
           "- result: The code passes the tests.",
           "- result: The code names the requirements it carries out.",
+          "- as it stands, code: not there; nothing is recorded at it.",
           "- rests on: requirements at specification/requirements",
           "- rests on: design at build_tenants/main/design",
           "- rests on: tests at build_tenants/main/tests",
@@ -162,6 +165,7 @@
           "- evaluation: the checks below judge what this session leaves at code. Each says yes, no, or cannot where it cannot be run.",
           "- return: the session ends, and the framework runs the checks on what it left.",
           "- work: the asset holds what the ticket's work needs and no part the ticket does not ask for; a part it does not ask for is a ground for no.",
+          "- gap: the work is the gap between each asset as it stands, below, and what its results require against what it rests on as it now is. What the gap does not concern stays as it stands.",
           "",
           "## Subject And Basis",
           "- produce: code at build_tenants/main/code",
@@ -172,6 +176,7 @@
           "## Attention Surface",
           "- result: The code passes the tests.",
           "- result: The code names the requirements it carries out.",
+          "- as it stands, code: there; nothing is recorded at it.",
           "- rests on: requirements at specification/requirements",
           "- rests on: design at build_tenants/main/design",
           "- rests on: tests at build_tenants/main/tests",
@@ -200,7 +205,7 @@
     },
     {
       "covers": [],
-      "says": "The requirements changed since the design's verdict: the packet marks them changed.",
+      "says": "The requirements changed since the design's verdict of yes: the line on the design as it stands names the yes and the requirements as changed since, by the identity git holds them under as they were, with the command that shows it.",
       "given": {
         "fixture": "method",
         "vector": "write-design",
@@ -217,13 +222,15 @@
             }
           },
           "records": {
-            "design": { "verdict": {
+            "design": {
+              "verdict": {
                 "says": "yes",
                 "on": {
                   "design": "d1",
                   "requirements": "r1"
                 }
-              } }
+              }
+            }
           }
         }
       },
@@ -236,6 +243,7 @@
           "- evaluation: the checks below judge what this session leaves at design. Each says yes, no, or cannot where it cannot be run.",
           "- return: the session ends, and the framework runs the checks on what it left.",
           "- work: the asset holds what the ticket's work needs and no part the ticket does not ask for; a part it does not ask for is a ground for no.",
+          "- gap: the work is the gap between each asset as it stands, below, and what its results require against what it rests on as it now is. What the gap does not concern stays as it stands.",
           "",
           "## Subject And Basis",
           "- produce: design at build_tenants/main/design",
@@ -244,7 +252,8 @@
           "",
           "## Attention Surface",
           "- result: The design says how each requirement that is not deferred is met, and names it.",
-          "- rests on: requirements at specification/requirements (changed)",
+          "- as it stands, design: there; the evaluation said yes to it; changed since: requirements (as it was: `git show r1`).",
+          "- rests on: requirements at specification/requirements",
           "- do not read: the framework's installation, .stdo-builder/graph.json, .stdo-builder/registry.json, .stdo-builder/settings.json and the event log; nor anything of the method.",
           "",
           "## Actor And Authority",
@@ -267,8 +276,10 @@
       }
     },
     {
-      "covers": [],
-      "says": "The user said no to the requirements, with a reason: the next attempt's packet names where that answer is kept.",
+      "covers": [
+        "REQ-ALG-007 acceptance 6"
+      ],
+      "says": "The user said no to the requirements, with a reason: the line on the requirements as it stands names the no and where the reason is kept, and that nothing it was given on has changed since.",
       "given": {
         "fixture": "method",
         "vector": "write-requirements",
@@ -297,7 +308,8 @@
             }
           },
           "records": {
-            "requirements": { "answer": {
+            "requirements": {
+              "answer": {
                 "says": "no",
                 "on": {
                   "requirements": "q1",
@@ -306,7 +318,8 @@
                   "the ticket but its term": "a1"
                 },
                 "at": ".stdo-builder/answers/write-requirements.json"
-              } }
+              }
+            }
           }
         }
       },
@@ -319,6 +332,7 @@
           "- evaluation: the checks below judge what this session leaves at requirements. Each says yes, no, or cannot where it cannot be run.",
           "- return: the session ends, and the framework runs the checks on what it left.",
           "- work: the asset holds what the ticket's work needs and no part the ticket does not ask for; a part it does not ask for is a ground for no.",
+          "- gap: the work is the gap between each asset as it stands, below, and what its results require against what it rests on as it now is. What the gap does not concern stays as it stands.",
           "",
           "## Subject And Basis",
           "- produce: requirements at specification/requirements",
@@ -329,9 +343,9 @@
           "## Attention Surface",
           "- result: Each requirement has a name of the form REQ-<FAMILY>-<NUMBER> and says what the product must do.",
           "- result: A requirement that is put off says Deferred in its own section.",
+          "- as it stands, requirements: there; the user said no to it, with the reason at .stdo-builder/answers/write-requirements.json; nothing it was given on has changed since.",
           "- rests on: intent at specification/INTENT.md",
           "- rests on: product at specification/PRODUCT.md",
-          "- answer of no: .stdo-builder/answers/write-requirements.json",
           "- do not read: the framework's installation, .stdo-builder/graph.json, .stdo-builder/registry.json, .stdo-builder/settings.json and the event log; nor anything of the method.",
           "",
           "## Actor And Authority",
@@ -353,7 +367,9 @@
       }
     },
     {
-      "covers": [],
+      "covers": [
+        "REQ-ALG-007 acceptance 6"
+      ],
       "says": "The evaluating session for the code: its frame, what to judge, against what, where to write, and the exact content of its verdict, which may say that it cannot judge.",
       "given": {
         "fixture": "method",
@@ -391,6 +407,7 @@
           "- findings: write why at build_tenants/main/evaluations/code/findings.md.",
           "- return: the session ends, and the framework reads the verdict. It stands only for the content this session judged.",
           "- work: the asset holds what the ticket's work needs and no part the ticket does not ask for; a part it does not ask for is a ground for no.",
+          "- gap: each asset as it stands, below, is judged by its results against what it is judged against as it now is. A yes recorded at an asset held on what it was given on, so a gap can open only in what has changed since.",
           "",
           "## Subject And Basis",
           "- judge: code at build_tenants/main/code",
@@ -401,6 +418,7 @@
           "## Attention Surface",
           "- result: The code passes the tests.",
           "- result: The code names the requirements it carries out.",
+          "- as it stands, code: not there; nothing is recorded at it.",
           "- against: requirements at specification/requirements",
           "- against: design at build_tenants/main/design",
           "- against: tests at build_tenants/main/tests",
@@ -468,6 +486,7 @@
           "- frame: induct-ticket, revision 1.",
           "- evaluation: the checks below judge what this session leaves at the ticket. Each says yes, no, or cannot where it cannot be run.",
           "- return: the session ends, and the framework runs the checks on what it left.",
+          "- gap: the work is the gap between each asset as it stands, below, and what its results require against what it rests on as it now is. What the gap does not concern stays as it stands.",
           "",
           "## Subject And Basis",
           "- produce: the ticket at tickets/active/261119-a.md",
@@ -483,6 +502,7 @@
           "- result: The ticket gives the term that carries its work out (term): one line, \"- term: \" and then a term in the graph language's written form, either a reference {\"term\": \"reference\", \"name\": \"<entry>\"} to an entry of the registry this packet lists, or a sequence {\"term\": \"sequence\", \"terms\": [...]} of such references, in the order the work is done.",
           "- result: Proportion is a choice among terms that write the same work: of those, the one in proportion to the work is chosen.",
           "- result: Every word the user wrote in the ticket is unchanged.",
+          "- as it stands, the ticket: there; nothing is recorded at it.",
           "- registry: induct-ticket (writes no node; rests on nothing): Triages a ticket as the method does and writes on it the term of registered graph functions that carries its work out, in proportion to it, without changing the user's words. As an entry of a term, naming the stretch it inducts, it fits a later stretch whose right grain cannot be judged until the assets before it are accepted: when the run reaches it, it writes the term for that stretch in its place. Small work never needs one. write-specification (writes intent, product and requirements; rests on nothing): Writes the intent, the product definition and the requirements in one session, for one decision by the user: it fits work that enters at the intent and whose whole specification a person reads and accepts at once, such as a new product of a few commands. write-build (writes design, tests and code; rests on requirements): Writes the design, the tests and the code in one session, judged together by one evaluation and accepted by the user once: it fits work that reaches the design, the tests and the code and that a person judges whole, as a new product of a few commands or a change to one. write-intent (writes intent; rests on nothing): Writes or amends the intent, what is to be built and why, for its own decision by the user: it fits work that enters at the intent and is too large to accept in one decision. write-product (writes product; rests on intent): Writes or amends the product definition, the product's boundary, its terms and what it does within the intent, for its own decision by the user: it fits work that enters at the product definition, and work from the intent too large to accept in one decision. write-requirements (writes requirements; rests on intent and product): Writes or amends the requirements, what the product must do, each under a name of its own, for its own decision by the user: it fits a change that enters at the requirements. write-design (writes design; rests on requirements): Writes or amends the design, how the accepted requirements are met, naming each one, judged on its own: it fits work that enters at the design, and work from the requirements too large to judge whole. write-tests (writes tests; rests on requirements): Writes or amends the tests from the accepted requirements, exercising the product from end to end as a user would, judged before the code is written: it fits work that enters at the tests, and work from the requirements too large to judge whole. write-code (writes code; rests on requirements, design and tests): Writes or amends the code so that it passes the tests and carries out the requirements, judged and accepted on its own: alone, it fits a fault in the code that the accepted requirements and the judged tests already rule out.",
           "- do not read: the framework's installation, .stdo-builder/graph.json, .stdo-builder/registry.json, .stdo-builder/settings.json and the event log; nor anything of the method but the sections named in this packet.",
           "",
@@ -514,7 +534,7 @@
       "covers": [
         "REQ-ALG-007 acceptance 4"
       ],
-      "says": "Where the run has reached an induction entry over the design to the code, the induction's working packet is bound to that stretch: one line more names it and says the field term is the confirmed term with that entry alone replaced, every other line as the user confirmed it, the ticket so confirmed named by its blob in git, and the check of the term holds the term in that entry's place to the work from the design to the code.",
+      "says": "Where the run has reached an induction entry over the design to the code, the induction's working packet is bound to that stretch: one line more names it and says the field term is the confirmed term with that entry alone replaced, every other line as the user confirmed it, the ticket so confirmed named by its blob in git, and the check of the term holds the term in that entry's place to the work from the design to the code. The line on the ticket as it stands names the user's yes, and that the ticket has not changed since.",
       "given": {
         "fixture": "method",
         "vector": "induct-ticket",
@@ -524,9 +544,26 @@
           "ticket": {
             "path": "tickets/active/261119-a.md",
             "identity": "t1",
-            "inducting": { "enters": "design", "ends": "code" }
+            "inducting": {
+              "enters": "design",
+              "ends": "code"
+            }
           },
-          "vectors": { "induct-ticket": { "checks": {} } }, "records": { "induct-ticket": { "answer": { "says": "yes", "on": { "the ticket": "t1" } } } }
+          "vectors": {
+            "induct-ticket": {
+              "checks": {}
+            }
+          },
+          "records": {
+            "induct-ticket": {
+              "answer": {
+                "says": "yes",
+                "on": {
+                  "the ticket": "t1"
+                }
+              }
+            }
+          }
         }
       },
       "expect": {
@@ -537,6 +574,7 @@
           "- frame: induct-ticket, revision 1.",
           "- evaluation: the checks below judge what this session leaves at the ticket. Each says yes, no, or cannot where it cannot be run.",
           "- return: the session ends, and the framework runs the checks on what it left.",
+          "- gap: the work is the gap between each asset as it stands, below, and what its results require against what it rests on as it now is. What the gap does not concern stays as it stands.",
           "",
           "## Subject And Basis",
           "- produce: the ticket at tickets/active/261119-a.md",
@@ -552,6 +590,7 @@
           "- result: The ticket gives the term that carries its work out (term): one line, \"- term: \" and then a term in the graph language's written form, either a reference {\"term\": \"reference\", \"name\": \"<entry>\"} to an entry of the registry this packet lists, or a sequence {\"term\": \"sequence\", \"terms\": [...]} of such references, in the order the work is done.",
           "- result: Proportion is a choice among terms that write the same work: of those, the one in proportion to the work is chosen.",
           "- result: Every word the user wrote in the ticket is unchanged.",
+          "- as it stands, the ticket: there; the user said yes to it; nothing it was given on has changed since.",
           "- registry: induct-ticket (writes no node; rests on nothing): Triages a ticket as the method does and writes on it the term of registered graph functions that carries its work out, in proportion to it, without changing the user's words. As an entry of a term, naming the stretch it inducts, it fits a later stretch whose right grain cannot be judged until the assets before it are accepted: when the run reaches it, it writes the term for that stretch in its place. Small work never needs one. write-specification (writes intent, product and requirements; rests on nothing): Writes the intent, the product definition and the requirements in one session, for one decision by the user: it fits work that enters at the intent and whose whole specification a person reads and accepts at once, such as a new product of a few commands. write-build (writes design, tests and code; rests on requirements): Writes the design, the tests and the code in one session, judged together by one evaluation and accepted by the user once: it fits work that reaches the design, the tests and the code and that a person judges whole, as a new product of a few commands or a change to one. write-intent (writes intent; rests on nothing): Writes or amends the intent, what is to be built and why, for its own decision by the user: it fits work that enters at the intent and is too large to accept in one decision. write-product (writes product; rests on intent): Writes or amends the product definition, the product's boundary, its terms and what it does within the intent, for its own decision by the user: it fits work that enters at the product definition, and work from the intent too large to accept in one decision. write-requirements (writes requirements; rests on intent and product): Writes or amends the requirements, what the product must do, each under a name of its own, for its own decision by the user: it fits a change that enters at the requirements. write-design (writes design; rests on requirements): Writes or amends the design, how the accepted requirements are met, naming each one, judged on its own: it fits work that enters at the design, and work from the requirements too large to judge whole. write-tests (writes tests; rests on requirements): Writes or amends the tests from the accepted requirements, exercising the product from end to end as a user would, judged before the code is written: it fits work that enters at the tests, and work from the requirements too large to judge whole. write-code (writes code; rests on requirements, design and tests): Writes or amends the code so that it passes the tests and carries out the requirements, judged and accepted on its own: alone, it fits a fault in the code that the accepted requirements and the judged tests already rule out.",
           "- stretch: the run has reached the induction entry over design to code in the term the user confirmed. Write the term for the work from design to code in its place: the field term is that term with this entry alone replaced, and every other line of the ticket is as the user confirmed it. The ticket as the user confirmed it is the blob t1 in git: `git cat-file blob t1`.",
           "- do not read: the framework's installation, .stdo-builder/graph.json, .stdo-builder/registry.json, .stdo-builder/settings.json and the event log; nor anything of the method but the sections named in this packet.",
@@ -627,6 +666,7 @@
           "- evaluation: the checks below judge what this session leaves at notes and final. Each says yes, no, or cannot where it cannot be run.",
           "- return: the session ends, and the framework runs the checks on what it left.",
           "- work: the asset holds what the ticket's work needs and no part the ticket does not ask for; a part it does not ask for is a ground for no.",
+          "- gap: the work is the gap between each asset as it stands, below, and what its results require against what it rests on as it now is. What the gap does not concern stays as it stands.",
           "",
           "## Subject And Basis",
           "- produce: notes at work/notes",
@@ -638,6 +678,8 @@
           "## Attention Surface",
           "- result: Notes on what to polish.",
           "- result: The final text is the draft, polished.",
+          "- as it stands, notes: not there; nothing is recorded at it.",
+          "- as it stands, final: not there; nothing is recorded at it.",
           "- rests on: brief at input/brief.md",
           "- rests on: draft at work/draft",
           "- do not read: the framework's installation, g.json, r.json, s.json and the event log; nor anything of the method.",
@@ -663,9 +705,10 @@
     },
     {
       "covers": [
-        "REQ-ALG-007 acceptance 5"
+        "REQ-ALG-007 acceptance 5",
+        "REQ-ALG-007 acceptance 6"
       ],
-      "says": "The evaluation of the code said no, and that verdict stands: the next working packet names where its findings are.",
+      "says": "The evaluation of the code said no, and that verdict stands: the line on the code as it stands in the next working packet names the no and where its findings are.",
       "given": {
         "fixture": "method",
         "vector": "write-code",
@@ -699,11 +742,20 @@
             }
           },
           "records": {
-            "code": { "verdict": {
+            "code": {
+              "verdict": {
                 "says": "no",
-                "on": { "code": "c1", "requirements": "r1", "design": "d1", "tests": "s1", "intent": "i1", "product": "p1" },
+                "on": {
+                  "code": "c1",
+                  "requirements": "r1",
+                  "design": "d1",
+                  "tests": "s1",
+                  "intent": "i1",
+                  "product": "p1"
+                },
                 "at": "build_tenants/main/evaluations/code/verdict.json"
-              } }
+              }
+            }
           }
         }
       },
@@ -716,6 +768,7 @@
           "- evaluation: the checks below judge what this session leaves at code. Each says yes, no, or cannot where it cannot be run.",
           "- return: the session ends, and the framework runs the checks on what it left.",
           "- work: the asset holds what the ticket's work needs and no part the ticket does not ask for; a part it does not ask for is a ground for no.",
+          "- gap: the work is the gap between each asset as it stands, below, and what its results require against what it rests on as it now is. What the gap does not concern stays as it stands.",
           "",
           "## Subject And Basis",
           "- produce: code at build_tenants/main/code",
@@ -726,11 +779,11 @@
           "## Attention Surface",
           "- result: The code passes the tests.",
           "- result: The code names the requirements it carries out.",
+          "- as it stands, code: there; the evaluation said no to it, with its findings at build_tenants/main/evaluations/code/findings.md; nothing it was given on has changed since.",
           "- rests on: requirements at specification/requirements",
           "- rests on: design at build_tenants/main/design",
           "- rests on: tests at build_tenants/main/tests",
           "- last found: .stdo-builder/found/write-code.json",
-          "- findings of the verdict of no: build_tenants/main/evaluations/code/findings.md",
           "- do not read: the framework's installation, .stdo-builder/graph.json, .stdo-builder/registry.json, .stdo-builder/settings.json and the event log; nor anything of the method.",
           "",
           "## Actor And Authority",
@@ -790,6 +843,7 @@
           "- evaluation: the checks below judge what this session leaves at tests. Each says yes, no, or cannot where it cannot be run.",
           "- return: the session ends, and the framework runs the checks on what it left.",
           "- work: the asset holds what the ticket's work needs and no part the ticket does not ask for; a part it does not ask for is a ground for no.",
+          "- gap: the work is the gap between each asset as it stands, below, and what its results require against what it rests on as it now is. What the gap does not concern stays as it stands.",
           "",
           "## Subject And Basis",
           "- produce: tests at build_tenants/main/tests",
@@ -801,6 +855,7 @@
           "- result: The tests are written from the accepted requirements and exercise the product from end to end, as a user of it would: they test what the requirements state, and are not bent to fit the code.",
           "- result: Each test names the requirements it tests.",
           "- result: The tests' place holds run.sh, which runs every test and exits with zero only when all pass.",
+          "- as it stands, tests: not there; nothing is recorded at it.",
           "- rests on: requirements at specification/requirements",
           "- do not read: the framework's installation, .stdo-builder/graph.json, .stdo-builder/registry.json, .stdo-builder/settings.json and the event log; nor anything of the method.",
           "",
@@ -875,6 +930,7 @@
           "- frame: induct-ticket, revision 1.",
           "- evaluation: the checks below judge what this session leaves at the ticket. Each says yes, no, or cannot where it cannot be run.",
           "- return: the session ends, and the framework runs the checks on what it left.",
+          "- gap: the work is the gap between each asset as it stands, below, and what its results require against what it rests on as it now is. What the gap does not concern stays as it stands.",
           "",
           "## Subject And Basis",
           "- produce: the ticket at tickets/active/261119-a.md",
@@ -887,6 +943,7 @@
           "- result: The ticket gives the term that carries its work out (term): one line, \"- term: \" and then a term in the graph language's written form, either a reference {\"term\": \"reference\", \"name\": \"<entry>\"} to an entry of the registry this packet lists, or a sequence {\"term\": \"sequence\", \"terms\": [...]} of such references, in the order the work is done.",
           "- result: Proportion is a choice among terms that write the same work: of those, the one in proportion to the work is chosen.",
           "- result: Every word the user wrote in the ticket is unchanged.",
+          "- as it stands, the ticket: there; nothing is recorded at it.",
           "- registry: induct-ticket (writes no node; rests on nothing): Triages a ticket as the method does and writes on it the term of registered graph functions that carries its work out, in proportion to it, without changing the user's words. As an entry of a term, naming the stretch it inducts, it fits a later stretch whose right grain cannot be judged until the assets before it are accepted: when the run reaches it, it writes the term for that stretch in its place. Small work never needs one. write-specification (writes intent, product and requirements; rests on nothing): Writes the intent, the product definition and the requirements in one session, for one decision by the user: it fits work that enters at the intent and whose whole specification a person reads and accepts at once, such as a new product of a few commands. write-build (writes design, tests and code; rests on requirements): Writes the design, the tests and the code in one session, judged together by one evaluation and accepted by the user once: it fits work that reaches the design, the tests and the code and that a person judges whole, as a new product of a few commands or a change to one. write-intent (writes intent; rests on nothing): Writes or amends the intent, what is to be built and why, for its own decision by the user: it fits work that enters at the intent and is too large to accept in one decision. write-product (writes product; rests on intent): Writes or amends the product definition, the product's boundary, its terms and what it does within the intent, for its own decision by the user: it fits work that enters at the product definition, and work from the intent too large to accept in one decision. write-requirements (writes requirements; rests on intent and product): Writes or amends the requirements, what the product must do, each under a name of its own, for its own decision by the user: it fits a change that enters at the requirements. write-design (writes design; rests on requirements): Writes or amends the design, how the accepted requirements are met, naming each one, judged on its own: it fits work that enters at the design, and work from the requirements too large to judge whole. write-tests (writes tests; rests on requirements): Writes or amends the tests from the accepted requirements, exercising the product from end to end as a user would, judged before the code is written: it fits work that enters at the tests, and work from the requirements too large to judge whole. write-code (writes code; rests on requirements, design and tests): Writes or amends the code so that it passes the tests and carries out the requirements, judged and accepted on its own: alone, it fits a fault in the code that the accepted requirements and the judged tests already rule out.",
           "- do not read: the framework's installation, .stdo-builder/graph.json, .stdo-builder/registry.json, .stdo-builder/settings.json and the event log; nor anything of the method.",
           "",
@@ -913,6 +970,126 @@
           "- stop: where the work needs a change this session may not make, say what change and why in what you print, and stop without writing tickets/active/261119-a.md."
         ]
       }
+    },
+    {
+      "covers": [
+        "REQ-ALG-007 acceptance 6"
+      ],
+      "says": "The code is at two paths, and one was changed by hand since the evaluation and the user said yes to it, as were the requirements. The evaluating packet's line on the code as it stands names both records, and of what changed only the path that differs, each by the identity git holds it under as it was, with the command that shows it.",
+      "given": {
+        "fixture": "method",
+        "vector": "write-code",
+        "kind": "evaluation",
+        "snapshot": {
+          "identities": {
+            "intent": "i1",
+            "product": "p1",
+            "requirements": "r2",
+            "design": "d1",
+            "tests": "s1",
+            "code": "build_tenants/main/code c1\nbuild_tenants/main/bin b2"
+          },
+          "ticket": {
+            "path": "tickets/active/261119-a.md",
+            "identity": "t1",
+            "enters": "intent",
+            "term": [
+              "write-intent",
+              "write-product",
+              "write-requirements",
+              "write-design",
+              "write-tests",
+              "write-code"
+            ]
+          },
+          "vectors": {},
+          "records": {
+            "code": {
+              "verdict": {
+                "says": "yes",
+                "on": {
+                  "code": "build_tenants/main/code c1\nbuild_tenants/main/bin b1",
+                  "requirements": "r1",
+                  "design": "d1",
+                  "tests": "s1"
+                },
+                "at": "build_tenants/main/evaluations/code/verdict.json"
+              },
+              "answer": {
+                "says": "yes",
+                "on": {
+                  "code": "build_tenants/main/code c1\nbuild_tenants/main/bin b1",
+                  "requirements": "r1",
+                  "design": "d1",
+                  "tests": "s1"
+                },
+                "at": ".stdo-builder/answers/code.json"
+              }
+            }
+          }
+        },
+        "named": {
+          "design": [
+            "build_tenants/main/design"
+          ],
+          "code": [
+            "build_tenants/main/code",
+            "build_tenants/main/bin"
+          ],
+          "tests": [
+            "build_tenants/main/tests"
+          ]
+        }
+      },
+      "expect": {
+        "lines": [
+          "# Reference-Frame Activation: write-code, evaluating session",
+          "",
+          "## Frame",
+          "- frame: judge-code, revision 1.",
+          "- evaluation: judge code against requirements, design and tests.",
+          "- verdict: write build_tenants/main/evaluations/code/verdict.json holding exactly {\"verdict\": \"yes\"}, {\"verdict\": \"no\"} or {\"verdict\": \"cannot\"}.",
+          "- yes means: code is what the results below say it must be.",
+          "- no means: code goes back to be written again, with the findings as the reason.",
+          "- cannot means: this session could not judge, and the findings say why. It stops the run for the user.",
+          "- findings: write why at build_tenants/main/evaluations/code/findings.md.",
+          "- return: the session ends, and the framework reads the verdict. It stands only for the content this session judged.",
+          "- work: the asset holds what the ticket's work needs and no part the ticket does not ask for; a part it does not ask for is a ground for no.",
+          "- gap: each asset as it stands, below, is judged by its results against what it is judged against as it now is. A yes recorded at an asset held on what it was given on, so a gap can open only in what has changed since.",
+          "",
+          "## Subject And Basis",
+          "- judge: code at build_tenants/main/code, build_tenants/main/bin",
+          "- ticket: tickets/active/261119-a.md",
+          "- definition: stdo_hello.json",
+          "- method release: stdo://releases/v3.1.0-rc.2/, manifest sha256 b691b0249c82ff39033ae636c4eaa0ab44bafee3732c79a227eb9409d53776c4.",
+          "",
+          "## Attention Surface",
+          "- result: The code passes the tests.",
+          "- result: The code names the requirements it carries out.",
+          "- as it stands, code: there; the evaluation said yes to it; the user said yes to it; changed since: code (at build_tenants/main/bin as it was: `git show b1`) and requirements (as it was: `git show r1`).",
+          "- against: requirements at specification/requirements",
+          "- against: design at build_tenants/main/design",
+          "- against: tests at build_tenants/main/tests",
+          "- do not read: the framework's installation, .stdo-builder/graph.json, .stdo-builder/registry.json, .stdo-builder/settings.json and the event log; nor anything of the method.",
+          "",
+          "## Actor And Authority",
+          "- write: build_tenants/main/evaluations/code/findings.md and build_tenants/main/evaluations/code/verdict.json. Work in this folder only.",
+          "- must not change: stdo_hello.json, .stdo-builder/settings.json, .stdo-builder/graph.json, .stdo-builder/registry.json, .stdo-builder/answers, .stdo-builder/given, .stdo-builder/.gitignore, specification/REFERENCE_FRAME_BASIS.md, specification/INTENT.md, specification/PRODUCT.md, specification/requirements, build_tenants/main/design, build_tenants/main/tests, build_tenants/main/code, build_tenants/main/bin, build_tenants/main/evaluations/build/verdict.json, build_tenants/main/evaluations/design/verdict.json, build_tenants/main/evaluations/tests/verdict.json; nor the tickets in .ai-workspace/tickets/backlog, .ai-workspace/tickets/active and .ai-workspace/tickets/completed that were there at the start.",
+          "- may run: any command, in this folder. What a run leaves that git does not ignore counts as a change.",
+          "- decision: the user says yes or no to code once its checks pass and its verdict says yes.",
+          "",
+          "## Evidence And Relations",
+          "- check \"the code is there\": yes where build_tenants/main/code, build_tenants/main/bin holds a file.",
+          "- check \"the tests pass\": yes where `sh build_tenants/main/tests/run.sh` exits with 0, run in this folder.",
+          "- check \"the code names every requirement and no other\": yes where every name matching `REQ-[A-Z]+-[0-9]+` that specification/requirements states is named in build_tenants/main/code, build_tenants/main/bin, unless the section that states it says `Deferred`; and build_tenants/main/code, build_tenants/main/bin names none that specification/requirements does not state.",
+          "- evidence: the files of this folder. The event log is no evidence.",
+          "",
+          "## Stop And Change",
+          "- time: up to 60 minutes.",
+          "- run: at most 20 sessions and 120 minutes, as the settings set.",
+          "- stop: where this session cannot judge, write cannot and stop."
+        ]
+      }
     }
   ],
   "elsewhere": [
@@ -929,6 +1106,13 @@
       ],
       "in": "s1.scenario.test.ts",
       "says": "Every packet S1 leaves in the ticket's checkout holds each part of an activation packet, and every working packet each check of its vector in its form."
+    },
+    {
+      "covers": [
+        "REQ-ALG-007 acceptance 7"
+      ],
+      "in": "gap.scenario.test.ts",
+      "says": "On the workspace S1 left, the user changes the product definition, and then rewords the requirements: the working packet for the requirements and the evaluating packet for the design name the record at their node and what it was given on as it was, the command each names reads it in the ticket's checkout, the requirements are left as they were and no session is started below them."
     }
   ]
 }

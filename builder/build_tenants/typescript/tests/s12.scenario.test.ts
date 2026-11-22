@@ -59,7 +59,7 @@ beforeAll(async () => {
   await step("again", () => ws.run(ANSWERED))
   afterNo = readFileSync(ws.checkout(ticket, ".ai-workspace", "tickets", "active", `${ticket}.md`), "utf8")
   briefAfterNo = readFileSync(ws.checkout(ticket, ".stdo-builder", "local", "briefs", "induct-ticket.work.md"), "utf8").split("\n")
-  const at = briefAfterNo.find((l) => l.startsWith("- answer of no: "))?.slice("- answer of no: ".length)
+  const at = /^- as it stands, the ticket: .*the user said no to it, with the reason at (.+?)(?:; |\.$)/.exec(briefAfterNo.find((l) => l.startsWith("- as it stands, the ticket: ")) ?? "")?.[1]
   keptNo = at === undefined ? "" : readFileSync(ws.checkout(ticket, at), "utf8")
   await step("confirmed", () => ws.answer("yes"))
   await step("requirements", () => ws.run(S1_FIXTURES))

@@ -16,7 +16,7 @@ import { describe, expect, it } from "vitest"
 import { brief, lines } from "../src/algorithms/brief.js"
 import { done } from "../src/algorithms/done.js"
 import { declaration, TICKET, type Board, type BranchTicket, type Given, type LogEntry, type Recorded, type Snapshot, type VectorFacts } from "../src/algorithms/facts.js"
-import { identity } from "../src/algorithms/identity.js"
+import { byPath, identity } from "../src/algorithms/identity.js"
 import { next, takesPart } from "../src/algorithms/next.js"
 import { changed, open } from "../src/algorithms/open.js"
 import { against, asksUser, composes, inducting, passes, recordsOf, standingKeys, TERM, unaccepted, type Outcome } from "../src/algorithms/passes.js"
@@ -42,11 +42,12 @@ export const NEW_PRODUCT: ReadonlyMap<string, readonly string[]> = new Map([
   ["tests", ["build_tenants/main/tests"]]
 ])
 
-function fixture(name: string): WellFormed {
+/** A fixture's graph; with `named`, its places that are names take the paths given (REQ-GRAPH-003). */
+function fixture(name: string, named?: Record<string, readonly string[]>): WellFormed {
   const [g, r] = name === "method"
     ? [text("src", "method", "graph.json"), text("src", "method", "registry.json")]
     : [text("tests", "graphs", `${name}.graph.json`), text("tests", "graphs", `${name}.registry.json`)]
-  const v = well_formed(g, r, name === "method" ? NEW_PRODUCT : undefined)
+  const v = well_formed(g, r, named !== undefined ? new Map(Object.entries(named)) : name === "method" ? NEW_PRODUCT : undefined)
   if (!("yes" in v)) throw new Error(`fixture ${name} is not well formed: ${JSON.stringify(v.no)}`)
   return v.yes
 }
@@ -108,7 +109,11 @@ const equal = (actual: J, expected: J): void => {
 const adapters: Record<string, Adapter> = {
   identity: {
     prepare: (g) => ({ asset: { ...g.asset, result: [] } as Node, tree: new Map(Object.entries(g.tree)) }),
-    call: ({ asset, tree }) => identity(asset, tree) ?? null,
+    // The identity, and what it gives back for each path of the asset: `byPath` is the inverse of `identity`.
+    call: ({ asset, tree }) => {
+      const id = identity(asset, tree)
+      return { identity: id ?? null, byPath: Object.fromEntries(byPath(asset, id)) }
+    },
     compare: equal
   },
   well_formed: {
@@ -170,7 +175,7 @@ const adapters: Record<string, Adapter> = {
   },
   brief: {
     prepare: (g) => {
-      const graph = fixture(g.fixture)
+      const graph = fixture(g.fixture, g.named)
       return { graph, vector: vectorOf(graph, g.vector), kind: g.kind, snapshot: snapshotOf(g.snapshot), basis: g.basis }
     },
     call: ({ graph, vector, kind, snapshot, basis }) => {

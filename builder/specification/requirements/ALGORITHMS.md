@@ -195,10 +195,16 @@ to do its work. It holds:
   the brief says so, names it by its identity alone, and says that the session
   judges by the brief alone.
 - **The attention surface.** What the graph declares must be true of the
-  asset. The places of the assets needed or judged against, which of them are
-  `changed`, where what the checks last found is kept, where the findings of a
-  verdict of no that stands are kept, and where the user's answer of no is
-  kept. For inducting a ticket, each entry of the registry its term may name,
+  asset, and the asset as it stands: for each node the session writes or
+  judges, whether it is there; what the verdict and the answer recorded at it
+  said, with where the findings of a no and the user's reason are kept; and
+  each identity they were given on that differs now, with the command that
+  reads git's content under the old one. The work is the gap between the asset
+  as it stands and what is required of it, against what it rests on as it now
+  is: with nothing there, all of it; after a no, what was found; after a change
+  to what an accepted asset rests on, what the change requires, which may be
+  nothing. The places of the assets needed or judged against, and where what
+  the checks last found is kept. For inducting a ticket, each entry of the registry its term may name,
   the induction's own among them, with the nodes it writes, what it rests on
   and its purpose; and where the run has reached an induction entry, its stretch,
   that the term written is the confirmed one with that entry alone replaced,
@@ -235,9 +241,9 @@ to do its work. It holds:
 
 Laws:
 
-- Everything is given by name or by path. A brief holds no line of an asset.
-  What it takes from the graph, such as a check's form, is the graph's and not
-  an asset's.
+- Everything is given by name, by path or by the identity git holds it under.
+  A brief holds no line of an asset. What it takes from the graph, such as a
+  check's form, is the graph's and not an asset's.
 - Of tickets, it names only the branch's own, and those of a collision.
 - A brief says nothing on how the session is to do its work.
 - Its size is bounded (REQ-PARAM-001), whatever the size of the assets, the
@@ -264,9 +270,20 @@ Acceptance:
   brief for the code names where its findings are. The brief for the tests
   gives the command the code's check runs them by, and the folder it is run
   in.
+- Every brief states its gap in one form. On an empty workspace, a working
+  brief says its asset is not there and nothing is recorded at it, and an
+  evaluating brief that nothing is recorded at it; after a no, a brief names
+  where the findings or the reason are kept.
+- After the accepted product definition of a built product is changed by
+  hand, the working brief for the requirements says the user accepted them
+  and names the identity the product definition had then, with a command that
+  reads it. Where that session leaves the requirements as they were, no
+  session is started on the design, the tests or the code. After the
+  requirements are reworded, the evaluating brief for the design names what
+  they were in the same way.
 
-From: intent, guard rails 5 and 7; the method's REFERENCE_FRAME standard,
-section 11.
+From: product definition, "Change"; intent, guard rails 5 and 7; the method's
+REFERENCE_FRAME standard, section 11.
 
 ### REQ-ALG-008 `trespass : {vector, kind of session, graph, workspace at the start, workspace at the return} → files`
 

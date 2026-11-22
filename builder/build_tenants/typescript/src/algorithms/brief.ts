@@ -26,13 +26,17 @@
  * Both give what the graph says the asset must be: the results each node it
  * writes declares (for the first vector, the ticket's, which it declares), its
  * checks and the checks of other vectors that take part and run or read a node
- * it writes, each once (D96, D98, D168). A working packet names the
- * findings of a verdict of no that stands (D95). The asset is every node the
+ * it writes, each once (D96, D98, D168). The asset is every node the
  * vector writes, and what it rests on every node those depend on that it does
  * not write; an evaluation judges it against every node its verdict stands on
  * that the vector does not write (REQ-METHOD-006, D169).
  *
- * @uses C2 C4 C5 C6 H1 H3 H6
+ * Both state the gap in one form (D177): for each node the session writes or
+ * judges, the node as it stands, what is recorded at it, and what that was
+ * given on that differs now, each with the identity git holds its content
+ * under as it was. What the gap then is, REQ-ALG-007 states.
+ *
+ * @uses C1 C2 C4 C5 C6 H1 H3 H6
  * @is REQ-ALG-007 REQ-METHOD-006
  */
 import { withPaths } from "../kit/path_in_command.js"
@@ -41,10 +45,11 @@ import { holdsWhiteSpace } from "../kit/white_space.js"
 import { listing, type Listed } from "../graph/registry.js"
 import { ATTEMPTS, MINUTES, pathsOf, type Frame, type Run, type Vector } from "../graph/terms.js"
 import { carries, nodesOf, vectorsOf } from "../graph/walk.js"
-import { ASKED, factsOf, TICKET, type Snapshot } from "./facts.js"
+import { factsOf, TICKET, type Given, type Snapshot } from "./facts.js"
+import { byPath } from "./identity.js"
 import { takesPart } from "./next.js"
-import { changed } from "./open.js"
-import { against, recordAt, recordsOf, standsFor, TERM } from "./passes.js"
+import { since } from "./open.js"
+import { against, identityNow, recordAt, recordsOf, TERM } from "./passes.js"
 import { guarded, type FrameworkPlaces } from "./trespass.js"
 import { placedOf, type WellFormed } from "./well_formed.js"
 
@@ -65,7 +70,32 @@ export interface Basis {
 export interface Asset {
   readonly name: string
   readonly place: string
-  readonly changed?: true
+}
+
+/** What a record at a node says: by the evaluation or by the user; with a no or a cannot, where its findings or the user's reason are kept. */
+export interface Said {
+  readonly by: "evaluation" | "user"
+  readonly says: "yes" | "no" | "cannot"
+  readonly at?: string
+}
+
+/** One thing a record was given on that differs now, with the identity git holds its content under as it was, by path where the asset has several; none for what git holds no content of. */
+export interface Since {
+  readonly name: string
+  readonly was: readonly { readonly path?: string; readonly identity: string }[]
+}
+
+/**
+ * A node the session writes or judges, or for the first vector the ticket, as
+ * it stands: whether it is there, what is recorded at it, and what the
+ * verdict, or where there is none the answer, was given on that differs now;
+ * `since` is left out where nothing is recorded (D177).
+ */
+export interface Stand {
+  readonly name: string
+  readonly there: boolean
+  readonly said: readonly Said[]
+  readonly since?: readonly Since[]
 }
 
 /** A check in its exact form: its name, and when it says yes; for a check of another vector, that vector's name (D96). */
@@ -92,6 +122,8 @@ interface Shared {
   readonly result: readonly string[]
   readonly checks: readonly CheckForm[]
   readonly others: readonly CheckForm[]
+  /** Each node the session writes or judges as it stands: the gap's one form (D177). */
+  readonly stands: readonly Stand[]
 }
 
 export interface WorkBrief extends Shared {
@@ -102,10 +134,6 @@ export interface WorkBrief extends Shared {
   readonly rests: readonly Asset[]
   /** Where what the checks last found is kept. */
   readonly found?: string
-  /** Where the findings of a verdict of no that stands are kept (D95). */
-  readonly findings?: string
-  /** Where the user's answer of no, with its reason, is kept. */
-  readonly answer?: string
   /** The assets an evaluating session judges the asset against, where the vector declares an evaluation. */
   readonly judgedAgainst?: readonly string[]
   /** The session may change the branch's ticket: it is the first vector's asset. */
@@ -175,16 +203,43 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
   const nodes = nodesOf(graph.graph, graph.registry)
   const paths = new Map(nodes.map((n) => [n.name, pathsOf(n)]))
   const ticket = snapshot.ticket === "simplest" ? undefined : snapshot.ticket
-  const assetOf = (name: string, isChanged = false): Asset => {
-    const place = name === TICKET ? (ticket?.path ?? "") : (paths.get(name) ?? []).join(", ")
-    return isChanged ? { name, place, changed: true } : { name, place }
-  }
+  const assetOf = (name: string): Asset => ({ name, place: name === TICKET ? (ticket?.path ?? "") : (paths.get(name) ?? []).join(", ") })
   // What a vector writes: the nodes of its graph function; for the first vector, the ticket.
   const writes = (v: Vector): readonly string[] => (v.first === true ? [TICKET] : placedOf(graph, v).writes)
   const produced = writes(vector)
   const vectors = vectorsOf(graph.graph, graph.registry)
   const top = new Set(graph.graph.vectors)
-  const differs = new Set(changed(graph, vector, snapshot))
+  // Where the findings of a verdict are kept: those of the evaluation that writes it there.
+  const findingsOf = (verdict: Given): string | undefined => vectors.find((v) => v.evaluation !== undefined && v.evaluation.verdict === verdict.at)?.evaluation?.findings
+  const saidOf = (by: Said["by"], g: Given | undefined, at: string | undefined): readonly Said[] =>
+    g === undefined ? [] : [{ by, says: g.says, ...(g.says === "yes" || at === undefined ? {} : { at }) }]
+  // What git holds a key's content under as it was: for the ticket its identity, for a node the identity at each of its paths that differs now (C1); none for a declaration or the ticket without its term, which git keeps no content of.
+  const wasOf = (key: string, id: string): Since["was"] => {
+    if (key === TICKET) return [{ identity: id }]
+    const node = nodes.find((n) => n.name === key)
+    if (node === undefined) return []
+    const now = byPath(node, identityNow(key, snapshot))
+    const several = pathsOf(node).length > 1
+    return [...byPath(node, id)].filter(([path, was]) => now.get(path) !== was).map(([path, identity]) => (several ? { path, identity } : { identity }))
+  }
+  // The one form of the gap (D177): the node as it stands, what is recorded at it, and what the verdict, or else the answer, was given on that differs now.
+  const standOf = (name: string): Stand => {
+    const at = name === TICKET ? vector.name : name
+    const verdict = recordAt(at, "evaluation", snapshot)
+    const answer = recordAt(at, "decision", snapshot)
+    const base = verdict ?? answer
+    return {
+      name,
+      there: name === TICKET ? ticket !== undefined : snapshot.identities.has(name),
+      said: [...saidOf("evaluation", verdict, verdict === undefined ? undefined : findingsOf(verdict)), ...saidOf("user", answer, answer?.at)],
+      ...(base === undefined ? {} : {
+        since: since(graph, at, base, snapshot).map((key) => {
+          const was = base.on.get(key)
+          return { name: key, was: was === undefined ? [] : wasOf(key, was) }
+        })
+      })
+    }
+  }
   const own = produced.map((name) => assetOf(name).place)
   const placesOf = (v: Vector): readonly string[] => writes(v).map((name) => assetOf(name).place)
   const fenced = guarded(graph, vector, kind, basis.places)
@@ -213,22 +268,23 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
     const evaluation = vector.evaluation
     if (evaluation === undefined) return undefined
     const frame = vector.frames?.evaluation
+    // The nodes it judges are those its verdict is recorded at (D164).
+    const judged = recordsOf(graph, vector, "evaluation")
     return {
       kind,
       ...shared,
       ...(frame === undefined ? {} : { frame }),
       ...(ticket === undefined ? {} : { ticket: assetOf(TICKET) }),
       write: fenced.free,
-      // The nodes it judges are those its verdict is recorded at (D164).
-      judge: recordsOf(graph, vector, "evaluation").map((name) => assetOf(name)),
+      judge: judged.map((name) => assetOf(name)),
       against: against(graph, vector).map((name) => assetOf(name)),
+      stands: judged.map(standOf),
       findings: evaluation.findings,
       verdict: evaluation.verdict
     }
   }
   const facts = factsOf(snapshot, vector.name)
-  // A no the user gave, named by where it and its reason are kept, whether or not it stands; and the ticket the user confirmed, by its identity.
-  const no = recordsOf(graph, vector, "decision").map((at) => recordAt(at, "decision", snapshot)).find((g) => g?.says === "no")
+  // The ticket the user confirmed, by its identity: the session bound to a stretch rewrites the ticket it reads (REQ-METHOD-006).
   const yes = vector.first === true ? recordAt(vector.name, "decision", snapshot) : undefined
   const confirmed = yes?.says === "yes" ? yes.on.get(TICKET) : undefined
   const frame = vector.frames?.work
@@ -246,14 +302,13 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
     kind,
     ...shared,
     ...(frame === undefined ? {} : { frame }),
-    ...(ticket === undefined ? {} : { ticket: assetOf(TICKET, differs.has(ASKED)) }),
+    ...(ticket === undefined ? {} : { ticket: assetOf(TICKET) }),
     write: [...own, ...fenced.free],
     produce: produced.map((name) => assetOf(name)),
-    rests: placedOf(graph, vector).rests.map((name) => assetOf(name, differs.has(name))),
+    rests: placedOf(graph, vector).rests.map((name) => assetOf(name)),
+    stands: produced.map(standOf),
     checks: [...shared.checks, ...composing],
     ...(facts.found === undefined ? {} : { found: facts.found }),
-    ...(vector.evaluation !== undefined && standsFor(graph, vector, "evaluation", snapshot)?.says === "no" ? { findings: vector.evaluation.findings } : {}),
-    ...(no?.at === undefined ? {} : { answer: no.at }),
     ...(vector.evaluation === undefined ? {} : { judgedAgainst: against(graph, vector) }),
     ownTicket: vector.first === true,
     ...(vector.first === true ? { registry: listing(graph.registry, nodes) } : {}),
@@ -266,6 +321,25 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
 /** What every packet but the induction's says the asset holds, and what is a ground for no (REQ-ALG-007). */
 export const PROPORTION = "- work: the asset holds what the ticket's work needs and no part the ticket does not ask for; a part it does not ask for is a ground for no."
 
+/** What every working packet says the work is, and every evaluating packet what is judged: the gap, whose one form the lines "as it stands" give (D177). */
+const GAP = {
+  work: "- gap: the work is the gap between each asset as it stands, below, and what its results require against what it rests on as it now is. What the gap does not concern stays as it stands.",
+  evaluation: "- gap: each asset as it stands, below, is judged by its results against what it is judged against as it now is. A yes recorded at an asset held on what it was given on, so a gap can open only in what has changed since."
+} as const
+
+/** A node as it stands, in one line (D177). */
+const stood = (s: Stand): string => {
+  const said = s.said.map((r) =>
+    r.by === "evaluation"
+      ? r.says === "yes" ? "the evaluation said yes to it" : r.says === "no" ? `the evaluation said no to it${r.at === undefined ? "" : `, with its findings at ${r.at}`}` : `the evaluation could not judge it${r.at === undefined ? "" : `, with why at ${r.at}`}`
+      : r.says === "yes" ? "the user said yes to it" : `the user said no to it${r.at === undefined ? "" : `, with the reason at ${r.at}`}`)
+  const was = (c: Since): string => c.was.length === 0
+    ? c.name
+    : `${c.name} (${c.was.map((w) => `${w.path === undefined ? "" : `at ${w.path} `}as it was: \`git show ${w.identity}\``).join("; ")})`
+  const since = s.since === undefined ? [] : [s.since.length === 0 ? "nothing it was given on has changed since" : `changed since: ${listed(s.since.map(was))}`]
+  return `- as it stands, ${s.name}: ${s.there ? "there" : "not there"}; ${[...(said.length === 0 ? ["nothing is recorded at it"] : said), ...since].join("; ")}.`
+}
+
 /** Names joined as a person writes a list: "a, b and c". */
 export const listed = (names: readonly string[]): string =>
   names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1] ?? ""}`
@@ -276,13 +350,14 @@ export const keptAt = (at: readonly string[], asked: readonly string[]): string 
 
 /** The brief as the lines a session reads: Markdown, under the six headings of the method's minimal activation binding. */
 export function lines(b: Brief): readonly string[] {
-  const asset = (a: Asset): string => `${a.name} at ${a.place}${a.changed === true ? " (changed)" : ""}`
+  const asset = (a: Asset): string => `${a.name} at ${a.place}`
   const own = b.kind === "work" ? b.produce : b.judge
   const named = listed(own.map((a) => a.name))
   const { places, release, limits } = b.basis
   const work = b.kind === "work" ? b : undefined
   const frame = b.frame === undefined ? "- frame: none declared in the graph for this session." : `- frame: ${b.frame.name}, revision ${b.frame.revision}.`
-  const ticket = b.ticket === undefined ? [] : [`- ticket: ${b.ticket.place}${b.ticket.changed === true ? " (changed)" : ""}`]
+  const ticket = b.ticket === undefined ? [] : [`- ticket: ${b.ticket.place}`]
+  const stands = b.stands.map(stood)
   // A frame that names no term of the method gets the release by its identity alone (D104). Where it names terms
   // and the release could not be found on this machine, the packet says so and points to no section of it (D100).
   const terms = b.frame?.method ?? []
@@ -329,9 +404,9 @@ export function lines(b: Brief): readonly string[] {
       "- cannot means: this session could not judge, and the findings say why. It stops the run for the user.",
       `- findings: write why at ${b.findings}.`,
       "- return: the session ends, and the framework reads the verdict. It stands only for the content this session judged.",
-      PROPORTION, "",
+      PROPORTION, GAP.evaluation, "",
       "## Subject And Basis", ...b.judge.map((a) => `- judge: ${asset(a)}`), ...ticket, ...basis, "",
-      "## Attention Surface", ...results, ...b.against.map((a) => `- against: ${asset(a)}`), exclusions, "",
+      "## Attention Surface", ...results, ...stands, ...b.against.map((a) => `- against: ${asset(a)}`), exclusions, "",
       "## Actor And Authority", write, fenced,
       "- may run: any command, in this folder. What a run leaves that git does not ignore counts as a change.",
       `- decision: ${b.decision}.`, "",
@@ -345,18 +420,17 @@ export function lines(b: Brief): readonly string[] {
     `- evaluation: the checks below judge what this session leaves at ${named}. Each says yes, no, or cannot where it cannot be run.`,
     "- return: the session ends, and the framework runs the checks on what it left.",
     // The session that inducts the ticket chooses what its work is (REQ-METHOD-006).
-    ...(b.ownTicket ? [] : [PROPORTION]), "",
+    ...(b.ownTicket ? [] : [PROPORTION]), GAP.work, "",
     "## Subject And Basis", ...b.produce.map((a) => `- produce: ${asset(a)}`), ...ticket, ...basis, "",
     "## Attention Surface",
     ...results,
+    ...stands,
     ...b.rests.map((a) => `- rests on: ${asset(a)}`),
     // The registry grows with the graph, so it is one line (D88).
     ...(b.registry === undefined ? [] : [`- registry: ${b.registry.map((e) => `${e.name} (writes ${e.writes.length === 0 ? "no node" : listed(e.writes)}; rests on ${e.rests.length === 0 ? "nothing" : listed(e.rests)}): ${e.purpose}`).join(" ")}`]),
     // An induction bound to a stretch writes the term for it in the place of the entry the run has reached (REQ-METHOD-006).
     ...(b.stretch === undefined ? [] : [`- stretch: the run has reached the induction entry over ${b.stretch.enters} to ${b.stretch.ends} in the term the user confirmed. Write the term for the work from ${b.stretch.enters} to ${b.stretch.ends} in its place: the field term is that term with this entry alone replaced, and every other line of the ticket is as the user confirmed it.${b.confirmed === undefined ? "" : ` The ticket as the user confirmed it is the blob ${b.confirmed} in git: \`git cat-file blob ${b.confirmed}\`.`}`]),
     ...(b.found === undefined ? [] : [`- last found: ${b.found}`]),
-    ...(b.findings === undefined ? [] : [`- findings of the verdict of no: ${b.findings}`]),
-    ...(b.answer === undefined ? [] : [`- answer of no: ${b.answer}`]),
     exclusions, "",
     "## Actor And Authority",
     write,
