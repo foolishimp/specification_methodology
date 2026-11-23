@@ -15,18 +15,53 @@ REQ-FLOW-001 lists every effect a flow may have. A flow has no other.
 | Write an asset | A working session | The assets its vector writes; for the first vector's session, the triage and the term in the branch's ticket. Elsewhere in the workspace it does as it needs, and it may add a ticket to the backlog |
 | Write a verdict | An evaluating session | Its findings and its verdict, where the vector declares |
 | Write the set-up files | The framework | What REQ-FLOW-002 lists, once. Afterwards, at the user's command, the record of the release that builds the product (REQ-FLOW-010) |
-| Start and end a session | The framework | It starts one with its brief, and ends one that runs longer than allowed |
+| Start and end a session | The framework | It starts one with its brief, and ends every process it knows to be of it (below), when REQ-FLOW-003 and REQ-FLOW-005 say |
 | Write its own files | The framework | What its checks found |
 | Write its part of a ticket | The framework | In the branch's ticket: the checklist, the resolutions and the rulings (REQ-FLOW-004). It only adds to that part |
-| Keep what a session printed | The framework | When a session returns or fails, what it printed, or why it could not be started, as one of its own files. The last of each vector and kind of session is kept |
+| Keep what a session printed | The framework | When a session returns or fails, what it printed, or why it could not be started, as one of its own files: a file for each session, which the session's entry in the event log names |
 | Move a ticket | The framework | From lane to lane. It also writes the simplest ticket, and names a ticket |
 | Open a branch | The framework | For a ticket it pulls: a branch from main, and a checkout of that branch |
 | Commit | The framework | On a ticket's branch: the result of each step, each answer, and what a line of its part of the ticket names, before the line names it. On main: a move on the board, and what the user left uncommitted in the workspace when a run starts |
 | Merge | The framework | Main into a ticket's branch, and a ticket's branch into main (REQ-FLOW-008) |
 | Add to the event log | The framework | One entry (REQ-FLOW-007) |
-| Hold | The framework | While a run works on a ticket no second run takes that ticket |
+| Hold | The framework | While a run works on a ticket no second run takes that ticket. A run or an answer refused for a hold names the hold's file and the process the hold names |
 | Wait | The framework | The run ends as waiting for the user |
 | Fail | A session | It cannot be started, stops without returning, or runs longer than allowed. It may be tried again |
+
+The processes of a session are the agent's own process and every process
+started from it, in whatever process group or session of processes each then
+is. The framework ends only a process it knows to be of the session. It reads
+which processes are alive from the system's table of processes, and it knows
+a process to be of the session in one of three ways:
+
+- by its parent: the process that started it is alive, and is one the
+  framework knows to be of the session. The agent's own process is the first
+  it knows;
+- by its group: it is in a process group with a process the framework knows
+  to be of the session, or in a group that such a process led. The framework
+  starts the agent's own process as the leader of a session of processes of
+  its own, so such a group holds no process that is not of the session;
+- by its mark: the framework starts the agent with a mark in its environment,
+  which every process started from it inherits, and the environment the
+  system shows for the process holds that mark.
+
+A process it has once known to be of the session it knows until that process
+has ended.
+
+The system does not show the environment of every process. On macOS it shows
+none for the system's own programs, a shell among them. So there is a process
+the framework cannot place: one that started after the session did, has no
+parent left alive, is of the session in none of the three ways, shows no
+environment, and has its current folder in the folder the session works in.
+Of such a process the framework cannot tell whether it is of the session. It
+does not end it. It names it to the user, by its number, when it started and
+its command, and goes no further on the ticket (REQ-FLOW-005).
+
+One kind of process of a session the framework does not find: a process that
+has left its parent, is in no group with a process the framework knows, shows
+no environment or one without the mark, and has its current folder outside
+the folder the session works in. Nothing the system gives a program without
+privileges finds it.
 
 A ticket has three parts, and each has one writer. The user's words are the
 user's. The triage and the term are the first vector's session's. The
@@ -69,7 +104,9 @@ Laws:
   a branch and main only by a merge.
 - Runs share nothing but the workspace.
 - Only a session uses a language model.
-- Nothing a killed run leaves behind refuses the next run.
+- Nothing a killed run leaves behind refuses the next run, save a process of
+  that run's session that is still alive after the framework has tried to end
+  it, or a process the framework cannot place (REQ-FLOW-003).
 
 Acceptance:
 
@@ -82,6 +119,11 @@ Acceptance:
 - A session prints a line and fails, and the run ends. The run names where
   what that session printed is kept. The line is there, in the workspace, and
   is neither in the event log nor in the history.
+- A session prints a line and fails, and the next session on the same vector,
+  of the same kind, prints another. Each line is in a file of its own, and
+  each session's entry in the event log names that session's file.
+- While a run holds the ticket, a second run and an answer are each refused,
+  and each refusal names the hold's file and the process the hold names.
 - Scenario S13 ends as it should.
 - After scenario S1, each verdict and each answer is a resolution in the
   ticket. No other file of the framework's holds one, or the content
@@ -90,8 +132,8 @@ Acceptance:
 
 From: intent, guard rails 1, 2, 4, 6 and 7; product definition, "The agent
 writes the product's assets and the framework writes its own files", the term
-"Ticket" and "There is one event log"; the user, in tickets 261123-001543-eae1
-and 261123-021212-4e94.
+"Ticket" and "There is one event log"; the user, in tickets 261123-001543-eae1,
+261123-021212-4e94 and 261123-185201-a149.
 
 ### REQ-FLOW-002 Set-up
 
@@ -173,10 +215,17 @@ works on one ticket, and goes on without the user until it ends.
    running, the run is refused (REQ-FLOW-010).
    Then a graph that is not `well_formed` is refused; where the graph or its
    registry is, the refusal names where the installed release keeps the
-   method's own. Then what is not yet committed on main is committed.
+   method's own. Then, where it finds the hold a cut-off run left, or a
+   process alive that it knows to be of a session on the ticket, the
+   framework ends every process it knows to be of that session
+   (REQ-FLOW-001), before anything else is done on that ticket. Where one of
+   them is still alive after that, or it finds a process it cannot place that
+   started after the cut-off run did, it starts nothing, and the run is
+   refused and names each such process. Then what is not yet committed on
+   main is committed.
 2. `take_up` gives the ticket. None: the run is refused, and says which holds:
-   a run already works on every active ticket, the limit is reached, or there
-   is nothing to build.
+   a run already works on every active ticket (REQ-FLOW-001, "Hold"), the
+   limit is reached, or there is nothing to build.
 3. The framework holds the ticket, pulls it if it lies in the backlog
    (REQ-FLOW-004), and takes main into its branch (REQ-FLOW-008).
 4. `next` gives the vector, in the ticket's checkout. None: go to step 6.
@@ -203,14 +252,22 @@ Laws:
   next.
 - A run reads the workspace and not the event log. Where the log is missing it
   says so, and starts one.
+- A run is cut off, which is none of the four endings, in two cases. When it
+  receives the interrupt, the terminate or the hang-up signal, it ends every
+  process it knows to be of the session at work, where there is one
+  (REQ-FLOW-001), and goes no further. And where its session is not over
+  (REQ-FLOW-005), it says what it found and goes no further. A run that is
+  cut off leaves its hold, and the next run on the ticket adds to the event
+  log that it was cut off (REQ-FLOW-007).
 
 Acceptance:
 
 - A run started on the workspace scenario S1 leaves starts no session and is
   refused: there is nothing to build.
-- Scenarios S2 and S3 end as they should.
+- Scenarios S2, S3 and S14 end as they should.
 
-From: product definition, "Build" and "Resume"; intent, outcomes 1 and 4.
+From: product definition, "Build" and "Resume"; intent, guard rail 1 and
+outcomes 1 and 4; the user, in ticket 261123-185201-a149.
 
 ### REQ-FLOW-004 A ticket
 
@@ -393,6 +450,19 @@ Where the step does not close:
 
 Laws:
 
+- A session is over when the framework has ended every process it knows to
+  be of it, and finds none it cannot place (REQ-FLOW-001). The framework ends
+  them at the session's return, which is the end of the agent's own process,
+  and when its time is over (REQ-PARAM-003).
+- Where a process it knows to be of the session is still alive after the
+  framework has tried to end it, or it finds a process it cannot place, the
+  session is not over. The framework then commits nothing, judges nothing
+  and starts nothing on the ticket. The run names each such process and says
+  what the user can do: end it, then start a run again. The run is cut off
+  (REQ-FLOW-003).
+- While a process the framework knows to be of a session on a ticket is
+  alive, or one it cannot place, the framework starts no session on that
+  ticket, judges nothing on it and commits nothing on it.
 - Nothing passes from one session to the next except the workspace.
 - A session works in the ticket's checkout itself, reached by its URI, never
   in a copy of it. The framework sets no limit on how a session reaches it.
@@ -432,11 +502,11 @@ Acceptance:
   what the checks found.
 - An evaluation says yes or no: the ticket holds that resolution, and git
   gives, under the commit it names, the content the evaluation judged.
-- Scenarios S5, S7 and S10 end as they should.
+- Scenarios S5, S7, S10 and S14 end as they should.
 
 From: product definition, the terms "Step", "Session" and "Evaluation", and
-"Change"; intent, guard rails 2, 3 and 7; the user, in ticket
-261123-100659-a0d5.
+"Change"; intent, guard rails 1, 2, 3 and 7; the user, in tickets
+261123-100659-a0d5 and 261123-185201-a149.
 
 ### REQ-FLOW-006 A question and its answer
 
@@ -459,7 +529,11 @@ From: product definition, the terms "Step", "Session" and "Evaluation", and
 Laws:
 
 - The answer runs no check, and reads neither the event log nor any record
-  but the ticket. Where the ticket shows nothing delivered for an answer, or
+  but the ticket and the hold. While a run holds the ticket (REQ-FLOW-001,
+  "Hold"), the answer is refused. It is refused too while a process the
+  framework knows to be of a session on the ticket is alive, or one it cannot
+  place: the answer looks as the start of a run does (REQ-FLOW-003, step 1),
+  ends no process, and names each one it finds. Where the ticket shows nothing delivered for an answer, or
   the content the answer would stand for (REQ-ALG-004) differs now from that
   commit's, the answer is refused, and says that a run asks again.
 - When that content changes, the answer no longer stands, and the user is
@@ -486,8 +560,8 @@ Acceptance:
   question on the specification says that each of its nodes is new.
 
 From: product definition, the term "User" and the term "Ticket"; intent,
-purpose and guard rails 3 and 4; the user, in tickets 261120-9636,
-261123-021212-4e94 and 261123-100659-a0d5.
+purpose and guard rails 1, 3 and 4; the user, in tickets 261120-9636,
+261123-021212-4e94, 261123-100659-a0d5 and 261123-185201-a149.
 
 ### REQ-FLOW-007 The event log
 
@@ -500,12 +574,16 @@ it, whichever ticket it works on. The framework adds an entry for:
 - a run started, with the release in force, and how it ended;
 - a run cut off, which the next run on the ticket adds where it finds the
   hold the cut-off run left. A session that run started and that neither
-  returned nor failed was cut off with it;
+  returned nor failed was cut off with it: its processes were ended by that
+  run on a signal or by the next run, or the session was not over
+  (REQ-FLOW-003);
 - a session started, by vector, kind and agent, with the agent's command as
   it was run and the commit the session starts from;
-- a session returned or failed, with how long it took, where what it printed
-  is kept and, where the agent reports them, its cost and the number of its
-  calls;
+- a session returned or failed, with how long it took, the file of its own
+  that holds what it printed and, where the agent reports them, its cost and
+  the number of its calls;
+- the processes of a session ended, each time the framework ends them, with
+  how many;
 - a check run, by name, with whether it passed, said no or could not be run,
   and how long it took;
 - a verdict read, with what it says and where its findings are;
@@ -528,8 +606,9 @@ Laws:
   output report the cost and the calls is a setting of that agent
   (REQ-FLOW-002). The agent's command it holds is the command as the settings
   give it and the framework ran it.
-- A run adds nothing between the start of its session and that session's
-  return.
+- Between the start of its session and the moment that session is over
+  (REQ-FLOW-005), a run adds only how many of the session's processes it
+  ended. Where the session is not over, it adds nothing after that.
 - The framework keeps no other record of its own events.
 
 Acceptance:
@@ -543,12 +622,14 @@ Acceptance:
   where its findings or its reason are.
 - After scenario S2, the log holds that the interrupted run was cut off,
   added by the run after it.
+- After each case of scenario S14, the log holds each time the framework
+  ended processes of the session, with how many.
 - After any number of runs, the earlier content of the log is unchanged at the
   start of the later log.
 
 From: intent, model and guard rails 5 and 6; product definition, "There is
-one event log" and "the log lacks an event or a detail"; the user, in ticket
-261123-021212-4e94.
+one event log" and "the log lacks an event or a detail"; the user, in tickets
+261123-021212-4e94 and 261123-185201-a149.
 
 ### REQ-FLOW-008 Merging a ticket's work
 

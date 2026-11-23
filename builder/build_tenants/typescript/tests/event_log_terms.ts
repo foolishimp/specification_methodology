@@ -95,11 +95,11 @@ const takeIn = seq(any(COMMIT), "main taken in")
 const build = seq(maybe(COMMIT), either(seq(takeIn, any(takeIn), maybe(last)), maybe(COMMIT)))
 // pull    = [ "commit made" ] "ticket pulled"
 const pull = seq(maybe(COMMIT), "ticket pulled")
-// run     = "run started" [ "commit made" ] [ "commit made" ] [ "run cut off" ] [ pull ] [ build ] "run ended"
-export const RUN = seq("run started", maybe(COMMIT), maybe(COMMIT), maybe("run cut off"), maybe(pull), maybe(build), "run ended")
+// run     = "run started" { "session processes ended" } [ "commit made" ] [ "commit made" ] [ "run cut off" ] [ pull ] [ build ] "run ended"
+export const RUN = seq("run started", any("session processes ended"), maybe(COMMIT), maybe(COMMIT), maybe("run cut off"), maybe(pull), maybe(build), "run ended")
 
-// session = "session started" ( "session returned" | "session failed" )
-const session = seq("session started", either("session returned", "session failed"))
+// session = "session started" [ "session processes ended" ] ( "session returned" | "session failed" )
+const session = seq("session started", maybe("session processes ended"), either("session returned", "session failed"))
 // judged  = { "check run" } { "commit made" }
 //           ( "vector closed" | "vector left open" | "user asked" )
 const judged = seq(any("check run"), any(COMMIT), either("vector closed", "vector left open", "user asked"))
@@ -111,7 +111,7 @@ export const NO_RUN = any(either(setUp, answer))
 export const STEPS = any(step)
 
 /** The events of a step, besides a commit that names a vector. */
-const STEP_EVENTS = new Set(["session started", "session returned", "session failed", "verdict not written", "verdict read", "check run", "vector closed", "vector left open", "user asked"])
+const STEP_EVENTS = new Set(["session started", "session processes ended", "session returned", "session failed", "verdict not written", "verdict read", "check run", "vector closed", "vector left open", "user asked"])
 
 /** One entry as the check reads it: what happened, and the run, vector, ticket and commit it names. */
 export interface Read {
@@ -122,7 +122,7 @@ export interface Read {
   readonly commit?: string
 }
 
-const isStep = (e: Read): boolean => STEP_EVENTS.has(e.event) || (e.event === COMMIT && e.vector !== undefined)
+const isStep = (e: Read): boolean => (STEP_EVENTS.has(e.event) && (e.event !== "session processes ended" || e.vector !== undefined)) || (e.event === COMMIT && e.vector !== undefined)
 
 /** The entries of a log, in its order. A line that is not an object (C14) with `at` and `event` as text, and `run` and `vector` as text where given, is passed over. */
 export function entriesOf(log: string): readonly Read[] {

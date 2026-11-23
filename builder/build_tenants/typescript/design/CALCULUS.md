@@ -163,7 +163,14 @@ run'     = read the record in main's settings >> read what is running (D197)
            >> decide(the record is there and is what is running) { no → end refused }
            >> read main >> decide(well_formed) {
              no  → end refused
-             yes → read the holds >> decide(a ticket is held) {
+             yes → each active ticket no live run holds: read whether its hold was left by a process that has ended (C11)
+                     >> read the live processes it knows to be of its sessions, and, where the hold was left, those it cannot place (C12, D222, D223) >> decide(what was read) {
+                       cannot tell              → end refused, cannot tell, ending nothing, naming why (D212)
+                       none, hold free          → nothing
+                       some, or the hold left   → end those it knows >> note(session processes ended, where it ended any)
+                                                  >> decide(none it knows is left, and, where the hold was left, none it cannot place) {
+                                                       no → end refused, naming the hold and each process } } (D215, D224)
+                   >> read the holds >> decide(a ticket is held) {
                      no → commit main >> decide(unresolved) { files → end refused } }
                    >> read board >> decide(take_up, with main taken as done) {
                      none, no ticket active and none named → read snapshot of main
@@ -252,7 +259,12 @@ session(k, v) = decide(a limit of the run is reached) { yes → commit, where a 
            >> write the brief >> decide(a working session bound to a stretch) { yes → add the binding to t's checklist >> commit (D204) }
            >> decide(a working session on the first entry to v) { yes → add `began` to t's checklist >> commit (D209) }
            >> note(session started) >> read the protected files
-           >> session(k) >> keep what it printed (D81) >> read the protected files
+           >> session(k), the processes it knows to be of it ended at its end, and those it cannot place looked for (D213, D222, D223)
+           >> keep what it printed, in a file of its own (D218)
+           >> note(session processes ended, where it ended any)
+           >> decide(settled: a signal received from the session's start, or the session not over) {
+                yes → go no further, leaving the hold, naming each process where the session is not over (D214, D221) }
+           >> read the protected files
            >> note(session returned or failed, with the cost and calls it printed, D91) >> decide(trespass, its outcome) {
                 files  → commit >> end stopped
                 failed → commit >> end failed }
@@ -260,6 +272,7 @@ session(k, v) = decide(a limit of the run is reached) { yes → commit, where a 
 answer   = open >> read main >> decide(well_formed) { no → end refused }
            >> decide(the answer is no, with no reason) { yes → end refused }
            >> read board >> decide(the ticket is active) { no → end refused }
+           >> read the live processes of the ticket's sessions (C12) >> decide(none, and the framework can tell) { no → end refused } (D216)
            >> read whether its checkout is there >> decide(it is) { no → end refused }
            >> decide(outcome(held(ticket,
                 read the ticket >> read identities, and those under the commit of the last delivery for the user's decision (D204)
@@ -385,6 +398,7 @@ the log of each scenario against the terms.
 |---|---|---|
 | S1 smallest product | `set-up`, `ticket`, `run`, `answer`; the second run is refused by `take_up` under L7 | Covered |
 | S2 interrupt and resume | L11, L7; `build` notes the run cut off and commits what the cut-off step left | The law was missing |
+| S14 a session is over when the framework has ended it | `session(k)` over when every process it knows to be of it is ended and none it cannot place is found; the branch of `session` that goes no further, on a signal or a session not over; the left holds, the processes known and those it cannot place in `run'` (D212 to D215, D221 to D224) | Added with the ticket `261123-185201-a149` |
 | S3 no event log | L5; `show` and `run` say the log is not there, and `run` starts one | That branch was missing |
 | S4 three changes | `passes` holds an answer only on the identities it was given on; `show` names what each ticket changed from git | `show` did not read git |
 | S5 a step that does not close | The `open` branch of `vector`, by `progress` within one attempt, and by the vector's attempts where its evaluation said no (D210) | One loop stood for two |
@@ -437,7 +451,7 @@ vector. The check reads the log in three parts.
 set-up  = "set-up" [ "commit made" ] | "ticket written" | "release recorded"
 answer  = "answer written" { "answer written" } [ "commit made" ] [ "vector closed" ]
 
-run     = "run started" [ "commit made" ] [ "commit made" ] [ "run cut off" ] [ pull ] [ build ] "run ended"
+run     = "run started" { "session processes ended" } [ "commit made" ] [ "commit made" ] [ "run cut off" ] [ pull ] [ build ] "run ended"
 pull    = [ "commit made" ] "ticket pulled"
 build   = [ "commit made" ] ( take-in { take-in } [ last ] | [ "commit made" ] )
 take-in = [ "commit made" ] "main taken in"
@@ -445,7 +459,7 @@ last    = "commit made" | merge
 merge   = [ "commit made" ] "ticket merged"
 
 step    = { session [ "verdict not written" | "verdict read" ] | "commit made" } [ judged ]
-session = "session started" ( "session returned" | "session failed" )
+session = "session started" [ "session processes ended" ] ( "session returned" | "session failed" )
 judged  = { "check run" } { "commit made" }
           ( "vector closed" | "vector left open" | "user asked" )
 ```
@@ -458,7 +472,9 @@ is the lone commit of `build`'s second branch, and later it is `last`. In
 refusal, after the ticket moved to done: that is `last`.
 
 A term may be cut off after any effect (L11). So the entries of a run may
-also be the start of a word: a run killed at work leaves no `run ended`, nor
+also be the start of a word: a run killed at work, cut off by a signal, or
+gone no further on a session it could not end, after its `session processes
+ended` where it ended any (D214, D221), leaves no `run ended`, nor
 does a run whose `run ended` could not be written, and a run that met a fault
 ends with `run ended` straight after the start of a word (D75). A run that
 met a fault before its `run started` was written leaves no entry. The last

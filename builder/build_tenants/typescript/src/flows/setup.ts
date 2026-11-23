@@ -39,7 +39,7 @@ import type { Flow } from "../services/services.js"
 import { committed } from "./commit.js"
 import { note } from "./events.js"
 import { writeTicket } from "./ticket.js"
-import { at, defaultSettings, DefinitionShape, IGNORE, PLACES, running, SettingsShape, type Builder, type Fault, releaseWords } from "./workspace.js"
+import { at, defaultSettings, DefinitionShape, IGNORE, insideSession, PLACES, running, SettingsShape, type Builder, type Fault, releaseWords } from "./workspace.js"
 
 /** A method release, by its exact identity. */
 export interface Release {
@@ -167,6 +167,8 @@ This product is built under STDO Builder. Its commands, given in this folder:
 - Show where the work stands: \`stdo-builder show .\`
 - List the registry: \`stdo-builder registry .\`
 - Record the release that builds the product, in place of the one recorded: \`stdo-builder record-release .\`
+
+These commands are the user's. Given from inside a session STDO Builder started on this workspace, each is refused and changes nothing.
 ${END}
 `
 
@@ -174,7 +176,8 @@ const FIRST_TICKET = "Write the intent and the product definition of the system 
 
 /** Set-up refused before it wrote anything: the folder lies inside the git repository whose top folder is `top`, above it, and that repository ignores it (D201). */
 export interface Refused {
-  readonly refused: { readonly folder: string; readonly top: string }
+  /** The folder lies inside a repository that ignores it; or inside the workspace of the session this command was given from (D217). */
+  readonly refused: { readonly folder: string; readonly top: string } | { readonly inside: string }
 }
 
 /** The folder a path lies in; the root of the file system lies in itself. */
@@ -205,6 +208,9 @@ type Put = { readonly wrote: string } | { readonly there: string }
  * there and set up in the larger repository, which set-up names (D201).
  */
 export const setUp = (folder: string, name: string, release: Release, method: Method): Flow<SetUp | Refused, Fault> =>
+  decide(insideSession(folder), (inside): Flow<SetUp | Refused, Fault> => inside !== undefined ? end({ refused: { inside } }) : setUpOutside(folder, name, release, method))
+
+const setUpOutside = (folder: string, name: string, release: Release, method: Method): Flow<SetUp | Refused, Fault> =>
   using(Files, (files) =>
     using(Git, (git) =>
       decide(files.read(method.graph), (graph) =>

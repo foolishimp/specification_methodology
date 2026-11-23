@@ -14,9 +14,17 @@
  * return `trespass` is asked against the identities of the files at its start
  * (C1, C2). What the agent printed is read for the cost and the calls it
  * reported, which go into the log and into no decision (D91). Files it
- * returns stop the run; the framework puts nothing back. What a session printed is kept in the ticket's
- * checkout when it returns or fails, and the run keeps where it is for each
- * session that failed (D81). Where the vector declares an evaluation, its
+ * returns stop the run; the framework puts nothing back. A session is over
+ * when every process the framework knows to be of it is ended and it finds
+ * none it cannot place, and the log holds how many the framework ended (D213,
+ * D214, D222, D223); where the run receives a signal while a session is at
+ * work, it notes that and goes no further (REQ-FLOW-003); where a process it
+ * knows is still alive, or it finds one it cannot place, the session is not
+ * over, and the run commits, judges and starts nothing more on the ticket and
+ * is cut off, leaving its hold, naming each (REQ-FLOW-005, D221). What a session
+ * printed is kept in a file of its own in the ticket's checkout when it
+ * returns or fails, which its entry names, and the run keeps where it is for
+ * each session that failed (D81, D218). Where the vector declares an evaluation, its
  * asset is there (D97) and each check of the nodes it writes says yes (D173), and its verdict
  * does not stand, or says that it cannot judge, a new session makes it. A
  * yes or a no is committed, and the framework then adds a `resolved
@@ -72,7 +80,7 @@ import { progress } from "../algorithms/progress.js"
 import { PART, trespass } from "../algorithms/trespass.js"
 import { declaredAt, placedOf, type Reason, type WellFormed } from "../algorithms/well_formed.js"
 import { within } from "../kit/bounded_loop.js"
-import { decide, each, end, outcome, repeat, sequence, using, type Round } from "../kit/calculus.js"
+import { decide, each, end, fault, outcome, repeat, sequence, using, type Round } from "../kit/calculus.js"
 import { now as clock } from "../kit/clock.js"
 import { Files } from "../services/files.js"
 import { Git } from "../services/git.js"
@@ -84,7 +92,7 @@ import { committed } from "./commit.js"
 import { logOf, note } from "./events.js"
 import { gather, givenOn, identitiesIn, type Here } from "./gather.js"
 import { linesChanged, questionFor } from "./question.js"
-import { addLines, agentFor, at, checkoutPlace, foundPath, frameworkPlaces, frameworkPart, nodes, PLACES, VerdictShape, printedPath, reported, seenFrom, watchedPlaces, type Builder, type BuilderRecord, type Fault, type Workspace } from "./workspace.js"
+import { addLines, agentFor, at, checkoutPlace, foundPath, frameworkPlaces, frameworkPart, markOf, nodes, PLACES, VerdictShape, printedPath, reported, seenFrom, watchedPlaces, type Builder, type BuilderRecord, type Fault, type Workspace } from "./workspace.js"
 
 /** How a run ends: in exactly one of four ways (REQ-FLOW-003). */
 export type Ending =
@@ -103,25 +111,27 @@ export type Ending =
   }
   | {
     readonly ending: "refused"
-    readonly why: "release" | "not well formed" | "held" | "limit" | "nothing" | "not set up" | "unresolved" | "fault"
+    readonly why: "release" | "not well formed" | "held" | "limit" | "nothing" | "not set up" | "unresolved" | "fault" | "cannot tell" | "alive"
+    /** For "held": each hold, by its file, and the process it names (REQ-FLOW-001, D216). */
+    readonly holds?: readonly { readonly file: string; readonly by?: { readonly pid: number; readonly start?: string } }[]
     /** For "release": what the settings record, and what is running (REQ-FLOW-010). */
     readonly release?: { readonly recorded: BuilderRecord; readonly running: Builder }
     readonly reasons?: readonly Reason[]
     /** For "unresolved": the files on main git could not merge. */
     readonly files?: readonly string[]
-    /** For "fault": what failed and what the user does next, in plain words (D75). */
+    /** For "fault": what failed and what the user does next, in plain words (D75); for "cannot tell" and "alive", what the framework found (D215). */
     readonly fault?: string
   }
 
 /**
  * The attempts made at one vector in this run, each a no of its evaluation
- * (REQ-PARAM-003); what the last working session of the attempt under way left
- * failing, for `progress`; and whether the last session on it failed (D210).
+ * (REQ-PARAM-003); and what the last working session of the attempt under way
+ * left failing, for `progress`. Which sessions failed in a row is the run's
+ * `inRow` (D219).
  */
 export interface Tried {
   readonly used: number
   readonly before?: readonly Outcome[]
-  readonly failed?: true
 }
 
 /**
@@ -139,6 +149,10 @@ export interface RunState {
   readonly sessions: number
   readonly vector?: string
   readonly failed: readonly string[]
+  /** By vector, how many sessions on it in this run failed one after another, up to the last; a session that returns sets it to none (REQ-FLOW-005, D210, D219). */
+  readonly inRow?: ReadonlyMap<string, number>
+  /** Where what the last working session printed is kept, from the workspace's folder (D97, D218). */
+  readonly lastWork?: string
 }
 
 /** What the steps are on, read in the terms that enclose them: the workspace, the checkout, the ticket, the run's id and the method release, with where it is installed where the run found it (D89). */
@@ -273,7 +287,8 @@ const session = (on: On, v: Vector, kind: "work" | "evaluation", s: Snapshot, st
   const briefFile = `${PLACES.briefs}/${v.name}.${kind}.md`
   const agent = agentFor(ws.settings, v.name, kind)
   const verdict = kind === "evaluation" && v.evaluation !== undefined ? at(here.folder, v.evaluation.verdict) : undefined
-  const printed = printedPath(v.name, kind)
+  // A file of its own for what each session printed, which its entry in the log names (REQ-FLOW-001, D218).
+  const printed = printedPath(v.name, kind, run, counted.sessions)
   const kept = seenFrom(here.folder === ws.root ? undefined : ticket, printed, ws.within)
   // A working session on a stretch is bound to it by a line of the checklist, committed before the session starts (REQ-FLOW-004, D204).
   const stretch = kind === "work" && v.first === true && s.ticket !== "simplest" ? s.ticket.inducting : undefined
@@ -296,11 +311,27 @@ const session = (on: On, v: Vector, kind: "work" | "evaluation", s: Snapshot, st
           note(ws.root, { event: "session started", run, ticket, vector: v.name, kind, agent: named, path: briefFile, command: withPath(agent.command, at(here.folder, briefFile)), ...(from === undefined ? {} : { commit: from }) }))),
         decide(heldNow(ws, here), (before) =>
           decide(stamp, (stampBefore) =>
-            decide(sessions.start({ vector: v.name, kind, checkout: here.folder, brief: b, briefPath: at(here.folder, briefFile), agent, minutes: v.minutes ?? MINUTES }), (ended) => {
+            decide(sessions.start({ vector: v.name, kind, checkout: here.folder, brief: b, briefPath: at(here.folder, briefFile), agent, minutes: v.minutes ?? MINUTES, mark: markOf(ws.root, ticket) }), (ended): Flow<{ readonly ran: Ran; readonly state: RunState }, Fault> => {
+              // Each time the framework ends processes of the session, the log holds how many (REQ-FLOW-007, D214).
+              const stopped = (why: string): Flow<void, Fault> =>
+                ended.processes === undefined ? end(undefined) : note(ws.root, { event: "session processes ended", run, ticket, vector: v.name, kind, processes: ended.processes, why })
+              const how = ended.ended === "cut off" ? `the run received the ${ended.signal} signal` : ended.ended === "returned" ? "the session returned, and these were still alive" : "the session failed, and these were still alive"
+              // Where a process it knows to be of the session is still alive, or it finds one it cannot place, the session is not over: nothing is committed, judged or started on the ticket, and the run is cut off, leaving its hold (REQ-FLOW-003, REQ-FLOW-005, D221).
+              const unended = ended.unended === undefined
+                ? undefined
+                : `The run is cut off on the ticket ${ticket}, at ${v.name}: its ${kind === "work" ? "working" : "evaluating"} session is not over: ${ended.unended}. While one of them is alive, nothing is committed, judged or started on the ticket. What the session printed is kept at ${kept}. End each process named here, then start a run again.`
+              // What it printed is kept, and the processes ended noted, before the run asks whether it received a signal: a signal from the session's start on is kept until then (D214).
+              const recordedEnd = sequence(files.write(at(here.folder, printed), ended.printed), stopped(unended === undefined ? how : `${how}; the session is not over: ${ended.unended ?? ""}`))
+              return decide(outcome(recordedEnd), (r) => decide(sessions.settled(), (signal): Flow<{ readonly ran: Ran; readonly state: RunState }, Fault> => {
+              // The run received a signal, or the session is not over: the run goes no further, leaving its hold for the next run to find (REQ-FLOW-003).
+              if (signal !== undefined || unended !== undefined || ended.ended === "cut off") return sessions.goNoFurther(signal, unended)
+              if ("fault" in r) return fault(r.fault)
               // What the agent reported of its cost and its calls, read from what it printed by the fields the settings name (D91); it enters no decision (L5, L9).
               const spent = reported(agent.reports, ended.printed)
-              // What it printed is kept, whether it returned or failed; each session replaces the last of its vector and kind (D81).
-              const placed: RunState = ended.ended === "failed" && !counted.failed.includes(kept) ? { ...counted, failed: [...counted.failed, kept] } : counted
+              // What it printed is kept in a file of its own, whether it returned or failed (D81, D218); how many sessions on the vector failed in a row, a return setting it to none (D219).
+              const inRow = new Map([...(counted.inRow ?? []), [v.name, ended.ended === "failed" ? (counted.inRow?.get(v.name) ?? 0) + 1 : 0]])
+              const counts: RunState = { ...counted, inRow, ...(kind === "work" ? { lastWork: kept } : {}) }
+              const placed: RunState = ended.ended === "failed" && !counts.failed.includes(kept) ? { ...counts, failed: [...counts.failed, kept] } : counts
               const rest: Flow<Ran, Fault> = decide(stamp, (stampAfter) =>
                 decide(heldNow(ws, here), (after) => {
                   const said = ended.ended === "failed"
@@ -322,10 +353,8 @@ const session = (on: On, v: Vector, kind: "work" | "evaluation", s: Snapshot, st
                     : { returned: true, wroteVerdict: wrote }
                   return sequence(said, end(ran))
                 }))
-              return sequence(
-                files.write(at(here.folder, printed), ended.printed),
-                decide(outcome(rest), (o) => end({ ran: "fault" in o ? { faulted: o.fault } : o.value, state: placed }))
-              )
+              return decide(outcome(rest), (o) => end({ ran: "fault" in o ? { faulted: o.fault } : o.value, state: placed }))
+            }))
             })))
       )
     }))
@@ -427,7 +456,7 @@ const judging = (on: On, v: Vector, state: RunState, worked: boolean, before: Sn
     }
     const result = passes(ws.graph, v, last)
     const found = seenFrom(here.folder === ws.root ? undefined : ticket, foundPath(v.name), ws.within)
-    const printed = seenFrom(here.folder === ws.root ? undefined : ticket, printedPath(v.name, "work"), ws.within)
+    const printed = state.lastWork
     const closing = (how: string, event: "vector closed" | "vector left open", why: string, stepEnd: StepEnd): Flow<Stepped, Fault> =>
       sequence(
         // A vector that closes is delivered: the checklist names the commit that holds its work (REQ-FLOW-004).
@@ -457,7 +486,7 @@ const judging = (on: On, v: Vector, state: RunState, worked: boolean, before: Sn
                   end({ end: { step: "asks" as const, question: questionFor(ws, v, last, text ?? "", here.folder === ws.root ? undefined : ticket, told, counted) }, state })
                 )))
           }))
-      : closing("left open", "vector left open", failing.map((o) => o.name).join(", "), { step: "open", failing, found, ...(worked ? { printed } : {}), ...(judgedNo === true ? { judged: true as const } : {}) })
+      : closing("left open", "vector left open", failing.map((o) => o.name).join(", "), { step: "open", failing, found, ...(worked && printed !== undefined ? { printed } : {}), ...(judgedNo === true ? { judged: true as const } : {}) })
     return sequence(
       using(Files, (files) => files.write(at(here.folder, foundPath(v.name)), foundText(v, last, result.outcomes))),
       each(done.filter((o) => o.source === "check"), (o) =>
@@ -561,11 +590,8 @@ const afterStep = (on: On, workflow: Workflow, v: Vector, stepped: Stepped): Rou
       state: tried
     }
   })
-  // A session that failed is made again in the same attempt, unless the session before it on the vector in this run failed too (REQ-FLOW-005, D210).
-  if (e.step === "failed") {
-    const tried = withTried(state, workflow, v.name, { ...so, failed: true })
-    return so.failed !== true ? { again: tried } : stopped(`the session on ${v.name} failed twice in a row: ${e.why}`, tried)
-  }
+  // A session that failed is made again in the same attempt, unless the session before it on the vector in this run failed too; one that returned between them breaks the row (REQ-FLOW-005, D210, D219).
+  if (e.step === "failed") return (state.inRow?.get(v.name) ?? 0) < 2 ? { again: state } : stopped(`the session on ${v.name} failed twice in a row: ${e.why}`, state)
   // An evaluation that said no is one attempt; the step is made again while the attempts the graph allows are not used up (REQ-PARAM-003).
   if (e.judged === true) {
     const used = so.used + 1

@@ -17,8 +17,9 @@ import * as Library from "../library/library.js"
 
 const workspace = Argument.String("workspace").pipe(Argument.withDescription("The workspace, by its path or file: URI"), Argument.withDefault("."))
 const given = (value: string): string | undefined => (value === "" ? undefined : value)
+// The command is not cut short by the runtime's own handling of a signal: the run binds its signals itself (REQ-FLOW-003, D214).
 const say = (said: () => Promise<Library.Said<unknown>>) =>
-  Effect.promise(said).pipe(Effect.flatMap((s) => Effect.sync(() => {
+  Effect.uninterruptible(Effect.promise(said)).pipe(Effect.flatMap((s) => Effect.sync(() => {
     console.log(s.words)
     process.exitCode = s.exitCode
   })))

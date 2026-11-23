@@ -1,0 +1,198 @@
+/**
+ * The stand-in of scenario S14 (REQ-VERIFY-002): an agent the settings name,
+ * a script started as a process of its own, that starts a further process in
+ * a session of processes of its own, which keeps the session's output open
+ * and writes into the ticket's checkout again and again until it is ended.
+ * What the script then does is read, at each start, from `<state>/case`:
+ * `over` (it waits until it is ended, on its first start), `return`, `fail`
+ * (it exits with 1), `wait` (it waits until it is ended), `inside` (it gives
+ * the product's commands, then returns), `survive` (it returns, and its
+ * further process, at each terminate signal, starts one more in its place and
+ * ends, so it outlives every round of ending it), `ignore` (it returns, and
+ * its further process takes no notice of the terminate signal), `reexec` (it
+ * returns, and its further process starts a new program in its place, itself
+ * with a new argument, again and again, so its command changes between any
+ * two lines the framework reads of it) or `unread` (it makes the process
+ * table unreadable to the framework, through the `ps` the driver puts first
+ * on its path, and returns). With `shell-` before `over`, `wait`, `group` or
+ * `place`, its further process is a shell, one of the system's own programs,
+ * whose environment the system does not show, that takes no notice of the
+ * terminate signal (S14 cases 8 to 10): for `over` and `wait`, in a session of
+ * processes of its own, and the script does as for `over` and `wait`; for
+ * `group`, in the script's own process group, and the script returns; for
+ * `place`, in a session of processes of its own, working in the ticket's
+ * checkout, and the script returns. The script and its
+ * further processes write their numbers to the state folder, outside the
+ * workspace, so the driver ends nothing by a pattern and judges by those
+ * numbers alone.
+ *
+ * @uses C14
+ * @is REQ-VERIFY-002 REQ-FLOW-001 REQ-FLOW-005
+ */
+import { execFileSync } from "node:child_process"
+import { chmodSync, existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
+import { join } from "node:path"
+import { temporary, Workspace, write } from "./scenario_driver.js"
+
+const SCRIPT = `
+import { spawn, execFileSync } from "node:child_process"
+import { appendFileSync, cpSync, existsSync, readFileSync, writeFileSync } from "node:fs"
+import { join } from "node:path"
+const [state, cli] = process.argv.slice(2)
+let n = 1
+while (existsSync(join(state, "agent." + n + ".pid"))) n++
+writeFileSync(join(state, "agent." + n + ".pid"), String(process.pid))
+const list = readFileSync(join(state, "case"), "utf8").trim().split(",")
+const how = list[Math.min(n, list.length) - 1]
+const loop = (how === "ignore" ? "process.on('SIGTERM', () => {}); " : "") + "const { appendFileSync } = require('node:fs'); setInterval(() => appendFileSync('stray.txt', '" + n + " ' + Date.now() + '\\\\n'), 30)"
+const shell = how.startsWith("shell-")
+const further = shell
+  ? spawn("/bin/zsh", [join(state, "further.zsh"), String(n)], { detached: how !== "shell-group", stdio: ["ignore", "inherit", "inherit"] })
+  : spawn(process.execPath, how === "survive" ? [join(state, "survivor.cjs"), join(state, "chain")] : how === "reexec" ? [join(state, "reexec.cjs"), "0"] : ["-e", loop], { detached: true, stdio: ["ignore", "inherit", "inherit"] })
+writeFileSync(join(state, "further." + n + ".pid"), String(further.pid))
+further.unref()
+console.log("the script started its further process " + further.pid)
+if (how === "copy") { cpSync(readFileSync(join(state, "copy"), "utf8").trim(), process.cwd(), { recursive: true }); process.exit(0) }
+const forever = () => setInterval(() => {}, 1000)
+if (how === "over" || how === "shell-over") { if (n === 1) forever(); else process.exit(0) }
+else if (how === "wait" || how === "shell-wait") forever()
+else if (how === "shell-group" || how === "shell-place") process.exit(0)
+else if (how === "fail") process.exit(1)
+else if (how === "unread") { writeFileSync(join(state, "unread"), ""); process.exit(0) }
+else if (how === "inside") {
+  const root = readFileSync(join(state, "root"), "utf8").trim()
+  const other = readFileSync(join(state, "other"), "utf8").trim()
+  const said = (args) => { try { return { code: 0, out: execFileSync(process.execPath, [cli, ...args], { encoding: "utf8" }) } } catch (e) { return { code: e.status, out: String(e.stdout) } } }
+  const here = process.cwd()
+  const given = [
+    ["ticket", root, "a ticket a session writes"], ["run", root], ["answer", root, "yes"], ["show", root], ["registry", root], ["record-release", root], ["setup", root, "--name", "Again"],
+    ["ticket", here, "a ticket a session writes"], ["run", here], ["answer", here, "yes"], ["show", here], ["registry", here], ["record-release", here], ["setup", here, "--name", "Again"], ["setup", join(here, "inner"), "--name", "Inner"],
+    ["setup", other, "--name", "Other"], ["ticket", other, "a ticket of another workspace"]
+  ].map((args) => ({ args, ...said(args) }))
+  // The other workspace's agent is a script whose further process stays behind: a run there starts sessions, holds its ticket and ends their processes.
+  const settings = join(other, ".stdo-builder", "settings.json")
+  const s = JSON.parse(readFileSync(settings, "utf8"))
+  s.agents.inner = [process.execPath, join(state, "inner.cjs"), join(state, "inner.pids")]
+  s.work = "inner"
+  s.evaluation = "inner"
+  writeFileSync(settings, JSON.stringify(s, null, 2) + "\\n")
+  given.push({ args: ["run", other], ...said(["run", other]) }, { args: ["show", other], ...said(["show", other]) })
+  writeFileSync(join(state, "inside.json"), JSON.stringify(given))
+  process.exit(0)
+}
+`
+
+/** The further process of `survive`: at each terminate signal it starts one more in its place, which inherits its environment, and ends; each notes its number. */
+const SURVIVOR = `
+const { spawn } = require("node:child_process")
+const { appendFileSync } = require("node:fs")
+const chain = process.argv[2]
+appendFileSync(chain, process.pid + "\\n")
+process.on("SIGTERM", () => {
+  const g = Number(process.env.STDO_TEST_GENERATION || "0")
+  if (g < 200) spawn(process.execPath, [__filename, chain], { detached: true, stdio: "ignore", env: { ...process.env, STDO_TEST_GENERATION: String(g + 1) } }).unref()
+  process.exit(0)
+})
+setInterval(() => {}, 1000)
+`
+
+/** The further process of `reexec`: it starts a new program in its place, itself with a new argument, again and again; its number stays. */
+const REEXEC = `process.execve(process.execPath, [process.execPath, __filename, String(Number(process.argv[2] ?? "0") + 1)], process.env)
+`
+
+/** The further process of the `shell-` cases: a shell that takes no notice of the terminate signal and writes into the folder it works in, the session's number and the time to the thousandth of a second, every 30 ms. */
+const FURTHER_SHELL = `trap '' TERM
+zmodload zsh/datetime
+while :; do print -r -- "$1 $(( EPOCHREALTIME * 1000 ))" >> stray.txt; /bin/sleep 0.03; done
+`
+
+/** The agent of the other workspace of `inside`: it starts a further process that stays behind, notes its number and returns. */
+const INNER = `
+const { spawn } = require("node:child_process")
+const { appendFileSync } = require("node:fs")
+const c = spawn(process.execPath, ["-e", "setInterval(() => {}, 1000)"], { detached: true, stdio: "ignore" })
+c.unref()
+appendFileSync(process.argv[2], c.pid + "\\n")
+`
+
+export interface Agent {
+  /** The folder, outside the workspace, of the script and of the numbers its processes write. */
+  readonly state: string
+  /** Sets what the script does at its next start. */
+  readonly does: (how: string) => void
+  /** The numbers of the script's processes and of its further processes, in the order they started. */
+  readonly agents: () => readonly number[]
+  readonly further: () => readonly number[]
+  /** The numbers of the processes of `survive`'s chain, and of the other workspace's further processes in `inside`, in the order they started. */
+  readonly chain: () => readonly number[]
+  readonly inner: () => readonly number[]
+  /** A folder that holds a `ps` that cannot read the table once the script has run `unread`, and runs the system's own until then: put first on the framework's path. */
+  readonly bin: string
+  /** Makes the table readable again. */
+  readonly readable: () => void
+}
+
+/** Writes the script and names it in the workspace's settings, on main, as the agent of every session. */
+export function scriptAgent(ws: Workspace): Agent {
+  const state = temporary("stdo-builder-agent-")
+  write(join(state, "agent.mjs"), SCRIPT)
+  write(join(state, "survivor.cjs"), SURVIVOR)
+  write(join(state, "inner.cjs"), INNER)
+  write(join(state, "reexec.cjs"), REEXEC)
+  write(join(state, "further.zsh"), FURTHER_SHELL)
+  write(join(state, "root"), `${ws.root}\n`)
+  const bin = join(state, "bin")
+  write(join(bin, "ps"), `#!/bin/sh\nif [ -e "${join(state, "unread")}" ]; then echo "ps: the table cannot be read" >&2; exit 1; fi\nexec /bin/ps "$@"\n`)
+  chmodSync(join(bin, "ps"), 0o755)
+  const settings = ws.path(".stdo-builder", "settings.json")
+  const s = JSON.parse(readFileSync(settings, "utf8")) as { agents: Record<string, string[]>; work: string; evaluation: string }
+  s.agents.script = [process.execPath, join(state, "agent.mjs"), state, ws.cli]
+  s.work = "script"
+  s.evaluation = "script"
+  writeFileSync(settings, `${JSON.stringify(s, null, 2)}\n`)
+  const pids = (kind: string) =>
+    readdirSync(state).filter((f) => f.startsWith(`${kind}.`) && f.endsWith(".pid")).sort((a, b) => Number(a.split(".")[1]) - Number(b.split(".")[1])).map((f) => Number(readFileSync(join(state, f), "utf8")))
+  const listed = (file: string) => (existsSync(join(state, file)) ? readFileSync(join(state, file), "utf8").split("\n").filter((l) => l !== "").map(Number) : [])
+  return {
+    state,
+    does: (how) => write(join(state, "case"), `${how}\n`),
+    agents: () => pids("agent"),
+    further: () => pids("further"),
+    chain: () => listed("chain"),
+    inner: () => listed("inner.pids"),
+    bin,
+    readable: () => rmSync(join(state, "unread"), { force: true })
+  }
+}
+
+/** Kills each process of these numbers that is alive. */
+export function killAll(pids: readonly number[]): void {
+  for (const pid of pids) {
+    try {
+      process.kill(pid, "SIGKILL")
+    } catch {
+      // It ended.
+    }
+  }
+}
+
+/** Whether the process of this number is alive: a zombie is not. */
+export function alive(pid: number): boolean {
+  try {
+    return !execFileSync("ps", ["-o", "stat=", "-p", String(pid)], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim().startsWith("Z")
+  } catch {
+    return false
+  }
+}
+
+/** The lines the further processes wrote into the checkout: by the session's number, the times they were written. */
+export function strayLines(checkout: string): ReadonlyMap<number, readonly number[]> {
+  const file = join(checkout, "stray.txt")
+  const out = new Map<number, number[]>()
+  if (!existsSync(file)) return out
+  for (const l of readFileSync(file, "utf8").split("\n")) {
+    const [n, t] = l.split(" ").map(Number)
+    if (n !== undefined && t !== undefined && Number.isFinite(n) && Number.isFinite(t)) out.set(n, [...(out.get(n) ?? []), t])
+  }
+  return out
+}

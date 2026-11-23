@@ -134,8 +134,37 @@ four ways, which it tells you in plain words with what you can do next:
   Builder is recorded as the one that builds the product.
 
 Where a session failed in the run, the run names where what it printed is
-kept: the last of each step and kind of session, under
-`.stdo-builder/local/printed/` in the ticket's checkout.
+kept: a file for each session, under `.stdo-builder/local/printed/` in the
+ticket's checkout, which that session's entry in the event log names.
+
+A session is every process the agent's start leads to. The framework knows a
+process to be of the session by its parent, by its process group, or by a
+mark in its environment, starting from the agent's own process. When the
+agent's own process ends, when the session's time is over, and when the run
+receives the interrupt, the terminate or the hang-up signal (Ctrl-C, `kill`,
+a closed terminal), the run ends every process it knows to be of the session
+before it goes on, and the event log holds how many it ended. On a signal the
+run then goes no further: it is cut off, which is none of the four endings,
+and exits with 130, 143 or 129.
+
+The system does not show the environment of its own programs, a shell among
+them. A process that has left its parent, is in no group with a process of
+the session, shows no environment, and works in the ticket's checkout is one
+the framework cannot place: it does not end it, and names it by its number,
+when it started and its command. Where such a process is there, or one of the
+session's is still alive after the run has tried to end it, or the run cannot
+read the process table (`ps`), the session is not over: the run commits,
+judges and starts nothing more, names each process, exits with 1 and is cut
+off too. End each process it names, then start a run again. Where a run was
+killed or cut off, the next run ends what is left of its session before
+anything else on the ticket, and is refused while one of those processes, or
+one it cannot place, is still alive. An answer ends no process, and is
+refused while one is alive; end it, then answer.
+
+A command of STDO Builder given from inside a session it started, on that
+session's workspace or a folder inside it, is refused and changes nothing:
+the framework runs that workspace's commands itself. On any other workspace
+the commands work as ever.
 
 All work on a ticket is done on a branch of its own, `stdo/<ticket>`, in a
 checkout at `.stdo-builder/local/checkouts/<ticket>/`. Open that folder to see

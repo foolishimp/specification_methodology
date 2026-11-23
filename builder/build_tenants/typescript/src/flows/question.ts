@@ -34,7 +34,7 @@ import type { Flow } from "../services/services.js"
 import { committed } from "./commit.js"
 import { note } from "./events.js"
 import { givenOn, hereOf, onCommit } from "./gather.js"
-import { addLines, at, boardOf, checkoutOf, holdOf, nodes, open, openWorkspace, seenFrom, ticketLines, vectors, type Fault, type Opened, type Workspace } from "./workspace.js"
+import { addLines, at, boardOf, checkoutOf, holdOf, markOf, nodes, open, openWorkspace, seenFrom, ticketLines, vectors, type Fault, type Opened, type Workspace } from "./workspace.js"
 
 /**
  * The question, in plain words: what is being decided, what it rests on and
@@ -184,8 +184,25 @@ const answerOn = (ws: Workspace, ticket: string, says: "yes" | "no", reason: str
             )
           }))
       })))
-  return using(Hold, (hold) =>
-    decide(held(hold, holdOf(ws.root, ticket), inHold), (h) => end(h === "held" ? { refused: `A run is at work on the ticket ${ticket}. Answer when it has ended.` } : h.done)))
+  // While a run holds the ticket, the answer is refused, naming the hold's file and its process. So it is while a process the framework knows to be of a session on the ticket is alive, or, where a cut-off run left its hold, one it cannot place that started after that run did: the answer looks as the start of a run does, ends no process, and names each (REQ-FLOW-006, D216, D223).
+  const hold = holdOf(ws.root, ticket)
+  const seen = hold.slice(ws.root.length + 1)
+  const heldWords = (by: { readonly pid: number; readonly start?: string } | undefined): Answered => ({ refused: `A run is at work on the ticket ${ticket}: the hold ${seen} names the process ${by === undefined ? "that holds it" : `${by.pid}${by.start === undefined ? "" : `, started ${by.start}`}`}. Answer when it has ended.` })
+  const aliveWords = (alive: readonly string[], unplaced: readonly string[]): Answered => ({
+    refused: [
+      ...(alive.length === 0 ? [] : [`Processes of a session on the ticket ${ticket} are alive: ${alive.join("; and ")}. The next run on the ticket ends them.`]),
+      ...(unplaced.length === 0 ? [] : [`The framework cannot place ${unplaced.join("; and ")}: each started after the run cut off on the ticket did, has no parent left alive, is of the session by neither its parent, its group nor its mark, shows no environment, and works in the ticket's checkout. It ends no such process.`]),
+      "Nothing is written. End each of them, then answer."
+    ].join(" ")
+  })
+  return using(Hold, (holds) =>
+    decide(holds.held([hold]), (holders): Flow<Answered, Fault> => holders.length > 0 ? end(heldWords(holders[0]?.by)) : decide(holds.left(hold), (left) =>
+      decide(holds.alive({ mark: markOf(ws.root, ticket), folder: checkout, ...(left?.since === undefined ? {} : { since: left.since }) }), (found): Flow<Answered, Fault> =>
+        "cannot" in found
+          ? end({ refused: `The framework cannot tell whether a process of a session on the ticket ${ticket} is alive: ${found.cannot}. Nothing is written.` })
+          : found.alive.length > 0 || found.unplaced.length > 0
+          ? end(aliveWords(found.alive, found.unplaced))
+          : decide(held(holds, hold, inHold), (h) => end("done" in h ? h.done : heldWords(h.heldBy)))))))
 }
 
 /** The command `answer` on the folder the library gives. */

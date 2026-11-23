@@ -15,7 +15,7 @@ how fast and for how many. Every number is stated here and nowhere else.
 | Users of one workspace | 1 | |
 | Active tickets | 1. With REQ-FLOW-009 in force: as the settings file says, and 3 where it says nothing | Counted on main |
 | Runs under way on one ticket | 1 | |
-| Sessions at work on one ticket | 1 | At any moment |
+| Sessions at work on one ticket | 1 | At any moment. A session is at work from its start until it is over (REQ-FLOW-005) |
 | Vectors in a governing graph | up to 200 | Inner vectors included |
 | Files in a workspace | up to 100,000 | Files git ignores not counted |
 | Entries in an event log | up to 100,000 | |
@@ -25,8 +25,9 @@ Acceptance:
 
 - Every figure below holds at every size in this table.
 
-From: product definition, "The framework runs within a single address space"
-and "Several tickets may be active at once".
+From: product definition, "The framework runs within a single address space",
+"Several tickets may be active at once" and "One session works on a ticket at
+a time"; the user, in ticket 261123-185201-a149.
 
 ### REQ-PARAM-002 What the framework's own work may cost
 

@@ -25,6 +25,10 @@ the same inputs and return the same results. None holds a rule of the product:
 each passes the command to the library and gives back what it returns. The
 library is published with the product and documented for use.
 
+A command given from inside a session the framework started, on the workspace
+that session works for or on a folder inside it, is refused by the library,
+says why and changes nothing.
+
 Acceptance:
 
 - For the first build: scenario S1 ends as it should driven from the command
@@ -36,9 +40,15 @@ Acceptance:
 - The code of the first three holds no check, no decision and no step of a run.
 - A small application that holds the library and nothing else of the product
   sets a product up and starts a run.
+- A session the framework started gives each command on the workspace it
+  works for and on its own checkout: each is refused, says why and changes
+  nothing.
+- The product's own tests, which start the product on workspaces of their
+  own, pass when they are run from inside a session that builds this product.
 
 From: product definition, "The product is one library, and it can be instanced
-in four ways"; intent, outcome 5.
+in four ways"; intent, guard rail 1 and outcome 5; the user, in ticket
+261123-185201-a149.
 
 ### REQ-INTERFACE-002 A workspace is named by a URI
 
@@ -66,7 +76,9 @@ product, write a ticket, start a run, give an answer, with the reason of a no
 and a ruling, see where the work stands and record the release that builds a
 product. They say where a product may be set up, and what the framework does
 in a larger git repository that the workspace lies inside (REQ-FLOW-001). They
-say where the user reads a question: in the run's ending, and in what `show`
+say that a command given from inside a session the framework started, on its
+workspace, is refused (REQ-INTERFACE-001). They say where the user reads a
+question: in the run's ending, and in what `show`
 gives. They say what the ticket holds as the work goes on, and which part of
 it is the framework's (REQ-FLOW-004). They assume no knowledge of the
 framework's source.
@@ -102,7 +114,8 @@ Acceptance:
   product printed, and leaves every detail to the instructions.
 
 From: goals, "First build"; intent, outcome 5; the user, in tickets
-261123-001543-eae1, 261123-021212-4e94 and 261123-054924-2092.
+261123-001543-eae1, 261123-021212-4e94, 261123-054924-2092 and
+261123-185201-a149.
 
 ### REQ-INTERFACE-004 The product is released as its sibling products are
 

@@ -44,6 +44,8 @@ export interface Entry {
   readonly printed?: string
   /** Where a verdict's findings are. */
   readonly findings?: string
+  /** How many processes of a session the framework ended (REQ-FLOW-007, D214). */
+  readonly processes?: number
 }
 
 const EntryShape = record({
@@ -68,7 +70,8 @@ const EntryShape = record({
   release: optional(text),
   command: optional(list(text)),
   printed: optional(text),
-  findings: optional(text)
+  findings: optional(text),
+  processes: optional(number)
 })
 
 /** The log could not be added to, and why. */

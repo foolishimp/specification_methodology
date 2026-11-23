@@ -6,8 +6,15 @@
  *
  * Where the settings record no release of this product, or one that is not
  * what is running, the run is refused first, and commits nothing
- * (REQ-FLOW-010). Then a graph that is not `well_formed` is refused, and what
- * is not yet committed on main is committed. `take_up` gives the ticket; the run holds it (C11),
+ * (REQ-FLOW-010). Then a graph that is not `well_formed` is refused. Then,
+ * for each active ticket no live run holds: where a cut-off run left its hold,
+ * or a process the framework knows to be of a session on it is alive, every
+ * process it knows to be of that session is ended, and the log holds how many;
+ * where one is still alive after that, or, where a cut-off run left its hold,
+ * a process it cannot place started after that run did, the run is refused,
+ * naming each; where it cannot read the process table, it ends nothing and the
+ * run is refused (D215, D223). Then what is not yet committed on main is
+ * committed. `take_up` gives the ticket; the run holds it (C11),
  * pulls it if it lies in the backlog, and takes main into its branch (C13).
  * It asks the method's manager, once, where the method release the
  * definition file selects is installed, for the sessions' packets (D89).
@@ -43,11 +50,11 @@ import type { Release } from "../algorithms/brief.js"
 import { done } from "../algorithms/done.js"
 import type { Board } from "../algorithms/facts.js"
 import { take_up, type TakeUp } from "../algorithms/take_up.js"
-import { decide, end, held, outcome, repeat, sequence, using, type Round } from "../kit/calculus.js"
+import { decide, each, end, held, outcome, repeat, sequence, using, type Round } from "../kit/calculus.js"
 import { now } from "../kit/clock.js"
 import { Files } from "../services/files.js"
 import { Git } from "../services/git.js"
-import { Hold } from "../services/hold.js"
+import { Hold, type Sought } from "../services/hold.js"
 import type { Flow, Services } from "../services/services.js"
 import { commitOf, committed } from "./commit.js"
 import { logFound, note } from "./events.js"
@@ -55,7 +62,7 @@ import { gather, hereOf } from "./gather.js"
 import { mergeIntoMain, takeMainIn } from "./merge.js"
 import { faultEnding, minutesReached, steps, type Ending, type RunState } from "./step.js"
 import { move, writeSimplest } from "./ticket.js"
-import { at, boardOf, builds, checkoutOf, checkoutPlace, checkoutTop, holdOf, laneOfTicket, lineOf, open, openWorkspace, PLACES, recordedIn, releaseWords, running, ticketPath, type Fault, type Opened, type Workspace } from "./workspace.js"
+import { at, boardOf, builds, checkoutOf, checkoutPlace, checkoutTop, holdOf, laneOfTicket, lineOf, markOf, open, openWorkspace, PLACES, recordedIn, releaseWords, running, seenFrom, ticketPath, type Fault, type Opened, type Workspace } from "./workspace.js"
 
 /** The limit on active tickets while REQ-FLOW-009 is not in force (REQ-PARAM-001). */
 const LIMIT = 1
@@ -164,8 +171,8 @@ const build = (ws: Workspace, ticket: string, lane: "active" | "backlog", run: s
   return using(Hold, (hold) =>
     decide(hold.left(holdOf(ws.root, ticket)), (left) =>
       sequence(
-        left ? note(ws.root, { event: "run cut off", run: b.run, ticket, why: "this run found the hold the cut-off run left; a session it started that neither returned nor failed was cut off with it" }) : end(undefined),
-        decide(held(hold, holdOf(ws.root, ticket), inHold), (h) => end(h === "held" ? built({ ending: "refused", why: "held" }) : h.done)))))
+        left !== undefined ? note(ws.root, { event: "run cut off", run: b.run, ticket, why: "this run found the hold the cut-off run left; a session it started that neither returned nor failed was cut off with it" }) : end(undefined),
+        decide(held(hold, holdOf(ws.root, ticket), inHold), (h) => end("done" in h ? h.done : built({ ending: "refused", why: "held", holds: [{ file: holdOf(ws.root, ticket), ...(h.heldBy === undefined ? {} : { by: h.heldBy }) }] }))))))
 }
 
 /**
@@ -194,8 +201,33 @@ const runOnMain = (root: string, main: string, within: string, named: string | u
     }
     const ws = opened
     return using(Hold, (hold) => {
+      const holdsNow = (board: Board) => hold.held(board.active.map((t) => holdOf(root, t.name)))
       const heldNow = (board: Board): Flow<readonly string[]> =>
-        decide(hold.held(board.active.map((t) => holdOf(root, t.name))), (files) => end(board.active.filter((t) => files.includes(holdOf(root, t.name))).map((t) => t.name)))
+        decide(holdsNow(board), (files) => end(board.active.filter((t) => files.some((f) => f.file === holdOf(root, t.name))).map((t) => t.name)))
+      // Before anything else on an active ticket no live run holds: where a run cut off on it left its hold, or a process the framework knows to be of a session on it is alive, every process it knows to be of that session is ended, and the log holds how many; where one is still alive after that, or, where a run was cut off, a process it cannot place started after that run did, nothing is started; where it cannot read the process table, it ends nothing and starts nothing. Each refuses the run, naming what it found (REQ-FLOW-003 step 1, REQ-FLOW-005, D215, D223).
+      type Found = { readonly cannot: string } | { readonly alive: string } | undefined
+      const seen = (t: string): string => seenFrom(undefined, holdOf(root, t).slice(root.length + 1), "")
+      const leftOver: Flow<Ending | undefined, Fault> = decide(boardOf(root), (board) =>
+        decide(each(board.active.map((t) => t.name), (t): Flow<Found, Fault> =>
+          decide(hold.held([holdOf(root, t)]), (holders): Flow<Found, Fault> =>
+            holders.length > 0 ? end(undefined) : decide(hold.left(holdOf(root, t)), (left): Flow<Found, Fault> => {
+              // The session's folder, and, where a run was cut off on the ticket, when it started: a process the framework cannot place started no earlier (D223).
+              const sought: Sought = { mark: markOf(root, t), folder: checkoutOf(root, t, within), ...(left?.since === undefined ? {} : { since: left.since }) }
+              const where = left === undefined ? `its hold, ${seen(t)}, is free` : `the run cut off on it left its hold at ${seen(t)}`
+              return decide(hold.alive(sought), (found): Flow<Found, Fault> => {
+                if ("cannot" in found) return end({ cannot: `the framework cannot tell whether a process of a session on the ticket ${t} is alive, where ${where}: ${found.cannot}` })
+                if (left === undefined && found.alive.length === 0) return end(undefined)
+                return decide(hold.end(sought), (e): Flow<Found, Fault> =>
+                  sequence(
+                    e.ended === 0 ? end(undefined) : note(root, { event: "session processes ended", run, ticket: t, processes: e.ended, why: `${where}, and these processes of a session on the ticket were alive${e.unended === undefined ? "" : `; the session is not over: ${e.unended}`}` }),
+                    end(e.unended === undefined ? undefined : { alive: `a session on the ticket ${t} is not over, where ${where}: ${e.unended}` })
+                  ))
+              })
+            }))), (found) => {
+          const cannot = found.flatMap((f) => (f !== undefined && "cannot" in f ? [f.cannot] : []))
+          const alive = found.flatMap((f) => (f !== undefined && "alive" in f ? [f.alive] : []))
+          return end(cannot.length > 0 ? { ending: "refused", why: "cannot tell", fault: [...cannot, ...alive].join("; ") } satisfies Ending : alive.length > 0 ? { ending: "refused", why: "alive", fault: alive.join("; ") } satisfies Ending : undefined)
+        }))
       // While another run holds a ticket, its session may be at work, and what lies in main's folder is judged at its return: nothing of main's is committed until then.
       const commitMain: Flow<Ending | undefined, Fault> = decide(decide(boardOf(root), heldNow), (heldAtStart): Flow<Ending | undefined, Fault> =>
         heldAtStart.length > 0
@@ -206,9 +238,10 @@ const runOnMain = (root: string, main: string, within: string, named: string | u
               : onMain.commit === undefined
               ? end(undefined)
               : sequence(note(root, { event: "commit made", run, commit: onMain.commit, why: "what the user left uncommitted on main" }), end(undefined))))
-      return decide(commitMain, (refused): Flow<Built, Fault> =>
+      return decide(leftOver, (cannot): Flow<Built, Fault> => cannot !== undefined ? end(built(cannot)) : decide(commitMain, (refused): Flow<Built, Fault> =>
         refused !== undefined ? end(built(refused)) : decide(boardOf(root), (board) =>
-          decide(heldNow(board), (heldBy): Flow<Built, Fault> => {
+          decide(holdsNow(board), (holds): Flow<Built, Fault> => {
+            const heldBy = board.active.filter((t) => holds.some((f) => f.file === holdOf(root, t.name))).map((t) => t.name)
             const input = { board, held: heldBy, graph: ws.graph, limit: LIMIT, ...(named === undefined ? {} : { named }) }
             const first = take_up({ ...input, mainDone: true })
             // Only where the first two rules give nothing does the third rule of take_up turn on what done says on main.
@@ -216,7 +249,7 @@ const runOnMain = (root: string, main: string, within: string, named: string | u
               ? decide(gather(ws, { folder: root, line: main }), (g) => end(take_up({ ...input, mainDone: done(ws.graph, g).done === "yes" })))
               : end(first)
             return decide(taken, (t): Flow<Built, Fault> => {
-              if (t.take === "none") return end(built({ ending: "refused", why: t.why }))
+              if (t.take === "none") return end(built({ ending: "refused", why: t.why, ...(t.why === "held" ? { holds } : {}) }))
               if (t.take !== "simplest") return build(ws, t.name, t.lane, run)
               return decide(writeSimplest(root), (ticket) =>
                 sequence(
@@ -225,7 +258,7 @@ const runOnMain = (root: string, main: string, within: string, named: string | u
                   build(ws, ticket, "backlog", run)
                 ))
             })
-          })))
+          }))))
     })
   })
 

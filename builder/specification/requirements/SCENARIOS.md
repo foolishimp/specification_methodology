@@ -22,7 +22,8 @@ REQ-VERIFY says how a scenario is run and judged.
 
 ## S2 Interrupt and resume
 
-- Before: S1 under way, with the code step running. The driver places a marker
+- Before: S1 under way, with the code step running in a session that is a
+  process of its own, apart from the framework's. The driver places a marker
   beside the files the session has written.
 - The user: kills the framework and the session, then starts a run.
 - At the end: as S1, apart from the one interrupted step. The marker is still
@@ -178,3 +179,38 @@ Tests REQ-FLOW-009, which is deferred.
   The second branch is on the commit it was on. No commit the framework made
   changes a file outside the folder. The ticket's branch is a branch of the
   repository, merged into main.
+
+## S14 A session is over when the framework has ended it
+
+- Before: a governed product set up and a ticket written, as in S1, in a new
+  folder for each case below. The agent the settings name is a stand-in: a
+  script, started as a process of its own, that starts a further process in
+  a session of processes of its own. That process writes into the ticket's
+  checkout again and again until it is ended. It is a program whose
+  environment the system shows. For the first case, the governing graph gives
+  the session a short time.
+- The user: starts a run. In each case one of these follows:
+  1. the script runs longer than its time;
+  2. the script returns and leaves the further process behind;
+  3. the script exits with 1;
+  4. while the session is at work, the user sends the run the interrupt
+     signal;
+  5. as 4, with the terminate signal;
+  6. as 4, with the hang-up signal;
+  7. while the session is at work, the user kills the run, then starts a run;
+  8. as 1, 4 and 7, and the further process is a shell, one of the system's
+     own programs, whose environment the system does not show;
+  9. as 2, and the further process is such a shell, started in the script's
+     own process group;
+  10. as 2, and the further process is such a shell, started in a session of
+      processes of its own, with the ticket's checkout as its current folder.
+      The user then ends the shell and starts a run.
+- At the end: in cases 1 to 9, no process of the session is alive when the
+  framework goes on: past the session in cases 1 to 3 and 9, when the run has
+  ended in cases 4 to 6, and in case 7 before the next run does anything else
+  on the ticket; in case 8 as in the case it repeats. Nothing such a process
+  writes afterwards is in the workspace. In case 10 the framework cannot place
+  the shell: it ends no process, the run is cut off and names the shell by its
+  number, and nothing is committed, judged or started on the ticket while the
+  shell is alive. The run the user starts after ending it goes on. The driver
+  waits for each within a bound, and judges nothing after a fixed pause.

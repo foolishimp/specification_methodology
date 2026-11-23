@@ -266,7 +266,8 @@ describe("C11 exclusive hold", () => {
   it("at most one holds it; a second is refused while the first holds; it is released at the end", async () => {
     const file = join(folder(), "holds", "t")
     const inner = await on(holding(file, holding(file, Effect.succeed("inner"))))
-    expect(inner).toEqual({ done: "held" })
+    // The second is refused, and names the process that holds it: this one (D216).
+    expect(inner).toEqual({ done: { heldBy: { pid: process.pid, start: expect.any(String) } } })
     expect(await on(held([file]))).toEqual([])
     expect(await on(holding(file, Effect.succeed(1)))).toEqual({ done: 1 })
   })

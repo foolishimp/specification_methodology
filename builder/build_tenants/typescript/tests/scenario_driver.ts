@@ -60,6 +60,7 @@ export interface LogEntry {
   readonly files?: readonly string[]
   readonly cost?: string
   readonly calls?: number
+  readonly processes?: number
 }
 
 const made: string[] = []

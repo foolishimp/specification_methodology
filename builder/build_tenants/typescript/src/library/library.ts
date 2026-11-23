@@ -94,9 +94,15 @@ const folderOf = (workspace: string) =>
     return yield* path.fromFileUrl(new URL(workspace)).pipe(Effect.orElseSucceed(() => path.resolve(workspace)))
   })
 
+/** Why a command given from inside a session is refused (REQ-INTERFACE-001, D217). */
+const insideWords = (root: string): string =>
+  `This command is refused, and nothing is changed: it was given from inside a session that STDO Builder started on the workspace at ${root}, and names that workspace or a folder inside it. The framework runs that workspace's commands itself; a session works on the files its packet names.`
+
 /** Why `open` refused a command, in words. */
 const openWords = (workspace: string, o: Exclude<Opened, { readonly root: string }>): string =>
-  o.refused === "absent"
+  o.refused === "inside a session"
+    ? insideWords(o.folder)
+    : o.refused === "absent"
     ? `There is no workspace at ${o.folder}.`
     : o.refused === "not set up"
     ? `${o.folder} is not set up. Set it up first: stdo-builder setup ${workspace} --name "<a name for the product>"`
@@ -151,9 +157,11 @@ export const setup = (workspace: string, options: SetupOptions): Promise<Said<Se
   return perform(
     command(workspace, (folder, method) => setUp(folder, options.name, release, method), (done: SetUp | Refused): Said<SetUp> => {
       if ("refused" in done) {
+        const r = done.refused
+        if ("inside" in r) return { exitCode: 2, words: insideWords(r.inside) }
         return {
           exitCode: 2,
-          words: `Set-up is refused: ${done.refused.folder} lies inside the git repository at ${done.refused.top}, and that repository ignores it. Set the product up in a folder the repository does not ignore, in a folder that is in no git repository, or in the top folder of one.`
+          words: `Set-up is refused: ${r.folder} lies inside the git repository at ${r.top}, and that repository ignores it. Set the product up in a folder the repository does not ignore, in a folder that is in no git repository, or in the top folder of one.`
         }
       }
       const lines = [
@@ -226,7 +234,9 @@ const endingWords = (workspace: string, e: Ending, printed: readonly string[], m
         release: `the settings record ${recordedWords(e.release?.recorded ?? { none: true })} as the one that builds this product, and this is ${e.release === undefined ? "another" : builderWords(e.release.running)}. To have this one build it, record it: stdo-builder record-release ${workspace}. Then start a run again.`,
         "not well formed": `${notWellFormed(e.reasons ?? [], method).replace(/^The/, "the")}\nPut a graph that is well formed in place, then start a run again.`,
         "not set up": `the workspace is not set up. Set it up first: stdo-builder setup ${workspace} --name "<a name>".`,
-        held: "a run already works on every active ticket. Wait for it to end, then start a run again.",
+        held: `a run already works on every active ticket${(e.holds ?? []).map((h) => `; the hold ${h.file} names the process ${h.by === undefined ? "that holds it" : `${h.by.pid}${h.by.start === undefined ? "" : `, started ${h.by.start}`}`}`).join("")}. Wait for it to end, then start a run again.`,
+        "cannot tell": `${e.fault ?? ""}. Nothing is started, and nothing is ended where the framework cannot tell. See that the process table can be read, and end the processes it names where they are of a session on the ticket, then start a run again.`,
+        alive: `${e.fault ?? ""}. Nothing is started on the ticket while one of them is alive. End them, then start a run again.`,
         limit: "the limit on active tickets is reached. Finish an active ticket first.",
         nothing: `there is nothing to build. Write a ticket to change something: stdo-builder ticket ${workspace} "<what you want>".`,
         unresolved: `git could not merge ${(e.files ?? []).join(", ")} on main, and the merge is not resolved. Resolve it in the workspace's own folder and commit there, then start a run again.`,

@@ -40,6 +40,7 @@ import { well_formed, type Reason, type WellFormed } from "../algorithms/well_fo
 import { Files, type FileRefused } from "../services/files.js"
 import { Git, type GitRefused } from "../services/git.js"
 import type { LogRefused } from "../services/log.js"
+import { Sessions, type Mark } from "../services/sessions.js"
 import type { Flow } from "../services/services.js"
 
 export const OWN = ".stdo-builder"
@@ -54,7 +55,7 @@ export const PLACES = {
   log: `${LOCAL}/events.log`,
   found: `${LOCAL}/found`,
   briefs: `${LOCAL}/briefs`,
-  /** What the last session of each vector and kind printed, in the ticket's checkout (D81). */
+  /** What each session printed, a file of its own, in the ticket's checkout (D81, D218). */
   printed: `${LOCAL}/printed`,
   holds: `${LOCAL}/holds`,
   index: `${LOCAL}/identity.index`,
@@ -98,7 +99,24 @@ export const seenFrom = (ticket: string | undefined, path: string, within: strin
 export const ticketPath = (lane: Lane, ticket: string): string => `${PLACES.lanes[lane]}/${ticket}.md`
 export const holdOf = (root: string, ticket: string): string => at(root, `${PLACES.holds}/${ticket}`)
 export const foundPath = (vector: string): string => `${PLACES.found}/${vector}.md`
-export const printedPath = (vector: string, kind: "work" | "evaluation"): string => `${PLACES.printed}/${vector}.${kind}.txt`
+/** Where what one session printed is kept, in the ticket's checkout: a file of its own, by its vector, its kind, its run and its number in that run (D218). */
+export const printedPath = (vector: string, kind: "work" | "evaluation", run: string, n: number): string => `${PLACES.printed}/${vector}.${kind}.${run.replaceAll(":", "")}.${n}.txt`
+
+/** The mark every process of a session on the ticket carries: a variable named for the ticket, holding the workspace's folder, written with no space in it (D212). */
+export const markOf = (root: string, ticket: string): Mark => ({ name: `STDO_BUILDER_SESSION_${ticket.replace(/[^A-Za-z0-9]/g, "_")}`, value: encodeURIComponent(root) })
+
+/**
+ * The workspace of a session this command was given from, where the folder
+ * named is that workspace or lies inside it: such a command is refused and
+ * changes nothing (REQ-INTERFACE-001, D217). A folder not yet there is read as
+ * named.
+ */
+export const insideSession = (folder: string): Flow<string | undefined, Fault> =>
+  using(Sessions, (sessions) =>
+    using(Files, (files) =>
+      decide(sessions.within(), (roots) =>
+        roots.length === 0 ? end(undefined) : decide(files.exists(folder), (there) =>
+          decide(there ? files.real(folder) : end(folder), (real) => end(roots.find((r) => covers(r, real) || covers(r, folder))))))))
 
 // ---- The settings
 
@@ -338,9 +356,9 @@ export interface Workspace {
 /** Why a command is refused before anything else: the folder is not there, is not set up in a repository, or is on no line. */
 export type Opened =
   | { readonly root: string; readonly main: string; readonly within: string }
-  | { readonly refused: "absent" | "not set up" | "no line"; readonly folder: string }
+  | { readonly refused: "absent" | "not set up" | "no line" | "inside a session"; readonly folder: string }
 
-const refusedAt = (refused: "absent" | "not set up" | "no line", folder: string): Opened => ({ refused, folder })
+const refusedAt = (refused: "absent" | "not set up" | "no line" | "inside a session", folder: string): Opened => ({ refused, folder })
 
 /**
  * `open` (design, CALCULUS.md section 5): reads the folder the user named and
@@ -352,7 +370,7 @@ const refusedAt = (refused: "absent" | "not set up" | "no line", folder: string)
 export const open = (folder: string): Flow<Opened, Fault> =>
   using(Files, (files) =>
     using(Git, (git) =>
-      decide(files.exists(folder), (there): Flow<Opened, Fault> =>
+      decide(insideSession(folder), (inside): Flow<Opened, Fault> => inside !== undefined ? end(refusedAt("inside a session", inside)) : decide(files.exists(folder), (there): Flow<Opened, Fault> =>
         !there
           ? end(refusedAt("absent", folder))
           : decide(files.real(folder), (root) =>
@@ -362,7 +380,7 @@ export const open = (folder: string): Flow<Opened, Fault> =>
                   realTop === undefined || !covers(realTop, root) || !setUp
                     ? end(refusedAt("not set up", root))
                     : decide(git.currentLine(root), (main) =>
-                      end(main === undefined ? refusedAt("no line", root) : { root, main, within: realTop === root ? "" : root.slice(realTop.length + 1) })))))))))
+                      end(main === undefined ? refusedAt("no line", root) : { root, main, within: realTop === root ? "" : root.slice(realTop.length + 1) }))))))))))
 
 /** The settings and the governing graph as main has them, with the identity of what each node declares of itself (D168), or why they cannot be used. */
 export const openWorkspace = (root: string, main: string, within: string): Flow<Workspace | { readonly refused: readonly Reason[] }, Fault> =>

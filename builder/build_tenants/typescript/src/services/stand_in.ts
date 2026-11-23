@@ -17,6 +17,10 @@
  * stands in for whichever agent the settings name, and is named in the event
  * log as the stand-in for that agent.
  *
+ * The stand-in works in the framework's own process, so its session has no
+ * process to end; a session that is a process of its own is started by the
+ * command the settings name (S2, S14; D41, D220).
+ *
  * @uses C12 C16 H2
  * @is REQ-FLOW-001 REQ-VERIFY-002
  */
@@ -25,6 +29,7 @@ import * as FileSystem from "effect/FileSystem"
 import * as Layer from "effect/Layer"
 import { now } from "../kit/clock.js"
 import { byName } from "../kit/order_by_name.js"
+import { bindSignals, goNoFurther, inherited, settled } from "../kit/supervised_child.js"
 import { Sessions, type End } from "./sessions.js"
 
 /** The longest a gate holds a session. */
@@ -37,9 +42,13 @@ export const standInSessions = (fixtures: string): Layer.Layer<Sessions, never, 
     Sessions,
     Effect.gen(function*() {
       const fs = yield* FileSystem.FileSystem
+      bindSignals()
       return Sessions.of({
         // It stands in for the agent the settings name, and the log says both.
         agentOf: (named) => `stand-in for ${named}`,
+        goNoFurther,
+        settled: () => Effect.sync(settled),
+        within: () => Effect.sync(inherited),
         start: (call) =>
           Effect.gen(function*() {
             const began = now().millis
