@@ -17,24 +17,50 @@
  * ticket alone (REQ-FLOW-004, D203).
  *
  * @uses C1 C2 C3 C5 C6 C17 H1 H5
- * @is REQ-FLOW-006 REQ-METHOD-006 REQ-FLOW-004 REQ-FLOW-007
+ * @is REQ-FLOW-006 REQ-METHOD-006 REQ-FLOW-004 REQ-FLOW-007 REQ-ALG-008
  */
-import { decide, each, end, held, sequence, using } from "../kit/calculus.js"
+import { decide, each, end, sequence, using } from "../kit/calculus.js"
 import { fieldsOf } from "../kit/field_lines.js"
 import { pathsOf, type Vector } from "../graph/terms.js"
 import { covers } from "../kit/place_containment.js"
 import { Git } from "../services/git.js"
-import { awaiting, type Snapshot, type TicketLine } from "../algorithms/facts.js"
+import { awaiting, lineText, type Snapshot, type TicketLine } from "../algorithms/facts.js"
+import type { Changed } from "../algorithms/trespass.js"
+import type { Here } from "./gather.js"
+import type { Started } from "./changed.js"
 import { keptAt, listed } from "../algorithms/brief.js"
 import { identitiesAt, recordsOf, shownTerm, since } from "../algorithms/passes.js"
 import { placedOf, type Reason } from "../algorithms/well_formed.js"
 import { Files } from "../services/files.js"
 import { Hold } from "../services/hold.js"
 import type { Flow } from "../services/services.js"
-import { committed } from "./commit.js"
+import { committed, committedText } from "./commit.js"
 import { note } from "./events.js"
 import { givenOn, hereOf, onCommit } from "./gather.js"
-import { addLines, at, boardOf, checkoutOf, holdOf, markOf, nodes, open, openWorkspace, seenFrom, ticketLines, vectors, type Fault, type Opened, type Workspace } from "./workspace.js"
+import { cannotTell, compare, keptFor, noteRuling, settle, yesOn } from "./changed.js"
+import { addLines, at, boardOf, checkoutOf, frameworkPart, holdOf, linesRead, markOf, nodes, open, openWorkspace, seenFrom, vectors, withLines, type Fault, type Opened, type Workspace } from "./workspace.js"
+
+/**
+ * The identity of each line of a ticket's framework part that is not among
+ * those it held at the session's start, as the branch's tip then holds it,
+ * nor among the rulings the framework itself added since, which `own` names:
+ * the lines that changed while the session worked (REQ-FLOW-004, D230). A
+ * line is matched once, so a copy of a line that was there is named too.
+ */
+const foreignLines = (folder: string, now: string, atStart: string, own: readonly string[]): Flow<readonly string[], Fault> => {
+  type Matched = { readonly left: readonly string[]; readonly added: readonly string[] }
+  const { added } = frameworkPart(now).split("\n").reduce<Matched>((m, w) => {
+    const i = m.left.indexOf(w)
+    return i < 0 ? { left: m.left, added: w === "" ? m.added : [...m.added, w] } : { left: [...m.left.slice(0, i), ...m.left.slice(i + 1)], added: m.added }
+  }, { left: frameworkPart(atStart).split("\n"), added: [] })
+  type Own = { readonly own: readonly string[]; readonly foreign: readonly string[] }
+  return using(Git, (git) =>
+    decide(each(added, (w) => git.identityOfText(folder, w)), (ids) =>
+      end(ids.reduce<Own>((o, id) => {
+        const i = o.own.indexOf(id)
+        return i < 0 ? { own: o.own, foreign: [...o.foreign, id] } : { own: [...o.own.slice(0, i), ...o.own.slice(i + 1)], foreign: o.foreign }
+      }, { own, foreign: [] }).foreign)))
+}
 
 /**
  * The question, in plain words: what is being decided, what it rests on and
@@ -135,8 +161,11 @@ const countedWords = (counted: Counted, seen: (path: string) => string): readonl
 }
 
 export type Answered =
-  | { readonly answered: string; readonly vector: string; readonly says: "yes" | "no"; readonly paths: readonly string[] }
+  | { readonly answered: string; readonly vector: string; readonly says: "yes" | "no"; readonly paths: readonly string[]; readonly said?: readonly string[] }
   | { readonly refused: string }
+
+/** The answer with words put before it: a refusal's words begin with them, and an answer written carries them (REQ-ALG-008). */
+const saying = (words: string, a: Answered): Answered => ("refused" in a ? { refused: `${words}\n${a.refused}` } : { ...a, said: [...(a.said ?? []), words] })
 
 /** What the command `answer` gives: why `open` refused it, the graph's reasons where it is not well formed, or the answer. */
 export type AnswerGiven = Answered | Exclude<Opened, { readonly root: string }> | { readonly refused: readonly Reason[] }
@@ -154,14 +183,44 @@ export type AnswerGiven = Answered | Exclude<Opened, { readonly root: string }> 
 const answerOn = (ws: Workspace, ticket: string, says: "yes" | "no", reason: string | undefined, ruling: string | undefined): Flow<Answered, Fault> => {
   const checkout = checkoutOf(ws.root, ticket, ws.within)
   const notAsked: Answered = { refused: `Nothing is asked on the ticket ${ticket} as it now stands. Start a run, and you are asked again.` }
+  // Where a file differs from the identities kept from a session's start on which no yes was given, the answer is the user's ruling on what changed: for that session's step, a yes on each file that then differs, as it then is. Only its line is committed, onto the ticket as the branch holds it, and nothing it is given on (REQ-FLOW-006 step 3, D227).
+  const ruled = (here: Here, path: string, kept: Started, changed: readonly Changed[], now: ReadonlyMap<string, string>): Flow<Answered, Fault> =>
+    using(Files, (files) => using(Git, (git) =>
+      decide(files.read(at(here.folder, path)), (written) =>
+        decide(kept.commit === undefined ? end(undefined) : git.textAt(here.folder, kept.commit, path), (atStart) =>
+          // A ruling on the branch's ticket, a yes or a no, names each line of its framework's part that changed while the session worked, by its identity, so that none is read as the user's answer whatever the user rules (REQ-FLOW-004, D230).
+          decide(changed.some((c) => c.folder === "checkout" && c.path === path) ? foreignLines(here.folder, written ?? "", atStart ?? "", kept.own ?? []) : end([]), (foreign) => {
+            const yes = says === "yes" ? yesOn(changed, now, here.ticket) : []
+            const line: TicketLine = { line: "changed", says, vector: kept.vector, files: yes, ...(foreign.length === 0 ? {} : { foreign }) }
+            return sequence(
+              addLines(here.folder, path, [line]),
+              // The ruling is the framework's own: the identity of its line is noted, and the comparison takes that line out of the framework's part, so it is not named and the session's lines are, after a no as before it; each file of a yes is noted, where the comparison reads it (D230).
+              decide(git.identityOfText(here.folder, lineText(line)), (id) => noteRuling(ws, ticket, kept, id, yes)),
+              note(ws.root, { event: "answer written", ticket, vector: kept.vector, result: says, path, why: `the user's ruling on what changed while a session worked${says === "no" ? "; the reason is in the answer's words" : ""}` }),
+              decide(git.textAt(here.folder, here.line, path), (onLine) =>
+                decide(committedText({ folder: checkout, line: here.line }, `ruling: ${says} on what changed at ${kept.vector}`, path, withLines(onLine ?? "", [line])), (commit) =>
+                  commit === undefined ? end(undefined) : note(ws.root, { event: "commit made", ticket, vector: kept.vector, commit, why: "the user's ruling on what changed" }))),
+              end({ answered: ticket, vector: kept.vector, says, paths: [path] })
+            )
+          })))))
+  // Where the record kept finds nothing that differs, it is settled before the answer is written for a delivery, so the answer's own line is never compared with it (D227).
+  // Where its identities are missing, the answer says that it cannot tell what that session changed and decides nothing from their lack: it settles the record only where it writes an answer for a delivery, so that a run that finds it says so too (REQ-ALG-008, D227).
   const inHold: Flow<Answered, Fault> = decide(hereOf(ws, ticket), (here) =>
+    decide(keptFor(ws, ticket), (kept) => decide(kept === undefined ? end(undefined) : compare(ws, here, kept), (c): Flow<Answered, Fault> =>
+      kept !== undefined && c !== undefined && !("missing" in c) && c.changed.length > 0 && here.ticket !== undefined
+        ? ruled(here, here.ticket, kept, c.changed, c.now)
+        : kept !== undefined && c !== undefined && "missing" in c
+        ? decide(delivery(here, settle(ws, ticket, kept)), (a) => end(saying(cannotTell(ticket, kept.vector), a)))
+        : sequence(kept === undefined ? end(undefined) : settle(ws, ticket, kept), delivery(here, end(undefined))))))
+  const delivery = (here: Here, beforeWriting: Flow<void, Fault>): Flow<Answered, Fault> =>
     using(Files, (files) =>
       decide(here.ticket === undefined ? end(undefined) : files.read(at(here.folder, here.ticket)), (written): Flow<Answered, Fault> => {
         const names = (vector: string): readonly string[] => {
           const v = vectors(ws).find((w) => w.name === vector)
           return v === undefined ? [] : recordsOf(ws.graph, v, "decision")
         }
-        const delivered = written === undefined ? undefined : awaiting(ticketLines(written), names)
+        return decide(linesRead(here.folder, written ?? ""), (read): Flow<Answered, Fault> => {
+        const delivered = written === undefined ? undefined : awaiting(read, names)
         const v = delivered === undefined ? undefined : vectors(ws).find((w) => w.name === delivered.vector)
         if (delivered === undefined || v === undefined || here.ticket === undefined) return end(notAsked)
         const path = here.ticket
@@ -174,6 +233,7 @@ const answerOn = (ws: Workspace, ticket: string, says: "yes" | "no", reason: str
               ...(ruling === undefined || ruling.trim() === "" ? [] : [{ line: "ruling", commit: delivered.commit, words: ruling } satisfies TicketLine])
             ]
             return sequence(
+              beforeWriting,
               addLines(here.folder, path, lines),
               note(ws.root, { event: "answer written", ticket, vector: v.name, result: says, path, ...(says === "no" ? { why: "the reason is in the ticket" } : {}) }),
               decide(committed({ folder: checkout, line: here.line }, `answer: ${says} to ${v.name}`, [path]), (commit) =>
@@ -183,7 +243,8 @@ const answerOn = (ws: Workspace, ticket: string, says: "yes" | "no", reason: str
               end({ answered: ticket, vector: v.name, says, paths: [path] })
             )
           }))
-      })))
+        })
+      }))
   // While a run holds the ticket, the answer is refused, naming the hold's file and its process. So it is while a process the framework knows to be of a session on the ticket is alive, or, where a cut-off run left its hold, one it cannot place that started after that run did: the answer looks as the start of a run does, ends no process, and names each (REQ-FLOW-006, D216, D223).
   const hold = holdOf(ws.root, ticket)
   const seen = hold.slice(ws.root.length + 1)
@@ -202,7 +263,8 @@ const answerOn = (ws: Workspace, ticket: string, says: "yes" | "no", reason: str
           ? end({ refused: `The framework cannot tell whether a process of a session on the ticket ${ticket} is alive: ${found.cannot}. Nothing is written.` })
           : found.alive.length > 0 || found.unplaced.length > 0
           ? end(aliveWords(found.alive, found.unplaced))
-          : decide(held(holds, hold, inHold), (h) => end("done" in h ? h.done : heldWords(h.heldBy)))))))
+          // A hold a cut-off run left is left so, so the next run notes the cut-off and says what it cannot tell (D232).
+          : decide(holds.keeping(hold, inHold), (h) => end("done" in h ? h.done : heldWords(h.heldBy)))))))
 }
 
 /** The command `answer` on the folder the library gives. */

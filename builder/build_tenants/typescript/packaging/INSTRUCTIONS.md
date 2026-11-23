@@ -127,7 +127,8 @@ four ways, which it tells you in plain words with what you can do next:
 
 - done: the ticket lies in `.ai-workspace/tickets/completed/` and its branch
   is merged into main;
-- waiting for your answer;
+- waiting for your answer, or for your ruling on what changed while a
+  session worked;
 - stopped: it names the step and why;
 - refused before any step: it says why, for example that a run is already at
   work, that there is nothing to build, or that another release of STDO
@@ -168,7 +169,42 @@ the commands work as ever.
 
 All work on a ticket is done on a branch of its own, `stdo/<ticket>`, in a
 checkout at `.stdo-builder/local/checkouts/<ticket>/`. Open that folder to see
-the work while it is under way. Only one run works on a ticket at a time.
+the work while it is under way. Only one run works on a ticket at a time. Keep
+the checkout on its branch: where it is on another, the run stops or is
+refused, names it, and commits, judges and starts nothing on the ticket until
+you put it back.
+
+### What changed while a session worked
+
+When a session is over, the run compares every file git does not ignore, in
+the ticket's checkout and in the workspace's own folder, with what was there
+when the session started. Where a file differs that the step does not write,
+and the framework did not write, the run judges and commits nothing of the
+step: it waits, and asks you to rule. The question names each file by its path
+from the workspace's folder, with whether it was added, changed or removed and
+in which folder. It may have been the session or you; the framework cannot
+tell which. A yes: each file named stands as it then is, the framework commits
+it with the step, and whatever rests on it is judged or accepted again. A no:
+put back what is not to stand. The framework puts nothing back in either case.
+The next run compares again and asks again while a file differs that you gave
+no yes to, or that changed after your yes.
+
+What you change by hand in the workspace's own folder and leave uncommitted,
+a run commits on main as your change when it starts. Where the identities
+from a session's start are kept, it compares first, and commits nothing in
+either folder until you have ruled; the files you said yes to it then
+commits, those of the ticket's checkout with the step and those of the
+workspace's own folder on main.
+
+The run also notes the repository's branches, tags and stash, but the
+ticket's own branch, before and after each session; and, inside a larger
+repository, what git lists as changed or untracked outside the workspace's
+folder. What differs it names as changed while the session worked, at most 20
+for each session, with how many there are; it holds no ticket. After a run
+cut off while its session worked, the next run says it cannot tell what
+changed among them. Where the identities taken at a session's start are
+missing, the run, and an answer you give then, says it cannot tell what
+changed while that session worked, and goes on.
 
 ## Answer a question
 
@@ -257,9 +293,14 @@ read as it stands.
   the checks that did not pass and where what they found is kept. Change what
   needs changing, by hand or by editing the ticket to give direction, and
   start a run again. Nothing is undone for you, and nothing is put back.
-- A session changed files it may not: the run names them. Nothing is put
-  back. Put any of them right if you want, and start a run again; it goes on
-  from the workspace as it is.
+- The ticket's checkout was found on a branch that is not the ticket's
+  after a session: the run names that branch and stops, and nothing of the
+  step is judged or committed. A run started while the checkout is on such a
+  branch is refused, naming it. Put the checkout back on the ticket's branch
+  and start a run again.
+
+A file that changed while a session worked, outside what its step writes,
+does not stop a run: the run waits for your ruling on it, as above.
 - git could not merge a file: resolve it where the run says, commit there,
   and start a run again.
 
@@ -340,8 +381,9 @@ A step and kind with no folder is a session that cannot be started.
 
 ## What the commands exit with
 
-0: done, or waiting for your answer. 1: stopped. 2: refused, or the command
-was not given what it needs. 4: the workspace could not be read or written.
+0: done, or waiting for your answer or your ruling on what changed. 1:
+stopped. 2: refused, or the command was not given what it needs. 4: the
+workspace could not be read or written.
 
 ## Use it as a library
 

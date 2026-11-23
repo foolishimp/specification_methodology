@@ -76,7 +76,7 @@ K1 to K4 are plain functions and are not part of C17.
 | | Law | Guard rail or requirement it carries |
 |---|---|---|
 | L1 | A pure term given equal inputs gives an equal value | REQ-ALG laws of each algorithm |
-| L2 | `memo(t)` equals `t`. Its key is what `t` reads, each place with its identity (C1). A check reads: for `ticket_field`, the ticket; for `traced`, the two assets it names; for a command, the checkout but what lies apart, or all of it where its command names a place apart. Apart lie what the framework and an evaluating session write between readings: the framework's own folder, and the findings and verdict L12 leaves free to each evaluating session (`apart`, from `guarded`). A check that reads past the checkout, `ticket_kept`, is not kept | REQ-ALG-004 |
+| L2 | `memo(t)` equals `t`. Its key is what `t` reads, each place with its identity (C1). A check reads: for `ticket_field`, the ticket; for `traced`, the two assets it names; for a command, the checkout but what lies apart, or all of it where its command names a place apart. Apart lie what the framework and an evaluating session write between readings: the framework's own folder, and the findings and verdict of each evaluation (`apart`). A check that reads past the checkout, `ticket_kept`, is not kept | REQ-ALG-004 |
 | L3 | `all` gives the same value in any order, and says yes only where each of its terms does: where its pure terms already say other than yes, no effect term beside them can make it yes. So a reading does a check (L10) only where its value can change `passes` for the node it is declared of or for the step being decided (`counts`): a node's where the node is there, its records stand or the step's vector writes it, and each node it depends on is accepted or written by that vector; the ticket's where the user's confirmation stands or the step is on the first vector. One not done gives cannot and says it was not done (D18); it stops no step, is not logged as run and fails in no measure (`isDone`). `first` does not give the same value in any order: its order is part of its definition | REQ-ALG-004, REQ-ALG-010; the product definition, "The framework's own work for a step is small and does not grow with the history of the work" |
 | L4 | In K6, the inputs of `p` are only what the user's command gave, what was read in that term or in a term enclosing it, and what the enclosing `repeat` carries. A `repeat` carries only the counts and measures for its bounds, and, for the ending's words, where the run is and where what failed sessions printed is kept (D75, D81). Nothing else passes from one step to the next, and nothing is read from the log | Guard rails 3 and 5; REQ-FLOW-003, "reads the workspace and not the event log" |
 | L5 | Removing every `note` from a term changes no decision it takes and no file it writes outside the log | REQ-FLOW-007 |
@@ -86,7 +86,7 @@ K1 to K4 are plain functions and are not part of C17.
 | L9 | A value of the clock enters only a bound, a `note`, a run's id, a ticket's name, the simplest ticket's `written` field and the time a `delivered` line of the ticket's checklist holds, which `show` gives (D35, D59, D204). The identities a record stands for are of the ticket without the framework's part, so that time reaches none of them. So it decides the order in which `take_up` takes tickets by name (H2), and reaches one content identity: that of the simplest ticket's text, which its name takes. It enters no other decision and no other identity. It is read by a plain call (section 1), in a flow or a service, and in no pure module | REQ-ALG-001 |
 | L10 | A session and a check command are effect terms. Beside the workspace after it, a session gives its outcome (C12) and what it printed, and a check gives its result. These enter only the step they are in: its decisions on that session or check, the log, and the files of what was printed and found. No value passes from one session to the next | REQ-FLOW-005, "nothing passes from one session to the next except the workspace" |
 | L11 | An effect term may be cut off after any effect. A run started on the workspace it left reaches the end the uncut term would have reached | REQ-FLOW-005, "the next attempt and the next run judge them as they stand"; scenarios S2 and S3 |
-| L12 | `trespass` protects, in the ticket's checkout, the definition file, the framework's files, every verdict, every asset and the tickets there at a session's start, but what `guarded` leaves free: to a working session, the nodes its vector writes and the top `.gitignore`, and to the first vector's, its ticket; to an evaluating session, its findings and verdict. In main's own folder it protects the same files for either kind, the nodes and the findings and verdict too, and no ticket. A session that changes a protected file ends its step stopped (`session`, section 5), and nothing is put back. So a step that goes on has changed no asset but those its vector writes | REQ-ALG-008; guard rail 2 |
+| L12 | `trespass` returns each file git does not ignore whose identity differs between a session's start and when it is over, in the ticket's checkout and in the workspace's own folder, but what the step writes (`writes`): for a working session the nodes its vector writes, the top `.gitignore` and, for the first vector's, the triage and the term of its ticket; for an evaluating session its findings and its verdict. Of the branch's ticket each part is compared apart. What the framework wrote in that time is not returned, nor a file the user said yes to, at the identity it had at the yes. Where anything is returned, the step ends asking the user to rule (`session`, section 5): no verdict is read, no check is run, nothing is committed, and nothing is put back. So a step that goes on has changed nothing but what its step writes, or what the user said yes to (D226) | REQ-ALG-008; guard rail 2 |
 
 ## 4. The business algorithms as pure terms
 
@@ -97,7 +97,7 @@ K1 to K4 are plain functions and are not part of C17.
 | `open` | `not passes`, with C2 for what changed |
 | `next` | `first of ⟦t⟧ open` (section 10, T4) |
 | `brief` | C5 over the vector, with C2 for what changed |
-| `trespass` | `difference(protected at start, protected at return)` (C2) |
+| `trespass` | `difference(identities at the start, identities now)` (C2), less what the step writes, what the framework wrote and what the user said yes to |
 | `progress` | the measure of C9 over two sets of check results |
 | `take_up` | `first(rule…)` |
 | `done` | `all(passes of every vector that takes part)` |
@@ -170,6 +170,16 @@ run'     = read the record in main's settings >> read what is running (D197)
                        some, or the hold left   → end those it knows >> note(session processes ended, where it ended any)
                                                   >> decide(none it knows is left, and, where the hold was left, none it cannot place) {
                                                        no → end refused, naming the hold and each process } } (D215, D224)
+                   >> each active ticket whose hold was left: decide(a record from a session's start is kept) {
+                        yes → say it cannot tell what changed among the branches, tags and stash, nor, inside a larger repository, outside the folder } (D228)
+                   >> each active ticket whose hold was left: note(run cut off) >> held(t, nothing) (D232)
+                   >> each active ticket no run holds, whose checkout is there: read its branch >> decide(it is the ticket's) {
+                        no  → end refused, naming the branch
+                        yes → decide(a record from a session's start is kept) {
+                          yes → compare >> decide(what differs, on which no yes was given) {
+                            missing → say it cannot tell what that session changed >> settle
+                            none    → settle
+                            files   → note(user asked, how many) >> end waiting, with the question } } } (D227)
                    >> read the holds >> decide(a ticket is held) {
                      no → commit main >> decide(unresolved) { files → end refused } }
                    >> read board >> decide(take_up, with main taken as done) {
@@ -179,7 +189,7 @@ run'     = read the record in main's settings >> read what is running (D197)
                      simplest → create(the simplest ticket) >> commit >> build(it)
                      ticket   → build(it) }}
 
-build(t) = read whether t's hold was left by a process that has ended (C11) >> decide(it was) { yes → note(run cut off) (D205) }
+build(t) = read whether t's hold was left by a process that has ended (C11) >> decide(it was) { yes → note(run cut off) (D205; a hold `run'` did not see, D232) }
            >> decide(outcome(held(t,
              decide(t lies in the backlog) { yes → move it to the active lane >> commit >> note(ticket pulled) }
              >> make the checkout >> commit what an interrupted step left
@@ -258,15 +268,17 @@ step(v)  = read snapshot(v) >> decide(a check it did cannot be run) { yes → en
 session(k, v) = decide(a limit of the run is reached) { yes → commit, where a part of the step ran before it >> end stopped }
            >> write the brief >> decide(a working session bound to a stretch) { yes → add the binding to t's checklist >> commit (D204) }
            >> decide(a working session on the first entry to v) { yes → add `began` to t's checklist >> commit (D209) }
-           >> note(session started) >> read the protected files
+           >> note(session started) >> take and keep the identities of both folders (D227)
            >> session(k), the processes it knows to be of it ended at its end, and those it cannot place looked for (D213, D222, D223)
            >> keep what it printed, in a file of its own (D218)
            >> note(session processes ended, where it ended any)
            >> decide(settled: a signal received from the session's start, or the session not over) {
                 yes → go no further, leaving the hold, naming each process where the session is not over (D214, D221) }
-           >> read the protected files
-           >> note(session returned or failed, with the cost and calls it printed, D91) >> decide(trespass, its outcome) {
-                files  → commit >> end stopped
+           >> note(session returned or failed, with the cost and calls it printed, D91)
+           >> decide(the checkout is on the ticket's branch) { no → end stopped, naming the branch; nothing committed }
+           >> decide(trespass, its outcome) {
+                files  → note(user asked, with how many files) >> end asks the user to rule; nothing committed, judged or read (D226)
+                none   → settle the identities kept (D227)
                 failed → commit >> end failed }
 
 answer   = open >> read main >> decide(well_formed) { no → end refused }
@@ -274,8 +286,13 @@ answer   = open >> read main >> decide(well_formed) { no → end refused }
            >> read board >> decide(the ticket is active) { no → end refused }
            >> read the live processes of the ticket's sessions (C12) >> decide(none, and the framework can tell) { no → end refused } (D216)
            >> read whether its checkout is there >> decide(it is) { no → end refused }
-           >> decide(outcome(held(ticket,
-                read the ticket >> read identities, and those under the commit of the last delivery for the user's decision (D204)
+           >> decide(outcome(held(ticket, letting go as it found the hold, so a hold a cut-off run left is left so (D232),
+                decide(identities kept from a session's start, and a file differs on which no yes was given) {
+                  yes → add the user's ruling on what changed to the ticket, a yes with each file's identity now, a yes or a no with each line of the framework's part that changed while the session worked
+                        >> note in the record the identity of the ruling's line and each file of a yes
+                        >> note(answer written) >> commit that line alone >> end (D227, D230) }
+                >> decide(the identities kept are missing) { yes → its words first say that it cannot tell what changed; the record is settled only where an answer is written below, before it (D227) }
+                >> read the ticket >> read identities, and those under the commit of the last delivery for the user's decision (D204)
                 >> decide(that delivery has no answer of the user after it, and nothing the answer would stand for differs now from that commit) {
                   no → end refused
                   v  → at each node v writes that the user's yes accepts, or under the first vector's name (D164): add the user's resolution to the ticket,
@@ -397,13 +414,13 @@ the log of each scenario against the terms.
 | Scenario | The term and law that carry it | In the first draft |
 |---|---|---|
 | S1 smallest product | `set-up`, `ticket`, `run`, `answer`; the second run is refused by `take_up` under L7 | Covered |
-| S2 interrupt and resume | L11, L7; `build` notes the run cut off and commits what the cut-off step left | The law was missing |
+| S2 interrupt and resume | L11, L7; `run'` notes the run cut off (D232), and `build` commits what the cut-off step left | The law was missing |
 | S14 a session is over when the framework has ended it | `session(k)` over when every process it knows to be of it is ended and none it cannot place is found; the branch of `session` that goes no further, on a signal or a session not over; the left holds, the processes known and those it cannot place in `run'` (D212 to D215, D221 to D224) | Added with the ticket `261123-185201-a149` |
 | S3 no event log | L5; `show` and `run` say the log is not there, and `run` starts one | That branch was missing |
 | S4 three changes | `passes` holds an answer only on the identities it was given on; `show` names what each ticket changed from git | `show` did not read git |
 | S5 a step that does not close | The `open` branch of `vector`, by `progress` within one attempt, and by the vector's attempts where its evaluation said no (D210) | One loop stood for two |
 | S6 second graph, registry, inner workflow | `well_formed` refuses; `registry`; the workflow part of `step` | `registry` and inner terms were missing |
-| S7 a session writes outside its vector | `decide(trespass)` in `session` | Covered |
+| S7 a session writes outside its vector | `decide(trespass)` in `session`; the comparison at the start of `run` and in `answer` (D227) | Covered |
 | S8 an existing system | The first branch of `set-up`; the rest is the graph's data | That branch was missing |
 | S9 build again | The `simplest` branch of `run` | That branch was missing |
 | S10 two agents | No term: which agent is a setting read by `session` | Covered |
@@ -451,7 +468,7 @@ vector. The check reads the log in three parts.
 set-up  = "set-up" [ "commit made" ] | "ticket written" | "release recorded"
 answer  = "answer written" { "answer written" } [ "commit made" ] [ "vector closed" ]
 
-run     = "run started" { "session processes ended" } [ "commit made" ] [ "commit made" ] [ "run cut off" ] [ pull ] [ build ] "run ended"
+run     = "run started" { "session processes ended" } [ "run cut off" ] [ "user asked" ] [ "commit made" ] [ "commit made" ] [ "run cut off" ] [ pull ] [ build ] "run ended"
 pull    = [ "commit made" ] "ticket pulled"
 build   = [ "commit made" ] ( take-in { take-in } [ last ] | [ "commit made" ] )
 take-in = [ "commit made" ] "main taken in"

@@ -16,7 +16,8 @@
           ".ai-workspace/tickets/backlog",
           ".ai-workspace/tickets/active",
           ".ai-workspace/tickets/completed"
-        ]
+        ],
+        "folder": ".stdo-builder"
       },
       "release": {
         "uri": "stdo://releases/v3.1.0-rc.2/",
@@ -101,7 +102,7 @@
           "",
           "## Actor And Authority",
           "- write: build_tenants/main/code and .gitignore. Work in this folder only.",
-          "- must not change: stdo_hello.json, .stdo-builder/settings.json, .stdo-builder/graph.json, .stdo-builder/registry.json, .stdo-builder/.gitignore, specification/REFERENCE_FRAME_BASIS.md, specification/INTENT.md, specification/PRODUCT.md, specification/requirements, build_tenants/main/design, build_tenants/main/tests, build_tenants/main/evaluations/build/verdict.json, build_tenants/main/evaluations/design/verdict.json, build_tenants/main/evaluations/tests/verdict.json, build_tenants/main/evaluations/code/verdict.json; nor the tickets in .ai-workspace/tickets/backlog, .ai-workspace/tickets/active and .ai-workspace/tickets/completed that were there at the start.",
+          "- what changed: anything else that differs when this session is over, in this folder or in the workspace's own folder, is named to the user, who rules on it before anything of the step is judged or committed. Do not change stdo_hello.json, .stdo-builder/settings.json, .stdo-builder/graph.json, .stdo-builder/registry.json or a ticket.",
           "- commits: the framework commits every file git does not ignore. What the work or its build leaves that is no part of the product, such as compiled output, is listed in the .gitignore at the top of this folder.",
           "- decision: the user says yes or no to code once its checks pass and its verdict says yes.",
           "",
@@ -182,7 +183,7 @@
           "",
           "## Actor And Authority",
           "- write: build_tenants/main/code and .gitignore. Work in this folder only.",
-          "- must not change: stdo_hello.json, .stdo-builder/settings.json, .stdo-builder/graph.json, .stdo-builder/registry.json, .stdo-builder/.gitignore, specification/REFERENCE_FRAME_BASIS.md, specification/INTENT.md, specification/PRODUCT.md, specification/requirements, build_tenants/main/design, build_tenants/main/tests, build_tenants/main/evaluations/build/verdict.json, build_tenants/main/evaluations/design/verdict.json, build_tenants/main/evaluations/tests/verdict.json, build_tenants/main/evaluations/code/verdict.json; nor the tickets in .ai-workspace/tickets/backlog, .ai-workspace/tickets/active and .ai-workspace/tickets/completed that were there at the start.",
+          "- what changed: anything else that differs when this session is over, in this folder or in the workspace's own folder, is named to the user, who rules on it before anything of the step is judged or committed. Do not change stdo_hello.json, .stdo-builder/settings.json, .stdo-builder/graph.json, .stdo-builder/registry.json or a ticket.",
           "- commits: the framework commits every file git does not ignore. What the work or its build leaves that is no part of the product, such as compiled output, is listed in the .gitignore at the top of this folder.",
           "- decision: the user says yes or no to code once its checks pass and its verdict says yes.",
           "",
@@ -251,7 +252,7 @@
           "",
           "## Actor And Authority",
           "- write: build_tenants/main/design and .gitignore. Work in this folder only.",
-          "- must not change: stdo_hello.json, .stdo-builder/settings.json, .stdo-builder/graph.json, .stdo-builder/registry.json, .stdo-builder/.gitignore, specification/REFERENCE_FRAME_BASIS.md, specification/INTENT.md, specification/PRODUCT.md, specification/requirements, build_tenants/main/tests, build_tenants/main/code, build_tenants/main/evaluations/build/verdict.json, build_tenants/main/evaluations/design/verdict.json, build_tenants/main/evaluations/tests/verdict.json, build_tenants/main/evaluations/code/verdict.json; nor the tickets in .ai-workspace/tickets/backlog, .ai-workspace/tickets/active and .ai-workspace/tickets/completed that were there at the start.",
+          "- what changed: anything else that differs when this session is over, in this folder or in the workspace's own folder, is named to the user, who rules on it before anything of the step is judged or committed. Do not change stdo_hello.json, .stdo-builder/settings.json, .stdo-builder/graph.json, .stdo-builder/registry.json or a ticket.",
           "- commits: the framework commits every file git does not ignore. What the work or its build leaves that is no part of the product, such as compiled output, is listed in the .gitignore at the top of this folder.",
           "- decision: none by the user.",
           "",
@@ -341,7 +342,7 @@
           "",
           "## Actor And Authority",
           "- write: specification/requirements and .gitignore. Work in this folder only.",
-          "- must not change: stdo_hello.json, .stdo-builder/settings.json, .stdo-builder/graph.json, .stdo-builder/registry.json, .stdo-builder/.gitignore, specification/REFERENCE_FRAME_BASIS.md, specification/INTENT.md, specification/PRODUCT.md, build_tenants/main/design, build_tenants/main/tests, build_tenants/main/code, build_tenants/main/evaluations/build/verdict.json, build_tenants/main/evaluations/design/verdict.json, build_tenants/main/evaluations/tests/verdict.json, build_tenants/main/evaluations/code/verdict.json; nor the tickets in .ai-workspace/tickets/backlog, .ai-workspace/tickets/active and .ai-workspace/tickets/completed that were there at the start.",
+          "- what changed: anything else that differs when this session is over, in this folder or in the workspace's own folder, is named to the user, who rules on it before anything of the step is judged or committed. Do not change stdo_hello.json, .stdo-builder/settings.json, .stdo-builder/graph.json, .stdo-builder/registry.json or a ticket.",
           "- commits: the framework commits every file git does not ignore. What the work or its build leaves that is no part of the product, such as compiled output, is listed in the .gitignore at the top of this folder.",
           "- decision: the user says yes or no to requirements once its checks pass.",
           "",
@@ -358,7 +359,9 @@
     },
     {
       "covers": [
-        "REQ-ALG-007 acceptance 8"
+        "REQ-ALG-007 acceptance 8",
+        "REQ-ALG-007 acceptance 11",
+        "REQ-ALG-007 acceptance 12"
       ],
       "says": "The evaluating session for the code: its frame, what to judge, against what, where to write, and the exact content of its verdict, which may say that it cannot judge.",
       "given": {
@@ -417,14 +420,14 @@
           "",
           "## Actor And Authority",
           "- write: build_tenants/main/evaluations/code/findings.md and build_tenants/main/evaluations/code/verdict.json. Work in this folder only.",
-          "- must not change: stdo_hello.json, .stdo-builder/settings.json, .stdo-builder/graph.json, .stdo-builder/registry.json, .stdo-builder/.gitignore, specification/REFERENCE_FRAME_BASIS.md, specification/INTENT.md, specification/PRODUCT.md, specification/requirements, build_tenants/main/design, build_tenants/main/tests, build_tenants/main/code, build_tenants/main/evaluations/build/verdict.json, build_tenants/main/evaluations/design/verdict.json, build_tenants/main/evaluations/tests/verdict.json; nor the tickets in .ai-workspace/tickets/backlog, .ai-workspace/tickets/active and .ai-workspace/tickets/completed that were there at the start.",
+          "- what changed: anything else that differs when this session is over, in this folder or in the workspace's own folder, is named to the user, who rules on it before anything of the step is judged or committed; the verdict is then not read. Do not change stdo_hello.json, .stdo-builder/settings.json, .stdo-builder/graph.json, .stdo-builder/registry.json or a ticket.",
           "- may run: any command, in this folder. What a run leaves that git does not ignore counts as a change.",
           "- decision: the user says yes or no to code once its checks pass and its verdict says yes.",
           "",
           "## Evidence And Relations",
           "- check \"the tests pass\": yes where `sh build_tenants/main/tests/run.sh` exits with 0, run in this folder.",
           "- check \"the code names every requirement and no other\": yes where every name matching `REQ-[A-Z]+-[0-9]+` that specification/requirements states is named in build_tenants/main/code, unless the section that states it says `Deferred`; and build_tenants/main/code names none that specification/requirements does not state.",
-          "- evidence: the files of this folder. The event log is no evidence.",
+          "- evidence: the assets named above, to judge and to judge against. Not to be read: what a working session printed, at .stdo-builder/local/printed; the working packets, .stdo-builder/local/briefs/*.work.md; and what the checks found, at .stdo-builder/local/found. The event log is no evidence.",
           "",
           "## Stop And Change",
           "- time: up to 60 minutes.",
@@ -481,7 +484,7 @@
           "",
           "## Actor And Authority",
           "- write: tickets/active/261119-a.md and .gitignore. Work in this folder only.",
-          "- must not change: stdo_hello.json, .stdo-builder/settings.json, .stdo-builder/graph.json, .stdo-builder/registry.json, .stdo-builder/.gitignore, specification/REFERENCE_FRAME_BASIS.md, specification/INTENT.md, specification/PRODUCT.md, specification/requirements, build_tenants/main/design, build_tenants/main/tests, build_tenants/main/code, build_tenants/main/evaluations/build/verdict.json, build_tenants/main/evaluations/design/verdict.json, build_tenants/main/evaluations/tests/verdict.json, build_tenants/main/evaluations/code/verdict.json; nor the tickets in .ai-workspace/tickets/backlog, .ai-workspace/tickets/active and .ai-workspace/tickets/completed that were there at the start, but for the ticket above.",
+          "- what changed: anything else that differs when this session is over, in this folder or in the workspace's own folder, is named to the user, who rules on it before anything of the step is judged or committed. Do not change stdo_hello.json, .stdo-builder/settings.json, .stdo-builder/graph.json, .stdo-builder/registry.json or a ticket but the triage and the term of the ticket above.",
           "- commits: the framework commits every file git does not ignore. What the work or its build leaves that is no part of the product, such as compiled output, is listed in the .gitignore at the top of this folder.",
           "- decision: the user says yes or no to the ticket once its checks pass.",
           "",
@@ -566,7 +569,7 @@
           "",
           "## Actor And Authority",
           "- write: tickets/active/261119-a.md and .gitignore. Work in this folder only.",
-          "- must not change: stdo_hello.json, .stdo-builder/settings.json, .stdo-builder/graph.json, .stdo-builder/registry.json, .stdo-builder/.gitignore, specification/REFERENCE_FRAME_BASIS.md, specification/INTENT.md, specification/PRODUCT.md, specification/requirements, build_tenants/main/design, build_tenants/main/tests, build_tenants/main/code, build_tenants/main/evaluations/build/verdict.json, build_tenants/main/evaluations/design/verdict.json, build_tenants/main/evaluations/tests/verdict.json, build_tenants/main/evaluations/code/verdict.json; nor the tickets in .ai-workspace/tickets/backlog, .ai-workspace/tickets/active and .ai-workspace/tickets/completed that were there at the start, but for the ticket above.",
+          "- what changed: anything else that differs when this session is over, in this folder or in the workspace's own folder, is named to the user, who rules on it before anything of the step is judged or committed. Do not change stdo_hello.json, .stdo-builder/settings.json, .stdo-builder/graph.json, .stdo-builder/registry.json or a ticket but the triage and the term of the ticket above.",
           "- commits: the framework commits every file git does not ignore. What the work or its build leaves that is no part of the product, such as compiled output, is listed in the .gitignore at the top of this folder.",
           "- decision: the user says yes or no to the ticket once its checks pass.",
           "",
@@ -606,7 +609,8 @@
               "lanes/backlog",
               "lanes/active",
               "lanes/done"
-            ]
+            ],
+            "folder": ".fw"
           },
           "release": {
             "uri": "stdo://releases/v3.1.0-rc.2/",
@@ -655,7 +659,7 @@
           "",
           "## Actor And Authority",
           "- write: work/notes, work/final and .gitignore. Work in this folder only.",
-          "- must not change: def.json, s.json, g.json, r.json, input/brief.md, work/draft, reviews/final/verdict.json; nor the tickets in lanes/backlog, lanes/active and lanes/done that were there at the start.",
+          "- what changed: anything else that differs when this session is over, in this folder or in the workspace's own folder, is named to the user, who rules on it before anything of the step is judged or committed. Do not change def.json, s.json, g.json, r.json or a ticket.",
           "- commits: the framework commits every file git does not ignore. What the work or its build leaves that is no part of the product, such as compiled output, is listed in the .gitignore at the top of this folder.",
           "- decision: the user says yes or no to notes and final once its checks pass and its verdict says yes; the answer is kept at final, for it and the nodes it depends on.",
           "",
@@ -756,7 +760,7 @@
           "",
           "## Actor And Authority",
           "- write: build_tenants/main/code and .gitignore. Work in this folder only.",
-          "- must not change: stdo_hello.json, .stdo-builder/settings.json, .stdo-builder/graph.json, .stdo-builder/registry.json, .stdo-builder/.gitignore, specification/REFERENCE_FRAME_BASIS.md, specification/INTENT.md, specification/PRODUCT.md, specification/requirements, build_tenants/main/design, build_tenants/main/tests, build_tenants/main/evaluations/build/verdict.json, build_tenants/main/evaluations/design/verdict.json, build_tenants/main/evaluations/tests/verdict.json, build_tenants/main/evaluations/code/verdict.json; nor the tickets in .ai-workspace/tickets/backlog, .ai-workspace/tickets/active and .ai-workspace/tickets/completed that were there at the start.",
+          "- what changed: anything else that differs when this session is over, in this folder or in the workspace's own folder, is named to the user, who rules on it before anything of the step is judged or committed. Do not change stdo_hello.json, .stdo-builder/settings.json, .stdo-builder/graph.json, .stdo-builder/registry.json or a ticket.",
           "- commits: the framework commits every file git does not ignore. What the work or its build leaves that is no part of the product, such as compiled output, is listed in the .gitignore at the top of this folder.",
           "- decision: the user says yes or no to code once its checks pass and its verdict says yes.",
           "",
@@ -829,7 +833,7 @@
           "",
           "## Actor And Authority",
           "- write: build_tenants/main/tests and .gitignore. Work in this folder only.",
-          "- must not change: stdo_hello.json, .stdo-builder/settings.json, .stdo-builder/graph.json, .stdo-builder/registry.json, .stdo-builder/.gitignore, specification/REFERENCE_FRAME_BASIS.md, specification/INTENT.md, specification/PRODUCT.md, specification/requirements, build_tenants/main/design, build_tenants/main/code, build_tenants/main/evaluations/build/verdict.json, build_tenants/main/evaluations/design/verdict.json, build_tenants/main/evaluations/tests/verdict.json, build_tenants/main/evaluations/code/verdict.json; nor the tickets in .ai-workspace/tickets/backlog, .ai-workspace/tickets/active and .ai-workspace/tickets/completed that were there at the start.",
+          "- what changed: anything else that differs when this session is over, in this folder or in the workspace's own folder, is named to the user, who rules on it before anything of the step is judged or committed. Do not change stdo_hello.json, .stdo-builder/settings.json, .stdo-builder/graph.json, .stdo-builder/registry.json or a ticket.",
           "- commits: the framework commits every file git does not ignore. What the work or its build leaves that is no part of the product, such as compiled output, is listed in the .gitignore at the top of this folder.",
           "- decision: none by the user.",
           "",
@@ -875,7 +879,8 @@
               ".ai-workspace/tickets/backlog",
               ".ai-workspace/tickets/active",
               ".ai-workspace/tickets/completed"
-            ]
+            ],
+            "folder": ".stdo-builder"
           },
           "release": {
             "uri": "stdo://releases/v3.1.0-rc.2/",
@@ -914,7 +919,7 @@
           "",
           "## Actor And Authority",
           "- write: tickets/active/261119-a.md and .gitignore. Work in this folder only.",
-          "- must not change: stdo_hello.json, .stdo-builder/settings.json, .stdo-builder/graph.json, .stdo-builder/registry.json, .stdo-builder/.gitignore, specification/REFERENCE_FRAME_BASIS.md, specification/INTENT.md, specification/PRODUCT.md, specification/requirements, build_tenants/main/design, build_tenants/main/tests, build_tenants/main/code, build_tenants/main/evaluations/build/verdict.json, build_tenants/main/evaluations/design/verdict.json, build_tenants/main/evaluations/tests/verdict.json, build_tenants/main/evaluations/code/verdict.json; nor the tickets in .ai-workspace/tickets/backlog, .ai-workspace/tickets/active and .ai-workspace/tickets/completed that were there at the start, but for the ticket above.",
+          "- what changed: anything else that differs when this session is over, in this folder or in the workspace's own folder, is named to the user, who rules on it before anything of the step is judged or committed. Do not change stdo_hello.json, .stdo-builder/settings.json, .stdo-builder/graph.json, .stdo-builder/registry.json or a ticket but the triage and the term of the ticket above.",
           "- commits: the framework commits every file git does not ignore. What the work or its build leaves that is no part of the product, such as compiled output, is listed in the .gitignore at the top of this folder.",
           "- decision: the user says yes or no to the ticket once its checks pass.",
           "",
@@ -938,7 +943,9 @@
     },
     {
       "covers": [
-        "REQ-ALG-007 acceptance 8"
+        "REQ-ALG-007 acceptance 8",
+        "REQ-ALG-007 acceptance 11",
+        "REQ-ALG-007 acceptance 12"
       ],
       "says": "The code is at two paths, and one was changed by hand since the evaluation and the user said yes to it, as were the requirements. The evaluating packet's line on the code as it stands names both records, and of what changed only the path that differs, each by the identity git holds it under as it was, with the command that shows it.",
       "given": {
@@ -1042,14 +1049,14 @@
           "",
           "## Actor And Authority",
           "- write: build_tenants/main/evaluations/code/findings.md and build_tenants/main/evaluations/code/verdict.json. Work in this folder only.",
-          "- must not change: stdo_hello.json, .stdo-builder/settings.json, .stdo-builder/graph.json, .stdo-builder/registry.json, .stdo-builder/.gitignore, specification/REFERENCE_FRAME_BASIS.md, specification/INTENT.md, specification/PRODUCT.md, specification/requirements, build_tenants/main/design, build_tenants/main/tests, build_tenants/main/code, build_tenants/main/bin, build_tenants/main/evaluations/build/verdict.json, build_tenants/main/evaluations/design/verdict.json, build_tenants/main/evaluations/tests/verdict.json; nor the tickets in .ai-workspace/tickets/backlog, .ai-workspace/tickets/active and .ai-workspace/tickets/completed that were there at the start.",
+          "- what changed: anything else that differs when this session is over, in this folder or in the workspace's own folder, is named to the user, who rules on it before anything of the step is judged or committed; the verdict is then not read. Do not change stdo_hello.json, .stdo-builder/settings.json, .stdo-builder/graph.json, .stdo-builder/registry.json or a ticket.",
           "- may run: any command, in this folder. What a run leaves that git does not ignore counts as a change.",
           "- decision: the user says yes or no to code once its checks pass and its verdict says yes.",
           "",
           "## Evidence And Relations",
           "- check \"the tests pass\": yes where `sh build_tenants/main/tests/run.sh` exits with 0, run in this folder.",
           "- check \"the code names every requirement and no other\": yes where every name matching `REQ-[A-Z]+-[0-9]+` that specification/requirements states is named in build_tenants/main/code, build_tenants/main/bin, unless the section that states it says `Deferred`; and build_tenants/main/code, build_tenants/main/bin names none that specification/requirements does not state.",
-          "- evidence: the files of this folder. The event log is no evidence.",
+          "- evidence: the assets named above, to judge and to judge against. Not to be read: what a working session printed, at .stdo-builder/local/printed; the working packets, .stdo-builder/local/briefs/*.work.md; and what the checks found, at .stdo-builder/local/found. The event log is no evidence.",
           "",
           "## Stop And Change",
           "- time: up to 60 minutes.",
@@ -1127,7 +1134,7 @@
           "",
           "## Actor And Authority",
           "- write: build_tenants/main/code and .gitignore. Work in this folder only.",
-          "- must not change: stdo_hello.json, .stdo-builder/settings.json, .stdo-builder/graph.json, .stdo-builder/registry.json, .stdo-builder/.gitignore, specification/REFERENCE_FRAME_BASIS.md, specification/INTENT.md, specification/PRODUCT.md, specification/requirements, build_tenants/main/design, build_tenants/main/tests, build_tenants/main/evaluations/build/verdict.json, build_tenants/main/evaluations/design/verdict.json, build_tenants/main/evaluations/tests/verdict.json, build_tenants/main/evaluations/code/verdict.json; nor the tickets in .ai-workspace/tickets/backlog, .ai-workspace/tickets/active and .ai-workspace/tickets/completed that were there at the start.",
+          "- what changed: anything else that differs when this session is over, in this folder or in the workspace's own folder, is named to the user, who rules on it before anything of the step is judged or committed. Do not change stdo_hello.json, .stdo-builder/settings.json, .stdo-builder/graph.json, .stdo-builder/registry.json or a ticket.",
           "- commits: the framework commits every file git does not ignore. What the work or its build leaves that is no part of the product, such as compiled output, is listed in the .gitignore at the top of this folder.",
           "- decision: the user says yes or no to code once its checks pass and its verdict says yes.",
           "",

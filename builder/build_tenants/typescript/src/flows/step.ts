@@ -77,7 +77,6 @@ import { changed } from "../algorithms/open.js"
 import { next } from "../algorithms/next.js"
 import { asksUser, cannotRun, firstEntry, identitiesAt, isDone, overturned, passes, recordsOf, standsFor, type Outcome } from "../algorithms/passes.js"
 import { progress } from "../algorithms/progress.js"
-import { PART, trespass } from "../algorithms/trespass.js"
 import { declaredAt, placedOf, type Reason, type WellFormed } from "../algorithms/well_formed.js"
 import { within } from "../kit/bounded_loop.js"
 import { decide, each, end, fault, outcome, repeat, sequence, using, type Round } from "../kit/calculus.js"
@@ -90,14 +89,16 @@ import { read } from "../kit/lossless_encoding.js"
 import { withPath } from "../kit/path_in_command.js"
 import { committed } from "./commit.js"
 import { logOf, note } from "./events.js"
-import { gather, givenOn, identitiesIn, type Here } from "./gather.js"
+import { gather, type Here } from "./gather.js"
+import { cannotTell, changedQuestion, compare, keptFor, noteNow, notedWords, settle, take } from "./changed.js"
 import { linesChanged, questionFor } from "./question.js"
-import { addLines, agentFor, at, checkoutPlace, foundPath, frameworkPlaces, frameworkPart, markOf, nodes, PLACES, VerdictShape, printedPath, reported, seenFrom, watchedPlaces, type Builder, type BuilderRecord, type Fault, type Workspace } from "./workspace.js"
+import { addLines, agentFor, at, checkoutPlace, foundPath, frameworkPlaces, markOf, nodes, PLACES, VerdictShape, printedPath, reported, seenFrom, type Builder, type BuilderRecord, type Fault, type Workspace } from "./workspace.js"
 
 /** How a run ends: in exactly one of four ways (REQ-FLOW-003). */
 export type Ending =
   | { readonly ending: "done"; readonly ticket: string; readonly merged: string }
-  | { readonly ending: "waiting"; readonly ticket: string; readonly vector: string; readonly question: string }
+  /** Waiting for the user's answer; or, with `ruling`, for the user's ruling on what changed while a session worked, with how many files were named (REQ-FLOW-006). */
+  | { readonly ending: "waiting"; readonly ticket: string; readonly vector: string; readonly question: string; readonly ruling?: number }
   | {
     readonly ending: "stopped"
     readonly ticket: string
@@ -111,7 +112,7 @@ export type Ending =
   }
   | {
     readonly ending: "refused"
-    readonly why: "release" | "not well formed" | "held" | "limit" | "nothing" | "not set up" | "unresolved" | "fault" | "cannot tell" | "alive"
+    readonly why: "release" | "not well formed" | "held" | "limit" | "nothing" | "not set up" | "unresolved" | "fault" | "cannot tell" | "alive" | "branch"
     /** For "held": each hold, by its file, and the process it names (REQ-FLOW-001, D216). */
     readonly holds?: readonly { readonly file: string; readonly by?: { readonly pid: number; readonly start?: string } }[]
     /** For "release": what the settings record, and what is running (REQ-FLOW-010). */
@@ -153,6 +154,8 @@ export interface RunState {
   readonly inRow?: ReadonlyMap<string, number>
   /** Where what the last working session printed is kept, from the workspace's folder (D97, D218). */
   readonly lastWork?: string
+  /** What differed among the branches, tags and stash, and outside the workspace's folder, while a session worked, in the run's words; it holds no ticket (REQ-FLOW-001, D228). */
+  readonly noted?: readonly string[]
 }
 
 /** What the steps are on, read in the terms that enclose them: the workspace, the checkout, the ticket, the run's id and the method release, with where it is installed where the run found it (D89). */
@@ -200,7 +203,7 @@ export type StepEnd =
   /** The checks or the verdict said no; `judged` where an evaluation of this step said no, which is one attempt (D210); where a working session worked in the step, where what it printed is kept (D97). */
   | { readonly step: "open"; readonly failing: readonly Outcome[]; readonly found: string; readonly printed?: string; readonly judged?: true }
   | { readonly step: "failed"; readonly why: string }
-  | { readonly step: "asks"; readonly question: string }
+  | { readonly step: "asks"; readonly question: string; readonly ruling?: number }
   | { readonly step: "stopped"; readonly why: string; readonly files?: readonly string[] }
   /** A fault met after a session of the step, which keeps the places of what the step's sessions printed. */
   | { readonly step: "fault"; readonly fault: Fault }
@@ -217,54 +220,18 @@ const stepped = (e: StepEnd, state: RunState): Stepped => ({ end: e, state })
 const keeping = (state: RunState, rest: Flow<Stepped, Fault>): Flow<Stepped, Fault> =>
   decide(outcome(rest), (o) => end("fault" in o ? { end: { step: "fault", fault: o.fault }, state } : o.value))
 
-/** The identities `trespass` compares, in the ticket's checkout and in main's own folder, at a session's start or at its return. */
-interface Held {
-  readonly checkout: ReadonlyMap<string, string>
-  readonly main: ReadonlyMap<string, string>
-}
-
-/**
- * The identity of every file in the places `trespass` can protect, in both
- * folders, from git's index of identities, which follows the files that
- * changed (C1). Files git ignores are no part of them.
- */
-const heldNow = (ws: Workspace, here: Here): Flow<Held, Fault> => {
-  const watched = watchedPlaces(ws)
-  const filesIn = (folder: string): Flow<ReadonlyMap<string, string>, Fault> =>
-    decide(identitiesIn(folder, watched), (t) => end(new Map(t.files.map((f) => [f, t.identities.get(f) ?? ""]))))
-  // The framework's lines of the branch's ticket are compared on their own, so the first vector's session, which may change the ticket, may not change them (REQ-ALG-008).
-  const part: Flow<readonly (readonly [string, string])[], Fault> = here.ticket === undefined ? end([]) : using(Files, (files) =>
-    decide(files.read(at(here.folder, here.ticket ?? "")), (written) =>
-      using(Git, (git) => decide(git.identityOfText(here.folder, frameworkPart(written ?? "")), (id) => end([[`${here.ticket ?? ""}${PART}`, id] as const])))))
-  return decide(filesIn(here.folder), (checkout) =>
-    decide(part, (framework) =>
-      decide(here.folder === ws.root ? end(new Map<string, string>()) : filesIn(ws.root), (main) => end({ checkout: new Map([...checkout, ...framework]), main }))))
-}
-
-/** The protected files a session changed: in the ticket's checkout, and in main's own folder. */
-interface Trespassed {
-  readonly checkout: readonly string[]
-  readonly main: readonly string[]
-}
-
-/** The files a session changed that it may not, named where the user finds them: the paths from the workspace's own folder. */
-export const trespassWords = (ticket: string, t: Trespassed, within: string): { readonly says: string; readonly files: readonly string[] } => ({
-  says: [
-    ...(t.checkout.length === 0 ? [] : [`${t.checkout.join(", ")} in the ticket's checkout, ${checkoutPlace(ticket, within)}`]),
-    ...(t.main.length === 0 ? [] : [`${t.main.join(", ")} in the workspace's own folder`])
-  ].join("; and "),
-  files: [...t.checkout.map((f) => `${checkoutPlace(ticket, within)}/${f}`), ...t.main]
-})
-
 /** What one session gave the step. */
 type Ran =
   | { readonly limit: string }
   | { readonly failed: string }
-  | { readonly trespassed: Trespassed }
+  /** Files that changed while the session worked, outside what its step writes: the question on them, and how many (REQ-ALG-008). */
+  | { readonly changed: string; readonly count: number }
+  /** The ticket's checkout was found on another branch (REQ-FLOW-005 step 3). */
+  | { readonly elsewhere: string }
   | { readonly returned: true; readonly wroteVerdict: boolean }
   | { readonly faulted: Fault }
 
-/** Starts one session of a kind on the vector, where no limit of the run is reached, and waits for its return; then asks `trespass` of both folders. */
+/** Starts one session of a kind on the vector, where no limit of the run is reached, and waits for its return; then looks at the checkout's branch and compares the workspace with the identities kept from the session's start (REQ-ALG-008, D226). */
 const session = (on: On, v: Vector, kind: "work" | "evaluation", s: Snapshot, state: RunState): Flow<{ readonly ran: Ran; readonly state: RunState }, Fault> => {
   const { ws, here, ticket, run } = on
   const limits = ws.settings.limits
@@ -309,7 +276,9 @@ const session = (on: On, v: Vector, kind: "work" | "evaluation", s: Snapshot, st
         // The agent's command as it is run, and the commit the session starts from (REQ-FLOW-007).
         using(Git, (git) => decide(git.tipOf(here.folder, here.line), (from) =>
           note(ws.root, { event: "session started", run, ticket, vector: v.name, kind, agent: named, path: briefFile, command: withPath(agent.command, at(here.folder, briefFile)), ...(from === undefined ? {} : { commit: from }) }))),
-        decide(heldNow(ws, here), (before) =>
+        // The identities of both folders are taken and kept at the session's start, until its result is committed or ruled on (D227).
+        decide(noteNow(ws, ticket), (notedBefore) =>
+        decide(take(ws, here, ticket, v, kind), () =>
           decide(stamp, (stampBefore) =>
             decide(sessions.start({ vector: v.name, kind, checkout: here.folder, brief: b, briefPath: at(here.folder, briefFile), agent, minutes: v.minutes ?? MINUTES, mark: markOf(ws.root, ticket) }), (ended): Flow<{ readonly ran: Ran; readonly state: RunState }, Fault> => {
               // Each time the framework ends processes of the session, the log holds how many (REQ-FLOW-007, D214).
@@ -332,30 +301,34 @@ const session = (on: On, v: Vector, kind: "work" | "evaluation", s: Snapshot, st
               const inRow = new Map([...(counted.inRow ?? []), [v.name, ended.ended === "failed" ? (counted.inRow?.get(v.name) ?? 0) + 1 : 0]])
               const counts: RunState = { ...counted, inRow, ...(kind === "work" ? { lastWork: kept } : {}) }
               const placed: RunState = ended.ended === "failed" && !counts.failed.includes(kept) ? { ...counts, failed: [...counts.failed, kept] } : counts
-              const rest: Flow<Ran, Fault> = decide(stamp, (stampAfter) =>
-                decide(heldNow(ws, here), (after) => {
+              const rest: Flow<{ readonly ran: Ran; readonly noted: readonly string[] }, Fault> = decide(noteNow(ws, ticket), (notedAfter) => decide(stamp, (stampAfter) =>
+                using(Git, (git) => decide(git.currentLine(here.folder), (branch): Flow<{ readonly ran: Ran; readonly noted: readonly string[] }, Fault> => {
                   const said = ended.ended === "failed"
                     ? note(ws.root, { event: "session failed", run, ticket, vector: v.name, kind, agent: named, seconds: ended.seconds, why: ended.why, printed, ...spent })
                     : note(ws.root, { event: "session returned", run, ticket, vector: v.name, kind, agent: named, seconds: ended.seconds, printed, ...spent })
-                  const asked = { graph: ws.graph, vector: v, kind, places: frameworkPlaces(ws), ...(here.ticket === undefined ? {} : { ticket: here.ticket }) }
-                  const trespassed: Trespassed = {
-                    checkout: trespass({ ...asked, start: before.checkout, end: after.checkout }),
-                    main: trespass({ ...asked, side: "main", start: before.main, end: after.main })
-                  }
-                  // The session wrote its verdict where the file is there now and is not the one that was there at its start, by content or by its writing (N7).
-                  const place = v.evaluation?.verdict
-                  const wrote = place !== undefined && stampAfter !== undefined &&
-                    (stampBefore === undefined || after.checkout.get(place) !== before.checkout.get(place) || stampAfter.written !== stampBefore.written || stampAfter.node !== stampBefore.node)
-                  const ran: Ran = trespassed.checkout.length > 0 || trespassed.main.length > 0
-                    ? { trespassed }
-                    : ended.ended === "failed"
-                    ? { failed: ended.why }
-                    : { returned: true, wroteVerdict: wrote }
-                  return sequence(said, end(ran))
-                }))
-              return decide(outcome(rest), (o) => end({ ran: "fault" in o ? { faulted: o.fault } : o.value, state: placed }))
+                  // The checkout on a branch that is not the ticket's: the run names it and goes no further on the ticket (REQ-FLOW-005 step 3).
+                  const noted = notedWords(v.name, notedBefore, notedAfter)
+                  if (branch !== here.line) return sequence(said, end({ ran: { elsewhere: branch ?? "no branch" }, noted }))
+                  return decide(keptFor(ws, ticket), (kept) =>
+                    decide(kept === undefined ? end(undefined) : compare(ws, here, kept), (c): Flow<{ readonly ran: Ran; readonly noted: readonly string[] }, Fault> => {
+                      const changed = c === undefined || "missing" in c ? [] : c.changed
+                      // The identities taken at the session's start are gone, or git no longer holds them: the run says it cannot tell what the session changed, and goes on (REQ-ALG-008, D227).
+                      const missing = c === undefined || "missing" in c ? [cannotTell(ticket, v.name)] : []
+                      // The session wrote its verdict where the file is there now and is not the one that was there at its start, by its writing (N7).
+                      const wrote = v.evaluation?.verdict !== undefined && stampAfter !== undefined &&
+                        (stampBefore === undefined || stampAfter.written !== stampBefore.written || stampAfter.node !== stampBefore.node)
+                      const ran: Ran = changed.length > 0
+                        ? { changed: changedQuestion(ticket, ws.within, v.name, changed), count: changed.length }
+                        : ended.ended === "failed"
+                        ? { failed: ended.why }
+                        : { returned: true, wroteVerdict: wrote }
+                      // Nothing differs on which no yes was given: the identities are no longer kept (D227).
+                      return sequence(said, changed.length === 0 && kept !== undefined ? settle(ws, ticket, kept) : end(undefined), end({ ran, noted: [...missing, ...noted] }))
+                    }))
+                }))))
+              return decide(outcome(rest), (o) => end("fault" in o ? { ran: { faulted: o.fault }, state: placed } : { ran: o.value.ran, state: o.value.noted.length === 0 ? placed : { ...placed, noted: [...(placed.noted ?? []), ...o.value.noted] } }))
             }))
-            })))
+            }))))
       )
     }))
   })
@@ -394,12 +367,16 @@ const leftBy = (on: On, v: Vector, ran: Ran, state: RunState, session: "working 
   if ("faulted" in ran) return end({ end: { step: "fault", fault: ran.faulted }, state })
   if ("limit" in ran) return keeping(state, sequence(commitStep(on, v, "a limit of the run was reached"), end(stepped({ step: "stopped", why: ran.limit }, state))))
   if ("failed" in ran) return keeping(state, sequence(commitStep(on, v, `${how} failed`), end(stepped({ step: "failed", why: ran.failed }, state))))
-  if ("trespassed" in ran) {
-    const said = trespassWords(on.ticket, ran.trespassed, on.ws.within)
+  // What changed while the session worked, outside what its step writes, is put to the user: no verdict is read, no check is run and nothing of the step is committed until the user has ruled (REQ-FLOW-005 step 3, REQ-FLOW-006).
+  if ("changed" in ran) {
     return keeping(state, sequence(
-      commitStep(on, v, `${how} changed files it may not`),
-      end(stepped({ step: "stopped", why: `the ${session} of ${v.name} changed protected files: ${said.says}`, files: said.files }, state))
+      note(on.ws.root, { event: "user asked", run: on.run, ticket: on.ticket, vector: v.name, why: "what changed while a session worked", named: ran.count }),
+      end(stepped({ step: "asks", question: ran.changed, ruling: ran.count }, state))
     ))
+  }
+  if ("elsewhere" in ran) {
+    const place = checkoutPlace(on.ticket, on.ws.within)
+    return end(stepped({ step: "stopped", why: `the ticket's checkout, ${place}, is on the branch ${ran.elsewhere}, which is not the ticket's, ${on.here.line}. Put it back on ${on.here.line}; nothing is committed, judged or started on the ticket until then` }, state))
   }
   return undefined
 }
@@ -572,7 +549,7 @@ const afterStep = (on: On, workflow: Workflow, v: Vector, stepped: Stepped): Rou
   if (e.step === "closed") return { again: state }
   if (e.step === "ended") return ended(e.ending)
   if (e.step === "fault") return ended(faultEnding(on.ws.root, e.fault, ticket, state.vector))
-  if (e.step === "asks") return ended({ ending: "waiting", ticket, vector: v.name, question: e.question })
+  if (e.step === "asks") return ended({ ending: "waiting", ticket, vector: v.name, question: e.question, ...(e.ruling === undefined ? {} : { ruling: e.ruling }) })
   if (e.step === "stopped") return ended({ ending: "stopped", ticket, vector: v.name, why: e.why, ...(e.files === undefined ? {} : { files: e.files }) })
   const so = state.attempts.get(workflow)?.get(v.name) ?? { used: 0 }
   const bound = v.attempts ?? ATTEMPTS

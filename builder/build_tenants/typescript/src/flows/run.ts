@@ -59,6 +59,7 @@ import type { Flow, Services } from "../services/services.js"
 import { commitOf, committed } from "./commit.js"
 import { logFound, note } from "./events.js"
 import { gather, hereOf } from "./gather.js"
+import { cannotTell, changedQuestion, compare, keptFor, settle } from "./changed.js"
 import { mergeIntoMain, takeMainIn } from "./merge.js"
 import { faultEnding, minutesReached, steps, type Ending, type RunState } from "./step.js"
 import { move, writeSimplest } from "./ticket.js"
@@ -77,6 +78,8 @@ export interface Ran {
   readonly logUnwritten?: true
   /** Where what each session that failed in this run printed is kept, from the workspace's folder, once each; its ending names them (D81). */
   readonly printed: readonly string[]
+  /** What changed among the branches, tags and stash, and outside the workspace's folder, while a session worked, or that the run cannot tell, in its words (D228). */
+  readonly noted?: readonly string[]
 }
 
 /** What the command `run` gives: why `open` refused it, or how the run ended. */
@@ -86,9 +89,14 @@ export type RunGiven = Ran | Exclude<Opened, { readonly root: string }>
 interface Built {
   readonly ending: Ending
   readonly printed: readonly string[]
+  readonly noted?: readonly string[]
 }
 
-const built = (ending: Ending, printed?: readonly string[]): Built => ({ ending, printed: printed ?? [] })
+const built = (ending: Ending, printed?: readonly string[], noted?: readonly string[]): Built => ({ ending, printed: printed ?? [], ...(noted === undefined || noted.length === 0 ? {} : { noted }) })
+
+/** The run's words on what it cannot tell, before those of its ending (D228). */
+const withSaid = (said: readonly string[], f: Flow<Built, Fault>): Flow<Built, Fault> =>
+  said.length === 0 ? f : decide(f, (b) => end({ ...b, noted: [...said, ...(b.noted ?? [])] }))
 
 /** What the ticket and the run are, read in the terms that enclose `build`, with the method release once the run has found where it is installed (D89). */
 interface Building {
@@ -117,16 +125,17 @@ const takeIn = (b: Building): Flow<Ending | undefined, Fault> =>
 /** One round of `build`: the steps on the governing graph, until none may run, where `done` holds; main taken in again where it moved, or the ticket merged. */
 const round = (b: Building, here: Parameters<typeof steps>[0]["here"]) => (state: RunState): Flow<Round<RunState, Built>> =>
   decide(steps({ ws: b.ws, here, ticket: b.ticket, run: b.run, ...(b.release === undefined ? {} : { release: b.release }) }, b.ws.graph.graph, state), ({ traversed, state: after }): Flow<Round<RunState, Built>> => {
-    if ("ended" in traversed) return end({ leave: built(traversed.ended, after.failed) })
+    if ("ended" in traversed) return end({ leave: built(traversed.ended, after.failed, after.noted) })
     const merging: Flow<Round<RunState, Built>, Fault> = using(Git, (git) =>
       decide(git.holdsAll(b.checkout, b.ws.main), (holds): Flow<Round<RunState, Built>, Fault> =>
         !holds
-          ? decide(takeIn(b), (stopped) => end(stopped === undefined ? { again: after } : { leave: built(stopped, after.failed) }))
+          ? decide(takeIn(b), (stopped) => end(stopped === undefined ? { again: after } : { leave: built(stopped, after.failed, after.noted) }))
           : decide(mergeIntoMain(b.ws, b.checkout, b.ticket, b.run), (m) =>
             end({
               leave: built(
                 "stopped" in m ? { ending: "stopped", ticket: b.ticket, why: m.stopped, ...(m.files === undefined ? {} : { files: m.files }) } : { ending: "done", ticket: b.ticket, merged: m.merged },
-                after.failed
+                after.failed,
+                after.noted
               )
             }))))
     return decide(outcome(merging), (o) => end("fault" in o ? { leave: built(faultEnding(b.ws.root, o.fault, b.ticket, after.vector), after.failed) } : o.value))
@@ -167,7 +176,7 @@ const build = (ws: Workspace, ticket: string, lane: "active" | "backlog", run: s
         )
       })
     ))
-  // A hold left by a run whose process ended says that run was cut off, with any session it started that neither returned nor failed (REQ-FLOW-007).
+  // A hold left by a run whose process ended says that run was cut off, with any session it started that neither returned nor failed (REQ-FLOW-007). On an active ticket, `run'` has noted it and taken that hold already (D232); so this finds one the start of the run did not see.
   return using(Hold, (hold) =>
     decide(hold.left(holdOf(ws.root, ticket)), (left) =>
       sequence(
@@ -228,6 +237,39 @@ const runOnMain = (root: string, main: string, within: string, named: string | u
           const alive = found.flatMap((f) => (f !== undefined && "alive" in f ? [f.alive] : []))
           return end(cannot.length > 0 ? { ending: "refused", why: "cannot tell", fault: [...cannot, ...alive].join("; ") } satisfies Ending : alive.length > 0 ? { ending: "refused", why: "alive", fault: alive.join("; ") } satisfies Ending : undefined)
         }))
+      // Then, before anything is committed in either folder, for each active ticket no run holds: its checkout found on a branch that is not the ticket's refuses the run, naming it; and where the identities from a session's start are kept, the run compares, and asks the user where a file differs on which no yes was given (REQ-FLOW-003 step 1, D227).
+      // Where a run was cut off while its session worked, the next run cannot tell what changed among the branches, tags and stash, nor outside the workspace's folder: the note was held by that run alone (REQ-FLOW-003 step 1, D228).
+      const cutOff: Flow<readonly string[], Fault> = decide(boardOf(root), (board) =>
+        decide(each(board.active.map((t) => t.name), (t) =>
+          decide(hold.left(holdOf(root, t)), (left) => decide(left === undefined ? end(undefined) : keptFor(ws, t), (kept): Flow<readonly string[], Fault> =>
+            end(left === undefined || kept === undefined ? [] : [`A run was cut off on the ticket ${t} while its session on ${kept.vector} worked: the framework cannot tell what changed then among the repository's branches, tags and stash${within === "" ? "" : ", nor outside the workspace's folder"}.`])))), (lines) => end(lines.flat())))
+      // Then, where a run cut off on an active ticket left its hold, the run notes that it was cut off, before it compares, whether it then waits, is refused or goes on; it takes the hold and lets it go, so the cut-off is noted once, and neither `build` nor a later run finds that hold left (REQ-FLOW-007, D232).
+      const cutOffNoted: Flow<void, Fault> = decide(boardOf(root), (board) =>
+        decide(each(board.active.map((t) => t.name), (t): Flow<void, Fault> =>
+          decide(hold.left(holdOf(root, t)), (left): Flow<void, Fault> =>
+            left === undefined ? end(undefined) : sequence(
+              note(root, { event: "run cut off", run, ticket: t, why: "this run found the hold the cut-off run left; a session it started that neither returned nor failed was cut off with it" }),
+              decide(held(hold, holdOf(root, t), end(undefined)), () => end(undefined))
+            ))), () => end(undefined)))
+      // Where the identities kept from a session's start are missing, the run says that it cannot tell what that session changed, settles the record and goes on (REQ-ALG-008, D227).
+      type Compared = { readonly ending?: Ending; readonly said: readonly string[] }
+      const compared: Flow<Compared, Fault> = decide(boardOf(root), (board) =>
+        decide(heldNow(board), (heldBy) =>
+          decide(each(board.active.map((t) => t.name).filter((t) => !heldBy.includes(t)), (t): Flow<Compared, Fault> =>
+            using(Files, (files) => decide(files.exists(checkoutOf(root, t, within)), (there): Flow<Compared, Fault> => !there ? end({ said: [] }) :
+              using(Git, (git) => decide(git.currentLine(checkoutOf(root, t, within)), (branch): Flow<Compared, Fault> =>
+                branch !== lineOf(t)
+                  ? end({ ending: { ending: "refused", why: "branch", fault: `the checkout of the ticket ${t}, ${checkoutPlace(t, within)}, is on the branch ${branch ?? "none"}, which is not the ticket's, ${lineOf(t)}. Put it back on ${lineOf(t)}; nothing is committed, judged or started on the ticket until then` }, said: [] })
+                  : decide(keptFor(ws, t), (kept): Flow<Compared, Fault> => kept === undefined ? end({ said: [] }) :
+                    decide(hereOf(ws, t), (here) => decide(compare(ws, here, kept), (c): Flow<Compared, Fault> => {
+                      if ("missing" in c) return sequence(settle(ws, t, kept), end({ said: [cannotTell(t, kept.vector)] }))
+                      if (c.changed.length === 0) return sequence(settle(ws, t, kept), end({ said: [] }))
+                      return sequence(
+                        // Asked at the start of the run, before any step, the entry names no vector (CALCULUS section 8, D227).
+                        note(root, { event: "user asked", run, ticket: t, why: `what changed while the session on ${kept.vector} worked`, named: c.changed.length }),
+                        end({ ending: { ending: "waiting", ticket: t, vector: kept.vector, question: changedQuestion(t, within, kept.vector, c.changed), ruling: c.changed.length } satisfies Ending, said: [] })
+                      )
+                    })))))))), (found) => end({ ...(found.find((f) => f.ending !== undefined)?.ending === undefined ? {} : { ending: found.find((f) => f.ending !== undefined)?.ending as Ending }), said: found.flatMap((f) => f.said) }))))
       // While another run holds a ticket, its session may be at work, and what lies in main's folder is judged at its return: nothing of main's is committed until then.
       const commitMain: Flow<Ending | undefined, Fault> = decide(decide(boardOf(root), heldNow), (heldAtStart): Flow<Ending | undefined, Fault> =>
         heldAtStart.length > 0
@@ -238,7 +280,7 @@ const runOnMain = (root: string, main: string, within: string, named: string | u
               : onMain.commit === undefined
               ? end(undefined)
               : sequence(note(root, { event: "commit made", run, commit: onMain.commit, why: "what the user left uncommitted on main" }), end(undefined))))
-      return decide(leftOver, (cannot): Flow<Built, Fault> => cannot !== undefined ? end(built(cannot)) : decide(commitMain, (refused): Flow<Built, Fault> =>
+      return decide(leftOver, (cannot): Flow<Built, Fault> => cannot !== undefined ? end(built(cannot)) : decide(cutOff, (cut): Flow<Built, Fault> => decide(sequence(cutOffNoted, compared), (cmp): Flow<Built, Fault> => withSaid([...cut, ...cmp.said], cmp.ending !== undefined ? end(built(cmp.ending)) : decide(commitMain, (refused): Flow<Built, Fault> =>
         refused !== undefined ? end(built(refused)) : decide(boardOf(root), (board) =>
           decide(holdsNow(board), (holds): Flow<Built, Fault> => {
             const heldBy = board.active.filter((t) => holds.some((f) => f.file === holdOf(root, t.name))).map((t) => t.name)
@@ -258,7 +300,7 @@ const runOnMain = (root: string, main: string, within: string, named: string | u
                   build(ws, ticket, "backlog", run)
                 ))
             })
-          }))))
+          })))))))
     })
   })
 
@@ -312,6 +354,6 @@ export const run = (folder: string, named: string | undefined, manifest: string)
         "fault" in r
           // A fault met outside every repeat ends the run as refused; where it is in writing the log, the log holds nothing of it.
           ? r.fault._tag === "LogRefused" ? end(refusedFor(root, r.fault, logStarted)) : closing(root, runId, refusedFor(root, r.fault, logStarted))
-          : closing(root, runId, { ending: r.value.ending, logStarted, printed: r.value.printed }))
+          : closing(root, runId, { ending: r.value.ending, logStarted, printed: r.value.printed, ...(r.value.noted === undefined ? {} : { noted: r.value.noted }) }))
     })
   })

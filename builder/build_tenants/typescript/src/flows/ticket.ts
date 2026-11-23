@@ -18,6 +18,7 @@
 import { decide, end, sequence, using } from "../kit/calculus.js"
 import { now as clock, type Instant } from "../kit/clock.js"
 import { writeFields } from "../kit/field_lines.js"
+import { writtenPath } from "./changed.js"
 import { Files } from "../services/files.js"
 import { Git } from "../services/git.js"
 import type { Flow } from "../services/services.js"
@@ -47,7 +48,12 @@ export const writeTicket = (root: string, words: string): Flow<Written, Fault> =
     decide(nameFor(root, text, clock()), (name) =>
       decide(files.create(at(root, ticketPath("backlog", name)), text), (got): Flow<Written, Fault> =>
         got === "written"
-          ? sequence(note(root, { event: "ticket written", ticket: name, path: ticketPath("backlog", name) }), end({ written: name }))
+          // The framework notes the identity of the ticket it wrote, so that a comparison of what changed while a session worked does not name it (REQ-ALG-008, D227).
+          ? sequence(
+            using(Git, (git) => decide(git.identityOfText(root, text), (id) => files.write(at(root, writtenPath(name)), `${id}\n`))),
+            note(root, { event: "ticket written", ticket: name, path: ticketPath("backlog", name) }),
+            end({ written: name })
+          )
           : end({ there: name }))))
 }
 

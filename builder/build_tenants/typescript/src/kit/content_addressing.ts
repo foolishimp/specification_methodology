@@ -127,6 +127,37 @@ export const identitiesOf = (folder: string, index: string, places: readonly str
     return { root, identities, files, beside: beside.join("\n") }
   })
 
+/**
+ * The identity at `from` and at `to` of each path whose identity differs
+ * between two identities of the folder, written as trees from the index of
+ * identities, by path from the folder: `git diff-tree -r --no-renames`, which
+ * reads names and identities and no content. None where git no longer holds
+ * `from`: the identities from then are missing (REQ-ALG-008, D226).
+ */
+export const treeDifference = (folder: string, from: string, to: string): Effect.Effect<{ readonly start: IdentityMap; readonly end: IdentityMap } | undefined, IdentityRefused, ChildProcessSpawner.ChildProcessSpawner> =>
+  asks(folder, ["cat-file", "-e", `${from}^{tree}`]).pipe(
+    Effect.matchEffect({
+      onFailure: () => Effect.succeed(undefined),
+      onSuccess: () =>
+        asks(folder, ["diff-tree", "-r", "-z", "--no-renames", from, to]).pipe(Effect.map((out) => {
+          const start = new Map<string, string>()
+          const end = new Map<string, string>()
+          const fields = out.split("\0")
+          const none = /^0+$/
+          for (let i = 0; i + 1 < fields.length; i += 2) {
+            const meta = (fields[i] ?? "").split(" ")
+            const path = fields[i + 1] ?? ""
+            const before = meta[2] ?? ""
+            const after = meta[3] ?? ""
+            if (path === "" || meta.length < 5) continue
+            if (!none.test(before)) start.set(path, before)
+            if (!none.test(after)) end.set(path, after)
+          }
+          return { start, end }
+        }))
+    })
+  )
+
 /** The files git holds in the folder or does not ignore there, by path relative to it. */
 export const filesOf = (folder: string): Effect.Effect<readonly string[], IdentityRefused, ChildProcessSpawner.ChildProcessSpawner> =>
   asks(folder, ["ls-files", "-z", "--cached", "--others", "--exclude-standard"]).pipe(Effect.map((out) => parts(out).filter((p) => !p.endsWith("/"))))

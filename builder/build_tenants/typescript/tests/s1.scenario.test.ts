@@ -192,7 +192,7 @@ describe(`S1 Set up and build the smallest product, on ${on}`, () => {
         expect(starts("- ticket: "), b).toHaveLength(1)
         expect(starts("- do not read: ")[0], b).toContain(".stdo-builder/graph.json")
         expect(starts("- do not read: ")[0], b).toMatch(named ? /; nor anything of the method but the sections named in this packet\.$/ : /; nor anything of the method\.$/)
-        expect(starts("- must not change: ")[0], b).toContain(definition)
+        expect(starts("- what changed: ")[0], b).toContain(definition)
         expect(starts("- write: "), b).toHaveLength(1)
         expect(starts("- decision: "), b).toHaveLength(1)
         expect(starts("- evidence: ")[0], b).toContain("The event log is no evidence.")

@@ -56,7 +56,7 @@ import { factsOf, TICKET, type Given, type Snapshot } from "./facts.js"
 import { byPath } from "./identity.js"
 import { takesPart } from "./next.js"
 import { against, identityNow, recordAt, recordsOf, since, TERM } from "./passes.js"
-import { guarded, type FrameworkPlaces } from "./trespass.js"
+import { writes as stepWrites, type FrameworkPlaces } from "./trespass.js"
 import { declaredAt, placedOf, type WellFormed } from "./well_formed.js"
 
 /** The method release the definition file selects: its identity, and where the method keeps it installed, where that is known (D89). */
@@ -123,9 +123,8 @@ interface Shared {
   /** The ticket holds a ruling of the user, which binds the session (REQ-FLOW-004). */
   readonly ruled?: true
   readonly basis: Basis
-  /** The places the session may write, and those it must not change (REQ-ALG-008). */
+  /** The places the session may write; anything else that differs when it is over is named to the user (REQ-ALG-008). */
   readonly write: readonly string[]
-  readonly guarded: readonly string[]
   /** Who decides on the asset, in words. */
   readonly decision: string
   readonly minutes: number
@@ -259,7 +258,8 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
       })
     }
   }
-  const fenced = guarded(graph, vector, kind, basis.places)
+  // Beside the nodes it writes, a working session may write the top `.gitignore`; an evaluating session its findings and its verdict, and nothing else (REQ-ALG-008, D99, D226).
+  const free = stepWrites(graph, vector, kind).filter((place) => kind === "evaluation" || place === ".gitignore")
   const kept = keptAt(recordsOf(graph, vector, "decision"), produced)
   const own = produced.map((name) => assetOf(name).place)
   const first = graph.graph.vectors.find((v) => v.first === true)
@@ -270,7 +270,6 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
   const shared = {
     vector: vector.name,
     basis,
-    guarded: fenced.fixed.filter((place) => !fenced.free.some((free) => covers(free, place))),
     decision: vector.decision === undefined
       ? "none by the user"
       : `the user says yes or no to ${listed(produced)} once its checks pass${vector.evaluation === undefined ? "" : " and its verdict says yes"}${kept === undefined ? "" : `; the answer is ${kept}`}`,
@@ -292,7 +291,7 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
       ...shared,
       ...(frame === undefined ? {} : { frame }),
       ...(ticket === undefined ? {} : { ticket: assetOf(TICKET), ...(ticket.ruled === true ? { ruled: true as const } : {}) }),
-      write: fenced.free,
+      write: free,
       judge: judged.map((name) => assetOf(name)),
       ...(snapshot.main === undefined ? {} : { main: judged.map((name): OnMain => ({ name, paths: paths.get(name) ?? [], ...(snapshot.main?.holds.includes(name) === true ? { commit: snapshot.main.commit } : {}) })) }),
       against: against(graph, vector).map((name) => assetOf(name)),
@@ -321,7 +320,7 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
     ...shared,
     ...(frame === undefined ? {} : { frame }),
     ...(ticket === undefined ? {} : { ticket: assetOf(TICKET), ...(ticket.ruled === true ? { ruled: true as const } : {}) }),
-    write: [...own, ...fenced.free],
+    write: [...own, ...free],
     produce: produced.map((name) => assetOf(name)),
     rests: placedOf(graph, vector).rests.map((name) => assetOf(name)),
     stands: produced.map(standOf),
@@ -423,10 +422,15 @@ export function lines(b: Brief): readonly string[] {
     : limits?.minutes !== undefined
     ? `at most ${limits.minutes} minutes`
     : undefined
-  const fenced = `- must not change: ${b.guarded.join(", ")}; nor the tickets in ${listed(places.lanes)} that were there at the start${work?.ownTicket === true ? ", but for the ticket above" : ""}.`
+  // Anything else that differs when the session is over is named to the user, who rules on it before anything of the step is judged or committed (REQ-ALG-008, D226).
+  const fenced = `- what changed: anything else that differs when this session is over, in this folder or in the workspace's own folder, is named to the user, who rules on it before anything of the step is judged or committed${b.kind === "evaluation" ? "; the verdict is then not read" : ""}. Do not change ${places.definition}, ${places.settings}, ${places.graph}, ${places.registry} or a ticket${work?.ownTicket === true ? " but the triage and the term of the ticket above" : ""}.`
   // Of the method, the packet admits the sections it names and nothing else (D103).
   const exclusions = `- do not read: the framework's installation, ${places.graph}, ${places.registry}, ${places.settings} and the event log; nor anything of the method${sections.length === 0 ? "" : " but the sections named in this packet"}.`
-  const evidence = "- evidence: the files of this folder. The event log is no evidence."
+  // The judge's evidence is the assets its vector names and those they were made from; the working session's own account is not (REQ-ALG-007, D229).
+  const local = `${places.folder}/local`
+  const evidence = b.kind === "evaluation"
+    ? `- evidence: the assets named above, to judge and to judge against. Not to be read: what a working session printed, at ${local}/printed; the working packets, ${local}/briefs/*.work.md; and what the checks found, at ${local}/found. The event log is no evidence.`
+    : "- evidence: the files of this folder. The event log is no evidence."
   const run = limit === undefined ? "- run: the settings set no limit on a run." : `- run: ${limit}, as the settings set.`
   if (b.kind === "evaluation") {
     // What each verdict means, one line each (D98).

@@ -28,6 +28,12 @@ export const commitOf = (on: OnLine, message: string, paths?: readonly string[])
     using(Git, (git) =>
       sequence(files.makeFolder(at(on.folder, LOCAL)), git.commit(on.folder, at(on.folder, PLACES.commitIndex), on.line, message, paths))))
 
+/** Commits on the folder's line the file at `path` as `text` gives it, and nothing else the folder holds (REQ-FLOW-006 step 3, D227). Gives the new commit, none where the line holds that text there already. */
+export const committedText = (on: OnLine, message: string, path: string, text: string): Flow<string | undefined, Fault> =>
+  using(Files, (files) =>
+    using(Git, (git) =>
+      sequence(files.makeFolder(at(on.folder, LOCAL)), git.commitText(on.folder, at(on.folder, PLACES.commitIndex), on.line, message, path, text))))
+
 /** As `commitOf`, where git leaving a merge it could not make is no ending of the flow's own: it is refused. */
 export const committed = (on: OnLine, message: string, paths?: readonly string[]): Flow<string | undefined, Fault> =>
   decide(commitOf(on, message, paths), (c) =>

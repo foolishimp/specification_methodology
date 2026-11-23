@@ -13,7 +13,9 @@
  * the same next number, and only one can. A taker whose view was old makes a
  * number below the greatest; it reads again after making it, sees a greater
  * one and lets go. Release makes the next number `free` before it removes
- * the files below, so the greatest number never goes back. This reading of
+ * the files below, so the greatest number never goes back; `keeping` makes it
+ * say what the file it took over said, so a hold left by a process that has
+ * ended is left so (D232). This reading of
  * C11 is recorded in DECISIONS.md (D32, D50): the operating system does not
  * remove the file, it ends the process the file names. A file names the
  * holder's number and when it started, read from the process table (C12), so
@@ -127,12 +129,14 @@ const removeBelow = (file: string, n: number): Effect.Effect<void, never, Fs> =>
     for (const m of yield* numbers(file)) if (m < n) yield* fs.remove(numbered(file, m), { force: true }).pipe(Effect.ignore)
   })
 
-/** Takes the hold; the number of the file that holds it, or undefined where another process holds it. */
-const take = (file: string): Effect.Effect<number | undefined, never, Fs> =>
+/** Takes the hold; the number of the file that holds it, with what the greatest file said before it, or undefined where another process holds it. */
+const take = (file: string): Effect.Effect<{ readonly mine: number; readonly was: string } | undefined, never, Fs> =>
   Effect.gen(function*() {
     const fs = yield* FileSystem.FileSystem
     const top = (yield* numbers(file)).at(-1)
     if (top !== undefined && (yield* holderAt(file, top)) !== undefined) return undefined
+    // What the greatest file said: free, or a process that has ended, which left the hold (D232).
+    const was = top === undefined ? "free" : (yield* fs.readFileString(numbered(file, top)).pipe(Effect.orElseSucceed(() => "free"))).trim()
     const mine = top === undefined ? 1 : top + 1
     // Where the process table cannot be read, the file says the start is unknown, and a live process of its number holds it (D216).
     const start = yield* startOf(process.pid).pipe(Effect.orElseSucceed(() => undefined))
@@ -143,28 +147,41 @@ const take = (file: string): Effect.Effect<number | undefined, never, Fs> =>
       return undefined
     }
     yield* removeBelow(file, mine)
-    return mine
+    return { mine, was }
   })
 
-/** Lets go: the next number says free, then the files below it go. */
-const release = (file: string, mine: number): Effect.Effect<void, never, Fs> =>
+/** Lets go: the next number says `says`, free unless it is said otherwise, then the files below it go. */
+const release = (file: string, mine: number, says = "free"): Effect.Effect<void, never, Fs> =>
   Effect.gen(function*() {
-    if (yield* make(file, mine + 1, "free")) yield* removeBelow(file, mine + 1)
+    if (yield* make(file, mine + 1, says)) yield* removeBelow(file, mine + 1)
   })
 
-/** Runs `body` while holding `file`, and lets go after. Where another process holds it, that process, where one is found. */
-export const holding = <A, E, R>(file: string, body: Effect.Effect<A, E, R>): Effect.Effect<{ readonly done: A } | { readonly heldBy?: Holder }, E, R | Fs> =>
+/** Runs `body` while holding `file`, and lets go after, free, or, with `keep`, as it found it. Where another process holds it, that process, where one is found. */
+const holdingAs = <A, E, R>(file: string, body: Effect.Effect<A, E, R>, keep: boolean): Effect.Effect<{ readonly done: A } | { readonly heldBy?: Holder }, E, R | Fs> =>
   Effect.gen(function*() {
-    const mine = yield* take(file)
-    if (mine === undefined) {
+    const taken = yield* take(file)
+    if (taken === undefined) {
       const by = yield* holderOf(file)
       return by === undefined ? {} : { heldBy: by }
     }
     return yield* body.pipe(
       Effect.map((done) => ({ done })),
-      Effect.ensuring(release(file, mine))
+      Effect.ensuring(release(file, taken.mine, keep && taken.was !== "" ? taken.was : "free"))
     )
   })
+
+/** Runs `body` while holding `file`, and lets go after. Where another process holds it, that process, where one is found. */
+export const holding = <A, E, R>(file: string, body: Effect.Effect<A, E, R>): Effect.Effect<{ readonly done: A } | { readonly heldBy?: Holder }, E, R | Fs> =>
+  holdingAs(file, body, false)
+
+/**
+ * As `holding`, but it lets go as it found the hold: where the greatest file
+ * named a process that had ended, the next number names that process again,
+ * as that file did, so `left` still finds the run that left the hold, and
+ * when it started (D232).
+ */
+export const keeping = <A, E, R>(file: string, body: Effect.Effect<A, E, R>): Effect.Effect<{ readonly done: A } | { readonly heldBy?: Holder }, E, R | Fs> =>
+  holdingAs(file, body, true)
 
 /** The run that left a hold: its process, which has ended, and when it started, as a key of C12's `startKey`, where the file names it; otherwise when the file was written, which is when the run took the hold (D223). */
 export interface Left {

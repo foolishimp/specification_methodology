@@ -54,6 +54,7 @@ export interface LogEntry {
   readonly check?: string
   readonly ending?: string
   readonly why?: string
+  readonly named?: number
   readonly commit?: string
   readonly path?: string
   readonly result?: string

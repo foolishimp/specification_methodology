@@ -1,6 +1,6 @@
 /**
  * Scenario S14, a session is over when the framework has ended it: cases 2 to
- * 7, each in a new folder. The agent the settings name is the script of
+ * 7 and 11, and case 11 run on to the user's yes, each in a new folder. The agent the settings name is the script of
  * `script_agent.ts`, whose further process, in a session of processes of its
  * own, keeps the session's output open and writes into the ticket's checkout
  * until it is ended. Each case waits for what it expects within a bound, and
@@ -9,10 +9,10 @@
  * @uses C14 C5 C6
  * @is REQ-VERIFY-002 REQ-FLOW-001 REQ-FLOW-003 REQ-FLOW-005 REQ-FLOW-007 REQ-PARAM-001
  */
-import { readFileSync } from "node:fs"
+import { existsSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 import { afterAll, describe, expect, it } from "vitest"
-import { alive, scriptAgent, strayLines, type Agent } from "./script_agent.js"
+import { alive, killAll, scriptAgent, strayLines, type Agent } from "./script_agent.js"
 import { build, clean, S1_TICKET, until, Workspace, type LogEntry, type Said } from "./scenario_driver.js"
 
 const cli = build()
@@ -45,7 +45,11 @@ describe("S14 a session is over when the framework has ended it", () => {
       agent.does(how)
       const ran = await ws.run("")
       const log = ws.log()
-      expect(ran.code, ran.out).toBe(1)
+      // What the further process wrote into the checkout is named to the user, and nothing of the step is judged or committed before the user has ruled (S14, REQ-FLOW-005 step 3).
+      expect(ran.code, ran.out).toBe(0)
+      expect(ran.out).toContain("waits for your ruling on what changed")
+      expect(ran.out).toContain(`checkouts/${ticket}/stray.txt (added, in the ticket's checkout)`)
+      expect(log.some((e) => e.event === "check run" || e.event === "verdict read")).toBe(false)
       expect(log.filter((e) => e.event === "session started").length).toBe(agent.agents().length)
       for (const pid of [...agent.agents(), ...agent.further()]) expect(alive(pid), `process ${pid}`).toBe(false)
       nothingAfter(ws, ticket, log)
@@ -130,7 +134,95 @@ describe("S14 a session is over when the framework has ended it", () => {
     expect(ended, events.join(", ")).toBe(1)
     expect(log[ended]?.ticket).toBe(ticket)
     expect(log[ended]?.processes).toBeGreaterThanOrEqual(2)
-    expect(events.indexOf("run cut off")).toBeGreaterThan(ended)
+    // Once the session's processes are ended, the next run notes that the run was cut off (REQ-FLOW-007), compares before it commits anything, names what the further process wrote and waits for the user's ruling (REQ-FLOW-003 step 1).
+    expect(events.slice(ended + 1, ended + 4)).toEqual(["run cut off", "user asked", "run ended"])
+    expect(log[ended + 1]?.ticket).toBe(ticket)
+    expect(log.some((e) => e.event === "commit made")).toBe(false)
     expect(Math.max(...(strayLines(ws.checkout(ticket)).get(1) ?? []))).toBeLessThanOrEqual(time(log[ended]))
   }, 120_000)
+
+  it("case 11: as case 7, and before the kill the script changed the settings file and the governing graph in the ticket's checkout and wrote a file into the workspace's own folder; the next run commits nothing in either folder, names the three and waits for the user's ruling (C-1)", async () => {
+    const { ws, agent, ticket } = await before()
+    agent.does("trespass")
+    const running = ws.start(["run", ws.root])
+    await until(() => existsSync(join(agent.state, "trespassed")) && agent.further().length === 1 && strayLines(ws.checkout(ticket)).size === 1, 60)
+    running.kill()
+    await running.ended
+    const tipsBefore = ws.git(["rev-parse", "main", `stdo/${ticket}`])
+    const from = ws.log().length
+    agent.does("fail")
+    const next = await ws.run("")
+    const log = ws.log().slice(from)
+    for (const pid of [...agent.agents(), ...agent.further()]) expect(alive(pid), `process ${pid}`).toBe(false)
+    expect(next.code, next.out).toBe(0)
+    expect(next.out).toContain("waits for your ruling on what changed while the session on induct-ticket worked")
+    expect(next.out).toContain(`checkouts/${ticket}/.stdo-builder/settings.json (changed, in the ticket's checkout)`)
+    expect(next.out).toContain(`checkouts/${ticket}/.stdo-builder/graph.json (changed, in the ticket's checkout)`)
+    expect(next.out).toContain("a-file-the-session-wrote.txt (added, in the workspace's own folder)")
+    expect(next.out).toContain("it may have been the session or you")
+    // REQ-FLOW-003: the note of the branches, tags and stash was held by the cut-off run alone.
+    expect(next.out).toContain("cannot tell what changed then among the repository's branches, tags and stash")
+    expect(log.map((e) => e.event)).toEqual(["run started", "session processes ended", "run cut off", "user asked", "run ended"])
+    expect(ws.git(["rev-parse", "main", `stdo/${ticket}`])).toBe(tipsBefore)
+    // Main holds none of the three.
+    expect(ws.git(["ls-tree", "-r", "--name-only", "main"])).not.toContain("a-file-the-session-wrote.txt")
+    for (const f of ["settings.json", "graph.json"]) {
+      expect(ws.git(["show", `main:.stdo-builder/${f}`])).toBe(readFileSync(ws.path(".stdo-builder", f), "utf8"))
+      expect(readFileSync(ws.checkout(ticket, ".stdo-builder", f), "utf8")).toBe(`${ws.git(["show", `main:.stdo-builder/${f}`])}\n`)
+    }
+  }, 120_000)
+
+  it("REQ-FLOW-007: as case 11, then a run without the ruling, then the user's yes and a run: the log holds that the run was cut off once, added by the run after the kill", async () => {
+    const { ws, agent, ticket } = await before()
+    agent.does("trespass")
+    const running = ws.start(["run", ws.root])
+    await until(() => existsSync(join(agent.state, "trespassed")) && agent.further().length === 1 && strayLines(ws.checkout(ticket)).size === 1, 60)
+    running.kill()
+    await running.ended
+    const killedAt = ws.log().length
+    agent.does("fail")
+    const next = await ws.run("")
+    expect(next.out).toContain("waits for your ruling on what changed")
+    const nextRun = ws.log()[killedAt]?.run
+    // A run without the ruling asks again, and notes no second cut-off.
+    const from2 = ws.log().length
+    const again = await ws.run("")
+    expect(again.code, again.out).toBe(0)
+    expect(again.out).toContain("waits for your ruling on what changed")
+    expect(ws.log().slice(from2).map((e) => e.event)).toEqual(["run started", "user asked", "run ended"])
+    // After the user's yes, the next run goes on, and notes no cut-off either.
+    const yes = await ws.answer("yes")
+    expect(yes.code, yes.out).toBe(0)
+    const from3 = ws.log().length
+    const third = await ws.run("")
+    const log3 = ws.log().slice(from3)
+    expect(log3.map((e) => e.event), third.out).toContain("session started")
+    expect(log3.some((e) => e.event === "run cut off")).toBe(false)
+    const cut = ws.log().filter((e) => e.event === "run cut off")
+    expect(cut).toHaveLength(1)
+    expect(cut[0]?.run).toBe(nextRun)
+    expect(cut[0]?.ticket).toBe(ticket)
+  }, 180_000)
+
+  it("REQ-FLOW-007, REQ-FLOW-003: as case 11, but the user ends the session's processes and says yes to what changed before any run: the run after the answer notes the cut-off, once, and says it cannot tell what changed among the branches, tags and stash", async () => {
+    const { ws, agent, ticket } = await before()
+    agent.does("trespass")
+    const running = ws.start(["run", ws.root])
+    await until(() => existsSync(join(agent.state, "trespassed")) && agent.further().length === 1 && strayLines(ws.checkout(ticket)).size === 1, 60)
+    running.kill()
+    await running.ended
+    const left = [...agent.agents(), ...agent.further()]
+    killAll(left)
+    await until(() => left.every((pid) => !alive(pid)), 30)
+    agent.does("fail")
+    const yes = await ws.answer("yes")
+    expect(yes.code, yes.out).toBe(0)
+    const from = ws.log().length
+    const next = await ws.run("")
+    expect(next.out).toContain("cannot tell what changed then among the repository's branches, tags and stash")
+    const log = ws.log().slice(from)
+    expect(log.slice(0, 2).map((e) => e.event), next.out).toEqual(["run started", "run cut off"])
+    expect(log[1]?.ticket).toBe(ticket)
+    expect(ws.log().filter((e) => e.event === "run cut off")).toHaveLength(1)
+  }, 180_000)
 })

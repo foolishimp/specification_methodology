@@ -252,8 +252,8 @@ to do its work. It holds:
   as it stands and what is required of it, against what it rests on as it now
   is: with nothing there, all of it; after a no, what was found; after a change
   to what an accepted asset rests on, what the change requires, which may be
-  nothing. The places of the assets needed or judged against, and where what
-  the checks last found is kept. For inducting a ticket, each entry of the registry its term may name,
+  nothing. The places of the assets needed or judged against and, for a
+  working session, where what the checks last found is kept. For inducting a ticket, each entry of the registry its term may name,
   the induction's own among them, with the nodes it writes, what it rests on
   and its purpose; and where the run has reached an induction entry, its stretch,
   that the term written is the confirmed one with that entry alone replaced,
@@ -270,9 +270,13 @@ to do its work. It holds:
   families of another product. For the first vector's working session, also
   that the ticket's term composes (REQ-METHOD-006).
 - **The authority and the territory.** What the session may write: a working
-  session its asset and the workspace's own `.gitignore`. The protected
-  files and the protected part of the ticket, which it must not change
-  (REQ-ALG-008). For a working session, that
+  session its asset and the workspace's own `.gitignore`, and the first
+  vector's session also the triage and the term in the branch's ticket; an
+  evaluating session its findings and its verdict, and nothing else. That
+  anything else that differs when the session is over, in its checkout or in
+  the workspace's own folder, is named to the user, who rules on it before
+  anything of the step is judged or committed, and that an evaluating
+  session's verdict is then not read (REQ-ALG-008). For a working session, that
   the framework commits every file git does not ignore, so what a build
   leaves that is no part of the product is listed in that `.gitignore`. For
   an evaluating session, that it may run commands, and that what a run leaves
@@ -281,7 +285,10 @@ to do its work. It holds:
 - **The exclusions.** The session reads nothing of the framework: its
   installation, the graph, the registry, the settings and the event log. Of
   the method it reads only the sections the brief names; where the brief
-  names none, nothing. The event log is no evidence.
+  names none, nothing. The event log is no evidence. For an evaluating
+  session, the evidence is the assets its vector names and the assets they
+  were made from; what a working session printed, the working packets and
+  what the checks found are named, by their places, as not to be read.
 - **The stop conditions.** The attempts and the time the graph allows, and
   the limits the settings set on a run. A working session whose work needs a
   change it may not make says in what it prints what change and why, and
@@ -345,48 +352,85 @@ Acceptance:
 - Every brief names the branch's ticket as the context its session starts
   from. After the user gives a ruling with an answer, every later brief on
   the ticket says that the rulings in the ticket bind its session.
+- Every evaluating brief names as its evidence the assets its vector names
+  and those they were made from, and names what a working session printed,
+  the working packets and what the checks found, each by its place, as not
+  to be read.
+- Every brief says what its session may write, and that anything else that
+  differs when the session is over is named to the user before anything of
+  the step is judged or committed.
 
 From: product definition, "Change" and the term "Ticket"; intent, guard rails
 5 and 7; the method's REFERENCE_FRAME standard, section 11; the user, in
-ticket 261123-100659-a0d5.
+tickets 261123-100659-a0d5 and 261124-001024-40f8.
 
-### REQ-ALG-008 `trespass : {vector, kind of session, graph, workspace at the start, workspace at the return} → files`
+### REQ-ALG-008 `trespass : {what the step writes, the identities taken at the session's start, the ticket's checkout and the workspace's own folder as they are} → files, each added, changed or removed; or that the identities are missing`
 
-The protected files for a working session are: the files of every asset the
-vector does not write; every ticket that was
-there at the start, but for the first vector's session the branch's ticket,
-of which only the framework's part is protected; the definition file, the
-settings file, the governing graph, the registry, every verdict, and the
-framework's own files (REQ-FLOW-001). For an evaluating session the asset it judges is
-protected too, and the places for its findings and verdict are not. `trespass`
-returns the protected files whose identity differs between the start and the
-return, and the branch's ticket where its protected part differs.
+What a step writes is what its session's packet names it may write, in the
+ticket's checkout (REQ-ALG-007): for a working session, the assets of its vector and the
+workspace's own `.gitignore`, and for the first vector's session the part of
+the branch's ticket that session writes; for an evaluating session, its
+findings and its verdict, and nothing else.
+
+When a session starts, the framework takes the content identity of every file
+of the workspace that git does not ignore, twice: as the ticket's checkout
+holds it, and as the workspace's own folder holds it, with what the user has
+not committed there. When the session is over (REQ-FLOW-005), however it
+ended, `trespass` takes them again and compares the two, path by path. It
+returns each file whose identity differs, outside what the step writes, with
+the folder it is in and whether it was added, changed or removed. Of the
+branch's ticket it compares each part apart. What the framework itself writes
+is not returned, a ticket the user writes with the product's command among
+it.
+
+The framework keeps the identities taken at a session's start among its own
+files (REQ-FLOW-001), as identities and never as content, from the session's
+start until the session's result is committed or ruled on: until a
+comparison finds no file that differs on which the user has given no yes
+(REQ-FLOW-006). Where they are missing, `trespass` says so and returns
+nothing.
 
 Laws:
 
-- A file in a place that neither the graph nor the definition file names is
-  never returned.
-- What a session does with git is its own affair. Only the content of the
-  protected files at its return counts.
-- A change made by hand during the session is returned as well: the framework
-  cannot tell who made it.
-- `trespass` reads the files of the workspace at the return, and nothing of
-  git's own. It is a check on an agent that strays, and the framework is not
-  hardened against an agent that sets out to get round it. It puts nothing
-  right. The next session works in its checkout as it finds it and carries on
-  with its task.
+- It reads the workspace as it is now. The identities kept from a session's
+  start say only what it was then. Where they are missing, the framework says
+  that it cannot tell what the session changed, decides nothing from their
+  lack, and goes on.
+- Only what differs when the session is over counts. What a session does and
+  undoes inside its time, with git or without, is its own affair, and so are
+  its own commits of its step's work on the ticket's branch.
+- The framework cannot tell who changed a file. A change the user makes while
+  a session works is returned as well, and named as REQ-FLOW-006 says.
+- It freezes nothing and puts nothing back: the user may work in the folder
+  while a session works.
+- A file git ignores is not compared, the framework's own files among them.
+  Nothing outside the repository is seen, and whether a session read a file
+  cannot be known. It is a check on an agent that strays and on a run the
+  user interrupts; the framework is not hardened against an agent that sets
+  out to get round it.
 
 Acceptance:
 
 - Scenario S7 ends as it should.
 - A working session on a vector that writes three nodes changes each of
   them: nothing is returned. A working session on a vector that writes one of
-  them and changes another: that one is returned.
+  them and changes another: that one is returned, as changed.
 - The first vector's session changes the triage and the term: nothing is
   returned. It changes a resolution: the ticket is returned.
+- A session adds a file in a place that neither the graph nor the definition
+  file names, and removes another: the one is returned as added, the other as
+  removed.
+- While a session works, a file in the workspace's own folder is changed: it
+  is returned, with that folder.
+- A session changes a file outside what its step writes and changes it back,
+  or commits its own asset on the ticket's branch: nothing is returned.
+- While a session works, the user writes a ticket with the product's command:
+  it is not returned.
+- The identities from a session's start are missing: it says so and returns
+  nothing.
 
-From: product definition, "neither writes the other's"; intent, guard rail 7
-and outcome 2.
+From: product definition, "neither writes the other's"; intent, guard rails
+2, 3, 5 and 7 and outcome 2; the user, in ticket 261124-001024-40f8.
 
 ### REQ-ALG-009 `progress : {what the checks found after the last working session of the attempt, what they find after this one} → yes or no`
 
@@ -454,10 +498,15 @@ From: intent, guard rail 3 and outcome 3.
 In the graph's own names:
 
 - For each ticket on the board, its lane, and for an active one what it waits
-  on, the first of these that holds: the user's answer, and to what; to be
+  on, the first of these that holds: the user's ruling on what changed while
+  a session worked, with the question again (REQ-FLOW-006); the user's
+  answer, and to what; to be
   inducted; held up, with the vector, the checks that said no and where what
   they found is kept; in build, with the vector of the last step; to be
-  merged. The first two are read from the ticket: a vector's work that its
+  merged. The first is read, where no run holds the ticket, from the
+  identities kept from the session's start and the workspace as it is
+  (REQ-ALG-008). The next two are read from
+  the ticket: a vector's work that its
   checklist shows delivered for the user's decision, with no answer of the
   user after it, and whether a confirmation in it stands (REQ-ALG-004). The
   rest are read from the event log: how the last run on the ticket ended, and
@@ -480,12 +529,12 @@ Laws:
 
 - It starts no session and changes nothing in the workspace.
 - It runs no check and keeps nothing. It works out what it gives, when asked,
-  from the board, the tickets, git and the event log, and from no other
-  record.
+  from the board, the tickets, git, the identities kept from a session's
+  start and the event log, and from no other record.
 - Without an event log it gives what the board, the tickets and git give, and
   says the log was not found. For an active ticket that waits on neither the
-  user's answer nor its induction, it then says that a run finds what it
-  waits on.
+  user's ruling, the user's answer nor its induction, it then says that a run
+  finds what it waits on.
 
 Acceptance:
 
@@ -509,10 +558,13 @@ Acceptance:
 - Inside a larger repository, a file changed outside the workspace's folder,
   on main or on a ticket's branch, is named for no ticket and adds to no
   count of lines.
+- A run ends waiting for the user's ruling on what changed while a session
+  worked: it gives that the ticket waits on that ruling, and the same
+  question, file by file.
 
 From: product definition, "Show" and "What happened is recovered from these
 three"; intent, outcome 5; the user, in tickets 261122-232152-1198,
-261123-001543-eae1 and 261123-021212-4e94.
+261123-001543-eae1, 261123-021212-4e94 and 261124-001024-40f8.
 
 ### REQ-ALG-013 `collides : {branch, main, graph} → assets`
 

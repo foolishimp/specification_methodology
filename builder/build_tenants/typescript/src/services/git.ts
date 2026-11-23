@@ -14,7 +14,7 @@ import * as Context from "effect/Context"
 import * as Effect from "effect/Effect"
 import * as Layer from "effect/Layer"
 import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner"
-import { filesOf, identitiesOf, identityOfText, textAt, textOf, underCommit, type Identities, type IdentityMap } from "../kit/content_addressing.js"
+import { filesOf, identitiesOf, identityOfText, textAt, textOf, treeDifference, underCommit, type Identities, type IdentityMap } from "../kit/content_addressing.js"
 import * as Lines from "../kit/three_way_merge.js"
 
 /** Git could not do what the framework asked, and why. */
@@ -30,6 +30,12 @@ export type Committed = Lines.Committed
 export class Git extends Context.Service<Git, {
   /** The identity of a whole folder, of each file and folder at `places` and of the folder beside the places `apart`, from git's index of identities at `index`, which follows what changed; `fresh` where there is none there yet (C1). */
   readonly identities: (folder: string, index: string, places: readonly string[], fresh: boolean, apart?: readonly string[]) => Effect.Effect<Identities, GitRefused>
+  /** The identity at `from` and at `to` of each path whose identity differs between two identities of the folder; none where git no longer holds `from` (C1, D226). */
+  readonly treeDifference: (folder: string, from: string, to: string) => Effect.Effect<{ readonly start: IdentityMap; readonly end: IdentityMap } | undefined, GitRefused>
+  /** Each branch, tag and the stash, by its full name, with the commit it is on (C13, D228). */
+  readonly refs: (folder: string) => Effect.Effect<ReadonlyMap<string, string>, GitRefused>
+  /** What git lists as changed or untracked under the repository's top, outside `within`, by path from the top (C13, D228). */
+  readonly outside: (top: string, within: string) => Effect.Effect<readonly string[], GitRefused>
   /** The files git holds in the folder or does not ignore there. */
   readonly files: (folder: string) => Effect.Effect<readonly string[], GitRefused>
   readonly identityOfText: (folder: string, text: string) => Effect.Effect<string, GitRefused>
@@ -51,6 +57,8 @@ export class Git extends Context.Service<Git, {
   readonly tipOf: (folder: string, name: string) => Effect.Effect<string | undefined, GitRefused>
   /** Commits what the folder holds, or only `paths`, on the line named `line`, staging where it must in an index of the commit's own at `index`, in a place git ignores within the folder; none where nothing changed, and the files where git could not merge them. */
   readonly commit: (folder: string, index: string, line: string, message: string, paths?: readonly string[]) => Effect.Effect<Committed, GitRefused>
+  /** Commits on `line` the file at `path` as `text` gives it, and nothing else the folder holds; none where the line's tip holds that text there (REQ-FLOW-006 step 3, D227). */
+  readonly commitText: (folder: string, index: string, line: string, message: string, path: string, text: string) => Effect.Effect<string | undefined, GitRefused>
   /** Puts the file at `path` as the line `from` has it in the checkout, by git. */
   readonly takeFrom: (folder: string, from: string, path: string) => Effect.Effect<void, GitRefused>
   readonly checkoutOf: (repository: string, line: string, from: string, checkout: string) => Effect.Effect<void, GitRefused>
@@ -76,6 +84,9 @@ export const gitLive: Layer.Layer<Git, never, ChildProcessSpawner.ChildProcessSp
     return Git.of({
       identities: (folder, index, places, fresh, apart) => lift(identitiesOf(folder, index, places, fresh, apart)),
       files: (folder) => lift(filesOf(folder)),
+      treeDifference: (folder, from, to) => lift(treeDifference(folder, from, to)),
+      refs: (folder) => lift(Lines.refs(folder)),
+      outside: (top, within) => lift(Lines.outside(top, within)),
       identityOfText: (folder, text) => lift(identityOfText(folder, text)),
       textOf: (folder, identity) => lift(textOf(folder, identity)),
       underCommit: (folder, commit, places) => lift(underCommit(folder, commit, places)),
@@ -87,6 +98,7 @@ export const gitLive: Layer.Layer<Git, never, ChildProcessSpawner.ChildProcessSp
       currentLine: (folder) => lift(Lines.currentLine(folder)),
       tipOf: (folder, name) => lift(Lines.tipOf(folder, name)),
       commit: (folder, index, line, message, paths) => lift(Lines.commit(folder, index, line, message, paths)),
+      commitText: (folder, index, line, message, path, text) => lift(Lines.commitText(folder, index, line, message, path, text)),
       takeFrom: (folder, from, path) => lift(Lines.takeFrom(folder, from, path)),
       checkoutOf: (repository, line, from, checkout) => lift(Lines.checkoutOf(repository, line, from, checkout)),
       merge: (folder, line, from, message, fastForward) => lift(Lines.merge(folder, line, from, message, fastForward)),

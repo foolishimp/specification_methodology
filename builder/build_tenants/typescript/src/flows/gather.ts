@@ -45,7 +45,7 @@ import { Checks, type Ran, type Site } from "../services/checks.js"
 import { Files } from "../services/files.js"
 import { Git } from "../services/git.js"
 import type { Flow, Services } from "../services/services.js"
-import { at, boardOf, checkoutOf, declarationsOf, foundPath, frameworkPlaces, laneOfTicket, LINES, LOCAL, lineOf, nodes, PLACES, placesNamedIn, placesOf, ticketLines, ticketPath, userPart, vectors, type Fault, type Workspace } from "./workspace.js"
+import { at, boardOf, checkoutOf, declarationsOf, foundPath, frameworkPlaces, laneOfTicket, LINES, linesRead, LOCAL, lineOf, nodes, PLACES, placesNamedIn, placesOf, ticketPath, userPart, vectors, type Fault, type Workspace } from "./workspace.js"
 
 /** One checkout: main's, or a ticket's with its ticket. */
 export interface Here {
@@ -80,10 +80,10 @@ export const hereOf = (ws: Workspace, ticket: string): Flow<Here> => {
  * each file and folder at `places`, and of the checkout beside the places
  * `aside`. Files git ignores are no part of them (REQ-ALG-001).
  */
-export const identitiesIn = (folder: string, places: readonly string[], aside?: readonly string[]): Flow<Identities, Fault> =>
+export const identitiesIn = (folder: string, places: readonly string[], aside?: readonly string[], own?: string): Flow<Identities, Fault> =>
   using(Files, (files) =>
     using(Git, (git) => {
-      const index = at(folder, PLACES.index)
+      const index = at(folder, own ?? PLACES.index)
       return decide(files.exists(index), (there): Flow<Identities, Fault> =>
         decide(there ? end(undefined) : files.makeFolder(at(folder, LOCAL)), () => git.identities(folder, index, places, !there, aside)))
     }))
@@ -152,7 +152,7 @@ const ticketOf = (ws: Workspace, here: Here, now: Now, fields: ReadonlyMap<strin
 export const givenOn = (ws: Workspace, here: Here): Flow<Snapshot, Fault> =>
   decide(assetsNow(ws, here), (now): Flow<Snapshot, Fault> => {
     const written = now.written ?? ""
-    return end({ identities: now.identities, ticket: ticketOf(ws, here, now, fieldsOf(written), ticketLines(written)), vectors: new Map() })
+    return decide(linesRead(here.folder, written), (lines) => end({ identities: now.identities, ticket: ticketOf(ws, here, now, fieldsOf(written), lines), vectors: new Map() }))
   })
 
 /** What a record under a commit stands for, by key, in the form a reading gives now (D203). */
@@ -240,7 +240,7 @@ const resolutionsOf = (ws: Workspace, here: Here, lines: readonly TicketLine[]):
         const name = names[i]
         if (name === undefined || !missing(found)) return end({ leave: found })
         const path = ticketPath("done", name)
-        return decide(files.read(at(here.folder, path)), (written) => end({ again: { i: i + 1, found: written === undefined ? found : lastIn(ticketLines(written), name, path, found, false) } }))
+        return decide(files.read(at(here.folder, path)), (written) => decide(linesRead(here.folder, written ?? ""), (read) => end({ again: { i: i + 1, found: written === undefined ? found : lastIn(read, name, path, found, false) } })))
       }, { rounds: names.length + 1, leave: (st) => st.found }))
     return decide(fromDone, (found) => {
       const commits = [...new Map([...found.values()].map((f) => [`${f.l.commit} ${f.ticket}`, f] as const)).values()]
@@ -284,11 +284,10 @@ export const gather = (ws: Workspace, here: Here, stepping?: string): Flow<Snaps
     using(Checks, (checks) =>
       using(Git, (git) =>
         // The branch's ticket lies apart too: the framework adds its lines there between readings, which reopen nothing and run no check again (D202).
-        decide(assetsNow(ws, here, asideOf(ws, here)), (now): Flow<Snapshot, Fault> => {
+        decide(assetsNow(ws, here, asideOf(ws, here)), (now): Flow<Snapshot, Fault> => decide(linesRead(here.folder, now.written ?? ""), (lines): Flow<Snapshot, Fault> => {
           const { tree, identities } = now
           const written = now.written ?? ""
           const fields = fieldsOf(written)
-          const lines = ticketLines(written)
           const first = ws.graph.graph.vectors.find((v) => v.first === true)
           const ticket = ticketOf(ws, here, now, fields, lines)
           const bare: Snapshot = { identities, ticket, vectors: new Map() }
@@ -339,4 +338,4 @@ export const gather = (ws: Workspace, here: Here, stepping?: string): Flow<Snaps
                 }))
               })))
           })
-        }))))
+        })))))

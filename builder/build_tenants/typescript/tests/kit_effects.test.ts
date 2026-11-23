@@ -18,7 +18,7 @@ import { afterAll, describe, expect, it } from "vitest"
 import { append, exists, fold } from "../src/kit/append_only_log.js"
 import { identitiesOf, sha256Of } from "../src/kit/content_addressing.js"
 import { createIfAbsent } from "../src/kit/create_if_absent.js"
-import { held, holding } from "../src/kit/exclusive_hold.js"
+import { held, holding, keeping, left } from "../src/kit/exclusive_hold.js"
 import { supervise } from "../src/kit/supervised_child.js"
 import * as Lines from "../src/kit/three_way_merge.js"
 
@@ -276,6 +276,19 @@ describe("C11 exclusive hold", () => {
     writeFileSync(file, "999999999\n")
     expect(await on(held([file]))).toEqual([])
     expect(await on(holding(file, Effect.succeed("taken")))).toEqual({ done: "taken" })
+  })
+  it("`keeping` takes a hold whose holder has ended and leaves it so, naming the same process and its start; `holding` leaves it free (D232)", async () => {
+    const file = join(folder(), "kept")
+    writeFileSync(file, "999999999 Mon Nov 23 10:00:00 2026\n")
+    const before = await on(left(file))
+    expect(before).toEqual({ pid: 999999999, since: "20261123100000" })
+    expect(await on(keeping(file, Effect.succeed("taken")))).toEqual({ done: "taken" })
+    expect(await on(left(file))).toEqual(before)
+    expect(await on(holding(file, Effect.succeed("taken")))).toEqual({ done: "taken" })
+    expect(await on(left(file))).toBeUndefined()
+    // A free hold is left free.
+    expect(await on(keeping(file, Effect.succeed("again")))).toEqual({ done: "again" })
+    expect(await on(left(file))).toBeUndefined()
   })
 })
 

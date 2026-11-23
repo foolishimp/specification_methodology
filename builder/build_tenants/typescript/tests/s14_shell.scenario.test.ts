@@ -30,12 +30,12 @@ afterAll(() => {
   clean()
 })
 
-/** A governed product set up, its ticket written, and the script named as the agent. */
-async function before(): Promise<{ readonly ws: Workspace; readonly agent: Agent; readonly ticket: string }> {
+/** A governed product set up, its ticket written, and the script named as the agent; with `watched`, what the further process writes is compared as any file (S14). */
+async function before(watched = false): Promise<{ readonly ws: Workspace; readonly agent: Agent; readonly ticket: string }> {
   const ws = new Workspace(cli)
   await ws.setup()
   const ticket = /The ticket (\S+) is written/.exec((await ws.ticket(S1_TICKET)).out)?.[1] ?? ""
-  const agent = scriptAgent(ws)
+  const agent = scriptAgent(ws, !watched)
   agents.push(agent)
   return { ws, agent, ticket }
 }
@@ -87,9 +87,13 @@ describe("S14 cases 8 to 10: the further process is a shell", () => {
   }, 120_000)
 
   it("case 9: the script returns and leaves the shell behind in its own process group; the framework knows the shell by its group, ends it, counts it, and only then goes on", async () => {
-    const { ws, agent, ticket } = await before()
+    const { ws, agent, ticket } = await before(true)
     agent.does("shell-group,fail")
     const ran = await ws.run("")
+    // The run goes on past the session: it names what the shell wrote into the checkout, and judges and commits nothing of the step before the user has ruled (S14).
+    expect(ran.out).toContain(`checkouts/${ticket}/stray.txt (added, in the ticket's checkout)`)
+    expect(ran.out).toContain("waits for your ruling on what changed")
+    expect(ws.log().some((e) => e.event === "check run" || (e.event === "commit made" && String(e.why).startsWith("the result of the step")))).toBe(false)
     const log = ws.log()
     const shell = agent.further()[0] ?? -1
     expect(alive(shell), ran.out).toBe(false)
@@ -102,7 +106,7 @@ describe("S14 cases 8 to 10: the further process is a shell", () => {
   }, 120_000)
 
   it("case 10: the script returns and leaves the shell in a session of its own, working in the checkout; the framework cannot place it, ends no process, names it, and the run is cut off; nothing is committed, judged or started while it is alive; once the user ends it, a run goes on", async () => {
-    const { ws, agent, ticket } = await before()
+    const { ws, agent, ticket } = await before(true)
     agent.does("shell-place,fail")
     const first = await ws.run("")
     const shell = agent.further()[0] ?? -1
@@ -134,14 +138,24 @@ describe("S14 cases 8 to 10: the further process is a shell", () => {
     expect(answered.out).toContain("running /bin/zsh")
     expect(alive(shell)).toBe(true)
     expect(tip(ws, ticket)).toBe(from)
-    // The user ends the shell; the run they start goes on, and notes that the run was cut off.
+    // The user ends the shell; the run they start goes on: it notes that the run was cut off (REQ-FLOW-007), names what the shell wrote into the checkout, and judges and commits nothing of the step before the user has ruled (S14).
     killAll([shell])
     await until(() => !alive(shell), 30)
     const from3 = ws.log().length
     const third = await ws.run("")
-    const events = ws.log().slice(from3).map((e) => e.event)
-    expect(events, third.out).toContain("run cut off")
-    expect(events).toContain("session started")
+    expect(third.code, third.out).toBe(0)
+    expect(ws.log().slice(from3).map((e) => e.event)).toEqual(["run started", "run cut off", "user asked", "run ended"])
+    expect(third.out).toContain(`checkouts/${ticket}/stray.txt (added, in the ticket's checkout)`)
+    expect(third.out).toContain("waits for your ruling on what changed")
+    expect(ws.log().slice(from3).some((e) => e.event === "commit made" || e.event === "check run")).toBe(false)
+    expect(tip(ws, ticket)).toBe(from)
+    // After the user's yes, the next run goes on to a session, and notes the cut-off no second time.
+    await ws.answer("yes")
+    const from4 = ws.log().length
+    const fourth = await ws.run("")
+    expect(ws.log().slice(from4).map((e) => e.event), fourth.out).toContain("session started")
+    expect(ws.log().slice(from4).some((e) => e.event === "run cut off")).toBe(false)
+    expect(ws.log().filter((e) => e.event === "run cut off")).toHaveLength(1)
   }, 180_000)
 
   it("the agent is itself a shell, whose environment the system does not show, and starts a further shell in a session of its own: the framework knows the agent's own process from its start, and the further shell by its parent, and ends both on the terminate signal", async () => {

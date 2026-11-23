@@ -226,6 +226,33 @@ export const commit = (folder: string, index: string, line: string, message: str
   })
 
 /**
+ * Commits on `line` the file at `path`, from the folder, as `text` gives it,
+ * and nothing else: what the folder holds of that file or of any other is not
+ * staged (REQ-FLOW-006 step 3, D227). The commit's own index at `index` is
+ * read from the line's tip; the folder's own index then holds the file as the
+ * commit does. None where the text is what the tip holds.
+ */
+export const commitText = (folder: string, index: string, line: string, message: string, path: string, text: string): Effect.Effect<string | undefined, LineRefused, Spawner> =>
+  Effect.gen(function*() {
+    const head = yield* tipOf(folder, refOf(line))
+    if (head === undefined) return undefined
+    const staging = { GIT_INDEX_FILE: index }
+    // The path from the top of the folder's tree, where git reads it whatever folder it is started in.
+    const top = (yield* must(folder, ["rev-parse", "--show-toplevel"])).trim()
+    const prefix = yield* prefixOf(folder)
+    const full = prefix === "" ? path : `${prefix}/${path}`
+    yield* must(top, ["read-tree", head], staging)
+    const blob = (yield* must(top, ["hash-object", "-w", "--stdin"], {}, text)).trim()
+    yield* must(top, ["update-index", "--add", "--cacheinfo", `100644,${blob},${full}`], staging)
+    const tree = (yield* must(top, ["write-tree"], staging)).trim()
+    if (tree === (yield* must(top, ["rev-parse", `${head}^{tree}`])).trim()) return undefined
+    const made = (yield* must(top, ["commit-tree", tree, "-p", head, "-m", message])).trim()
+    yield* must(top, ["update-ref", "-m", `commit: ${message}`, refOf(line), made, head])
+    yield* must(top, ["update-index", "--add", "--cacheinfo", `100644,${blob},${full}`])
+    return made
+  })
+
+/**
  * The checkout of `line` at `checkout`, made by git. Where the line does not
  * yet exist it is made from the line `from`; where its checkout is there, it
  * is taken up. Where `repository` lies below the top of its repository, the
@@ -387,6 +414,18 @@ export interface Changed {
 /** The commit where `from` and the line `name` last met, git's merge base; none where they share none (REQ-FLOW-006, D211). */
 export const mergeBase = (folder: string, from: string, name: string): Effect.Effect<string | undefined, LineRefused, Spawner> =>
   git(folder, ["merge-base", from, refOf(name)]).pipe(Effect.map((r) => (r.code === 0 && r.output.trim() !== "" ? r.output.trim() : undefined)))
+
+/** Each branch, tag and the stash, by its full name, with the commit it is on (D228). */
+export const refs = (folder: string): Effect.Effect<ReadonlyMap<string, string>, LineRefused, Spawner> =>
+  must(folder, ["for-each-ref", "--format=%(refname) %(objectname)", "refs/heads", "refs/tags", "refs/stash"]).pipe(
+    Effect.map((out) => new Map(out.split("\n").filter((l) => l.includes(" ")).map((l) => [l.slice(0, l.lastIndexOf(" ")), l.slice(l.lastIndexOf(" ") + 1)] as const)))
+  )
+
+/** What git lists as changed or untracked under the repository's top, outside the folder `within`, by path from the top; it reads no file's content beyond what git's own listing does (D228). */
+export const outside = (top: string, within: string): Effect.Effect<readonly string[], LineRefused, Spawner> =>
+  must(top, ["ls-files", "-z", "--modified", "--deleted", "--others", "--exclude-standard"]).pipe(
+    Effect.map((out) => [...new Set(out.split("\0").filter((p) => p !== "" && !p.endsWith("/") && !(within !== "" && covers(within, p))))])
+  )
 
 /** The lines of work named one of `names`, or below one of them as `stdo/x` is below `stdo`, by name. */
 export const linesNamed = (folder: string, names: readonly string[]): Effect.Effect<readonly string[], LineRefused, Spawner> =>

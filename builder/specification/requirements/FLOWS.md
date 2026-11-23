@@ -12,20 +12,20 @@ REQ-FLOW-001 lists every effect a flow may have. A flow has no other.
 
 | Effect | Who | What |
 |---|---|---|
-| Write an asset | A working session | The assets its vector writes; for the first vector's session, the triage and the term in the branch's ticket. Elsewhere in the workspace it does as it needs, and it may add a ticket to the backlog |
+| Write an asset | A working session | The assets its vector writes and the `.gitignore` at the top of the ticket's checkout; for the first vector's session, the triage and the term in the branch's ticket. Anything else that differs when it is over is put to the user (REQ-ALG-008) |
 | Write a verdict | An evaluating session | Its findings and its verdict, where the vector declares |
 | Write the set-up files | The framework | What REQ-FLOW-002 lists, once. Afterwards, at the user's command, the record of the release that builds the product (REQ-FLOW-010) |
 | Start and end a session | The framework | It starts one with its brief, and ends every process it knows to be of it (below), when REQ-FLOW-003 and REQ-FLOW-005 say |
-| Write its own files | The framework | What its checks found |
-| Write its part of a ticket | The framework | In the branch's ticket: the checklist, the resolutions and the rulings (REQ-FLOW-004). It only adds to that part |
+| Write its own files | The framework | What its checks found, and the identities taken at a session's start, as identities, until the session's result is committed or ruled on (REQ-ALG-008) |
+| Write its part of a ticket | The framework | In the branch's ticket: the checklist, the resolutions, the rulings and the rulings on what changed (REQ-FLOW-004). It only adds to that part |
 | Keep what a session printed | The framework | When a session returns or fails, what it printed, or why it could not be started, as one of its own files: a file for each session, which the session's entry in the event log names |
 | Move a ticket | The framework | From lane to lane. It also writes the simplest ticket, and names a ticket |
 | Open a branch | The framework | For a ticket it pulls: a branch from main, and a checkout of that branch |
-| Commit | The framework | On a ticket's branch: the result of each step, each answer, and what a line of its part of the ticket names, before the line names it. On main: a move on the board, and what the user left uncommitted in the workspace when a run starts |
+| Commit | The framework | On a ticket's branch: the result of each step, with the files there the user said yes to (REQ-FLOW-006), each answer, and what a line of its part of the ticket names, before the line names it. On main: a move on the board, and what the user left uncommitted in the workspace when a run starts, only once it is compared (REQ-ALG-008), with the files there the user said yes to |
 | Merge | The framework | Main into a ticket's branch, and a ticket's branch into main (REQ-FLOW-008) |
 | Add to the event log | The framework | One entry (REQ-FLOW-007) |
 | Hold | The framework | While a run works on a ticket no second run takes that ticket. A run or an answer refused for a hold names the hold's file and the process the hold names |
-| Wait | The framework | The run ends as waiting for the user |
+| Wait | The framework | The run ends as waiting for the user: for an answer, or for the user's ruling on what changed while a session worked (REQ-FLOW-006) |
 | Fail | A session | It cannot be started, stops without returning, or runs longer than allowed. It may be tried again |
 
 The processes of a session are the agent's own process and every process
@@ -65,7 +65,8 @@ privileges finds it.
 
 A ticket has three parts, and each has one writer. The user's words are the
 user's. The triage and the term are the first vector's session's. The
-checklist, the resolutions and the rulings are the framework's part. The
+checklist, the resolutions, the rulings and the rulings on what changed are
+the framework's part. The
 framework writes no line of the first two, and no session writes the third
 (REQ-ALG-008). The user may change any part by hand (REQ-FLOW-004), and the
 framework reads its part as it stands.
@@ -87,6 +88,23 @@ in it, and changes none of the repository's other branches. Main that has
 moved only outside the folder has not changed for the product. A product in a
 repository of its own is the case where the folder is the repository's top.
 
+Before and after each session, the framework also notes the repository's
+branches, tags and stash, each by its name and the commit it is on, but for
+the ticket's own branch, on which a session may commit its step's work
+(REQ-ALG-008). Inside a larger repository, it also notes what git lists as
+changed or untracked outside the folder, in the checkout and in the
+repository's own folder, with each listed file's size and time of change. It
+reads the content of no file there. What differs, but for what the framework
+itself did in that time, the run names in its words, saying that it changed
+while the session worked. Where more things differ outside the workspace's
+folder or among the branches, tags and stash than REQ-PARAM-001 lets a run
+name, the run names that many and says how many there are. None of it holds
+the ticket: other work goes on in the repository, and the framework commits
+nothing outside the folder. The note is held by the run alone, in no file:
+after a run cut off while its session worked, the next run says that it
+cannot tell what changed among the branches, tags and stash, nor, inside a
+larger repository, outside the workspace's folder.
+
 Laws:
 
 - The framework never reverts, resets or rewrites anything, puts no file back,
@@ -94,7 +112,8 @@ Laws:
   does with the history is theirs: the framework works from the workspace as
   it then is.
 - The framework adds to main in three ways only: a move on the board, what the
-  user changed by hand in the workspace or by the command to record the
+  user changed by hand in the workspace, or said yes to (REQ-FLOW-006), or by
+  the command to record the
   release, and the merge of a ticket on whose branch `done` said yes.
 - The framework keeps nothing outside the workspace. Inside a larger
   repository, git keeps the history, the branches and the record of each
@@ -106,7 +125,9 @@ Laws:
 - Only a session uses a language model.
 - Nothing a killed run leaves behind refuses the next run, save a process of
   that run's session that is still alive after the framework has tried to end
-  it, or a process the framework cannot place (REQ-FLOW-003).
+  it, a process the framework cannot place, or the ticket's checkout left on a
+  branch that is not the ticket's (REQ-FLOW-003). What changed while that
+  session worked is put to the user.
 
 Acceptance:
 
@@ -129,11 +150,18 @@ Acceptance:
   ticket. No other file of the framework's holds one, or the content
   identities one was given on, and no file holds a record of a run's reading
   of a ticket or a question.
+- A session changes a file outside what its step writes, in the ticket's
+  checkout or in the workspace's own folder: the framework makes no commit,
+  on the ticket's branch or on main, that holds that change before the user
+  says yes to it.
+- In a repository of its own, while a session works, a tag and a branch are
+  made and main is moved by a commit that changes no file: the run names the
+  three and asks nothing on them.
 
 From: intent, guard rails 1, 2, 4, 6 and 7; product definition, "The agent
 writes the product's assets and the framework writes its own files", the term
 "Ticket" and "There is one event log"; the user, in tickets 261123-001543-eae1,
-261123-021212-4e94 and 261123-185201-a149.
+261123-021212-4e94, 261123-185201-a149 and 261124-001024-40f8.
 
 ### REQ-FLOW-002 Set-up
 
@@ -221,8 +249,20 @@ works on one ticket, and goes on without the user until it ends.
    (REQ-FLOW-001), before anything else is done on that ticket. Where one of
    them is still alive after that, or it finds a process it cannot place that
    started after the cut-off run did, it starts nothing, and the run is
-   refused and names each such process. Then what is not yet committed on
-   main is committed.
+   refused and names each such process. Then, where a run was cut off while
+   its session worked, the run says that it cannot tell what changed among
+   the branches, tags and stash, nor, inside a larger repository, outside the
+   workspace's folder (REQ-FLOW-001), and, where that session's identities
+   are missing, that it cannot tell what that session changed. Then, before
+   anything is committed in either folder: where
+   the checkout of an active ticket that no run holds is on a branch that is
+   not the ticket's, the run names that branch and is refused, and goes no
+   further until the user has put it back; and where the framework keeps the
+   identities taken at the start of a session on such a ticket
+   (REQ-ALG-008), it compares, and where a file differs on which no yes was
+   given, the run asks the user (REQ-FLOW-006) and ends as waiting. Then,
+   where no identities from a session's start are kept, what is not yet
+   committed on main is committed.
 2. `take_up` gives the ticket. None: the run is refused, and says which holds:
    a run already works on every active ticket (REQ-FLOW-001, "Hold"), the
    limit is reached, or there is nothing to build.
@@ -238,9 +278,11 @@ A run ends in exactly one of four ways:
 
 1. the work is done: the ticket is merged, and main is what its specification
    says;
-2. it is waiting for the user's answer;
+2. it is waiting for the user's answer, or for the user's ruling on what
+   changed while a session worked;
 3. it has stopped, and states the vector and the reason: a check that could
-   not be run, a vector that could not close, a protected file that changed, a
+   not be run, a vector that could not close, the ticket's checkout found on a
+   branch that is not the ticket's, a
    file git could not merge, or a limit the user set;
 4. it was refused before any step, and states why.
 
@@ -265,16 +307,27 @@ Acceptance:
 - A run started on the workspace scenario S1 leaves starts no session and is
   refused: there is nothing to build.
 - Scenarios S2, S3 and S14 end as they should.
+- The ticket's checkout is found on a branch that is not the ticket's: the
+  run names that branch, starts nothing and commits nothing. After the user
+  has put it back, the next run goes on.
+- A run is killed while its session works: the next run says that it cannot
+  tell what changed among the branches, tags and stash. Inside a larger
+  repository, it also says that it cannot tell what changed outside the
+  workspace's folder.
 
 From: product definition, "Build" and "Resume"; intent, guard rail 1 and
-outcomes 1 and 4; the user, in ticket 261123-185201-a149.
+outcomes 1 and 4; the user, in tickets 261123-185201-a149 and
+261124-001024-40f8.
 
 ### REQ-FLOW-004 A ticket
 
 A ticket is a work order: it says how the workspace is to be amended. The user
 writes one in their own words, as a file in the backlog, on main. The three
 ticket lanes are a board: backlog, active and done. The framework pulls from
-the backlog, and never chooses what is put there.
+the backlog, and never chooses what is put there. A ticket that appears in a
+lane while a session works, other than by the product's command, is named to
+the user with what changed then (REQ-ALG-008), and is not taken up as the
+user's words until the user has ruled on it.
 
 1. **Pull.** The framework moves the ticket to the active lane on main, and
    opens a branch for it, or takes up the branch it already has. All work on
@@ -318,8 +371,16 @@ As the work goes on, the framework adds to the ticket, in its part
   holds the user's reason.
 - **The rulings**: each ruling the user gives with an answer
   (REQ-FLOW-006). A ruling binds every later session of the ticket.
+- **The rulings on what changed**: each yes or no the user gives on what
+  changed while a session worked (REQ-FLOW-006), at the vector of that
+  session's step. A yes names each file it was given on by its path, with the
+  content identity the file then had. Such a ruling is no resolution and
+  binds no session.
 
-Where what a line names is not yet committed, the framework commits it first.
+Where what a line names is not yet committed, the framework commits it first;
+the files a ruling on what changed names are the exception: they are
+committed with the step, and those of the workspace's own folder on main when
+a run next starts (REQ-FLOW-001).
 The ticket names each finding, each difference and what a session printed by
 its path, and holds none of them: the detail is in git. A session starts from
 the ticket. Its brief names the ticket, and the rulings in it as binding on
@@ -372,6 +433,8 @@ Laws:
 - Under a graph that declares no first vector for a ticket, only the simplest
   ticket is taken up, and the framework says so.
 - The framework is never given a list of what changed.
+- A line of the framework's part that changed while a session worked is never
+  read as the user's answer, whatever the user rules on what changed.
 
 Acceptance:
 
@@ -389,9 +452,17 @@ Acceptance:
   difference and no line a session printed.
 - The framework adds lines to its part of a confirmed ticket: the
   confirmation still stands, and the user is not asked to confirm it again.
+- A session adds a ticket to the backlog: the run names it as added and
+  waits for the user's ruling, and no run takes it up before the user has
+  ruled.
+- A session writes lines of the framework's part into the ticket, one of them
+  a yes of the user: the run names the ticket and waits for the user's
+  ruling. After the user's yes, that line is not read as the user's answer,
+  and the user is asked at its vector when the run reaches it.
 
 From: product definition, "Ask" and the term "Ticket"; the user, in tickets
-261122-232152-1198, 261123-021212-4e94 and 261123-100659-a0d5.
+261122-232152-1198, 261123-021212-4e94, 261123-100659-a0d5 and
+261124-001024-40f8.
 
 ### REQ-FLOW-005 A step
 
@@ -411,20 +482,31 @@ One attempt at one vector.
    It is a new session, of the agent the settings file names for this vector.
    Where the vector's graph function is not a single session, its inner terms
    are run in its place: `next` is asked among them until none is open.
-3. On its return, `trespass` is asked. Any file returned: the step does not
-   close, and the run ends as stopped, naming the files. The framework puts
-   nothing back. The next run goes on from the workspace as it is.
+3. When the session is over (below), however it ended, the framework looks
+   at the ticket's checkout: where it is on a branch that is not the
+   ticket's, the run names that branch and ends as stopped, and goes no
+   further on the ticket until the user has put it back. Then `trespass` is
+   asked. Where it returns any file, the run asks the user to rule on what
+   changed (REQ-FLOW-006) and ends as waiting. The framework puts nothing
+   back. The run also names what differs among the branches, tags and stash
+   and, inside a larger repository, outside the workspace's folder
+   (REQ-FLOW-001), which does not hold the ticket.
 4. Where the vector declares an evaluation, its asset is there and every
    check of the assets it writes says yes, it is made in a new session, of
    the agent the settings file names for it, with its `brief`. Its verdict says yes, no, or that it cannot judge, with why in
-   its findings. On its return `trespass` is asked, as in step 3. The
+   its findings. When that session is over, the checkout is looked at and
+   `trespass` asked, as in step 3. Where `trespass` returns any file, the
+   verdict is not read: after the user's ruling, the evaluation is made again
+   by a new session. Otherwise the
    framework reads the verdict. A yes or a no it adds to the ticket as the
    evaluation's resolution, with the commit that holds what it was given on
    (REQ-FLOW-004). A verdict that it cannot judge is no resolution.
 5. `passes` is asked, and the framework writes what the checks found.
 6. Where the vector declares a decision by the user, no answer stands and
    every other check passes, the user is asked (REQ-FLOW-006).
-7. The result of the step is committed, whether or not the vector closed, and
+7. The result of the step is committed, whether or not the vector closed,
+   with the files the user said yes to, and not while the user's ruling on
+   what changed is awaited; and
    the framework adds to the event log.
 
 Where the step does not close:
@@ -463,6 +545,10 @@ Laws:
 - While a process the framework knows to be of a session on a ticket is
   alive, or one it cannot place, the framework starts no session on that
   ticket, judges nothing on it and commits nothing on it.
+- Until the user has ruled on what changed while a session worked
+  (REQ-FLOW-006), the framework judges nothing on the ticket, commits nothing
+  on it, starts no session on it and merges nothing: it reads no verdict, runs
+  no check and does not commit what the step itself wrote.
 - Nothing passes from one session to the next except the workspace.
 - A session works in the ticket's checkout itself, reached by its URI, never
   in a copy of it. The framework sets no limit on how a session reaches it.
@@ -489,7 +575,13 @@ Acceptance:
   ends as stopped.
 - With no limit set on the run, an agent that cannot be started: the run ends
   as stopped at its second failure.
-- An evaluating session that changes the asset it judges stops the run.
+- An evaluating session that changes the asset it judges: the run names the
+  asset's files, reads no verdict and waits for the user's ruling. After it,
+  the evaluation is made again by a new session.
+- An evaluating session adds a line to a file that is part of no asset, such
+  as the agent instruction file: the run names that file and waits for the
+  user's ruling, and nothing of the step is committed or merged before the
+  user has ruled.
 - A working session writes nothing and prints what change it needs. No
   evaluating session is started, and the run that stops names where what it
   printed is kept.
@@ -506,7 +598,7 @@ Acceptance:
 
 From: product definition, the terms "Step", "Session" and "Evaluation", and
 "Change"; intent, guard rails 1, 2, 3 and 7; the user, in tickets
-261123-100659-a0d5 and 261123-185201-a149.
+261123-100659-a0d5, 261123-185201-a149 and 261124-001024-40f8.
 
 ### REQ-FLOW-006 A question and its answer
 
@@ -518,24 +610,42 @@ From: product definition, the terms "Step", "Session" and "Evaluation", and
    says that every other file is as it was; where main holds none of a node,
    it says that the node is new. It is given in the run's ending, and `stands` gives what is
    asked (REQ-ALG-012). No file holds it.
+   The question on what changed while a session worked (REQ-ALG-008) names
+   each file by its path, with its folder and whether it was added, changed
+   or removed. It says that each changed while the session worked and that
+   it may have been the session or the user, and never that the session
+   changed it. It says what each answer means. A yes: each file that then
+   differs stands as it then is; the framework commits them with the step,
+   and whatever rests on them is judged or accepted again, as after any
+   change by hand. A no: the user puts back what is not to stand. The
+   framework puts nothing back, in either case. The next run compares again,
+   and asks again while a file differs on which no yes was given.
 2. The user answers with the product's command for that, and starts a run
    again. With the answer, the user may give a ruling.
 3. The framework adds the answer to the ticket as the user's resolution, with
    the ruling where there is one, and commits it (REQ-FLOW-004). The answer is
    for the vector whose work the checklist shows delivered for the user's
    decision with no answer of the user after it, and it is given on the
-   commit that delivery names.
+   commit that delivery names. Where a file differs from the identities kept
+   from a session's start on which no yes was given, the answer is instead
+   the user's ruling on what changed: it is for that session's step, and a
+   yes is given on each file that then differs, as it then is. The framework
+   adds it to the ticket as a ruling on what changed and commits that line,
+   and nothing it is given on.
 
 Laws:
 
 - The answer runs no check, and reads neither the event log nor any record
-  but the ticket and the hold. While a run holds the ticket (REQ-FLOW-001,
+  but the ticket, the hold and the identities kept from a session's start.
+  While a run holds the ticket (REQ-FLOW-001,
   "Hold"), the answer is refused. It is refused too while a process the
   framework knows to be of a session on the ticket is alive, or one it cannot
   place: the answer looks as the start of a run does (REQ-FLOW-003, step 1),
-  ends no process, and names each one it finds. Where the ticket shows nothing delivered for an answer, or
+  ends no process, and names each one it finds. Where no file differs on
+  which a ruling on what changed is wanted, the answer is for a delivery. It
+  is then refused where the ticket shows nothing delivered for an answer, or
   the content the answer would stand for (REQ-ALG-004) differs now from that
-  commit's, the answer is refused, and says that a run asks again.
+  commit's, and says that a run asks again.
 - When that content changes, the answer no longer stands, and the user is
   asked again.
 - An answer of no comes with the user's reason, and the brief of the next
@@ -558,10 +668,21 @@ Acceptance:
   on the requirements says of that file that 1 line changed and 99 remain as
   they were, and that every other file is as it was. In scenario S1, the
   question on the specification says that each of its nodes is new.
+- While a session works, the user changes a file outside what the step
+  writes: the run names it in words that say it changed while the session
+  worked and that it may have been the session or the user, and waits for
+  the user's ruling.
+- The user says yes to what changed and starts a run: the run commits each
+  file named, as it was at the yes, in the folder it is in, asks nothing more
+  on them, and judges or asks again on what rests on them, as after a change
+  by hand.
+- The user says no, puts one file back and leaves another as it is: the next
+  run commits nothing on the ticket, names the other alone and waits again.
 
 From: product definition, the term "User" and the term "Ticket"; intent,
-purpose and guard rails 1, 3 and 4; the user, in tickets 261120-9636,
-261123-021212-4e94, 261123-100659-a0d5 and 261123-185201-a149.
+purpose and guard rails 1, 2, 3 and 4; the user, in tickets 261120-9636,
+261123-021212-4e94, 261123-100659-a0d5, 261123-185201-a149 and
+261124-001024-40f8.
 
 ### REQ-FLOW-007 The event log
 
@@ -587,7 +708,9 @@ it, whichever ticket it works on. The framework adds an entry for:
 - a check run, by name, with whether it passed, said no or could not be run,
   and how long it took;
 - a verdict read, with what it says and where its findings are;
-- a vector closed or left open; the user asked;
+- a vector closed or left open; the user asked; the user asked on what
+  changed while a session worked, with how many files were named, and not
+  which;
 - an answer written, with what it says, the ticket that holds it and, for a
   no, that the reason is there;
 - a commit made, with the commit and what it holds: the result of a step, by
@@ -626,10 +749,12 @@ Acceptance:
   ended processes of the session, with how many.
 - After any number of runs, the earlier content of the log is unchanged at the
   start of the later log.
+- After scenario S7, the log holds that the user was asked on what changed,
+  with how many files were named, and names none of them.
 
 From: intent, model and guard rails 5 and 6; product definition, "There is
 one event log" and "the log lacks an event or a detail"; the user, in tickets
-261123-021212-4e94 and 261123-185201-a149.
+261123-021212-4e94, 261123-185201-a149 and 261124-001024-40f8.
 
 ### REQ-FLOW-008 Merging a ticket's work
 

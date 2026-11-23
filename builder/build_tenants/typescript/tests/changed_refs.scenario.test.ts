@@ -1,0 +1,192 @@
+/**
+ * What changed among the branches, tags and stash and outside the workspace's
+ * folder while a session worked, and a checkout found on a branch that is not
+ * the ticket's (findings G-9 and R-12; D228, D231). Every session is started
+ * by the agent's command as a process of its own: the fixture agent.
+ *
+ * - In a repository of its own: while the induction's session works, a tag
+ *   and a branch are made and main is moved by a commit that changes no file;
+ *   the user then switches the checkout to another branch and starts a run,
+ *   puts it back, answers, and the specification's session switches it again.
+ * - The cut at twenty: while a session works, 25 tags are made.
+ * - S13: inside a larger repository, while the induction's session works, the
+ *   user commits a file outside the folder on main, changes a second, makes a
+ *   tag and a branch, and stashes a change to a third; while the
+ *   specification's session works, switches the checkout to that branch;
+ *   then a run is killed while the build's session works.
+ *
+ * @uses C14 C5 C6
+ * @is REQ-VERIFY-002 REQ-FLOW-001 REQ-FLOW-003 REQ-FLOW-005 REQ-PARAM-001
+ */
+import { execFileSync } from "node:child_process"
+import { mkdirSync, writeFileSync } from "node:fs"
+import { join } from "node:path"
+import { afterAll, beforeAll, describe, expect, it } from "vitest"
+import { fixtureAgent, type Fixed } from "./script_agent.js"
+import { build, clean, S1_FIXTURES, S1_TICKET, until, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
+
+const USER = ["-c", "user.name=User", "-c", "user.email=user@example.com"]
+
+interface Case {
+  readonly ws: Workspace
+  readonly agent: Fixed
+  readonly ticket: string
+}
+
+async function begun(ws: Workspace): Promise<Case> {
+  await ws.setup()
+  const agent = fixtureAgent(ws, S1_FIXTURES)
+  const ticket = /The ticket (\S+) is written/.exec((await ws.ticket(S1_TICKET)).out)?.[1] ?? ""
+  return { ws, agent, ticket }
+}
+
+const tips = (c: Case): string => c.ws.git(["rev-parse", "main", `stdo/${c.ticket}`])
+const inCheckout = (c: Case, args: readonly string[]): string => execFileSync("git", ["-C", c.ws.checkout(c.ticket), ...args], { encoding: "utf8", env: c.ws.env })
+
+let own: { c: Case; first: Said; refused: Said; tipsBefore: string; tipsRefused: string; refusedLog: readonly LogEntry[]; switched: Said; switchedLog: readonly LogEntry[]; after: Said }
+let many: Said
+let inside: { c: Case; top: string; first: Said; switched: Said; after: Said; cut: Said }
+
+beforeAll(async () => {
+  const cli = build()
+  await Promise.all([
+    (async () => {
+      const c = await begun(new Workspace(cli))
+      c.agent.does("induct-ticket.work", `git -C "$ROOT" tag a-tag-made-while-it-worked\ngit -C "$ROOT" branch a-branch-made-while-it-worked\ngit -C "$ROOT" ${USER.join(" ")} commit -q --allow-empty -m "a commit that changes no file"\n`)
+      const first = await c.ws.run("")
+      inCheckout(c, ["switch", "-q", "-c", "a-branch-of-the-user"])
+      const tipsBefore = tips(c)
+      const from = c.ws.log().length
+      const refused = await c.ws.run("")
+      const tipsRefused = tips(c)
+      const refusedLog = c.ws.log().slice(from)
+      inCheckout(c, ["switch", "-q", `stdo/${c.ticket}`])
+      await c.ws.answer("yes")
+      c.agent.does("write-specification.work", "git switch -q -c switched-while-it-worked\n")
+      const from2 = c.ws.log().length
+      const switched = await c.ws.run("")
+      const switchedLog = c.ws.log().slice(from2)
+      inCheckout(c, ["switch", "-q", `stdo/${c.ticket}`])
+      const after = await c.ws.run("")
+      own = { c, first, refused, tipsBefore, tipsRefused, refusedLog, switched, switchedLog, after }
+    })(),
+    (async () => {
+      const c = await begun(new Workspace(cli))
+      c.agent.does("induct-ticket.work", `for i in $(seq 1 25); do git -C "$ROOT" tag "tag-$i"; done\n`)
+      many = await c.ws.run("")
+    })(),
+    (async () => {
+      const ws = new Workspace(cli, undefined, ["apps", "product"])
+      const top = ws.top
+      const git = (args: readonly string[]): string => execFileSync("git", ["-C", top, ...args], { encoding: "utf8", env: ws.env })
+      git(["init", "-q", "-b", "main"])
+      for (const f of ["a.txt", "b.txt", "c.txt"]) write(join(top, f), `${f}\n`)
+      mkdirSync(ws.root, { recursive: true })
+      git(["add", "-A"])
+      git([...USER, "commit", "-q", "-m", "the repository's own files"])
+      const c = await begun(ws)
+      c.agent.gate("induct-ticket.work")
+      const running = ws.start(["run", ws.root])
+      await until(() => c.agent.waiting("induct-ticket.work"), 60)
+      writeFileSync(join(top, "a.txt"), "a, committed by the user\n")
+      git([...USER, "commit", "-q", "-m", "the user's commit outside the folder", "--", "a.txt"])
+      writeFileSync(join(top, "b.txt"), "b, left uncommitted\n")
+      git(["tag", "the-users-tag"])
+      git(["branch", "the-users-branch", `stdo/${c.ticket}`])
+      writeFileSync(join(top, "c.txt"), "c, stashed\n")
+      git(["stash", "push", "-q", "--", "c.txt"])
+      c.agent.open("induct-ticket.work")
+      const first = await running.ended
+      await ws.answer("yes")
+      c.agent.gate("write-specification.work")
+      const again = ws.start(["run", ws.root])
+      await until(() => c.agent.waiting("write-specification.work"), 60)
+      execFileSync("git", ["-C", ws.path(".stdo-builder", "local", "checkouts", c.ticket), "switch", "-q", "the-users-branch"], { env: ws.env })
+      c.agent.open("write-specification.work")
+      const switched = await again.ended
+      execFileSync("git", ["-C", ws.path(".stdo-builder", "local", "checkouts", c.ticket), "switch", "-q", `stdo/${c.ticket}`], { env: ws.env })
+      const after = await ws.run("")
+      await ws.answer("yes")
+      c.agent.gate("write-build.work")
+      const killed = ws.start(["run", ws.root])
+      await until(() => c.agent.waiting("write-build.work"), 60)
+      killed.kill()
+      await killed.ended
+      c.agent.open("write-build.work")
+      const cut = await ws.run("")
+      inside = { c, top, first, switched, after, cut }
+    })()
+  ])
+}, 600_000)
+
+afterAll(clean)
+
+describe("in a repository of its own (REQ-FLOW-001, G-9)", () => {
+  it("a tag and a branch made and main moved by a commit that changes no file while a session works: the run names the three and asks nothing on them", () => {
+    const { first } = own
+    expect(first.code, first.out).toBe(0)
+    expect(first.out).toContain("a-tag-made-while-it-worked (added)")
+    expect(first.out).toContain("a-branch-made-while-it-worked (added)")
+    expect(first.out).toContain("main (changed)")
+    expect(first.out).toContain("it may have been the session or you")
+    expect(first.out).toContain("waits for your answer on induct-ticket")
+    expect(first.out).not.toContain("waits for your ruling")
+  })
+
+  it("the checkout found on a branch that is not the ticket's: the run names that branch, starts nothing and commits nothing (REQ-FLOW-003)", () => {
+    const { refused } = own
+    expect(refused.code, refused.out).toBe(2)
+    expect(refused.out).toContain("a-branch-of-the-user")
+    expect(own.tipsRefused).toBe(own.tipsBefore)
+    expect(own.refusedLog.some((e) => e.event === "session started" || e.event === "commit made")).toBe(false)
+  })
+
+  it("the checkout switched to another branch while a session works: the run names it and stops, and commits nothing of the step (REQ-FLOW-005 step 3)", () => {
+    const { switched, switchedLog } = own
+    expect(switched.code, switched.out).toBe(1)
+    expect(switched.out).toContain("switched-while-it-worked")
+    const started = switchedLog.findIndex((e) => e.event === "session started")
+    expect(switchedLog.slice(started).some((e) => e.event === "commit made" || e.event === "check run")).toBe(false)
+  })
+
+  it("once the user has put it back, the next run goes on", () => {
+    expect(own.after.code, own.after.out).toBe(0)
+    expect(own.after.out).toContain("waits for your answer on write-specification")
+  })
+})
+
+describe("more than twenty things differ (REQ-PARAM-001, REQ-FLOW-001)", () => {
+  it("twenty are named, with how many there are", () => {
+    expect(many.code, many.out).toBe(0)
+    expect(many.out).toContain("20 named of 25")
+    expect(many.out.match(/tag-\d+ \(added\)/g)).toHaveLength(20)
+  })
+})
+
+describe("S13 inside a larger repository (R-12, G-9)", () => {
+  it("main's move, the second file, the tag, the branch and the stash are named as changed while the session worked, and nothing is asked on them", () => {
+    const { first } = inside
+    expect(first.code, first.out).toBe(0)
+    for (const named of ["main (changed)", "b.txt outside the workspace's folder", "the-users-tag (added)", "the-users-branch (added)", "the stash (added)"]) expect(first.out).toContain(named)
+    expect(first.out).toContain("waits for your answer on induct-ticket")
+    expect(first.out).not.toContain("waits for your ruling")
+  })
+
+  it("the checkout switched to the user's branch while a session works: the run names it and goes no further; the next run, the checkout put back, goes on", () => {
+    expect(inside.switched.code, inside.switched.out).toBe(1)
+    expect(inside.switched.out).toContain("the-users-branch")
+    expect(inside.after.code, inside.after.out).toBe(0)
+    expect(inside.after.out).toContain("waits for your answer on write-specification")
+  })
+
+  it("the files outside the folder are as the user left them: the committed one on main, the second uncommitted, the third's change in the stash", () => {
+    const git = (args: readonly string[]): string => execFileSync("git", ["-C", inside.top, ...args], { encoding: "utf8" })
+    expect(git(["show", "main:a.txt"])).toBe("a, committed by the user\n")
+    expect(git(["status", "--porcelain", "--", "b.txt"]).trim()).toBe("M b.txt")
+    expect(git(["stash", "list"]).trim().split("\n")).toHaveLength(1)
+  })
+
+  it("after a run killed while its session worked, the next run says it cannot tell what changed among the branches, tags and stash, nor outside the workspace's folder (REQ-FLOW-003)", () => {
+    expect(inside.cut.out).toContain("cannot tell what changed then among the repository's branches, tags and stash, nor outside the workspace's folder")
+  })
+})

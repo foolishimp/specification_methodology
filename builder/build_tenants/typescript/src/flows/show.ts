@@ -26,12 +26,14 @@ import { hereOf, onCommit } from "./gather.js"
 import { linesChanged, questionFor } from "./question.js"
 import type { Reason } from "../algorithms/well_formed.js"
 import { decide, each, end, using } from "../kit/calculus.js"
+import { Hold } from "../services/hold.js"
 import { Files } from "../services/files.js"
 import { Git } from "../services/git.js"
 import { EventLog } from "../services/log.js"
 import type { Flow } from "../services/services.js"
 import { logOf } from "./events.js"
-import { at, boardOf, checkoutOf, foundPath, lineOf, LINES, nodes, open, openWorkspace, ticketLines, userPart, vectors, type Fault, type Opened, type Workspace } from "./workspace.js"
+import { changedQuestion, compare, keptFor, SHOW_INDEX } from "./changed.js"
+import { at, boardOf, checkoutOf, foundPath, holdOf, lineOf, LINES, linesRead, nodes, open, openWorkspace, userPart, vectors, type Fault, type Opened, type Workspace } from "./workspace.js"
 
 const PREFIX = lineOf("")
 
@@ -56,7 +58,8 @@ const shownBy = (ws: Workspace, checkout: string, name: string): Flow<TicketShow
       decide(hereOf(ws, name), (here) =>
         decide(here.ticket === undefined ? end(undefined) : files.read(at(checkout, here.ticket)), (written): Flow<TicketShows | undefined, Fault> => {
           if (written === undefined || here.ticket === undefined) return end(undefined)
-          const lines = ticketLines(written)
+          const ticketPathHere = here.ticket
+          return decide(linesRead(checkout, written), (lines): Flow<TicketShows | undefined, Fault> => {
           const first = ws.graph.graph.vectors.find((v) => v.first === true)
           const names = (vector: string): readonly string[] => {
             const v = vectors(ws).find((w) => w.name === vector)
@@ -66,7 +69,7 @@ const shownBy = (ws: Workspace, checkout: string, name: string): Flow<TicketShow
           const v = delivered === undefined ? undefined : vectors(ws).find((w) => w.name === delivered.vector)
           const b = bindingOf(lines)
           const stretch = b !== undefined && v?.first === true && b.ended?.line === "delivered" ? { inducting: { enters: b.bound.enters, ends: b.bound.ends } } : {}
-          const seen: Snapshot = { identities: new Map(), ticket: { path: here.ticket, identity: "", ...stretch }, vectors: new Map() }
+          const seen: Snapshot = { identities: new Map(), ticket: { path: ticketPathHere, identity: "", ...stretch }, vectors: new Map() }
           // The lines changed are counted up to the commit the delivery names, as the run counted them (D211).
           return decide(v === undefined || delivered === undefined ? end(undefined) : linesChanged(ws, checkout, v, delivered.commit), (counted): Flow<TicketShows | undefined, Fault> => {
           const asked = v === undefined || delivered === undefined ? undefined : {
@@ -76,11 +79,17 @@ const shownBy = (ws: Workspace, checkout: string, name: string): Flow<TicketShow
             ...(delivered.when === undefined ? {} : { when: delivered.when })
           }
           const confirmation = first === undefined ? undefined : lines.findLast((l) => l.line === "resolved" && l.by === "user" && l.at === first.name)
+          // What changed while a session worked, where its identities are kept and no run holds the ticket, compared through an index of `show`'s own (REQ-ALG-012, D227).
+          return decide(using(Hold, (hold) => decide(hold.held([holdOf(ws.root, name)]), (held) => (held.length > 0 ? end(undefined) : keptFor(ws, name)))), (kept) => decide(kept === undefined ? end(undefined) : compare(ws, here, kept, SHOW_INDEX), (c): Flow<TicketShows | undefined, Fault> => {
+          const ruling = kept === undefined || c === undefined || "missing" in c || c.changed.length === 0 ? undefined : { ruling: { vector: kept.vector, question: changedQuestion(name, ws.within, kept.vector, c.changed) } }
+          if (ruling !== undefined) return end({ inducted: true, ...ruling })
           if (first === undefined || fieldsOf(written).get("simplest") === "yes") return end({ inducted: true, ...(asked === undefined ? {} : { asked }) })
           if (confirmation === undefined || confirmation.line !== "resolved" || confirmation.says !== "yes") return end({ inducted: false, ...(asked === undefined ? {} : { asked }) })
           return decide(onCommit(ws, checkout, confirmation.commit, name), (then) =>
             decide(git.identityOfText(checkout, userPart(written)), (whole) =>
               end({ inducted: then !== undefined && then.get(TICKET) === whole && then.get(declaration(first.name)) === ws.declared.get(declaration(first.name)), ...(asked === undefined ? {} : { asked }) })))
+          }))
+          })
           })
         }))))
 

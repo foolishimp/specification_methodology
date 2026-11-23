@@ -321,14 +321,35 @@ export const ticketLines = (written: string): readonly TicketLine[] =>
 export const userPart = (written: string): string => withoutField(written, FRAMEWORK)
 /** The text of the framework's lines of a ticket, as written, in order: what `trespass` compares (REQ-ALG-008). */
 export const frameworkPart = (written: string): string => valuesOf(written, FRAMEWORK).join("\n")
+/** A ticket's text with lines added to the framework's part, at its end. */
+export const withLines = (text: string, lines: readonly TicketLine[]): string =>
+  `${text}${text === "" || text.endsWith("\n") ? "" : "\n"}${lines.map((l) => `- ${FRAMEWORK}: ${lineText(l)}\n`).join("")}`
 /** Adds lines to the framework's part of the ticket at `path` in `folder`, at its end. */
 export const addLines = (folder: string, path: string, lines: readonly TicketLine[]): Flow<void, Fault> =>
   using(Files, (files) =>
-    decide(files.read(at(folder, path)), (written) => {
-      const text = written ?? ""
-      const added = lines.map((l) => `- ${FRAMEWORK}: ${lineText(l)}\n`).join("")
-      return lines.length === 0 ? end(undefined) : files.write(at(folder, path), `${text}${text === "" || text.endsWith("\n") ? "" : "\n"}${added}`)
-    }))
+    decide(files.read(at(folder, path)), (written) => (lines.length === 0 ? end(undefined) : files.write(at(folder, path), withLines(written ?? "", lines)))))
+/**
+ * The framework's lines of a ticket as the framework reads them (REQ-FLOW-004,
+ * D230): a line that a later ruling on what changed names, by its identity, as
+ * one that changed while a session worked is left out, so it is never read as
+ * the user's answer. A ruling so left out names nothing: the lines are read
+ * from the last, and only a ruling that is read leaves a line out. Git is
+ * asked the identities of the lines only where a ruling names such a line.
+ */
+export const linesRead = (folder: string, written: string): Flow<readonly TicketLine[], Fault> => {
+  const words = valuesOf(written, FRAMEWORK)
+  const read = words.map(readLine)
+  const present = (ls: readonly (TicketLine | undefined)[]): readonly TicketLine[] => ls.flatMap((l) => (l === undefined ? [] : [l]))
+  const last = read.findLastIndex((l) => l?.line === "changed" && (l.foreign ?? []).length > 0)
+  if (last < 0) return end(present(read))
+  type Kept = { readonly lines: readonly (TicketLine | undefined)[]; readonly foreign: ReadonlySet<string> }
+  return using(Git, (git) =>
+    decide(each(words.slice(0, last), (w) => git.identityOfText(folder, w)), (ids) =>
+      end(present(read.reduceRight<Kept>((k, l, i) => {
+        if (i < last && k.foreign.has(ids[i] ?? "")) return { lines: [undefined, ...k.lines], foreign: k.foreign }
+        return { lines: [l, ...k.lines], foreign: l?.line === "changed" ? new Set([...k.foreign, ...(l.foreign ?? [])]) : k.foreign }
+      }, { lines: [], foreign: new Set() }).lines))))
+}
 // ---- The workspace opened for a flow
 
 export interface Workspace {

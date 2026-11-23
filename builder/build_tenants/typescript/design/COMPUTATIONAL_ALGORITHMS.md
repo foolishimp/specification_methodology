@@ -65,7 +65,7 @@ the kit, and the rules of sections 3 and 6 hold for it as for an entry.
 | `open` | By `passes` | Plain function |
 | `next` | C3 | Plain function over `open` |
 | `brief` | C2 | Plain function |
-| `trespass` | C1, C2 | Plain function over two snapshots of the protected files |
+| `trespass` | C1, C2 | Plain function over what differs between two identities of each folder, written as trees (D226) |
 | `progress` | The measure of C9 | Plain function |
 | `take_up` | C8 | Plain function |
 | `done` | C3 | Plain function over `passes` |
@@ -127,7 +127,7 @@ application that embeds the library does not need Effect.
 
 | Parameter | Met by |
 |---|---|
-| 100,000 files in a workspace | C1 through git costs what changed. `trespass` asks git which protected files changed |
+| 100,000 files in a workspace | C1 through git costs what changed. `trespass` asks git which paths differ between two trees of each folder (`diff-tree`), which reads names and identities alone |
 | 200 vectors in a graph | C5 and C6 are each one pass, C7 one pass over what is left for each item it takes, and `well_formed` places each vector once |
 | 100,000 entries in the event log, with under a second of growth | A run only adds to the log (C10) and never reads it. `stands` reads it once |
 | The framework's own time for a step, up to 10 seconds | C4: a check is not run again on content it has already judged |

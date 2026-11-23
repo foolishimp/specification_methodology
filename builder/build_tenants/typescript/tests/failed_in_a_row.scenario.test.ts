@@ -22,7 +22,7 @@ beforeAll(async () => {
   const ws = new Workspace(build())
   await s1ToRequirements(ws, S1_FIXTURES)
   const from = ws.log().length
-  const agent = scriptAgent(ws)
+  const agent = scriptAgent(ws, true)
   write(join(agent.state, "copy"), `${join(S1_FIXTURES, "write-build", "work", "files")}\n`)
   agent.does("fail,copy,fail")
   ran = await ws.run("")

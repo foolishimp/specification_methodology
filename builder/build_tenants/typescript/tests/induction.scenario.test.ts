@@ -129,8 +129,9 @@ describe("REQ-METHOD-006 S1, inducted with the specification and then the build:
     }
     expect(lineOf(work, "- frame: ")).toBe("- frame: write-build, revision 1.")
     expect(lineOf(work, "- write: ")).toBe(`- write: ${places.get("design") ?? ""}, ${places.get("tests") ?? ""}, ${places.get("code") ?? ""} and .gitignore. Work in this folder only.`)
-    expect(lineOf(work, "- must not change: ")).toContain("specification/requirements")
-    expect(lineOf(work, "- must not change: ")).not.toContain(places.get("code") ?? "")
+    // Anything else that differs when the session is over is named to the user (REQ-ALG-007 acceptance 12).
+    expect(lineOf(work, "- what changed: ")).toContain("is named to the user, who rules on it before anything of the step is judged or committed")
+    expect(lineOf(work, "- what changed: ")).not.toContain(places.get("code") ?? "")
     expect(lineOf(judge, "- frame: ")).toBe("- frame: judge-build, revision 1.")
     expect(lineOf(judge, "- evaluation: ")).toBe("- evaluation: judge design, tests and code against requirements.")
     expect(lineOf(judge, "- findings: ")).toBe("- findings: write why at build_tenants/main/evaluations/build/findings.md.")
@@ -592,7 +593,7 @@ describe("REQ-FLOW-004, D165: the stretch is bound before its session starts and
    * The review's K1 and K3: the stretch's session writes its term, and its run is killed (K1) or the user is asked (K3); the user then adds a
    * sentence to the ticket on main and starts a run, whose session writes the triage again with a term for the whole work.
    */
-  const editedOnMain = async (kill: boolean): Promise<{ readonly said: Said; readonly log: readonly LogEntry[]; readonly packet: string; readonly text: string }> => {
+  const editedOnMain = async (kill: boolean): Promise<{ readonly said: Said; readonly log: readonly LogEntry[]; readonly packet: string; readonly text: string; readonly ruling?: Said; readonly ruled?: Said }> => {
     const ws = new Workspace(program())
     const { ticket } = await toInductionEntry(ws)
     const path = ws.checkout(ticket, ".ai-workspace", "tickets", "active", `${ticket}.md`)
@@ -606,10 +607,13 @@ describe("REQ-FLOW-004, D165: the stretch is bound before its session starts and
       await running.ended
     } else await ws.run(NESTED_FIXTURES(CHOSEN))
     appendFileSync(ws.path(".ai-workspace", "tickets", "active", `${ticket}.md`), `\n${SENTENCE}\n`)
+    // After the kill, the run compares what changed since the session started: the sentence on main is named, and the user says yes to it (REQ-FLOW-006, D227).
+    const ruling = kill ? await ws.run(NESTED_FIXTURES(CHOSEN, TRIAGE)) : undefined
+    const ruled = kill ? await ws.answer("yes") : undefined
     const from = ws.log().length
     const said = await ws.run(NESTED_FIXTURES(CHOSEN, TRIAGE))
     const packet = readFileSync(ws.checkout(ticket, ".stdo-builder", "local", "briefs", "induct-ticket.work.md"), "utf8")
-    return { said, log: ws.log().slice(from), packet, text: readFileSync(path, "utf8") }
+    return { said, log: ws.log().slice(from), packet, text: readFileSync(path, "utf8"), ...(ruling === undefined || ruled === undefined ? {} : { ruling, ruled }) }
   }
   const STRETCH = "- stretch: the run has reached the induction entry over requirements to code"
   const SENTENCE = "It prints nothing on standard error."
@@ -651,7 +655,10 @@ describe("REQ-FLOW-004, D165: the stretch is bound before its session starts and
     expect(sessionsIn(afterKill.log)).toEqual([])
   })
 
-  it("K1, D174: a run killed while the stretch's session was at work, and then the user's sentence added to the ticket on main: the next run inducts the whole ticket, bound to no stretch, keeps the sentence, and asks the user", () => {
+  it("K1, D174: a run killed while the stretch's session was at work, and then the user's sentence added to the ticket on main: the next run names the ticket on main as changed while the session worked; after the user's yes, a run inducts the whole ticket, bound to no stretch, keeps the sentence, and asks the user", () => {
+    expect(killedThenEdited.ruling?.out).toContain("waits for your ruling on what changed while the session on induct-ticket worked")
+    expect(killedThenEdited.ruling?.out).toContain("cannot tell what changed then among the repository's branches, tags and stash")
+    expect(killedThenEdited.ruled?.code, killedThenEdited.ruled?.out).toBe(0)
     expect(killedThenEdited.said.code, killedThenEdited.said.out).toBe(0)
     expect(sessionsIn(killedThenEdited.log)).toEqual(["induct-ticket work"])
     expect(killedThenEdited.packet).not.toContain("- stretch:")

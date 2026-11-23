@@ -13,7 +13,7 @@ import * as Effect from "effect/Effect"
 import type * as FileSystem from "effect/FileSystem"
 import * as Layer from "effect/Layer"
 import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner"
-import { held, holding, left, type Holder, type Left } from "../kit/exclusive_hold.js"
+import { held, holding, keeping, left, type Holder, type Left } from "../kit/exclusive_hold.js"
 import { endMarked, marked, named, type Ended, type Mark, type Sought } from "../kit/supervised_child.js"
 
 export type { Ended, Holder, Left, Mark, Sought }
@@ -27,6 +27,8 @@ export interface Alive {
 export class Hold extends Context.Service<Hold, {
   /** Runs `body` while holding `file`; where another run holds it, that run's process, where one is found. */
   readonly holding: <A, E, R>(file: string, body: Effect.Effect<A, E, R>) => Effect.Effect<{ readonly done: A } | { readonly heldBy?: Holder }, E, R>
+  /** Runs `body` while holding `file`, as `holding` does; where the hold was left by a run whose process has ended, it is left so after, so the next run still finds it (D232). */
+  readonly keeping: <A, E, R>(file: string, body: Effect.Effect<A, E, R>) => Effect.Effect<{ readonly done: A } | { readonly heldBy?: Holder }, E, R>
   /** Of the files named, those a running process holds, with that process. */
   readonly held: (files: readonly string[]) => Effect.Effect<readonly { readonly file: string; readonly by: Holder }[]>
   /** Where the hold at `file` was left by a run whose process has ended, that run, with when it started (D223). */
@@ -43,6 +45,7 @@ export const holdLive: Layer.Layer<Hold, never, FileSystem.FileSystem | ChildPro
     const context = yield* Effect.context<FileSystem.FileSystem | ChildProcessSpawner.ChildProcessSpawner>()
     return Hold.of({
       holding: (file, body) => holding(file, body).pipe(Effect.provideContext(context)),
+      keeping: (file, body) => keeping(file, body).pipe(Effect.provideContext(context)),
       held: (files) => held(files).pipe(Effect.provideContext(context)),
       left: (file) => left(file).pipe(Effect.provideContext(context)),
       alive: (sought) =>

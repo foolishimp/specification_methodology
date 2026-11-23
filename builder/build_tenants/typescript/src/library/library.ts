@@ -204,6 +204,19 @@ const endingWords = (workspace: string, e: Ending, printed: readonly string[], m
     case "done":
       return { exitCode: 0, words: [`The work on the ticket ${e.ticket} is done. It lies in the done lane and its branch is merged into main, at ${e.merged}.`, ...kept].join("\n") }
     case "waiting":
+      if (e.ruling !== undefined) {
+        return {
+          exitCode: 0,
+          words: [
+            `The run waits for your ruling on what changed while the session on ${e.vector} worked, for the ticket ${e.ticket}. Nothing of the step is judged or committed until you rule. The question is given here, and stdo-builder show gives it again:`,
+            "",
+            e.question,
+            "",
+            ...kept,
+            `Rule: stdo-builder answer ${workspace} yes, or put back what is not to stand and give stdo-builder answer ${workspace} no --reason "<why>". Then start a run again.`
+          ].join("\n")
+        }
+      }
       return {
         exitCode: 0,
         words: [
@@ -237,6 +250,7 @@ const endingWords = (workspace: string, e: Ending, printed: readonly string[], m
         held: `a run already works on every active ticket${(e.holds ?? []).map((h) => `; the hold ${h.file} names the process ${h.by === undefined ? "that holds it" : `${h.by.pid}${h.by.start === undefined ? "" : `, started ${h.by.start}`}`}`).join("")}. Wait for it to end, then start a run again.`,
         "cannot tell": `${e.fault ?? ""}. Nothing is started, and nothing is ended where the framework cannot tell. See that the process table can be read, and end the processes it names where they are of a session on the ticket, then start a run again.`,
         alive: `${e.fault ?? ""}. Nothing is started on the ticket while one of them is alive. End them, then start a run again.`,
+        branch: `${e.fault ?? ""}. Then start a run again.`,
         limit: "the limit on active tickets is reached. Finish an active ticket first.",
         nothing: `there is nothing to build. Write a ticket to change something: stdo-builder ticket ${workspace} "<what you want>".`,
         unresolved: `git could not merge ${(e.files ?? []).join(", ")} on main, and the merge is not resolved. Resolve it in the workspace's own folder and commit there, then start a run again.`,
@@ -260,7 +274,9 @@ export const run = (workspace: string, options: RunOptions = {}): Promise<Said<R
       ...(ran.logStarted ? [`The event log was not found; this run starts a new one, at ${PLACES.log}.`] : []),
       // The run kept the ending it reached; the log holds nothing of it (D75).
       ...(ran.logUnwritten === true ? [`The event log could not be written at ${PLACES.log}, so it holds nothing of how this run ended. Put that right before you start the next run.`] : []),
-      said.words
+      said.words,
+      // What changed among the branches, tags and stash, or outside the workspace's folder, while a session worked; none of it holds the ticket (D228).
+      ...(ran.noted ?? [])
     ].join("\n")
     return { exitCode: said.exitCode, words, result: ran }
   }), options)
@@ -304,7 +320,7 @@ export const answer = (workspace: string, says: "yes" | "no", options: AnswerOpt
     }
     return {
       exitCode: 0,
-      words: `Your answer, ${got.says}, to ${got.vector} is written at ${got.paths.join(", ")} and committed on the ticket's branch.\nNext: start a run again, stdo-builder run ${workspace}.`,
+      words: [...(got.said ?? []), `Your answer, ${got.says}, to ${got.vector} is written at ${got.paths.join(", ")} and committed on the ticket's branch.\nNext: start a run again, stdo-builder run ${workspace}.`].join("\n"),
       result: got
     }
   }))
@@ -314,6 +330,8 @@ export const answer = (workspace: string, says: "yes" | "no", options: AnswerOpt
 const ticketWords = (within: string) => (t: TicketStands): string => {
   const waits = t.waits === undefined
     ? ""
+    : t.waits.on === "ruling"
+    ? `, waits for your ruling on what changed while the session on ${t.waits.vector} worked`
     : t.waits.on === "answer"
     ? `, waits for your answer on ${t.waits.vector}`
     : t.waits.on === "held up"
@@ -329,7 +347,7 @@ const ticketWords = (within: string) => (t: TicketStands): string => {
   const asOf = t.waits === undefined || t.waits.on === "unknown"
     ? ""
     : `, as ${t.waits.from === "ticket" ? "the ticket shows" : "the event log shows"}${"when" in t.waits && t.waits.when !== undefined ? ` (written at ${t.waits.when})` : ""}; a run reads the workspace again`
-  const question = t.waits?.on === "answer" && t.waits.question !== undefined ? `\n  asked:\n${t.waits.question.split("\n").map((l) => `    ${l}`).join("\n")}` : ""
+  const question = (t.waits?.on === "answer" || t.waits?.on === "ruling") && t.waits.question !== undefined ? `\n  asked:\n${t.waits.question.split("\n").map((l) => `    ${l}`).join("\n")}` : ""
   const changed = t.changed.length === 0 ? "" : `\n  changed: ${t.changed.map((c) => `${c.asset} (${c.lines} lines)`).join(", ")}`
   const last = t.runs?.last === undefined ? "" : `\n  last run: ${t.runs.last.ending}, ${t.runs.last.why}`
   // What the agents reported each session cost, with its unit as the settings name it, and the sums for the ticket (D91, D102); a cost that is a number, to the cent as `stands` gives it (D195). The calls, of a session and their sum, are said to be the agent's own report, which leaves out what further agents did (REQ-ALG-012, D199).

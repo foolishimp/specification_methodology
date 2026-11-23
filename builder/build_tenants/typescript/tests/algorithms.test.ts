@@ -208,9 +208,12 @@ const adapters: Record<string, Adapter> = {
         kind: g.kind,
         places: g.places as FrameworkPlaces,
         ...(g.ticket === undefined ? {} : { ticket: g.ticket }),
-        ...(g.side === undefined ? {} : { side: g.side }),
-        start: new Map(Object.entries(g.start)),
-        end: new Map(Object.entries(g.end))
+        ...(g.start === undefined ? {} : { start: new Map(Object.entries(g.start)) }),
+        ...(g.end === undefined ? {} : { end: new Map(Object.entries(g.end)) }),
+        ...(g.mainStart === undefined ? {} : { mainStart: new Map(Object.entries(g.mainStart)) }),
+        ...(g.mainEnd === undefined ? {} : { mainEnd: new Map(Object.entries(g.mainEnd)) }),
+        ...(g.framework === undefined ? {} : { framework: new Map(Object.entries(g.framework)) }),
+        ...(g.yes === undefined ? {} : { yes: new Map(Object.entries(g.yes)) })
       }
     },
     call: (inputs) => trespass(inputs),

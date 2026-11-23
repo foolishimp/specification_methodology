@@ -1,221 +1,144 @@
-# Build evaluation: a session is over when the framework has ended it
+# Build evaluation: what changed while a session worked
 
 Verdict: yes.
 
-Ticket: `261123-185201-a149-a-session-is-over`.
+Ticket: `261124-001024-40f8-what-changed-while-a`.
 
 ## What was judged, and against what
 
-The subject is the design, the tests and the code as they stand in this
-folder. That is `HEAD` `90d31a5`, whose `build_tenants/typescript` is the
-content the last evaluation said no to (`git diff 89e7d3c HEAD --
-build_tenants/typescript` is empty), plus uncommitted changes to 14 files and
-two files git does not yet hold: `tests/s14_shell.scenario.test.ts` and
-`tests/s14_shell_time.scenario.test.ts`.
-
-The meaning was tested against:
-
-- the requirements, tree `3f7bbde0`, which has not changed since the last
-  evaluation: REQ-FLOW-001, -003, -005, -006 and -007, and scenario S14;
-- the ticket: its rule, its bug items, its triage, and the direction given
-  after the third evaluation, which governs where it differs from the rule.
-
-The requirements have not changed and the build has, so a gap can open only in
-what the build changed. This session read every changed line against those
-requirements and against each of the last evaluation's five grounds.
+- The subject is the design, the tests and the code in this folder: `39dd33f`,
+  which holds the same subject as `b92b2e1`, with the rework left uncommitted
+  in 11 files (161 lines added, 33 removed).
+- Every line changed since main's accepted content (`52261ba`) is in scope:
+  48 files, 2,298 lines added and 434 removed. No file is untracked.
+- The meaning was tested against the requirements as they stand:
+  - chiefly REQ-FLOW-007's entry for a run cut off and its acceptance on S2
+    and S14 (`specification/requirements/FLOWS.md:696-700`, `:746-749`);
+  - REQ-FLOW-003 step 1 and its law on a run cut off (`:246-265`, `:297-303`).
+- It was also tested against the ticket's rule and the user's ruling on
+  `4c1d4d93`.
+- The evidence:
+  - read in full: the rework;
+  - read by their changed lines since `52261ba`:
+    - `design/CALCULUS.md`;
+    - `tests/s14.scenario.test.ts` and `tests/s14_shell.scenario.test.ts`;
+  - read in their place:
+    - `src/flows/run.ts:150-305` (`build` and the start of a run);
+    - `src/flows/question.ts:248-267` (the answer's hold);
+    - `src/kit/exclusive_hold.ts:1-184`;
+    - `src/kit/calculus.ts:82-89`;
+    - D215, D221, D227 "At the start of a run" and D232
+      (`design/DECISIONS.md:549-605`);
+  - read by their names: the tests that carry each of the ten bug items and
+    the ruling's three corrections:
+    - `s14.scenario` case 11 (C-1);
+    - `changed_process.scenario` (C-2, C-3, G-3, G-4, G-16, R-13, C-18);
+    - `trespass.scenario` (C-2, C-18);
+    - `changed_refs.scenario` (G-9 in a repository of its own, R-12, and the
+      cut at twenty);
+    - `scale_repository.scenario` (15,000 files, 7,500 paths, under 3
+      seconds);
+  - one full run of `run.sh`.
+- Not read again: the other changed lines of the 48 files. The last
+  evaluation read them and found no ground beyond the one closed below. Here
+  they are covered only by the checks of form and by the tests.
 
 ## Checks of form
 
 These check names and exit codes, not meaning.
 
-- The design, the tests and the code each name every requirement and no
-  other: yes. The requirements state 46 names. Four are Deferred:
-  REQ-ALG-013, REQ-FLOW-009, REQ-INTERFACE-002 and REQ-INTERFACE-005. HELLO
-  is left out, and VERIFY too for the code. None is missing and none is extra.
-- The tests pass: yes. `sh build_tenants/typescript/tests/run.sh` exited with 0
-  after 335 s: the typecheck, then 63 test files with 786 tests, all passed.
-  The last evaluation's run had 61 files and 778 tests. The two new files add
-  six tests and `marks.test.ts` adds two, so both new files ran. Compliance
-  checked 127 modules and found no break. `git status --porcelain --ignored`
-  was the same before and after. No process of the test scripts was left
-  alive: none running `further.zsh`, `agent.mjs`, `agent.zsh`, `reexec.cjs`,
-  `survivor.cjs` or `inner.cjs`.
+- The design names every requirement and no other: yes.
+  - The requirements state 46 names.
+  - Four sections say `Deferred`: REQ-ALG-013, REQ-FLOW-009,
+    REQ-INTERFACE-002 and REQ-INTERFACE-005.
+  - The other 42 are named, and none is extra.
+- The tests name every requirement and no other: yes. The same 42 are named,
+  and none is extra.
+- The code names every requirement and no other: yes. With the REQ-VERIFY
+  family left out, 38 are required. All are named, and none is extra.
+- The tests pass: yes. `run.sh` exited 0.
+  - The type check passed.
+  - 65 test files, with 838 tests, passed. Then the scale file passed alone,
+    with 2 tests.
+  - Compliance reported no break: 131 modules, 46 requirements.
+  - That is 840 tests in all: the 836 of the last evaluation and the 4 new
+    ones.
+- The run left nothing git does not ignore. Before and after it, the folder
+  held the same 11 changed files and no untracked one.
 
-## The last evaluation's grounds, as the build now stands
+## The last evaluation's ground: closed
 
-### 1. A process is known by its parent, its group and its mark, and stays known: met
+### A run cut off was not logged where the next run waited for the ruling
 
-REQ-FLOW-001 (`FLOWS.md:31`–`49`).
+- The start of a run now notes `run cut off` (`src/flows/run.ts:246-253`,
+  used at `:283`).
+  - It comes after the session's processes are ended (`:219-239`) and after
+    the run says what it cannot tell (`:242-245`). It comes before the run
+    compares (`:256-272`). So the entry is logged whether the run then waits,
+    is refused or goes on.
+  - It is noted for each active ticket whose hold a cut-off run left, whether
+    or not a process was still alive. That closes the case the last findings
+    read at the old `:229-231`.
+  - The run then takes that hold and lets it go. So `build` (`:180-184`) and
+    later runs note it no second time.
+- The answer no longer frees a hold a cut-off run left. It lets go as it
+  found it (`src/flows/question.ts:267`; `keeping`,
+  `src/kit/exclusive_hold.ts:133-183`).
+  - So where the user rules before any run, as `show` lets them, the next run
+    still finds the hold left.
+  - That run notes the cut-off and says what it cannot tell among the
+    branches, tags and stash (REQ-FLOW-003 step 1).
+  - `held` (K8, `src/kit/calculus.ts:88-89`) only forwards to the service's
+    `holding`. So the answer changed only in how it lets go.
+- The design says the same:
+  - D232 (`design/DECISIONS.md:601-605`) and D215's line (`:553`);
+  - D227 "At the start of a run" (`:582`);
+  - in `design/CALCULUS.md`: the term `run'` (`:175`), `build` (`:192`),
+    `answer` (`:289`), the S2 row (`:417`) and the grammar (`:471`).
+- The tests that carry it:
+  - a run that waits: case 7 (`tests/s14.scenario.test.ts:138`) and case 11
+    (`:165`). The entry comes right after `session processes ended` and
+    before `user asked`.
+  - noted once: a further case runs on through a second run and the user's
+    yes (`:175-205`). The log holds one entry, added by the run after the
+    kill.
+  - the answer before any run, with no process alive at the next run:
+    `:207-227`.
+  - the shell: case 10, its third and fourth runs
+    (`tests/s14_shell.scenario.test.ts:147`, `:157-158`).
+  - the hold kept: `tests/kit_effects.test.ts:280-292`.
+  - the order the log's grammar allows: `tests/event_log.test.ts:158-169`
+    and `tests/event_log_terms.ts:98-99`.
+  - S2: `tests/s2.scenario.test.ts:81-89`, unchanged. It holds one entry,
+    after the kill.
+- By reading, each new assertion fails on the code at `b92b2e1`. There the
+  start of a run noted no cut-off, and the answer let the hold go free. They
+  were not run there.
+- The two assertions of main that the last findings named as dropped are
+  back, in a stronger form (`tests/s14.scenario.test.ts:138`,
+  `tests/s14_shell.scenario.test.ts:147`).
 
-- **The agent's own process.** A session's agent is started as the leader of
-  a session of processes of its own (`supervised_child.ts:533`). Its start is
-  read at once (`:551`–`553`). Its number and start are the first process the
-  framework knows, and its number is the first group (`knownFrom`, `:212`–`215`;
-  `:556`). This holds whether or not the table shows the agent's environment.
-- **The group.** The reading now gives `pgid` (`:132`, `:143`). `place` knows a
-  process by its group: a group that a known process is in or led, while some
-  process is in it. It never takes the group of the framework's own process
-  or of a process it was started from (`:242`–`275`).
-- **Known until ended.** `endMarked` keeps what it knows across every reading.
-  Each round it signals every known process alive by number and start
-  (`:419`, `:425`–`430`), and it sends the kill signal to any that outlive the
-  grace (`:431`–`439`). It counts a process only when no reading has it by
-  number and start (`:413`–`416`). A process that loses its parent while it is
-  being ended is still ended.
-- Design: D222 (`DECISIONS.md:560`) and D213 (`:545`).
-- Tests:
-  - `marks.test.ts:124`: an agent that is a shell is known only from its
-    start, and its further shell by its parent.
-  - `marks.test.ts:138`: a shell that ignores the terminate signal and loses
-    its parent while being ended is still ended.
-  - `marks.test.ts:151`: a shell is known by the group the agent led, and the
-    group of the test's own process is never taken.
-  - `s14_shell.scenario.test.ts:51`, `:67`, `:89` and `:147`.
+## Lines changed that the work does not need
 
-### 2. A process the framework cannot place is looked for and named: met
+None was found in the lines this session read.
 
-REQ-FLOW-001 (`FLOWS.md:51`–`58`), REQ-FLOW-003 step 1, REQ-FLOW-005 and
-REQ-FLOW-006.
+- The rework changes `src/kit/exclusive_hold.ts` and `src/services/hold.ts`.
+  The ticket's list of code does not name either file. Both changes are
+  needed: the last findings named the answer's release of the hold as the
+  reason no later run found it left (`src/kit/exclusive_hold.ts:131-147`,
+  `:150-153`, as they were).
+- `src/flows/question.ts:22` drops the import of `held`, which the answer no
+  longer uses.
+- D215's line (`design/DECISIONS.md:553`) said the cut-off is noted later, in
+  `build`. D232 made that false.
+- `tests/run.sh` runs the scale test alone, after the other tests (D228).
+  This is needed for the reasons the last findings gave: REQ-PARAM-002
+  counts the framework's own time, and the script still runs every test.
+- D225 and `src/kit/supervised_child.ts` are unchanged since `52261ba`, as
+  the ticket says they stand.
 
-- `unplaced` (`supervised_child.ts:340`–`360`) applies the requirement's five
-  tests: started no earlier than the session, no parent alive, of the session
-  in none of the three ways, no environment shown, and current folder in the
-  session's folder.
-- It reads current folders only for processes that pass the other four tests:
-  on macOS with `lsof`, on Linux from `/proc` (`:303`–`326`).
-- It looks in three places:
-  - at the session's end (`:445`);
-  - at the start of a run where a cut-off run left its hold, from the start
-    the hold's file names (`run.ts:215`; `exclusive_hold.ts`, `left`);
-  - in the answer (`question.ts:199`–`204`).
-- It ends no such process. It names each one by number, start and command
-  (`supervised_child.ts:363`).
-- D212's limit is now REQ-FLOW-001's (`DECISIONS.md:544`). D223 (`:561`) says
-  how the current folder is read on macOS and on Linux.
-- Tests:
-  - S14 case 10 (`s14_shell.scenario.test.ts:104`). The run is cut off. It
-    names the shell by its number, its start and `/bin/zsh` with its script,
-    says it cannot place it, and tells the user what to do. Nothing follows
-    `session started` in the log, and the branch stays on the session's
-    commit. A second run and an answer are each refused, and each names the
-    shell. Once the user ends the shell, a run notes `run cut off` and
-    starts a session.
-  - `marks.test.ts:175`: a shell in the session's folder is named. One
-    elsewhere, or started before the session, is not.
-  - `marks.test.ts:202` and `s14_not_over.scenario.test.ts:159`.
+## Observation, not a ground
 
-### 3. A known process alive with the hold free is ended: met
-
-REQ-FLOW-003 step 1 (`FLOWS.md:218`–`224`).
-
-- At the start of a run, where the hold is free and a known process is alive,
-  the run ends every process it knows. It notes how many and goes on. It is
-  refused only where one is still alive afterwards, or, after a cut-off run,
-  where it finds one it cannot place (`run.ts:215`–`223`). Where the table
-  cannot be read, it ends nothing and is refused (`:218`).
-- A process the reading cannot tell by its mark no longer stops the ending.
-  After its readings the framework takes the last one (`supervised_child.ts:284`–`289`)
-  and still ends every process it knows. This follows the direction: "the
-  ones it knows it still ends".
-- Design: `CALCULUS.md:164`–`172`, D215 (`DECISIONS.md:549`) and D224 (`:562`).
-  The instructions say the same (`INSTRUCTIONS.md:140`–`162`).
-- Test: `s14_not_over.scenario.test.ts:133`. The answer is refused and names
-  the process. The next run ends it, logs `session processes ended` with 1
-  as its second entry, and starts a session.
-
-### 4. The words of a session that is not over say what the user can do: met
-
-REQ-FLOW-005 (`FLOWS.md:460`–`461`).
-
-- At the session's end: "End each process named here, then start a run again"
-  (`step.ts:322`). The tests check it (`s14_shell.scenario.test.ts:104`,
-  `s14_not_over.scenario.test.ts:60`).
-- The run's refusal says "End them, then start a run again"
-  (`library.ts:239`).
-- The answer's refusal says "End each of them, then answer"
-  (`question.ts:191`–`197`).
-
-### 5. The tests of S14 cases 8 to 10, with a shell: met
-
-SCENARIOS.md S14 (`:183`–`216`).
-
-- The script's `shell-` cases start `/bin/zsh` as the further process. The
-  shell takes no notice of the terminate signal and writes into the checkout
-  (`script_agent.ts`). It runs in a session of its own for case 8, in the
-  script's own group for case 9, and in a session of its own in the checkout
-  for case 10.
-- Case 8 as case 1 is `s14_shell_time.scenario.test.ts:49`; as case 4,
-  `s14_shell.scenario.test.ts:51`; as case 7, `:67`. Case 9 is `:89` and
-  case 10 is `:104`. Each checks that no process of the session is alive when
-  the framework goes on. It also checks that the last line written in the
-  checkout is no later than the entry of processes ended, and that the count
-  is in the log.
-- Each waits within a bound (`until`). None judges after a fixed pause.
-- The design names these tests (D220, `DECISIONS.md:558`, and its list of
-  tests, `:563`).
-
-## Read and not a ground
-
-- `CALCULUS.md:275`, the answer's term, reads "the live processes of the
-  ticket's sessions" and is refused unless there are none "and the framework
-  can tell". The term does not spell out the search for a process the
-  framework cannot place. REQ-FLOW-001 says of such a process that the
-  framework "cannot tell whether it is of the session", so the term agrees
-  with REQ-FLOW-006. D223 and D224 state the answer's search.
-- `library.ts:238` asks the user, for `cannot tell`, to "end the processes it
-  names where they are of a session on the ticket". That refusal now comes
-  only where the process table or the current folders cannot be read. The
-  words still say what the user can do.
-- `marks.test.ts` lost its tests holding "cannot tell" for a process that
-  starts a new program again and again. The file is not on main. The tests
-  that replace them hold "cannot place" under the amended REQ-FLOW-001.
-- Tests that expect exit code 1 for a run cut off where its session is not
-  over: no requirement gives that code.
-- Linux is not tested, as D212 and D223 say.
-
-## Lines unchanged from main
-
-Since main's accepted content (`9c38209`), the branch changes 34 files git
-holds and adds two it does not yet hold. The last evaluation read every changed
-line of 15 of those files, and the others where its findings cite them. Its
-verdict was no, so no yes covers any of those lines.
-
-This session read every line changed since `9c38209`:
-
-- `git diff HEAD` over the 14 files, and the two new files;
-- the changes from `9c38209` to `HEAD` in the files the last evaluation did
-  not read in full;
-- in `DECISIONS.md`, the changes outside D212 to D224 as well.
-
-`git diff -w` gives the same count as `git diff` for every file, so no change
-is whitespace alone.
-
-What the changes before this round carry:
-
-- the hold that names its process and its start (G-13);
-- the signals and the refusal inside a session (G-3);
-- a file for each session's print (C-13);
-- failures in a row broken by a return (C-11);
-- S2 with a session that is a process of its own;
-- S14 cases 1 to 7;
-- the design's pointers from D32, D38, D41, D50, D67, D81, D205, D210 and E2
-  to the ticket's decisions.
-
-Each line changed in this round carries the direction:
-
-- the three ways and the agent's own process;
-- known until ended;
-- the search for a process the framework cannot place, and its naming;
-- ending the known processes where the hold is free;
-- the words of a session that is not over;
-- the tests of S14 cases 8 to 10 and of each way;
-- the design and instructions that state these.
-
-`startKey` (`supervised_child.ts:188`–`192`) replaces the key C11 had of its
-own, and adds a check of the year. That key now also sets the start a process
-the framework cannot place is measured from (D223), taken from the hold's
-text in `left`. So a text that is not a time gives no key, and the time the
-file was written is used. The work needs that.
-
-No line was found that neither the ticket's work nor the last findings
-require. No part the ticket does not ask for was found.
+- D221 (`design/DECISIONS.md:559`) is unchanged since main. It says that once
+  no process is alive, the next run notes the cut-off "and goes on". That run
+  may now wait for the ruling (D227), and D232 says where the entry is noted.

@@ -20,6 +20,7 @@ how fast and for how many. Every number is stated here and nowhere else.
 | Files in a workspace | up to 100,000 | Files git ignores not counted |
 | Entries in an event log | up to 100,000 | |
 | Size of a brief | up to 100 lines | |
+| Things a run names that differ outside the workspace's folder or among the branches, tags and stash | up to 20 | For each session (REQ-FLOW-001) |
 
 Acceptance:
 
@@ -27,23 +28,31 @@ Acceptance:
 
 From: product definition, "The framework runs within a single address space",
 "Several tickets may be active at once" and "One session works on a ticket at
-a time"; the user, in ticket 261123-185201-a149.
+a time"; the user, in tickets 261123-185201-a149 and 261124-001024-40f8.
 
 ### REQ-PARAM-002 What the framework's own work may cost
 
 | Parameter | Value | Counted how |
 |---|---|---|
-| The framework's own time for a step | up to 10 seconds | Within one run: from one session's return to the next session's start, less the time the vector's checks take |
+| The framework's own time for a step | up to 10 seconds | Within one run: from one session's return to the next session's start, less the time the vector's checks take and, inside a larger repository, its growth with that repository |
 | Its growth with the event log | under 1 second | Between a log of 100 entries and one of 10,000 |
+| Its growth with a larger repository | up to 20 seconds for each session | Between the product in a repository of its own and the same product inside a larger one of 150,000 files under git, with 75,000 paths outside the workspace's folder changed or untracked. No content of a file outside the workspace's folder is read |
 | Time to answer `stands` | up to 10 seconds | From the command to its answer |
 
 Acceptance:
 
 - Measured with a stand-in agent, on a workspace and an event log at the sizes
-  of REQ-PARAM-001, each figure holds.
+  of REQ-PARAM-001, each figure holds but the growth with a larger
+  repository.
+- Measured with a stand-in agent inside a repository a tenth of that size,
+  15,000 files under git with 7,500 paths outside the workspace's folder
+  changed or untracked, the framework's growth with a larger repository is
+  under 3 seconds for each session. No test builds a repository of the full
+  size.
 
 From: product definition, "The framework's own work for a step is small and
-does not grow with the history of the work."
+does not grow with the history of the work"; the user, in ticket
+261124-001024-40f8.
 
 ### REQ-PARAM-003 Limits on a step and on a run
 

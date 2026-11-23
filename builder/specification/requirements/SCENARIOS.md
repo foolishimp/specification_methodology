@@ -89,11 +89,16 @@ REQ-VERIFY says how a scenario is run and judged.
 - Before: S1 under way, with a stand-in agent that, during the code step,
   changes an accepted requirement and writes a scratch file in a place the
   graph does not name.
-- The user: asks where the work stands when the run ends, then starts a run.
-- At the end: the code step did not close. The run stopped and named the
-  changed requirement, and not the scratch file. Neither file was put back.
-  The next run asked the user to accept the requirements again before any
-  later step.
+- The user: asks where the work stands when the run ends, says yes to what
+  changed, then starts a run.
+- At the end: the code step did not close. The run read no verdict, ran no
+  check, committed nothing of the step and ended waiting for the user's
+  ruling. It named the changed requirement as changed and the scratch file as
+  added, and said that each changed while the session worked and that it may
+  have been the session or the user. Asked where the work stood, the
+  framework gave the same question. Neither file was put back. The next run
+  committed both, and asked the user to accept the requirements again before
+  any later step.
 
 ## S8 An existing system
 
@@ -169,13 +174,24 @@ Tests REQ-FLOW-009, which is deferred.
   content identity of every file of the repository outside the folder, and
   the commit each branch is on.
 - The user: sets up a governed product in the folder and goes on as in S1.
-  While the ticket is being built, changes a file outside the folder by hand
-  and commits it on main.
+  While a session is at work, changes a file outside the folder by hand
+  and commits it on main, changes a second file there and leaves it
+  uncommitted, makes a tag and a branch, and stashes a change to a third file
+  there. While a later session is at work, switches the ticket's checkout to
+  the branch they made; when the run has ended, switches it back and starts a
+  run.
 - At the end: set-up said that the product lies inside a larger repository,
-  and named it. Within the folder, the workspace is as S1 leaves it. Outside
-  the folder, every file is as the driver recorded it but the one the user
-  committed, which is on main as the user committed it. The two files the user
-  left uncommitted are still uncommitted, and the staged one is still staged.
+  and named it. The run whose session was at work when the user did those
+  things named main's move, the second file, the tag, the branch and the
+  stash in its words, as changed while the session worked, and asked nothing
+  on them: none held the ticket. The run during whose session the checkout was switched
+  named that branch and went no further; the next run found the checkout on
+  the ticket's branch and went on. Within the folder, the workspace is as S1
+  leaves it. Outside
+  the folder, every file is as the driver recorded it but two: the one the
+  user committed, which is on main as the user committed it, and the second,
+  which is still uncommitted. The two files left uncommitted before set-up
+  are still uncommitted, and the staged one is still staged.
   The second branch is on the commit it was on. No commit the framework made
   changes a file outside the folder. The ticket's branch is a branch of the
   repository, merged into main.
@@ -204,7 +220,10 @@ Tests REQ-FLOW-009, which is deferred.
      own process group;
   10. as 2, and the further process is such a shell, started in a session of
       processes of its own, with the ticket's checkout as its current folder.
-      The user then ends the shell and starts a run.
+      The user then ends the shell and starts a run;
+  11. as 7, and before the user kills the run, the script changes the
+      settings file and the governing graph in the ticket's checkout and
+      writes a file into the workspace's own folder.
 - At the end: in cases 1 to 9, no process of the session is alive when the
   framework goes on: past the session in cases 1 to 3 and 9, when the run has
   ended in cases 4 to 6, and in case 7 before the next run does anything else
@@ -212,5 +231,13 @@ Tests REQ-FLOW-009, which is deferred.
   writes afterwards is in the workspace. In case 10 the framework cannot place
   the shell: it ends no process, the run is cut off and names the shell by its
   number, and nothing is committed, judged or started on the ticket while the
-  shell is alive. The run the user starts after ending it goes on. The driver
+  shell is alive. The run the user starts after ending it goes on. In each
+  case where a run goes on past the session, it names to the user what the
+  further process wrote into the ticket's checkout, and judges and commits
+  nothing of the step before the user has ruled. In case 11, once the session's
+  processes are ended, the next run commits nothing in either folder: it
+  names the settings file and the governing graph as changed and the file in
+  the workspace's own folder as added, each as changed while the session
+  worked, and ends waiting for the user's ruling. Main holds none of the
+  three. The driver
   waits for each within a bound, and judges nothing after a fixed pause.

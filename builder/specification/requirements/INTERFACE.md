@@ -76,6 +76,10 @@ product, write a ticket, start a run, give an answer, with the reason of a no
 and a ruling, see where the work stands and record the release that builds a
 product. They say where a product may be set up, and what the framework does
 in a larger git repository that the workspace lies inside (REQ-FLOW-001). They
+say what a run commits as the user's own change; that what changed while a
+session worked, outside what its step writes, is named to the user, and the
+run waits for the user's ruling before it judges or commits anything of the
+step; what a yes and a no then mean (REQ-FLOW-006); and when a run stops. They
 say that a command given from inside a session the framework started, on its
 workspace, is refused (REQ-INTERFACE-001). They say where the user reads a
 question: in the run's ending, and in what `show`
@@ -114,8 +118,8 @@ Acceptance:
   product printed, and leaves every detail to the instructions.
 
 From: goals, "First build"; intent, outcome 5; the user, in tickets
-261123-001543-eae1, 261123-021212-4e94, 261123-054924-2092 and
-261123-185201-a149.
+261123-001543-eae1, 261123-021212-4e94, 261123-054924-2092,
+261123-185201-a149 and 261124-001024-40f8.
 
 ### REQ-INTERFACE-004 The product is released as its sibling products are
 

@@ -95,8 +95,8 @@ const takeIn = seq(any(COMMIT), "main taken in")
 const build = seq(maybe(COMMIT), either(seq(takeIn, any(takeIn), maybe(last)), maybe(COMMIT)))
 // pull    = [ "commit made" ] "ticket pulled"
 const pull = seq(maybe(COMMIT), "ticket pulled")
-// run     = "run started" { "session processes ended" } [ "commit made" ] [ "commit made" ] [ "run cut off" ] [ pull ] [ build ] "run ended"
-export const RUN = seq("run started", any("session processes ended"), maybe(COMMIT), maybe(COMMIT), maybe("run cut off"), maybe(pull), maybe(build), "run ended")
+// run     = "run started" { "session processes ended" } [ "run cut off" ] [ "user asked" ] [ "commit made" ] [ "commit made" ] [ "run cut off" ] [ pull ] [ build ] "run ended"
+export const RUN = seq("run started", any("session processes ended"), maybe("run cut off"), maybe("user asked"), maybe(COMMIT), maybe(COMMIT), maybe("run cut off"), maybe(pull), maybe(build), "run ended")
 
 // session = "session started" [ "session processes ended" ] ( "session returned" | "session failed" )
 const session = seq("session started", maybe("session processes ended"), either("session returned", "session failed"))
@@ -122,7 +122,7 @@ export interface Read {
   readonly commit?: string
 }
 
-const isStep = (e: Read): boolean => (STEP_EVENTS.has(e.event) && (e.event !== "session processes ended" || e.vector !== undefined)) || (e.event === COMMIT && e.vector !== undefined)
+const isStep = (e: Read): boolean => (STEP_EVENTS.has(e.event) && ((e.event !== "session processes ended" && e.event !== "user asked") || e.vector !== undefined)) || (e.event === COMMIT && e.vector !== undefined)
 
 /** The entries of a log, in its order. A line that is not an object (C14) with `at` and `event` as text, and `run` and `vector` as text where given, is passed over. */
 export function entriesOf(log: string): readonly Read[] {

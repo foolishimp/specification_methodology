@@ -152,8 +152,12 @@ export type TicketLine =
   | { readonly line: "unbound"; readonly commit: string }
   | { readonly line: "resolved"; readonly by: "evaluation" | "user"; readonly says: "yes" | "no"; readonly at: string; readonly commit: string; readonly verdict?: string; readonly findings?: string; readonly reason?: string }
   | { readonly line: "ruling"; readonly commit: string; readonly words: string }
+  /** The user's ruling on what changed while a session worked at the vector: a yes names each file it was given on, by `<folder>:<path>`, with its identity then, and each line of the framework's part that changed while the session worked, by its identity, which is never read as the user's answer (REQ-FLOW-004, D227, D230). */
+  | { readonly line: "changed"; readonly says: "yes" | "no"; readonly vector: string; readonly files: readonly { readonly key: string; readonly identity: string }[]; readonly foreign?: readonly string[] }
 
 const DECISION = "for the user's decision"
+/** The key of a ruling's entry naming, by its identity, a line of the framework's part that changed while a session worked (D230). */
+export const NOT_THE_USERS = "not the user's answer"
 
 /** The words of one line of the framework's part, after its field. */
 export function lineText(l: TicketLine): string {
@@ -175,6 +179,10 @@ export function lineText(l: TicketLine): string {
       ].join("; ")
     case "ruling":
       return `ruling on ${l.commit}: ${oneLine(l.words)}`
+    case "changed": {
+      const entries = [...l.files.map((f) => `${f.key} ${f.identity === "" ? "none" : f.identity}`), ...(l.foreign ?? []).map((id) => `${NOT_THE_USERS} ${id}`)]
+      return `ruled ${l.says} on what changed at ${l.vector}${entries.length === 0 ? "" : `: ${entries.join("; ")}`}`
+    }
   }
 }
 
@@ -200,6 +208,17 @@ export function readLine(words: string): TicketLine | undefined {
     const findings = after("findings")
     const reason = after("reason")
     return { line: "resolved", by: w[1], says: w[2], at: w[4] ?? "", commit: w[6] ?? "", ...(verdict === undefined ? {} : { verdict }), ...(findings === undefined ? {} : { findings }), ...(reason === undefined ? {} : { reason }) }
+  }
+  if (w[0] === "ruled" && (w[1] === "yes" || w[1] === "no") && w[2] === "on" && w[3] === "what" && w[4] === "changed" && w[5] === "at" && w.length >= 7) {
+    const colon = words.indexOf(": ")
+    const entries = colon < 0 ? [] : words.slice(colon + 2).split("; ").flatMap((entry) => {
+      const space = entry.lastIndexOf(" ")
+      const identity = entry.slice(space + 1)
+      return space < 0 ? [] : [{ key: entry.slice(0, space), identity: identity === "none" ? "" : identity }]
+    })
+    const files = entries.filter((e) => e.key !== NOT_THE_USERS)
+    const foreign = entries.filter((e) => e.key === NOT_THE_USERS).map((e) => e.identity)
+    return { line: "changed", says: w[1], vector: (w[6] ?? "").replace(/:$/, ""), files, ...(foreign.length === 0 ? {} : { foreign }) }
   }
   if (w[0] === "ruling" && w[1] === "on" && w.length >= 3) {
     const colon = words.indexOf(": ")

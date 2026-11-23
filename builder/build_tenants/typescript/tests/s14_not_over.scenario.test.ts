@@ -43,7 +43,7 @@ async function before(): Promise<{ readonly ws: Workspace; readonly agent: Agent
   const ws = new Workspace(cli)
   await ws.setup()
   const ticket = /The ticket (\S+) is written/.exec((await ws.ticket(S1_TICKET)).out)?.[1] ?? ""
-  const agent = scriptAgent(ws)
+  const agent = scriptAgent(ws, true)
   agents.push(agent)
   return { ws, agent, ticket }
 }
