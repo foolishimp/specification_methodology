@@ -75,8 +75,7 @@ This product adds:
    default path of the work: the simplest ticket asks only that the workspace
    be built to it, and it is what a run does when no other ticket waits. For
    any other ticket, a new product or a change, the first step settles at which
-   node it enters the graph and whether it is small work, and the user confirms
-   that. Work that cannot be closed comes back to the user as a ticket.
+   node it enters the graph, and the user confirms that. Work that cannot be closed comes back to the user as a ticket.
 3. **Build.** The specification of a governed product says what that product
    should be. The rest of the workspace is what it is so far. The framework
    traverses the graph one step at a time, from the ticket's node down, until
