@@ -34,7 +34,7 @@ beforeAll(async () => {
 afterAll(clean)
 
 describe("S5 A step that does not close", () => {
-  it("the code step was attempted twice and failed the same checks", () => {
+  it("the code step's working session was started twice and failed the same checks both times", () => {
     const attempts = log.filter((e) => e.event === "session started" && e.vector === "write-build" && e.kind === "work")
     expect(attempts).toHaveLength(2)
     const failed = log.filter((e) => (e.event === "check run" && e.result !== "yes") && e.vector === "write-build").map((e) => e.check)
@@ -49,7 +49,8 @@ describe("S5 A step that does not close", () => {
   it("the run then ended as stopped, and said which vector could not close and which check did not pass", () => {
     expect(ran.code).toBe(1)
     expect(ran.out).toContain("The run stopped")
-    expect(ran.out).toContain("write-build could not close after 2 attempts")
+    // Neither working session counts as an attempt: no evaluation said no (REQ-FLOW-005, REQ-PARAM-003).
+    expect(ran.out).toContain("write-build could not close: the same number of checks failed twice in a row")
     // No verdict stands, since none is given over a check that says no (D173).
     expect(ran.out).toContain("What did not pass: the tests pass, verdict.")
     expect(log.at(-1)).toMatchObject({ event: "run ended", ending: "stopped", vector: "write-build" })

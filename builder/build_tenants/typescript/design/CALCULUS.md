@@ -80,7 +80,7 @@ K1 to K4 are plain functions and are not part of C17.
 | L3 | `all` gives the same value in any order, and says yes only where each of its terms does: where its pure terms already say other than yes, no effect term beside them can make it yes. So a reading does a check (L10) only where its value can change `passes` for the node it is declared of or for the step being decided (`counts`): a node's where the node is there, its records stand or the step's vector writes it, and each node it depends on is accepted or written by that vector; the ticket's where the user's confirmation stands or the step is on the first vector. One not done gives cannot and says it was not done (D18); it stops no step, is not logged as run and fails in no measure (`isDone`). `first` does not give the same value in any order: its order is part of its definition | REQ-ALG-004, REQ-ALG-010; the product definition, "The framework's own work for a step is small and does not grow with the history of the work" |
 | L4 | In K6, the inputs of `p` are only what the user's command gave, what was read in that term or in a term enclosing it, and what the enclosing `repeat` carries. A `repeat` carries only the counts and measures for its bounds, and, for the ending's words, where the run is and where what failed sessions printed is kept (D75, D81). Nothing else passes from one step to the next, and nothing is read from the log | Guard rails 3 and 5; REQ-FLOW-003, "reads the workspace and not the event log" |
 | L5 | Removing every `note` from a term changes no decision it takes and no file it writes outside the log | REQ-FLOW-007 |
-| L6 | Every `repeat` ends within its bound. The round of `build` is bounded by the run's limit of minutes; where the settings set none, REQ-PARAM-003 sets none, and the round goes again only while main has moved. The `steps` of a workflow are bounded by `rounds(w)` (section 5). A round closes a vector, spends one of its attempts or ends the steps, so they reach that bound only where a vector that closed in them opens again. The `steps` of an inner workflow follow the graph's terms (C5), and C6 refuses a name that leads back to itself, so they end | REQ-PARAM-003 |
+| L6 | Every `repeat` ends within its bound. The round of `build` is bounded by the run's limit of minutes; where the settings set none, REQ-PARAM-003 sets none, and the round goes again only while main has moved. The `steps` of a workflow are bounded by `rounds(w)` (section 5). A round closes a vector, spends one of its attempts, leaves fewer outcomes failing than the working session before it, follows a session that did not fail with one that failed, or ends the steps, so they reach that bound only where a vector that closed in them opens again (D210). The `steps` of an inner workflow follow the graph's terms (C5), and C6 refuses a name that leads back to itself, so they end | REQ-PARAM-003 |
 | L7 | Two terms held under one name never overlap, and a hold ends when its process ends | REQ-FLOW-003 |
 | L8 | Create if absent, done twice, changes nothing the second time | REQ-FLOW-002 |
 | L9 | A value of the clock enters only a bound, a `note`, a run's id, a ticket's name, the simplest ticket's `written` field and the time a `delivered` line of the ticket's checklist holds, which `show` gives (D35, D59, D204). The identities a record stands for are of the ticket without the framework's part, so that time reaches none of them. So it decides the order in which `take_up` takes tickets by name (H2), and reaches one content identity: that of the simplest ticket's text, which its name takes. It enters no other decision and no other identity. It is read by a plain call (section 1), in a flow or a service, and in no pure module | REQ-ALG-001 |
@@ -223,11 +223,12 @@ vector(w) = read snapshot >> decide(next among the vectors of w) {
                        closed            → again
                        asks              → end waiting
                        stopped, or ended → end
-                       failed            → decide(within v's attempts) { yes → again; no → end stopped }
-                       open              → decide(progress, within v's attempts) { yes → again; no → end stopped }}}
+                       failed            → decide(the session before it on v in this run failed) { no → again; yes → end stopped }
+                       open, judged no   → decide(within v's attempts) { yes → again, a new attempt; no → end stopped }
+                       open              → decide(progress within the attempt) { yes → again; no → end stopped }}}
 
 step(v)  = read snapshot(v) >> decide(a check it did cannot be run) { yes → end stopped }
-           >> decide(a working session is needed) {
+           >> decide(a working session is needed: the first entry to v under the confirmed term, D209, or a check, a verdict or an answer says no, or a change) {
                 yes → each part of v's function, in the order written (C5, C6): decide(the part) {
                         a session  → decide(a part ran before it) { yes → read snapshot (D165, D204) } >> session(work, v)
                         a workflow → steps(it) >> decide(how they ended) { ended → end } }}
@@ -249,6 +250,7 @@ step(v)  = read snapshot(v) >> decide(a check it did cannot be run) { yes → en
 
 session(k, v) = decide(a limit of the run is reached) { yes → commit, where a part of the step ran before it >> end stopped }
            >> write the brief >> decide(a working session bound to a stretch) { yes → add the binding to t's checklist >> commit (D204) }
+           >> decide(a working session on the first entry to v) { yes → add `began` to t's checklist >> commit (D209) }
            >> note(session started) >> read the protected files
            >> session(k) >> keep what it printed (D81) >> read the protected files
            >> note(session returned or failed, with the cost and calls it printed, D91) >> decide(trespass, its outcome) {
@@ -313,10 +315,12 @@ comes back out with their ending. So the run's limits count the sessions of
 inner workflows too (REQ-PARAM-003).
 
 How `steps` ends. `rounds(w)` is the sum, over the vectors of `w`, of each
-one's attempts and one more, and one round more for the reading that finds
-none. `steps` has no measure (K7): which vectors are open is read in each
+one's attempts and one more, times two rounds for each count of failing
+outcomes its working sessions can pass through, and one round more for the
+reading that finds none (D210). `steps` has no measure (K7): which vectors are open is read in each
 round, from the snapshot, and is not carried. Inside a round, `vector` ends
-the steps where a vector has used its attempts, and `session` ends them where
+the steps where a vector has used its attempts, where its working sessions
+leave no fewer outcomes failing, or where two sessions on it fail in a row, and `session` ends them where
 a limit of the run is reached. A round that closes a vector spends no
 attempt, so the bound is what ends the steps where a vector that closed in
 them opens again. Where it is reached, the run ends as stopped, naming the
@@ -383,7 +387,7 @@ the log of each scenario against the terms.
 | S2 interrupt and resume | L11, L7; `build` notes the run cut off and commits what the cut-off step left | The law was missing |
 | S3 no event log | L5; `show` and `run` say the log is not there, and `run` starts one | That branch was missing |
 | S4 three changes | `passes` holds an answer only on the identities it was given on; `show` names what each ticket changed from git | `show` did not read git |
-| S5 a step that does not close | The `open` branch of `vector`, by `progress` and the vector's attempts | One loop stood for two |
+| S5 a step that does not close | The `open` branch of `vector`, by `progress` within one attempt, and by the vector's attempts where its evaluation said no (D210) | One loop stood for two |
 | S6 second graph, registry, inner workflow | `well_formed` refuses; `registry`; the workflow part of `step` | `registry` and inner terms were missing |
 | S7 a session writes outside its vector | `decide(trespass)` in `session` | Covered |
 | S8 an existing system | The first branch of `set-up`; the rest is the graph's data | That branch was missing |

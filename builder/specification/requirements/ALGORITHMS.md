@@ -221,7 +221,15 @@ to do its work. It holds:
   the run stops for the user. For both, but for inducting the ticket, whose
   session chooses the work: that the asset holds what the ticket's work needs
   and no part the ticket does not ask for, and that such a part is a ground
-  for no.
+  for no; for the working session, also that every line the ticket's work and
+  the findings do not require is left as it stands, and that where its work
+  removes or renames a file, a command, a record or a term, no file it may
+  write still mentions it as it was, and what it prints names each file of an
+  asset it may not write that does, which is left for that asset's step; for
+  the evaluating session, also that a line changed since the content last
+  accepted, as main holds it (below), that the ticket's work and the findings do not require is
+  a ground for no, and that the findings name each such line by its path and
+  line and copy none of it.
 - **The subject and the basis.** The asset's place; the branch's ticket, as
   the context the session starts from, and that the rulings in it bind the
   session; the definition file and the method release. For each term of the method that
@@ -236,7 +244,11 @@ to do its work. It holds:
   and the commit it names, with where the findings of a no are kept and, for
   the user's no, that its reason is in that ticket; and each identity under
   that commit that differs now, with the command that reads git's content
-  under the old one. The work is the gap between the asset
+  under the old one. For an evaluating session, also, at each node it
+  judges, the content last accepted as main holds it, with what the user
+  changed there by hand, and the command that gives the lines the branch
+  changed from it; or, where main holds none of the node, that every line of
+  it is judged as the ticket's work. The work is the gap between the asset
   as it stands and what is required of it, against what it rests on as it now
   is: with nothing there, all of it; after a no, what was found; after a change
   to what an accepted asset rests on, what the change requires, which may be
@@ -295,6 +307,16 @@ Acceptance:
   no part the ticket does not ask for, and that such a part is a ground for
   no. The brief for inducting the ticket does not: its session chooses the
   work.
+- Every working brief of scenario S1 after the induction says that every line
+  the ticket's work and the findings do not require is left as it stands, and
+  what must hold where the work removes or renames a file, a command, a
+  record or a term.
+- In scenario S1, the evaluating brief on the code says that main holds none
+  of the code. After S1, under a ticket that changes the code, it gives the
+  command that shows the lines the branch changed in the code from main, and
+  says that a line changed that the ticket's work and the findings do not
+  require is a ground for no, which the findings name by its path and line.
+  A line the user changed by hand on main is not among those lines.
 - The brief for the code step of scenario S1 holds no line of any asset. After
   ten more tickets are done, the brief for the same step is no longer.
 - Every brief of scenario S1 holds each part listed above. Every working
@@ -325,7 +347,8 @@ Acceptance:
   the ticket says that the rulings in the ticket bind its session.
 
 From: product definition, "Change" and the term "Ticket"; intent, guard rails
-5 and 7; the method's REFERENCE_FRAME standard, section 11.
+5 and 7; the method's REFERENCE_FRAME standard, section 11; the user, in
+ticket 261123-100659-a0d5.
 
 ### REQ-ALG-008 `trespass : {vector, kind of session, graph, workspace at the start, workspace at the return} → files`
 
@@ -365,16 +388,18 @@ Acceptance:
 From: product definition, "neither writes the other's"; intent, guard rail 7
 and outcome 2.
 
-### REQ-ALG-009 `progress : {what the checks found at the last attempt, what they find at this one} → yes or no`
+### REQ-ALG-009 `progress : {what the checks found after the last working session of the attempt, what they find after this one} → yes or no`
 
-Yes when fewer checks fail now than failed before. The first attempt in a run
-counts as progress.
+Yes when fewer checks fail now than failed before. The first working session
+of an attempt counts as progress.
 
 Acceptance:
 
 - Three checks failed, then two: yes. The same two again: no.
+- The first working session after an evaluation says no: yes.
 
-From: product definition, the term "Step"; intent, guard rail 1.
+From: product definition, the term "Step"; intent, guard rail 1; the user, in
+ticket 261123-100659-a0d5.
 
 ### REQ-ALG-010 `take_up : {board, tickets a run holds, the ticket the user names, graph, main} → a ticket, the simplest ticket, or none`
 

@@ -204,7 +204,7 @@ describe("REQ-METHOD-006 the sessions a run made are those the ticket's term den
     ...runOf("r3", sessions("r3", "write-build", "c", ["work", "evaluation", "work", "evaluation"]))
   ]
 
-  it("allows the four sessions of S1 under its term, the build attempted twice", () => {
+  it("allows the four sessions of S1 under its term, the build's working session started twice", () => {
     expect(strays(text(four), inForce)).toEqual([])
   })
   it("refuses a session on a vector the term does not name", () => {

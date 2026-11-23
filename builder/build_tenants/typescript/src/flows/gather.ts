@@ -35,7 +35,7 @@ import { fieldsOf, withoutField } from "../kit/field_lines.js"
 import { read } from "../kit/lossless_encoding.js"
 import type { Identities } from "../kit/content_addressing.js"
 import { MINUTES, pathsOf } from "../graph/terms.js"
-import { bindingOf, declaration, FRAMEWORK, TICKET, ASKED, type Given, type Recorded, type Snapshot, type TicketLine } from "../algorithms/facts.js"
+import { bindingOf, declaration, FRAMEWORK, TICKET, ASKED, workedIn, type Given, type Recorded, type Snapshot, type TicketLine } from "../algorithms/facts.js"
 import { identity } from "../algorithms/identity.js"
 import { takesPart } from "../algorithms/next.js"
 import { checkOrder, composes, confirmedOn, counts, inducting, recordsOf, termOf, type Confirmed } from "../algorithms/passes.js"
@@ -138,7 +138,8 @@ const ticketOf = (ws: Workspace, here: Here, now: Now, fields: ReadonlyMap<strin
     ...(enters === undefined ? {} : { enters }),
     ...(term === undefined ? {} : { term }),
     ...(now.asked === undefined ? {} : { asked: now.asked }),
-    ...(lines.some((l) => l.line === "ruling") ? { ruled: true as const } : {})
+    ...(lines.some((l) => l.line === "ruling") ? { ruled: true as const } : {}),
+    worked: workedIn(lines)
   }
 }
 

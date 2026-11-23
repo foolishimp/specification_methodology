@@ -50,7 +50,7 @@ describe("REQ-FLOW-005 a working session needs a change it may not make", () => 
 
   it("the run stops, and names where what the last working session printed is kept; the words are there", () => {
     expect(ran.code, ran.out).toBe(1)
-    expect(ran.out).toContain("write-build could not close after 2 attempts")
+    expect(ran.out).toContain("write-build could not close: the same number of checks failed twice in a row")
     const kept = `.stdo-builder/local/checkouts/${ticket}/${PRINTED}`
     expect(ran.out).toContain(`What the last working session printed is kept at ${kept}.`)
     expect(readFileSync(ws.path(kept), "utf8")).toContain(NEEDS)

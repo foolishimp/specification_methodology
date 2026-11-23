@@ -207,7 +207,7 @@
       "covers": [
         "REQ-ALG-012 acceptance 1"
       ],
-      "says": "Scenario S5: the code step was attempted twice and failed the same check. The ticket shows no question; from the log, the ticket is held up, with the vector of the last step, the check that said no there and where what it found is kept, with when the last run ended; how that run ended and the sessions so far.",
+      "says": "Scenario S5: the code step's working session was started twice and failed the same check. The ticket shows no question; from the log, the ticket is held up, with the vector of the last step, the check that said no there and where what it found is kept, with when the last run ended; how that run ended and the sessions so far.",
       "given": {
         "fixture": "method",
         "board": {

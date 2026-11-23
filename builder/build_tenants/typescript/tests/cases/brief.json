@@ -35,8 +35,8 @@
         "REQ-ALG-007 law 1",
         "REQ-ALG-007 law 2",
         "REQ-ALG-007 law 3",
-        "REQ-ALG-007 acceptance 2",
-        "REQ-ALG-007 acceptance 6"
+        "REQ-ALG-007 acceptance 4",
+        "REQ-ALG-007 acceptance 8"
       ],
       "says": "The packet for the code step of the first ticket: names, paths, the graph's statements of the result and each check in its form; no line of any asset, one ticket, and nothing on how to work. Its frame names no term of the method, so it names the release by its identity alone and admits nothing of the method.",
       "given": {
@@ -80,6 +80,7 @@
           "- evaluation: the checks below judge what this session leaves at code. Each says yes, no, or cannot where it cannot be run.",
           "- return: the session ends, and the framework runs the checks on what it left.",
           "- work: the asset holds what the ticket's work needs and no part the ticket does not ask for; a part it does not ask for is a ground for no.",
+          "- unchanged: every line the ticket's work and the findings do not require is left as it stands. Where the work removes or renames a file, a command, a record or a term, no file this session may write still mentions it as it was, and what this session prints names each file of an asset it may not write that does, which is left for that asset's step.",
           "- gap: the work is the gap between each asset as it stands, below, and what its results require against what it rests on as it now is. What the gap does not concern stays as it stands.",
           "",
           "## Subject And Basis",
@@ -120,7 +121,7 @@
     {
       "covers": [
         "REQ-ALG-007 law 4",
-        "REQ-ALG-007 acceptance 2"
+        "REQ-ALG-007 acceptance 4"
       ],
       "says": "The same step, ten tickets later, on larger assets: the packet is no longer, line for line.",
       "given": {
@@ -160,6 +161,7 @@
           "- evaluation: the checks below judge what this session leaves at code. Each says yes, no, or cannot where it cannot be run.",
           "- return: the session ends, and the framework runs the checks on what it left.",
           "- work: the asset holds what the ticket's work needs and no part the ticket does not ask for; a part it does not ask for is a ground for no.",
+          "- unchanged: every line the ticket's work and the findings do not require is left as it stands. Where the work removes or renames a file, a command, a record or a term, no file this session may write still mentions it as it was, and what this session prints names each file of an asset it may not write that does, which is left for that asset's step.",
           "- gap: the work is the gap between each asset as it stands, below, and what its results require against what it rests on as it now is. What the gap does not concern stays as it stands.",
           "",
           "## Subject And Basis",
@@ -233,6 +235,7 @@
           "- evaluation: the checks below judge what this session leaves at design. Each says yes, no, or cannot where it cannot be run.",
           "- return: the session ends, and the framework runs the checks on what it left.",
           "- work: the asset holds what the ticket's work needs and no part the ticket does not ask for; a part it does not ask for is a ground for no.",
+          "- unchanged: every line the ticket's work and the findings do not require is left as it stands. Where the work removes or renames a file, a command, a record or a term, no file this session may write still mentions it as it was, and what this session prints names each file of an asset it may not write that does, which is left for that asset's step.",
           "- gap: the work is the gap between each asset as it stands, below, and what its results require against what it rests on as it now is. What the gap does not concern stays as it stands.",
           "",
           "## Subject And Basis",
@@ -266,7 +269,7 @@
     },
     {
       "covers": [
-        "REQ-ALG-007 acceptance 6"
+        "REQ-ALG-007 acceptance 8"
       ],
       "says": "The user said no to the requirements, with a reason: the line on the requirements as it stands names the no and where the reason is kept, and that nothing it was given on has changed since.",
       "given": {
@@ -319,6 +322,7 @@
           "- evaluation: the checks below judge what this session leaves at requirements. Each says yes, no, or cannot where it cannot be run.",
           "- return: the session ends, and the framework runs the checks on what it left.",
           "- work: the asset holds what the ticket's work needs and no part the ticket does not ask for; a part it does not ask for is a ground for no.",
+          "- unchanged: every line the ticket's work and the findings do not require is left as it stands. Where the work removes or renames a file, a command, a record or a term, no file this session may write still mentions it as it was, and what this session prints names each file of an asset it may not write that does, which is left for that asset's step.",
           "- gap: the work is the gap between each asset as it stands, below, and what its results require against what it rests on as it now is. What the gap does not concern stays as it stands.",
           "",
           "## Subject And Basis",
@@ -354,7 +358,7 @@
     },
     {
       "covers": [
-        "REQ-ALG-007 acceptance 6"
+        "REQ-ALG-007 acceptance 8"
       ],
       "says": "The evaluating session for the code: its frame, what to judge, against what, where to write, and the exact content of its verdict, which may say that it cannot judge.",
       "given": {
@@ -393,6 +397,7 @@
           "- findings: write why at build_tenants/main/evaluations/code/findings.md.",
           "- return: the session ends, and the framework reads the verdict. It stands only for the content this session judged.",
           "- work: the asset holds what the ticket's work needs and no part the ticket does not ask for; a part it does not ask for is a ground for no.",
+          "- unchanged: a line changed since the content last accepted, as main holds it (below), that the ticket's work and the findings do not require is a ground for no; the findings name each such line by its path and line, and copy none of it.",
           "- gap: each asset as it stands, below, is judged by its results against what it is judged against as it now is. A yes recorded at an asset held on what it was given on, so a gap can open only in what has changed since.",
           "",
           "## Subject And Basis",
@@ -430,7 +435,7 @@
     },
     {
       "covers": [
-        "REQ-ALG-007 acceptance 4"
+        "REQ-ALG-007 acceptance 6"
       ],
       "says": "The first vector's working session inducts the ticket. Its packet names the file and the section of the method release that state the kinds of ticket, the classes of change and the triage, gives each field check with the line it is read from, lists each entry of the registry with the nodes it writes, what it rests on and when it fits, and gives the check of the term in its form. It gives where the release is installed, and admits of the method those sections alone.",
       "given": {
@@ -500,7 +505,7 @@
     },
     {
       "covers": [
-        "REQ-ALG-007 acceptance 4"
+        "REQ-ALG-007 acceptance 6"
       ],
       "says": "Where the run has reached an induction entry over the design to the code, the induction's working packet is bound to that stretch: one line more names it and says the field term is the confirmed term with that entry alone replaced, every other line as the user confirmed it, the ticket so confirmed named by its blob in git, and the check of the term holds the term in that entry's place to the work from the design to the code. The line on the ticket as it stands names the user's yes, and that the ticket has not changed since.",
       "given": {
@@ -629,6 +634,7 @@
           "- evaluation: the checks below judge what this session leaves at notes and final. Each says yes, no, or cannot where it cannot be run.",
           "- return: the session ends, and the framework runs the checks on what it left.",
           "- work: the asset holds what the ticket's work needs and no part the ticket does not ask for; a part it does not ask for is a ground for no.",
+          "- unchanged: every line the ticket's work and the findings do not require is left as it stands. Where the work removes or renames a file, a command, a record or a term, no file this session may write still mentions it as it was, and what this session prints names each file of an asset it may not write that does, which is left for that asset's step.",
           "- gap: the work is the gap between each asset as it stands, below, and what its results require against what it rests on as it now is. What the gap does not concern stays as it stands.",
           "",
           "## Subject And Basis",
@@ -667,8 +673,8 @@
     },
     {
       "covers": [
-        "REQ-ALG-007 acceptance 5",
-        "REQ-ALG-007 acceptance 6"
+        "REQ-ALG-007 acceptance 7",
+        "REQ-ALG-007 acceptance 8"
       ],
       "says": "The evaluation of the code said no, and that verdict stands: the line on the code as it stands in the next working packet names the no and where its findings are.",
       "given": {
@@ -729,6 +735,7 @@
           "- evaluation: the checks below judge what this session leaves at code. Each says yes, no, or cannot where it cannot be run.",
           "- return: the session ends, and the framework runs the checks on what it left.",
           "- work: the asset holds what the ticket's work needs and no part the ticket does not ask for; a part it does not ask for is a ground for no.",
+          "- unchanged: every line the ticket's work and the findings do not require is left as it stands. Where the work removes or renames a file, a command, a record or a term, no file this session may write still mentions it as it was, and what this session prints names each file of an asset it may not write that does, which is left for that asset's step.",
           "- gap: the work is the gap between each asset as it stands, below, and what its results require against what it rests on as it now is. What the gap does not concern stays as it stands.",
           "",
           "## Subject And Basis",
@@ -768,7 +775,7 @@
     },
     {
       "covers": [
-        "REQ-ALG-007 acceptance 5"
+        "REQ-ALG-007 acceptance 7"
       ],
       "says": "The packet for writing the tests gives the form of the code's check that runs them: the command, and the folder it is run in.",
       "given": {
@@ -803,6 +810,7 @@
           "- evaluation: the checks below judge what this session leaves at tests. Each says yes, no, or cannot where it cannot be run.",
           "- return: the session ends, and the framework runs the checks on what it left.",
           "- work: the asset holds what the ticket's work needs and no part the ticket does not ask for; a part it does not ask for is a ground for no.",
+          "- unchanged: every line the ticket's work and the findings do not require is left as it stands. Where the work removes or renames a file, a command, a record or a term, no file this session may write still mentions it as it was, and what this session prints names each file of an asset it may not write that does, which is left for that asset's step.",
           "- gap: the work is the gap between each asset as it stands, below, and what its results require against what it rests on as it now is. What the gap does not concern stays as it stands.",
           "",
           "## Subject And Basis",
@@ -930,7 +938,7 @@
     },
     {
       "covers": [
-        "REQ-ALG-007 acceptance 6"
+        "REQ-ALG-007 acceptance 8"
       ],
       "says": "The code is at two paths, and one was changed by hand since the evaluation and the user said yes to it, as were the requirements. The evaluating packet's line on the code as it stands names both records, and of what changed only the path that differs, each by the identity git holds it under as it was, with the command that shows it.",
       "given": {
@@ -1014,6 +1022,7 @@
           "- findings: write why at build_tenants/main/evaluations/code/findings.md.",
           "- return: the session ends, and the framework reads the verdict. It stands only for the content this session judged.",
           "- work: the asset holds what the ticket's work needs and no part the ticket does not ask for; a part it does not ask for is a ground for no.",
+          "- unchanged: a line changed since the content last accepted, as main holds it (below), that the ticket's work and the findings do not require is a ground for no; the findings name each such line by its path and line, and copy none of it.",
           "- gap: each asset as it stands, below, is judged by its results against what it is judged against as it now is. A yes recorded at an asset held on what it was given on, so a gap can open only in what has changed since.",
           "",
           "## Subject And Basis",
@@ -1052,7 +1061,7 @@
     {
       "covers": [
         "REQ-ALG-007 law 5",
-        "REQ-ALG-007 acceptance 8"
+        "REQ-ALG-007 acceptance 10"
       ],
       "says": "After the user gave a ruling with an answer, the packet names the branch's ticket as the context the session starts from and says that the rulings in it bind the session; it copies no line of the ticket or of a ruling.",
       "given": {
@@ -1097,6 +1106,7 @@
           "- evaluation: the checks below judge what this session leaves at code. Each says yes, no, or cannot where it cannot be run.",
           "- return: the session ends, and the framework runs the checks on what it left.",
           "- work: the asset holds what the ticket's work needs and no part the ticket does not ask for; a part it does not ask for is a ground for no.",
+          "- unchanged: every line the ticket's work and the findings do not require is left as it stands. Where the work removes or renames a file, a command, a record or a term, no file this session may write still mentions it as it was, and what this session prints names each file of an asset it may not write that does, which is left for that asset's step.",
           "- gap: the work is the gap between each asset as it stands, below, and what its results require against what it rests on as it now is. What the gap does not concern stays as it stands.",
           "",
           "## Subject And Basis",
@@ -1138,6 +1148,14 @@
   "elsewhere": [
     {
       "covers": [
+        "REQ-ALG-007 acceptance 2",
+        "REQ-ALG-007 acceptance 3"
+      ],
+      "in": "four_findings.scenario.test.ts",
+      "says": "The working packets of S1 and of the next ticket say that every line the work and the findings do not require is left as it stands; S1's evaluating packet on the code says main holds none of it, and the next ticket's gives the command that shows the one line the branch changed in the code from main, run in its checkout."
+    },
+    {
+      "covers": [
         "REQ-ALG-007 acceptance 1"
       ],
       "in": "s1.scenario.test.ts",
@@ -1145,14 +1163,14 @@
     },
     {
       "covers": [
-        "REQ-ALG-007 acceptance 3"
+        "REQ-ALG-007 acceptance 5"
       ],
       "in": "s1.scenario.test.ts",
       "says": "Every packet S1 leaves in the ticket's checkout holds each part of an activation packet, and every working packet each check of its vector in its form."
     },
     {
       "covers": [
-        "REQ-ALG-007 acceptance 7"
+        "REQ-ALG-007 acceptance 9"
       ],
       "in": "gap.scenario.test.ts",
       "says": "On the workspace S1 left, the user changes the product definition, and then rewords the requirements: the working packet for the requirements and the evaluating packet for the design name the record at their node and what it was given on as it was, the command each names reads it in the ticket's checkout, the requirements are left as they were and no session is started below them."

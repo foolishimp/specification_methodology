@@ -10,7 +10,13 @@
  *
  * Every packet but that of the session that inducts the ticket says that the
  * asset holds what the ticket's work needs and no part the ticket does not ask
- * for, and that such a part is a ground for no. The packet for inducting the
+ * for, and that such a part is a ground for no. A working packet also says
+ * that every line the work and the findings do not require is left as it
+ * stands, and what holds where the work removes or renames something; an
+ * evaluating packet, that such a line changed since the content main holds is
+ * a ground for no, and, at each node it judges, the commit that holds main's
+ * content of it and the commands that give the lines the branch changed from
+ * it, or that main holds none of it (D208). The packet for inducting the
  * ticket lists the entries of the registry its term may name, the induction's
  * own among them, each with the nodes it writes, what it rests on and what it
  * is for, and gives the check of the term in its form, with the nodes each node
@@ -152,9 +158,18 @@ export interface WorkBrief extends Shared {
   readonly attempts: number
 }
 
+/** A node an evaluation judges as main holds it: the commit where the branch and main last met, where main holds the node there (REQ-ALG-007, D208). */
+export interface OnMain {
+  readonly name: string
+  readonly paths: readonly string[]
+  readonly commit?: string
+}
+
 export interface EvaluationBrief extends Shared {
   readonly kind: "evaluation"
   readonly judge: readonly Asset[]
+  /** Each node judged as main holds it, where the snapshot holds main (D208). */
+  readonly main?: readonly OnMain[]
   readonly against: readonly Asset[]
   readonly findings: string
   readonly verdict: string
@@ -279,6 +294,7 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
       ...(ticket === undefined ? {} : { ticket: assetOf(TICKET), ...(ticket.ruled === true ? { ruled: true as const } : {}) }),
       write: fenced.free,
       judge: judged.map((name) => assetOf(name)),
+      ...(snapshot.main === undefined ? {} : { main: judged.map((name): OnMain => ({ name, paths: paths.get(name) ?? [], ...(snapshot.main?.holds.includes(name) === true ? { commit: snapshot.main.commit } : {}) })) }),
       against: against(graph, vector).map((name) => assetOf(name)),
       stands: judged.map(standOf),
       findings: evaluation.findings,
@@ -322,6 +338,20 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
 
 /** What every packet but the induction's says the asset holds, and what is a ground for no (REQ-ALG-007). */
 export const PROPORTION = "- work: the asset holds what the ticket's work needs and no part the ticket does not ask for; a part it does not ask for is a ground for no."
+
+/** What a working packet says of the lines the work does not require, and of what the work removes or renames (REQ-ALG-007, D208). */
+export const UNCHANGED = {
+  work: "- unchanged: every line the ticket's work and the findings do not require is left as it stands. Where the work removes or renames a file, a command, a record or a term, no file this session may write still mentions it as it was, and what this session prints names each file of an asset it may not write that does, which is left for that asset's step.",
+  evaluation: "- unchanged: a line changed since the content last accepted, as main holds it (below), that the ticket's work and the findings do not require is a ground for no; the findings name each such line by its path and line, and copy none of it."
+} as const
+
+/** A node judged as main holds it, in one line: the commands that give the lines the branch changed from it, or that every line of it is the ticket's work (D208). */
+const onMain = (m: OnMain): string => {
+  const at = m.paths.map(shown).join(" ")
+  return m.commit === undefined
+    ? `- as main holds it, ${m.name}: main holds none of it, so every line of it is judged as the ticket's work.`
+    : `- as main holds it, ${m.name}: the content last accepted, with what the user changed there by hand, is under the commit ${m.commit}; the lines the branch changed from it: \`git diff ${m.commit} -- ${at}\`, with each file git does not yet hold, every line of which the branch added: \`git ls-files --others --exclude-standard -- ${at}\`.`
+}
 
 /** What every working packet says the work is, and every evaluating packet what is judged: the gap, whose one form the lines "as it stands" give (D177). */
 const GAP = {
@@ -410,9 +440,9 @@ export function lines(b: Brief): readonly string[] {
       "- cannot means: this session could not judge, and the findings say why. It stops the run for the user.",
       `- findings: write why at ${b.findings}.`,
       "- return: the session ends, and the framework reads the verdict. It stands only for the content this session judged.",
-      PROPORTION, GAP.evaluation, "",
+      PROPORTION, UNCHANGED.evaluation, GAP.evaluation, "",
       "## Subject And Basis", ...b.judge.map((a) => `- judge: ${asset(a)}`), ...ticket, ...basis, "",
-      "## Attention Surface", ...results, ...stands, ...b.against.map((a) => `- against: ${asset(a)}`), exclusions, "",
+      "## Attention Surface", ...results, ...stands, ...(b.main ?? []).map(onMain), ...b.against.map((a) => `- against: ${asset(a)}`), exclusions, "",
       "## Actor And Authority", write, fenced,
       "- may run: any command, in this folder. What a run leaves that git does not ignore counts as a change.",
       `- decision: ${b.decision}.`, "",
@@ -426,7 +456,7 @@ export function lines(b: Brief): readonly string[] {
     `- evaluation: the checks below judge what this session leaves at ${named}. Each says yes, no, or cannot where it cannot be run.`,
     "- return: the session ends, and the framework runs the checks on what it left.",
     // The session that inducts the ticket chooses what its work is (REQ-METHOD-006).
-    ...(b.ownTicket ? [] : [PROPORTION]), GAP.work, "",
+    ...(b.ownTicket ? [] : [PROPORTION, UNCHANGED.work]), GAP.work, "",
     "## Subject And Basis", ...b.produce.map((a) => `- produce: ${asset(a)}`), ...ticket, ...basis, "",
     "## Attention Surface",
     ...results,

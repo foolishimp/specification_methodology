@@ -133,8 +133,9 @@ export function checkOrder(graph: WellFormed, among: readonly Vector[]): readonl
   return [...among.filter((v) => v.first === true).map((v) => v.name), ...[...graph.below.keys()].filter((n) => read.has(n))]
 }
 
-/** Whether a reading does the checks declared of `at`, on what it read before them in `checkOrder`, for the step on `stepping` where there is one: CALCULUS L3. */
+/** Whether a reading does the checks declared of `at`, on what it read before them in `checkOrder`, for the step on `stepping` where there is one: CALCULUS L3. On the first entry to a vector its working session starts whatever a check says, so none is done (D209). */
 export function counts(graph: WellFormed, at: string, snapshot: Snapshot, stepping?: Vector): boolean {
+  if (stepping !== undefined && firstEntry(graph, stepping, snapshot)) return false
   if (graph.graph.vectors.some((v) => v.first === true && v.name === at)) return stepping?.name === at || standing(graph, at, "decision", snapshot)?.says === "yes"
   const own = (n: string): boolean => stepping !== undefined && placedOf(graph, stepping).writes.includes(n)
   return snapshot.identities.has(at) && (own(at) || recordsWhy(graph, at, snapshot) === undefined) &&
@@ -509,4 +510,22 @@ export function passes(graph: WellFormed, vector: Vector, snapshot: Snapshot): P
     if (not !== undefined) outcomes.push({ source: "node", name: n, result: "no", found: not.why })
   }
   return { result: all(outcomes.map((o) => o.result)), outcomes }
+}
+
+/**
+ * The first entry to a vector under the ticket's confirmed term (REQ-FLOW-005
+ * step 1, D209): the confirmation of the induction stands, the term names the
+ * vector, and the ticket's checklist and resolutions name neither the vector
+ * nor a name it records at. Its working session then starts with no question
+ * and no evaluation before it. The first vector, an inner vector and every
+ * vector of the simplest ticket are judged first, as is a vector after any
+ * work under the ticket.
+ */
+export function firstEntry(graph: WellFormed, v: Vector, snapshot: Snapshot): boolean {
+  const ticket = snapshot.ticket
+  const first = graph.graph.vectors.find((w) => w.first === true)
+  if (ticket === "simplest" || first === undefined || v.first === true || !(ticket.term ?? []).includes(v.name)) return false
+  if (standing(graph, first.name, "decision", snapshot)?.says !== "yes") return false
+  const worked = new Set(ticket.worked ?? [])
+  return ![v.name, ...recordsOf(graph, v, "evaluation"), ...recordsOf(graph, v, "decision")].some((n) => worked.has(n))
 }

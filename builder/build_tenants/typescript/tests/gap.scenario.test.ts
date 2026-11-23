@@ -72,7 +72,7 @@ beforeAll(async () => {
 
 afterAll(clean)
 
-describe("REQ-ALG-007 acceptance 6: on an empty workspace, every packet states the gap in its one form", () => {
+describe("REQ-ALG-007 acceptance 8: on an empty workspace, every packet states the gap in its one form", () => {
   it("the working packet for the specification has each node not there, with nothing recorded at it", () => {
     const lines = packet(first, "write-specification.work.md")
     expect(lines.some((l) => l.startsWith("- gap: the work is the gap between each asset as it stands"))).toBe(true)
@@ -86,7 +86,7 @@ describe("REQ-ALG-007 acceptance 6: on an empty workspace, every packet states t
   })
 })
 
-describe("REQ-ALG-007 acceptance 7: a change flows through what depends on it, and the packet carries the accepted base", () => {
+describe("REQ-ALG-007 acceptance 9: a change flows through what depends on it, and the packet carries the accepted base", () => {
   it("each run and answer after the product definition changed ended well, and the ticket was merged", () => {
     expect(said.slice(0, 5).map((s) => s.code), said.slice(0, 5).map((s) => s.out).join("\n---\n")).toEqual([0, 0, 0, 0, 0])
     expect(tickets[0]).not.toBe("")

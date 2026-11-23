@@ -59,7 +59,9 @@ export class Git extends Context.Service<Git, {
   /** Merges the line `from` into `line` with a commit of the merge, in the repository's own folder, leaving what the user has not committed outside what the merge changed as it is. */
   readonly mergeInto: (folder: string, line: string, from: string, message: string) => Effect.Effect<Merged, GitRefused>
   readonly holdsAll: (folder: string, name: string) => Effect.Effect<boolean, GitRefused>
-  readonly changedLines: (folder: string, from: string, to?: string) => Effect.Effect<readonly { readonly path: string; readonly lines: number }[], GitRefused>
+  readonly changedLines: (folder: string, from: string, to?: string) => Effect.Effect<readonly Lines.Changed[], GitRefused>
+  /** The commit where `from` and the line `name` last met; none where they share none. */
+  readonly mergeBase: (folder: string, from: string, name: string) => Effect.Effect<string | undefined, GitRefused>
   /** The lines named one of `names`, or below one. */
   readonly linesNamed: (folder: string, names: readonly string[]) => Effect.Effect<readonly string[], GitRefused>
   readonly mergesOn: (folder: string, line: string) => Effect.Effect<readonly { readonly commit: string; readonly parents: readonly string[] }[], GitRefused>
@@ -91,6 +93,7 @@ export const gitLive: Layer.Layer<Git, never, ChildProcessSpawner.ChildProcessSp
       mergeInto: (folder, line, from, message) => lift(Lines.mergeInto(folder, line, from, message)),
       holdsAll: (folder, name) => lift(Lines.holdsAll(folder, name)),
       changedLines: (folder, from, to) => lift(Lines.changedLines(folder, from, to)),
+      mergeBase: (folder, from, name) => lift(Lines.mergeBase(folder, from, name)),
       linesNamed: (folder, names) => lift(Lines.linesNamed(folder, names)),
       mergesOn: (folder, line) => lift(Lines.mergesOn(folder, line))
     })

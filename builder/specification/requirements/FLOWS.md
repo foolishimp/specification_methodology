@@ -253,7 +253,8 @@ As the work goes on, the framework adds to the ticket, in its part
   vector that takes part is delivered, with the commit that holds it. A
   vector that declares a decision by the user is delivered when the user is
   asked; any other, when it closes. The checklist also shows each binding of
-  a session to a stretch, and its end (below).
+  a session to a stretch, and its end (below), and where the work of a
+  vector began (REQ-FLOW-005, step 1).
 - **The resolutions**: each yes or no of an evaluation or of the user, at the
   vector it was given at, with the commit that holds what it was given on. An
   evaluation's names where its verdict and its findings are. The user's no
@@ -333,13 +334,17 @@ Acceptance:
   confirmation still stands, and the user is not asked to confirm it again.
 
 From: product definition, "Ask" and the term "Ticket"; the user, in tickets
-261122-232152-1198 and 261123-021212-4e94.
+261122-232152-1198, 261123-021212-4e94 and 261123-100659-a0d5.
 
 ### REQ-FLOW-005 A step
 
 One attempt at one vector.
 
-1. Where the vector's asset is already there, `passes` is asked first, and
+1. Where the ticket's confirmed term names the vector, the ticket holds no
+   resolution at it and its checklist shows none of its work begun or
+   delivered, the framework adds to the checklist that the vector's work
+   began, commits that, and starts the working session (step 2). Otherwise,
+   where the vector's asset is already there, `passes` is asked first, and
    where the vector declares an evaluation whose verdict no longer stands, or
    says that it cannot judge, it is made again (step 4). A working session follows only where a check says
    no, a verdict says no, the user's answer says no, the ticket is `changed`,
@@ -370,10 +375,16 @@ Where the step does not close:
 - A check could not be run. The run ends as stopped.
 - The evaluation says it cannot judge. The run ends as stopped, and names
   where its findings are.
-- The checks said no. The step is made again, over the workspace as it
-  stands, while `progress` says yes and the attempts the graph allows are not
-  used up. A new run counts afresh.
-- The session failed. The step is made again, within the same attempts.
+- A check said no, so no evaluation was made. The working session is made
+  again in the same attempt, over the workspace as it stands, while
+  `progress` says yes.
+- A session failed. It is made again in the same attempt, unless the session
+  before it on the vector in this run failed too.
+- The evaluation said no. That is one attempt, and the step is made again,
+  over the workspace as it stands, while the attempts the graph allows are
+  not used up. A new run counts afresh.
+- So, with no limit set on the run, sessions that reach no evaluation still
+  end: fewer checks must fail each time, and no two fail in a row.
 - When no further attempt is made, the run ends as stopped. It names the
   vector, the checks that said no and where what they found is kept and, where
   a working session worked in the last attempt, where what it printed is kept.
@@ -393,11 +404,21 @@ Laws:
 
 Acceptance:
 
+- On a built product, under a ticket whose term is the requirements and then
+  the build, the first step on each starts its working session: the user is
+  not asked and no evaluation is made before it.
 - A step is interrupted after its asset was complete. The next run starts no
   working session on that vector.
-- A change to a requirement that the design already meets starts no working
-  session on the design.
-- Two attempts in a row that fail the same checks end the attempts.
+- A requirement changed by hand that the design already meets starts no
+  working session on the design.
+- Two working sessions in a row that fail the same checks end the run as
+  stopped, and neither counts as an attempt.
+- With one attempt allowed, a working session leaves a check failing and the
+  next leaves none: the evaluation is made.
+- An evaluation says no as many times as the graph allows attempts: the run
+  ends as stopped.
+- With no limit set on the run, an agent that cannot be started: the run ends
+  as stopped at its second failure.
 - An evaluating session that changes the asset it judges stops the run.
 - A working session writes nothing and prints what change it needs. No
   evaluating session is started, and the run that stops names where what it
@@ -414,13 +435,18 @@ Acceptance:
 - Scenarios S5, S7 and S10 end as they should.
 
 From: product definition, the terms "Step", "Session" and "Evaluation", and
-"Change"; intent, guard rails 2, 3 and 7.
+"Change"; intent, guard rails 2, 3 and 7; the user, in ticket
+261123-100659-a0d5.
 
 ### REQ-FLOW-006 A question and its answer
 
 1. The framework asks the user, and the run ends as waiting. The question says
    in plain words what is being decided, what it rests on and what follows from
-   each answer. It is given in the run's ending, and `stands` gives what is
+   each answer. For each file of the nodes the vector writes that changed
+   since the content last accepted, as main holds it (REQ-ALG-007), it says
+   how many of its lines changed and how many remain as they were, and it
+   says that every other file is as it was; where main holds none of a node,
+   it says that the node is new. It is given in the run's ending, and `stands` gives what is
    asked (REQ-ALG-012). No file holds it.
 2. The user answers with the product's command for that, and starts a run
    again. With the answer, the user may give a ruling.
@@ -454,10 +480,14 @@ Acceptance:
   answer is refused, and the next run asks again.
 - A ruling given with an answer is named in the brief of every later session
   on the ticket.
+- A ticket changes one line of a requirements file of 100 lines: the question
+  on the requirements says of that file that 1 line changed and 99 remain as
+  they were, and that every other file is as it was. In scenario S1, the
+  question on the specification says that each of its nodes is new.
 
 From: product definition, the term "User" and the term "Ticket"; intent,
-purpose and guard rails 3 and 4; the user, in tickets 261120-9636 and
-261123-021212-4e94.
+purpose and guard rails 3 and 4; the user, in tickets 261120-9636,
+261123-021212-4e94 and 261123-100659-a0d5.
 
 ### REQ-FLOW-007 The event log
 

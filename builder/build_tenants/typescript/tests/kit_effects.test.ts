@@ -246,7 +246,7 @@ describe("C13 three-way merge", () => {
     const first = (await on(commitAll(f, "main", "first"))) ?? ""
     writeFileSync(join(f, "a.txt"), "one\ntwo\nthree\n")
     const second = (await on(commitAll(f, "main", "second"))) ?? ""
-    expect(await on(Lines.changedLines(f, first, second))).toEqual([{ path: "a.txt", lines: 2 }])
+    expect(await on(Lines.changedLines(f, first, second))).toEqual([{ path: "a.txt", lines: 2, added: 2, removed: 0 }])
   })
 })
 

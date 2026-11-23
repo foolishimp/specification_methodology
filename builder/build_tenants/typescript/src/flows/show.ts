@@ -23,7 +23,7 @@ import { recordsOf } from "../algorithms/passes.js"
 import { logStep, startOfLog, stands, type Standing, type TicketShows, type TicketView } from "../algorithms/stands.js"
 import { fieldsOf } from "../kit/field_lines.js"
 import { hereOf, onCommit } from "./gather.js"
-import { questionFor } from "./question.js"
+import { linesChanged, questionFor } from "./question.js"
 import type { Reason } from "../algorithms/well_formed.js"
 import { decide, each, end, using } from "../kit/calculus.js"
 import { Files } from "../services/files.js"
@@ -67,10 +67,12 @@ const shownBy = (ws: Workspace, checkout: string, name: string): Flow<TicketShow
           const b = bindingOf(lines)
           const stretch = b !== undefined && v?.first === true && b.ended?.line === "delivered" ? { inducting: { enters: b.bound.enters, ends: b.bound.ends } } : {}
           const seen: Snapshot = { identities: new Map(), ticket: { path: here.ticket, identity: "", ...stretch }, vectors: new Map() }
+          // The lines changed are counted up to the commit the delivery names, as the run counted them (D211).
+          return decide(v === undefined || delivered === undefined ? end(undefined) : linesChanged(ws, checkout, v, delivered.commit), (counted): Flow<TicketShows | undefined, Fault> => {
           const asked = v === undefined || delivered === undefined ? undefined : {
             vector: v.name,
             asset: v.first === true ? TICKET : names(v.name).join(", "),
-            question: questionFor(ws, v, seen, written, name),
+            question: questionFor(ws, v, seen, written, name, undefined, counted),
             ...(delivered.when === undefined ? {} : { when: delivered.when })
           }
           const confirmation = first === undefined ? undefined : lines.findLast((l) => l.line === "resolved" && l.by === "user" && l.at === first.name)
@@ -79,6 +81,7 @@ const shownBy = (ws: Workspace, checkout: string, name: string): Flow<TicketShow
           return decide(onCommit(ws, checkout, confirmation.commit, name), (then) =>
             decide(git.identityOfText(checkout, userPart(written)), (whole) =>
               end({ inducted: then !== undefined && then.get(TICKET) === whole && then.get(declaration(first.name)) === ws.declared.get(declaration(first.name)), ...(asked === undefined ? {} : { asked }) })))
+          })
         }))))
 
 export const show = (folder: string): Flow<Standing | OpenRefused | { readonly refused: readonly Reason[] }, Fault> =>

@@ -155,7 +155,7 @@ describe("REQ-GRAPH-006 an outer vector is closed only by the nodes it writes", 
 
   it("where a check of a node the outer vector writes says no, the inner vector that writes the node does not close, and neither does the outer vector", () => {
     expect(unpolished.ran.code, unpolished.ran.out).toBe(1)
-    expect(unpolished.ran.out).toContain("at polish-draft: polish-draft could not close after 2 attempts")
+    expect(unpolished.ran.out).toContain("at polish-draft: polish-draft could not close: the same number of checks failed twice in a row")
     expect(unpolished.ran.out).toContain("What did not pass: the text says it follows the plan.")
     const closed = unpolished.log.filter((e) => e.event === "vector closed").map((e) => e.vector)
     expect(closed).toEqual(["make-plan", "write-draft"])
@@ -165,8 +165,8 @@ describe("REQ-GRAPH-006 an outer vector is closed only by the nodes it writes", 
   it("an inner vector that cannot close stops the run, which names the inner vector", () => {
     expect(undrafted.ran.code, undrafted.ran.out).toBe(1)
     expect(undrafted.ran.out).toContain("The run stopped on the ticket")
-    expect(undrafted.ran.out).toContain(", at write-draft: the session failed 3 times")
-    expect(undrafted.log.filter((e) => e.event === "session failed").map((e) => e.vector)).toEqual(["write-draft", "write-draft", "write-draft"])
+    expect(undrafted.ran.out).toContain(", at write-draft: the session on write-draft failed twice in a row")
+    expect(undrafted.log.filter((e) => e.event === "session failed").map((e) => e.vector)).toEqual(["write-draft", "write-draft"])
     expect(undrafted.log.at(-1)).toMatchObject({ event: "run ended", ending: "stopped", vector: "write-draft" })
   })
 })

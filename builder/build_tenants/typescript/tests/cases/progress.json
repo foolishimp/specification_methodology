@@ -15,8 +15,8 @@
       "expect": false
     },
     {
-      "covers": [],
-      "says": "The first attempt in a run counts as progress, however many fail.",
+      "covers": ["REQ-ALG-009 acceptance 2"],
+      "says": "The first working session after an evaluation says no starts a new attempt, so it counts as progress, however many fail.",
       "given": { "before": null, "now": ["no", "no", "no"] },
       "expect": true
     },

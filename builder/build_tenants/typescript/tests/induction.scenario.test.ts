@@ -300,14 +300,14 @@ describe("REQ-METHOD-006 acceptance 4: a no from the one evaluation reopens the 
   }, 180_000)
 
   it("the build is written again after the no, and its working packet names where the findings are", () => {
-    expect(sessionsIn(log)).toEqual(["write-build work", "write-build evaluation", "write-build work", "write-build evaluation"])
+    expect(sessionsIn(log)).toEqual(["write-build work", "write-build evaluation", "write-build work", "write-build evaluation", "write-build work", "write-build evaluation"])
     const brief = readFileSync(ws.checkout(ticket, ".stdo-builder", "local", "briefs", "write-build.work.md"), "utf8").split("\n")
     expect(brief.filter((l) => l.startsWith("- as it stands, ")).some((l) => l.includes("the evaluation said no to it (in the ticket ") && l.includes(", with its findings at build_tenants/main/evaluations/build/findings.md"))).toBe(true)
   })
 
-  it("the same no twice ends the attempts, and the run stops on the build", () => {
+  it("a no of the evaluation at each of the attempts the graph allows ends them, and the run stops on the build", () => {
     expect(ran.code, ran.out).toBe(1)
-    expect(ran.out).toContain("write-build could not close after 2 attempts")
+    expect(ran.out).toContain("write-build could not close after 3 attempts: its evaluation said no each time")
     expect(log.some((e) => e.event === "user asked")).toBe(false)
   })
 })
@@ -337,9 +337,9 @@ describe("REQ-METHOD-006 acceptance 5, D161: a term of the design and the code, 
     log = ws.log().slice(from)
   }, 180_000)
 
-  it("the ticket is built by the induction and the design, the code already passing its checks is judged again on the changed design, the tests stand as they are, and the user is asked twice", () => {
+  it("the ticket is built by the induction, the design and the code, whose first step starts its working session (REQ-FLOW-005 step 1); the tests stand as they are, and the user is asked twice", () => {
     expect(said.at(-2)?.out).toContain(`The work on the ticket ${second} is done`)
-    expect(sessionsIn(log)).toEqual(["induct-ticket work", "write-design work", "write-design evaluation", "write-code evaluation"])
+    expect(sessionsIn(log)).toEqual(["induct-ticket work", "write-design work", "write-design evaluation", "write-code work", "write-code evaluation"])
     expect(log.filter((e) => e.event === "user asked").map((e) => e.vector)).toEqual(["induct-ticket", "write-code"])
     expect(said.at(-1)?.out).toContain("there is nothing to build")
   })
@@ -630,17 +630,17 @@ describe("REQ-FLOW-004, D165: the stretch is bound before its session starts and
     ])
   }, 480_000)
 
-  it("a session that changes another line of the ticket and fails: each attempt after it is bound to the same stretch, and the user is not asked", () => {
+  it("a session that changes another line of the ticket and fails: the session after it is bound to the same stretch, and the user is not asked", () => {
     expect(otherLine.said.code, otherLine.said.out).toBe(1)
-    expect(otherLine.said.out).toContain("at induct-ticket: the session failed 3 times")
-    expect(sessionsIn(otherLine.log)).toEqual(["induct-ticket work", "induct-ticket work", "induct-ticket work"])
+    expect(otherLine.said.out).toContain("at induct-ticket: the session on induct-ticket failed twice in a row")
+    expect(sessionsIn(otherLine.log)).toEqual(["induct-ticket work", "induct-ticket work"])
     expect(otherLine.packet).toContain(STRETCH)
     expect(otherLine.log.some((e) => e.event === "user asked")).toBe(false)
   })
 
-  it("a session that writes a term that does not compose on the stretch and fails: each attempt after it is bound to the same stretch", () => {
-    expect(breaksLaw.said.out).toContain("at induct-ticket: the session failed 3 times")
-    expect(sessionsIn(breaksLaw.log)).toEqual(["induct-ticket work", "induct-ticket work", "induct-ticket work"])
+  it("a session that writes a term that does not compose on the stretch and fails: the session after it is bound to the same stretch", () => {
+    expect(breaksLaw.said.out).toContain("at induct-ticket: the session on induct-ticket failed twice in a row")
+    expect(sessionsIn(breaksLaw.log)).toEqual(["induct-ticket work", "induct-ticket work"])
     expect(breaksLaw.packet).toContain(STRETCH)
   })
 

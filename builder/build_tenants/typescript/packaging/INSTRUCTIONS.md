@@ -163,7 +163,8 @@ run, and you are asked again.
 
 The ticket is the work order. Your words are yours; the induction's session adds
 the triage and the term. As the work goes on, the framework adds lines that
-start `- framework: `: the checklist of what has been delivered, each yes or no
+start `- framework: `: the checklist of where the work of a step began and
+what has been delivered, each yes or no
 of an evaluation or of yours, with your reason, and each ruling, each with the
 commit it was given on. Those lines are the framework's part. It names findings
 and what a session printed by path, and copies none of them. Editing your part
@@ -221,7 +222,9 @@ read as it stands.
 
 ## When a run stops
 
-- A step could not close after the attempts the graph allows: the run names
+- A step could not close: its evaluation said no as many times as the graph
+  allows attempts, its working sessions did not leave fewer checks failing
+  each time, or two sessions on it failed in a row. The run names
   the checks that did not pass and where what they found is kept. Change what
   needs changing, by hand or by editing the ticket to give direction, and
   start a run again. Nothing is undone for you, and nothing is put back.

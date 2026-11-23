@@ -42,7 +42,7 @@ describe("QA-02 a verdict counts only where this step's evaluating session wrote
   it("the design's vector is not closed by S1's verdict, and the run stops on it", () => {
     expect(log.some((e) => e.event === "vector closed" && e.vector === "write-design")).toBe(false)
     expect(ran.code, ran.out).toBe(1)
-    expect(ran.out).toContain("write-design could not close after 2 attempts")
+    expect(ran.out).toContain("write-design could not close: the same number of checks failed twice in a row")
     expect(ran.out).toContain("What did not pass: verdict.")
     expect(log.some((e) => e.event === "session started" && e.vector === "write-code")).toBe(false)
   })

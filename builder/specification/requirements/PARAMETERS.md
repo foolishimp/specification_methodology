@@ -48,7 +48,7 @@ does not grow with the history of the work."
 
 | Parameter | Value | Counted how |
 |---|---|---|
-| Attempts at one vector | as the graph declares; 3 where it declares none | Within one run |
+| Attempts at one vector | as the graph declares; 3 where it declares none | Each no of an evaluation or of the user at the vector, in the run that made the evaluation or asked the user |
 | Time for one session | as the graph declares; 60 minutes where it declares none | From its start to its return |
 | Sessions or time for one run | no limit, unless the settings file sets one | A run that reaches it ends as stopped |
 
@@ -56,4 +56,4 @@ Acceptance:
 
 - A run limited to three sessions ends as stopped after the third.
 
-From: product definition, "Build".
+From: product definition, "Build"; the user, in ticket 261123-100659-a0d5.

@@ -365,16 +365,28 @@ export const holdsAll = (folder: string, name: string): Effect.Effect<boolean, L
   })
 
 /** The files under the folder that differ between two commits, or over a range such as `a...b`, by their paths from the folder, with how many lines of each were added or taken out (D201). */
-export const changedLines = (folder: string, from: string, to?: string): Effect.Effect<readonly { readonly path: string; readonly lines: number }[], LineRefused, Spawner> =>
+export const changedLines = (folder: string, from: string, to?: string): Effect.Effect<readonly Changed[], LineRefused, Spawner> =>
   must(folder, ["diff", "--numstat", "--no-renames", "--relative", "-z", from, ...(to === undefined ? [] : [to])]).pipe(
     Effect.map((out) =>
       parts(out).map((entry) => {
         const [added = "0", removed = "0", ...path] = entry.split("\t")
         const count = (n: string): number => (n === "-" ? 0 : Number(n))
-        return { path: path.join("\t"), lines: count(added) + count(removed) }
+        return { path: path.join("\t"), lines: count(added) + count(removed), added: count(added), removed: count(removed) }
       })
     )
   )
+
+/** A file that differs between two commits: its path from the folder, and the lines added and taken out, with their sum. */
+export interface Changed {
+  readonly path: string
+  readonly lines: number
+  readonly added: number
+  readonly removed: number
+}
+
+/** The commit where `from` and the line `name` last met, git's merge base; none where they share none (REQ-FLOW-006, D211). */
+export const mergeBase = (folder: string, from: string, name: string): Effect.Effect<string | undefined, LineRefused, Spawner> =>
+  git(folder, ["merge-base", from, refOf(name)]).pipe(Effect.map((r) => (r.code === 0 && r.output.trim() !== "" ? r.output.trim() : undefined)))
 
 /** The lines of work named one of `names`, or below one of them as `stdo/x` is below `stdo`, by name. */
 export const linesNamed = (folder: string, names: readonly string[]): Effect.Effect<readonly string[], LineRefused, Spawner> =>

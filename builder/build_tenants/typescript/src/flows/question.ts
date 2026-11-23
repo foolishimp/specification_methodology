@@ -16,12 +16,14 @@
  * the first vector is read from the branch's ticket alone, so it confirms that
  * ticket alone (REQ-FLOW-004, D203).
  *
- * @uses C1 C2 C3 C5 C6 C17 H5
+ * @uses C1 C2 C3 C5 C6 C17 H1 H5
  * @is REQ-FLOW-006 REQ-METHOD-006 REQ-FLOW-004 REQ-FLOW-007
  */
 import { decide, each, end, held, sequence, using } from "../kit/calculus.js"
 import { fieldsOf } from "../kit/field_lines.js"
 import { pathsOf, type Vector } from "../graph/terms.js"
+import { covers } from "../kit/place_containment.js"
+import { Git } from "../services/git.js"
 import { awaiting, type Snapshot, type TicketLine } from "../algorithms/facts.js"
 import { keptAt, listed } from "../algorithms/brief.js"
 import { identitiesAt, recordsOf, shownTerm, since } from "../algorithms/passes.js"
@@ -41,9 +43,10 @@ import { addLines, at, boardOf, checkoutOf, holdOf, nodes, open, openWorkspace, 
  * workspace's folder, as the user opens it. `overturned` is what the
  * induction's checks found where the user changed the ticket after confirming
  * it and it no longer passed them, so the induction ran again: the question
- * says so (REQ-FLOW-004).
+ * says so (REQ-FLOW-004). `counted` is what changed in the nodes the vector
+ * writes since main last held them (`linesChanged`, D211).
  */
-export function questionFor(ws: Workspace, v: Vector, s: Snapshot, ticketText: string, checkout?: string, overturned?: string): string {
+export function questionFor(ws: Workspace, v: Vector, s: Snapshot, ticketText: string, checkout?: string, overturned?: string, counted?: Counted): string {
   const places = new Map(nodes(ws).map((n) => [n.name, { ...n, place: pathsOf(n).map((p) => seenFrom(checkout, p, ws.within)).join(", ") }]))
   const ticket = s.ticket === "simplest" ? undefined : s.ticket
   if (v.first === true) {
@@ -73,9 +76,62 @@ export function questionFor(ws: Workspace, v: Vector, s: Snapshot, ticketText: s
     ...(kept === undefined ? [] : [`Your answer is ${kept}.`]),
     `${one ? "It is" : "They are"} to be what the graph says of ${one ? "it" : "them"}: ${results.join(" ")}`,
     `${one ? "It rests" : "They rest"} on ${rests.length === 0 ? "the ticket" : rests.map(seen).join(", ")}.`,
+    ...(counted === undefined ? [] : countedWords(counted, (p) => seenFrom(checkout, p, ws.within))),
     "Yes: the run goes on from here when you start it again.",
     `No: give your reason; ${listed(writes)} ${one ? "is" : "are"} written again, and the session is told where your reason is kept.`
   ].join("\n")
+}
+
+/** What changed in each node a vector writes since the content last accepted, as main holds it: new where main holds none of it, else each file that changed, with its lines (REQ-FLOW-006, D211). */
+export type Counted = readonly {
+  readonly name: string
+  readonly files?: readonly { readonly path: string; readonly changed: number; readonly remain: number; readonly added: number; readonly removed: number }[]
+}[]
+
+/**
+ * What changed in the nodes `v` writes, from the commit where `commit` and
+ * main last met to `commit`: for each node, that it is new where main holds
+ * none of it there; else each file of it that changed, how many of its lines
+ * changed, the larger of those added and those taken out, and how many remain
+ * as they were, those it held less those taken out (D211). It reads commits
+ * alone, so it writes no index (D76). None for the first vector, which writes
+ * no node, or where git finds no such commit.
+ */
+export const linesChanged = (ws: Workspace, folder: string, v: Vector, commit: string): Flow<Counted | undefined, Fault> => {
+  const writes = v.first === true ? [] : placedOf(ws.graph, v).writes
+  const pathsAt = (n: string): readonly string[] => {
+    const node = nodes(ws).find((m) => m.name === n)
+    return node === undefined ? [] : pathsOf(node)
+  }
+  if (writes.length === 0) return end(undefined)
+  return using(Git, (git) =>
+    decide(git.mergeBase(folder, commit, ws.main), (base): Flow<Counted | undefined, Fault> =>
+      base === undefined ? end(undefined) : decide(git.underCommit(folder, base, writes.flatMap(pathsAt)), (held) =>
+        decide(git.changedLines(folder, base, commit), (changes) =>
+          each(writes, (name): Flow<Counted[number], Fault> => {
+            if (!pathsAt(name).some((p) => held?.has(p) === true)) return end({ name })
+            const mine = changes.filter((c) => pathsAt(name).some((p) => covers(p, c.path)))
+            return decide(each(mine, (c) =>
+              decide(git.textAt(folder, base, c.path), (was) => {
+                const before = was === undefined ? 0 : linesOf(was)
+                return end({ path: c.path, changed: Math.max(c.added, c.removed), remain: Math.max(0, before - c.removed), added: c.added, removed: c.removed })
+              })), (files) => end({ name, files }))
+          })))))
+}
+
+/** The lines of a text, as git counts them. */
+const linesOf = (text: string): number => (text === "" ? 0 : text.split("\n").length - (text.endsWith("\n") ? 1 : 0))
+
+/** What changed since main last held the nodes, in the question's words (D211). */
+const countedWords = (counted: Counted, seen: (path: string) => string): readonly string[] => {
+  const lines = (n: number): string => `${n} line${n === 1 ? "" : "s"}`
+  const held = counted.filter((c) => c.files !== undefined)
+  return [
+    ...counted.filter((c) => c.files === undefined).map((c) => `${c.name} is new: main holds none of it.`),
+    ...held.flatMap((c) => (c.files ?? []).map((f) =>
+      `In ${c.name}, ${seen(f.path)}: ${lines(f.changed)} changed (${f.added} added, ${f.removed} taken out), and ${lines(f.remain)} remain as they were.`)),
+    ...(held.length === 0 ? [] : [`Every other file of ${listed(held.map((c) => c.name))} is as it was when main last held it.`])
+  ]
 }
 
 export type Answered =

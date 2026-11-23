@@ -166,7 +166,7 @@ describe(`S1 Set up and build the smallest product, on ${on}`, () => {
     }
   })
 
-  it("REQ-ALG-007 acceptance 3: every brief is an activation packet that holds each part, and every working brief each check of its vector in its form", () => {
+  it("REQ-ALG-007 acceptance 5: every brief is an activation packet that holds each part, and every working brief each check of its vector in its form", () => {
     const folder = ws.checkout(ticket, ".stdo-builder", "local", "briefs")
     const definition = (JSON.parse(readFileSync(join(ws.root, ".stdo-builder", "settings.json"), "utf8")) as { definition: string }).definition
     const release = (JSON.parse(execFileSync("stdo", ["resolve", RELEASE.uri], { env: ws.env, encoding: "utf8" })) as { path: string }).path

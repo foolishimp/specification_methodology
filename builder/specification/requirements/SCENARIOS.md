@@ -64,7 +64,8 @@ REQ-VERIFY says how a scenario is run and judged.
 - Before: S1 under way, with a stand-in agent whose code step returns code
   that fails the tests.
 - The user: starts a run and, when it ends, asks where the work stands.
-- At the end: the code step was attempted twice and failed the same checks.
+- At the end: the code step's working session was started twice and failed
+  the same checks both times.
   The run then ended as stopped, and said which vector could not close and
   which check did not pass. No session wrote a ticket. The ticket is still
   active, and the framework gives its state as held up. The file
