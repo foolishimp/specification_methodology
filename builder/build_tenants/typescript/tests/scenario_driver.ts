@@ -12,8 +12,8 @@
  * @uses C14 C5 C6 H5
  * @is REQ-VERIFY-002 REQ-FLOW-007
  */
-import { execFile, execFileSync, spawn } from "node:child_process"
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from "node:fs"
+import { execFile, execFileSync, spawn, spawnSync } from "node:child_process"
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, symlinkSync, writeFileSync } from "node:fs"
 import { homedir, tmpdir } from "node:os"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
@@ -173,7 +173,8 @@ export const RELEASE_VERSION = "9.8.7-test.1"
  */
 export function installed(version: string = RELEASE_VERSION): Installed {
   const out = temporary("stdo-builder-release-")
-  execFileSync(process.execPath, [join(tenant, "scripts", "release.mjs"), version, out], { stdio: "pipe" })
+  const c = cut([version, out])
+  if (c.status !== 0) throw new Error(`the release command failed:\n${c.said}`)
   const name = readdirSync(out).find((n) => n.startsWith("stdo-builder-"))
   if (name === undefined) throw new Error("the release script made no release")
   const release = join(out, name)
@@ -182,6 +183,57 @@ export function installed(version: string = RELEASE_VERSION): Installed {
   const [command = "sh", ...args] = words
   const said = execFileSync(command, args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] })
   return { cli: "stdo-builder", bin: join(place, "bin"), release, place, said }
+}
+
+/** What a cut said and how it ended. */
+export interface Cut {
+  readonly status: number | null
+  readonly said: string
+}
+
+/**
+ * Runs the release command of `from`, this tenant or a copy of it, with these
+ * words, as the person who cuts a release does: the method's release manager
+ * on the path, and the store `store` where one is given (STDO_STORE).
+ */
+export function cut(args: readonly string[], options: { readonly from?: string; readonly store?: string } = {}): Cut {
+  const env: NodeJS.ProcessEnv = { ...process.env, PATH: `${join(homedir(), ".local", "bin")}:${process.env.PATH ?? ""}` }
+  if (options.store !== undefined) env.STDO_STORE = options.store
+  const r = spawnSync(process.execPath, [join(options.from ?? tenant, "scripts", "release.mjs"), ...args], { env, encoding: "utf8", timeout: 240_000 })
+  return { status: r.status, said: `${r.stdout ?? ""}${r.stderr ?? ""}` }
+}
+
+/**
+ * A copy of the source project as the release command reads it: the tenant's
+ * source, scripts, pages, fixtures and package files, its installed packages
+ * by a link, and the requirement files two folders above, changed by
+ * `change`. Gives the copy's tenant.
+ */
+export function tenantCopy(change: (copy: string) => void): string {
+  const top = temporary("stdo-builder-copy-")
+  const copy = join(top, "build_tenants", "typescript")
+  for (const f of ["src", "scripts", "packaging", join("tests", "fixtures"), "package.json", "tsconfig.json", "tsconfig.build.json"]) cpSync(join(tenant, f), join(copy, f), { recursive: true })
+  symlinkSync(join(tenant, "node_modules"), join(copy, "node_modules"))
+  cpSync(join(tenant, "..", "..", "specification", "requirements"), join(top, "specification", "requirements"), { recursive: true })
+  change(copy)
+  return copy
+}
+
+/**
+ * A git repository of its own holding `files`, each committed as it is, as
+ * the person who cuts gives the words and the history page of one cut.
+ * Gives the repository's folder.
+ */
+export function committed(files: Readonly<Record<string, string>>): string {
+  const repo = temporary("stdo-builder-words-")
+  for (const [name, text] of Object.entries(files)) writeFileSync(join(repo, name), text)
+  const git = (args: readonly string[]): void => {
+    execFileSync("git", ["-C", repo, "-c", "user.name=cutter", "-c", "user.email=cutter@localhost", ...args], { stdio: "pipe" })
+  }
+  git(["init", "-q"])
+  git(["add", "--", ...Object.keys(files)])
+  git(["commit", "-q", "-m", "the words of one cut"])
+  return repo
 }
 
 /**

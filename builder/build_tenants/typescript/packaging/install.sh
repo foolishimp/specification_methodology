@@ -1,6 +1,7 @@
 #!/bin/sh
 # Installs STDO Builder from this release into the folder you name
-# (REQ-INTERFACE-003, REQ-INTERFACE-004):
+# (REQ-INTERFACE-003, REQ-INTERFACE-004), with the product's own licence
+# beside it (REQ-INTERFACE-005):
 #
 #   sh install.sh <folder>
 #
@@ -97,7 +98,7 @@ lib="$place/lib/stdo-builder/$name"
 rm -rf "$lib"
 mkdir -p "$place/lib/stdo-builder" "$place/bin"
 cp -R "$release/lib" "$lib"
-cp -R "$release/INSTALL.md" "$release/GETTING_STARTED.md" "$release/INSTRUCTIONS.md" "$release/RELEASE_NOTE.md" "$release/manifest.json" "$release/licenses" "$lib/"
+cp -R "$release/INSTALL.md" "$release/GETTING_STARTED.md" "$release/INSTRUCTIONS.md" "$release/RELEASE_NOTE.md" "$release/LICENSE" "$release/manifest.json" "$release/licenses" "$lib/"
 {
   echo "#!/bin/sh"
   echo "# STDO Builder $name, installed by its install.sh."

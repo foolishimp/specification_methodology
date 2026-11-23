@@ -69,7 +69,7 @@ describe(`S1 Set up and build the smallest product, on ${on}`, () => {
     said.push(await ws.run(fixtures))
     last = await ws.run(fixtures)
     log = ws.log()
-  }, 180_000)
+  }, 300_000)
 
   it("the user types the command stdo-builder, and it is the one this run uses", () => {
     const found = execFileSync("sh", ["-c", "command -v stdo-builder || true"], { env: ws.env, encoding: "utf8" }).trim()

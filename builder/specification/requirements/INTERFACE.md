@@ -8,6 +8,11 @@ These requirements cover how the user reaches the product and its workspace.
 
 ### REQ-INTERFACE-001 One library, instanced in four ways
 
+**Status**: Active for the library, the command-line program and an
+application of the user's own. The program that serves the commands as tools
+over the Model Context Protocol and the service with an API are Deferred: the
+user put them off on 23 November 2026, in ticket 261124-055459-1851.
+
 The product's commands are functions of one library: to set a product up, start
 a run, give an answer, show where the work stands, list the registry and
 record the release that builds a product (REQ-FLOW-010). The library can be
@@ -99,8 +104,13 @@ the first answer; what the ticket then holds; a change by a second ticket; a
 change by hand with no ticket; a run with nothing changed, which is refused;
 what `show` gives; and the three places what happened is read from. It gives
 the exact commands and what the product printed. It is written from one real
-run of the product, which it names by its release and its date, and it states
-no figure that run did not give. It says in one sentence what the costs
+run of the product, which it names by its date, and it states no figure that
+run did not give. As the product's words it gives only lines that the release
+it ships in prints, and wherever it names a version of the product it names
+that release's own. The release command runs the guide's commands on the
+release it has just installed (REQ-INTERFACE-004), with the stand-in agent
+where a session is needed, and fails, naming the line, where a line the guide
+gives as printed is not printed. It says in one sentence what the costs
 depend on: the agent and the size of the product. For every detail it points
 to the instructions instead of restating them.
 
@@ -110,16 +120,21 @@ Acceptance:
   scenario S1.
 - The installation page and the instructions each name the getting-started
   guide.
-- The guide names the release and the date of the run it is written from, and
-  each figure it states is one that run gave, as the user records it in ticket
-  261123-054924-2092.
+- The guide names the date of the run it is written from, and each figure it
+  states is one that run gave, as the user records it in ticket
+  261123-054924-2092. Wherever it names a version of the product, it names
+  the release it ships in.
 - A person who has never used the product reads the guide in ten minutes. It
   takes the parts above in their order, gives each command and what the
   product printed, and leaves every detail to the instructions.
+- Each line the guide gives as printed is printed when its commands are run
+  on the installed release. A guide that gives a line the release does not
+  print, such as a version in another form than the release prints, fails the
+  cut, which names the line.
 
 From: goals, "First build"; intent, outcome 5; the user, in tickets
 261123-001543-eae1, 261123-021212-4e94, 261123-054924-2092,
-261123-185201-a149 and 261124-001024-40f8.
+261123-185201-a149, 261124-001024-40f8 and 261124-055459-1851.
 
 ### REQ-INTERFACE-004 The product is released as its sibling products are
 
@@ -130,11 +145,30 @@ join a release of the method as one more product. Nothing else is defined for
 it: no other kind of manifest, no registry of releases, no form of address and
 no new term.
 
-The person who cuts a release gives its version to the release command. The
-release command cuts no release without one, and the release carries the
-version given.
+A release is cut by one command of the product's own, the release command,
+which is under version control with the product's source. No part of what it
+cuts is made by a script outside version control, or by hand, apart from the
+words the person who cuts gives it for that one cut as a file under version
+control (below). The person who
+cuts a release gives
+its version to the release command. The release command cuts no release
+without one, and the release carries the version given. The cut publishes
+nothing: it pushes nothing and uploads nothing.
 
-The release command writes a public manifest. It names its profile as
+The release command cuts the whole release, in this order:
+
+1. the release of the product;
+2. the bundle, which holds the release of the product and, beside it, the
+   release of the method's standards that set-up installs where the user
+   names none (REQ-FLOW-002);
+3. the download: one compressed file of the bundle;
+4. an install from the download, unpacked with every member kept as a file,
+   which ends with the installed product giving its version.
+
+Where a step fails, the cut fails, names the step and leaves no download.
+
+For the release of the product, the release command writes a public
+manifest. It names its profile as
 `stdo-builder.release-package/1`, the product, the version, the entry points
 (the library and each program the release holds) and the version of the
 runtime the product needs. It gives every file of the release but the manifest
@@ -142,8 +176,9 @@ itself as `path`, `bytes` and `sha256`: the file's path in the release, its
 size in bytes and the sha256 of its content.
 
 A release holds an installation page, a getting-started guide
-(REQ-INTERFACE-003), a release note, and the licence of each thing the product
-depends on that it ships. Apart from these, the instructions REQ-INTERFACE-003
+(REQ-INTERFACE-003), a release note, the product's own licence
+(REQ-INTERFACE-005), and the licence of each thing the product depends on that
+it ships. Apart from these, the instructions REQ-INTERFACE-003
 asks for, the manifest and the command that installs it, a release holds only
 what is needed to run the product. Of what the product depends on, it holds no
 map from built code to its source, no declaration of types and no source that
@@ -155,6 +190,47 @@ file the manifest names is missing or differs from it in size or sha256, or the
 release holds a file other than the manifest that the manifest does not name,
 it installs nothing.
 
+The bundle's manifest is of the kind the release's is. It names a profile of
+its own, the product, the version, and every file of the bundle but the
+manifest itself as `path`, `bytes` and `sha256`. Beside these it names the
+release of each part of the bundle with the sha256 of that part's own
+manifest. The bundle holds an installation page, a release note, the
+product's own licence (REQ-INTERFACE-005), the manifest and the command that
+installs it, and a history page only where the person who cuts gives one for
+that cut.
+
+The product states once the release of the method's standards that set-up
+installs where the user names none. The release command takes that release
+from where the method keeps its releases, verified by the method's own
+command, and never from a folder a person names. The bundle's note names it.
+
+The bundle's install command checks that the runtime the product needs is
+there, and of the version it needs, before it makes or copies anything. It
+checks every file of the bundle against the bundle's manifest, as the
+release's install does. It ends with the codes its installation page lists
+and no other, and where it fails it leaves nothing it made.
+
+The download holds the files the bundle's manifest names and the manifest,
+each as a plain file, and nothing else: no file that holds another file's
+attributes, and no name of the person who cut it. The release command reads
+the download back member by member to establish this, and does not rest on
+the tool that wrote it.
+
+Apart from the words of the person who cuts (below), each statement of fact
+in the bundle's installation page and release note, such as a version, the
+release of the standards, a licence, what is put off and what a command
+prints, is written by the cut from what it has just read or checked. What is
+put off is read from the requirement files. No such statement
+is written into the release command as a sentence about one release.
+
+The release note also holds the words of the person who cuts about that one
+release: what changed since the last release, and what is known and left.
+The person gives them to the release command as a file under version
+control, for that cut. The note holds them as given, beside the statements of
+fact the cut writes. No such words are written into the release command, and
+none carry over from one cut to the next. A cut given none holds a note of
+the statements of fact alone.
+
 Acceptance:
 
 - A release cut with the version given as V carries V in its manifest. The
@@ -165,23 +241,69 @@ Acceptance:
   `path`, `bytes` and `sha256`. The release holds no file other than the
   manifest that the manifest does not name.
 - The release holds an installation page, a getting-started guide, a release
-  note and the licence of each thing it ships that the product depends on.
+  note, the product's own licence and the licence of each thing it ships that
+  the product depends on.
 - Of what the product depends on, the release holds no map from built code to
   its source, no declaration of types and no source that code was built from.
 - Where one file of a release is changed, removed or added after the release
   is cut, the install refuses and writes nothing where it would install.
+- A cut ends with an install from its own download, unpacked with every
+  member kept as a file, and the installed product gives the version V.
+- A cut in which any one step is made to fail fails, names that step and
+  leaves no download.
+- A file of the bundle that carries attributes of the file system it was cut
+  on adds no member to the download. No member of the download names the
+  person who cut it. Read back member by member, the download holds exactly
+  the files the bundle's manifest names and the manifest.
+- The bundle's manifest names a profile of its own, the product, the version,
+  every file of the bundle but itself as `path`, `bytes` and `sha256`, and the
+  release of each part with the sha256 of that part's own manifest.
+- The bundle's install, where the runtime is missing or older than the
+  product needs, makes and copies nothing. Given a bundle with one file
+  changed, added or removed, it installs nothing. Each of its failures leaves
+  nothing it made and ends with a code its installation page lists.
+- A bundle cut with no history page given holds none.
+- The bundle's note names exactly the requirements that the requirement files
+  mark as put off.
+- Where what the requirement files mark as put off, or the release of the
+  standards that set-up installs where the user names none, changes, the
+  note of the next cut names what is then put off and the release of the
+  standards its bundle then holds, with no change to the release command.
+- The bundle holds the release of the method's standards that set-up installs
+  where the user names none, and its note names that release.
+- That release is stated in one place in the product. Changed there and
+  nowhere else, it is the release set-up then installs where the user names
+  none and the release the next cut's bundle holds.
+- The release command takes the standards only from where the method keeps
+  its releases, once the method's own command has verified them; no input of
+  the release command names a folder they are taken from. Where that
+  verification fails, the cut fails, names the bundle's step and leaves no
+  download.
+- A cut given a file of the words of the person who cuts holds those words in
+  its note as given, beside the statements of fact. A cut given none holds a
+  note of the statements of fact alone, with none of the words given to an
+  earlier cut. The release command holds no such words.
+- The cut pushes nothing and uploads nothing.
 
-From: the user, in tickets 261122-210140-bf19 and 261123-054924-2092; product
-definition, "The library is published with the product"; intent, outcome 5.
+From: the user, in tickets 261122-210140-bf19, 261123-054924-2092 and
+261124-055459-1851; product definition, "The library is published with the
+product"; intent, guard rail 4 and outcome 5.
 
 ### REQ-INTERFACE-005 A release holds the product's own licence
 
-**Status**: Deferred. It is built once the user names the product's licence.
-
-A release holds the product's own licence beside those of what it ships.
+The product's licence is the Apache License 2.0, the licence of the method's
+standards, since the two are one bundle (REQ-INTERFACE-004). The product's
+source, each release and each bundle hold it. Each release note says what is
+under that licence, and that each library a release ships keeps its own
+licence, which the release holds beside it.
 
 Acceptance:
 
-- The release holds the licence the user named for the product.
+- The product's source, each release and each bundle hold the Apache License
+  2.0.
+- Each release note names what is under the Apache License 2.0 and says that
+  each library the release ships keeps its own licence. The release holds
+  each of those licences.
 
-From: the user, in ticket 261122-210140-bf19, "the licences of what it ships".
+From: the user, in ticket 261122-210140-bf19, "the licences of what it ships";
+the user, on 23 November 2026, in ticket 261124-055459-1851.

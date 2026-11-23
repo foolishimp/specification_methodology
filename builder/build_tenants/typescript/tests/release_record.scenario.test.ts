@@ -87,7 +87,7 @@ beforeAll(() => {
   const madeSecond = installed(SECOND_VERSION)
   onSecond = new Workspace(madeSecond.cli, madeSecond.bin)
   second = { version: SECOND_VERSION, manifest_sha256: sha256Of(join(madeSecond.release, "manifest.json")) }
-}, 240_000)
+}, 480_000)
 
 describe("REQ-FLOW-010 set-up records the release that builds the product", () => {
   let fromRelease: Said

@@ -43,7 +43,7 @@ import { at, defaultSettings, DefinitionShape, IGNORE, insideSession, PLACES, ru
 
 /** A method release, by its exact identity. */
 export interface Release {
-  /** For example `stdo://releases/v3.1.0-rc.2/`. */
+  /** Of the form `stdo://releases/<cut>/`. */
   readonly uri: string
   readonly manifest: string
 }

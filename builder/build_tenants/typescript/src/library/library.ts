@@ -55,8 +55,8 @@ export interface Said<A> {
 
 /** The method release set-up names where the user names none: the release this build was tested on. */
 export const RELEASE: Release = {
-  uri: "stdo://releases/v3.1.0-rc.2/",
-  manifest: "b691b0249c82ff39033ae636c4eaa0ab44bafee3732c79a227eb9409d53776c4"
+  uri: "stdo://releases/v3.1.0-rc.3/",
+  manifest: "2b3a7391dfb731219e64240199fe2e1b2736b9d5a44d030602fe7f07dd6c7a9a"
 }
 
 export interface Options {

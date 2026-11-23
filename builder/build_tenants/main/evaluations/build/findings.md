@@ -1,144 +1,120 @@
-# Build evaluation: what changed while a session worked
+# Findings: judge-build on ticket 261124-055459-1851
 
-Verdict: yes.
+Verdict: **yes**.
 
-Ticket: `261124-001024-40f8-what-changed-while-a`.
+Judged: the design, tests and code the packet names, as they stand in this
+folder (12f4610 with the five files changed since and the new folder
+`tests/fixtures/stand-in/s1-name/`), against `specification/requirements` as
+they now stand, the ticket and its rulings, and the packet's rules. The method
+was not read.
 
-## What was judged, and against what
+## Checks
 
-- The subject is the design, the tests and the code in this folder: `39dd33f`,
-  which holds the same subject as `b92b2e1`, with the rework left uncommitted
-  in 11 files (161 lines added, 33 removed).
-- Every line changed since main's accepted content (`52261ba`) is in scope:
-  48 files, 2,298 lines added and 434 removed. No file is untracked.
-- The meaning was tested against the requirements as they stand:
-  - chiefly REQ-FLOW-007's entry for a run cut off and its acceptance on S2
-    and S14 (`specification/requirements/FLOWS.md:696-700`, `:746-749`);
-  - REQ-FLOW-003 step 1 and its law on a run cut off (`:246-265`, `:297-303`).
-- It was also tested against the ticket's rule and the user's ruling on
-  `4c1d4d93`.
-- The evidence:
-  - read in full: the rework;
-  - read by their changed lines since `52261ba`:
-    - `design/CALCULUS.md`;
-    - `tests/s14.scenario.test.ts` and `tests/s14_shell.scenario.test.ts`;
-  - read in their place:
-    - `src/flows/run.ts:150-305` (`build` and the start of a run);
-    - `src/flows/question.ts:248-267` (the answer's hold);
-    - `src/kit/exclusive_hold.ts:1-184`;
-    - `src/kit/calculus.ts:82-89`;
-    - D215, D221, D227 "At the start of a run" and D232
-      (`design/DECISIONS.md:549-605`);
-  - read by their names: the tests that carry each of the ten bug items and
-    the ruling's three corrections:
-    - `s14.scenario` case 11 (C-1);
-    - `changed_process.scenario` (C-2, C-3, G-3, G-4, G-16, R-13, C-18);
-    - `trespass.scenario` (C-2, C-18);
-    - `changed_refs.scenario` (G-9 in a repository of its own, R-12, and the
-      cut at twenty);
-    - `scale_repository.scenario` (15,000 files, 7,500 paths, under 3
-      seconds);
-  - one full run of `run.sh`.
-- Not read again: the other changed lines of the 48 files. The last
-  evaluation read them and found no ground beyond the one closed below. Here
-  they are covered only by the checks of form and by the tests.
+- Of form only: the design, the tests and the code each name every `REQ-`
+  name the requirements state, but for the six of 46 whose sections say
+  Deferred, and none other (HELLO left out). Yes, yes and yes.
+- The tests pass: yes. `sh build_tenants/typescript/tests/run.sh`, run once in
+  this folder, exited 0 in 8 minutes: the compiler; 760 tests in 61 files;
+  then 105 in the 8 files that cut a release; then the scale test's 2; then
+  the compliance check, no break. The run left this folder as it found it.
 
-## Checks of form
+## The earlier findings
 
-These check names and exit codes, not meaning.
+The earlier findings are those of the evaluation at 79fab59:
+`git show 79fab59:build_tenants/main/evaluations/build/findings.md`. Their
+numbers are kept here.
 
-- The design names every requirement and no other: yes.
-  - The requirements state 46 names.
-  - Four sections say `Deferred`: REQ-ALG-013, REQ-FLOW-009,
-    REQ-INTERFACE-002 and REQ-INTERFACE-005.
-  - The other 42 are named, and none is extra.
-- The tests name every requirement and no other: yes. The same 42 are named,
-  and none is extra.
-- The code names every requirement and no other: yes. With the REQ-VERIFY
-  family left out, 38 are required. All are named, and none is extra.
-- The tests pass: yes. `run.sh` exited 0.
-  - The type check passed.
-  - 65 test files, with 838 tests, passed. Then the scale file passed alone,
-    with 2 tests.
-  - Compliance reported no break: 131 modules, 46 requirements.
-  - That is 840 tests in all: the 836 of the last evaluation and the 4 new
-    ones.
-- The run left nothing git does not ignore. Before and after it, the folder
-  held the same 11 changed files and no untracked one.
+6. The guide's answers and the walk's questions: fixed. Tested against
+   REQ-INTERFACE-003, "It gives the exact commands and what the product
+   printed".
+   - The walk now keeps how each command ended (`scripts/guide.mjs:90-131`).
+     A command that ends other than 0 stands only as the last of its block,
+     followed by a block that gives a line it printed. Any other refusal
+     fails step 4, which names the command and its line
+     (`scripts/release.mjs:334`).
+   - So the answers each part gives must equal the questions its walk asks.
+     One answer too many is refused, and the cut fails. One too few leaves a
+     question open. For the second ticket, the line of the work done, now
+     given at `packaging/GETTING_STARTED.md:140-142`, is then not printed. For
+     the change by hand, the refusal at line 188 is then not printed.
+   - The second ticket's sessions use S1's fixtures with
+     `tests/fixtures/stand-in/s1-name` laid over them. They add `--name` to the
+     product, its requirements and its build (D236), so the walk asks three
+     questions.
+   - These fixtures are not bent to fit the code. A ticket that adds `--name`
+     changes the requirements, and S1's fixtures alone wrote the old ones
+     back. The walk over them gives the session counts the real run recorded
+     (below).
+   - `tests/cut_fails.test.ts:85-105` gives one answer too many. The cut
+     fails at step 4 and names line 138 and the refusal. The test passed.
+   - I cut a release from this folder: 9.9.9-judge.2, into the ignored
+     `release/`, removed after. It ended with 0, having run the guide's 28
+     commands. I then walked its guide again, logging each command's code and
+     its last line:
+     - the first ticket asked three questions, then ended done at line 98;
+     - the second asked three (induct, specification, build), then ended done
+       at line 137;
+     - the change by hand asked three (intent, product, requirements), then
+       ended done at line 172;
+     - line 182 alone ended with 2, "nothing to build", as the page gives.
+   - `show` then gave 4, 4 and 2 sessions, the counts the page states. The
+     change by hand left the design, the tests and the code as they were.
+8. Fixed by the same change. The block of the work done resets what was
+   printed, so the block at lines 158-160 is checked against what lines
+   154-155 printed, and nothing earlier.
 
-## The last evaluation's ground: closed
+## What holds
 
-### A run cut off was not logged where the next run waited for the ruling
+Tested against REQ-INTERFACE-003, 004 and 005 and the ticket's bug items, by
+the run above and by the cut I ran.
 
-- The start of a run now notes `run cut off` (`src/flows/run.ts:246-253`,
-  used at `:283`).
-  - It comes after the session's processes are ended (`:219-239`) and after
-    the run says what it cannot tell (`:242-245`). It comes before the run
-    compares (`:256-272`). So the entry is logged whether the run then waits,
-    is refused or goes on.
-  - It is noted for each active ticket whose hold a cut-off run left, whether
-    or not a process was still alive. That closes the case the last findings
-    read at the old `:229-231`.
-  - The run then takes that hold and lets it go. So `build` (`:180-184`) and
-    later runs note it no second time.
-- The answer no longer frees a hold a cut-off run left. It lets go as it
-  found it (`src/flows/question.ts:267`; `keeping`,
-  `src/kit/exclusive_hold.ts:133-183`).
-  - So where the user rules before any run, as `show` lets them, the next run
-    still finds the hold left.
-  - That run notes the cut-off and says what it cannot tell among the
-    branches, tags and stash (REQ-FLOW-003 step 1).
-  - `held` (K8, `src/kit/calculus.ts:88-89`) only forwards to the service's
-    `holding`. So the answer changed only in how it lets go.
-- The design says the same:
-  - D232 (`design/DECISIONS.md:601-605`) and D215's line (`:553`);
-  - D227 "At the start of a run" (`:582`);
-  - in `design/CALCULUS.md`: the term `run'` (`:175`), `build` (`:192`),
-    `answer` (`:289`), the S2 row (`:417`) and the grammar (`:471`).
-- The tests that carry it:
-  - a run that waits: case 7 (`tests/s14.scenario.test.ts:138`) and case 11
-    (`:165`). The entry comes right after `session processes ended` and
-    before `user asked`.
-  - noted once: a further case runs on through a second run and the user's
-    yes (`:175-205`). The log holds one entry, added by the run after the
-    kill.
-  - the answer before any run, with no process alive at the next run:
-    `:207-227`.
-  - the shell: case 10, its third and fourth runs
-    (`tests/s14_shell.scenario.test.ts:147`, `:157-158`).
-  - the hold kept: `tests/kit_effects.test.ts:280-292`.
-  - the order the log's grammar allows: `tests/event_log.test.ts:158-169`
-    and `tests/event_log_terms.ts:98-99`.
-  - S2: `tests/s2.scenario.test.ts:81-89`, unchanged. It holds one entry,
-    after the kill.
-- By reading, each new assertion fails on the code at `b92b2e1`. There the
-  start of a run noted no cut-off, and the answer let the hold go free. They
-  were not run there.
-- The two assertions of main that the last findings named as dropped are
-  back, in a stronger form (`tests/s14.scenario.test.ts:138`,
-  `tests/s14_shell.scenario.test.ts:147`).
+- My cut's download, read with Python's `tarfile`: 964 members. Each is a
+  plain file with owner 0 and no names, and none is a side file. They are
+  exactly the manifest's files and the manifest. Each file but the manifest
+  has the sha256 the manifest gives it.
+- The bundle's manifest gives profile `stdo-builder.release-bundle/1`, the
+  product and the version. It names two parts, each with its manifest's
+  sha256: `stdo-builder 9.9.9-judge.2` and `stdo://releases/v3.1.0-rc.3/`
+  (`2b3a7391…`).
+- The bundle's note puts Builder's own files and the standards under the
+  Apache License 2.0, and names each shipped library with its own licence
+  (five, MIT). It names as put off exactly the six requirements whose
+  sections say Deferred.
+- The rest stands as the earlier findings give it. The lines judged there
+  have not changed.
+- Earlier finding 7 still stands as a reading, not a ground. D233 reads the
+  ticket's "a store of its own through STDO_STORE where it installs
+  standards" as applying only to a test that installs a release other than
+  the one in the tests' store. Every other cut uses the default store, where
+  step 2 resolves v3.1.0-rc.3. The user may rule otherwise.
 
-## Lines changed that the work does not need
+## Lines changed
 
-None was found in the lines this session read.
+Since the last judgment the branch changed these:
 
-- The rework changes `src/kit/exclusive_hold.ts` and `src/services/hold.ts`.
-  The ticket's list of code does not name either file. Both changes are
-  needed: the last findings named the answer's release of the hold as the
-  reason no later run found it left (`src/kit/exclusive_hold.ts:131-147`,
-  `:150-153`, as they were).
-- `src/flows/question.ts:22` drops the import of `held`, which the answer no
-  longer uses.
-- D215's line (`design/DECISIONS.md:553`) said the cut-off is noted later, in
-  `build`. D232 made that false.
-- `tests/run.sh` runs the scale test alone, after the other tests (D228).
-  This is needed for the reasons the last findings gave: REQ-PARAM-002
-  counts the framework's own time, and the script still runs every test.
-- D225 and `src/kit/supervised_child.ts` are unchanged since `52261ba`, as
-  the ticket says they stand.
+- D236 in `design/DECISIONS.md`;
+- `packaging/GETTING_STARTED.md:140-143`;
+- `scripts/guide.mjs`;
+- `scripts/release.mjs:99-101` and `:334-335`;
+- `tests/cut_fails.test.ts`;
+- the new folder `tests/fixtures/stand-in/s1-name/`.
 
-## Observation, not a ground
+Each line is required by finding 6 or by the ticket's rule for the guide:
 
-- D221 (`design/DECISIONS.md:559`) is unchanged since main. It says that once
-  no process is alive, the next run notes the cut-off "and goes on". That run
-  may now wait for the ruling (D227), and D232 says where the entry is noted.
+- the line numbers in `guide.mjs` name the refused command's line;
+- the fixture sets give the second ticket its build;
+- the rest is the refusal check, its test and its design.
+
+No line changed from b1f9676 is a ground for no.
+
+## Not judged
+
+- Whether each section of the method that is cited says what is cited.
+  - The only sections a brief names are the graph's three for
+    induct-ticket. `tests/method.test.ts` (REQ-METHOD-002) finds each heading
+    in the installed v3.1.0-rc.3, and it passed.
+  - `packaging/INSTRUCTIONS.md` names no section of the method.
+  - Reading what a section says needs the method, which the packet says not
+    to read. No acceptance line asks more than that the sections are there.
+- How many questions a live agent's second ticket asks. The walk judged here
+  is the stand-in's.
