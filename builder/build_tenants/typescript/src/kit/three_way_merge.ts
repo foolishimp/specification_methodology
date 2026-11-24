@@ -1,7 +1,8 @@
 /**
  * Three-way merge from a common ancestor: git's merge of two lines of work.
  * This is the one module that asks git to keep lines of work: to make a
- * repository and to say the top of the one a folder lies in, to make a branch
+ * repository and to say the top of the one a folder lies in and git's own
+ * directory for it, to make a branch
  * and put the folder on it, to commit on the line the folder is on, to take
  * one line into another and merge one into another, and to say what a line
  * changed. It makes no second folder: no working tree is made or pruned
@@ -120,6 +121,15 @@ export const topOf = (folder: string): Effect.Effect<string | undefined, LineRef
         : Effect.fail(new LineRefused(folder, "rev-parse --show-toplevel", o.errors.trim() || o.output.trim()))
     )
   )
+
+/**
+ * Git's own directory for the folder, by its absolute path, as git gives it
+ * (`rev-parse --absolute-git-dir`): in a linked working tree, that tree's own.
+ * Git's commands that clean the folder or stash what it holds do not reach it
+ * (REQ-FLOW-001, D245).
+ */
+export const gitDirOf = (folder: string): Effect.Effect<string, LineRefused, Spawner> =>
+  must(folder, ["rev-parse", "--absolute-git-dir"]).pipe(Effect.map((out) => out.trim()))
 
 /** The folder's place from the top of its repository, as git gives it: empty at the top. */
 const prefixOf = (folder: string): Effect.Effect<string, LineRefused, Spawner> =>

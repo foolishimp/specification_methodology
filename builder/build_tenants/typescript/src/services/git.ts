@@ -56,6 +56,8 @@ export class Git extends Context.Service<Git, {
   readonly mergeSubjects: (folder: string, line: string) => Effect.Effect<readonly string[], GitRefused>
   /** The top folder of the repository the folder lies in; none where git says it is in no repository. */
   readonly topOf: (folder: string) => Effect.Effect<string | undefined, GitRefused>
+  /** Git's own directory for the folder, by its absolute path: in a linked working tree, that tree's own (REQ-FLOW-001, D245). */
+  readonly gitDirOf: (folder: string) => Effect.Effect<string, GitRefused>
   /** Whether the repository whose top folder is `top` ignores the folder at `path`, from that top. */
   readonly ignores: (top: string, path: string) => Effect.Effect<boolean, GitRefused>
   readonly makeRepository: (folder: string, line: string) => Effect.Effect<void, GitRefused>
@@ -116,6 +118,7 @@ export const gitLive: Layer.Layer<Git, never, ChildProcessSpawner.ChildProcessSp
       textAt: (folder, commit, path) => textAt(folder, commit, path).pipe(Effect.provideContext(context)),
       mergeSubjects: (folder, line) => lift(Lines.mergeSubjects(folder, line)),
       topOf: (folder) => lift(Lines.topOf(folder)),
+      gitDirOf: (folder) => lift(Lines.gitDirOf(folder)),
       ignores: (top, path) => lift(Lines.ignores(top, path)),
       makeRepository: (folder, line) => lift(Lines.makeRepository(folder, line)),
       currentLine: (folder) => lift(Lines.currentLine(folder)),

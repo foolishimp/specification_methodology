@@ -8,9 +8,11 @@
  * What the framework itself wrote in that time is not returned, a ticket the
  * user writes with the product's command among it; nor a file the user said
  * yes to, where its identity is the one it had at the yes. Where the
- * identities of the commit the folder is on stood in for missing ones, nothing
- * counts as what the step writes (D241). Where the identities from the start
- * are missing, it says so and returns nothing.
+ * identities from the start are missing, cannot be read, name a step the graph
+ * does not hold or name what git no longer holds, the identities of the
+ * commit the folder is on stand in their place, with nothing counted as what
+ * the step writes, so each file not committed is returned; and it says that
+ * the identities were missing (D241, D246).
  *
  * @uses C2 C1 C5 C6 H1
  * @is REQ-ALG-008
@@ -49,16 +51,16 @@ export interface Session {
   readonly places: FrameworkPlaces
   /** The path of the branch's ticket, where there is one. */
   readonly ticket?: string
-  /** The identities of the commit the folder is on stood in for the missing ones: nothing counts as what the step writes (D241). */
+  /** The identities of the commit the folder is on stood in for the missing ones: nothing counts as what the step writes (D241, D246). */
   readonly stood?: true
   /**
-   * The identity at the session's start and now of each file that differs in
-   * the workspace's folder, by path (C1); the parts of the branch's ticket
-   * under `<ticket>#words`, `<ticket>#triage` and `<ticket>#framework`. None
-   * where the identities from the start are missing.
+   * The identity at the session's start, or at the commit that stands in for
+   * it, and now of each file that differs in the workspace's folder, by path
+   * (C1); the parts of the branch's ticket under `<ticket>#words`,
+   * `<ticket>#triage` and `<ticket>#framework`.
    */
-  readonly start?: IdentityMap
-  readonly end?: IdentityMap
+  readonly start: IdentityMap
+  readonly end: IdentityMap
   /** Files the framework itself wrote in that time, by path, with the identity it left (D227). */
   readonly framework?: IdentityMap
   /** Files the user said yes to, by path, with the identity each had at the yes, where the ticket and the framework's record agree (REQ-FLOW-006). */
@@ -103,25 +105,31 @@ const differing = (start: IdentityMap, end: IdentityMap): readonly Changed[] => 
   ]
 }
 
+/** What `trespass` returns: each file that changed, and whether the identities from the session's start were missing, so the commit's stood in (REQ-ALG-008). */
+export interface Trespassed {
+  readonly files: readonly Changed[]
+  readonly missing: boolean
+}
+
 /**
  * Each file that changed while the session worked, outside what its step
- * writes; or `missing` where the identities from its start are not there.
+ * writes, and whether the identities from its start were missing. Where they
+ * were, the commit's stand in, and nothing counts as what the step writes.
  * The branch's ticket is returned once, by its path, where a part of it the
  * step does not write differs.
  */
-export function trespass(s: Session): readonly Changed[] | "missing" {
-  if (s.start === undefined || s.end === undefined) return "missing"
+export function trespass(s: Session): Trespassed {
   const free = s.stood === true ? [] : writes(s.graph, s.vector, s.kind, s.ticket)
   const left = (path: string, now: string | undefined): boolean =>
     (now !== undefined && s.framework?.get(path) === now) || s.yes?.get(path) === (now ?? "")
   const inFolder = differing(s.start, s.end).filter((c) => {
     // The ticket's whole file is compared by its parts (D202, D226).
-    if (s.ticket !== undefined && c.path === s.ticket && s.start?.has(`${s.ticket}${PART}`) === true) return false
+    if (s.ticket !== undefined && c.path === s.ticket && s.start.has(`${s.ticket}${PART}`)) return false
     if (free.some((place) => covers(place, c.path) || place === c.path)) return false
-    return !left(c.path, s.end?.get(c.path))
+    return !left(c.path, s.end.get(c.path))
   })
   const ticketPart = s.ticket === undefined ? [] : inFolder.filter((c) => c.path.startsWith(`${s.ticket}#`))
   const files = inFolder.filter((c) => s.ticket === undefined || !c.path.startsWith(`${s.ticket}#`))
   const ticket: readonly Changed[] = ticketPart.length === 0 || s.ticket === undefined ? [] : [{ path: s.ticket, how: "changed" }]
-  return [...ticket, ...files]
+  return { files: [...ticket, ...files], missing: s.stood === true }
 }

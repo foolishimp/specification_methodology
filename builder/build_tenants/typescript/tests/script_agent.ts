@@ -190,6 +190,8 @@ export function scriptAgent(ws: Workspace, unwatched = false): Agent {
  * writes the fixtures of that vector and kind into the workspace's folder, as
  * the stand-in does: each file of `files/`, `append` added to the place the
  * brief says it produces, `print` printed and `fails` an exit with 1. Where the
+ * test has set it, it first does once what `<state>/first.<vector>.<kind>.sh`
+ * says, before it writes anything, as its first act. Where the
  * test has set them, it then does once what `<state>/do.<vector>.<kind>.sh`
  * says, a shell script run in the folder with `ROOT` the workspace's folder,
  * and waits at `<state>/gate.<vector>.<kind>` until the test writes
@@ -207,16 +209,18 @@ const name = vector + "." + kind
 const text = readFileSync(brief, "utf8")
 appendFileSync(join(state, "sessions"), name + "\\n")
 writeFileSync(join(state, "brief." + name + ".md"), text)
+const once = (script) => {
+  if (!existsSync(script)) return
+  renameSync(script, script + ".done")
+  execFileSync("/bin/sh", [script + ".done"], { stdio: "inherit", env: { ...process.env, ROOT: readFileSync(join(state, "root"), "utf8").trim() } })
+}
+once(join(state, "first." + name + ".sh"))
 const here = join(fixtures, vector, kind)
 if (!existsSync(here)) { console.log("no fixtures for " + name); process.exit(1) }
 if (existsSync(join(here, "files"))) cpSync(join(here, "files"), process.cwd(), { recursive: true })
 const produce = /^- produce: .* at (\\S+)/m.exec(text)?.[1]
 if (existsSync(join(here, "append")) && kind === "work" && produce !== undefined) appendFileSync(produce, readFileSync(join(here, "append"), "utf8"))
-const extra = join(state, "do." + name + ".sh")
-if (existsSync(extra)) {
-  renameSync(extra, extra + ".done")
-  execFileSync("/bin/sh", [extra + ".done"], { stdio: "inherit", env: { ...process.env, ROOT: readFileSync(join(state, "root"), "utf8").trim() } })
-}
+once(join(state, "do." + name + ".sh"))
 if (existsSync(join(state, "gate." + name))) {
   writeFileSync(join(state, "at." + name), "")
   const until = Date.now() + 5 * 60_000
@@ -228,6 +232,8 @@ process.exit(existsSync(join(here, "fails")) ? 1 : 0)
 
 export interface Fixed {
   readonly state: string
+  /** Sets a shell script the session of this vector and kind runs once, as its first act, before it writes anything, in the folder, with `ROOT` the workspace's folder. */
+  readonly first: (at: string, script: string) => void
   /** Sets a shell script the session of this vector and kind runs once, in the folder, with `ROOT` the workspace's folder. */
   readonly does: (at: string, script: string) => void
   /** Sets a gate at the session of this vector and kind; `at` holds once it waits there, and `open` lets it go on. */
@@ -254,6 +260,7 @@ export function fixtureAgent(ws: Workspace, fixtures: string): Fixed {
   const read = (f: string): string | undefined => (existsSync(join(state, f)) ? readFileSync(join(state, f), "utf8") : undefined)
   return {
     state,
+    first: (at, script) => write(join(state, `first.${at}.sh`), script),
     does: (at, script) => write(join(state, `do.${at}.sh`), script),
     gate: (at) => write(join(state, `gate.${at}`), ""),
     waiting: (at) => existsSync(join(state, `at.${at}`)),

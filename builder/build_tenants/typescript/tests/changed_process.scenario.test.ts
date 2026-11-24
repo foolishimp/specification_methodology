@@ -17,14 +17,16 @@
  *   says no and leaves the ticket as it is, then says no again and takes the
  *   session's lines out.
  * - REQ-ALG-008, missing identities: the induction's session removes the
- *   identities taken at its start.
+ *   identities taken at its start from where they lie, under git's own
+ *   directory.
  * - REQ-FLOW-004, a ruling line a session writes: the specification's working
  *   session writes a file of no asset and a ruling line that says yes to it;
  *   another writes a ruling line that names the user's yes at the induction
  *   as not the user's answer. The user says yes to what changed.
- * - REQ-ALG-008, identities missing at the answer: the induction's session
- *   writes a scratch file, and the tree kept for the folder is then one git
- *   does not hold, as where git has pruned it; the user answers, then runs.
+ * - REQ-ALG-008, REQ-FLOW-006, identities missing at the answer: the
+ *   induction's session writes a scratch file, and the tree kept for the
+ *   folder is then one git does not hold, as where git has pruned it; the
+ *   user answers, which is refused, then runs.
  *
  * @uses C14 C5 C6
  * @is REQ-VERIFY-002 REQ-ALG-007 REQ-ALG-008 REQ-FLOW-001 REQ-FLOW-003 REQ-FLOW-004 REQ-FLOW-005 REQ-FLOW-006 REQ-FLOW-007
@@ -166,7 +168,7 @@ beforeAll(async () => {
     })(),
     (async () => {
       const c = await begun(cli)
-      c.agent.does("induct-ticket.work", "rm -f \"$ROOT\"/.stdo-builder/local/started/*.json\n")
+      c.agent.does("induct-ticket.work", `rm -f '${c.ws.notes("started", `${c.ticket}.json`)}'\n`)
       missing = { c, ran: await c.ws.run("") }
     })(),
     (async () => {
@@ -187,7 +189,7 @@ beforeAll(async () => {
       const waited = await c.ws.run("")
       const tipsWaited = tips(c)
       // The tree kept for the folder is one git does not hold, as where git has pruned it (D227).
-      const record = c.ws.path(".stdo-builder", "local", "started", `${c.ticket}.json`)
+      const record = c.ws.notes("started", `${c.ticket}.json`)
       writeFileSync(record, `${JSON.stringify({ ...JSON.parse(readFileSync(record, "utf8")), tree: "1".repeat(40) }, null, 2)}\n`)
       const answered = await c.ws.answer("yes")
       const tipsAnswered = tips(c)
@@ -331,12 +333,14 @@ describe("a session writes lines of the framework's part, a yes of the user amon
   })
 })
 
-describe("the identities taken at a session's start are missing (REQ-ALG-008)", () => {
-  it("the run says it cannot tell what changed while the session worked, and goes on", () => {
-    const { ran } = missing
+describe("the identities taken at a session's start are missing (REQ-ALG-008, REQ-FLOW-005 step 3)", () => {
+  it("the run says so in one sentence, puts every file not committed to the user, what the step writes among them, and waits for the ruling", () => {
+    const { ran, c } = missing
     expect(ran.code, ran.out).toBe(0)
-    expect(ran.out).toContain("cannot tell what changed while the session on induct-ticket worked")
-    expect(ran.out).toContain("waits for your answer on induct-ticket")
+    expect(ran.out).toContain("The identities taken at the start of the session on induct-ticket are missing, so the framework asks you about every file not committed.")
+    expect(ran.out).toContain("waits for your ruling on what changed while the session on induct-ticket worked")
+    expect(ran.out).toContain(`.ai-workspace/tickets/active/${c.ticket}.md (changed)`)
+    expect(ran.out).not.toContain("waits for your answer on induct-ticket")
   })
 })
 
@@ -371,18 +375,21 @@ describe("a session writes a ruling line of the framework's part (REQ-FLOW-004)"
   })
 })
 
-describe("the identities taken at a session's start go missing before the user's answer (REQ-ALG-008)", () => {
-  it("the answer says it cannot tell what changed while the session worked, and writes nothing on the ticket", () => {
+describe("the identities taken at a session's start go missing before the user's answer (REQ-ALG-008, REQ-FLOW-006)", () => {
+  it("the answer is refused, says that a run asks on every file not committed, and writes nothing on the ticket", () => {
     const { waited, answered } = gone
     expect(waited.out).toContain("waits for your ruling on what changed while the session on induct-ticket worked")
-    expect(answered.out).toContain("cannot tell what changed while the session on induct-ticket worked")
+    expect(answered.code, answered.out).toBe(2)
+    expect(answered.out).toContain("are missing, so a run asks you about every file not committed")
     expect(gone.tipsAnswered).toBe(gone.tipsWaited)
   })
 
-  it("the next run says so too, decides nothing from their lack, and goes on", () => {
-    const { next } = gone
+  it("the next run says that they are missing, puts every file not committed to the user and waits for the ruling", () => {
+    const { next, c } = gone
     expect(next.code, next.out).toBe(0)
-    expect(next.out).toContain("cannot tell what changed while the session on induct-ticket worked")
-    expect(next.out).toContain("waits for your answer on induct-ticket")
+    expect(next.out).toContain("The identities taken at the start of the session on induct-ticket are missing, so the framework asks you about every file not committed.")
+    expect(next.out).toContain("waits for your ruling on what changed while the session on induct-ticket worked")
+    expect(next.out).toContain("scratch.txt (added)")
+    expect(next.out).toContain(`.ai-workspace/tickets/active/${c.ticket}.md (changed)`)
   })
 })

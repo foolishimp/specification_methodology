@@ -161,7 +161,7 @@ beforeAll(async () => {
     running.kill()
     await running.ended
     write(ws.path("notes.txt"), "the user's notes\n")
-    if (lost) rmSync(ws.path(".stdo-builder", "local", "started", `${ticket}.json`), { force: true })
+    if (lost) rmSync(ws.notes("started", `${ticket}.json`), { force: true })
     const asked = await ws.run(S1_FIXTURES)
     const ruled = await ws.answer("yes")
     const after = await ws.run(S1_FIXTURES)
@@ -354,6 +354,13 @@ describe("two products in one repository (REQ-FLOW-001)", () => {
     expect(two.started).toBe(0)
     expect(two.a.git(["symbolic-ref", "--short", "HEAD"]).trim()).toBe(`stdo/${two.ticket}`)
   })
+
+  it("each keeps the hold and the identities from a session's start apart, under git's own directory of the one repository, so neither reads the other's (REQ-FLOW-001)", () => {
+    expect(two.a.notes()).not.toBe(two.b.notes())
+    expect(existsSync(two.a.notes("started", `${two.ticket}.json`))).toBe(true)
+    expect(existsSync(two.b.notes("started", `${two.ticket}.json`))).toBe(false)
+    expect(existsSync(two.a.path(".stdo-builder", "local", "started"))).toBe(false)
+  })
 })
 
 describe("REQ-FLOW-003 step 1: a run killed while the build's session works, after it wrote its files and the user wrote a file the step does not write", () => {
@@ -378,6 +385,7 @@ describe("REQ-FLOW-003 step 1: a run killed while the build's session works, aft
     expect(k.asked.out).toContain("waits for your ruling")
     expect(k.asked.out).toContain("notes.txt (added)")
     expect(k.asked.out).toContain("build_tenants/main/code/hello.sh (added)")
+    expect(k.asked.out).toContain("The identities taken at the start of the session on write-build are missing, so the framework asks you about every file not committed.")
     expect(k.after.code, k.after.out).toBe(0)
     expect(stepOf(k, "notes.txt"), `${k.asked.out}\n${k.ruled.out}\n${k.after.out}\n${k.ws.git(["log", "--format=%h %s", "-12"])}\n${k.ws.git(["status", "--short"])}`).not.toBe("")
     expect(stepOf(k, "notes.txt")).toBe(stepOf(k, "build_tenants/main/code/hello.sh"))
@@ -387,7 +395,7 @@ describe("REQ-FLOW-003 step 1: a run killed while the build's session works, aft
 })
 
 describe("bug items 8 and 9 (REQ-ALG-008, REQ-ALG-012)", () => {
-  it("REQ-ALG-008 acceptance 9: the user says yes to a file a session wrote, then takes the ruling's line out of the ticket: the next run names the file again", () => {
+  it("REQ-ALG-008 acceptance 8: the user says yes to a file a session wrote, then takes the ruling's line out of the ticket: the next run names the file again", () => {
     expect(unruled.first.out, unruled.first.out).toContain("stray.txt (added)")
     expect(unruled.again.code, unruled.again.out).toBe(0)
     expect(unruled.again.out).toContain("stray.txt (added)")

@@ -86,7 +86,7 @@ K1 to K4 are plain functions and are not part of C17.
 | L9 | A value of the clock enters only a bound, a `note`, a run's id, a ticket's name, the simplest ticket's `written` field and the time a `delivered` line of the ticket's checklist holds, which `show` gives (D35, D59, D204). The identities a record stands for are of the ticket without the framework's part, so that time reaches none of them. So it decides the order in which `take_up` takes tickets by name (H2), and reaches one content identity: that of the simplest ticket's text, which its name takes. It enters no other decision and no other identity. It is read by a plain call (section 1), in a flow or a service, and in no pure module | REQ-ALG-001 |
 | L10 | A session and a check command are effect terms. Beside the workspace after it, a session gives its outcome (C12) and what it printed, and a check gives its result. These enter only the step they are in: its decisions on that session or check, the log, and the files of what was printed and found. No value passes from one session to the next | REQ-FLOW-005, "nothing passes from one session to the next except the workspace" |
 | L11 | An effect term may be cut off after any effect. A run started on the workspace it left reaches the end the uncut term would have reached | REQ-FLOW-005, "the next attempt and the next run judge them as they stand"; scenarios S2 and S3 |
-| L12 | `trespass` returns each file git does not ignore whose identity differs between a session's start and when it is over, in the workspace's folder, but what the step writes (`writes`); where the identities of the commit the folder is on stood in for missing ones, nothing counts as what it writes (D241): for a working session the nodes its vector writes, the top `.gitignore` and, for the first vector's, the triage and the term of its ticket; for an evaluating session its findings and its verdict. Of the branch's ticket each part is compared apart. What the framework wrote in that time is not returned, nor a file the user said yes to, at the identity it had at the yes. Where anything is returned, the step ends asking the user to rule (`session`, section 5): no verdict is read, no check is run, nothing is committed, and nothing is put back. So a step that goes on has changed nothing but what its step writes, or what the user said yes to (D226) | REQ-ALG-008; guard rail 2 |
+| L12 | `trespass` returns each file git does not ignore whose identity differs between a session's start and when it is over, in the workspace's folder, but what the step writes (`writes`); where the identities of the commit the folder is on stood in for missing ones, nothing counts as what it writes, and it says that the identities were missing (D241, D246): for a working session the nodes its vector writes, the top `.gitignore` and, for the first vector's, the triage and the term of its ticket; for an evaluating session its findings and its verdict. Of the branch's ticket each part is compared apart. What the framework wrote in that time is not returned, nor a file the user said yes to, at the identity it had at the yes. Where anything is returned, the step ends asking the user to rule (`session`, section 5): no verdict is read, no check is run, nothing is committed, and nothing is put back. So a step that goes on has changed nothing but what its step writes, or what the user said yes to (D226) | REQ-ALG-008; guard rail 2 |
 
 ## 4. The business algorithms as pure terms
 
@@ -181,11 +181,15 @@ run'     = read the record in main's settings >> read what is running (D197)
                           no  → end refused, naming both branches }
                         on it, or no ticket active → main is the branch the ticket left, or the one the folder is on }
                    >> read the holds >> decide(a ticket is held) {
-                     no → decide(a record from a session's start on the active ticket is kept, or its run was cut off and none is: the commit the folder is on stands in, D241) {
+                     no → decide(how the record from a session's start on the active ticket stands, read under git's own directory (D245): `standing`) {
+                            kept, and compared          → nothing
+                            not to be read, naming a step the graph does not hold or what git no longer holds, or none where its run was cut off
+                                                        → the commit the folder is on stands in, kept as that session's, with nothing counted as what its step writes (D241, D246)
+                            none, no run cut off        → the accepted limit: nothing to compare }
+                          >> decide(a record is kept or stands in) {
                             yes → compare >> decide(what differs, on which no yes was given) {
-                              files   → note(user asked, how many) >> end waiting, with the question
-                              missing → say it cannot tell what that session changed
-                              none    → nothing }
+                              files → note(user asked, how many) >> end waiting, with the question, which says first, where the commit stood in, that the identities are missing (D246)
+                              none  → nothing }
                                   >> commit what the step writes and each file the user said yes to, as the step's result >> settle (D227, D241) }
                           >> commit what is still not committed, as the user's change by hand, completing a merge in progress where the folder is the repository's top, whosever it is (D47), and below the top only where it is the take-in's, leaving the user's own there as it is (D201, D240)
                              >> decide(unresolved, anywhere in the repository while the take-in's merge is in progress, else under the folder) {
@@ -291,6 +295,8 @@ session(k, v) = decide(a limit of the run is reached) { yes → commit, where a 
                 yes → go no further, leaving the hold, naming each process where the session is not over (D214, D221) }
            >> note(session returned or failed, with the cost and calls it printed, D91)
            >> decide(the folder is on the ticket's branch) { no → end stopped, naming the branch; nothing committed }
+           >> read the record from the session's start (D245) >> decide(it is that session's, kept, and compares) {
+                no → the commit the folder is on stands in, kept as that session's, with nothing counted as what its step writes (D246) }
            >> decide(trespass, its outcome) {
                 files  → note(user asked, with how many files) >> end asks the user to rule; nothing committed, judged or read (D226)
                 none   → settle the identities kept (D227)
@@ -302,11 +308,12 @@ answer   = open >> read main >> decide(well_formed) { no → end refused }
            >> decide(the folder is on its branch) { no → end refused, naming both branches } (D239)
            >> read the live processes of the ticket's sessions (C12) >> decide(none, and the framework can tell) { no → end refused } (D216)
            >> decide(outcome(held(ticket, letting go as it found the hold, so a hold a cut-off run left is left so (D232),
-                decide(identities kept from a session's start, and a file differs on which no yes was given) {
+                decide(how the record from a session's start stands, as at the start of a run: `standing`) {
+                  stands in → end refused, saying that a run asks on every file not committed; nothing is written (D246) }
+                >> decide(identities kept from a session's start, and a file differs on which no yes was given) {
                   yes → add the user's ruling on what changed to the ticket, a yes with each file's identity now, a yes or a no with each line of the framework's part that changed while the session worked
                         >> note in the record the identity of the ruling's line and each file of a yes
                         >> note(answer written) >> commit that line alone >> end (D227, D230) }
-                >> decide(the identities kept are missing) { yes → its words first say that it cannot tell what changed; the record is settled only where an answer is written below, before it (D227) }
                 >> read the ticket >> read identities, and those under the commit of the last delivery for the user's decision (D204)
                 >> decide(that delivery has no answer of the user after it, and nothing the answer would stand for differs now from that commit) {
                   no → end refused
@@ -504,6 +511,12 @@ branch took the user's edit of the ticket: as the run's first take-in, that
 is the lone commit of `build`'s second branch, and later it is `last`. In
 `round`, git would not merge the branch into main, after the ticket moved to
 done: that is `last`.
+
+Where the log a run was adding to is gone when the run next adds to it, the
+run starts a new one whose first entry is that run's `new log started`, with
+the release in force (D247). The rest of the run's word lies in the new log:
+the check reads of such a run only that `new log started` is its first entry
+there, and its only one.
 
 A term may be cut off after any effect (L11). So the entries of a run may
 also be the start of a word: a run killed at work, cut off by a signal, or

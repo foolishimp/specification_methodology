@@ -307,6 +307,18 @@ export class Workspace {
     const p = this.path(...parts)
     return existsSync(p) ? readFileSync(p, "utf8") : undefined
   }
+  /**
+   * A path among the workspace's notes, where the hold and the identities kept
+   * from a session's start lie: a folder of the framework's own under the
+   * directory `git rev-parse --absolute-git-dir` gives for the workspace's
+   * folder, apart for each workspace by its place from the repository's top
+   * (REQ-FLOW-001, D245).
+   */
+  notes(...parts: string[]): string {
+    const dir = this.git(["rev-parse", "--absolute-git-dir"]).trim()
+    const within = this.git(["rev-parse", "--show-prefix"]).trim().replace(/\/$/, "")
+    return join(dir, "stdo-builder", within === "" ? "top" : `at-${encodeURIComponent(within)}`, ...parts)
+  }
   /** git in the workspace, which is a repository of its own in a temporary folder. */
   git(args: readonly string[]): string {
     return execFileSync("git", ["-C", this.root, ...args], { env: this.env, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] })

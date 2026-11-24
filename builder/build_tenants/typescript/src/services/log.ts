@@ -5,6 +5,10 @@
  * append-only log (C10); each entry is written and read in its one written
  * form (C14). An entry it cannot read is passed over and left in place.
  *
+ * For the one command it serves, it keeps which logs it has added to, so it
+ * can say where one of them is gone when it is next added to, and how many
+ * times it started one anew so (REQ-FLOW-003, REQ-FLOW-007, D247).
+ *
  * @uses C10 C14
  * @is REQ-FLOW-007
  */
@@ -92,6 +96,10 @@ export class LogRefused {
 export class EventLog extends Context.Service<EventLog, {
   readonly append: (file: string, entry: Entry) => Effect.Effect<void, LogRefused>
   readonly exists: (file: string) => Effect.Effect<boolean>
+  /** Whether the log at `file`, which this command added to before, is not there now; once it says so, the log is counted as started anew (D247). */
+  readonly gone: (file: string) => Effect.Effect<boolean>
+  /** How many times this command found the log at `file` gone and started it anew (D247). */
+  readonly startedAnew: (file: string) => Effect.Effect<number>
   /** One pass over the entries it can read; undefined when there is no log. */
   readonly fold: <R>(file: string, start: R, step: (running: R, entry: Entry) => R) => Effect.Effect<R | undefined, LogRefused>
 }>()("stdo-builder/EventLog") {}
@@ -100,10 +108,20 @@ export const eventLogLive: Layer.Layer<EventLog, never, FileSystem.FileSystem> =
   EventLog,
   Effect.gen(function*() {
     const context = yield* Effect.context<FileSystem.FileSystem>()
+    // The logs this command added to, and how many times it found each gone (D247).
+    const added = new Set<string>()
+    const anew = new Map<string, number>()
     return EventLog.of({
       append: (file, entry) =>
-        append(file, writeLine(EntryShape, entry)).pipe(Effect.mapError((e) => new LogRefused(e.why)), Effect.provideContext(context)),
+        append(file, writeLine(EntryShape, entry)).pipe(Effect.mapError((e) => new LogRefused(e.why)), Effect.provideContext(context), Effect.tap(() => Effect.sync(() => added.add(file)))),
       exists: (file) => exists(file).pipe(Effect.provideContext(context)),
+      gone: (file) =>
+        exists(file).pipe(
+          Effect.provideContext(context),
+          Effect.map((there) => added.has(file) && !there),
+          Effect.tap((lost) => Effect.sync(() => (lost ? anew.set(file, (anew.get(file) ?? 0) + 1) : anew)))
+        ),
+      startedAnew: (file) => Effect.sync(() => anew.get(file) ?? 0),
       fold: (file, start, step) =>
         fold(file, start, (running, line) => {
           const got = read(EntryShape, line)

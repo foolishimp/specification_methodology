@@ -16,8 +16,10 @@
  * run is refused (D215, D223). Then the branch the folder is on is looked at,
  * and taken up where the run can (D239). Then, in the one folder, what a
  * session left is told from what the user left by the identities kept from
- * its start, the step's result committed first and the user's change by hand
- * after it (D241). `take_up` gives the ticket, read from main by git; the run
+ * its start, among the workspace's notes under git's own directory (D245),
+ * the step's result committed first and the user's change by hand after it
+ * (D241); where those identities cannot serve, the commit's stand in, and the
+ * user is asked on every file not committed (D246). `take_up` gives the ticket, read from main by git; the run
  * holds it (C11), pulls it if it lies in the backlog, and takes main into its
  * branch (C13). It asks the method's manager, once, where the method release
  * the definition file selects is installed, for the sessions' packets (D89).
@@ -26,7 +28,8 @@
  * `done` read one snapshot over the vectors that take part, and the ticket is
  * merged (CALCULUS section 5, round). The run
  * reads the workspace and never the event log; where the log is missing it
- * says so and starts one.
+ * says so and starts one, and so it does, once, where the log it was adding
+ * to is gone when it next adds to it (D247).
  *
  * At its outermost bound a run turns every fault it meets into an ending, so
  * its type fails with nothing (D75): refused where no step has started, and
@@ -54,6 +57,7 @@ import { done } from "../algorithms/done.js"
 import type { Board } from "../algorithms/facts.js"
 import { take_up, type TakeUp } from "../algorithms/take_up.js"
 import { readLine } from "../algorithms/facts.js"
+import type { Changed } from "../algorithms/trespass.js"
 import { decide, each, end, held, outcome, repeat, sequence, using, type Round } from "../kit/calculus.js"
 import { now } from "../kit/clock.js"
 import { Files } from "../services/files.js"
@@ -61,10 +65,10 @@ import { Git } from "../services/git.js"
 import { Hold, type Sought } from "../services/hold.js"
 import type { Flow, Services } from "../services/services.js"
 import { BY_HAND, commitOf, committed } from "./commit.js"
-import { logFound, note } from "./events.js"
+import { logFound, logsStarted, note } from "./events.js"
 import { gather, hereOf } from "./gather.js"
 import { pull, placedOf, takeUp } from "./branch.js"
-import { cannotTell, changedQuestion, compare, recordOf, resultPaths, settle, standIn, type Started } from "./changed.js"
+import { changedQuestion, recordOf, resultPaths, settle, standing, stoodIn, type Started } from "./changed.js"
 import { fromTop, mergeIntoMain, resolveWhere, takeMainIn } from "./merge.js"
 import { faultEnding, minutesReached, steps, type Ending, type RunState } from "./step.js"
 import { writeSimplest } from "./ticket.js"
@@ -81,6 +85,8 @@ export interface Ran {
   readonly logStarted: boolean
   /** Said when the run's `run ended` could not be written to the event log; the run keeps the ending it reached (D75). */
   readonly logUnwritten?: true
+  /** Said, once, when the log the run was adding to was gone when it next added to it, and the run started a new one (D247). */
+  readonly logRestarted?: true
   /** Where what each session that failed in this run printed is kept, from the workspace's folder, once each; its ending names them (D81). */
   readonly printed: readonly string[]
   /** What changed among the branches, tags and stash, and outside the workspace's folder, while a session worked, or that the run cannot tell, in its words (D228). */
@@ -174,17 +180,17 @@ const build = (ws: Workspace, ticket: string, lane: "active" | "backlog", run: s
     : rounds
   // A hold left by a run whose process ended says that run was cut off, with any session it started that neither returned nor failed (REQ-FLOW-007). On an active ticket, `run'` has noted it and taken that hold already (D232); so this finds one the start of the run did not see.
   return using(Hold, (hold) =>
-    decide(hold.left(holdOf(ws.root, ticket)), (left) =>
+    decide(hold.left(holdOf(ws.notes, ticket)), (left) =>
       sequence(
         left !== undefined ? note(ws.root, { event: "run cut off", run: b.run, ticket, why: "this run found the hold the cut-off run left; a session it started that neither returned nor failed was cut off with it" }) : end(undefined),
-        decide(held(hold, holdOf(ws.root, ticket), inHold), (h) => end("done" in h ? h.done : built({ ending: "refused", why: "held", holds: [{ file: holdOf(ws.root, ticket), ...(h.heldBy === undefined ? {} : { by: h.heldBy }) }] }))))))
+        decide(held(hold, holdOf(ws.notes, ticket), inHold), (h) => end("done" in h ? h.done : built({ ending: "refused", why: "held", holds: [{ file: holdOf(ws.notes, ticket), ...(h.heldBy === undefined ? {} : { by: h.heldBy }) }] }))))))
 }
 
-/** The vector of the session a cut-off run left with no record of its start: the last whose work began, by the ticket's checklist; else the first (D241). */
+/** The vector of a session whose record of its start cannot serve and gives no step the graph holds: the last whose work began, by the ticket's checklist, of those the graph holds; else the first (D241, D246). */
 const lastBegun = (ws: Workspace, written: string | undefined): string =>
   frameworkPart(written ?? "").split("\n").reduce<string | undefined>((v, l) => {
     const line = readLine(l)
-    return line?.line === "began" || line?.line === "bound" || line?.line === "delivered" ? line.vector : v
+    return (line?.line === "began" || line?.line === "bound" || line?.line === "delivered") && vectors(ws).some((w) => w.name === line.vector) ? line.vector : v
   }, undefined) ?? vectors(ws).find((v) => v.first === true)?.name ?? vectors(ws)[0]?.name ?? ""
 
 /**
@@ -212,17 +218,19 @@ const runOnMain = (root: string, on: string | undefined, within: string, named: 
       return end(built({ ending: "refused", why: opened.refused.some((r) => r.where === ".stdo-builder") ? "not set up" : "not well formed", reasons: opened.refused }))
     }
     const found = opened
+    // The hold's file lies among the workspace's notes, under git's own directory, and is named by its path (D245).
+    const notes = found.notes
     return using(Hold, (hold) => {
-      const holdsNow = (board: Board) => hold.held(board.active.map((t) => holdOf(root, t.name)))
+      const holdsNow = (board: Board) => hold.held(board.active.map((t) => holdOf(notes, t.name)))
       const heldNow = (board: Board): Flow<readonly string[]> =>
-        decide(holdsNow(board), (files) => end(board.active.filter((t) => files.some((f) => f.file === holdOf(root, t.name))).map((t) => t.name)))
-      const seen = (t: string): string => holdOf(root, t).slice(root.length + 1)
+        decide(holdsNow(board), (files) => end(board.active.filter((t) => files.some((f) => f.file === holdOf(notes, t.name))).map((t) => t.name)))
+      const seen = (t: string): string => holdOf(notes, t)
       // Before anything else on an active ticket no live run holds: where a run cut off on it left its hold, or a process the framework knows to be of a session on it is alive, every process it knows to be of that session is ended, and the log holds how many; where one is still alive after that, or, where a run was cut off, a process it cannot place started after that run did, nothing is started; where it cannot read the process table, it ends nothing and starts nothing. Each refuses the run, naming what it found (REQ-FLOW-003 step 1, REQ-FLOW-005, D215, D223).
       type Found = { readonly cannot: string } | { readonly alive: string } | undefined
       const leftOver: Flow<Ending | undefined, Fault> = decide(boardOf(root), (board) =>
         decide(each(board.active.map((t) => t.name), (t): Flow<Found, Fault> =>
-          decide(hold.held([holdOf(root, t)]), (holders): Flow<Found, Fault> =>
-            holders.length > 0 ? end(undefined) : decide(hold.left(holdOf(root, t)), (left): Flow<Found, Fault> => {
+          decide(hold.held([holdOf(notes, t)]), (holders): Flow<Found, Fault> =>
+            holders.length > 0 ? end(undefined) : decide(hold.left(holdOf(notes, t)), (left): Flow<Found, Fault> => {
               // The session's folder is the workspace's own, and, where a run was cut off on the ticket, when it started: a process the framework cannot place started no earlier (D223).
               const sought: Sought = { mark: markOf(root, t), folder: root, ...(left?.since === undefined ? {} : { since: left.since }) }
               const where = left === undefined ? `its hold, ${seen(t)}, is free` : `the run cut off on it left its hold at ${seen(t)}`
@@ -244,7 +252,7 @@ const runOnMain = (root: string, on: string | undefined, within: string, named: 
       type Cut = { readonly said: readonly string[]; readonly cut: readonly string[] }
       const cutOff: Flow<Cut, Fault> = decide(boardOf(root), (board) =>
         decide(each(board.active.map((t) => t.name), (t) =>
-          decide(hold.left(holdOf(root, t)), (left) => decide(left === undefined ? end(undefined) : recordOf(found, t), (r): Flow<Cut, Fault> =>
+          decide(hold.left(holdOf(notes, t)), (left) => decide(left === undefined ? end(undefined) : recordOf(found, t), (r): Flow<Cut, Fault> =>
             end(left === undefined ? { said: [], cut: [] } : {
               said: r !== undefined && "kept" in r ? [`A run was cut off on the ticket ${t} while its session on ${r.kept.vector} worked: the framework cannot tell what changed then among the repository's branches, tags and stash${within === "" ? "" : ", nor outside the workspace's folder"}.`] : [],
               cut: r !== undefined && "settled" in r ? [] : [t]
@@ -252,10 +260,10 @@ const runOnMain = (root: string, on: string | undefined, within: string, named: 
       // Then, where a run cut off on an active ticket left its hold, the run notes that it was cut off, before it compares, whether it then waits, is refused or goes on; it takes the hold and lets it go, so the cut-off is noted once, and neither `build` nor a later run finds that hold left (REQ-FLOW-007, D232).
       const cutOffNoted: Flow<void, Fault> = decide(boardOf(root), (board) =>
         decide(each(board.active.map((t) => t.name), (t): Flow<void, Fault> =>
-          decide(hold.left(holdOf(root, t)), (left): Flow<void, Fault> =>
+          decide(hold.left(holdOf(notes, t)), (left): Flow<void, Fault> =>
             left === undefined ? end(undefined) : sequence(
               note(root, { event: "run cut off", run, ticket: t, why: "this run found the hold the cut-off run left; a session it started that neither returned nor failed was cut off with it" }),
-              decide(held(hold, holdOf(root, t), end(undefined)), () => end(undefined))
+              decide(held(hold, holdOf(notes, t), end(undefined)), () => end(undefined))
             ))), () => end(undefined)))
       return decide(leftOver, (cannot): Flow<Built, Fault> => cannot !== undefined ? end(built(cannot)) : decide(cutOff, (cut): Flow<Built, Fault> => decide(sequence(cutOffNoted, placedOf(root, on)), (placed): Flow<Built, Fault> =>
         // Then, before anything is committed, the branch the folder is on is looked at, and taken up where the run can (REQ-FLOW-003 step 1, D239).
@@ -265,7 +273,7 @@ const runOnMain = (root: string, on: string | undefined, within: string, named: 
           return decide(told(ws, placed.active[0]?.name, cut.cut, run, heldNow), (t0): Flow<Built, Fault> => withSaid([...cut.said, ...t0.said],
             t0.ending !== undefined ? end(built(t0.ending)) : decide(boardAt(root, ws.main), (board) =>
               decide(holdsNow(board), (holds): Flow<Built, Fault> => {
-                const heldBy = board.active.filter((t) => holds.some((f) => f.file === holdOf(root, t.name))).map((t) => t.name)
+                const heldBy = board.active.filter((t) => holds.some((f) => f.file === holdOf(notes, t.name))).map((t) => t.name)
                 const input = { board, held: heldBy, graph: ws.graph, limit: LIMIT, ...(named === undefined ? {} : { named }) }
                 const first = take_up({ ...input, mainDone: true })
                 // Only where the first two rules give nothing does the third rule of take_up turn on what done says on main.
@@ -290,10 +298,13 @@ const runOnMain = (root: string, on: string | undefined, within: string, named: 
 /**
  * In the one folder, what a session left told from what the user left, by the
  * identities kept from the session's start and what its step writes, and by
- * nothing else (REQ-FLOW-003 step 1, REQ-ALG-008, D227, D241). Where a run was
- * cut off on the ticket while its session worked and those identities are
- * missing, the tree of the commit the folder is on stands in, with nothing
- * counted as what the step writes. Where a file differs on which no yes was
+ * nothing else (REQ-FLOW-003 step 1, REQ-ALG-008, D227, D241). Where those
+ * identities cannot be read, name a step the graph does not hold or name what
+ * git no longer holds, or where a run was cut off on the ticket while its
+ * session worked and they are missing, the tree of the commit the folder is
+ * on stands in, with nothing counted as what the step writes, so each file
+ * not committed is put to the user, and nothing is committed as the user's
+ * change by hand (D246). Where a file differs on which no yes was
  * given, the run asks the user and ends as waiting, and commits nothing.
  * Otherwise what is not committed of what the step writes, and each file the
  * user said yes to, is committed as the step's result, and the identities are
@@ -314,16 +325,15 @@ const told = (ws: Workspace, ticket: string | undefined, cut: readonly string[],
         : c.commit === undefined ? end({ said }) : sequence(note(ws.root, { event: "commit made", run, commit: c.commit, why: "what the user left uncommitted" }), end({ said })))
     if (ticket === undefined) return byHand([])
     const wasCut = cut.includes(ticket)
-    type Kept = { readonly kept?: Started; readonly said: readonly string[] }
-    const stoodIn = (vector: string, kind: Started["kind"]): Flow<Kept, Fault> =>
-      decide(standIn(ws, ticket, vector, kind), (k) => end({ kept: k, said: [cannotTell(ticket, vector)] }))
-    const keptNow: Flow<Kept, Fault> = decide(recordOf(ws, ticket), (r): Flow<Kept, Fault> =>
-      "kept" in r ? end({ kept: r.kept, said: [] }) : "settled" in r || !wasCut ? end({ said: [] })
-        : using(Files, (files) => decide(files.read(at(ws.root, ticketPath("active", ticket))), (written) => stoodIn(lastBegun(ws, written), "work"))))
-    return decide(keptNow, (first): Flow<Told, Fault> => {
-      const k0 = first.kept
-      if (k0 === undefined) return byHand(first.said)
-      return decide(hereOf(ws, ticket), (here) => {
+    type Kept = { readonly kept: Started; readonly changed: readonly Changed[] }
+    return decide(hereOf(ws, ticket), (here) => {
+      // Where the identities kept cannot serve, the commit's stand in, kept as that session's: by the record's step where the graph holds it, else by the ticket's checklist (D246).
+      const keptNow: Flow<Kept | undefined, Fault> = decide(standing(ws, here, ticket, wasCut), (s): Flow<Kept | undefined, Fault> =>
+        "none" in s ? end(undefined)
+          : "kept" in s ? end({ kept: s.kept, changed: s.changed })
+          : using(Files, (files) => decide(files.read(at(ws.root, ticketPath("active", ticket))), (written) => stoodIn(ws, here, ticket, s.standIn.vector ?? lastBegun(ws, written), s.standIn.kind ?? "work"))))
+      return decide(keptNow, (first): Flow<Told, Fault> => {
+        if (first === undefined) return byHand([])
         // A place the step writes that is neither in the folder nor in the commit it is on is no path to commit.
         const there = (paths: readonly string[]): Flow<readonly string[], Fault> => using(Files, (files) => using(Git, (git) =>
           decide(each(paths, (p) => files.exists(at(ws.root, p))), (found) =>
@@ -334,20 +344,13 @@ const told = (ws: Workspace, ticket: string | undefined, cut: readonly string[],
           settle(ws, ticket, k),
           byHand(said)
         )
-        const judged = (k: Started, said: readonly string[]): Flow<Told, Fault> => decide(compare(ws, here, k), (c): Flow<Told, Fault> => {
-          if ("missing" in c) {
-            return wasCut && k.stood !== "yes"
-              ? decide(stoodIn(k.vector, k.kind), (s) => judged(s.kept ?? k, [...said, ...s.said]))
-              : result(k, [...said, cannotTell(ticket, k.vector)])
-          }
-          if (c.changed.length === 0) return result(k, said)
-          return sequence(
-            // Asked at the start of the run, before any step, the entry names no vector (CALCULUS section 8, D227).
-            note(ws.root, { event: "user asked", run, ticket, why: `what changed while the session on ${k.vector} worked`, named: c.changed.length }),
-            end({ ending: { ending: "waiting", ticket, vector: k.vector, question: changedQuestion(k.vector, c.changed), ruling: c.changed.length } satisfies Ending, said })
-          )
-        })
-        return judged(k0, first.said)
+        const k = first.kept
+        if (first.changed.length === 0) return result(k, [])
+        return sequence(
+          // Asked at the start of the run, before any step, the entry names no vector (CALCULUS section 8, D227).
+          note(ws.root, { event: "user asked", run, ticket, why: `what changed while the session on ${k.vector} worked`, named: first.changed.length }),
+          end({ ending: { ending: "waiting", ticket, vector: k.vector, question: changedQuestion(k.vector, first.changed, k.stood === "yes"), ruling: first.changed.length } satisfies Ending, said: [] })
+        )
       })
     })
   })
@@ -369,7 +372,8 @@ const ended = (root: string, run: string, ending: Ending): Flow<void, Fault> =>
  * decision (L5), and says the log could not be written (D75).
  */
 const closing = (root: string, run: string, ran: Ran): Flow<Ran> =>
-  decide(outcome(ended(root, run, ran.ending)), (o) => end("fault" in o ? { ...ran, logUnwritten: true as const } : ran))
+  decide(outcome(ended(root, run, ran.ending)), (o) =>
+    decide(logsStarted(root), (anew) => end({ ...("fault" in o ? { ...ran, logUnwritten: true as const } : ran), ...(anew > 0 ? { logRestarted: true as const } : {}) })))
 
 /** The run refused for a fault met outside every repeat (D75). */
 const refusedFor = (root: string, f: Fault, logStarted: boolean): Ran => ({ ending: faultEnding(root, f, undefined, undefined), logStarted, printed: [] })

@@ -272,6 +272,8 @@ export const run = (workspace: string, options: RunOptions = {}): Promise<Said<R
     const said = endingWords(workspace, ran.ending, ran.printed, method)
     const words = [
       ...(ran.logStarted ? [`The event log was not found; this run starts a new one, at ${PLACES.log}.`] : []),
+      // The log the run was adding to was gone when it next added to it: said once (D247).
+      ...(ran.logRestarted === true ? [`The event log this run was adding to was not found; this run started a new one, at ${PLACES.log}.`] : []),
       // The run kept the ending it reached; the log holds nothing of it (D75).
       ...(ran.logUnwritten === true ? [`The event log could not be written at ${PLACES.log}, so it holds nothing of how this run ended. Put that right before you start the next run.`] : []),
       said.words,
@@ -321,7 +323,7 @@ export const answer = (workspace: string, says: "yes" | "no", options: AnswerOpt
     }
     return {
       exitCode: 0,
-      words: [...(got.said ?? []), `Your answer, ${got.says}, to ${got.vector} is written at ${got.paths.join(", ")} and committed on the ticket's branch.\nNext: start a run again, stdo-builder run ${workspace}.`].join("\n"),
+      words: `Your answer, ${got.says}, to ${got.vector} is written at ${got.paths.join(", ")} and committed on the ticket's branch.\nNext: start a run again, stdo-builder run ${workspace}.`,
       result: got
     }
   }))

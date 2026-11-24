@@ -220,11 +220,14 @@ describe("S13 A product inside a larger repository", () => {
     expect(shown.out).not.toMatch(/lib\/later|other\//)
   })
 
-  it("REQ-FLOW-001: the framework keeps nothing in the larger repository's git folder but what git keeps there for the whole repository; the commit's own index is in the workspace", () => {
+  it("REQ-FLOW-001: the framework keeps nothing in the larger repository's git folder but what git keeps there for the whole repository, and the hold and the identities in a folder of the workspace's own; the commit's own index is in the workspace", () => {
+    const own = `stdo-builder/at-${encodeURIComponent(FOLDER)}`
     const kept = (readdirSync(join(top, ".git"), { recursive: true }) as string[])
       .filter((p) => !/^(objects|refs|logs)(\/|$)/.test(p) && !/^worktrees\/[^/]+\/(refs|logs)(\/|$)/.test(p))
       .filter((p) => /stdo/i.test(p.split("/").slice(p.startsWith("worktrees/") ? 2 : 0).join("/")))
-    expect(kept).toEqual([])
+    const notes = (p: string): boolean => p === "stdo-builder" || p === own || (p.startsWith(`${own}/`) && /^(holds|started)(\/|$)/.test(p.slice(own.length + 1)))
+    expect(kept.filter((p) => !notes(p))).toEqual([])
+    expect(kept.filter((p) => p.startsWith(`${own}/`)).length).toBeGreaterThan(0)
     expect(existsSync(ws.path(".stdo-builder", "local", "commit.index"))).toBe(true)
   })
 

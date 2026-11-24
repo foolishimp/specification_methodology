@@ -223,9 +223,26 @@ your change, on the branch the folder is on, when it starts. Where the
 identities from a session's start are kept, it compares first, and commits
 nothing until you have ruled; then it commits what the step writes and the
 files you said yes to as the step's result, and the rest as your change by
-hand. Where a run was cut off while its session worked and those identities
-are missing, the commit the folder is on stands in for them, with nothing
-counted as what the step writes: each file not committed is put to you.
+hand.
+
+The identities taken at a session's start, with each yes you gave on what
+changed, and the hold a run keeps on a ticket lie in a folder of the
+framework's own under git's own directory for the workspace's folder, the one
+`git rev-parse --absolute-git-dir` gives there: `stdo-builder/` in it, with a
+folder for each workspace. `git clean`, `git stash --all` and git's other
+commands do not reach them, so a session may clean the workspace's folder as
+it sees fit. The framework's other files stay under `.stdo-builder/local/`,
+where git ignores them; the comparison needs none of them.
+
+Where the identities from a session's start are missing, cannot be read, name
+a step the graph no longer holds or name what git no longer holds, after the
+session or when a run starts, the commit the folder is on stands in for them,
+with nothing counted as what the step writes: each file not committed is put
+to you, and the question says in one sentence that the identities are
+missing. An answer given while that is so is refused, and writes nothing:
+start a run, which asks. Where both the hold and the identities are removed
+from git's directory before a run starts, that run cannot know that a session
+worked, and commits what is not committed as your change by hand.
 
 The run also notes the repository's branches, tags and stash, but the
 ticket's own branch, before and after each session; and, inside a larger
@@ -233,9 +250,7 @@ repository, what git lists as changed or untracked outside the workspace's
 folder. What differs it names as changed while the session worked, at most 20
 for each session, with how many there are; it holds no ticket. After a run
 cut off while its session worked, the next run says it cannot tell what
-changed among them. Where the identities taken at a session's start are
-missing, the run, and an answer you give then, says it cannot tell what
-changed while that session worked, and goes on.
+changed among them.
 
 ## Answer a question
 

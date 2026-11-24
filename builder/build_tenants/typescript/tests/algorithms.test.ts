@@ -208,14 +208,16 @@ const adapters: Record<string, Adapter> = {
         kind: g.kind,
         places: g.places as FrameworkPlaces,
         ...(g.ticket === undefined ? {} : { ticket: g.ticket }),
-        ...(g.start === undefined ? {} : { start: new Map(Object.entries(g.start)) }),
-        ...(g.end === undefined ? {} : { end: new Map(Object.entries(g.end)) }),
+        ...(g.stood === true ? { stood: true } : {}),
+        start: new Map(Object.entries(g.start ?? {})),
+        end: new Map(Object.entries(g.end ?? {})),
         ...(g.framework === undefined ? {} : { framework: new Map(Object.entries(g.framework)) }),
         ...(g.yes === undefined ? {} : { yes: new Map(Object.entries(g.yes)) })
       }
     },
     call: (inputs) => trespass(inputs),
-    compare: equal
+    // A case that expects a list of files expects identities that were not missing (REQ-ALG-008).
+    compare: (actual, expected) => equal(actual, Array.isArray(expected) ? { files: expected, missing: false } : expected)
   },
   progress: {
     prepare: (g) => ({ before: g.before === null ? undefined : outcomesOf(g.before), now: outcomesOf(g.now) }),

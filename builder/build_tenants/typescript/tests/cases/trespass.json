@@ -413,17 +413,36 @@
     },
     {
       "covers": [
-        "REQ-ALG-008 law 1",
-        "REQ-ALG-008 acceptance 8"
+        "REQ-ALG-008 law 1"
       ],
-      "says": "The identities from the session's start are missing: it says so and returns nothing.",
+      "says": "The identities from the session's start are missing, and the commit's stand in their place: nothing counts as what the step writes, so each file not committed is returned, what the step writes among them, and it says that the identities were missing.",
       "given": {
         "fixture": "method",
         "vector": "write-build",
         "kind": "work",
-        "ticket": "tickets/active/261121-a.md"
+        "ticket": "tickets/active/261121-a.md",
+        "stood": true,
+        "start": {
+          "build_tenants/main/code/main.ts": "c1"
+        },
+        "end": {
+          "build_tenants/main/code/main.ts": "c2",
+          "AGENTS.md": "g1"
+        }
       },
-      "expect": "missing"
+      "expect": {
+        "files": [
+          {
+            "path": "AGENTS.md",
+            "how": "added"
+          },
+          {
+            "path": "build_tenants/main/code/main.ts",
+            "how": "changed"
+          }
+        ],
+        "missing": true
+      }
     },
     {
       "covers": [
@@ -455,10 +474,20 @@
     },
     {
       "covers": [
-        "REQ-ALG-008 acceptance 9"
+        "REQ-ALG-008 acceptance 8"
       ],
       "in": "one_folder_cases.scenario.test.ts",
       "says": "A yes the framework's record holds and the ticket's ruling line does not counts for nothing: the run names the file again."
+    },
+    {
+      "covers": [
+        "REQ-ALG-008 acceptance 9",
+        "REQ-ALG-008 acceptance 10",
+        "REQ-ALG-008 acceptance 11",
+        "REQ-ALG-008 acceptance 12"
+      ],
+      "in": "cleaned.scenario.test.ts",
+      "says": "A working session cleans what git ignores, or stashes it all, in the workspace's folder or at the top of the larger repository, or the identities kept from its start are removed: the run asks for a ruling on the files changed outside the step, or on every file not committed where the identities are missing, and commits nothing."
     }
   ]
 }

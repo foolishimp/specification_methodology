@@ -4,7 +4,12 @@
  * passes; the run then ends as waiting. The user answers with the product's
  * command, and the framework adds the answer to the ticket as the user's
  * resolution, with the commit it was given on, and commits it on the ticket's
- * branch. The answer runs no check, and reads no record but the ticket (D204).
+ * branch. The answer runs no check, and reads no record but the ticket, and
+ * the hold and the identities kept from a session's start among the
+ * workspace's notes, under git's own directory (D204, D245). Where a run's
+ * start would put the commit's identities in place of a session's, the
+ * answer is refused, since a run asks the user on every file not committed
+ * (D246).
  *
  * The command is the term `answer` of the calculus page (section 5): `open`,
  * main judged `well_formed`, a no with no reason refused, the ticket active
@@ -39,7 +44,7 @@ import type { Flow } from "../services/services.js"
 import { committed, committedText } from "./commit.js"
 import { note } from "./events.js"
 import { givenOn, hereOf, onCommit } from "./gather.js"
-import { cannotTell, compare, keptFor, noteRuling, settle, yesOn } from "./changed.js"
+import { noteRuling, settle, standing, standInRefused, yesOn } from "./changed.js"
 import { addLines, at, frameworkPart, holdOf, linesRead, markOf, nodes, open, openWorkspace, vectors, withLines, type Fault, type Opened, type Workspace } from "./workspace.js"
 
 /**
@@ -162,11 +167,8 @@ const countedWords = (counted: Counted, seen: (path: string) => string): readonl
 }
 
 export type Answered =
-  | { readonly answered: string; readonly vector: string; readonly says: "yes" | "no"; readonly paths: readonly string[]; readonly said?: readonly string[] }
+  | { readonly answered: string; readonly vector: string; readonly says: "yes" | "no"; readonly paths: readonly string[] }
   | { readonly refused: string }
-
-/** The answer with words put before it: a refusal's words begin with them, and an answer written carries them (REQ-ALG-008). */
-const saying = (words: string, a: Answered): Answered => ("refused" in a ? { refused: `${words}\n${a.refused}` } : { ...a, said: [...(a.said ?? []), words] })
 
 /** What the command `answer` gives: why `open` refused it, the graph's reasons where it is not well formed, or the answer. */
 export type AnswerGiven = Answered | Exclude<Opened, { readonly root: string }> | { readonly refused: readonly Reason[] }
@@ -205,14 +207,14 @@ const answerOn = (ws: Workspace, ticket: string, says: "yes" | "no", reason: str
             )
           })))))
   // Where the record kept finds nothing that differs, it is settled before the answer is written for a delivery, so the answer's own line is never compared with it (D227).
-  // Where its identities are missing, the answer says that it cannot tell what that session changed and decides nothing from their lack: it settles the record only where it writes an answer for a delivery, so that a run that finds it says so too (REQ-ALG-008, D227).
-  const inHold: Flow<Answered, Fault> = decide(hereOf(ws, ticket), (here) =>
-    decide(keptFor(ws, ticket), (kept) => decide(kept === undefined ? end(undefined) : compare(ws, here, kept), (c): Flow<Answered, Fault> =>
-      kept !== undefined && c !== undefined && !("missing" in c) && c.changed.length > 0 && here.ticket !== undefined
-        ? ruled(here, here.ticket, kept, c.changed, c.now)
-        : kept !== undefined && c !== undefined && "missing" in c
-        ? decide(delivery(here, settle(ws, ticket, kept)), (a) => end(saying(cannotTell(ticket, kept.vector), a)))
-        : sequence(kept === undefined ? end(undefined) : settle(ws, ticket, kept), delivery(here, end(undefined))))))
+  // Where a run's start would put the commit's identities in place of a session's, which `standing` says alike for both, the answer is refused and writes nothing: a run asks the user on every file not committed (REQ-FLOW-006, D246).
+  const inHold = (cut: boolean): Flow<Answered, Fault> => decide(hereOf(ws, ticket), (here) =>
+    decide(standing(ws, here, ticket, cut), (s): Flow<Answered, Fault> =>
+      "standIn" in s
+        ? end({ refused: standInRefused(ticket) })
+        : "kept" in s && s.changed.length > 0 && here.ticket !== undefined
+        ? ruled(here, here.ticket, s.kept, s.changed, s.now)
+        : sequence("kept" in s ? settle(ws, ticket, s.kept) : end(undefined), delivery(here, end(undefined)))))
   const delivery = (here: Here, beforeWriting: Flow<void, Fault>): Flow<Answered, Fault> =>
     using(Files, (files) =>
       decide(here.ticket === undefined ? end(undefined) : files.read(at(here.folder, here.ticket)), (written): Flow<Answered, Fault> => {
@@ -247,8 +249,8 @@ const answerOn = (ws: Workspace, ticket: string, says: "yes" | "no", reason: str
         })
       }))
   // While a run holds the ticket, the answer is refused, naming the hold's file and its process. So it is while a process the framework knows to be of a session on the ticket is alive, or, where a cut-off run left its hold, one it cannot place that started after that run did: the answer looks as the start of a run does, ends no process, and names each (REQ-FLOW-006, D216, D223).
-  const hold = holdOf(ws.root, ticket)
-  const seen = hold.slice(ws.root.length + 1)
+  const hold = holdOf(ws.notes, ticket)
+  const seen = hold
   const heldWords = (by: { readonly pid: number; readonly start?: string } | undefined): Answered => ({ refused: `A run is at work on the ticket ${ticket}: the hold ${seen} names the process ${by === undefined ? "that holds it" : `${by.pid}${by.start === undefined ? "" : `, started ${by.start}`}`}. Answer when it has ended.` })
   const aliveWords = (alive: readonly string[], unplaced: readonly string[]): Answered => ({
     refused: [
@@ -265,7 +267,7 @@ const answerOn = (ws: Workspace, ticket: string, says: "yes" | "no", reason: str
           : found.alive.length > 0 || found.unplaced.length > 0
           ? end(aliveWords(found.alive, found.unplaced))
           // A hold a cut-off run left is left so, so the next run notes the cut-off and says what it cannot tell (D232).
-          : decide(holds.keeping(hold, inHold), (h) => end("done" in h ? h.done : heldWords(h.heldBy)))))))
+          : decide(holds.keeping(hold, inHold(left !== undefined)), (h) => end("done" in h ? h.done : heldWords(h.heldBy)))))))
 }
 
 /** The command `answer` on the folder the library gives: refused while a ticket is active and the folder is not on its branch, naming both (REQ-FLOW-001, D239). */

@@ -8,8 +8,12 @@
  * graph and its registry, and the tickets, whose framework's part holds the
  * checklist, the resolutions and the rulings (D202). In the workspace and
  * outside the history, under `.stdo-builder/local/`: the event log, what the
- * checks found, the briefs, what the sessions printed, the holds and git's
- * index of identities.
+ * checks found, the briefs, what the sessions printed, the notes of the
+ * tickets the user wrote with the product's command and git's index of
+ * identities. Apart from them, in a folder of the framework's own under git's
+ * own directory for the workspace's folder, one for each workspace, which
+ * git's cleaning and stashing do not reach: the holds and the identities kept
+ * from a session's start (`notesOf`, D245).
  *
  * The settings name, for each agent, the fields of what it prints that report
  * a session's cost and its calls, and the cost's unit (D91, D102). The definition file names the method
@@ -59,7 +63,6 @@ export const PLACES = {
   briefs: `${LOCAL}/briefs`,
   /** What each session printed, a file of its own (D81, D218). */
   printed: `${LOCAL}/printed`,
-  holds: `${LOCAL}/holds`,
   index: `${LOCAL}/identity.index`,
   /** Where a commit that cannot stage in the folder's own index stages, in the folder committed (C13, D201). */
   commitIndex: `${LOCAL}/commit.index`,
@@ -86,7 +89,18 @@ export const LINES = "stdo"
 /** A ticket's branch. */
 export const lineOf = (ticket: string): string => `${LINES}/${ticket}`
 export const ticketPath = (lane: Lane, ticket: string): string => `${PLACES.lanes[lane]}/${ticket}.md`
-export const holdOf = (root: string, ticket: string): string => at(root, `${PLACES.holds}/${ticket}`)
+/** The framework's folder under git's own directory: where every workspace keeps its own notes (D245). */
+export const NOTES = "stdo-builder"
+/**
+ * Where the hold and the identities kept from a session's start lie: a folder
+ * of the framework's own under git's own directory for the workspace's folder
+ * (`gitDir`), apart for each workspace by its place from the repository's top,
+ * `within`, so two products in one repository do not read each other's
+ * (REQ-FLOW-001, D245).
+ */
+export const notesOf = (gitDir: string, within: string): string => `${gitDir}/${NOTES}/${within === "" ? "top" : `at-${encodeURIComponent(within)}`}`
+/** The hold's file of a ticket, among the workspace's notes (REQ-FLOW-001, "Hold"; D245). */
+export const holdOf = (notes: string, ticket: string): string => `${notes}/holds/${ticket}`
 export const foundPath = (vector: string): string => `${PLACES.found}/${vector}.md`
 /** Where what one session printed is kept: a file of its own, by its vector, its kind, its run and its number in that run (D218). */
 export const printedPath = (vector: string, kind: "work" | "evaluation", run: string, n: number): string => `${PLACES.printed}/${vector}.${kind}.${run.replaceAll(":", "")}.${n}.txt`
@@ -350,6 +364,8 @@ export interface Workspace {
   readonly on?: string
   /** The workspace's folder from the top of the git repository it lies in, empty where it is the top (REQ-FLOW-001, D201). */
   readonly within: string
+  /** The workspace's own folder under git's own directory, where the hold and the identities kept from a session's start lie (`notesOf`, D245). */
+  readonly notes: string
   readonly settings: Settings
   readonly graph: WellFormed
   /**
@@ -414,7 +430,8 @@ export const openWorkspace = (root: string, main: string, within: string, on?: s
         return using(Git, (git) =>
           decide(each(declarationsOf(graph), ([key, written]) => decide(git.identityOfText(root, written), (id) => end([key, id] as const))), (declared) =>
             decide(each([[PLACES.graph, graphText], [PLACES.registry, registryText], [settings.value.definition, definition ?? ""]] as const, ([path, text]) => decide(git.identityOfText(root, text), (id) => end([path, id] as const))), (basis) =>
-              end({ root, main, ...(on === undefined ? {} : { on }), within, settings: settings.value, graph, declared: new Map(declared), basis: new Map(basis), ...(release === undefined ? {} : { release }) }))))
+              decide(git.gitDirOf(root), (gitDir) =>
+                end({ root, main, ...(on === undefined ? {} : { on }), within, notes: notesOf(gitDir, within), settings: settings.value, graph, declared: new Map(declared), basis: new Map(basis), ...(release === undefined ? {} : { release }) })))))
       })
     }))
 

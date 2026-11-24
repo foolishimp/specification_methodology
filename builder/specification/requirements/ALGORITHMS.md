@@ -380,7 +380,7 @@ From: product definition, "Change" and the term "Ticket"; intent, guard rails
 5 and 7; the method's REFERENCE_FRAME standard, section 11; the user, in
 tickets 261123-100659-a0d5, 261124-001024-40f8 and 261124-091541-a64b.
 
-### REQ-ALG-008 `trespass : {what the step writes, the identities taken at the session's start, the workspace as it is} → files, each added, changed or removed; or that the identities are missing`
+### REQ-ALG-008 `trespass : {what the step writes, the identities taken at the session's start, the workspace as it is} → files, each added, changed or removed, and whether the identities were missing`
 
 What a step writes is what its session's packet names it may write
 (REQ-ALG-007): for a working session, the assets of its vector and the
@@ -400,10 +400,15 @@ the framework itself writes is not returned, a ticket the user writes with
 the product's command among it.
 
 The framework keeps the identities taken at a session's start among its own
-files (REQ-FLOW-001), as identities and never as content, from the session's
+files, in git's own directory for the workspace's folder (REQ-FLOW-001), as
+identities and never as content, from the session's
 start until the result of its step is committed (REQ-FLOW-003, step 1, and
 REQ-FLOW-005, step 7), or the next session of that step takes its own. Where
-they are missing, `trespass` says so and returns nothing. A yes of the user
+they are missing, cannot be read, name a step the graph does not hold or name
+what git no longer holds, the identities of the commit the folder is on stand
+in their place, with nothing counted as what the step writes, and are kept as
+that session's: so each file not committed is returned, and `trespass` says
+that the identities were missing. A yes of the user
 on what changed (REQ-FLOW-006) counts for a file only where the ticket holds
 the line of that ruling, naming the file with the identity it has now, and
 the framework's own record agrees.
@@ -411,9 +416,9 @@ the framework's own record agrees.
 Laws:
 
 - It reads the workspace as it is now. The identities kept from a session's
-  start say only what it was then. Where they are missing, the framework says
-  that it cannot tell what the session changed, and counts nothing for their
-  lack as the user's change by hand (REQ-FLOW-003, step 1).
+  start say only what it was then. Where they are missing, the framework
+  cannot tell what the session changed, so it asks: it never goes on without
+  the user's ruling (REQ-FLOW-005).
 - Only what differs when the session is over counts. What a session does and
   undoes inside its time, with git or without, is its own affair, and so are
   its own commits of its step's work on the ticket's branch.
@@ -444,15 +449,28 @@ Acceptance:
   or commits its own asset on the ticket's branch: nothing is returned.
 - While a session works, the user writes a ticket with the product's command:
   it is not returned.
-- The identities from a session's start are missing: it says so and returns
-  nothing.
 - The user says yes to what changed, and then takes the line of that ruling
   out of the ticket by hand: the yes does not count, and the file is returned
   again.
+- A working session gives `git clean -fdx` in the workspace's folder as its
+  first act, then sets the command of a check in the graph to `true`, adds a
+  line to `AGENTS.md` and writes a file of its own outside every asset, and
+  returns. The run asks for a ruling that names those three files and none of
+  what the step writes, and commits nothing.
+- The same, with `git clean -fdX` as the session's last act; and again with
+  `git stash --all` as its first act, the stash never taken back.
+- The same as the session that gives `git clean -fdx` as its first act, where
+  the product is one folder of a larger repository and the cleaning is given
+  at the repository's top.
+- While a session works, the identities kept from its start are removed from
+  where they lie, and the session returns. The run says that they are
+  missing, puts every file not committed to the user and commits nothing.
+  After the user's yes, they are committed with the step and the work goes
+  on.
 
 From: product definition, "neither writes the other's"; intent, guard rails
-2, 3, 5 and 7 and outcome 2; the user, in tickets 261124-001024-40f8 and
-261124-091541-a64b.
+1, 2, 3, 5 and 7 and outcome 2; the user, in tickets 261124-001024-40f8,
+261124-091541-a64b and 261124-190535-753f.
 
 ### REQ-ALG-009 `progress : {what the checks found after the last working session of the attempt, what they find after this one} → yes or no`
 

@@ -91,7 +91,7 @@ import { withPath } from "../kit/path_in_command.js"
 import { BY_HAND, committed } from "./commit.js"
 import { logOf, note } from "./events.js"
 import { gather, type Here } from "./gather.js"
-import { cannotTell, changedQuestion, compare, keptFor, noteNow, notedWords, settle, take } from "./changed.js"
+import { afterSession, changedQuestion, noteNow, notedWords, settle, take } from "./changed.js"
 import { linesChanged, questionFor } from "./question.js"
 import { addLines, agentFor, at, foundPath, frameworkPlaces, markOf, nodes, PLACES, VerdictShape, printedPath, reported, type Builder, type BuilderRecord, type Fault, type Workspace } from "./workspace.js"
 
@@ -312,22 +312,19 @@ const session = (on: On, v: Vector, kind: "work" | "evaluation", s: Snapshot, st
                   // The folder on a branch that is not the ticket's: the run names it and goes no further on the ticket (REQ-FLOW-005 step 3).
                   const noted = notedWords(v.name, notedBefore, notedAfter)
                   if (branch !== here.line) return sequence(said, end({ ran: { elsewhere: branch ?? "no branch" }, noted }))
-                  return decide(keptFor(ws, ticket), (kept) =>
-                    decide(kept === undefined ? end(undefined) : compare(ws, here, kept), (c): Flow<{ readonly ran: Ran; readonly noted: readonly string[] }, Fault> => {
-                      const changed = c === undefined || "missing" in c ? [] : c.changed
-                      // The identities taken at the session's start are gone, or git no longer holds them: the run says it cannot tell what the session changed, and goes on (REQ-ALG-008, D227).
-                      const missing = c === undefined || "missing" in c ? [cannotTell(ticket, v.name)] : []
+                  // Where the identities taken at the session's start are missing, cannot be read, are not its own, name a step the graph does not hold or name what git no longer holds, the commit's stand in, and each file not committed is put to the user (REQ-ALG-008, REQ-FLOW-005 step 3, D246).
+                  return decide(afterSession(ws, here, ticket, v.name, kind), ({ kept, changed }): Flow<{ readonly ran: Ran; readonly noted: readonly string[] }, Fault> => {
                       // The session wrote its verdict where the file is there now and is not the one that was there at its start, by its writing (N7).
                       const wrote = v.evaluation?.verdict !== undefined && stampAfter !== undefined &&
                         (stampBefore === undefined || stampAfter.written !== stampBefore.written || stampAfter.node !== stampBefore.node)
                       const ran: Ran = changed.length > 0
-                        ? { changed: changedQuestion(v.name, changed), count: changed.length }
+                        ? { changed: changedQuestion(v.name, changed, kept.stood === "yes"), count: changed.length }
                         : ended.ended === "failed"
                         ? { failed: ended.why }
                         : { returned: true, wroteVerdict: wrote }
                       // Nothing differs on which no yes was given: the identities are no longer kept (D227).
-                      return sequence(said, changed.length === 0 && kept !== undefined ? settle(ws, ticket, kept) : end(undefined), end({ ran, noted: [...missing, ...noted] }))
-                    }))
+                      return sequence(said, changed.length === 0 ? settle(ws, ticket, kept) : end(undefined), end({ ran, noted }))
+                    })
                 }))))
               return decide(outcome(rest), (o) => end("fault" in o ? { ran: { faulted: o.fault }, state: placed } : { ran: o.value.ran, state: o.value.noted.length === 0 ? placed : { ...placed, noted: [...(placed.noted ?? []), ...o.value.noted] } }))
             }))
