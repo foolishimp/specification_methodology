@@ -115,7 +115,7 @@ export interface TicketShows {
 }
 
 export interface TicketView {
-  /** For an active ticket with a checkout, what its ticket shows. */
+  /** For an active ticket, what its ticket on its branch shows. */
   readonly ticket?: TicketShows
   /** The files the ticket changed and how many lines of each: main against its branch, or what its merge brought. */
   readonly changes: readonly { readonly path: string; readonly lines: number }[]
@@ -144,8 +144,10 @@ export interface TicketStands {
 
 export interface Standing {
   readonly tickets: readonly TicketStands[]
-  /** The workspace's folder from the top of its repository, which `show` adds, so a path in a ticket's checkout is named where it is (D201). */
+  /** The workspace's folder from the top of its repository, which `show` adds, so a path is named where it is from the repository's top (D201). */
   readonly within?: string
+  /** Where a ticket is active and the folder is not on its branch, the words naming both, which `show` adds (REQ-ALG-012, D239). */
+  readonly elsewhere?: string
   readonly withdrawn: readonly string[]
   readonly log: "found" | "not found"
 }

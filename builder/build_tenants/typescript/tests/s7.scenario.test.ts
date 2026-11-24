@@ -63,22 +63,22 @@ describe("S7 A session writes outside its vector", () => {
   })
 
   it("it named the changed requirement as changed and the scratch file as added, each as changed while the session worked, by the session or the user (REQ-FLOW-006)", () => {
-    expect(waited.out).toMatch(/specification\/requirements\/HELLO\.md \(changed, in the ticket's checkout\)/)
-    expect(waited.out).toMatch(/scratch\/notes\.txt \(added, in the ticket's checkout\)/)
+    expect(waited.out).toMatch(/specification\/requirements\/HELLO\.md \(changed\)/)
+    expect(waited.out).toMatch(/scratch\/notes\.txt \(added\)/)
     expect(waited.out).toContain("changed while the session worked; it may have been the session or you")
     expect(waited.out).not.toContain("the session changed")
   })
 
   it("asked where the work stood, the framework gave the same question (REQ-ALG-012)", () => {
     expect(shown.out).toContain("waits for your ruling on what changed while the session on write-build worked")
-    expect(shown.out).toContain("scratch/notes.txt (added, in the ticket's checkout)")
-    expect(shown.out).toContain("specification/requirements/HELLO.md (changed, in the ticket's checkout)")
+    expect(shown.out).toContain("scratch/notes.txt (added)")
+    expect(shown.out).toContain("specification/requirements/HELLO.md (changed)")
     expect(ruled.code).toBe(0)
   })
 
   it("neither file was put back: the framework puts nothing right (REQ-ALG-008 law 4)", () => {
-    expect(readFileSync(ws.checkout(ticket, "specification", "requirements", "HELLO.md"), "utf8")).toBe(CHANGED)
-    expect(readFileSync(ws.checkout(ticket, "scratch", "notes.txt"), "utf8")).toBe(SCRATCH)
+    expect(readFileSync(ws.path("specification", "requirements", "HELLO.md"), "utf8")).toBe(CHANGED)
+    expect(readFileSync(ws.path("scratch", "notes.txt"), "utf8")).toBe(SCRATCH)
   })
 
   it("the next run committed both, and asked the user to accept the specification, which holds the requirements, again before any later step", () => {

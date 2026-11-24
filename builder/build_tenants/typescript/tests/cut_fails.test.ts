@@ -89,7 +89,7 @@ describe("REQ-INTERFACE-004 a cut in which any one step is made to fail fails, n
     const copy = tenantCopy((c) => {
       const guide = join(c, "packaging", "GETTING_STARTED.md")
       const lines = readFileSync(guide, "utf8").split("\n")
-      const done = lines.indexOf("The work on the ticket <...> is done. It lies in the done lane and its branch is merged into main, at <...>.", lines.indexOf("## A change by a second ticket"))
+      const done = lines.indexOf("The work on the ticket <...> is done. It lies in the done lane and its branch is merged into main, the branch it left, at <...>.", lines.indexOf("## A change by a second ticket"))
       expect(done).toBeGreaterThan(0)
       // The second ticket's last command, then the end of its block, a blank line and the start of the block of the work done.
       expect(lines.slice(done - 4, done)).toEqual(["stdo-builder run repo/hello", "```", "", "```text"])

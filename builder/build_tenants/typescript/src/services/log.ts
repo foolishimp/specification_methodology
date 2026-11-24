@@ -48,6 +48,10 @@ export interface Entry {
   readonly named?: number
   /** How many processes of a session the framework ended (REQ-FLOW-007, D214). */
   readonly processes?: number
+  /** Main's name: for a ticket pulled, the branch it left; for a ticket merged, the branch it was merged into; for main taken in, main (REQ-FLOW-007, D239). */
+  readonly main?: string
+  /** For a ticket pulled, its own branch (REQ-FLOW-007, D239). */
+  readonly branch?: string
 }
 
 const EntryShape = record({
@@ -74,7 +78,9 @@ const EntryShape = record({
   printed: optional(text),
   findings: optional(text),
   processes: optional(number),
-  named: optional(number)
+  named: optional(number),
+  main: optional(text),
+  branch: optional(text)
 })
 
 /** The log could not be added to, and why. */

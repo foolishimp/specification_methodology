@@ -50,8 +50,8 @@ beforeAll(async () => {
   ticket = before.ticket
   const running = ws.start(["run", ws.root])
   // The kill waits until the session has written every file it writes.
-  await until(() => wroteAll(fixtures, "write-build", "work", ws.checkout(ticket)) && existsSync(join(state, "pid")), 60)
-  write(ws.checkout(ticket, MARKER), "placed by the driver\n")
+  await until(() => wroteAll(fixtures, "write-build", "work", ws.path()) && existsSync(join(state, "pid")), 60)
+  write(ws.path(MARKER), "placed by the driver\n")
   running.kill()
   await running.ended
   process.kill(Number(readFileSync(join(state, "pid"), "utf8")), "SIGKILL")

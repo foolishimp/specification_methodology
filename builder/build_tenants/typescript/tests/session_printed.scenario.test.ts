@@ -74,7 +74,7 @@ describe("what a failed session printed is kept (the ticket's item 3)", () => {
     expect(failed.length).toBeGreaterThanOrEqual(2)
     const places = failed.map((e) => e.printed ?? "")
     expect(new Set(places).size).toBe(places.length)
-    for (const p of places) expect(readFileSync(join(ws.checkout(ticket), p), "utf8")).toContain(LINE)
+    for (const p of places) expect(readFileSync(join(ws.path(), p), "utf8")).toContain(LINE)
   })
 
   it("the line is not in the event log", () => {

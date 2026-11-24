@@ -1159,28 +1159,28 @@
         "REQ-ALG-007 acceptance 3"
       ],
       "in": "four_findings.scenario.test.ts",
-      "says": "The working packets of S1 and of the next ticket say that every line the work and the findings do not require is left as it stands; S1's evaluating packet on the code says main holds none of it, and the next ticket's gives the command that shows the one line the branch changed in the code from main, run in its checkout."
+      "says": "The working packets of S1 and of the next ticket say that every line the work and the findings do not require is left as it stands; S1's evaluating packet on the code says main holds none of it, and the next ticket's gives the command that shows the one line the branch changed in the code from main, run in the workspace's folder."
     },
     {
       "covers": [
         "REQ-ALG-007 acceptance 1"
       ],
       "in": "s1.scenario.test.ts",
-      "says": "Every brief S1 writes after the induction says the asset holds what the ticket's work needs and no part the ticket does not ask for, and that such a part is a ground for no; the test reads the briefs in the ticket's checkout."
+      "says": "Every brief S1 writes after the induction says the asset holds what the ticket's work needs and no part the ticket does not ask for, and that such a part is a ground for no; the test reads the briefs in the workspace's folder."
     },
     {
       "covers": [
         "REQ-ALG-007 acceptance 5"
       ],
       "in": "s1.scenario.test.ts",
-      "says": "Every packet S1 leaves in the ticket's checkout holds each part of an activation packet, and every working packet each check of its vector in its form."
+      "says": "Every packet S1 leaves in the workspace's folder holds each part of an activation packet, and every working packet each check of its vector in its form."
     },
     {
       "covers": [
         "REQ-ALG-007 acceptance 9"
       ],
       "in": "gap.scenario.test.ts",
-      "says": "On the workspace S1 left, the user changes the product definition, and then rewords the requirements: the working packet for the requirements and the evaluating packet for the design name the record at their node and what it was given on as it was, the command each names reads it in the ticket's checkout, the requirements are left as they were and no session is started below them."
+      "says": "On the workspace S1 left, the user changes the product definition, and then rewords the requirements: the working packet for the requirements and the evaluating packet for the design name the record at their node and what it was given on as it was, the command each names reads it in the workspace's folder, the requirements are left as they were and no session is started below them."
     }
   ]
 }

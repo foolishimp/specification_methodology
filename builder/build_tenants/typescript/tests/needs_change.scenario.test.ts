@@ -38,7 +38,7 @@ afterAll(clean)
 
 describe("REQ-FLOW-005 a working session needs a change it may not make", () => {
   it("its packet tells it to say so in what it prints and to stop without writing its asset", () => {
-    const brief = readFileSync(ws.checkout(ticket, ".stdo-builder", "local", "briefs", "write-build.work.md"), "utf8")
+    const brief = readFileSync(ws.path(".stdo-builder", "local", "briefs", "write-build.work.md"), "utf8")
     expect(brief).toContain("- stop: where the work needs a change this session may not make, say what change and why in what you print, and stop without writing build_tenants/main/design, build_tenants/main/tests and build_tenants/main/code.")
     expect(brief).not.toContain("backlog that says what and why")
   })
@@ -54,7 +54,7 @@ describe("REQ-FLOW-005 a working session needs a change it may not make", () => 
     // The last working session's own file, which its entry in the log names (D218).
     const own = log.filter((e) => e.event === "session returned" && e.vector === "write-build" && e.kind === "work").at(-1)?.printed ?? ""
     expect(own.startsWith(PRINTED)).toBe(true)
-    const kept = `.stdo-builder/local/checkouts/${ticket}/${own}`
+    const kept = `${own}`
     expect(ran.out).toContain(`What the last working session printed is kept at ${kept}.`)
     expect(readFileSync(ws.path(kept), "utf8")).toContain(NEEDS)
     expect(JSON.stringify(log)).not.toContain("5be1d9")

@@ -1,34 +1,38 @@
 /**
  * What changed while a session worked (REQ-ALG-008, REQ-FLOW-001,
- * REQ-FLOW-005, REQ-FLOW-006; D226, D227).
+ * REQ-FLOW-003 step 1, REQ-FLOW-005, REQ-FLOW-006; D226, D227, D241).
  *
  * When a session starts, the framework takes the identity of the whole of the
- * ticket's checkout and of the workspace's own folder, files git ignores left
- * out, as trees written from git's index of identities in each folder (C1),
- * which hold names and identities and no content; and the identities of the
- * parts of the branch's ticket. It keeps them, with the vector, the kind of
- * session and the branch's tip, in a file of its own,
- * `.stdo-builder/local/started/<ticket>.json` in the workspace's own folder,
- * until a comparison finds no file that differs on which the user has given no
- * yes. When the session is over, and at the start of a run or in an answer
- * while they are kept, it takes them again, asks git which paths differ
- * (`diff-tree`), and asks `trespass` which of them the step does not write.
+ * workspace's folder, where the session works, files git ignores left out, as
+ * a tree written from git's index of identities there (C1), which holds names
+ * and identities and no content; and the identities of the parts of the
+ * branch's ticket. It keeps them, with the vector, the kind of session and
+ * the branch's tip, in a file of its own,
+ * `.stdo-builder/local/started/<ticket>.json` in the workspace's folder, until
+ * a comparison finds no file that differs on which the user has given no yes.
+ * Where a run was cut off while its session worked and they are missing, the
+ * tree of the commit the folder is on stands in their place, kept as that
+ * session's, with nothing counted as what its step writes (D241). When the
+ * session is over, and at the start of a run, in an answer or in `show` while
+ * they are kept, it lists what differs from them, writing nothing
+ * (`differenceNow`), and asks `trespass` which of them the step does not write.
  *
- * @uses C1 C2 C13 C14 C17 H1 H5
+ * @uses C1 C2 C13 C14 C17 H1 H2 H5
  * @is REQ-ALG-008 REQ-FLOW-001 REQ-FLOW-003 REQ-FLOW-005 REQ-FLOW-006 REQ-PARAM-001 REQ-PARAM-002
  */
 import { decide, each, end, using } from "../kit/calculus.js"
+import { byName } from "../kit/order_by_name.js"
 import { fieldsOf, withoutField } from "../kit/field_lines.js"
 import { list, literal, names, oneOf, optional, read, record, text, write } from "../kit/lossless_encoding.js"
 import { readLine } from "../algorithms/facts.js"
 import type { Vector } from "../graph/terms.js"
 import { difference } from "../kit/map_difference.js"
-import { PART, TRIAGE, trespass, WORDS, type Changed } from "../algorithms/trespass.js"
+import { PART, TRIAGE, trespass, WORDS, writes, type Changed } from "../algorithms/trespass.js"
 import { Files } from "../services/files.js"
 import { Git } from "../services/git.js"
 import type { Flow } from "../services/services.js"
 import { identitiesIn, type Here } from "./gather.js"
-import { at, checkoutPlace, frameworkPart, frameworkPlaces, LOCAL, vectors, type Fault, type Workspace } from "./workspace.js"
+import { at, frameworkPart, frameworkPlaces, LOCAL, PLACES, ticketPath, vectors, type Fault, type Workspace } from "./workspace.js"
 
 /** Where the identities from a session's start on a ticket are kept, in the workspace's own folder (D227). */
 export const startedPath = (ticket: string): string => `${LOCAL}/started/${ticket}.json`
@@ -38,14 +42,16 @@ export const writtenPath = (name: string): string => `${LOCAL}/written/${name}`
 const StartedShape = record({
   vector: text,
   kind: oneOf([literal("work"), literal("evaluation")]),
-  checkout: text,
-  main: optional(text),
+  /** The tree of the workspace's folder at the session's start (C1). */
+  tree: text,
   parts: names(text),
   commit: optional(text),
   /** The identity of each line the framework itself added to the framework's part of the branch's ticket while the record is kept: its rulings on what changed, in order. The part is compared with them taken out (D230). */
   own: optional(list(text)),
-  /** Each file the user said yes to in a ruling on what changed, by `<folder>:<path>`, with its identity at the yes; a removed file with none. The comparison reads a yes from here alone, never from the ticket (REQ-FLOW-004, D230). */
+  /** Each file the user said yes to in a ruling on what changed, by its path in the workspace, with its identity at the yes; a removed file with none. A yes counts where this and the ticket's ruling line agree (REQ-FLOW-006, D230). */
   yes: optional(names(text)),
+  /** The tree of the commit the folder was on stands in for identities that were missing after a cut-off: nothing counts as what the step writes (D241). */
+  stood: optional(literal("yes")),
   settled: optional(literal("yes"))
 })
 export type Started = typeof StartedShape.Type
@@ -60,8 +66,10 @@ const TRIAGE_HEADING = "## Triage"
  * framework itself added while the identities are kept (D202, D226, D230).
  */
 export const partsOf = (folder: string, path: string | undefined, own?: readonly string[]): Flow<ReadonlyMap<string, string>, Fault> =>
-  path === undefined ? end(new Map()) : using(Files, (files) =>
-    decide(files.read(at(folder, path)), (written) =>
+  path === undefined ? end(new Map()) : using(Files, (files) => decide(files.read(at(folder, path)), (written) => partsOfText(folder, path, written, own)))
+
+/** The same, of the ticket's text as given: as the folder holds it, or as a commit does (D241). */
+const partsOfText = (folder: string, path: string, written: string | undefined, own?: readonly string[]): Flow<ReadonlyMap<string, string>, Fault> =>
       using(Git, (git) => {
         const user = withoutField(written ?? "", "framework")
         // The triage and the term are the ticket's field lines; the user's words are the rest, without the triage's heading (H5).
@@ -75,7 +83,7 @@ export const partsOf = (folder: string, path: string | undefined, own?: readonly
           return decide(each(texts, (t) => git.identityOfText(folder, t)), (ids) =>
             end(new Map([WORDS, TRIAGE, PART].map((p, i) => [`${path}${p}`, ids[i] ?? ""] as const))))
         })
-      })))
+      })
 
 /**
  * The framework's part without the lines the framework itself added while
@@ -96,28 +104,51 @@ const withoutOwn = (folder: string, part: string, own: readonly string[]): Flow<
       }, { lines: [], own }).lines.join("\n"))))
 }
 
-/** The identity of a whole folder now, files git ignores left out (C1); with `own`, from an index of identities of its own, so that `show` writes no index a run uses (D76, D227). */
-const treeOf = (folder: string, own?: string): Flow<string, Fault> => decide(identitiesIn(folder, [], undefined, own), (t) => end(t.root))
+/** The identity of the whole workspace's folder now, files git ignores left out, from its index of identities (C1). */
+const treeOf = (folder: string): Flow<string, Fault> => decide(identitiesIn(folder, []), (t) => end(t.root))
 
-/** Where `show` keeps the index of identities it compares with, in each folder; no run reads or writes it (D227). */
-export const SHOW_INDEX = `${LOCAL}/show.index`
-
-/** Takes and keeps the identities at a session's start (D227). */
+/** Takes and keeps the identities at a session's start, in the workspace's folder (D227). */
 export const take = (ws: Workspace, here: Here, ticket: string, v: Vector, kind: "work" | "evaluation"): Flow<void, Fault> =>
   using(Git, (git) =>
-    decide(treeOf(here.folder), (checkout) =>
-      decide(here.folder === ws.root ? end(undefined) : treeOf(ws.root), (main) =>
-        decide(partsOf(here.folder, here.ticket), (parts) =>
-          decide(git.tipOf(here.folder, here.line), (commit) =>
-            using(Files, (files) =>
-              files.write(at(ws.root, startedPath(ticket)), `${write(StartedShape, {
-                vector: v.name,
-                kind,
-                checkout,
-                ...(main === undefined ? {} : { main }),
-                parts: Object.fromEntries(parts),
-                ...(commit === undefined ? {} : { commit })
-              })}\n`)))))))
+    decide(treeOf(ws.root), (tree) =>
+      decide(partsOf(ws.root, here.ticket), (parts) =>
+        decide(git.tipOf(ws.root, here.line), (commit) =>
+          using(Files, (files) =>
+            files.write(at(ws.root, startedPath(ticket)), `${write(StartedShape, {
+              vector: v.name,
+              kind,
+              tree,
+              parts: Object.fromEntries(parts),
+              ...(commit === undefined ? {} : { commit })
+            })}\n`))))))
+
+/**
+ * Where a run was cut off while its session worked and that session's
+ * identities are missing, the tree of the commit the folder is on stands in
+ * their place, kept as that session's, with nothing counted as what its step
+ * writes; so each file not committed is put to the user (REQ-FLOW-003 step 1,
+ * D241). The parts of the ticket stand in as that commit holds it, so a line
+ * the framework itself adds to its part later, a ruling on what changed among
+ * them, is no change. The record it replaces, where one reads, gives the
+ * vector and the kind; else `vector` does.
+ */
+export const standIn = (ws: Workspace, ticket: string, vector: string, kind: "work" | "evaluation"): Flow<Started, Fault> =>
+  using(Git, (git) =>
+    decide(git.folderTreeAt(ws.root, "HEAD"), (tree) =>
+      decide(git.tipOf(ws.root, "HEAD"), (commit) =>
+        decide(commit === undefined ? end(undefined) : git.textAt(ws.root, commit, ticketPath("active", ticket)), (held) =>
+          decide(held === undefined ? end(new Map<string, string>()) : partsOfText(ws.root, ticketPath("active", ticket), held), (parts) => {
+            const stood: Started = { vector, kind, tree, parts: Object.fromEntries(parts), stood: "yes", ...(commit === undefined ? {} : { commit }) }
+            return using(Files, (files) => decide(files.write(at(ws.root, startedPath(ticket)), `${write(StartedShape, stood)}\n`), () => end(stood)))
+          })))))
+
+/** The record from a session's start on the ticket as it reads: kept, settled, or none that reads (D241). */
+export const recordOf = (ws: Workspace, ticket: string): Flow<{ readonly kept: Started } | { readonly settled: Started } | { readonly none: true }, Fault> =>
+  using(Files, (files) =>
+    decide(files.read(at(ws.root, startedPath(ticket))), (written) => {
+      const got = written === undefined ? undefined : read(StartedShape, written)
+      return end(got === undefined || "refused" in got ? { none: true as const } : got.value.settled === "yes" ? { settled: got.value } : { kept: got.value })
+    }))
 
 /** The record kept from a session's start on the ticket, where there is one that is not settled. */
 export const keptFor = (ws: Workspace, ticket: string): Flow<Started | undefined, Fault> =>
@@ -143,66 +174,92 @@ export const noteRuling = (ws: Workspace, ticket: string, kept: Started, line: s
 export const cannotTell = (ticket: string, vector: string): string =>
   `The framework cannot tell what changed while the session on ${vector} worked on the ticket ${ticket}: the identities taken at its start are missing. It decides nothing from their lack, and goes on.`
 
-/** The tickets the user wrote with the product's command, by their path in main's folder, with the identity each was written with. */
+/** The tickets the user wrote with the product's command, by their path in the workspace, with the identity each was written with. */
 const writtenByCommand = (ws: Workspace): Flow<ReadonlyMap<string, string>, Fault> =>
   using(Files, (files) =>
     decide(files.list(at(ws.root, `${LOCAL}/written`)), (listed) =>
       decide(each(listed, (name) => decide(files.read(at(ws.root, writtenPath(name))), (id) => end([name, (id ?? "").trim()] as const))), (found) =>
-        end(new Map(found.flatMap(([name, id]) => frameworkPlaces(ws).lanes.map((lane) => [`main:${lane}/${name}.md`, id] as const)))))))
+        end(new Map(found.flatMap(([name, id]) => frameworkPlaces(ws).lanes.map((lane) => [`${lane}/${name}.md`, id] as const)))))))
 
-/** What a comparison found: the files that differ, on which no yes was given; or that the identities from the start are missing. */
+/** What a comparison found: the files that differ, on which no yes was given, with the identity of each file and part now; or that the identities from the start are missing. */
 export type Compared = { readonly changed: readonly Changed[]; readonly now: ReadonlyMap<string, string> } | { readonly missing: true }
 
-/** Compares the workspace as it is now with the identities kept from the session's start (REQ-ALG-008). */
-export const compare = (ws: Workspace, here: Here, kept: Started, own?: string): Flow<Compared, Fault> => {
-  const v = vectors(ws).find((w) => w.name === kept.vector)
-  return using(Git, (git) =>
-    decide(treeOf(here.folder, own), (checkout) =>
-      decide(kept.main === undefined ? end(undefined) : treeOf(ws.root, own), (main) =>
-        decide(git.treeDifference(here.folder, kept.checkout, checkout), (inCheckout) =>
-          decide(kept.main === undefined || main === undefined ? end({ start: new Map<string, string>(), end: new Map<string, string>() }) : git.treeDifference(ws.root, kept.main ?? "", main), (onMain) =>
-            // The framework's own rulings, added while the record is kept, are taken out of the framework's part, so that is compared as the session and the user left it (D230).
-            decide(partsOf(here.folder, here.ticket, kept.own), (parts) =>
-              decide(writtenByCommand(ws), (framework): Flow<Compared, Fault> => {
-                  if (inCheckout === undefined || onMain === undefined || v === undefined) return end({ missing: true })
-                  const start = new Map([...inCheckout.start, ...Object.entries(kept.parts)])
-                  const now = new Map([...inCheckout.end, ...parts])
-                  const changed = trespass({
-                    graph: ws.graph,
-                    vector: v,
-                    kind: kept.kind,
-                    places: frameworkPlaces(ws),
-                    ...(here.ticket === undefined ? {} : { ticket: here.ticket }),
-                    start,
-                    end: now,
-                    mainStart: onMain.start,
-                    mainEnd: onMain.end,
-                    framework,
-                    // A yes is read from the record the answer wrote, never from the ticket, where a session may write a ruling line (REQ-FLOW-004, D230).
-                    yes: new Map(Object.entries(kept.yes ?? {}))
-                  })
-                  if (changed === "missing") return end({ missing: true })
-                  const identities = new Map([...[...now].map(([p, id]) => [`checkout:${p}`, id] as const), ...[...onMain.end].map(([p, id]) => [`main:${p}`, id] as const)])
-                  return end({ changed, now: identities })
-                })))))))
+/** The key a ruling line or a record of an earlier release gives a file, by its path in the workspace: the folder it named is taken off. */
+const keyOf = (key: string): string => key.replace(/^(checkout|main):/, "")
+
+/**
+ * The files the user said yes to that count: each the record names, with the
+ * identity the ticket's own ruling line gives it as well. A ruling line a
+ * session wrote, with no record, or a record with no line, counts for nothing
+ * (REQ-FLOW-006, REQ-ALG-008, D230).
+ */
+const yesCounted = (kept: Started, written: string): ReadonlyMap<string, string> => {
+  const said = new Set(frameworkPart(written).split("\n").flatMap((l) => {
+    const line = readLine(l)
+    return line?.line === "changed" && line.says === "yes" ? line.files.map((f) => `${keyOf(f.key)}\t${f.identity}`) : []
+  }))
+  return new Map(Object.entries(kept.yes ?? {}).map(([k, id]) => [keyOf(k), id] as const).filter(([k, id]) => said.has(`${k}\t${id}`)))
 }
 
-/** The yes the user gives on what changed: each file named, by `<folder>:<path>`, with the identity it now has; a removed file with none. For the branch's ticket, each part of it. */
+/**
+ * Compares the workspace's folder as it is now with the identities kept from
+ * the session's start (REQ-ALG-008). It writes nothing: what differs is
+ * listed through the index of identities without writing it (D242).
+ */
+export const compare = (ws: Workspace, here: Here, kept: Started): Flow<Compared, Fault> => {
+  const v = vectors(ws).find((w) => w.name === kept.vector)
+  return using(Git, (git) =>
+    using(Files, (files) =>
+      decide(git.differenceNow(ws.root, at(ws.root, PLACES.index), kept.tree), (d) =>
+        // The framework's own rulings, added while the record is kept, are taken out of the framework's part, so that is compared as the session and the user left it (D230).
+        // A record that keeps no parts of the ticket, as a stand-in where the commit the folder is on holds no ticket in the active lane, compares the ticket whole.
+        decide(Object.keys(kept.parts).length === 0 ? end(new Map<string, string>()) : partsOf(ws.root, here.ticket, kept.own), (parts) =>
+          decide(writtenByCommand(ws), (framework) =>
+            decide(here.ticket === undefined ? end(undefined) : files.read(at(ws.root, here.ticket)), (written): Flow<Compared, Fault> => {
+              if (d === undefined || v === undefined) return end({ missing: true })
+              const start = new Map([...d.start, ...Object.entries(kept.parts)])
+              const now = new Map([...d.end, ...parts])
+              const changed = trespass({
+                graph: ws.graph,
+                vector: v,
+                kind: kept.kind,
+                places: frameworkPlaces(ws),
+                ...(here.ticket === undefined ? {} : { ticket: here.ticket }),
+                ...(kept.stood === "yes" ? { stood: true as const } : {}),
+                start,
+                end: now,
+                framework,
+                yes: yesCounted(kept, written ?? "")
+              })
+              if (changed === "missing") return end({ missing: true })
+              return end({ changed, now })
+            }))))))
+}
+
+/** The yes the user gives on what changed: each file named, by its path in the workspace, with the identity it now has; a removed file with none. For the branch's ticket, each part of it. */
 export const yesOn = (changed: readonly Changed[], now: ReadonlyMap<string, string>, ticket: string | undefined): readonly { readonly key: string; readonly identity: string }[] =>
   changed.flatMap((c) => {
-    const keys = c.folder === "checkout" && c.path === ticket ? [WORDS, TRIAGE, PART].map((p) => `checkout:${c.path}${p}`) : [`${c.folder}:${c.path}`]
+    const keys = c.path === ticket && now.has(`${c.path}${PART}`) ? [WORDS, TRIAGE, PART].map((p) => `${c.path}${p}`) : [c.path]
     return keys.map((key) => ({ key, identity: now.get(key) ?? "" }))
   })
 
-/** Each file named to the user, from the workspace's folder, with how it changed (D49). */
-export const namedFiles = (ticket: string, within: string, changed: readonly Changed[]): readonly string[] =>
-  changed.map((c) => `${c.folder === "checkout" ? `${checkoutPlace(ticket, within)}/${c.path}` : c.path} (${c.how}${c.folder === "checkout" ? ", in the ticket's checkout" : ", in the workspace's own folder"})`)
+/** The paths a step's result is committed at: what its step writes, where nothing stands in for its identities, and each file the user said yes to, the ticket's parts by the ticket's path (REQ-FLOW-003 step 1). */
+export const resultPaths = (ws: Workspace, kept: Started, ticket: string | undefined): readonly string[] => {
+  const v = vectors(ws).find((w) => w.name === kept.vector)
+  const free = kept.stood === "yes" || v === undefined ? [] : writes(ws.graph, v, kept.kind, ticket)
+  const yes = Object.keys(kept.yes ?? {}).map(keyOf)
+  return [...new Set([...free, ...yes].map((p) => p.replace(/#[a-z]+$/, "")))]
+}
+
+/** Each file named to the user, by its path in the workspace, with how it changed (D49). */
+export const namedFiles = (changed: readonly Changed[]): readonly string[] =>
+  changed.map((c) => `${c.path} (${c.how})`)
 
 /** The question on what changed while a session worked (REQ-FLOW-006 step 1). */
-export const changedQuestion = (ticket: string, within: string, vector: string, changed: readonly Changed[]): string =>
+export const changedQuestion = (vector: string, changed: readonly Changed[]): string =>
   [
     `While the session on ${vector} worked, these files changed outside what its step writes. Each changed while the session worked; it may have been the session or you:`,
-    ...namedFiles(ticket, within, changed).map((f) => `- ${f}`),
+    ...namedFiles(changed).map((f) => `- ${f}`),
     "Nothing of the step is judged or committed until you rule. A yes: each file named stands as it then is; the framework commits them with the step, and whatever rests on them is judged or accepted again, as after any change by hand. A no: you put back what is not to stand. The framework puts nothing back, in either case. The next run compares again, and asks again while a file differs on which you gave no yes."
   ].join("\n")
 
@@ -210,29 +267,70 @@ export const changedQuestion = (ticket: string, within: string, vector: string, 
 export const settled = (kept: Started | undefined, c: Compared): boolean => kept === undefined || "missing" in c || c.changed.length === 0
 
 
-/** The note, held by the run alone, of the repository's branches, tags and stash and, inside a larger repository, of what git lists as changed or untracked outside the workspace's folder, each with its size and time of change (REQ-FLOW-001, D228). */
+/**
+ * The note, held by the run alone, of the repository's branches, tags and
+ * stash and, inside a larger repository, of each file outside the workspace's
+ * folder that git lists as changed or untracked, with its size and time of
+ * change or that it is gone, and the commit the folder was on (REQ-FLOW-001,
+ * D228, D243). The note after a session holds as well, for each file listed
+ * only before, its size and time then, and, of those listed only after, those
+ * the commit the folder was on before held.
+ */
 export interface Noted {
   readonly refs: ReadonlyMap<string, string>
   readonly outside?: ReadonlyMap<string, string>
+  readonly head?: string
+  readonly then?: ReadonlyMap<string, string>
+  readonly held?: ReadonlySet<string>
 }
 
 /** How many things a run names that differ outside the workspace's folder or among the branches, tags and stash, for each session (REQ-PARAM-001). */
 export const NAMED = 20
 
-/** The note before or after a session: no content of a file outside the folder is read. */
-export const noteNow = (ws: Workspace, ticket: string): Flow<Noted, Fault> =>
+const GONE = "gone"
+
+/** The note before a session, or after it where `before` is given: no content of a file outside the folder is read. */
+export const noteNow = (ws: Workspace, ticket: string, before?: Noted): Flow<Noted, Fault> =>
   using(Git, (git) =>
     using(Files, (files) => {
       const top = ws.within === "" ? ws.root : ws.root.slice(0, ws.root.length - ws.within.length - 1)
-      const checkoutTopOf = at(ws.root, `${LOCAL}/checkouts/${ticket}`)
       const own = `refs/heads/stdo/${ticket}`
-      const listed = (folder: string): Flow<readonly (readonly [string, string])[], Fault> =>
-        decide(git.outside(folder, ws.within), (paths) =>
-          each(paths, (path) => decide(files.stamp(at(folder, path)), (st) => end([`${folder === top ? "" : "checkout:"}${path}`, st === undefined ? "gone" : `${st.size} ${st.written}`] as const))))
+      const stamped = (paths: readonly string[]): Flow<readonly (readonly [string, string])[], Fault> =>
+        each(paths, (path) => decide(files.stamp(at(top, path)), (st) => end([path, st === undefined ? GONE : `${st.size} ${st.written}`] as const)))
+      const outside: Flow<Omit<Noted, "refs"> | undefined, Fault> = ws.within === "" ? end(undefined) : decide(git.outside(top, ws.within), (listed) =>
+        decide(stamped([...listed.keys()]), (now) =>
+          decide(git.tipOf(top, "HEAD"), (head) => {
+            if (before?.outside === undefined) return end({ outside: new Map(now), ...(head === undefined ? {} : { head }) })
+            const earlier = before.outside
+            const onlyBefore = [...earlier.keys()].filter((p) => !listed.has(p))
+            const onlyAfter = [...listed.keys()].filter((p) => !earlier.has(p))
+            return decide(stamped(onlyBefore), (then) =>
+              decide(before.head === undefined || onlyAfter.length === 0 ? end(new Set<string>()) : git.heldBy(top, before.head, onlyAfter), (held) =>
+                end({ outside: new Map(now), ...(head === undefined ? {} : { head }), then: new Map(then), held })))
+          })))
       return decide(git.refs(ws.root), (refs) =>
-        decide(ws.within === "" ? end(undefined) : decide(listed(top), (mine) => decide(files.exists(checkoutTopOf), (there) => decide(there ? listed(checkoutTopOf) : end([]), (theirs) => end(new Map([...mine, ...theirs]))))), (outside) =>
-          end({ refs: new Map([...refs].filter(([name]) => name !== own)), ...(outside === undefined ? {} : { outside }) })))
+        decide(outside, (o) => end({ refs: new Map([...refs].filter(([name]) => name !== own)), ...(o ?? {}) })))
     }))
+
+/**
+ * How each file outside the folder changed between the two notes, by what
+ * happened to the file and not by whether git lists it (D243): added where it
+ * was not there and is, removed where it was and is not, changed where it was
+ * and is with another size or time of change, or listed where it was not.
+ * A file git listed before and holds as it was after, committed with nothing
+ * else changed, is named for nothing.
+ */
+const outsideHow = (before: Noted, after: Noted): readonly string[] => {
+  const was = before.outside ?? new Map<string, string>()
+  const is = after.outside ?? new Map<string, string>()
+  const paths = byName(new Set([...was.keys(), ...is.keys()]))
+  return paths.flatMap((p) => {
+    const a = was.get(p) ?? (after.held?.has(p) === true ? "held" : GONE)
+    const b = is.get(p) ?? after.then?.get(p) ?? GONE
+    const how = a === GONE && b !== GONE ? "added" : a !== GONE && b === GONE ? "removed" : a === GONE ? undefined : a === "held" || a !== b ? "changed" : undefined
+    return how === undefined ? [] : [`${p} outside the workspace's folder (${how})`]
+  })
+}
 
 /**
  * What differs between two notes, in the run's words, as changed while the
@@ -241,12 +339,10 @@ export const noteNow = (ws: Workspace, ticket: string): Flow<Noted, Fault> =>
  * session, with how many there are (REQ-PARAM-001).
  */
 export const notedWords = (vector: string, before: Noted, after: Noted): readonly string[] => {
-  const how = (a: ReadonlyMap<string, string>, b: ReadonlyMap<string, string>, named: (key: string) => string): readonly string[] => {
-    const d = difference(a, b)
-    return [...d.added.map((k) => `${named(k)} (added)`), ...d.changed.map((k) => `${named(k)} (changed)`), ...d.removed.map((k) => `${named(k)} (removed)`)]
-  }
-  const refs = how(before.refs, after.refs, (k) => k.replace(/^refs\/(heads|tags)\//, "").replace(/^refs\/stash$/, "the stash"))
-  const outside = before.outside === undefined || after.outside === undefined ? [] : how(before.outside, after.outside, (k) => (k.startsWith("checkout:") ? `${k.slice("checkout:".length)} in the ticket's checkout` : `${k} outside the workspace's folder`))
+  const d = difference(before.refs, after.refs)
+  const named = (k: string): string => k.replace(/^refs\/(heads|tags)\//, "").replace(/^refs\/stash$/, "the stash")
+  const refs = [...d.added.map((k) => `${named(k)} (added)`), ...d.changed.map((k) => `${named(k)} (changed)`), ...d.removed.map((k) => `${named(k)} (removed)`)]
+  const outside = before.outside === undefined || after.outside === undefined ? [] : outsideHow(before, after)
   const things = [...refs, ...outside]
   return things.length === 0
     ? []

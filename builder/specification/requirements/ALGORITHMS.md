@@ -9,11 +9,13 @@ named inputs, and the output they determine. Three laws hold for every one:
 
 - The same inputs give the same output.
 - It calls no language model.
-- It reads nothing but its inputs. "Workspace" as an input means the workspace
-  as it is now: for work on a ticket, the workspace as the ticket's checkout
-  holds it (REQ-FLOW-004). Main and a branch, as inputs, are their files under
-  the workspace's folder, so main that has moved only outside the folder is
-  the same input (REQ-FLOW-001). Only `stands` reads the event log.
+- It reads nothing but its inputs. "Workspace" as an input means the
+  workspace's folder as it is now, on the ticket's branch for work on a
+  ticket (REQ-FLOW-001). Main and a branch, as inputs, are their files under
+  the workspace's folder, read from git by the commit each is on and the
+  path, never from a folder; which branch is main, REQ-FLOW-001 says. A
+  commit of main that changes only files outside the folder changes no
+  input. Only `stands` reads the event log.
 
 A person working by hand from the same inputs reaches the same output. That is
 the test of each (REQ-VERIFY-004). The [flows](FLOWS.md) say when each is used.
@@ -106,7 +108,10 @@ Laws:
   reopens it. The user's confirmation of the induction stands for the ticket
   without the framework's part, and for what the first vector declares of it.
   On changed content, or where git does not hold the commit, it counts as
-  absent.
+  absent. A resolution of the user also counts as absent where main, taken
+  into the ticket's branch after the commit it names, changed a file of the
+  node it is recorded at from the last commit of main that the named commit
+  holds, whatever the file then holds on the branch.
 - A check gives the same result on the same content. Its result may be used
   again for exactly the content it reads, and for no other.
 - Who or what wrote an asset makes no difference: a resolution at a node
@@ -131,10 +136,15 @@ Acceptance:
   content in the next: the requirements are not accepted.
 - A resolution whose commit git no longer holds counts as absent, and the
   user is asked again.
+- The user says yes at a node. Main, taken into the ticket's branch, then
+  changes a file of that node, and a session writes the file back as it was
+  at the yes: the yes counts as absent. Where main changed no file of the
+  node, the yes stands.
 
 From: product definition, the terms "Check", "Evaluation" and "Ticket", and
 "The framework's own work for a step is small and does not grow with the
-history of the work"; intent, guard rail 3.
+history of the work"; intent, guard rail 3; the user, in ticket
+261124-091541-a64b.
 
 ### REQ-ALG-005 `open : {vector, workspace} → yes or no`
 
@@ -161,11 +171,12 @@ Acceptance:
 
 - After a requirement of a built product is changed, the vectors that depend
   on it are open, without the framework being told what changed.
-- In a checkout just opened from main, every vector closed on main is closed.
+- On a ticket's branch just made from main, every vector closed on main is
+  closed.
 
 From: product definition, "A vector is closed when the checks of the assets it
 writes pass against the workspace as it is now" and "Change"; intent, guard
-rail 3.
+rail 3; the user, in ticket 261124-091541-a64b.
 
 ### REQ-ALG-006 `next : {graph, workspace} → one vector, or none`
 
@@ -248,7 +259,10 @@ to do its work. It holds:
   judges, the content last accepted as main holds it, with what the user
   changed there by hand, and the command that gives the lines the branch
   changed from it; or, where main holds none of the node, that every line of
-  it is judged as the ticket's work. The work is the gap between the asset
+  it is judged as the ticket's work. Where the user's change by hand was
+  committed on the ticket's branch (REQ-FLOW-003, step 1), it also names
+  each commit that holds one, and says that the lines it changed are the
+  user's and not the ticket's work. The work is the gap between the asset
   as it stands and what is required of it, against what it rests on as it now
   is: with nothing there, all of it; after a no, what was found; after a change
   to what an accepted asset rests on, what the change requires, which may be
@@ -273,8 +287,8 @@ to do its work. It holds:
   session its asset and the workspace's own `.gitignore`, and the first
   vector's session also the triage and the term in the branch's ticket; an
   evaluating session its findings and its verdict, and nothing else. That
-  anything else that differs when the session is over, in its checkout or in
-  the workspace's own folder, is named to the user, who rules on it before
+  anything else in the workspace that differs when the session is over is
+  named to the user, who rules on it before
   anything of the step is judged or committed, and that an evaluating
   session's verdict is then not read (REQ-ALG-008). For a working session, that
   the framework commits every file git does not ignore, so what a build
@@ -323,7 +337,9 @@ Acceptance:
   command that shows the lines the branch changed in the code from main, and
   says that a line changed that the ticket's work and the findings do not
   require is a ground for no, which the findings name by its path and line.
-  A line the user changed by hand on main is not among those lines.
+  A line the user changed by hand on main is not among those lines. A line
+  the user changed by hand in the folder while the ticket is active is in a
+  commit the brief names as the user's.
 - The brief for the code step of scenario S1 holds no line of any asset. After
   ten more tickets are done, the brief for the same step is no longer.
 - Every brief of scenario S1 holds each part listed above. Every working
@@ -362,40 +378,42 @@ Acceptance:
 
 From: product definition, "Change" and the term "Ticket"; intent, guard rails
 5 and 7; the method's REFERENCE_FRAME standard, section 11; the user, in
-tickets 261123-100659-a0d5 and 261124-001024-40f8.
+tickets 261123-100659-a0d5, 261124-001024-40f8 and 261124-091541-a64b.
 
-### REQ-ALG-008 `trespass : {what the step writes, the identities taken at the session's start, the ticket's checkout and the workspace's own folder as they are} → files, each added, changed or removed; or that the identities are missing`
+### REQ-ALG-008 `trespass : {what the step writes, the identities taken at the session's start, the workspace as it is} → files, each added, changed or removed; or that the identities are missing`
 
-What a step writes is what its session's packet names it may write, in the
-ticket's checkout (REQ-ALG-007): for a working session, the assets of its vector and the
+What a step writes is what its session's packet names it may write
+(REQ-ALG-007): for a working session, the assets of its vector and the
 workspace's own `.gitignore`, and for the first vector's session the part of
 the branch's ticket that session writes; for an evaluating session, its
 findings and its verdict, and nothing else.
 
 When a session starts, the framework takes the content identity of every file
-of the workspace that git does not ignore, twice: as the ticket's checkout
-holds it, and as the workspace's own folder holds it, with what the user has
-not committed there. When the session is over (REQ-FLOW-005), however it
-ended, `trespass` takes them again and compares the two, path by path. It
-returns each file whose identity differs, outside what the step writes, with
-the folder it is in and whether it was added, changed or removed. Of the
-branch's ticket it compares each part apart. What the framework itself writes
-is not returned, a ticket the user writes with the product's command among
-it.
+of the workspace that git does not ignore, as the workspace's folder holds
+it, with what is not committed there. When the session is over
+(REQ-FLOW-005), however it ended, `trespass` takes them again and compares
+the two, path by path. It returns each file whose identity differs, outside
+what the step writes, by its path in the workspace: added where it was not
+there at the start, removed where it is not there now, and changed where it
+is there both times. Of the branch's ticket it compares each part apart. What
+the framework itself writes is not returned, a ticket the user writes with
+the product's command among it.
 
 The framework keeps the identities taken at a session's start among its own
 files (REQ-FLOW-001), as identities and never as content, from the session's
-start until the session's result is committed or ruled on: until a
-comparison finds no file that differs on which the user has given no yes
-(REQ-FLOW-006). Where they are missing, `trespass` says so and returns
-nothing.
+start until the result of its step is committed (REQ-FLOW-003, step 1, and
+REQ-FLOW-005, step 7), or the next session of that step takes its own. Where
+they are missing, `trespass` says so and returns nothing. A yes of the user
+on what changed (REQ-FLOW-006) counts for a file only where the ticket holds
+the line of that ruling, naming the file with the identity it has now, and
+the framework's own record agrees.
 
 Laws:
 
 - It reads the workspace as it is now. The identities kept from a session's
   start say only what it was then. Where they are missing, the framework says
-  that it cannot tell what the session changed, decides nothing from their
-  lack, and goes on.
+  that it cannot tell what the session changed, and counts nothing for their
+  lack as the user's change by hand (REQ-FLOW-003, step 1).
 - Only what differs when the session is over counts. What a session does and
   undoes inside its time, with git or without, is its own affair, and so are
   its own commits of its step's work on the ticket's branch.
@@ -420,17 +438,21 @@ Acceptance:
 - A session adds a file in a place that neither the graph nor the definition
   file names, and removes another: the one is returned as added, the other as
   removed.
-- While a session works, a file in the workspace's own folder is changed: it
-  is returned, with that folder.
+- While a session works, the user changes a file the step does not write: it
+  is returned, by its path in the workspace, as changed.
 - A session changes a file outside what its step writes and changes it back,
   or commits its own asset on the ticket's branch: nothing is returned.
 - While a session works, the user writes a ticket with the product's command:
   it is not returned.
 - The identities from a session's start are missing: it says so and returns
   nothing.
+- The user says yes to what changed, and then takes the line of that ruling
+  out of the ticket by hand: the yes does not count, and the file is returned
+  again.
 
 From: product definition, "neither writes the other's"; intent, guard rails
-2, 3, 5 and 7 and outcome 2; the user, in ticket 261124-001024-40f8.
+2, 3, 5 and 7 and outcome 2; the user, in tickets 261124-001024-40f8 and
+261124-091541-a64b.
 
 ### REQ-ALG-009 `progress : {what the checks found after the last working session of the attempt, what they find after this one} → yes or no`
 
@@ -447,8 +469,8 @@ ticket 261123-100659-a0d5.
 
 ### REQ-ALG-010 `take_up : {board, tickets a run holds, the ticket the user names, graph, main} → a ticket, the simplest ticket, or none`
 
-The board is the three ticket lanes as main has them: backlog, active and
-done. In order:
+The board is the three ticket lanes as main has them (REQ-FLOW-001):
+backlog, active and done. In order:
 
 1. an active ticket that no run holds, the first by name;
 2. where fewer tickets are active than the limit the user set
@@ -474,8 +496,8 @@ Acceptance:
   file outside the workspace's folder is changed and committed on main:
   `take_up` gives none.
 
-From: product definition, "Ask" and the term "Ticket"; the user, in ticket
-261123-001543-eae1.
+From: product definition, "Ask" and the term "Ticket"; the user, in tickets
+261123-001543-eae1 and 261124-091541-a64b.
 
 ### REQ-ALG-011 `done : {graph, workspace} → yes, or the vectors and checks that say no`
 
@@ -513,6 +535,9 @@ In the graph's own names:
   its last step. It says which it read each from, with when that was written,
   and that a run reads the workspace again.
 - A ticket that has a branch and is not on the board: withdrawn.
+- While a ticket is active and the folder is not on its branch: that the
+  folder is on another branch, naming both, and that a run and an answer are
+  refused until the folder is put back on the ticket's branch (REQ-FLOW-001).
 - For a ticket, active or done: every asset it changed and how many lines of
   each. For an active ticket that is the difference between main and its
   branch; for a done one, what its merge brought to main.
@@ -528,7 +553,8 @@ In the graph's own names:
 Laws:
 
 - It starts no session and changes nothing in the workspace.
-- It runs no check and keeps nothing. It works out what it gives, when asked,
+- It runs no check, keeps nothing and writes nothing: no file, and nothing
+  into git's index or git's store. It works out what it gives, when asked,
   from the board, the tickets, git, the identities kept from a session's
   start and the event log, and from no other record.
 - Without an event log it gives what the board, the tickets and git give, and
@@ -549,8 +575,8 @@ Acceptance:
   given as `0.65 USD`; one that reported it with no unit, as `0.65`.
 - Three sessions that each reported a cost of `0.334` with the unit USD are each
   given as `0.33 USD`, and the ticket's sum as `1.00 USD`.
-- A run ends waiting for the user's answer on a vector, and the code in the
-  ticket's checkout is then deleted: it still gives that the ticket waits for
+- A run ends waiting for the user's answer on a vector, and the code is then
+  deleted from the folder: it still gives that the ticket waits for
   the user's answer on that vector, as the ticket shows, with when the
   question was asked.
 - With the event log deleted, it gives what a ticket waiting for the user's
@@ -561,10 +587,16 @@ Acceptance:
 - A run ends waiting for the user's ruling on what changed while a session
   worked: it gives that the ticket waits on that ruling, and the same
   question, file by file.
+- After it answers, every file of the workspace, git's index and git's store
+  are as they were before it was asked.
+- A ticket is active and the folder is on another branch: it answers, names
+  both branches, and says that a run and an answer are refused until the
+  folder is put back.
 
 From: product definition, "Show" and "What happened is recovered from these
 three"; intent, outcome 5; the user, in tickets 261122-232152-1198,
-261123-001543-eae1, 261123-021212-4e94 and 261124-001024-40f8.
+261123-001543-eae1, 261123-021212-4e94, 261124-001024-40f8 and
+261124-091541-a64b.
 
 ### REQ-ALG-013 `collides : {branch, main, graph} → assets`
 

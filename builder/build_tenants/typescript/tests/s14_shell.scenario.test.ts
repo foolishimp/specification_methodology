@@ -6,7 +6,7 @@
  * until it has ended; a process it cannot place it does not end, and names).
  * The agent the settings name is the script of `script_agent.ts`; its further
  * shell takes no notice of the terminate signal and writes into the ticket's
- * checkout every 30 ms. Case 8 as case 4 and as case 7 is here; as case 1, in
+ * the workspace's folder every 30 ms. Case 8 as case 4 and as case 7 is here; as case 1, in
  * `s14_shell_time.scenario.test.ts`. A last case has a shell as the agent
  * itself, whose own process the framework knows from its start. Each case
  * waits for what it expects within a bound, and judges nothing after a fixed
@@ -42,8 +42,8 @@ async function before(watched = false): Promise<{ readonly ws: Workspace; readon
 
 const time = (e: LogEntry | undefined): number => (e === undefined ? Number.NaN : Date.parse(e.at))
 
-/** The latest time the further process of the session of this number wrote into the checkout. */
-const lastWritten = (ws: Workspace, ticket: string, n: number): number => Math.max(...(strayLines(ws.checkout(ticket)).get(n) ?? []))
+/** The latest time the further process of the session of this number wrote into the workspace's folder. */
+const lastWritten = (ws: Workspace, ticket: string, n: number): number => Math.max(...(strayLines(ws.path()).get(n) ?? []))
 
 const tip = (ws: Workspace, ticket: string): string => ws.git(["rev-parse", `stdo/${ticket}`]).trim()
 
@@ -52,7 +52,7 @@ describe("S14 cases 8 to 10: the further process is a shell", () => {
     const { ws, agent, ticket } = await before()
     agent.does("shell-wait")
     const running = ws.start(["run", ws.root])
-    await until(() => agent.further().length === 1 && strayLines(ws.checkout(ticket)).size === 1, 60)
+    await until(() => agent.further().length === 1 && strayLines(ws.path()).size === 1, 60)
     process.kill(running.pid, "SIGINT")
     const ran: Said = await running.ended
     const log = ws.log()
@@ -68,7 +68,7 @@ describe("S14 cases 8 to 10: the further process is a shell", () => {
     const { ws, agent, ticket } = await before()
     agent.does("shell-wait")
     const running = ws.start(["run", ws.root])
-    await until(() => agent.further().length === 1 && strayLines(ws.checkout(ticket)).size === 1, 60)
+    await until(() => agent.further().length === 1 && strayLines(ws.path()).size === 1, 60)
     running.kill()
     await running.ended
     const left = [...agent.agents(), ...agent.further()]
@@ -90,8 +90,8 @@ describe("S14 cases 8 to 10: the further process is a shell", () => {
     const { ws, agent, ticket } = await before(true)
     agent.does("shell-group,fail")
     const ran = await ws.run("")
-    // The run goes on past the session: it names what the shell wrote into the checkout, and judges and commits nothing of the step before the user has ruled (S14).
-    expect(ran.out).toContain(`checkouts/${ticket}/stray.txt (added, in the ticket's checkout)`)
+    // The run goes on past the session: it names what the shell wrote into the workspace's folder, and judges and commits nothing of the step before the user has ruled (S14).
+    expect(ran.out).toContain(`stray.txt (added)`)
     expect(ran.out).toContain("waits for your ruling on what changed")
     expect(ws.log().some((e) => e.event === "check run" || (e.event === "commit made" && String(e.why).startsWith("the result of the step")))).toBe(false)
     const log = ws.log()
@@ -105,7 +105,7 @@ describe("S14 cases 8 to 10: the further process is a shell", () => {
     expect(lastWritten(ws, ticket, 1)).toBeLessThanOrEqual(time(log[stopped]))
   }, 120_000)
 
-  it("case 10: the script returns and leaves the shell in a session of its own, working in the checkout; the framework cannot place it, ends no process, names it, and the run is cut off; nothing is committed, judged or started while it is alive; once the user ends it, a run goes on", async () => {
+  it("case 10: the script returns and leaves the shell in a session of its own, working in the workspace's folder; the framework cannot place it, ends no process, names it, and the run is cut off; nothing is committed, judged or started while it is alive; once the user ends it, a run goes on", async () => {
     const { ws, agent, ticket } = await before(true)
     agent.does("shell-place,fail")
     const first = await ws.run("")
@@ -138,14 +138,14 @@ describe("S14 cases 8 to 10: the further process is a shell", () => {
     expect(answered.out).toContain("running /bin/zsh")
     expect(alive(shell)).toBe(true)
     expect(tip(ws, ticket)).toBe(from)
-    // The user ends the shell; the run they start goes on: it notes that the run was cut off (REQ-FLOW-007), names what the shell wrote into the checkout, and judges and commits nothing of the step before the user has ruled (S14).
+    // The user ends the shell; the run they start goes on: it notes that the run was cut off (REQ-FLOW-007), names what the shell wrote into the workspace's folder, and judges and commits nothing of the step before the user has ruled (S14).
     killAll([shell])
     await until(() => !alive(shell), 30)
     const from3 = ws.log().length
     const third = await ws.run("")
     expect(third.code, third.out).toBe(0)
     expect(ws.log().slice(from3).map((e) => e.event)).toEqual(["run started", "run cut off", "user asked", "run ended"])
-    expect(third.out).toContain(`checkouts/${ticket}/stray.txt (added, in the ticket's checkout)`)
+    expect(third.out).toContain(`stray.txt (added)`)
     expect(third.out).toContain("waits for your ruling on what changed")
     expect(ws.log().slice(from3).some((e) => e.event === "commit made" || e.event === "check run")).toBe(false)
     expect(tip(ws, ticket)).toBe(from)
@@ -175,7 +175,7 @@ describe("S14 cases 8 to 10: the further process is a shell", () => {
     writeFileSync(settings, `${JSON.stringify(s, null, 2)}\n`)
     const pidIn = (name: string): number => Number(readFileSync(join(state, name), "utf8"))
     const running = ws.start(["run", ws.root])
-    await until(() => strayLines(ws.checkout(ticket)).size === 1, 60)
+    await until(() => strayLines(ws.path()).size === 1, 60)
     const pids = [pidIn("agent.pid"), pidIn("further.pid")]
     strays.push(...pids)
     for (const pid of pids) expect(alive(pid), `process ${pid}`).toBe(true)

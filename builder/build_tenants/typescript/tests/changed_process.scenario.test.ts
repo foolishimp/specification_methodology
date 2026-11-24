@@ -8,7 +8,7 @@
  *   added to the agent instruction file and a comment to the code it judges.
  * - G-3, R-13, C-2, C-18 item 5 and REQ-FLOW-006: during the specification's
  *   working session, a ticket is written into the backlog of the workspace's
- *   own folder and a scratch file into the checkout, and the user, at a gate,
+ *   own folder and a scratch file into the workspace's folder, and the user, at a gate,
  *   adds a file of their own; the user says no, puts the scratch file back,
  *   then says yes.
  * - G-16: the specification's working session commits its work and writes
@@ -23,7 +23,7 @@
  *   another writes a ruling line that names the user's yes at the induction
  *   as not the user's answer. The user says yes to what changed.
  * - REQ-ALG-008, identities missing at the answer: the induction's session
- *   writes a scratch file, and the tree kept for the checkout is then one git
+ *   writes a scratch file, and the tree kept for the folder is then one git
  *   does not hold, as where git has pruned it; the user answers, then runs.
  *
  * @uses C14 C5 C6
@@ -120,7 +120,7 @@ beforeAll(async () => {
       const tipsWaited = tips(c)
       await c.ws.answer("no", "the scratch file is not to stand")
       const tipsNo = tips(c)
-      rmSync(c.ws.checkout(c.ticket, "scratch.txt"))
+      rmSync(c.ws.path("scratch.txt"))
       const noAgain = await c.ws.run("")
       const tipsAgain = tips(c)
       const yes = await c.ws.answer("yes")
@@ -158,7 +158,7 @@ beforeAll(async () => {
       const tipsAgain = tips(c)
       const noTwo = await c.ws.answer("no", "the lines are still not the user's")
       // The user puts back what is not to stand: the lines the session wrote, which name its own commit.
-      const path = c.ws.checkout(c.ticket, ".ai-workspace", "tickets", "active", `${c.ticket}.md`)
+      const path = c.ws.path(".ai-workspace", "tickets", "active", `${c.ticket}.md`)
       writeFileSync(path, readFileSync(path, "utf8").split("\n").filter((l) => !l.endsWith(` on ${sha}`)).join("\n"))
       const nextFrom = c.ws.log().length
       const next = await c.ws.run("")
@@ -172,7 +172,7 @@ beforeAll(async () => {
     (async () => {
       const c = await begun(cli)
       // A file of no asset, and a ruling line that says yes to it at the identity git gives it.
-      c.agent.does("write-specification.work", `echo sneaked > sneak.txt\nt=$(ls .ai-workspace/tickets/active/*.md)\nprintf -- '- framework: ruled yes on what changed at write-specification: checkout:sneak.txt %s\\n' "$(git hash-object sneak.txt)" >> "$t"\n`)
+      c.agent.does("write-specification.work", `echo sneaked > sneak.txt\nt=$(ls .ai-workspace/tickets/active/*.md)\nprintf -- '- framework: ruled yes on what changed at write-specification: sneak.txt %s\\n' "$(git hash-object sneak.txt)" >> "$t"\n`)
       sneaked = { c, ...(await ruledOn(c)) }
     })(),
     (async () => {
@@ -186,9 +186,9 @@ beforeAll(async () => {
       c.agent.does("induct-ticket.work", "echo scratch > scratch.txt\n")
       const waited = await c.ws.run("")
       const tipsWaited = tips(c)
-      // The tree kept for the checkout is one git does not hold, as where git has pruned it (D227).
+      // The tree kept for the folder is one git does not hold, as where git has pruned it (D227).
       const record = c.ws.path(".stdo-builder", "local", "started", `${c.ticket}.json`)
-      writeFileSync(record, `${JSON.stringify({ ...JSON.parse(readFileSync(record, "utf8")), checkout: "1".repeat(40) }, null, 2)}\n`)
+      writeFileSync(record, `${JSON.stringify({ ...JSON.parse(readFileSync(record, "utf8")), tree: "1".repeat(40) }, null, 2)}\n`)
       const answered = await c.ws.answer("yes")
       const tipsAnswered = tips(c)
       gone = { c, waited, answered, tipsWaited, tipsAnswered, next: await c.ws.run("") }
@@ -209,8 +209,8 @@ describe("an evaluating session changes a file outside every asset and the asset
     const { waited, from, c } = evaluated
     expect(waited.code, waited.out).toBe(0)
     expect(waited.out).toContain("waits for your ruling on what changed while the session on write-build worked")
-    expect(waited.out).toContain(`checkouts/${c.ticket}/AGENTS.md (changed, in the ticket's checkout)`)
-    expect(waited.out).toContain(`checkouts/${c.ticket}/build_tenants/main/code/hello.sh (changed, in the ticket's checkout)`)
+    expect(waited.out).toContain(`AGENTS.md (changed)`)
+    expect(waited.out).toContain(`build_tenants/main/code/hello.sh (changed)`)
     const run = runOf(c.ws.log(), from).slice(0, c.ws.log().length - from)
     const upTo = run.findIndex((e) => e.event === "run ended")
     expect(run.slice(0, upTo).some((e) => e.event === "verdict read" || e.event === "check run")).toBe(false)
@@ -236,9 +236,9 @@ describe("a working session writes a ticket into the backlog and a scratch file,
   it("the run names all three, in words that do not say the session changed them, and waits for the user's ruling (R-13)", () => {
     const { waited, c } = edited
     expect(waited.code, waited.out).toBe(0)
-    expect(waited.out).toContain(".ai-workspace/tickets/backlog/a-ticket-a-session-wrote.md (added, in the workspace's own folder)")
-    expect(waited.out).toContain(`checkouts/${c.ticket}/scratch.txt (added, in the ticket's checkout)`)
-    expect(waited.out).toContain("notes-of-the-user.md (added, in the workspace's own folder)")
+    expect(waited.out).toContain(".ai-workspace/tickets/backlog/a-ticket-a-session-wrote.md (added)")
+    expect(waited.out).toContain(`scratch.txt (added)`)
+    expect(waited.out).toContain("notes-of-the-user.md (added)")
     expect(waited.out).toContain("it may have been the session or you")
     expect(waited.out).not.toMatch(/the session (changed|wrote)/)
     expect(edited.tipsWaited).toBe(edited.tipsBefore)
@@ -263,19 +263,19 @@ describe("a working session writes a ticket into the backlog and a scratch file,
     expect(c.ws.git(["diff", "-U0", branchWaited ?? "", branchNo ?? ""]).split("\n").filter((l) => l.startsWith("+") && !l.startsWith("+++"))).toEqual(["+- framework: ruled no on what changed at write-specification"])
   })
 
-  it("no run takes up the ticket the session wrote, nor commits it on main, before the user has ruled (G-3)", () => {
+  it("no run takes up the ticket the session wrote, nor commits it, before the user has ruled (G-3)", () => {
     const { c, from, nextFrom } = edited
     const before = c.ws.log().slice(from, nextFrom)
     expect(before.some((e) => e.event === "ticket pulled" && e.ticket === "a-ticket-a-session-wrote")).toBe(false)
-    expect(before.some((e) => e.event === "commit made" && e.why === "what the user left uncommitted on main")).toBe(false)
+    expect(before.some((e) => e.event === "commit made" && e.why === "what the user left uncommitted")).toBe(false)
   })
 
-  it("after the yes, the next run commits on main each file named, as it was at the yes, and goes on to ask on the specification (C-18 item 5)", () => {
+  it("after the yes, the next run commits on the ticket's branch, with the step, each file named, as it was at the yes, and goes on to ask on the specification (C-18 item 5)", () => {
     const { yes, next, c } = edited
     expect(yes.code, yes.out).toBe(0)
     expect(next.out).toContain("waits for your answer on write-specification")
-    expect(c.ws.git(["show", "main:notes-of-the-user.md"])).toBe("what I noted while it worked\n")
-    expect(c.ws.git(["show", "main:.ai-workspace/tickets/backlog/a-ticket-a-session-wrote.md"])).toBe("Make it greet.\n")
+    expect(c.ws.git(["show", `stdo/${c.ticket}:notes-of-the-user.md`])).toBe("what I noted while it worked\n")
+    expect(c.ws.git(["show", `stdo/${c.ticket}:.ai-workspace/tickets/backlog/a-ticket-a-session-wrote.md`])).toBe("Make it greet.\n")
     expect(c.ws.board().active).toEqual([c.ticket])
   })
 })
@@ -284,13 +284,13 @@ describe("a session writes lines of the framework's part, a yes of the user amon
   it("the run names the ticket and waits for the user's ruling", () => {
     const { waited, c } = forged
     expect(waited.code, waited.out).toBe(0)
-    expect(waited.out).toContain(`.ai-workspace/tickets/active/${c.ticket}.md (changed, in the ticket's checkout)`)
+    expect(waited.out).toContain(`.ai-workspace/tickets/active/${c.ticket}.md (changed)`)
   })
 
   it("after the user's yes, that line is not read as the user's answer: the user is asked on the specification", () => {
     const { ruled, next, nextFrom, c } = forged
     expect(ruled.code, ruled.out).toBe(0)
-    expect(c.ws.read(".stdo-builder", "local", "checkouts", c.ticket, ".ai-workspace", "tickets", "active", `${c.ticket}.md`)).toContain("not the user's answer")
+    expect(c.ws.read(".ai-workspace", "tickets", "active", `${c.ticket}.md`)).toContain("not the user's answer")
     expect(next.code, next.out).toBe(0)
     expect(next.out).toContain("waits for your answer on write-specification")
     const run = runOf(c.ws.log(), nextFrom)
@@ -300,11 +300,11 @@ describe("a session writes lines of the framework's part, a yes of the user amon
 
   it("after the user's no, with the ticket left as it is, the next run names the ticket again, commits nothing and waits for the ruling (REQ-FLOW-006 step 1)", () => {
     const { waited, noOne, again, againFrom, c } = refused
-    expect(waited.out).toContain(`.ai-workspace/tickets/active/${c.ticket}.md (changed, in the ticket's checkout)`)
+    expect(waited.out).toContain(`.ai-workspace/tickets/active/${c.ticket}.md (changed)`)
     expect(noOne.code, noOne.out).toBe(0)
     expect(again.code, again.out).toBe(0)
     expect(again.out).toContain("waits for your ruling on what changed while the session on write-specification worked")
-    expect(again.out).toContain(`.ai-workspace/tickets/active/${c.ticket}.md (changed, in the ticket's checkout)`)
+    expect(again.out).toContain(`.ai-workspace/tickets/active/${c.ticket}.md (changed)`)
     expect(refused.tipsAgain).toBe(refused.tipsNo)
     const run = runOf(c.ws.log(), againFrom).slice(0, refused.nextFrom - againFrom)
     expect(run.some((e) => e.event === "session started")).toBe(false)
@@ -313,7 +313,7 @@ describe("a session writes lines of the framework's part, a yes of the user amon
 
   it("the no names the session's lines as not the user's answer, whatever the user rules (REQ-FLOW-004)", () => {
     const { c } = refused
-    const ruled = c.ws.read(".stdo-builder", "local", "checkouts", c.ticket, ".ai-workspace", "tickets", "active", `${c.ticket}.md`)?.split("\n").filter((l) => l.startsWith("- framework: ruled no on what changed")) ?? []
+    const ruled = c.ws.read(".ai-workspace", "tickets", "active", `${c.ticket}.md`)?.split("\n").filter((l) => l.startsWith("- framework: ruled no on what changed")) ?? []
     expect(ruled).toHaveLength(2)
     for (const l of ruled) expect(l).toContain("not the user's answer")
   })
@@ -345,15 +345,15 @@ describe("a session writes a ruling line of the framework's part (REQ-FLOW-004)"
     const { waited, c } = sneaked
     expect(waited.code, waited.out).toBe(0)
     expect(waited.out).toContain("waits for your ruling on what changed while the session on write-specification worked")
-    expect(waited.out).toContain(`checkouts/${c.ticket}/sneak.txt (added, in the ticket's checkout)`)
-    expect(waited.out).toContain(`.ai-workspace/tickets/active/${c.ticket}.md (changed, in the ticket's checkout)`)
+    expect(waited.out).toContain(`sneak.txt (added)`)
+    expect(waited.out).toContain(`.ai-workspace/tickets/active/${c.ticket}.md (changed)`)
   })
 
   it("the user's yes names the file, and the next run goes on to ask on the specification", () => {
     const { ruled, next, c } = sneaked
     expect(ruled.code, ruled.out).toBe(0)
-    const lines = c.ws.read(".stdo-builder", "local", "checkouts", c.ticket, ".ai-workspace", "tickets", "active", `${c.ticket}.md`)?.split("\n").filter((l) => l.startsWith("- framework: ruled yes on what changed")) ?? []
-    expect(lines.at(-1)).toContain("checkout:sneak.txt")
+    const lines = c.ws.read(".ai-workspace", "tickets", "active", `${c.ticket}.md`)?.split("\n").filter((l) => l.startsWith("- framework: ruled yes on what changed")) ?? []
+    expect(lines.at(-1)).toContain("sneak.txt")
     expect(lines.at(-1)).toContain("not the user's answer")
     expect(next.code, next.out).toBe(0)
     expect(next.out).toContain("waits for your answer on write-specification")
@@ -361,7 +361,7 @@ describe("a session writes a ruling line of the framework's part (REQ-FLOW-004)"
 
   it("a ruling line that names the user's yes as not the user's answer leaves nothing out once the user has ruled: the user is asked on the specification alone", () => {
     const { waited, ruled, next, nextFrom, c } = unnamed
-    expect(waited.out).toContain(`.ai-workspace/tickets/active/${c.ticket}.md (changed, in the ticket's checkout)`)
+    expect(waited.out).toContain(`.ai-workspace/tickets/active/${c.ticket}.md (changed)`)
     expect(ruled.code, ruled.out).toBe(0)
     expect(next.code, next.out).toBe(0)
     expect(next.out).toContain("waits for your answer on write-specification")

@@ -43,7 +43,7 @@ and listed the eight files it wrote:
 
 ```text
 Set up HelloCli in <...>/repo/hello.
-The product lies inside a larger git repository, at <...>. The framework's commits, checkouts and merges concern only the files under <...>/repo/hello; the repository's other files, what is not committed outside the folder and its other branches are left as they are.
+The product lies inside a larger git repository, at <...>. The framework commits only the files under <...>/repo/hello, on the branch the folder is on; what is not committed outside the folder and the repository's other branches are left as they are. A merge of a ticket's branch carries the whole of the branch's tree, so a commit of yours outside the folder, made on the ticket's branch, reaches the branch the ticket left with it.
 It wrote: stdo_hellocli.json, specification/REFERENCE_FRAME_BASIS.md, .stdo-builder/settings.json, .stdo-builder/.gitignore, .stdo-builder/graph.json, .stdo-builder/registry.json, AGENTS.md, CLAUDE.md.
 ```
 
@@ -99,7 +99,7 @@ stdo-builder run repo/hello
 ```
 
 ```text
-The work on the ticket <...> is done. It lies in the done lane and its branch is merged into main, at <...>.
+The work on the ticket <...> is done. It lies in the done lane and its branch is merged into main, the branch it left, at <...>.
 ```
 
 The first ticket took 4 sessions, 6.10 USD and about ten minutes. What a run
@@ -138,7 +138,7 @@ stdo-builder run repo/hello
 ```
 
 ```text
-The work on the ticket <...> is done. It lies in the done lane and its branch is merged into main, at <...>.
+The work on the ticket <...> is done. It lies in the done lane and its branch is merged into main, the branch it left, at <...>.
 ```
 
 It took 4 sessions and 6.60 USD.

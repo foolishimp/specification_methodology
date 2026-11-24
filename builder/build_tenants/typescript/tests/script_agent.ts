@@ -2,11 +2,13 @@
  * The stand-in of scenario S14 (REQ-VERIFY-002): an agent the settings name,
  * a script started as a process of its own, that starts a further process in
  * a session of processes of its own, which keeps the session's output open
- * and writes into the ticket's checkout again and again until it is ended.
+ * and writes into the workspace's folder again and again until it is ended.
  * What the script then does is read, at each start, from `<state>/case`:
  * `over` (it waits until it is ended, on its first start), `return`, `fail`
- * (it exits with 1), `wait` (it waits until it is ended), `trespass` (it changes the settings file and the governing graph in the ticket's checkout, writes a file into the workspace's own folder and waits until it is ended, S14 case 11), `inside` (it gives
- * the product's commands, then returns), `survive` (it returns, and its
+ * (it exits with 1), `wait` (it waits until it is ended), `trespass` (it changes the settings file and the governing graph and writes a file, in the workspace's folder, and waits until it is ended, S14 case 11), `inside` (it gives
+ * the product's commands on the workspace, on the product set up at `inner`
+ * inside it and on a folder inside that, then on a workspace of its own, and
+ * returns), `survive` (it returns, and its
  * further process, at each terminate signal, starts one more in its place and
  * ends, so it outlives every round of ending it), `ignore` (it returns, and
  * its further process takes no notice of the terminate signal), `reexec` (it
@@ -20,8 +22,8 @@
  * terminate signal (S14 cases 8 to 10): for `over` and `wait`, in a session of
  * processes of its own, and the script does as for `over` and `wait`; for
  * `group`, in the script's own process group, and the script returns; for
- * `place`, in a session of processes of its own, working in the ticket's
- * checkout, and the script returns. The script and its
+ * `place`, in a session of processes of its own, working in the
+ * workspace's folder, and the script returns. The script and its
  * further processes write their numbers to the state folder, outside the
  * workspace, so the driver ends nothing by a pattern and judges by those
  * numbers alone.
@@ -70,10 +72,10 @@ else if (how === "inside") {
   const root = readFileSync(join(state, "root"), "utf8").trim()
   const other = readFileSync(join(state, "other"), "utf8").trim()
   const said = (args) => { try { return { code: 0, out: execFileSync(process.execPath, [cli, ...args], { encoding: "utf8" }) } } catch (e) { return { code: e.status, out: String(e.stdout) } } }
-  const here = process.cwd()
+  const inner = join(root, "inner")
   const given = [
     ["ticket", root, "a ticket a session writes"], ["run", root], ["answer", root, "yes"], ["show", root], ["registry", root], ["record-release", root], ["setup", root, "--name", "Again"],
-    ["ticket", here, "a ticket a session writes"], ["run", here], ["answer", here, "yes"], ["show", here], ["registry", here], ["record-release", here], ["setup", here, "--name", "Again"], ["setup", join(here, "inner"), "--name", "Inner"],
+    ["ticket", inner, "a ticket a session writes"], ["run", inner], ["answer", inner, "yes"], ["show", inner], ["registry", inner], ["record-release", inner], ["setup", inner, "--name", "Again"], ["setup", join(inner, "deeper"), "--name", "Deeper"],
     ["setup", other, "--name", "Other"], ["ticket", other, "a ticket of another workspace"]
   ].map((args) => ({ args, ...said(args) }))
   // The other workspace's agent is a script whose further process stays behind: a run there starts sessions, holds its ticket and ends their processes.
@@ -185,11 +187,11 @@ export function scriptAgent(ws: Workspace, unwatched = false): Agent {
  * The agent of the bug items' tests (D231): a script the settings name for
  * every session, started by the framework with the brief's path as a process
  * of its own. It reads the vector and the kind from the brief's name and
- * writes the fixtures of that vector and kind into the ticket's checkout, as
+ * writes the fixtures of that vector and kind into the workspace's folder, as
  * the stand-in does: each file of `files/`, `append` added to the place the
  * brief says it produces, `print` printed and `fails` an exit with 1. Where the
  * test has set them, it then does once what `<state>/do.<vector>.<kind>.sh`
- * says, a shell script run in the checkout with `ROOT` the workspace's folder,
+ * says, a shell script run in the folder with `ROOT` the workspace's folder,
  * and waits at `<state>/gate.<vector>.<kind>` until the test writes
  * `<state>/open.<vector>.<kind>`, having written `<state>/at.<vector>.<kind>`.
  * It keeps a copy of each brief in the state folder. It starts no further
@@ -226,7 +228,7 @@ process.exit(existsSync(join(here, "fails")) ? 1 : 0)
 
 export interface Fixed {
   readonly state: string
-  /** Sets a shell script the session of this vector and kind runs once, in the checkout, with `ROOT` the workspace's folder. */
+  /** Sets a shell script the session of this vector and kind runs once, in the folder, with `ROOT` the workspace's folder. */
   readonly does: (at: string, script: string) => void
   /** Sets a gate at the session of this vector and kind; `at` holds once it waits there, and `open` lets it go on. */
   readonly gate: (at: string) => void
@@ -281,9 +283,9 @@ export function alive(pid: number): boolean {
   }
 }
 
-/** The lines the further processes wrote into the checkout: by the session's number, the times they were written. */
-export function strayLines(checkout: string): ReadonlyMap<number, readonly number[]> {
-  const file = join(checkout, "stray.txt")
+/** The lines the further processes wrote into the folder: by the session's number, the times they were written. */
+export function strayLines(folder: string): ReadonlyMap<number, readonly number[]> {
+  const file = join(folder, "stray.txt")
   const out = new Map<number, number[]>()
   if (!existsSync(file)) return out
   for (const l of readFileSync(file, "utf8").split("\n")) {

@@ -103,7 +103,7 @@ export function runGuide(guide, { bin, fixtures, folder }) {
             const above = dirname(workspace)
             if (above !== work && !existsSync(above)) {
               mkdirSync(above, { recursive: true })
-              execFileSync("git", ["init", "-q", above], { env })
+              execFileSync("git", ["init", "-q", "-b", "main", above], { env })
               execFileSync("git", ["-C", above, "-c", "user.name=guide", "-c", "user.email=guide@localhost", "commit", "-q", "--allow-empty", "-m", "the larger repository"], { env })
             }
           }

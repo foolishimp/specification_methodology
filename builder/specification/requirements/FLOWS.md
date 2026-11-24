@@ -12,17 +12,17 @@ REQ-FLOW-001 lists every effect a flow may have. A flow has no other.
 
 | Effect | Who | What |
 |---|---|---|
-| Write an asset | A working session | The assets its vector writes and the `.gitignore` at the top of the ticket's checkout; for the first vector's session, the triage and the term in the branch's ticket. Anything else that differs when it is over is put to the user (REQ-ALG-008) |
+| Write an asset | A working session | The assets its vector writes and the `.gitignore` at the top of the workspace's folder; for the first vector's session, the triage and the term in the branch's ticket. Anything else that differs when it is over is put to the user (REQ-ALG-008) |
 | Write a verdict | An evaluating session | Its findings and its verdict, where the vector declares |
 | Write the set-up files | The framework | What REQ-FLOW-002 lists, once. Afterwards, at the user's command, the record of the release that builds the product (REQ-FLOW-010) |
 | Start and end a session | The framework | It starts one with its brief, and ends every process it knows to be of it (below), when REQ-FLOW-003 and REQ-FLOW-005 say |
-| Write its own files | The framework | What its checks found, and the identities taken at a session's start, as identities, until the session's result is committed or ruled on (REQ-ALG-008) |
-| Write its part of a ticket | The framework | In the branch's ticket: the checklist, the resolutions, the rulings and the rulings on what changed (REQ-FLOW-004). It only adds to that part |
+| Write its own files | The framework | What its checks found; and the identities taken at a session's start, or standing in for them, as identities, with each yes the user gave on what changed, until its step's result is committed (REQ-ALG-008, REQ-FLOW-003) |
+| Write its part of a ticket | The framework | In the ticket, when it is pulled, the branch it left; in the branch's ticket, the checklist, the resolutions, the rulings and the rulings on what changed (REQ-FLOW-004). It only adds to that part |
 | Keep what a session printed | The framework | When a session returns or fails, what it printed, or why it could not be started, as one of its own files: a file for each session, which the session's entry in the event log names |
 | Move a ticket | The framework | From lane to lane. It also writes the simplest ticket, and names a ticket |
-| Open a branch | The framework | For a ticket it pulls: a branch from main, and a checkout of that branch |
-| Commit | The framework | On a ticket's branch: the result of each step, with the files there the user said yes to (REQ-FLOW-006), each answer, and what a line of its part of the ticket names, before the line names it. On main: a move on the board, and what the user left uncommitted in the workspace when a run starts, only once it is compared (REQ-ALG-008), with the files there the user said yes to |
-| Merge | The framework | Main into a ticket's branch, and a ticket's branch into main (REQ-FLOW-008) |
+| Open a branch | The framework | For a ticket it pulls: the ticket's branch, made from the commit that moves the ticket to the active lane, and the folder put on it. For a ticket it takes up (REQ-FLOW-003, step 1): the folder put on its branch and, in a clone, a local branch made from a remote one. It makes no checkout and prunes none |
+| Commit | The framework | Files under the workspace's folder alone, on the branch the folder is on. On a ticket's branch: the result of each step, with the files the user said yes to (REQ-FLOW-006), each answer, what a line of its part of the ticket names, before the line names it, and the move to the done lane. On main: the move to the active lane, with the branch the ticket leaves. When a run starts: what the user left uncommitted in the folder, once it is told from what a session left (REQ-FLOW-003, step 1) |
+| Merge | The framework | Main into a ticket's branch, in the folder; and a ticket's branch into main, which moves main and puts the folder on it, and writes no file (REQ-FLOW-008) |
 | Add to the event log | The framework | One entry (REQ-FLOW-007) |
 | Hold | The framework | While a run works on a ticket no second run takes that ticket. A run or an answer refused for a hold names the hold's file and the process the hold names |
 | Wait | The framework | The run ends as waiting for the user: for an answer, or for the user's ruling on what changed while a session worked (REQ-FLOW-006) |
@@ -52,21 +52,22 @@ The system does not show the environment of every process. On macOS it shows
 none for the system's own programs, a shell among them. So there is a process
 the framework cannot place: one that started after the session did, has no
 parent left alive, is of the session in none of the three ways, shows no
-environment, and has its current folder in the folder the session works in.
-Of such a process the framework cannot tell whether it is of the session. It
+environment, and has its current folder in the workspace's folder, where the
+session works. Of such a process the framework cannot tell whether it is of
+the session: a job of the user's own that fits all of this is one too. It
 does not end it. It names it to the user, by its number, when it started and
 its command, and goes no further on the ticket (REQ-FLOW-005).
 
 One kind of process of a session the framework does not find: a process that
 has left its parent, is in no group with a process the framework knows, shows
 no environment or one without the mark, and has its current folder outside
-the folder the session works in. Nothing the system gives a program without
+the workspace's folder. Nothing the system gives a program without
 privileges finds it.
 
 A ticket has three parts, and each has one writer. The user's words are the
-user's. The triage and the term are the first vector's session's. The
-checklist, the resolutions, the rulings and the rulings on what changed are
-the framework's part. The
+user's. The triage and the term are the first vector's session's. The branch
+it left, the checklist, the resolutions, the rulings and the rulings on what
+changed are the framework's part. The
 framework writes no line of the first two, and no session writes the third
 (REQ-ALG-008). The user may change any part by hand (REQ-FLOW-004), and the
 framework reads its part as it stands.
@@ -77,30 +78,54 @@ the sessions printed and the event log are in the workspace and outside the
 history. A run that ends after a session failed names where what that session
 printed is kept.
 
-Main is the line the workspace's own checkout is on, at the folder the user
-named, whatever its name. The workspace may lie inside a larger git repository, below its top
-folder (REQ-FLOW-002). It is still one workspace: that folder. Every effect
-then concerns only files under it: each file the framework writes, each commit
-and merge it makes and each identity it reads. A ticket's branch and main are
-the repository's, since git has no other. The framework leaves every other
-file of the repository as it is, and what the user has not committed elsewhere
-in it, and changes none of the repository's other branches. Main that has
-moved only outside the folder has not changed for the product. A product in a
-repository of its own is the case where the folder is the repository's top.
+A ticket is built in the workspace's own folder, the folder the user named,
+on a branch of its own: there is no second folder. The branch the folder is
+on when the ticket is pulled is main for that ticket until it is merged. The
+ticket records its name (REQ-FLOW-004), and the framework reads it from the
+ticket, and never again from the folder. Where no ticket is active, main is
+the branch the folder is on. A ticket is active while it lies in the active
+lane of the branch it left, and one that records none, as one an earlier
+release pulled, while it lies in the active lane of the branch the folder is
+on; the framework finds it by the branches it made for tickets, whichever
+branch the folder is on. While a ticket is active, the folder stays on its
+branch, so what the user changes in the folder meanwhile is on that branch,
+and reaches main when the ticket is merged. A command that writes in the
+workspace is then refused unless the folder is on the ticket's branch, save
+where a run takes that branch up (REQ-FLOW-003, step 1), and the refusal
+names both branches; `show` still answers, and says the same (REQ-ALG-012).
+
+The workspace may lie inside a larger git repository, below its top
+folder (REQ-FLOW-002). It is still one workspace: that folder. Each file the
+framework writes, each commit it makes but a ticket's merge, and each
+identity it reads concern only files under it. A ticket's branch and main are
+the repository's, since git has no other, and the repository's folder has one
+branch checked out: whatever is committed there while a ticket is active, by
+the user or by anyone else who works in it, is on the ticket's branch, and
+the ticket's merge brings it into main (REQ-FLOW-008). So two products in one
+repository cannot each hold an active ticket at once (REQ-FLOW-003, step 1).
+The framework leaves every other file of the repository as it is, and what
+the user has not committed elsewhere in it, and changes none of the
+repository's other branches. A product in a repository of its own is the
+case where the folder is the repository's top.
 
 Before and after each session, the framework also notes the repository's
 branches, tags and stash, each by its name and the commit it is on, but for
 the ticket's own branch, on which a session may commit its step's work
-(REQ-ALG-008). Inside a larger repository, it also notes what git lists as
-changed or untracked outside the folder, in the checkout and in the
-repository's own folder, with each listed file's size and time of change. It
-reads the content of no file there. What differs, but for what the framework
-itself did in that time, the run names in its words, saying that it changed
-while the session worked. Where more things differ outside the workspace's
-folder or among the branches, tags and stash than REQ-PARAM-001 lets a run
-name, the run names that many and says how many there are. None of it holds
-the ticket: other work goes on in the repository, and the framework commits
-nothing outside the folder. The note is held by the run alone, in no file:
+(REQ-ALG-008). Inside a larger repository, it also notes each file outside
+the workspace's folder that git lists as changed or untracked, with whether
+it is there, its size and its time of change. It reads the content of no
+file there. What differs, but for what the framework itself did in that
+time, the run names in its words, saying that it changed while the session
+worked. It names a file outside the folder by what happened to it: added
+where it was not there and is, removed where it was there and is not, and
+changed where it is there both times and is not as it was; never by whether
+it entered or left git's list alone. A file the user edits there is changed,
+and one the user only commits is not named. Where more things differ
+outside the workspace's folder or among the branches, tags and stash than
+REQ-PARAM-001 lets a run name, the run names that many and says how many
+there are. None of it holds the ticket: other work goes on in the
+repository, and no commit the framework makes but a ticket's merge takes in
+a file outside the folder. The note is held by the run alone, in no file:
 after a run cut off while its session worked, the next run says that it
 cannot tell what changed among the branches, tags and stash, nor, inside a
 larger repository, outside the workspace's folder.
@@ -111,23 +136,25 @@ Laws:
   deletes no branch and sends the history nowhere. What the agent or the user
   does with the history is theirs: the framework works from the workspace as
   it then is.
-- The framework adds to main in three ways only: a move on the board, what the
-  user changed by hand in the workspace, or said yes to (REQ-FLOW-006), or by
-  the command to record the
-  release, and the merge of a ticket on whose branch `done` said yes.
+- The framework adds to main in three ways only: the move of a ticket to the
+  active lane, what the user left uncommitted in the folder while no ticket
+  is active, the record of the release among it, and the merge of a ticket on
+  whose branch `done` said yes.
 - The framework keeps nothing outside the workspace. Inside a larger
-  repository, git keeps the history, the branches and the record of each
-  checkout where it keeps them for the whole repository.
-- The framework makes no copy of the workspace or of any part of it. A branch
-  and its checkout are made by git and by nothing else, and work moves between
-  a branch and main only by a merge.
+  repository, git keeps the history and the branches where it keeps them for
+  the whole repository.
+- The framework makes no copy of the workspace or of any part of it, and no
+  second folder: it makes no checkout and prunes none. A checkout an earlier
+  release made is the user's to remove (REQ-INTERFACE-003). A branch is made
+  by git and by nothing else, and work moves between a branch and main only
+  by a merge.
 - Runs share nothing but the workspace.
 - Only a session uses a language model.
 - Nothing a killed run leaves behind refuses the next run, save a process of
   that run's session that is still alive after the framework has tried to end
-  it, a process the framework cannot place, or the ticket's checkout left on a
-  branch that is not the ticket's (REQ-FLOW-003). What changed while that
-  session worked is put to the user.
+  it, a process the framework cannot place, or the folder left on a branch
+  that is not the ticket's (REQ-FLOW-003). What changed while that session
+  worked is put to the user.
 
 Acceptance:
 
@@ -150,18 +177,31 @@ Acceptance:
   ticket. No other file of the framework's holds one, or the content
   identities one was given on, and no file holds a record of a run's reading
   of a ticket or a question.
-- A session changes a file outside what its step writes, in the ticket's
-  checkout or in the workspace's own folder: the framework makes no commit,
-  on the ticket's branch or on main, that holds that change before the user
-  says yes to it.
+- A session changes a file of the workspace outside what its step writes:
+  the framework makes no commit, on the ticket's branch or on main, that
+  holds that change before the user says yes to it.
 - In a repository of its own, while a session works, a tag and a branch are
   made and main is moved by a commit that changes no file: the run names the
   three and asks nothing on them.
+- A ticket is built and merged: every session of it was started in the
+  workspace's own folder, and the repository has no working tree it did not
+  have before.
+- The user has a working tree of their own of the repository, whose folder is
+  away while a ticket is built and merged: when the folder is back, git still
+  knows it as a working tree.
+- Inside a larger repository, while a session works, the user changes a file
+  outside the folder that git did not list, and commits a second that git
+  listed as changed: the run names the first as changed, and does not name
+  the second.
+- Two products lie in one repository. While one holds an active ticket, a run
+  of the other is refused and names the branch the folder is on.
 
-From: intent, guard rails 1, 2, 4, 6 and 7; product definition, "The agent
+From: intent, model, "in one workspace: the folder that holds the product
+being built", and guard rails 1, 2, 4, 6 and 7; product definition, "The agent
 writes the product's assets and the framework writes its own files", the term
-"Ticket" and "There is one event log"; the user, in tickets 261123-001543-eae1,
-261123-021212-4e94, 261123-185201-a149 and 261124-001024-40f8.
+"Ticket" and "There is one event log"; the owner, on 18 November 2026, "git,
+no copies!"; the user, in tickets 261123-001543-eae1, 261123-021212-4e94,
+261123-185201-a149, 261124-001024-40f8 and 261124-091541-a64b.
 
 ### REQ-FLOW-002 Set-up
 
@@ -253,37 +293,65 @@ works on one ticket, and goes on without the user until it ends.
    its session worked, the run says that it cannot tell what changed among
    the branches, tags and stash, nor, inside a larger repository, outside the
    workspace's folder (REQ-FLOW-001), and, where that session's identities
-   are missing, that it cannot tell what that session changed. Then, before
-   anything is committed in either folder: where
-   the checkout of an active ticket that no run holds is on a branch that is
-   not the ticket's, the run names that branch and is refused, and goes no
-   further until the user has put it back; and where the framework keeps the
-   identities taken at the start of a session on such a ticket
-   (REQ-ALG-008), it compares, and where a file differs on which no yes was
-   given, the run asks the user (REQ-FLOW-006) and ends as waiting. Then,
-   where no identities from a session's start are kept, what is not yet
-   committed on main is committed.
+   are missing, that it cannot tell what that session changed.
+
+   Then, before anything is committed, the branch the folder is on is looked
+   at (REQ-FLOW-001). Where a ticket is active and the folder is not on its
+   branch, the run is refused and names both branches, but in two cases,
+   where the run takes the ticket's branch up and puts the folder on it. In a
+   clone, where the repository has the ticket's branch only as a remote
+   branch, the run makes the local branch from it, and takes up the branch
+   the ticket left in the same way; where the repository has no such branch
+   at all, the run is refused and says so. It never begins the ticket again
+   from main. And where the active ticket records no branch it left, as one
+   an earlier release pulled, the run puts the folder on the ticket's branch
+   and records there, in the ticket, the branch the folder was on as the one
+   it left; where the folder is on the ticket's own branch already, the run
+   is refused and says to put the folder on the branch the ticket left. Where
+   git refuses to put the folder on a branch, the run is refused and names
+   what git names.
+   Where the ticket's branch is checked out in another working tree, such as
+   a checkout an earlier release left, the refusal names that working tree
+   and gives the command that removes it. Where no ticket is active and the
+   folder is on a branch the framework made for a ticket, or on no branch, no
+   ticket is made active: the run is refused, and names the branch or says
+   that the folder is on none.
+
+   Then, in the folder, what a session left is told from what the user left
+   by the identities kept from that session's start and what its step writes
+   (REQ-ALG-008), and by nothing else. Where a run was cut off while its
+   session worked and that session's identities are missing, the identities
+   of the commit the folder is on stand in their place, with nothing counted
+   as what its step writes, and are kept as that session's: so each file not
+   committed is put to the user. Where the framework keeps such identities,
+   it compares, and where a file differs on which no yes was given, the run
+   asks the user (REQ-FLOW-006) and ends as waiting. Otherwise what is not
+   committed of what that step writes, and each file the user said yes to, is
+   committed as that step's result, and the identities are let go. Then what
+   is still not committed in the folder is the user's change by hand, and is
+   committed as that.
 2. `take_up` gives the ticket. None: the run is refused, and says which holds:
    a run already works on every active ticket (REQ-FLOW-001, "Hold"), the
    limit is reached, or there is nothing to build.
 3. The framework holds the ticket, pulls it if it lies in the backlog
    (REQ-FLOW-004), and takes main into its branch (REQ-FLOW-008).
-4. `next` gives the vector, in the ticket's checkout. None: go to step 6.
+4. `next` gives the vector, on the ticket's branch. None: go to step 6.
 5. One step is made on that vector (REQ-FLOW-005). Then step 4 again.
 6. The ticket is merged (REQ-FLOW-008), and the run ends with the work done:
    where `next` gives none, no vector that takes part is open, so `done` says
-   yes in the checkout.
+   yes on the ticket's branch.
 
 A run ends in exactly one of four ways:
 
-1. the work is done: the ticket is merged, and main is what its specification
-   says;
+1. the work is done: the ticket is merged into the branch it left, which the
+   run names, and that branch is what its specification says;
 2. it is waiting for the user's answer, or for the user's ruling on what
    changed while a session worked;
 3. it has stopped, and states the vector and the reason: a check that could
-   not be run, a vector that could not close, the ticket's checkout found on a
-   branch that is not the ticket's, a
-   file git could not merge, or a limit the user set;
+   not be run, a vector that could not close, the folder found on a branch
+   that is not the ticket's, a file git could not merge, git's refusal to
+   take main in or to merge after a step was made (REQ-FLOW-008), or a limit
+   the user set;
 4. it was refused before any step, and states why.
 
 Laws:
@@ -307,31 +375,54 @@ Acceptance:
 - A run started on the workspace scenario S1 leaves starts no session and is
   refused: there is nothing to build.
 - Scenarios S2, S3 and S14 end as they should.
-- The ticket's checkout is found on a branch that is not the ticket's: the
-  run names that branch, starts nothing and commits nothing. After the user
-  has put it back, the next run goes on.
+- While a ticket is active, the user puts the folder on a branch of their own
+  and commits there: a run and an answer are each refused, name both
+  branches, and start and commit nothing; `show` answers, and says the same.
+  After the user has put the folder back, the next run goes on, and the
+  ticket is merged into the branch it left, once, and into no other.
 - A run is killed while its session works: the next run says that it cannot
   tell what changed among the branches, tags and stash. Inside a larger
   repository, it also says that it cannot tell what changed outside the
   workspace's folder.
+- A run is killed while its session works, after the session has written
+  part of its asset and the user has changed a file the step does not write.
+  The next run commits neither as the user's change by hand: it asks the user
+  on the user's file alone, and after the user's yes commits both as that
+  step's result. With that session's identities removed, the next run asks
+  the user on both files, and commits neither as the user's change by hand.
+- In a clone of a workspace whose active ticket waits for the user's answer,
+  and which has the ticket's branch only as a remote branch, a run makes the
+  local branch from it, puts the folder on it and asks the same question. It
+  starts no session to induct the ticket and makes no branch from main.
+  Where the clone has no such branch at all, the run is refused and says so.
+- With the folder on no branch, a run is refused, says so, and makes no
+  ticket active.
+- A checkout an earlier release left holds the active ticket's branch: the
+  run is refused, names that checkout and gives the command that removes it.
+  After the user has removed it, the next run goes on.
 
-From: product definition, "Build" and "Resume"; intent, guard rail 1 and
-outcomes 1 and 4; the user, in tickets 261123-185201-a149 and
-261124-001024-40f8.
+From: product definition, "Build" and "Resume"; intent, guard rails 1 and 3
+and outcomes 1 and 4; the user, in tickets 261123-185201-a149,
+261124-001024-40f8 and 261124-091541-a64b.
 
 ### REQ-FLOW-004 A ticket
 
 A ticket is a work order: it says how the workspace is to be amended. The user
-writes one in their own words, as a file in the backlog, on main. The three
-ticket lanes are a board: backlog, active and done. The framework pulls from
+writes one in their own words, as a file in the backlog, in the folder
+(REQ-FLOW-001). The three ticket lanes are a board: backlog, active and
+done. The framework pulls from
 the backlog, and never chooses what is put there. A ticket that appears in a
 lane while a session works, other than by the product's command, is named to
 the user with what changed then (REQ-ALG-008), and is not taken up as the
 user's words until the user has ruled on it.
 
-1. **Pull.** The framework moves the ticket to the active lane on main, and
-   opens a branch for it, or takes up the branch it already has. All work on
-   the ticket is done in the checkout of that branch.
+1. **Pull.** The framework records in the ticket the branch the folder is on,
+   as the branch it leaves, moves the ticket to the active lane and commits
+   both on that branch, its main. It makes the ticket's branch from that
+   commit, or takes up the branch it already has, and puts the folder on it.
+   Where git refuses that, the run is refused and names what git names, as
+   REQ-FLOW-003 step 1 says. All work on the ticket is done in the
+   workspace's own folder, on that branch.
 2. **Induct.** The first vector for a ticket, which the graph declares, runs.
    Its session adds to the ticket the method's triage of the change and the
    term of graph functions that carries the work out (REQ-METHOD-006); or that
@@ -342,9 +433,9 @@ user's words until the user has ruled on it.
    its order, and no other (REQ-ALG-006). Where it reaches an induction entry
    of the term, the first vector runs for that entry's stretch alone, and the
    user confirms the term it writes in the entry's place (REQ-METHOD-006).
-5. **Merge.** When `done` says yes in the checkout, the ticket moves to the
-   done lane on its branch, and the branch is merged into main
-   (REQ-FLOW-008).
+5. **Merge.** When `done` says yes on the ticket's branch, the ticket moves to
+   the done lane on that branch, and the branch is merged into the branch it
+   left (REQ-FLOW-008).
 
 The simplest ticket skips steps 2 and 3: it names no change, so there is
 nothing to settle, and it is built by the method's default term
@@ -359,6 +450,8 @@ same name, and they sort by when the ticket was written.
 As the work goes on, the framework adds to the ticket, in its part
 (REQ-FLOW-001):
 
+- **The branch it left**: when it is pulled, the name of the branch the
+  folder is on, which is main for the ticket until it is merged.
 - **The checklist** of what has been delivered: a line each time the work of a
   vector that takes part is delivered, with the commit that holds it. A
   vector that declares a decision by the user is delivered when the user is
@@ -379,15 +472,17 @@ As the work goes on, the framework adds to the ticket, in its part
 
 Where what a line names is not yet committed, the framework commits it first;
 the files a ruling on what changed names are the exception: they are
-committed with the step, and those of the workspace's own folder on main when
-a run next starts (REQ-FLOW-001).
+committed with the step (REQ-FLOW-003, step 1).
 The ticket names each finding, each difference and what a session printed by
 its path, and holds none of them: the detail is in git. A session starts from
 the ticket. Its brief names the ticket, and the rulings in it as binding on
 the session (REQ-ALG-007).
 
-What the user may do on main, at any time. A run under way on the ticket
-learns of it when main is next taken in (REQ-FLOW-008):
+What the user may do, at any time. The user puts a ticket back or withdraws
+it on main: with the folder on the branch the ticket left, the user commits
+the move there. The user edits an active ticket in the folder, on its
+branch, or on main; a run under way on the ticket learns of an edit on main
+when main is next taken in (REQ-FLOW-008):
 
 - **Put a ticket back.** The user moves it to the backlog. It waits like any
   other. Its branch stays, and when it is pulled again the work goes on from
@@ -411,8 +506,9 @@ session makes is that session's work (REQ-METHOD-006).
 
 Before it starts a session bound to a stretch, the framework adds the binding
 to the checklist and commits it. The binding ends when the user is asked to
-confirm the term the session wrote, or when the framework takes the user's
-edit of the ticket in from main; the checklist shows each. A change to the
+confirm the term the session wrote, or when the framework commits the user's
+edit of the ticket from the folder (REQ-FLOW-003, step 1) or takes it in from
+main; the checklist shows each. A change to the
 ticket while the binding holds is that session's work, whether it returned,
 failed or its run was cut off, and so is the ticket as the user was then
 asked to confirm it. Any other change since the user's confirmation is the
@@ -459,10 +555,13 @@ Acceptance:
   a yes of the user: the run names the ticket and waits for the user's
   ruling. After the user's yes, that line is not read as the user's answer,
   and the user is asked at its vector when the run reaches it.
+- A ticket is pulled: it names the branch the folder was on as the branch it
+  left, and the folder is then on the ticket's branch, made from the commit
+  that moved the ticket to the active lane on that branch.
 
 From: product definition, "Ask" and the term "Ticket"; the user, in tickets
-261122-232152-1198, 261123-021212-4e94, 261123-100659-a0d5 and
-261124-001024-40f8.
+261122-232152-1198, 261123-021212-4e94, 261123-100659-a0d5,
+261124-001024-40f8 and 261124-091541-a64b.
 
 ### REQ-FLOW-005 A step
 
@@ -478,14 +577,15 @@ One attempt at one vector.
    no, a verdict says no, the user's answer says no, the ticket is `changed`,
    or an asset is `changed` and the vector declares no evaluation. An answer
    that is missing is not a lack: step 6 asks for it.
-2. A working session is started, in the ticket's checkout, with its `brief`.
+2. A working session is started in the workspace's own folder, on the
+   ticket's branch, with its `brief`.
    It is a new session, of the agent the settings file names for this vector.
    Where the vector's graph function is not a single session, its inner terms
    are run in its place: `next` is asked among them until none is open.
 3. When the session is over (below), however it ended, the framework looks
-   at the ticket's checkout: where it is on a branch that is not the
-   ticket's, the run names that branch and ends as stopped, and goes no
-   further on the ticket until the user has put it back. Then `trespass` is
+   at the branch the folder is on: where it is not the ticket's, the run
+   names both branches and ends as stopped, and goes no further on the ticket
+   until the user has put the folder back on it. Then `trespass` is
    asked. Where it returns any file, the run asks the user to rule on what
    changed (REQ-FLOW-006) and ends as waiting. The framework puts nothing
    back. The run also names what differs among the branches, tags and stash
@@ -494,8 +594,8 @@ One attempt at one vector.
 4. Where the vector declares an evaluation, its asset is there and every
    check of the assets it writes says yes, it is made in a new session, of
    the agent the settings file names for it, with its `brief`. Its verdict says yes, no, or that it cannot judge, with why in
-   its findings. When that session is over, the checkout is looked at and
-   `trespass` asked, as in step 3. Where `trespass` returns any file, the
+   its findings. When that session is over, the folder's branch is looked at
+   and `trespass` asked, as in step 3. Where `trespass` returns any file, the
    verdict is not read: after the user's ruling, the evaluation is made again
    by a new session. Otherwise the
    framework reads the verdict. A yes or a no it adds to the ticket as the
@@ -550,8 +650,9 @@ Laws:
   on it, starts no session on it and merges nothing: it reads no verdict, runs
   no check and does not commit what the step itself wrote.
 - Nothing passes from one session to the next except the workspace.
-- A session works in the ticket's checkout itself, reached by its URI, never
-  in a copy of it. The framework sets no limit on how a session reaches it.
+- A session works in the workspace's own folder, reached by its URI, never in
+  a copy of it or in a second folder. The framework sets no limit on how a
+  session reaches it.
 - A change leaves every asset it does not concern exactly as it was.
 - Files a session wrote in a step that did not close, or that was interrupted,
   stay as they are. The next attempt and the next run judge them as they stand.
@@ -598,7 +699,8 @@ Acceptance:
 
 From: product definition, the terms "Step", "Session" and "Evaluation", and
 "Change"; intent, guard rails 1, 2, 3 and 7; the user, in tickets
-261123-100659-a0d5, 261123-185201-a149 and 261124-001024-40f8.
+261123-100659-a0d5, 261123-185201-a149, 261124-001024-40f8 and
+261124-091541-a64b.
 
 ### REQ-FLOW-006 A question and its answer
 
@@ -611,7 +713,7 @@ From: product definition, the terms "Step", "Session" and "Evaluation", and
    it says that the node is new. It is given in the run's ending, and `stands` gives what is
    asked (REQ-ALG-012). No file holds it.
    The question on what changed while a session worked (REQ-ALG-008) names
-   each file by its path, with its folder and whether it was added, changed
+   each file by its path in the workspace, and whether it was added, changed
    or removed. It says that each changed while the session worked and that
    it may have been the session or the user, and never that the session
    changed it. It says what each answer means. A yes: each file that then
@@ -638,7 +740,8 @@ Laws:
 - The answer runs no check, and reads neither the event log nor any record
   but the ticket, the hold and the identities kept from a session's start.
   While a run holds the ticket (REQ-FLOW-001,
-  "Hold"), the answer is refused. It is refused too while a process the
+  "Hold"), the answer is refused, and so it is while the folder is not on
+  the ticket's branch (REQ-FLOW-001). It is refused too while a process the
   framework knows to be of a session on the ticket is alive, or one it cannot
   place: the answer looks as the start of a run does (REQ-FLOW-003, step 1),
   ends no process, and names each one it finds. Where no file differs on
@@ -647,7 +750,9 @@ Laws:
   the content the answer would stand for (REQ-ALG-004) differs now from that
   commit's, and says that a run asks again.
 - When that content changes, the answer no longer stands, and the user is
-  asked again.
+  asked again. So too where main, taken into the ticket's branch, changed a
+  file of that node since the answer, whatever the file then holds
+  (REQ-ALG-004).
 - An answer of no comes with the user's reason, and the brief of the next
   attempt names it.
 - A ruling binds as REQ-FLOW-004 says. It changes no resolution.
@@ -673,16 +778,15 @@ Acceptance:
   worked and that it may have been the session or the user, and waits for
   the user's ruling.
 - The user says yes to what changed and starts a run: the run commits each
-  file named, as it was at the yes, in the folder it is in, asks nothing more
-  on them, and judges or asks again on what rests on them, as after a change
-  by hand.
+  file named, as it was at the yes, with the step, asks nothing more on them,
+  and judges or asks again on what rests on them, as after a change by hand.
 - The user says no, puts one file back and leaves another as it is: the next
   run commits nothing on the ticket, names the other alone and waits again.
 
 From: product definition, the term "User" and the term "Ticket"; intent,
 purpose and guard rails 1, 2, 3 and 4; the user, in tickets 261120-9636,
-261123-021212-4e94, 261123-100659-a0d5, 261123-185201-a149 and
-261124-001024-40f8.
+261123-021212-4e94, 261123-100659-a0d5, 261123-185201-a149,
+261124-001024-40f8 and 261124-091541-a64b.
 
 ### REQ-FLOW-007 The event log
 
@@ -690,8 +794,9 @@ Each governed product has one event log, in the workspace. Every run adds to
 it, whichever ticket it works on. The framework adds an entry for:
 
 - set-up; a ticket written; the release recorded (REQ-FLOW-010);
-- a ticket pulled or merged; main taken into a branch, with the assets that
-  collided;
+- a ticket pulled, with the branch it left and its own; a ticket merged,
+  with the branch it was merged into; main taken into a ticket's branch, with
+  main's name and the assets that collided;
 - a run started, with the release in force, and how it ended;
 - a run cut off, which the next run on the ticket adds where it finds the
   hold the cut-off run left. A session that run started and that neither
@@ -754,29 +859,50 @@ Acceptance:
 
 From: intent, model and guard rails 5 and 6; product definition, "There is
 one event log" and "the log lacks an event or a detail"; the user, in tickets
-261123-021212-4e94, 261123-185201-a149 and 261124-001024-40f8.
+261123-021212-4e94, 261123-185201-a149, 261124-001024-40f8 and
+261124-091541-a64b.
 
 ### REQ-FLOW-008 Merging a ticket's work
 
-1. Main is taken into the ticket's branch at the start of each run on the
-   ticket, and again where main has moved by the time `done` says yes. Main
-   that has moved only outside the workspace's folder is not taken in
-   (REQ-FLOW-001). Where the ticket then no longer lies in the active lane,
-   the run ends as stopped and says so.
-2. When `done` says yes on a branch that holds all of main under the
-   workspace's folder, the ticket moves to the done lane on the branch, and
-   the branch is merged into main.
-3. Where git cannot merge a file by itself, the run ends as stopped and names
-   the file.
+Main is the branch the ticket left (REQ-FLOW-001).
+
+1. Main is taken into the ticket's branch, in the folder, at the start of
+   each run on the ticket, and again where main has moved by the time `done`
+   says yes, wherever in the repository it moved. Where the ticket then no
+   longer lies in the active lane, the run ends as stopped and says so.
+2. When `done` says yes on a branch that holds all of main, the ticket moves
+   to the done lane on the branch, and the branch is merged into main. Main
+   is then an ancestor of the branch, so the merged content is the branch's
+   own. The framework makes the merge commit from the branch's whole tree,
+   with main and the branch as its parents, moves main to it and puts the
+   folder on main, with git's `commit-tree`, `update-ref` and `symbolic-ref`
+   alone. No file is written and no file's time changes, and what the user
+   has uncommitted, staged or untracked is as it was.
+3. Where git cannot merge a file by itself as main is taken in, the run ends
+   as stopped and names the file. The user decides between the two, in the
+   folder.
+
+Where git refuses to take main in because the user has uncommitted or
+untracked work in a file main changed or added, the run names those files
+and takes nothing in. Where the branch the ticket left is checked out in
+another working tree of the repository when the ticket is to be merged, the
+run names that working tree and merges nothing. Either way the run is
+refused where it has made no step, and stops otherwise (REQ-FLOW-003).
 
 Laws:
 
 - Ticket files do not collide: each has a name of its own, and a branch moves
   no ticket but its own.
 - What a done ticket changed can be read from the history.
-- Inside a larger repository, a ticket's branch and its merge change no file
-  outside the workspace's folder: after the merge, each such file on main is
-  as main had it before.
+- A ticket is merged into the branch it left, and into no other.
+- The merge brings into main what was committed on the ticket's branch, and
+  nothing else: inside a larger repository, that is what was committed on it
+  anywhere in the repository (REQ-FLOW-001). The framework's other commits
+  take in files of the workspace's folder alone.
+- Where main, taken in, changed a file of a node since the user answered on
+  that node, the answer no longer stands (REQ-ALG-004), and the user is asked
+  again before the ticket is merged. The framework never decides which of two
+  colliding changes is right.
 
 Acceptance:
 
@@ -786,13 +912,27 @@ Acceptance:
   missing.
 - A ticket the user edits on main while it is being built is merged with the
   edit in it.
-- Inside a larger repository, a file outside the workspace's folder is
-  changed and committed on main while a ticket is active. The next run does
-  not take main into the ticket's branch, and after the merge that file is on
-  main as the user committed it.
+- Inside a larger repository, while a ticket is active, the user commits a
+  change to a file outside the workspace's folder on main, and to a second on
+  the ticket's branch. The next run takes main into the ticket's branch, and
+  after the merge both are on main as the user committed them.
+- The user says yes to the code. A commit on main then changes a file of the
+  code, and after main is taken in a working session writes that file back
+  as it was at the yes: the user is asked on the code again, and the ticket
+  is not merged before the user answers.
+- A ticket is merged: no file is written and no file's time changes, a file
+  the user left uncommitted, one staged and one untracked are as they were,
+  and the folder is on main.
+- When a ticket is to be merged, the branch it left is checked out in another
+  working tree: the run names that working tree, and main and both working
+  trees are as they were.
+- Main has changed a file outside the workspace's folder in which the user
+  has uncommitted work: the run names that file and takes nothing in, and the
+  file is as the user left it.
 
 From: product definition, "Each is built on a branch of its own and merged
-into main when its work is done"; the user, in ticket 261123-001543-eae1.
+into main when its work is done"; intent, guard rails 2 and 3; the user, in
+tickets 261123-001543-eae1 and 261124-091541-a64b.
 
 ### REQ-FLOW-009 Several tickets at once
 
@@ -838,7 +978,7 @@ the same form, and compared with the record in that form.
 - The user's command to record the release writes it from what is running,
   in place of the record there was. It changes nothing else and commits
   nothing: the next run commits it as the user's, with what else the user
-  left uncommitted on main.
+  left uncommitted in the folder (REQ-FLOW-003, step 1).
 - A run where no record is there, or where the record is not what is running,
   is refused first (REQ-FLOW-003, step 1). It says what is recorded, or that
   nothing is, and what is running, and names the command to record the
@@ -865,5 +1005,6 @@ Acceptance:
   installed from, and no run is refused for its release.
 
 From: the user, in ticket 261122-220203-6a87 and in the answer on its
-requirements; product definition, "Set up" and "it does not guard its own
-records against the user"; intent, guard rail 3.
+requirements, and in ticket 261124-091541-a64b; product definition, "Set up"
+and "it does not guard its own records against the user"; intent, guard
+rail 3.

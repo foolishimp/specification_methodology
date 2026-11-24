@@ -1,6 +1,6 @@
 /**
  * The sessions service: the framework starts a session with its brief, in the
- * ticket's checkout, and ends every process it knows to be of it at its
+ * workspace's folder, and ends every process it knows to be of it at its
  * return, when its time is over, and when the run receives a signal
  * (REQ-FLOW-001, "Start and end a session" and "Fail"; REQ-FLOW-003;
  * REQ-FLOW-005). The supervised child knows them by their parent, their group
@@ -12,7 +12,7 @@
  *
  * This module holds the command binding: the settings file names a command for
  * each agent, and the framework starts it through the supervised child (C12)
- * in the checkout, with the path of the brief. A session's end gives what it
+ * in the workspace's folder, with the path of the brief. A session's end gives what it
  * printed, whether it returned or failed. The stand-in agent of the
  * scenarios is a second layer of the same service (`stand_in.ts`).
  *
@@ -33,8 +33,8 @@ export type { Mark, Signal }
 export interface Call {
   readonly vector: string
   readonly kind: "work" | "evaluation"
-  /** The ticket's checkout, by its absolute path. */
-  readonly checkout: string
+  /** The workspace's folder, where the session works, by its absolute path. */
+  readonly folder: string
   readonly brief: Brief
   /** Where the brief is written, by its absolute path. */
   readonly briefPath: string
@@ -87,7 +87,7 @@ export const commandSessions: Layer.Layer<Sessions, never, ChildProcessSpawner.C
           // The brief's path goes where the command marks it, or last (H6).
           const [command = "", ...args] = withPath(call.agent.command, call.briefPath)
           const began = now().millis
-          const o = yield* supervise({ command, args, cwd: call.checkout, deadline: call.minutes * 60_000, merged: true, mark: call.mark }).pipe(
+          const o = yield* supervise({ command, args, cwd: call.folder, deadline: call.minutes * 60_000, merged: true, mark: call.mark }).pipe(
             Effect.provideContext(context)
           )
           const seconds = (now().millis - began) / 1000

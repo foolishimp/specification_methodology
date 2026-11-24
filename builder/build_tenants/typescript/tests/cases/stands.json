@@ -1201,7 +1201,7 @@
               "inducted": true,
               "ruling": {
                 "vector": "write-build",
-                "question": "While the session on write-build worked, these files changed outside what its step writes. Each changed while the session worked; it may have been the session or you:\n- scratch/notes.txt (added, in the ticket's checkout)"
+                "question": "While the session on write-build worked, these files changed outside what its step writes. Each changed while the session worked; it may have been the session or you:\n- scratch/notes.txt (added, in the workspace's folder)"
               }
             }
           }
@@ -1221,7 +1221,7 @@
             "waits": {
               "on": "ruling",
               "vector": "write-build",
-              "question": "While the session on write-build worked, these files changed outside what its step writes. Each changed while the session worked; it may have been the session or you:\n- scratch/notes.txt (added, in the ticket's checkout)",
+              "question": "While the session on write-build worked, these files changed outside what its step writes. Each changed while the session worked; it may have been the session or you:\n- scratch/notes.txt (added, in the workspace's folder)",
               "from": "kept"
             },
             "changed": [
@@ -1258,7 +1258,7 @@
         "REQ-ALG-012 acceptance 6"
       ],
       "in": "show_runs_no_check.scenario.test.ts",
-      "says": "A run ends waiting for the user's answer, and the code in the ticket's checkout is then deleted: show gives that the ticket waits for the user's answer on that vector, as the ticket shows, with when the question was asked."
+      "says": "A run ends waiting for the user's answer, and the code in the workspace's folder is then deleted: show gives that the ticket waits for the user's answer on that vector, as the ticket shows, with when the question was asked."
     },
     {
       "covers": [
@@ -1274,6 +1274,20 @@
       ],
       "says": "With the event log deleted after a run ends waiting for the user's answer, show gives the question from the ticket and says the log was not found.",
       "in": "one_log.scenario.test.ts"
+    },
+    {
+      "covers": [
+        "REQ-ALG-012 acceptance 10"
+      ],
+      "in": "one_folder_cases.scenario.test.ts",
+      "says": "After show, every file under the framework's local folder, git's index and git's store are as they were."
+    },
+    {
+      "covers": [
+        "REQ-ALG-012 acceptance 11"
+      ],
+      "in": "one_folder.scenario.test.ts",
+      "says": "With a ticket active and the folder on another branch, show answers, names both branches, and says a run and an answer are refused until the folder is back on the ticket's branch."
     }
   ]
 }

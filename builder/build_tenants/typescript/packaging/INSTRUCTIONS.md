@@ -67,26 +67,32 @@ method release, and writes:
 
 Where the folder lies below the top of a larger git repository, set-up says so
 and names that repository by its top folder. The workspace is still the one
-folder. Everything the framework does for the product concerns only files under
-it: each file it writes, each commit and merge it makes and each identity it
-reads. It leaves every other file of the repository as it is, and what you have
-not committed or have staged elsewhere in it, and changes none of the
-repository's other branches.
+folder. Each file the framework writes, each commit it makes but a ticket's
+merges, and each identity it reads concern only files under it. A ticket's
+merges are the two below: main taken into the ticket's branch, and the
+ticket's branch merged into main. Each carries whatever was committed on its
+branch anywhere in the repository. It leaves every other file of the
+repository as it is, and what you have not committed or have staged elsewhere
+in it, and changes none of the repository's other branches.
 
-- Main is the branch the repository's own folder has checked out, whatever its
-  name. A ticket's branch is a branch of the repository, made from main and
-  merged into it.
-- A ticket's checkout, under `.stdo-builder/local/checkouts/<ticket>/`, holds
-  the folder alone, at its place from the repository's top: for a folder
-  `apps/product`, the ticket's workspace is
-  `.stdo-builder/local/checkouts/<ticket>/apps/product/`. The agent works there.
-- Where main has moved only outside the folder, nothing is taken into the
-  ticket's branch, and it is no change to the product.
-- A file you commit outside the folder on a ticket's branch stays on that
-  branch: the merge into main takes the folder alone, and outside it main keeps
-  its own files.
-- Git keeps the history, the branches and the record of each checkout where it
-  keeps them for the whole repository.
+- A repository has one folder checked out on one branch. While a ticket is
+  active, the repository is on the ticket's branch, so a commit of yours
+  anywhere in it, inside the folder or outside, goes on that branch, and
+  reaches main when the ticket is merged: the merge carries the branch's whole
+  tree. Main that moved outside the folder is taken into the ticket's branch
+  too.
+- Two products in one repository share that one checked-out branch: while the
+  repository is on a ticket's branch of one, a run of the other is refused,
+  naming that branch, until the repository is back on a branch of its own.
+- Main changes a file outside the folder in which you have work not committed:
+  main is not taken in, and the run names the file. Commit it or put it
+  aside, then start a run again.
+- A merge of your own under way in the repository when a run starts stays
+  yours: the run commits only what you changed in the folder, and leaves the
+  merge for you to commit. The one merge a run completes is main taken into
+  the ticket's branch, once you have resolved what git could not merge.
+- Git keeps the history and the branches where it keeps them for the whole
+  repository.
 - It needs git 2.38 or later.
 
 Where the repository ignores the folder, set-up is refused and changes nothing:
@@ -126,7 +132,7 @@ A run works on one ticket and goes on without you until it ends, in one of
 four ways, which it tells you in plain words with what you can do next:
 
 - done: the ticket lies in `.ai-workspace/tickets/completed/` and its branch
-  is merged into main;
+  is merged into the branch it left, which the run names;
 - waiting for your answer, or for your ruling on what changed while a
   session worked;
 - stopped: it names the step and why;
@@ -135,8 +141,8 @@ four ways, which it tells you in plain words with what you can do next:
   Builder is recorded as the one that builds the product.
 
 Where a session failed in the run, the run names where what it printed is
-kept: a file for each session, under `.stdo-builder/local/printed/` in the
-ticket's checkout, which that session's entry in the event log names.
+kept: a file for each session, under `.stdo-builder/local/printed/`, which
+that session's entry in the event log names.
 
 A session is every process the agent's start leads to. The framework knows a
 process to be of the session by its parent, by its process group, or by a
@@ -150,8 +156,9 @@ and exits with 130, 143 or 129.
 
 The system does not show the environment of its own programs, a shell among
 them. A process that has left its parent, is in no group with a process of
-the session, shows no environment, and works in the ticket's checkout is one
-the framework cannot place: it does not end it, and names it by its number,
+the session, shows no environment, and works in the workspace's folder is one
+the framework cannot place: a job of your own started there is one. It does
+not end it, and names it by its number,
 when it started and its command. Where such a process is there, or one of the
 session's is still alive after the run has tried to end it, or the run cannot
 read the process table (`ps`), the session is not over: the run commits,
@@ -167,34 +174,58 @@ session's workspace or a folder inside it, is refused and changes nothing:
 the framework runs that workspace's commands itself. On any other workspace
 the commands work as ever.
 
-All work on a ticket is done on a branch of its own, `stdo/<ticket>`, in a
-checkout at `.stdo-builder/local/checkouts/<ticket>/`. Open that folder to see
-the work while it is under way. Only one run works on a ticket at a time. Keep
-the checkout on its branch: where it is on another, the run stops or is
-refused, names it, and commits, judges and starts nothing on the ticket until
-you put it back.
+### One folder, a branch for each ticket
+
+All work on a ticket is done in the workspace's own folder, on a branch of its
+own, `stdo/<ticket>`. When a run pulls a ticket, the ticket records the branch
+the folder was on as the branch it left, `- framework: left <branch>`; that
+branch is main for the ticket until it is merged into it, and into no other.
+The run makes the ticket's branch there and puts the folder on it. Only one
+run works on a ticket at a time.
+
+The cost of one folder: while a ticket is active, the folder is on its branch.
+What you change by hand there, and commit, is on the ticket's branch and
+reaches main when the ticket is merged. To change main itself, put the folder
+on main (`git switch main`), commit, and put it back (`git switch
+stdo/<ticket>`): the next run takes main in. While the folder is on another
+branch, a run, an answer, `ticket` and `record-release` are refused, naming
+both branches; `show` still answers and says so. A run on a folder on no
+branch, or on a ticket's branch with no ticket active, is refused.
+
+A clone that has the ticket's branch only as a remote branch: the run makes
+the local branch from it, and the branch the ticket left in the same way, and
+goes on with the ticket; it never begins it again from main.
+
+Where the ticket's branch is checked out in another working tree — a working
+tree is a folder in which git has checked out a branch, such as a checkout an
+earlier release left under `.stdo-builder/local/checkouts/` — git will not put
+the folder on it, and the run is refused and names that working tree. Remove it
+with `git worktree remove <path>` (add `--force` where it holds work you do
+not want). The merge is refused in the same way while the branch the ticket
+left is checked out in another working tree. A done ticket's branch is no
+longer needed; remove it with `git branch -d stdo/<ticket>`.
 
 ### What changed while a session worked
 
-When a session is over, the run compares every file git does not ignore, in
-the ticket's checkout and in the workspace's own folder, with what was there
-when the session started. Where a file differs that the step does not write,
+When a session is over, the run compares every file git does not ignore in
+the workspace's folder with what was there when the session started. Where a file differs that the step does not write,
 and the framework did not write, the run judges and commits nothing of the
 step: it waits, and asks you to rule. The question names each file by its path
-from the workspace's folder, with whether it was added, changed or removed and
-in which folder. It may have been the session or you; the framework cannot
+from the workspace's folder, with whether it was added, changed or removed. It may have been the session or you; the framework cannot
 tell which. A yes: each file named stands as it then is, the framework commits
 it with the step, and whatever rests on it is judged or accepted again. A no:
 put back what is not to stand. The framework puts nothing back in either case.
 The next run compares again and asks again while a file differs that you gave
 no yes to, or that changed after your yes.
 
-What you change by hand in the workspace's own folder and leave uncommitted,
-a run commits on main as your change when it starts. Where the identities
-from a session's start are kept, it compares first, and commits nothing in
-either folder until you have ruled; the files you said yes to it then
-commits, those of the ticket's checkout with the step and those of the
-workspace's own folder on main.
+What you change by hand in the folder and leave uncommitted, a run commits as
+your change, on the branch the folder is on, when it starts. Where the
+identities from a session's start are kept, it compares first, and commits
+nothing until you have ruled; then it commits what the step writes and the
+files you said yes to as the step's result, and the rest as your change by
+hand. Where a run was cut off while its session worked and those identities
+are missing, the commit the folder is on stands in for them, with nothing
+counted as what the step writes: each file not committed is put to you.
 
 The run also notes the repository's branches, tags and stash, but the
 ticket's own branch, before and after each session; and, inside a larger
@@ -282,7 +313,8 @@ what is running. Only a run is refused; the other commands work as before.
 To have the release you now run build the product, for example after you
 install a new one, give this command with it. It writes that release in place
 of the one recorded, changes nothing else, and commits nothing: the next run
-commits it as your change on main. You may also edit the record by hand; it is
+commits it as your change by hand, on the branch the folder is on. You may
+also edit the record by hand; it is
 read as it stands.
 
 ## When a run stops
@@ -293,11 +325,11 @@ read as it stands.
   the checks that did not pass and where what they found is kept. Change what
   needs changing, by hand or by editing the ticket to give direction, and
   start a run again. Nothing is undone for you, and nothing is put back.
-- The ticket's checkout was found on a branch that is not the ticket's
-  after a session: the run names that branch and stops, and nothing of the
-  step is judged or committed. A run started while the checkout is on such a
-  branch is refused, naming it. Put the checkout back on the ticket's branch
-  and start a run again.
+- The folder was found on a branch that is not the ticket's after a session:
+  the run names that branch and stops, and nothing of the step is judged or
+  committed. A run started while the folder is on such a branch is refused,
+  naming both. Put the folder back on the ticket's branch, `git switch
+  stdo/<ticket>`, and start a run again.
 
 A file that changed while a session worked, outside what its step writes,
 does not stop a run: the run waits for your ruling on it, as above.
@@ -305,7 +337,9 @@ does not stop a run: the run waits for your ruling on it, as above.
   and start a run again.
 
 To withdraw a ticket, delete its file on main. To put one back, move it to the
-backlog. To change what you asked, edit the ticket on main; to change its
+backlog. The commits on a withdrawn or put-back ticket's branch stay on that
+branch, and the framework brings none of them to main; bring what you want
+of them to main with git. To change what you asked, edit the ticket on main; to change its
 steps, edit them in the ticket's file that the question names. Either change
 is yours, and you are asked to confirm the whole ticket again. Where the
 ticket no longer passes the induction's checks, its steps among them, the
@@ -369,7 +403,7 @@ stdo-builder run <workspace> --stand-in <fixtures>
 The fixtures folder holds, for each step and kind of session
 (`work` or `evaluation`), a folder `<fixtures>/<step>/<kind>/` with:
 
-- `files/...`: files written into the ticket's checkout at the same paths;
+- `files/...`: files written into the workspace's folder at the same paths;
 - `append`: text added to the end of the file the step writes (for the
   induction, the ticket);
 - `seconds`: how long the session goes on after writing;

@@ -1,15 +1,16 @@
 /**
  * `trespass`: what changed while a session worked, outside what its step
  * writes (D226). The identities of every file git does not ignore are taken
- * at the session's start, in the ticket's checkout and in the workspace's own
- * folder, and again when it is over; each file whose identity differs, but
- * those the step writes, is returned with its folder and whether it was
- * added, changed or removed. Of the branch's ticket each part is compared
+ * at the session's start, in the workspace's folder, where the session works,
+ * and again when it is over; each file whose identity differs, but those the
+ * step writes, is returned with whether it was added, changed or removed. Of the branch's ticket each part is compared
  * apart: the user's words, the triage and the term, and the framework's part.
  * What the framework itself wrote in that time is not returned, a ticket the
  * user writes with the product's command among it; nor a file the user said
  * yes to, where its identity is the one it had at the yes. Where the
- * identities from the start are missing, it says so and returns nothing.
+ * identities of the commit the folder is on stood in for missing ones, nothing
+ * counts as what the step writes (D241). Where the identities from the start
+ * are missing, it says so and returns nothing.
  *
  * @uses C2 C1 C5 C6 H1
  * @is REQ-ALG-008
@@ -35,13 +36,9 @@ export interface FrameworkPlaces {
   readonly lanes: readonly string[]
 }
 
-/** The folder a file lies in: the ticket's checkout, where the session works, or the workspace's own folder. */
-export type Folder = "checkout" | "main"
-
-/** One file that changed while a session worked. */
+/** One file that changed while a session worked, by its path in the workspace. */
 export interface Changed {
   readonly path: string
-  readonly folder: Folder
   readonly how: "added" | "changed" | "removed"
 }
 
@@ -52,24 +49,23 @@ export interface Session {
   readonly places: FrameworkPlaces
   /** The path of the branch's ticket, where there is one. */
   readonly ticket?: string
+  /** The identities of the commit the folder is on stood in for the missing ones: nothing counts as what the step writes (D241). */
+  readonly stood?: true
   /**
    * The identity at the session's start and now of each file that differs in
-   * the ticket's checkout, by path (C1); the parts of the branch's ticket under
-   * `<ticket>#words`, `<ticket>#triage` and `<ticket>#framework`. None where
-   * the identities from the start are missing.
+   * the workspace's folder, by path (C1); the parts of the branch's ticket
+   * under `<ticket>#words`, `<ticket>#triage` and `<ticket>#framework`. None
+   * where the identities from the start are missing.
    */
   readonly start?: IdentityMap
   readonly end?: IdentityMap
-  /** The same, in the workspace's own folder, where it is not the checkout. */
-  readonly mainStart?: IdentityMap
-  readonly mainEnd?: IdentityMap
-  /** Files the framework itself wrote in that time, by `<folder>:<path>`, with the identity it left (D227). */
+  /** Files the framework itself wrote in that time, by path, with the identity it left (D227). */
   readonly framework?: IdentityMap
-  /** Files the user said yes to, by `<folder>:<path>`, with the identity each had at the yes (REQ-FLOW-006). */
+  /** Files the user said yes to, by path, with the identity each had at the yes, where the ticket and the framework's record agree (REQ-FLOW-006). */
   readonly yes?: IdentityMap
 }
 
-/** The file at the top of the checkout where what a build leaves is listed for git to ignore. A working session may write it (D99). */
+/** The file at the top of the workspace's folder where what a build leaves is listed for git to ignore. A working session may write it (D99). */
 const TOP_IGNORE = ".gitignore"
 
 /** The keys of the parts of the branch's ticket, beside its path (D202, D226). */
@@ -78,7 +74,7 @@ export const WORDS = "#words"
 export const TRIAGE = "#triage"
 
 /**
- * What a step writes, in the ticket's checkout (REQ-ALG-008): for a working
+ * What a step writes, in the workspace's folder (REQ-ALG-008): for a working
  * session the nodes its vector writes and the top `.gitignore`, and for the
  * first vector's session the triage and the term of the branch's ticket; for
  * an evaluating session its findings and its verdict, and nothing else.
@@ -97,13 +93,13 @@ export function apart(graph: WellFormed, places: FrameworkPlaces): readonly stri
   return [places.folder, ...vectorsOf(graph.graph, graph.registry).flatMap((v) => (v.evaluation === undefined ? [] : [v.evaluation.findings, v.evaluation.verdict]))]
 }
 
-/** The files of one folder whose identity differs, as added, changed or removed (C2). */
-const differing = (start: IdentityMap, end: IdentityMap, folder: Folder): readonly Changed[] => {
+/** The files whose identity differs, as added, changed or removed (C2). */
+const differing = (start: IdentityMap, end: IdentityMap): readonly Changed[] => {
   const d = difference(start, end)
   return [
-    ...d.added.map((path) => ({ path, folder, how: "added" as const })),
-    ...d.changed.map((path) => ({ path, folder, how: "changed" as const })),
-    ...d.removed.map((path) => ({ path, folder, how: "removed" as const }))
+    ...d.added.map((path) => ({ path, how: "added" as const })),
+    ...d.changed.map((path) => ({ path, how: "changed" as const })),
+    ...d.removed.map((path) => ({ path, how: "removed" as const }))
   ]
 }
 
@@ -115,20 +111,17 @@ const differing = (start: IdentityMap, end: IdentityMap, folder: Folder): readon
  */
 export function trespass(s: Session): readonly Changed[] | "missing" {
   if (s.start === undefined || s.end === undefined) return "missing"
-  const free = writes(s.graph, s.vector, s.kind, s.ticket)
-  const left = (folder: Folder, path: string, now: string | undefined): boolean => {
-    const key = `${folder}:${path}`
-    return (now !== undefined && s.framework?.get(key) === now) || s.yes?.get(key) === (now ?? "")
-  }
-  const inCheckout = differing(s.start, s.end, "checkout").filter((c) => {
+  const free = s.stood === true ? [] : writes(s.graph, s.vector, s.kind, s.ticket)
+  const left = (path: string, now: string | undefined): boolean =>
+    (now !== undefined && s.framework?.get(path) === now) || s.yes?.get(path) === (now ?? "")
+  const inFolder = differing(s.start, s.end).filter((c) => {
     // The ticket's whole file is compared by its parts (D202, D226).
     if (s.ticket !== undefined && c.path === s.ticket && s.start?.has(`${s.ticket}${PART}`) === true) return false
     if (free.some((place) => covers(place, c.path) || place === c.path)) return false
-    return !left("checkout", c.path, s.end?.get(c.path))
+    return !left(c.path, s.end?.get(c.path))
   })
-  const ticketPart = s.ticket === undefined ? [] : inCheckout.filter((c) => c.path.startsWith(`${s.ticket}#`))
-  const files = inCheckout.filter((c) => s.ticket === undefined || !c.path.startsWith(`${s.ticket}#`))
-  const ticket: readonly Changed[] = ticketPart.length === 0 || s.ticket === undefined ? [] : [{ path: s.ticket, folder: "checkout", how: "changed" }]
-  const onMain = differing(s.mainStart ?? new Map(), s.mainEnd ?? new Map(), "main").filter((c) => !left("main", c.path, s.mainEnd?.get(c.path)))
-  return [...ticket, ...files, ...onMain]
+  const ticketPart = s.ticket === undefined ? [] : inFolder.filter((c) => c.path.startsWith(`${s.ticket}#`))
+  const files = inFolder.filter((c) => s.ticket === undefined || !c.path.startsWith(`${s.ticket}#`))
+  const ticket: readonly Changed[] = ticketPart.length === 0 || s.ticket === undefined ? [] : [{ path: s.ticket, how: "changed" }]
+  return [...ticket, ...files]
 }

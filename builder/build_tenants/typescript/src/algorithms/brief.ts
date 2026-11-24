@@ -162,6 +162,8 @@ export interface OnMain {
   readonly name: string
   readonly paths: readonly string[]
   readonly commit?: string
+  /** Each commit on the ticket's branch that holds the user's change by hand at the node, oldest first (D244). */
+  readonly byHand?: readonly string[]
 }
 
 export interface EvaluationBrief extends Shared {
@@ -293,7 +295,10 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
       ...(ticket === undefined ? {} : { ticket: assetOf(TICKET), ...(ticket.ruled === true ? { ruled: true as const } : {}) }),
       write: free,
       judge: judged.map((name) => assetOf(name)),
-      ...(snapshot.main === undefined ? {} : { main: judged.map((name): OnMain => ({ name, paths: paths.get(name) ?? [], ...(snapshot.main?.holds.includes(name) === true ? { commit: snapshot.main.commit } : {}) })) }),
+      ...(snapshot.main === undefined ? {} : { main: judged.map((name): OnMain => {
+        const byHand = snapshot.main?.byHand?.get(name) ?? []
+        return { name, paths: paths.get(name) ?? [], ...(snapshot.main?.holds.includes(name) === true ? { commit: snapshot.main.commit } : {}), ...(byHand.length === 0 ? {} : { byHand }) }
+      }) }),
       against: against(graph, vector).map((name) => assetOf(name)),
       stands: judged.map(standOf),
       findings: evaluation.findings,
@@ -344,12 +349,19 @@ export const UNCHANGED = {
   evaluation: "- unchanged: a line changed since the content last accepted, as main holds it (below), that the ticket's work and the findings do not require is a ground for no; the findings name each such line by its path and line, and copy none of it."
 } as const
 
-/** A node judged as main holds it, in one line: the commands that give the lines the branch changed from it, or that every line of it is the ticket's work (D208). */
+/**
+ * A node judged as main holds it, in one line: the commands that give the lines the branch changed from it, or that every line of it is the
+ * ticket's work (D208); and each commit on the branch that holds the user's change by hand there, whose lines are the user's (D244).
+ */
 const onMain = (m: OnMain): string => {
   const at = m.paths.map(shown).join(" ")
+  const commits = m.byHand ?? []
+  const byHand = commits.length === 0
+    ? ""
+    : ` The user's change by hand, made in the folder while the ticket is active, is committed on the branch in ${commits.length === 1 ? "the commit" : "the commits"} ${listed([...commits])} (\`git show ${commits.join(" ")} -- ${at}\`): the lines ${commits.length === 1 ? "it" : "they"} changed are the user's, not the ticket's work.`
   return m.commit === undefined
-    ? `- as main holds it, ${m.name}: main holds none of it, so every line of it is judged as the ticket's work.`
-    : `- as main holds it, ${m.name}: the content last accepted, with what the user changed there by hand, is under the commit ${m.commit}; the lines the branch changed from it: \`git diff ${m.commit} -- ${at}\`, with each file git does not yet hold, every line of which the branch added: \`git ls-files --others --exclude-standard -- ${at}\`.`
+    ? `- as main holds it, ${m.name}: main holds none of it, so every line of it is judged as the ticket's work${commits.length === 0 ? "" : ", but for the user's"}.${byHand}`
+    : `- as main holds it, ${m.name}: the content last accepted, with what the user changed there by hand, is under the commit ${m.commit}; the lines the branch changed from it: \`git diff ${m.commit} -- ${at}\`, with each file git does not yet hold, every line of which the branch added: \`git ls-files --others --exclude-standard -- ${at}\`.${byHand}`
 }
 
 /** What every working packet says the work is, and every evaluating packet what is judged: the gap, whose one form the lines "as it stands" give (D177). */

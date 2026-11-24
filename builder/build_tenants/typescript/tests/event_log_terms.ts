@@ -95,8 +95,9 @@ const takeIn = seq(any(COMMIT), "main taken in")
 const build = seq(maybe(COMMIT), either(seq(takeIn, any(takeIn), maybe(last)), maybe(COMMIT)))
 // pull    = [ "commit made" ] "ticket pulled"
 const pull = seq(maybe(COMMIT), "ticket pulled")
-// run     = "run started" { "session processes ended" } [ "run cut off" ] [ "user asked" ] [ "commit made" ] [ "commit made" ] [ "run cut off" ] [ pull ] [ build ] "run ended"
-export const RUN = seq("run started", any("session processes ended"), maybe("run cut off"), maybe("user asked"), maybe(COMMIT), maybe(COMMIT), maybe("run cut off"), maybe(pull), maybe(build), "run ended")
+// run     = "run started" { "session processes ended" } [ "run cut off" ] [ "commit made" ] [ "user asked" ]
+//           [ "commit made" ] [ "commit made" ] [ "commit made" ] [ "run cut off" ] [ pull ] [ build ] "run ended"
+export const RUN = seq("run started", any("session processes ended"), maybe("run cut off"), maybe(COMMIT), maybe("user asked"), maybe(COMMIT), maybe(COMMIT), maybe(COMMIT), maybe("run cut off"), maybe(pull), maybe(build), "run ended")
 
 // session = "session started" [ "session processes ended" ] ( "session returned" | "session failed" )
 const session = seq("session started", maybe("session processes ended"), either("session returned", "session failed"))

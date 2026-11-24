@@ -47,13 +47,13 @@ describe("S14 case 1: the script runs longer than its time", () => {
     expect(stopped).toBeGreaterThan(-1)
     expect(log[stopped]?.processes).toBeGreaterThanOrEqual(2)
     expect(log[stopped + 1]?.event).toBe("session failed")
-    expect(Math.max(...(strayLines(ws.checkout(ticket)).get(1) ?? []))).toBeLessThanOrEqual(Date.parse(log[stopped]?.at ?? ""))
+    expect(Math.max(...(strayLines(ws.path()).get(1) ?? []))).toBeLessThanOrEqual(Date.parse(log[stopped]?.at ?? ""))
   })
 
-  it("the run goes on past the session: it names what the further process wrote into the ticket's checkout, and judges and commits nothing of the step before the user has ruled (S14)", () => {
+  it("the run goes on past the session: it names what the further process wrote into the workspace's folder, and judges and commits nothing of the step before the user has ruled (S14)", () => {
     expect(ran.code, ran.out).toBe(0)
     expect(ran.out).toContain("waits for your ruling on what changed while the session on induct-ticket worked")
-    expect(ran.out).toContain(`checkouts/${ticket}/stray.txt (added, in the ticket's checkout)`)
+    expect(ran.out).toContain(`stray.txt (added)`)
     expect(log.some((e) => e.event === "check run" || e.event === "verdict read")).toBe(false)
     expect(log.some((e) => e.event === "commit made" && String(e.why).startsWith("the result of the step"))).toBe(false)
   })

@@ -1,6 +1,6 @@
 /**
- * The event log of a governed product (REQ-FLOW-007): one log, in the main
- * checkout's local folder, added to by every run whichever ticket it works on.
+ * The event log of a governed product (REQ-FLOW-007): one log, in the
+ * workspace's local folder, added to by every run whichever ticket it works on.
  * Each entry names nodes, vectors, checks and files by name, path or content
  * identity and holds no content of an asset. Every entry a run adds names the
  * run by its id. The framework takes no decision from it; a run only adds to

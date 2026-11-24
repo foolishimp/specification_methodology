@@ -4,7 +4,7 @@
  * acceptance 1). No flow changes when it is used. Its fixed files are given to
  * it as a folder, which holds, for a vector and a kind of session:
  *
- * - `<vector>/<kind>/files/...`: files written into the checkout at the same
+ * - `<vector>/<kind>/files/...`: files written into the workspace's folder at the same
  *   paths;
  * - `<vector>/<kind>/append`: text added to the end of the file the brief names
  *   to produce (for the first vector, the ticket);
@@ -61,13 +61,13 @@ export const standInSessions = (fixtures: string): Layer.Layer<Sessions, never, 
             if (yield* fs.exists(files)) {
               for (const path of byName(yield* fs.readDirectory(files, { recursive: true }))) {
                 if ((yield* fs.stat(`${files}/${path}`)).type !== "File") continue
-                const to = `${call.checkout}/${path}`
+                const to = `${call.folder}/${path}`
                 yield* fs.makeDirectory(folderOf(to), { recursive: true })
                 yield* fs.writeFile(to, yield* fs.readFile(`${files}/${path}`))
               }
             }
             if ((yield* fs.exists(`${here}/append`)) && call.brief.kind === "work") {
-              yield* fs.writeFileString(`${call.checkout}/${call.brief.produce[0]?.place ?? ""}`, yield* fs.readFileString(`${here}/append`), { flag: "a" })
+              yield* fs.writeFileString(`${call.folder}/${call.brief.produce[0]?.place ?? ""}`, yield* fs.readFileString(`${here}/append`), { flag: "a" })
             }
             if (yield* fs.exists(`${here}/seconds`)) yield* Effect.sleep(Number((yield* fs.readFileString(`${here}/seconds`)).trim()) * 1000)
             // A gate: the session returns only once the file the gate names is there, so a driver can act while it is at work.

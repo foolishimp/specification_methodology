@@ -46,14 +46,14 @@ Acceptance:
 - A small application that holds the library and nothing else of the product
   sets a product up and starts a run.
 - A session the framework started gives each command on the workspace it
-  works for and on its own checkout: each is refused, says why and changes
+  works for and on a folder inside it: each is refused, says why and changes
   nothing.
 - The product's own tests, which start the product on workspaces of their
   own, pass when they are run from inside a session that builds this product.
 
 From: product definition, "The product is one library, and it can be instanced
-in four ways"; intent, guard rail 1 and outcome 5; the user, in ticket
-261123-185201-a149.
+in four ways"; intent, guard rail 1 and outcome 5; the user, in tickets
+261123-185201-a149 and 261124-091541-a64b.
 
 ### REQ-INTERFACE-002 A workspace is named by a URI
 
@@ -85,8 +85,15 @@ say what a run commits as the user's own change; that what changed while a
 session worked, outside what its step writes, is named to the user, and the
 run waits for the user's ruling before it judges or commits anything of the
 step; what a yes and a no then mean (REQ-FLOW-006); and when a run stops. They
-say that a command given from inside a session the framework started, on its
-workspace, is refused (REQ-INTERFACE-001). They say where the user reads a
+say, in plain words, that a ticket is built in the workspace's own folder on
+a branch of its own, and what that costs the user, as REQ-FLOW-001 states it:
+what is committed in the folder while a ticket is active, two products in one
+repository, and the refusal while the folder is on another branch. They say
+how the user removes, with git's own commands, a checkout an earlier release
+left and a done ticket's branch, and that a job of the user's own may be
+named as a process the framework cannot place (REQ-FLOW-001). They say that a
+command given from inside a session the framework started, on its workspace,
+is refused (REQ-INTERFACE-001). They say where the user reads a
 question: in the run's ending, and in what `show`
 gives. They say what the ticket holds as the work goes on, and which part of
 it is the framework's (REQ-FLOW-004). They assume no knowledge of the
@@ -134,7 +141,8 @@ Acceptance:
 
 From: goals, "First build"; intent, outcome 5; the user, in tickets
 261123-001543-eae1, 261123-021212-4e94, 261123-054924-2092,
-261123-185201-a149, 261124-001024-40f8 and 261124-055459-1851.
+261123-185201-a149, 261124-001024-40f8, 261124-055459-1851 and
+261124-091541-a64b.
 
 ### REQ-INTERFACE-004 The product is released as its sibling products are
 

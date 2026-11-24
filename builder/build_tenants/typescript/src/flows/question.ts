@@ -8,7 +8,8 @@
  *
  * The command is the term `answer` of the calculus page (section 5): `open`,
  * main judged `well_formed`, a no with no reason refused, the ticket active
- * and its checkout there, and the answer written while the ticket is held.
+ * and the folder on its branch, and the answer written while the ticket is
+ * held.
  *
  * The answer is added at each node the vector writes that the user's yes
  * accepts, for that node, what it declares of itself and the nodes it depends
@@ -28,6 +29,7 @@ import { awaiting, lineText, type Snapshot, type TicketLine } from "../algorithm
 import type { Changed } from "../algorithms/trespass.js"
 import type { Here } from "./gather.js"
 import type { Started } from "./changed.js"
+import { elsewhere, mainOf, placedOf as branchesOf } from "./branch.js"
 import { keptAt, listed } from "../algorithms/brief.js"
 import { identitiesAt, recordsOf, shownTerm, since } from "../algorithms/passes.js"
 import { placedOf, type Reason } from "../algorithms/well_formed.js"
@@ -38,7 +40,7 @@ import { committed, committedText } from "./commit.js"
 import { note } from "./events.js"
 import { givenOn, hereOf, onCommit } from "./gather.js"
 import { cannotTell, compare, keptFor, noteRuling, settle, yesOn } from "./changed.js"
-import { addLines, at, boardOf, checkoutOf, frameworkPart, holdOf, linesRead, markOf, nodes, open, openWorkspace, seenFrom, vectors, withLines, type Fault, type Opened, type Workspace } from "./workspace.js"
+import { addLines, at, frameworkPart, holdOf, linesRead, markOf, nodes, open, openWorkspace, vectors, withLines, type Fault, type Opened, type Workspace } from "./workspace.js"
 
 /**
  * The identity of each line of a ticket's framework part that is not among
@@ -64,23 +66,22 @@ const foreignLines = (folder: string, now: string, atStart: string, own: readonl
 
 /**
  * The question, in plain words: what is being decided, what it rests on and
- * what follows from each answer. The work on a ticket lies in its checkout,
- * so where `checkout` names the ticket each path is given from the
- * workspace's folder, as the user opens it. `overturned` is what the
+ * what follows from each answer. Each path is given from the workspace's
+ * folder, as the user opens it. `overturned` is what the
  * induction's checks found where the user changed the ticket after confirming
  * it and it no longer passed them, so the induction ran again: the question
  * says so (REQ-FLOW-004). `counted` is what changed in the nodes the vector
  * writes since main last held them (`linesChanged`, D211).
  */
-export function questionFor(ws: Workspace, v: Vector, s: Snapshot, ticketText: string, checkout?: string, overturned?: string, counted?: Counted): string {
-  const places = new Map(nodes(ws).map((n) => [n.name, { ...n, place: pathsOf(n).map((p) => seenFrom(checkout, p, ws.within)).join(", ") }]))
+export function questionFor(ws: Workspace, v: Vector, s: Snapshot, ticketText: string, overturned?: string, counted?: Counted): string {
+  const places = new Map(nodes(ws).map((n) => [n.name, { ...n, place: pathsOf(n).join(", ") }]))
   const ticket = s.ticket === "simplest" ? undefined : s.ticket
   if (v.first === true) {
     const f = fieldsOf(ticketText)
     const term = shownTerm(ws.graph, f.get("term")) ?? []
     const stretch = ticket?.inducting
     return [
-      `Is the ticket inducted as you want it? Its file is ${ticket === undefined ? "the ticket" : seenFrom(checkout, ticket.path, ws.within)}.`,
+      `Is the ticket inducted as you want it? Its file is ${ticket === undefined ? "the ticket" : ticket.path}.`,
       `It says it is of kind ${f.get("kind") ?? "not given"} and class ${f.get("class") ?? "not given"}, that the work enters at ${f.get("enters") ?? "no node"} and ends at ${f.get("ends") ?? "no node"}, and that it touches ${f.get("scope") ?? "what it does not say"}.`,
       ...(stretch === undefined ? [] : [`In the place of the induction entry over ${stretch.enters} to ${stretch.ends}, which you confirmed before, it names the work from ${stretch.enters} to ${stretch.ends}.`]),
       ...(overturned === undefined ? [] : [`The ticket changed after you confirmed it, and did not pass the induction's checks: ${overturned}. The induction ran again on the ticket as it now is.`]),
@@ -102,7 +103,7 @@ export function questionFor(ws: Workspace, v: Vector, s: Snapshot, ticketText: s
     ...(kept === undefined ? [] : [`Your answer is ${kept}.`]),
     `${one ? "It is" : "They are"} to be what the graph says of ${one ? "it" : "them"}: ${results.join(" ")}`,
     `${one ? "It rests" : "They rest"} on ${rests.length === 0 ? "the ticket" : rests.map(seen).join(", ")}.`,
-    ...(counted === undefined ? [] : countedWords(counted, (p) => seenFrom(checkout, p, ws.within))),
+    ...(counted === undefined ? [] : countedWords(counted, (p) => p)),
     "Yes: the run goes on from here when you start it again.",
     `No: give your reason; ${listed(writes)} ${one ? "is" : "are"} written again, and the session is told where your reason is kept.`
   ].join("\n")
@@ -181,7 +182,7 @@ export type AnswerGiven = Answered | Exclude<Opened, { readonly root: string }> 
  * refused, since the workspace is right where the two disagree.
  */
 const answerOn = (ws: Workspace, ticket: string, says: "yes" | "no", reason: string | undefined, ruling: string | undefined): Flow<Answered, Fault> => {
-  const checkout = checkoutOf(ws.root, ticket, ws.within)
+  const folder = ws.root
   const notAsked: Answered = { refused: `Nothing is asked on the ticket ${ticket} as it now stands. Start a run, and you are asked again.` }
   // Where a file differs from the identities kept from a session's start on which no yes was given, the answer is the user's ruling on what changed: for that session's step, a yes on each file that then differs, as it then is. Only its line is committed, onto the ticket as the branch holds it, and nothing it is given on (REQ-FLOW-006 step 3, D227).
   const ruled = (here: Here, path: string, kept: Started, changed: readonly Changed[], now: ReadonlyMap<string, string>): Flow<Answered, Fault> =>
@@ -189,7 +190,7 @@ const answerOn = (ws: Workspace, ticket: string, says: "yes" | "no", reason: str
       decide(files.read(at(here.folder, path)), (written) =>
         decide(kept.commit === undefined ? end(undefined) : git.textAt(here.folder, kept.commit, path), (atStart) =>
           // A ruling on the branch's ticket, a yes or a no, names each line of its framework's part that changed while the session worked, by its identity, so that none is read as the user's answer whatever the user rules (REQ-FLOW-004, D230).
-          decide(changed.some((c) => c.folder === "checkout" && c.path === path) ? foreignLines(here.folder, written ?? "", atStart ?? "", kept.own ?? []) : end([]), (foreign) => {
+          decide(changed.some((c) => c.path === path) ? foreignLines(here.folder, written ?? "", atStart ?? "", kept.own ?? []) : end([]), (foreign) => {
             const yes = says === "yes" ? yesOn(changed, now, here.ticket) : []
             const line: TicketLine = { line: "changed", says, vector: kept.vector, files: yes, ...(foreign.length === 0 ? {} : { foreign }) }
             return sequence(
@@ -198,7 +199,7 @@ const answerOn = (ws: Workspace, ticket: string, says: "yes" | "no", reason: str
               decide(git.identityOfText(here.folder, lineText(line)), (id) => noteRuling(ws, ticket, kept, id, yes)),
               note(ws.root, { event: "answer written", ticket, vector: kept.vector, result: says, path, why: `the user's ruling on what changed while a session worked${says === "no" ? "; the reason is in the answer's words" : ""}` }),
               decide(git.textAt(here.folder, here.line, path), (onLine) =>
-                decide(committedText({ folder: checkout, line: here.line }, `ruling: ${says} on what changed at ${kept.vector}`, path, withLines(onLine ?? "", [line])), (commit) =>
+                decide(committedText({ folder, line: here.line }, `ruling: ${says} on what changed at ${kept.vector}`, path, withLines(onLine ?? "", [line])), (commit) =>
                   commit === undefined ? end(undefined) : note(ws.root, { event: "commit made", ticket, vector: kept.vector, commit, why: "the user's ruling on what changed" }))),
               end({ answered: ticket, vector: kept.vector, says, paths: [path] })
             )
@@ -236,7 +237,7 @@ const answerOn = (ws: Workspace, ticket: string, says: "yes" | "no", reason: str
               beforeWriting,
               addLines(here.folder, path, lines),
               note(ws.root, { event: "answer written", ticket, vector: v.name, result: says, path, ...(says === "no" ? { why: "the reason is in the ticket" } : {}) }),
-              decide(committed({ folder: checkout, line: here.line }, `answer: ${says} to ${v.name}`, [path]), (commit) =>
+              decide(committed({ folder, line: here.line }, `answer: ${says} to ${v.name}`, [path]), (commit) =>
                 commit === undefined ? end(undefined) : note(ws.root, { event: "commit made", ticket, vector: v.name, commit, why: "the user's answer" })),
               // The user is asked only when every other outcome passes, so an answer of yes closes the vector.
               says === "yes" ? note(ws.root, { event: "vector closed", ticket, vector: v.name, why: "the user accepted it, and its other checks pass" }) : end(undefined),
@@ -252,13 +253,13 @@ const answerOn = (ws: Workspace, ticket: string, says: "yes" | "no", reason: str
   const aliveWords = (alive: readonly string[], unplaced: readonly string[]): Answered => ({
     refused: [
       ...(alive.length === 0 ? [] : [`Processes of a session on the ticket ${ticket} are alive: ${alive.join("; and ")}. The next run on the ticket ends them.`]),
-      ...(unplaced.length === 0 ? [] : [`The framework cannot place ${unplaced.join("; and ")}: each started after the run cut off on the ticket did, has no parent left alive, is of the session by neither its parent, its group nor its mark, shows no environment, and works in the ticket's checkout. It ends no such process.`]),
+      ...(unplaced.length === 0 ? [] : [`The framework cannot place ${unplaced.join("; and ")}: each started after the run cut off on the ticket did, has no parent left alive, is of the session by neither its parent, its group nor its mark, shows no environment, and works in the workspace's folder. A job of your own there is such a process. It ends no such process.`]),
       "Nothing is written. End each of them, then answer."
     ].join(" ")
   })
   return using(Hold, (holds) =>
     decide(holds.held([hold]), (holders): Flow<Answered, Fault> => holders.length > 0 ? end(heldWords(holders[0]?.by)) : decide(holds.left(hold), (left) =>
-      decide(holds.alive({ mark: markOf(ws.root, ticket), folder: checkout, ...(left?.since === undefined ? {} : { since: left.since }) }), (found): Flow<Answered, Fault> =>
+      decide(holds.alive({ mark: markOf(ws.root, ticket), folder, ...(left?.since === undefined ? {} : { since: left.since }) }), (found): Flow<Answered, Fault> =>
         "cannot" in found
           ? end({ refused: `The framework cannot tell whether a process of a session on the ticket ${ticket} is alive: ${found.cannot}. Nothing is written.` })
           : found.alive.length > 0 || found.unplaced.length > 0
@@ -267,19 +268,17 @@ const answerOn = (ws: Workspace, ticket: string, says: "yes" | "no", reason: str
           : decide(holds.keeping(hold, inHold), (h) => end("done" in h ? h.done : heldWords(h.heldBy)))))))
 }
 
-/** The command `answer` on the folder the library gives. */
+/** The command `answer` on the folder the library gives: refused while a ticket is active and the folder is not on its branch, naming both (REQ-FLOW-001, D239). */
 export const answer = (folder: string, says: "yes" | "no", reason: string | undefined, named: string | undefined, ruling?: string): Flow<AnswerGiven, Fault> =>
   decide(open(folder), (opened): Flow<AnswerGiven, Fault> =>
     "refused" in opened
       ? end(opened)
-      : decide(openWorkspace(opened.root, opened.main, opened.within), (ws): Flow<AnswerGiven, Fault> => {
-        if ("refused" in ws) return end(ws)
-        if (says === "no" && (reason === undefined || reason.trim() === "")) return end({ refused: "An answer of no comes with your reason. Give it with --reason." })
-        return decide(boardOf(ws.root), (board): Flow<AnswerGiven, Fault> => {
-          const ticket = board.active.filter((t) => named === undefined || t.name === named)[0]?.name
+      : decide(branchesOf(opened.root, opened.on), (placed): Flow<AnswerGiven, Fault> =>
+        decide(openWorkspace(opened.root, mainOf(placed) ?? "", opened.within, opened.on), (ws): Flow<AnswerGiven, Fault> => {
+          if ("refused" in ws) return end(ws)
+          if (says === "no" && (reason === undefined || reason.trim() === "")) return end({ refused: "An answer of no comes with your reason. Give it with --reason." })
+          const ticket = placed.active.filter((t) => named === undefined || t.name === named)[0]?.name
           if (ticket === undefined) return end({ refused: named === undefined ? "No ticket is active, so nothing is asked." : `The ticket ${named} is not active, so nothing is asked of it.` })
-          return using(Files, (files) =>
-            decide(files.exists(checkoutOf(ws.root, ticket, ws.within)), (there) =>
-              there ? answerOn(ws, ticket, says, reason, ruling) : end({ refused: `The ticket ${ticket} has no checkout yet: start a run first.` })))
-        })
-      }))
+          const off = elsewhere(placed)
+          return off !== undefined ? end({ refused: off }) : answerOn(ws, ticket, says, reason, ruling)
+        })))

@@ -155,8 +155,8 @@ Tests REQ-FLOW-009, which is deferred.
 - Before: the workspace S1 left.
 - The user: writes a ticket and starts a run. Says no at the confirmation,
   with a reason, starts a run and confirms. After accepting the requirements,
-  edits the ticket on main and starts a run. Confirms, then deletes the
-  ticket and starts a run.
+  edits the ticket and starts a run. Confirms, then puts the folder on main,
+  deletes the ticket there, commits that and starts a run.
 - At the end: after the no, the ticket was inducted again, and what was added
   to it answers the reason. After the edit, the user was asked to confirm again, and
   the requirements were built again. After the ticket was deleted, the run was
@@ -174,35 +174,36 @@ Tests REQ-FLOW-009, which is deferred.
   content identity of every file of the repository outside the folder, and
   the commit each branch is on.
 - The user: sets up a governed product in the folder and goes on as in S1.
-  While a session is at work, changes a file outside the folder by hand
-  and commits it on main, changes a second file there and leaves it
-  uncommitted, makes a tag and a branch, and stashes a change to a third file
-  there. While a later session is at work, switches the ticket's checkout to
-  the branch they made; when the run has ended, switches it back and starts a
-  run.
+  While a session is at work, changes a file outside the folder by hand and
+  commits it, which puts the commit on the ticket's branch; changes a second
+  file there and leaves it uncommitted; makes a tag and a branch; and stashes
+  a change to a third file there, alone. While a later session is at work,
+  puts the folder on the branch they made; when the run has ended, puts it
+  back on the ticket's branch and starts a run.
 - At the end: set-up said that the product lies inside a larger repository,
   and named it. The run whose session was at work when the user did those
-  things named main's move, the second file, the tag, the branch and the
-  stash in its words, as changed while the session worked, and asked nothing
-  on them: none held the ticket. The run during whose session the checkout was switched
-  named that branch and went no further; the next run found the checkout on
-  the ticket's branch and went on. Within the folder, the workspace is as S1
-  leaves it. Outside
-  the folder, every file is as the driver recorded it but two: the one the
-  user committed, which is on main as the user committed it, and the second,
-  which is still uncommitted. The two files left uncommitted before set-up
-  are still uncommitted, and the staged one is still staged.
-  The second branch is on the commit it was on. No commit the framework made
-  changes a file outside the folder. The ticket's branch is a branch of the
-  repository, merged into main.
+  things named the second file, the tag, the branch and the stash in its
+  words, as changed while the session worked, and asked nothing on them:
+  none held the ticket. The run during whose session the folder was put on
+  the other branch named both branches and went no further; the next run
+  found the folder on the ticket's branch and went on. Within the folder, the
+  workspace is as S1 leaves it. Outside the folder, every file is as the
+  driver recorded it but two: the one the user committed, which the ticket's
+  merge brought to main as the user committed it, and the second, which is
+  still uncommitted. The two files left uncommitted before set-up are still
+  uncommitted, and the staged one is still staged. The second branch is on
+  the commit it was on. No commit the framework made, but the merge, changes
+  a file outside the folder, and the merge brought into main what was
+  committed on the ticket's branch, and nothing else. The ticket's branch is
+  a branch of the repository, merged into main, and the folder is on main.
 
 ## S14 A session is over when the framework has ended it
 
 - Before: a governed product set up and a ticket written, as in S1, in a new
   folder for each case below. The agent the settings name is a stand-in: a
   script, started as a process of its own, that starts a further process in
-  a session of processes of its own. That process writes into the ticket's
-  checkout again and again until it is ended. It is a program whose
+  a session of processes of its own. That process writes into the
+  workspace's folder again and again until it is ended. It is a program whose
   environment the system shows. For the first case, the governing graph gives
   the session a short time.
 - The user: starts a run. In each case one of these follows:
@@ -219,11 +220,11 @@ Tests REQ-FLOW-009, which is deferred.
   9. as 2, and the further process is such a shell, started in the script's
      own process group;
   10. as 2, and the further process is such a shell, started in a session of
-      processes of its own, with the ticket's checkout as its current folder.
-      The user then ends the shell and starts a run;
+      processes of its own, with the workspace's folder as its current
+      folder. The user then ends the shell and starts a run;
   11. as 7, and before the user kills the run, the script changes the
-      settings file and the governing graph in the ticket's checkout and
-      writes a file into the workspace's own folder.
+      settings file and the governing graph and writes a file of its own in
+      the workspace's folder.
 - At the end: in cases 1 to 9, no process of the session is alive when the
   framework goes on: past the session in cases 1 to 3 and 9, when the run has
   ended in cases 4 to 6, and in case 7 before the next run does anything else
@@ -233,11 +234,10 @@ Tests REQ-FLOW-009, which is deferred.
   number, and nothing is committed, judged or started on the ticket while the
   shell is alive. The run the user starts after ending it goes on. In each
   case where a run goes on past the session, it names to the user what the
-  further process wrote into the ticket's checkout, and judges and commits
+  further process wrote into the workspace's folder, and judges and commits
   nothing of the step before the user has ruled. In case 11, once the session's
-  processes are ended, the next run commits nothing in either folder: it
-  names the settings file and the governing graph as changed and the file in
-  the workspace's own folder as added, each as changed while the session
-  worked, and ends waiting for the user's ruling. Main holds none of the
-  three. The driver
+  processes are ended, the next run commits nothing: it names the settings
+  file and the governing graph as changed and the script's file as added,
+  each as changed while the session worked, and ends waiting for the user's
+  ruling. Main holds none of the three. The driver
   waits for each within a bound, and judges nothing after a fixed pause.

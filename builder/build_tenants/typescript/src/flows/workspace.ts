@@ -1,14 +1,15 @@
 /**
  * The workspace as the flows see it: where the framework keeps its files, the
- * written forms of those files, the governing graph as it stands on main, the
- * settings, and the board. Every place is a path relative to a checkout.
+ * written forms of those files, the governing graph, the settings, and the
+ * board. Every place is a path relative to the workspace's folder, where every
+ * ticket is built, on a branch of its own (REQ-FLOW-001, D238).
  *
  * Under git, travelling with a branch: the definition file, the settings, the
  * graph and its registry, and the tickets, whose framework's part holds the
  * checklist, the resolutions and the rulings (D202). In the workspace and
  * outside the history, under `.stdo-builder/local/`: the event log, what the
- * checks found, the briefs, what the sessions printed, the holds, git's index
- * of identities and the tickets' checkouts.
+ * checks found, the briefs, what the sessions printed, the holds and git's
+ * index of identities.
  *
  * The settings name, for each agent, the fields of what it prints that report
  * a session's cost and its calls, and the cost's unit (D91, D102). The definition file names the method
@@ -18,9 +19,10 @@
  * (REQ-FLOW-010, D197).
  *
  * Every command but set-up begins with `open`: the folder the user named is
- * there, lies in a repository, at its top or below it (D201), is set up, and
- * is on a line
- * (design, CALCULUS.md section 5).
+ * there, lies in a repository, at its top or below it (D201), and is set up;
+ * it gives the branch the folder is on, where it is on one. Which branch is
+ * main, and whether a command may write, `branch.ts` says (design, CALCULUS.md
+ * section 5, D239).
  *
  * @uses C14 C5 C6 C3 C4 C13 C16 C17 H5 H1
  * @is REQ-FLOW-001 REQ-FLOW-002 REQ-FLOW-004 REQ-FLOW-007 REQ-FLOW-010 REQ-INTERFACE-002 REQ-ALG-012
@@ -55,13 +57,12 @@ export const PLACES = {
   log: `${LOCAL}/events.log`,
   found: `${LOCAL}/found`,
   briefs: `${LOCAL}/briefs`,
-  /** What each session printed, a file of its own, in the ticket's checkout (D81, D218). */
+  /** What each session printed, a file of its own (D81, D218). */
   printed: `${LOCAL}/printed`,
   holds: `${LOCAL}/holds`,
   index: `${LOCAL}/identity.index`,
   /** Where a commit that cannot stage in the folder's own index stages, in the folder committed (C13, D201). */
   commitIndex: `${LOCAL}/commit.index`,
-  checkouts: `${LOCAL}/checkouts`,
   agentFiles: ["AGENTS.md", "CLAUDE.md"],
   lanes: {
     backlog: ".ai-workspace/tickets/backlog",
@@ -82,24 +83,12 @@ export const at = (folder: string, path: string): string => `${folder}/${path}`
 
 /** The framework's prefix: every ticket's branch lies below it. */
 export const LINES = "stdo"
-/** A ticket's branch, and where its checkout is. */
+/** A ticket's branch. */
 export const lineOf = (ticket: string): string => `${LINES}/${ticket}`
-/** Where git makes a ticket's checkout in the workspace's own folder. */
-export const checkoutTop = (ticket: string): string => `${PLACES.checkouts}/${ticket}`
-/**
- * Where the workspace lies in a ticket's checkout, from the workspace's own
- * folder: the path the user opens it by. `within` is the workspace's folder
- * from the top of its repository, empty at the top; the checkout holds that
- * folder alone, at that place in it (D201).
- */
-export const checkoutPlace = (ticket: string, within: string): string => `${checkoutTop(ticket)}${within === "" ? "" : `/${within}`}`
-export const checkoutOf = (root: string, ticket: string, within: string): string => at(root, checkoutPlace(ticket, within))
-/** A path of a ticket's checkout as the user opens it from the workspace's folder; a path of main's, where there is no ticket, as it is. */
-export const seenFrom = (ticket: string | undefined, path: string, within: string): string => (ticket === undefined ? path : `${checkoutPlace(ticket, within)}/${path}`)
 export const ticketPath = (lane: Lane, ticket: string): string => `${PLACES.lanes[lane]}/${ticket}.md`
 export const holdOf = (root: string, ticket: string): string => at(root, `${PLACES.holds}/${ticket}`)
 export const foundPath = (vector: string): string => `${PLACES.found}/${vector}.md`
-/** Where what one session printed is kept, in the ticket's checkout: a file of its own, by its vector, its kind, its run and its number in that run (D218). */
+/** Where what one session printed is kept: a file of its own, by its vector, its kind, its run and its number in that run (D218). */
 export const printedPath = (vector: string, kind: "work" | "evaluation", run: string, n: number): string => `${PLACES.printed}/${vector}.${kind}.${run.replaceAll(":", "")}.${n}.txt`
 
 /** The mark every process of a session on the ticket carries: a variable named for the ticket, holding the workspace's folder, written with no space in it (D212). */
@@ -353,10 +342,12 @@ export const linesRead = (folder: string, written: string): Flow<readonly Ticket
 // ---- The workspace opened for a flow
 
 export interface Workspace {
-  /** The checkout of main: the workspace's own folder, by its absolute path. */
+  /** The workspace's own folder, by its absolute path: where every ticket is built (D238). */
   readonly root: string
-  /** The name of main's line of work. */
+  /** The name of main: the branch the active ticket left, or, where none is active, the branch the folder is on (REQ-FLOW-001, D239). */
   readonly main: string
+  /** The branch the folder is on, where it is on one. */
+  readonly on?: string
   /** The workspace's folder from the top of the git repository it lies in, empty where it is the top (REQ-FLOW-001, D201). */
   readonly within: string
   readonly settings: Settings
@@ -374,19 +365,20 @@ export interface Workspace {
   readonly basis: ReadonlyMap<string, string>
 }
 
-/** Why a command is refused before anything else: the folder is not there, is not set up in a repository, or is on no line. */
+/** Why a command is refused before anything else: the folder is not there, is not set up in a repository, or the command was given from inside a session. Otherwise the folder, the branch it is on, where it is on one, and its place from the repository's top. */
 export type Opened =
-  | { readonly root: string; readonly main: string; readonly within: string }
-  | { readonly refused: "absent" | "not set up" | "no line" | "inside a session"; readonly folder: string }
+  | { readonly root: string; readonly on?: string; readonly within: string }
+  | { readonly refused: "absent" | "not set up" | "inside a session"; readonly folder: string }
 
-const refusedAt = (refused: "absent" | "not set up" | "no line" | "inside a session", folder: string): Opened => ({ refused, folder })
+const refusedAt = (refused: "absent" | "not set up" | "inside a session", folder: string): Opened => ({ refused, folder })
 
 /**
  * `open` (design, CALCULUS.md section 5): reads the folder the user named and
- * decides whether it is there, lies in a repository, is set up, and is on a
- * line. It gives the folder with every link followed, the line it is on and
- * its place from the repository's top, or why it is refused. A folder below
- * the top of a larger repository is a workspace where it is set up (D201).
+ * decides whether it is there, lies in a repository and is set up. It gives
+ * the folder with every link followed, the branch it is on, where it is on
+ * one, and its place from the repository's top, or why it is refused. A folder
+ * below the top of a larger repository is a workspace where it is set up
+ * (D201).
  */
 export const open = (folder: string): Flow<Opened, Fault> =>
   using(Files, (files) =>
@@ -400,11 +392,11 @@ export const open = (folder: string): Flow<Opened, Fault> =>
                 decide(files.exists(at(root, PLACES.settings)), (setUp): Flow<Opened, Fault> =>
                   realTop === undefined || !covers(realTop, root) || !setUp
                     ? end(refusedAt("not set up", root))
-                    : decide(git.currentLine(root), (main) =>
-                      end(main === undefined ? refusedAt("no line", root) : { root, main, within: realTop === root ? "" : root.slice(realTop.length + 1) }))))))))))
+                    : decide(git.currentLine(root), (on) =>
+                      end({ root, ...(on === undefined ? {} : { on }), within: realTop === root ? "" : root.slice(realTop.length + 1) }))))))))))
 
-/** The settings and the governing graph as main has them, with the identity of what each node declares of itself (D168), or why they cannot be used. */
-export const openWorkspace = (root: string, main: string, within: string): Flow<Workspace | { readonly refused: readonly Reason[] }, Fault> =>
+/** The settings and the governing graph as the folder holds them, with the identity of what each node declares of itself (D168), or why they cannot be used; `main` is the branch `branch.ts` gives (D239). */
+export const openWorkspace = (root: string, main: string, within: string, on?: string): Flow<Workspace | { readonly refused: readonly Reason[] }, Fault> =>
   using(Files, (files) =>
     decide(each([PLACES.settings, PLACES.graph, PLACES.registry], (place) => files.read(at(root, place))), ([settingsText, graphText, registryText]): Flow<Workspace | { readonly refused: readonly Reason[] }, Fault> => {
       if (settingsText === undefined || graphText === undefined || registryText === undefined) {
@@ -422,7 +414,7 @@ export const openWorkspace = (root: string, main: string, within: string): Flow<
         return using(Git, (git) =>
           decide(each(declarationsOf(graph), ([key, written]) => decide(git.identityOfText(root, written), (id) => end([key, id] as const))), (declared) =>
             decide(each([[PLACES.graph, graphText], [PLACES.registry, registryText], [settings.value.definition, definition ?? ""]] as const, ([path, text]) => decide(git.identityOfText(root, text), (id) => end([path, id] as const))), (basis) =>
-              end({ root, main, within, settings: settings.value, graph, declared: new Map(declared), basis: new Map(basis), ...(release === undefined ? {} : { release }) }))))
+              end({ root, main, ...(on === undefined ? {} : { on }), within, settings: settings.value, graph, declared: new Map(declared), basis: new Map(basis), ...(release === undefined ? {} : { release }) }))))
       })
     }))
 
@@ -484,7 +476,7 @@ export const watchedPlaces = (ws: Workspace): readonly string[] => {
 
 // ---- The board
 
-/** The tickets of one lane of a checkout, by name, each read for whether it is the simplest ticket. */
+/** The tickets of one lane of the folder as it is, by name, each read for whether it is the simplest ticket. */
 const laneOf = (folder: string, lane: Lane): Flow<readonly TicketOnBoard[]> =>
   using(Files, (files) =>
     decide(files.list(at(folder, PLACES.lanes[lane])), (listed) =>
@@ -492,10 +484,30 @@ const laneOf = (folder: string, lane: Lane): Flow<readonly TicketOnBoard[]> =>
         decide(files.read(at(folder, ticketPath(lane, name))), (written): Flow<TicketOnBoard> =>
           end(fieldsOf(written ?? "").get("simplest") === "yes" ? { name, simplest: true } : { name })))))
 
-/** The three ticket lanes as a checkout has them; for the board, main's. */
+/** The three ticket lanes as the folder has them now: on a ticket's branch, the branch's. */
 export const boardOf = (folder: string): Flow<Board> =>
   decide(each(["backlog", "active", "done"] as const, (lane) => laneOf(folder, lane)), (lanes) => end({ backlog: lanes[0] ?? [], active: lanes[1] ?? [], done: lanes[2] ?? [] }))
 
-/** The lane a ticket lies in, in a checkout, or undefined. */
+/**
+ * The board, the three ticket lanes as main has them, read from git by the
+ * commit `rev` names and the path, never from a folder (REQ-ALG-010,
+ * REQ-FLOW-001; D239). A ticket of the backlog or the active lane is read for
+ * whether it is the simplest ticket.
+ */
+export const boardAt = (root: string, rev: string): Flow<Board, Fault> =>
+  using(Git, (git) =>
+    decide(each(["backlog", "active", "done"] as const, (lane) =>
+      decide(git.namesAt(root, rev, PLACES.lanes[lane]), (names) =>
+        each(names.filter((n) => n.endsWith(".md")).map((n) => n.slice(0, -".md".length)), (name): Flow<TicketOnBoard> =>
+          lane === "done" ? end({ name }) : decide(git.textAt(root, rev, ticketPath(lane, name)), (written) => end(fieldsOf(written ?? "").get("simplest") === "yes" ? { name, simplest: true } : { name }))))), (lanes) =>
+      end({ backlog: lanes[0] ?? [], active: lanes[1] ?? [], done: lanes[2] ?? [] })))
+
+/** The branch a ticket's text records it left, the last one where it records more; none where it records none (REQ-FLOW-004, D239). */
+export const leftIn = (written: string): string | undefined => {
+  const left = ticketLines(written).findLast((l) => l.line === "left")
+  return left?.line === "left" ? left.branch : undefined
+}
+
+/** The lane a ticket lies in, or undefined. */
 export const laneOfTicket = (board: Board, ticket: string): Lane | undefined =>
   board.active.some((t) => t.name === ticket) ? "active" : board.backlog.some((t) => t.name === ticket) ? "backlog" : board.done.some((t) => t.name === ticket) ? "done" : undefined

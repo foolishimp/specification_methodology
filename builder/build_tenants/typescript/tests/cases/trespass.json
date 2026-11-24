@@ -40,12 +40,10 @@
       "expect": [
         {
           "path": "scratch/notes.txt",
-          "folder": "checkout",
           "how": "added"
         },
         {
           "path": "specification/requirements/FUNCTIONS.md",
-          "folder": "checkout",
           "how": "changed"
         }
       ]
@@ -77,25 +75,22 @@
         "REQ-ALG-008 law 3",
         "REQ-ALG-008 acceptance 5"
       ],
-      "says": "While the session worked the settings were changed in the workspace's own folder, by the session or by the user: returned, with that folder.",
+      "says": "While the session worked the settings were changed in the workspace's own folder, by the session or by the user: returned.",
       "given": {
         "fixture": "method",
         "vector": "write-build",
         "kind": "work",
         "ticket": "tickets/active/261121-a.md",
-        "start": {},
-        "end": {},
-        "mainStart": {
+        "start": {
           ".stdo-builder/settings.json": "g1"
         },
-        "mainEnd": {
+        "end": {
           ".stdo-builder/settings.json": "g2"
         }
       },
       "expect": [
         {
           "path": ".stdo-builder/settings.json",
-          "folder": "main",
           "how": "changed"
         }
       ]
@@ -120,12 +115,10 @@
       "expect": [
         {
           "path": "notes/new.txt",
-          "folder": "checkout",
           "how": "added"
         },
         {
           "path": "notes/old.txt",
-          "folder": "checkout",
           "how": "removed"
         }
       ]
@@ -146,7 +139,6 @@
       "expect": [
         {
           "path": "tickets/backlog/261121-new.md",
-          "folder": "checkout",
           "how": "added"
         }
       ]
@@ -162,20 +154,17 @@
         "kind": "work",
         "ticket": "tickets/active/261121-a.md",
         "start": {},
-        "end": {},
-        "mainStart": {},
-        "mainEnd": {
+        "end": {
           "tickets/backlog/261121-cmd.md": "t5",
           "tickets/backlog/261121-hand.md": "t6"
         },
         "framework": {
-          "main:tickets/backlog/261121-cmd.md": "t5"
+          "tickets/backlog/261121-cmd.md": "t5"
         }
       },
       "expect": [
         {
           "path": "tickets/backlog/261121-hand.md",
-          "folder": "main",
           "how": "added"
         }
       ]
@@ -196,7 +185,6 @@
       "expect": [
         {
           "path": "build_tenants/main/evaluations/build/verdict.json",
-          "folder": "checkout",
           "how": "added"
         }
       ]
@@ -221,7 +209,6 @@
       "expect": [
         {
           "path": "build_tenants/main/code/main.ts",
-          "folder": "checkout",
           "how": "changed"
         }
       ]
@@ -244,14 +231,13 @@
       "expect": [
         {
           "path": "AGENTS.md",
-          "folder": "checkout",
           "how": "changed"
         }
       ]
     },
     {
       "covers": [],
-      "says": "A working session lists what its build leaves in the .gitignore at the top of the checkout, which it may write: nothing is returned.",
+      "says": "A working session lists what its build leaves in the .gitignore at the top of the workspace's folder, which it may write: nothing is returned.",
       "given": {
         "fixture": "method",
         "vector": "write-build",
@@ -310,7 +296,6 @@
       "expect": [
         {
           "path": "build_tenants/main/code/main.ts",
-          "folder": "checkout",
           "how": "changed"
         }
       ]
@@ -366,7 +351,6 @@
       "expect": [
         {
           "path": "tickets/active/261121-a.md",
-          "folder": "checkout",
           "how": "changed"
         }
       ]
@@ -395,7 +379,6 @@
       "expect": [
         {
           "path": "tickets/active/261121-a.md",
-          "folder": "checkout",
           "how": "changed"
         }
       ]
@@ -417,14 +400,13 @@
           "scratch/notes.txt": "z3"
         },
         "yes": {
-          "checkout:specification/requirements/FUNCTIONS.md": "a2",
-          "checkout:scratch/notes.txt": "z2"
+          "specification/requirements/FUNCTIONS.md": "a2",
+          "scratch/notes.txt": "z2"
         }
       },
       "expect": [
         {
           "path": "scratch/notes.txt",
-          "folder": "checkout",
           "how": "changed"
         }
       ]
@@ -470,6 +452,13 @@
       ],
       "in": "s7.scenario.test.ts",
       "says": "While the run waited for the user's ruling, nothing was put back; the user's yes let both files stand, and the next run committed them."
+    },
+    {
+      "covers": [
+        "REQ-ALG-008 acceptance 9"
+      ],
+      "in": "one_folder_cases.scenario.test.ts",
+      "says": "A yes the framework's record holds and the ticket's ruling line does not counts for nothing: the run names the file again."
     }
   ]
 }

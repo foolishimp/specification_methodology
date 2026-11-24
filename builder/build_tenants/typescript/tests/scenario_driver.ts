@@ -325,6 +325,21 @@ export class Workspace {
       }
     })
   }
+  /**
+   * Does `change` with the workspace's folder put on main, as a user does who
+   * changes main while a ticket is active, and puts the folder back on the
+   * branch it was on (REQ-FLOW-001; D238). What `change` leaves is committed on
+   * main by its own words.
+   */
+  onMain(change: () => void): void {
+    const was = this.git(["symbolic-ref", "--quiet", "--short", "HEAD"]).trim()
+    this.git(["switch", "-q", "main"])
+    try {
+      change()
+    } finally {
+      this.git(["switch", "-q", was])
+    }
+  }
   /** The tickets on main's board, by lane. */
   board(): { readonly backlog: string[]; readonly active: string[]; readonly done: string[] } {
     const lane = (name: string) =>
@@ -338,9 +353,6 @@ export class Workspace {
     }
     return { backlog: safe("backlog"), active: safe("active"), done: safe("completed") }
   }
-  checkout(ticket: string, ...parts: string[]): string {
-    return this.path(".stdo-builder", "local", "checkouts", ticket, ...this.within, ...parts)
-  }
 }
 
 /** Waits until `ready` holds, looking every tenth of a second. */
@@ -353,16 +365,16 @@ export async function until(ready: () => boolean, seconds: number): Promise<void
 }
 
 /**
- * The stand-in's session for `vector` and `kind` has written all its fixtures give it in the checkout: each file of `files/` with its whole content,
+ * The stand-in's session for `vector` and `kind` has written all its fixtures give it in the workspace's folder: each file of `files/` with its whole content,
  * and, where there is an `append`, the file at `appendedTo` ends with it. A driver that kills a session waits for this, so it does not kill it partway
  * through its writes.
  */
-export function wroteAll(fixtures: string, vector: string, kind: string, checkout: string, appendedTo?: string): boolean {
+export function wroteAll(fixtures: string, vector: string, kind: string, folder: string, appendedTo?: string): boolean {
   const here = join(fixtures, vector, kind)
   const files = join(here, "files")
   const same = (from: string, to: string): boolean => existsSync(to) && readFileSync(to).equals(readFileSync(from))
   const written = !existsSync(files) || (readdirSync(files, { recursive: true }) as string[])
-    .every((p) => !statSync(join(files, p)).isFile() || same(join(files, p), join(checkout, p)))
+    .every((p) => !statSync(join(files, p)).isFile() || same(join(files, p), join(folder, p)))
   const appended = join(here, "append")
   return written && (!existsSync(appended) || (appendedTo !== undefined && existsSync(appendedTo) && readFileSync(appendedTo, "utf8").endsWith(readFileSync(appended, "utf8"))))
 }

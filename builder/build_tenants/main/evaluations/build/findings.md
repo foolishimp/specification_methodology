@@ -1,120 +1,145 @@
-# Findings: judge-build on ticket 261124-055459-1851
+# Findings: judge-build on ticket 261124-091541-a64b, sixth evaluation
 
 Verdict: **yes**.
 
-Judged: the design, tests and code the packet names, as they stand in this
-folder (12f4610 with the five files changed since and the new folder
-`tests/fixtures/stand-in/s1-name/`), against `specification/requirements` as
-they now stand, the ticket and its rulings, and the packet's rules. The method
-was not read.
+## What was judged, and against what
+
+I judged the design, tests and code the packet names, as they stand in this
+folder. That is 84c5965, whose trees for them are those of fc46117, where the
+fifth evaluation said no, with the changes not yet committed in four files:
+`design/CALCULUS.md`, `design/DECISIONS.md`,
+`tests/inside_session.scenario.test.ts` and `tests/script_agent.ts`. The code
+is as the fifth evaluation judged it. I judged them against these:
+
+- `specification/requirements` as they now stand, unchanged since 6f11db1,
+  where the user said yes to them;
+- the ticket and its ruling;
+- the packet's rules.
+
+The fifth evaluation's findings routed attention, not authority. The method
+was not read. Paths below are from `build_tenants/typescript/` unless they
+start with `specification/`.
 
 ## Checks
 
-- Of form only: the design, the tests and the code each name every `REQ-`
-  name the requirements state, but for the six of 46 whose sections say
-  Deferred, and none other (HELLO left out). Yes, yes and yes.
-- The tests pass: yes. `sh build_tenants/typescript/tests/run.sh`, run once in
-  this folder, exited 0 in 8 minutes: the compiler; 760 tests in 61 files;
-  then 105 in the 8 files that cut a release; then the scale test's 2; then
-  the compliance check, no break. The run left this folder as it found it.
+- **Of form only.** The design, the tests and the code each name every `REQ-`
+  name the requirements state, and none other (HELLO left out). The six whose
+  sections say Deferred are excepted: REQ-ALG-013, REQ-FLOW-009,
+  REQ-INTERFACE-001, REQ-INTERFACE-002, REQ-VERIFY-002 and REQ-VERIFY-003.
+  Yes, yes and yes.
+- **The tests pass: yes.** I ran `sh build_tenants/typescript/tests/run.sh`
+  once in this folder. It exited 0 after 553 s:
+  - the compiler passed;
+  - 63 files and 814 tests passed, 2 more than at the fifth evaluation, both
+    in `inside_session.scenario.test.ts`, which went from 4 cases to 6;
+  - the 8 files that cut a release passed, 106 tests;
+  - the scale test passed, 2 tests;
+  - the compliance check found no break in 138 modules;
+  - no test was skipped.
 
-## The earlier findings
+  This session was started by the framework, so the run is also a case of
+  `specification/requirements/INTERFACE.md:51-52`: the product's own tests
+  pass when they are run from inside a session that builds this product.
 
-The earlier findings are those of the evaluation at 79fab59:
-`git show 79fab59:build_tenants/main/evaluations/build/findings.md`. Their
-numbers are kept here.
+  Afterwards `git status`, the whole diff, the refs, the stash, the working
+  trees and HEAD were as at the start, in this folder and in the workspace's
+  own folder. My checking script and the records of the run were in the
+  system's temporary folder, not in either folder.
 
-6. The guide's answers and the walk's questions: fixed. Tested against
-   REQ-INTERFACE-003, "It gives the exact commands and what the product
-   printed".
-   - The walk now keeps how each command ended (`scripts/guide.mjs:90-131`).
-     A command that ends other than 0 stands only as the last of its block,
-     followed by a block that gives a line it printed. Any other refusal
-     fails step 4, which names the command and its line
-     (`scripts/release.mjs:334`).
-   - So the answers each part gives must equal the questions its walk asks.
-     One answer too many is refused, and the cut fails. One too few leaves a
-     question open. For the second ticket, the line of the work done, now
-     given at `packaging/GETTING_STARTED.md:140-142`, is then not printed. For
-     the change by hand, the refusal at line 188 is then not printed.
-   - The second ticket's sessions use S1's fixtures with
-     `tests/fixtures/stand-in/s1-name` laid over them. They add `--name` to the
-     product, its requirements and its build (D236), so the walk asks three
-     questions.
-   - These fixtures are not bent to fit the code. A ticket that adds `--name`
-     changes the requirements, and S1's fixtures alone wrote the old ones
-     back. The walk over them gives the session counts the real run recorded
-     (below).
-   - `tests/cut_fails.test.ts:85-105` gives one answer too many. The cut
-     fails at step 4 and names line 138 and the refusal. The test passed.
-   - I cut a release from this folder: 9.9.9-judge.2, into the ignored
-     `release/`, removed after. It ended with 0, having run the guide's 28
-     commands. I then walked its guide again, logging each command's code and
-     its last line:
-     - the first ticket asked three questions, then ended done at line 98;
-     - the second asked three (induct, specification, build), then ended done
-       at line 137;
-     - the change by hand asked three (intent, product, requirements), then
-       ended done at line 172;
-     - line 182 alone ended with 2, "nothing to build", as the page gives.
-   - `show` then gave 4, 4 and 2 sessions, the counts the page states. The
-     change by hand left the design, the tests and the code as they were.
-8. Fixed by the same change. The block of the work done resets what was
-   printed, so the block at lines 158-160 is checked against what lines
-   154-155 printed, and nothing earlier.
+## The fifth evaluation's finding, as it now stands
 
-## What holds
+1. **A command given from inside a session on a folder inside the workspace:
+   met.**
 
-Tested against REQ-INTERFACE-003, 004 and 005 and the ticket's bug items, by
-the run above and by the cut I ran.
+   Tested against REQ-INTERFACE-001
+   (`specification/requirements/INTERFACE.md:33-35`, acceptance `:48-50`).
+   A session works in the workspace's own folder (`FLOWS.md:580-581`,
+   `:653-654`), so a folder inside the workspace is now a folder other than
+   the session's own.
 
-- My cut's download, read with Python's `tarfile`: 964 members. Each is a
-  plain file with owner 0 and no names, and none is a side file. They are
-  exactly the manifest's files and the manifest. Each file but the manifest
-  has the sha256 the manifest gives it.
-- The bundle's manifest gives profile `stdo-builder.release-bundle/1`, the
-  product and the version. It names two parts, each with its manifest's
-  sha256: `stdo-builder 9.9.9-judge.2` and `stdo://releases/v3.1.0-rc.3/`
-  (`2b3a7391…`).
-- The bundle's note puts Builder's own files and the standards under the
-  Apache License 2.0, and names each shipped library with its own licence
-  (five, MIT). It names as put off exactly the six requirements whose
-  sections say Deferred.
-- The rest stands as the earlier findings give it. The lines judged there
-  have not changed.
-- Earlier finding 7 still stands as a reading, not a ground. D233 reads the
-  ticket's "a store of its own through STDO_STORE where it installs
-  standards" as applying only to a test that installs a release other than
-  the one in the tests' store. Every other cut uses the default store, where
-  step 2 resolves v3.1.0-rc.3. The user may rule otherwise.
+   What the test now does:
+   - The user sets a second product up in a folder inside the workspace,
+     `inner`, makes its sessions start nothing, and commits it
+     (`tests/inside_session.scenario.test.ts:41-50`). A case checks that it
+     is set up, with a log of its own (`:72-76`).
+   - The session gives the seven commands on the workspace, the same seven on
+     `inner`, and set-up of a folder inside `inner`
+     (`tests/script_agent.ts:75-78`). The test asserts which folder each
+     names, and that each exits with 2 and says why (`:78-89`).
+   - The check that nothing changed looks where a command that was not
+     refused would write (`:101-111`):
+     - every file under `inner`, ignored ones among them, with what it holds;
+     - `git status` there, with ignored files;
+     - no ticket lanes there, and no folder set up inside it;
+     - no `stdo/` branch but the workspace's own ticket's.
 
-## Lines changed
+     A commit by such a command would change a file there. The workspace's
+     settings, log and board are checked as before (`:91-99`).
 
-Since the last judgment the branch changed these:
+   The code is unchanged and not at fault. `open` refuses a command on a
+   folder a session's workspace covers before it reads anything else
+   (`src/flows/workspace.ts:103-108`, `:386`). Set-up does the same
+   (`src/flows/setup.ts:211`).
 
-- D236 in `design/DECISIONS.md`;
-- `packaging/GETTING_STARTED.md:140-143`;
-- `scripts/guide.mjs`;
-- `scripts/release.mjs:99-101` and `:334-335`;
-- `tests/cut_fails.test.ts`;
-- the new folder `tests/fixtures/stand-in/s1-name/`.
+   The Tests bullet after D224 (`design/DECISIONS.md:563`) now says what this
+   test tries, and the header of `script_agent.ts` (`:9-11`) says what
+   `inside` does. Both follow from the test's change.
 
-Each line is required by finding 6 or by the ticket's rule for the guide:
+## The fifth evaluation's smaller points
 
-- the line numbers in `guide.mjs` name the refused command's line;
-- the fixture sets give the second ticket its build;
-- the rest is the refusal check, its test and its design.
+1. **`run'`: met.** `design/CALCULUS.md:190` now says that the commit
+   completes a merge in progress at the top whosever it is (D47), and below
+   the top only the take-in's. That agrees with D240's "Left unresolved"
+   (`design/DECISIONS.md:647`).
+2. **D201's set-up words: met.** D201's set-up bullet
+   (`design/DECISIONS.md:431`) gives the words set-up prints
+   (`src/library/library.ts:167`), word for word. `packaging/GETTING_STARTED.md:46`
+   shows the same words.
+3. **Stands, not a ground.** `packaging/INSTRUCTIONS.md:90-93` still does not
+   name the branch on which a merge of the user's own is left under way once a
+   run pulls a ticket. Nothing there changed this round.
 
-No line changed from b1f9676 is a ground for no.
+## Unchanged lines: none found
 
-## Not judged
+What I read for this rule:
+- Every line changed since the fifth evaluation (`git diff HEAD`). Each is
+  required by its finding, or by its smaller points 1 and 2, which its
+  findings named.
+- In the branch's diff from 46512078, these parts, which the fifth
+  evaluation did not read line by line:
+  - `design/CALCULUS.md`;
+  - `packaging/INSTRUCTIONS.md` and `packaging/GETTING_STARTED.md`;
+  - `tests/setup_inside_repository.scenario.test.ts`,
+    `merge.scenario.test.ts`, `changed_refs.scenario.test.ts`,
+    `trespass.scenario.test.ts`, `s7.scenario.test.ts`, the five s14 tests
+    and `scenario_driver.ts`.
 
-- Whether each section of the method that is cited says what is cited.
-  - The only sections a brief names are the graph's three for
-    induct-ticket. `tests/method.test.ts` (REQ-METHOD-002) finds each heading
-    in the installed v3.1.0-rc.3, and it passed.
-  - `packaging/INSTRUCTIONS.md` names no section of the method.
-  - Reading what a section says needs the method, which the packet says not
-    to read. No acceptance line asks more than that the sections are there.
-- How many questions a live agent's second ticket asks. The walk judged here
-  is the stand-in's.
+  Each hunk does one of these:
+  - renames the checkout that is gone;
+  - traces to the ticket's rule, one of its numbered items, or a bug item
+    (S13's rewrite, item 14; bug item 7 in `changed_refs`);
+  - traces to R-1, the ruling on 6f11db1, or an earlier evaluation's
+    finding.
+
+What I did not read line by line for this rule:
+- the branch's changes to `src/` and `scripts/`;
+- `tests/one_folder.scenario.test.ts` and
+  `tests/one_folder_cases.scenario.test.ts`;
+- the other changed tests and test cases;
+- `design/DECISIONS.md` outside this round's two lines.
+
+The code has not changed since the fifth evaluation. The earlier findings say
+who read each of these:
+- the first evaluation read `src/`, `scripts/` and the two files then new;
+- the second read the file then new, and the design and packaging diffs in
+  full;
+- each later one read every line changed since the one before;
+- the fifth read the other changed tests and the decisions.
+
+I relied on that.
+
+## Smaller, not grounds
+
+1. In the header of `tests/s14_shell.scenario.test.ts`, the branch's new
+   words on line 9 follow line 8's last words, which are as main has them, so
+   the sentence names the folder twice.

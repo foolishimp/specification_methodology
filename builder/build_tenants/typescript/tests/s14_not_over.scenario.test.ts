@@ -12,7 +12,7 @@
  *   the answer is refused, naming it, and the run ends it and goes on;
  * - its further process starts a new program in its place again and again, so
  *   no reading of the process table shows its environment; it has no parent
- *   left and works in the checkout: the framework cannot place it, ends it
+ *   left and works in the workspace's folder: the framework cannot place it, ends it
  *   not, and names it, at the session's end, in the answer and in the next
  *   run.
  *
@@ -156,7 +156,7 @@ describe("a session whose processes cannot all be ended is not over", () => {
     expect(log.map((e) => e.event)).toContain("session started")
   }, 180_000)
 
-  it("its further process starts a new program in its place again and again, with no parent left, in the checkout: the framework cannot place it; the run is cut off, and the answer and the next run name it and start nothing", async () => {
+  it("its further process starts a new program in its place again and again, with no parent left, in the workspace's folder: the framework cannot place it; the run is cut off, and the answer and the next run name it and start nothing", async () => {
     const { ws, agent, ticket } = await before()
     agent.does("reexec,fail")
     const first = await ws.run("")
