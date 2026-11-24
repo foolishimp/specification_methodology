@@ -96,20 +96,42 @@ them.
 
 ## 4. For the product owner
 
-1. **The event log lies in the same ignored folder.** A clean by a session or
+1. **Ticket V puts two small files of the framework under the repository's
+   `.git/`.** For a product inside a larger repository that is outside the
+   workspace's folder, so the requirement's law "The framework keeps nothing
+   outside the workspace" now names this one exception. No sentence of the
+   intent or of the product definition is touched: the two files are notes,
+   and no proof (guard rail 4). It is my decision, and yours to overrule. The
+   other way keeps everything in the folder and asks you about every
+   uncommitted file after any cleaning; it is weaker where a session both
+   commits its own changes and cleans.
+2. **The event log lies in the same ignored folder.** A clean by a session or
    by you removes it, and the run starts a new one. No decision of the
    framework rests on the log, so this is a loss of history and not a hole
    like V-1. The reviewer leaves to you whether it breaks guard rail 6 ("is
-   only added to"). It joins your open decision on whether the log travels
-   with the repository. My recommendation: if the log stays local, move it
-   beside the notes in the next release; ticket V makes the run say so when
-   the log it was adding to is gone.
-2. **One folder exposes your ignored files to a session.** Before ticket W a
+   only added to"). The intent's model says the log is "kept in the
+   workspace", so it cannot follow the notes into git's directory. Within the
+   intent there are two ways: leave it where it is and say in the pages that
+   a cleaning removes it, or commit it, which is your open decision on
+   whether the log travels with the repository. Ticket V makes the run say so
+   when the log it was adding to is gone; ticket Y says the first in the
+   pages. (Corrected at 19:37: I first recommended moving the log beside the
+   notes, against that sentence of the intent.)
+3. **One folder exposes your ignored files to a session.** Before ticket W a
    session worked in a folder apart, which held none of them. Now a session's
    `git clean -fdx` removes your `.env` or your `node_modules`, and the
    framework, which compares only what git does not ignore, names nothing.
-   This follows from one folder. Ticket Y says it in the pages and tells each
-   session that such files are not its own to remove.
+   A session can read them too. This follows from one folder. Ticket Y says
+   it in the pages and tells each session that such files are not its own to
+   remove.
+4. **Linux, run by me on 24 November in a clean Debian container.** With
+   `ps` installed the candidate installs from the download, walks the
+   getting-started guide to its end and passes the session-process cases as
+   on macOS. A minimal image has no `ps`, and no page names it as needed:
+   there the first run spends its session and is then cut off with a raw
+   error. Finding L-1, mine, severity 3. It goes into ticket Y: the pages
+   name `ps`, and a run is refused before any session where it cannot read
+   the process table.
 
 ## 5. What the review did not cover
 
@@ -119,5 +141,6 @@ real older git (V-2 rests on a stand-in), Linux, the upgrade from 3.2.0 with
 a ticket under way, a product in a linked working tree or with submodules.
 It read twelve source files in full and the tests and design pages not at
 all. I ran a real agent end to end on the candidate (a hello product inside a
-larger repository, ticket to merge). The install on a clean Linux machine is
-still to do, on the final candidate.
+larger repository, ticket to merge). The run on a clean Linux machine is done
+once on this candidate (section 4, item 4) and is to be repeated on the final
+one.
