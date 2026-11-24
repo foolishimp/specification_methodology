@@ -25,7 +25,7 @@ import * as Layer from "effect/Layer"
 import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner"
 import { now } from "../kit/clock.js"
 import { withPath } from "../kit/path_in_command.js"
-import { bindSignals, goNoFurther, inherited, settled, supervise, type Mark, type Signal } from "../kit/supervised_child.js"
+import { bindSignals, goNoFurther, inherited, settled, supervise, type Mark, type Signal, type Unread } from "../kit/supervised_child.js"
 import type { Brief } from "../algorithms/brief.js"
 
 export type { Mark, Signal }
@@ -57,6 +57,8 @@ export type End = (
   readonly processes?: number
   /** Where the session is not over, why: each process of it still alive, each the framework cannot place, or what it cannot tell (D221, D223). */
   readonly unended?: string
+  /** Where the table of processes could not be read, how: `unended` is then the one sentence of D249, which names no process. */
+  readonly table?: Unread
 }
 
 export class Sessions extends Context.Service<Sessions, {
@@ -93,7 +95,7 @@ export const commandSessions: Layer.Layer<Sessions, never, ChildProcessSpawner.C
           const seconds = (now().millis - began) / 1000
           if (o.outcome === "could not start") return { ended: "failed", seconds, why: `it could not start: ${o.why}`, printed: o.why } satisfies End
           // How many processes of it were ended, and why not every one, where not every one could be (D213, D221).
-          const processes = { ...(o.ended === undefined || o.ended === 0 ? {} : { processes: o.ended }), ...(o.unended === undefined ? {} : { unended: o.unended }) }
+          const processes = { ...(o.ended === undefined || o.ended === 0 ? {} : { processes: o.ended }), ...(o.unended === undefined ? {} : { unended: o.unended }), ...(o.table === undefined ? {} : { table: o.table }) }
           if (o.outcome === "cut off") return { ended: "cut off", signal: o.signal, printed: o.printed ?? "", ...processes } satisfies End
           if (o.outcome !== "returned") {
             return { ended: "failed", seconds, why: o.outcome === "ran over" ? "it ran longer than allowed and was ended" : `it ${o.outcome}: ${o.why}`, printed: o.printed ?? "", ...processes } satisfies End

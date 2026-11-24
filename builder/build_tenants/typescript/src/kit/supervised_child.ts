@@ -65,10 +65,11 @@ export interface Printed {
   readonly printed?: string
 }
 
-/** How many processes of a session were ended; and, where the session is not over, why: each process still alive after every round, each the framework cannot place, or what it cannot tell (D213, D223). */
+/** How many processes of a session were ended; and, where the session is not over, why: each process still alive after every round, each the framework cannot place, or what it cannot tell (D213, D223); with, where the table of processes could not be read, how, and then `unended` names no process (D249). */
 export interface Ended {
   readonly ended: number
   readonly unended?: string
+  readonly table?: Unread
 }
 
 /** For a session's agent, how many processes of the session were ended and, where it is not over, why. */
@@ -114,10 +115,23 @@ export interface Process {
   readonly env?: string
 }
 
-/** The framework cannot tell which processes are of a session: the process table, or the current folders of processes, could not be read; and why. */
+/** How the table of processes could not be read: `ps` was not found, or it could not read the table (D249). */
+export type Unread = "not found" | "unread"
+
+/**
+ * Where the table of processes cannot be read, the one sentence every refusal
+ * and every cut-off for it gives: that `ps` was not found or could not read
+ * the table, and what to install. It names no process (REQ-FLOW-001, D249).
+ */
+const psSentence = (table: Unread, how?: string): string =>
+  table === "not found"
+    ? "`ps` was not found, so the framework cannot read the table of processes: install it; on Debian and Ubuntu it comes with the package procps."
+    : `\`ps\` could not read the table of processes${how === undefined ? "" : ` (${how})`}, so the framework cannot tell which processes are a session's: install a \`ps\` that reads it; on Debian and Ubuntu it comes with the package procps.`
+
+/** The framework cannot tell which processes are of a session: the process table, or the current folders of processes, could not be read; and why, with how the table could not be read where that is why. */
 export class CannotTell {
   readonly _tag = "CannotTell"
-  constructor(readonly why: string) {}
+  constructor(readonly why: string, readonly table?: Unread) {}
 }
 
 const LINE = /^\s*(\d+)\s+(\d+)\s+(\d+)\s+(\S+)\s+(\S+\s+\S+\s+\S+\s+\S+\s+\S+)\s?(.*)$/
@@ -133,7 +147,10 @@ const table = (environment: boolean, only?: readonly number[]): Effect.Effect<re
     // Of the numbers given, none is left: `ps` exits with 1 and prints nothing.
     if (only !== undefined && o.outcome === "returned" && o.code === 1 && o.output.trim() === "") return []
     if (o.outcome !== "returned" || o.code !== 0) {
-      return yield* Effect.fail(new CannotTell(`the process table could not be read: ${o.outcome === "returned" ? `ps exited with ${o.code}${o.errors.trim() === "" ? "" : `: ${o.errors.trim()}`}` : o.outcome === "could not start" ? `ps could not start: ${o.why}` : `ps ${o.outcome}`}`))
+      // `ps` that cannot be started for want of the program is not found; any other failure is a table it could not read (D249).
+      const missing = o.outcome === "could not start" && /NotFound|ENOENT/.test(o.why)
+      const how = o.outcome === "returned" ? `it exited with ${o.code}` : o.outcome === "could not start" ? "it could not be started" : o.outcome === "ran over" ? "it ran over" : "it stopped without returning"
+      return yield* Effect.fail(missing ? new CannotTell(psSentence("not found"), "not found") : new CannotTell(psSentence("unread", how), "unread"))
     }
     return o.output.split("\n").flatMap((l) => {
       const m = LINE.exec(l)
@@ -176,6 +193,10 @@ export const processes = (): Effect.Effect<readonly Process[], CannotTell, Spawn
     }
     return all
   })
+
+/** Whether the table of processes can be read: none where it can, and otherwise why, in the one sentence `psSentence` gives (REQ-FLOW-003 step 1, D249). */
+export const tableRead = (): Effect.Effect<CannotTell | undefined, never, Spawner> =>
+  Effect.match(table(false), { onFailure: (e) => e, onSuccess: () => undefined })
 
 /** When the process of this number started, where one runs; undefined where none does. */
 export const startOf = (pid: number): Effect.Effect<string | undefined, CannotTell, Spawner> =>
@@ -424,10 +445,11 @@ export const endMarked = (sought: Sought): Effect.Effect<Ended, never, Spawner> 
       const live = new Map(all.map((p) => [p.pid, p.start]))
       for (const [pid, start] of sent) if (live.get(pid) !== start) gone.add(pid)
     }
-    const read = Effect.match(reading(sought, known), { onFailure: (e) => ({ cannot: e.why }) as const, onSuccess: (placed) => ({ placed }) as const })
+    const read = Effect.match(reading(sought, known), { onFailure: (e) => ({ cannot: e }) as const, onSuccess: (placed) => ({ placed }) as const })
     // Every process it knows, alive in the reading by its number and start.
     const knownIn = (placed: Placed): readonly Process[] => placed.all.filter((p) => !placed.ours.has(p.pid) && known.processes.get(p.pid) === p.start)
-    const cannot = (why: string): Ended => ({ ended: gone.size, unended: why })
+    // Where the table cannot be read, the words are the one sentence, and name no process (D249).
+    const cannot = (e: CannotTell): Ended => ({ ended: gone.size, unended: e.why, ...(e.table === undefined ? {} : { table: e.table }) })
     for (let round = 0; round < ROUNDS; round++) {
       const now = yield* read
       if ("cannot" in now) return cannot(now.cannot)
@@ -441,7 +463,7 @@ export const endMarked = (sought: Sought): Effect.Effect<Ended, never, Spawner> 
       let left = targets
       for (let waited = 0; left.length > 0 && waited < GRACE; waited += 50) {
         yield* Effect.sleep(50)
-        const again = yield* Effect.match(table(false, left.map((p) => p.pid)), { onFailure: (e) => ({ cannot: e.why }) as const, onSuccess: (all) => ({ all }) as const })
+        const again = yield* Effect.match(table(false, left.map((p) => p.pid)), { onFailure: (e) => ({ cannot: e }) as const, onSuccess: (all) => ({ all }) as const })
         if ("cannot" in again) return cannot(again.cannot)
         const live = new Map(again.all.map((p) => [p.pid, p.start]))
         left = left.filter((p) => live.get(p.pid) === p.start)
@@ -452,8 +474,10 @@ export const endMarked = (sought: Sought): Effect.Effect<Ended, never, Spawner> 
     if ("cannot" in last) return cannot(last.cannot)
     seen(last.placed.all)
     const still = knownIn(last.placed)
-    const unknown = yield* Effect.match(unplaced(last.placed, sought), { onFailure: (e) => ({ cannot: e.why }) as const, onSuccess: (ps) => ({ ps }) as const })
-    if ("cannot" in unknown) return cannot([...(still.length === 0 ? [] : [notOver(still, [], sought.folder)]), unknown.cannot].join("; and "))
+    const unknown = yield* Effect.match(unplaced(last.placed, sought), { onFailure: (e) => ({ cannot: e }) as const, onSuccess: (ps) => ({ ps }) as const })
+    if ("cannot" in unknown) {
+      return unknown.cannot.table !== undefined ? cannot(unknown.cannot) : cannot(new CannotTell([...(still.length === 0 ? [] : [notOver(still, [], sought.folder)]), unknown.cannot.why].join("; and ")))
+    }
     return still.length === 0 && unknown.ps.length === 0 ? { ended: gone.size } : { ended: gone.size, unended: notOver(still, unknown.ps, sought.folder) }
   })
 

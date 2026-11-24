@@ -34,6 +34,16 @@ A command given from inside a session the framework started, on the workspace
 that session works for or on a folder inside it, is refused by the library,
 says why and changes nothing.
 
+A command that works in a workspace reads git's version before anything else.
+Where it reads as older than the version REQ-PARAM-001 gives, the command is
+refused, changes nothing, and names in one sentence the version found and the
+version needed.
+
+A command that is not known, or is not given what it needs, such as an answer
+that is neither yes nor no or a ticket with no words, prints the usage and
+ends with the code the instructions give for a command not given what it
+needs.
+
 Acceptance:
 
 - For the first build: scenario S1 ends as it should driven from the command
@@ -50,10 +60,17 @@ Acceptance:
   nothing.
 - The product's own tests, which start the product on workspaces of their
   own, pass when they are run from inside a session that builds this product.
+- A script named `git`, first on the PATH, answers `--version` with a version
+  older than REQ-PARAM-001 gives and passes every other command on to git:
+  each command that works in a workspace is refused, names in one sentence
+  the version found and the version needed, and changes nothing.
+- A command that is not known, an answer that is neither yes nor no and a
+  ticket with no words each print the usage and end with the code the
+  instructions give for a command not given what it needs.
 
 From: product definition, "The product is one library, and it can be instanced
 in four ways"; intent, guard rail 1 and outcome 5; the user, in tickets
-261123-185201-a149 and 261124-091541-a64b.
+261123-185201-a149, 261124-091541-a64b and 261124-220448-c7ab.
 
 ### REQ-INTERFACE-002 A workspace is named by a URI
 
@@ -79,8 +96,15 @@ The product is installed from a release, by one command. The release holds the
 product's instructions for users: how to install it, set up a governed
 product, write a ticket, start a run, give an answer, with the reason of a no
 and a ruling, see where the work stands and record the release that builds a
-product. They say where a product may be set up, and what the framework does
-in a larger git repository that the workspace lies inside (REQ-FLOW-001). They
+product. The installation page and the instructions each name, in one place,
+what the product needs: git of the version REQ-PARAM-001 gives, for every
+product, and `ps`, with the package that brings it on Debian and Ubuntu.
+They say where a product may be set up, and what the framework does
+in a larger git repository that the workspace lies inside (REQ-FLOW-001).
+Where they speak of the one merge a run completes, they say that a file the
+user has staged elsewhere in the repository then is in it (REQ-FLOW-008), and
+that the user commits that merge first, or unstages what is not to go with
+it. They
 say what a run commits as the user's own change; that what changed while a
 session worked, outside what its step writes, is named to the user, and the
 run waits for the user's ruling before it judges or commits anything of the
@@ -88,10 +112,19 @@ step; what a yes and a no then mean (REQ-FLOW-006); and when a run stops. They
 say, in plain words, that a ticket is built in the workspace's own folder on
 a branch of its own, and what that costs the user, as REQ-FLOW-001 states it:
 what is committed in the folder while a ticket is active, two products in one
-repository, and the refusal while the folder is on another branch. They say
+repository, the files git ignores in the folder, and the refusal while the
+folder is on another branch. They say
 how the user removes, with git's own commands, a checkout an earlier release
 left and a done ticket's branch, and that a job of the user's own may be
-named as a process the framework cannot place (REQ-FLOW-001). They say that a
+named as a process the framework cannot place, and which processes of a
+session it does not find, wherever they work, with what still holds of what
+they write (REQ-FLOW-001). Where they speak of a new release, they say to
+finish or put back every active ticket with the release that pulled it
+before the new release is installed and recorded, and why, in one sentence:
+a release does not read the hold or the identities that an earlier release
+kept in another place, so a ruling awaited across the change is not asked
+again, and the next run commits what is not committed as the user's change
+by hand. They say that a
 command given from inside a session the framework started, on its workspace,
 is refused (REQ-INTERFACE-001). They say where the user reads a
 question: in the run's ending, and in what `show`
@@ -141,8 +174,8 @@ Acceptance:
 
 From: goals, "First build"; intent, outcome 5; the user, in tickets
 261123-001543-eae1, 261123-021212-4e94, 261123-054924-2092,
-261123-185201-a149, 261124-001024-40f8, 261124-055459-1851 and
-261124-091541-a64b.
+261123-185201-a149, 261124-001024-40f8, 261124-055459-1851,
+261124-091541-a64b and 261124-220448-c7ab.
 
 ### REQ-INTERFACE-004 The product is released as its sibling products are
 
@@ -216,7 +249,9 @@ The bundle's install command checks that the runtime the product needs is
 there, and of the version it needs, before it makes or copies anything. It
 checks every file of the bundle against the bundle's manifest, as the
 release's install does. It ends with the codes its installation page lists
-and no other, and where it fails it leaves nothing it made.
+and no other, and where it fails it leaves nothing it made. Where the folder
+it is to install in cannot be made, it says so in one sentence and ends with
+the code its page lists for a folder that cannot be used.
 
 The download holds the files the bundle's manifest names and the manifest,
 each as a plain file, and nothing else: no file that holds another file's
@@ -270,6 +305,9 @@ Acceptance:
   product needs, makes and copies nothing. Given a bundle with one file
   changed, added or removed, it installs nothing. Each of its failures leaves
   nothing it made and ends with a code its installation page lists.
+- Given a folder that cannot be made, the bundle's install says in one
+  sentence that the folder cannot be made, ends with the code its page lists
+  for a folder that cannot be used, and leaves nothing it made.
 - A bundle cut with no history page given holds none.
 - The bundle's note names exactly the requirements that the requirement files
   mark as put off.
@@ -293,8 +331,8 @@ Acceptance:
   earlier cut. The release command holds no such words.
 - The cut pushes nothing and uploads nothing.
 
-From: the user, in tickets 261122-210140-bf19, 261123-054924-2092 and
-261124-055459-1851; product definition, "The library is published with the
+From: the user, in tickets 261122-210140-bf19, 261123-054924-2092,
+261124-055459-1851 and 261124-220448-c7ab; product definition, "The library is published with the
 product"; intent, guard rail 4 and outcome 5.
 
 ### REQ-INTERFACE-005 A release holds the product's own licence

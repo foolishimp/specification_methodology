@@ -48,6 +48,11 @@ a process to be of the session in one of three ways:
 A process it has once known to be of the session it knows until that process
 has ended.
 
+It reads the table of processes with `ps`. Where it cannot, each refusal and
+each cut-off for that says in one sentence that `ps` was not found or could not
+be read, and what to install, and names no process where it found none
+(REQ-FLOW-003, step 1, REQ-FLOW-005 and REQ-FLOW-006).
+
 The system does not show the environment of every process. On macOS it shows
 none for the system's own programs, a shell among them. So there is a process
 the framework cannot place: one that started after the session did, has no
@@ -60,9 +65,14 @@ its command, and goes no further on the ticket (REQ-FLOW-005).
 
 One kind of process of a session the framework does not find: a process that
 has left its parent, is in no group with a process the framework knows, shows
-no environment or one without the mark, and has its current folder outside
-the workspace's folder. Nothing the system gives a program without
-privileges finds it.
+an environment without the mark, wherever its current folder is, or shows no
+environment and has its current folder outside the workspace's folder.
+Nothing the system gives a program without privileges finds it, and the
+framework cannot tell it from a job of the user's own. What it writes in the
+folder before its step is settled, by the comparison at the session's end and
+the user's ruling where one is asked (REQ-FLOW-005, step 3), is put to the
+user; what it writes after that is taken at the next run as the user's change
+by hand (REQ-FLOW-003, step 1).
 
 A ticket has three parts, and each has one writer. The user's words are the
 user's. The triage and the term are the first vector's session's. The branch
@@ -87,9 +97,10 @@ own folder there, so two products in one repository do not read each other's.
 They are the framework's notes, and no proof or evidence of the work. The
 framework's other files stay in the workspace, where git ignores them, the
 packets and the note of a ticket the user wrote with the product's command
-among them. The comparison (REQ-ALG-008) needs none of them: a session may
-remove any of them, and their loss may lead to a question to the user, never
-to a commit with none.
+among them. The comparison (REQ-ALG-008) needs none of them: where a session
+removes any of them, their loss may lead to a question to the user, never
+to a commit with none. That holds for the comparison and for nothing else:
+what a cleaning of the folder costs the user is said below.
 
 A ticket is built in the workspace's own folder, the folder the user named,
 on a branch of its own: there is no second folder. The branch the folder is
@@ -107,6 +118,15 @@ workspace is then refused unless the folder is on the ticket's branch, save
 where a run takes that branch up (REQ-FLOW-003, step 1), and the refusal
 names both branches; `show` still answers, and says the same (REQ-ALG-012).
 
+Since a ticket is built in the workspace's own folder, a session works among
+the user's own files that git ignores there: local settings, dependencies,
+what a build left. A session can read them, and what it removes of them is
+removed; the framework, which compares only what git does not ignore
+(REQ-ALG-008), names nothing. A check runs in the folder as it is, with the
+files git ignores there, so what passes in the user's folder may rest on one
+of them that no commit holds. The event log lies among them too: a cleaning
+of the folder removes it, and the next run starts a new one (REQ-FLOW-003).
+
 The workspace may lie inside a larger git repository, below its top
 folder (REQ-FLOW-002). It is still one workspace: that folder. Each file the
 framework writes, each commit it makes but a ticket's merge, and each
@@ -117,8 +137,9 @@ the user or by anyone else who works in it, is on the ticket's branch, and
 the ticket's merge brings it into main (REQ-FLOW-008). So two products in one
 repository cannot each hold an active ticket at once (REQ-FLOW-003, step 1).
 The framework leaves every other file of the repository as it is, and what
-the user has not committed elsewhere in it, and changes none of the
-repository's other branches. A product in a repository of its own is the
+the user has not committed elsewhere in it, save what the user has staged
+there when a run completes a merge (REQ-FLOW-008, step 3), and changes none
+of the repository's other branches. A product in a repository of its own is the
 case where the folder is the repository's top.
 
 Before and after each session, the framework also notes the repository's
@@ -216,8 +237,8 @@ being built", and guard rails 1, 2, 4, 6 and 7; product definition, "The agent
 writes the product's assets and the framework writes its own files", the term
 "Ticket" and "There is one event log"; the owner, on 18 November 2026, "git,
 no copies!"; the user, in tickets 261123-001543-eae1, 261123-021212-4e94,
-261123-185201-a149, 261124-001024-40f8, 261124-091541-a64b and
-261124-190535-753f.
+261123-185201-a149, 261124-001024-40f8, 261124-091541-a64b,
+261124-190535-753f and 261124-220448-c7ab.
 
 ### REQ-FLOW-002 Set-up
 
@@ -295,11 +316,14 @@ the user, in ticket 261123-001543-eae1.
 The user starts a run by naming the workspace, and may name a ticket. A run
 works on one ticket, and goes on without the user until it ends.
 
-1. Where no record of the release is there, or the record is not what is
+1. Once git's version is read (REQ-INTERFACE-001), where no record of the
+   release is there, or the record is not what is
    running, the run is refused (REQ-FLOW-010).
    Then a graph that is not `well_formed` is refused; where the graph or its
    registry is, the refusal names where the installed release keeps the
-   method's own. Then, where it finds the hold a cut-off run left, or a
+   method's own. Then the framework reads the table of processes, before it
+   starts any session; where it cannot, it starts nothing, and the run is
+   refused in the words REQ-FLOW-001 gives. Then, where it finds the hold a cut-off run left, or a
    process alive that it knows to be of a session on the ticket, the
    framework ends every process it knows to be of that session
    (REQ-FLOW-001), before anything else is done on that ticket. Where one of
@@ -365,7 +389,7 @@ A run ends in exactly one of four ways:
    changed while a session worked;
 3. it has stopped, and states the vector and the reason: a check that could
    not be run, a vector that could not close, the folder found on a branch
-   that is not the ticket's, a file git could not merge, git's refusal to
+   that is not the ticket's, a file git could not merge, a refusal to
    take main in or to merge after a step was made (REQ-FLOW-008), or a limit
    the user set;
 4. it was refused before any step, and states why.
@@ -429,10 +453,15 @@ Acceptance:
 - A checkout an earlier release left holds the active ticket's branch: the
   run is refused, names that checkout and gives the command that removes it.
   After the user has removed it, the next run goes on.
+- Where `ps` cannot be started, a run is refused before any step, starts no
+  session and commits nothing, and says in one sentence that `ps` was not
+  found or could not be read, and what to install. An answer is then refused
+  in the same words. Neither names a process.
 
 From: product definition, "Build" and "Resume"; intent, guard rails 1 and 3
 and outcomes 1 and 4; the user, in tickets 261123-185201-a149,
-261124-001024-40f8, 261124-091541-a64b and 261124-190535-753f.
+261124-001024-40f8, 261124-091541-a64b, 261124-190535-753f and
+261124-220448-c7ab.
 
 ### REQ-FLOW-004 A ticket
 
@@ -674,6 +703,9 @@ Laws:
   and starts nothing on the ticket. The run names each such process and says
   what the user can do: end it, then start a run again. The run is cut off
   (REQ-FLOW-003).
+- Where the framework cannot read the table of processes when a session would
+  be over, the session is not over either, and the run is cut off: it says so
+  in the words REQ-FLOW-001 gives, and names no process where it found none.
 - While a process the framework knows to be of a session on a ticket is
   alive, or one it cannot place, the framework starts no session on that
   ticket, judges nothing on it and commits nothing on it.
@@ -732,7 +764,7 @@ Acceptance:
 From: product definition, the terms "Step", "Session" and "Evaluation", and
 "Change"; intent, guard rails 1, 2, 3 and 7; the user, in tickets
 261123-100659-a0d5, 261123-185201-a149, 261124-001024-40f8,
-261124-091541-a64b and 261124-190535-753f.
+261124-091541-a64b, 261124-190535-753f and 261124-220448-c7ab.
 
 ### REQ-FLOW-006 A question and its answer
 
@@ -782,7 +814,9 @@ Laws:
   the ticket's branch (REQ-FLOW-001). It is refused too while a process the
   framework knows to be of a session on the ticket is alive, or one it cannot
   place: the answer looks as the start of a run does (REQ-FLOW-003, step 1),
-  ends no process, and names each one it finds. Where no file differs on
+  ends no process, and names each one it finds. Where it cannot read the
+  table of processes, it is refused in the words REQ-FLOW-001 gives, and
+  names no process. Where no file differs on
   which a ruling on what changed is wanted, the answer is for a delivery. It
   is then refused where the ticket shows nothing delivered for an answer, or
   the content the answer would stand for (REQ-ALG-004) differs now from that
@@ -824,7 +858,8 @@ Acceptance:
 From: product definition, the term "User" and the term "Ticket"; intent,
 purpose and guard rails 1, 2, 3 and 4; the user, in tickets 261120-9636,
 261123-021212-4e94, 261123-100659-a0d5, 261123-185201-a149,
-261124-001024-40f8, 261124-091541-a64b and 261124-190535-753f.
+261124-001024-40f8, 261124-091541-a64b, 261124-190535-753f and
+261124-220448-c7ab.
 
 ### REQ-FLOW-007 The event log
 
@@ -923,13 +958,20 @@ Main is the branch the ticket left (REQ-FLOW-001).
    has uncommitted, staged or untracked is as it was.
 3. Where git cannot merge a file by itself as main is taken in, the run ends
    as stopped and names the file. The user decides between the two, in the
-   folder.
+   folder. The next run then completes that merge as `git commit` would, from
+   the repository's own index: a file the user has staged elsewhere in the
+   repository at that time is in that commit.
 
 Where git refuses to take main in because the user has uncommitted or
 untracked work in a file main changed or added, the run names those files
-and takes nothing in. Where the branch the ticket left is checked out in
+and takes nothing in. Before main is taken in, where a file the take-in adds
+is there already in the repository's folder, as a file or as a folder, or a
+folder on the way to it is there as a file, inside the workspace's folder or
+outside it, the run names each such path and takes nothing in, and the
+user's files are as they were: where git ignores such a file, git's own
+take-in would write over it with no word, and none of it is in a commit. Where the branch the ticket left is checked out in
 another working tree of the repository when the ticket is to be merged, the
-run names that working tree and merges nothing. Either way the run is
+run names that working tree and merges nothing. In each case the run is
 refused where it has made no step, and stops otherwise (REQ-FLOW-003).
 
 Laws:
@@ -972,10 +1014,15 @@ Acceptance:
 - Main has changed a file outside the workspace's folder in which the user
   has uncommitted work: the run names that file and takes nothing in, and the
   file is as the user left it.
+- Main adds a file `local.cfg` where the user has a file `local.cfg` that git
+  ignores; main adds a file `out` where the user has a folder `out/` that git
+  ignores, with a file in it; main adds `cfg/local.json` where the user has a
+  file `cfg` that git ignores. In each case main is not taken in, the run is
+  refused and names the path, and the user's file or folder is as it was.
 
 From: product definition, "Each is built on a branch of its own and merged
 into main when its work is done"; intent, guard rails 2 and 3; the user, in
-tickets 261123-001543-eae1 and 261124-091541-a64b.
+tickets 261123-001543-eae1, 261124-091541-a64b and 261124-220448-c7ab.
 
 ### REQ-FLOW-009 Several tickets at once
 
@@ -1024,7 +1071,7 @@ the same form, and compared with the record in that form.
   nothing: the next run commits it as the user's, with what else the user
   left uncommitted in the folder (REQ-FLOW-003, step 1).
 - A run where no record is there, or where the record is not what is running,
-  is refused first (REQ-FLOW-003, step 1). It says what is recorded, or that
+  is refused first, once git's version is read (REQ-FLOW-003, step 1). It says what is recorded, or that
   nothing is, and what is running, and names the command to record the
   release.
 
@@ -1049,6 +1096,7 @@ Acceptance:
   installed from, and no run is refused for its release.
 
 From: the user, in ticket 261122-220203-6a87 and in the answer on its
-requirements, and in ticket 261124-091541-a64b; product definition, "Set up"
+requirements, and in tickets 261124-091541-a64b and 261124-220448-c7ab;
+product definition, "Set up"
 and "it does not guard its own records against the user"; intent, guard
 rail 3.

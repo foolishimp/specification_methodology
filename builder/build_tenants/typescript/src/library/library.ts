@@ -44,7 +44,7 @@ import { run as runFlow, type Ending, type Ran, type RunGiven } from "../flows/r
 import { setUp, type Method, type Refused, type Release, type SetUp } from "../flows/setup.js"
 import { registryOf, show as showFlow } from "../flows/show.js"
 import { ticket as ticketFlow, type TicketWritten, type Written } from "../flows/ticket.js"
-import { PLACES, UNRELEASED, type Builder, type BuilderRecord, type Fault, type Opened } from "../flows/workspace.js"
+import { GIT_NEEDED, PLACES, UNRELEASED, type Builder, type BuilderRecord, type Fault, type Opened } from "../flows/workspace.js"
 
 /** What every command gives back: its result, the same in plain words, and the exit code a program gives. */
 export interface Said<A> {
@@ -52,6 +52,9 @@ export interface Said<A> {
   readonly words: string
   readonly result?: A
 }
+
+/** The exit code of a command the program does not know, or one not given what it needs, once the usage is printed: 2, the code of a command refused (REQ-INTERFACE-001, D251). */
+export const NOT_GIVEN = 2
 
 /** The method release set-up names where the user names none: the release this build was tested on. */
 export const RELEASE: Release = {
@@ -98,9 +101,15 @@ const folderOf = (workspace: string) =>
 const insideWords = (root: string): string =>
   `This command is refused, and nothing is changed: it was given from inside a session that STDO Builder started on the workspace at ${root}, and names that workspace or a folder inside it. The framework runs that workspace's commands itself; a session works on the files its packet names.`
 
+/** Why a command is refused where git's version reads as older than the product needs, in one sentence naming the version found and the version needed (REQ-INTERFACE-001, D248). */
+const gitWords = (found: string): string =>
+  `This command is refused, and nothing is changed: STDO Builder needs git ${GIT_NEEDED} or later, and the git on your PATH gives its version as ${found}.`
+
 /** Why `open` refused a command, in words. */
 const openWords = (workspace: string, o: Exclude<Opened, { readonly root: string }>): string =>
-  o.refused === "inside a session"
+  o.refused === "older git"
+    ? gitWords(o.found)
+    : o.refused === "inside a session"
     ? insideWords(o.folder)
     : o.refused === "absent"
     ? `There is no workspace at ${o.folder}.`
@@ -156,6 +165,7 @@ export const setup = (workspace: string, options: SetupOptions): Promise<Said<Se
     command(workspace, (folder, method) => setUp(folder, options.name, release, method), (done: SetUp | Refused): Said<SetUp> => {
       if ("refused" in done) {
         const r = done.refused
+        if ("olderGit" in r) return { exitCode: 2, words: gitWords(r.olderGit) }
         if ("inside" in r) return { exitCode: 2, words: insideWords(r.inside) }
         return {
           exitCode: 2,
@@ -247,7 +257,9 @@ const endingWords = (workspace: string, e: Ending, printed: readonly string[], m
         "not well formed": `${notWellFormed(e.reasons ?? [], method).replace(/^The/, "the")}\nPut a graph that is well formed in place, then start a run again.`,
         "not set up": `the workspace is not set up. Set it up first: stdo-builder setup ${workspace} --name "<a name>".`,
         held: `a run already works on every active ticket${(e.holds ?? []).map((h) => `; the hold ${h.file} names the process ${h.by === undefined ? "that holds it" : `${h.by.pid}${h.by.start === undefined ? "" : `, started ${h.by.start}`}`}`).join("")}. Wait for it to end, then start a run again.`,
-        "cannot tell": `${e.fault ?? ""}. Nothing is started, and nothing is ended where the framework cannot tell. See that the process table can be read, and end the processes it names where they are of a session on the ticket, then start a run again.`,
+        "cannot tell": `${e.fault ?? ""}. Nothing is started, and nothing is ended where the framework cannot tell. See that the current folders of processes can be read, and end any process named here that is of a session on the ticket, then start a run again.`,
+        // The one sentence that `ps` was not found or could not read the table of processes, and what to install; it names no process (REQ-FLOW-001, D249).
+        ps: `no session is started, and nothing is ended or committed. ${e.fault ?? ""} Then start a run again.`,
         alive: `${e.fault ?? ""}. Nothing is started on the ticket while one of them is alive. End them, then start a run again.`,
         branch: `${e.fault ?? ""}. Then start a run again.`,
         main: `${e.fault ?? ""}.${(e.files ?? []).length === 0 ? "" : ` The files: ${(e.files ?? []).join(", ")}.`}`,

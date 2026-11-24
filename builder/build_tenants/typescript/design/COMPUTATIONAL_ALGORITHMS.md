@@ -132,6 +132,7 @@ application that embeds the library does not need Effect.
 | 100,000 entries in the event log, with under a second of growth | A run only adds to the log (C10) and never reads it. `stands` reads it once |
 | The framework's own time for a step, up to 10 seconds | C4: a check is not run again on content it has already judged |
 | A brief of up to 100 lines | It holds references only (C2 gives which changed) |
+| Git 2.38 or later, for every product | C13 reads `git --version` before anything else of a command (`versionOf`); `open` and `set-up` refuse an older one, changing nothing (D248) |
 
 ## 6. How the set is enforced
 

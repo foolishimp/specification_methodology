@@ -88,7 +88,10 @@ if ! name=$(node -e "$check" "$release"); then
   exit 5
 fi
 
-mkdir -p "$1"
+if ! mkdir -p "$1" 2>/dev/null; then
+  echo "The folder $1 cannot be made, so nothing is installed: name a folder you may write in." >&2
+  exit 2
+fi
 place=$(cd "$1" && pwd -P)
 case "$place" in
   *\'*) echo "The folder's path holds a quote mark ('), which the command cannot carry. Name another folder." >&2; exit 2 ;;

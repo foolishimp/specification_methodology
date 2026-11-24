@@ -8,7 +8,7 @@
  * from it, also where it lies below the top of a larger repository (D201).
  *
  * @uses C1 C13 C12
- * @is REQ-FLOW-001 REQ-FLOW-008 REQ-ALG-001
+ * @is REQ-FLOW-001 REQ-FLOW-008 REQ-ALG-001 REQ-INTERFACE-001
  */
 import * as Context from "effect/Context"
 import * as Effect from "effect/Effect"
@@ -54,6 +54,8 @@ export class Git extends Context.Service<Git, {
   readonly textAt: (folder: string, commit: string, path: string) => Effect.Effect<string | undefined>
   /** The subject of each merge a line holds, newest first. */
   readonly mergeSubjects: (folder: string, line: string) => Effect.Effect<readonly string[], GitRefused>
+  /** Git's version, as `git --version` gives it, such as `2.50.1`; none where it gives no version (D248). */
+  readonly version: () => Effect.Effect<string | undefined, GitRefused>
   /** The top folder of the repository the folder lies in; none where git says it is in no repository. */
   readonly topOf: (folder: string) => Effect.Effect<string | undefined, GitRefused>
   /** Git's own directory for the folder, by its absolute path: in a linked working tree, that tree's own (REQ-FLOW-001, D245). */
@@ -117,6 +119,7 @@ export const gitLive: Layer.Layer<Git, never, ChildProcessSpawner.ChildProcessSp
       underCommit: (folder, commit, places) => lift(underCommit(folder, commit, places)),
       textAt: (folder, commit, path) => textAt(folder, commit, path).pipe(Effect.provideContext(context)),
       mergeSubjects: (folder, line) => lift(Lines.mergeSubjects(folder, line)),
+      version: () => lift(Lines.versionOf()),
       topOf: (folder) => lift(Lines.topOf(folder)),
       gitDirOf: (folder) => lift(Lines.gitDirOf(folder)),
       ignores: (top, path) => lift(Lines.ignores(top, path)),

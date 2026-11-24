@@ -14,9 +14,15 @@ import type * as FileSystem from "effect/FileSystem"
 import * as Layer from "effect/Layer"
 import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner"
 import { held, holding, keeping, left, type Holder, type Left } from "../kit/exclusive_hold.js"
-import { endMarked, marked, named, type Ended, type Mark, type Sought } from "../kit/supervised_child.js"
+import { endMarked, marked, named, tableRead, type Ended, type Mark, type Sought, type Unread } from "../kit/supervised_child.js"
 
-export type { Ended, Holder, Left, Mark, Sought }
+export type { Ended, Holder, Left, Mark, Sought, Unread }
+
+/** Why the framework cannot tell, ending nothing; with how the table of processes could not be read, where that is why: the words are then the one sentence of D249, which names no process. */
+export interface Cannot {
+  readonly cannot: string
+  readonly table?: Unread
+}
 
 /** What the framework finds of the sessions on a ticket, ending nothing: each process it knows to be of them that is alive, and each it cannot place, named by its number, when it started and its command (D222, D223). */
 export interface Alive {
@@ -34,7 +40,9 @@ export class Hold extends Context.Service<Hold, {
   /** Where the hold at `file` was left by a run whose process has ended, that run, with when it started (D223). */
   readonly left: (file: string) => Effect.Effect<Left | undefined>
   /** The live processes of the sessions on a ticket, known by their mark and from there by their parents and groups, and those the framework cannot place, where it is given when the cut-off run started (D222, D223); why not, where it cannot tell: the process table cannot be read. */
-  readonly alive: (sought: Sought) => Effect.Effect<Alive | { readonly cannot: string }>
+  readonly alive: (sought: Sought) => Effect.Effect<Alive | Cannot>
+  /** Reads the table of processes once: none where it can be read; why not, where it cannot (REQ-FLOW-003 step 1, D249). */
+  readonly table: () => Effect.Effect<Cannot | undefined>
   /** Ends every live process it knows to be of the sessions on a ticket: how many, and, where one is still alive or it finds one it cannot place, why, naming each (D213, D215, D223). */
   readonly end: (sought: Sought) => Effect.Effect<Ended>
 }>()("stdo-builder/Hold") {}
@@ -51,7 +59,12 @@ export const holdLive: Layer.Layer<Hold, never, FileSystem.FileSystem | ChildPro
       alive: (sought) =>
         marked(sought).pipe(
           Effect.map((f): Alive => ({ alive: f.alive.map(named), unplaced: f.unplaced.map(named) })),
-          Effect.catch((e) => Effect.succeed({ cannot: e.why })),
+          Effect.catch((e) => Effect.succeed<Cannot>({ cannot: e.why, ...(e.table === undefined ? {} : { table: e.table }) })),
+          Effect.provideContext(context)
+        ),
+      table: () =>
+        tableRead().pipe(
+          Effect.map((e): Cannot | undefined => (e === undefined ? undefined : { cannot: e.why, ...(e.table === undefined ? {} : { table: e.table }) })),
           Effect.provideContext(context)
         ),
       end: (sought) => endMarked(sought).pipe(Effect.provideContext(context))

@@ -1,6 +1,7 @@
 /**
  * Three-way merge from a common ancestor: git's merge of two lines of work.
- * This is the one module that asks git to keep lines of work: to make a
+ * This is the one module that asks git to keep lines of work: to say git's
+ * version, to make a
  * repository and to say the top of the one a folder lies in and git's own
  * directory for it, to make a branch
  * and put the folder on it, to commit on the line the folder is on, to take
@@ -105,6 +106,21 @@ const inGroups = (paths: readonly string[]): readonly (readonly string[])[] => {
   }
   return groups
 }
+
+/**
+ * Git's version, as `git --version` gives it, from its first line: the
+ * numbers after `git version`, such as `2.50.1`; none where git gives no such
+ * line. Git is asked that and nothing else, with no setting before it, in the
+ * system's top folder, so the folder named need not be there (D248).
+ */
+export const versionOf = (): Effect.Effect<string | undefined, LineRefused, Spawner> =>
+  supervise({ command: "git", args: ["--version"], cwd: "/", deadline: MINUTE, env: { ...clean, LC_ALL: "C" } }).pipe(
+    Effect.flatMap((o) =>
+      o.outcome === "returned"
+        ? Effect.succeed(o.code === 0 ? /^git version ([0-9]+(?:\.[0-9]+)+)/.exec(o.output.trim())?.[1] : undefined)
+        : Effect.fail(new LineRefused("/", "--version", o.outcome === "ran over" ? "git ran over" : o.why))
+    )
+  )
 
 /**
  * The top folder of the repository the folder lies in, as git gives it; none
@@ -366,8 +382,8 @@ export type Merged =
   | { readonly merged: "yes"; readonly changed: boolean }
   /** Git could not merge `files` by itself, each by its path from the repository's top. */
   | { readonly merged: "conflict"; readonly files: readonly string[] }
-  /** Git refused; `files` where it refused for what the user has not committed in them, by path from the repository's top; `elsewhere`, where the line merged into is checked out in another working tree. */
-  | { readonly merged: "refused"; readonly why: string; readonly files?: readonly string[]; readonly elsewhere?: string }
+  /** Git refused; `files` where it refused for what the user has not committed in them, by path from the repository's top; `elsewhere`, where the line merged into is checked out in another working tree; `inTheWay`, where a path the take-in adds, or a folder on the way to it, is there already and git does not hold it, by path from the top (D250). */
+  | { readonly merged: "refused"; readonly why: string; readonly files?: readonly string[]; readonly elsewhere?: string; readonly inTheWay?: readonly string[] }
 
 /** What the merge into the line a ticket left gave: no conflict, since it takes the branch's tree whole (D240). */
 export type MergedInto = Exclude<Merged, { readonly merged: "conflict" }>
@@ -378,6 +394,41 @@ const refusedFiles = (words: string): readonly string[] =>
     const m = /(?:Entry|Untracked working tree file) '([^']+)' (?:not uptodate|would be overwritten)/.exec(l)
     return m?.[1] === undefined ? [] : [m[1]]
   })))
+
+/**
+ * Of the paths the take-in adds, from the commit `from` to the tree or commit
+ * `to`, each that is there already in the repository's folder, inside the
+ * workspace's folder or outside it, and that git does not hold: the path
+ * itself, as a file, or as a folder that holds a file git does not hold; or a
+ * folder on the way to it, there as a file. Each by its path from the
+ * repository's top, in the order of the names. Git ignores some of them, and
+ * its own take-in would write over those with no word (REQ-FLOW-008, D250).
+ * Git lists them, with every file it does not hold, ignored or not, and each
+ * folder that holds no file it holds as one entry ending in `/`; each path is
+ * given to it literally, from the repository's top.
+ */
+const inTheWay = (folder: string, from: string, to: string): Effect.Effect<readonly string[], LineRefused, Spawner> =>
+  Effect.gen(function*() {
+    const top = yield* topOf(folder)
+    if (top === undefined) return []
+    const added = parts(yield* must(top, ["diff-tree", "-r", "-z", "--name-only", "--diff-filter=A", from, to]))
+    if (added.length === 0) return []
+    const ways = [...new Set(added.flatMap((p) => p.split("/").slice(0, -1).map((_, i, all) => all.slice(0, i + 1).join("/"))))]
+    const listed = (paths: readonly string[]) =>
+      Effect.map(Effect.forEach(inGroups(paths), (group) => must(top, ["--literal-pathspecs", "ls-files", "--others", "--directory", "-z", "--", ...group])), (outs) => outs.flatMap(parts))
+    const adds = new Set(added)
+    const found = new Set<string>()
+    // A path the take-in adds is in the way where git lists it, or a file below it.
+    for (const entry of yield* listed(added)) {
+      const path = entry.replace(/\/$/, "")
+      const named = adds.has(path) ? path : added.find((p) => covers(p, path))
+      if (named !== undefined) found.add(named)
+    }
+    // A folder on the way is in the way where git lists it as a file, with no `/`.
+    const onTheWay = new Set(ways)
+    for (const entry of ways.length === 0 ? [] : yield* listed(ways)) if (onTheWay.has(entry)) found.add(entry)
+    return byName(found)
+  })
 
 /**
  * Takes the line `from` into the line `line`, which the folder has checked
@@ -392,7 +443,10 @@ const refusedFiles = (words: string): readonly string[] =>
  * a file by itself, git's own merge is run in the folder so the user resolves
  * it there, and each file it could not merge is named by its path from the
  * repository's top, as git names it; a merge git left unmerged is that, and no
- * refusal. Where that merge refuses, nothing is taken in.
+ * refusal. Where that merge refuses, nothing is taken in. Before any of it,
+ * where a path the take-in adds, or a folder on the way to it, is there
+ * already and git does not hold it, nothing is taken in and each is named
+ * (D250).
  */
 export const takeInto = (folder: string, line: string, from: string, message: string): Effect.Effect<Merged, LineRefused, Spawner> =>
   Effect.gen(function*() {
@@ -405,6 +459,10 @@ export const takeInto = (folder: string, line: string, from: string, message: st
     const forward = (yield* git(folder, ["merge-base", "--is-ancestor", before, theirs])).code === 0
     const o = forward ? undefined : yield* git(folder, ["merge-tree", "--write-tree", "-z", "--name-only", refOf(line), refOf(from)])
     if (o !== undefined && o.code !== 0 && o.code !== 1) return { merged: "refused", why: (o.errors || o.output).trim() } as const
+    // The tree the take-in gives, whether or not git could merge every file: what it adds is looked at before anything is written (D250).
+    const tree = o === undefined ? theirs : (o.output.split("\0")[0] ?? "").trim()
+    const way = yield* inTheWay(folder, before, tree)
+    if (way.length > 0) return { merged: "refused", why: `${from} adds ${way.join(", ")}, where a file or a folder that git does not hold is there already`, inTheWay: way } as const
     if (o !== undefined && o.code === 1) {
       const m = yield* git(folder, ["merge", "--no-edit", "--no-ff", "-m", message, refOf(from)], { LC_ALL: "C" })
       // Each file git left unmerged, by its path from the repository's top.

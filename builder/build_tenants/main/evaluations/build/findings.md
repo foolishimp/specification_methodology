@@ -1,175 +1,145 @@
-# Findings: judge-build on ticket 261124-190535-753f, second evaluation
+# Findings: judge-build on ticket 261124-220448-c7ab, third evaluation
 
-Verdict: **yes**. The ground for the first evaluation's no is gone, and I
-found no other ground.
+Verdict: **yes**. The second evaluation's one ground is met, and nothing else
+has changed since it. Paths are from `build_tenants/typescript/` unless they
+start with `specification/`.
 
 ## What was judged, and against what
 
-I judged the design, tests and code the packet names, as they stand in this
-folder:
-- the trees d7c2e46 holds for them. 610349e, the commit the first
-  evaluation judged, holds the same: `build_tenants/typescript` is 5b9137c
-  at both;
-- the one change not yet committed, in `packaging/INSTRUCTIONS.md`.
+- **Subject.** The design, tests and code as they stand in this folder:
+  - HEAD d99c9d4. Its trees for the design, tests, `src`, `scripts` and
+    `packaging` are the ones the second evaluation judged (54304ee).
+  - One change not committed: `design/DECISIONS.md:477`.
 
-`git rev-parse HEAD:build_tenants/typescript/packaging` gives 526a791, the tree
-the packet names as the code as it was. So that change is all that changed
-since the no.
+  I read the whole change since 6728622, not only that line.
+- **Against.**
+  - `specification/requirements` as they stand, which are the ones the user
+    accepted at f8c0720;
+  - the ticket and its rulings;
+  - the packet's rules.
+- **Not read:** the method, the installation, the graph, the registry, the
+  settings, the event log, what sessions printed, the working packets and what
+  the checks found.
 
-I judged them against these:
-- `specification/requirements` as they now stand. Since 133911b they have
-  changed in REQ-ALG-008, REQ-FLOW-001, REQ-FLOW-003, REQ-FLOW-005,
-  REQ-FLOW-006, REQ-FLOW-007 and REQ-FLOW-009, which is Deferred.
-- The ticket and its rulings, among them the ruling at 2ab645e that keeps
-  every cleaning out of this folder.
-- The packet's rules.
+## The second evaluation's ground
 
-Every change since 133911b was judged again. The first evaluation's findings
-only pointed me to where to look. I did not read the method, the
-installation, the graph, the registry, the settings, the event log, the
-printed output, the working packets or what the checks found. Paths are from
-`build_tenants/typescript/` unless they start with `specification/`.
+- **`design/DECISIONS.md:477`, D206's italic pointer.** It no longer gives
+  main taken in to D253.
+  - Every subject it now gives is one D253 carries (`:702-705`):
+    - git's version and `ps` (items 1 and 1b);
+    - the processes the framework does not find (item 3);
+    - the one merge a run completes (item 6);
+    - a new release (item 7);
+    - the files git ignores (item 8).
+  - The change removes words from one line and adds none. It is the smaller
+    fix the findings named.
 
 ## Checks
 
-- **Of form only.** The requirements state 46 names, HELLO left out. Six
-  sections say Deferred: REQ-ALG-013, REQ-FLOW-009, REQ-INTERFACE-001,
-  REQ-INTERFACE-002, REQ-VERIFY-002 and REQ-VERIFY-003. The design, the tests
-  and the code each name all 40 of the others, and no name the requirements
-  do not state. Yes, yes and yes.
-- **The tests pass: yes.** `sh build_tenants/typescript/tests/run.sh`, run
-  in this folder, exited 0:
+- **The requirement names: a check of form only.**
+  - The requirements state 46 names, with HELLO left out.
+  - Six sections say Deferred: REQ-ALG-013, REQ-FLOW-009, REQ-INTERFACE-001,
+    REQ-INTERFACE-002, REQ-VERIFY-002 and REQ-VERIFY-003.
+  - The design, the tests and the code each name all 40 of the others, and no
+    name the requirements do not state. Yes, yes and yes.
+- **The tests pass: yes.** I ran `sh build_tenants/typescript/tests/run.sh`
+  once in this folder, and it exited with 0. It ran:
   - the typecheck;
-  - 64 files with 831 tests;
-  - the 8 files that cut a release, with 106 tests;
+  - 68 files with 854 tests;
+  - the 8 files that cut a release, with 107 tests;
   - the scale test, with 2 tests;
-  - compliance: 139 modules checked, no break.
+  - compliance: 143 modules checked against 17 entries, 6 helpers and 46
+    requirements, with no break.
+- **The run changed nothing.** These were the same before the run and after
+  it: `git status` with untracked files, HEAD, the refs, the stash, the
+  working trees, the diff and the index.
 
-  What I compared after the run:
-  - Taken before the run, and the same after it: the status with ignored
-    files, the diff, and the entries of git's own directory. Only that
-    directory's own time moved. It has no `stdo-builder` folder.
-  - Taken while the run was at work, and the same after it: the refs, the
-    stash list, the working trees, and the names under
-    `.stdo-builder/local/`.
-  - The refs are as the session began: main at 133911b, the branch at
-    d7c2e46.
+## Results, read against the requirements
 
-## Results, read against the requirement lines
+Only D206's pointer has changed since the second evaluation. I read the
+whole change against the requirements again, and agree with that
+evaluation's reading:
 
-- **Design.** It says how each changed line is met, and names it:
-  - D245: the place under `rev-parse --absolute-git-dir`, one folder for each
-    workspace.
-  - D246: the stand-in after every session. `standing` serves the start of a
-    run and an answer. It covers the refused answer and the one sentence.
-  - D247: the log that is gone.
-  - In CALCULUS: L12, `run'`, `session`, `answer` and section 8.
+- **Design.** It says how each requirement the ticket changed is met, and
+  names each one:
+  - D248 (`design/DECISIONS.md:687`) for git's version;
+  - D249 (`:691`) for the table of processes;
+  - D250 (`:696`) for the take-in;
+  - D251 (`:700`) for the exit with 2;
+  - D252 (`:701`) for the install;
+  - D253 (`:702`) for the pages;
+  - D254 (`:706`) for the packet;
+  - in CALCULUS, `gitOld`, `open`, `set-up`, `run'`, `take-in` and `answer`;
+  - the parameter row in COMPUTATIONAL_ALGORITHMS.
 
-  Together they meet:
-  - REQ-FLOW-001: "Write its own files", "Hold", "Commit", the new paragraph
-    and the laws;
-  - REQ-FLOW-003: step 1 and the law on the log;
-  - REQ-FLOW-005: steps 3 and 4;
-  - REQ-FLOW-006: the sentence in step 1, and the law that refuses the answer;
-  - REQ-FLOW-007: the entry and the law;
-  - REQ-ALG-008: its signature, the stand-in and its law.
-
-  D34, D50, D201, D205, D216, D221, D224, D226, D227 and D241 named the old
-  place, or said that the run goes on. Each now points to D245 or D246.
-- **Tests.**
-  - `cleaned.scenario.test.ts` carries bug items 1a to 1f and 2. They are
-    REQ-ALG-008's acceptance lines 9 to 12, and the new acceptance lines of
-    REQ-FLOW-003 and REQ-FLOW-007.
-  - The agent's command starts each session as a process of its own. Each
-    cleaning is given in a repository under the system's temporary folder.
-  - The assertions check what those lines state:
-    - the three files are named, and none the step writes;
-    - nothing is committed, and nothing is committed by hand;
-    - in 1f, the sentence is said once, and after the yes the step's result
-      is committed and the work goes on;
-    - for bug item 2, the new log's first entry carries the release of
-      `run started`, and the words say so once.
-  - In 1c, after the kill only the next run can write that the session's
-    processes were ended. After the interrupt, the run that got the signal
-    ends them, which the acceptance line allows ("where any is alive").
-  - These changed only where a requirement changed:
-    - `changed_process`, `one_folder_cases` and `setup_inside_repository`
-      (S13);
-    - `cases/trespass.json`, `algorithms.test.ts` and `event_log_terms.ts`.
-  - "Acceptance 9" became "acceptance 8" because a REQ-ALG-008 acceptance line
-    was removed. Each test names the requirements it tests.
-- **Tests fail on 3.2.1-rc.4.** I reasoned this from the source at 133911b
-  and did not run it.
-  - At 133911b the record and the hold lie under `.stdo-builder/local/`, and
-    each cleaning removes them. The old step then says it cannot tell what
-    changed, and goes on.
-  - With the hold gone, the old run after a cut-off commits the files as
-    changed by hand.
-  - 1f removes the record at the new place, which the old build does not use.
-  - The old log service starts a new log and says nothing.
-- **Code.**
-  - `notesOf`, `holdOf` and `gitDirOf` give the place.
-  - `recordOf` gives four states.
-  - `afterSession`, `standing` and `stoodIn` give the stand-in after every
-    session and at the start of a run.
-  - `missingWords` and `standInRefused` give the words.
-  - `trespass` returns the files, and whether the identities were missing.
-  - `EventLog.gone`, `note` and `closing` give the new log and the run's
-    words, once.
-  - "It decides nothing from their lack, and goes on" and `cannotTell` are
-    gone from `src`, `scripts`, `packaging`, the design and the tests.
-  - In `packaging/INSTRUCTIONS.md`, "See where the work stands" is again as
-    main holds it, so the first evaluation's ground is gone.
-    `GETTING_STARTED.md` names only the event log's place, which does not
-    move.
+  D201's note for the PO (`:442`) gives 2.38 for every product. D245 is not
+  changed.
+- **Tests.** They are written from the acceptance lines, and drive the
+  product through its command line or the bundle's install. Each names the
+  requirements it tests.
+  - `git_version` uses the ticket's stand-in. It covers the seven commands
+    and set-up of a folder not yet there.
+  - `no_ps` covers REQ-FLOW-003's acceptance line.
+  - `s14_not_over` covers `ps` failing when the session would be over.
+  - `take_in_in_the_way` covers the three cases of REQ-FLOW-008's acceptance
+    line, and one case outside the folder.
+  - `usage` covers item 4's three cases.
+  - `bundle` covers item 5.
+  - `cases/brief.json` covers REQ-ALG-007.
+- **The tests fail on 3.2.1-rc.4.** I reasoned this from the source at
+  6728622 and did not run it. That source:
+  - reads no version;
+  - reads no table before the first session;
+  - lets `read-tree -m -u` write over ignored files;
+  - ends a parser failure with 1;
+  - has the bundle's install end a failed `mkdir` with 6;
+  - has the cut-off ask the user to end processes it does not name.
+- **Code.** It does what D248 to D254 say, and names the requirements it
+  carries out. On a test build, `--help` and `--version` end with 0 and a
+  command it does not know ends with 2, as D251 says.
+- **Pages.**
+  - Each page names git's version once (`packaging/INSTALL.md:9`,
+    `packaging/INSTRUCTIONS.md:17`) and names `ps` with procps.
+  - The words for items 2, 3, 6, 7 and 8 are where the ticket asks, in
+    `packaging/INSTRUCTIONS.md`:
+    - item 2 at `:91-94`;
+    - item 3 at `:184-191`;
+    - item 6 at `:98-102`;
+    - item 7 at `:361-365`;
+    - item 8 at `:216-223` and `:263-266`.
+  - The pages the cut writes point to `builder/INSTALL.md` for what is needed.
 
 ## Lines changed beyond strict need, ruled not grounds
 
-- `packaging/INSTRUCTIONS.md:228-235`, on where the hold and the identities
-  lie.
-  - At 133911b the instructions named no place for them, so the ticket's
-    scope for the instructions does not reach this paragraph.
-  - It rests on REQ-INTERFACE-003, "what the framework does in a larger git
-    repository that the workspace lies inside (REQ-FLOW-001)". REQ-FLOW-001's
-    changed law keeps the hold and the identities in git's own directory.
-    Inside a larger repository, that directory is the repository's.
-  - It also rests on "what a run commits as the user's own change", which a
-    cleaning no longer alters.
-- `packaging/INSTRUCTIONS.md:226`, `:237-245` and `:253` replace main's lines
-  226-228 and 236-238, which carried the words that go.
-  - The refused answer (REQ-FLOW-006's law) replaces what the old text said
-    an answer then does.
-  - The last sentence, the ticket's accepted limit, says what a run then
-    commits as the user's own change (REQ-INTERFACE-003). Without it, the
-    paragraph would claim a stand-in where the run cannot know that a session
-    worked.
-- `design/DECISIONS.md:573` (D226, "The comparison").
-  - The line has to change, for what `trespass` returns.
-  - The same edit drops words about the ticket's checkout and a folder for
-    each file, which were already untrue at 133911b. It adds nothing.
-- `tests/script_agent.ts:212-217` and `:223`, which were lines 215-219 at
-  133911b.
-  - REQ-ALG-008's acceptance lines 9 and 10 need a first act, which runs a
-    script once.
-  - `first` and `do` share one helper, and `do` behaves as before. AGENTS.md
-    says to state each thing in one place.
+The earlier evaluations ruled each of these lines not a ground. I judged each
+again, and agree:
+
+- `src/library/library.ts:260`;
+- `src/programs/cli.ts:8-9`;
+- `design/DECISIONS.md:442`, the closing clause;
+- `packaging/INSTRUCTIONS.md:79` and `:171-178`;
+- `packaging/INSTALL.md:7-13` and `:42-44`;
+- the clauses on what `ps` does and that a clean machine may lack it
+  (`packaging/INSTALL.md:10-11`, `packaging/INSTRUCTIONS.md:18-19`).
 
 ## Observations, not grounds
 
-- No test drives the stand-in from a record that cannot be read, or from one
-  that names a step the graph does not hold. No acceptance line asks for
-  either. A tree git no longer holds is tested, in `changed_process`.
-- D245, "For the PO", covers a change of release.
-  - The new release does not read a record or a hold that an earlier release
-    left under `.stdo-builder/local/`.
-  - So a ruling awaited across the change is not asked again, and the next run
-    commits by hand. No requirement covers an earlier release's record.
-  - This workspace's active ticket is such a case: the build in use keeps its
-    record there. Rule on or finish active tickets before installing the
-    release this ticket builds.
-- For a run whose log was started anew, `event_log_terms.ts` checks only that
-  `new log started` is its first entry. CALCULUS section 8 says so.
-- D245 claims that, with the notes put back, ten of "the file's twelve tests"
-  fail. I did not run that. The file meant is `cleaned.scenario.test.ts`,
-  which has twelve tests, but the sentence follows the one on
-  `one_folder_cases`.
+- **`ps` failing partway through the start of a run.**
+  - The ending is then `alive`. Its words carry the one sentence and name no
+    process.
+  - But they still tell the user to end the processes
+    (`src/library/library.ts:263`).
+  - REQ-FLOW-001's words hold, and no test reaches this case.
+- **An unreachable branch.** In `src/kit/supervised_child.ts:479`, the branch
+  for a failure to read the table cannot be taken: `unplaced` reads no table.
+- **D250's words and CALCULUS.**
+  - D250 (`design/DECISIONS.md:698`) ties the refusal to a session of the
+    ticket.
+  - CALCULUS (`design/CALCULUS.md:226`) and the code tie it to a session of
+    the run, as REQ-FLOW-008 does.
+- **Item 2's words on the page.** No decision names them. The bullet on the
+  instructions in D201 covers that section of the page, and D250 covers the
+  refusal.
+- **Item 8's pointer.** On cleaning, the page points to the cost under "One
+  folder, a branch for each ticket" rather than saying it beside the
+  sentence. The accepted REQ-FLOW-001 points the same way.

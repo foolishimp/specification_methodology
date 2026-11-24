@@ -460,7 +460,8 @@ export function lines(b: Brief): readonly string[] {
       "## Subject And Basis", ...b.judge.map((a) => `- judge: ${asset(a)}`), ...ticket, ...basis, "",
       "## Attention Surface", ...results, ...stands, ...(b.main ?? []).map(onMain), ...b.against.map((a) => `- against: ${asset(a)}`), exclusions, "",
       "## Actor And Authority", write, fenced,
-      "- may run: any command, in this folder. What a run leaves that git does not ignore counts as a change.",
+      // Files git ignores in the folder may be the user's own, for each session (REQ-ALG-007, D254).
+      "- may run: any command, in this folder. What a run leaves that git does not ignore counts as a change. Files that git ignores in this folder may be the user's own: remove only what your own work or its build made.",
       `- decision: ${b.decision}.`, "",
       "## Evidence And Relations", ...checks, ...others, evidence, "",
       "## Stop And Change", `- time: up to ${b.minutes} minutes.`, run, "- stop: where this session cannot judge, write cannot and stop."
@@ -487,7 +488,7 @@ export function lines(b: Brief): readonly string[] {
     "## Actor And Authority",
     write,
     fenced,
-    "- commits: the framework commits every file git does not ignore. What the work or its build leaves that is no part of the product, such as compiled output, is listed in the .gitignore at the top of this folder.",
+    "- commits: the framework commits every file git does not ignore. What the work or its build leaves that is no part of the product, such as compiled output, is listed in the .gitignore at the top of this folder. Files that git ignores in this folder may be the user's own: remove only what your own work or its build made.",
     `- decision: ${b.decision}.`, "",
     "## Evidence And Relations",
     ...checks,

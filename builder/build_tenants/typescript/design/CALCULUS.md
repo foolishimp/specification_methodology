@@ -122,10 +122,13 @@ services, runs it and puts its ending in words. It reads and decides nothing
 itself.
 
 ```
-open     = read the folder >> decide(it is there, lies in a repository, is set up, and is on a line) {
+gitOld   = read git's version (C13) >> decide(it reads as older than 2.38) {
+             yes → end refused, changing nothing, naming the version found and the version needed (D248) }
+
+open     = gitOld >> read the folder >> decide(it is there, lies in a repository, is set up, and is on a line) {
              no → end refused }   (the folder's place from the repository's top is read with it, D201)
 
-set-up   = read the method at the place the library gives >> decide(it is there) { no → fault }
+set-up   = gitOld >> read the method at the place the library gives >> decide(it is there) { no → fault }
            >> repeat(read the parent, measure = the path's length, bound = its depth)
              to the nearest folder that is there
            >> read the repository that folder lies in >> decide(where the folder lies) {
@@ -163,9 +166,11 @@ run'     = read the record in main's settings >> read what is running (D197)
            >> decide(the record is there and is what is running) { no → end refused }
            >> read main >> decide(well_formed) {
              no  → end refused
-             yes → each active ticket no live run holds: read whether its hold was left by a process that has ended (C11)
+             yes → read the table of processes (C12) >> decide(it can be read) {
+                     no → end refused, starting no session and ending nothing, saying in one sentence that `ps` was not found or could not read it, and what to install; naming no process (D249) }
+                   >> each active ticket no live run holds: read whether its hold was left by a process that has ended (C11)
                      >> read the live processes it knows to be of its sessions, and, where the hold was left, those it cannot place (C12, D222, D223) >> decide(what was read) {
-                       cannot tell              → end refused, cannot tell, ending nothing, naming why (D212)
+                       cannot tell              → end refused, cannot tell, ending nothing, naming why (D212); where the table cannot be read, in its one sentence, naming no process (D249)
                        none, hold free          → nothing
                        some, or the hold left   → end those it knows >> note(session processes ended, where it ended any)
                                                   >> decide(none it knows is left, and, where the hold was left, none it cannot place) {
@@ -218,6 +223,9 @@ take-in(t, s) = read the branch >> decide(it holds all of main) {
                no  → decide(the user edited t on main) { yes → read the framework's part of t >> take t as main has it >> commit }
                      >> merge main in, in the folder, wherever in the repository it moved (D240) >> decide(merged) {
                           conflict → add back the framework's part, where t was taken >> note(main taken in) >> end stopped, naming each file from the folder, or from the repository's top where it lies outside, and saying so
+                          in the way → add back the framework's part, where t was taken >> commit >> decide(s: a session of the run started) {
+                                       no  → end refused, naming each path main adds where a file or a folder git does not hold, or ignores, is there; nothing written over
+                                       yes → end stopped, naming them } (D250)
                           refused  → add back the framework's part, where t was taken >> commit >> decide(s: a session of the run started) {
                                        no  → end refused, naming the files git would not write over
                                        yes → end stopped, naming them } (D240)
@@ -306,7 +314,7 @@ answer   = open >> read main >> decide(well_formed) { no → end refused }
            >> decide(the answer is no, with no reason) { yes → end refused }
            >> read the branches by git >> decide(the ticket is active) { no → end refused }
            >> decide(the folder is on its branch) { no → end refused, naming both branches } (D239)
-           >> read the live processes of the ticket's sessions (C12) >> decide(none, and the framework can tell) { no → end refused } (D216)
+           >> read the live processes of the ticket's sessions (C12) >> decide(none, and the framework can tell) { no → end refused } (D216; where the table cannot be read, in its one sentence, naming no process, D249)
            >> decide(outcome(held(ticket, letting go as it found the hold, so a hold a cut-off run left is left so (D232),
                 decide(how the record from a session's start stands, as at the start of a run: `standing`) {
                   stands in → end refused, saying that a run asks on every file not committed; nothing is written (D246) }

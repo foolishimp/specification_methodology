@@ -294,7 +294,9 @@ to do its work. It holds:
   the framework commits every file git does not ignore, so what a build
   leaves that is no part of the product is listed in that `.gitignore`. For
   an evaluating session, that it may run commands, and that what a run leaves
-  that git does not ignore counts as a change. Whether the user decides on
+  that git does not ignore counts as a change. For each session, that files
+  git ignores in the folder may be the user's own, and that it removes of
+  them only what its own work or its build made. Whether the user decides on
   the asset.
 - **The exclusions.** The session reads nothing of the framework: its
   installation, the graph, the registry, the settings and the event log. Of
@@ -378,7 +380,8 @@ Acceptance:
 
 From: product definition, "Change" and the term "Ticket"; intent, guard rails
 5 and 7; the method's REFERENCE_FRAME standard, section 11; the user, in
-tickets 261123-100659-a0d5, 261124-001024-40f8 and 261124-091541-a64b.
+tickets 261123-100659-a0d5, 261124-001024-40f8, 261124-091541-a64b and
+261124-220448-c7ab.
 
 ### REQ-ALG-008 `trespass : {what the step writes, the identities taken at the session's start, the workspace as it is} → files, each added, changed or removed, and whether the identities were missing`
 

@@ -264,6 +264,23 @@ describe("REQ-INTERFACE-004 one command cuts the whole release: the release of t
     for (const code of ends) expect(listed, String(code)).toContain(code)
   }, 120_000)
 
+  it("given a folder that cannot be made, the bundle's install says in one sentence that the folder cannot be made, ends with the code its page lists for a folder that cannot be used, and leaves nothing it made", () => {
+    const page = readFileSync(join(plain.bundle, "INSTALL.md"), "utf8")
+    const cannotBeUsed = /^- (\d+): .*the folder named cannot be used/m.exec(page)?.[1]
+    expect(cannotBeUsed, page).toBeDefined()
+    // A folder below a file: no folder can be made there.
+    const place = temporary("stdo-builder-unmade-")
+    writeFileSync(join(place, "a-file"), "the user's file\n")
+    const target = join(place, "a-file", "into")
+    const r = spawnSync("sh", [join(plain.bundle, "install.sh"), target], { encoding: "utf8" })
+    expect(r.status, `${r.stdout}${r.stderr}`).toBe(Number(cannotBeUsed))
+    const said = `${r.stdout}${r.stderr}`.trim()
+    expect(said.split("\n"), said).toHaveLength(1)
+    expect(said).toContain("cannot be made")
+    expect(readdirSync(place)).toEqual(["a-file"])
+    expect(readFileSync(join(place, "a-file"), "utf8")).toBe("the user's file\n")
+  }, 120_000)
+
   it("installed over an earlier install of the same release, a bundle's install that fails leaves the folder as it was, and ends with a code its installation page lists", () => {
     const page = readFileSync(join(plain.bundle, "INSTALL.md"), "utf8")
     const listed = [...page.matchAll(/^- (\d+): /gm)].map((m) => Number(m[1]))

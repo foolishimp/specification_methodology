@@ -263,7 +263,8 @@ const answerOn = (ws: Workspace, ticket: string, says: "yes" | "no", reason: str
     decide(holds.held([hold]), (holders): Flow<Answered, Fault> => holders.length > 0 ? end(heldWords(holders[0]?.by)) : decide(holds.left(hold), (left) =>
       decide(holds.alive({ mark: markOf(ws.root, ticket), folder, ...(left?.since === undefined ? {} : { since: left.since }) }), (found): Flow<Answered, Fault> =>
         "cannot" in found
-          ? end({ refused: `The framework cannot tell whether a process of a session on the ticket ${ticket} is alive: ${found.cannot}. Nothing is written.` })
+          // Where the table of processes cannot be read, the answer is refused in the one sentence of D249, as a run is, and names no process (REQ-FLOW-006).
+          ? end({ refused: found.table !== undefined ? `The answer is refused, and nothing is written. ${found.cannot} Then answer again.` : `The framework cannot tell whether a process of a session on the ticket ${ticket} is alive: ${found.cannot}. Nothing is written.` })
           : found.alive.length > 0 || found.unplaced.length > 0
           ? end(aliveWords(found.alive, found.unplaced))
           // A hold a cut-off run left is left so, so the next run notes the cut-off and says what it cannot tell (D232).

@@ -22,14 +22,15 @@
  * running is read from the manifest at the place the library gives
  * (REQ-FLOW-010, D197).
  *
- * Every command but set-up begins with `open`: the folder the user named is
+ * Every command but set-up begins with `open`: git's version reads as no
+ * older than the product needs (D248); the folder the user named is
  * there, lies in a repository, at its top or below it (D201), and is set up;
  * it gives the branch the folder is on, where it is on one. Which branch is
  * main, and whether a command may write, `branch.ts` says (design, CALCULUS.md
  * section 5, D239).
  *
  * @uses C14 C5 C6 C3 C4 C13 C16 C17 H5 H1
- * @is REQ-FLOW-001 REQ-FLOW-002 REQ-FLOW-004 REQ-FLOW-007 REQ-FLOW-010 REQ-INTERFACE-002 REQ-ALG-012
+ * @is REQ-FLOW-001 REQ-FLOW-002 REQ-FLOW-004 REQ-FLOW-007 REQ-FLOW-010 REQ-INTERFACE-001 REQ-INTERFACE-002 REQ-ALG-012 REQ-PARAM-001
  */
 import { decide, each, end, sequence, using } from "../kit/calculus.js"
 import { now } from "../kit/clock.js"
@@ -381,15 +382,38 @@ export interface Workspace {
   readonly basis: ReadonlyMap<string, string>
 }
 
-/** Why a command is refused before anything else: the folder is not there, is not set up in a repository, or the command was given from inside a session. Otherwise the folder, the branch it is on, where it is on one, and its place from the repository's top. */
+/** The version of git the product needs, for every product: 2.38 or later, as `git --version` gives it (REQ-PARAM-001, D248). */
+export const GIT_NEEDED = "2.38"
+
+/** Whether a version, as git gives it, is older than the one needed: at the first of the needed version's numbers it differs in, it is the smaller; a number not given counts as 0. */
+const olderThan = (found: string, needed: string): boolean => {
+  const a = found.split(".").map(Number)
+  const b = needed.split(".").map(Number)
+  const first = b.findIndex((y, i) => (a[i] ?? 0) !== y)
+  return first >= 0 && (a[first] ?? 0) < (b[first] ?? 0)
+}
+
+/**
+ * Git's version, read before anything else by every command that works in a
+ * workspace: the version found where it reads as older than `GIT_NEEDED`, and
+ * the command is then refused and changes nothing; none where it reads as
+ * that or later, or as no version at all (REQ-INTERFACE-001, D248).
+ */
+export const gitTooOld: Flow<string | undefined, Fault> = using(Git, (git) =>
+  decide(git.version(), (found) => end(found !== undefined && olderThan(found, GIT_NEEDED) ? found : undefined)))
+
+/** Why a command is refused before anything else: git is older than the product needs, the folder is not there, is not set up in a repository, or the command was given from inside a session. Otherwise the folder, the branch it is on, where it is on one, and its place from the repository's top. */
 export type Opened =
   | { readonly root: string; readonly on?: string; readonly within: string }
   | { readonly refused: "absent" | "not set up" | "inside a session"; readonly folder: string }
+  | { readonly refused: "older git"; readonly folder: string; readonly found: string }
 
 const refusedAt = (refused: "absent" | "not set up" | "inside a session", folder: string): Opened => ({ refused, folder })
 
 /**
- * `open` (design, CALCULUS.md section 5): reads the folder the user named and
+ * `open` (design, CALCULUS.md section 5): reads git's version first, and is
+ * refused where it reads as older than the product needs (D248); then reads
+ * the folder the user named and
  * decides whether it is there, lies in a repository and is set up. It gives
  * the folder with every link followed, the branch it is on, where it is on
  * one, and its place from the repository's top, or why it is refused. A folder
@@ -397,6 +421,9 @@ const refusedAt = (refused: "absent" | "not set up" | "inside a session", folder
  * (D201).
  */
 export const open = (folder: string): Flow<Opened, Fault> =>
+  decide(gitTooOld, (found): Flow<Opened, Fault> => found !== undefined ? end({ refused: "older git", folder, found }) : opened(folder))
+
+const opened = (folder: string): Flow<Opened, Fault> =>
   using(Files, (files) =>
     using(Git, (git) =>
       decide(insideSession(folder), (inside): Flow<Opened, Fault> => inside !== undefined ? end(refusedAt("inside a session", inside)) : decide(files.exists(folder), (there): Flow<Opened, Fault> =>

@@ -13,7 +13,10 @@ gives the details.
 
 You need:
 
-- Node.js 24 or later, and git, on your PATH;
+- Node.js 24 or later on your PATH;
+- git 2.38 or later on your PATH, for every product;
+- `ps` on your PATH, which reads the table of processes; on Debian and Ubuntu
+  it comes with the package procps, which a clean machine may lack;
 - the method's release manager, `stdo`, on your PATH: set-up uses it to
   install and verify the method release the product is built under;
 - an LLM agent that runs from the command line. By default this is `claude`
@@ -73,7 +76,8 @@ merges are the two below: main taken into the ticket's branch, and the
 ticket's branch merged into main. Each carries whatever was committed on its
 branch anywhere in the repository. It leaves every other file of the
 repository as it is, and what you have not committed or have staged elsewhere
-in it, and changes none of the repository's other branches.
+in it, save what you have staged when a run completes the one merge below, and
+changes none of the repository's other branches.
 
 - A repository has one folder checked out on one branch. While a ticket is
   active, the repository is on the ticket's branch, so a commit of yours
@@ -84,16 +88,20 @@ in it, and changes none of the repository's other branches.
 - Two products in one repository share that one checked-out branch: while the
   repository is on a ticket's branch of one, a run of the other is refused,
   naming that branch, until the repository is back on a branch of its own.
-- Main changes a file outside the folder in which you have work not committed:
-  main is not taken in, and the run names the file. Commit it or put it
-  aside, then start a run again.
+- Main changes a file outside the folder in which you have work not
+  committed, or adds one where you have a file git ignores: main is not taken
+  in, and the run names the file. Commit it or put it aside, then start a run
+  again.
 - A merge of your own under way in the repository when a run starts stays
   yours: the run commits only what you changed in the folder, and leaves the
   merge for you to commit. The one merge a run completes is main taken into
-  the ticket's branch, once you have resolved what git could not merge.
+  the ticket's branch, once you have resolved what git could not merge. It
+  completes it as `git commit` would, from the repository's own index, so a
+  file you have staged elsewhere in the repository at that time is in that
+  merge: commit the merge yourself first, or unstage what is not to go with
+  it.
 - Git keeps the history and the branches where it keeps them for the whole
   repository.
-- It needs git 2.38 or later.
 
 Where the repository ignores the folder, set-up is refused and changes nothing:
 set the product up in a folder the repository does not ignore, in a folder in
@@ -160,14 +168,27 @@ the session, shows no environment, and works in the workspace's folder is one
 the framework cannot place: a job of your own started there is one. It does
 not end it, and names it by its number,
 when it started and its command. Where such a process is there, or one of the
-session's is still alive after the run has tried to end it, or the run cannot
-read the process table (`ps`), the session is not over: the run commits,
-judges and starts nothing more, names each process, exits with 1 and is cut
-off too. End each process it names, then start a run again. Where a run was
+session's is still alive after the run has tried to end it, the session is not
+over: the run commits, judges and starts nothing more, names each process,
+exits with 1 and is cut off too. End each process it names, then start a run
+again. Where the run cannot read the process table with `ps` when the session
+would be over, the session is not over either: the run is cut off in the same
+way, says in one sentence that `ps` was not found or could not read the table
+and what to install, and names no process; install it, then start a run
+again. Where a run was
 killed or cut off, the next run ends what is left of its session before
 anything else on the ticket, and is refused while one of those processes, or
 one it cannot place, is still alive. An answer ends no process, and is
 refused while one is alive; end it, then answer.
+
+One kind of process of a session the framework does not find: one that has
+left its parent, is in no group with a process of the session, and shows an
+environment without the mark, wherever it works, or shows none and works
+outside the workspace's folder. Nothing the system gives a program without
+privileges finds it, and the framework cannot tell it from a job of your own.
+What it writes in the folder before its step is settled is put to you, as
+"What changed while a session worked" says; what it writes after that, the
+next run takes as your change by hand.
 
 A command of STDO Builder given from inside a session it started, on that
 session's workspace or a folder inside it, is refused and changes nothing:
@@ -191,6 +212,15 @@ stdo/<ticket>`): the next run takes main in. While the folder is on another
 branch, a run, an answer, `ticket` and `record-release` are refused, naming
 both branches; `show` still answers and says so. A run on a folder on no
 branch, or on a ticket's branch with no ticket active, is refused.
+
+The files git ignores in the folder are yours too: local settings,
+dependencies, what a build left. A session works among them: it can read
+them, and what it removes of them is removed, and the framework, which
+compares only what git does not ignore, names nothing of it. A check runs in
+the folder as it is, with the files git ignores there, so what passes in your
+folder may rest on one of them that no commit holds. The event log lies among
+them too: a cleaning of the folder removes it, and the next run starts a new
+one.
 
 A clone that has the ticket's branch only as a remote branch: the run makes
 the local branch from it, and the branch the ticket left in the same way, and
@@ -230,9 +260,12 @@ changed, and the hold a run keeps on a ticket lie in a folder of the
 framework's own under git's own directory for the workspace's folder, the one
 `git rev-parse --absolute-git-dir` gives there: `stdo-builder/` in it, with a
 folder for each workspace. `git clean`, `git stash --all` and git's other
-commands do not reach them, so a session may clean the workspace's folder as
-it sees fit. The framework's other files stay under `.stdo-builder/local/`,
-where git ignores them; the comparison needs none of them.
+commands do not reach them, so where a session cleans the workspace's folder,
+the comparison still finds what changed. That holds for the comparison and
+for nothing else: what a cleaning costs you is said under "One folder, a
+branch for each ticket". The framework's other files stay under
+`.stdo-builder/local/`, where git ignores them; the comparison needs none of
+them.
 
 Where the identities from a session's start are missing, cannot be read, name
 a step the graph no longer holds or name what git no longer holds, after the
@@ -324,6 +357,12 @@ that is no release. Set-up records the release that set the product up, and
 setting up again does not change it. A run by any other release, or where
 nothing is recorded, is refused before any step: it says what is recorded and
 what is running. Only a run is refused; the other commands work as before.
+
+Before you install and record a new release, finish or put back every active
+ticket with the release that pulled it: a release does not read the hold or
+the identities that an earlier release kept in another place, so a ruling
+awaited across the change is not asked again, and the next run commits what is
+not committed as your change by hand.
 
 To have the release you now run build the product, for example after you
 install a new one, give this command with it. It writes that release in place

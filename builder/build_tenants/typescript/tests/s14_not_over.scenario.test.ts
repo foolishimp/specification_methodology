@@ -6,8 +6,10 @@
  *
  * - its further process outlives every round of ending it;
  * - the process table cannot be read when the session returns, through a
- *   `ps` the driver puts first on the framework's path; the answer and the
- *   next run then cannot tell, and end nothing and start nothing;
+ *   `ps` the driver puts first on the framework's path: the run is cut off,
+ *   saying in one sentence that `ps` could not read the table and what to
+ *   install, and names no process; the answer and the next run are refused
+ *   in the same sentence, and end nothing and start nothing (REQ-FLOW-001);
  * - a process with the ticket's mark is alive while the ticket's hold is free:
  *   the answer is refused, naming it, and the run ends it and goes on;
  * - its further process starts a new program in its place again and again, so
@@ -94,28 +96,34 @@ describe("a session whose processes cannot all be ended is not over", () => {
     for (const pid of [...agent.agents(), ...agent.further()]) expect(alive(pid), `process ${pid}`).toBe(false)
   }, 180_000)
 
-  it("the process table cannot be read when the session returns: the run goes no further; the answer and the next run cannot tell, end nothing and start nothing", async () => {
+  it("the process table cannot be read when the session returns: the run goes no further, saying so in one sentence that names no process; the answer and the next run are refused in the same sentence, end nothing and start nothing", async () => {
     const { ws, agent, ticket } = await before()
     ws.env.PATH = `${agent.bin}:${ws.env.PATH ?? ""}`
     agent.does("unread,fail")
     const first = await ws.run("")
     expect(first.code, first.out).toBe(1)
-    expect(first.out).toContain("the process table could not be read")
+    expect(first.out).toContain("its working session is not over")
+    const sentence = /`ps` could not read the table of processes[^.]*\./.exec(first.out)?.[0]
+    expect(sentence, first.out).toContain("procps")
+    // Where it found none, it names no process, and asks the user to end none (REQ-FLOW-005).
+    expect(first.out).not.toMatch(/the process \d+, started/)
+    expect(first.out).not.toContain("End each process named here")
     const { after, from } = afterLastStart(ws.log())
     expect(after).toEqual([])
     expect(tip(ws, ticket)).toBe(from)
     const further = agent.further()[0] ?? -1
     expect(alive(further)).toBe(true)
-    // The answer cannot tell whether a process of a session on the ticket is alive (REQ-FLOW-006).
+    // The answer is refused in the same sentence, and names no process (REQ-FLOW-006).
     const answered = await ws.answer("yes")
     expect(answered.code, answered.out).toBe(2)
-    expect(answered.out).toContain("cannot tell")
-    // Nor can the next run: it ends nothing and starts nothing, and names what it found (REQ-FLOW-003 step 1).
+    expect(answered.out).toContain(sentence)
+    expect(answered.out).not.toMatch(/the process \d+, started/)
+    // So is the next run, which reads the table before anything else and before any session: it ends nothing and starts nothing (REQ-FLOW-003 step 1).
     const at = ws.log().length
     const second = await ws.run("")
     expect(second.code, second.out).toBe(2)
-    expect(second.out).toContain("cannot tell")
-    expect(second.out).toContain(`holds/${ticket}`)
+    expect(second.out).toContain(sentence)
+    expect(second.out).not.toMatch(/the process \d+, started/)
     expect(ws.log().slice(at).map((e) => e.event)).toEqual(["run started", "run ended"])
     expect(alive(further)).toBe(true)
     expect(tip(ws, ticket)).toBe(from)

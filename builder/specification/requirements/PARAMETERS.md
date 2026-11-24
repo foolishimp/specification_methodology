@@ -21,6 +21,7 @@ how fast and for how many. Every number is stated here and nowhere else.
 | Entries in an event log | up to 100,000 | |
 | Size of a brief | up to 100 lines | |
 | Things a run names that differ outside the workspace's folder or among the branches, tags and stash | up to 20 | For each session (REQ-FLOW-001) |
+| The version of git the product needs | 2.38 or later | As `git --version` gives it, for every product (REQ-INTERFACE-001) |
 
 Acceptance:
 
@@ -28,7 +29,8 @@ Acceptance:
 
 From: product definition, "The framework runs within a single address space",
 "Several tickets may be active at once" and "One session works on a ticket at
-a time"; the user, in tickets 261123-185201-a149 and 261124-001024-40f8.
+a time"; the user, in tickets 261123-185201-a149, 261124-001024-40f8 and
+261124-220448-c7ab.
 
 ### REQ-PARAM-002 What the framework's own work may cost
 

@@ -104,6 +104,14 @@ export const takeMainIn = (ws: Workspace, ticket: string, run: string): Flow<Tak
               })
             )
           }
+          // A path main adds that is there already, a file or a folder git does not hold, ignored or not: nothing is taken in, and each is named, as for work not committed (REQ-FLOW-008, D250).
+          if (m.merged === "refused" && m.inTheWay !== undefined) {
+            const files = fromTop(ws, m.inTheWay)
+            return sequence(
+              yes ? restore(before, true) : end(undefined),
+              end({ stopped: `${ws.main} is not taken into the ticket's branch, so that nothing of yours is written over: ${ws.main} adds ${files.length === 1 ? "a path" : "paths"} where you have a file or a folder that git does not hold, or that git ignores and would write over with no word, and none of it is in a commit: ${files.join(", ")}. Move it aside, then start a run again`, files, refused: true as const })
+            )
+          }
           if (m.merged === "refused") {
             const files = fromTop(ws, m.files ?? [])
             return sequence(

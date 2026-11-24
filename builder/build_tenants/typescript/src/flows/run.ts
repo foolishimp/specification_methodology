@@ -226,7 +226,7 @@ const runOnMain = (root: string, on: string | undefined, within: string, named: 
         decide(holdsNow(board), (files) => end(board.active.filter((t) => files.some((f) => f.file === holdOf(notes, t.name))).map((t) => t.name)))
       const seen = (t: string): string => holdOf(notes, t)
       // Before anything else on an active ticket no live run holds: where a run cut off on it left its hold, or a process the framework knows to be of a session on it is alive, every process it knows to be of that session is ended, and the log holds how many; where one is still alive after that, or, where a run was cut off, a process it cannot place started after that run did, nothing is started; where it cannot read the process table, it ends nothing and starts nothing. Each refuses the run, naming what it found (REQ-FLOW-003 step 1, REQ-FLOW-005, D215, D223).
-      type Found = { readonly cannot: string } | { readonly alive: string } | undefined
+      type Found = { readonly cannot: string; readonly table?: boolean } | { readonly alive: string } | undefined
       const leftOver: Flow<Ending | undefined, Fault> = decide(boardOf(root), (board) =>
         decide(each(board.active.map((t) => t.name), (t): Flow<Found, Fault> =>
           decide(hold.held([holdOf(notes, t)]), (holders): Flow<Found, Fault> =>
@@ -235,7 +235,8 @@ const runOnMain = (root: string, on: string | undefined, within: string, named: 
               const sought: Sought = { mark: markOf(root, t), folder: root, ...(left?.since === undefined ? {} : { since: left.since }) }
               const where = left === undefined ? `its hold, ${seen(t)}, is free` : `the run cut off on it left its hold at ${seen(t)}`
               return decide(hold.alive(sought), (alive): Flow<Found, Fault> => {
-                if ("cannot" in alive) return end({ cannot: `the framework cannot tell whether a process of a session on the ticket ${t} is alive, where ${where}: ${alive.cannot}` })
+                // Where the table cannot be read, the words are the one sentence of D249, and name no process.
+                if ("cannot" in alive) return end(alive.table !== undefined ? { cannot: alive.cannot, table: true } : { cannot: `the framework cannot tell whether a process of a session on the ticket ${t} is alive, where ${where}: ${alive.cannot}` })
                 if (left === undefined && alive.alive.length === 0) return end(undefined)
                 return decide(hold.end(sought), (e): Flow<Found, Fault> =>
                   sequence(
@@ -243,7 +244,9 @@ const runOnMain = (root: string, on: string | undefined, within: string, named: 
                     end(e.unended === undefined ? undefined : { alive: `a session on the ticket ${t} is not over, where ${where}: ${e.unended}` })
                   ))
               })
-            }))), (all) => {
+            }))), (all): Flow<Ending | undefined, Fault> => {
+          const table = all.find((f) => f !== undefined && "cannot" in f && f.table === true)
+          if (table !== undefined && "cannot" in table) return end({ ending: "refused", why: "ps", fault: table.cannot } satisfies Ending)
           const cannot = all.flatMap((f) => (f !== undefined && "cannot" in f ? [f.cannot] : []))
           const alive = all.flatMap((f) => (f !== undefined && "alive" in f ? [f.alive] : []))
           return end(cannot.length > 0 ? { ending: "refused", why: "cannot tell", fault: [...cannot, ...alive].join("; ") } satisfies Ending : alive.length > 0 ? { ending: "refused", why: "alive", fault: alive.join("; ") } satisfies Ending : undefined)
@@ -265,7 +268,9 @@ const runOnMain = (root: string, on: string | undefined, within: string, named: 
               note(root, { event: "run cut off", run, ticket: t, why: "this run found the hold the cut-off run left; a session it started that neither returned nor failed was cut off with it" }),
               decide(held(hold, holdOf(notes, t), end(undefined)), () => end(undefined))
             ))), () => end(undefined)))
-      return decide(leftOver, (cannot): Flow<Built, Fault> => cannot !== undefined ? end(built(cannot)) : decide(cutOff, (cut): Flow<Built, Fault> => decide(sequence(cutOffNoted, placedOf(root, on)), (placed): Flow<Built, Fault> =>
+      // The table of processes is read once before anything else on a ticket and before any session is started; where it cannot be read, the run starts nothing and is refused, in the one sentence of D249 (REQ-FLOW-003 step 1).
+      const tableRead: Flow<Ending | undefined, Fault> = decide(hold.table(), (t) => end(t === undefined ? undefined : { ending: "refused", why: "ps", fault: t.cannot } satisfies Ending))
+      return decide(decide(tableRead, (t): Flow<Ending | undefined, Fault> => t !== undefined ? end(t) : leftOver), (cannot): Flow<Built, Fault> => cannot !== undefined ? end(built(cannot)) : decide(cutOff, (cut): Flow<Built, Fault> => decide(sequence(cutOffNoted, placedOf(root, on)), (placed): Flow<Built, Fault> =>
         // Then, before anything is committed, the branch the folder is on is looked at, and taken up where the run can (REQ-FLOW-003 step 1, D239).
         decide(takeUp(root, placed, run), (up): Flow<Built, Fault> => {
           if ("refused" in up) return withSaid(cut.said, end(built({ ending: "refused", why: "branch", fault: up.refused })))

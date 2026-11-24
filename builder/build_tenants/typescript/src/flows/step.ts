@@ -113,7 +113,7 @@ export type Ending =
   }
   | {
     readonly ending: "refused"
-    readonly why: "release" | "not well formed" | "held" | "limit" | "nothing" | "not set up" | "unresolved" | "fault" | "cannot tell" | "alive" | "branch" | "main"
+    readonly why: "release" | "not well formed" | "held" | "limit" | "nothing" | "not set up" | "unresolved" | "fault" | "cannot tell" | "ps" | "alive" | "branch" | "main"
     /** For "held": each hold, by its file, and the process it names (REQ-FLOW-001, D216). */
     readonly holds?: readonly { readonly file: string; readonly by?: { readonly pid: number; readonly start?: string } }[]
     /** For "release": what the settings record, and what is running (REQ-FLOW-010). */
@@ -121,7 +121,7 @@ export type Ending =
     readonly reasons?: readonly Reason[]
     /** For "unresolved": the files on main git could not merge; for "main", the files git named where it refused to take main in. */
     readonly files?: readonly string[]
-    /** For "fault": what failed and what the user does next, in plain words (D75); for "cannot tell" and "alive", what the framework found (D215); for "main", git's refusal to take main in or to merge into it, before any step (REQ-FLOW-008); for "unresolved", where the user resolves the files (D240). */
+    /** For "fault": what failed and what the user does next, in plain words (D75); for "cannot tell" and "alive", what the framework found (D215); for "ps", the one sentence that `ps` was not found or could not read the table of processes, and what to install (D249); for "main", git's refusal to take main in or to merge into it, before any step (REQ-FLOW-008); for "unresolved", where the user resolves the files (D240). */
     readonly fault?: string
   }
 
@@ -289,8 +289,11 @@ const session = (on: On, v: Vector, kind: "work" | "evaluation", s: Snapshot, st
                 ended.processes === undefined ? end(undefined) : note(ws.root, { event: "session processes ended", run, ticket, vector: v.name, kind, processes: ended.processes, why })
               const how = ended.ended === "cut off" ? `the run received the ${ended.signal} signal` : ended.ended === "returned" ? "the session returned, and these were still alive" : "the session failed, and these were still alive"
               // Where a process it knows to be of the session is still alive, or it finds one it cannot place, the session is not over: nothing is committed, judged or started on the ticket, and the run is cut off, leaving its hold (REQ-FLOW-003, REQ-FLOW-005, D221).
+              // Where the table of processes could not be read, the words are the one sentence of D249, and name no process (REQ-FLOW-005).
               const unended = ended.unended === undefined
                 ? undefined
+                : ended.table !== undefined
+                ? `The run is cut off on the ticket ${ticket}, at ${v.name}: its ${kind === "work" ? "working" : "evaluating"} session is not over, since the framework cannot read the table of processes. ${ended.unended} Until it can, nothing is committed, judged or started on the ticket. What the session printed is kept at ${kept}. Then start a run again: it ends what is left of the session before anything else.`
                 : `The run is cut off on the ticket ${ticket}, at ${v.name}: its ${kind === "work" ? "working" : "evaluating"} session is not over: ${ended.unended}. While one of them is alive, nothing is committed, judged or started on the ticket. What the session printed is kept at ${kept}. End each process named here, then start a run again.`
               // What it printed is kept, and the processes ended noted, before the run asks whether it received a signal: a signal from the session's start on is kept until then (D214).
               const recordedEnd = sequence(files.write(at(here.folder, printed), ended.printed), stopped(unended === undefined ? how : `${how}; the session is not over: ${ended.unended ?? ""}`))
