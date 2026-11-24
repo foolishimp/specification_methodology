@@ -89,7 +89,7 @@ const shownBy = (ws: Workspace, onBranch: boolean, name: string): Flow<TicketSho
           const confirmation = first === undefined ? undefined : lines.findLast((l) => l.line === "resolved" && l.by === "user" && l.at === first.name)
           // What changed while a session worked, where its identities are kept, the folder is on the ticket's branch and no run holds the ticket, listed with nothing written (REQ-ALG-012, D227, D242).
           return decide(!onBranch ? end(undefined) : using(Hold, (hold) => decide(hold.held([holdOf(ws.notes, name)]), (held) => (held.length > 0 ? end(undefined) : keptFor(ws, name)))), (kept) => decide(kept === undefined ? end(undefined) : compare(ws, here, kept), (c): Flow<TicketShows | undefined, Fault> => {
-          const ruling = kept === undefined || c === undefined || "missing" in c || c.changed.length === 0 ? undefined : { ruling: { vector: kept.vector, question: changedQuestion(kept.vector, c.changed, kept.stood === "yes") } }
+          const ruling = kept === undefined || c === undefined || "missing" in c || c.changed.length === 0 ? undefined : { ruling: { vector: kept.vector, question: changedQuestion(kept.vector, c.changed, kept.stood) } }
           if (ruling !== undefined) return end({ inducted: true, ...ruling })
           if (first === undefined || fieldsOf(written).get("simplest") === "yes") return end({ inducted: true, ...(asked === undefined ? {} : { asked }) })
           if (confirmation === undefined || confirmation.line !== "resolved" || confirmation.says !== "yes") return end({ inducted: false, ...(asked === undefined ? {} : { asked }) })

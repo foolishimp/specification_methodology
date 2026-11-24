@@ -108,7 +108,13 @@ it. They
 say what a run commits as the user's own change; that what changed while a
 session worked, outside what its step writes, is named to the user, and the
 run waits for the user's ruling before it judges or commits anything of the
-step; what a yes and a no then mean (REQ-FLOW-006); and when a run stops. They
+step; what a yes and a no then mean (REQ-FLOW-006); and when a run stops.
+They say what stands in for the identities kept from a session's start where
+those cannot serve: the commit the session started from, so that every file
+that differs from it is asked about; and, in the same place, the accepted
+limit: where the record of that start is gone, cannot be read or names a
+commit git does not hold, the commit the folder is on stands in, and what a
+session committed of its own is not asked about (REQ-ALG-008). They
 say, in plain words, that a ticket is built in the workspace's own folder on
 a branch of its own, and what that costs the user, as REQ-FLOW-001 states it:
 what is committed in the folder while a ticket is active, two products in one
@@ -175,7 +181,7 @@ Acceptance:
 From: goals, "First build"; intent, outcome 5; the user, in tickets
 261123-001543-eae1, 261123-021212-4e94, 261123-054924-2092,
 261123-185201-a149, 261124-001024-40f8, 261124-055459-1851,
-261124-091541-a64b and 261124-220448-c7ab.
+261124-091541-a64b, 261124-220448-c7ab and 261125-014851-46cb.
 
 ### REQ-INTERFACE-004 The product is released as its sibling products are
 

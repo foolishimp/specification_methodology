@@ -10,9 +10,10 @@
  * yes to, where its identity is the one it had at the yes. Where the
  * identities from the start are missing, cannot be read, name a step the graph
  * does not hold or name what git no longer holds, the identities of the
- * commit the folder is on stand in their place, with nothing counted as what
- * the step writes, so each file not committed is returned; and it says that
- * the identities were missing (D241, D246).
+ * commit the session started from stand in their place, or, where that is not
+ * known, those of the commit the folder is on, with nothing counted as what
+ * the step writes, so each file that differs from that commit is returned; and
+ * it says that the identities were missing (D241, D246, D255).
  *
  * @uses C2 C1 C5 C6 H1
  * @is REQ-ALG-008
@@ -51,7 +52,7 @@ export interface Session {
   readonly places: FrameworkPlaces
   /** The path of the branch's ticket, where there is one. */
   readonly ticket?: string
-  /** The identities of the commit the folder is on stood in for the missing ones: nothing counts as what the step writes (D241, D246). */
+  /** The identities of a commit, the one the session started from or the one the folder is on, stood in for the missing ones: nothing counts as what the step writes (D241, D246, D255). */
   readonly stood?: true
   /**
    * The identity at the session's start, or at the commit that stands in for

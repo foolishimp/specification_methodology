@@ -13,9 +13,13 @@
  * that differs on which the user has given no yes. Where they are missing,
  * cannot be read, name a step the graph does not hold or name what git no
  * longer holds, after every session and at the start of a run, the tree of
- * the commit the folder is on stands in their place, kept as that session's,
- * with nothing counted as what its step writes, so each file not committed is
- * put to the user (D241, D246). When the session is over, and at the start of
+ * the commit the session started from stands in their place, kept as that
+ * session's, with nothing counted as what its step writes, so each file that
+ * differs from that commit, committed since or not, is put to the user. After
+ * a session that commit alone stands in, and where git does not hold it the
+ * flow fails; at a later run's start, where the record does not give it or
+ * git does not hold it, the tree of the commit the folder is on, so each file
+ * not committed (D241, D246, D255). When the session is over, and at the start of
  * a run, in an answer or in `show` while they are kept, it lists what differs
  * from them, writing nothing (`differenceNow`), and asks `trespass` which of
  * them the step does not write. The comparison needs none of the framework's
@@ -54,8 +58,8 @@ const StartedShape = record({
   own: optional(list(text)),
   /** Each file the user said yes to in a ruling on what changed, by its path in the workspace, with its identity at the yes; a removed file with none. A yes counts where this and the ticket's ruling line agree (REQ-FLOW-006, D230). */
   yes: optional(names(text)),
-  /** The tree of the commit the folder was on stands in for identities that were missing: nothing counts as what the step writes (D241, D246). */
-  stood: optional(literal("yes")),
+  /** The tree of a commit stands in for identities that were missing: nothing counts as what the step writes. `start`, the commit the session started from; `yes`, the commit the folder was on (D241, D246, D255). */
+  stood: optional(oneOf([literal("yes"), literal("start")])),
   settled: optional(literal("yes"))
 })
 export type Started = typeof StartedShape.Type
@@ -127,24 +131,44 @@ export const take = (ws: Workspace, here: Here, ticket: string, v: Vector, kind:
             })}\n`))))))
 
 /**
+ * What is known of a session's start where its identities cannot serve: the
+ * commit it started from, and the rulings the framework added to its part of
+ * the ticket since, as the record it replaces names them (D255).
+ */
+export interface StartedFrom {
+  readonly commit?: string
+  readonly own?: readonly string[]
+}
+
+/**
  * Where a session's identities are missing, cannot be read, name a step the
  * graph does not hold or name what git no longer holds, the tree of the
- * commit the folder is on stands in their place, kept as that session's, with
- * nothing counted as what its step writes; so each file not committed is put
- * to the user (REQ-FLOW-003 step 1, REQ-FLOW-005, D241, D246). The parts of the ticket stand in as that commit holds it, so a line
+ * commit the session started from stands in their place, kept as that
+ * session's, with nothing counted as what its step writes; so each file that
+ * differs from that commit, committed since or not, is put to the user. At a
+ * later run's start, where that commit is not known or git does not hold it,
+ * the tree of the commit the folder is on stands in, so each file not
+ * committed is put to the user, the accepted limit; after a session it is not
+ * reached, since `afterSession` fails first (REQ-FLOW-003 step 1,
+ * REQ-FLOW-005, D241, D246, D255). Git is asked whether
+ * it holds the commit before its tree is read, since `folderTreeAt` gives the
+ * empty tree for one it does not hold. The parts of the ticket stand in as that commit holds it, so a line
  * the framework itself adds to its part later, a ruling on what changed among
- * them, is no change. The record it replaces, where one reads, gives the
+ * them, is no change; the rulings it added since the session started from that
+ * commit, which that commit does not hold, are kept as its own. The record it replaces, where one reads, gives the
  * vector and the kind; else `vector` does.
  */
-export const standIn = (ws: Workspace, ticket: string, vector: string, kind: "work" | "evaluation"): Flow<Started, Fault> =>
+export const standIn = (ws: Workspace, ticket: string, vector: string, kind: "work" | "evaluation", from?: StartedFrom): Flow<Started, Fault> =>
   using(Git, (git) =>
-    decide(git.folderTreeAt(ws.root, "HEAD"), (tree) =>
-      decide(git.tipOf(ws.root, "HEAD"), (commit) =>
-        decide(commit === undefined ? end(undefined) : git.textAt(ws.root, commit, ticketPath("active", ticket)), (held) =>
-          decide(held === undefined ? end(new Map<string, string>()) : partsOfText(ws.root, ticketPath("active", ticket), held), (parts) => {
-            const stood: Started = { vector, kind, tree, parts: Object.fromEntries(parts), stood: "yes", ...(commit === undefined ? {} : { commit }) }
-            return using(Files, (files) => decide(files.write(startedAt(ws, ticket), `${write(StartedShape, stood)}\n`), () => end(stood)))
-          })))))
+    decide(from?.commit === undefined ? end(undefined) : git.tipOf(ws.root, from.commit), (started) =>
+      decide(git.folderTreeAt(ws.root, started ?? "HEAD"), (tree) =>
+        decide(started === undefined ? git.tipOf(ws.root, "HEAD") : end(started), (commit) =>
+          decide(commit === undefined ? end(undefined) : git.textAt(ws.root, commit, ticketPath("active", ticket)), (held) =>
+            decide(held === undefined ? end(new Map<string, string>()) : partsOfText(ws.root, ticketPath("active", ticket), held), (parts) => {
+              const own = started === undefined ? [] : from?.own ?? []
+              const stood: Started = { vector, kind, tree, parts: Object.fromEntries(parts), stood: started === undefined ? "yes" : "start", ...(commit === undefined ? {} : { commit }), ...(own.length === 0 ? {} : { own }) }
+              return using(Files, (files) => decide(files.write(startedAt(ws, ticket), `${write(StartedShape, stood)}\n`), () => end(stood)))
+            }))))))
 
 /** The record from a session's start on the ticket as it stands: kept, settled, there but not to be read, or none (D241, D246). */
 export type StartRecord = { readonly kept: Started } | { readonly settled: Started } | { readonly unreadable: true } | { readonly none: true }
@@ -173,9 +197,9 @@ export const noteRuling = (ws: Workspace, ticket: string, kept: Started, line: s
     ...(yes.length === 0 && kept.yes === undefined ? {} : { yes: { ...(kept.yes ?? {}), ...Object.fromEntries(yes.map((y) => [y.key, y.identity])) } })
   })}\n`))
 
-/** The one sentence where the identities of the commit stand in for those of a session's start: they are missing, so every file not committed is asked about (REQ-FLOW-006 step 1, D246). */
-export const missingWords = (vector: string): string =>
-  `The identities taken at the start of the session on ${vector} are missing, so the framework asks you about every file not committed.`
+/** The one sentence where the identities of a commit stand in for those of a session's start: they are missing, so every file that differs from the commit the session started from is asked about, or, where the commit the folder is on stood in, every file not committed (REQ-FLOW-006 step 1, D246, D255). */
+export const missingWords = (vector: string, stood: Started["stood"]): string =>
+  `The identities taken at the start of the session on ${vector} are missing, so the framework asks you about every file ${stood === "start" ? "that differs from the commit the session started from" : "not committed"}.`
 
 /** The answer's words where a run's start would put the commit's identities in place of a session's: it is refused, and a run asks (REQ-FLOW-006, D246). */
 export const standInRefused = (ticket: string): string =>
@@ -219,7 +243,7 @@ export const compare = (ws: Workspace, here: Here, kept: Started): Flow<Compared
     using(Files, (files) =>
       decide(git.differenceNow(ws.root, at(ws.root, PLACES.index), kept.tree), (d) =>
         // The framework's own rulings, added while the record is kept, are taken out of the framework's part, so that is compared as the session and the user left it (D230).
-        // A record that keeps no parts of the ticket, as a stand-in where the commit the folder is on holds no ticket in the active lane, compares the ticket whole.
+        // A record that keeps no parts of the ticket, as a stand-in where the commit that stands in holds no ticket in the active lane, compares the ticket whole.
         decide(Object.keys(kept.parts).length === 0 ? end(new Map<string, string>()) : partsOf(ws.root, here.ticket, kept.own), (parts) =>
           decide(writtenByCommand(ws), (framework) =>
             decide(here.ticket === undefined ? end(undefined) : files.read(at(ws.root, here.ticket)), (written): Flow<Compared, Fault> => {
@@ -232,7 +256,7 @@ export const compare = (ws: Workspace, here: Here, kept: Started): Flow<Compared
                 kind: kept.kind,
                 places: frameworkPlaces(ws),
                 ...(here.ticket === undefined ? {} : { ticket: here.ticket }),
-                ...(kept.stood === "yes" ? { stood: true as const } : {}),
+                ...(kept.stood !== undefined ? { stood: true as const } : {}),
                 start,
                 end: now,
                 framework,
@@ -252,7 +276,7 @@ export const yesOn = (changed: readonly Changed[], now: ReadonlyMap<string, stri
 /** The paths a step's result is committed at: what its step writes, where nothing stands in for its identities, and each file the user said yes to, the ticket's parts by the ticket's path (REQ-FLOW-003 step 1). */
 export const resultPaths = (ws: Workspace, kept: Started, ticket: string | undefined): readonly string[] => {
   const v = vectors(ws).find((w) => w.name === kept.vector)
-  const free = kept.stood === "yes" || v === undefined ? [] : writes(ws.graph, v, kept.kind, ticket)
+  const free = kept.stood !== undefined || v === undefined ? [] : writes(ws.graph, v, kept.kind, ticket)
   const yes = Object.keys(kept.yes ?? {}).map(keyOf)
   return [...new Set([...free, ...yes].map((p) => p.replace(/#[a-z]+$/, "")))]
 }
@@ -261,26 +285,32 @@ export const resultPaths = (ws: Workspace, kept: Started, ticket: string | undef
 export const namedFiles = (changed: readonly Changed[]): readonly string[] =>
   changed.map((c) => `${c.path} (${c.how})`)
 
-/** The question on what changed while a session worked (REQ-FLOW-006 step 1); where the commit's identities stood in for the session's, it says so first, in one sentence (D246). */
-export const changedQuestion = (vector: string, changed: readonly Changed[], stood: boolean): string =>
+/** The question on what changed while a session worked (REQ-FLOW-006 step 1); where a commit's identities stood in for the session's, `stood` says which, and it says so first, in one sentence (D246, D255). */
+export const changedQuestion = (vector: string, changed: readonly Changed[], stood: Started["stood"]): string =>
   [
-    ...(stood ? [missingWords(vector)] : []),
-    `While the session on ${vector} worked, these files changed${stood ? " or are not committed" : " outside what its step writes"}. Each changed while the session worked; it may have been the session or you:`,
+    ...(stood !== undefined ? [missingWords(vector, stood)] : []),
+    `While the session on ${vector} worked, these files changed${stood !== undefined ? " or are not committed" : " outside what its step writes"}. Each changed while the session worked; it may have been the session or you:`,
     ...namedFiles(changed).map((f) => `- ${f}`),
     "Nothing of the step is judged or committed until you rule. A yes: each file named stands as it then is; the framework commits them with the step, and whatever rests on them is judged or accepted again, as after any change by hand. A no: you put back what is not to stand. The framework puts nothing back, in either case. The next run compares again, and asks again while a file differs on which you gave no yes."
   ].join("\n")
 
+/** Where even the commit that stands in for a session's identities cannot be compared: the framework cannot tell what changed, and goes no further (REQ-ALG-008, D246, D255). */
+const cannotCompare = (ws: Workspace, vector: string, stood: Started["stood"]): GitRefused =>
+  new GitRefused(ws.root, `the framework cannot compare the workspace's folder with the commit ${stood === "start" ? "the session started from" : "it is on"}, which stands in for the identities taken at the start of the session on ${vector}`)
+
 /**
- * The identities of the commit the folder is on stood in for a session's and
- * kept as that session's, and the folder compared with them (D246). Where even
- * those cannot be compared, the framework cannot tell what changed, and goes
- * no further: the flow fails.
+ * The identities of a commit stood in for a session's and kept as that
+ * session's, and the folder compared with them (D246): of the commit the
+ * session started from, where `from` names one git holds, else, at a later
+ * run's start, of the commit the folder is on (D255). Where even those cannot
+ * be compared, the framework cannot tell what changed, and goes no further:
+ * the flow fails.
  */
-export const stoodIn = (ws: Workspace, here: Here, ticket: string, vector: string, kind: Started["kind"]): Flow<{ readonly kept: Started; readonly changed: readonly Changed[]; readonly now: ReadonlyMap<string, string> }, Fault> =>
-  decide(standIn(ws, ticket, vector, kind), (kept) =>
+export const stoodIn = (ws: Workspace, here: Here, ticket: string, vector: string, kind: Started["kind"], from?: StartedFrom): Flow<{ readonly kept: Started; readonly changed: readonly Changed[]; readonly now: ReadonlyMap<string, string> }, Fault> =>
+  decide(standIn(ws, ticket, vector, kind, from), (kept) =>
     decide(compare(ws, here, kept), (c) =>
       "missing" in c
-        ? fault(new GitRefused(ws.root, `the framework cannot compare the workspace's folder with the commit it is on, which stands in for the identities taken at the start of the session on ${vector}`))
+        ? fault(cannotCompare(ws, vector, kept.stood))
         : end({ kept, changed: c.changed, now: c.now })))
 
 /**
@@ -288,13 +318,23 @@ export const stoodIn = (ws: Workspace, here: Here, ticket: string, vector: strin
  * (REQ-FLOW-005 steps 3 and 4, D246): the folder compared with the
  * identities kept from that session's start. Where they are missing, cannot
  * be read, are not that session's, name a step the graph does not hold or
- * name what git no longer holds, the commit's stand in their place (`stoodIn`).
+ * name what git no longer holds, the identities of `from`, the commit the run
+ * named in `session started`, stand in their place (`stoodIn`, D255): the run
+ * knows it, and does not read it from the record. That commit stands in and
+ * no other: where it is not known, or git no longer holds it, the stand-in
+ * cannot be compared, and the flow fails before anything is written, so the
+ * commit the folder is on, which may be the session's own, never decides what
+ * is asked after a session (REQ-ALG-008).
  */
-export const afterSession = (ws: Workspace, here: Here, ticket: string, vector: string, kind: Started["kind"]): Flow<{ readonly kept: Started; readonly changed: readonly Changed[] }, Fault> =>
+export const afterSession = (ws: Workspace, here: Here, ticket: string, vector: string, kind: Started["kind"], from: string | undefined): Flow<{ readonly kept: Started; readonly changed: readonly Changed[] }, Fault> =>
   decide(recordOf(ws, ticket), (r) => {
     const own = "kept" in r && r.kept.vector === vector && r.kept.kind === kind ? r.kept : undefined
     return decide(own === undefined ? end<Compared>({ missing: true }) : compare(ws, here, own), (c) =>
-      own !== undefined && !("missing" in c) ? end({ kept: own, changed: c.changed }) : stoodIn(ws, here, ticket, vector, kind))
+      own !== undefined && !("missing" in c)
+        ? end({ kept: own, changed: c.changed })
+        : using(Git, (git) =>
+          decide(from === undefined ? end(undefined) : git.tipOf(ws.root, from), (held) =>
+            held === undefined ? fault(cannotCompare(ws, vector, "start")) : stoodIn(ws, here, ticket, vector, kind, { commit: held }))))
   })
 
 /**
@@ -304,11 +344,13 @@ export const afterSession = (ws: Workspace, here: Here, ticket: string, vector: 
  * read, name a step the graph does not hold or what git no longer holds, or
  * are missing where a run was cut off while the session worked (`cut`), with
  * the session's vector and kind where the record gives a step the graph
- * holds; or none to compare.
+ * holds, and, where the record reads, the commit the session started from
+ * and the framework's own rulings since, as it names them (D255); or none to
+ * compare.
  */
 export type Standing =
   | { readonly kept: Started; readonly changed: readonly Changed[]; readonly now: ReadonlyMap<string, string> }
-  | { readonly standIn: { readonly vector?: string; readonly kind?: Started["kind"] } }
+  | { readonly standIn: { readonly vector?: string; readonly kind?: Started["kind"]; readonly from?: StartedFrom } }
   | { readonly none: true }
 
 export const standing = (ws: Workspace, here: Here, ticket: string, cut: boolean): Flow<Standing, Fault> =>
@@ -318,7 +360,13 @@ export const standing = (ws: Workspace, here: Here, ticket: string, cut: boolean
       : "kept" in r
       ? decide(compare(ws, here, r.kept), (c): Flow<Standing> =>
         end("missing" in c
-          ? { standIn: vectors(ws).some((w) => w.name === r.kept.vector) ? { vector: r.kept.vector, kind: r.kept.kind } : {} }
+          ? {
+            standIn: {
+              ...(vectors(ws).some((w) => w.name === r.kept.vector) ? { vector: r.kept.vector, kind: r.kept.kind } : {}),
+              // A stand-in of the commit the folder was on names no commit the session started from.
+              ...(r.kept.stood === "yes" ? {} : { from: { ...(r.kept.commit === undefined ? {} : { commit: r.kept.commit }), ...(r.kept.own === undefined ? {} : { own: r.kept.own }) } })
+            }
+          }
           : { kept: r.kept, changed: c.changed, now: c.now }))
       : "none" in r && cut
       ? end({ standIn: {} })

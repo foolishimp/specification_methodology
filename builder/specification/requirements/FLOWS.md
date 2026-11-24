@@ -362,8 +362,12 @@ works on one ticket, and goes on without the user until it ends.
    session worked and that session's identities are missing, or where the
    identities kept from a session's start cannot be read, name a step the
    graph does not hold or name what git no longer holds, the identities
-   of the commit the folder is on stand in their place (REQ-ALG-008): so each
-   file not committed is put to the user. Where the framework keeps such identities,
+   of the commit the session started from stand in their place, read from
+   the record kept at its start (REQ-ALG-008): so each file that differs from
+   that commit, committed since or not committed, is put to the user. Where
+   that record is gone, cannot be read or names a commit git does not hold,
+   the identities of the commit the folder is on stand in, and each file not
+   committed is put to the user. Where the framework keeps such identities,
    it compares, and where a file differs on which no yes was given, the run
    asks the user (REQ-FLOW-006) and ends as waiting. Otherwise what is not
    committed of what that step writes, and each file the user said yes to, is
@@ -460,8 +464,8 @@ Acceptance:
 
 From: product definition, "Build" and "Resume"; intent, guard rails 1 and 3
 and outcomes 1 and 4; the user, in tickets 261123-185201-a149,
-261124-001024-40f8, 261124-091541-a64b, 261124-190535-753f and
-261124-220448-c7ab.
+261124-001024-40f8, 261124-091541-a64b, 261124-190535-753f,
+261124-220448-c7ab and 261125-014851-46cb.
 
 ### REQ-FLOW-004 A ticket
 
@@ -644,9 +648,10 @@ One attempt at one vector.
    at the branch the folder is on: where it is not the ticket's, the run
    names both branches and ends as stopped, and goes no further on the ticket
    until the user has put the folder back on it. Then `trespass` is
-   asked. Where the identities from the session's start are missing, the
-   commit's stand in for them (REQ-ALG-008), so each file not committed is
-   returned, what the step writes among them. Where it returns any file, the
+   asked. Where the identities from the session's start are missing, those
+   of the commit the session started from stand in for them (REQ-ALG-008), so
+   each file that differs from that commit, committed since or not committed,
+   is returned, what the step writes among them. Where it returns any file, the
    run asks the user to rule on what
    changed (REQ-FLOW-006) and ends as waiting. The framework puts nothing
    back. The run also names what differs among the branches, tags and stash
@@ -764,7 +769,8 @@ Acceptance:
 From: product definition, the terms "Step", "Session" and "Evaluation", and
 "Change"; intent, guard rails 1, 2, 3 and 7; the user, in tickets
 261123-100659-a0d5, 261123-185201-a149, 261124-001024-40f8,
-261124-091541-a64b, 261124-190535-753f and 261124-220448-c7ab.
+261124-091541-a64b, 261124-190535-753f, 261124-220448-c7ab and
+261125-014851-46cb.
 
 ### REQ-FLOW-006 A question and its answer
 
@@ -780,9 +786,11 @@ From: product definition, the terms "Step", "Session" and "Evaluation", and
    each file by its path in the workspace, and whether it was added, changed
    or removed. It says that each changed while the session worked and that
    it may have been the session or the user, and never that the session
-   changed it. Where the identities of the commit stand in for those of the
+   changed it. Where the identities of a commit stand in for those of the
    session's start (REQ-ALG-008), it says in one sentence that those are
-   missing and that it therefore asks about every file not committed. It
+   missing and that it therefore asks about every file that differs from the
+   commit the session started from; where the commit the folder is on stands
+   in, the sentence says instead that it asks about every file not committed. It
    says what each answer means. A yes: each file that then
    differs stands as it then is; the framework commits them with the step,
    and whatever rests on them is judged or accepted again, as after any
@@ -858,8 +866,8 @@ Acceptance:
 From: product definition, the term "User" and the term "Ticket"; intent,
 purpose and guard rails 1, 2, 3 and 4; the user, in tickets 261120-9636,
 261123-021212-4e94, 261123-100659-a0d5, 261123-185201-a149,
-261124-001024-40f8, 261124-091541-a64b, 261124-190535-753f and
-261124-220448-c7ab.
+261124-001024-40f8, 261124-091541-a64b, 261124-190535-753f,
+261124-220448-c7ab and 261125-014851-46cb.
 
 ### REQ-FLOW-007 The event log
 

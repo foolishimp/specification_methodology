@@ -19,7 +19,7 @@
  * its start, among the workspace's notes under git's own directory (D245),
  * the step's result committed first and the user's change by hand after it
  * (D241); where those identities cannot serve, the commit's stand in, and the
- * user is asked on every file not committed (D246). `take_up` gives the ticket, read from main by git; the run
+ * user is asked on every file that differs from it (D246, D255). `take_up` gives the ticket, read from main by git; the run
  * holds it (C11), pulls it if it lies in the backlog, and takes main into its
  * branch (C13). It asks the method's manager, once, where the method release
  * the definition file selects is installed, for the sessions' packets (D89).
@@ -306,10 +306,12 @@ const runOnMain = (root: string, on: string | undefined, within: string, named: 
  * nothing else (REQ-FLOW-003 step 1, REQ-ALG-008, D227, D241). Where those
  * identities cannot be read, name a step the graph does not hold or name what
  * git no longer holds, or where a run was cut off on the ticket while its
- * session worked and they are missing, the tree of the commit the folder is
- * on stands in, with nothing counted as what the step writes, so each file
- * not committed is put to the user, and nothing is committed as the user's
- * change by hand (D246). Where a file differs on which no yes was
+ * session worked and they are missing, the tree of the commit the session
+ * started from stands in, as the record names it where it reads and git holds
+ * that commit, else the tree of the commit the folder is on, with nothing
+ * counted as what the step writes, so each file that differs from that commit
+ * is put to the user, and nothing is committed as the user's change by hand
+ * (D246, D255). Where a file differs on which no yes was
  * given, the run asks the user and ends as waiting, and commits nothing.
  * Otherwise what is not committed of what the step writes, and each file the
  * user said yes to, is committed as the step's result, and the identities are
@@ -332,11 +334,11 @@ const told = (ws: Workspace, ticket: string | undefined, cut: readonly string[],
     const wasCut = cut.includes(ticket)
     type Kept = { readonly kept: Started; readonly changed: readonly Changed[] }
     return decide(hereOf(ws, ticket), (here) => {
-      // Where the identities kept cannot serve, the commit's stand in, kept as that session's: by the record's step where the graph holds it, else by the ticket's checklist (D246).
+      // Where the identities kept cannot serve, the commit's stand in, kept as that session's: by the record's step where the graph holds it, else by the ticket's checklist (D246); the commit the session started from, where the record names one git holds (D255).
       const keptNow: Flow<Kept | undefined, Fault> = decide(standing(ws, here, ticket, wasCut), (s): Flow<Kept | undefined, Fault> =>
         "none" in s ? end(undefined)
           : "kept" in s ? end({ kept: s.kept, changed: s.changed })
-          : using(Files, (files) => decide(files.read(at(ws.root, ticketPath("active", ticket))), (written) => stoodIn(ws, here, ticket, s.standIn.vector ?? lastBegun(ws, written), s.standIn.kind ?? "work"))))
+          : using(Files, (files) => decide(files.read(at(ws.root, ticketPath("active", ticket))), (written) => stoodIn(ws, here, ticket, s.standIn.vector ?? lastBegun(ws, written), s.standIn.kind ?? "work", s.standIn.from))))
       return decide(keptNow, (first): Flow<Told, Fault> => {
         if (first === undefined) return byHand([])
         // A place the step writes that is neither in the folder nor in the commit it is on is no path to commit.
@@ -354,7 +356,7 @@ const told = (ws: Workspace, ticket: string | undefined, cut: readonly string[],
         return sequence(
           // Asked at the start of the run, before any step, the entry names no vector (CALCULUS section 8, D227).
           note(ws.root, { event: "user asked", run, ticket, why: `what changed while the session on ${k.vector} worked`, named: first.changed.length }),
-          end({ ending: { ending: "waiting", ticket, vector: k.vector, question: changedQuestion(k.vector, first.changed, k.stood === "yes"), ruling: first.changed.length } satisfies Ending, said: [] })
+          end({ ending: { ending: "waiting", ticket, vector: k.vector, question: changedQuestion(k.vector, first.changed, k.stood), ruling: first.changed.length } satisfies Ending, said: [] })
         )
       })
     })

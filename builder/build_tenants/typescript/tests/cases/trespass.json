@@ -487,7 +487,17 @@
         "REQ-ALG-008 acceptance 12"
       ],
       "in": "cleaned.scenario.test.ts",
-      "says": "A working session cleans what git ignores, or stashes it all, in the workspace's folder or at the top of the larger repository, or the identities kept from its start are removed: the run asks for a ruling on the files changed outside the step, or on every file not committed where the identities are missing, and commits nothing."
+      "says": "A working session cleans what git ignores, or stashes it all, in the workspace's folder or at the top of the larger repository, or the identities kept from its start are removed: the run asks for a ruling on the files changed outside the step, or on every file that differs from the commit the session started from where the identities are missing, and commits nothing."
+    },
+    {
+      "covers": [
+        "REQ-ALG-008 acceptance 13",
+        "REQ-ALG-008 acceptance 14",
+        "REQ-ALG-008 acceptance 15",
+        "REQ-ALG-008 acceptance 16"
+      ],
+      "in": "started_from.scenario.test.ts",
+      "says": "A session commits a file its step does not write, and git gc or git prune removes the tree taken at its start, or the record of its start is removed: the commit the session started from stands in, and the run that started it, or the next run after a kill, asks for a ruling that names the file, reads no verdict and commits nothing of the step."
     }
   ]
 }

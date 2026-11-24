@@ -334,10 +334,10 @@ describe("a session writes lines of the framework's part, a yes of the user amon
 })
 
 describe("the identities taken at a session's start are missing (REQ-ALG-008, REQ-FLOW-005 step 3)", () => {
-  it("the run says so in one sentence, puts every file not committed to the user, what the step writes among them, and waits for the ruling", () => {
+  it("the run says so in one sentence, puts every file that differs from the commit the session started from to the user, what the step writes among them, and waits for the ruling", () => {
     const { ran, c } = missing
     expect(ran.code, ran.out).toBe(0)
-    expect(ran.out).toContain("The identities taken at the start of the session on induct-ticket are missing, so the framework asks you about every file not committed.")
+    expect(ran.out).toContain("The identities taken at the start of the session on induct-ticket are missing, so the framework asks you about every file that differs from the commit the session started from.")
     expect(ran.out).toContain("waits for your ruling on what changed while the session on induct-ticket worked")
     expect(ran.out).toContain(`.ai-workspace/tickets/active/${c.ticket}.md (changed)`)
     expect(ran.out).not.toContain("waits for your answer on induct-ticket")
@@ -384,10 +384,10 @@ describe("the identities taken at a session's start go missing before the user's
     expect(gone.tipsAnswered).toBe(gone.tipsWaited)
   })
 
-  it("the next run says that they are missing, puts every file not committed to the user and waits for the ruling", () => {
+  it("the next run says that they are missing, puts every file that differs from the commit the session started from, as the record names it, to the user and waits for the ruling", () => {
     const { next, c } = gone
     expect(next.code, next.out).toBe(0)
-    expect(next.out).toContain("The identities taken at the start of the session on induct-ticket are missing, so the framework asks you about every file not committed.")
+    expect(next.out).toContain("The identities taken at the start of the session on induct-ticket are missing, so the framework asks you about every file that differs from the commit the session started from.")
     expect(next.out).toContain("waits for your ruling on what changed while the session on induct-ticket worked")
     expect(next.out).toContain("scratch.txt (added)")
     expect(next.out).toContain(`.ai-workspace/tickets/active/${c.ticket}.md (changed)`)

@@ -276,9 +276,9 @@ const session = (on: On, v: Vector, kind: "work" | "evaluation", s: Snapshot, st
       return sequence(
         files.write(at(here.folder, briefFile), `${lines(b).join("\n")}\n`),
         binding,
-        // The agent's command as it is run, and the commit the session starts from (REQ-FLOW-007).
-        using(Git, (git) => decide(git.tipOf(here.folder, here.line), (from) =>
-          note(ws.root, { event: "session started", run, ticket, vector: v.name, kind, agent: named, path: briefFile, command: withPath(agent.command, at(here.folder, briefFile)), ...(from === undefined ? {} : { commit: from }) }))),
+        // The agent's command as it is run, and the commit the session starts from (REQ-FLOW-007), which the run carries to the comparison after the session, where it stands in for identities that cannot serve (REQ-ALG-008, D255).
+        using(Git, (git) => decide(git.tipOf(here.folder, here.line), (from) => sequence(
+          note(ws.root, { event: "session started", run, ticket, vector: v.name, kind, agent: named, path: briefFile, command: withPath(agent.command, at(here.folder, briefFile)), ...(from === undefined ? {} : { commit: from }) }),
         // The identities of both folders are taken and kept at the session's start, until its result is committed or ruled on (D227).
         decide(noteNow(ws, ticket), (notedBefore) =>
         decide(take(ws, here, ticket, v, kind), () =>
@@ -315,13 +315,13 @@ const session = (on: On, v: Vector, kind: "work" | "evaluation", s: Snapshot, st
                   // The folder on a branch that is not the ticket's: the run names it and goes no further on the ticket (REQ-FLOW-005 step 3).
                   const noted = notedWords(v.name, notedBefore, notedAfter)
                   if (branch !== here.line) return sequence(said, end({ ran: { elsewhere: branch ?? "no branch" }, noted }))
-                  // Where the identities taken at the session's start are missing, cannot be read, are not its own, name a step the graph does not hold or name what git no longer holds, the commit's stand in, and each file not committed is put to the user (REQ-ALG-008, REQ-FLOW-005 step 3, D246).
-                  return decide(afterSession(ws, here, ticket, v.name, kind), ({ kept, changed }): Flow<{ readonly ran: Ran; readonly noted: readonly string[] }, Fault> => {
+                  // Where the identities taken at the session's start are missing, cannot be read, are not its own, name a step the graph does not hold or name what git no longer holds, those of the commit the session started from stand in, and each file that differs from it is put to the user; where git no longer holds that commit, the flow fails (REQ-ALG-008, REQ-FLOW-005 step 3, D246, D255).
+                  return decide(afterSession(ws, here, ticket, v.name, kind, from), ({ kept, changed }): Flow<{ readonly ran: Ran; readonly noted: readonly string[] }, Fault> => {
                       // The session wrote its verdict where the file is there now and is not the one that was there at its start, by its writing (N7).
                       const wrote = v.evaluation?.verdict !== undefined && stampAfter !== undefined &&
                         (stampBefore === undefined || stampAfter.written !== stampBefore.written || stampAfter.node !== stampBefore.node)
                       const ran: Ran = changed.length > 0
-                        ? { changed: changedQuestion(v.name, changed, kept.stood === "yes"), count: changed.length }
+                        ? { changed: changedQuestion(v.name, changed, kept.stood), count: changed.length }
                         : ended.ended === "failed"
                         ? { failed: ended.why }
                         : { returned: true, wroteVerdict: wrote }
@@ -331,7 +331,7 @@ const session = (on: On, v: Vector, kind: "work" | "evaluation", s: Snapshot, st
                 }))))
               return decide(outcome(rest), (o) => end("fault" in o ? { ran: { faulted: o.fault }, state: placed } : { ran: o.value.ran, state: o.value.noted.length === 0 ? placed : { ...placed, noted: [...(placed.noted ?? []), ...o.value.noted] } }))
             }))
-            }))))
+            })))))))
       )
     }))
   })

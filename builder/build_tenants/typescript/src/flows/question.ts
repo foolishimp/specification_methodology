@@ -8,8 +8,9 @@
  * the hold and the identities kept from a session's start among the
  * workspace's notes, under git's own directory (D204, D245). Where a run's
  * start would put the commit's identities in place of a session's, the
- * answer is refused, since a run asks the user on every file not committed
- * (D246).
+ * answer is refused, since a run asks the user on every file that differs
+ * from the commit that stands in: the one the session started from, or the
+ * one the folder is on (D246, D255).
  *
  * The command is the term `answer` of the calculus page (section 5): `open`,
  * main judged `well_formed`, a no with no reason refused, the ticket active
@@ -207,7 +208,7 @@ const answerOn = (ws: Workspace, ticket: string, says: "yes" | "no", reason: str
             )
           })))))
   // Where the record kept finds nothing that differs, it is settled before the answer is written for a delivery, so the answer's own line is never compared with it (D227).
-  // Where a run's start would put the commit's identities in place of a session's, which `standing` says alike for both, the answer is refused and writes nothing: a run asks the user on every file not committed (REQ-FLOW-006, D246).
+  // Where a run's start would put the commit's identities in place of a session's, which `standing` says alike for both, the answer is refused and writes nothing: a run asks the user on every file that differs from the commit that stands in (REQ-FLOW-006, D246, D255).
   const inHold = (cut: boolean): Flow<Answered, Fault> => decide(hereOf(ws, ticket), (here) =>
     decide(standing(ws, here, ticket, cut), (s): Flow<Answered, Fault> =>
       "standIn" in s

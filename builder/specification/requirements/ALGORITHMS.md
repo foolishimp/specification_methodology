@@ -402,16 +402,26 @@ is there both times. Of the branch's ticket it compares each part apart. What
 the framework itself writes is not returned, a ticket the user writes with
 the product's command among it.
 
-The framework keeps the identities taken at a session's start among its own
-files, in git's own directory for the workspace's folder (REQ-FLOW-001), as
-identities and never as content, from the session's
+The framework keeps the identities taken at a session's start, with the name
+of the commit the folder was on then, as the record of that start among its
+own files, in git's own directory for the workspace's folder (REQ-FLOW-001),
+as identities and never as content, from the session's
 start until the result of its step is committed (REQ-FLOW-003, step 1, and
 REQ-FLOW-005, step 7), or the next session of that step takes its own. Where
 they are missing, cannot be read, name a step the graph does not hold or name
-what git no longer holds, the identities of the commit the folder is on stand
-in their place, with nothing counted as what the step writes, and are kept as
-that session's: so each file not committed is returned, and `trespass` says
-that the identities were missing. A yes of the user
+what git no longer holds, the identities of the commit the session started
+from stand in their place, with nothing counted as what the step writes, and
+are kept as that session's: so each file of the folder that differs from that
+commit when the comparison is made, committed since or not committed, is
+returned, and `trespass` says that the identities were missing. The run that
+started the session knows that commit: it is the one it names in the event
+`session started` (REQ-FLOW-007). A later run, or an answer, reads it from the
+record kept at the session's start, where that record reads and git holds the
+commit it names. Where neither holds, which is a later run or an answer where
+that record is gone, cannot be read or names a commit git does not hold, the
+identities of the commit the folder is on stand in, in the same way, and each
+file not committed is returned: what a session committed of its own is then
+not returned. That is an accepted limit. A yes of the user
 on what changed (REQ-FLOW-006) counts for a file only where the ticket holds
 the line of that ruling, naming the file with the identity it has now, and
 the framework's own record agrees.
@@ -470,10 +480,20 @@ Acceptance:
   missing, puts every file not committed to the user and commits nothing.
   After the user's yes, they are committed with the step and the work goes
   on.
+- An evaluating session changes a file its step does not write, commits what
+  it changed in the workspace's folder, and gives `git gc --prune=now`. The
+  run asks for a ruling that names the file, reads no verdict and commits
+  nothing of the step.
+- The same, with `git prune --expire=now` in place of the gc.
+- The same, where the run is killed while that session works, after the
+  session has committed and pruned: the next run asks, naming the file.
+- A working session commits a file its step does not write, and the record
+  of its start is then removed from git's own directory: the run that started
+  it still asks, naming the file.
 
 From: product definition, "neither writes the other's"; intent, guard rails
 1, 2, 3, 5 and 7 and outcome 2; the user, in tickets 261124-001024-40f8,
-261124-091541-a64b and 261124-190535-753f.
+261124-091541-a64b, 261124-190535-753f and 261125-014851-46cb.
 
 ### REQ-ALG-009 `progress : {what the checks found after the last working session of the attempt, what they find after this one} → yes or no`
 

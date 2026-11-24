@@ -269,13 +269,20 @@ them.
 
 Where the identities from a session's start are missing, cannot be read, name
 a step the graph no longer holds or name what git no longer holds, after the
-session or when a run starts, the commit the folder is on stands in for them,
-with nothing counted as what the step writes: each file not committed is put
-to you, and the question says in one sentence that the identities are
-missing. An answer given while that is so is refused, and writes nothing:
-start a run, which asks. Where both the hold and the identities are removed
-from git's directory before a run starts, that run cannot know that a session
-worked, and commits what is not committed as your change by hand.
+session or when a run starts, the commit the session started from stands in
+for them, with nothing counted as what the step writes: each file that
+differs from that commit, whether committed since or not committed, is put to
+you, so what a session committed of its own is asked about too, and the
+question says in one sentence that the identities are missing. An answer
+given while that is so is refused, and writes nothing: start a run, which
+asks. The run that started the session knows that commit; a later run reads
+it from the record kept at the session's start. This has a limit,
+which is accepted: where that record is gone, cannot be read or names a
+commit git no longer holds, the commit the folder is on stands in instead,
+only each file not committed is put to you, and what a session committed of
+its own is not asked about. Where both the hold and the identities are
+removed from git's directory before a run starts, that run cannot know that a
+session worked, and commits what is not committed as your change by hand.
 
 The run also notes the repository's branches, tags and stash, but the
 ticket's own branch, before and after each session; and, inside a larger
