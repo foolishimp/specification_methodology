@@ -12,8 +12,10 @@
  * them, and commits them on the ticket's branch, which the repository is on;
  * puts the repository on main, commits one more file outside the folder there
  * and puts it back; and answers. The next run takes main into the ticket's
- * branch, and the merge carries them all to main. After the merge, the user
- * commits one more file outside the folder on main and starts a run.
+ * branch, and the merge carries them all to main; the words that say the
+ * ticket is done name those committed on the ticket's branch as taken in, and
+ * not the one main held already (D256). After the merge, the user commits one
+ * more file outside the folder on main and starts a run.
  *
  * In a second larger repository, the user commits files outside the folder on
  * the active ticket's branch, one of them at the code's place from the
@@ -23,14 +25,16 @@
  * with the file still unmerged, and the one after it, with the file staged as
  * git left it, lines marking the conflict in it, stop again, name it the same
  * way and commit nothing. Once the user resolves it the merge carries the
- * branch's whole tree to main.
+ * branch's whole tree to main, and the words that say the ticket is done name
+ * the file only the branch has as taken in, and not the one the user resolved
+ * to main's.
  *
  * Then a folder not yet there inside a larger repository is set up, and a
  * folder the repository ignores is refused, with the folder and the
  * repository, git's own folder among them, byte for byte as they were.
  *
  * @uses C14 C5 C6
- * @is REQ-VERIFY-002 REQ-FLOW-001 REQ-FLOW-002 REQ-FLOW-008 REQ-ALG-001 REQ-ALG-010 REQ-ALG-012
+ * @is REQ-VERIFY-002 REQ-FLOW-001 REQ-FLOW-002 REQ-FLOW-003 REQ-FLOW-008 REQ-ALG-001 REQ-ALG-010 REQ-ALG-012
  */
 import { execFileSync } from "node:child_process"
 import { createHash } from "node:crypto"
@@ -182,6 +186,14 @@ describe("S13 A product inside a larger repository", () => {
     }
   })
 
+  it("REQ-FLOW-008 step 2, REQ-FLOW-003: the words that say the ticket is done name each file outside the folder the merge took into main, read from the two commits: the files the user committed on the ticket's branch between two runs, and not the one main held already", () => {
+    expect(merged.out).toContain(`The work on the ticket ${ticket} is done`)
+    const taken = merged.out.split("\n").find((l) => l.startsWith("The merge took these files outside the workspace's folder into main, the branch the ticket left: ")) ?? ""
+    for (const path of ["lib/later.md", "specification/INTENT.md", "build_tenants/main/code/hello.sh"]) expect(taken, merged.out).toContain(`${path} (changed)`)
+    expect(taken).not.toContain("on-main.md")
+    expect(taken).not.toContain("other/")
+  })
+
   it("REQ-FLOW-001: outside the folder every other file is as it was, what the user left uncommitted is still uncommitted, the staged file still staged, and the second branch on its commit", () => {
     const after = everything(top, [".git", FOLDER])
     expect(changedBetween(before, after)).toEqual([...committedOutside.keys()].sort())
@@ -314,6 +326,10 @@ describe("S13, files committed outside the folder on the active ticket's branch"
     expect(atTop(["ls-tree", "-r", "--name-only", "main", "--", "other"]).trim()).toBe("other/branch-only.md")
     expect(existsSync(join(at, "other", "branch-only.md"))).toBe(true)
     expect(onMain(inner)).toEqual(expect.arrayContaining(S1_ASSETS))
+    // The words that say the ticket is done name what the merge took in outside the folder, read from main before it and the merge's commit: the file only the branch had, and not the one the user resolved to main's (REQ-FLOW-008 step 2).
+    const taken = mergedHere.out.split("\n").find((l) => l.startsWith("The merge took these files outside the workspace's folder into main")) ?? ""
+    expect(taken, mergedHere.out).toContain("other/branch-only.md (added)")
+    expect(taken).not.toContain("hello.sh")
   })
 
   it("REQ-FLOW-003, REQ-FLOW-008: until the user resolves it, each next run stops, names the file outside the folder from the repository's top, saying so and where to resolve it, and commits nothing: with the file unmerged, and with it staged holding the lines that mark the conflict", () => {

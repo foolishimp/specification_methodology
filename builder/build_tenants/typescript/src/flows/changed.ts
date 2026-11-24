@@ -28,7 +28,7 @@
  * @uses C1 C2 C13 C14 C17 H1 H2 H5
  * @is REQ-ALG-008 REQ-FLOW-001 REQ-FLOW-003 REQ-FLOW-005 REQ-FLOW-006 REQ-PARAM-001 REQ-PARAM-002
  */
-import { decide, each, end, fault, using } from "../kit/calculus.js"
+import { decide, each, end, fault, outcome, using } from "../kit/calculus.js"
 import { byName } from "../kit/order_by_name.js"
 import { fieldsOf, withoutField } from "../kit/field_lines.js"
 import { list, literal, names, oneOf, optional, read, record, text, write } from "../kit/lossless_encoding.js"
@@ -37,7 +37,7 @@ import type { Vector } from "../graph/terms.js"
 import { difference } from "../kit/map_difference.js"
 import { PART, TRIAGE, trespass, WORDS, writes, type Changed } from "../algorithms/trespass.js"
 import { Files } from "../services/files.js"
-import { Git, GitRefused } from "../services/git.js"
+import { Git, GitRefused, type Happened } from "../services/git.js"
 import type { Flow } from "../services/services.js"
 import { identitiesIn, type Here } from "./gather.js"
 import { at, frameworkPart, frameworkPlaces, LOCAL, PLACES, ticketPath, vectors, type Fault, type Workspace } from "./workspace.js"
@@ -380,7 +380,10 @@ export const standing = (ws: Workspace, here: Here, ticket: string, cut: boolean
  * change or that it is gone, and the commit the folder was on (REQ-FLOW-001,
  * D228, D243). The note after a session holds as well, for each file listed
  * only before, its size and time then, and, of those listed only after, those
- * the commit the folder was on before held.
+ * the commit the folder was on before held; and each file outside the folder
+ * that differs between the commit the folder was on before and the one it is
+ * on after, with what happened to it, or that git cannot compare the two
+ * (`committed`, D256).
  */
 export interface Noted {
   readonly refs: ReadonlyMap<string, string>
@@ -388,18 +391,35 @@ export interface Noted {
   readonly head?: string
   readonly then?: ReadonlyMap<string, string>
   readonly held?: ReadonlySet<string>
+  readonly committed?: readonly (readonly [string, Happened])[] | "cannot"
 }
 
-/** How many things a run names that differ outside the workspace's folder or among the branches, tags and stash, for each session (REQ-PARAM-001). */
+/** How many things a run names that differ outside the workspace's folder or among the branches, tags and stash, for each session; the files committed outside the folder while it worked counted apart; and the files a ticket's merge took in outside the folder (REQ-PARAM-001). */
 export const NAMED = 20
 
 const GONE = "gone"
+
+/** The top folder of the repository the workspace lies in. */
+export const topOf = (ws: Workspace): string => ws.within === "" ? ws.root : ws.root.slice(0, ws.root.length - ws.within.length - 1)
+
+/**
+ * Each file outside the workspace's folder that differs between two commits,
+ * with what happened to it, or that git cannot compare them: where either is
+ * not known, or git refuses. Nothing is asked of git where the two are one
+ * commit (REQ-FLOW-001, D256).
+ */
+const committedBetween = (ws: Workspace, from: string | undefined, to: string | undefined): Flow<NonNullable<Noted["committed"]>, Fault> =>
+  from === undefined || to === undefined
+    ? end("cannot")
+    : from === to
+    ? end([])
+    : using(Git, (git) => decide(outcome(git.committedOutside(topOf(ws), ws.within, from, to)), (o) => end("fault" in o ? "cannot" : o.value)))
 
 /** The note before a session, or after it where `before` is given: no content of a file outside the folder is read. */
 export const noteNow = (ws: Workspace, ticket: string, before?: Noted): Flow<Noted, Fault> =>
   using(Git, (git) =>
     using(Files, (files) => {
-      const top = ws.within === "" ? ws.root : ws.root.slice(0, ws.root.length - ws.within.length - 1)
+      const top = topOf(ws)
       const own = `refs/heads/stdo/${ticket}`
       const stamped = (paths: readonly string[]): Flow<readonly (readonly [string, string])[], Fault> =>
         each(paths, (path) => decide(files.stamp(at(top, path)), (st) => end([path, st === undefined ? GONE : `${st.size} ${st.written}`] as const)))
@@ -412,7 +432,8 @@ export const noteNow = (ws: Workspace, ticket: string, before?: Noted): Flow<Not
             const onlyAfter = [...listed.keys()].filter((p) => !earlier.has(p))
             return decide(stamped(onlyBefore), (then) =>
               decide(before.head === undefined || onlyAfter.length === 0 ? end(new Set<string>()) : git.heldBy(top, before.head, onlyAfter), (held) =>
-                end({ outside: new Map(now), ...(head === undefined ? {} : { head }), then: new Map(then), held })))
+                decide(committedBetween(ws, before.head, head), (committed) =>
+                  end({ outside: new Map(now), ...(head === undefined ? {} : { head }), then: new Map(then), held, committed }))))
           })))
       return decide(git.refs(ws.root), (refs) =>
         decide(outside, (o) => end({ refs: new Map([...refs].filter(([name]) => name !== own)), ...(o ?? {}) })))
@@ -424,7 +445,7 @@ export const noteNow = (ws: Workspace, ticket: string, before?: Noted): Flow<Not
  * was not there and is, removed where it was and is not, changed where it was
  * and is with another size or time of change, or listed where it was not.
  * A file git listed before and holds as it was after, committed with nothing
- * else changed, is named for nothing.
+ * else changed, is not named among them: it is named as committed (D256).
  */
 const outsideHow = (before: Noted, after: Noted): readonly string[] => {
   const was = before.outside ?? new Map<string, string>()
@@ -438,19 +459,38 @@ const outsideHow = (before: Noted, after: Noted): readonly string[] => {
   })
 }
 
+/** Things named, at most `NAMED`, with how many there are where there are more (REQ-PARAM-001). */
+export const atMost = (things: readonly string[]): string =>
+  `${things.slice(0, NAMED).join(", ")}${things.length > NAMED ? `; ${NAMED} named of ${things.length}` : ""}`
+
+/** Each file outside the workspace's folder, by its path from the repository's top, with what happened to it (D256). */
+export const outsideFiles = (files: readonly (readonly [string, Happened])[]): readonly string[] =>
+  files.map(([path, how]) => `${path} (${how})`)
+
 /**
  * What differs between two notes, in the run's words, as changed while the
  * session worked: what differs among the branches, tags and stash, then
  * outside the workspace's folder, at most `NAMED` things in all for the
- * session, with how many there are (REQ-PARAM-001).
+ * session, with how many there are (REQ-PARAM-001). Inside a larger
+ * repository, then, in a sentence of its own, each file outside the folder
+ * committed while the session worked, at most `NAMED` counted apart, and that
+ * the ticket's merge takes them into `main`, the branch the ticket left; or
+ * that the framework cannot tell what was committed there (REQ-FLOW-001, D256).
  */
-export const notedWords = (vector: string, before: Noted, after: Noted): readonly string[] => {
+export const notedWords = (vector: string, main: string, before: Noted, after: Noted): readonly string[] => {
   const d = difference(before.refs, after.refs)
   const named = (k: string): string => k.replace(/^refs\/(heads|tags)\//, "").replace(/^refs\/stash$/, "the stash")
   const refs = [...d.added.map((k) => `${named(k)} (added)`), ...d.changed.map((k) => `${named(k)} (changed)`), ...d.removed.map((k) => `${named(k)} (removed)`)]
   const outside = before.outside === undefined || after.outside === undefined ? [] : outsideHow(before, after)
   const things = [...refs, ...outside]
-  return things.length === 0
+  const changed = things.length === 0
     ? []
-    : [`While the session on ${vector} worked, these changed among the repository's branches, tags and stash${before.outside === undefined ? "" : " and outside the workspace's folder"}; it may have been the session or you, and none holds the ticket: ${things.slice(0, NAMED).join(", ")}${things.length > NAMED ? `; ${NAMED} named of ${things.length}` : ""}.`]
+    : [`While the session on ${vector} worked, these changed among the repository's branches, tags and stash${before.outside === undefined ? "" : " and outside the workspace's folder"}; it may have been the session or you, and none holds the ticket: ${atMost(things)}.`]
+  const c = after.committed
+  const committed = c === undefined || (c !== "cannot" && c.length === 0)
+    ? []
+    : c === "cannot"
+    ? [`While the session on ${vector} worked, the framework cannot tell what was committed outside the workspace's folder: git cannot compare the commit the folder was on when the session started with the one it is on now.`]
+    : [`While the session on ${vector} worked, these files outside the workspace's folder were committed; it may have been the session or you, none of it holds the ticket, and the ticket's merge takes what was committed there into ${main}, the branch the ticket left: ${atMost(outsideFiles(c))}.`]
+  return [...changed, ...committed]
 }

@@ -21,7 +21,7 @@
  * be: beside its code, where the install puts it. A command that reads what
  * is running reads it there (REQ-FLOW-010, D197).
  *
- * @is REQ-INTERFACE-001 REQ-INTERFACE-002 REQ-FLOW-001 REQ-FLOW-002 REQ-FLOW-003 REQ-FLOW-004 REQ-FLOW-006 REQ-FLOW-010 REQ-ALG-012
+ * @is REQ-INTERFACE-001 REQ-INTERFACE-002 REQ-FLOW-001 REQ-FLOW-002 REQ-FLOW-003 REQ-FLOW-004 REQ-FLOW-006 REQ-FLOW-008 REQ-FLOW-010 REQ-ALG-012 REQ-PARAM-001
  */
 import * as NodeServices from "@effect/platform-node/NodeServices"
 import * as Effect from "effect/Effect"
@@ -38,6 +38,7 @@ import { eventLogLive } from "../services/log.js"
 import { commandSessions } from "../services/sessions.js"
 import type { Services } from "../services/services.js"
 import { standInSessions } from "../services/stand_in.js"
+import { atMost } from "../flows/changed.js"
 import { answer as answerFlow, type AnswerGiven, type Answered } from "../flows/question.js"
 import { recordRelease as recordFlow, type RecordGiven } from "../flows/record.js"
 import { run as runFlow, type Ending, type Ran, type RunGiven } from "../flows/run.js"
@@ -211,7 +212,15 @@ const endingWords = (workspace: string, e: Ending, printed: readonly string[], m
   const kept = printed.map((p) => `A session failed in this run. What it printed is kept at ${p}.`)
   switch (e.ending) {
     case "done":
-      return { exitCode: 0, words: [`The work on the ticket ${e.ticket} is done. It lies in the done lane and its branch is merged into ${e.into}, the branch it left, at ${e.merged}.`, ...kept].join("\n") }
+      return {
+        exitCode: 0,
+        words: [
+          `The work on the ticket ${e.ticket} is done. It lies in the done lane and its branch is merged into ${e.into}, the branch it left, at ${e.merged}.`,
+          // Inside a larger repository, each file outside the workspace's folder the merge took in, at most as many as a run names, with how many there are (REQ-FLOW-008 step 2, REQ-PARAM-001, D256).
+          ...(e.outside === undefined || e.outside.length === 0 ? [] : [`The merge took these files outside the workspace's folder into ${e.into}, the branch the ticket left: ${atMost(e.outside)}.`]),
+          ...kept
+        ].join("\n")
+      }
     case "waiting":
       if (e.ruling !== undefined) {
         return {

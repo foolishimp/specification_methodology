@@ -154,7 +154,7 @@ const round = (b: Building, here: Parameters<typeof steps>[0]["here"]) => (state
               leave: built(
                 "stopped" in m
                   ? m.refused === true ? refusedOrStopped(b, after.sessions > 0, m.stopped, m.files) : { ending: "stopped", ticket: b.ticket, why: m.stopped, ...(m.files === undefined ? {} : { files: m.files }) }
-                  : { ending: "done", ticket: b.ticket, merged: m.merged, into: m.into },
+                  : { ending: "done", ticket: b.ticket, merged: m.merged, into: m.into, ...(m.outside === undefined ? {} : { outside: m.outside }) },
                 after.failed,
                 after.noted
               )

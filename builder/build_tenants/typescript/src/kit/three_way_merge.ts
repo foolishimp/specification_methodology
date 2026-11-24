@@ -579,6 +579,31 @@ export const outside = (top: string, within: string): Effect.Effect<ReadonlyMap<
     return new Map<string, "tracked" | "untracked">([...untracked.map((p) => [p, "untracked"] as const), ...[...tracked, ...staged].map((p) => [p, "tracked"] as const)])
   })
 
+/** What happened to a file between two commits: added, changed or removed. */
+export type Happened = "added" | "changed" | "removed"
+
+/**
+ * Each file outside the folder `within` that differs between the commits
+ * `from` and `to`, by path from the repository's top, with what happened to
+ * it: one `diff-tree` of the whole tree, which compares the identities git
+ * holds and reads no file's content; with no renames found, since finding one
+ * reads content (D256).
+ */
+export const committedOutside = (top: string, within: string, from: string, to: string): Effect.Effect<readonly (readonly [string, Happened])[], LineRefused, Spawner> =>
+  must(top, ["diff-tree", "-r", "-z", "--no-renames", "--name-status", from, to]).pipe(
+    Effect.map((out) => {
+      const fields = parts(out)
+      const found = new Map<string, Happened>()
+      for (let i = 0; i + 1 < fields.length; i += 2) {
+        const status = fields[i] ?? ""
+        const path = fields[i + 1] ?? ""
+        if (within !== "" && covers(within, path)) continue
+        found.set(path, status.startsWith("A") ? "added" : status.startsWith("D") ? "removed" : "changed")
+      }
+      return byName(found.keys()).map((p) => [p, found.get(p) ?? "changed"] as const)
+    })
+  )
+
 /** Of the paths given, by path from the repository's top, those the commit holds: one `ls-tree` for each group of paths, which reads no file. */
 export const heldBy = (top: string, commit: string, paths: readonly string[]): Effect.Effect<ReadonlySet<string>, LineRefused, Spawner> =>
   Effect.forEach(inGroups(paths), (group) => must(top, ["ls-tree", "-r", "-z", "--full-tree", "--name-only", commit, "--", ...group])).pipe(

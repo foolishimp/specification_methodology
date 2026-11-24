@@ -22,6 +22,7 @@ import { Files } from "../services/files.js"
 import { Git } from "../services/git.js"
 import type { Flow } from "../services/services.js"
 import { move } from "./branch.js"
+import { outsideFiles, topOf } from "./changed.js"
 import { committed, namedFrom } from "./commit.js"
 import { note } from "./events.js"
 import { addLines, at, frameworkPart, lineOf, ticketLines, ticketPath, type Fault, type Workspace } from "./workspace.js"
@@ -126,8 +127,14 @@ export const takeMainIn = (ws: Workspace, ticket: string, run: string): Flow<Tak
       ))))
   })
 
-/** The ticket merged, or why not: `refused` where nothing was merged because git refused or the branch left is checked out elsewhere (REQ-FLOW-008). */
-export type Merged = { readonly merged: string; readonly into: string } | { readonly stopped: string; readonly files?: readonly string[]; readonly refused?: true }
+/**
+ * The ticket merged, with, inside a larger repository, each file outside the
+ * workspace's folder the merge took in, by its path from the repository's top
+ * and what happened to it; or why not: `refused` where nothing was merged
+ * because git refused or the branch left is checked out elsewhere
+ * (REQ-FLOW-008).
+ */
+export type Merged = { readonly merged: string; readonly into: string; readonly outside?: readonly string[] } | { readonly stopped: string; readonly files?: readonly string[]; readonly refused?: true }
 
 /**
  * Moves the ticket to the done lane on its branch and merges the branch into
@@ -135,7 +142,10 @@ export type Merged = { readonly merged: string; readonly into: string } | { read
  * the branch's whole tree with both as parents, and the folder is put on it,
  * with no file written (D240). Where main is checked out in another working
  * tree, nothing is done, the ticket not moved either, and the working tree is
- * named.
+ * named. Inside a larger repository, the files outside the folder the merge
+ * took in are read from the commit main was on before the merge and the
+ * merge's commit, by their names alone, and not from what was noted after
+ * each session (REQ-FLOW-008 step 2, D256).
  */
 export const mergeIntoMain = (ws: Workspace, ticket: string, run: string): Flow<Merged, Fault> =>
   using(Git, (git) =>
@@ -144,13 +154,23 @@ export const mergeIntoMain = (ws: Workspace, ticket: string, run: string): Flow<
         stopped: `The branch the ticket left, ${ws.main}, is checked out in another working tree, a folder in which git has checked out a branch: ${tree}. Nothing is merged while it is. Put that working tree on another branch, or remove it with git worktree remove ${tree}, then start a run again`,
         refused: true
       })
+      // What the merge took in outside the workspace's folder: none to read at the top of a repository (D256).
+      const takenIn = (before: string | undefined, tip: string | undefined): Flow<readonly string[], Fault> =>
+        ws.within === "" || before === undefined || tip === undefined
+          ? end([])
+          : decide(git.committedOutside(topOf(ws), ws.within, before, tip), (taken) => end(outsideFiles(taken)))
       // Where the branch left is checked out in another working tree, nothing is done: the ticket is not moved, so both working trees are as they were.
       return decide(git.heldElsewhere(ws.root, ws.main), (tree): Flow<Merged, Fault> => tree !== undefined ? end(heldIn(tree)) : sequence(
         // A run stopped after this move, or main returned to a commit before the merge, leaves the ticket done on the branch already.
         decide(files.exists(at(ws.root, ticketPath("active", ticket))), (active) => (active ? move(ws, lineOf(ticket), ticket, "active", "done", run) : end(undefined))),
-        decide(git.mergeInto(ws.root, ws.main, lineOf(ticket), `merge ${lineOf(ticket)}: ${ticket} is done`), (m): Flow<Merged, Fault> => {
-          if (m.merged === "refused") return end(m.elsewhere !== undefined ? heldIn(m.elsewhere) : { stopped: `git would not merge the ticket's branch into ${ws.main}: ${m.why}`, refused: true })
-          return decide(git.tipOf(ws.root, "HEAD"), (tip) => sequence(note(ws.root, { event: "ticket merged", run, ticket, main: ws.main, commit: tip ?? "" }), end({ merged: tip ?? "", into: ws.main })))
-        })
+        decide(git.tipOf(ws.root, `refs/heads/${ws.main}`), (before) =>
+          decide(git.mergeInto(ws.root, ws.main, lineOf(ticket), `merge ${lineOf(ticket)}: ${ticket} is done`), (m): Flow<Merged, Fault> => {
+            if (m.merged === "refused") return end(m.elsewhere !== undefined ? heldIn(m.elsewhere) : { stopped: `git would not merge the ticket's branch into ${ws.main}: ${m.why}`, refused: true })
+            return decide(git.tipOf(ws.root, "HEAD"), (tip) =>
+              sequence(
+                note(ws.root, { event: "ticket merged", run, ticket, main: ws.main, commit: tip ?? "" }),
+                decide(takenIn(before, tip), (outside) => end({ merged: tip ?? "", into: ws.main, ...(outside.length === 0 ? {} : { outside }) }))
+              ))
+          }))
       ))
     }))

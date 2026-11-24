@@ -296,8 +296,11 @@ to do its work. It holds:
   an evaluating session, that it may run commands, and that what a run leaves
   that git does not ignore counts as a change. For each session, that files
   git ignores in the folder may be the user's own, and that it removes of
-  them only what its own work or its build made. Whether the user decides on
-  the asset.
+  them only what its own work or its build made. For each session in a
+  workspace inside a larger repository, in one sentence: that the folder
+  lies inside a larger git repository, that the files outside the folder are
+  the user's and no part of the step, and that a git command given without a
+  path acts on the whole repository. Whether the user decides on the asset.
 - **The exclusions.** The session reads nothing of the framework: its
   installation, the graph, the registry, the settings and the event log. Of
   the method it reads only the sections the brief names; where the brief
@@ -377,11 +380,14 @@ Acceptance:
 - Every brief says what its session may write, and that anything else that
   differs when the session is over is named to the user before anything of
   the step is judged or committed.
+- Inside a larger repository, a working brief and an evaluating brief each
+  hold the sentence on the larger repository that the authority and the
+  territory give. At the top of a repository, neither holds it.
 
 From: product definition, "Change" and the term "Ticket"; intent, guard rails
 5 and 7; the method's REFERENCE_FRAME standard, section 11; the user, in
-tickets 261123-100659-a0d5, 261124-001024-40f8, 261124-091541-a64b and
-261124-220448-c7ab.
+tickets 261123-100659-a0d5, 261124-001024-40f8, 261124-091541-a64b,
+261124-220448-c7ab and 261125-043021-2fed.
 
 ### REQ-ALG-008 `trespass : {what the step writes, the identities taken at the session's start, the workspace as it is} → files, each added, changed or removed, and whether the identities were missing`
 

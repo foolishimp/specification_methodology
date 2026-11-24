@@ -241,7 +241,7 @@ round(t) = steps(⟦t⟧) >> read the branch >> decide(it holds all of main) {
                            >> merge into main: a commit of the branch's whole tree with both parents, main moved to it, the folder put on main; no file written (D240)
                            >> decide(merged) {
                                 refused → decide(a session of the run started) { no → end refused, naming what git names; yes → end stopped, naming it }
-                                yes     → note(ticket merged, with main's name) >> end done, naming main }}}
+                                yes     → note(ticket merged, with main's name) >> end done, naming main, and, inside a larger repository, each file outside the folder that differs between main before the merge and the merge's commit (D256) }}}
 
 On a workflow, `done` holds where `next` gives none: both read one snapshot,
 over the vectors that take part, and `next` gives none only where each of
@@ -295,13 +295,15 @@ step(v)  = read snapshot(v) >> decide(a check it did cannot be run) { yes → en
 session(k, v) = decide(a limit of the run is reached) { yes → commit, where a part of the step ran before it >> end stopped }
            >> write the brief >> decide(a working session bound to a stretch) { yes → add the binding to t's checklist >> commit (D204) }
            >> decide(a working session on the first entry to v) { yes → add `began` to t's checklist >> commit (D209) }
-           >> note(session started) >> take and keep the identities of the folder (D227)
+           >> note(session started) >> read, held by the run alone, the branches, tags and stash, and, inside a larger repository, what git lists outside the folder and the commit the folder is on (D228, D243)
+           >> take and keep the identities of the folder (D227)
            >> session(k), the processes it knows to be of it ended at its end, and those it cannot place looked for (D213, D222, D223)
            >> keep what it printed, in a file of its own (D218)
            >> note(session processes ended, where it ended any)
            >> decide(settled: a signal received from the session's start, or the session not over) {
                 yes → go no further, leaving the hold, naming each process where the session is not over (D214, D221) }
            >> note(session returned or failed, with the cost and calls it printed, D91)
+           >> read them again, and name what differs, as changed while the session worked; and, inside a larger repository, each file outside the folder that differs between the commit the folder was on at the start and the one it is on now, as committed while the session worked, or that git cannot compare the two (D228, D243, D256)
            >> decide(the folder is on the ticket's branch) { no → end stopped, naming the branch; nothing committed }
            >> read the record from the session's start (D245) >> decide(it is that session's, kept, and compares) {
                 no → the commit the session started from, which `note(session started)` named, stands in, kept as that session's, with nothing counted as what its step writes; where git does not hold it, the stand-in cannot be compared, and the flow fails, with nothing written (D246, D255) }
@@ -574,6 +576,7 @@ answer.
 | `take-in`, `round` | The term ended the run as stopped where git refused to take main in or to merge, and where main was checked out in another working tree. The code refuses the run where no session of it started, and stops it where one did (REQ-FLOW-008, REQ-FLOW-003, D240) | The page: `take-in` is given whether a session of the run started, and `round` decides on it |
 | `round` | The term moved the ticket to the done lane before it looked at the other working trees. The code looks first, and where main is checked out in another, moves nothing and merges nothing, so main and both working trees are as they were (REQ-FLOW-008, D240) | The page |
 | `take-in` | A file git could not merge outside the workspace's folder was named by its path from the repository's top with no word saying so, where every other path the run gives is from the folder (D49) | Both. The code: C13 gives each file from the repository's top, and the run names one outside the folder from there and says so, as for a refusal (D240). The page: `take-in`'s conflict says how each file is named |
+| `session` | The term did not show the note the run holds before and after each session, of the branches, tags and stash and of what lies outside the folder, which the code takes (D228) | The page: `session` reads it before and after, and names what differs and what was committed outside the folder (D256) |
 | `build` | The round that takes main in again reads no limit of the run. A run whose round goes again with no session passes the minutes the settings set (REQ-PARAM-003) | The code: the round is bounded by the run's limit of minutes, read before it goes again (section 5). L6 holds for it |
 | `steps` | Its `repeat` carried neither the bound nor the measure the term named. It ended only through `vector`'s decisions and the limits `session` reads, and a round that closes a vector spends no attempt | Both. The term leaves the measure out (K7) and names the bound `rounds(w)`. The code gives the `repeat` of `steps` that bound, so L6 holds for it |
 | `vector` | Inner terms run inside a step, as parts of its work, not in its place (D65); a failed session is tried again by the bound alone (D51) | The page; K7's measure may be left out |

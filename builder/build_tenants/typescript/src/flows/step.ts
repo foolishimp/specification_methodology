@@ -97,7 +97,8 @@ import { addLines, agentFor, at, foundPath, frameworkPlaces, markOf, nodes, PLAC
 
 /** How a run ends: in exactly one of four ways (REQ-FLOW-003). */
 export type Ending =
-  | { readonly ending: "done"; readonly ticket: string; readonly merged: string; readonly into: string }
+  /** The work done; inside a larger repository, with each file outside the workspace's folder the merge took in (REQ-FLOW-003, REQ-FLOW-008 step 2, D256). */
+  | { readonly ending: "done"; readonly ticket: string; readonly merged: string; readonly into: string; readonly outside?: readonly string[] }
   /** Waiting for the user's answer; or, with `ruling`, for the user's ruling on what changed while a session worked, with how many files were named (REQ-FLOW-006). */
   | { readonly ending: "waiting"; readonly ticket: string; readonly vector: string; readonly question: string; readonly ruling?: number }
   | {
@@ -236,7 +237,8 @@ type Ran =
 const session = (on: On, v: Vector, kind: "work" | "evaluation", s: Snapshot, state: RunState): Flow<{ readonly ran: Ran; readonly state: RunState }, Fault> => {
   const { ws, here, ticket, run } = on
   const limits = ws.settings.limits
-  const basis: Basis = { places: frameworkPlaces(ws), ...(on.release === undefined ? {} : { release: on.release }), ...(limits === undefined ? {} : { limits }) }
+  // Inside a larger repository, the packet says so (REQ-ALG-007, D256).
+  const basis: Basis = { places: frameworkPlaces(ws), ...(on.release === undefined ? {} : { release: on.release }), ...(limits === undefined ? {} : { limits }), ...(ws.within === "" ? {} : { inside: true as const }) }
   const limit = limitReached(ws, state)
   if (limit !== undefined) return end({ ran: { limit }, state })
   // An evaluating packet names, at each node it judges, main's content of it where the branch and main last met (REQ-ALG-007, D208).
@@ -313,7 +315,7 @@ const session = (on: On, v: Vector, kind: "work" | "evaluation", s: Snapshot, st
                     ? note(ws.root, { event: "session failed", run, ticket, vector: v.name, kind, agent: named, seconds: ended.seconds, why: ended.why, printed, ...spent })
                     : note(ws.root, { event: "session returned", run, ticket, vector: v.name, kind, agent: named, seconds: ended.seconds, printed, ...spent })
                   // The folder on a branch that is not the ticket's: the run names it and goes no further on the ticket (REQ-FLOW-005 step 3).
-                  const noted = notedWords(v.name, notedBefore, notedAfter)
+                  const noted = notedWords(v.name, ws.main, notedBefore, notedAfter)
                   if (branch !== here.line) return sequence(said, end({ ran: { elsewhere: branch ?? "no branch" }, noted }))
                   // Where the identities taken at the session's start are missing, cannot be read, are not its own, name a step the graph does not hold or name what git no longer holds, those of the commit the session started from stand in, and each file that differs from it is put to the user; where git no longer holds that commit, the flow fails (REQ-ALG-008, REQ-FLOW-005 step 3, D246, D255).
                   return decide(afterSession(ws, here, ticket, v.name, kind, from), ({ kept, changed }): Flow<{ readonly ran: Ran; readonly noted: readonly string[] }, Fault> => {

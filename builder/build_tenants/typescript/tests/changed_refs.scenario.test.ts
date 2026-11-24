@@ -14,12 +14,14 @@
  *   user commits a file outside the folder on main, in a working tree of the
  *   user's own, changes a second that git did not list, makes a tag and a
  *   branch, stashes a change to a third, and commits a fourth that git listed
- *   as changed before the session started (bug item 7); while the specification's session works, switches the
- *   folder to that branch; then a run is killed while the build's session
- *   works.
+ *   as changed before the session started, on the ticket's branch, which is
+ *   named as committed while the session worked (bug item 7; D256); while the
+ *   specification's session works, switches the folder to that branch; then a
+ *   run is killed while the build's session works, and the ticket is built to
+ *   its end, whose words name the fourth as taken into main.
  *
  * @uses C14 C5 C6
- * @is REQ-VERIFY-002 REQ-FLOW-001 REQ-FLOW-003 REQ-FLOW-005 REQ-PARAM-001
+ * @is REQ-VERIFY-002 REQ-FLOW-001 REQ-FLOW-003 REQ-FLOW-005 REQ-FLOW-008 REQ-PARAM-001
  */
 import { execFileSync } from "node:child_process"
 import { mkdirSync, writeFileSync } from "node:fs"
@@ -48,7 +50,7 @@ const inFolder = (c: Case, args: readonly string[]): string => execFileSync("git
 
 let own: { c: Case; first: Said; refused: Said; tipsBefore: string; tipsRefused: string; refusedLog: readonly LogEntry[]; switched: Said; switchedLog: readonly LogEntry[]; after: Said }
 let many: Said
-let inside: { c: Case; top: string; first: Said; switched: Said; after: Said; cut: Said }
+let inside: { c: Case; top: string; first: Said; switched: Said; after: Said; cut: Said; done: Said }
 
 beforeAll(async () => {
   const cli = build()
@@ -125,7 +127,13 @@ beforeAll(async () => {
       await killed.ended
       c.agent.open("write-build.work")
       const cut = await ws.run("")
-      inside = { c, top, first, switched, after, cut }
+      // The ticket is built to its end: each question answered yes.
+      let done = cut
+      for (let n = 0; n < 4 && done.out.includes("waits for your answer"); n++) {
+        await ws.answer("yes")
+        done = await ws.run("")
+      }
+      inside = { c, top, first, switched, after, cut, done }
     })()
   ])
 }, 600_000)
@@ -183,11 +191,16 @@ describe("S13 inside a larger repository (R-12, G-9)", () => {
     expect(first.out).not.toContain("waits for your ruling")
   })
 
-  it("bug item 7, REQ-FLOW-001: a file git did not list, changed while the session worked, is named as changed; one git listed as changed, committed then, is not named", () => {
+  it("bug item 7, REQ-FLOW-001: a file git did not list, changed while the session worked, is named as changed; one git listed as changed, committed then, is named as committed while the session worked", () => {
     const { first } = inside
     expect(first.out).toContain("b.txt outside the workspace's folder (changed)")
     expect(first.out).not.toContain("b.txt outside the workspace's folder (added)")
-    expect(first.out).not.toContain("d.txt")
+    expect(first.out).not.toContain("d.txt outside the workspace's folder")
+    const committed = first.out.split("\n").find((l) => l.startsWith("While the session on induct-ticket worked, these files outside the workspace's folder were committed")) ?? ""
+    expect(committed, first.out).toContain("d.txt (changed)")
+    expect(committed).toContain("the ticket's merge takes what was committed there into main, the branch the ticket left")
+    // The file committed on main, the one left uncommitted and the one stashed were not committed on the branch the folder is on.
+    for (const f of ["a.txt", "b.txt", "c.txt"]) expect(committed).not.toContain(f)
   })
 
   it("the workspace's folder switched to the user's branch while a session works: the run names it and goes no further; the next run, the folder put back, goes on", () => {
@@ -206,5 +219,16 @@ describe("S13 inside a larger repository (R-12, G-9)", () => {
 
   it("after a run killed while its session worked, the next run says it cannot tell what changed among the branches, tags and stash, nor outside the workspace's folder (REQ-FLOW-003)", () => {
     expect(inside.cut.out).toContain("cannot tell what changed then among the repository's branches, tags and stash, nor outside the workspace's folder")
+  })
+
+  it("REQ-FLOW-008 step 2: the words that say the ticket is done name the file the user committed while the session worked as taken into main, and not the one main held already, the one left uncommitted or the one stashed", () => {
+    const { done } = inside
+    expect(done.code, done.out).toBe(0)
+    expect(done.out).toContain(`The work on the ticket ${inside.c.ticket} is done`)
+    const taken = done.out.split("\n").find((l) => l.startsWith("The merge took these files outside the workspace's folder into main")) ?? ""
+    expect(taken, done.out).toContain("d.txt (changed)")
+    for (const f of ["a.txt", "b.txt", "c.txt"]) expect(taken).not.toContain(f)
+    const git = (args: readonly string[]): string => execFileSync("git", ["-C", inside.top, ...args], { encoding: "utf8" })
+    expect(git(["show", "main:d.txt"])).toBe("d, changed before the session\n")
   })
 })

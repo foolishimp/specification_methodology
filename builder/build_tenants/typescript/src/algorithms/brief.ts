@@ -29,6 +29,11 @@
  * Of the method, a packet admits only the sections its frame names, and gives
  * where the release is installed only then (D103, D104).
  *
+ * Inside a larger repository, every packet says in one sentence that the
+ * folder lies inside it, that the files outside the folder are the user's and
+ * no part of the step, and that a git command given without a path acts on
+ * the whole repository (D256).
+ *
  * Both give what the graph says the asset must be: the results each node it
  * writes declares (for the first vector, the ticket's, which it declares), their
  * checks, and the checks of the other assets the vectors that take part write
@@ -71,6 +76,8 @@ export interface Basis {
   readonly places: FrameworkPlaces
   readonly release?: Release
   readonly limits?: { readonly sessions?: number; readonly minutes?: number }
+  /** The workspace's folder lies inside a larger git repository, below its top (REQ-FLOW-001, D256). */
+  readonly inside?: true
 }
 
 export interface Asset {
@@ -444,6 +451,10 @@ export function lines(b: Brief): readonly string[] {
     ? `- evidence: the assets named above, to judge and to judge against. Not to be read: what a working session printed, at ${local}/printed; the working packets, ${local}/briefs/*.work.md; and what the checks found, at ${local}/found. The event log is no evidence.`
     : "- evidence: the files of this folder. The event log is no evidence."
   const run = limit === undefined ? "- run: the settings set no limit on a run." : `- run: ${limit}, as the settings set.`
+  // Inside a larger repository, for each session, in one sentence: what lies outside the folder is the user's, and git acts on the whole repository (REQ-ALG-007, D256).
+  const repository = b.basis.inside === true
+    ? ["- repository: this folder lies inside a larger git repository; the files outside this folder are the user's and no part of the step, and a git command given without a path acts on the whole repository."]
+    : []
   if (b.kind === "evaluation") {
     // What each verdict means, one line each (D98).
     return [
@@ -462,6 +473,7 @@ export function lines(b: Brief): readonly string[] {
       "## Actor And Authority", write, fenced,
       // Files git ignores in the folder may be the user's own, for each session (REQ-ALG-007, D254).
       "- may run: any command, in this folder. What a run leaves that git does not ignore counts as a change. Files that git ignores in this folder may be the user's own: remove only what your own work or its build made.",
+      ...repository,
       `- decision: ${b.decision}.`, "",
       "## Evidence And Relations", ...checks, ...others, evidence, "",
       "## Stop And Change", `- time: up to ${b.minutes} minutes.`, run, "- stop: where this session cannot judge, write cannot and stop."
@@ -489,6 +501,7 @@ export function lines(b: Brief): readonly string[] {
     write,
     fenced,
     "- commits: the framework commits every file git does not ignore. What the work or its build leaves that is no part of the product, such as compiled output, is listed in the .gitignore at the top of this folder. Files that git ignores in this folder may be the user's own: remove only what your own work or its build made.",
+    ...repository,
     `- decision: ${b.decision}.`, "",
     "## Evidence And Relations",
     ...checks,

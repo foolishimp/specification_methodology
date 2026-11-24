@@ -154,10 +154,22 @@ worked. It names a file outside the folder by what happened to it: added
 where it was not there and is, removed where it was there and is not, and
 changed where it is there both times and is not as it was; never by whether
 it entered or left git's list alone. A file the user edits there is changed,
-and one the user only commits is not named. Where more things differ
-outside the workspace's folder or among the branches, tags and stash than
-REQ-PARAM-001 lets a run name, the run names that many and says how many
-there are. None of it holds the ticket: other work goes on in the
+and one the user only commits is named as committed (below). Where
+more things differ outside the workspace's folder or among the branches,
+tags and stash than REQ-PARAM-001 lets a run name, the run names that many
+and says how many there are. Inside a larger repository, the run also
+names, in the same place, each file outside the workspace's folder that
+differs between the commit the folder was on when the session started and
+the commit it is on when the session is over, as committed while the
+session worked, by what happened to it: added, changed or removed. It says
+that it may have been the session or the user, that none of it holds the
+ticket, and that the ticket's merge takes what was committed there into the
+branch the ticket left (REQ-FLOW-008). Of those files it names at most as
+many as REQ-PARAM-001 lets a run name, says how many there are, and reads
+the content of none. Where
+git cannot compare the two commits, the run says in the same place that it
+cannot tell what was committed outside the folder while the session worked.
+None of it holds the ticket: other work goes on in the
 repository, and no commit the framework makes but a ticket's merge takes in
 a file outside the folder. The note is held by the run alone, in no file:
 after a run cut off while its session worked, the next run says that it
@@ -227,8 +239,16 @@ Acceptance:
   knows it as a working tree.
 - Inside a larger repository, while a session works, the user changes a file
   outside the folder that git did not list, and commits a second that git
-  listed as changed: the run names the first as changed, and does not name
-  the second.
+  listed as changed: the run names the first as changed, and the second as
+  committed while the session worked.
+- Inside a larger repository, the user has a changed file and an untracked
+  file outside the folder, neither committed. A working session gives
+  `git add -A` and `git commit`: the run names both as committed while the
+  session worked, the first as changed and the second as added, and says
+  that the ticket's merge takes them into the branch the ticket left.
+- Inside a larger repository, a working session writes a file outside the
+  folder and commits it: the run names it as added, as committed while the
+  session worked.
 - Two products lie in one repository. While one holds an active ticket, a run
   of the other is refused and names the branch the folder is on.
 
@@ -238,7 +258,7 @@ writes the product's assets and the framework writes its own files", the term
 "Ticket" and "There is one event log"; the owner, on 18 November 2026, "git,
 no copies!"; the user, in tickets 261123-001543-eae1, 261123-021212-4e94,
 261123-185201-a149, 261124-001024-40f8, 261124-091541-a64b,
-261124-190535-753f and 261124-220448-c7ab.
+261124-190535-753f, 261124-220448-c7ab and 261125-043021-2fed.
 
 ### REQ-FLOW-002 Set-up
 
@@ -388,7 +408,9 @@ works on one ticket, and goes on without the user until it ends.
 A run ends in exactly one of four ways:
 
 1. the work is done: the ticket is merged into the branch it left, which the
-   run names, and that branch is what its specification says;
+   run names, with, inside a larger repository, each file outside the
+   workspace's folder that the merge took in there (REQ-FLOW-008, step 2),
+   and that branch is what its specification says;
 2. it is waiting for the user's answer, or for the user's ruling on what
    changed while a session worked;
 3. it has stopped, and states the vector and the reason: a check that could
@@ -465,7 +487,7 @@ Acceptance:
 From: product definition, "Build" and "Resume"; intent, guard rails 1 and 3
 and outcomes 1 and 4; the user, in tickets 261123-185201-a149,
 261124-001024-40f8, 261124-091541-a64b, 261124-190535-753f,
-261124-220448-c7ab and 261125-014851-46cb.
+261124-220448-c7ab, 261125-014851-46cb and 261125-043021-2fed.
 
 ### REQ-FLOW-004 A ticket
 
@@ -655,8 +677,9 @@ One attempt at one vector.
    run asks the user to rule on what
    changed (REQ-FLOW-006) and ends as waiting. The framework puts nothing
    back. The run also names what differs among the branches, tags and stash
-   and, inside a larger repository, outside the workspace's folder
-   (REQ-FLOW-001), which does not hold the ticket.
+   and, inside a larger repository, outside the workspace's folder, changed
+   or committed while the session worked (REQ-FLOW-001), which does not hold
+   the ticket.
 4. Where the vector declares an evaluation, its asset is there and every
    check of the assets it writes says yes, it is made in a new session, of
    the agent the settings file names for it, with its `brief`. Its verdict says yes, no, or that it cannot judge, with why in
@@ -769,8 +792,8 @@ Acceptance:
 From: product definition, the terms "Step", "Session" and "Evaluation", and
 "Change"; intent, guard rails 1, 2, 3 and 7; the user, in tickets
 261123-100659-a0d5, 261123-185201-a149, 261124-001024-40f8,
-261124-091541-a64b, 261124-190535-753f, 261124-220448-c7ab and
-261125-014851-46cb.
+261124-091541-a64b, 261124-190535-753f, 261124-220448-c7ab,
+261125-014851-46cb and 261125-043021-2fed.
 
 ### REQ-FLOW-006 A question and its answer
 
@@ -963,7 +986,16 @@ Main is the branch the ticket left (REQ-FLOW-001).
    with main and the branch as its parents, moves main to it and puts the
    folder on main, with git's `commit-tree`, `update-ref` and `symbolic-ref`
    alone. No file is written and no file's time changes, and what the user
-   has uncommitted, staged or untracked is as it was.
+   has uncommitted, staged or untracked is as it was. Inside a larger
+   repository, the words that say the ticket is done (REQ-FLOW-003) then name
+   each file outside the workspace's folder that the merge took into main:
+   each that differs between the commit main was on before the merge and the
+   merge's commit. They are read from those two commits, and not from what
+   was noted after each session, so a file committed on the ticket's branch
+   while no session was at work is named too. The run names at most as many
+   as REQ-PARAM-001 lets a run name, says how many there are, and reads the
+   content of none. Where the merge took in none, and at the top of a
+   repository, those words name no file outside the folder.
 3. Where git cannot merge a file by itself as main is taken in, the run ends
    as stopped and names the file. The user decides between the two, in the
    folder. The next run then completes that merge as `git commit` would, from
@@ -990,7 +1022,8 @@ Laws:
 - A ticket is merged into the branch it left, and into no other.
 - The merge brings into main what was committed on the ticket's branch, and
   nothing else: inside a larger repository, that is what was committed on it
-  anywhere in the repository (REQ-FLOW-001). The framework's other commits
+  anywhere in the repository (REQ-FLOW-001), and the run names what it took
+  in outside the workspace's folder (step 2). The framework's other commits
   take in files of the workspace's folder alone.
 - Where main, taken in, changed a file of a node since the user answered on
   that node, the answer no longer stands (REQ-ALG-004), and the user is asked
@@ -1009,6 +1042,15 @@ Acceptance:
   change to a file outside the workspace's folder on main, and to a second on
   the ticket's branch. The next run takes main into the ticket's branch, and
   after the merge both are on main as the user committed them.
+- Inside a larger repository, a ticket is built to its end in which one
+  working session committed the user's changed and untracked files outside
+  the workspace's folder, and another wrote a file there and committed it:
+  the words that say the ticket is done name each of those files as taken
+  into the branch the ticket left. In a ticket where nothing was committed
+  outside the folder, they name none.
+- Inside a larger repository, between two runs on a ticket, with no session
+  at work, the user commits a file outside the workspace's folder on the
+  ticket's branch: the words that say the ticket is done name it.
 - The user says yes to the code. A commit on main then changes a file of the
   code, and after main is taken in a working session writes that file back
   as it was at the yes: the user is asked on the code again, and the ticket
@@ -1030,7 +1072,8 @@ Acceptance:
 
 From: product definition, "Each is built on a branch of its own and merged
 into main when its work is done"; intent, guard rails 2 and 3; the user, in
-tickets 261123-001543-eae1, 261124-091541-a64b and 261124-220448-c7ab.
+tickets 261123-001543-eae1, 261124-091541-a64b, 261124-220448-c7ab and
+261125-043021-2fed.
 
 ### REQ-FLOW-009 Several tickets at once
 

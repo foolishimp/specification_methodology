@@ -85,6 +85,14 @@ changes none of the repository's other branches.
   reaches main when the ticket is merged: the merge carries the branch's whole
   tree. Main that moved outside the folder is taken into the ticket's branch
   too.
+- A session's git commands act on the whole repository, as yours do: a
+  session that commits with `git add -A` commits what you have not committed
+  outside the folder. After each session the run names each file outside the
+  folder that was committed while it worked, whether by the session or by
+  you, and says that the ticket's merge takes it into the branch the ticket
+  left. When the ticket is merged, the words that say it is done name each
+  file outside the folder the merge took into that branch. Neither holds the
+  ticket, and you are asked nothing on them.
 - Two products in one repository share that one checked-out branch: while the
   repository is on a ticket's branch of one, a run of the other is refused,
   naming that branch, until the repository is back on a branch of its own.
@@ -291,6 +299,19 @@ folder. What differs it names as changed while the session worked, at most 20
 for each session, with how many there are; it holds no ticket. After a run
 cut off while its session worked, the next run says it cannot tell what
 changed among them.
+
+Inside a larger repository, a session's git commands act on the whole
+repository, so a session that commits with `git add -A` commits what you have
+not committed outside the folder. After each session the run names, apart,
+each file outside the folder that differs between the commit the folder was
+on when the session started and the one it is on when it is over, as
+committed while the session worked, at most 20 with how many there are, and
+says that the ticket's merge takes what was committed there into the branch
+the ticket left; where git cannot compare the two commits, it says it cannot
+tell what was committed there. A file you only commit while a session works
+is named so. When the ticket is merged, the words that say it is done name
+each file outside the folder the merge took in, at most 20 with how many
+there are.
 
 ## Answer a question
 

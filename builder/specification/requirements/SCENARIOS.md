@@ -183,14 +183,16 @@ Tests REQ-FLOW-009, which is deferred.
 - At the end: set-up said that the product lies inside a larger repository,
   and named it. The run whose session was at work when the user did those
   things named the second file, the tag, the branch and the stash in its
-  words, as changed while the session worked, and asked nothing on them:
-  none held the ticket. The run during whose session the folder was put on
+  words, as changed while the session worked, and the first file as
+  committed while the session worked, and asked nothing on them: none held
+  the ticket. The run during whose session the folder was put on
   the other branch named both branches and went no further; the next run
   found the folder on the ticket's branch and went on. Within the folder, the
   workspace is as S1 leaves it. Outside the folder, every file is as the
   driver recorded it but two: the one the user committed, which the ticket's
-  merge brought to main as the user committed it, and the second, which is
-  still uncommitted. The two files left uncommitted before set-up are still
+  merge brought to main as the user committed it and the words that said the
+  ticket was done named as taken in, and the second, which is still
+  uncommitted. The two files left uncommitted before set-up are still
   uncommitted, and the staged one is still staged. The second branch is on
   the commit it was on. No commit the framework made, but the merge, changes
   a file outside the folder, and the merge brought into main what was

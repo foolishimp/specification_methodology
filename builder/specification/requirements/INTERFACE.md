@@ -101,6 +101,12 @@ what the product needs: git of the version REQ-PARAM-001 gives, for every
 product, and `ps`, with the package that brings it on Debian and Ubuntu.
 They say where a product may be set up, and what the framework does
 in a larger git repository that the workspace lies inside (REQ-FLOW-001).
+Where they say what a run notes while a session works, and where they speak
+of a larger repository, they say that a session's git commands act on the
+whole repository, so that a session which commits with `git add -A` commits
+what the user has not committed outside the folder; that the run names what
+was committed outside the folder while a session worked; and that a ticket's
+merge names what it took in there (REQ-FLOW-008).
 Where they speak of the one merge a run completes, they say that a file the
 user has staged elsewhere in the repository then is in it (REQ-FLOW-008), and
 that the user commits that merge first, or unstages what is not to go with
@@ -181,7 +187,8 @@ Acceptance:
 From: goals, "First build"; intent, outcome 5; the user, in tickets
 261123-001543-eae1, 261123-021212-4e94, 261123-054924-2092,
 261123-185201-a149, 261124-001024-40f8, 261124-055459-1851,
-261124-091541-a64b, 261124-220448-c7ab and 261125-014851-46cb.
+261124-091541-a64b, 261124-220448-c7ab, 261125-014851-46cb and
+261125-043021-2fed.
 
 ### REQ-INTERFACE-004 The product is released as its sibling products are
 
