@@ -611,8 +611,9 @@ session's identities are kept (REQ-ALG-008), that commit is among what
 changed while the session worked, as any other on main: the run asks the user
 on each file it changed in the folder (REQ-FLOW-006), and main is taken in
 only after the yes. What this flow and REQ-FLOW-008 say of the move or the
-edit then holds. Done while no session's identities are kept, it is taken in
-with no question.
+edit then holds. Done while no session's identities are kept, no question is
+asked: an edit is taken in when main next is, and of a move, what this flow
+says above holds.
 
 To induct a ticket again is to hold the whole ticket, as it now is, to the
 checks of its first induction, and to ask the user to confirm it as it then

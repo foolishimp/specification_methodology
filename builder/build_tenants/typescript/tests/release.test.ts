@@ -167,6 +167,9 @@ describe("REQ-INTERFACE-003 the product is installed from a release, with instru
     // Nothing it says contradicts it: a commit on main while the folder is put on main is put to the user first while a session works.
     expect(said).toContain("Done while a session works, or while your ruling on what changed is awaited, each file of the folder your commit changes is put to you first, and main is taken in after your yes.")
     expect(said).not.toContain("with how many there are; it holds no ticket.")
+    // A withdrawal or a putting back of the ticket is not said to be taken in after a yes; the page says when either may be done.
+    expect(said).not.toContain("A withdrawal, a putting back or an edit on main made while a session works")
+    expect(said).toContain("Withdraw a ticket or put it back only when no session works on it and no ruling on what changed is awaited")
     // Nor does the limit say that only the files not committed are put to the user, or that nothing a session committed is asked about.
     expect(said).not.toContain("only each file not committed is put to you")
     expect(said).not.toContain("what a session committed of its own is not asked about")

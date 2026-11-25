@@ -43,6 +43,13 @@ What stands. Guard rail 1: the framework, and no session, decides what enters th
 
 Not in this ticket: the four cases item 11 states as limits, which a later ticket repairs; what a session does to git's settings, hooks and exclusions; a push; where the note of the other branches, the tags and the stash is kept.
 
+Bug items after the check of the repair. A fresh reviewer checked this ticket's repair on build 3.2.1-rc.8 on 25 November 2026 (`.ai-workspace/comments/fable/20261125T030203Z_REVIEW_3.2.1_repair_of_Q-1.md`). Finding Q-1 is repaired, no guard rail is broken and nothing of severity 1 or 2 was found. The verdict was no, on words of the instructions. None of the four findings opens a new round of review (reference-frame basis, "Review findings"); the reviewer's severities stand.
+
+1. K-1, severity 3. Where the active ticket leaves main's active lane while a session's record is kept, the ruling cannot be given, each run is refused, and after the switch to main the next run commits the session's unjudged work there as the user's change by hand. Done, by a Writer, by hand on main: the instructions say when a ticket may be withdrawn or put back, what the product does at another time and the ways that work, each tried on build 3.2.1-rc.8. Open: the product does not do what REQ-FLOW-004 says of a ticket put back or withdrawn while a session's identities are kept; the requirement stays as it is. Put off to the first ticket of the next release: the user is told how to avoid it and how to undo it, and a repair now is one more ticket, one more candidate and one more check on the code this ticket changed.
+2. K-2, severity 4. Inside a larger repository, a no followed as the question says can leave on no branch the work the user had not committed outside the folder. Done: the instructions say that the session's commit alone holds it, and how to take it out. Open: the question's own words. Next release.
+3. K-3, severity 4. The question on files changed on main does not name the commit main was on. Done: the instructions say how to find it. Open: the question's own words. Next release.
+4. K-4, severity 5. The instructions and REQ-FLOW-004 said that a withdrawal or a putting back between two runs is taken in. Fixed: both say what the product does.
+
 ## Triage
 
 - kind: bug

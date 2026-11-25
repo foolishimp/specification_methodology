@@ -216,12 +216,12 @@ run works on a ticket at a time.
 
 The cost of one folder: while a ticket is active, the folder is on its branch.
 What you change by hand there, and commit, is on the ticket's branch and
-reaches main when the ticket is merged. To change main itself, put the folder
-on main (`git switch main`), commit, and put it back (`git switch
-stdo/<ticket>`): the next run takes main in. Done while a session
-works, or while your ruling on what changed is awaited, each file of
-the folder your commit changes is put to you first, and main is taken
-in after your yes. While the folder is on another
+reaches main when the ticket is merged. To change main itself, other than to
+withdraw or put back the ticket (below), put the folder on main (`git switch
+main`), commit, and put it back (`git switch stdo/<ticket>`): the next run
+takes main in. Done while a session works, or while your ruling on what
+changed is awaited, each file of the folder your commit changes is put to you
+first, and main is taken in after your yes. While the folder is on another
 branch, a run, an answer, `ticket` and `record-release` are refused, naming
 both branches; `show` still answers and says so. A run on a folder on no
 branch, or on a ticket's branch with no ticket active, is refused.
@@ -286,19 +286,25 @@ framework commits none of those files with the step, and whatever rests on
 them is judged or accepted again. A no: put main back, to the commit it was on
 or by a commit on main that undoes the change, such as `git revert` gives; the
 framework puts nothing back and takes nothing of main in, and the next run,
-finding nothing that differs there, goes on. Where main moves again and a file
-there differs from what you said yes to, you are asked again. A move of main
-that changes no file is named, as below, and asks nothing. What main gains
-while no session's identities are kept, as between two runs when no ruling is
-awaited, a commit of yours on main or an edit, a withdrawal or a putting back
-of a ticket there among it, the next run takes in with no question.
+finding nothing that differs there, goes on. `git reflog show main` lists the
+commits main has been on, the latest first. Inside a larger repository, a
+session's commit on main can take in work you had not committed outside the
+folder; then that commit alone holds it. Take it out, `git show
+<commit>:<path>` with the path the run names, before you put main back. Where
+main moves again and a file there differs from what you said yes to, you are
+asked again. A move of main that changes no file is named, as below, and asks
+nothing. What main gains while no session's identities are kept, as between
+two runs when no ruling is awaited, a commit of yours on main or an edit of a
+ticket there among it, the next run takes in with no question. A withdrawal or
+a putting back of the ticket asks nothing either, and main is taken into the
+ticket's branch only when a run pulls it again.
 
 What you change by hand in the folder and leave uncommitted, a run commits as
 your change, on the branch the folder is on, when it starts. Where the
-identities from a session's start are kept, it compares first, and commits
-nothing until you have ruled; then it commits what the step writes and the
-files you said yes to as the step's result, and the rest as your change by
-hand.
+identities from a session's start are kept and its ticket is active, it
+compares first, and commits nothing until you have ruled; then it commits what
+the step writes and the files you said yes to as the step's result, and the
+rest as your change by hand.
 
 The identities taken at a session's start, with each yes you gave on what
 changed, and the hold a run keeps on a ticket lie in a folder of the
@@ -480,10 +486,22 @@ of them to main with git. To change what you asked, edit the ticket on main; to 
 steps, edit them in the ticket's file that the question names. Either change
 is yours, and you are asked to confirm the whole ticket again. Where the
 ticket no longer passes the induction's checks, its steps among them, the
-induction runs again first, and the question says so. A withdrawal, a putting
-back or an edit on main made while a session works, or while your ruling on
-what changed is awaited, is put to you first, as any file main gains then;
-after your yes main is taken in, and what this section says of it holds.
+induction runs again first, and the question says so. An edit on main made
+while a session works, or while your ruling on what changed is awaited, is put
+to you first, as any file main gains then; after your yes main is taken in,
+and what this section says of it holds.
+
+Withdraw a ticket or put it back only when no session works on it and no
+ruling on what changed is awaited, and leave the folder on main. Done while a
+session works, the question names the ticket's file as changed on main. At
+either time your answer is refused, since no ticket is active, and so is each
+run until the folder is on the branch you build on. What the session wrote
+lies uncommitted in the folder; `git switch` carries it to main, and the next
+run commits it there as your change by hand, with no question and no word of
+it. Before you switch, set it aside (`git stash -u`) or remove it; where a run
+has committed it, undo that commit on main with `git revert`. Where a session
+moved the ticket's file on main, or moved main back, put main back to the
+commit it was on, as above: the ticket is active again, and the run goes on.
 
 ## The settings
 
