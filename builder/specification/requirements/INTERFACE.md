@@ -111,7 +111,12 @@ Where they speak of the one merge a run completes, they say that a file the
 user has staged elsewhere in the repository then is in it (REQ-FLOW-008), and
 that the user commits that merge first, or unstages what is not to go with
 it. They
-say what a run commits as the user's own change; that what changed while a
+say what a run commits as the user's own change, and, in the same place,
+that the run's first words name those files (REQ-FLOW-003, step 1), that
+the framework's commits run no hook of the repository and are not signed,
+and that the first run over a folder that was under no git commits every
+file there that git does not ignore, so a file that is not to be committed
+is named in `.gitignore` before that run; that what changed while a
 session worked, outside what its step writes, is named to the user, and the
 run waits for the user's ruling before it judges or commits anything of the
 step; what a yes and a no then mean (REQ-FLOW-006); and when a run stops.
@@ -184,7 +189,8 @@ user gives in ticket 261123-054924-2092: installing the product; setting the
 product up in a folder inside a larger git repository; a first ticket in the
 user's words, through each question a run ends at, with a ruling given with
 the first answer; what the ticket then holds; a change by a second ticket; a
-change by hand with no ticket; a run with nothing changed, which is refused;
+change by hand with no ticket, with the run's words that name what it
+commits as that change; a run with nothing changed, which is refused;
 what `show` gives; and the three places what happened is read from. It gives
 the exact commands and what the product printed. It is written from one real
 run of the product, which it names by its date, and it states no figure that
@@ -219,7 +225,8 @@ From: goals, "First build"; intent, outcome 5; the user, in tickets
 261123-001543-eae1, 261123-021212-4e94, 261123-054924-2092,
 261123-185201-a149, 261124-001024-40f8, 261124-055459-1851,
 261124-091541-a64b, 261124-220448-c7ab, 261125-014851-46cb,
-261125-043021-2fed, 261125-083337-0fdf and 261125-212850-f248.
+261125-043021-2fed, 261125-083337-0fdf, 261125-212850-f248 and
+261126-021425-37e0.
 
 ### REQ-INTERFACE-004 The product is released as its sibling products are
 

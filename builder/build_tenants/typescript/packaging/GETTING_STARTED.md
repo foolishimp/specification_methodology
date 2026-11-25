@@ -62,9 +62,12 @@ stdo-builder ticket repo/hello "a command-line Hello World in JavaScript with tw
 stdo-builder run repo/hello
 ```
 
-The run went on without you and ended at a question:
+The run first named what it committed as your change by hand: the ticket's
+file, which `stdo-builder ticket` writes and leaves uncommitted. Then it went
+on without you and ended at a question:
 
 ```text
+This run first committed what lay uncommitted in the workspace's folder, as your change by hand, on the branch main: <...>, .ai-workspace/tickets/backlog/<...>.md (added).
 The run waits for your answer on <...>, for the ticket <...>. The question is given here, and stdo-builder show gives it again:
 Is the ticket inducted as you want it? Its file is <...>.
 ```
@@ -123,8 +126,9 @@ More in `INSTRUCTIONS.md`: "What the ticket holds".
 
 ## A change by a second ticket
 
-The second ticket added an option `--name`. Answer each question and start a
-run again, until the run says the work is done:
+The second ticket added an option `--name`. Its first run named the ticket's
+file again, as your change by hand. Answer each question and start a run
+again, until the run says the work is done:
 
 ```sh
 stdo-builder ticket repo/hello "add an option --name"
@@ -156,10 +160,13 @@ stdo-builder run repo/hello
 ```
 
 ```text
+This run first committed what lay uncommitted in the workspace's folder, as your change by hand, on the branch main: <...>, specification/INTENT.md (changed).
 The run waits for your answer on <...>, for the ticket <...>. The question is given here, and stdo-builder show gives it again:
 ```
 
-The framework asked you to accept the intent, rebuilt the product definition
+The run's first words named the intent's file, which it committed on main,
+the branch the folder is on, as your change by hand. The framework then
+asked you to accept the intent, rebuilt the product definition
 and the requirements, and left the design, the tests and the code as they
 were. Answer each question and start a run again, as before:
 
@@ -174,7 +181,7 @@ stdo-builder run repo/hello
 
 It took 2 sessions and 2.10 USD.
 
-More in `INSTRUCTIONS.md`: "Write a ticket".
+More in `INSTRUCTIONS.md`: "Write a ticket", "What changed while a session worked".
 
 ## A run with nothing changed
 

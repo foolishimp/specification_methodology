@@ -419,6 +419,18 @@ works on one ticket, and goes on without the user until it ends.
    committed as that step's result, and the identities are let go. Then what
    is still not committed in the folder is the user's change by hand, and is
    committed as that.
+   The run's first words then say so, before anything else it says: the
+   words above on a run cut off while its session worked come after them.
+   They name the branch the commit is on, say how many files it holds, and
+   name each by its path in the workspace's folder, as added, changed or
+   removed: each file that differs between the commit the folder was on and
+   the commit made, as git gives it, and the content of none is read. They
+   name at most as many as REQ-PARAM-001 lets a run name, and say how many
+   there are. Where that commit completes a merge in progress (REQ-FLOW-008,
+   step 3), the words say so, and inside a larger repository each file
+   outside the workspace's folder that it holds is named by its path from
+   the repository's top and said to lie outside the folder. Where nothing is
+   committed as the user's change by hand, the run says nothing of it.
 
    Where the ticket whose ruling was owed then has its file outside main's
    active lane, the run takes nothing of main in, judges nothing on the
@@ -525,12 +537,24 @@ Acceptance:
   session and commits nothing, and says in one sentence that `ps` was not
   found or could not be read, and what to install. An answer is then refused
   in the same words. Neither names a process.
+- While a ticket is active, the user adds a file, changes one and removes
+  one in the folder, and starts a run: the run's first words name the
+  ticket's branch and the three files, each as added, changed or removed,
+  and the commit holds those three files and no other.
+- The same while no ticket is active: the words name main, the branch the
+  folder is on.
+- More files lie uncommitted in the folder than REQ-PARAM-001 lets a run
+  name: the words name that many and say how many there are.
+- Nothing lies uncommitted in the folder: the run says nothing of a commit
+  of the user's change by hand.
+- A folder that was under no git and holds `.env` is set up, and a run is
+  started: the run's first words name `.env` among the files it committed.
 
 From: product definition, "Build" and "Resume"; intent, guard rails 1 and 3
 and outcomes 1 and 4; the user, in tickets 261123-185201-a149,
 261124-001024-40f8, 261124-091541-a64b, 261124-190535-753f,
 261124-220448-c7ab, 261125-014851-46cb, 261125-043021-2fed,
-261125-083337-0fdf and 261125-212850-f248.
+261125-083337-0fdf, 261125-212850-f248 and 261126-021425-37e0.
 
 ### REQ-FLOW-004 A ticket
 
@@ -1060,7 +1084,8 @@ it, whichever ticket it works on. The framework adds an entry for:
 - an answer written, with what it says, the ticket that holds it and, for a
   no, that the reason is there;
 - a commit made, with the commit and what it holds: the result of a step, by
-  vector, an answer or a move on the board.
+  vector, an answer or a move on the board; or the user's change by hand,
+  with how many files it holds (REQ-FLOW-003, step 1).
 
 Laws:
 
@@ -1100,11 +1125,13 @@ Acceptance:
   with how many files were named, and names none of them.
 - A session removes the event log while the run works: the new log's first
   entry says that a new log was started, with the release in force.
+- A run commits the user's change by hand: the log's entry for that commit
+  says so and holds how many files it holds, and the content of none.
 
 From: intent, model and guard rails 5 and 6; product definition, "There is
 one event log" and "the log lacks an event or a detail"; the user, in tickets
 261123-021212-4e94, 261123-185201-a149, 261124-001024-40f8,
-261124-091541-a64b and 261124-190535-753f.
+261124-091541-a64b, 261124-190535-753f and 261126-021425-37e0.
 
 ### REQ-FLOW-008 Merging a ticket's work
 

@@ -306,6 +306,20 @@ ticket's file, it compares first, and commits nothing until you have ruled;
 then it commits what the step writes and the files you said yes to as the
 step's result, and the rest as your change by hand.
 
+The run names those files first, before anything else it says: the branch
+the commit is on, how many files it holds, and each file by its path in the
+workspace's folder, as added, changed or removed, at most 20 with how many
+there are. Where that commit completes a merge in progress, the words say
+so, and inside a larger repository they name each file outside the folder it
+holds by its path from the repository's top, and say it lies outside the
+folder. Where nothing lies uncommitted, the run says nothing of it. The event
+log's entry for that commit holds how many files it holds, and neither their
+names nor their content. The framework's commits, this one among them, run
+no hook of the repository and are not signed. The first run over a folder
+that was under no git before it was set up commits every file there that git
+does not ignore, a file of secrets such as `.env` among them: name each file
+that is not to be committed in `.gitignore` before that run.
+
 The identities taken at a session's start, with each yes you gave on what
 changed, and the hold a run keeps on a ticket lie in a folder of the
 framework's own under git's own directory for the workspace's folder, the one

@@ -20,7 +20,7 @@ how fast and for how many. Every number is stated here and nowhere else.
 | Files in a workspace | up to 100,000 | Files git ignores not counted |
 | Entries in an event log | up to 100,000 | |
 | Size of a brief | up to 100 lines | |
-| Things a run names that differ outside the workspace's folder or among the branches, tags and stash, or that a ticket's merge took in outside that folder | up to 20 | For each session (REQ-FLOW-001), the files committed outside the folder while it worked on the ticket's branch counted apart, and those committed there on main apart again; and in the words that say a ticket is done (REQ-FLOW-008) |
+| Things a run names that differ outside the workspace's folder or among the branches, tags and stash, that a ticket's merge took in outside that folder, or that a run commits as the user's change by hand | up to 20 | For each session (REQ-FLOW-001), the files committed outside the folder while it worked on the ticket's branch counted apart, and those committed there on main apart again; in the words that say a ticket is done (REQ-FLOW-008); and the files a run commits as the user's change by hand, apart (REQ-FLOW-003, step 1) |
 | The version of git the product needs | 2.38 or later | As `git --version` gives it, for every product (REQ-INTERFACE-001) |
 
 Acceptance:
@@ -30,7 +30,8 @@ Acceptance:
 From: product definition, "The framework runs within a single address space",
 "Several tickets may be active at once" and "One session works on a ticket at
 a time"; the user, in tickets 261123-185201-a149, 261124-001024-40f8,
-261124-220448-c7ab, 261125-043021-2fed and 261125-083337-0fdf.
+261124-220448-c7ab, 261125-043021-2fed, 261125-083337-0fdf and
+261126-021425-37e0.
 
 ### REQ-PARAM-002 What the framework's own work may cost
 

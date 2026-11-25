@@ -62,6 +62,8 @@ export interface LogEntry {
   readonly cost?: string
   readonly calls?: number
   readonly processes?: number
+  /** How many files a commit of the user's change by hand holds (REQ-FLOW-007). */
+  readonly held?: number
 }
 
 const made: string[] = []

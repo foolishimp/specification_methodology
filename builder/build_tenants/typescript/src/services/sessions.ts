@@ -25,7 +25,7 @@ import * as Layer from "effect/Layer"
 import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner"
 import { now } from "../kit/clock.js"
 import { withPath } from "../kit/path_in_command.js"
-import { bindSignals, goNoFurther, inherited, settled, supervise, type Mark, type Signal, type Unread } from "../kit/supervised_child.js"
+import { bindSignals, goNoFurther, inherited, sayFirst, settled, supervise, type Mark, type Signal, type Unread } from "../kit/supervised_child.js"
 import type { Brief } from "../algorithms/brief.js"
 
 export type { Mark, Signal }
@@ -70,6 +70,8 @@ export class Sessions extends Context.Service<Sessions, {
   readonly settled: () => Effect.Effect<Signal | undefined>
   /** Ends this run, which goes no further: with the exit code of the signal it was cut off by, or 1 where a session could not be ended; saying why, where there are words (REQ-FLOW-003, D221). */
   readonly goNoFurther: (signal: Signal | undefined, words?: string) => Effect.Effect<never>
+  /** Sets what the run says first wherever it goes no further from now on, before any other words, as where it committed the user's change by hand; none lets it go (REQ-FLOW-003 step 1, D259). */
+  readonly sayFirst: (words: string | undefined) => Effect.Effect<void>
   /** The workspaces of the sessions this process was started from, by the marks it inherited (REQ-INTERFACE-001, D217). */
   readonly within: () => Effect.Effect<readonly string[]>
 }>()("stdo-builder/Sessions") {}
@@ -82,6 +84,7 @@ export const commandSessions: Layer.Layer<Sessions, never, ChildProcessSpawner.C
     return Sessions.of({
       agentOf: (named) => named,
       goNoFurther,
+      sayFirst: (words) => Effect.sync(() => sayFirst(words)),
       settled: () => Effect.sync(settled),
       within: () => Effect.sync(inherited),
       start: (call) =>

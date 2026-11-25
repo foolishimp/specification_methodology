@@ -503,7 +503,7 @@ export interface Noted {
   readonly main?: { readonly inside: boolean; readonly outside: readonly (readonly [string, Happened])[] } | "cannot"
 }
 
-/** How many things a run names that differ outside the workspace's folder or among the branches, tags and stash, for each session; the files committed outside the folder while it worked counted apart; and the files a ticket's merge took in outside the folder (REQ-PARAM-001). */
+/** How many things a run names that differ outside the workspace's folder or among the branches, tags and stash, for each session; the files committed outside the folder while it worked counted apart; the files a ticket's merge took in outside the folder; and the files a run commits as the user's change by hand, apart (REQ-PARAM-001, D259). */
 export const NAMED = 20
 
 const GONE = "gone"

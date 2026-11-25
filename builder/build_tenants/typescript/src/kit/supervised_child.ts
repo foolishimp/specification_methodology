@@ -491,6 +491,19 @@ let atWork: AtWork | undefined
 let bound = false
 /** The first signal the run received. */
 let cutBy: Signal | undefined
+/** What the run says first wherever it goes no further, until it is let go (D259). */
+let first: string | undefined
+
+/** Sets what the run says first wherever it goes no further from now on, before any other words; none lets it go (D259). */
+export const sayFirst = (words: string | undefined): void => {
+  first = words
+}
+
+/** Writes what the run says first, then `words`, as one text on the stream of errors, so nothing comes between them (D221, D259). */
+const lastWords = (words?: string): void => {
+  const all = [first, words].filter((w): w is string => w !== undefined)
+  if (all.length > 0) process.stderr.write(`${all.join("\n")}\n`)
+}
 
 /**
  * Binds the run's signals (REQ-FLOW-003), once in a process: on the
@@ -499,7 +512,8 @@ let cutBy: Signal | undefined
  * its supervision ends every process it knows to be of it, and the caller, asking
  * `settled`, goes no further. Where none is at work, the process ends at once
  * with the first signal's exit code, as a killed run does, and goes no
- * further. No signal is dropped (D214).
+ * further, having said what it says first, where there is that (D259). No
+ * signal is dropped (D214).
  */
 export const bindSignals = (): void => {
   if (bound) return
@@ -507,7 +521,10 @@ export const bindSignals = (): void => {
   for (const s of Object.keys(SIGNALS) as Signal[]) {
     process.on(s, () => {
       cutBy ??= s
-      if (atWork === undefined) process.exit(SIGNALS[cutBy])
+      if (atWork === undefined) {
+        lastWords()
+        process.exit(SIGNALS[cutBy])
+      }
       atWork.cut ??= s
     })
   }
@@ -536,11 +553,12 @@ export const inherited = (): readonly string[] =>
 /**
  * Ends this process: the run goes no further (REQ-FLOW-003). With the exit
  * code of the signal it was cut off by, or 1 where its session is not over;
- * it first says why, where there are words (D214, D221).
+ * it first says what it says first, where there is that, then why, where there
+ * are words (D214, D221, D259).
  */
 export const goNoFurther = (s: Signal | undefined, words?: string): Effect.Effect<never> =>
   Effect.sync(() => {
-    if (words !== undefined) process.stderr.write(`${words}\n`)
+    lastWords(words)
     return process.exit(s === undefined ? 1 : SIGNALS[s])
   })
 

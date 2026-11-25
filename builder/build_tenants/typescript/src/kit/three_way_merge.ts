@@ -182,8 +182,14 @@ export const tipOf = (folder: string, name: string): Effect.Effect<string | unde
 /** A line git writes to mark where it could not merge, at the start of a line: `<<<<<<<` or `>>>>>>>`. */
 const MARKER = "^(<<<<<<<|>>>>>>>)( |$)"
 
-/** What a commit gave: the new commit, or none where nothing changed; or, where git could not merge them, the files, each by its path from the repository's top, as `Merged` names them, with the folder's place from there (empty at the top), and no commit. */
-export type Committed = { readonly commit: string | undefined } | { readonly unresolved: readonly string[]; readonly within: string }
+/**
+ * What a commit gave: the new commit, or none where nothing changed; or, where git could not merge them, the files, each by its path from the repository's top, as `Merged` names them, with the folder's place from there (empty at the top), and no commit.
+ * A new commit comes with each file that differs between the commit the line was on and it, by its path from the repository's top, with what happened to it, as git gives it and with no content read; with the folder's place from there; and `merged` where it completes a merge in progress (D259).
+ * Where git refused what follows once the line is moved to the new commit, the commit comes with git's words, `refused`: it is on the line (D259).
+ */
+export type Committed =
+  | { readonly commit: string | undefined; readonly files?: readonly (readonly [string, Happened])[]; readonly within?: string; readonly merged?: true; readonly refused?: string }
+  | { readonly unresolved: readonly string[]; readonly within: string }
 
 /**
  * Commits what the folder holds, or what it holds at `paths`, on the line
@@ -218,6 +224,17 @@ export type Committed = { readonly commit: string | undefined } | { readonly unr
  * (D201): it is left in progress, and the commit is of the folder's files
  * alone, with one parent, as where no merge is in progress. The files are
  * then looked for under the folder, or at `paths`.
+ *
+ * The files the new commit changed are read from the one `diff-tree` that
+ * finds them, which compares the identities git holds, with no renames found,
+ * and reads no file's content; where the line had no commit, from the tree's
+ * list, each added (D259).
+ *
+ * Once the line is moved to the new commit, the commit is on it. Where git
+ * then refuses what follows, the end of the merge in progress (`merge
+ * --quit`) or the staging in the folder's own index, nothing more is asked of
+ * it, nothing is undone, and the commit is given with git's words in place of
+ * the refusal alone (D259).
  */
 export const commit = (folder: string, index: string, line: string, message: string, paths?: readonly string[], taken?: string): Effect.Effect<Committed, LineRefused, Spawner> =>
   Effect.gen(function*() {
@@ -245,7 +262,12 @@ export const commit = (folder: string, index: string, line: string, message: str
     }
     yield* must(folder, ["add", "-A", ...only], staging)
     const tree = (yield* must(folder, ["write-tree"], staging)).trim()
-    const changed = parts(yield* must(seen, head === undefined ? ["ls-tree", "-r", "-z", "--name-only", tree] : ["diff-tree", "-r", "-z", "--name-only", "--no-renames", ...(merging === undefined ? ["--relative"] : []), head, tree]))
+    // Each file the commit changes, with what happened to it: `diff-tree` gives a status and a path for each, and the tree's list gives each as added.
+    const listed = parts(yield* must(seen, head === undefined ? ["ls-tree", "-r", "-z", "--name-only", tree] : ["diff-tree", "-r", "-z", "--name-status", "--no-renames", ...(merging === undefined ? ["--relative"] : []), head, tree]))
+    const how: readonly (readonly [string, Happened])[] = head === undefined
+      ? listed.map((p) => [p, "added"] as const)
+      : listed.flatMap((status, i) => (i % 2 === 0 ? [[listed[i + 1] ?? "", status.startsWith("A") ? "added" : status.startsWith("D") ? "removed" : "changed"] as const] : []))
+    const changed = how.map(([p]) => p)
     const found = yield* Effect.forEach(inGroups(changed), (group) => git(seen, ["grep", "-l", "-z", "-I", "-E", MARKER, tree, "--", ...group]))
     const marked = found.flatMap((o) => parts(o.output)).map((p) => p.slice(tree.length + 1))
     if (marked.length > 0) return { unresolved: byName(new Set(marked.map(fromTop))), within: prefix }
@@ -253,13 +275,17 @@ export const commit = (folder: string, index: string, line: string, message: str
     const parents = [...(head === undefined ? [] : ["-p", head]), ...(merging === undefined ? [] : ["-p", merging])]
     const made = (yield* must(folder, ["commit-tree", tree, ...parents, "-m", message])).trim()
     yield* must(folder, ["update-ref", "-m", `commit: ${message}`, refOf(line), made, head ?? ""])
-    if (merging !== undefined) yield* must(folder, ["merge", "--quit"])
-    if (named !== undefined) {
-      // A path neither on disk nor in the folder's own index is as the commit has it there already.
-      const held = paths === undefined ? ["."] : parts(yield* must(folder, ["ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", ...paths]))
-      yield* Effect.forEach(inGroups(held), (group) => must(folder, ["add", "-A", "--", ...group]))
-    }
-    return { commit: made }
+    const after = Effect.gen(function*() {
+      if (merging !== undefined) yield* must(folder, ["merge", "--quit"])
+      if (named !== undefined) {
+        // A path neither on disk nor in the folder's own index is as the commit has it there already.
+        const held = paths === undefined ? ["."] : parts(yield* must(folder, ["ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", ...paths]))
+        yield* Effect.forEach(inGroups(held), (group) => must(folder, ["add", "-A", "--", ...group]))
+      }
+    })
+    // The commit is on the line now: git's refusal of what follows comes with it, not in place of it (D259).
+    const refused = yield* Effect.match(after, { onFailure: (r: LineRefused): string | undefined => r.why, onSuccess: (): string | undefined => undefined })
+    return { commit: made, files: how.map(([p, h]) => [fromTop(p), h] as const), within: prefix, ...(merging === undefined ? {} : { merged: true as const }), ...(refused === undefined ? {} : { refused }) }
   })
 
 /**

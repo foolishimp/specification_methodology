@@ -200,6 +200,30 @@ describe("REQ-INTERFACE-003 the product is installed from a release, with instru
     expect(readFileSync(join(kept, GUIDE), "utf8")).toBe(guide)
   })
 
+  it("where the instructions say what a run commits as the user's own change, they say in the same place that the run's first words name those files, that the framework's commits run no hook and are not signed, and that the first run over a folder that was under no git commits every file git does not ignore, so a file not to be committed is named in .gitignore before it (ticket 261126-021425-37e0)", () => {
+    const said = instructions.replace(/\s+/g, " ")
+    const at = said.indexOf("What you change by hand in the folder and leave uncommitted, a run commits as your change")
+    expect(at).toBeGreaterThanOrEqual(0)
+    // The same place: the paragraph that says what a run commits as the user's change, and the one that follows it.
+    const place = said.slice(at, at + 2000)
+    for (const words of [
+      "The run names those files first, before anything else it says: the branch the commit is on, how many files it holds, and each file by its path in the workspace's folder, as added, changed or removed, at most 20 with how many there are",
+      "Where nothing lies uncommitted, the run says nothing of it",
+      "The framework's commits, this one among them, run no hook of the repository and are not signed",
+      "The first run over a folder that was under no git before it was set up commits every file there that git does not ignore",
+      "name each file that is not to be committed in `.gitignore` before that run"
+    ]) expect(place, words).toContain(words)
+  })
+
+  it("the guide gives, for the change by hand with no ticket, the run's words that name what it commits as that change, as the release prints them (ticket 261126-021425-37e0)", () => {
+    const printed = [...guide.matchAll(/^```text\n([\s\S]*?)^```$/gm)].flatMap((m) => (m[1] ?? "").split("\n"))
+    const byHand = guide.slice(guide.indexOf("## A change by hand, with no ticket"), guide.indexOf("## A run with nothing changed"))
+    const line = printed.find((l) => byHand.includes(l) && l.includes("as your change by hand"))
+    expect(line, byHand).toBeDefined()
+    expect(line).toContain("on the branch main")
+    expect(line).toContain("specification/INTENT.md (changed)")
+  })
+
   it("the guide names the date of the run it is written from, each figure it states is one that run gave, and each version it names is the release's own", () => {
     expect(guide).toContain(RUN.date)
     // The guide of 3.2.0 named another release, and a version line in a form the product does not print (R-23).

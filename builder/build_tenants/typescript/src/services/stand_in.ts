@@ -29,7 +29,7 @@ import * as FileSystem from "effect/FileSystem"
 import * as Layer from "effect/Layer"
 import { now } from "../kit/clock.js"
 import { byName } from "../kit/order_by_name.js"
-import { bindSignals, goNoFurther, inherited, settled } from "../kit/supervised_child.js"
+import { bindSignals, goNoFurther, inherited, sayFirst, settled } from "../kit/supervised_child.js"
 import { Sessions, type End } from "./sessions.js"
 
 /** The longest a gate holds a session. */
@@ -47,6 +47,7 @@ export const standInSessions = (fixtures: string): Layer.Layer<Sessions, never, 
         // It stands in for the agent the settings name, and the log says both.
         agentOf: (named) => `stand-in for ${named}`,
         goNoFurther,
+        sayFirst: (words) => Effect.sync(() => sayFirst(words)),
         settled: () => Effect.sync(settled),
         within: () => Effect.sync(inherited),
         start: (call) =>

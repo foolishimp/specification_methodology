@@ -7,18 +7,39 @@
  * in the folder's local place, beside C1's index of identities, so nothing is
  * kept outside the workspace (REQ-FLOW-001, D201).
  *
+ * The commit of the user's change by hand gives each file it holds, so the
+ * run's first words name them, also where git refuses what follows once the
+ * branch is moved (REQ-FLOW-003 step 1, D259).
+ *
  * @uses C13 C17 H1
- * @is REQ-FLOW-001 REQ-FLOW-005
+ * @is REQ-FLOW-001 REQ-FLOW-003 REQ-FLOW-005
  */
 import { decide, end, fault, sequence, using } from "../kit/calculus.js"
 import { covers } from "../kit/place_containment.js"
 import { Files } from "../services/files.js"
-import { Git, GitRefused, type Committed } from "../services/git.js"
+import { Git, GitRefused, type Committed, type Happened } from "../services/git.js"
 import type { Flow } from "../services/services.js"
 import { at, LOCAL, PLACES, type Fault } from "./workspace.js"
 
 /** The message of the commit that holds what the user left uncommitted in the folder, the user's change by hand, and nothing else; an evaluating packet finds those commits by it (REQ-FLOW-003 step 1, REQ-ALG-007, D244). */
 export const BY_HAND = "what the user changed by hand"
+
+/**
+ * What a run committed as the user's change by hand: the commit, the branch it
+ * is on, each file that differs between the commit the folder was on and it,
+ * by its name in the run's words, and whether it completes a merge in progress
+ * (REQ-FLOW-003 step 1, D259).
+ */
+export interface ByHand {
+  readonly commit: string
+  readonly line: string
+  readonly files: readonly string[]
+  readonly merged?: true
+}
+
+/** Each file a commit holds, by its path in the workspace with what happened to it; one outside the folder at `within`, by its path from the repository's top, and said so (D240, D259). */
+export const heldFrom = (within: string, files: readonly (readonly [string, Happened])[]): readonly string[] =>
+  files.map(([f, how]) => (within === "" ? `${f} (${how})` : covers(within, f) ? `${f.slice(within.length + 1)} (${how})` : `${f} (${how}; from the repository's top, outside the workspace's folder)`))
 
 /** The workspace's folder and the line its commits go on: main, or the ticket's branch, the branch the folder is on. */
 export interface OnLine {
@@ -49,9 +70,11 @@ export const committedText = (on: OnLine, message: string, path: string, text: s
     using(Git, (git) =>
       sequence(files.makeFolder(at(on.folder, LOCAL)), git.commitText(on.folder, at(on.folder, PLACES.commitIndex), on.line, message, path, text))))
 
-/** As `commitOf`, where git leaving a merge it could not make is no ending of the flow's own: it is refused. */
+/** As `commitOf`, where git leaving a merge it could not make is no ending of the flow's own: it is refused; and so is git's refusal of what follows once the line is moved, as where no commit came with it (D259). */
 export const committed = (on: OnLine, message: string, paths?: readonly string[]): Flow<string | undefined, Fault> =>
   decide(commitOf(on, message, paths), (c) =>
     "unresolved" in c
       ? fault(new GitRefused(on.folder, `git could not merge ${namedFrom(c.within, c.unresolved).join(", ")}, and the merge is not resolved`))
+      : c.refused !== undefined
+      ? fault(new GitRefused(on.folder, c.refused))
       : end(c.commit))

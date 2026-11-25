@@ -47,6 +47,14 @@
  * Every ending of a run in which a session failed names where what that
  * session printed is kept (D81).
  *
+ * Where the run commits what lies uncommitted as the user's change by hand,
+ * the entry of that commit holds how many files it holds, and the run's result
+ * keeps the commit, its branch and its files, also where a fault ends the run
+ * after it, git's refusal of what follows within the commit once the branch is
+ * moved among them, so the run's first words say so; and where the run goes no
+ * further, cut off by a signal or with its session not over, those words are
+ * the first it says, before why (D259).
+ *
  * The run is the terms `run` and `closing` of the calculus page (section 5):
  * `open`, the log read and `run started`, decided on by their outcome; then
  * `run'`, decided on by its outcome; then `run ended`, decided on by its
@@ -63,17 +71,18 @@ import type { Board } from "../algorithms/facts.js"
 import { take_up, type TakeUp } from "../algorithms/take_up.js"
 import { readLine } from "../algorithms/facts.js"
 import type { Changed } from "../algorithms/trespass.js"
-import { decide, each, end, held, outcome, repeat, sequence, using, type Round } from "../kit/calculus.js"
+import { decide, each, end, fault, held, outcome, repeat, sequence, using, type Round } from "../kit/calculus.js"
 import { now } from "../kit/clock.js"
 import { Files } from "../services/files.js"
-import { Git } from "../services/git.js"
+import { Git, GitRefused } from "../services/git.js"
 import { Hold, type Sought } from "../services/hold.js"
 import type { Flow, Services } from "../services/services.js"
-import { BY_HAND, commitOf, committed } from "./commit.js"
+import { Sessions } from "../services/sessions.js"
+import { BY_HAND, commitOf, committed, heldFrom, type ByHand } from "./commit.js"
 import { logFound, logsStarted, note } from "./events.js"
 import { gather, hereOf } from "./gather.js"
 import { leave, pull, placedOf, takeUp } from "./branch.js"
-import { changedQuestion, recordOf, resultPaths, settle, standing, stoodIn, type Started } from "./changed.js"
+import { atMost, changedQuestion, recordOf, resultPaths, settle, standing, stoodIn, type Started } from "./changed.js"
 import { fromTop, mergeIntoMain, resolveWhere, takeMainIn } from "./merge.js"
 import { faultEnding, minutesReached, steps, type Ending, type RunState } from "./step.js"
 import { writeSimplest } from "./ticket.js"
@@ -96,6 +105,8 @@ export interface Ran {
   readonly printed: readonly string[]
   /** What changed among the branches, tags and stash, and outside the workspace's folder, while a session worked, or that the run cannot tell, in its words (D228). */
   readonly noted?: readonly string[]
+  /** What the run committed as the user's change by hand, which its first words name (REQ-FLOW-003 step 1, D259). */
+  readonly byHand?: ByHand
 }
 
 /** What the command `run` gives: why `open` refused it, or how the run ended. */
@@ -106,6 +117,9 @@ interface Built {
   readonly ending: Ending
   readonly printed: readonly string[]
   readonly noted?: readonly string[]
+  readonly byHand?: ByHand
+  /** The fault that ended the run after it committed the user's change by hand; the run ends on it as on any fault outside every repeat (D75, D259). */
+  readonly fault?: Fault
 }
 
 const built = (ending: Ending, printed?: readonly string[], noted?: readonly string[]): Built => ({ ending, printed: printed ?? [], ...(noted === undefined || noted.length === 0 ? {} : { noted }) })
@@ -113,6 +127,34 @@ const built = (ending: Ending, printed?: readonly string[], noted?: readonly str
 /** The run's words on what it cannot tell, before those of its ending (D228). */
 const withSaid = (said: readonly string[], f: Flow<Built, Fault>): Flow<Built, Fault> =>
   said.length === 0 ? f : decide(f, (b) => end({ ...b, noted: [...said, ...(b.noted ?? [])] }))
+
+/**
+ * What the run committed as the user's change by hand, in the words it says
+ * first: the branch, how many files the commit holds and each by its path in
+ * the workspace's folder, as added, changed or removed, at most as many as a
+ * run names, with how many there are; and where it completes a merge in
+ * progress, that it does (REQ-FLOW-003 step 1, REQ-PARAM-001, D259).
+ */
+export const byHandWords = (h: ByHand): string => {
+  const n = h.files.length
+  const files = n === 0 ? "no file differs from the commit the folder was on" : `${n} ${n === 1 ? "file" : "files"}, ${atMost(h.files)}`
+  return `This run first committed what lay uncommitted in the workspace's folder, as your change by hand, on the branch ${h.line}${h.merged === true ? ", completing the merge that was in progress" : ""}: ${files}.`
+}
+
+/**
+ * The commit of the user's change by hand, noted with how many files it holds
+ * and the name and content of none, then the rest of the run; the commit is
+ * kept with how the run ends, and with the fault where one ends it. From the
+ * commit on, its words are what the run says first wherever it goes no
+ * further, cut off by a signal or with its session not over, and until it
+ * ends (REQ-FLOW-003 step 1, REQ-FLOW-007, D259).
+ */
+const withByHand = (root: string, run: string, h: ByHand | undefined, f: Flow<Built, Fault>): Flow<Built, Fault> =>
+  h === undefined
+    ? f
+    : using(Sessions, (sessions) => sequence(sessions.sayFirst(byHandWords(h)),
+      decide(outcome(sequence(note(root, { event: "commit made", run, commit: h.commit, why: "what the user left uncommitted", held: h.files.length }), f)), (o) =>
+        end("fault" in o ? { ...built(faultEnding(root, o.fault, undefined, undefined)), byHand: h, fault: o.fault } : { ...o.value, byHand: h }))))
 
 /** What the ticket and the run are, read in the terms that enclose `build`, with the method release once the run has found where it is installed (D89). */
 interface Building {
@@ -281,8 +323,8 @@ const runOnMain = (root: string, on: string | undefined, within: string, named: 
           if ("refused" in up) return withSaid(cut.said, end(built({ ending: "refused", why: "branch", fault: up.refused })))
           const ws: Workspace = { ...found, main: up.main, on: up.on }
           const a = placed.active[0]
-          return decide(told(ws, a?.name, cut.cut, run, heldNow), (t0): Flow<Built, Fault> => withSaid([...cut.said, ...t0.said],
-            t0.ending !== undefined ? end(built(t0.ending)) : decide(a?.owed === true ? recordOf(ws, a.name) : end(undefined), (r): Flow<Built, Fault> => {
+          return decide(told(ws, a?.name, cut.cut, run, heldNow), (t0): Flow<Built, Fault> => withByHand(root, run, t0.byHand, withSaid([...cut.said, ...t0.said],
+            t0.refused !== undefined ? fault(t0.refused) : t0.ending !== undefined ? end(built(t0.ending)) : decide(a?.owed === true ? recordOf(ws, a.name) : end(undefined), (r): Flow<Built, Fault> => {
             // Still owed where another run holds the ticket, so nothing was compared or committed.
             const owed = a !== undefined && r !== undefined && ("kept" in r || "unreadable" in r) ? a.name : undefined
             // Once the ruling on a ticket whose file has left main's active lane is settled, and the step's result committed on its branch, nothing of main is taken in and nothing is judged on it: the folder is put on main, and the run is refused before any step (REQ-FLOW-003 step 1, REQ-FLOW-004, REQ-FLOW-008 step 1, D258).
@@ -308,7 +350,7 @@ const runOnMain = (root: string, on: string | undefined, within: string, named: 
                     ))
                 })
               }))
-            })))
+            }))))
         }))))
     })
   })
@@ -329,20 +371,25 @@ const runOnMain = (root: string, on: string | undefined, within: string, named: 
  * Otherwise what is not committed of what the step writes, and each file the
  * user said yes to, is committed as the step's result, and the identities are
  * let go; then what is still not committed is the user's change by hand, and
- * is committed as that, on the branch the folder is on. While another run
+ * is committed as that, on the branch the folder is on, and given with each
+ * file that differs between the commit the folder was on and it, as git gives
+ * it, and with git's refusal where git refused what follows once the branch
+ * was moved (D259). While another run
  * holds a ticket, its session may be at work: nothing is compared or
  * committed until it returns.
  */
-type Told = { readonly ending?: Ending; readonly said: readonly string[] }
+type Told = { readonly ending?: Ending; readonly said: readonly string[]; readonly byHand?: ByHand; readonly refused?: Fault }
 const told = (ws: Workspace, ticket: string | undefined, cut: readonly string[], run: string, heldNow: (board: Board) => Flow<readonly string[]>): Flow<Told, Fault> =>
   decide(decide(boardOf(ws.root), heldNow), (heldAtStart): Flow<Told, Fault> => {
     if (heldAtStart.length > 0) return end({ said: [] })
     // Below the top of a larger repository, the merge in progress this commit completes is the take-in's alone, of main into the active ticket's branch; a merge of the user's own is left as it is (D201, D240).
-    const byHand = (said: readonly string[]): Flow<Told, Fault> => decide(commitOf({ folder: ws.root, line: ws.on ?? ws.main }, BY_HAND, undefined, ticket === undefined ? undefined : ws.main), (c): Flow<Told, Fault> =>
+    const line = ws.on ?? ws.main
+    const byHand = (said: readonly string[]): Flow<Told, Fault> => decide(commitOf({ folder: ws.root, line }, BY_HAND, undefined, ticket === undefined ? undefined : ws.main), (c): Flow<Told, Fault> =>
       "unresolved" in c
         // A merge git could not make, left in the folder while a ticket is active, keeps the run on it stopped until the user resolves it (REQ-FLOW-008); each file is named as the take-in named it, from the repository's top and said so where it lies outside the folder (D240).
         ? end({ ending: ticket === undefined ? { ending: "refused", why: "unresolved", files: fromTop(ws, c.unresolved), fault: resolveWhere(ws, c.unresolved) } : { ending: "stopped", ticket, why: `git could not merge ${fromTop(ws, c.unresolved).join(", ")}, and the merge is not resolved. ${resolveWhere(ws, c.unresolved)}`, files: fromTop(ws, c.unresolved) }, said })
-        : c.commit === undefined ? end({ said }) : sequence(note(ws.root, { event: "commit made", run, commit: c.commit, why: "what the user left uncommitted" }), end({ said })))
+        // The run notes the commit, and its first words name it (`withByHand`, D259); where git refused what follows once the branch was moved, the run ends on that refusal, with the commit.
+        : c.commit === undefined ? end({ said }) : end({ said, byHand: { commit: c.commit, line, files: heldFrom(c.within ?? "", c.files ?? []), ...(c.merged === true ? { merged: true as const } : {}) }, ...(c.refused === undefined ? {} : { refused: new GitRefused(ws.root, c.refused) }) }))
     if (ticket === undefined) return byHand([])
     const wasCut = cut.includes(ticket)
     type Kept = { readonly kept: Started; readonly changed: readonly Changed[] }
@@ -422,10 +469,16 @@ export const run = (folder: string, named: string | undefined, manifest: string)
       // A fault before `run started` is written ends the run as refused, and the log holds nothing of it.
       if ("fault" in s) return end(refusedFor(root, s.fault, false))
       const logStarted = s.value
-      return decide(outcome(runOn(root, on, within, named, runId, manifest)), (r): Flow<RunGiven> =>
-        "fault" in r
-          // A fault met outside every repeat ends the run as refused; where it is in writing the log, the log holds nothing of it.
-          ? r.fault._tag === "LogRefused" ? end(refusedFor(root, r.fault, logStarted)) : closing(root, runId, refusedFor(root, r.fault, logStarted))
-          : closing(root, runId, { ending: r.value.ending, logStarted, printed: r.value.printed, ...(r.value.noted === undefined ? {} : { noted: r.value.noted }) }))
+      const ending = decide(outcome(runOn(root, on, within, named, runId, manifest)), (r): Flow<RunGiven> => {
+        // A fault met outside every repeat ends the run as refused; where it is in writing the log, the log holds nothing of it.
+        if ("fault" in r) return r.fault._tag === "LogRefused" ? end(refusedFor(root, r.fault, logStarted)) : closing(root, runId, refusedFor(root, r.fault, logStarted))
+        const b = r.value
+        const byHand = b.byHand === undefined ? {} : { byHand: b.byHand }
+        // A fault met after the commit of the user's change by hand ends the run the same way, with that commit, which its first words name (D259).
+        if (b.fault !== undefined) return b.fault._tag === "LogRefused" ? end({ ...refusedFor(root, b.fault, logStarted), ...byHand }) : closing(root, runId, { ...refusedFor(root, b.fault, logStarted), ...byHand })
+        return closing(root, runId, { ending: b.ending, logStarted, printed: b.printed, ...(b.noted === undefined ? {} : { noted: b.noted }), ...byHand })
+      })
+      // The run has reached its ending, whose words say first what it committed by hand: from here it no longer says them where it goes no further (D259).
+      return decide(ending, (given) => using(Sessions, (sessions) => sequence(sessions.sayFirst(undefined), end(given))))
     })
   })

@@ -41,7 +41,7 @@ import { standInSessions } from "../services/stand_in.js"
 import { atMost } from "../flows/changed.js"
 import { answer as answerFlow, type AnswerGiven, type Answered } from "../flows/question.js"
 import { recordRelease as recordFlow, type RecordGiven } from "../flows/record.js"
-import { run as runFlow, type Ending, type Ran, type RunGiven } from "../flows/run.js"
+import { byHandWords, run as runFlow, type Ending, type Ran, type RunGiven } from "../flows/run.js"
 import { setUp, type Method, type Refused, type Release, type SetUp } from "../flows/setup.js"
 import { registryOf, show as showFlow } from "../flows/show.js"
 import { ticket as ticketFlow, type TicketWritten, type Written } from "../flows/ticket.js"
@@ -294,6 +294,8 @@ export const run = (workspace: string, options: RunOptions = {}): Promise<Said<R
     if ("folder" in ran) return { exitCode: 2, words: openWords(workspace, ran) }
     const said = endingWords(workspace, ran.ending, ran.printed, method)
     const words = [
+      // What the run committed as the user's change by hand comes before anything else it says (D259).
+      ...(ran.byHand === undefined ? [] : [byHandWords(ran.byHand)]),
       ...(ran.logStarted ? [`The event log was not found; this run starts a new one, at ${PLACES.log}.`] : []),
       // The log the run was adding to was gone when it next added to it: said once (D247).
       ...(ran.logRestarted === true ? [`The event log this run was adding to was not found; this run started a new one, at ${PLACES.log}.`] : []),

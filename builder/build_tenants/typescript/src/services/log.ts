@@ -52,6 +52,8 @@ export interface Entry {
   readonly named?: number
   /** How many processes of a session the framework ended (REQ-FLOW-007, D214). */
   readonly processes?: number
+  /** How many files a commit of the user's change by hand holds; never which, and no content (REQ-FLOW-007, D259). */
+  readonly held?: number
   /** Main's name: for a ticket pulled, the branch it left; for a ticket merged, the branch it was merged into; for main taken in, main (REQ-FLOW-007, D239). */
   readonly main?: string
   /** For a ticket pulled, its own branch (REQ-FLOW-007, D239). */
@@ -83,6 +85,7 @@ const EntryShape = record({
   findings: optional(text),
   processes: optional(number),
   named: optional(number),
+  held: optional(number),
   main: optional(text),
   branch: optional(text)
 })

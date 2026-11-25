@@ -200,7 +200,8 @@ run'     = read the record in main's settings >> read what is running (D197)
                              >> decide(unresolved, anywhere in the repository while the take-in's merge is in progress, else under the folder) {
                                files → decide(a ticket is active) {
                                          yes → end stopped, naming each file from the folder, or from the repository's top where it lies outside, and saying so and where to resolve it
-                                         no  → end refused, naming them the same way } (D47, D240) } }
+                                         no  → end refused, naming them the same way } (D47, D240)
+                               a commit → say first, wherever the run goes no further until it ends, what it committed, in the words below >> note(commit made, with how many files it holds and the name and content of none), kept with how the run ends, a fault's ending among them, and the refusal of git's that comes with the commit where git refused what follows once the branch was moved, on which the run then ends as on a fault; the run's first words name its branch, how many files it holds and each, as git gives it from the commit the folder was on, as added, changed or removed, at most as many as a run names, and that it completes a merge where it does (D259) } }
                    >> decide(the ticket's file has left the active lane of the branch it left, and its record is settled) {
                         yes → put the folder on the branch it left >> end refused, naming the ticket, where main holds its file and that its branch holds the work, with what the user can do next; nothing of main taken in, no session started (D258) }
                    >> read main's board by git >> decide(take_up, with main taken as done, and the ticket whose record is still kept counted active, wherever main holds its file (D258)) {
@@ -303,7 +304,7 @@ session(k, v) = decide(a limit of the run is reached) { yes → commit, where a 
            >> keep what it printed, in a file of its own (D218)
            >> note(session processes ended, where it ended any)
            >> decide(settled: a signal received from the session's start, or the session not over) {
-                yes → go no further, leaving the hold, naming each process where the session is not over (D214, D221) }
+                yes → go no further, leaving the hold, saying first what the run committed as the user's change by hand, where it did (D259), then naming each process where the session is not over (D214, D221) }
            >> note(session returned or failed, with the cost and calls it printed, D91)
            >> read them again, and name what differs, as changed while the session worked, main among the branches, not said to hold no ticket where it changed a file of the folder (D257); and, inside a larger repository, each file outside the folder that differs between the commit the folder was on at the start and the one it is on now, as committed while the session worked, and, apart, each that differs between main's commit at the start and now, as committed on main, or that git cannot compare the two (D228, D243, D256, D257)
            >> decide(the folder is on the ticket's branch) { no → end stopped, naming the branch; nothing committed }
