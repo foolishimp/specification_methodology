@@ -462,6 +462,137 @@
         }
       },
       "expect": []
+    },
+    {
+      "covers": [
+        "REQ-ALG-008 acceptance 17"
+      ],
+      "says": "A working session commits on main, the branch the ticket left, the graph with a check's command set to true, a line added to AGENTS.md, a file of its own and its own asset: each is returned apart, as changed on main, its own asset among them, since none of what main gains counts as what the step writes; nothing of the folder differs.",
+      "given": {
+        "fixture": "method",
+        "vector": "write-build",
+        "kind": "work",
+        "ticket": "tickets/active/261121-a.md",
+        "start": {},
+        "end": {},
+        "main": {
+          "start": {
+            ".stdo-builder/graph.json": "g1",
+            "AGENTS.md": "a1"
+          },
+          "end": {
+            ".stdo-builder/graph.json": "g2",
+            "AGENTS.md": "a2",
+            "notes.md": "n1",
+            "build_tenants/main/code/main.ts": "c1"
+          }
+        }
+      },
+      "expect": {
+        "files": [],
+        "main": [
+          {
+            "path": "notes.md",
+            "how": "added",
+            "on": "main"
+          },
+          {
+            "path": "build_tenants/main/code/main.ts",
+            "how": "added",
+            "on": "main"
+          },
+          {
+            "path": ".stdo-builder/graph.json",
+            "how": "changed",
+            "on": "main"
+          },
+          {
+            "path": "AGENTS.md",
+            "how": "changed",
+            "on": "main"
+          }
+        ],
+        "missing": false
+      }
+    },
+    {
+      "covers": [
+        "REQ-ALG-008",
+        "REQ-FLOW-006 acceptance 12"
+      ],
+      "says": "The user said yes to two files changed on main and to a file of the folder of the same path as one of them; main then changed one of the two again: that one alone is returned, apart, and the yes on main is told from the yes on the folder's file.",
+      "given": {
+        "fixture": "method",
+        "vector": "write-build",
+        "kind": "work",
+        "ticket": "tickets/active/261121-a.md",
+        "start": {
+          "AGENTS.md": "f1"
+        },
+        "end": {
+          "AGENTS.md": "f2"
+        },
+        "yes": {
+          "AGENTS.md": "f2",
+          "left:AGENTS.md": "a2",
+          "left:notes.md": "n1"
+        },
+        "main": {
+          "start": {
+            "AGENTS.md": "a1"
+          },
+          "end": {
+            "AGENTS.md": "a2",
+            "notes.md": "n2"
+          }
+        }
+      },
+      "expect": {
+        "files": [],
+        "main": [
+          {
+            "path": "notes.md",
+            "how": "added",
+            "on": "main"
+          }
+        ],
+        "missing": false
+      }
+    },
+    {
+      "covers": [
+        "REQ-ALG-008"
+      ],
+      "says": "A file main removed is returned as removed on main; a yes on it counts with no identity.",
+      "given": {
+        "fixture": "method",
+        "vector": "write-build",
+        "kind": "work",
+        "ticket": "tickets/active/261121-a.md",
+        "start": {},
+        "end": {},
+        "yes": {
+          "left:gone.md": ""
+        },
+        "main": {
+          "start": {
+            "gone.md": "x1",
+            "kept.md": "k1"
+          },
+          "end": {}
+        }
+      },
+      "expect": {
+        "files": [],
+        "main": [
+          {
+            "path": "kept.md",
+            "how": "removed",
+            "on": "main"
+          }
+        ],
+        "missing": false
+      }
     }
   ],
   "elsewhere": [

@@ -12,7 +12,9 @@
  * - The cut at twenty: while a session works, 25 tags are made.
  * - S13: inside a larger repository, while the induction's session works, the
  *   user commits a file outside the folder on main, in a working tree of the
- *   user's own, changes a second that git did not list, makes a tag and a
+ *   user's own, which is named as committed on main while the session worked
+ *   and asked nothing on (ticket 261125-083337-0fdf, item 7; D257), changes a
+ *   second that git did not list, makes a tag and a
  *   branch, stashes a change to a third, and commits a fourth that git listed
  *   as changed before the session started, on the ticket's branch, which is
  *   named as committed while the session worked (bug item 7; D256); while the
@@ -201,6 +203,17 @@ describe("S13 inside a larger repository (R-12, G-9)", () => {
     expect(committed).toContain("the ticket's merge takes what was committed there into main, the branch the ticket left")
     // The file committed on main, the one left uncommitted and the one stashed were not committed on the branch the folder is on.
     for (const f of ["a.txt", "b.txt", "c.txt"]) expect(committed).not.toContain(f)
+  })
+
+  it("ticket 261125-083337-0fdf item 7, REQ-FLOW-001, REQ-PARAM-001: the file the user committed on main outside the folder while the session worked is named as committed on main, by what happened to it; nothing is asked on it, and none holds the ticket", () => {
+    const { first } = inside
+    const onMain = first.out.split("\n").find((l) => l.startsWith("While the session on induct-ticket worked, these were committed on main, the branch the ticket left, outside the workspace's folder")) ?? ""
+    expect(onMain, first.out).toContain("a.txt (changed)")
+    expect(onMain).toContain("nothing is asked on them, and none of them holds the ticket")
+    // Only a.txt was committed on main: the others were left uncommitted, stashed or committed on the ticket's branch.
+    for (const f of ["b.txt", "c.txt", "d.txt"]) expect(onMain).not.toContain(f)
+    expect(first.out.split("\n").filter((l) => l.startsWith("- ")).some((l) => l.includes("a.txt"))).toBe(false)
+    expect(first.out).not.toContain("waits for your ruling")
   })
 
   it("the workspace's folder switched to the user's branch while a session works: the run names it and goes no further; the next run, the folder put back, goes on", () => {

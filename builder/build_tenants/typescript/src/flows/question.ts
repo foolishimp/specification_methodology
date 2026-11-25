@@ -192,8 +192,8 @@ const answerOn = (ws: Workspace, ticket: string, says: "yes" | "no", reason: str
     using(Files, (files) => using(Git, (git) =>
       decide(files.read(at(here.folder, path)), (written) =>
         decide(kept.commit === undefined ? end(undefined) : git.textAt(here.folder, kept.commit, path), (atStart) =>
-          // A ruling on the branch's ticket, a yes or a no, names each line of its framework's part that changed while the session worked, by its identity, so that none is read as the user's answer whatever the user rules (REQ-FLOW-004, D230).
-          decide(changed.some((c) => c.path === path) ? foreignLines(here.folder, written ?? "", atStart ?? "", kept.own ?? []) : end([]), (foreign) => {
+          // A ruling on the branch's ticket, a yes or a no, names each line of its framework's part that changed while the session worked, by its identity, so that none is read as the user's answer whatever the user rules (REQ-FLOW-004, D230). The ticket changed on main, the branch it left, is not the branch's ticket (D257).
+          decide(changed.some((c) => c.path === path && c.on !== "main") ? foreignLines(here.folder, written ?? "", atStart ?? "", kept.own ?? []) : end([]), (foreign) => {
             const yes = says === "yes" ? yesOn(changed, now, here.ticket) : []
             const line: TicketLine = { line: "changed", says, vector: kept.vector, files: yes, ...(foreign.length === 0 ? {} : { foreign }) }
             return sequence(

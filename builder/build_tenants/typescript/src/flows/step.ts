@@ -323,7 +323,7 @@ const session = (on: On, v: Vector, kind: "work" | "evaluation", s: Snapshot, st
                       const wrote = v.evaluation?.verdict !== undefined && stampAfter !== undefined &&
                         (stampBefore === undefined || stampAfter.written !== stampBefore.written || stampAfter.node !== stampBefore.node)
                       const ran: Ran = changed.length > 0
-                        ? { changed: changedQuestion(v.name, changed, kept.stood), count: changed.length }
+                        ? { changed: changedQuestion(v.name, changed, kept.stood, ws.main), count: changed.length }
                         : ended.ended === "failed"
                         ? { failed: ended.why }
                         : { returned: true, wroteVerdict: wrote }

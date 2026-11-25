@@ -86,7 +86,7 @@ K1 to K4 are plain functions and are not part of C17.
 | L9 | A value of the clock enters only a bound, a `note`, a run's id, a ticket's name, the simplest ticket's `written` field and the time a `delivered` line of the ticket's checklist holds, which `show` gives (D35, D59, D204). The identities a record stands for are of the ticket without the framework's part, so that time reaches none of them. So it decides the order in which `take_up` takes tickets by name (H2), and reaches one content identity: that of the simplest ticket's text, which its name takes. It enters no other decision and no other identity. It is read by a plain call (section 1), in a flow or a service, and in no pure module | REQ-ALG-001 |
 | L10 | A session and a check command are effect terms. Beside the workspace after it, a session gives its outcome (C12) and what it printed, and a check gives its result. These enter only the step they are in: its decisions on that session or check, the log, and the files of what was printed and found. No value passes from one session to the next | REQ-FLOW-005, "nothing passes from one session to the next except the workspace" |
 | L11 | An effect term may be cut off after any effect. A run started on the workspace it left reaches the end the uncut term would have reached | REQ-FLOW-005, "the next attempt and the next run judge them as they stand"; scenarios S2 and S3 |
-| L12 | `trespass` returns each file git does not ignore whose identity differs between a session's start and when it is over, in the workspace's folder, but what the step writes (`writes`); where the identities of a commit stood in for missing ones, the commit the session started from or, where a later run does not know it, the commit the folder is on, nothing counts as what it writes, and it says that the identities were missing (D241, D246, D255): for a working session the nodes its vector writes, the top `.gitignore` and, for the first vector's, the triage and the term of its ticket; for an evaluating session its findings and its verdict. Of the branch's ticket each part is compared apart. What the framework wrote in that time is not returned, nor a file the user said yes to, at the identity it had at the yes. Where anything is returned, the step ends asking the user to rule (`session`, section 5): no verdict is read, no check is run, nothing is committed, and nothing is put back. So a step that goes on has changed nothing but what its step writes, or what the user said yes to (D226) | REQ-ALG-008; guard rail 2 |
+| L12 | `trespass` returns each file git does not ignore whose identity differs between a session's start and when it is over, in the workspace's folder, but what the step writes (`writes`); where the identities of a commit stood in for missing ones, the commit the session started from or, where a later run does not know it, the commit the folder is on, nothing counts as what it writes, and it says that the identities were missing (D241, D246, D255): for a working session the nodes its vector writes, the top `.gitignore` and, for the first vector's, the triage and the term of its ticket; for an evaluating session its findings and its verdict. Of the branch's ticket each part is compared apart. What the framework wrote in that time is not returned, nor a file the user said yes to, at the identity it had at the yes. It also returns, apart, each file of the folder that differs between the commit main, the branch the ticket left, was on at the session's start and the commit main is on now, none of them counted as what the step writes; where a commit's identities stood in, or the record names no commit of main, the commit where the ticket's branch and main last met stands in for main's (D257). Where anything is returned, the step ends asking the user to rule (`session`, section 5): no verdict is read, no check is run, nothing is committed, and nothing is put back. So a step that goes on has changed nothing but what its step writes, or what the user said yes to (D226) | REQ-ALG-008; guard rail 2 |
 
 ## 4. The business algorithms as pure terms
 
@@ -192,10 +192,10 @@ run'     = read the record in main's settings >> read what is running (D197)
                                                         → the commit the session started from stands in, as the record names it where it reads and git holds it, else the commit the folder is on, kept as that session's, with nothing counted as what its step writes (D241, D246, D255)
                             none, no run cut off        → the accepted limit: nothing to compare }
                           >> decide(a record is kept or stands in) {
-                            yes → compare >> decide(what differs, on which no yes was given) {
-                              files → note(user asked, how many) >> end waiting, with the question, which says first, where the commit stood in, that the identities are missing (D246)
+                            yes → compare, the folder and main as it is now, before main is taken in (D257) >> decide(what differs, on which no yes was given) {
+                              files → note(user asked, how many) >> end waiting, with the question, which says first, where the commit stood in, that the identities are missing (D246), and names the files changed on main apart (D257); nothing of main taken in
                               none  → nothing }
-                                  >> commit what the step writes and each file the user said yes to, as the step's result >> settle (D227, D241) }
+                                  >> commit what the step writes and each file of the folder the user said yes to, as the step's result, none of those changed on main >> settle (D227, D241, D257) }
                           >> commit what is still not committed, as the user's change by hand, completing a merge in progress where the folder is the repository's top, whosever it is (D47), and below the top only where it is the take-in's, leaving the user's own there as it is (D201, D240)
                              >> decide(unresolved, anywhere in the repository while the take-in's merge is in progress, else under the folder) {
                                files → decide(a ticket is active) {
@@ -296,19 +296,19 @@ session(k, v) = decide(a limit of the run is reached) { yes → commit, where a 
            >> write the brief >> decide(a working session bound to a stretch) { yes → add the binding to t's checklist >> commit (D204) }
            >> decide(a working session on the first entry to v) { yes → add `began` to t's checklist >> commit (D209) }
            >> note(session started) >> read, held by the run alone, the branches, tags and stash, and, inside a larger repository, what git lists outside the folder and the commit the folder is on (D228, D243)
-           >> take and keep the identities of the folder (D227)
+           >> take and keep the identities of the folder, with the commit main is on (D227, D257)
            >> session(k), the processes it knows to be of it ended at its end, and those it cannot place looked for (D213, D222, D223)
            >> keep what it printed, in a file of its own (D218)
            >> note(session processes ended, where it ended any)
            >> decide(settled: a signal received from the session's start, or the session not over) {
                 yes → go no further, leaving the hold, naming each process where the session is not over (D214, D221) }
            >> note(session returned or failed, with the cost and calls it printed, D91)
-           >> read them again, and name what differs, as changed while the session worked; and, inside a larger repository, each file outside the folder that differs between the commit the folder was on at the start and the one it is on now, as committed while the session worked, or that git cannot compare the two (D228, D243, D256)
+           >> read them again, and name what differs, as changed while the session worked, main among the branches, not said to hold no ticket where it changed a file of the folder (D257); and, inside a larger repository, each file outside the folder that differs between the commit the folder was on at the start and the one it is on now, as committed while the session worked, and, apart, each that differs between main's commit at the start and now, as committed on main, or that git cannot compare the two (D228, D243, D256, D257)
            >> decide(the folder is on the ticket's branch) { no → end stopped, naming the branch; nothing committed }
            >> read the record from the session's start (D245) >> decide(it is that session's, kept, and compares) {
                 no → the commit the session started from, which `note(session started)` named, stands in, kept as that session's, with nothing counted as what its step writes; where git does not hold it, the stand-in cannot be compared, and the flow fails, with nothing written (D246, D255) }
            >> decide(trespass, its outcome) {
-                files  → note(user asked, with how many files) >> end asks the user to rule; nothing committed, judged or read (D226)
+                files, in the folder or changed on main → note(user asked, with how many files) >> end asks the user to rule; nothing committed, judged or read, and nothing of main taken in (D226, D257)
                 none   → settle the identities kept (D227)
                 failed → commit >> end failed }
 
@@ -321,7 +321,7 @@ answer   = open >> read main >> decide(well_formed) { no → end refused }
                 decide(how the record from a session's start stands, as at the start of a run: `standing`) {
                   stands in → end refused, saying that a run asks on every file not committed; nothing is written (D246) }
                 >> decide(identities kept from a session's start, and a file differs on which no yes was given) {
-                  yes → add the user's ruling on what changed to the ticket, a yes with each file's identity now, a yes or a no with each line of the framework's part that changed while the session worked
+                  yes → add the user's ruling on what changed to the ticket, a yes with each file's identity now, and with each file changed on main, named apart, at the identity main gives it now (D257), a yes or a no with each line of the framework's part that changed while the session worked
                         >> note in the record the identity of the ruling's line and each file of a yes
                         >> note(answer written) >> commit that line alone >> end (D227, D230) }
                 >> read the ticket >> read identities, and those under the commit of the last delivery for the user's decision (D204)

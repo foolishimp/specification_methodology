@@ -15,6 +15,12 @@
  * the step writes, so each file that differs from that commit is returned; and
  * it says that the identities were missing (D241, D246, D255).
  *
+ * It also returns, apart, each file of the workspace's folder that differs
+ * between the commit main, the branch the ticket left, was on at the
+ * session's start and the commit main is on now, whatever the file: none of
+ * them counts as what the step writes; nor one the user said yes to, where
+ * main gives it now the identity it had at the yes (D257).
+ *
  * @uses C2 C1 C5 C6 H1
  * @is REQ-ALG-008
  */
@@ -39,11 +45,15 @@ export interface FrameworkPlaces {
   readonly lanes: readonly string[]
 }
 
-/** One file that changed while a session worked, by its path in the workspace. */
+/** One file that changed while a session worked, by its path in the workspace; `on` where it changed on main, the branch the ticket left, and not in the folder (D257). */
 export interface Changed {
   readonly path: string
   readonly how: "added" | "changed" | "removed"
+  readonly on?: "main"
 }
+
+/** The key a yes and a ruling give a file changed on main, before its path in the workspace: no key of a file of the folder begins so, nor one a ruling of an earlier release gave, which began `main:` or `checkout:` (REQ-FLOW-004, D257). */
+export const LEFT = "left:"
 
 export interface Session {
   readonly graph: WellFormed
@@ -64,8 +74,10 @@ export interface Session {
   readonly end: IdentityMap
   /** Files the framework itself wrote in that time, by path, with the identity it left (D227). */
   readonly framework?: IdentityMap
-  /** Files the user said yes to, by path, with the identity each had at the yes, where the ticket and the framework's record agree (REQ-FLOW-006). */
+  /** Files the user said yes to, by path, with the identity each had at the yes, where the ticket and the framework's record agree (REQ-FLOW-006); a file changed on main by `LEFT` and its path, with the identity main gave it. */
   readonly yes?: IdentityMap
+  /** The identity, by path in the workspace, of each file of the folder that differs between the commit main was on at the session's start, or the one that stands in for it, and the commit main is on now: in the first, and in the second (D257). */
+  readonly main?: { readonly start: IdentityMap; readonly end: IdentityMap }
 }
 
 /** The file at the top of the workspace's folder where what a build leaves is listed for git to ignore. A working session may write it (D99). */
@@ -106,9 +118,10 @@ const differing = (start: IdentityMap, end: IdentityMap): readonly Changed[] => 
   ]
 }
 
-/** What `trespass` returns: each file that changed, and whether the identities from the session's start were missing, so the commit's stood in (REQ-ALG-008). */
+/** What `trespass` returns: each file that changed in the folder, those changed on main apart, and whether the identities from the session's start were missing, so the commit's stood in (REQ-ALG-008). */
 export interface Trespassed {
   readonly files: readonly Changed[]
+  readonly main: readonly Changed[]
   readonly missing: boolean
 }
 
@@ -132,5 +145,9 @@ export function trespass(s: Session): Trespassed {
   const ticketPart = s.ticket === undefined ? [] : inFolder.filter((c) => c.path.startsWith(`${s.ticket}#`))
   const files = inFolder.filter((c) => s.ticket === undefined || !c.path.startsWith(`${s.ticket}#`))
   const ticket: readonly Changed[] = ticketPart.length === 0 || s.ticket === undefined ? [] : [{ path: s.ticket, how: "changed" }]
-  return { files: [...ticket, ...files], missing: s.stood === true }
+  // What main gained counts as no part of what the step writes, whatever the file; a yes counts at the identity main gave the file then (D257).
+  const main = s.main === undefined ? [] : differing(s.main.start, s.main.end)
+    .filter((c) => s.yes?.get(`${LEFT}${c.path}`) !== (s.main?.end.get(c.path) ?? ""))
+    .map((c): Changed => ({ ...c, on: "main" }))
+  return { files: [...ticket, ...files], main, missing: s.stood === true }
 }

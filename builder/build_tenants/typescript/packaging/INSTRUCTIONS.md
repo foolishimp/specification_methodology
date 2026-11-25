@@ -84,15 +84,17 @@ changes none of the repository's other branches.
   anywhere in it, inside the folder or outside, goes on that branch, and
   reaches main when the ticket is merged: the merge carries the branch's whole
   tree. Main that moved outside the folder is taken into the ticket's branch
-  too.
+  too; what main gained in the folder while a session worked is put to you
+  first, as "What changed while a session worked" says.
 - A session's git commands act on the whole repository, as yours do: a
   session that commits with `git add -A` commits what you have not committed
   outside the folder. After each session the run names each file outside the
   folder that was committed while it worked, whether by the session or by
   you, and says that the ticket's merge takes it into the branch the ticket
-  left. When the ticket is merged, the words that say it is done name each
-  file outside the folder the merge took into that branch. Neither holds the
-  ticket, and you are asked nothing on them.
+  left; and, apart, each file outside the folder committed on that branch
+  while it worked. When the ticket is merged, the words that say it is done
+  name each file outside the folder the merge took into that branch. None of
+  them holds the ticket, and you are asked nothing on them.
 - Two products in one repository share that one checked-out branch: while the
   repository is on a ticket's branch of one, a run of the other is refused,
   naming that branch, until the repository is back on a branch of its own.
@@ -216,7 +218,10 @@ The cost of one folder: while a ticket is active, the folder is on its branch.
 What you change by hand there, and commit, is on the ticket's branch and
 reaches main when the ticket is merged. To change main itself, put the folder
 on main (`git switch main`), commit, and put it back (`git switch
-stdo/<ticket>`): the next run takes main in. While the folder is on another
+stdo/<ticket>`): the next run takes main in. Done while a session
+works, or while your ruling on what changed is awaited, each file of
+the folder your commit changes is put to you first, and main is taken
+in after your yes. While the folder is on another
 branch, a run, an answer, `ticket` and `record-release` are refused, naming
 both branches; `show` still answers and says so. A run on a folder on no
 branch, or on a ticket's branch with no ticket active, is refused.
@@ -256,6 +261,38 @@ put back what is not to stand. The framework puts nothing back in either case.
 The next run compares again and asks again while a file differs that you gave
 no yes to, or that changed after your yes.
 
+The comparison does not reach three cases, which are limits of this release:
+
+- a folder in the workspace that is a git repository of its own, as `git
+  clone` or `git init` there leaves: none of its files is compared or asked
+  about, and the framework commits a pointer to its commit, which a clone of
+  the product cannot follow;
+- a file that a session takes out of git's index and has git ignore: it is
+  removed from the ticket's branch, and so from main, with no question, and
+  stays in the folder;
+- a change of a file's mode alone: it is committed with no question.
+
+The run also compares main, the branch the ticket left, as it is now with the
+commit it was on when the session started. Each file of the workspace's folder
+that differs there, by a commit of the session's or of yours, is put to you in
+the same question, named apart from the files that differ in the folder, as
+changed on main, by its path from the workspace's folder and whether it was
+added, changed or removed there. None of them counts as what the step writes:
+the step's own work, committed on main, is asked about too. Until you have
+said yes to each, as main then holds it, nothing of main is taken into the
+ticket's branch, and nothing of the step is judged or committed. A yes: main
+stands as it then is, and the run takes it into the ticket's branch; the
+framework commits none of those files with the step, and whatever rests on
+them is judged or accepted again. A no: put main back, to the commit it was on
+or by a commit on main that undoes the change, such as `git revert` gives; the
+framework puts nothing back and takes nothing of main in, and the next run,
+finding nothing that differs there, goes on. Where main moves again and a file
+there differs from what you said yes to, you are asked again. A move of main
+that changes no file is named, as below, and asks nothing. What main gains
+while no session's identities are kept, as between two runs when no ruling is
+awaited, a commit of yours on main or an edit, a withdrawal or a putting back
+of a ticket there among it, the next run takes in with no question.
+
 What you change by hand in the folder and leave uncommitted, a run commits as
 your change, on the branch the folder is on, when it starts. Where the
 identities from a session's start are kept, it compares first, and commits
@@ -287,18 +324,27 @@ asks. The run that started the session knows that commit; a later run reads
 it from the record kept at the session's start. This has a limit,
 which is accepted: where that record is gone, cannot be read or names a
 commit git no longer holds, the commit the folder is on stands in instead,
-only each file not committed is put to you, and what a session committed of
-its own is not asked about. Where both the hold and the identities are
-removed from git's directory before a run starts, that run cannot know that a
-session worked, and commits what is not committed as your change by hand.
+each file not committed in the folder is put to you, and what a session
+committed of its own on the ticket's branch is not asked about. Wherever a
+commit stands in for the identities, in either way, or where the record
+names no commit of main, as a record an earlier release wrote names none, the
+commit where the ticket's branch and main last met stands in for the commit
+main was on: each file of the folder that main holds otherwise than that
+commit is put to you, named apart as changed on main, before main is taken
+in, so what a session committed of its own on main is asked about too. Where
+both the hold and the identities are removed from git's directory before a
+run starts, that run cannot know that a session worked, and commits what is
+not committed as your change by hand.
 
 The run also notes the repository's branches, tags and stash, but the
 ticket's own branch, before and after each session; and, inside a larger
 repository, what git lists as changed or untracked outside the workspace's
 folder. What differs it names as changed while the session worked, at most 20
-for each session, with how many there are; it holds no ticket. After a run
-cut off while its session worked, the next run says it cannot tell what
-changed among them.
+for each session, with how many there are. Main is named among them as any
+other branch. None of it holds the ticket, save main where it changed a file
+of the folder: each such file is put to you, as above, and the run's words
+then say so of main. After a run cut off while its session worked, the next
+run says it cannot tell what changed among them.
 
 Inside a larger repository, a session's git commands act on the whole
 repository, so a session that commits with `git add -A` commits what you have
@@ -309,9 +355,14 @@ committed while the session worked, at most 20 with how many there are, and
 says that the ticket's merge takes what was committed there into the branch
 the ticket left; where git cannot compare the two commits, it says it cannot
 tell what was committed there. A file you only commit while a session works
-is named so. When the ticket is merged, the words that say it is done name
-each file outside the folder the merge took in, at most 20 with how many
-there are.
+is named so. Apart again, it names each file outside the folder that differs
+between the commit main was on when the session started and the one main is
+on when it is over, as committed on main while the session worked, by whether
+it was added, changed or removed, at most 20 with how many there are; nothing
+is asked on them, and none of them holds the ticket; where git cannot compare
+main's two commits, it says it cannot tell what was committed on main there.
+When the ticket is merged, the words that say it is done name each file
+outside the folder the merge took in, at most 20 with how many there are.
 
 ## Answer a question
 
@@ -414,7 +465,11 @@ read as it stands.
   stdo/<ticket>`, and start a run again.
 
 A file that changed while a session worked, outside what its step writes,
-does not stop a run: the run waits for your ruling on it, as above.
+does not stop a run: the run waits for your ruling on it, as above. One case
+does: a symbolic link to a folder, or one whose target is not there, that
+appears while a session works stops the run with git's own words, and each
+run and answer after it is refused until you remove the link or have git
+ignore it.
 - git could not merge a file: resolve it where the run says, commit there,
   and start a run again.
 
@@ -425,7 +480,10 @@ of them to main with git. To change what you asked, edit the ticket on main; to 
 steps, edit them in the ticket's file that the question names. Either change
 is yours, and you are asked to confirm the whole ticket again. Where the
 ticket no longer passes the induction's checks, its steps among them, the
-induction runs again first, and the question says so.
+induction runs again first, and the question says so. A withdrawal, a putting
+back or an edit on main made while a session works, or while your ruling on
+what changed is awaited, is put to you first, as any file main gains then;
+after your yes main is taken in, and what this section says of it holds.
 
 ## The settings
 

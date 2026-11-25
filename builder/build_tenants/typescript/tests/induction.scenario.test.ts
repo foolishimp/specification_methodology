@@ -658,8 +658,8 @@ describe("REQ-FLOW-004, D165: the stretch is bound before its session starts and
     expect(sessionsIn(afterKill.log)).toEqual([])
   })
 
-  // K1 as the review gives it: the user adds the sentence on main while the killed session's work is not committed, in a working tree of their own (D239).
-  it("K1, D174, the user's sentence added on main while the killed session's work is not committed: the next run takes it in and inducts the whole ticket, bound to no stretch, keeps the sentence, and asks the user", async () => {
+  // K1 as the review gives it: the user adds the sentence on main while the killed session's work is not committed, in a working tree of their own (D239). The identities from that session's start are still kept, so the edit is put to the user first (REQ-FLOW-004, "Where the user puts a ticket back, withdraws it or edits it on main while a session's identities are kept"; D257).
+  it("K1, D174, REQ-FLOW-004, the user's sentence added on main while the killed session's work is not committed: the next run waits for the user's ruling, naming the ticket as changed on main, and takes nothing in; after the yes, the next run takes it in and inducts the whole ticket, bound to no stretch, keeps the sentence, and asks the user", async () => {
     const ws = new Workspace(program())
     const { ticket } = await toInductionEntry(ws)
     const path = ws.path(".ai-workspace", "tickets", "active", `${ticket}.md`)
@@ -676,8 +676,15 @@ describe("REQ-FLOW-004, D165: the stretch is bound before its session starts and
     ws.git(["-C", own, "commit", "-qam", "the user's sentence"])
     ws.git(["worktree", "remove", own])
     const from = ws.log().length
+    const ruling = await ws.run(NESTED_FIXTURES(CHOSEN, TRIAGE))
+    expect(ruling.code, ruling.out).toBe(0)
+    expect(ruling.out).toContain("cannot tell what changed then among the repository's branches, tags and stash")
+    expect(ruling.out).toContain("waits for your ruling")
+    expect(ruling.out).toContain(`- .ai-workspace/tickets/active/${ticket}.md (changed on main)`)
+    expect(await ws.gitSays(["merge-base", "--is-ancestor", "main", `stdo/${ticket}`])).not.toBe(0)
+    expect(readFileSync(path, "utf8")).not.toContain(SENTENCE)
+    await ws.answer("yes")
     const said = await ws.run(NESTED_FIXTURES(CHOSEN, TRIAGE))
-    expect(said.out).toContain("cannot tell what changed then among the repository's branches, tags and stash")
     expect(sessionsIn(ws.log().slice(from))).toEqual(["induct-ticket work"])
     expect(readFileSync(ws.path(".stdo-builder", "local", "briefs", "induct-ticket.work.md"), "utf8")).not.toContain("- stretch:")
     expect(readFileSync(path, "utf8")).toContain(SENTENCE)

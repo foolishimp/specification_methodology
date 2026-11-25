@@ -604,6 +604,39 @@ export const committedOutside = (top: string, within: string, from: string, to: 
     })
   )
 
+/** One file that differs between two commits, by path from the repository's top: what happened to it, and the identity each commit gives it, empty where it holds none (D257). */
+export interface Differs {
+  readonly path: string
+  readonly how: Happened
+  readonly from: string
+  readonly to: string
+}
+
+/** The identity git gives a file a commit does not hold. */
+const NO_FILE = /^0+$/
+
+/**
+ * Each file that differs between the commits `from` and `to`, anywhere in the
+ * repository, by path from its top, with what happened to it and the identity
+ * each commit gives it: one `diff-tree` of the whole tree, which compares the
+ * identities git holds and reads no file's content; with no renames found,
+ * and each identity whole (D257).
+ */
+export const differsBetween = (top: string, from: string, to: string): Effect.Effect<readonly Differs[], LineRefused, Spawner> =>
+  must(top, ["diff-tree", "-r", "-z", "--no-renames", "--no-abbrev", from, to]).pipe(
+    Effect.map((out) => {
+      const fields = parts(out)
+      const found = new Map<string, Differs>()
+      for (let i = 0; i + 1 < fields.length; i += 2) {
+        // `:<mode> <mode> <identity> <identity> <status>`, then the path.
+        const [, , a = "", b = "", status = ""] = (fields[i] ?? "").split(" ")
+        const path = fields[i + 1] ?? ""
+        found.set(path, { path, how: status.startsWith("A") ? "added" : status.startsWith("D") ? "removed" : "changed", from: NO_FILE.test(a) ? "" : a, to: NO_FILE.test(b) ? "" : b })
+      }
+      return byName(found.keys()).flatMap((p) => found.get(p) ?? [])
+    })
+  )
+
 /** Of the paths given, by path from the repository's top, those the commit holds: one `ls-tree` for each group of paths, which reads no file. */
 export const heldBy = (top: string, commit: string, paths: readonly string[]): Effect.Effect<ReadonlySet<string>, LineRefused, Spawner> =>
   Effect.forEach(inGroups(paths), (group) => must(top, ["ls-tree", "-r", "-z", "--full-tree", "--name-only", commit, "--", ...group])).pipe(

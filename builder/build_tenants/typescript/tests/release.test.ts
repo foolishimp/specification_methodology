@@ -137,6 +137,41 @@ describe("REQ-INTERFACE-003 the product is installed from a release, with instru
     for (const command of ["setup", "ticket", "run", "answer", "show", "registry", "record-release"]) expect(instructions, command).toContain(`stdo-builder ${command} <workspace>`)
   })
 
+  it("where the instructions say what changed while a session worked and what a run notes among the branches, they say what main gains while a session's identities are kept, what a yes and a no mean for it, what is named outside the folder, what is taken in with no question, which commit stands in for main's wherever a commit stands in, and the limits of the comparison (ticket 261125-083337-0fdf)", () => {
+    const said = instructions.replace(/\s+/g, " ")
+    for (const words of [
+      // Each file of the folder main gained, put to the user, named apart as changed on main, and nothing of main taken in before the yes.
+      "Each file of the workspace's folder that differs there, by a commit of the session's or of yours, is put to you in the same question, named apart from the files that differ in the folder, as changed on main",
+      "Until you have said yes to each, as main then holds it, nothing of main is taken into the ticket's branch",
+      // What a yes and a no mean for those files.
+      "A yes: main stands as it then is, and the run takes it into the ticket's branch; the framework commits none of those files with the step",
+      "A no: put main back, to the commit it was on or by a commit on main that undoes the change",
+      // Inside a larger repository, a file outside the folder committed on main is named, and nothing is asked on it.
+      "as committed on main while the session worked, by whether it was added, changed or removed, at most 20 with how many there are; nothing is asked on them, and none of them holds the ticket",
+      // Where a commit stands in, in either way, the commit where the ticket's branch and main last met stands in for main's (REQ-ALG-008).
+      "Wherever a commit stands in for the identities, in either way, or where the record names no commit of main, as a record an earlier release wrote names none, the commit where the ticket's branch and main last met stands in for the commit main was on: each file of the folder that main holds otherwise than that commit is put to you, named apart as changed on main, before main is taken in, so what a session committed of its own on main is asked about too",
+      // The accepted limit, where the commit the folder is on stands in, reaches the ticket's branch alone.
+      "the commit the folder is on stands in instead, each file not committed in the folder is put to you, and what a session committed of its own on the ticket's branch is not asked about",
+      // What main gains while no identities are kept is taken in with no question.
+      "What main gains while no session's identities are kept, as between two runs when no ruling is awaited",
+      "the next run takes in with no question",
+      // Among the branches, main no longer said to hold no ticket where it changed a file of the folder.
+      "None of it holds the ticket, save main where it changed a file of the folder",
+      // The three cases the comparison does not reach.
+      "a folder in the workspace that is a git repository of its own, as `git clone` or `git init` there leaves: none of its files is compared or asked about, and the framework commits a pointer to its commit, which a clone of the product cannot follow",
+      "a file that a session takes out of git's index and has git ignore: it is removed from the ticket's branch, and so from main, with no question, and stays in the folder",
+      "a change of a file's mode alone: it is committed with no question",
+      // The case that stops a run.
+      "a symbolic link to a folder, or one whose target is not there, that appears while a session works stops the run with git's own words, and each run and answer after it is refused until you remove the link or have git ignore it"
+    ]) expect(said, words).toContain(words)
+    // Nothing it says contradicts it: a commit on main while the folder is put on main is put to the user first while a session works.
+    expect(said).toContain("Done while a session works, or while your ruling on what changed is awaited, each file of the folder your commit changes is put to you first, and main is taken in after your yes.")
+    expect(said).not.toContain("with how many there are; it holds no ticket.")
+    // Nor does the limit say that only the files not committed are put to the user, or that nothing a session committed is asked about.
+    expect(said).not.toContain("only each file not committed is put to you")
+    expect(said).not.toContain("what a session committed of its own is not asked about")
+  })
+
   it("the instructions and the guide assume no knowledge of the framework's source", () => {
     for (const word of SOURCE_WORDS) {
       expect(instructions, word).not.toContain(word)

@@ -389,7 +389,7 @@ From: product definition, "Change" and the term "Ticket"; intent, guard rails
 tickets 261123-100659-a0d5, 261124-001024-40f8, 261124-091541-a64b,
 261124-220448-c7ab and 261125-043021-2fed.
 
-### REQ-ALG-008 `trespass : {what the step writes, the identities taken at the session's start, the workspace as it is} → files, each added, changed or removed, and whether the identities were missing`
+### REQ-ALG-008 `trespass : {what the step writes, the identities taken at the session's start, the workspace as it is, main} → files, each added, changed or removed, those changed on main apart, and whether the identities were missing`
 
 What a step writes is what its session's packet names it may write
 (REQ-ALG-007): for a working session, the assets of its vector and the
@@ -408,9 +408,19 @@ is there both times. Of the branch's ticket it compares each part apart. What
 the framework itself writes is not returned, a ticket the user writes with
 the product's command among it.
 
+It also returns, apart, each file of the workspace's folder that differs
+between the commit main was on at the session's start and the commit main is
+on now, by its path in the workspace: added where main holds it now and did
+not then, removed where main held it then and does not now, and changed where
+main holds it both times and not as it was. Main is the branch the ticket
+left (REQ-FLOW-001). Git gives what differs from the two commits and the
+paths, and no content is read. None of these counts as what the step writes,
+whatever the file: the step's own work, committed on main, is returned too.
+
 The framework keeps the identities taken at a session's start, with the name
-of the commit the folder was on then, as the record of that start among its
-own files, in git's own directory for the workspace's folder (REQ-FLOW-001),
+of the commit the folder was on then and the name of the commit main was on
+then, as the record of that start among its own files, in git's own
+directory for the workspace's folder (REQ-FLOW-001),
 as identities and never as content, from the session's
 start until the result of its step is committed (REQ-FLOW-003, step 1, and
 REQ-FLOW-005, step 7), or the next session of that step takes its own. Where
@@ -427,22 +437,31 @@ commit it names. Where neither holds, which is a later run or an answer where
 that record is gone, cannot be read or names a commit git does not hold, the
 identities of the commit the folder is on stand in, in the same way, and each
 file not committed is returned: what a session committed of its own is then
-not returned. That is an accepted limit. A yes of the user
+not returned. That is an accepted limit. Where the
+identities of a commit stand in, in either way, or the record names no commit
+of main, as a record an earlier build wrote names none, the commit where the
+ticket's branch and main last met stands in for the commit main was on at the
+session's start: each file of the folder that main holds otherwise than that
+commit is returned, apart. A yes of the user
 on what changed (REQ-FLOW-006) counts for a file only where the ticket holds
 the line of that ruling, naming the file with the identity it has now, and
-the framework's own record agrees.
+the framework's own record agrees; for a file changed on main, the line names
+it apart from a file of the folder (REQ-FLOW-004), with the identity main
+gives it now.
 
 Laws:
 
-- It reads the workspace as it is now. The identities kept from a session's
-  start say only what it was then. Where they are missing, the framework
-  cannot tell what the session changed, so it asks: it never goes on without
-  the user's ruling (REQ-FLOW-005).
+- It reads the workspace and main as they are now. The identities kept from
+  a session's start say only what they were then. Where they are missing,
+  the framework cannot tell what the session changed, so it asks: it never
+  goes on without the user's ruling (REQ-FLOW-005).
 - Only what differs when the session is over counts. What a session does and
   undoes inside its time, with git or without, is its own affair, and so are
-  its own commits of its step's work on the ticket's branch.
+  its own commits of its step's work on the ticket's branch. A commit on main
+  is not: each file of the folder it changes is returned (above).
 - The framework cannot tell who changed a file. A change the user makes while
-  a session works is returned as well, and named as REQ-FLOW-006 says.
+  a session works, in the folder or by a commit on main, is returned as well,
+  and named as REQ-FLOW-006 says.
 - It freezes nothing and puts nothing back: the user may work in the folder
   while a session works.
 - A file git ignores is not compared, the framework's own files among them.
@@ -496,10 +515,19 @@ Acceptance:
 - A working session commits a file its step does not write, and the record
   of its start is then removed from git's own directory: the run that started
   it still asks, naming the file.
+- A working session sets the command of a check in the graph to `true`, adds
+  a line to `AGENTS.md` and writes a file of its own, commits the three on
+  main, puts the folder back on the ticket's branch and returns. The run ends
+  waiting for the user's ruling and names the three as changed on main. The
+  ticket's branch holds none of them, and no commit the framework made holds
+  them. After the user's yes, the next run takes main in; the ticket holds
+  one ruling on what changed, which names the three; and what rests on them
+  is judged or asked again.
 
 From: product definition, "neither writes the other's"; intent, guard rails
 1, 2, 3, 5 and 7 and outcome 2; the user, in tickets 261124-001024-40f8,
-261124-091541-a64b, 261124-190535-753f and 261125-014851-46cb.
+261124-091541-a64b, 261124-190535-753f, 261125-014851-46cb and
+261125-083337-0fdf.
 
 ### REQ-ALG-009 `progress : {what the checks found after the last working session of the attempt, what they find after this one} → yes or no`
 
@@ -573,9 +601,9 @@ In the graph's own names:
   inducted; held up, with the vector, the checks that said no and where what
   they found is kept; in build, with the vector of the last step; to be
   merged. The first is read, where no run holds the ticket, from the
-  identities kept from the session's start and the workspace as it is
-  (REQ-ALG-008). The next two are read from
-  the ticket: a vector's work that its
+  identities kept from the session's start and the workspace and main as
+  they are (REQ-ALG-008), with the files changed on main named apart. The
+  next two are read from the ticket: a vector's work that its
   checklist shows delivered for the user's decision, with no answer of the
   user after it, and whether a confirmation in it stands (REQ-ALG-004). The
   rest are read from the event log: how the last run on the ticket ended, and
@@ -633,7 +661,8 @@ Acceptance:
   count of lines.
 - A run ends waiting for the user's ruling on what changed while a session
   worked: it gives that the ticket waits on that ruling, and the same
-  question, file by file.
+  question, file by file, the files changed on main named apart as the
+  question names them.
 - After it answers, every file of the workspace, git's index and git's store
   are as they were before it was asked.
 - A ticket is active and the folder is on another branch: it answers, names
@@ -642,8 +671,8 @@ Acceptance:
 
 From: product definition, "Show" and "What happened is recovered from these
 three"; intent, outcome 5; the user, in tickets 261122-232152-1198,
-261123-001543-eae1, 261123-021212-4e94, 261124-001024-40f8 and
-261124-091541-a64b.
+261123-001543-eae1, 261123-021212-4e94, 261124-001024-40f8,
+261124-091541-a64b and 261125-083337-0fdf.
 
 ### REQ-ALG-013 `collides : {branch, main, graph} → assets`
 

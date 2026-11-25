@@ -28,6 +28,7 @@ export type Merged = Lines.Merged
 export type Committed = Lines.Committed
 export type Switched = Lines.Switched
 export type Happened = Lines.Happened
+export type Differs = Lines.Differs
 
 export class Git extends Context.Service<Git, {
   /** The identity of a whole folder, of each file and folder at `places` and of the folder beside the places `apart`, from git's index of identities at `index`, which follows what changed; `fresh` where there is none there yet (C1). */
@@ -46,6 +47,8 @@ export class Git extends Context.Service<Git, {
   readonly heldBy: (top: string, commit: string, paths: readonly string[]) => Effect.Effect<ReadonlySet<string>, GitRefused>
   /** Each file outside `within` that differs between two commits, by path from the repository's top, with what happened to it; no content read (C13, D256). */
   readonly committedOutside: (top: string, within: string, from: string, to: string) => Effect.Effect<readonly (readonly [string, Lines.Happened])[], GitRefused>
+  /** Each file anywhere in the repository that differs between two commits, by path from its top, with what happened to it and the identity each commit gives it; no content read (C13, D257). */
+  readonly differsBetween: (top: string, from: string, to: string) => Effect.Effect<readonly Lines.Differs[], GitRefused>
   /** The files git holds in the folder or does not ignore there. */
   readonly files: (folder: string) => Effect.Effect<readonly string[], GitRefused>
   readonly identityOfText: (folder: string, text: string) => Effect.Effect<string, GitRefused>
@@ -116,6 +119,7 @@ export const gitLive: Layer.Layer<Git, never, ChildProcessSpawner.ChildProcessSp
       folderTreeAt: (folder, commit) => lift(folderTreeAt(folder, commit)),
       heldBy: (top, commit, paths) => lift(Lines.heldBy(top, commit, paths)),
       committedOutside: (top, within, from, to) => lift(Lines.committedOutside(top, within, from, to)),
+      differsBetween: (top, from, to) => lift(Lines.differsBetween(top, from, to)),
       refs: (folder) => lift(Lines.refs(folder)),
       outside: (top, within) => lift(Lines.outside(top, within)),
       identityOfText: (folder, text) => lift(identityOfText(folder, text)),

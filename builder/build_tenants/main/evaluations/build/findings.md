@@ -1,186 +1,139 @@
-# Findings: judge-build on ticket 261125-043021-2fed
+# Findings: judge-build on ticket 261125-083337-0fdf
 
-Verdict: **yes**. I judged the design, tests and code against the
-requirements as they now stand. They are what the six results say they must
-be, and the ticket's work requires every line the branch changed.
+Verdict: **yes**. The last round said no on B1 and asked for B2 to B4 to be
+repaired with it. Each is repaired, and each repair meets the requirement it
+serves. Nothing else changed since that round. The rest of the branch is still
+what the results require.
 
 Paths are from `build_tenants/typescript/` unless they start with
 `specification/`.
 
 ## What was judged, and against what
 
-- **Subject.** The lines the branch changed from main's 7342276, whose
-  design, tests, `src` and `packaging` trees are the ones last said yes to.
-  That is 14 files changed and not committed, and
-  `tests/committed_outside.scenario.test.ts`, which is new. `scripts/` is
-  unchanged.
-- **Against.**
-  - `specification/requirements` as accepted at c1ef68b. That acceptance
-    changed REQ-FLOW-001, REQ-FLOW-003 ending 1, REQ-FLOW-005 step 3,
-    REQ-FLOW-008 step 2 and its laws, REQ-PARAM-001, REQ-ALG-007,
-    REQ-INTERFACE-003 and S13.
-  - The ticket's items, scope and rulings, and the packet's rules.
+- **Subject.** The lines the branch changed from main's 015a0bc, 19 files in
+  all. Fourteen are as the last round judged them at f05f591. Five have
+  changed since and are not committed: `design/DECISIONS.md`,
+  `packaging/INSTRUCTIONS.md`, `tests/changed_on_main.scenario.test.ts`,
+  `tests/changed_refs.scenario.test.ts` and `tests/release.test.ts`. No file
+  is outside git, and `scripts/` is unchanged.
+- **Against.** `specification/requirements` as the user said yes to it at
+  63e50f0, unchanged since; the ticket's items 1 to 11, its scope and "What
+  stands"; the packet's rules. I used the last findings only to find what was
+  repaired. I tested each repair against the requirements, not against the
+  findings' suggested fix.
 - **Not read:** the method, the installation, the graph, the registry, the
   settings, the event log, what sessions printed, the working packets and
   what the checks found.
+- **Not run:** the new tests against the code before this ticket. D257 says
+  that those which ask fail there. My support for that comes from reading the
+  old code: its `compare` compared the folder alone, and each run's start
+  then took main in.
 
 ## Checks of form
 
-- **Naming.** I ran the three naming checks with a script of my own, built
-  from the declared pattern. Sections that say `Deferred`, and the HELLO
-  family, are left out. The design, the tests and the code each name every
-  stated requirement that is not deferred, and none that is not stated. This
-  is a check of form only.
+- **Naming.** This is an inline script built from the declared pattern. It
+  leaves out the sections that say `Deferred` (REQ-ALG-013, REQ-FLOW-009,
+  REQ-INTERFACE-001, REQ-INTERFACE-002, REQ-VERIFY-002, REQ-VERIFY-003) and
+  the HELLO family. Design, tests and code each name every stated requirement
+  not deferred, and none not stated. Each also names the two that are only
+  partly deferred, REQ-INTERFACE-001 and REQ-INTERFACE-002.
 - **The tests.** `sh build_tenants/typescript/tests/run.sh`, run in this
-  folder, exited 0 after 615 s:
-  - the typecheck passed;
-  - 70 files, 882 tests passed;
-  - the release cuts passed: 8 files, 108 tests;
-  - the scale test passed;
-  - compliance found no break.
+  folder, exited 0 after 632 s:
+  - typecheck;
+  - 72 files with 909 tests, against 907 last round (the two new tests are
+    additions);
+  - the release cuts, 8 files with 109 tests;
+  - the scale test, 2 tests;
+  - compliance, 147 modules, no break.
 
-  All 78 test files ran, the new one among them. The run left git's status,
-  refs, stash and working trees as they were.
+  The changed test files skip no test and focus on none, and `trespass.json`
+  adds no skip. The run left these as they were: the status, the refs, the
+  stash, the working trees, `dist/`, the folder and the five uncommitted
+  files. The one "Updated 1 path from the index" in the output comes from
+  `one_log`'s checkout in its temporary workspace.
 
-## Meaning, by the ticket's items
+## Judged on meaning
 
-1. **After a session (REQ-FLOW-001, REQ-FLOW-005 step 3, REQ-PARAM-001).**
-   - **Code.**
-     - `noteNow` compares the commit the folder was on at the session's start
-       with the one it is on after (`src/flows/changed.ts:411-416`, `:433-436`).
-     - The comparison is one `diff-tree --no-renames --name-status`
-       (`src/kit/three_way_merge.ts:592-605`). It reads trees and no file.
-     - `notedWords` (`src/flows/changed.ts:480-496`) gives a sentence of its
-       own. It names each file as added, changed or removed, and says the
-       three things the requirement asks: it may have been the session or the
-       user, none of it holds the ticket, and the merge takes it into the
-       branch the ticket left.
-     - Where either commit is not known, or git refuses, the sentence says
-       instead that the run cannot tell.
-     - At most 20 are named, counted apart from what changed.
-     - A file the user only commits is now named as committed, and not among
-       what changed.
-   - **Tests.**
-     - `tests/committed_outside.scenario.test.ts:142-184` covers five cases:
-       - the measured case, a session that gives `git add -A` and
-         `git commit`;
-       - a session that writes `apps/made.txt` outside the folder and commits
-         it, named as added;
-       - no commit outside the folder, and so no sentence;
-       - a branch with no commit, where the run says it cannot tell;
-       - 25 files committed, of which 20 are named, with how many there are,
-         apart from the tag.
-     - `tests/changed_refs.scenario.test.ts:194-203` covers the law S13
-       changes.
-2. **At the merge (REQ-FLOW-003 ending 1, REQ-FLOW-008 step 2).**
-   - **Code.**
-     - `mergeIntoMain` reads main's tip after the ticket moves to the done
-       lane and before `mergeInto`.
-     - It compares that tip with the merge's commit
-       (`src/flows/merge.ts:157-175`), and not with the sessions' notes.
-     - `endingWords` (`src/library/library.ts:214-223`) adds one line. It adds
-       none where nothing was taken in, or at the top of a repository.
-   - **Tests.**
-     - `tests/committed_outside.scenario.test.ts:186-212` covers three cases:
-       - the files the sessions committed, and `w.txt`, which the user
-         committed between two runs with no session at work;
-       - a ticket that committed nothing outside the folder, which names none;
-       - a product at the top of a repository, whose words are as they were.
-     - `tests/changed_refs.scenario.test.ts:223-233` covers the merge in S13.
-3. **The packet (REQ-ALG-007).**
-   - **Code.** `Basis.inside` is set where the folder lies below the top
-     (`src/flows/step.ts:241`). It adds the one sentence under Actor And
-     Authority (`src/algorithms/brief.ts:455-457`, `:476`, `:504`). Every
-     working packet holds it, the induction's among them, and so does every
-     evaluating packet.
-   - **Tests.** `tests/cases/brief.json`, acceptance 13, and
-     `tests/committed_outside.scenario.test.ts:214-222`. Each checks a packet
-     inside a larger repository and one at the top.
-4. **The instructions (REQ-INTERFACE-003).** `packaging/INSTRUCTIONS.md`
-   says all three things in both places the requirement names:
-   - `:88-95`, under "Inside a larger git repository";
-   - `:303-314`, after what a run notes.
+- **B1 is repaired.** `packaging/INSTRUCTIONS.md:324-334` now says two things.
+  - Under the accepted limit, each file not committed in the folder is put to
+    the user. Only what a session committed on the ticket's branch goes
+    unasked.
+  - Wherever a commit stands in, in either way, or the record names no commit
+    of main, the commit where the ticket's branch and main last met stands in
+    for main's. Each file of the folder that main holds otherwise is put to
+    the user, named apart.
 
-   `INSTALL.md` does not speak of a larger repository. `GETTING_STARTED.md`
-   is unchanged: its run commits nothing outside the folder, so its done line
-   is still printed. The cuts that walk it passed.
-5. **What stands.**
-   - The run asks no ruling on a committed file, and a test asserts it.
-   - Trespass, `show` and the event log are unchanged.
-   - The note stays in the run's memory.
-   - The framework's own commits are unchanged.
+  Tested against REQ-ALG-008 (`specification/requirements/ALGORITHMS.md:436-445`)
+  and against `mainSince` (`src/flows/changed.ts:269-283`). Tested also against
+  REQ-INTERFACE-003. Its unchanged sentence at
+  `specification/requirements/INTERFACE.md:141-146` asks the page to state the
+  limit as "what a session committed of its own is not asked about". In that
+  case the session's commits on main are asked about. So the page's qualifier
+  "on the ticket's branch" is what the newer sentence at :126-127 requires:
+  "Nothing else they say contradicts this". `tests/release.test.ts:140-173`
+  reads both sentences, and that the clause without the qualifier is absent.
+- **B2 is repaired.** `tests/changed_refs.scenario.test.ts:208-217` reads, in
+  the run's words after the session, the sentence about `a.txt`. The user
+  committed that file on main outside the folder while the session worked
+  (:100-105). The sentence names it as committed on main, by what happened to
+  it, says nothing is asked on it, and the question does not name it. Tested
+  against REQ-FLOW-001 (`specification/requirements/FLOWS.md:169-175`) and
+  REQ-PARAM-001.
+- **B3 is repaired.** `tests/changed_on_main.scenario.test.ts:260-281` and
+  :450-465 test this through the product.
+  - An induction session writes two files of the folder and the user says yes.
+  - The test then gives the ruling's line and the framework's record an
+    earlier release's names, `checkout:one.md` and `main:two.md`, by hand,
+    standing in for an earlier release's data.
+  - The next run asks nothing, and commits both files as the step's result.
 
-**S13.**
-- `changed_refs` asserts the new end: `d.txt` is named as committed and as
-  taken in, and main holds it as the user committed it.
-- `setup_inside_repository` asserts the files committed on the ticket's branch
-  are named, and the one main held already is not.
+  The reading is still the product's. Were either prefix misread, `keyOf` and
+  `yesCounted` would not count that yes, so the run would ask again. And
+  `resultPaths` would not give the file's path, so the file would not be
+  committed as the step's result. Tested against REQ-FLOW-004
+  (`specification/requirements/FLOWS.md:572-580`).
+- **B4 is repaired.** In `design/DECISIONS.md`:
+  - :652, D240's bullet. The run after the kill waits for the ruling and
+    takes nothing in, and takes main's ticket in after the yes.
+  - :653, D241 points to D257.
+  - :656-657. Each file of the folder said yes to is committed with the step.
+    A file changed on main is named `left:<path>`.
+  - :750, D257's tests name K1 and the S13 amendment.
 
-**Design.**
-- D256 (`design/DECISIONS.md:721-733`) names each changed requirement. It
-  says how each is met: the comparison, after a session, at the merge, the
-  bound, the packet, the pages and the tests.
-- It states the cost. A session's comparison runs one `diff-tree`, and only
-  where the commit moved; the merge runs one more. That stays within
-  REQ-PARAM-002.
-- D201, D228, D240, D243, D253 and D254 point to D256.
-- In `design/CALCULUS.md`, the `round` and `session` terms now say what is
-  named (`:244`, `:298-299`, `:306`).
-
-**Fails on 3.2.1-rc.6.** I did not run rc.6 here; the ticket's ruling
-forbids commits in this folder, and a checkout would change it. The
-evidence is this:
-- The ticket measured rc.6 on 25 November 2026: what was committed outside
-  the folder "is named at neither", after a session or at the merge.
-- The packet's sentence first enters REQ-ALG-007 with this ticket.
-- Main's code, which is later than rc.6, supports both: `notedWords` has no
-  "were committed" sentence, `endingWords` has no "merge took" line, and
-  `lines` has no `repository` line.
-
-So each new positive assertion fails on rc.6.
-
-## Lines changed, against the unchanged rule
-
-I found no changed line that the ticket's work does not require. These lines
-needed a judgement:
-
-- **`tests/setup_inside_repository.scenario.test.ts:15-18, 28-30, 37,
-  189-196, 329-332`.**
-  - The ticket says this file passes "as they do", and it does: no line of
-    its drive and no existing assertion changed.
-  - Each kind of added line rests on its own authority:
-    - `:189-196` assert S13's changed end, beside the assertion of that
-      clause's first half the file already holds (`:180-187`). S13, as it
-      now stands, requires them.
-    - `:329-332` assert REQ-FLOW-008 step 2, which is ticket item 2, at the
-      merge the file's second repository makes, in a block labelled S13.
-      S13's clause on what the merge brought in did not change; the
-      requirement and the item require these lines.
-  - `:15-18`, `:28-30` and `:37` describe those lines and name the
-    requirements they test.
-- **`src/flows/changed.ts:403` (`topOf`) and `:463` (`atMost`).** Both were
-  drawn out of inline code because `merge.ts` and `library.ts` now use them.
-  The sentence of what changed reads as before.
-- **`design/CALCULUS.md:579`, a row of section 9.** The `session` term showed
-  no note. The ticket's scope names those lines, and section 9 records each
-  such correction.
-- **`committedOutside`.** It lies in `src/kit/three_way_merge.ts` beside
-  `outside` and `heldBy`, the C13 reads of D243. `src/services/git.ts`
-  exposes it, as the scope named.
-
-## Readings and observations, not grounds
-
-- **"Says how many there are"** (REQ-FLOW-001, REQ-FLOW-008 step 2). I read
-  it as REQ-FLOW-001's earlier sentence is read: the count is given where
-  more than 20 differ, and otherwise every file is named. `atMost` and D256
-  read it the same way.
-- **The bound in the done words.** No test reaches 20 there. The words use
-  the same `atMost` that the session's case tests.
-- **No "cannot" at the merge.** A git refusal to compare main's old tip with
-  the merge's commit would fault the run after the merge is made. Git holds
-  both commits, so I see no way for it to happen.
-- **Two functions named `topOf`.** `src/flows/changed.ts:403` shares its name
-  with `src/kit/three_way_merge.ts:130`, which asks git.
-- **An order in CALCULUS.** `design/CALCULUS.md:306` reads the notes again
-  after `note(session returned or failed)`, but the code reads them before.
-  No log entry and no word differs.
+  Tested against REQ-FLOW-004 (`specification/requirements/FLOWS.md:609-615`),
+  against REQ-FLOW-006 step 1 (:873-876), and against `resultPaths` and
+  `yesOn`.
+- **The rest of the branch.** I re-read each hunk against items 1 to 11 and
+  the changed requirements.
+  - D257 says how each changed requirement is met. CALCULUS.md's L12, `run'`,
+    `session` and `answer` agree with it.
+  - The code does what REQ-ALG-008, REQ-FLOW-001, REQ-FLOW-003 step 1,
+    REQ-FLOW-005 step 3, REQ-FLOW-006 and REQ-FLOW-008 step 1 say. That covers
+    `take`, `mainSince`, `compare`, `trespass`, `yesOn`, `resultPaths`,
+    `changedQuestion`, `mainBetween`, `notedWords` and `differsBetween`.
+  - At a run's start, `told` (`src/flows/run.ts:324-363`) compares before
+    `build` takes main in (:168). After a session, a step that returns a file
+    ends the round before `takeIn` (:147-151). Git is only asked to read.
+  - Each of the ticket's eleven cases is a test, with fixture-agent sessions
+    as processes of their own, on a built product, in temporary repositories.
+    Each test names its requirements, and each assertion tests what its
+    acceptance line states.
+- **Read, and not a ground:**
+  - `packaging/INSTRUCTIONS.md:256-260` and :296-301 are unchanged. Each says
+    a file said yes to is committed with the step. Both speak of the folder:
+    the first of the folder's comparison, the second of what the user leaves
+    uncommitted in the folder. Lines :283-286 say main's files are committed
+    with none of the step. Read that way, neither contradicts REQ-INTERFACE-003.
+  - Suppose the record names a commit of main that git no longer holds.
+    `mainSince` puts the meeting commit in its place, and the folder is still
+    compared with the record's tree. REQ-ALG-008 sends identities that "name
+    what git no longer holds" to the commit the session started from. The
+    design reads that phrase as the tree, as D227 and D255 do. Main's files
+    are asked about under either reading.
+  - REQ-PARAM-002's bound on the added comparison is met by reasoning: one
+    `diff-tree` of two trees git holds, where main moved. It is not measured,
+    since the scale test's sessions move no branch.
+- **Work and unchanged.** No line differs from 015a0bc beyond what the
+  ticket's items and scope, and the last findings, require. The five files
+  changed since the last round touch only the lines B1 to B4 name, with the
+  test titles and file headers that describe them.

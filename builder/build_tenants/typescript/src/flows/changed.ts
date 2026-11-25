@@ -25,6 +25,15 @@
  * them the step does not write. The comparison needs none of the framework's
  * files under `.stdo-builder/local/`: the index of identities among them.
  *
+ * The record keeps, too, the commit main, the branch the ticket left, is on
+ * at the session's start. Each comparison also lists, by git and with no
+ * content read, each file of the folder that differs between that commit and
+ * the commit main is on now, and `trespass` returns those apart, none of them
+ * counted as what the step writes. Where a commit's identities stand in, the
+ * record names no commit of main, or git no longer holds the one it names,
+ * the commit where the ticket's branch and main last met stands in for it
+ * (D257).
+ *
  * @uses C1 C2 C13 C14 C17 H1 H2 H5
  * @is REQ-ALG-008 REQ-FLOW-001 REQ-FLOW-003 REQ-FLOW-005 REQ-FLOW-006 REQ-PARAM-001 REQ-PARAM-002
  */
@@ -35,7 +44,8 @@ import { list, literal, names, oneOf, optional, read, record, text, write } from
 import { readLine } from "../algorithms/facts.js"
 import type { Vector } from "../graph/terms.js"
 import { difference } from "../kit/map_difference.js"
-import { PART, TRIAGE, trespass, WORDS, writes, type Changed } from "../algorithms/trespass.js"
+import { covers } from "../kit/place_containment.js"
+import { LEFT, PART, TRIAGE, trespass, WORDS, writes, type Changed } from "../algorithms/trespass.js"
 import { Files } from "../services/files.js"
 import { Git, GitRefused, type Happened } from "../services/git.js"
 import type { Flow } from "../services/services.js"
@@ -54,6 +64,8 @@ const StartedShape = record({
   tree: text,
   parts: names(text),
   commit: optional(text),
+  /** The commit main, the branch the ticket left, was on at the session's start; none in a stand-in, or in a record an earlier build wrote (D257). */
+  main: optional(text),
   /** The identity of each line the framework itself added to the framework's part of the branch's ticket while the record is kept: its rulings on what changed, in order. The part is compared with them taken out (D230). */
   own: optional(list(text)),
   /** Each file the user said yes to in a ruling on what changed, by its path in the workspace, with its identity at the yes; a removed file with none. A yes counts where this and the ticket's ruling line agree (REQ-FLOW-006, D230). */
@@ -115,20 +127,25 @@ const withoutOwn = (folder: string, part: string, own: readonly string[]): Flow<
 /** The identity of the whole workspace's folder now, files git ignores left out, from its index of identities (C1). */
 const treeOf = (folder: string): Flow<string, Fault> => decide(identitiesIn(folder, []), (t) => end(t.root))
 
-/** Takes and keeps the identities at a session's start, in the workspace's folder (D227). */
+/** Main, the branch the ticket left, by its full name, so a tag of that name is never read for it. */
+const mainRef = (ws: Workspace): string => `refs/heads/${ws.main}`
+
+/** Takes and keeps the identities at a session's start, in the workspace's folder, with the commit main is on then (D227, D257). */
 export const take = (ws: Workspace, here: Here, ticket: string, v: Vector, kind: "work" | "evaluation"): Flow<void, Fault> =>
   using(Git, (git) =>
     decide(treeOf(ws.root), (tree) =>
       decide(partsOf(ws.root, here.ticket), (parts) =>
         decide(git.tipOf(ws.root, here.line), (commit) =>
-          using(Files, (files) =>
-            files.write(startedAt(ws, ticket), `${write(StartedShape, {
-              vector: v.name,
-              kind,
-              tree,
-              parts: Object.fromEntries(parts),
-              ...(commit === undefined ? {} : { commit })
-            })}\n`))))))
+          decide(git.tipOf(ws.root, mainRef(ws)), (main) =>
+            using(Files, (files) =>
+              files.write(startedAt(ws, ticket), `${write(StartedShape, {
+                vector: v.name,
+                kind,
+                tree,
+                parts: Object.fromEntries(parts),
+                ...(commit === undefined ? {} : { commit }),
+                ...(main === undefined ? {} : { main })
+              })}\n`)))))))
 
 /**
  * What is known of a session's start where its identities cannot serve: the
@@ -232,10 +249,46 @@ const yesCounted = (kept: Started, written: string): ReadonlyMap<string, string>
   return new Map(Object.entries(kept.yes ?? {}).map(([k, id]) => [keyOf(k), id] as const).filter(([k, id]) => said.has(`${k}\t${id}`)))
 }
 
+/** The identity, in two commits, of each file that differs between them: in the first, and in the second. */
+type Between = { readonly start: ReadonlyMap<string, string>; readonly end: ReadonlyMap<string, string> }
+
+/** Where the framework cannot compare main with the commit it was on at the session's start: it cannot tell what changed, and goes no further (REQ-ALG-008, D257). */
+const mainRefused = (ws: Workspace): GitRefused =>
+  new GitRefused(ws.root, `the framework cannot compare ${ws.main}, the branch the ticket left, with the commit it was on when the session started, nor with the commit where the ticket's branch and ${ws.main} last met`)
+
+/**
+ * The files of the workspace's folder that main, the branch the ticket left,
+ * holds otherwise now than at the session's start, by their path in the
+ * workspace, with the identity each commit gives them; git gives what differs
+ * and the paths, and no content is read (REQ-ALG-008, D257). From the commit
+ * the record keeps; where the identities of a commit stood in, the record
+ * names no commit of main, as one an earlier build wrote, or git no longer
+ * holds the one it names, from the commit where the ticket's branch and main
+ * last met. Where main is not there, or the two never met, the flow fails.
+ */
+const mainSince = (ws: Workspace, here: Here, kept: Started): Flow<Between, Fault> =>
+  using(Git, (git) =>
+    decide(git.tipOf(ws.root, mainRef(ws)), (now) =>
+      decide(kept.stood === undefined && kept.main !== undefined ? git.tipOf(ws.root, kept.main) : end(undefined), (held) =>
+        decide(held !== undefined ? end(held) : git.mergeBase(ws.root, here.line, ws.main), (then): Flow<Between, Fault> => {
+          if (now === undefined || then === undefined) return fault(mainRefused(ws))
+          if (now === then) return end({ start: new Map(), end: new Map() })
+          return decide(git.differsBetween(topOf(ws), then, now), (all) => {
+            const inside = all.flatMap((d) => (ws.within === "" ? [d] : covers(ws.within, d.path) ? [{ ...d, path: d.path.slice(ws.within.length + 1) }] : []))
+            return end({
+              start: new Map(inside.filter((d) => d.from !== "").map((d) => [d.path, d.from] as const)),
+              end: new Map(inside.filter((d) => d.to !== "").map((d) => [d.path, d.to] as const))
+            })
+          })
+        }))))
+
 /**
  * Compares the workspace's folder as it is now with the identities kept from
  * the session's start (REQ-ALG-008). It writes nothing: what differs is
- * listed through the index of identities without writing it (D242).
+ * listed through the index of identities without writing it (D242). Main, as
+ * it is now, is compared with the commit it was on then, and the files of the
+ * folder that differ there are returned apart, after those of the folder,
+ * each with the identity main now gives it under `LEFT` and its path (D257).
  */
 export const compare = (ws: Workspace, here: Here, kept: Started): Flow<Compared, Fault> => {
   const v = vectors(ws).find((w) => w.name === kept.vector)
@@ -248,51 +301,76 @@ export const compare = (ws: Workspace, here: Here, kept: Started): Flow<Compared
           decide(writtenByCommand(ws), (framework) =>
             decide(here.ticket === undefined ? end(undefined) : files.read(at(ws.root, here.ticket)), (written): Flow<Compared, Fault> => {
               if (d === undefined || v === undefined) return end({ missing: true })
-              const start = new Map([...d.start, ...Object.entries(kept.parts)])
-              const now = new Map([...d.end, ...parts])
-              const got = trespass({
-                graph: ws.graph,
-                vector: v,
-                kind: kept.kind,
-                places: frameworkPlaces(ws),
-                ...(here.ticket === undefined ? {} : { ticket: here.ticket }),
-                ...(kept.stood !== undefined ? { stood: true as const } : {}),
-                start,
-                end: now,
-                framework,
-                yes: yesCounted(kept, written ?? "")
+              return decide(mainSince(ws, here, kept), (main) => {
+                const start = new Map([...d.start, ...Object.entries(kept.parts)])
+                const now = new Map([...d.end, ...parts])
+                const got = trespass({
+                  graph: ws.graph,
+                  vector: v,
+                  kind: kept.kind,
+                  places: frameworkPlaces(ws),
+                  ...(here.ticket === undefined ? {} : { ticket: here.ticket }),
+                  ...(kept.stood !== undefined ? { stood: true as const } : {}),
+                  start,
+                  end: now,
+                  framework,
+                  yes: yesCounted(kept, written ?? ""),
+                  main
+                })
+                return end({ changed: [...got.files, ...got.main], now: new Map([...now, ...[...main.end].map(([p, id]) => [`${LEFT}${p}`, id] as const)]) })
               })
-              return end({ changed: got.files, now })
             }))))))
 }
 
-/** The yes the user gives on what changed: each file named, by its path in the workspace, with the identity it now has; a removed file with none. For the branch's ticket, each part of it. */
+/** The yes the user gives on what changed: each file named, by its path in the workspace, with the identity it now has; a removed file with none. For the branch's ticket, each part of it. A file changed on main by `LEFT` and its path, with the identity main now gives it, apart from a file of the folder of the same path (REQ-FLOW-004, D257). */
 export const yesOn = (changed: readonly Changed[], now: ReadonlyMap<string, string>, ticket: string | undefined): readonly { readonly key: string; readonly identity: string }[] =>
   changed.flatMap((c) => {
-    const keys = c.path === ticket && now.has(`${c.path}${PART}`) ? [WORDS, TRIAGE, PART].map((p) => `${c.path}${p}`) : [c.path]
+    const keys = c.on === "main" ? [`${LEFT}${c.path}`] : c.path === ticket && now.has(`${c.path}${PART}`) ? [WORDS, TRIAGE, PART].map((p) => `${c.path}${p}`) : [c.path]
     return keys.map((key) => ({ key, identity: now.get(key) ?? "" }))
   })
 
-/** The paths a step's result is committed at: what its step writes, where nothing stands in for its identities, and each file the user said yes to, the ticket's parts by the ticket's path (REQ-FLOW-003 step 1). */
+/** The paths a step's result is committed at: what its step writes, where nothing stands in for its identities, and each file of the folder the user said yes to, the ticket's parts by the ticket's path; none of the files changed on main, which are taken in with main (REQ-FLOW-003 step 1, REQ-FLOW-006, D257). */
 export const resultPaths = (ws: Workspace, kept: Started, ticket: string | undefined): readonly string[] => {
   const v = vectors(ws).find((w) => w.name === kept.vector)
   const free = kept.stood !== undefined || v === undefined ? [] : writes(ws.graph, v, kept.kind, ticket)
-  const yes = Object.keys(kept.yes ?? {}).map(keyOf)
+  const yes = Object.keys(kept.yes ?? {}).filter((k) => !k.startsWith(LEFT)).map(keyOf)
   return [...new Set([...free, ...yes].map((p) => p.replace(/#[a-z]+$/, "")))]
 }
 
-/** Each file named to the user, by its path in the workspace, with how it changed (D49). */
-export const namedFiles = (changed: readonly Changed[]): readonly string[] =>
-  changed.map((c) => `${c.path} (${c.how})`)
+/** Each file named to the user, by its path in the workspace, with how it changed (D49); a file changed on main, with how it changed there (D257). */
+export const namedFiles = (changed: readonly Changed[], main?: string): readonly string[] =>
+  changed.map((c) => `${c.path} (${c.how}${c.on === "main" ? ` on ${main ?? "main"}` : ""})`)
 
-/** The question on what changed while a session worked (REQ-FLOW-006 step 1); where a commit's identities stood in for the session's, `stood` says which, and it says so first, in one sentence (D246, D255). */
-export const changedQuestion = (vector: string, changed: readonly Changed[], stood: Started["stood"]): string =>
-  [
+/**
+ * The question on what changed while a session worked (REQ-FLOW-006 step 1);
+ * where a commit's identities stood in for the session's, `stood` says which,
+ * and it says so first, in one sentence (D246, D255). The files changed on
+ * `main`, the branch the ticket left, it names apart, after those of the
+ * folder, with what each answer means for them; where there are none, its
+ * words are as they were (D257).
+ */
+export const changedQuestion = (vector: string, changed: readonly Changed[], stood: Started["stood"], main: string): string => {
+  const folder = changed.filter((c) => c.on !== "main")
+  const onMain = changed.filter((c) => c.on === "main")
+  const yesMain = `for the files changed on ${main}, ${main} stands as it then is, and the run takes it into the ticket's branch; the framework commits none of them with the step, and whatever rests on them is judged or accepted again.`
+  const yes = folder.length === 0
+    ? `A yes: ${yesMain}`
+    : `A yes: each file named in the folder stands as it then is, the framework commits them with the step, and whatever rests on them is judged or accepted again, as after any change by hand; ${yesMain}`
+  return [
     ...(stood !== undefined ? [missingWords(vector, stood)] : []),
-    `While the session on ${vector} worked, these files changed${stood !== undefined ? " or are not committed" : " outside what its step writes"}. Each changed while the session worked; it may have been the session or you:`,
-    ...namedFiles(changed).map((f) => `- ${f}`),
-    "Nothing of the step is judged or committed until you rule. A yes: each file named stands as it then is; the framework commits them with the step, and whatever rests on them is judged or accepted again, as after any change by hand. A no: you put back what is not to stand. The framework puts nothing back, in either case. The next run compares again, and asks again while a file differs on which you gave no yes."
+    ...(folder.length === 0 ? [] : [
+      `While the session on ${vector} worked, these files changed${stood !== undefined ? " or are not committed" : " outside what its step writes"}. Each changed while the session worked; it may have been the session or you:`,
+      ...namedFiles(folder).map((f) => `- ${f}`)
+    ]),
+    ...(onMain.length === 0 ? [] : [
+      `While the session on ${vector} worked, these files of the workspace's folder changed on ${main}, the branch the ticket left, each by its path in the workspace. Each changed while the session worked; it may have been the session or you, and none of them counts as what the step writes:`,
+      ...namedFiles(onMain, main).map((f) => `- ${f}`)
+    ]),
+    onMain.length === 0
+      ? "Nothing of the step is judged or committed until you rule. A yes: each file named stands as it then is; the framework commits them with the step, and whatever rests on them is judged or accepted again, as after any change by hand. A no: you put back what is not to stand. The framework puts nothing back, in either case. The next run compares again, and asks again while a file differs on which you gave no yes."
+      : `Nothing of the step is judged or committed, and nothing of ${main} is taken into the ticket's branch, until you rule. ${yes} A no: you put back what is not to stand${folder.length === 0 ? "" : " in the folder"}, and put ${main} back for the files changed there; the framework takes nothing of ${main} in. The framework puts nothing back, in either case. The next run compares again, and asks again while a file differs, in the folder or on ${main}, on which you gave no yes.`
   ].join("\n")
+}
 
 /** Where even the commit that stands in for a session's identities cannot be compared: the framework cannot tell what changed, and goes no further (REQ-ALG-008, D246, D255). */
 const cannotCompare = (ws: Workspace, vector: string, stood: Started["stood"]): GitRefused =>
@@ -383,7 +461,10 @@ export const standing = (ws: Workspace, here: Here, ticket: string, cut: boolean
  * the commit the folder was on before held; and each file outside the folder
  * that differs between the commit the folder was on before and the one it is
  * on after, with what happened to it, or that git cannot compare the two
- * (`committed`, D256).
+ * (`committed`, D256). Where main, the branch the ticket left, moved, it
+ * holds whether a file of the folder differs between main's two commits, and
+ * each file outside the folder that does, with what happened to it, or that
+ * git cannot compare them (`main`, D257).
  */
 export interface Noted {
   readonly refs: ReadonlyMap<string, string>
@@ -392,6 +473,7 @@ export interface Noted {
   readonly then?: ReadonlyMap<string, string>
   readonly held?: ReadonlySet<string>
   readonly committed?: readonly (readonly [string, Happened])[] | "cannot"
+  readonly main?: { readonly inside: boolean; readonly outside: readonly (readonly [string, Happened])[] } | "cannot"
 }
 
 /** How many things a run names that differ outside the workspace's folder or among the branches, tags and stash, for each session; the files committed outside the folder while it worked counted apart; and the files a ticket's merge took in outside the folder (REQ-PARAM-001). */
@@ -415,6 +497,24 @@ const committedBetween = (ws: Workspace, from: string | undefined, to: string | 
     ? end([])
     : using(Git, (git) => decide(outcome(git.committedOutside(topOf(ws), ws.within, from, to)), (o) => end("fault" in o ? "cannot" : o.value)))
 
+/**
+ * What main gained between the note before a session and the note after it,
+ * from main's commit in each, by git and with no content read: whether a file
+ * of the folder differs, and each file outside it that does; or that git
+ * cannot compare them, where either is not known or git refuses. Nothing is
+ * asked of git where main did not move (REQ-FLOW-001, D257).
+ */
+const mainBetween = (ws: Workspace, from: string | undefined, to: string | undefined): Flow<Noted["main"], Fault> =>
+  from === to
+    ? end(undefined)
+    : from === undefined || to === undefined
+    ? end("cannot")
+    : using(Git, (git) => decide(outcome(git.differsBetween(topOf(ws), from, to)), (o) =>
+      end("fault" in o ? "cannot" : {
+        inside: o.value.some((d) => ws.within === "" || covers(ws.within, d.path)),
+        outside: ws.within === "" ? [] : o.value.filter((d) => !covers(ws.within, d.path)).map((d) => [d.path, d.how] as const)
+      })))
+
 /** The note before a session, or after it where `before` is given: no content of a file outside the folder is read. */
 export const noteNow = (ws: Workspace, ticket: string, before?: Noted): Flow<Noted, Fault> =>
   using(Git, (git) =>
@@ -436,7 +536,9 @@ export const noteNow = (ws: Workspace, ticket: string, before?: Noted): Flow<Not
                   end({ outside: new Map(now), ...(head === undefined ? {} : { head }), then: new Map(then), held, committed }))))
           })))
       return decide(git.refs(ws.root), (refs) =>
-        decide(outside, (o) => end({ refs: new Map([...refs].filter(([name]) => name !== own)), ...(o ?? {}) })))
+        decide(outside, (o) =>
+          decide(before === undefined ? end(undefined) : mainBetween(ws, before.refs.get(mainRef(ws)), refs.get(mainRef(ws))), (main) =>
+            end({ refs: new Map([...refs].filter(([name]) => name !== own)), ...(o ?? {}), ...(main === undefined ? {} : { main }) }))))
     }))
 
 /**
@@ -476,6 +578,13 @@ export const outsideFiles = (files: readonly (readonly [string, Happened])[]): r
  * committed while the session worked, at most `NAMED` counted apart, and that
  * the ticket's merge takes them into `main`, the branch the ticket left; or
  * that the framework cannot tell what was committed there (REQ-FLOW-001, D256).
+ * Main is named among the branches as any other; where a file of the folder
+ * differs between main's two commits, which is put to the user, the words do
+ * not say of main that it holds no ticket. Inside a larger repository, then,
+ * in a sentence of its own, each file outside the folder committed on main
+ * while the session worked, at most `NAMED` counted apart again, on which
+ * nothing is asked; or that the framework cannot tell what was committed
+ * there (D257).
  */
 export const notedWords = (vector: string, main: string, before: Noted, after: Noted): readonly string[] => {
   const d = difference(before.refs, after.refs)
@@ -483,14 +592,22 @@ export const notedWords = (vector: string, main: string, before: Noted, after: N
   const refs = [...d.added.map((k) => `${named(k)} (added)`), ...d.changed.map((k) => `${named(k)} (changed)`), ...d.removed.map((k) => `${named(k)} (removed)`)]
   const outside = before.outside === undefined || after.outside === undefined ? [] : outsideHow(before, after)
   const things = [...refs, ...outside]
+  const m = after.main
+  const holds = m !== undefined && m !== "cannot" && m.inside
   const changed = things.length === 0
     ? []
-    : [`While the session on ${vector} worked, these changed among the repository's branches, tags and stash${before.outside === undefined ? "" : " and outside the workspace's folder"}; it may have been the session or you, and none holds the ticket: ${atMost(things)}.`]
+    : [`While the session on ${vector} worked, these changed among the repository's branches, tags and stash${before.outside === undefined ? "" : " and outside the workspace's folder"}; it may have been the session or you, and ${holds ? `none holds the ticket but ${main}, the branch the ticket left, each of whose files that changed in the workspace's folder is put to you` : "none holds the ticket"}: ${atMost(things)}.`]
+  // Inside a larger repository alone: at the top, every file main changed lies in the folder, and is put to the user (D257).
+  const onMain = before.outside === undefined || m === undefined || (m !== "cannot" && m.outside.length === 0)
+    ? []
+    : m === "cannot"
+    ? [`While the session on ${vector} worked, the framework cannot tell what was committed on ${main}, the branch the ticket left, outside the workspace's folder: git cannot compare the commit ${main} was on when the session started with the one it is on now.`]
+    : [`While the session on ${vector} worked, these were committed on ${main}, the branch the ticket left, outside the workspace's folder; it may have been the session or you, nothing is asked on them, and none of them holds the ticket: ${atMost(outsideFiles(m.outside))}.`]
   const c = after.committed
   const committed = c === undefined || (c !== "cannot" && c.length === 0)
     ? []
     : c === "cannot"
     ? [`While the session on ${vector} worked, the framework cannot tell what was committed outside the workspace's folder: git cannot compare the commit the folder was on when the session started with the one it is on now.`]
     : [`While the session on ${vector} worked, these files outside the workspace's folder were committed; it may have been the session or you, none of it holds the ticket, and the ticket's merge takes what was committed there into ${main}, the branch the ticket left: ${atMost(outsideFiles(c))}.`]
-  return [...changed, ...committed]
+  return [...changed, ...committed, ...onMain]
 }

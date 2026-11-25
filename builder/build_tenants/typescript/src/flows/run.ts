@@ -356,7 +356,7 @@ const told = (ws: Workspace, ticket: string | undefined, cut: readonly string[],
         return sequence(
           // Asked at the start of the run, before any step, the entry names no vector (CALCULUS section 8, D227).
           note(ws.root, { event: "user asked", run, ticket, why: `what changed while the session on ${k.vector} worked`, named: first.changed.length }),
-          end({ ending: { ending: "waiting", ticket, vector: k.vector, question: changedQuestion(k.vector, first.changed, k.stood), ruling: first.changed.length } satisfies Ending, said: [] })
+          end({ ending: { ending: "waiting", ticket, vector: k.vector, question: changedQuestion(k.vector, first.changed, k.stood, ws.main), ruling: first.changed.length } satisfies Ending, said: [] })
         )
       })
     })

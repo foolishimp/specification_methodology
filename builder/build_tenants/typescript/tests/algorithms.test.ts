@@ -212,12 +212,13 @@ const adapters: Record<string, Adapter> = {
         start: new Map(Object.entries(g.start ?? {})),
         end: new Map(Object.entries(g.end ?? {})),
         ...(g.framework === undefined ? {} : { framework: new Map(Object.entries(g.framework)) }),
-        ...(g.yes === undefined ? {} : { yes: new Map(Object.entries(g.yes)) })
+        ...(g.yes === undefined ? {} : { yes: new Map(Object.entries(g.yes)) }),
+        ...(g.main === undefined ? {} : { main: { start: new Map(Object.entries(g.main.start ?? {})), end: new Map(Object.entries(g.main.end ?? {})) } })
       }
     },
     call: (inputs) => trespass(inputs),
-    // A case that expects a list of files expects identities that were not missing (REQ-ALG-008).
-    compare: (actual, expected) => equal(actual, Array.isArray(expected) ? { files: expected, missing: false } : expected)
+    // A case that expects a list of files expects identities that were not missing, and nothing changed on main (REQ-ALG-008).
+    compare: (actual, expected) => equal(actual, Array.isArray(expected) ? { files: expected, main: [], missing: false } : { main: [], ...expected })
   },
   progress: {
     prepare: (g) => ({ before: g.before === null ? undefined : outcomesOf(g.before), now: outcomesOf(g.now) }),

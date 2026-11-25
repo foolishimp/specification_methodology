@@ -115,6 +115,29 @@ say what a run commits as the user's own change; that what changed while a
 session worked, outside what its step writes, is named to the user, and the
 run waits for the user's ruling before it judges or commits anything of the
 step; what a yes and a no then mean (REQ-FLOW-006); and when a run stops.
+Where they say what changed while a session worked, and what a run notes
+among the branches, they say that each file of the folder that main, the
+branch the ticket left, gained while a session's identities were kept is put
+to the user, named apart as changed on main; that nothing of main is taken
+into the ticket's branch before the user's yes; what a yes and a no mean for
+those files (REQ-FLOW-006); that inside a larger repository a file outside
+the folder committed on main while a session worked is named, and nothing is
+asked on it; and that what main gains while no session's identities are kept
+is taken in with no question (REQ-FLOW-008). Nothing else they say
+contradicts this. Where they say which files the comparison reads, they
+say, as its limits, the three cases it does not reach: a folder in the workspace that is
+a git repository of its own, as `git clone` or `git init` there leaves, none
+of whose files is compared or asked about, and for which the framework
+commits a pointer to its commit that a clone of the product cannot follow; a
+file that a session takes out of git's index and has git ignore, which is
+removed from the ticket's branch, and so from main, with no question, and
+stays in the folder; and a change of a file's mode alone, which is committed
+with no question. Where they say that what changed while a session worked,
+outside what its step writes, does not stop a run, they say the case that
+does: a symbolic link to a folder, or one whose target is not there, that
+appears while a session works stops the run with git's own words, and each
+run and answer after is refused until the user removes the link or has git
+ignore it.
 They say what stands in for the identities kept from a session's start where
 those cannot serve: the commit the session started from, so that every file
 that differs from it is asked about; and, in the same place, the accepted
@@ -187,8 +210,8 @@ Acceptance:
 From: goals, "First build"; intent, outcome 5; the user, in tickets
 261123-001543-eae1, 261123-021212-4e94, 261123-054924-2092,
 261123-185201-a149, 261124-001024-40f8, 261124-055459-1851,
-261124-091541-a64b, 261124-220448-c7ab, 261125-014851-46cb and
-261125-043021-2fed.
+261124-091541-a64b, 261124-220448-c7ab, 261125-014851-46cb,
+261125-043021-2fed and 261125-083337-0fdf.
 
 ### REQ-INTERFACE-004 The product is released as its sibling products are
 
