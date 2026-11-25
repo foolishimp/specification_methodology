@@ -178,7 +178,7 @@ run'     = read the record in main's settings >> read what is running (D197)
                    >> each active ticket whose hold was left: decide(a record from a session's start is kept) {
                         yes → say it cannot tell what changed among the branches, tags and stash, nor, inside a larger repository, outside the folder } (D228)
                    >> each active ticket whose hold was left: note(run cut off) >> held(t, nothing) (D232)
-                   >> read the branches, the active ticket and the branch it left, by git (D239) >> decide(where the folder is) {
+                   >> read the branches, the active ticket and the branch it left, by git (D239), a ticket whose ruling on what changed is owed, read from the records under git's own directory, being active and first wherever the branch it left holds its file (D258) >> decide(where the folder is) {
                         on no branch, or on a ticket's branch, with no ticket active → end refused, naming it
                         not on the active ticket's branch → decide(the branch is only a remote one, or the ticket records no branch it left) {
                           yes → make the local branches from the remote ones; or record the branch the folder is on as the one it left >> commit
@@ -201,7 +201,9 @@ run'     = read the record in main's settings >> read what is running (D197)
                                files → decide(a ticket is active) {
                                          yes → end stopped, naming each file from the folder, or from the repository's top where it lies outside, and saying so and where to resolve it
                                          no  → end refused, naming them the same way } (D47, D240) } }
-                   >> read main's board by git >> decide(take_up, with main taken as done) {
+                   >> decide(the ticket's file has left the active lane of the branch it left, and its record is settled) {
+                        yes → put the folder on the branch it left >> end refused, naming the ticket, where main holds its file and that its branch holds the work, with what the user can do next; nothing of main taken in, no session started (D258) }
+                   >> read main's board by git >> decide(take_up, with main taken as done, and the ticket whose record is still kept counted active, wherever main holds its file (D258)) {
                      none, no ticket active and none named → read snapshot of main
                           >> decide(take_up, with done on main) { as below }
                      none     → end refused
@@ -210,7 +212,7 @@ run'     = read the record in main's settings >> read what is running (D197)
 
 build(t) = read whether t's hold was left by a process that has ended (C11) >> decide(it was) { yes → note(run cut off) (D205; a hold `run'` did not see, D232) }
            >> decide(outcome(held(t,
-             decide(t lies in the backlog) { yes → record the branch it leaves in t >> move it to the active lane >> commit on main
+             decide(t lies in the backlog) { yes → record the branch it leaves in t, where t records another (D258) >> move it to the active lane >> commit on main
                                                   >> make its branch there >> put the folder on it >> decide(git did) { no → end refused }
                                                   >> note(ticket pulled, with main and the branch) (D239) }
              >> take-in(t, no session of the run started) >> read where the method release is installed (D89)
@@ -314,7 +316,7 @@ session(k, v) = decide(a limit of the run is reached) { yes → commit, where a 
 
 answer   = open >> read main >> decide(well_formed) { no → end refused }
            >> decide(the answer is no, with no reason) { yes → end refused }
-           >> read the branches by git >> decide(the ticket is active) { no → end refused }
+           >> read the branches by git >> decide(a ticket is active, or its ruling on what changed is owed, wherever main holds its file (D258)) { no → end refused }
            >> decide(the folder is on its branch) { no → end refused, naming both branches } (D239)
            >> read the live processes of the ticket's sessions (C12) >> decide(none, and the framework can tell) { no → end refused } (D216; where the table cannot be read, in its one sentence, naming no process, D249)
            >> decide(outcome(held(ticket, letting go as it found the hold, so a hold a cut-off run left is left so (D232),
@@ -324,6 +326,8 @@ answer   = open >> read main >> decide(well_formed) { no → end refused }
                   yes → add the user's ruling on what changed to the ticket, a yes with each file's identity now, and with each file changed on main, named apart, at the identity main gives it now (D257), a yes or a no with each line of the framework's part that changed while the session worked
                         >> note in the record the identity of the ruling's line and each file of a yes
                         >> note(answer written) >> commit that line alone >> end (D227, D230) }
+                >> decide(identities kept, and the ticket's file has left main's active lane) {
+                  yes → end refused, saying that the next run commits the step's result on the ticket's branch; nothing is written (D258) }
                 >> read the ticket >> read identities, and those under the commit of the last delivery for the user's decision (D204)
                 >> decide(that delivery has no answer of the user after it, and nothing the answer would stand for differs now from that commit) {
                   no → end refused
@@ -334,7 +338,7 @@ answer   = open >> read main >> decide(well_formed) { no → end refused }
                 ended                        → end }
 
 show     = open >> read main >> decide(well_formed) { no → end refused }
-           >> read board >> read git's lines and merges
+           >> read board >> read git's lines and merges >> read where main holds the file of each ticket whose ruling on what changed is owed (D258)
            >> each active ticket: read its ticket, and what git holds under the commit its confirmation names (D204) >> read what its branch changed
            >> each done ticket: read what its merge brought
            >> read log (one fold) >> stands

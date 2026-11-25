@@ -45,7 +45,7 @@ import { run as runFlow, type Ending, type Ran, type RunGiven } from "../flows/r
 import { setUp, type Method, type Refused, type Release, type SetUp } from "../flows/setup.js"
 import { registryOf, show as showFlow } from "../flows/show.js"
 import { ticket as ticketFlow, type TicketWritten, type Written } from "../flows/ticket.js"
-import { GIT_NEEDED, PLACES, UNRELEASED, type Builder, type BuilderRecord, type Fault, type Opened } from "../flows/workspace.js"
+import { GIT_NEEDED, lineOf, PLACES, UNRELEASED, type Builder, type BuilderRecord, type Fault, type Opened } from "../flows/workspace.js"
 
 /** What every command gives back: its result, the same in plain words, and the exit code a program gives. */
 export interface Said<A> {
@@ -271,6 +271,8 @@ const endingWords = (workspace: string, e: Ending, printed: readonly string[], m
         ps: `no session is started, and nothing is ended or committed. ${e.fault ?? ""} Then start a run again.`,
         alive: `${e.fault ?? ""}. Nothing is started on the ticket while one of them is alive. End them, then start a run again.`,
         branch: `${e.fault ?? ""}. Then start a run again.`,
+        // The ticket whose ruling was owed, once it is settled, where main no longer holds its file in the active lane (D258).
+        left: `${e.fault ?? ""}.`,
         main: `${e.fault ?? ""}.${(e.files ?? []).length === 0 ? "" : ` The files: ${(e.files ?? []).join(", ")}.`}`,
         limit: "the limit on active tickets is reached. Finish an active ticket first.",
         nothing: `there is nothing to build. Write a ticket to change something: stdo-builder ticket ${workspace} "<what you want>".`,
@@ -384,7 +386,11 @@ const ticketWords = (t: TicketStands): string => {
       return `${s.vector} ${s.kind} ${s.ended}${s.seconds === undefined ? "" : ` ${s.seconds}s`}${reported === "" ? "" : `, ${reported}`}`
     }).join("; ")}`
   const sums = t.runs === undefined ? "" : spent(t.runs.cost, t.runs.unit, t.runs.calls)
-  return `- ${t.name}: ${t.lane}${waits}${asOf}${question}${changed}${last}${sessions}${sums === "" ? "" : `\n  in all: ${sums}`}`
+  // Where the ruling is owed on a ticket whose file the branch it left holds outside the active lane: where, and that its own branch holds the work (D258).
+  const moved = t.moved === undefined
+    ? ""
+    : `\n  its file was ${t.moved.lane === undefined ? "removed" : `moved to the ${t.moved.lane === "backlog" ? "backlog" : "done lane"}`} on ${t.moved.left}, the branch it left; its own branch, ${lineOf(t.name)}, holds the work`
+  return `- ${t.name}: ${t.lane}${waits}${asOf}${moved}${question}${changed}${last}${sessions}${sums === "" ? "" : `\n  in all: ${sums}`}`
 }
 
 export const show = (workspace: string): Promise<Said<Standing>> =>

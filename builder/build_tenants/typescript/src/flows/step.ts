@@ -114,7 +114,7 @@ export type Ending =
   }
   | {
     readonly ending: "refused"
-    readonly why: "release" | "not well formed" | "held" | "limit" | "nothing" | "not set up" | "unresolved" | "fault" | "cannot tell" | "ps" | "alive" | "branch" | "main"
+    readonly why: "release" | "not well formed" | "held" | "limit" | "nothing" | "not set up" | "unresolved" | "fault" | "cannot tell" | "ps" | "alive" | "branch" | "main" | "left"
     /** For "held": each hold, by its file, and the process it names (REQ-FLOW-001, D216). */
     readonly holds?: readonly { readonly file: string; readonly by?: { readonly pid: number; readonly start?: string } }[]
     /** For "release": what the settings record, and what is running (REQ-FLOW-010). */
@@ -122,7 +122,7 @@ export type Ending =
     readonly reasons?: readonly Reason[]
     /** For "unresolved": the files on main git could not merge; for "main", the files git named where it refused to take main in. */
     readonly files?: readonly string[]
-    /** For "fault": what failed and what the user does next, in plain words (D75); for "cannot tell" and "alive", what the framework found (D215); for "ps", the one sentence that `ps` was not found or could not read the table of processes, and what to install (D249); for "main", git's refusal to take main in or to merge into it, before any step (REQ-FLOW-008); for "unresolved", where the user resolves the files (D240). */
+    /** For "fault": what failed and what the user does next, in plain words (D75); for "cannot tell" and "alive", what the framework found (D215); for "ps", the one sentence that `ps` was not found or could not read the table of processes, and what to install (D249); for "main", git's refusal to take main in or to merge into it, before any step (REQ-FLOW-008); for "unresolved", where the user resolves the files (D240); for "left", the ticket whose ruling was owed and whose file main no longer holds in its active lane: where main holds it, that its branch holds the work, and where the folder was put (D258). */
     readonly fault?: string
   }
 
@@ -323,7 +323,7 @@ const session = (on: On, v: Vector, kind: "work" | "evaluation", s: Snapshot, st
                       const wrote = v.evaluation?.verdict !== undefined && stampAfter !== undefined &&
                         (stampBefore === undefined || stampAfter.written !== stampBefore.written || stampAfter.node !== stampBefore.node)
                       const ran: Ran = changed.length > 0
-                        ? { changed: changedQuestion(v.name, changed, kept.stood, ws.main), count: changed.length }
+                        ? { changed: changedQuestion(v.name, changed, kept.stood, ws.main, ticket), count: changed.length }
                         : ended.ended === "failed"
                         ? { failed: ended.why }
                         : { returned: true, wroteVerdict: wrote }

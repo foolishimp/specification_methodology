@@ -160,6 +160,73 @@
         "limit": 1
       },
       "expect": { "take": "ticket", "name": "261119-s", "lane": "active" }
+    },
+    {
+      "covers": ["REQ-ALG-010 acceptance 4"],
+      "says": "The ruling on what changed is owed on a ticket whose file lies in the backlog on main, after another ticket there by name: the ticket whose ruling is owed is taken up, as an active one, and is not pulled.",
+      "given": {
+        "fixture": "method",
+        "board": { "backlog": [{ "name": "261119-a" }, { "name": "261119-b" }], "active": [], "done": [] },
+        "held": [],
+        "owed": "261119-b",
+        "mainDone": true,
+        "limit": 1
+      },
+      "expect": { "take": "ticket", "name": "261119-b", "lane": "active" }
+    },
+    {
+      "covers": ["REQ-ALG-010 acceptance 4"],
+      "says": "The same, where the user names the other ticket: none, since the ticket whose ruling is owed counts among the active tickets and the limit is reached.",
+      "given": {
+        "fixture": "method",
+        "board": { "backlog": [{ "name": "261119-a" }, { "name": "261119-b" }], "active": [], "done": [] },
+        "held": [],
+        "named": "261119-a",
+        "owed": "261119-b",
+        "mainDone": true,
+        "limit": 1
+      },
+      "expect": { "take": "none", "why": "limit" }
+    },
+    {
+      "covers": ["REQ-ALG-010 acceptance 4"],
+      "says": "The same where main holds the file of the ticket whose ruling is owed no longer: that ticket is taken up.",
+      "given": {
+        "fixture": "method",
+        "board": { "backlog": [{ "name": "261119-a" }], "active": [], "done": [] },
+        "held": [],
+        "owed": "261119-b",
+        "mainDone": true,
+        "limit": 1
+      },
+      "expect": { "take": "ticket", "name": "261119-b", "lane": "active" }
+    },
+    {
+      "covers": ["REQ-ALG-010 acceptance 4"],
+      "says": "The same where main holds its file no longer, and the user names the other ticket: none.",
+      "given": {
+        "fixture": "method",
+        "board": { "backlog": [{ "name": "261119-a" }], "active": [], "done": [] },
+        "held": [],
+        "named": "261119-a",
+        "owed": "261119-b",
+        "mainDone": true,
+        "limit": 1
+      },
+      "expect": { "take": "none", "why": "limit" }
+    },
+    {
+      "covers": ["REQ-ALG-010 law 1"],
+      "says": "While a run holds the ticket whose ruling is owed, whose file main holds no longer: none, since a run already works on every active ticket; the ticket in the backlog is not pulled.",
+      "given": {
+        "fixture": "method",
+        "board": { "backlog": [{ "name": "261119-a" }], "active": [], "done": [] },
+        "held": ["261119-b"],
+        "owed": "261119-b",
+        "mainDone": true,
+        "limit": 1
+      },
+      "expect": { "take": "none", "why": "held" }
     }
   ],
   "elsewhere": [

@@ -47,7 +47,7 @@ export const recordRelease = (folder: string, manifest: string): Flow<RecordGive
   decide(open(folder), (opened): Flow<RecordGiven, Fault> => {
     if ("refused" in opened) return end(opened)
     const place = at(opened.root, PLACES.settings)
-    return decide(placedOf(opened.root, opened.on), (placed): Flow<RecordGiven, Fault> => {
+    return decide(placedOf(opened.root, opened.on, opened.within), (placed): Flow<RecordGiven, Fault> => {
     const off = elsewhere(placed)
     if (off !== undefined) return end({ elsewhere: off })
     return using(Files, (files) =>

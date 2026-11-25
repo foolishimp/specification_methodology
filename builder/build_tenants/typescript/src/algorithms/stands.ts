@@ -7,7 +7,11 @@
  * the calls each reported and their sums. A cost is given with its unit, and
  * costs are summed only where they share one (D102). A cost that is a number,
  * and the sum, are given to the cent; the sum is of the costs as reported
- * (D195). Nothing is kept.
+ * (D195). A ticket whose ruling on what changed is owed while the branch it
+ * left holds its file outside the active lane is given as an active one, with
+ * where that branch holds its file, or that it holds it no longer, and that
+ * branch named as the branch it left; it is not withdrawn (D258). Nothing is
+ * kept.
  *
  * @uses C8 C10 C3 C5 C6 H1
  * @is REQ-ALG-012
@@ -121,6 +125,12 @@ export interface TicketView {
   readonly changes: readonly { readonly path: string; readonly lines: number }[]
 }
 
+/** Where the branch a ticket left holds its file, where the ruling on what changed is owed on it and that branch holds the file outside the active lane: the branch, and the lane, or none where it holds the file no longer (REQ-ALG-012, D258). */
+export interface Moved {
+  readonly left: string
+  readonly lane?: "backlog" | "done"
+}
+
 export interface StandsInput {
   readonly graph: WellFormed
   readonly board: Board
@@ -131,6 +141,8 @@ export interface StandsInput {
   readonly log?: LogFold
   /** Where what the checks of a vector last found is kept. */
   readonly foundOf?: (vector: string) => string
+  /** Each ticket whose ruling on what changed is owed while the branch it left holds its file outside the active lane, by name (D258). */
+  readonly moved?: ReadonlyMap<string, Moved>
 }
 
 export interface TicketStands {
@@ -140,6 +152,8 @@ export interface TicketStands {
   readonly waits?: Waits
   readonly changed: readonly { readonly asset: string; readonly lines: number }[]
   readonly runs?: TicketRuns
+  /** For a ticket whose ruling on what changed is owed, where the branch it left holds its file outside the active lane, or that it holds it no longer (D258). */
+  readonly moved?: Moved
 }
 
 export interface Standing {
@@ -207,7 +221,11 @@ function waitsOf(shows: TicketShows | undefined, runs: LogFold extends Map<strin
 
 export function stands(input: StandsInput): Standing {
   const nodes = nodesOf(input.graph.graph, input.graph.registry)
-  const lanes = [["backlog", input.board.backlog], ["active", input.board.active], ["done", input.board.done]] as const
+  // A ticket whose ruling is owed is given in the active lane, wherever the board read holds it (D258).
+  const moved = input.moved ?? new Map<string, Moved>()
+  const others = (ts: Board["active"]): Board["active"] => ts.filter((t) => !moved.has(t.name))
+  const owedActive = [...moved.keys()].filter((n) => !input.board.active.some((t) => t.name === n)).map((name) => ({ name }))
+  const lanes = [["backlog", others(input.board.backlog)], ["active", [...input.board.active, ...owedActive]], ["done", others(input.board.done)]] as const
   const onBoard = new Set<string>()
   const tickets: TicketStands[] = []
   for (const [lane, list] of lanes) {
@@ -224,7 +242,8 @@ export function stands(input: StandsInput): Standing {
         lane,
         ...(lane === "active" ? { waits: waitsOf(view?.ticket, input.log?.get(t.name), input.log !== undefined, input.foundOf) } : {}),
         changed,
-        ...(runs === undefined ? {} : { runs: { ...(runs.last === undefined ? {} : { last: runs.last }), sessions: runs.sessions.map(given), attempts: runs.attempts, ...spent(runs.sessions) } })
+        ...(runs === undefined ? {} : { runs: { ...(runs.last === undefined ? {} : { last: runs.last }), sessions: runs.sessions.map(given), attempts: runs.attempts, ...spent(runs.sessions) } }),
+        ...(lane === "active" && moved.has(t.name) ? { moved: moved.get(t.name) ?? { left: "" } } : {})
       })
     }
   }

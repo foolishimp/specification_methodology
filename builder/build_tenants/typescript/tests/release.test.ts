@@ -167,9 +167,16 @@ describe("REQ-INTERFACE-003 the product is installed from a release, with instru
     // Nothing it says contradicts it: a commit on main while the folder is put on main is put to the user first while a session works.
     expect(said).toContain("Done while a session works, or while your ruling on what changed is awaited, each file of the folder your commit changes is put to you first, and main is taken in after your yes.")
     expect(said).not.toContain("with how many there are; it holds no ticket.")
-    // A withdrawal or a putting back of the ticket is not said to be taken in after a yes; the page says when either may be done.
+    // A withdrawal or a putting back of the ticket is not said to be taken in after a yes; the page sets no time at which either may not be done, and says what follows while a session works or a ruling is awaited (REQ-INTERFACE-003, D258).
     expect(said).not.toContain("A withdrawal, a putting back or an edit on main made while a session works")
-    expect(said).toContain("Withdraw a ticket or put it back only when no session works on it and no ruling on what changed is awaited")
+    expect(said).not.toContain("Withdraw a ticket or put it back only when")
+    expect(said).not.toContain("since no ticket is active")
+    for (const words of [
+      "A ticket withdrawn or put back while a session works on it, or while your ruling on what changed is awaited, is still the ticket whose ruling is owed.",
+      "nothing the session wrote is committed on any branch before you rule",
+      "Once the ruling is settled, the run takes nothing of main in, judges nothing on the ticket and starts no session on it: it puts the folder on main, the branch the ticket left, with nothing uncommitted in it, says which ticket was withdrawn or put back and that its branch holds the work",
+      "The same holds where a session moves the ticket's file on main, or moves main so that the file leaves its active lane"
+    ]) expect(said, words).toContain(words)
     // Nor does the limit say that only the files not committed are put to the user, or that nothing a session committed is asked about.
     expect(said).not.toContain("only each file not committed is put to you")
     expect(said).not.toContain("what a session committed of its own is not asked about")

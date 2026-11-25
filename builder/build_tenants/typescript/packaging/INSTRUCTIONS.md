@@ -301,10 +301,10 @@ ticket's branch only when a run pulls it again.
 
 What you change by hand in the folder and leave uncommitted, a run commits as
 your change, on the branch the folder is on, when it starts. Where the
-identities from a session's start are kept and its ticket is active, it
-compares first, and commits nothing until you have ruled; then it commits what
-the step writes and the files you said yes to as the step's result, and the
-rest as your change by hand.
+identities from a session's start are kept, wherever main then holds the
+ticket's file, it compares first, and commits nothing until you have ruled;
+then it commits what the step writes and the files you said yes to as the
+step's result, and the rest as your change by hand.
 
 The identities taken at a session's start, with each yes you gave on what
 changed, and the hold a run keeps on a ticket lie in a folder of the
@@ -491,17 +491,29 @@ while a session works, or while your ruling on what changed is awaited, is put
 to you first, as any file main gains then; after your yes main is taken in,
 and what this section says of it holds.
 
-Withdraw a ticket or put it back only when no session works on it and no
-ruling on what changed is awaited, and leave the folder on main. Done while a
-session works, the question names the ticket's file as changed on main. At
-either time your answer is refused, since no ticket is active, and so is each
-run until the folder is on the branch you build on. What the session wrote
-lies uncommitted in the folder; `git switch` carries it to main, and the next
-run commits it there as your change by hand, with no question and no word of
-it. Before you switch, set it aside (`git stash -u`) or remove it; where a run
-has committed it, undo that commit on main with `git revert`. Where a session
-moved the ticket's file on main, or moved main back, put main back to the
-commit it was on, as above: the ticket is active again, and the run goes on.
+A ticket withdrawn or put back while a session works on it, or while your
+ruling on what changed is awaited, is still the ticket whose ruling is owed.
+Put the folder back on the ticket's branch after your commit on main, as for
+any change of main. The run asks your ruling, and the question names the
+ticket's file as removed or moved on main; nothing the session wrote is
+committed on any branch before you rule. After your yes, what the step writes
+and the files you said yes to are committed on the ticket's branch as the
+step's result; after a no, put back what is not to stand, and the framework
+puts nothing back. Once the ruling is settled, the run takes nothing of main
+in, judges nothing on the ticket and starts no session on it: it puts the
+folder on main, the branch the ticket left, with nothing uncommitted in it,
+says which ticket was withdrawn or put back and that its branch holds the
+work, and is refused before any step. A withdrawn ticket's work stays on its
+branch, and nothing of it reaches main. A ticket put back waits in the
+backlog; when a run pulls it again, the work goes on from its branch, where
+the step's result is judged. The same holds where a session moves the
+ticket's file on main, or moves main so that the file leaves its active lane;
+after a no, put main back to the commit it was on, and the run goes on. Until
+you rule, `show` gives the ticket as waiting on your ruling, says that its
+file was removed or moved on main, and names main as the branch it left; while
+the folder is on main, a run and an answer are refused, naming the ticket and
+its branch, and nothing is committed. Done while no session works on the
+ticket and no ruling is awaited, nothing is asked: leave the folder on main.
 
 ## The settings
 

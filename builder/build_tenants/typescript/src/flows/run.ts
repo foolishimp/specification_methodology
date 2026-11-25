@@ -19,7 +19,12 @@
  * its start, among the workspace's notes under git's own directory (D245),
  * the step's result committed first and the user's change by hand after it
  * (D241); where those identities cannot serve, the commit's stand in, and the
- * user is asked on every file that differs from it (D246, D255). `take_up` gives the ticket, read from main by git; the run
+ * user is asked on every file that differs from it (D246, D255). While they
+ * are kept, the ruling on what changed is owed on their ticket, which the run
+ * takes as the active one wherever main holds its file; once it is settled,
+ * where main does not hold that file in its active lane, the run takes
+ * nothing of main in, puts the folder on main and is refused before any step
+ * (D258). `take_up` gives the ticket, read from main by git; the run
  * holds it (C11), pulls it if it lies in the backlog, and takes main into its
  * branch (C13). It asks the method's manager, once, where the method release
  * the definition file selects is installed, for the sessions' packets (D89).
@@ -67,7 +72,7 @@ import type { Flow, Services } from "../services/services.js"
 import { BY_HAND, commitOf, committed } from "./commit.js"
 import { logFound, logsStarted, note } from "./events.js"
 import { gather, hereOf } from "./gather.js"
-import { pull, placedOf, takeUp } from "./branch.js"
+import { leave, pull, placedOf, takeUp } from "./branch.js"
 import { changedQuestion, recordOf, resultPaths, settle, standing, stoodIn, type Started } from "./changed.js"
 import { fromTop, mergeIntoMain, resolveWhere, takeMainIn } from "./merge.js"
 import { faultEnding, minutesReached, steps, type Ending, type RunState } from "./step.js"
@@ -270,16 +275,23 @@ const runOnMain = (root: string, on: string | undefined, within: string, named: 
             ))), () => end(undefined)))
       // The table of processes is read once before anything else on a ticket and before any session is started; where it cannot be read, the run starts nothing and is refused, in the one sentence of D249 (REQ-FLOW-003 step 1).
       const tableRead: Flow<Ending | undefined, Fault> = decide(hold.table(), (t) => end(t === undefined ? undefined : { ending: "refused", why: "ps", fault: t.cannot } satisfies Ending))
-      return decide(decide(tableRead, (t): Flow<Ending | undefined, Fault> => t !== undefined ? end(t) : leftOver), (cannot): Flow<Built, Fault> => cannot !== undefined ? end(built(cannot)) : decide(cutOff, (cut): Flow<Built, Fault> => decide(sequence(cutOffNoted, placedOf(root, on)), (placed): Flow<Built, Fault> =>
-        // Then, before anything is committed, the branch the folder is on is looked at, and taken up where the run can (REQ-FLOW-003 step 1, D239).
+      return decide(decide(tableRead, (t): Flow<Ending | undefined, Fault> => t !== undefined ? end(t) : leftOver), (cannot): Flow<Built, Fault> => cannot !== undefined ? end(built(cannot)) : decide(cutOff, (cut): Flow<Built, Fault> => decide(sequence(cutOffNoted, placedOf(root, on, within)), (placed): Flow<Built, Fault> =>
+        // Then, before anything is committed, the branch the folder is on is looked at, and taken up where the run can (REQ-FLOW-003 step 1, D239). The ticket whose ruling is owed is the active one, wherever main holds its file (D258).
         decide(takeUp(root, placed, run), (up): Flow<Built, Fault> => {
           if ("refused" in up) return withSaid(cut.said, end(built({ ending: "refused", why: "branch", fault: up.refused })))
           const ws: Workspace = { ...found, main: up.main, on: up.on }
-          return decide(told(ws, placed.active[0]?.name, cut.cut, run, heldNow), (t0): Flow<Built, Fault> => withSaid([...cut.said, ...t0.said],
-            t0.ending !== undefined ? end(built(t0.ending)) : decide(boardAt(root, ws.main), (board) =>
-              decide(holdsNow(board), (holds): Flow<Built, Fault> => {
-                const heldBy = board.active.filter((t) => holds.some((f) => f.file === holdOf(notes, t.name))).map((t) => t.name)
-                const input = { board, held: heldBy, graph: ws.graph, limit: LIMIT, ...(named === undefined ? {} : { named }) }
+          const a = placed.active[0]
+          return decide(told(ws, a?.name, cut.cut, run, heldNow), (t0): Flow<Built, Fault> => withSaid([...cut.said, ...t0.said],
+            t0.ending !== undefined ? end(built(t0.ending)) : decide(a?.owed === true ? recordOf(ws, a.name) : end(undefined), (r): Flow<Built, Fault> => {
+            // Still owed where another run holds the ticket, so nothing was compared or committed.
+            const owed = a !== undefined && r !== undefined && ("kept" in r || "unreadable" in r) ? a.name : undefined
+            // Once the ruling on a ticket whose file has left main's active lane is settled, and the step's result committed on its branch, nothing of main is taken in and nothing is judged on it: the folder is put on main, and the run is refused before any step (REQ-FLOW-003 step 1, REQ-FLOW-004, REQ-FLOW-008 step 1, D258).
+            if (a !== undefined && a.off !== undefined && owed === undefined) return decide(leave(root, a), (words) => end(built({ ending: "refused", why: "left", fault: words })))
+            return decide(boardAt(root, ws.main), (board) =>
+              // The hold of the ticket whose ruling is owed is read too, wherever main holds its file.
+              decide(holdsNow(owed === undefined || board.active.some((t) => t.name === owed) ? board : { ...board, active: [...board.active, { name: owed }] }), (holds): Flow<Built, Fault> => {
+                const heldBy = [...board.active.map((t) => t.name), ...(owed === undefined || board.active.some((t) => t.name === owed) ? [] : [owed])].filter((t) => holds.some((f) => f.file === holdOf(notes, t)))
+                const input = { board, held: heldBy, graph: ws.graph, limit: LIMIT, ...(named === undefined ? {} : { named }), ...(owed === undefined ? {} : { owed }) }
                 const first = take_up({ ...input, mainDone: true })
                 // Only where the first two rules give nothing does the third rule of take_up turn on what done says on main.
                 const taken: Flow<TakeUp, Fault> = first.take === "none" && board.active.length === 0 && named === undefined
@@ -295,7 +307,8 @@ const runOnMain = (root: string, on: string | undefined, within: string, named: 
                       build(ws, ticket, "backlog", run)
                     ))
                 })
-              }))))
+              }))
+            })))
         }))))
     })
   })
@@ -356,7 +369,7 @@ const told = (ws: Workspace, ticket: string | undefined, cut: readonly string[],
         return sequence(
           // Asked at the start of the run, before any step, the entry names no vector (CALCULUS section 8, D227).
           note(ws.root, { event: "user asked", run, ticket, why: `what changed while the session on ${k.vector} worked`, named: first.changed.length }),
-          end({ ending: { ending: "waiting", ticket, vector: k.vector, question: changedQuestion(k.vector, first.changed, k.stood, ws.main), ruling: first.changed.length } satisfies Ending, said: [] })
+          end({ ending: { ending: "waiting", ticket, vector: k.vector, question: changedQuestion(k.vector, first.changed, k.stood, ws.main, ticket), ruling: first.changed.length } satisfies Ending, said: [] })
         )
       })
     })

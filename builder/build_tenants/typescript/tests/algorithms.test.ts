@@ -230,6 +230,7 @@ const adapters: Record<string, Adapter> = {
       board: g.board as Board,
       held: g.held,
       ...(g.named === undefined ? {} : { named: g.named }),
+      ...(g.owed === undefined ? {} : { owed: g.owed }),
       graph: fixture(g.fixture),
       mainDone: g.mainDone,
       limit: g.limit
@@ -255,7 +256,9 @@ const adapters: Record<string, Adapter> = {
         branches: g.branches,
         views,
         ...(log === undefined ? {} : { log }),
-        ...(found === undefined ? {} : { foundOf: (vector: string) => found.replace("{vector}", vector) })
+        ...(found === undefined ? {} : { foundOf: (vector: string) => found.replace("{vector}", vector) }),
+        // Where main holds the file of each ticket whose ruling is owed outside the active lane (D258).
+        ...(g.moved === undefined ? {} : { moved: new Map(Object.entries(g.moved as Record<string, { left: string; lane?: "backlog" | "done" }>)) })
       }
     },
     call: (inputs) => stands(inputs),

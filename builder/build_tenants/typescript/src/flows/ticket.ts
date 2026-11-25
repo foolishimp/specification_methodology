@@ -64,7 +64,7 @@ export type TicketWritten = Written | Exclude<Opened, { readonly root: string }>
 /** The command `ticket` on the folder the library gives: `open`, words given, the folder on the active ticket's branch where one is active (REQ-FLOW-001, D239), and the ticket file created. */
 export const ticket = (folder: string, words: string): Flow<TicketWritten, Fault> =>
   decide(open(folder), (opened): Flow<TicketWritten, Fault> =>
-    "refused" in opened ? end(opened) : words.trim() === "" ? end({ refused: "no words" }) : decide(placedOf(opened.root, opened.on), (placed): Flow<TicketWritten, Fault> => {
+    "refused" in opened ? end(opened) : words.trim() === "" ? end({ refused: "no words" }) : decide(placedOf(opened.root, opened.on, opened.within), (placed): Flow<TicketWritten, Fault> => {
       const off = elsewhere(placed)
       return off !== undefined ? end({ elsewhere: off }) : writeTicket(opened.root, words)
     }))

@@ -419,11 +419,12 @@ whatever the file: the step's own work, committed on main, is returned too.
 
 The framework keeps the identities taken at a session's start, with the name
 of the commit the folder was on then and the name of the commit main was on
-then, as the record of that start among its own files, in git's own
-directory for the workspace's folder (REQ-FLOW-001),
+then, as the record of that start for the session's ticket, among its own
+files, in git's own directory for the workspace's folder (REQ-FLOW-001),
 as identities and never as content, from the session's
 start until the result of its step is committed (REQ-FLOW-003, step 1, and
-REQ-FLOW-005, step 7), or the next session of that step takes its own. Where
+REQ-FLOW-005, step 7), wherever main then holds the ticket's file, or the
+next session of that step takes its own. Where
 they are missing, cannot be read, name a step the graph does not hold or name
 what git no longer holds, the identities of the commit the session started
 from stand in their place, with nothing counted as what the step writes, and
@@ -526,8 +527,8 @@ Acceptance:
 
 From: product definition, "neither writes the other's"; intent, guard rails
 1, 2, 3, 5 and 7 and outcome 2; the user, in tickets 261124-001024-40f8,
-261124-091541-a64b, 261124-190535-753f, 261125-014851-46cb and
-261125-083337-0fdf.
+261124-091541-a64b, 261124-190535-753f, 261125-014851-46cb,
+261125-083337-0fdf and 261125-212850-f248.
 
 ### REQ-ALG-009 `progress : {what the checks found after the last working session of the attempt, what they find after this one} → yes or no`
 
@@ -542,20 +543,24 @@ Acceptance:
 From: product definition, the term "Step"; intent, guard rail 1; the user, in
 ticket 261123-100659-a0d5.
 
-### REQ-ALG-010 `take_up : {board, tickets a run holds, the ticket the user names, graph, main} → a ticket, the simplest ticket, or none`
+### REQ-ALG-010 `take_up : {board, tickets a run holds, the ticket whose ruling is owed, the ticket the user names, graph, main} → a ticket, the simplest ticket, or none`
 
 The board is the three ticket lanes as main has them (REQ-FLOW-001):
 backlog, active and done. In order:
 
-1. an active ticket that no run holds, the first by name;
-2. where fewer tickets are active than the limit the user set
+1. the ticket whose ruling on what changed is owed (REQ-FLOW-001), where no
+   run holds it, whatever its lane on main, or where main holds it no
+   longer;
+2. an active ticket that no run holds, the first by name;
+3. where fewer tickets are active than the limit the user set
    (REQ-PARAM-001), the first ticket in the backlog by name;
-3. where no ticket is active and `done` says no on main, the simplest ticket:
+4. where no ticket is active and `done` says no on main, the simplest ticket:
    build the workspace to the specification as it stands;
-4. none.
+5. none.
 
-Where the user names a ticket, it is that ticket under the same conditions, or
-none.
+A ticket whose ruling is owed counts among the active tickets, wherever main
+holds its file. Where the user names a ticket, it is that ticket under the
+same conditions, or none.
 
 Laws:
 
@@ -570,9 +575,13 @@ Acceptance:
 - Inside a larger repository, no ticket waits and `done` says yes on main. A
   file outside the workspace's folder is changed and committed on main:
   `take_up` gives none.
+- The ruling on what changed is owed on a ticket whose file lies in the
+  backlog on main, after another ticket there by name: `take_up` gives the
+  ticket whose ruling is owed, and none where the user names the other. The
+  same where main holds its file no longer.
 
 From: product definition, "Ask" and the term "Ticket"; the user, in tickets
-261123-001543-eae1 and 261124-091541-a64b.
+261123-001543-eae1, 261124-091541-a64b and 261125-212850-f248.
 
 ### REQ-ALG-011 `done : {graph, workspace} → yes, or the vectors and checks that say no`
 
@@ -609,7 +618,14 @@ In the graph's own names:
   rest are read from the event log: how the last run on the ticket ended, and
   its last step. It says which it read each from, with when that was written,
   and that a run reads the workspace again.
-- A ticket that has a branch and is not on the board: withdrawn.
+- A ticket whose ruling on what changed is owed (REQ-FLOW-001) and whose file
+  does not lie in main's active lane: that it waits on that ruling, with the
+  question again, as an active one does; that its file was moved on main,
+  and to which lane, or removed there; and the branch it left, named as the
+  branch it left, apart from the ticket's own. Once the ruling is settled, it
+  is given as any other ticket.
+- A ticket that has a branch, is not on the board and whose ruling is not
+  owed: withdrawn.
 - While a ticket is active and the folder is not on its branch: that the
   folder is on another branch, naming both, and that a run and an answer are
   refused until the folder is put back on the ticket's branch (REQ-FLOW-001).
@@ -668,11 +684,16 @@ Acceptance:
 - A ticket is active and the folder is on another branch: it answers, names
   both branches, and says that a run and an answer are refused until the
   folder is put back.
+- A ruling on what changed is awaited on a ticket whose file the user
+  removed on main: it gives that the ticket waits on that ruling, with the
+  question, says that the ticket's file was removed on main, and names the
+  branch the ticket left as that branch and not the ticket's own. The same
+  where the user moved the file to the backlog, naming the backlog.
 
 From: product definition, "Show" and "What happened is recovered from these
 three"; intent, outcome 5; the user, in tickets 261122-232152-1198,
 261123-001543-eae1, 261123-021212-4e94, 261124-001024-40f8,
-261124-091541-a64b and 261125-083337-0fdf.
+261124-091541-a64b, 261125-083337-0fdf and 261125-212850-f248.
 
 ### REQ-ALG-013 `collides : {branch, main, graph} → assets`
 

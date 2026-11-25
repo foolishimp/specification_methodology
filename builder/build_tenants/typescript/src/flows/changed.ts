@@ -53,7 +53,8 @@ import { identitiesIn, type Here } from "./gather.js"
 import { at, frameworkPart, frameworkPlaces, LOCAL, PLACES, ticketPath, vectors, type Fault, type Workspace } from "./workspace.js"
 
 /** Where the identities from a session's start on a ticket are kept: among the workspace's notes, under git's own directory for its folder (REQ-FLOW-001, D245). */
-export const startedAt = (ws: Workspace, ticket: string): string => `${ws.notes}/started/${ticket}.json`
+export const startedAt = (ws: Workspace, ticket: string): string => startedIn(ws.notes, ticket)
+const startedIn = (notes: string, ticket: string): string => `${notes}/started/${ticket}.json`
 /** Where the framework notes the identity of a ticket the user wrote with the product's command, in the workspace's own folder (D227). */
 export const writtenPath = (name: string): string => `${LOCAL}/written/${name}`
 
@@ -197,6 +198,24 @@ export const recordOf = (ws: Workspace, ticket: string): Flow<StartRecord, Fault
       const got = read(StartedShape, written)
       return end("refused" in got ? { unreadable: true } : got.value.settled === "yes" ? { settled: got.value } : { kept: got.value })
     }))
+
+/**
+ * The tickets whose ruling on what changed is owed: each whose record from a
+ * session's start lies among the workspace's notes and is not settled
+ * (REQ-FLOW-001, REQ-ALG-008, D258). A record that cannot be read counts as
+ * owed, since nothing then says it was settled; a run puts the commit's
+ * identities in its place (D246). It reads the records alone, wherever main
+ * holds the tickets' files, and writes nothing.
+ */
+export const owedIn = (notes: string): Flow<readonly string[], Fault> =>
+  using(Files, (files) =>
+    decide(files.list(`${notes}/started`), (listed) =>
+      decide(each(listed.filter((f) => f.endsWith(".json")).map((f) => f.slice(0, -".json".length)), (ticket) =>
+        decide(files.read(startedIn(notes, ticket)), (written): Flow<readonly string[]> => {
+          if (written === undefined) return end([])
+          const got = read(StartedShape, written)
+          return end("refused" in got || got.value.settled !== "yes" ? [ticket] : [])
+        })), (found) => end(found.flat()))))
 
 /** The record kept from a session's start on the ticket, where there is one that is not settled. */
 export const keptFor = (ws: Workspace, ticket: string): Flow<Started | undefined, Fault> =>
@@ -347,14 +366,22 @@ export const namedFiles = (changed: readonly Changed[], main?: string): readonly
  * and it says so first, in one sentence (D246, D255). The files changed on
  * `main`, the branch the ticket left, it names apart, after those of the
  * folder, with what each answer means for them; where there are none, its
- * words are as they were (D257).
+ * words are as they were (D257). Where the ticket's own file in the active
+ * lane is among them, removed on main, a yes takes nothing of main in: the
+ * step's result stays on the ticket's branch alone, and the run puts the
+ * folder on main, the branch the ticket left (REQ-FLOW-004, D258).
  */
-export const changedQuestion = (vector: string, changed: readonly Changed[], stood: Started["stood"], main: string): string => {
+export const changedQuestion = (vector: string, changed: readonly Changed[], stood: Started["stood"], main: string, ticket?: string): string => {
   const folder = changed.filter((c) => c.on !== "main")
   const onMain = changed.filter((c) => c.on === "main")
-  const yesMain = `for the files changed on ${main}, ${main} stands as it then is, and the run takes it into the ticket's branch; the framework commits none of them with the step, and whatever rests on them is judged or accepted again.`
+  const off = ticket !== undefined && onMain.some((c) => c.path === ticketPath("active", ticket) && c.how === "removed")
+  const yesMain = off
+    ? `for the files changed on ${main}, ${main} stands as it then is, and the framework commits none of them with the step. Since ${main} then no longer holds the ticket's file in its active lane, the run takes nothing of ${main} in: the step's result stays on the ticket's branch alone, nothing more is judged on the ticket, and the run puts the folder on ${main}, the branch the ticket left.`
+    : `for the files changed on ${main}, ${main} stands as it then is, and the run takes it into the ticket's branch; the framework commits none of them with the step, and whatever rests on them is judged or accepted again.`
   const yes = folder.length === 0
     ? `A yes: ${yesMain}`
+    : off
+    ? `A yes: each file named in the folder stands as it then is, and the framework commits them with the step; ${yesMain}`
     : `A yes: each file named in the folder stands as it then is, the framework commits them with the step, and whatever rests on them is judged or accepted again, as after any change by hand; ${yesMain}`
   return [
     ...(stood !== undefined ? [missingWords(vector, stood)] : []),

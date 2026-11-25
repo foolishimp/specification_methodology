@@ -164,8 +164,16 @@ command given from inside a session the framework started, on its workspace,
 is refused (REQ-INTERFACE-001). They say where the user reads a
 question: in the run's ending, and in what `show`
 gives. They say what the ticket holds as the work goes on, and which part of
-it is the framework's (REQ-FLOW-004). They assume no knowledge of the
-framework's source.
+it is the framework's (REQ-FLOW-004). Where they say how a ticket is
+withdrawn or put back, they say what follows where that is done while a
+session works on the ticket or a ruling on what changed is awaited, and
+where a session moves the ticket's file on main or moves main: the ruling is
+asked and given as for any ticket, nothing the session wrote is committed on
+any branch before it, and once it is settled the step's result stays on the
+ticket's branch alone, and the run puts the folder on the branch the ticket
+left and says so (REQ-FLOW-004). They set no time at which a ticket may not
+be withdrawn or put back. They assume no knowledge of the framework's
+source.
 
 The release also carries a getting-started guide: a page of its own at the
 top of the release, beside the installation page and the instructions, and
@@ -211,7 +219,7 @@ From: goals, "First build"; intent, outcome 5; the user, in tickets
 261123-001543-eae1, 261123-021212-4e94, 261123-054924-2092,
 261123-185201-a149, 261124-001024-40f8, 261124-055459-1851,
 261124-091541-a64b, 261124-220448-c7ab, 261125-014851-46cb,
-261125-043021-2fed and 261125-083337-0fdf.
+261125-043021-2fed, 261125-083337-0fdf and 261125-212850-f248.
 
 ### REQ-INTERFACE-004 The product is released as its sibling products are
 
