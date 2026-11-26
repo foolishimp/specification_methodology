@@ -395,7 +395,11 @@ What a step writes is what its session's packet names it may write
 (REQ-ALG-007): for a working session, the assets of its vector and the
 workspace's own `.gitignore`, and for the first vector's session the part of
 the branch's ticket that session writes; for an evaluating session, its
-findings and its verdict, and nothing else.
+findings and its verdict, and nothing else. That is what the comparison
+counts as the step's own. The result of an evaluating session's step holds
+more: with its findings and its verdict, what is not committed of what the
+working session of that vector writes, and each file the user said yes to
+(REQ-FLOW-003, step 1).
 
 When a session starts, the framework takes the content identity of every file
 of the workspace that git does not ignore, as the workspace's folder holds
@@ -423,8 +427,9 @@ then, as the record of that start for the session's ticket, among its own
 files, in git's own directory for the workspace's folder (REQ-FLOW-001),
 as identities and never as content, from the session's
 start until the result of its step is committed (REQ-FLOW-003, step 1, and
-REQ-FLOW-005, step 7), wherever main then holds the ticket's file, or the
-next session of that step takes its own. Where
+REQ-FLOW-005, step 7), wherever main then holds the ticket's file and
+whatever answer the user gives meanwhile (REQ-FLOW-006), or the next
+session of that step takes its own. Where
 they are missing, cannot be read, name a step the graph does not hold or name
 what git no longer holds, the identities of the commit the session started
 from stand in their place, with nothing counted as what the step writes, and
@@ -528,7 +533,7 @@ Acceptance:
 From: product definition, "neither writes the other's"; intent, guard rails
 1, 2, 3, 5 and 7 and outcome 2; the user, in tickets 261124-001024-40f8,
 261124-091541-a64b, 261124-190535-753f, 261125-014851-46cb,
-261125-083337-0fdf and 261125-212850-f248.
+261125-083337-0fdf, 261125-212850-f248 and 261126-061423-47c0.
 
 ### REQ-ALG-009 `progress : {what the checks found after the last working session of the attempt, what they find after this one} → yes or no`
 

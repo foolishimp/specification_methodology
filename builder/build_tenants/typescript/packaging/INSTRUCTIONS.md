@@ -402,6 +402,11 @@ the files as they were when you gave it; if they change, you are asked again.
 An answer given after the files changed since the question is refused: start a
 run, and you are asked again.
 
+You rule on what changed while a session worked with the same command. Once
+no file differs that you have not said yes to, an answer given again before
+the next run writes nothing, a yes or a no: it says that your ruling is given,
+or that none is owed, and that the run commits the step's result.
+
 ## What the ticket holds
 
 The ticket is the work order. Your words are yours; the induction's session adds

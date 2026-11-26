@@ -1,6 +1,6 @@
 /**
  * What changed while a session worked (REQ-ALG-008, REQ-FLOW-001,
- * REQ-FLOW-003 step 1, REQ-FLOW-005, REQ-FLOW-006; D226, D227, D241).
+ * REQ-FLOW-003 step 1, REQ-FLOW-005, REQ-FLOW-006; D226, D227, D241, D260).
  *
  * When a session starts, the framework takes the identity of the whole of the
  * workspace's folder, where the session works, files git ignores left out, as
@@ -9,8 +9,10 @@
  * branch's ticket. It keeps them, with the vector, the kind of session and
  * the branch's tip, in a file of its own, `started/<ticket>.json` among the
  * workspace's notes, under git's own directory for its folder, which git's
- * cleaning and stashing do not reach (D245), until a comparison finds no file
- * that differs on which the user has given no yes. Where they are missing,
+ * cleaning and stashing do not reach (D245), until the comparison after the
+ * session finds no file that differs on which the user has given no yes, or
+ * the step's result is committed at a run's start; an answer leaves them kept
+ * (D260). Where they are missing,
  * cannot be read, name a step the graph does not hold or name what git no
  * longer holds, after every session and at the start of a run, the tree of
  * the commit the session started from stands in their place, kept as that
@@ -221,7 +223,7 @@ export const owedIn = (notes: string): Flow<readonly string[], Fault> =>
 export const keptFor = (ws: Workspace, ticket: string): Flow<Started | undefined, Fault> =>
   decide(recordOf(ws, ticket), (r) => end("kept" in r ? r.kept : undefined))
 
-/** The record is settled: the session's result is committed or ruled on (D227). */
+/** The record is settled: after the session nothing differs on which no yes was given, or the step's result is committed; an answer never settles it (D227, D260). */
 export const settle = (ws: Workspace, ticket: string, kept: Started): Flow<void, Fault> =>
   using(Files, (files) => files.write(startedAt(ws, ticket), `${write(StartedShape, { ...kept, settled: "yes" })}\n`))
 
@@ -248,8 +250,8 @@ const writtenByCommand = (ws: Workspace): Flow<ReadonlyMap<string, string>, Faul
       decide(each(listed, (name) => decide(files.read(at(ws.root, writtenPath(name))), (id) => end([name, (id ?? "").trim()] as const))), (found) =>
         end(new Map(found.flatMap(([name, id]) => frameworkPlaces(ws).lanes.map((lane) => [`${lane}/${name}.md`, id] as const)))))))
 
-/** What a comparison found: the files that differ, on which no yes was given, with the identity of each file and part now; or that the identities kept cannot be compared, since they name a step the graph does not hold or what git no longer holds. */
-export type Compared = { readonly changed: readonly Changed[]; readonly now: ReadonlyMap<string, string> } | { readonly missing: true }
+/** What a comparison found: the files that differ, on which no yes was given, with the identity of each file and part now, and whether a file differs on which a yes was given (`given`, D260); or that the identities kept cannot be compared, since they name a step the graph does not hold or what git no longer holds. */
+export type Compared = { readonly changed: readonly Changed[]; readonly now: ReadonlyMap<string, string>; readonly given: boolean } | { readonly missing: true }
 
 /** The key a ruling line or a record of an earlier release gives a file, by its path in the workspace: the folder it named is taken off. */
 const keyOf = (key: string): string => key.replace(/^(checkout|main):/, "")
@@ -323,7 +325,7 @@ export const compare = (ws: Workspace, here: Here, kept: Started): Flow<Compared
               return decide(mainSince(ws, here, kept), (main) => {
                 const start = new Map([...d.start, ...Object.entries(kept.parts)])
                 const now = new Map([...d.end, ...parts])
-                const got = trespass({
+                const session = {
                   graph: ws.graph,
                   vector: v,
                   kind: kept.kind,
@@ -333,10 +335,13 @@ export const compare = (ws: Workspace, here: Here, kept: Started): Flow<Compared
                   start,
                   end: now,
                   framework,
-                  yes: yesCounted(kept, written ?? ""),
                   main
-                })
-                return end({ changed: [...got.files, ...got.main], now: new Map([...now, ...[...main.end].map(([p, id]) => [`${LEFT}${p}`, id] as const)]) })
+                }
+                const got = trespass({ ...session, yes: yesCounted(kept, written ?? "") })
+                // A file differs on which a yes was given where the same comparison with no yes counted names more: the answer then says that the ruling is given, and otherwise that none is owed (REQ-FLOW-006 step 3, D260).
+                const bare = trespass(session)
+                const given = bare.files.length + bare.main.length > got.files.length + got.main.length
+                return end({ changed: [...got.files, ...got.main], now: new Map([...now, ...[...main.end].map(([p, id]) => [`${LEFT}${p}`, id] as const)]), given })
               })
             }))))))
 }
@@ -348,10 +353,10 @@ export const yesOn = (changed: readonly Changed[], now: ReadonlyMap<string, stri
     return keys.map((key) => ({ key, identity: now.get(key) ?? "" }))
   })
 
-/** The paths a step's result is committed at: what its step writes, where nothing stands in for its identities, and each file of the folder the user said yes to, the ticket's parts by the ticket's path; none of the files changed on main, which are taken in with main (REQ-FLOW-003 step 1, REQ-FLOW-006, D257). */
+/** The paths a step's result is committed at: what its step writes, where nothing stands in for its identities, with, where they are an evaluating session's, what the working session of that vector writes, which lies uncommitted until the step's end; and each file of the folder the user said yes to, the ticket's parts by the ticket's path; none of the files changed on main, which are taken in with main (REQ-FLOW-003 step 1, REQ-ALG-008, REQ-FLOW-006, D257, D260). What the comparison counts as the step's own stays `writes` alone. */
 export const resultPaths = (ws: Workspace, kept: Started, ticket: string | undefined): readonly string[] => {
   const v = vectors(ws).find((w) => w.name === kept.vector)
-  const free = kept.stood !== undefined || v === undefined ? [] : writes(ws.graph, v, kept.kind, ticket)
+  const free = kept.stood !== undefined || v === undefined ? [] : [...writes(ws.graph, v, kept.kind, ticket), ...(kept.kind === "evaluation" ? writes(ws.graph, v, "work", ticket) : [])]
   const yes = Object.keys(kept.yes ?? {}).filter((k) => !k.startsWith(LEFT)).map(keyOf)
   return [...new Set([...free, ...yes].map((p) => p.replace(/#[a-z]+$/, "")))]
 }
@@ -454,7 +459,7 @@ export const afterSession = (ws: Workspace, here: Here, ticket: string, vector: 
  * compare.
  */
 export type Standing =
-  | { readonly kept: Started; readonly changed: readonly Changed[]; readonly now: ReadonlyMap<string, string> }
+  | { readonly kept: Started; readonly changed: readonly Changed[]; readonly now: ReadonlyMap<string, string>; readonly given: boolean }
   | { readonly standIn: { readonly vector?: string; readonly kind?: Started["kind"]; readonly from?: StartedFrom } }
   | { readonly none: true }
 
@@ -472,7 +477,7 @@ export const standing = (ws: Workspace, here: Here, ticket: string, cut: boolean
               ...(r.kept.stood === "yes" ? {} : { from: { ...(r.kept.commit === undefined ? {} : { commit: r.kept.commit }), ...(r.kept.own === undefined ? {} : { own: r.kept.own }) } })
             }
           }
-          : { kept: r.kept, changed: c.changed, now: c.now }))
+          : { kept: r.kept, changed: c.changed, now: c.now, given: c.given }))
       : "none" in r && cut
       ? end({ standIn: {} })
       : end({ none: true }))

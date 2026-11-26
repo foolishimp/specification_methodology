@@ -1,160 +1,105 @@
-# Findings: write-build, ticket 261126-021425-37e0-a-run-says-what
+# Findings: write-build, ticket 261126-061423-47c0-what-a-session-wrote
 
 Verdict: yes.
 
 Judged: the design, tests and code as they stand in the folder. That is the
-branch at `4bd99be`, with the rework not yet committed in six files. They were
+branch at `d78de69`, with the working session's work not committed in seven
+files, plus one new file, `tests/session_result.scenario.test.ts`. They were
 judged against `specification/requirements` as it now is. The meaning was
-tested against:
+tested against the lines the ticket changed there since the last yes (tree
+`6a3959f`):
 
-- REQ-FLOW-003 step 1 and its acceptance lines;
-- REQ-FLOW-007 and its new acceptance line;
-- REQ-PARAM-001;
-- REQ-INTERFACE-003;
-- REQ-FLOW-001's row "Commit".
+- REQ-ALG-008: what the result of an evaluating session's step holds; the
+  record is kept whatever answer the user gives;
+- REQ-FLOW-003 step 1, and its two new acceptance lines;
+- REQ-FLOW-006 step 3, its law on when an answer is for a delivery, and its
+  three new acceptance lines;
+- REQ-INTERFACE-003: an answer given again before the run writes nothing.
 
-It was also tested against the ticket's items 1 to 3 and "Done when", and
-against the ground of the previous evaluation, at `d4a79db`. Paths are given
-from `build_tenants/typescript/`, except those that begin `specification/`.
+It was also tested against the ticket's items 1 to 4, its "Done when" and its
+"What stands". Under the frame's gap rule, nothing outside what changed since
+the last yes was judged again. Paths are from `build_tenants/typescript/`,
+except those that begin `specification/`.
 
-## The ground of the previous evaluation is closed
+## Checks of form
 
-That ground: git refused within the commit after `update-ref` had moved the
-branch. The commit then stayed on the branch, the run's words did not name
-it, and the log held no `commit made` for it.
+- Requirement names, in design, tests and code: each names all 42
+  requirements that are not deferred, and names none that the requirements do
+  not state. Deferred and left out: REQ-ALG-013, REQ-FLOW-009, REQ-VERIFY-002
+  and REQ-VERIFY-003. REQ-HELLO-* is left out.
+- `sh build_tenants/typescript/tests/run.sh`, run in this folder, exited 0
+  (07:28 to 07:39). Its parts: the typecheck; 76 files with 979 tests; the
+  cuts, 8 files with 112 tests; the scale test, 2 tests; and the compliance
+  check, which found no break.
 
-- Code.
-  - What follows `update-ref` runs as one effect: `merge --quit`, and, below
-    the top, the staging in the folder's own index. `commit` gives git's
-    refusal there as `refused`, with the commit, its files and `merged`
-    (`src/kit/three_way_merge.ts:277-288`).
-  - Every way git fails there is a `LineRefused`: refused, ran over or could
-    not start. So each is caught.
-  - `told` passes the refusal on with `ByHand` (`src/flows/run.ts:392`).
-  - `withByHand` (`src/flows/run.ts:152`) gives the sentence first and notes
-    `commit made` with `held`.
-  - The run then ends refused on git's words (`src/flows/run.ts:327`, `478`).
-  - The library puts the sentence before those words
-    (`src/library/library.ts:298`).
-- Other commits.
-  - `commitOf` is the only caller of `git.commit`
-    (`src/flows/commit.ts:61`), and `told` and `committed` are its only
-    callers.
-  - `committed` faults on `refused`, with the folder and words the lifted
-    refusal gave before (`src/flows/commit.ts:74-80`).
-  - So a step's result, an answer, a move on the board and set-up still end
-    on git's refusal, as on main.
-- Design. D259 "The run" (`design/DECISIONS.md:777`) and
-  `design/CALCULUS.md:204` say this. They also say that git's merge state, or
-  the folder's own index, stays as git left it.
-- Tests.
-  - `tests/by_hand.scenario.test.ts:232-264` and `414-476` put a `git` first
-    on the framework's path. It refuses, once, the call that follows the
-    `update-ref` of the commit by hand.
-  - Inside a larger repository, that call is the staging. The `git` holds the
-    index's lock, so git refuses in its own words. At the top, it is the
-    `merge --quit` of the user's own merge.
-  - In each case the run exits with 2. Its first line names main and the
-    file, and, at the top, that the commit completes the merge. Git's words
-    come after that line.
-  - The commit holds that file alone; at the top, its second parent is the
-    user's branch. `commit made` holds `held: 1` and comes before `run ended`.
-  - Inside the larger repository, the next run makes no second commit by
-    hand.
-  - These tests pass. They could not pass unless the `git` refused, since
-    they require exit 2 and git's words after the sentence.
+## Results
 
-## Examined and not counted
+1. The design says how each changed requirement is met.
+   - D260 gives what the step's result holds for an evaluating session's
+     record (`resultPaths`).
+   - It gives the answer that writes nothing and leaves the record kept, with
+     its two wordings and the page.
+   - It amends D227 ("Settled"), D241 ("Committed") and D258 ("The answer").
+   - In `design/CALCULUS.md`, `run'` commits the working session's files with
+     the step's result. `answer` ends refused, writing nothing, where the
+     record is kept and nothing differs.
+2. The tests are written from the requirements.
+   - Each new acceptance line has its own test in
+     `tests/session_result.scenario.test.ts`:
+     - a file changed on main while the evaluating session works
+       (REQ-FLOW-003, first new line);
+     - the same, with `AGENTS.md` changed in the folder (second new line);
+     - a second yes, and a second no, after the ruling (REQ-FLOW-006, first
+       and second new lines);
+     - main put back after a no (third new line).
+   - Each test starts its sessions by the agent's command, each a process of
+     its own, on a built product. Each works in a repository of its own under
+     the system's temporary folder.
+   - They assert what a user can see: the commits on both branches, the run's
+     first line, the answer's words and the log's entries. They also assert
+     that the branches, the folder's status, the ticket and the record stay as
+     they were.
+   - `tests/release.test.ts` pins the new paragraph of
+     `packaging/INSTRUCTIONS.md` (REQ-INTERFACE-003).
+   - The new test file was also run on main's code: `git archive f9be655`
+     into the ignored `dist/`, removed afterwards. 9 of its 10 tests fail
+     there, each on a behaviour the ticket names. The one that passes checks
+     that the run waits and names `evaluated.md`, which main already does.
+     This matches what D260 says.
+3. Each test names the requirements it tests.
+4. `tests/run.sh` is there. It runs every test file and stops with a non-zero
+   exit at the first part that fails.
+5. The code passes the tests (above).
+6. The code names the requirements it carries out. `resultPaths`, `compare`
+   (`given`), `inHold` (`noneAsked`) and the comment on `told` each name
+   REQ-FLOW-003 step 1, REQ-ALG-008 or REQ-FLOW-006 step 3, with D260.
 
-- After that refusal, git's state stays as git left it (D259). These effects
-  were found by reading and not run:
-  - Below the top, the folder's own index lacks the commit's files until a
-    later commit by hand stages the folder again.
-  - At the top, the merge stays in progress. The next run then makes a second
-    commit with both parents and says that no file differs.
+## Work and unchanged lines
 
-  Both were so before this ticket, when the run was refused on the same
-  words. The rework changes no git state. No requirement this ticket changed
-  says what git holds after git refuses.
-- A signal that arrives between `update-ref` and `sayFirst` still ends the
-  run with no words. This is not counted, for the reason the previous
-  evaluation gave: the order of a run's words cannot be held against the
-  instant a signal arrives. D259 accepts it: "A run killed outright says
-  nothing".
+Each hunk the branch changed from `f9be655` serves the ticket:
 
-## What holds, as before
+| Path, lines | Serves |
+|---|---|
+| `design/CALCULUS.md` 198; 330-331 | items 1; 2 |
+| `design/DECISIONS.md` 578, 581 (D227); 653, 656 (D241); 756, 761 (D258); 784-793 (D260) | items 1 to 4, which the ticket's scope names |
+| `packaging/INSTRUCTIONS.md` 405-409 | item 4 |
+| `src/flows/changed.ts` 3, 12-15, 226, 253-254, 328, 339-344 and one line taken out before them, 356, 359, 462, 480 | items 1 and 2 |
+| `src/flows/question.ts` 15-17, 52, 191, 194-199, 221, 226-233, 300, and lines taken out after 218 and 252 | item 2 |
+| `src/flows/run.ts` 372-374 | item 1: the comment on `told` |
+| `tests/release.test.ts` 218-226 | item 4 |
+| `tests/session_result.scenario.test.ts`, new | "Done when" |
 
-- The sentence comes first on each ending and on a cut-off. It names the
-  branch, how many files the commit holds, and each file as added, changed or
-  removed. The names come from git's `diff-tree --name-status`, with no
-  content read.
-- It names at most 20 files, counted apart, and adds `; 20 named of <n>`
-  where there are more. It says where the commit completes a merge, and names
-  a file outside the folder from the repository's top.
-- Where nothing is committed, it says nothing (REQ-FLOW-003 step 1,
-  REQ-PARAM-001).
-- `commit made` holds `held` and no file's name or content (REQ-FLOW-007).
-- `packaging/INSTRUCTIONS.md:309-321` and the guide's lines meet
-  REQ-INTERFACE-003, and the cut's walk of the guide passes.
-- Each acceptance line the ticket added to REQ-FLOW-003 and REQ-FLOW-007 has
-  a test.
+No line was found that the ticket's work does not need. No part was found
+that the ticket does not ask for. No file outside the three assets was
+changed.
 
-## Unchanged lines
+## Observations, not grounds
 
-I traced each line the branch changed from `aa573b2` in the design, tests and
-code, in 18 files. I read the previous findings' trace as commentary and did
-the trace again from the diffs. Each line traces to the ticket's scope, to
-D259 or to the grounds of the two earlier evaluations:
-
-- the design: D259, its pointers in D47, D214, D221, D240, D241 and D256,
-  and two lines of the calculus page;
-- the code:
-  - `--name-status` and `refused` in `commit`;
-  - `ByHand`, `heldFrom` and `committed` in `commit.ts`;
-  - `byHandWords`, `withByHand`, `told` and `run` in `run.ts`;
-  - `held` in `log.ts`, and the library's order of words;
-  - `sayFirst` in `supervised_child.ts`, the sessions service and the
-    stand-in;
-  - the comment on `NAMED`;
-  - the two pages;
-- the tests:
-  - `by_hand.scenario.test.ts`;
-  - the lines of the merge in `merge.scenario.test.ts` and
-    `one_folder_cases.scenario.test.ts`;
-  - the two tests of the pages in `release.test.ts`;
-  - `held` in the driver's `LogEntry`.
-
-None is a line that the ticket's work and the findings do not require.
-
-## Checks (of form)
-
-- "the design names every requirement and no other": yes. All 46 names the
-  requirements state are named, and no other.
-- "the tests name every requirement and no other": yes. REQ-FLOW-009 is not
-  named; its section says Deferred. The HELLO names are left out.
-- "the code names every requirement and no other": yes. REQ-ALG-013 and
-  REQ-VERIFY-003 are not named; their sections say Deferred.
-- "the tests pass": `sh build_tenants/typescript/tests/run.sh` was run twice
-  in this folder.
-  - First run: exit 1.
-    - The compiler passed. In the first set, 966 of 969 tests in 74 of 75
-      files passed.
-    - Vitest's worker for `tests/show_during_run.scenario.test.ts` was ended
-      by the kill signal from outside that file. The branch does not change
-      that file. Its three tests did not run, and no test failed an
-      assertion.
-    - I found no cause in this branch:
-      - the system's log holds no kill for want of memory;
-      - process numbers did not wrap during the run;
-      - the framework does not end a process in its own group or in its
-        ancestors' groups. In samples taken during the second run, every
-        process of the suite was in one group;
-      - by reading, no process of the suite carries a test session's mark
-        but that session's own processes and those the tests give a mark to
-        (`s14_not_over.scenario.test.ts`, `marks.test.ts`). The worker's
-        parent is vitest's main process, which carries none;
-      - nothing the branch changes sends a signal.
-    - What the ended worker left was removed.
-  - Second run: exit 0. The compiler passed. Then all 969 tests in 75 files
-    passed, 111 in the 8 files of the cut, and 2 in the scale test. The
-    compliance check found 150 modules and no break.
+- Severity 5. `tests/session_result.scenario.test.ts` line 180 reads the
+  commit that main was on from the framework's start record. A user takes it
+  from git, as `tests/changed_on_main.scenario.test.ts` line 199 does. What
+  the user does and what is asserted are the same either way.
+- Severity 5. In `design/DECISIONS.md` line 581, the first sentence of
+  "Settled" says that a comparison finding nothing marks the record settled.
+  Its third sentence says that an answer settles none. Taken together the
+  bullet is right, but the first sentence is not true on its own.

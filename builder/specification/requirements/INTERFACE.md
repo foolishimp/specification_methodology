@@ -120,6 +120,8 @@ is named in `.gitignore` before that run; that what changed while a
 session worked, outside what its step writes, is named to the user, and the
 run waits for the user's ruling before it judges or commits anything of the
 step; what a yes and a no then mean (REQ-FLOW-006); and when a run stops.
+Where they say how an answer is given to that ruling, they say that an
+answer given again before the run writes nothing (REQ-FLOW-006, step 3).
 Where they say what changed while a session worked, and what a run notes
 among the branches, they say that each file of the folder that main, the
 branch the ticket left, gained while a session's identities were kept is put
@@ -225,8 +227,8 @@ From: goals, "First build"; intent, outcome 5; the user, in tickets
 261123-001543-eae1, 261123-021212-4e94, 261123-054924-2092,
 261123-185201-a149, 261124-001024-40f8, 261124-055459-1851,
 261124-091541-a64b, 261124-220448-c7ab, 261125-014851-46cb,
-261125-043021-2fed, 261125-083337-0fdf, 261125-212850-f248 and
-261126-021425-37e0.
+261125-043021-2fed, 261125-083337-0fdf, 261125-212850-f248,
+261126-021425-37e0 and 261126-061423-47c0.
 
 ### REQ-INTERFACE-004 The product is released as its sibling products are
 

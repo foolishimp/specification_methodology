@@ -369,7 +369,9 @@ const runOnMain = (root: string, on: string | undefined, within: string, named: 
  * (D246, D255). Where a file differs on which no yes was
  * given, the run asks the user and ends as waiting, and commits nothing.
  * Otherwise what is not committed of what the step writes, and each file the
- * user said yes to, is committed as the step's result, and the identities are
+ * user said yes to, is committed as the step's result, where the identities
+ * are an evaluating session's with what is not committed of what the working
+ * session of that vector writes (`resultPaths`, D260), and the identities are
  * let go; then what is still not committed is the user's change by hand, and
  * is committed as that, on the branch the folder is on, and given with each
  * file that differs between the commit the folder was on and it, as git gives

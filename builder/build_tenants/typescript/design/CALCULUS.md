@@ -195,7 +195,7 @@ run'     = read the record in main's settings >> read what is running (D197)
                             yes → compare, the folder and main as it is now, before main is taken in (D257) >> decide(what differs, on which no yes was given) {
                               files → note(user asked, how many) >> end waiting, with the question, which says first, where the commit stood in, that the identities are missing (D246), and names the files changed on main apart (D257); nothing of main taken in
                               none  → nothing }
-                                  >> commit what the step writes and each file of the folder the user said yes to, as the step's result, none of those changed on main >> settle (D227, D241, D257) }
+                                  >> commit what the step writes, with, where the record is an evaluating session's, what the working session of that vector writes (D260), and each file of the folder the user said yes to, as the step's result, none of those changed on main >> settle (D227, D241, D257) }
                           >> commit what is still not committed, as the user's change by hand, completing a merge in progress where the folder is the repository's top, whosever it is (D47), and below the top only where it is the take-in's, leaving the user's own there as it is (D201, D240)
                              >> decide(unresolved, anywhere in the repository while the take-in's merge is in progress, else under the folder) {
                                files → decide(a ticket is active) {
@@ -327,8 +327,8 @@ answer   = open >> read main >> decide(well_formed) { no → end refused }
                   yes → add the user's ruling on what changed to the ticket, a yes with each file's identity now, and with each file changed on main, named apart, at the identity main gives it now (D257), a yes or a no with each line of the framework's part that changed while the session worked
                         >> note in the record the identity of the ruling's line and each file of a yes
                         >> note(answer written) >> commit that line alone >> end (D227, D230) }
-                >> decide(identities kept, and the ticket's file has left main's active lane) {
-                  yes → end refused, saying that the next run commits the step's result on the ticket's branch; nothing is written (D258) }
+                >> decide(identities kept, and nothing differs on which no yes was given) {
+                  yes → end refused, saying that the ruling is given, where a file differs that a yes was given on, or that none is owed, and that the next run commits the step's result on the ticket's branch; nothing is written, and the record stays kept, wherever main holds the ticket's file (D258, D260) }
                 >> read the ticket >> read identities, and those under the commit of the last delivery for the user's decision (D204)
                 >> decide(that delivery has no answer of the user after it, and nothing the answer would stand for differs now from that commit) {
                   no → end refused

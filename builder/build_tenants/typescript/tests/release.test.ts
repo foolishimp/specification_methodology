@@ -215,6 +215,15 @@ describe("REQ-INTERFACE-003 the product is installed from a release, with instru
     ]) expect(place, words).toContain(words)
   })
 
+  it("REQ-INTERFACE-003: where the instructions say how a question is answered, they say that an answer given again to the ruling on what changed before the run writes nothing (ticket 261126-061423-47c0)", () => {
+    const said = instructions.replace(/\s+/g, " ")
+    const at = said.indexOf("## Answer a question")
+    expect(at).toBeGreaterThanOrEqual(0)
+    const section = said.slice(at, said.indexOf("## ", at + 3))
+    expect(section).toContain("You rule on what changed while a session worked with the same command.")
+    expect(section).toContain("Once no file differs that you have not said yes to, an answer given again before the next run writes nothing, a yes or a no: it says that your ruling is given, or that none is owed, and that the run commits the step's result.")
+  })
+
   it("the guide gives, for the change by hand with no ticket, the run's words that name what it commits as that change, as the release prints them (ticket 261126-021425-37e0)", () => {
     const printed = [...guide.matchAll(/^```text\n([\s\S]*?)^```$/gm)].flatMap((m) => (m[1] ?? "").split("\n"))
     const byHand = guide.slice(guide.indexOf("## A change by hand, with no ticket"), guide.indexOf("## A run with nothing changed"))

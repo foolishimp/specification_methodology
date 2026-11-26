@@ -416,7 +416,10 @@ works on one ticket, and goes on without the user until it ends.
    asks the user (REQ-FLOW-006), takes nothing of main in and ends as
    waiting. Otherwise what is not
    committed of what that step writes, and each file the user said yes to, is
-   committed as that step's result, and the identities are let go. Then what
+   committed as that step's result, where those identities are an
+   evaluating session's with what is not committed of what the working
+   session of that vector writes (REQ-ALG-008), and the identities are let
+   go. Then what
    is still not committed in the folder is the user's change by hand, and is
    committed as that.
    The run's first words then say so, before anything else it says: the
@@ -549,12 +552,21 @@ Acceptance:
   of the user's change by hand.
 - A folder that was under no git and holds `.env` is set up, and a run is
   started: the run's first words name `.env` among the files it committed.
+- A file changes on main while the evaluating session of a vector works, and
+  the user says yes. The next run commits the files the working session of
+  that vector wrote, and the evaluation's findings and verdict, as the step's
+  result. It makes no commit of the user's change by hand, and its first
+  words name none of those files.
+- The same, where the evaluating session also changes a file of the folder
+  outside what its step writes: after the yes, that file is committed with
+  the step's result.
 
 From: product definition, "Build" and "Resume"; intent, guard rails 1 and 3
 and outcomes 1 and 4; the user, in tickets 261123-185201-a149,
 261124-001024-40f8, 261124-091541-a64b, 261124-190535-753f,
 261124-220448-c7ab, 261125-014851-46cb, 261125-043021-2fed,
-261125-083337-0fdf, 261125-212850-f248 and 261126-021425-37e0.
+261125-083337-0fdf, 261125-212850-f248, 261126-021425-37e0 and
+261126-061423-47c0.
 
 ### REQ-FLOW-004 A ticket
 
@@ -980,7 +992,13 @@ From: product definition, the terms "Step", "Session" and "Evaluation", and
    then differs, as it then is, and on each file changed on main, as main
    then holds it. The framework
    adds it to the ticket as a ruling on what changed and commits that line,
-   and nothing it is given on.
+   and nothing it is given on. Where those identities are kept and no file
+   differs on which no yes was given, the answer writes nothing, whatever it
+   says and whatever reason or ruling it gives: no line and no commit, and
+   the identities stay kept (REQ-ALG-008).
+   It says that the ruling on what changed is given, where a file differs
+   and a yes was given on each, or that none is owed, where none differs;
+   and that a run commits the step's result (REQ-FLOW-003, step 1).
 
 Laws:
 
@@ -996,8 +1014,8 @@ Laws:
   place: the answer looks as the start of a run does (REQ-FLOW-003, step 1),
   ends no process, and names each one it finds. Where it cannot read the
   table of processes, it is refused in the words REQ-FLOW-001 gives, and
-  names no process. Where no file differs on
-  which a ruling on what changed is wanted, the answer is for a delivery. It
+  names no process. Where no identities from a session's start are kept,
+  the answer is for a delivery. It
   is then refused where the ticket shows nothing delivered for an answer, or
   the content the answer would stand for (REQ-ALG-004) differs now from that
   commit's, and says that a run asks again.
@@ -1043,13 +1061,25 @@ Acceptance:
 - The user says yes to files changed on main, and main is then moved again by
   a commit that changes one of them: the next run asks again, and names that
   file.
+- A working session changes a file outside what its step writes. The user
+  says yes, answers yes once more, and starts a run: the second answer
+  writes nothing and says that the ruling is given and that a run commits
+  the step's result. The run commits what the step writes and the file said
+  yes to as the step's result, and makes no commit of the user's change by
+  hand.
+- The same, with no as the second answer.
+- The user says no to a file changed on main, puts main back to the commit
+  it was on when the session started, answers once more and starts a run:
+  the answer writes nothing and says that no ruling is owed, and the run
+  commits what the step writes as the step's result, and makes no commit of
+  the user's change by hand.
 
 From: product definition, the term "User" and the term "Ticket"; intent,
 purpose and guard rails 1, 2, 3 and 4; the user, in tickets 261120-9636,
 261123-021212-4e94, 261123-100659-a0d5, 261123-185201-a149,
 261124-001024-40f8, 261124-091541-a64b, 261124-190535-753f,
-261124-220448-c7ab, 261125-014851-46cb, 261125-083337-0fdf and
-261125-212850-f248.
+261124-220448-c7ab, 261125-014851-46cb, 261125-083337-0fdf,
+261125-212850-f248 and 261126-061423-47c0.
 
 ### REQ-FLOW-007 The event log
 
