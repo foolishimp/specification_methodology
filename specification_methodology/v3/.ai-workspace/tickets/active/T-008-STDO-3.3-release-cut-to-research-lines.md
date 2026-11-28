@@ -63,7 +63,7 @@ Executive.
 The Executive's reading, which is not the owner's wording and which he can
 overrule: this starts Part 1 on the recommended answers to S2, P1-a, P1-b
 and P1-e, because Part 1 cannot start without them. It answers nothing
-else. P1-d (the version) is asked before the cut. P2 is not authorised, so
+else. P2 is not authorised, so
 no redline is drafted. Parts 2 and 3 do not start. Nothing is tagged,
 pushed or published.
 
@@ -94,7 +94,7 @@ touched. The reviewer is separate and fresh.
 |---|---|---|
 | 1A | The declaration form, the manifest, the generator, the 13 declarations, the entry frame (1.2, 1.3 entry sentence, 1.5) | done 29 Nov: commits `503ff9286`, `d90f0e598` on the branch. Frame pages 173,168 words before, 7,583 after; largest declaration 670 words, entry frame 1,140. 77 tests and the frame check pass, rerun by the Executive. |
 | 1B | Requirements, index in the README, references, release tooling and link check (1.1, 1.3 index, 1.6, 1.7) | dispatched 29 Nov |
-| 1C | Candidate, done-when 1.8, acceptance | after 1B and P1-d |
+| 1C | Candidate, done-when 1.8, acceptance | after 1B |
 
 **Findings carried from 1A for the review (none changed by the Worker).**
 
@@ -244,7 +244,7 @@ is accepted until the owner says so.
 | P1-b | The entry frame `frames/bootstrap.md` (13,632 words, read at every entry) becomes a declaration with a hand-written orientation, at most 1,500 words in all, at the same path. | Yes. Keeping the path means a product that later adopts the release, Builder included, changes no entry path. |
 | P1-e | Which declarations stay. | All 13 through Part 1. `ac-task-a` and `traversal-task-f` slice members that Part 2 moves; they move with them if Part 2 is accepted. (The Executive first suggested keeping seven "general" frames, judging by file names. Read by task, eleven are slices of kept members: entry, resumption, configuration, Executive disposition, acceptance of a release, building a member, product composition, tenant binding, declaring a frame, the coverage ledger, the design gate.) |
 | P1-c | Where a research line lives (needed by Parts 2 and 3 only; deferred with them under S2). | `specification_methodology/v3/research/<line>/`, in this repository with its git history, outside `build_tenants/`, in no release manifest, each with the last release that supported it. |
-| P1-d | Version and identities (needed before the Part 1 cut). | The constitution takes its own version, chosen by the owner; this ticket calls it 3.3. It is separate from the Builder line 3.2.*, which is unchanged. Each companion records its own identity. The release note states the breaking changes: a frame file no longer contains the text of its sections, and each profile whose standing changes. |
+| P1-d | Version and identities. | Settled: 3.3. The owner named it so in the request for this ticket ("3.3 release") and in the authority to start ("start stdo 3.3"). By the repository's convention the candidates are `v3.3.0-rc.N` and the release `v3.3.0`. Each companion records its own identity. The release note states the breaking change: a frame file no longer contains the text of its sections. |
 | P2 | The redline of the intent and the product definition (package A). | Authorise the Worker to draft it now and reserve acceptance. Proposed direction, the reviewer's words: "STDO is the method for specifying, constructing, evaluating and releasing products. Its documents own the governing rules. A release identifies its supported profiles and the evidence for their claims. Formal interpretations may be developed and assessed independently." The owner accepts the redline explicitly before any standards file of Part 2 or 3 changes. |
 | P3-ODD | ODD: supported optional profile, or research? | Out of default reading in either case. The graph vocabulary of section 5 keeps an exact owner, because Builder takes its graph terms from it. See Part 3. |
 | P3-UX | UX: supported optional profile, or research? | The owner's to say. Research unless a consumer is named: a supported profile needs an owner, a version and upkeep of its conformance cases. |
@@ -662,7 +662,7 @@ For a 3.3 that is Part 1 alone, the first block runs top to bottom.
 - [ ] Declarations and manifest; generator without excerpts (1.2)
 - [ ] Index with sizes and qualification standing; entry frame (1.3, 1.5)
 - [ ] References and tooling (1.6, 1.7)
-- [ ] P1-d: the constitution's version and each companion's version chosen (owner)
+- [x] P1-d: version 3.3, in the owner's own words
 - [ ] P4: companions packaged; each index rebuilt on the exact candidate or retired
 - [ ] Candidate built (manifest digest, word count)
 - [ ] Done-when 1.8 items 1 to 10 (report path)
