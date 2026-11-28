@@ -1,0 +1,77 @@
+{
+  "kind": "stdo.operational-skill-walk",
+  "standing": "operational check of the installed candidate; not a qualification of the method, a frame or a skill",
+  "candidate": {
+    "basis": "stdo://releases/v3.3.0-rc.1/",
+    "manifest_sha256": "4078ec18e3165a0177f15356137467de9712d2d603bafb333f26d2e0fd33e15a",
+    "installed_plugin": "<scratch>/store3/releases/v3.3.0-rc.1/plugins/spec"
+  },
+  "project": {
+    "path": "<scratch>/project",
+    "definition": "<scratch>/project/stdo_default.json",
+    "definition_id": "urn:stdo:product-definition:line-count-fixture",
+    "commits": {
+      "setup": "272a330e6ab148e9df4a857194c0b96938314f5d",
+      "ticket": "2707cce"
+    },
+    "frame_basis": "provisional draft, not admitted; GETTING_STARTED section 1 stops a delegated drafter for Product-owner ratification"
+  },
+  "method": "Each SKILL.md and the references it names were read from the installed plugin and followed as written against the project. The skills were not loaded through a host plugin. One actor performed all five walks.",
+  "link_resolution": "check_links on the installed tree passed over 78 Markdown and HTML files, the 11 plugin files among them (native-commands/check-links-installed). Every section the five skills cite by name or number was found in the installed standards. The bootstrap route digests were re-read through plugins/spec/scripts/read_basis.py for three routes and match FRAME_INPUTS.json (read-section-*).",
+  "skills": [
+    {
+      "skill": "stdo-help",
+      "request": "the next lawful step for the Line Count Fixture",
+      "read": ["COORDINATED_HANDOFF Control Intake", "PRODUCT_BASIS Procedure", "standards/frames/bootstrap.md", "specification/REFERENCE_FRAME_BASIS.md", "specification/PRODUCT.md Reference-Frame Authority"],
+      "ran": ["stdo status --definition stdo_default.json --verify", "stdo resolve <basis>standards/frames/bootstrap.md", "read_basis.py check"],
+      "outcome": "Basis verified; exactly one definition. Establish The Basis step 1 fails closed: the frame basis is not accepted. Next lawful step: the Product owner ratifies or returns the draft frame basis and records the admission in PRODUCT, Reference-Frame Authority. No already-authorized action remains inside the fixture.",
+      "findings": [
+        "The fail-closed list names a missing, ambiguous, damaged or placeholder basis, not a complete but unadmitted draft. Failing closed rests on the word 'accepted'.",
+        "The skill gives no route for this state. Its step 3 points to GETTING_STARTED only when no Product Definition exists, and the ratification stop is stated in GETTING_STARTED section 1, not in the skill.",
+        "Return asks for 'one next already-authorized action'. The skill does not say what to return when the only next step is an owner decision."
+      ]
+    },
+    {
+      "skill": "stdo-status",
+      "request": "read-only status of the fixture",
+      "read": ["COORDINATED_HANDOFF Control Intake", "PRODUCT_BASIS Procedure", "GOALS", "ticket lanes", "design README", "COORDINATED_HANDOFF Review Flow From The Selected Basis"],
+      "ran": ["the status record above", "stdo fleet verify --root <project>", "git log of the project"],
+      "outcome": "Outcome: no Product movement; setup checkpoint 272a330. Basis health: verified; fleet verify valid. Work: G1 open; no ticket at the time of the walk; no design acceptance, no proof, no review result. Blocker: frame basis unadmitted. Landed, closure-ready and release-ready cannot be reported: the review flow needs the accepted basis's default-flow selection, so they are unknown. Next action: the owner's ratification decision.",
+      "findings": []
+    },
+    {
+      "skill": "stdo-ticket",
+      "request": "create one small ticket",
+      "read": ["COORDINATED_HANDOFF Control Intake and Work Carrier And Context Continuity", "PRODUCT_BASIS Procedure", "GOALS", "INTENT", "PRODUCT", "requirements/LINE_COUNT.md", "design README", "SPEC_METHOD section 4 Change classes", "TICKETS section 4 Required fields, Types, Category, Change class", "TICKETS section 8 ordinary ticket shape"],
+      "authority": "owner instruction carried by the dispatch, step 6, 'stdo-ticket: create one small ticket'; it covers step 3's 'user explicitly requests that durable record'",
+      "outcome": ".ai-workspace/tickets/backlog/T-001-count-lines.md: feature, ordinary, design_reframe, re-entry design, with the 12 base fields and the 6 execution-contract fields; execution-contract state drafted. A mechanical check found no missing field.",
+      "findings": [
+        "GETTING_STARTED section 2 covers code deviating from current design but not design present but unaccepted with code missing. The class was chosen by a recorded judgment in the ticket.",
+        "The TICKETS section 8 ordinary-ticket shape carries the title only in its heading, while section 4 requires a 'title' field. Adjacent observation."
+      ]
+    },
+    {
+      "skill": "stdo-work",
+      "request": "work T-001, up to entering through the entry frame and adopting it",
+      "read": ["COORDINATED_HANDOFF Control Intake", "PRODUCT_BASIS Procedure", "COORDINATED_HANDOFF Review Flow From The Selected Basis", "standards/frames/bootstrap.md, verified through read_basis.py against the manifest", "standards README Reference frames"],
+      "outcome": "Entered on the definition's entrypoint 0, bootstrap.md. Adopted it: its read-first set is 'the orientation above, and no route', so the orientation was read and the 17 routes are acquired when material. Its result is bound: the exact basis and the one applicable definition. Its next move, choosing a frame from the accepted frame basis, cannot be made, so the missing binding is returned before dependent action. Establish The Work Basis would stop at step 1 or 3, because no upstream work authority and no admission exist. Nothing was constructed.",
+      "findings": [
+        "Ordering. Select The Product Basis requires resolving the accepted frame basis's default-flow selection before Acquire The Deciding Owners. Neither the skill nor the review-flow section of COORDINATED_HANDOFF says whether an unaccepted basis stops the skill there. The walk continued because acquisition is read-only and the skill returns a missing binding 'before dependent action'.",
+        "COORDINATED_HANDOFF line 244 reads 'A loaded 3.0.4 skill cannot amend an older Product-selected method'. The loaded skill is this cut's, so the version is stale. The text is unchanged from b2e21ad0a."
+      ]
+    },
+    {
+      "skill": "stdo-review",
+      "request": "review T-001's trivial result",
+      "claim": "T-001 carries the TICKETS section 4 required fields, a SPEC_METHOD section 4 change class with its re-entry point, and the derived execution-contract state 'drafted'",
+      "read": ["COORDINATED_HANDOFF Control Intake", "PRODUCT_BASIS Procedure", "Review Flow From The Selected Basis", "TICKETS section 4", "SPEC_METHOD section 4 Change classes", "FOUNDATIONS Results", "ACTIVATION section 7 invalidators", "the ticket at 2707cce"],
+      "result": "invalid_basis; triage not_applicable",
+      "result_basis": "The Product-selected severity scale, the required independence and the return topology are bound only by the unadmitted frame basis, so the basis cannot support a governed review (FOUNDATIONS Results, invalid_basis). Re-entry: Product-owner admission of the frame basis. Adjacent mechanical observation, not a verdict: no base or execution-contract field is missing, and type, category and change class are values of TICKETS section 4. The same actor authored and reviewed the ticket, so this is self-review and not an independent assessment. No finding, so no bug report.",
+      "findings": []
+    }
+  ],
+  "general_observations": [
+    "Control Intake step 2 says not to print the manager's complete member inventory into the actor context. PRODUCT_BASIS step 5 prescribes 'stdo status --verify', and its stdout carries that inventory. read_basis.py check returns the verified identity without it.",
+    "The Getting Started copy script copies templates with the store's read-only mode (0444). The definition and the frame basis needed 'chmod u+w' before they could be filled."
+  ]
+}

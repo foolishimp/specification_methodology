@@ -1,0 +1,16 @@
+{
+  "kind": "stdo.release-measure",
+  "measure": "Markdown words",
+  "command": "find <root> -type f -name '*.md' -print0 | LC_ALL=C sort -z | xargs -0 cat | LC_ALL=C wc -w",
+  "roots": {
+    "3.3.0-rc.1 payload": "git archive of cut b291a514d3d272ea56883f1f2750370c2058c98b, specification_methodology/v3",
+    "3.1.0-rc.3 payload": "git archive of cut b2e21ad0a2bab04e59afd5246b990da992417047, specification_methodology/v3"
+  },
+  "results": [
+    {"subject": "3.3.0-rc.1", "tree": "specification_methodology/v3", "md_files": 77, "words": 291879},
+    {"subject": "3.3.0-rc.1", "tree": "specification_methodology/v3/standards", "md_files": 65, "words": 273702},
+    {"subject": "b2e21ad0a", "tree": "specification_methodology/v3", "md_files": 77, "words": 456324},
+    {"subject": "b2e21ad0a", "tree": "specification_methodology/v3/standards", "md_files": 65, "words": 438528}
+  ],
+  "reproduces_456324": "the whole-payload Markdown count of b2e21ad0a"
+}
