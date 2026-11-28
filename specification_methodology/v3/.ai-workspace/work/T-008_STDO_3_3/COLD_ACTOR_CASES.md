@@ -96,3 +96,45 @@ it shows for the candidate:
 
 Case F, the index case (1.8 item 8) and the two Reviewer-chosen
 qualifications are still to run.
+
+## Case F result (29 Nov)
+
+**Not met.** A fresh actor read all 13 declarations and about 52 KB of
+linked sections. Every declaration states its task and its result. Against
+the five questions:
+
+| Question | Outcome across the 13 |
+|---|---|
+| What am I deciding | Stated. In 12, the objects the task acts on are not named as inputs. Part of this is the case's own packet, which supplied a subject and basis only. |
+| Subject and basis | From the packet. |
+| Whose authority | The method's meaning: stated ("the owning section decides"). The project's meaning and frame-set authority: not recoverable in 12. In `acceptance-release` and `dm-task-d` the result line has the actor issue a disposition that their own read-first sections reserve to the decision owner; `eb-task-d` gives an Executive role whose owning section is not read first. |
+| What evidence is admissible | Not recoverable in 11. No declaration has an evidence line. |
+| When to stop | The result line and, in 12, the construction bind. The `out_of_frame` and `invalid_basis` stops are only in FOUNDATIONS Results, which no read-first set includes. The fit stop cannot operate, because no declaration or packet declares a capacity. `product-composition` has no result algebra. |
+
+The decisive point, checked by the Executive against the standards:
+REFERENCE_FRAME's own "Minimal frame declaration" has twelve parts, among
+them Authorities, Evidence, Capability Envelope, Boundary And Exclusions and
+Invalidation And Recharting, and its section 11 requires an activation
+packet to carry admissible evidence, the envelope, exclusions and stop
+conditions. The shipped declarations follow the form the ticket gave
+(task, purpose, binds, routes, read first, size, result), which leaves those
+parts out. The gap is in the ticket's form, not in the Worker's execution.
+
+Also found: twelve tasks are scenario prompts over unnamed objects ("a
+faster plan", "a familiar proposal"), six ask the actor to write, build or
+declare; the README does not say whether a route that names table rows
+means "read only those rows"; the bound-size figure is unexplained where
+binds nest.
+
+## Standing of 1.8 after these runs
+
+| Item | Standing |
+|---|---|
+| 3, a declaration is a frame | Not met (case F) |
+| 4, small capacity, staged | Met (S1), host context uncounted |
+| 5, capacity exceeded | Not met as written; the item misread the rule (S2) |
+| 6, first entry | Met (E) |
+| 7, cold Worker | Met (W), ticket twelfth read |
+| acceptance 1 to 3 | Met (W, R, W-stale, R-stale) |
+| 8, index | Not run |
+| 9, qualification | Entry frame used cold in E, W, W-stale, R, R-stale; `rf-task-a` in R and R-stale; `acceptance-release` in S1. Not yet recorded in the frame index. |

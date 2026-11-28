@@ -94,9 +94,29 @@ touched. The reviewer is separate and fresh.
 |---|---|---|
 | 1A | The declaration form, the manifest, the generator, the 13 declarations, the entry frame (1.2, 1.3 entry sentence, 1.5) | done 29 Nov: commits `503ff9286`, `d90f0e598` on the branch. Frame pages 173,168 words before, 7,583 after; largest declaration 670 words, entry frame 1,140. 77 tests and the frame check pass, rerun by the Executive. |
 | 1B | Requirements, index in the README, references, release tooling and link check (1.1, 1.3 index, 1.6, 1.7) | done 29 Nov: commits `122da1ba8`, `efea1c1be`, `126ac24f7`, `fa07bea94`. Two requirements changed (SDLC-08, QF-08). The standards' README owns "adopt", "read first" and "acquire when material" and carries a generated frame index. A link check covers the release tree (4,256 relative links resolve). 86 tests, the frame check and the link check pass, rerun by the Executive. |
-| 1C-a | Candidate `v3.3.0-rc.1` built locally, untagged in this repository; installed in a private store; five skills walked | dispatched 29 Nov |
-| 1C-b | Done-when 1.8 items 3 to 9, by cold actors on the installed candidate | after 1C-a |
-| 1C-c | Independent review at maximum effort of the whole diff and every published file | after 1C-b |
+| 1C-a | Candidate `v3.3.0-rc.1` built locally, untagged in this repository; installed in a private store; five skills walked | done 29 Nov: native cut built in a scratch clone (no tag or branch in this repository), two private installs verified, a scratch product set up on it, five skills walked. Release Markdown 456,324 words before, 291,879 after. An rc.2 is required: the first candidate was the native cut alone, and its install pages point at cohort assets that were not built. |
+| 1C-b | Done-when 1.8 items 3 to 7 and acceptance 1 to 3, by eight cold-actor cases on the installed candidate | done 29 Nov: six met, two not met (F: a declaration lacks the authority, evidence, envelope and stop parts of the method's own minimal frame declaration; S2: item 5 misread the rule). Cases, intended outcomes and results: `.ai-workspace/work/T-008_STDO_3_3/COLD_ACTOR_CASES.md`. |
+| 1D | Repair of the declarations: the form follows REFERENCE_FRAME's minimal frame declaration; tasks stated as evaluation families with their inputs named; read-first sets at subsection size with the too-large rule linked; result lines lawful for the actor; two frames added for the commonest activations (build an admitted ticket; evaluate a candidate independently) | dispatched 29 Nov |
+| 1E | rc.2 as a full cohort in the shape of the released 3.1; release note corrected; defects that predate this work repaired | after 1D |
+| 1F | Cases F and S2 rerun; the index case; then the independent review at maximum effort | after 1E |
+
+**Corrections to this ticket found by the cold-actor cases.**
+
+- 1.2 gave the declaration seven parts. The method's own minimal frame
+  declaration (REFERENCE_FRAME, "Minimal frame declaration") has twelve.
+  The seven leave out authorities, evidence, the capability envelope,
+  exclusions and invalidation, and a cold actor could not recover them
+  (case F). Package 1D makes the shipped form the method's own.
+- 1.8 item 5 required a return "under RF-014" with no decision. ACTIVATION
+  section 2 step 3 lets a step refine, sequence or compress within its
+  grant, with what is left undecided kept as an explicit unknown. The item
+  is corrected to that.
+- No shipped frame covers building an admitted ticket or evaluating a
+  candidate independently, the two commonest activations (case E). The
+  Executive adds both in 1D as slices over existing sections, with no new
+  rule. This goes beyond "all 13 stay"; it is the Executive's reading of
+  the owner's statement that a Worker, Executive or Reviewer adopts frames,
+  and the owner can strike the two files.
 
 **Corrections to this ticket found by 1B.**
 
