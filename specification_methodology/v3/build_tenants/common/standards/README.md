@@ -96,8 +96,8 @@ with the stop conditions; frame relations; invalidation; and qualification.
 Each part is filled by link. Every sentence of a declaration, each bind line
 included, selects material or paraphrases the section it links, and that
 owning section decides. A declaration copies no section and states no rule.
-Each owning section that a part links lies inside one of the declaration's
-routes or binds. The manifest `frames/FRAME_INPUTS.json` records the path,
+Each owning section that a part links, other than this one, lies inside one
+of the declaration's routes or binds. The manifest `frames/FRAME_INPUTS.json` records the path,
 digest and size of each section a declaration routes to, binds or links.
 When a declaration is stale is
 [PRODUCT_DEFINITION §11](PRODUCT_DEFINITION.md#11-one-constitutional-surface-and-version-boundary).
@@ -147,8 +147,8 @@ counted once. The routes size covers every line some route covers, so a
 route nested in another route, or a bound line inside a route, counts once;
 the read-first size covers every line some read-first route covers; the
 bound size covers every line a bind covers and no route does. The sizes
-exclude the declaration page itself, the activation packet, the actual
-subject and any host-supplied context. The manifest's limits bound each
+exclude the declaration page itself, the activation packet, the subject
+and any host-supplied context. The manifest's limits bound each
 read-first set at 20000 bytes. Sizes aid selection: whether an activation
 fits its actor is tested under ACTIVATION §2 step 3 on the whole acquired
 context, which includes what the sizes exclude.
@@ -169,8 +169,9 @@ Silent omission is never a remedy.
 
 The frames shipped with the method, in the manifest's order. Read first
 and Total are sizes in UTF-8 bytes, each line counted once; Total counts
-every line of the routes and every bound line that no route carries. Qualification is the frame's standing
-under [EVALUATION §7](EVALUATION.md#frame-qualification).
+every line of the routes and every bound line that no route carries.
+Qualification is the frame's standing under
+[EVALUATION §7](EVALUATION.md#frame-qualification).
 
 <!-- frame-index:start -->
 | Frame | Task | Read first (bytes) | Total (bytes) | Qualification |
