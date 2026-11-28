@@ -93,8 +93,23 @@ touched. The reviewer is separate and fresh.
 | Package | Scope | Status |
 |---|---|---|
 | 1A | The declaration form, the manifest, the generator, the 13 declarations, the entry frame (1.2, 1.3 entry sentence, 1.5) | done 29 Nov: commits `503ff9286`, `d90f0e598` on the branch. Frame pages 173,168 words before, 7,583 after; largest declaration 670 words, entry frame 1,140. 77 tests and the frame check pass, rerun by the Executive. |
-| 1B | Requirements, index in the README, references, release tooling and link check (1.1, 1.3 index, 1.6, 1.7) | dispatched 29 Nov |
-| 1C | Candidate, done-when 1.8, acceptance | after 1B |
+| 1B | Requirements, index in the README, references, release tooling and link check (1.1, 1.3 index, 1.6, 1.7) | done 29 Nov: commits `122da1ba8`, `efea1c1be`, `126ac24f7`, `fa07bea94`. Two requirements changed (SDLC-08, QF-08). The standards' README owns "adopt", "read first" and "acquire when material" and carries a generated frame index. A link check covers the release tree (4,256 relative links resolve). 86 tests, the frame check and the link check pass, rerun by the Executive. |
+| 1C-a | Candidate `v3.3.0-rc.1` built locally, untagged in this repository; installed in a private store; five skills walked | dispatched 29 Nov |
+| 1C-b | Done-when 1.8 items 3 to 9, by cold actors on the installed candidate | after 1C-a |
+| 1C-c | Independent review at maximum effort of the whole diff and every published file | after 1C-b |
+
+**Corrections to this ticket found by 1B.**
+
+- 1.4 said ACTIVATION section 2 names "the verbatim frames in `frames/`".
+  It does not. The phrase was in the README's routes table and is repaired
+  there. ACTIVATION is unchanged from the starting commit, so done-when
+  item 2 holds with an empty diff.
+- 1.7 named a documentation build. The tree has none; the frame gate of a
+  cut is the frame tools' test, which now runs the declaration check, the
+  index check and the link check.
+- The root source check refuses on a failure that predates this work
+  ("Stale navigation public manifest: Purpose Context"), so its exit code
+  is not used as a gate for 3.3. The frame and link checks are run directly.
 
 **Findings carried from 1A for the review (none changed by the Worker).**
 
