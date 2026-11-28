@@ -1,0 +1,148 @@
+[
+  {
+    "name": "purpose-context-source-manifest",
+    "argv": [
+      "/usr/bin/shasum",
+      "-a",
+      "256",
+      "purpose_context/PUBLIC_MANIFEST.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0
+  },
+  {
+    "name": "purpose-context-release",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-c",
+      "import json; d=json.load(open(\"purpose_context/PUBLIC_MANIFEST.json\")); print(json.dumps(d[\"release\"], indent=2)); print(json.dumps(sorted(p.name for p in __import__(\"pathlib\").Path(\"purpose_context/authoring/release-targets\").iterdir())))"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0
+  },
+  {
+    "name": "purpose-context-package",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/scripts/package_release.py",
+      "--out",
+      "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1e-b/probe-pc-package",
+      "--version",
+      "3.3.0-rc.2",
+      "--public-manifest-sha256",
+      "c2bd656bed1d279257379f8673bd3c93b8236c510e928f8f50a229ecf09b1e6d"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 2,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "STDO_STORE",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "purpose-context-index-rebuild-check",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/scripts/rebuild_release_indexes.py",
+      "--version",
+      "3.3.0-rc.2",
+      "--method-root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.2/store1/releases/v3.3.0-rc.2",
+      "--method-manifest-sha256",
+      "d6d11ea3667d66f96839f6ae7b866b917a9e1e907989ca392cd63d6c34bd8045",
+      "--predecessor-source-root",
+      "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1e-b/pred/specification_methodology/v3",
+      "--check"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 2,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "STDO_STORE",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "skills-package",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/stdo_skills/scripts/package.py",
+      "--out",
+      "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1e-b/probe-skills-package",
+      "--version",
+      "3.3.0-rc.2",
+      "--method-root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.2/store1/releases/v3.3.0-rc.2",
+      "--method-manifest-sha256",
+      "d6d11ea3667d66f96839f6ae7b866b917a9e1e907989ca392cd63d6c34bd8045",
+      "--purpose-context",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 2,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "STDO_STORE",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "skills-guides-release-strings",
+    "argv": [
+      "/usr/bin/grep",
+      "-nE",
+      "3\\.1\\.0-rc\\.3",
+      "stdo_skills/README.md",
+      "stdo_skills/GETTING_STARTED.md",
+      "stdo_skills/RELEASE.md",
+      "stdo_skills/scripts/INSTALLATION.md"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0
+  },
+  {
+    "name": "purpose-context-index-rebuild-diagnostic",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.2/companion-diagnostic/purpose_context/scripts/rebuild_release_indexes.py",
+      "--version",
+      "3.3.0-rc.2",
+      "--method-root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.2/store1/releases/v3.3.0-rc.2",
+      "--method-manifest-sha256",
+      "d6d11ea3667d66f96839f6ae7b866b917a9e1e907989ca392cd63d6c34bd8045",
+      "--predecessor-source-root",
+      "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1e-b/pred/specification_methodology/v3",
+      "--check"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.2/companion-diagnostic",
+    "exit": 2,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "STDO_STORE",
+        "TMPDIR"
+      ]
+    }
+  }
+]

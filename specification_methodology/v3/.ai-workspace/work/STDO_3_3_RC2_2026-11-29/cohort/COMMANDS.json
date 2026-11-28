@@ -1,0 +1,25 @@
+[
+  {
+    "name": "cohort-record",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/releases/3.3.0-rc.2/tools/cohort_record.py",
+      "--root",
+      "/Users/jim/src/apps/specification_methodology-3.3",
+      "--native",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.2/native/NATIVE.json",
+      "--assets",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.2/assets",
+      "--installs",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC2_2026-11-29/INSTALLS.json",
+      "--companions",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC2_2026-11-29/COMPANIONS.json",
+      "--out",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.2/assets/cohort-release-v3.3.0-rc.2.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0
+  }
+]
