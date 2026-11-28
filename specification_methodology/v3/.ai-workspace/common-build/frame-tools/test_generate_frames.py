@@ -1,20 +1,21 @@
 #!/usr/bin/env python3
-"""Tests for generate_frames.py: the five generator requirements of
-design/CROSS_SYNTHESIS.md part 5, the RW1 F14 sections, byte-identical
-regeneration, the frame layout and link rebasing.
+"""Tests for generate_frames.py and check_frames.py: the generator requirements
+of design/CROSS_SYNTHESIS.md part 5 (section rule, refusal, digests), the RW1
+F14 sections, byte-identical regeneration, the declaration form, sizes, named
+family-table rows, binds, the orientation, and the check over declarations.
 
 Run from the v3 source root:
   python3 -I -B .ai-workspace/common-build/frame-tools/test_generate_frames.py
   python3 -I -B .ai-workspace/common-build/frame-tools/test_generate_frames.py --root PATH
 """
 import argparse
+import contextlib
 import hashlib
 import importlib.util
+import io
 import json
 from pathlib import Path
-import posixpath
 import re
-import shutil
 import sys
 import tempfile
 import unittest
@@ -37,6 +38,7 @@ def load(name, path):
 
 
 gf = load('generate_frames', HERE / 'generate_frames.py')
+cf = load('check_frames', HERE / 'check_frames.py')
 
 # Frozen comparison only: the two parsing operations formerly imported from
 # bounded_step.py (SHA-256 f92ca26b3e4fda953d8732f0665861d54a9121df67451ea90f981555c6ffe81d).
@@ -69,6 +71,9 @@ HISTORICAL_ANCHOR_DIFFERENCES = {
         'pc-07-change-evidence-and-reliance',
 }
 
+# The member that the fixed fit sentence of every page links; every tree carries it.
+FIT_MEMBER = '# ACTIVATION\n\n## 2. Context construction under an envelope\n\nFit.\n'
+
 
 def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
@@ -76,6 +81,11 @@ def sha256(data: bytes) -> str:
 
 def member(text: str, name='standards/X.md'):
     return gf.Member(name, text.encode('utf-8'))
+
+
+def words(data: bytes) -> int:
+    """`wc -w`: whitespace-separated tokens."""
+    return len(data.split())
 
 
 def codex_extent(text: str, anchor: str) -> str:
@@ -90,13 +100,17 @@ def codex_extent(text: str, anchor: str) -> str:
 class TempTree:
     """A tenant-shaped temporary root with standards/ and standards/frames/."""
 
-    def __init__(self, members, frames, kind='verbatim_reference_frames'):
+    def __init__(self, members, frames, kind='reference_frame_declarations'):
         self.dir = tempfile.TemporaryDirectory()
         self.root = Path(self.dir.name)
         (self.root / 'standards' / 'frames').mkdir(parents=True)
+        members = {'ACTIVATION.md': FIT_MEMBER, **members}
         for name, text in members.items():
             (self.root / 'standards' / name).write_bytes(text.encode('utf-8'))
         self.inputs = self.root / 'standards' / 'frames' / 'FRAME_INPUTS.json'
+        self.write(frames, kind)
+
+    def write(self, frames, kind='reference_frame_declarations'):
         self.inputs.write_text(json.dumps({'kind': kind, 'limits': [], 'frames': frames}, indent=2) + '\n')
 
     def files(self):
@@ -104,15 +118,23 @@ class TempTree:
                 for p in sorted(self.root.rglob('*')) if p.is_file()}
 
     def run(self, *args):
-        return gf.main(['--root', str(self.root), *args])
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            return gf.main(['--root', str(self.root), *args])
+
+    def check(self):
+        return cf.check(self.root, self.inputs)[0]
 
     def close(self):
         self.dir.cleanup()
 
 
-def frame(fid, *routes, task='t', scope='s'):
+def frame(fid, *routes, task='t', scope='s', first=()):
+    """A declaration input; routes are (member, anchor); `first` lists read-first anchors."""
     return {'id': fid, 'task': task, 'scope': scope,
-            'routes': [{'owner': f'standards/{o}', 'anchor': a} for o, a in routes]}
+            'result': {'text': 'r', 'links': [{'owner': f'standards/{routes[0][0]}', 'anchor': routes[0][1]}]}
+            if routes else {'text': 'r', 'links': []},
+            'routes': [{'owner': f'standards/{o}', 'anchor': a,
+                        'acquire': 'read_first' if a in first else 'when_material'} for o, a in routes]}
 
 
 DOC = """# DOC
@@ -293,16 +315,6 @@ class Refusals(unittest.TestCase):
         finally:
             tree.close()
 
-    def test_frame_over_limit_is_refused_not_truncated(self):
-        big = '## A\n\n' + ('x' * 99 + '\n') * (gf.MAX_FRAME_BYTES // 100 + 10)
-        tree = TempTree({'M.md': big}, [frame('big', ('M.md', 'a'))])
-        try:
-            before = tree.files()
-            self.assertEqual(tree.run(), 2)
-            self.assertEqual(tree.files(), before)
-        finally:
-            tree.close()
-
     def test_overlapping_routes_are_refused(self):
         tree = TempTree({'M.md': DOC}, [frame('o', ('M.md', '1-alpha'), ('M.md', 'alpha-sub'))])
         try:
@@ -330,8 +342,9 @@ class InputRefusals(unittest.TestCase):
         tree = TempTree({'M.md': '## A\n'}, [])
         (tree.root / 'other').mkdir()
         (tree.root / 'other' / 'M.md').write_text('## A\n')
-        tree.inputs.write_text(json.dumps({'kind': 'k', 'limits': [], 'frames': [
-            {'id': 'f', 'task': 't', 'scope': 's', 'routes': [{'owner': 'other/M.md', 'anchor': 'a'}]}]}))
+        fr = frame('f', ('M.md', 'a'))
+        fr['routes'][0]['owner'] = 'other/M.md'
+        tree.write([fr])
         self.assert_refused(tree, 'not a member under standards/')
 
     def test_owner_missing(self):
@@ -360,39 +373,164 @@ class InputRefusals(unittest.TestCase):
         tree.inputs.write_text('{not json')
         self.assert_refused(tree, 'frame inputs unreadable')
 
+    def test_route_without_acquire(self):
+        fr = frame('f', ('M.md', 'a'))
+        del fr['routes'][0]['acquire']
+        self.assert_refused(TempTree({'M.md': '## A\n'}, [fr]), 'needs "acquire"')
 
-class Digests(unittest.TestCase):
-    """Requirement 4: digests over the full extent; the frame carries those bytes."""
+    def test_route_with_unknown_acquire(self):
+        fr = frame('f', ('M.md', 'a'))
+        fr['routes'][0]['acquire'] = 'sometimes'
+        self.assert_refused(TempTree({'M.md': '## A\n'}, [fr]), 'needs "acquire"')
+
+    def test_frame_without_result(self):
+        fr = frame('f', ('M.md', 'a'))
+        del fr['result']
+        self.assert_refused(TempTree({'M.md': '## A\n'}, [fr]), 'result needs text')
+
+    def test_result_link_outside_routes_and_binds(self):
+        fr = frame('f', ('M.md', 'a'))
+        fr['result']['links'] = [{'owner': 'standards/M.md', 'anchor': 'b'}]
+        self.assert_refused(TempTree({'M.md': '## A\n\n## B\n'}, [fr]), 'is not a route or bind of this frame')
+
+    def test_orientation_link_needs_member_and_anchor(self):
+        for bad in ('[x](../M.md)', '[x](#a)', '[x](https://example.org/)'):
+            fr = frame('f', ('M.md', 'a'))
+            fr['orientation'] = [f'See {bad}.']
+            with self.subTest(link=bad):
+                self.assert_refused(TempTree({'M.md': '## A\n'}, [fr]), 'orientation link')
+
+    def test_orientation_link_that_resolves_to_no_heading(self):
+        fr = frame('f', ('M.md', 'a'))
+        fr['orientation'] = ['See [x](../M.md#absent).']
+        self.assert_refused(TempTree({'M.md': '## A\n'}, [fr]), 'orientation: anchor "absent"')
+
+    def test_rows_route_without_one_family_table(self):
+        fr = frame('f', ('M.md', 'a'))
+        fr['routes'][0]['rows'] = {'mode': 'frame-anchors'}
+        self.assert_refused(TempTree({'M.md': '## A\n\n| x | y |\n|---|---|\n| 1 | 2 |\n'}, [fr]),
+                            'exactly one family table')
+
+
+class Declarations(unittest.TestCase):
+    """The declaration form: links only, digests and sizes in the manifest, nothing copied."""
 
     def setUp(self):
-        self.tree = TempTree({'DOC.md': DOC, 'M.md': '## A\n\nno trailing newline'},
-                             [frame('f', ('DOC.md', '1-alpha'), ('M.md', 'a'), ('DOC.md', '2-beta'))])
+        fr = frame('f', ('DOC.md', '1-alpha'), ('M.md', 'a'), ('DOC.md', '2-beta'), first=('a',))
+        fr['binds'] = [{'text': 'binds beta.', 'owner': 'standards/DOC.md', 'anchor': '2-beta'},
+                       {'text': 'binds b', 'owner': 'standards/M.md', 'anchor': 'b'}]
+        self.tree = TempTree({'DOC.md': DOC, 'M.md': '## A\n\nalpha body\n\n## B\n\nbeta body\n'}, [fr])
 
     def tearDown(self):
         self.tree.close()
 
-    def test_manifest_and_frame(self):
+    def test_manifest_and_page(self):
         self.assertEqual(self.tree.run(), 0)
         manifest = json.loads(self.tree.inputs.read_text())
         entry = manifest['frames'][0]
         data = (self.tree.root / entry['path']).read_bytes()
+        text = data.decode()
         self.assertEqual(entry['bytes'], len(data))
         self.assertEqual(entry['sha256'], sha256(data))
-        self.assertIn(f'Size of this frame: {len(data)} bytes.'.encode(), data)
+        self.assertEqual(list(manifest), ['kind', 'limits', 'frames'])
+        self.assertEqual(list(entry), ['id', 'path', 'bytes', 'sha256', 'task', 'scope', 'size', 'result',
+                                       'binds', 'routes'])
+        self.assertEqual(list(entry['routes'][0]),
+                         ['owner', 'anchor', 'acquire', 'owner_sha256', 'section_sha256', 'bytes'])
         for route in entry['routes']:
             owner_bytes = (self.tree.root / route['owner']).read_bytes()
             self.assertEqual(route['owner_sha256'], sha256(owner_bytes))
-            m = gf.Member(route['owner'], owner_bytes)
-            start, end, extent = m.section(route['anchor'])
+            _, _, extent = gf.Member(route['owner'], owner_bytes).section(route['anchor'])
             self.assertEqual(route['section_sha256'], sha256(extent))
-            line = (f'Source: {Path(route["owner"]).name}#{route["anchor"]} '
-                    f'sha256={route["owner_sha256"]}').encode()
-            self.assertIn(line + b'\n\n' + gf.rebase(m, start, end), data)
-        self.assertIn(b'## Still inside the tilde block\n', data)
+            self.assertEqual(route['bytes'], len(extent))
+            self.assertIn(f'(../{Path(route["owner"]).name}#{route["anchor"]}): {len(extent)} bytes.', text)
+            self.assertNotIn(route['section_sha256'], text)
+            self.assertNotIn(route['owner_sha256'], text)
+        self.assertNotIn('Alpha text.', text)
+        self.assertNotIn('## Still inside the tilde block', text)
+        self.assertNotIn('alpha body', text)
+        self.assertNotIn('Source:', text)
         self.assertTrue(data.endswith(b'\n'))
-        self.assertEqual(list(manifest), ['kind', 'limits', 'frames'])
-        self.assertEqual(list(entry), ['id', 'path', 'task', 'bytes', 'sha256', 'scope', 'routes'])
-        self.assertEqual(list(entry['routes'][0]), ['owner', 'owner_sha256', 'anchor', 'section_sha256'])
+
+    def test_page_parts_in_order(self):
+        self.assertEqual(self.tree.run(), 0)
+        text = (self.tree.root / 'standards/frames/f.md').read_text()
+        order = [text.index(p) for p in ('# Reference frame f', '\nTask: t\n', '\nPurpose: s\n', '\nBinds:\n',
+                                         '\nRoutes, in order;', '\nRead first, on adopting this frame: route 2.',
+                                         '\nSize, in UTF-8 bytes', '\nResult: r (')]
+        self.assertEqual(order, sorted(order))
+        self.assertIn('the owning section decides', text)
+        self.assertIn('[DOC §1 Alpha](../DOC.md#1-alpha)', text)
+        self.assertIn(f'- binds beta ([DOC §2 Beta](../DOC.md#2-beta); {len(member(DOC).section("2-beta")[2])} bytes).', text)
+        self.assertIn('[ACTIVATION §2 Context construction under an envelope]'
+                      '(../ACTIVATION.md#2-context-construction-under-an-envelope)', text)
+
+    def test_sizes(self):
+        self.assertEqual(self.tree.run(), 0)
+        entry = json.loads(self.tree.inputs.read_text())['frames'][0]
+        doc, m = member(DOC, 'standards/DOC.md'), member('## A\n\nalpha body\n\n## B\n\nbeta body\n', 'standards/M.md')
+        alpha, beta, a, b = (len(doc.section('1-alpha')[2]), len(doc.section('2-beta')[2]),
+                             len(m.section('a')[2]), len(m.section('b')[2]))
+        # the bind on DOC §2 lies inside a route; only the bind on M.md#b is outside the routes
+        self.assertEqual(entry['size'], {'routes_bytes': alpha + a + beta, 'read_first_bytes': a,
+                                         'binds_outside_routes_bytes': b})
+        text = (self.tree.root / 'standards/frames/f.md').read_text()
+        self.assertIn(f': {alpha + a + beta} for the routes, {a} for the read-first routes, and {b} for the '
+                      'bound sections that no route carries.', text)
+
+    def test_binds_outside_routes_count_each_line_once(self):
+        fr = frame('g', ('M.md', 'a'))
+        fr['binds'] = [{'text': 'span', 'owner': 'standards/M.md', 'anchor': 'b', 'span_until': 'c'},
+                       {'text': 'inside the span', 'owner': 'standards/M.md', 'anchor': 'c'},
+                       {'text': 'partly a route', 'owner': 'standards/M.md', 'anchor': 'a', 'span_until': 'b'}]
+        text = '## A\n\nalpha\n\n## B\n\nbeta\n\n## C\n\ngamma\n\n## D\n\ndelta\n'
+        tree = TempTree({'M.md': text}, [fr])
+        try:
+            self.assertEqual(tree.run(), 0)
+            entry = json.loads(tree.inputs.read_text())['frames'][0]
+            m = member(text, 'standards/M.md')
+            self.assertEqual(entry['size']['binds_outside_routes_bytes'],
+                             len(m.section('b')[2]) + len(m.section('c')[2]))
+            self.assertEqual(entry['binds'][0]['bytes'], len(m.section('b')[2]) + len(m.section('c')[2]))
+        finally:
+            tree.close()
+
+    def test_read_first_phrasing(self):
+        cases = [((), 'Read first, on adopting this frame: no route. Acquire each route when the task makes it material.'),
+                 (('a', 'b'), 'Read first, on adopting this frame: every route.'),
+                 (('b',), 'Read first, on adopting this frame: route 2. Acquire every other route when the task '
+                          'makes it material.')]
+        for first, want in cases:
+            tree = TempTree({'M.md': '## A\n\nx\n\n## B\n\ny\n'}, [frame('f', ('M.md', 'a'), ('M.md', 'b'), first=first)])
+            try:
+                with self.subTest(first=first):
+                    self.assertEqual(tree.run(), 0)
+                    self.assertIn(want, (tree.root / 'standards/frames/f.md').read_text())
+            finally:
+                tree.close()
+
+
+class Orientation(unittest.TestCase):
+    """A hand-written orientation is placed above the routes and its links are recorded."""
+
+    def test_orientation_rendered_and_links_recorded(self):
+        fr = frame('boot', ('M.md', 'a'))
+        fr['orientation'] = ['First paragraph, see [B](../M.md#b).', 'Second, see [B](../M.md#b) and [A](../M.md#a).']
+        tree = TempTree({'M.md': '## A\n\nx\n\n## B\n\ny\n'}, [fr])
+        try:
+            self.assertEqual(tree.run(), 0)
+            text = (tree.root / 'standards/frames/boot.md').read_text()
+            self.assertIn('\nOrientation:\n\nFirst paragraph, see [B](../M.md#b).\n\nSecond, see', text)
+            self.assertLess(text.index('Orientation:'), text.index('Routes, in order'))
+            self.assertIn('Read first, on adopting this frame: the orientation above, and no route.', text)
+            entry = json.loads(tree.inputs.read_text())['frames'][0]
+            self.assertEqual([(x['owner'], x['anchor']) for x in entry['orientation_links']],
+                             [('standards/M.md', 'b'), ('standards/M.md', 'a')])
+            self.assertEqual(entry['orientation_links'][0]['section_sha256'], sha256(b'## B\n\ny\n'))
+            self.assertEqual(entry['orientation'], fr['orientation'])
+            self.assertEqual(tree.run('--check'), 0)
+        finally:
+            tree.close()
 
 
 class Regeneration(unittest.TestCase):
@@ -415,6 +553,7 @@ class Regeneration(unittest.TestCase):
             self.assertNotEqual(routes[0]['owner_sha256'], old[0]['owner_sha256'])
             self.assertEqual(routes[0]['section_sha256'], old[0]['section_sha256'])
             self.assertNotEqual(routes[1]['section_sha256'], old[1]['section_sha256'])
+            self.assertEqual(routes[1]['bytes'], old[1]['bytes'] + len(', changed'))
         finally:
             tree.close()
 
@@ -423,6 +562,22 @@ class Regeneration(unittest.TestCase):
         first = gf.build(TENANT, inputs)
         second = gf.build(TENANT, inputs)
         self.assertEqual(first, second)
+
+    def test_tenant_manifest_is_a_fixed_point(self):
+        """The manifest is both input and output: generating from the generated manifest changes nothing."""
+        inputs = TENANT / gf.INPUTS_RELATIVE
+        outputs = gf.build(TENANT, inputs)
+        with tempfile.TemporaryDirectory() as d:
+            again = Path(d) / 'FRAME_INPUTS.json'
+            again.write_bytes(outputs[inputs])
+            second = gf.build(TENANT, again)
+        self.assertEqual(second[again], outputs[inputs])
+        self.assertEqual({p: v for p, v in second.items() if p != again},
+                         {p: v for p, v in outputs.items() if p != inputs})
+
+    def test_tenant_files_are_current(self):
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(gf.main(['--root', str(TENANT), '--check']), 0, out.getvalue())
 
 
 # RW1 finding F14: sections that end early under the Codex rule at a heading
@@ -464,212 +619,88 @@ class F14Sections(unittest.TestCase):
                                 'the Codex rule would end this section early')
 
 
-class TenantFrames(unittest.TestCase):
-    """Full task frames route results; the composition excerpt retains its narrow owner."""
+TENANT_FRAMES = ('bootstrap', 'rf-task-a', 'rf-task-b', 'ac-task-a', 'traversal-task-f', 'eb-task-d', 'dm-task-d',
+                 'configuration', 'binding', 'stale-summary', 'acceptance-release', 'member-build-assess',
+                 'product-composition')
 
-    def test_frames(self):
-        inputs = TENANT / gf.INPUTS_RELATIVE
-        outputs = gf.build(TENANT, inputs)
-        manifest = json.loads(outputs[inputs])
-        ids = [f['id'] for f in manifest['frames']]
-        for fid in ('rf-task-a', 'rf-task-b', 'ac-task-a', 'traversal-task-f'):
-            self.assertIn(fid, ids)
-        for entry in manifest['frames']:
-            self.assertLessEqual(entry['bytes'], gf.MAX_FRAME_BYTES)
+
+class TenantFrames(unittest.TestCase):
+    """The shipped declarations: every frame present, routes as links, the entry frame's form, word limits."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.inputs = TENANT / gf.INPUTS_RELATIVE
+        cls.outputs = gf.build(TENANT, cls.inputs)
+        cls.manifest = json.loads(cls.outputs[cls.inputs])
+
+    def test_every_frame_declared(self):
+        self.assertEqual(sorted(f['id'] for f in self.manifest['frames']), sorted(TENANT_FRAMES))
+        self.assertEqual(self.manifest['kind'], 'reference_frame_declarations')
+        self.assertFalse([x for x in self.manifest['limits'] if '160000' in x or 'excerpt' in x])
+
+    def test_routes_are_links_in_order(self):
+        for entry in self.manifest['frames']:
+            with self.subTest(frame=entry['id']):
+                data = self.outputs[TENANT / entry['path']].decode()
+                found = re.findall(r'^\d+\. \[[^\]]+\]\(\.\./([^)#]+)#([^)]+)\): (\d+) bytes', data, re.M)
+                self.assertEqual(found, [(Path(r['owner']).name, r['anchor'], str(r['bytes'])) for r in entry['routes']])
+                self.assertNotIn('Source:', data)
+                self.assertIn(f'{entry["size"]["routes_bytes"]} for the routes', data)
+
+    def test_result_frames_route_results(self):
+        for entry in self.manifest['frames']:
             routes = [(r['owner'], r['anchor']) for r in entry['routes']]
             if entry['id'] == 'product-composition':
-                # Added in the released composition increment after this suite's
-                # original twelve full task frames. Its declared scope is an
-                # owner excerpt, not a standalone complete task/evaluation frame.
+                # Its declared scope is the composition owner, not a standalone complete task frame.
                 self.assertEqual(routes, [(
                     'standards/PRODUCT_DEFINITION.md',
                     '9-recursive-discovery-and-explicit-composition')])
             else:
                 self.assertIn(('standards/FOUNDATIONS.md', 'results'), routes)
-            data = outputs[TENANT / entry['path']]
-            sources = re.findall(rb'^Source: (\S+)#(\S+) sha256=([0-9a-f]{64})(?: rows=\d+/\d+ [^\n]*)?$', data, re.M)
-            self.assertEqual([(Path(o).name, a) for o, a in routes],
-                             [(s[0].decode(), s[1].decode()) for s in sources])
 
+    def test_every_frame_binds_a_section_outside_its_routes(self):
+        for entry in self.manifest['frames']:
+            with self.subTest(frame=entry['id']):
+                self.assertGreater(entry['size']['binds_outside_routes_bytes'], 0)
 
-def rebased(text: str, name='standards/M.md') -> str:
-    """The whole member `text` as its frame would carry it."""
-    m = member(text, name)
-    return gf.rebase(m, 0, len(m.lines)).decode('utf-8')
+    def test_entry_frame(self):
+        boot = next(f for f in self.manifest['frames'] if f['id'] == 'bootstrap')
+        self.assertEqual(boot['path'], 'standards/frames/bootstrap.md')
+        self.assertTrue(boot['orientation'])
+        self.assertEqual([r for r in boot['routes'] if r['acquire'] == 'read_first'], [])
+        self.assertEqual(boot['size']['read_first_bytes'], 0)
+        anchors = {(x['owner'], x['anchor']) for x in boot['orientation_links']}
+        for needed in (('standards/REFERENCE_FRAME.md', 'rf-002-finite-attention'),
+                       ('standards/REFERENCE_FRAME.md', 'rf-014-capability-fit'),
+                       ('standards/ACTIVATION.md', '2-context-construction-under-an-envelope'),
+                       ('standards/FOUNDATIONS.md', 'results'),
+                       ('standards/README.md', 'documents')):
+            self.assertIn(needed, anchors)
+        text = ' '.join(boot['orientation'])
+        for value in ('satisfied', 'falsified', 'indeterminate', 'out_of_frame', 'invalid_basis'):
+            self.assertIn(f'`{value}`', text)
 
+    def test_word_limits(self):
+        for entry in self.manifest['frames']:
+            with self.subTest(frame=entry['id']):
+                limit = 1500 if entry['id'] == 'bootstrap' else 1000
+                self.assertLessEqual(words(self.outputs[TENANT / entry['path']]), limit)
 
-# A member with every link form the rule names. Each line's expected
-# rebasing from standards/frames/ is in LINKED_EXPECTED.
-LINKED = """## A
-
-See [X](X.md#a), [X file](X.md), [here](#a), [query](?v=1) and ![img](img/p.png).
-Up [spec](../../specification/requirements/README.md#single-result-algebra-requirement).
-Kept [rc2](stdo://releases/v2.5.1-rc.2/standards/X.md#a), [web](https://example.org/x.md),
-[mail](mailto:a@example.org), [root](/abs/X.md) and [empty]().
-Title [t](X.md "a title") and angle [s](<Y Z.md#b>) and nested [a [b] c](X.md#n).
-A link whose text
-spans [two
-lines](X.md#two).
-Code `[c](X.md)` and ``[d](X.md) ` x`` stay; a span `[e](X.md)
-over two lines` stays.
-Escaped \\[f](X.md) and notation f[t](a, b) are not links.
-
-[ref]: X.md#r
-[abs]: stdo://x/Y.md
-
-- item [li](X.md#li)
-  continued `code
-- next` item [li2](X.md)
-
-| col | [cell](X.md#c) |
-
-```markdown
-[fenced](X.md#f)
-```
-
-~~~
-[tilde](#t)
-~~~
-"""
-
-LINKED_EXPECTED = """## A
-
-See [X](../X.md#a), [X file](../X.md), [here](../M.md#a), [query](../M.md?v=1) and ![img](../img/p.png).
-Up [spec](../../../specification/requirements/README.md#single-result-algebra-requirement).
-Kept [rc2](stdo://releases/v2.5.1-rc.2/standards/X.md#a), [web](https://example.org/x.md),
-[mail](mailto:a@example.org), [root](/abs/X.md) and [empty]().
-Title [t](../X.md "a title") and angle [s](<../Y Z.md#b>) and nested [a [b] c](../X.md#n).
-A link whose text
-spans [two
-lines](../X.md#two).
-Code `[c](X.md)` and ``[d](X.md) ` x`` stay; a span `[e](X.md)
-over two lines` stays.
-Escaped \\[f](X.md) and notation f[t](a, b) are not links.
-
-[ref]: ../X.md#r
-[abs]: stdo://x/Y.md
-
-- item [li](../X.md#li)
-  continued `code
-- next` item [li2](../X.md)
-
-| col | [cell](../X.md#c) |
-
-```markdown
-[fenced](X.md#f)
-```
-
-~~~
-[tilde](#t)
-~~~
-"""
-
-
-class LinkRebasing(unittest.TestCase):
-    """F5: relative links in an excerpt resolve from standards/frames/; nothing else changes."""
-
-    def test_every_link_form(self):
-        got = rebased(LINKED).splitlines()
-        want = LINKED_EXPECTED.splitlines()
-        self.assertEqual(len(got), len(want))
-        for n, (g, w) in enumerate(zip(got, want), 1):
-            self.assertEqual(g, w, f'line {n}')
-
-    def test_relative_and_in_member_fragment(self):
-        self.assertEqual(rebased('[a](X.md#a)\n'), '[a](../X.md#a)\n')
-        self.assertEqual(rebased('[a](#a)\n', 'standards/FOUNDATIONS.md'), '[a](../FOUNDATIONS.md#a)\n')
-        self.assertEqual(rebased('[a](sub/Y.md)\n'), '[a](../sub/Y.md)\n')
-
-    def test_absolute_and_stdo_unchanged(self):
-        for text in ('[a](stdo://releases/v2.5.1-rc.2/standards/X.md#a)\n', '[a](https://example.org/#x)\n',
-                     '[a](urn:stdo:concept:x)\n', '[a](/X.md#a)\n', '[a](//host/X.md)\n'):
-            with self.subTest(text=text):
-                self.assertEqual(rebased(text), text)
-
-    def test_fenced_code_untouched(self):
-        text = '## A\n\n```text\n[a](X.md#a) F_K[v](X_v)\n```\n\n````\n```\n[b](#b)\n````\n'
-        self.assertEqual(rebased(text), text)
-
-    def test_owner_in_a_subdirectory(self):
-        self.assertEqual(rebased('[a](X.md#a) [b](#b)\n', 'standards/schemas/S.md'),
-                         '[a](../schemas/X.md#a) [b](../schemas/S.md#b)\n')
-
-    def test_section_digest_is_over_owner_bytes_and_check_compares_rebased(self):
-        owner = '## A\n\nSee [b](#b) and [X](X.md#x).\n\n## B\n\nBody.\n'
-        tree = TempTree({'M.md': owner, 'X.md': '## X\n'}, [frame('f', ('M.md', 'a'))])
-        try:
-            self.assertEqual(tree.run(), 0)
-            manifest = json.loads(tree.inputs.read_text())
-            route = manifest['frames'][0]['routes'][0]
-            raw = b'## A\n\nSee [b](#b) and [X](X.md#x).\n\n'
-            copy = b'## A\n\nSee [b](../M.md#b) and [X](../X.md#x).\n\n'
-            self.assertEqual(route['section_sha256'], sha256(raw))
-            self.assertNotEqual(route['section_sha256'], sha256(copy))
-            path = tree.root / 'standards' / 'frames' / 'f.md'
-            data = path.read_bytes()
-            self.assertIn(copy, data)
-            self.assertNotIn(raw, data)
-            self.assertEqual(tree.run('--check'), 0)
-            path.write_bytes(data.replace(copy, raw))
-            self.assertEqual(tree.run('--check'), 1)
-            self.assertEqual(tree.run(), 0)
-            self.assertEqual(path.read_bytes(), data)
-        finally:
-            tree.close()
-
-
-class TenantLinkResolution(unittest.TestCase):
-    """F5: from the published location standards/frames/, every rebased link of every tenant
-    frame resolves to the target its original resolves to from the owner's directory, the
-    target file exists, and each fragment names a heading of its target member."""
-
-    LINK = re.compile(r'\]\(([^)\s]+)')   # this test's own finder, not the generator's
-
-    def test_resolution_from_frames_directory(self):
-        inputs = TENANT / gf.INPUTS_RELATIVE
-        manifest = json.loads(gf.build(TENANT, inputs)[inputs])
-        pairs, seen = 0, set()
-        frames_dir = gf.FRAMES_RELATIVE.as_posix()
-        for entry in manifest['frames']:
-            for route in entry['routes']:
-                if (route['owner'], route['anchor']) in seen:
-                    continue
-                seen.add((route['owner'], route['anchor']))
-                m = gf.load_member(TENANT, route['owner'])
-                start, end, extent = m.section(route['anchor'])
-                raw_lines = gf.split_lines(extent)
-                copy_lines = gf.split_lines(gf.rebase(m, start, end))
-                self.assertEqual(len(raw_lines), len(copy_lines))
-                owner_dir = posixpath.dirname(route['owner'])
-                for k, (raw, copy) in enumerate(zip(raw_lines, copy_lines)):
-                    where = f'{route["owner"]}:{start + k + 1}'
-                    if m.fenced[start + k]:
-                        self.assertEqual(raw, copy, where)
-                        continue
-                    originals = self.LINK.findall(raw.decode('utf-8'))
-                    copies = self.LINK.findall(copy.decode('utf-8'))
-                    self.assertEqual(len(originals), len(copies), where)
-                    for original, rebased_link in zip(originals, copies):
-                        pairs += 1
-                        if gf.SCHEME.match(original) or original.startswith('/'):
-                            self.assertEqual(original, rebased_link, where)
-                            continue
-                        path, _, fragment = original.partition('#')
-                        new_path, _, new_fragment = rebased_link.partition('#')
-                        target = posixpath.normpath(posixpath.join(owner_dir, path)) if path else route['owner']
-                        resolved = posixpath.normpath(posixpath.join(frames_dir, new_path))
-                        self.assertEqual((resolved, new_fragment), (target, fragment), where)
-                        self.assertTrue((TENANT / resolved).is_file(), f'{where}: {rebased_link} names no file')
-                        if fragment and resolved.endswith('.md'):
-                            anchors = {h[3] for h in gf.Member(resolved, (TENANT / resolved).read_bytes()).headings}
-                            self.assertIn(fragment, anchors, f'{where}: {rebased_link} names no heading')
-        self.assertGreater(pairs, 0)
-
-
+    def test_current_frames_bind_their_declared_shared_relations(self):
+        for fr in self.manifest['frames']:
+            owners = {(b.get('owner'), b.get('anchor')) for b in fr.get('binds') or []}
+            if fr['id'] == 'product-composition':
+                self.assertEqual(owners, {
+                    ('standards/ACTIVATION.md', 'refinement'),
+                    ('standards/FOUNDATIONS.md', 'assurance-relations'),
+                    ('standards/FOUNDATIONS.md', 'change-impact-and-evidence-reuse'),
+                })
+            else:
+                self.assertIn(('standards/ACTIVATION.md', 'construction-relation'), owners, fr['id'])
 
 
 class RowSelection(unittest.TestCase):
-    """Requirement 6 of design/CROSS_SYNTHESIS.md part 5: `rows: frame-anchors`."""
+    """A `rows: frame-anchors` route names the family-table rows that cite a section the frame carries."""
     TEXT = (
         '# M\n\n## Entry\n\ntext\n\n## Foundation to law\n\npreamble\n\n'
         '| Instance premise | Standing |\n|---|---|\n| I1 | adopted |\n\n'
@@ -681,40 +712,41 @@ class RowSelection(unittest.TestCase):
         '| P4 | by P4 so d | (#entry) in code `[x](#entry)` | none | 4 |\n\n'
         'after the table\n\n## Other\n\nz\n')
 
-    def test_keeps_header_prose_and_cited_rows_only(self):
+    def test_names_cited_rows_by_number(self):
         m = member(self.TEXT, 'standards/M.md')
         start, end, _ = m.section('foundation-to-law')
-        idx, total, kept, _ = gf.select_rows(m, start, end, 'standards/M.md', {'M.md': {'entry'}, 'Y.md': set()})
-        text = b''.join(m.lines[i] for i in idx).decode()
-        self.assertEqual((total, kept), (4, 2))
-        self.assertIn('| I1 | adopted |', text)            # non-family table kept whole
-        self.assertIn('| P1 | by P1 so a', text)
-        self.assertIn('| P3 | by P3 so c', text)
-        self.assertNotIn('| P2 | by P2 so b', text)
-        self.assertNotIn('| P4 |', text)                    # bare (#entry) is not a link destination
-        self.assertIn('preamble', text); self.assertIn('after the table', text)
+        rows, total = gf.select_rows(m, start, end, 'standards/M.md', {'M.md': {'entry'}, 'Y.md': set()})
+        self.assertEqual((rows, total), ([1, 3], 4))   # P4's bare (#entry) and its code span are not links
 
     def test_cross_member_link_counts_when_that_owner_route_is_carried(self):
         m = member(self.TEXT, 'standards/M.md')
         start, end, _ = m.section('foundation-to-law')
-        idx, total, kept, _ = gf.select_rows(m, start, end, 'standards/M.md', {'Y.md': {'yy'}})
-        self.assertEqual((total, kept), (4, 1))
+        self.assertEqual(gf.select_rows(m, start, end, 'standards/M.md', {'Y.md': {'yy'}}), ([3], 4))
 
-    def test_build_records_rows_and_marks_source_line(self):
+    def test_build_names_rows_and_records_them(self):
         tree = TempTree({'M.md': self.TEXT, 'Y.md': '# Y\n\n## yy\n\nq\n'},
-                        [{'id': 'f', 'task': 't', 'scope': 's', 'routes': [
-                            {'owner': 'standards/M.md', 'anchor': 'entry'},
-                            {'owner': 'standards/M.md', 'anchor': 'foundation-to-law', 'rows': {'mode': 'frame-anchors'}}]}])
+                        [{'id': 'f', 'task': 't', 'scope': 's',
+                          'result': {'text': 'r', 'links': [{'owner': 'standards/M.md', 'anchor': 'entry'}]},
+                          'routes': [
+                              {'owner': 'standards/M.md', 'anchor': 'entry', 'acquire': 'read_first'},
+                              {'owner': 'standards/M.md', 'anchor': 'foundation-to-law', 'acquire': 'when_material',
+                               'rows': {'mode': 'frame-anchors'}}]}])
         try:
             out = gf.build(tree.root, tree.inputs)
-            frame = out[tree.root / 'standards/frames/f.md'].decode()
+            page = out[tree.root / 'standards/frames/f.md'].decode()
             manifest = json.loads(out[tree.inputs].decode())
-            self.assertIn('rows=2/4 selected by the anchors this frame carries', frame)
-            rows = manifest['frames'][0]['routes'][1]['rows']
-            self.assertEqual((rows['mode'], rows['selected'], rows['total']), ('frame-anchors', 2, 4))
-            self.assertEqual(len(rows['excerpt_sha256']), 64)
+            self.assertIn('; rows 1 and 3 of the 4 rows of its family table.', page)
+            self.assertNotIn('| P1 |', page)
+            self.assertNotIn('preamble', page)
+            self.assertEqual(manifest['frames'][0]['routes'][1]['rows'],
+                             {'mode': 'frame-anchors', 'rows': [1, 3], 'total': 4})
         finally:
             tree.close()
+
+    def test_row_names(self):
+        self.assertEqual(gf.name_rows([], 13), 'none of the 13 rows of its family table')
+        self.assertEqual(gf.name_rows([5], 17), 'row 5 of the 17 rows of its family table')
+        self.assertEqual(gf.name_rows([5, 6, 8], 13), 'rows 5, 6 and 8 of the 13 rows of its family table')
 
 
 class Bindings(unittest.TestCase):
@@ -730,12 +762,14 @@ class Bindings(unittest.TestCase):
             self.assertEqual(tree.run(), 0)
             data = (tree.root / 'standards/frames/f.md').read_text()
             owner = sha256((tree.root / 'standards/M.md').read_bytes())
-            self.assertIn('Binds:\n\n- binds the relation ([../M.md#b](../M.md#b); member sha256=' + owner + '; section sha256=' + sha256(b'## B\n\nbeta\n') + ')\n- plain bind\n', data)
-            self.assertNotIn('\nbeta\n', data.split('Routes, in order:')[0])
+            b_bytes = len(b'## B\n\nbeta\n')
+            self.assertIn(f'Binds:\n\n- binds the relation ([M, B](../M.md#b); {b_bytes} bytes).\n- plain bind\n', data)
+            self.assertNotIn('\nbeta\n', data)
+            self.assertNotIn(owner, data)
             entry = json.loads(tree.inputs.read_text())['frames'][0]
-            self.assertEqual(list(entry), ['id', 'path', 'task', 'bytes', 'sha256', 'scope', 'binds', 'routes'])
             self.assertEqual(entry['binds'][0]['owner_sha256'], owner)
             self.assertEqual(entry['binds'][0]['section_sha256'], sha256(b'## B\n\nbeta\n'))
+            self.assertEqual(entry['binds'][0]['bytes'], len(b'## B\n\nbeta\n'))
             self.assertEqual(entry['binds'][1], {'text': 'plain bind'})
             self.assertEqual(tree.run('--check'), 0)
         finally:
@@ -748,14 +782,14 @@ class Bindings(unittest.TestCase):
         try:
             self.assertEqual(tree.run(), 0)
             data = (tree.root / 'standards/frames/f.md').read_text()
-            span = sha256(b'## B\n\nbeta\n\n## C\n\ngamma\n\n')  # a section's extent runs to the next heading, blank lines included
-            self.assertIn('section sha256=' + span + ' spanning to #c)', data)
+            span = b'## B\n\nbeta\n\n## C\n\ngamma\n\n'  # a section's extent runs to the next heading
+            self.assertIn(f'([M, B](../M.md#b) through [M, C](../M.md#c); {len(span)} bytes).', data)
             entry = json.loads(tree.inputs.read_text())['frames'][0]
-            self.assertEqual(entry['binds'][0]['section_sha256'], span)
+            self.assertEqual(entry['binds'][0]['section_sha256'], sha256(span))
             self.assertEqual(entry['binds'][0]['span_until'], 'c')
             self.assertEqual(tree.run('--check'), 0)
             fr['binds'] = [{'text': 'x', 'owner': 'standards/M.md', 'anchor': 'c', 'span_until': 'b'}]
-            tree.inputs.write_text(json.dumps({'kind': 'frames', 'frames': [fr]}))
+            tree.write([fr])
             self.assertEqual(tree.run(), 2)
         finally:
             tree.close()
@@ -774,83 +808,130 @@ class Bindings(unittest.TestCase):
                 tree.close()
 
     def test_check_distinguishes_section_drift_from_owner_drift(self):
-        import contextlib, io
         fr = frame('f', ('M.md', 'a'))
         fr['binds'] = [{'text': 'bind', 'owner': 'standards/M.md', 'anchor': 'c'}]
         tree = TempTree({'M.md': '## A\n\nalpha\n\n## B\n\nbeta\n\n## C\n\ngamma\n'}, [fr])
         try:
             self.assertEqual(tree.run(), 0)
-            member = tree.root / 'standards/M.md'
-            member.write_text(member.read_text().replace('beta', 'beta more'))
-            out = io.StringIO()
-            with contextlib.redirect_stdout(out):
-                self.assertEqual(tree.run('--check'), 1)
-            self.assertIn('owner-drift-only: f', out.getvalue())
-            self.assertNotIn('section-drift', out.getvalue())
-            member.write_text(member.read_text().replace('gamma', 'gamma more'))
-            out = io.StringIO()
-            with contextlib.redirect_stdout(out):
-                self.assertEqual(tree.run('--check'), 1)
-            self.assertIn('section-drift: f bind M.md#c', out.getvalue())
-            member.write_text(member.read_text().replace('alpha', 'alpha more'))
-            out = io.StringIO()
-            with contextlib.redirect_stdout(out):
-                self.assertEqual(tree.run('--check'), 1)
-            self.assertIn('section-drift: f M.md#a', out.getvalue())
+            path = tree.root / 'standards/M.md'
+
+            def check_output():
+                out = io.StringIO()
+                with contextlib.redirect_stdout(out):
+                    self.assertEqual(gf.main(['--root', str(tree.root), '--check']), 1)
+                return out.getvalue()
+
+            path.write_text(path.read_text().replace('beta', 'beta more'))
+            got = check_output()
+            self.assertIn('owner-drift-only: f', got)
+            self.assertNotIn('section-drift', got)
+            path.write_text(path.read_text().replace('gamma', 'gamma more'))
+            self.assertIn('section-drift: f bind M.md#c', check_output())
+            path.write_text(path.read_text().replace('alpha', 'alpha more'))
+            self.assertIn('section-drift: f M.md#a', check_output())
         finally:
             tree.close()
 
-    def test_current_frames_bind_their_declared_shared_relations(self):
-        manifest = json.loads((TENANT / 'standards/frames/FRAME_INPUTS.json').read_text())
-        for fr in manifest['frames']:
-            owners = {(b.get('owner'), b.get('anchor')) for b in fr.get('binds') or []}
-            if fr['id'] == 'product-composition':
-                self.assertEqual(owners, {
-                    ('standards/ACTIVATION.md', 'refinement'),
-                    ('standards/FOUNDATIONS.md', 'assurance-relations'),
-                    ('standards/FOUNDATIONS.md', 'change-impact-and-evidence-reuse'),
-                })
-            else:
-                self.assertIn(('standards/ACTIVATION.md', 'construction-relation'), owners, fr['id'])
 
+class Check(unittest.TestCase):
+    """check_frames.py passes on current declarations and fails on each named defect."""
 
-class ConsumerItems(unittest.TestCase):
-    """I5-02: in a rows-mode excerpt the consumers paragraph keeps only the items of the kept rows."""
+    OWNER = ('## A\n\nThe first owning paragraph is long enough to count as a copied line here.\n\n'
+             '## B\n\nbeta\n')
 
-    TEXT = ("## Foundation to law\n\npreamble\n\n"
-            "| Premises, with standing | Consequence that follows | Rule in this member that states it | Added choice | Pillar |\n"
-            "|---|---|---|---|---|\n"
-            "| P1 | by P1 so a | [entry](#entry) | none | 1 |\n"
-            "| P2 | by P2 so b | [other](#other) | none | 1 |\n"
-            "| P3 | by P3 so c | [entry](#entry) | none | 1 |\n"
-            "| P4 | by P4 so d | [yy](Y.md#yy) | none | 1 |\n\n"
-            "Consumers of these rows, one list per row:\n\n"
-            "- Row 1, a: [X](#entry).\n- Row 2, b: [X](#other).\n- Row 3, c: no separate consumer applies.\n- Row 4, d: [Y](Y.md#yy).\n\n"
-            "Each consumer applies the rule (P2, P6).\n\n## Entry\n\ntext\n\n## Other\n\ntext\n")
+    def setUp(self):
+        fr = frame('f', ('M.md', 'a'), first=('a',))
+        fr['binds'] = [{'text': 'binds b', 'owner': 'standards/M.md', 'anchor': 'b'}]
+        self.tree = TempTree({'M.md': self.OWNER}, [fr])
+        self.assertEqual(self.tree.run(), 0)
+        self.page = self.tree.root / 'standards/frames/f.md'
 
-    def test_consumers_paragraph_omitted(self):
-        m = member(self.TEXT, 'standards/M.md')
-        start, end, _ = m.section('foundation-to-law')
-        idx, total, kept, omitted = gf.select_rows(m, start, end, 'standards/M.md', {'M.md': {'entry'}})
-        text = b''.join(m.lines[i] for i in idx).decode()
-        self.assertEqual((total, kept, omitted), (4, 2, 4))
-        self.assertNotIn('- Row ', text)
-        self.assertNotIn('Consumers of these rows', text); self.assertNotIn('Each consumer applies', text)
-        self.assertIn('| P1 | by P1 so a', text); self.assertIn('preamble', text)
+    def tearDown(self):
+        self.tree.close()
 
-    def test_build_records_consumer_items(self):
-        fr = frame('f', ('M.md', 'foundation-to-law'), ('M.md', 'entry'))
-        fr['routes'][0]['rows'] = {'mode': 'frame-anchors'}
-        tree = TempTree({'M.md': self.TEXT}, [fr])
-        try:
-            self.assertEqual(tree.run(), 0)
-            data = (tree.root / 'standards/frames/f.md').read_text()
-            self.assertIn('rows=2/4 selected by the anchors this frame carries; the consumers paragraph of 4 items is omitted', data)
-            self.assertNotIn('- Row 1, a', data)
-            rows = json.loads(tree.inputs.read_text())['frames'][0]['routes'][0]['rows']
-            self.assertEqual(rows['consumers_omitted'], 4)
-        finally:
-            tree.close()
+    def manifest(self):
+        return json.loads(self.tree.inputs.read_text())
+
+    def edit_manifest(self, change):
+        m = self.manifest()
+        change(m['frames'][0])
+        self.tree.inputs.write_text(json.dumps(m, indent=2) + '\n')
+
+    def assert_fails(self, needle):
+        failures = self.tree.check()
+        self.assertTrue(any(needle in f for f in failures), failures)
+        return failures
+
+    def test_current_declarations_pass(self):
+        self.assertEqual(self.tree.check(), [])
+
+    def test_tenant_passes(self):
+        failures, frames, links = cf.check(TENANT, TENANT / gf.INPUTS_RELATIVE)
+        self.assertEqual(failures, [])
+        self.assertEqual(frames, len(TENANT_FRAMES))
+        self.assertGreater(links, 0)
+
+    def test_route_that_does_not_resolve(self):
+        self.edit_manifest(lambda f: f['routes'][0].update(anchor='absent'))
+        self.assert_fails('route 1: standards/M.md#absent does not resolve')
+
+    def test_bind_that_does_not_resolve(self):
+        self.edit_manifest(lambda f: f['binds'][0].update(owner='standards/Absent.md'))
+        self.assert_fails('bind 1: standards/Absent.md#b does not resolve')
+
+    def test_recorded_section_digest_differs(self):
+        self.edit_manifest(lambda f: f['routes'][0].update(section_sha256='0' * 64))
+        self.assert_fails('recorded section_sha256')
+
+    def test_recorded_size_differs(self):
+        self.edit_manifest(lambda f: f['binds'][0].update(bytes=1))
+        self.assert_fails('recorded bytes 1 differs from the owner')
+        self.edit_manifest(lambda f: f['size'].update(read_first_bytes=1))
+        self.assert_fails('f size: recorded read_first_bytes 1')
+
+    def test_owner_changed_after_generation(self):
+        path = self.tree.root / 'standards/M.md'
+        path.write_text(path.read_text().replace('beta', 'beta more'))
+        failures = self.assert_fails('bind 1: recorded section_sha256')
+        self.assertTrue(any('regeneration' in f for f in failures))
+
+    def test_copied_section(self):
+        data = self.page.read_bytes() + b'\n' + self.OWNER.encode()
+        self.page.write_bytes(data)
+        self.edit_manifest(lambda f: f.update(bytes=len(data), sha256=sha256(data)))
+        failures = self.tree.check()
+        self.assertTrue(any('a member heading line: ## A' in f for f in failures), failures)
+        self.assertTrue(any('a line copied from standards/M.md:3' in f for f in failures), failures)
+
+    def test_copied_fence_and_source_line(self):
+        data = self.page.read_bytes() + b'\nSource: M.md#a sha256=' + b'0' * 64 + b'\n\n```\nx\n```\n'
+        self.page.write_bytes(data)
+        self.assert_fails('an excerpt `Source:` line')
+        self.assert_fails('a fenced block')
+        self.assert_fails('f page: recorded bytes')
+
+    def test_page_link_that_does_not_resolve(self):
+        self.page.write_bytes(self.page.read_bytes() + b'\nSee [x](../M.md#absent) and [y](../Absent.md).\n')
+        self.assert_fails('names no heading of standards/M.md')
+        self.assert_fails('link ../Absent.md names no file')
+
+    def test_undeclared_and_missing_pages(self):
+        (self.tree.root / 'standards/frames/extra.md').write_text('# extra\n')
+        self.assert_fails('extra.md: page has no manifest entry')
+        self.page.unlink()
+        self.assert_fails('page standards/frames/f.md is missing')
+
+    def test_starting_frame_form_fails(self):
+        """A page in the copied form, with `Source:` lines and owner text, fails the copy check."""
+        lines, headings = cf.owner_lines(TENANT)
+        m = gf.load_member(TENANT, 'standards/REFERENCE_FRAME.md')
+        extent = m.section('rf-002-finite-attention')[2]
+        page = (b'# Reference frame old\n\nSource: REFERENCE_FRAME.md#rf-002-finite-attention sha256='
+                + m.sha256.encode() + b'\n\n' + extent)
+        found = cf.copied('old.md', page, lines, headings)
+        self.assertTrue(any('`Source:`' in f for f in found))
+        self.assertTrue(any('member heading line: ### RF-002 Finite attention' in f for f in found))
+        self.assertTrue(any('line copied from standards/REFERENCE_FRAME.md' in f for f in found))
 
 
 if __name__ == '__main__':
