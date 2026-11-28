@@ -1,0 +1,47 @@
+{
+  "kind": "stdo.release-tool-provenance/1",
+  "version": "3.3.0-rc.2",
+  "predecessor_source": "225284646a5f975c2c4a3aec6e8ef70a97000d3d",
+  "predecessor_tools": "releases/3.1.0-rc.3/tools",
+  "relation": "RC3 full-cohort constructors adapted to a cohort of the native cut, its manager assets and a cohort record. No companion archive, ref publication or public readback tool is carried, and no historical gate is activated.",
+  "tools": [
+    {
+      "path": "cohort_record.py",
+      "sha256": "56a967fdd6117c50cfe787f720d3a3c61303feeec240971e0cc2b7799b2b70b0",
+      "predecessor_sha256": "844e9c887df82d494b4b516434a88ddbd6f94a2752f97e4c1e45b7b157bf723c",
+      "byte_equal": false
+    },
+    {
+      "path": "native_cut.py",
+      "sha256": "d564c7b6f38aeb0c84124d5b41669b153cfcd3c0833557fc2d7ece56ddc19878",
+      "predecessor_sha256": "baa7f9cb8ff7574de057371fc269cdc8ea597db724bca79299640d0ffd5cd657",
+      "byte_equal": false
+    },
+    {
+      "path": "package_tools.py",
+      "sha256": "c4efb97adeb071a9d2750ebd4bcb69240f8cd09c6ebed2373bf405f61c30a921",
+      "predecessor_sha256": "c4efb97adeb071a9d2750ebd4bcb69240f8cd09c6ebed2373bf405f61c30a921",
+      "byte_equal": true
+    },
+    {
+      "path": "runtime_bundle.py",
+      "sha256": "da0fb5d6d1baec17b2aa8288b64d75276fbda57acdfd3032b11b3526679ba725",
+      "predecessor_sha256": "ae74f49e0c31b4d9a79c05e9eb1446b526cc98387bb739c731871f680c969d44",
+      "byte_equal": false
+    }
+  ],
+  "not_carried": [
+    "product_bundle.py",
+    "public_readback.py",
+    "ref_transaction.py",
+    "test_ref_transaction.py"
+  ],
+  "changes": [
+    "native_cut.py selects 3.3.0-rc.2 and the profile rc-native-manager-cohort-v1, reads this folder's committed COHORT_INPUTS.json, and states the cohort scope in its tag annotation; its construction, membership and create-only tag checks are unchanged.",
+    "package_tools.py is byte-equal to RC3.",
+    "runtime_bundle.py reads the committed predecessor runtime inventory directory (WHEELS.json, wheels/, constraints) named by COHORT_INPUTS.json instead of a predecessor runtime ZIP held outside this tree, checks every third-party wheel against that inventory, and selects manager 3.3.0rc2; its archive layout, requirement and inventory construction are unchanged, with entry dates of 29 November 2026 and a README that names no companion archive.",
+    "cohort_record.py binds the native cut, the native manifest, the manager assets and two private store verifications; it records the two companions of decision P4 as not shipped, each with its packaging refusal by path and digest, and carries no ref plan, qualification record or publication contract.",
+    "product_bundle.py is not carried: no companion Product is packaged. public_readback.py, ref_transaction.py and test_ref_transaction.py publish refs or read public assets back; this candidate publishes nothing.",
+    "Package/member/ref checks supply identity evidence, not semantic assessment."
+  ]
+}
