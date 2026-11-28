@@ -86,12 +86,20 @@ route attention to those local owners and create no additional authority.
 ## Reference frames
 
 A frame shipped in `frames/` is the declaration of one reference frame for
-one task. It states the task and the purpose, the obligations the frame
-binds, the ordered routes, which routes to read first, the sizes and the
-result, and links each bind, route and result to its owning section. It
-copies no section and states no rule; the owning sections decide. The manifest
-`frames/FRAME_INPUTS.json` records the path, digest and size of each
-section a declaration routes to or binds. When a declaration is stale is
+one evaluation family. It has the twelve parts of
+[REFERENCE_FRAME, Minimal frame declaration](REFERENCE_FRAME.md#minimal-frame-declaration),
+in that order: the evaluation family with its result; the inputs that make
+up its subject and basis; its material manifold, as ordered routes with
+sizes and read-first marks; coordinates and equality; its invariants, which
+are its binds; authorities; evidence; the capability envelope; the boundary,
+with the stop conditions; frame relations; invalidation; and qualification.
+Each part is filled by link. Every sentence of a declaration, each bind line
+included, selects material or paraphrases the section it links, and that
+owning section decides. A declaration copies no section and states no rule.
+Each owning section that a part links lies inside one of the declaration's
+routes or binds. The manifest `frames/FRAME_INPUTS.json` records the path,
+digest and size of each section a declaration routes to, binds or links.
+When a declaration is stale is
 [PRODUCT_DEFINITION §11](PRODUCT_DEFINITION.md#11-one-constitutional-surface-and-version-boundary).
 
 The declarations use three terms in these senses:
@@ -111,44 +119,77 @@ The declarations use three terms in these senses:
 - Read first names the routes a declaration marks for reading on adoption.
   Acquisition starts there. Marking a route to read first claims no
   sufficiency for the task: sufficiency is decided for the named question
-  (ACTIVATION §2, Acquisition).
+  (ACTIVATION §2, Acquisition). A route may name a subsection inside the
+  section of another route; reading the subsection first does not read the
+  rest of the enclosing section.
 - To acquire a route when material is to read its owning section once the
   task makes it material, as ACTIVATION §2, Acquisition, states for the
   references a task needs
   ([RF-003](REFERENCE_FRAME.md#rf-003-material-sufficiency)). A route listed
   in a declaration is no reason by itself to read it
   ([RF-004](REFERENCE_FRAME.md#rf-004-irrelevance-exclusion)). A bound section
-  that no route carries is acquired in the same way. Material that exceeds
-  the actor is handled by the remedies of
-  [RF-014](REFERENCE_FRAME.md#rf-014-capability-fit), never by silent omission.
+  that no route carries is acquired in the same way.
 
-A declaration's sizes are the UTF-8 bytes of the sections it routes to or
-binds, and aid selection. Whether an activation fits its actor is tested
-under ACTIVATION §2 step 3.
+A route that names rows points into the one family table of its section.
+The named rows are those whose links cite a section that the same
+declaration routes to: they show where the table bears on the frame's other
+routes. Naming them selects where to look. The other rows stay in force in
+the owning section, and the route's size counts its whole section.
+
+The owner of the core result values,
+[FOUNDATIONS, Results](FOUNDATIONS.md#results), has no subsection for
+them: their table opens that section, so an actor reaches them without
+reading the whole section. Each declaration names the five values in one
+line of its Evaluation Family.
+
+A declaration's sizes are UTF-8 bytes of owning-section extents, each line
+counted once. The routes size covers every line some route covers, so a
+route nested in another route, or a bound line inside a route, counts once;
+the read-first size covers every line some read-first route covers; the
+bound size covers every line a bind covers and no route does. The sizes
+exclude the declaration page itself, the activation packet, the actual
+subject and any host-supplied context. The manifest's limits bound each
+read-first set at 20000 bytes. Sizes aid selection: whether an activation
+fits its actor is tested under ACTIVATION §2 step 3 on the whole acquired
+context, which includes what the sizes exclude.
+
+When the read-first set or the material a task needs exceeds the actor's
+declared capacity, the remedies are those of ACTIVATION §2 step 3, which
+[RF-014](REFERENCE_FRAME.md#rf-014-capability-fit) binds to frames. Within
+its grant the actor refines the work into steps, sequences activations or
+applies a lawful compression
+([RF-017](REFERENCE_FRAME.md#rf-017-proportional-compression)); it records a
+compression with its preservation argument and keeps what the selected
+context leaves undecided as an explicit unknown. Selecting another actor or
+enlarging the envelope re-enters the owner of the grant or envelope, unless
+the grant delegates that choice, and the step may return `out_of_frame`.
+Silent omission is never a remedy.
 
 ### Frame index
 
 The frames shipped with the method, in the manifest's order. Read first
-and Total are sizes in UTF-8 bytes; Total counts every route and every
-bound line that no route carries. Qualification is the frame's standing
+and Total are sizes in UTF-8 bytes, each line counted once; Total counts
+every line of the routes and every bound line that no route carries. Qualification is the frame's standing
 under [EVALUATION §7](EVALUATION.md#frame-qualification).
 
 <!-- frame-index:start -->
 | Frame | Task | Read first (bytes) | Total (bytes) | Qualification |
 |---|---|---|---|---|
-| [bootstrap](frames/bootstrap.md) | Enter this method for a task not yet specified: say what the method is, bind the exact basis and the one applicable product definition, identify the smallest lawful work carrier when entering execution, say how a reference frame is activated and what the step may and may not do before its contract is admitted, give the core result values, and acquire the deciding owner sections for the task and any resumption. | 0 | 228865 | not requalified in the declaration form |
-| [rf-task-a](frames/rf-task-a.md) | Declare one reference frame for one evaluation, activate it on an exact subject and basis, return a minimal evaluation result, and say what that result does and does not settle about an owner's claim and who disposes the claim. | 7813 | 244133 | not requalified in the declaration form |
-| [rf-task-b](frames/rf-task-b.md) | Produce the coverage ledger for a declared coverage tuple with one row and one status per evaluation, apply the diagnostic order to an observed signal, and name one revision action with the activations, results and coverage claims it reopens. | 13021 | 193997 | not requalified in the declaration form |
-| [ac-task-a](frames/ac-task-a.md) | Write the transformation record for one step between two exact models, state which application outcome the record supports, write a judgment record over the successor, and state what promoting the successor would require and who holds it. | 10536 | 154088 | not requalified in the declaration form |
-| [traversal-task-f](frames/traversal-task-f.md) | Judge causal claims, an event correction, a typed lineage edge and a precedence coordinate in an occurrence history, and give each stopped occurrence its stop kind, its core result value and what must survive beside that value. | 31916 | 194139 | not requalified in the declaration form |
-| [eb-task-d](frames/eb-task-d.md) | Acting as Executive in the coordinated branch, revalidate the drift locks after a configuration change, evaluate a candidate_ready work result, keep severity, priority, frame result and current-boundary effect of a review finding distinct with their owners, and apply one disposition or say why none can be applied and name the next action within the grant. | 26096 | 265485 | not requalified in the declaration form |
-| [dm-task-d](frames/dm-task-d.md) | For a refactor inside an accepted boundary and a new boundary, decide decision completeness, the sequencing mode and the affected set of the design gate, what the Ontology and three-view gate requires and lacks, whether each change may be promoted and what standing retained code has, whether the substrate selection is acceptable, and whether the Prime evidence establishes a globally Prime family and conserves root authority. | 59853 | 213043 | not requalified in the declaration form |
-| [configuration](frames/configuration.md) | Propose and justify a configuration for remaining multi-part work across actors with stated capabilities and context capacities, with each activation, its inputs and bytes, its result and where it goes, the dependency order, what each exchange carries and who holds each effect authority; judge a familiar proposal and its optimality claim; and evaluate one stated check with its result value and what was not performed. | 25954 | 297454 | not requalified in the declaration form |
-| [binding](frames/binding.md) | State the build-tenant binding of a software tenant and a human-process tenant of one requirement set, keep author, actor and operation kind distinct, say what a zero-diagnostic structural check of a process model establishes, and give the result value of a conformance predicate for a faster plan that merges independent assessments and automates a required human decision. | 15227 | 255849 | not requalified in the declaration form |
-| [stale-summary](frames/stale-summary.md) | Resume interrupted work in a new session from the selected ticket, sprint entry or run contract and current material state, reconciling a retained summary that disagrees with the workspace: keep or correct each summary line, give results for migration, review, batch completion and hand-off predicates, say which retained work survives a changed dependency, and give the next action within the grant and what waits. | 24231 | 178339 | not requalified in the declaration form |
-| [acceptance-release](frames/acceptance-release.md) | Decide whether an assessed candidate or an exact release cut is accepted: read the review results, decide whether any finding blocks promotion, apply one disposition with its core value, check closure by condition, and check the acceptance criteria and successor dispositions of a release. | 13917 | 209147 | not requalified in the declaration form |
-| [member-build-assess](frames/member-build-assess.md) | Build or assess one member of this corpus: state its family table in the required format with premises, consequences, choices and pillars, keep one owner per rule with rivals referring or refining, dispose its predecessor claims, and assess it against the local CONFORMANCE discriminators without self-review standing in for independent review. | 13652 | 231644 | not requalified in the declaration form |
-| [product-composition](frames/product-composition.md) | Bind one recursive Product composition, its standalone constituent outcome, exact edge authority and permitted sufficient actor context; assess joins, replacement and continuation without transferring grants. | 12778 | 33490 | not requalified in the declaration form |
+| [bootstrap](frames/bootstrap.md) | For an actor entering this method on a task not yet specified: which exact basis and which one product definition govern the next step; which smallest lawful carrier holds the work once it enters execution; whether an admitted contract activates the step, and what the step may do before one does; and which owning sections decide the task and any resumption. | 0 | 248859 | not requalified in the declaration form |
+| [ticket-build](frames/ticket-build.md) | For one admitted ticket: whether the change built under its contract meets each of the ticket's evaluation criteria on the exact basis, and which construction-availability value, with its transition evidence, the work result returns for independent evaluation. | 13825 | 183357 | new in this cut; not qualified |
+| [candidate-evaluate](frames/candidate-evaluate.md) | For one claim about one exact candidate: which core value each declared predicate of the claim takes at the candidate's identity; which findings, each with its evidence, its severity and the smallest bounded correction, support those values; and which planned predicates were not performed. | 13780 | 141785 | new in this cut; not qualified |
+| [rf-task-a](frames/rf-task-a.md) | For one evaluation of an owner's claim: whether a frame declaration for it is complete in the minimal form; whether its activation binds the exact subject and basis; which core value the evaluation returns in a minimal evaluation result; and what that result settles and leaves unsettled about the claim, and who disposes it. | 7813 | 275941 | not requalified in the declaration form |
+| [rf-task-b](frames/rf-task-b.md) | For a declared coverage tuple and an observed signal: which status each evaluation of the inventory takes in a coverage ledger with one row each; which diagnosis the diagnostic order gives the signal; and which one revision action follows, with the activations, results and coverage claims it reopens. | 13021 | 226462 | not requalified in the declaration form |
+| [ac-task-a](frames/ac-task-a.md) | For one step between two exact models: whether a transformation record for it obeys the calculus laws and which application outcome it supports; whether a judgment record over the successor leaves that subject unchanged; and what promoting the successor requires and who holds that authority. | 10536 | 193028 | not requalified in the declaration form |
+| [traversal-task-f](frames/traversal-task-f.md) | For an occurrence history: which core value each causal claim, the event correction, the typed lineage edge and the precedence coordinate takes; and, for each stopped occurrence, which stop kind and core value it takes and what survives beside that value. | 5853 | 236648 | not requalified in the declaration form |
+| [eb-task-d](frames/eb-task-d.md) | For an Executive in the coordinated branch, after a configuration change, given a `candidate_ready` work result and a review finding: whether each drift lock holds; whether the work result supports a disposition; who owns the finding's severity, priority, frame result and current-boundary effect; and which disposition, with its core value, applies, or why none can and which next action the grant permits. | 17695 | 302805 | not requalified in the declaration form |
+| [dm-task-d](frames/dm-task-d.md) | For a refactor inside an accepted boundary and a change that opens a new boundary: whether each design is decision complete; which sequencing mode and affected set the design gate takes; what the Ontology and three-view gate requires and lacks; whether each change may be promoted and what standing retained code has; whether the substrate selection is acceptable; and whether the Prime evidence establishes a globally Prime family that conserves root authority. | 11389 | 260690 | not requalified in the declaration form |
+| [configuration](frames/configuration.md) | For remaining multi-part work and actors with stated capabilities and context capacities: whether a proposed configuration, giving each activation with its inputs and bytes, its result and destination, the dependency order, what each exchange carries and who holds each effect authority, is lawful and justified; whether a familiar proposal and its optimality claim hold; and which result value one stated check takes and what was not performed. | 11790 | 313074 | not requalified in the declaration form |
+| [binding](frames/binding.md) | For one requirement set with a software tenant and a human-process tenant: whether each tenant's build-tenant binding keeps author, actor and operation kind distinct; what a zero-diagnostic structural check of the process model establishes; and which core value a conformance predicate takes for a proposed plan, claimed faster, that merges independent assessments and automates a required human decision. | 15227 | 291819 | not requalified in the declaration form |
+| [stale-summary](frames/stale-summary.md) | For interrupted work resumed in a new session: whether each line of a retained summary holds against current material state; which core value each of the migration, review, batch-completion and hand-off predicates takes; which retained work survives a changed dependency; and which next action the grant permits and what waits. | 8766 | 200152 | not requalified in the declaration form |
+| [acceptance-release](frames/acceptance-release.md) | For an assessed candidate or an exact release cut and its review results: whether any finding blocks promotion; which disposition, with its core value, the results support; whether the work claim's closing condition holds; and, for a release, whether its acceptance criteria and successor dispositions are met. | 13917 | 251656 | not requalified in the declaration form |
+| [member-build-assess](frames/member-build-assess.md) | For one member of this corpus, built or assessed: whether its family table has the required format with premises, consequences, choices and pillars; whether each rule has one owner, with rivals referring or refining; whether each predecessor claim has its disposition; and which result the member takes against the local CONFORMANCE discriminators. | 13652 | 270584 | not requalified in the declaration form |
+| [product-composition](frames/product-composition.md) | For one recursive Product composition: whether its binding names the standalone constituent outcome, the exact edge authority and a permitted sufficient actor context; and whether each join, replacement and continuation holds without transferring a grant. | 12778 | 124832 | not requalified in the declaration form |
 <!-- frame-index:end -->
 
 ## Library and installed basis
