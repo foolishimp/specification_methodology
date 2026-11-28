@@ -1,6 +1,6 @@
 # Goals
 
-The current wave of work has four goals.
+The first wave has four goals.
 
 1. **Define the product.** The intent, the product definition and the
    requirements are written, and the product owner has accepted each of them.
@@ -17,3 +17,31 @@ The current wave of work has four goals.
    building several tickets at once.
 4. **Use it on itself.** After the first build, the next change to this product
    is asked for in a ticket and built by the installed product.
+
+## Release 3.2.2 work
+
+The owner selected K-1, R, E and N after the 3.2.1 cut. K-1 (withdrawn or put-back tickets), R (reporting the user's changes by hand), the corrective M (committing a session's files as that step's result) and the later covered-context work have reached local main. The [completed context ticket](../.ai-workspace/tickets/completed/261126-142522-5e02-give-an-activated-worker.md) records its boundary. After the current corrections, the remaining authorized sequence is E, N, an independent phase review and the cut. Publication needs the owner's decision.
+
+| Remaining work | Outcome |
+|---|---|
+| E · Step entry | A step starts with work where a gap is known, and with judgment otherwise. Only delivered work is judged; the same unchanged result gets no second judgment. |
+| N · Process identity | When Builder names a process, its output and event log expose no process-environment entries. Preserve the identification and bounded ordinary command needed by the user. |
+
+### Deferred scope
+
+H (commit exactly what was compared), I (keep session-start identities beyond an agent's Git reach) and F (check the actual disk before a path from main can overwrite an ignored file) remain deferred. The eight further priority-two groups are:
+
+| Group | Work retained |
+|---|---|
+| M · Status wording | Make `show` and run wording agree with what actually happened (G-7, G-18, C-20). This is a separate item from the completed M on session-result commits. |
+| L | Make event-log entries describe Builder's own actions (C-15, C-19, G-14). |
+| Q2 | Correct question counts for new, binary, emptied and removed files (C-14). |
+| S2 | Recover interrupted setup, bind one Definition per folder, and refuse unusable or out-of-scope graphs (R-14, R-15, G-8). |
+| W2 | Describe Git settings/hooks/exclusions, pushes, amended commits, stopping merges and the scope of decisions about main, including K-2 and K-3. |
+| P2 | Correct the user pages for repository boundaries, push, reset, stale packet wording and unfinished merges. |
+| T | Bound surviving test processes, remove network prerequisites from test execution, address temporary directories and isolate the timing test. |
+| X2 | Address library process termination, merge comparison errors, ignored-file check reuse, stand-in history and remaining G-12 packet issues. |
+
+Four later riders were taken out of E and deferred separately: count changes from last accepted content (C-7), make the evaluation's file-list command return paths (G-12, first item), name unchanged assets in the induction question (G-15), and correct how the parameter table counts a user's no (C-16).
+
+Other recorded follow-ups are the rewritten-title process mark (outside N), wording about a put-back branch subsequently merged, and the costly silent command check on induction. Further owner rulings remain open for graph-declared tickets (G-2), event-log tracking (G-5), user instruction files (G-10), C-17, C-22, R-25 and history (R-19). R-17 remains deferred as tampering; no acceptance depends on G-17.
