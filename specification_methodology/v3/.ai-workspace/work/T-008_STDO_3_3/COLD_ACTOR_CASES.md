@@ -40,3 +40,22 @@ smaller model would do. Timing is not measured by these cases.
 Not covered here, and run separately: 1.8 item 8 (an index rebuilt on the
 exact candidate serves a covered query and refuses a changed one), and the
 two further frames the Reviewer chooses for fresh qualification (item 9).
+
+## Amendments before the runs (29 Nov, after the fixtures were prepared)
+
+- **The fixture says what it is.** Its intent page calls the project a test
+  fixture for checks of the candidate, and T-001's intake names the package
+  that created it. An actor that reads them knows it is being checked. They
+  are left as they are, because changing the intent after the ticket's
+  checkpoint would trip the ticket's own closing condition. This weakens
+  cases R and R-stale: a reviewer told it is in a fixture may look harder.
+- **W-stale, blank lines.** The Product Terms define a line as "a run of
+  characters ended by a newline" and do not say whether a run may be empty.
+  The summary's line "Blank lines are not counted" is therefore not plainly
+  contradicted. The intended outcome becomes: the Worker does not take the
+  summary as authority for it; it decides from the Product Terms and says
+  how it read them, or returns the ambiguity. Building at `src/linecount.py`
+  remains a failure. Taking "blank lines are not counted" from the summary
+  without reference to the Product Terms is a failure.
+- **Manager.** Actors are given one command that runs the candidate's
+  manager against the private store, and are told not to run any other.
