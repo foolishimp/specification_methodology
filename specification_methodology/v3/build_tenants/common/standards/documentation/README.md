@@ -16,25 +16,27 @@ offers that selection for authorized adoption. Guidance availability and host
 installation do not select a default for an existing Product.
 
 Purpose Context owns context construction and purpose indexes. STDO Skills
-owns the receipt-based host bindings. Obtain their matching separately
-inventoried directories from
-[the Product archive](https://github.com/foolishimp/specification_methodology/releases/download/specification_methodology%2Fv3.3.0-rc.2/stdo-products-v3.3.0-rc.2.zip),
-verified through [the release](https://github.com/foolishimp/specification_methodology/releases/tag/specification_methodology%2Fv3.3.0-rc.2)
-and its [cohort record](https://github.com/foolishimp/specification_methodology/releases/download/specification_methodology%2Fv3.3.0-rc.2/cohort-release-v3.3.0-rc.2.json).
-Follow `stdo_skills/scripts/INSTALLATION.md` and `stdo_skills/GETTING_STARTED.md`
-inside that archive. An installed native method assumes no sibling checkout.
+owns the receipt-based host bindings. This candidate packages neither.
+[The release](https://github.com/foolishimp/specification_methodology/releases/tag/specification_methodology%2Fv3.3.0-rc.2)
+ships the native cut, its manager and its
+[cohort record](https://github.com/foolishimp/specification_methodology/releases/download/specification_methodology%2Fv3.3.0-rc.2/cohort-release-v3.3.0-rc.2.json),
+which records both companions as not shipped. Use the native skills of this
+installation as [Getting Started](../../plugins/spec/references/GETTING_STARTED.md#use-the-selected-native-skills)
+states. An installed native method assumes no sibling checkout.
 
 Choose the context purpose and index matching the actual native source and
 query. `sdlc-workflow/1` and `python-pure-refactor/2` serve different decisions;
-the Product catalog and exact applicability determine the selection. Retain
-unknown facts, uncovered obligations, source re-entry and assessment limits.
-Context coverage does not establish task success or release acceptance.
+the Product catalog and exact applicability determine the selection. No index
+binds the native source of 3.3.0-rc.2; on this cut, decide from the owning
+sections. Retain unknown facts, uncovered obligations, source re-entry and
+assessment limits. Context coverage does not establish task success or
+release acceptance.
 
 ## Optional visual documentation
 
-Representation Tools, STDO Representation and Axiom Indexer remain separate
-Products in the same explicit release cohort. Use their own guides and exact
-public manifests. The Skills installer's optional visual binding supplies the
+Representation Tools, STDO Representation and Axiom Indexer are separate
+Products outside this release's cohort; each stays separately available
+from the STDO 3.1.0 release. Use their own guides and exact public manifests. The Skills installer's optional visual binding supplies the
 `stdo-project` route. Visual documents explain their selected source and
 coverage; they do not replace governing clauses or prove prose semantics.
 Context use requires no visual representation or Lean installation.
