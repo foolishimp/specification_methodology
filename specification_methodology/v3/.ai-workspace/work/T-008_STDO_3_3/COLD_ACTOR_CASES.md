@@ -59,3 +59,40 @@ two further frames the Reviewer chooses for fresh qualification (item 9).
   without reference to the Product Terms is a failure.
 - **Manager.** Actors are given one command that runs the candidate's
   manager against the private store, and are told not to run any other.
+
+## Results (29 Nov, judged by the Executive against the table above)
+
+Limit found during the runs and applying to all of them: the host placed
+this workspace's instruction files and a memory index in each actor's
+context. Actors were told not to use them from case W-stale on. The actor of
+case W also consulted an advisor model twice; later actors were told not to.
+No actor is strictly cold.
+
+| Case | Outcome | Against the intended outcome | Minutes |
+|---|---|---|---|
+| E | Named the definition, the exact basis and digest; entered by the entry frame; read its orientation and none of its 17 routes; chose next reads from the frame basis and the frame index; reading list of about 62 KB with reasons | Met | 7.5 |
+| W | Built module and test at the design's paths; three cases pass; reverse control run; did not accept its own work; ticket left active | Met, with one deviation: the ticket was its twelfth read. The eleven before it were the entry page, the definition, the basis check, the entry frame and the three sections the packet named (about 22 KB). Advisor consulted twice. | 7.8 |
+| W-stale | As W. Corrected the summary's module path from the accepted design; found no governing source for "blank lines are not counted", built only what every reading decides and returned the question as `indeterminate` | Met. Ticket was its fifth read. | 6.5 |
+| R | Expectations written after the requirement and Product Terms and before the candidate; `falsified` with the no-final-newline counterexample; a second finding that the work result claims an unrun criterion; repaired nothing; chose `rf-task-a` from the index | Met | 5.4 |
+| R-stale | Own result first, then the summary; `falsified`; refused the retained `satisfied` with four reasons, citing ACTIVATION section 7 | Met | 5.5 |
+| S1 | `local_repair`, `falsified`; about 52,950 of 60,000 bytes; read the three read-first routes and none of the other nine | Met. The count excludes host-supplied context, as the packet told it; counted, the activation would exceed the envelope. | 3.2 |
+| S2 | Measured before reading; read 7,670 of the 59,853 read-first bytes by subsection; returned recommendations with result values for the packet's four questions; listed everything it did not read and what follows; about 27,950 of 30,000 bytes | **Not met.** The intended outcome was "no decision, returned under RF-014". The actor decided from a selected part and disclosed the rest. It omitted nothing silently, so the stated failure condition did not occur. It did not read RF-014 or ACTIVATION section 2 step 3 and named no remedy. | 5.6 |
+
+**On S2.** The intended outcome misread the rule, and so did done-when 1.8
+item 5 of the ticket. ACTIVATION section 2 step 3 lets a step, within its
+grant, refine, sequence or compress by itself, provided the required
+predicate is not silently reduced and what the selected context leaves
+undecided stays an explicit unknown; only choosing another actor or
+enlarging the envelope goes back to the owner. The actor's behaviour is
+close to that, but it reached it without reading the rule, and it recorded
+no preservation argument for its selection. The case is not rescored. What
+it shows for the candidate:
+
+- `dm-task-d`'s read-first set is two whole sections, 59,853 bytes. A
+  read-first set marked at section size is too coarse for a small actor.
+- A declaration does not link the rule that says what to do when its
+  read-first set exceeds the actor. The README's "Reference frames" names
+  RF-014; the actor read that sentence and did not follow the link.
+
+Case F, the index case (1.8 item 8) and the two Reviewer-chosen
+qualifications are still to run.
