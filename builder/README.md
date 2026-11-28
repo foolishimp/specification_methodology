@@ -9,7 +9,7 @@ folder, on a branch of its own.
 
 It is released as part of STDO 3.2.1, together with the STDO standards. Release
 3.2.0 was reviewed in full and the verdict was no: do not use it on real work.
-The [release note](../releases/3.2.1/RELEASE.md) says what 3.2.1 repairs and
+The [release note](https://github.com/foolishimp/specification_methodology/blob/42ccfa23089e820e12b7126814fb76f3c3d11600/releases/3.2.1/RELEASE.md) says what 3.2.1 repairs and
 what it does not.
 
 ## Get it
