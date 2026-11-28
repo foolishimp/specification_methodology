@@ -4,11 +4,19 @@
 Reads standards/frames/FRAME_INPUTS.json and the pages under standards/frames/
 and reports every failure as `fail: <where>: <reason>`. It fails when:
 
-- a route, bind, result link or orientation link does not resolve to an
-  existing member under standards/ and one heading anchor in it (a bind's
-  `span_until` included);
+- a route, bind, result link, orientation link or part link does not
+  resolve to an existing member under standards/ and one heading anchor in
+  it (a bind's `span_until` included);
 - a recorded member digest, section digest, section size, named family-table
-  rows or frame size total differs from what the owner gives now;
+  rows or frame size total differs from what the owner gives now; the totals
+  count each line once, so a route nested in another route counts once;
+- a page lacks any of the twelve parts of REFERENCE_FRAME §13, Minimal frame
+  declaration, as `##` headings in that order, or one of the parts
+  Authorities, Evidence, Capability Envelope, Boundary And Exclusions and
+  Invalidation And Recharting, which carry the authority, evidence and stop
+  conditions, has no link to an owning section;
+- a frame's read-first set exceeds the read-first limit that the manifest's
+  limits record;
 - a page's bytes or digest differ from the manifest, a page is missing, or a
   page under frames/ has no manifest entry;
 - a relative link in a page does not resolve to a file, or its fragment names
@@ -41,6 +49,9 @@ gf = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(gf)
 
 COPY_MIN = 50
+LINKED_PARTS = ('Authorities', 'Evidence', 'Capability Envelope', 'Boundary And Exclusions',
+                'Invalidation And Recharting')
+MEMBER_LINK = re.compile(r'\]\((\.\./)?[^)\s#]+\.md#[^)\s]+\)')
 PAGE_LINK = re.compile(r'\]\(([^)\s]+)\)')
 SOURCE_LINE = re.compile(r'^Source: \S+#\S+ sha256=[0-9a-f]{64}')
 
@@ -66,6 +77,30 @@ def owner_lines(root: Path):
             if len(text) >= COPY_MIN:
                 lines.setdefault(text, f'{name}:{i + 1}')
     return lines, headings
+
+
+def part_failures(page_name: str, data: bytes):
+    """Failures for a page that lacks a part, holds the parts out of order, or has no owner
+    link in a part that carries authority, evidence or stop conditions."""
+    want = [heading for _, heading in gf.PARTS]
+    found, bodies, current = [], {}, None
+    for raw in data.decode('utf-8').splitlines():
+        if raw.startswith('## '):
+            current = raw[3:].strip()
+            found.append(current)
+            bodies[current] = []
+        elif current is not None:
+            bodies[current].append(raw)
+    out = [f'{page_name}: the declaration lacks the part "{h}"' for h in want if h not in found]
+    present = [h for h in found if h in want]
+    if not out and present != want:
+        out.append(f'{page_name}: the parts are not in the order of the minimal frame declaration')
+    out += [f'{page_name}: the part "{h}" is not a part of the minimal frame declaration'
+            for h in found if h not in want]
+    for h in LINKED_PARTS:
+        if h in bodies and not MEMBER_LINK.search('\n'.join(bodies[h])):
+            out.append(f'{page_name}: the part "{h}" has no link to an owning section')
+    return out
 
 
 def copied(page_name: str, data: bytes, lines: dict, headings: set):
@@ -116,7 +151,7 @@ class Checker:
 
     def frame(self, entry: dict):
         fid = entry.get('id', '?')
-        route_lines, bind_lines, totals = {}, {}, {'routes_bytes': 0, 'read_first_bytes': 0}
+        route_lines, first_lines, bind_lines = {}, {}, {}
         anchors_by_owner = {}
         for r in entry.get('routes', []):
             if 'rows' not in r:
@@ -129,9 +164,8 @@ class Checker:
             lines, fields = got
             self.compare(where, r, fields)
             route_lines.setdefault(r['owner'], set()).update(lines)
-            totals['routes_bytes'] += fields['bytes']
             if r.get('acquire') == 'read_first':
-                totals['read_first_bytes'] += fields['bytes']
+                first_lines.setdefault(r['owner'], set()).update(lines)
             elif r.get('acquire') != 'when_material':
                 self.fail(where, f'acquire {r.get("acquire")!r} is neither read_first nor when_material')
             if 'rows' in r:
@@ -156,10 +190,13 @@ class Checker:
         for owner, lines in bind_lines.items():
             m = self.members[owner]
             outside += sum(len(m.lines[i]) for i in lines - route_lines.get(owner, set()))
-        totals['binds_outside_routes_bytes'] = outside
+        totals = {'routes_bytes': gf.line_bytes(self.members, route_lines),
+                  'read_first_bytes': gf.line_bytes(self.members, first_lines),
+                  'binds_outside_routes_bytes': outside}
         self.compare(f'{fid} size', entry.get('size') or {}, totals)
         for kind, links in (('result', (entry.get('result') or {}).get('links', [])),
-                            ('orientation', entry.get('orientation_links') or [])):
+                            ('orientation', entry.get('orientation_links') or []),
+                            ('part', entry.get('part_links') or [])):
             for n, x in enumerate(links, 1):
                 where = f'{fid} {kind} link {n}'
                 got = self.section(where, x.get('owner', ''), x.get('anchor', ''))
@@ -221,8 +258,16 @@ def check(root: Path, inputs_path: Path):
     declared = set()
     lines, headings = owner_lines(root)
     links = 0
+    try:
+        limit = gf.read_first_limit(manifest.get('limits', []))
+    except gf.Refusal as refusal:
+        checker.fail('limits', str(refusal))
+        limit = None
     for entry in entries:
         checker.frame(entry)
+        read_first = (entry.get('size') or {}).get('read_first_bytes')
+        if limit is not None and isinstance(read_first, int) and read_first > limit:
+            checker.fail(entry.get('id', '?'), f'read-first set of {read_first} bytes exceeds the limit of {limit}')
         page = root / entry.get('path', '')
         declared.add(page.resolve())
         if not page.is_file():
@@ -231,6 +276,7 @@ def check(root: Path, inputs_path: Path):
         data = page.read_bytes()
         checker.compare(f'{entry.get("id")} page', entry, {'bytes': len(data), 'sha256': gf.digest(data)}, 'the page')
         checker.failures += [f'fail: {x}' for x in copied(entry['path'], data, lines, headings)]
+        checker.failures += [f'fail: {x}' for x in part_failures(entry['path'], data)]
         links += checker.page_links(page, data)
     for page in sorted((root / gf.FRAMES_RELATIVE).glob('*.md')):
         if page.resolve() not in declared:
@@ -260,9 +306,10 @@ def main(argv=None):
     if failures:
         print(f'{len(failures)} failures over {frames} declarations')
         return 1
-    print(f'ok: {frames} declarations; every route, bind, result and orientation link resolves and matches '
-          f'its owner; {links} page links resolve; no copied section; the frame index matches the manifest; '
-          f'regeneration is byte-identical')
+    print(f'ok: {frames} declarations; every route, bind, result, orientation and part link resolves and '
+          f'matches its owner; every declaration has the twelve parts in order, with owner links where '
+          f'required; every read-first set is within the limit; {links} page links resolve; no copied '
+          f'section; the frame index matches the manifest; regeneration is byte-identical')
     return 0
 
 
