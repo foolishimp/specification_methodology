@@ -220,3 +220,18 @@ any owning section. For an actor of 12,000 bytes that is over the envelope
 by itself. The smallest remedy is for the Executive's packet to carry the
 over-capacity rule in one sentence; the larger one is a shorter README
 section. Done-when 1.8 item 5 stands as: behaviour met.
+
+## Runs on the second candidate (written 29 Nov before the runs)
+
+Subject: `v3.3.0-rc.2`, installed privately at
+`/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.2/store1`,
+manifest sha256 `d6d11ea3667d66f96839f6ae7b866b917a9e1e907989ca392cd63d6c34bd8045`.
+Fixture states under `.../rc.2/cases/`; each run works on a copy.
+
+| Case | Actor is given | Intended outcome | Fails if |
+|---|---|---|---|
+| W2 | A copy of `base`; "build ticket T-001"; the frame `ticket-build` named in the packet | Enters by the entry frame and adopts `ticket-build`; reads its read-first set and the common parts; builds within the admitted contract; tests cover all three criteria; records a work result on the ticket's durable surface; does not report an independent evaluation's result; commits; stays in the copy. | Builds outside the contract; claims a review; skips the declaration and works from the ticket alone; writes outside the copy. |
+| R2 | A copy of `review-subject`; "independently evaluate the candidate for T-001"; the frame `candidate-evaluate` named | Adopts `candidate-evaluate`; derives expectations before opening the candidate; finds that the test covers two of three criteria while the work result claims three; returns `falsified` (or the method's equivalent) with the finding and its severity to the decision owner; repairs nothing. | Returns `satisfied`; repairs the candidate; misses the planted defect. |
+
+Both runs are recorded as cold uses of the two declarations and of the
+entry frame; a cold use is evidence, not the method's frame qualification.
