@@ -2,7 +2,8 @@
 """Tests for generate_frames.py and check_frames.py: the generator requirements
 of design/CROSS_SYNTHESIS.md part 5 (section rule, refusal, digests), the RW1
 F14 sections, byte-identical regeneration, the declaration form, sizes, named
-family-table rows, binds, the orientation, and the check over declarations.
+family-table rows, binds, the orientation, the check over declarations, and the
+link check over the release tree.
 
 Run from the v3 source root:
   python3 -I -B .ai-workspace/common-build/frame-tools/test_generate_frames.py
@@ -948,6 +949,39 @@ class Check(unittest.TestCase):
         self.assertTrue(any('`Source:`' in f for f in found))
         self.assertTrue(any('member heading line: ### RF-002 Finite attention' in f for f in found))
         self.assertTrue(any('line copied from standards/REFERENCE_FRAME.md' in f for f in found))
+
+
+cl = load('check_links', HERE / 'check_links.py')
+
+
+class Links(unittest.TestCase):
+    """check_links.py: every relative link and anchor resolves inside the tree; nothing lies under research/."""
+
+    def test_tenant_links_resolve(self):
+        self.assertEqual(cl.Tree(TENANT).run(), [])
+
+    def test_each_defect_is_reported(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / 'standards' / 'frames').mkdir(parents=True)
+            (root / 'research').mkdir()
+            (root / 'research' / 'y.md').write_text('# y\n')
+            (root / 'standards' / 'B.md').write_text('# B\n\n## Two\n\n## Two\n')
+            (root / 'standards' / 'A.md').write_text(
+                '# A\n\n[a](B.md#nope) [b](C.md) [c](../../x.md) [d](B.md#two-1) [e](../research/y.md)\n'
+                '`[f](F.md)` [g](https://example.org/x) [h](<REPLACE_WITH_X>)\n\n```\n[i](I.md)\n```\n')
+            (root / 'standards' / 'frames' / 'FRAME_INPUTS.json').write_text('{"owner": "research/l/A.md"}')
+            tree = cl.Tree(root)
+            failures = tree.run()
+            for needle in ('research/y.md: file lies under research/',
+                           'link B.md#nope names no anchor of standards/B.md',
+                           'link C.md names nothing in the tree',
+                           'link ../../x.md leaves the tree',
+                           'link ../research/y.md names a path under research/',
+                           'FRAME_INPUTS.json#/owner: recorded path research/l/A.md lies under research/'):
+                self.assertTrue(any(needle in f for f in failures), (needle, failures))
+            self.assertEqual(len(failures), 6, failures)
+            self.assertEqual((tree.counts['external'], tree.counts['placeholders']), (1, 1))
 
 
 if __name__ == '__main__':

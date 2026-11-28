@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Check current Product routing and exact public bindings; not release qualification."""
+"""Check current Product routing, exact public bindings, and the method's frame declarations and links;
+not release qualification."""
 from pathlib import Path
 import hashlib
 import importlib.util
 import json
+import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,6 +53,14 @@ def main():
     method = json.loads((ROOT / 'specification_methodology/v3/stdo_3.json').read_text())
     if any('common-tools' in p for tenant in method['how']['build_tenants'] for p in tenant.get('implementation', [])):
         failures.append('Method still registers the retired constructor family')
+    # Each route and bind of each frame declaration resolves and its recorded digest and size match the owner;
+    # every relative link and anchor of the release tree resolves inside it, and no path lies under research/.
+    frame_tools = ROOT / 'specification_methodology/v3/.ai-workspace/common-build/frame-tools'
+    for tool in ['check_frames.py', 'check_links.py']:
+        run = subprocess.run([sys.executable, '-I', '-B', str(frame_tools / tool)], capture_output=True, text=True)
+        if run.returncode != 0:
+            failures += [tool + ': ' + line for line in run.stdout.splitlines() if line.startswith('fail: ')] \
+                or [tool + ' exited ' + str(run.returncode)]
     spec = importlib.util.spec_from_file_location('skills_binding', adapter / 'scripts/provider.py')
     module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
     try:
@@ -63,7 +73,8 @@ def main():
     except (OSError, ValueError, KeyError, TypeError) as exc:
         failures.append(str(exc)); components = {}
     print(json.dumps({'status': 'checked' if not failures else 'refused',
-                      'scope': 'finite current source routing and public dependency identity only',
+                      'scope': 'finite current source routing, public dependency identity, and the method frame '
+                               'declarations and release links only',
                       'products': len(inventory['products']), 'components': components,
                       'failures': failures,
                       'limits': ['No semantic completeness', 'No native host pickup', 'No release qualification']}, indent=2))
