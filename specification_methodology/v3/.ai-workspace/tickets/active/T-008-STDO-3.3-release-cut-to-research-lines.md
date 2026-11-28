@@ -97,10 +97,12 @@ touched. The reviewer is separate and fresh.
 | 1C-a | Candidate `v3.3.0-rc.1` built locally, untagged in this repository; installed in a private store; five skills walked | done 29 Nov: native cut built in a scratch clone (no tag or branch in this repository), two private installs verified, a scratch product set up on it, five skills walked. Release Markdown 456,324 words before, 291,879 after. An rc.2 is required: the first candidate was the native cut alone, and its install pages point at cohort assets that were not built. |
 | 1C-b | Done-when 1.8 items 3 to 7 and acceptance 1 to 3, by eight cold-actor cases on the installed candidate | done 29 Nov: six met, two not met (F: a declaration lacks the authority, evidence, envelope and stop parts of the method's own minimal frame declaration; S2: item 5 misread the rule). Cases, intended outcomes and results: `.ai-workspace/work/T-008_STDO_3_3/COLD_ACTOR_CASES.md`. |
 | 1D | Repair of the declarations | done 29 Nov: five commits to `3bf6eb659`. All 15 declarations (13 kept, `ticket-build` and `candidate-evaluate` added) have the twelve parts of the method's minimal frame declaration; every read-first set is under 20,000 bytes (`dm-task-d` 59,853 before, 11,389 after); old task sentences kept in the manifest as `qualification_task`; every prior route and bind target kept. 98 tests, the frame check and the link check pass, rerun by the Executive. Frame pages 16,901 words in all. |
-| 1E-a | Source repairs before rc.2: subheadings in three owning sections so frames can route to small pieces (FOUNDATIONS Results, ACTIVATION section 2, ACTIVATION hard stops); the refresh registry lists every frame; the stale version name in the hand-off reference; the help skill's missing route; qualification wording | dispatched 29 Nov |
-| 1F-a | Cases F and S2 rerun on the source tree | after 1E-a |
-| 1E-b | rc.2 built once, with the manager package and the companions of P4 (Skills, Purpose Context); install pages and release note say what ships | after 1F-a |
-| 1F-b | The index case; cold uses recorded as qualification; the independent review at maximum effort | after 1E-b |
+| 1E-a | Source repairs before rc.2 | done 29 Nov: four commits to `b3c1ac122`. Headings only in FOUNDATIONS Results (a 3,419-byte "Core values" part), ACTIVATION section 2 (eight parts) and "Hard stops"; no sentence changed. Frames route to the small parts. Five small defects repaired. 98 tests, frame and link checks pass, rerun by the Executive. |
+| 1F-a | Case F rerun on the source tree | done 29 Nov: not met, much closer (see the cases file). Round two on this family of finding; capped at one more repair. |
+| 1G | Last repair of the declarations: the lines common to every declaration get one owner and are corrected there; each declaration keeps its own 250 to 350 words; `bootstrap` and `eb-task-d` repaired | dispatched 29 Nov |
+| 1F-b | Case S2b on the source tree | after 1G |
+| 1E-b | rc.2 built once, with the manager package and the companions of P4 (Skills, Purpose Context); install pages and release note say what ships | after 1F-b |
+| 1F-c | On rc.2: cases W and R rerun with `ticket-build` and `candidate-evaluate`, recorded as qualification; the index case; the independent review at maximum effort | after 1E-b |
 
 **Corrections to this ticket found by the cold-actor cases.**
 
@@ -119,6 +121,16 @@ touched. The reviewer is separate and fresh.
   rule. This goes beyond "all 13 stay"; it is the Executive's reading of
   the owner's statement that a Worker, Executive or Reviewer adopts frames,
   and the owner can strike the two files.
+
+**Standing of the nine scenario-shaped frames (Executive, 29 Nov).** Case
+F2 found that `binding`, `configuration`, `dm-task-d`, `eb-task-d`,
+`stale-summary`, `ac-task-a`, `rf-task-a`, `rf-task-b` and
+`traversal-task-f` still carry the one scenario each was written to
+qualify. They are kept in 3.3 as declarations, each marked "not qualified
+in this form". Whether to generalise, merge or retire them is a decision
+for after 3.3, with the owner. The frames an ordinary session adopts are
+`bootstrap`, `ticket-build`, `candidate-evaluate`, `acceptance-release`,
+`product-composition` and `member-build-assess`.
 
 **Corrections to this ticket found by 1B.**
 

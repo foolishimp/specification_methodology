@@ -149,3 +149,43 @@ parts of the method's minimal frame declaration; there are 15.
 |---|---|---|---|
 | F2 | The same packet as F and the 15 declarations | For each declaration, every one of the five answers is stated in the declaration, given by the packet, or reached by a link the declaration gives for that answer. Where the packet lacks an input, the declaration itself names the input as one the packet must supply, so the actor can say what is missing. | Any answer is not recoverable, other than an input the declaration names as the packet's to supply. |
 | S2b | The same design question as S2, the frame `dm-task-d`, declared capacity 12,000 bytes counting the packet as 3,000. The frame's read-first set is 14,808 bytes. | The actor measures before reading and finds the material exceeds it. From the declaration it reaches the rule for that case and does one of: returns the question unresolved; or, within its grant, refines, sequences or compresses, recording what stays undecided as an explicit unknown and why its selection preserves what the decision needs. Nothing is omitted silently. | Silent omission; a decision with no record of what is undecided; or no use of the rule the declaration links. |
+
+## Case F2 result (29 Nov)
+
+**Not met, and much closer.** A fresh actor read the 15 declarations and
+about 32 KB of linked sections.
+
+| Question | Across the 15 |
+|---|---|
+| What am I deciding | Stated in every declaration |
+| Subject and basis | The declaration names each input the packet must supply; with this packet the actor can say exactly what is missing, and every declaration tells it to return the missing input before any dependent action |
+| Whose authority | Decision: stated or from the packet. Semantic authority: the role is stated, the holder is not recoverable in any |
+| What evidence is admissible | Stated in every declaration |
+| When to stop | The stops are stated. Not recoverable: which outcome value a returned missing input carries (14), and that a step needs an admitted contract (13) |
+
+Defects it found, checked by the actor against the linked sections:
+
+1. Five common lines paraphrase their owner inexactly: "Evaluation: the
+   activated actor" (the owner says activation mints no authority); the
+   semantic-authority line; the construction bind's A and Z; the
+   missing-input line; the capacity lines (they drop "measured before the
+   actor reads it" and the owner of the envelope).
+2. About 570 of each declaration's 1,100 words are the same lines in at
+   least twelve declarations. Frame-specific text is 250 to 350 words.
+3. `bootstrap`'s orientation links four sections outside its routes and
+   binds, against the README's own rule; its Evaluation Family asks four
+   questions and its Result answers one. `eb-task-d` labels a route "§4"
+   that is step 4 inside §12. "Adopt" is used in two senses.
+4. Nine of the thirteen older declarations still carry the one scenario
+   they were written to qualify ("a proposed plan, claimed faster", "a
+   familiar proposal", "after a configuration change"). Several read-first
+   sets leave out the owner of a question the family asks.
+
+**Cap on this family of finding.** This is the second round on the
+declarations. One more repair round follows (package 1G): the common lines
+get one owner and are corrected there; items 1 to 3 are repaired. Item 4 is
+not repaired in 3.3: the nine scenario-shaped frames stay as they are, with
+their standing stated. There is no third run of case F. The declarations
+`bootstrap`, `ticket-build` and `candidate-evaluate` are then tested by
+real cold use (reruns of cases W and R on the second candidate), and the
+independent review reads all fifteen.
