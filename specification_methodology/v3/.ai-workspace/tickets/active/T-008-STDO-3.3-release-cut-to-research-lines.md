@@ -6,7 +6,7 @@
 | title | STDO 3.3: a smaller core, frames held by reference, and a decision on each specialist promise |
 | type | feature |
 | ticket_category | implementation_migration |
-| status | backlog |
+| status | active (Part 1) |
 | priority | set by the owner |
 | owner | Jim |
 | assigned | Codex (pen for `build_tenants/common/`). No Builder work is in this ticket. |
@@ -53,6 +53,48 @@ Consequences this ticket follows:
   do when the material exceeds the actor), frame-set selection (which weighs
   actor context), and ACTIVATION section 2 (the measurement). Part 1 adds no
   rule. It makes the shipped frames usable under those rules.
+
+## Start
+
+The owner, 29 Nov 2026, after the third revision and its list of open
+decisions: "giving you authority to start stdo 3.3". Given to the Claude
+Executive.
+
+The Executive's reading, which is not the owner's wording and which he can
+overrule: this starts Part 1 on the recommended answers to S2, P1-a, P1-b
+and P1-e, because Part 1 cannot start without them. It answers nothing
+else. P1-d (the version) is asked before the cut. P2 is not authorised, so
+no redline is drafted. Parts 2 and 3 do not start. Nothing is tagged,
+pushed or published.
+
+**Starting tree, fixed.** Local `main` is not the source of the released
+constitution: its committed standards date from 7 Nov, and its working copy
+holds 949 uncommitted paths from other sessions. The released source is the
+line `release-prep/stdo-3.1.0-rc.3`, tip `225284646`. Its standards tree
+(`2e071de5`) is identical to the standards of the cut `b2e21ad0a`. The work
+is done on a new branch from that tip:
+
+- branch `release-prep/stdo-3.3`, from `225284646`
+- worktree `/Users/jim/src/apps/specification_methodology-3.3`
+- this ticket stays on local `main` only, and is read from there
+
+The frame generator at that commit is
+`specification_methodology/v3/.ai-workspace/common-build/frame-tools/generate_frames.py`,
+with its test beside it. The root script `scripts/check_development_source.py`
+named in 1.7 exists on local `main`; whether the starting tree has it, and
+how a cut is built there, is established by the Worker of package 1B.
+
+**Who writes.** The Executive dispatches one Worker at a time, as Writer in
+the branch only. The pen for `build_tenants/common/` on local `main` is not
+touched. The reviewer is separate and fresh.
+
+**Packages of Part 1.**
+
+| Package | Scope | Status |
+|---|---|---|
+| 1A | The declaration form, the manifest, the generator, the 13 declarations, the entry frame (1.2, 1.3 entry sentence, 1.5) | dispatched 29 Nov |
+| 1B | Requirements, index in the README, references, release tooling and link check (1.1, 1.3 index, 1.6, 1.7) | after 1A |
+| 1C | Candidate, done-when 1.8, acceptance | after 1B and P1-d |
 
 ## Standing of this release relative to Builder
 
@@ -600,9 +642,8 @@ For a 3.3 that is Part 1 alone, the first block runs top to bottom.
 
 **3.3 (Part 1)**
 
-- [ ] S2: 3.3 is Part 1 alone (owner)
-- [ ] P1-a, P1-b, P1-e answered (owner)
-- [ ] Editing commit pinned and stated here, with the line it is on (Executive)
+- [x] Authority to start, 29 Nov (owner); the Executive reads it as S2, P1-a, P1-b, P1-e on the recommendations (see "Start")
+- [x] Editing commit pinned: `225284646`, branch `release-prep/stdo-3.3` (Executive)
 - [ ] Requirements changed (1.1)
 - [ ] Declarations and manifest; generator without excerpts (1.2)
 - [ ] Index with sizes and qualification standing; entry frame (1.3, 1.5)
