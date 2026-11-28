@@ -72,7 +72,7 @@
  */
 import { ATTEMPTS, MINUTES, pathsOf, type Vector, type Workflow } from "../graph/terms.js"
 import { inPlace } from "../graph/walk.js"
-import { brief, lines, type Basis, type Release } from "../algorithms/brief.js"
+import { brief, lines, wantedOf, type Basis, type Release } from "../algorithms/brief.js"
 import { ASKED, type Given, type Recorded, type Snapshot, type TicketLine } from "../algorithms/facts.js"
 import { changed } from "../algorithms/open.js"
 import { next } from "../algorithms/next.js"
@@ -92,8 +92,9 @@ import { BY_HAND, committed } from "./commit.js"
 import { logOf, note } from "./events.js"
 import { gather, type Here } from "./gather.js"
 import { afterSession, changedQuestion, noteNow, notedWords, settle, take } from "./changed.js"
+import { contextFor, startOf } from "./context.js"
 import { linesChanged, questionFor } from "./question.js"
-import { addLines, agentFor, at, foundPath, frameworkPlaces, markOf, nodes, PLACES, VerdictShape, printedPath, reported, type Builder, type BuilderRecord, type Fault, type Workspace } from "./workspace.js"
+import { addLines, agentFor, at, foundPath, frameworkPlaces, markOf, nodes, PLACES, VerdictShape, printedPath, reported, userPart, type Builder, type BuilderRecord, type Fault, type Workspace } from "./workspace.js"
 
 /** How a run ends: in exactly one of four ways (REQ-FLOW-003). */
 export type Ending =
@@ -238,7 +239,7 @@ const session = (on: On, v: Vector, kind: "work" | "evaluation", s: Snapshot, st
   const { ws, here, ticket, run } = on
   const limits = ws.settings.limits
   // Inside a larger repository, the packet says so (REQ-ALG-007, D256).
-  const basis: Basis = { places: frameworkPlaces(ws), ...(on.release === undefined ? {} : { release: on.release }), ...(limits === undefined ? {} : { limits }), ...(ws.within === "" ? {} : { inside: true as const }) }
+  const basis: Basis = { places: frameworkPlaces(ws), ...(on.release === undefined ? {} : { release: on.release }), ...(limits === undefined ? {} : { limits }), ...(ws.within === "" ? {} : { inside: true as const }), ...(ws.product === undefined ? {} : { product: ws.product }) }
   const limit = limitReached(ws, state)
   if (limit !== undefined) return end({ ran: { limit }, state })
   // An evaluating packet names, at each node it judges, main's content of it where the branch and main last met (REQ-ALG-007, D208).
@@ -253,8 +254,15 @@ const session = (on: On, v: Vector, kind: "work" | "evaluation", s: Snapshot, st
       base === undefined ? end(s) : decide(git.underCommit(here.folder, base, judged.flatMap(pathsAt)), (held) =>
         decide(each(judged, (n) => decide(git.commitsWith(here.folder, base, here.line, BY_HAND, pathsAt(n)), (commits) => end([n, commits] as const))), (byHand) =>
           end({ ...s, main: { commit: base, holds: judged.filter((n) => pathsAt(n).some((p) => held?.has(p) === true)), byHand: new Map(byHand.filter(([, c]) => c.length > 0)) } })))))
-  return decide(read, (withMain) => {
-  const b = brief(ws.graph, v, kind, withMain, basis)
+  // Where the work starts, from the ticket's words and, for a working session, the last findings; and the context the settings bind for the session's frame, checked by the provider's public program (REQ-ALG-007, D261).
+  const ticketFile = s.ticket === "simplest" ? undefined : s.ticket.path
+  const words: Flow<{ readonly ticket?: string; readonly findings?: string }, Fault> = using(Files, (files) =>
+    decide(ticketFile === undefined ? end(undefined) : files.read(at(here.folder, ticketFile)), (t) =>
+      decide(kind === "work" ? files.read(at(here.folder, foundPath(v.name))) : end(undefined), (f) =>
+        end({ ...(t === undefined ? {} : { ticket: userPart(t) }), ...(f === undefined ? {} : { findings: f }), ...(ticketFile === undefined ? {} : { ticketPath: ticketFile }) }))))
+  const frame = kind === "evaluation" ? v.frames?.evaluation : v.frames?.work
+  return decide(read, (withMain) => decide(words, (w) => decide(startOf(here.folder, wantedOf(ws.graph, v, kind, w)), (start) => decide(contextFor(here.folder, ws.settings.context, frame, v.name, kind), (context) => {
+  const b = brief(ws.graph, v, kind, withMain, basis, { start, ...(context === undefined ? {} : { context }) })
   const counted: RunState = { ...state, sessions: state.sessions + 1 }
   const briefFile = `${PLACES.briefs}/${v.name}.${kind}.md`
   const agent = agentFor(ws.settings, v.name, kind)
@@ -336,7 +344,7 @@ const session = (on: On, v: Vector, kind: "work" | "evaluation", s: Snapshot, st
             })))))))
       )
     }))
-  })
+  }))))
 }
 
 const commitStep = (on: On, v: Vector, how: string): Flow<void, Fault> =>

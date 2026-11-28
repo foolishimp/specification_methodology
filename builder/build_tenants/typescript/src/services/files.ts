@@ -71,6 +71,8 @@ export class Files extends Context.Service<Files, {
   readonly installMethod: (definition: string, folder: string) => Effect.Effect<{ readonly installed: string } | { readonly refused: string }>
   /** Where the method's release manager keeps the release of this identity, or undefined where it cannot say. */
   readonly methodAt: (uri: string, folder: string) => Effect.Effect<string | undefined>
+  /** Runs a Purpose Context provider's public command, as the binding gives it, in the binding's folder, and gives back what it printed; it installs and fetches nothing (REQ-ALG-007, REQ-FLOW-002, D261). */
+  readonly provide: (command: readonly string[], folder: string) => Effect.Effect<{ readonly code: number; readonly output: string; readonly errors: string } | { readonly unstarted: string }>
 }>()("stdo-builder/Files") {}
 
 const folderOf = (file: string): string => file.slice(0, Math.max(0, file.lastIndexOf("/")))
@@ -123,6 +125,13 @@ export const filesLive: Layer.Layer<Files, never, FileSystem.FileSystem | ChildP
               ? { installed: o.output.trim() }
               : { refused: o.outcome === "returned" ? (o.errors || o.output).trim() : o.outcome === "ran over" ? "it ran over" : `${o.outcome}: ${o.why}` }
           )
+        )
+      },
+      provide: (argv, folder) => {
+        const [command, ...args] = argv
+        return supervise({ command: command ?? "", args, cwd: folder, deadline: 60_000 }).pipe(
+          Effect.provideContext(context),
+          Effect.map((o) => (o.outcome === "returned" ? { code: o.code, output: o.output, errors: o.errors } : { unstarted: o.outcome === "could not start" ? o.why : o.outcome }))
         )
       },
       methodAt: (uri, folder) => {

@@ -211,7 +211,7 @@ Acceptance:
 From: intent, guard rail 1 and outcome 2; intent, model, "The graph fixes where
 the agent can be in the work and where it can go next."
 
-### REQ-ALG-007 `brief : {vector, kind of session, workspace, method release} → references`
+### REQ-ALG-007 `brief : {vector, kind of session, workspace, method release, context} → references`
 
 What a session is given for a step: the activation packet of the reference
 frame the vector declares for that kind of session (REQ-GRAPH-002). It holds
@@ -247,7 +247,15 @@ to do its work. It holds:
   the frame names, the file and the section of the release that state it.
   Where the frame names terms and the release is not found on this machine,
   the brief says so, names it by its identity alone, and says that the session
-  judges by the brief alone.
+  judges by the brief alone. Where the settings record a context binding
+  (REQ-FLOW-002) that names a context for the session's frame, by the frame's
+  name and revision and the kind of session, the brief names that context:
+  the place and content identity of its prepared result, its query by name
+  and exact identity, and the provider and its index by identity. It is
+  given by reference, as the
+  method release is, and is no proof and no evidence. Where no binding is
+  recorded, or it names no context for the frame, the brief says nothing of a
+  context.
 - **The attention surface.** What the graph declares must be true of the
   asset, and the asset as it stands: for each node the session writes or
   judges, whether it is there; what the last resolutions at it of the
@@ -273,7 +281,73 @@ to do its work. It holds:
   that the term written is the confirmed one with that entry alone replaced,
   and the commit that holds the ticket as the user confirmed it. For an asset that collided (REQ-ALG-013): the commit that holds main's
   content of it, the commit that holds the branch's, and the tickets on each
-  side.
+  side. Where the step's own inputs make it known, the place where the
+  session's work starts: a file or test the workspace holds now, by its path,
+  that the session may open, in the asset it writes or judges or in an asset
+  it rests on, and for an evaluating session in its evidence alone. It is
+  each such path the ticket names or, for a working session, the last
+  findings name; each such path the command line of a `command` check the
+  brief gives names as an argument; where the asset the session writes or
+  judges is a single file, that file; and the line that a requirement name
+  the ticket gives, matching the pattern of a `traced` check the brief gives,
+  locates in one of those assets. A requirement name finds a place; none is
+  needed for one. Where none of these gives one, the brief names the asset by
+  its place, says that the file where the work starts is not known from the
+  step's inputs, and names no file of the asset in its stead. A path so named
+  that the workspace does not hold now, and a requirement name that none of
+  those assets states, is each a gap of its own, named as not found; the
+  brief's other parts are as they would be.
+  For a context the subject and the basis name, or would name but for a gap,
+  two sets of checks, each with its result. Those the provider's public check
+  made of it for this brief, which the provider attests: the method release
+  against the one the definition file selects, the provider and its index,
+  the corpus as it is now, the purpose, the query, the bytes, and the
+  assessment accepted for that exact query. Those the framework makes
+  itself, which the provider need not make or name: the product the query
+  names against the definition file's identity, the frame, its revision and
+  the kind of session the binding names the context for against the
+  session's, the binding against the identity the settings record,
+  whether the context's place and the place where the work starts lie where
+  the session may read, and each fact the query decides on against the value
+  this session's own inputs give it. For each such fact, the task and the
+  grant the query states among them, the binding names the input of the step
+  it stands for: the method release and the product the definition file
+  selects, the ticket, the frame and its revision, the kind of session,
+  whether the user decides on the asset, the last resolution at the node and
+  the commit it names, whether the findings of a no are kept, or whether the
+  asset is there and what it rests on changed since it was accepted; or a
+  value the binding states as holding for every session it names the context
+  for. The framework compares those inputs' values and identities and reads
+  no words of the query. A fact the binding
+  names no input for is unresolved. A grant the binding names as left to each
+  session binds no input, and the session's own grant may then differ. The
+  session's authority is the brief's alone, whatever task or authority the
+  query states, so one context serves sessions with different authorities
+  where its query binds none of them; where the query binds a task or a grant,
+  a session whose input for it differs faces another question, though the
+  corpus and the index still serve it. Its standing is in two parts: whether
+  its bytes are verified, and whether an assessment accepted for that exact query supports
+  its answer, with the question that assessment covers. A digest that matches
+  verifies the bytes and no more. Where every check holds and such an
+  assessment supports the answer, the brief names the context as reused, and
+  its answer stands for that question and no other. The brief names, by the
+  place of the provider's result, the gaps that result lists; what lies
+  outside the covered question falls to its owner, which the session finds
+  among those the brief names by place: the
+  method's law to the sections of the method release the subject and the
+  basis name; the product's, and any other law the definition file adopts, to
+  the authorities and the local constitution the definition file names and
+  the assets the session rests on; the context's own standing to the
+  provider's public check; and a fact to the workspace as it is now. Where
+  the provider is not on this machine, the binding has changed, a check of
+  either set fails, no assessment is accepted for the query, or a fact the
+  query decides on is unresolved or differs from this session's input for it,
+  the context carries no coverage, whatever the standing of its bytes: the
+  brief names that gap, with each fact unresolved or different and its value
+  in the query and in the session's inputs, and the owner of what the
+  context would have covered, says that no earlier answer of the context stands for the work, and is otherwise
+  as with no binding. A change of the workspace that changes no input the
+  checks bind leaves the standing as it was.
 - **The checks, each in its exact form:** those of the assets the vector
   writes, and those of other assets that run or read them. For `command`, the
   command line as it is run, and the folder it is run in. For
@@ -301,6 +375,7 @@ to do its work. It holds:
   lies inside a larger git repository, that the files outside the folder are
   the user's and no part of the step, and that a git command given without a
   path acts on the whole repository. Whether the user decides on the asset.
+  A context, whatever it says, adds nothing to what the session may write.
 - **The exclusions.** The session reads nothing of the framework: its
   installation, the graph, the registry, the settings and the event log. Of
   the method it reads only the sections the brief names; where the brief
@@ -308,6 +383,10 @@ to do its work. It holds:
   session, the evidence is the assets its vector names and the assets they
   were made from; what a working session printed, the working packets and
   what the checks found are named, by their places, as not to be read.
+  A session may read the context its brief names, and of the method still
+  only the sections the brief names. An evaluating session is given only a
+  context the binding names for its own frame; one the binding names for a
+  working session is never given to it, and is no evidence.
 - **The stop conditions.** The attempts and the time the graph allows, and
   the limits the settings set on a run. A working session whose work needs a
   change it may not make says in what it prints what change and why, and
@@ -325,6 +404,12 @@ Laws:
 - A brief says nothing on how the session is to do its work.
 - Its size is bounded (REQ-PARAM-001), whatever the size of the assets, the
   length of the ticket or of the event log, or the number of earlier steps.
+- The framework makes, changes and assesses no context. It gives the
+  provider's public select, consume and check results, and judges no coverage
+  of its own: its own checks compare identities, places and the values of
+  the step's inputs the binding names. A brief holds no
+  line of a context, of the provider's catalog or of the method; and nothing of a context, its checks or a measure of a
+  session's work is recorded in the event log or the ticket.
 
 Acceptance:
 
@@ -376,18 +461,81 @@ Acceptance:
 - Every evaluating brief names as its evidence the assets its vector names
   and those they were made from, and names what a working session printed,
   the working packets and what the checks found, each by its place, as not
-  to be read.
+  to be read. The place where its work starts, where one is named, lies in
+  that evidence.
 - Every brief says what its session may write, and that anything else that
   differs when the session is over is named to the user before anything of
   the step is judged or committed.
 - Inside a larger repository, a working brief and an evaluating brief each
   hold the sentence on the larger repository that the authority and the
   territory give. At the top of a repository, neither holds it.
+- In a disposable installed product, with a real Purpose Context provider
+  supplied separately on the machine and a binding whose context an
+  independent assessment supports for its query, two working sessions on
+  different subjects, each new and started as a process of its own, are each
+  given the context as reused, and each its own subject, authority and the
+  place where its work starts. The second brief names the prepared result the
+  first was given, by the same place and content identity, and names just the
+  checks made again for it; the trace kept with the measure below shows the
+  context prepared once, before the first, and only those checks made for the
+  second. Two briefs that give equal results are no evidence of reuse. The
+  brief each received and the place each first opens are inspected. The
+  evaluating session that follows is given only the context the binding names
+  for its frame, or none, and its evidence as above.
+- With an answer supported for its question and a material question it does
+  not cover, the brief names the answer as standing for that question alone,
+  and the owners of what lies outside it, each by place.
+- With the method release, the query or the assessment's standing each
+  changed in turn, the next brief names the gap and the owner of what the
+  context covered, and names no earlier answer of the context as standing.
+  A context whose bytes are verified and for whose query no assessment is
+  accepted is named as verified bytes with an unassessed answer.
+- With the query naming another product, or the binding naming the context
+  for another frame or kind of session, the framework's own check fails and
+  the brief names that gap, though the provider's public check holds and
+  names no product, frame or kind of session of its own.
+- On a product set up with no binding, no brief says anything of a context,
+  and scenario S1 ends as it should.
+- With a binding, every brief of scenario S1 is within the size REQ-PARAM-001
+  gives.
+- On a built product, under a ticket whose words name no requirement and no
+  path and ask for an option on the existing command and for its existing
+  tests to cover it, where the command line of the tests' check names the
+  test file it runs, the working brief for the build names that test file by
+  its path as where the work starts. Under the same ticket with no such check,
+  the brief names the asset by its place, says that the file where the work
+  starts is not known, and names no file of the asset.
+- With the provider's delivery and its assessment as stored, each digest
+  matching, the provider's public check holding, and the product, the frame,
+  its revision, the kind of session and the binding as they were, a working
+  session after a no whose findings are kept, where the binding names the
+  query's fact on findings as standing for whether they are kept and the
+  query was prepared with none, is given the context as verified bytes whose
+  answer does not stand for its work. The brief names that fact, its value in
+  the query and in the session's inputs, and the owner of what the context
+  would have covered. The same context, given to a session whose write grant
+  alone differs and whose query's grant the binding names as left to each
+  session, is given as reused.
+- Where a path the ticket names is not in the workspace now, or a requirement
+  name it gives is stated in none of the assets the session writes, judges or
+  rests on, the brief names it as not found, and its other parts are as they
+  would be.
+- Qualification of a context measures, from a session's start to its first
+  successful read or test that is specific to its work, the time and the
+  input tokens the agent reports, with the brief of release 3.2.1 and with
+  the brief with the context, on the same task, model, effort, tools and
+  cache conditions; new, cache-write and cache-read input apart where the
+  agent reports them, and each measure it does not report named as
+  unavailable; cold and warm apart, each with its number of samples; and the
+  preparation of the context apart from the work of each brief. That measure
+  is kept in the workspace, outside the event log, the ticket and the
+  product's records. The size of the method's own bootstrap is not a measure
+  of it.
 
 From: product definition, "Change" and the term "Ticket"; intent, guard rails
-5 and 7; the method's REFERENCE_FRAME standard, section 11; the user, in
+4, 5 and 7; the method's REFERENCE_FRAME standard, section 11; the user, in
 tickets 261123-100659-a0d5, 261124-001024-40f8, 261124-091541-a64b,
-261124-220448-c7ab and 261125-043021-2fed.
+261124-220448-c7ab, 261125-043021-2fed and 261126-142522-5e02.
 
 ### REQ-ALG-008 `trespass : {what the step writes, the identities taken at the session's start, the workspace as it is, main} → files, each added, changed or removed, those changed on main apart, and whether the identities were missing`
 

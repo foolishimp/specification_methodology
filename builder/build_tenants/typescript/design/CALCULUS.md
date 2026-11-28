@@ -96,7 +96,7 @@ K1 to K4 are plain functions and are not part of C17.
 | `passes` | `all(the checks of the nodes it writes, verdict, answer, nodes)`, each check done as L3 lets. The verdict and the answer are each read at the nodes the vector records them at, and stand exactly where nothing they were given on differs now: `since`, C2 over the identities at their standing keys as given and as now (`identitiesAt`). A key with no content has no identity and is in neither map, so it differs only where it is in one. Each node it writes is there, and each node it rests on is accepted (section 10, T6) |
 | `open` | `not passes`, with C2 for what changed |
 | `next` | `first of ⟦t⟧ open` (section 10, T4) |
-| `brief` | C5 over the vector, with C2 for what changed |
+| `brief` | C5 over the vector, with C2 for what changed; its sixth parameter, after the basis (D88), what the step read of the start and of the context the settings bind for the frame (REQ-ALG-007's fifth input, the context), gives `startLines` and `standing`, each a pure term over it (D261) |
 | `trespass` | `difference(identities at the start, identities now)` (C2), less what the step writes, what the framework wrote and what the user said yes to |
 | `progress` | the measure of C9 over two sets of check results |
 | `take_up` | `first(rule…)` |
@@ -296,6 +296,8 @@ step(v)  = read snapshot(v) >> decide(a check it did cannot be run) { yes → en
                 open   → commit >> note(vector left open) >> end open }
 
 session(k, v) = decide(a limit of the run is reached) { yes → commit, where a part of the step ran before it >> end stopped }
+           >> read the ticket's words and, for a working session, the last findings >> read where the work starts (D261)
+           >> decide(the settings bind a context for the session's frame) { yes → the provider's public select and check >> keep what they print under the local folder (D261) }
            >> write the brief >> decide(a working session bound to a stretch) { yes → add the binding to t's checklist >> commit (D204) }
            >> decide(a working session on the first entry to v) { yes → add `began` to t's checklist >> commit (D209) }
            >> note(session started) >> read, held by the run alone, the branches, tags and stash, and, inside a larger repository, what git lists outside the folder and the commit the folder is on (D228, D243)

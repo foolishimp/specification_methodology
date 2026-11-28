@@ -42,7 +42,8 @@ import { atMost } from "../flows/changed.js"
 import { answer as answerFlow, type AnswerGiven, type Answered } from "../flows/question.js"
 import { recordRelease as recordFlow, type RecordGiven } from "../flows/record.js"
 import { byHandWords, run as runFlow, type Ending, type Ran, type RunGiven } from "../flows/run.js"
-import { setUp, type Method, type Refused, type Release, type SetUp } from "../flows/setup.js"
+import { setUp, type Bound, type Method, type Refused, type Release, type SetUp } from "../flows/setup.js"
+import { PROFILE } from "../flows/context.js"
 import { registryOf, show as showFlow } from "../flows/show.js"
 import { ticket as ticketFlow, type TicketWritten, type Written } from "../flows/ticket.js"
 import { GIT_NEEDED, lineOf, PLACES, UNRELEASED, type Builder, type BuilderRecord, type Fault, type Opened } from "../flows/workspace.js"
@@ -155,19 +156,35 @@ const notWellFormed = (reasons: readonly Reason[], method: Method): string => [
 
 // ---- Set up
 
+/** The release's example of a context binding, beside its instructions (REQ-INTERFACE-003, D261). */
+export const BINDING_EXAMPLE = "CONTEXT_BINDING.example.json"
+
+/** A context binding named at set-up, by its absolute path; none where none is named. */
+const contextPlace = (given: string | undefined) =>
+  given === undefined ? Effect.succeed(undefined) : Effect.map(Effect.service(Path.Path), (path) => path.resolve(given))
+
+/** What set-up says of a context binding it recorded: its place, and whether the provider it names is on this machine (REQ-FLOW-002, D261). */
+const contextWords = (c: Bound): string =>
+  `The settings record the context binding at ${c.place}. ${c.provider.here
+    ? `The provider it names, ${c.provider.name} (\`${c.provider.command.join(" ")}\`), is on this machine.`
+    : `The provider it names, ${c.provider.name} (\`${c.provider.command.join(" ")}\`), is not on this machine. Set-up installs and fetches nothing for it: supply it apart, and until then each brief that would give the context names that gap and goes on by the method's own sections.`}`
+
 export interface SetupOptions {
   readonly name: string
   readonly release?: Release
+  /** A context binding, by its path: the settings record it (REQ-FLOW-002, D261). */
+  readonly context?: string
 }
 
 export const setup = (workspace: string, options: SetupOptions): Promise<Said<SetUp>> => {
   const release = options.release ?? RELEASE
   return perform(
-    command(workspace, (folder, method) => setUp(folder, options.name, release, method), (done: SetUp | Refused): Said<SetUp> => {
+    Effect.flatMap(contextPlace(options.context), (context) => command(workspace, (folder, method) => setUp(folder, options.name, release, method, context), (done: SetUp | Refused): Said<SetUp> => {
       if ("refused" in done) {
         const r = done.refused
         if ("olderGit" in r) return { exitCode: 2, words: gitWords(r.olderGit) }
         if ("inside" in r) return { exitCode: 2, words: insideWords(r.inside) }
+        if ("binding" in r) return { exitCode: 2, words: `Set-up is refused, and nothing is written: the context binding ${r.binding} is not there or does not read as a binding of the profile ${PROFILE}. Name a binding such as the release's ${BINDING_EXAMPLE}, or none.` }
         return {
           exitCode: 2,
           words: `Set-up is refused: ${r.folder} lies inside the git repository at ${r.top}, and that repository ignores it. Set the product up in a folder the repository does not ignore, in a folder that is in no git repository, or in the top folder of one.`
@@ -182,12 +199,13 @@ export const setup = (workspace: string, options: SetupOptions): Promise<Said<Se
           ? `The method release ${release.uri} is installed and verified.`
           : `The method release ${release.uri} could not be installed or verified: ${done.method.refused}`,
         ...(done.wrote.includes(PLACES.settings) ? [`The settings record ${builderWords(done.builder)} as the one that builds this product.`] : []),
+        ...(done.context === undefined || !done.wrote.includes(PLACES.settings) ? [] : [contextWords(done.context)]),
         ...(done.ticket === undefined ? [] : [`A first ticket is written: ${done.ticket}, to write the intent and the product definition of what is here.`]),
         ...(done.unfound ?? []).map((key) => `Set-up found no ${key} of the system here, so the definition file gives it the folder ${key}, which is not there yet. Where it lies elsewhere, give its paths in the definition file instead.`),
         `Next: write a ticket, stdo-builder ticket ${workspace} "<what the product is to do>", then start a run, stdo-builder run ${workspace}.`
       ]
       return { exitCode: "installed" in done.method ? 0 : 1, words: lines.join("\n"), result: done }
-    }))
+    })))
 }
 
 // ---- A ticket

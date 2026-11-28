@@ -285,7 +285,8 @@ no copies!"; the user, in tickets 261123-001543-eae1, 261123-021212-4e94,
 ### REQ-FLOW-002 Set-up
 
 The user names a workspace by its URI, a name for the product and a method
-release. Set-up asks for nothing else.
+release, and may name a context binding (REQ-ALG-007). Set-up asks for
+nothing else.
 
 Where the workspace lies inside a git repository whose top folder is above it,
 set-up says that the product lies inside a larger repository, and names that
@@ -309,7 +310,10 @@ not ignore it, is set up. Set-up then:
 5. writes the settings file: which LLM agent does each vector's work and each
    evaluation, and for each agent which fields of what it prints report its
    cost and its calls; and the record of the release that builds the product
-   (REQ-FLOW-010). Its defaults work as they are;
+   (REQ-FLOW-010). Its defaults work as they are. Where the user named a
+   context binding, it records the binding's place and content identity. It
+   installs and fetches nothing for it: where the provider the binding names
+   is not on this machine, it names that provider and says so;
 6. puts the governing graph and its registry in the workspace. By default it
    is the method's graph, and the user may put another in its place;
 7. writes the product's commands into the agent instruction files the
@@ -334,6 +338,8 @@ Laws:
   log.
 - It writes only in the workspace, apart from step 2 and what git keeps of its
   commit in a larger repository (REQ-FLOW-001).
+- A context binding the user records or removes in the settings by hand is
+  read as it stands.
 
 Acceptance:
 
@@ -348,10 +354,13 @@ Acceptance:
   are as they were.
 - Set-up in a folder that a larger git repository ignores is refused, names
   that repository, and leaves the folder and the repository as they were.
+- Set-up given a context binding whose provider is not on the machine records
+  the binding, names the provider, and installs and fetches nothing. Set-up
+  given none records none.
 
 From: product definition, "Set up"; intent, model, "in one workspace: the
 folder that holds the product being built", guard rails 2 and 4 and outcome 5;
-the user, in ticket 261123-001543-eae1.
+the user, in tickets 261123-001543-eae1 and 261126-142522-5e02.
 
 ### REQ-FLOW-003 A run
 

@@ -47,10 +47,15 @@
  * given on that differs now, each with the identity git holds its content
  * under as it was. What the gap then is, REQ-ALG-007 states.
  *
+ * Where the step's inputs make it known, both name the place where the work
+ * starts; where the settings bind a context for the session's frame, both give
+ * it by reference with its standing, and nothing of its lines (D261).
+ *
  * @uses C1 C2 C5 C6 H1 H3 H6
  * @is REQ-ALG-007 REQ-METHOD-006
  */
 import { withPaths } from "../kit/path_in_command.js"
+import { contextLines, delivered, standing, startLines, wanted, type ContextGiven, type Standing, type Start, type Wanted } from "./context.js"
 import { covers } from "../kit/place_containment.js"
 import { holdsWhiteSpace } from "../kit/white_space.js"
 import { listing, type Listed } from "../graph/registry.js"
@@ -78,6 +83,14 @@ export interface Basis {
   readonly limits?: { readonly sessions?: number; readonly minutes?: number }
   /** The workspace's folder lies inside a larger git repository, below its top (REQ-FLOW-001, D256). */
   readonly inside?: true
+  /** The product the definition file selects, by its identity (D261). */
+  readonly product?: string
+}
+
+/** What a step reads beside the snapshot for a brief: where the work starts, and the context the settings bind for the session's frame (REQ-ALG-007, D261). */
+export interface Read {
+  readonly start?: Start
+  readonly context?: ContextGiven
 }
 
 export interface Asset {
@@ -141,6 +154,10 @@ interface Shared {
   readonly others: readonly CheckForm[]
   /** Each node the session writes or judges as it stands: the gap's one form (D177). */
   readonly stands: readonly Stand[]
+  /** Where the work starts, where the step read it (D261). */
+  readonly start?: Start
+  /** The context bound for the session's frame, with its standing (D261). */
+  readonly context?: { readonly given: ContextGiven; readonly standing: Standing }
 }
 
 export interface WorkBrief extends Shared {
@@ -223,7 +240,7 @@ function reads(run: Run, asset: string): boolean {
 }
 
 /** The brief: of the evaluating session where it is asked for and the vector declares an evaluation, which is where a step starts one; else of the working session. */
-export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluation", snapshot: Snapshot, basis: Basis): Brief {
+export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluation", snapshot: Snapshot, basis: Basis, read: Read = {}): Brief {
   const nodes = nodesOf(graph.graph, graph.registry)
   const paths = new Map(nodes.map((n) => [n.name, pathsOf(n)]))
   const ticket = snapshot.ticket === "simplest" ? undefined : snapshot.ticket
@@ -276,9 +293,19 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
   const formsOf = (name: string, keep: (c: Check) => boolean = () => true): readonly CheckForm[] =>
     declaredAt(graph, name === TICKET ? (first?.name ?? "") : name).filter(keep).map((c) => ({ name: c.name, yes: yesWhen(c.run, paths) }))
   const checks = produced.flatMap((name) => formsOf(name))
+  // The context the settings bind for this session's frame, with its standing against this session's inputs (D261).
+  const sessionFrame = kind === "evaluation" ? vector.frames?.evaluation : vector.frames?.work
+  const recordedHere = (kind === "evaluation" ? recordsOf(graph, vector, "evaluation") : produced).map(standOf)
+  const context = read.context === undefined || sessionFrame === undefined ? undefined : {
+    given: read.context,
+    standing: standing(read.context, { frame: sessionFrame.name, revision: sessionFrame.revision, kind, ...(basis.release === undefined ? {} : { method: basis.release }) },
+      inputsOf(basis, ticket?.path, sessionFrame, kind, vector.decision !== undefined, recordedHere))
+  }
   const shared = {
     vector: vector.name,
     basis,
+    ...(read.start === undefined ? {} : { start: read.start }),
+    ...(context === undefined ? {} : { context }),
     decision: vector.decision === undefined
       ? "none by the user"
       : `the user says yes or no to ${listed(produced)} once its checks pass${vector.evaluation === undefined ? "" : " and its verdict says yes"}${kept === undefined ? "" : `; the answer is ${kept}`}`,
@@ -412,6 +439,15 @@ export function lines(b: Brief): readonly string[] {
   // The ticket is the context the session starts from, and its rulings bind the session; the packet names them and copies no line of either (REQ-ALG-007).
   const ticket = b.ticket === undefined ? [] : [`- ticket: ${b.ticket.place}, the context this session starts from${b.ruled === true ? "; the rulings in it bind this session" : ""}.`]
   const stands = b.stands.map(stood)
+  // Where the work starts, and the context with its standing, each in a few lines whatever the size of the assets (D261).
+  const startAt = b.start === undefined ? [] : startLines(b.start, listed(own.map((a) => a.place)))
+  const restPlaces = (b.kind === "work" ? b.rests : b.against).map((a) => a.place)
+  const rests = `${b.kind === "work" ? "the assets this session rests on" : "the assets it is judged against"}${restPlaces.length === 0 ? "" : `, at ${listed(restPlaces)}`}`
+  const context = b.context === undefined ? [] : contextLines(b.context.given, b.context.standing, { definition: places.definition, rests }, b.kind)
+  // Leave to read a context only where its place is given: never for one withheld, nor, for an evaluating session, for one that carries no coverage (REQ-ALG-007).
+  const given = b.context !== undefined && delivered(b.context.given, b.context.standing, b.kind)
+  const read = given ? "; the context named here may be read, and of the method still only what this packet names" : ""
+  const adds = b.context === undefined ? "" : " A context, whatever it says, adds nothing to what this session may write."
   // A frame that names no term of the method gets the release by its identity alone (D104). Where it names terms
   // and the release could not be found on this machine, the packet says so and points to no section of it (D100).
   const terms = b.frame?.method ?? []
@@ -433,7 +469,7 @@ export function lines(b: Brief): readonly string[] {
   const others = b.others.length === 0
     ? []
     : [`- checks of other assets on ${named}: ${b.others.map((c) => `check "${c.name}" of ${c.of ?? ""}: yes where ${c.yes}.`).join(" ")}`]
-  const write = `- write: ${listed(b.write)}. Work in this folder only.`
+  const write = `- write: ${listed(b.write)}. Work in this folder only.${adds}`
   const limit = limits?.sessions !== undefined && limits.minutes !== undefined
     ? `at most ${limits.sessions} sessions and ${limits.minutes} minutes`
     : limits?.sessions !== undefined
@@ -444,7 +480,7 @@ export function lines(b: Brief): readonly string[] {
   // Anything else that differs when the session is over is named to the user, who rules on it before anything of the step is judged or committed (REQ-ALG-008, D226).
   const fenced = `- what changed: anything else that differs when this session is over, in this folder or in the workspace's own folder, is named to the user, who rules on it before anything of the step is judged or committed${b.kind === "evaluation" ? "; the verdict is then not read" : ""}. Do not change ${places.definition}, ${places.settings}, ${places.graph}, ${places.registry} or a ticket${work?.ownTicket === true ? " but the triage and the term of the ticket above" : ""}.`
   // Of the method, the packet admits the sections it names and nothing else (D103).
-  const exclusions = `- do not read: the framework's installation, ${places.graph}, ${places.registry}, ${places.settings} and the event log; nor anything of the method${sections.length === 0 ? "" : " but the sections named in this packet"}.`
+  const exclusions = `- do not read: the framework's installation, ${places.graph}, ${places.registry}, ${places.settings} and the event log; nor anything of the method${sections.length === 0 ? "" : " but the sections named in this packet"}${read}.`
   // The judge's evidence is the assets its vector names and those they were made from; the working session's own account is not (REQ-ALG-007, D229).
   const local = `${places.folder}/local`
   const evidence = b.kind === "evaluation"
@@ -469,7 +505,7 @@ export function lines(b: Brief): readonly string[] {
       "- return: the session ends, and the framework reads the verdict. It stands only for the content this session judged.",
       PROPORTION, UNCHANGED.evaluation, GAP.evaluation, "",
       "## Subject And Basis", ...b.judge.map((a) => `- judge: ${asset(a)}`), ...ticket, ...basis, "",
-      "## Attention Surface", ...results, ...stands, ...(b.main ?? []).map(onMain), ...b.against.map((a) => `- against: ${asset(a)}`), exclusions, "",
+      "## Attention Surface", ...results, ...stands, ...(b.main ?? []).map(onMain), ...b.against.map((a) => `- against: ${asset(a)}`), ...startAt, ...context, exclusions, "",
       "## Actor And Authority", write, fenced,
       // Files git ignores in the folder may be the user's own, for each session (REQ-ALG-007, D254).
       "- may run: any command, in this folder. What a run leaves that git does not ignore counts as a change. Files that git ignores in this folder may be the user's own: remove only what your own work or its build made.",
@@ -496,6 +532,8 @@ export function lines(b: Brief): readonly string[] {
     // An induction bound to a stretch writes the term for it in the place of the entry the run has reached (REQ-METHOD-006).
     ...(b.stretch === undefined ? [] : [`- stretch: the run has reached the induction entry over ${b.stretch.enters} to ${b.stretch.ends} in the term the user confirmed. Write the term for the work from ${b.stretch.enters} to ${b.stretch.ends} in its place: the field term is that term with this entry alone replaced, and every other line of the ticket is as the user confirmed it.${b.confirmed === undefined ? "" : ` The ticket as the user confirmed it is the blob ${b.confirmed} in git: \`git cat-file blob ${b.confirmed}\`.`}`]),
     ...(b.found === undefined ? [] : [`- last found: ${b.found}`]),
+    ...startAt,
+    ...context,
     exclusions, "",
     "## Actor And Authority",
     write,
@@ -514,4 +552,51 @@ export function lines(b: Brief): readonly string[] {
     // What the session needs reaches the user through what it printed, which the framework keeps and names (D81, D97).
     `- stop: where the work needs a change this session may not make, say what change and why in what you print, and stop without writing ${listed(b.produce.map((a) => a.place))}.`
   ]
+}
+
+/** The values of the inputs of a step a binding may name for a fact of a context's query (REQ-ALG-007, D261). */
+export function inputsOf(basis: Basis, ticketPath: string | undefined, frame: Frame, kind: "work" | "evaluation", decides: boolean, stands: readonly Stand[]): ReadonlyMap<string, unknown> {
+  const said = stands.flatMap((s) => s.said.map((r) => ({ name: s.name, ...r })))
+  return new Map<string, unknown>([
+    ["method release", basis.release === undefined ? null : `${basis.release.uri} ${basis.release.manifest}`],
+    ["product definition", basis.product ?? null],
+    ["ticket", ticketPath === undefined ? null : (ticketPath.split("/").pop() ?? "").replace(/\.md$/, "")],
+    ["frame", `${frame.name} ${frame.revision}`],
+    ["kind of session", kind],
+    ["user decides", decides],
+    ["last resolution", said.length === 0 ? null : said.map((r) => `${r.name}: ${r.by} ${r.says}`).join("; ")],
+    ["resolution commit", said.some((r) => r.commit !== undefined) ? said.flatMap((r) => (r.commit === undefined ? [] : [r.commit])).join(" ") : null],
+    ["findings kept", said.some((r) => r.says !== "yes" && r.at !== undefined)],
+    ["asset there", stands.every((s) => s.there)],
+    ["changed since accepted", stands.some((s) => (s.since?.length ?? 0) > 0)]
+  ])
+}
+
+/**
+ * What the step's inputs name as where a session's work may start, before
+ * the workspace is read (D261): within the assets it writes and rests on, or
+ * for an evaluating session within its evidence, the paths the ticket's words
+ * name, for a working session those the last findings name, the arguments of
+ * the command checks the brief gives, the asset's file where it is a single
+ * file, and the requirement names the ticket gives that a `traced` check the
+ * brief gives matches, in the asset that check reads from.
+ */
+export function wantedOf(graph: WellFormed, vector: Vector, kind: "work" | "evaluation", words: { readonly ticket?: string; readonly findings?: string; readonly ticketPath?: string }): Wanted {
+  const nodes = nodesOf(graph.graph, graph.registry)
+  const places = new Map(nodes.map((n) => [n.name, pathsOf(n)]))
+  const placed = placedOf(graph, vector)
+  const own = kind === "evaluation" ? recordsOf(graph, vector, "evaluation") : placed.writes
+  // The first vector's asset is the branch's ticket, a single file.
+  const ownPaths = vector.first === true && kind === "work" ? (words.ticketPath === undefined ? [] : [words.ticketPath]) : own.flatMap((n) => places.get(n) ?? [])
+  const may = [...ownPaths, ...(kind === "evaluation" ? against(graph, vector) : placed.rests).flatMap((n) => places.get(n) ?? [])]
+  const declared = own.flatMap((n) => declaredAt(graph, n))
+  return wanted({
+    may,
+    ...(words.ticket === undefined ? {} : { ticket: words.ticket }),
+    ...(kind === "work" && words.findings !== undefined ? { findings: words.findings } : {}),
+    commands: declared.flatMap((c) => (c.run.kind === "command" ? [withPaths(c.run.argv, places)] : [])),
+    // Where the whole asset is a single file, that file.
+    single: ownPaths.length === 1 ? ownPaths : [],
+    traced: declared.flatMap((c) => (c.run.kind === "traced" ? [{ pattern: c.run.pattern, from: places.get(c.run.from) ?? [] }] : []))
+  })
 }

@@ -30,8 +30,12 @@ const setup = Command.make("setup", {
   workspace,
   name: Flag.String("name").pipe(Flag.withDescription("A name for the product")),
   release: Flag.String("release").pipe(Flag.withDescription("The method release, by its URI"), Flag.withDefault(Library.RELEASE.uri)),
-  manifest: Flag.String("manifest").pipe(Flag.withDescription("The sha256 of the release's manifest"), Flag.withDefault(Library.RELEASE.manifest))
-}, (c) => say(() => Library.setup(c.workspace, { name: c.name, release: { uri: c.release, manifest: c.manifest } })))
+  manifest: Flag.String("manifest").pipe(Flag.withDescription("The sha256 of the release's manifest"), Flag.withDefault(Library.RELEASE.manifest)),
+  context: Flag.String("context").pipe(Flag.withDescription("A context binding, by its path"), Flag.withDefault(""))
+}, (c) => {
+  const context = given(c.context)
+  return say(() => Library.setup(c.workspace, { name: c.name, release: { uri: c.release, manifest: c.manifest }, ...(context === undefined ? {} : { context }) }))
+})
 
 const ticket = Command.make("ticket", {
   workspace,

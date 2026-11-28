@@ -66,6 +66,52 @@ method release, and writes:
 - a block of the product's commands in `AGENTS.md` and `CLAUDE.md`, so that an
   agent started in the folder can run them for you.
 
+### With a prepared context
+
+```
+stdo-builder setup <workspace> --name "<a name for the product>" --context <binding>
+```
+
+A context binding names governing context prepared and assessed apart, for
+the sessions of some frames. It is read by the Purpose Context provider, whose
+`stdo-context` program is supplied apart from STDO Builder: STDO Builder
+neither installs nor fetches it. The binding names that provider by the
+command that runs it and the pin of its public manifest, and, for each frame
+by its name, the revision and the kind of session (`work` or `evaluation`) the
+context is for, the provider's bound folder, the query, the assessment
+accepted for that query, the prepared result, and for each fact of the query
+the input of the step it stands for, a value that holds for every session, or
+`{"left": true}` for a grant left to each session. Its places are read from
+the binding's own folder. The release holds an example,
+`CONTEXT_BINDING.example.json`; copy it beside the context you prepared with
+the provider's `bind` and `consume`, and change what differs.
+
+Bind each fact to what the assessment actually covers. Where the query is
+about one ticket, as the example's is, bind `task` to the input `ticket`, with
+`was` naming the ticket the assessment admits: a session under any other
+ticket is then given no coverage. A fact stated with `holds` must hold for
+every session the entry names; a live fact, such as the findings or the
+ticket, is bound to its input. A grant left to each session lets sessions with
+different write grants reuse the same context.
+
+The settings record the binding's place and the sha256 of its content. Set-up
+says whether the provider is on this machine. For each session whose frame the
+binding names, the run has the provider's public `select` and `check` made
+again, and the packet names the context by its place and identity, with its
+standing: reused, where every check holds and an accepted assessment supports
+its answer; otherwise no coverage, naming the gap and the owners of what it
+would have covered. A context adds nothing to what a session may write, and an
+evaluating session is given only one bound for its own frame and kind of
+session, and only where it is reused. A binding whose content differs from
+what the settings record is used for nothing, its provider's command among it,
+until it is recorded again. With no binding, or none for a frame, a run goes on
+by the method's own sections, as before.
+
+A binding prepared after set-up, for a ticket that exists only then, is
+recorded by hand: in `.stdo-builder/settings.json`, `"context": {"place":
+"<the binding's absolute path>", "identity": "<the sha256 of its content>"}`.
+Remove `context` to stop using it. The run reads the settings as they stand.
+
 ### Inside a larger git repository
 
 Where the folder lies below the top of a larger git repository, set-up says so
@@ -628,9 +674,10 @@ There is one function for each command. Each names the workspace by its path
 or a `file:` URI, and gives a promise of `{ exitCode, words, result }`: the
 exit code the command gives, what it prints, and the same result as data.
 
-- `setup(workspace, { name, release })`: set up a product. `release` is the
+- `setup(workspace, { name, release, context })`: set up a product. `release` is the
   method release, `{ uri, manifest }`; where it is not given, `RELEASE`, also
-  exported, is used.
+  exported, is used. `context` is the path of a context binding, as
+  `--context` gives.
 - `ticket(workspace, words)`: write a ticket in your own words.
 - `run(workspace, { ticket, standIn })`: start a run. `ticket` names the
   ticket to work on; `standIn` is a fixtures folder, as `--stand-in` gives.

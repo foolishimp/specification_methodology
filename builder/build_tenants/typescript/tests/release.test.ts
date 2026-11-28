@@ -224,6 +224,30 @@ describe("REQ-INTERFACE-003 the product is installed from a release, with instru
     expect(section).toContain("Once no file differs that you have not said yes to, an answer given again before the next run writes nothing, a yes or a no: it says that your ruling is given, or that none is owed, and that the run commits the step's result.")
   })
 
+  it("REQ-INTERFACE-003: the release holds the binding example the instructions name, with no place of one machine in it, and the instructions say how a binding is named at set-up, name the provider it needs, supplied apart and neither installed nor fetched, and say that with no binding a run goes on by the method's own sections (ticket 261126-142522-5e02)", () => {
+    const said = instructions.replace(/\s+/g, " ")
+    expect(said).toContain("stdo-builder setup <workspace> --name \"<a name for the product>\" --context <binding>")
+    expect(said).toContain("Purpose Context provider, whose `stdo-context` program is supplied apart from STDO Builder: STDO Builder neither installs nor fetches it.")
+    expect(said).toContain("The release holds an example, `CONTEXT_BINDING.example.json`")
+    expect(said).toContain("With no binding, or none for a frame, a run goes on by the method's own sections")
+    const example = readFileSync(join(made.release, "CONTEXT_BINDING.example.json"), "utf8")
+    expect(example).toBe(readFileSync(join(tenant, "packaging", "CONTEXT_BINDING.example.json"), "utf8"))
+    const binding = JSON.parse(example) as { profile: string; provider: { name: string; command: string[] }; contexts: { bundle: string; query: string; context: string; markdown: string }[] }
+    expect(binding.profile).toBe("stdo-builder.context-binding/1")
+    expect(binding.provider.name).toBe("Purpose Context")
+    const places = [...binding.provider.command, ...binding.contexts.flatMap((c) => [c.bundle, c.query, c.context, c.markdown])]
+    expect(places.filter((p) => p.startsWith("/") || p.startsWith("~") || p.includes(".."))).toEqual([])
+    // The example's query is about one ticket, so its task is bound to the ticket the assessment admits, and its grant is left to each session.
+    const facts = (JSON.parse(example) as { contexts: { facts: Record<string, unknown> }[] }).contexts.map((c) => c.facts)
+    for (const f of facts) {
+      expect(f["task"]).toEqual({ input: "ticket", was: "<the name of the ticket the assessment admits>" })
+      expect(f["grant"]).toEqual({ left: true })
+    }
+    expect(said).toContain("bind `task` to the input `ticket`, with `was` naming the ticket the assessment admits: a session under any other ticket is then given no coverage.")
+    expect(said).toContain("A binding whose content differs from what the settings record is used for nothing, its provider's command among it, until it is recorded again.")
+    expect(said).toContain("A binding prepared after set-up, for a ticket that exists only then, is recorded by hand: in `.stdo-builder/settings.json`,")
+  })
+
   it("the guide gives, for the change by hand with no ticket, the run's words that name what it commits as that change, as the release prints them (ticket 261126-021425-37e0)", () => {
     const printed = [...guide.matchAll(/^```text\n([\s\S]*?)^```$/gm)].flatMap((m) => (m[1] ?? "").split("\n"))
     const byHand = guide.slice(guide.indexOf("## A change by hand, with no ticket"), guide.indexOf("## A run with nothing changed"))
@@ -436,7 +460,7 @@ describe("REQ-INTERFACE-004 the product is released as its sibling products are"
     // Beside the instructions, the installation page, the getting-started guide, the release note, the licences, the
     // manifest and the install, the release holds lib/ alone, and in it only code, the package.json files node reads,
     // and the method's graph.
-    expect(readdirSync(made.release).sort()).toEqual(["GETTING_STARTED.md", "INSTALL.md", "INSTRUCTIONS.md", "LICENSE", "RELEASE_NOTE.md", "install.sh", "lib", "licenses", "manifest.json"])
+    expect(readdirSync(made.release).sort()).toEqual(["CONTEXT_BINDING.example.json", "GETTING_STARTED.md", "INSTALL.md", "INSTRUCTIONS.md", "LICENSE", "RELEASE_NOTE.md", "install.sh", "lib", "licenses", "manifest.json"])
     const lib = filesUnder(join(made.release, "lib"))
     const runs = (f: string): boolean => /\.(js|mjs|cjs|node|wasm)$/.test(f) || basename(f) === "package.json" || f === "src/method/graph.json" || f === "src/method/registry.json"
     expect(lib.filter((f) => !runs(f))).toEqual([])

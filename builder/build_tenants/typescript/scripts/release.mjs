@@ -26,6 +26,7 @@
 //   INSTALL.md            the installation page
 //   GETTING_STARTED.md    the getting-started guide, with the release's own version written in (REQ-INTERFACE-003)
 //   INSTRUCTIONS.md       the instructions for users (REQ-INTERFACE-003)
+//   CONTEXT_BINDING.example.json  the example of a context binding the instructions name (REQ-INTERFACE-003, D261)
 //   RELEASE_NOTE.md       the release note: the version, what it needs, its licence, and the packages it ships with theirs
 //   LICENSE               the product's own licence (REQ-INTERFACE-005)
 //   licenses/<package>/   the licence files of each package it ships, each at its path in the package
@@ -211,7 +212,7 @@ function cutRelease() {
 
   cpSync(join(tenant, "packaging", "install.sh"), join(stage, "install.sh"))
   chmodSync(join(stage, "install.sh"), 0o755)
-  for (const f of ["INSTALL.md", "INSTRUCTIONS.md", "LICENSE"]) cpSync(join(tenant, "packaging", f), join(stage, f))
+  for (const f of ["INSTALL.md", "INSTRUCTIONS.md", "LICENSE", "CONTEXT_BINDING.example.json"]) cpSync(join(tenant, "packaging", f), join(stage, f))
   // The guide names the release it ships in wherever it names a version (REQ-INTERFACE-003).
   writeFileSync(join(stage, "GETTING_STARTED.md"), readFileSync(join(tenant, "packaging", "GETTING_STARTED.md"), "utf8").replaceAll("<version>", version))
   facts.licence = licenceOf(join(stage, "LICENSE"))

@@ -89,7 +89,9 @@ export function inForceAt(root: string): InForce {
   let graph: WellFormed | undefined
   let why = ""
   try {
-    const v = well_formed(own(".stdo-builder", "graph.json"), own(".stdo-builder", "registry.json"), placesNamedIn(own("stdo_hello.json")))
+    // The definition file the settings name: stdo_hello.json for a product named Hello (D261).
+    const definition = (JSON.parse(own(".stdo-builder", "settings.json")) as { readonly definition?: string }).definition ?? "stdo_hello.json"
+    const v = well_formed(own(".stdo-builder", "graph.json"), own(".stdo-builder", "registry.json"), placesNamedIn(own(definition)))
     if ("yes" in v) graph = v.yes
     else why = v.no.map((r) => `${r.where}: ${r.says}`).join("; ")
   } catch (e) {

@@ -139,6 +139,8 @@ export interface Settings {
   readonly limits?: { readonly sessions?: number; readonly minutes?: number }
   /** For each agent, the fields of the one object it prints that report its cost and its calls, and the cost's unit (D91, D102). */
   readonly reports?: Readonly<Record<string, Reports>>
+  /** The context binding the user named at set-up, by its place and the sha256 of its content (REQ-FLOW-002, REQ-ALG-007, D261). */
+  readonly context?: { readonly place: string; readonly identity: string }
 }
 
 /** The fields of what an agent prints that report a session's cost and its calls, and the unit the cost is in. */
@@ -156,7 +158,8 @@ export const SettingsShape = record({
   evaluation: text,
   vectors: optional(names(record({ work: optional(text), evaluation: optional(text) }))),
   limits: optional(record({ sessions: optional(count), minutes: optional(count) })),
-  reports: optional(names(record({ cost: optional(text), calls: optional(text), unit: optional(text) })))
+  reports: optional(names(record({ cost: optional(text), calls: optional(text), unit: optional(text) }))),
+  context: optional(record({ place: text, identity: text }))
 })
 
 /** The tools of the default agent's session: the agent's own, for reading, writing and running commands, and none that starts another agent (D198). */
@@ -378,6 +381,8 @@ export interface Workspace {
   readonly declared: ReadonlyMap<string, string>
   /** The method release the definition file selects, by its identity, where it names one (D89). */
   readonly release?: Release
+  /** The product the definition file selects, by its identity (D261). */
+  readonly product?: string
   /** The identities of main's graph, registry and definition file, by path, from their texts: a record under a commit where they are the same declares as `declared` gives (D203). */
   readonly basis: ReadonlyMap<string, string>
 }
@@ -452,13 +457,15 @@ export const openWorkspace = (root: string, main: string, within: string, on?: s
       return decide(files.read(at(root, settings.value.definition)), (definition): Flow<Workspace | { readonly refused: readonly Reason[] }, Fault> => {
         const verdict = well_formed(graphText, registryText, placesNamedIn(definition ?? ""))
         const release = releaseNamedIn(definition ?? "")
+        const parsed = read(anything, definition ?? "")
+        const product = fieldOf(fieldOf("value" in parsed ? parsed.value : undefined, "product"), "definition_id")
         if ("no" in verdict) return end({ refused: verdict.no })
         const graph = verdict.yes
         return using(Git, (git) =>
           decide(each(declarationsOf(graph), ([key, written]) => decide(git.identityOfText(root, written), (id) => end([key, id] as const))), (declared) =>
             decide(each([[PLACES.graph, graphText], [PLACES.registry, registryText], [settings.value.definition, definition ?? ""]] as const, ([path, text]) => decide(git.identityOfText(root, text), (id) => end([path, id] as const))), (basis) =>
               decide(git.gitDirOf(root), (gitDir) =>
-                end({ root, main, ...(on === undefined ? {} : { on }), within, notes: notesOf(gitDir, within), settings: settings.value, graph, declared: new Map(declared), basis: new Map(basis), ...(release === undefined ? {} : { release }) })))))
+                end({ root, main, ...(on === undefined ? {} : { on }), within, notes: notesOf(gitDir, within), settings: settings.value, graph, declared: new Map(declared), basis: new Map(basis), ...(release === undefined ? {} : { release }), ...(typeof product === "string" ? { product } : {}) })))))
       })
     }))
 

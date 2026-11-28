@@ -10,7 +10,10 @@
  * release of this product that is running as the one that builds the product
  * (REQ-FLOW-010), the governing graph and its registry, and the product's
  * commands in the agent instruction files; over a system with no
- * specification it writes a first ticket. Then it commits what it wrote and
+ * specification it writes a first ticket. Where the user names a context
+ * binding, the settings record its place and the sha256 of its content, and
+ * set-up says whether the provider it names is on this machine; it installs
+ * and fetches nothing for it (D261). Then it commits what it wrote and
  * adds to the event log.
  *
  * Every file is written only where there is none (C15), in its one written
@@ -29,7 +32,7 @@
  * judged before the code (REQ-METHOD-004).
  *
  * @uses C15 C14 C13 C1 C9 C17
- * @is REQ-FLOW-002 REQ-FLOW-010 REQ-FLOW-007 REQ-INTERFACE-001
+ * @is REQ-FLOW-002 REQ-FLOW-010 REQ-FLOW-007 REQ-INTERFACE-001 REQ-ALG-007
  */
 import { decide, each, end, fault, repeat, sequence, using } from "../kit/calculus.js"
 import { write } from "../kit/lossless_encoding.js"
@@ -37,6 +40,7 @@ import { FileRefused, Files } from "../services/files.js"
 import { Git, GitRefused } from "../services/git.js"
 import type { Flow } from "../services/services.js"
 import { committed } from "./commit.js"
+import { bindingAt, providerHere } from "./context.js"
 import { note } from "./events.js"
 import { writeTicket } from "./ticket.js"
 import { at, defaultSettings, DefinitionShape, gitTooOld, IGNORE, insideSession, PLACES, running, SettingsShape, type Builder, type Fault, releaseWords } from "./workspace.js"
@@ -65,6 +69,15 @@ export interface SetUp {
   readonly builder: Builder
   /** The top folder of the larger git repository the workspace lies inside, where it lies below that top (D201). */
   readonly inside?: string
+  /** The context binding the user named: its place, the provider it names and whether that provider is on this machine (D261). */
+  readonly context?: Bound
+}
+
+/** A context binding named at set-up, as set-up found it (REQ-FLOW-002, D261). */
+export interface Bound {
+  readonly place: string
+  readonly identity: string
+  readonly provider: { readonly name: string; readonly command: readonly string[]; readonly here: boolean }
 }
 
 /** The paths set-up gives the system's design, tests and code, each by that name (REQ-GRAPH-003). */
@@ -177,7 +190,7 @@ const FIRST_TICKET = "Write the intent and the product definition of the system 
 /** Set-up refused before it wrote anything: the folder lies inside the git repository whose top folder is `top`, above it, and that repository ignores it (D201). */
 export interface Refused {
   /** The folder lies inside a repository that ignores it; or inside the workspace of the session this command was given from (D217); or git's version, as found, reads as older than the product needs (D248). */
-  readonly refused: { readonly folder: string; readonly top: string } | { readonly inside: string } | { readonly olderGit: string }
+  readonly refused: { readonly folder: string; readonly top: string } | { readonly inside: string } | { readonly olderGit: string } | { readonly binding: string }
 }
 
 /** The folder a path lies in; the root of the file system lies in itself. */
@@ -208,12 +221,20 @@ type Put = { readonly wrote: string } | { readonly there: string }
  * the repository as it is; a folder below the top is made where it is not
  * there and set up in the larger repository, which set-up names (D201).
  */
-export const setUp = (folder: string, name: string, release: Release, method: Method): Flow<SetUp | Refused, Fault> =>
+export const setUp = (folder: string, name: string, release: Release, method: Method, context?: string): Flow<SetUp | Refused, Fault> =>
   // Git's version is read before anything else; where it reads as older than the product needs, set-up is refused and changes nothing (REQ-INTERFACE-001, D248).
   decide(gitTooOld, (found): Flow<SetUp | Refused, Fault> => found !== undefined ? end({ refused: { olderGit: found } }) :
-    decide(insideSession(folder), (inside): Flow<SetUp | Refused, Fault> => inside !== undefined ? end({ refused: { inside } }) : setUpOutside(folder, name, release, method)))
+    decide(insideSession(folder), (inside): Flow<SetUp | Refused, Fault> => inside !== undefined ? end({ refused: { inside } }) :
+      // A binding named is read before anything is written; one that is not there or does not read as a binding refuses set-up (D261).
+      decide(context === undefined ? end(undefined) : bindingAt(context), (got): Flow<SetUp | Refused, Fault> => {
+        if (context === undefined) return setUpOutside(folder, name, release, method, undefined)
+        const binding = got?.binding
+        if (got === undefined || binding === undefined) return end({ refused: { binding: context } })
+        return decide(providerHere(binding, context), (here) =>
+          setUpOutside(folder, name, release, method, { place: context, identity: got.sha256, provider: { name: binding.provider.name, command: binding.provider.command, here } }))
+      })))
 
-const setUpOutside = (folder: string, name: string, release: Release, method: Method): Flow<SetUp | Refused, Fault> =>
+const setUpOutside = (folder: string, name: string, release: Release, method: Method, bound: Bound | undefined): Flow<SetUp | Refused, Fault> =>
   using(Files, (files) =>
     using(Git, (git) =>
       decide(files.read(method.graph), (graph) =>
@@ -247,7 +268,7 @@ const setUpOutside = (folder: string, name: string, release: Release, method: Me
                             decide(git.currentLine(root), (line): Flow<SetUp, Fault> =>
                               line === undefined
                                 ? fault(new GitRefused(root, "the workspace's own folder is on no line of work; check one out there first"))
-                                : decide(running(method.manifest), (builder) => setUpOn(root, line, listed.filter((f) => f !== ".git"), name, release, graph, registry, builder, inside)))
+                                : decide(running(method.manifest), (builder) => setUpOn(root, line, listed.filter((f) => f !== ".git"), name, release, graph, registry, builder, inside, bound)))
                           )))
                     )
                     })
@@ -255,7 +276,7 @@ const setUpOutside = (folder: string, name: string, release: Release, method: Me
         }))))
 
 /** `set-up'`: the files written where there are none, the method installed, the first ticket over an existing system, the commit and the log. */
-const setUpOn = (root: string, line: string, before: readonly string[], name: string, release: Release, graph: string, registry: string, builder: Builder, inside: string | undefined): Flow<SetUp, Fault> =>
+const setUpOn = (root: string, line: string, before: readonly string[], name: string, release: Release, graph: string, registry: string, builder: Builder, inside: string | undefined, bound: Bound | undefined): Flow<SetUp, Fault> =>
   using(Files, (files) =>
     using(Git, (git) => {
       const put = (path: string, written: string): Flow<Put, Fault> => decide(files.create(at(root, path), written), (got) => end(got === "written" ? { wrote: path } : { there: path }))
@@ -263,7 +284,7 @@ const setUpOn = (root: string, line: string, before: readonly string[], name: st
       const definition = `stdo_${label}.json`
       const framework: readonly (readonly [string, string])[] = [
         [PLACES.frame, FRAME],
-        [PLACES.settings, write(SettingsShape, defaultSettings(definition, builder))],
+        [PLACES.settings, write(SettingsShape, { ...defaultSettings(definition, builder), ...(bound === undefined ? {} : { context: { place: bound.place, identity: bound.identity } }) })],
         [PLACES.ignore, IGNORE],
         [PLACES.graph, graph],
         [PLACES.registry, registry]
@@ -301,7 +322,7 @@ const setUpOn = (root: string, line: string, before: readonly string[], name: st
                             why: "refused" in method ? `the method release was not installed: ${method.refused}` : `the method release ${release.uri} is installed and verified`
                           }),
                           commit === undefined ? end(undefined) : note(root, { event: "commit made", commit, why: "set-up" }),
-                          end({ root, wrote, there, method, builder, ...(ticket === undefined ? {} : { ticket }), ...(unfound.length === 0 ? {} : { unfound }), ...(inside === undefined ? {} : { inside }) })
+                          end({ root, wrote, there, method, builder, ...(ticket === undefined ? {} : { ticket }), ...(unfound.length === 0 ? {} : { unfound }), ...(inside === undefined ? {} : { inside }), ...(bound === undefined ? {} : { context: bound }) })
                         ))
                     })))))
           })

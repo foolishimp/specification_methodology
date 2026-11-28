@@ -64,7 +64,7 @@ the kit, and the rules of sections 3 and 6 hold for it as for an entry.
 | `passes` | C2, C3, C7 | Plain function. The check runner, a service, keeps check results by C4 in a map |
 | `open` | By `passes` | Plain function |
 | `next` | C3 | Plain function over `open` |
-| `brief` | C2 | Plain function |
+| `brief` | C2; C14, H1 and H4 for the start and the context (D261) | Plain functions. The step reads the start and runs the provider's public commands before it |
 | `trespass` | C1, C2 | Plain function over what differs between two identities of each folder, written as trees (D226) |
 | `progress` | The measure of C9 | Plain function |
 | `take_up` | C8 | Plain function |

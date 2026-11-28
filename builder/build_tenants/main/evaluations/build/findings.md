@@ -1,105 +1,114 @@
-# Findings: write-build, ticket 261126-061423-47c0-what-a-session-wrote
+# Findings: write-build, ticket 261126-142522-5e02-give-an-activated-worker
 
 Verdict: yes.
 
 Judged: the design, tests and code as they stand in the folder. That is the
-branch at `d78de69`, with the working session's work not committed in seven
-files, plus one new file, `tests/session_result.scenario.test.ts`. They were
-judged against `specification/requirements` as it now is. The meaning was
-tested against the lines the ticket changed there since the last yes (tree
-`6a3959f`):
+branch at `2d07299`, plus the working session's uncommitted rework in 10
+changed files. At `2d07299` the trees of design, tests, `src` and `packaging`
+are the ones the last no judged (`f9344a9`, `e4b0a39`, `25c2584`, `9f1d4dd`).
+Under the gap rule, only the rework was judged. It was tested against:
 
-- REQ-ALG-008: what the result of an evaluating session's step holds; the
-  record is kept whatever answer the user gives;
-- REQ-FLOW-003 step 1, and its two new acceptance lines;
-- REQ-FLOW-006 step 3, its law on when an answer is for a delivery, and its
-  three new acceptance lines;
-- REQ-INTERFACE-003: an answer given again before the run writes nothing.
+- `specification/requirements` as it now is: REQ-ALG-007, REQ-FLOW-002 and
+  REQ-INTERFACE-003;
+- the ticket's Tests and Pages clauses and its rulings;
+- the three findings of the last no.
 
-It was also tested against the ticket's items 1 to 4, its "Done when" and its
-"What stands". Under the frame's gap rule, nothing outside what changed since
-the last yes was judged again. Paths are from `build_tenants/typescript/`,
-except those that begin `specification/`.
+Paths are from `build_tenants/typescript/` unless they begin with
+`specification/`.
 
 ## Checks of form
 
-- Requirement names, in design, tests and code: each names all 42
-  requirements that are not deferred, and names none that the requirements do
-  not state. Deferred and left out: REQ-ALG-013, REQ-FLOW-009, REQ-VERIFY-002
-  and REQ-VERIFY-003. REQ-HELLO-* is left out.
-- `sh build_tenants/typescript/tests/run.sh`, run in this folder, exited 0
-  (07:28 to 07:39). Its parts: the typecheck; 76 files with 979 tests; the
-  cuts, 8 files with 112 tests; the scale test, 2 tests; and the compliance
-  check, which found no break.
+- Requirement names, in design, tests and code: each names every requirement
+  that is not deferred, and none that the requirements do not state.
+  REQ-HELLO-* is left out. The tests do not name REQ-FLOW-009, and the code
+  does not name REQ-ALG-013 or REQ-VERIFY-003. All three are deferred.
+- `sh build_tenants/typescript/tests/run.sh`, run in this folder with no
+  variable set: exit 0. run.sh printed no skip line. The typecheck passed.
+  1013 tests passed and 1 was skipped. The cuts passed 140 of 140, among them
+  `tests/context.scenario.test.ts` (10) and
+  `tests/context_provider.scenario.test.ts` (17, none skipped). The scale
+  test (2) and compliance passed.
 
-## Results
+## The last findings, as the rework stands
 
-1. The design says how each changed requirement is met.
-   - D260 gives what the step's result holds for an evaluating session's
-     record (`resultPaths`).
-   - It gives the answer that writes nothing and leaves the record kept, with
-     its two wordings and the page.
-   - It amends D227 ("Settled"), D241 ("Committed") and D258 ("The answer").
-   - In `design/CALCULUS.md`, `run'` commits the working session's files with
-     the step's result. `answer` ends refused, writing nothing, where the
-     record is kept and nothing differs.
-2. The tests are written from the requirements.
-   - Each new acceptance line has its own test in
-     `tests/session_result.scenario.test.ts`:
-     - a file changed on main while the evaluating session works
-       (REQ-FLOW-003, first new line);
-     - the same, with `AGENTS.md` changed in the folder (second new line);
-     - a second yes, and a second no, after the ruling (REQ-FLOW-006, first
-       and second new lines);
-     - main put back after a no (third new line).
-   - Each test starts its sessions by the agent's command, each a process of
-     its own, on a built product. Each works in a repository of its own under
-     the system's temporary folder.
-   - They assert what a user can see: the commits on both branches, the run's
-     first line, the answer's words and the log's entries. They also assert
-     that the branches, the folder's status, the ticket and the record stay as
-     they were.
-   - `tests/release.test.ts` pins the new paragraph of
-     `packaging/INSTRUCTIONS.md` (REQ-INTERFACE-003).
-   - The new test file was also run on main's code: `git archive f9be655`
-     into the ignored `dist/`, removed afterwards. 9 of its 10 tests fail
-     there, each on a behaviour the ticket names. The one that passes checks
-     that the run waits and names `evaluated.md`, which main already does.
-     This matches what D260 says.
-3. Each test names the requirements it tests.
-4. `tests/run.sh` is there. It runs every test file and stops with a non-zero
-   exit at the first part that fails.
-5. The code passes the tests (above).
-6. The code names the requirements it carries out. `resultPaths`, `compare`
-   (`given`), `inHold` (`noneAsked`) and the comment on `told` each name
-   REQ-FLOW-003 step 1, REQ-ALG-008 or REQ-FLOW-006 step 3, with D260.
+1. **run.sh skipped "Done when" 1.** Fixed. run.sh and the gated file each
+   default to the provider's `context.py` in the 3.1-rc3 checkout beside this
+   workspace and to `notes/trialCONTEXT/rc3`. Both are on this machine. The
+   file now runs on a plain run.sh (`tests/run.sh`,
+   `tests/context_provider.scenario.test.ts:55-59`), and it skips only where
+   either is absent, which run.sh reports.
+2. **Instruction lines the ticket does not ask for.** Fixed. The paragraphs
+   on the two blocks and `stdo bootstrap` / `--dry-run` are removed from
+   `packaging/INSTRUCTIONS.md`, and so is their test in
+   `tests/release.test.ts`. No mention of either is left in packaging or the
+   tests.
+3. **Acceptance 20's check route, end to end.** Fixed.
+   - `tests/context.scenario.test.ts` now runs the no-path ticket on a built
+     product. It asserts the whole start line, with "a check's command names
+     it".
+   - The evaluating brief asserts that route alone.
+   - The gated file asserts the whole line with its reason.
 
-## Work and unchanged lines
+## Rework judged against the unchanged-line rule
 
-Each hunk the branch changed from `f9be655` serves the ticket:
+Each changed hunk traces to the ticket's work or to a finding:
 
-| Path, lines | Serves |
-|---|---|
-| `design/CALCULUS.md` 198; 330-331 | items 1; 2 |
-| `design/DECISIONS.md` 578, 581 (D227); 653, 656 (D241); 756, 761 (D258); 784-793 (D260) | items 1 to 4, which the ticket's scope names |
-| `packaging/INSTRUCTIONS.md` 405-409 | item 4 |
-| `src/flows/changed.ts` 3, 12-15, 226, 253-254, 328, 339-344 and one line taken out before them, 356, 359, 462, 480 | items 1 and 2 |
-| `src/flows/question.ts` 15-17, 52, 191, 194-199, 221, 226-233, 300, and lines taken out after 218 and 252 | item 2 |
-| `src/flows/run.ts` 372-374 | item 1: the comment on `told` |
-| `tests/release.test.ts` 218-226 | item 4 |
-| `tests/session_result.scenario.test.ts`, new | "Done when" |
+- **A path is named once, with every input that names it**
+  (`src/algorithms/context.ts` `wanted` and `startLines`,
+  `src/flows/context.ts` `startOf`). This is what makes the check route
+  observable where the last findings also name `run.sh` (finding 3).
+- **The gated file sets its products up with `installed()` instead of
+  `build()`.** The ticket and acceptance 14 ask for "a disposable installed
+  product" and "the ordinary installed Builder path".
+- **`delivered`** (`src/algorithms/context.ts`, used in `brief.ts`), its
+  lines, D261 and the INSTRUCTIONS clause "and only where it is reused".
+  - An evaluating session is given a context's places, and leave to read it,
+    only where it is reused.
+  - No finding asked for it. REQ-ALG-007 asks for it: a context with no
+    coverage "is otherwise as with no binding", and an evaluating session's
+    context is never its evidence. The ticket asks the same: "a separate
+    evaluation receives only its eligible context and evidence".
+  - Working sessions keep the place. REQ-ALG-007's acceptance on a working
+    session after a no requires that ("given the context as verified bytes
+    whose answer does not stand").
+  - It is tested pure (`tests/context.test.ts`), portably
+    (`tests/context.scenario.test.ts`, "evaluation own") and with the real
+    provider: the "purpose" case, where every check holds, `action`
+    differs, the trace shows `select` and `check` only, and no place is
+    named.
+- **The fixture agent's first act now reads the bytes of the file its
+  start line names** (`tests/context_provider.scenario.test.ts`, `opens`).
+  This is acceptance 14: "the place each first opens are inspected".
 
-No line was found that the ticket's work does not need. No part was found
-that the ticket does not ask for. No file outside the three assets was
-changed.
+## Further findings, not grounds
 
-## Observations, not grounds
+- `design/DECISIONS.md:804` (D261, Tests) says `notes/trialCONTEXT/rc3`
+  lies in "the repository it lies in", and
+  `tests/context_provider.scenario.test.ts:9` says "the repository this
+  workspace lies in". The workspace is itself the git repository.
+  `notes/trialCONTEXT/rc3` lies in its parent folder,
+  `stdo-builder-self`, which is not a git repository. The paths in the code
+  are right. Only the wording is wrong, and no behaviour depends on it.
+- The "no such check" half of acceptance 20 is still covered only by the
+  pure test (`tests/context.test.ts`). The last findings did not raise it.
 
-- Severity 5. `tests/session_result.scenario.test.ts` line 180 reads the
-  commit that main was on from the framework's start record. A user takes it
-  from git, as `tests/changed_on_main.scenario.test.ts` line 199 does. What
-  the user does and what is asserted are the same either way.
-- Severity 5. In `design/DECISIONS.md` line 581, the first sentence of
-  "Settled" says that a comparison finding nothing marks the record settled.
-  Its third sentence says that an answer settles none. Taken together the
-  bullet is right, but the first sentence is not true on its own.
+## Not judged as a ground
+
+- **The qualification measure** (REQ-ALG-007 acceptance 23) is still not
+  made. It is owed, and this verdict does not stand for it.
+- As the last findings left them:
+  - A changed binding runs no provider.
+  - The example binds `task` to `ticket`.
+  - The by-hand paragraph in `packaging/INSTRUCTIONS.md` stands.
+
+## The workspace
+
+- `git status --porcelain --ignored` after the run is as it was before it.
+- The run left no `stdo-builder-*` folder in the system's temporary folder.
+- The gated file only reads the trial: it copies `hello/query.json` and
+  `hello/assessment.json` into a temporary folder.
+- During the run, `notes/trialCONTEXT/rc3/self-first-repair-intake/` and
+  `notes/trialCONTEXT/rc3/assessment-request-review-and-repair.txt`
+  appeared outside this folder (18:48). No test or source names them, and
+  this session did not make them. They are named here and were left as they
+  are.
