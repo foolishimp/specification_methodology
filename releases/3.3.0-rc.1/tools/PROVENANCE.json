@@ -1,0 +1,34 @@
+{
+  "kind": "stdo.release-tool-provenance/1",
+  "version": "3.3.0-rc.1",
+  "predecessor_source": "225284646a5f975c2c4a3aec6e8ef70a97000d3d",
+  "relation": "RC3 native constructors adapted to the next selected version, for a native-only local candidate. No companion, cohort or publication tool is carried, and no historical gate is activated.",
+  "tools": [
+    {
+      "path": "native_cut.py",
+      "sha256": "3f26807bdfcbf5868bc6e58830acf9c7c79558063422625763fc0e9b3c8eaffa",
+      "predecessor_sha256": "baa7f9cb8ff7574de057371fc269cdc8ea597db724bca79299640d0ffd5cd657",
+      "byte_equal": false
+    },
+    {
+      "path": "package_tools.py",
+      "sha256": "c4efb97adeb071a9d2750ebd4bcb69240f8cd09c6ebed2373bf405f61c30a921",
+      "predecessor_sha256": "c4efb97adeb071a9d2750ebd4bcb69240f8cd09c6ebed2373bf405f61c30a921",
+      "byte_equal": true
+    }
+  ],
+  "not_carried": [
+    "cohort_record.py",
+    "product_bundle.py",
+    "public_readback.py",
+    "ref_transaction.py",
+    "runtime_bundle.py",
+    "test_ref_transaction.py"
+  ],
+  "changes": [
+    "native_cut.py selects 3.3.0-rc.1 and the native-only profile rc-native-local-v1, reads this folder's committed COHORT_INPUTS.json, and states a native-only scope in its tag annotation; its construction, membership and create-only tag checks are unchanged.",
+    "package_tools.py is byte-equal to RC3.",
+    "The not-carried tools build the manager runtime, the Product archive and the cohort record, or publish refs and read public assets back; this candidate builds none of those and publishes nothing.",
+    "Package/member/ref checks supply identity evidence, not semantic assessment."
+  ]
+}
