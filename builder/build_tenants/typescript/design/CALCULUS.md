@@ -94,9 +94,9 @@ K1 to K4 are plain functions and are not part of C17.
 |---|---|
 | `well_formed` | `decode ; resolve names ; place each vector: the nodes it writes and the nodes it rests on` (C14 ; C6, over C5; section 10) |
 | `passes` | `all(the checks of the nodes it writes, verdict, answer, nodes)`, each check done as L3 lets. The verdict and the answer are each read at the nodes the vector records them at, and stand exactly where nothing they were given on differs now: `since`, C2 over the identities at their standing keys as given and as now (`identitiesAt`). A key with no content has no identity and is in neither map, so it differs only where it is in one. Each node it writes is there, and each node it rests on is accepted (section 10, T6) |
-| `open` | `not passes`, with C2 for what changed |
+| `open` | `not passes` |
 | `next` | `first of ⟦t⟧ open` (section 10, T4) |
-| `brief` | C5 over the vector, with C2 for what changed; its sixth parameter, after the basis (D88), what the step read of the start and of the context the settings bind for the frame (REQ-ALG-007's fifth input, the context), gives `startLines` and `standing`, each a pure term over it (D261) |
+| `brief` | C5 over the vector, with C2 for what changed since a resolution was given; its sixth parameter, after the basis (D88), what the step read of the start and of the context the settings bind for the frame (REQ-ALG-007's fifth input, the context), gives `startLines` and `standing`, each a pure term over it (D261) |
 | `trespass` | `difference(identities at the start, identities now)` (C2), less what the step writes, what the framework wrote and what the user said yes to |
 | `progress` | the measure of C9 over two sets of check results |
 | `take_up` | `first(rule…)` |
@@ -244,7 +244,7 @@ round(t) = steps(⟦t⟧) >> read the branch >> decide(it holds all of main) {
                            >> merge into main: a commit of the branch's whole tree with both parents, main moved to it, the folder put on main; no file written (D240)
                            >> decide(merged) {
                                 refused → decide(a session of the run started) { no → end refused, naming what git names; yes → end stopped, naming it }
-                                yes     → note(ticket merged, with main's name) >> end done, naming main, and, inside a larger repository, each file outside the folder that differs between main before the merge and the merge's commit (D256) }}}
+                                yes     → note(ticket merged, with main's name) >> end done, naming main, and, inside a larger repository, each file outside the folder that differs between main before the merge and the merge's commit (D256), and that the ticket's work changed no asset where no file of a node differs between the two (D263) }}}
 
 On a workflow, `done` holds where `next` gives none: both read one snapshot,
 over the vectors that take part, and `next` gives none only where each of
@@ -274,14 +274,19 @@ vector(w) = read snapshot >> decide(next among the vectors of w) {
                        open, judged no   → decide(within v's attempts) { yes → again, a new attempt; no → end stopped }
                        open              → decide(progress within the attempt) { yes → again; no → end stopped }}}
 
-step(v)  = read snapshot(v) >> decide(a check it did cannot be run) { yes → end stopped }
-           >> decide(a working session is needed: the first entry to v under the confirmed term, D209, or a check, a verdict or an answer says no, or a change) {
-                yes → each part of v's function, in the order written (C5, C6): decide(the part) {
-                        a session  → decide(a part ran before it) { yes → read snapshot (D165, D204) } >> session(work, v)
-                        a workflow → steps(it) >> decide(how they ended) { ended → end } }}
-           >> decide(v declares an evaluation; a part ran, or no verdict stands, or it says cannot) {
-                yes → decide(a part ran) { yes → read snapshot(v) }
-                      >> decide(v's asset is there, D97; and each check of v's nodes says yes, D173) {
+step(v)  = read snapshot(v), the step's first, with main's content where the branch and main last met for a vector of the confirmed term
+           >> decide(a check it did cannot be run) { yes → end stopped }
+           >> decide(gap(v), the one rule of what the step does first, D263) {
+                a gap → each part of v's function, in the order written (C5, C6): decide(the part) {
+                          a session  → decide(a part ran before it) { yes → read snapshot (D165, D204) } >> session(work, v)
+                          a workflow → steps(it) >> decide(how they ended) { ended → end } }
+                        >> read snapshot(v) >> decide(every node v writes is as it was at the session's start, each is there and no check says no) {
+                             yes → decide(why the gap) {
+                                     a no under t → commit >> note(vector left open) >> end stopped, naming where the no's findings or the user's reason and what the session printed are kept
+                                     nothing delivered → judged as it stands, the packet or the question saying so } }
+                none  → judged as it stands }
+           >> decide(v declares an evaluation, and no resolution of one stands for the content as it is, or the one that stands says cannot) {
+                yes → decide(v's asset is there, D97; and each check of v's nodes says yes, D173) {
                            yes → session(evaluation, v) >> read whether it wrote the verdict >> decide(it did) {
                                    yes → note(verdict read) >> decide(it says yes or no) {
                                            yes → commit >> at each node the verdict is recorded at, add its resolution to t >> commit (D164, D203) }
@@ -299,7 +304,6 @@ session(k, v) = decide(a limit of the run is reached) { yes → commit, where a 
            >> read the ticket's words and, for a working session, the last findings >> read where the work starts (D261)
            >> decide(the settings bind a context for the session's frame) { yes → the provider's public select and check >> keep what they print under the local folder (D261) }
            >> write the brief >> decide(a working session bound to a stretch) { yes → add the binding to t's checklist >> commit (D204) }
-           >> decide(a working session on the first entry to v) { yes → add `began` to t's checklist >> commit (D209) }
            >> note(session started) >> read, held by the run alone, the branches, tags and stash, and, inside a larger repository, what git lists outside the folder and the commit the folder is on (D228, D243)
            >> take and keep the identities of the folder, with the commit main is on (D227, D257)
            >> session(k), the processes it knows to be of it ended at its end, and those it cannot place looked for (D213, D222, D223)

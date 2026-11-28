@@ -18,7 +18,7 @@ import { done } from "../src/algorithms/done.js"
 import { declaration, TICKET, type Board, type BranchTicket, type Given, type LogEntry, type Recorded, type Snapshot, type VectorFacts } from "../src/algorithms/facts.js"
 import { byPath, identity } from "../src/algorithms/identity.js"
 import { next, takesPart } from "../src/algorithms/next.js"
-import { changed, open } from "../src/algorithms/open.js"
+import { open } from "../src/algorithms/open.js"
 import { against, asksUser, composes, inducting, passes, recordsOf, since, standingKeys, TERM, unaccepted, type Outcome } from "../src/algorithms/passes.js"
 import { progress } from "../src/algorithms/progress.js"
 import { logStep, startOfLog, stands, type TicketView } from "../src/algorithms/stands.js"
@@ -165,7 +165,7 @@ const adapters: Record<string, Adapter> = {
       const graph = fixture(g.fixture)
       return { graph, vector: vectorOf(graph, g.vector), snapshot: snapshotOf(g.snapshot) }
     },
-    call: ({ graph, vector, snapshot }) => ({ open: open(graph, vector, snapshot), changed: changed(graph, vector, snapshot) }),
+    call: ({ graph, vector, snapshot }) => ({ open: open(graph, vector, snapshot) }),
     compare: equal
   },
   next: {
@@ -342,16 +342,11 @@ describe("REQ-METHOD-006 the ticket's term is well formed, as the first vector's
   })
 
   // Every finding names an entry or the work, and a node: one an entry rests on that is neither accepted nor written before it, one written twice, one of the work no entry writes, or one outside the work (T3).
-  // A node is accepted only where every node it depends on is (REQ-ALG-004): once the ticket reopens the requirements, the design and the tests no longer hold either.
+  // Before the term is confirmed, the ticket reopens no node (REQ-ALG-004, D263): each node of the work the term does not write is found as such.
   it("a term that does not write the work: the requirements and then the code; the intent and then the design; the requirements, the design and the code", () => {
-    const reopened = "the user has not accepted requirements as it now stands; enter at requirements"
-    expect(composes(method, on(seq("write-requirements", "write-code"), "requirements"), whole("requirements"))).toEqual(found(
-      needs("write-code", "design", reopened), needs("write-code", "tests", reopened), ...covers("requirements to code", "design", "tests")
-    ))
-    expect(composes(method, on(seq("write-intent", "write-design"), "intent", "design"), whole("intent"))).toEqual(found(
-      needs("write-design", "requirements", "the user has not accepted intent as it now stands; enter at intent"), ...covers("intent to design", "product", "requirements")
-    ))
-    expect(composes(method, on(seq("write-requirements", "write-design", "write-code"), "requirements"), whole("requirements"))).toEqual(found(needs("write-code", "tests", reopened), ...covers("requirements to code", "tests")))
+    expect(composes(method, on(seq("write-requirements", "write-code"), "requirements"), whole("requirements"))).toEqual(found(...covers("requirements to code", "design", "tests")))
+    expect(composes(method, on(seq("write-intent", "write-design"), "intent", "design"), whole("intent"))).toEqual(found(...covers("intent to design", "product", "requirements")))
+    expect(composes(method, on(seq("write-requirements", "write-design", "write-code"), "requirements"), whole("requirements"))).toEqual(found(...covers("requirements to code", "tests")))
   })
   it("a term against the edges does not compose: the code before the tests, the build before the specification, the code before the five it rests on", () => {
     expect(composes(method, on(seq("write-code", "write-tests"), "tests"), whole("tests"))).toEqual(no(needs("write-code", "tests")))
@@ -372,10 +367,7 @@ describe("REQ-METHOD-006 the ticket's term is well formed, as the first vector's
     expect(composes(method, on(seq("write-intent", "write-intent", "write-product"), "intent", "product"), empty())).toEqual(no("write-intent writes intent, which an entry before it writes"))
   })
   it("a term that does not write the node the ticket enters at: no", () => {
-    expect(composes(method, on(seq("write-code"), "requirements"), whole("requirements"))).toEqual(found(
-      ...["requirements", "design", "tests"].map((n) => needs("write-code", n, "the user has not accepted requirements as it now stands; enter at requirements")),
-      ...covers("requirements to code", "requirements", "design", "tests")
-    ))
+    expect(composes(method, on(seq("write-code"), "requirements"), whole("requirements"))).toEqual(found(...covers("requirements to code", "requirements", "design", "tests")))
   })
   it("a ticket entering at a node the graph does not have: no", () => {
     expect(composes(method, on(seq("write-specification", "write-build"), "specification"), empty()).found).toBe("no node of the graph is specification")

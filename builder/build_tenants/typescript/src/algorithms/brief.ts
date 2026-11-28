@@ -91,6 +91,8 @@ export interface Basis {
 export interface Read {
   readonly start?: Start
   readonly context?: ContextGiven
+  /** For an evaluating session: the working session of the step left the nodes it judges as they were when it started (REQ-ALG-007, D263). */
+  readonly asWas?: true
 }
 
 export interface Asset {
@@ -198,6 +200,8 @@ export interface EvaluationBrief extends Shared {
   readonly against: readonly Asset[]
   readonly findings: string
   readonly verdict: string
+  /** The working session of the step left the nodes it judges as they were when it started (REQ-ALG-007, D263). */
+  readonly asWas?: true
 }
 
 export type Brief = WorkBrief | EvaluationBrief
@@ -336,7 +340,8 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
       against: against(graph, vector).map((name) => assetOf(name)),
       stands: judged.map(standOf),
       findings: evaluation.findings,
-      verdict: evaluation.verdict
+      verdict: evaluation.verdict,
+      ...(read.asWas === true ? { asWas: true as const } : {})
     }
   }
   const facts = factsOf(snapshot, vector.name)
@@ -382,6 +387,13 @@ export const UNCHANGED = {
   work: "- unchanged: every line the ticket's work and the findings do not require is left as it stands. Where the work removes or renames a file, a command, a record or a term, no file this session may write still mentions it as it was, and what this session prints names each file of an asset it may not write that does, which is left for that asset's step.",
   evaluation: "- unchanged: a line changed since the content last accepted, as main holds it (below), that the ticket's work and the findings do not require is a ground for no; the findings name each such line by its path and line, and copy none of it."
 } as const
+
+/** Where the working session of the step left the nodes an evaluating session judges as they were, one line that says so (REQ-ALG-007, D263). */
+const asWasLine = (b: EvaluationBrief): readonly string[] => {
+  if (b.asWas !== true) return []
+  const one = b.judge.length === 1
+  return [`- as it was: the working session of this step left ${b.judge.map((a) => a.name).join(", ")} as ${one ? "it was" : "they were"} when it started; ${one ? "it is" : "they are"} judged as ${one ? "it stands" : "they stand"}.`]
+}
 
 /**
  * A node judged as main holds it, in one line: the commands that give the lines the branch changed from it, or that every line of it is the
@@ -505,7 +517,7 @@ export function lines(b: Brief): readonly string[] {
       "- return: the session ends, and the framework reads the verdict. It stands only for the content this session judged.",
       PROPORTION, UNCHANGED.evaluation, GAP.evaluation, "",
       "## Subject And Basis", ...b.judge.map((a) => `- judge: ${asset(a)}`), ...ticket, ...basis, "",
-      "## Attention Surface", ...results, ...stands, ...(b.main ?? []).map(onMain), ...b.against.map((a) => `- against: ${asset(a)}`), ...startAt, ...context, exclusions, "",
+      "## Attention Surface", ...results, ...stands, ...(b.main ?? []).map(onMain), ...asWasLine(b), ...b.against.map((a) => `- against: ${asset(a)}`), ...startAt, ...context, exclusions, "",
       "## Actor And Authority", write, fenced,
       // Files git ignores in the folder may be the user's own, for each session (REQ-ALG-007, D254).
       "- may run: any command, in this folder. What a run leaves that git does not ignore counts as a change. Files that git ignores in this folder may be the user's own: remove only what your own work or its build made.",

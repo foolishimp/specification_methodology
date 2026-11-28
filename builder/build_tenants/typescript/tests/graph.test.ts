@@ -472,7 +472,11 @@ describe("the laws of the terms a ticket carries (REQ-METHOD-006; CALCULUS.md se
     expect(held).toBeGreaterThan(stretches.length)
   })
   it("T5: after the substitution the run steps on what the new term denotes: next is the first vector of the term put in the entry's place", () => {
-    const up = confirmed(acceptedOn(method, built(method, ticket, { design: null, tests: null, code: null })), "t1")
+    // The entries before the stretch were accepted under the ticket, on the ticket without its term (D263).
+    const under = (term: readonly string[]): Snapshot => {
+      const b = built(method, ticket, { design: null, tests: null, code: null })
+      return acceptedOn(method, confirmed({ ...b, ticket: { ...ticket, term } }, "t1"))
+    }
     const four = ["write-intent", "write-product", "write-requirements"].map((n) => reference(n))
     for (const [inner, first] of [
       [[reference("write-build")], "write-build"],
@@ -480,7 +484,7 @@ describe("the laws of the terms a ticket carries (REQ-METHOD-006; CALCULUS.md se
       [[reference("write-design"), reference("induct-ticket", { enters: "tests", ends: "code" })], "write-design"]
     ] as const) {
       const whole = sequence([...four, ...inner])
-      const s: Snapshot = { ...up, ticket: { ...ticket, term: names(whole) } }
+      const s: Snapshot = under(names(whole))
       const at: Snapshot = { ...s, vectors: new Map([...s.vectors].map(([n, f]) => [n, n === "induct-ticket" ? { ...f, composes: composes(method, termFields(whole), s) } : f])) }
       expect(next(method, at)?.name, writeTerm(whole)).toBe(first)
     }

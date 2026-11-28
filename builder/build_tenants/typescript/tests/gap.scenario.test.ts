@@ -1,8 +1,9 @@
 /**
  * The gap in one form (REQ-ALG-007, D177). On the workspace S1 left, the user
  * changes the accepted product definition by hand and starts a run, accepts
- * the change, and a run builds what depends on it. Then the user rewords the
- * requirements and does the same. Every packet states, for each node its
+ * the change, and a run judges what depends on it: the user is asked on the
+ * requirements as they stand, with no session first (REQ-FLOW-005 step 1).
+ * Then the user rewords the requirements and does the same. Every packet states, for each node its
  * session writes or judges, the node as it stands, what is recorded at it and
  * what that was given on that differs now, by the identity git holds it under
  * as it was. The stand-in has only the sessions the framework should start; a
@@ -12,7 +13,7 @@
  * @uses C14 C5 C6
  * @is REQ-ALG-007 REQ-FLOW-005
  */
-import { readFileSync, rmSync } from "node:fs"
+import { existsSync, readFileSync, rmSync } from "node:fs"
 import { join } from "node:path"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import { build, clean, fixturesLike, S1_FIXTURES, s1Whole, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
@@ -55,7 +56,7 @@ beforeAll(async () => {
   requirementsWas = ws.read(...HELLO) ?? ""
   // The user changes the accepted product definition by hand.
   write(ws.path(...PRODUCT), `${productWas}\nIt is for anyone who wants to see that a terminal works.\n`)
-  const requirements = only(["write-requirements/work"])
+  const requirements = only([])
   let from = ws.log().length
   said.push(await ws.run(requirements), await ws.answer("yes"), await ws.run(requirements), await ws.answer("yes"), await ws.run(requirements))
   logs.push(ws.log().slice(from))
@@ -86,22 +87,16 @@ describe("REQ-ALG-007 acceptance 8: on an empty workspace, every packet states t
   })
 })
 
-describe("REQ-ALG-007 acceptance 9: a change flows through what depends on it, and the packet carries the accepted base", () => {
+describe("REQ-ALG-007 acceptance 9, on the method's graph, which declares no check of the requirements, so the step on them starts with judgement (D263; the working packet under a graph that declares one is in one_rule): a change flows through what depends on it, and the design's packet carries the accepted base", () => {
   it("each run and answer after the product definition changed ended well, and the ticket was merged", () => {
     expect(said.slice(0, 5).map((s) => s.code), said.slice(0, 5).map((s) => s.out).join("\n---\n")).toEqual([0, 0, 0, 0, 0])
     expect(tickets[0]).not.toBe("")
   })
 
-  it("the user was asked on the product definition and then on the requirements, and the one session was the requirements' work", () => {
+  it("REQ-FLOW-005 step 1: the user was asked on the product definition and then on the requirements as they stood, and no session was started", () => {
     expect(asked(logs[0] ?? [])).toEqual(["write-product", "write-requirements"])
-    expect(sessions(logs[0] ?? [])).toEqual(["write-requirements work"])
-  })
-
-  it("the requirements' working packet names the user's yes and the product definition as it was, which git shows in the workspace's folder", () => {
-    const lines = standing(packet(tickets[0] ?? "", "write-requirements.work.md"))
-    expect(lines).toHaveLength(1)
-    expect(lines[0]).toMatch(/^- as it stands, requirements: there; the user said yes to it \(in the ticket \S+ on the commit [0-9a-f]{40}\); changed since: product \(as it was: `git show [0-9a-f]+`\)\.$/)
-    expect(shown(tickets[0] ?? "", lines[0] ?? "").out).toBe(productWas)
+    expect(sessions(logs[0] ?? [])).toEqual([])
+    expect(existsSync(ws.path(".stdo-builder", "local", "briefs", "write-requirements.work.md"))).toBe(false)
   })
 
   it("the requirements are left as they were, and nothing below them was reopened", () => {

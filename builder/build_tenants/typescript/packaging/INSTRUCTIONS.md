@@ -196,13 +196,31 @@ A run works on one ticket and goes on without you until it ends, in one of
 four ways, which it tells you in plain words with what you can do next:
 
 - done: the ticket lies in `.ai-workspace/tickets/completed/` and its branch
-  is merged into the branch it left, which the run names;
+  is merged into the branch it left, which the run names; where the ticket's
+  work changed no asset, the run says so;
 - waiting for your answer, or for your ruling on what changed while a
   session worked;
 - stopped: it names the step and why;
 - refused before any step: it says why, for example that a run is already at
   work, that there is nothing to build, or that another release of STDO
   Builder is recorded as the one that builds the product.
+
+### What a step does first
+
+A step starts with a working session where a gap is known: a node it writes
+is not there; a check of one says no; your last no or an evaluation's, given
+under this ticket, stands on that node as it still is; or the step is one of
+the ticket's confirmed steps and has delivered nothing under the ticket yet,
+so each node it writes is as main held it when the ticket's branch last took
+main in and no yes or no of this ticket was given on it as it is. Otherwise
+the step starts by judging what is there: the checks, then the evaluation
+where none stands for the content as it is, then your question where no
+answer of yours does. Under a ticket, only a yes given under that ticket
+accepts a node its confirmed steps write. Nothing is judged twice. Where a
+working session leaves what it writes as it was: after a no, the run stops,
+says so and names where the no is kept; where nothing had been delivered,
+what is there is judged, and the evaluation or your question says the session
+left it as it was.
 
 Where a session failed in the run, the run names where what it printed is
 kept: a file for each session, under `.stdo-builder/local/printed/`, which
@@ -457,8 +475,7 @@ or that none is owed, and that the run commits the step's result.
 
 The ticket is the work order. Your words are yours; the induction's session adds
 the triage and the term. As the work goes on, the framework adds lines that
-start `- framework: `: the checklist of where the work of a step began and
-what has been delivered, each yes or no
+start `- framework: `: the checklist of what has been delivered, each yes or no
 of an evaluation or of yours, with your reason, and each ruling, each with the
 commit it was given on. Those lines are the framework's part. It names findings
 and what a session printed by path, and copies none of them. Editing your part
@@ -529,6 +546,11 @@ read as it stands.
   the checks that did not pass and where what they found is kept. Change what
   needs changing, by hand or by editing the ticket to give direction, and
   start a run again. Nothing is undone for you, and nothing is put back.
+- After a no, the step's working session left what was refused as it was:
+  the run says so, names where the evaluation's findings are or that your
+  reason is in the ticket, and where the session printed. No evaluation is
+  made and you are not asked again. Change what needs changing, or edit the
+  ticket to give direction, and start a run again.
 - The folder was found on a branch that is not the ticket's after a session:
   the run names that branch and stops, and nothing of the step is judged or
   committed. A run started while the folder is on such a branch is refused,
@@ -570,8 +592,8 @@ folder on main, the branch the ticket left, with nothing uncommitted in it,
 says which ticket was withdrawn or put back and that its branch holds the
 work, and is refused before any step. A withdrawn ticket's work stays on its
 branch, and nothing of it reaches main. A ticket put back waits in the
-backlog; when a run pulls it again, the work goes on from its branch, where
-the step's result is judged. The same holds where a session moves the
+backlog; when a run pulls it again, the work goes on from its branch, each
+step as "What a step does first" says. The same holds where a session moves the
 ticket's file on main, or moves main so that the file leaves its active lane;
 after a no, put main back to the commit it was on, and the run goes on. Until
 you rule, `show` gives the ticket as waiting on your ruling, says that its

@@ -96,16 +96,26 @@ resolution of each kind at a node is read from the branch's ticket; where it
 holds none of that kind there, from the done ticket merged last that holds
 one.
 
+Every vector of a ticket's confirmed term rests on the ticket. At a node such
+a vector writes, the last resolution of each kind is read from the branch's
+ticket alone: such a vector is closed for the ticket only where, at each node
+it writes, the resolutions that accept the node were given under this ticket
+and stand for the content as it is. A resolution of a done ticket closes none
+of them, so every step of the confirmed term is made. A node the term's
+vectors only rest on is accepted as now, by whichever ticket's resolution
+stands. Under a term that is not a confirmed one, as for the simplest ticket,
+resolutions are read as above.
+
 Laws:
 
 - No session's own report is a check.
 - A check may read a resolution of an evaluation, or of the user. Each stands
   only for the content identities it was given on, which git gives under the
   commit it names: those of the node it is recorded at, of what that node
-  declares (REQ-GRAPH-003) and of the nodes it depends on and, at the node a
-  ticket enters at, of the branch's ticket without its term and without the
-  framework's part, so neither a new term nor a line the framework adds
-  reopens it. The user's confirmation of the induction stands for the ticket
+  declares (REQ-GRAPH-003) and of the nodes it depends on and, at each node a
+  vector of the ticket's confirmed term writes, of the branch's ticket
+  without its term and without the framework's part, so neither a new term
+  nor a line the framework adds reopens it. The user's confirmation of the induction stands for the ticket
   without the framework's part, and for what the first vector declares of it.
   On changed content, or where git does not hold the commit, it counts as
   absent. A resolution of the user also counts as absent where main, taken
@@ -115,7 +125,9 @@ Laws:
 - A check gives the same result on the same content. Its result may be used
   again for exactly the content it reads, and for no other.
 - Who or what wrote an asset makes no difference: a resolution at a node
-  accepts it, whichever vector or ticket wrote it.
+  accepts it, whichever vector or ticket wrote it. Which ticket holds the
+  resolution makes a difference only at a node a vector of the confirmed term
+  writes (above).
 - A node's checks are run only where their answer can change what the
   framework does next: where the node is there, its records stand or the step
   is on a vector that writes it, and every node it depends on is accepted or
@@ -140,23 +152,21 @@ Acceptance:
   changes a file of that node, and a session writes the file back as it was
   at the yes: the yes counts as absent. Where main changed no file of the
   node, the yes stands.
+- On a built product, under a ticket whose term is the design and then the
+  code, the code is not accepted, and the ticket is not merged, unless a
+  resolution under this ticket accepts the code, though a done ticket's
+  resolution was given on the code as it is. The requirements, which the term
+  only rests on, are accepted by the done ticket's.
 
 From: product definition, the terms "Check", "Evaluation" and "Ticket", and
 "The framework's own work for a step is small and does not grow with the
-history of the work"; intent, guard rail 3; the user, in ticket
-261124-091541-a64b.
+history of the work"; intent, guard rail 3; the user, in tickets
+261124-091541-a64b and 261128-192335-897c.
 
 ### REQ-ALG-005 `open : {vector, workspace} → yes or no`
 
 A vector is open when `passes` does not say yes for it on the workspace as it
 is now. Otherwise it is closed.
-
-`changed` is the set of nodes the vector rests on, with the branch's ticket
-without its term and without the framework's part at the node the ticket
-enters at, whose content identity differs from the one under the commit of
-the last resolution of the vector's evaluation at a node it is recorded at,
-or of the user's where the vector declares no evaluation. Where it has
-neither yet, `changed` is empty.
 
 Laws:
 
@@ -176,7 +186,7 @@ Acceptance:
 
 From: product definition, "A vector is closed when the checks of the assets it
 writes pass against the workspace as it is now" and "Change"; intent, guard
-rail 3; the user, in ticket 261124-091541-a64b.
+rail 3; the user, in tickets 261124-091541-a64b and 261128-192335-897c.
 
 ### REQ-ALG-006 `next : {graph, workspace} → one vector, or none`
 
@@ -270,7 +280,9 @@ to do its work. It holds:
   it is judged as the ticket's work. Where the user's change by hand was
   committed on the ticket's branch (REQ-FLOW-003, step 1), it also names
   each commit that holds one, and says that the lines it changed are the
-  user's and not the ticket's work. The work is the gap between the asset
+  user's and not the ticket's work. Where the working session of the step
+  left the nodes it judges as they were (REQ-FLOW-005, step 3), it says so.
+  The work is the gap between the asset
   as it stands and what is required of it, against what it rests on as it now
   is: with nothing there, all of it; after a no, what was found; after a change
   to what an accepted asset rests on, what the change requires, which may be
@@ -546,8 +558,8 @@ Acceptance:
 From: product definition, "Change" and the term "Ticket"; intent, guard rails
 4, 5 and 7; the method's REFERENCE_FRAME standard, section 11; the user, in
 tickets 261123-100659-a0d5, 261124-001024-40f8, 261124-091541-a64b,
-261124-220448-c7ab, 261125-043021-2fed, 261126-142522-5e02 and
-261128-192030-d29f.
+261124-220448-c7ab, 261125-043021-2fed, 261126-142522-5e02,
+261128-192030-d29f and 261128-192335-897c.
 
 ### REQ-ALG-008 `trespass : {what the step writes, the identities taken at the session's start, the workspace as it is, main} → files, each added, changed or removed, those changed on main apart, and whether the identities were missing`
 
@@ -772,8 +784,11 @@ In the graph's own names:
   on, the first of these that holds: the user's ruling on what changed while
   a session worked, with the question again (REQ-FLOW-006); the user's
   answer, and to what; to be
-  inducted; held up, with the vector, the checks that said no and where what
-  they found is kept; in build, with the vector of the last step; to be
+  inducted; held up, with the vector, the checks that said no, where any
+  did, and where what they found is kept, or, where the last working session
+  left what was refused as it was (REQ-FLOW-005, step 3), that it did, where
+  the findings or the user's reason and what the session printed are kept;
+  in build, with the vector of the last step; to be
   merged. The first is read, where no run holds the ticket, from the
   identities kept from the session's start and the workspace and main as
   they are (REQ-ALG-008), with the files changed on main named apart. The
@@ -858,7 +873,8 @@ Acceptance:
 From: product definition, "Show" and "What happened is recovered from these
 three"; intent, outcome 5; the user, in tickets 261122-232152-1198,
 261123-001543-eae1, 261123-021212-4e94, 261124-001024-40f8,
-261124-091541-a64b, 261125-083337-0fdf and 261125-212850-f248.
+261124-091541-a64b, 261125-083337-0fdf, 261125-212850-f248 and
+261128-192335-897c.
 
 ### REQ-ALG-013 `collides : {branch, main, graph} → assets`
 

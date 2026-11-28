@@ -12,10 +12,10 @@
  *   code by hand in the folder while the ticket is active: the evaluating
  *   packet names the commit that holds it as the user's (REQ-ALG-007
  *   acceptance 3, D244).
- * - The first entry: under a confirmed term, the first step on a vector
- *   starts its working session, and the checklist shows that its work began
- *   (REQ-FLOW-005 step 1). Under the requirements and then the build:
- *   `requirements_then_build.scenario.test.ts`.
+ * - The first step: under a confirmed term, the first step on a vector
+ *   starts its working session, and the checklist holds no line that its work
+ *   began: the step reads the workspace (REQ-FLOW-005 step 1). Under the
+ *   requirements and then the build: `requirements_then_build.scenario.test.ts`.
  * - The attempts: an attempt is a no of the evaluation; sessions that fail
  *   end the run at the second failure in a row (REQ-FLOW-005, REQ-PARAM-003).
  *   With one attempt allowed and a check that fails once:
@@ -30,7 +30,8 @@
 import { readFileSync, rmSync } from "node:fs"
 import { join } from "node:path"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
-import { build, clean, fixturesLike, inducted, S1_FIXTURES, s1ToRequirements, s1Whole, write, Workspace, type LogEntry, type Said } from "./scenario_driver.js"
+import { fixtureAgent } from "./script_agent.js"
+import { build, clean, fixturesLike, inducted, S1_FIXTURES, S1_TICKET, s1ToRequirements, s1Whole, write, Workspace, type LogEntry, type Said } from "./scenario_driver.js"
 
 afterAll(clean)
 
@@ -112,11 +113,11 @@ describe("a ticket that changes one line of the built code", () => {
     ])
   })
 
-  it("REQ-FLOW-005 step 1: the first step on the code under the confirmed term starts its working session; the checklist shows that its work began", () => {
+  it("REQ-FLOW-005 step 1: the first step on the code under the confirmed term starts its working session; the checklist holds no line that its work began", () => {
     expect(sessionsIn(log)[0]).toBe("write-code work")
     const text = ws.read(".ai-workspace", "tickets", "active", `${ticket}.md`) ?? ""
-    expect(text).toMatch(/^- framework: began write-code at [0-9a-f]{40}$/m)
-    expect(text.indexOf("began write-code")).toBeLessThan(text.indexOf("resolved evaluation"))
+    expect(text).toContain("resolved evaluation")
+    expect(text).not.toMatch(/^- framework: began /m)
   })
 
   it("REQ-FLOW-006: the question on the code says how many lines of the file changed and how many remain; in S1 the question on the specification says each of its nodes is new", () => {
@@ -165,14 +166,22 @@ describe("REQ-ALG-007 acceptance 3: a line the user changed by hand in the folde
 })
 
 describe("REQ-FLOW-005 and REQ-PARAM-003: what counts as an attempt", () => {
-  it("an evaluation says no as many times as the graph allows attempts: the run ends as stopped, after one working session for each", async () => {
+  it("an evaluation says no as many times as the graph allows attempts: the run ends as stopped, after one working session for each, each of which changed the design", async () => {
     const ws = new Workspace(build())
     const fixtures = fixturesLike((f) => {
       write(join(f, "write-build", "evaluation", "files", "build_tenants", "main", "evaluations", "build", "verdict.json"), "{\"verdict\": \"no\"}\n")
     })
-    await s1ToRequirements(ws, fixtures)
+    // Each session is started by the fixture agent's command, as a process of its own; each working session on the build leaves the design with a line of its own more, so each is judged (REQ-FLOW-005 step 3).
+    await ws.setup()
+    const agent = fixtureAgent(ws, fixtures)
+    agent.each("write-build.work", "printf 'Written by the session %s.\\n' \"$$\" >> build_tenants/main/design/DESIGN.md\n")
+    await ws.ticket(S1_TICKET)
+    for (let n = 0; n < 2; n++) {
+      await ws.run("")
+      await ws.answer("yes")
+    }
     const from = ws.log().length
-    const ran = await ws.run(fixtures)
+    const ran = await ws.run("")
     const log = ws.log().slice(from)
     expect(ran.code).toBe(1)
     expect(ran.out).toContain("write-build could not close after 3 attempts: its evaluation said no each time")

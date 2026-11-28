@@ -62,14 +62,17 @@
  * minutes, read before it goes again. Every entry the run adds names it by its
  * id.
  *
- * @uses C3 C4 C5 C6 C8 C9 C11 C13 C14 C16 C17
+ * @uses C3 C4 C5 C6 C8 C9 C11 C13 C14 C16 C17 H5
  * @is REQ-FLOW-001 REQ-FLOW-003 REQ-FLOW-004 REQ-FLOW-005 REQ-FLOW-008 REQ-FLOW-010
  */
 import type { Release } from "../algorithms/brief.js"
 import { done } from "../algorithms/done.js"
 import type { Board } from "../algorithms/facts.js"
 import { take_up, type TakeUp } from "../algorithms/take_up.js"
-import { readLine } from "../algorithms/facts.js"
+import { bindingOf, readLine } from "../algorithms/facts.js"
+import { termOf } from "../algorithms/passes.js"
+import { fieldsOf } from "../kit/field_lines.js"
+import { AS_IT_WAS } from "../algorithms/stands.js"
 import type { Changed } from "../algorithms/trespass.js"
 import { decide, each, end, fault, held, outcome, repeat, sequence, using, type Round } from "../kit/calculus.js"
 import { now } from "../kit/clock.js"
@@ -201,7 +204,7 @@ const round = (b: Building, here: Parameters<typeof steps>[0]["here"]) => (state
               leave: built(
                 "stopped" in m
                   ? m.refused === true ? refusedOrStopped(b, after.sessions > 0, m.stopped, m.files) : { ending: "stopped", ticket: b.ticket, why: m.stopped, ...(m.files === undefined ? {} : { files: m.files }) }
-                  : { ending: "done", ticket: b.ticket, merged: m.merged, into: m.into, ...(m.outside === undefined ? {} : { outside: m.outside }) },
+                  : { ending: "done", ticket: b.ticket, merged: m.merged, into: m.into, ...(m.outside === undefined ? {} : { outside: m.outside }), ...(m.unchanged === true ? { unchanged: true as const } : {}) },
                 after.failed,
                 after.noted
               )
@@ -233,12 +236,25 @@ const build = (ws: Workspace, ticket: string, lane: "active" | "backlog", run: s
         decide(held(hold, holdOf(ws.notes, ticket), inHold), (h) => end("done" in h ? h.done : built({ ending: "refused", why: "held", holds: [{ file: holdOf(ws.notes, ticket), ...(h.heldBy === undefined ? {} : { by: h.heldBy }) }] }))))))
 }
 
-/** The vector of a session whose record of its start cannot serve and gives no step the graph holds: the last whose work began, by the ticket's checklist, of those the graph holds; else the first (D241, D246). */
-const lastBegun = (ws: Workspace, written: string | undefined): string =>
-  frameworkPart(written ?? "").split("\n").reduce<string | undefined>((v, l) => {
+/**
+ * The vector of a session whose record of its start cannot serve and gives no step the graph holds (D241, D246, D263): the one a binding of
+ * the ticket's checklist that has not ended names; else, of the first vector for a ticket and then the vectors of the ticket's term in its
+ * order, the first the checklist shows not delivered; else the last a delivery names; else the first.
+ */
+const lastNamed = (ws: Workspace, written: string | undefined): string => {
+  const lines = frameworkPart(written ?? "").split("\n").flatMap((l) => {
     const line = readLine(l)
-    return (line?.line === "began" || line?.line === "bound" || line?.line === "delivered") && vectors(ws).some((w) => w.name === line.vector) ? line.vector : v
-  }, undefined) ?? vectors(ws).find((v) => v.first === true)?.name ?? vectors(ws)[0]?.name ?? ""
+    return line === undefined ? [] : [line]
+  })
+  const known = (name: string): boolean => vectors(ws).some((w) => w.name === name)
+  const b = bindingOf(lines)
+  const delivered = lines.flatMap((l) => (l.line === "delivered" && known(l.vector) ? [l.vector] : []))
+  const first = vectors(ws).find((v) => v.first === true)?.name
+  const simplest = fieldsOf(written ?? "").get("simplest") === "yes"
+  const order = [...(first === undefined || simplest ? [] : [first]), ...((simplest ? undefined : termOf(ws.graph, fieldsOf(written ?? "").get("term"))) ?? ws.graph.byDefault)]
+  return (b !== undefined && b.ended === undefined && known(b.bound.vector) ? b.bound.vector : undefined) ??
+    order.find((n) => known(n) && !delivered.includes(n)) ?? delivered.at(-1) ?? first ?? vectors(ws)[0]?.name ?? ""
+}
 
 /**
  * The release check of `run'` (REQ-FLOW-010): the record the settings on main
@@ -400,7 +416,7 @@ const told = (ws: Workspace, ticket: string | undefined, cut: readonly string[],
       const keptNow: Flow<Kept | undefined, Fault> = decide(standing(ws, here, ticket, wasCut), (s): Flow<Kept | undefined, Fault> =>
         "none" in s ? end(undefined)
           : "kept" in s ? end({ kept: s.kept, changed: s.changed })
-          : using(Files, (files) => decide(files.read(at(ws.root, ticketPath("active", ticket))), (written) => stoodIn(ws, here, ticket, s.standIn.vector ?? lastBegun(ws, written), s.standIn.kind ?? "work", s.standIn.from))))
+          : using(Files, (files) => decide(files.read(at(ws.root, ticketPath("active", ticket))), (written) => stoodIn(ws, here, ticket, s.standIn.vector ?? lastNamed(ws, written), s.standIn.kind ?? "work", s.standIn.from))))
       return decide(keptNow, (first): Flow<Told, Fault> => {
         if (first === undefined) return byHand([])
         // A place the step writes that is neither in the folder nor in the commit it is on is no path to commit.
@@ -432,7 +448,11 @@ const ended = (root: string, run: string, ending: Ending): Flow<void, Fault> =>
     ending: ending.ending,
     ...("ticket" in ending ? { ticket: ending.ticket } : {}),
     ...("vector" in ending && ending.vector !== undefined ? { vector: ending.vector } : {}),
-    why: ending.ending === "refused" ? (ending.fault ?? ending.why) : ending.ending === "stopped" ? ending.why : ending.ending === "waiting" ? "the user is asked" : "the ticket is merged"
+    why: ending.ending === "refused" ? (ending.fault ?? ending.why) : ending.ending === "stopped" ? ending.why : ending.ending === "waiting" ? "the user is asked" : "the ticket is merged",
+    // Where the last working session left what was refused as it was: where the no's findings or the user's reason, and what the session printed, are kept, which `stands` reads (REQ-ALG-012, D263).
+    ...(ending.ending === "stopped" && ending.asWas !== undefined
+      ? { result: AS_IT_WAS, ...(ending.asWas.by === "evaluation" ? { findings: ending.asWas.kept } : { path: ending.asWas.kept }), ...(ending.printed === undefined ? {} : { printed: ending.printed }) }
+      : {})
   })
 
 /**

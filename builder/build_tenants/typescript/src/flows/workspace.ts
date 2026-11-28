@@ -331,6 +331,13 @@ export const frameworkPart = (written: string): string => valuesOf(written, FRAM
 /** A ticket's text with lines added to the framework's part, at its end. */
 export const withLines = (text: string, lines: readonly TicketLine[]): string =>
   `${text}${text === "" || text.endsWith("\n") ? "" : "\n"}${lines.map((l) => `- ${FRAMEWORK}: ${lineText(l)}\n`).join("")}`
+/** Adds lines to the framework's part of the ticket at `path` in `folder`, at its end, each given by its words after the field (D202, D263). */
+export const addWords = (folder: string, path: string, words: readonly string[]): Flow<void, Fault> =>
+  using(Files, (files) =>
+    decide(files.read(at(folder, path)), (written) => {
+      const text = written ?? ""
+      return words.length === 0 ? end(undefined) : files.write(at(folder, path), `${text}${text === "" || text.endsWith("\n") ? "" : "\n"}${words.map((w) => `- ${FRAMEWORK}: ${w}\n`).join("")}`)
+    }))
 /** Adds lines to the framework's part of the ticket at `path` in `folder`, at its end. */
 export const addLines = (folder: string, path: string, lines: readonly TicketLine[]): Flow<void, Fault> =>
   using(Files, (files) =>

@@ -196,8 +196,10 @@ export function scriptAgent(ws: Workspace, unwatched = false): Agent {
  * says, a shell script run in the folder with `ROOT` the workspace's folder,
  * and waits at `<state>/gate.<vector>.<kind>` until the test writes
  * `<state>/open.<vector>.<kind>`, having written `<state>/at.<vector>.<kind>`.
- * It keeps a copy of each brief in the state folder. It starts no further
- * process.
+ * Where the test has set it, it runs `<state>/each.<vector>.<kind>.sh` the
+ * same way at every session of that vector and kind, after its files are
+ * written. It keeps a copy of each brief in the state folder. It starts no
+ * further process.
  */
 const FIXTURE = `
 import { execFileSync } from "node:child_process"
@@ -221,6 +223,8 @@ if (existsSync(join(here, "files"))) cpSync(join(here, "files"), process.cwd(), 
 const produce = /^- produce: .* at (\\S+)/m.exec(text)?.[1]
 if (existsSync(join(here, "append")) && kind === "work" && produce !== undefined) appendFileSync(produce, readFileSync(join(here, "append"), "utf8"))
 once(join(state, "do." + name + ".sh"))
+const each = join(state, "each." + name + ".sh")
+if (existsSync(each)) execFileSync("/bin/sh", [each], { stdio: "inherit", env: { ...process.env, ROOT: readFileSync(join(state, "root"), "utf8").trim() } })
 if (existsSync(join(state, "gate." + name))) {
   writeFileSync(join(state, "at." + name), "")
   const until = Date.now() + 5 * 60_000
@@ -236,6 +240,8 @@ export interface Fixed {
   readonly first: (at: string, script: string) => void
   /** Sets a shell script the session of this vector and kind runs once, in the folder, with `ROOT` the workspace's folder. */
   readonly does: (at: string, script: string) => void
+  /** Sets a shell script every session of this vector and kind runs, after its files are written, in the folder, with `ROOT` the workspace's folder. */
+  readonly each: (at: string, script: string) => void
   /** Sets a gate at the session of this vector and kind; `at` holds once it waits there, and `open` lets it go on. */
   readonly gate: (at: string) => void
   readonly waiting: (at: string) => boolean
@@ -262,6 +268,7 @@ export function fixtureAgent(ws: Workspace, fixtures: string): Fixed {
     state,
     first: (at, script) => write(join(state, `first.${at}.sh`), script),
     does: (at, script) => write(join(state, `do.${at}.sh`), script),
+    each: (at, script) => write(join(state, `each.${at}.sh`), script),
     gate: (at) => write(join(state, `gate.${at}`), ""),
     waiting: (at) => existsSync(join(state, `at.${at}`)),
     open: (at) => write(join(state, `open.${at}`), ""),

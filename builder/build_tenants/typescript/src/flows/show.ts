@@ -6,7 +6,8 @@
  * no answer after it, its question and when it was asked, and whether a
  * confirmation in it stands), the files each ticket changed (C13: main
  * against its branch, or what its merge brought) and one fold of the event
- * log (C10), and hands them to `stands`, which says for each wait whether the
+ * log (C10), read first so the question can be given as it was asked, and
+ * hands them to `stands`, which says for each wait whether the
  * ticket or the log gave it (D204). It reads no other record. It still
  * answers while the folder is not on the active ticket's branch, and says so,
  * naming both. A ticket whose ruling on what changed is owed while main holds
@@ -27,7 +28,7 @@
 import { listing, type Listed } from "../graph/registry.js"
 import { awaiting, bindingOf, declaration, TICKET, type Snapshot } from "../algorithms/facts.js"
 import { recordsOf } from "../algorithms/passes.js"
-import { logStep, startOfLog, stands, type Moved, type Standing, type TicketShows, type TicketView } from "../algorithms/stands.js"
+import { logStep, startOfLog, stands, type AskedSeen, type Moved, type Standing, type TicketShows, type TicketView } from "../algorithms/stands.js"
 import { fieldsOf } from "../kit/field_lines.js"
 import { hereOf, onCommit, type Here } from "./gather.js"
 import { linesChanged, questionFor } from "./question.js"
@@ -61,8 +62,11 @@ const opening = <A>(folder: string, then: (ws: Workspace, placed: Placed) => Flo
  * answer after it, with its question and when it was asked; and whether a
  * confirmation in it stands, by the identities git holds under its commit
  * and of the ticket's text now (`hash-object`), so no index is written (D76).
+ * `lastAsked` is the log's last `user asked` entry on the ticket: where it
+ * names that delivery's vector and commit and says the working session left
+ * the nodes as they were, the question says so, as the run's did (D263).
  */
-const shownBy = (ws: Workspace, onBranch: boolean, name: string): Flow<TicketShows | undefined, Fault> =>
+const shownBy = (ws: Workspace, onBranch: boolean, name: string, lastAsked?: AskedSeen): Flow<TicketShows | undefined, Fault> =>
   using(Files, (files) =>
     using(Git, (git) =>
       decide(onBranch ? hereOf(ws, name) : end<Here>({ folder: ws.root, line: lineOf(name), ticket: ticketPath("active", name), name }), (here) =>
@@ -85,7 +89,8 @@ const shownBy = (ws: Workspace, onBranch: boolean, name: string): Flow<TicketSho
           const asked = v === undefined || delivered === undefined ? undefined : {
             vector: v.name,
             asset: v.first === true ? TICKET : names(v.name).join(", "),
-            question: questionFor(ws, v, seen, written, undefined, counted),
+            // Where the run that asked it noted, for this delivery's commit, that the working session left the nodes as they were, the question says so as the run's did (REQ-FLOW-006, REQ-ALG-012, D263).
+            question: questionFor(ws, v, seen, written, undefined, counted, lastAsked?.asWas === true && lastAsked.vector === v.name && lastAsked.commit === delivered.commit),
             ...(delivered.when === undefined ? {} : { when: delivered.when })
           }
           const confirmation = first === undefined ? undefined : lines.findLast((l) => l.line === "resolved" && l.by === "user" && l.at === first.name)
@@ -111,6 +116,7 @@ export const show = (folder: string): Flow<Standing | OpenRefused | { readonly r
         using(EventLog, (log) =>
           // The board as the folder holds it, with what the user wrote and did not commit; main's, where the folder is on another branch.
           decide(off === undefined ? boardOf(root) : boardAt(root, main), (board) =>
+            decide(log.fold(logOf(root), startOfLog(), logStep), (logged) =>
             decide(git.linesNamed(root, [LINES]), (lines) => {
               const branches = lines.filter((b) => b.startsWith(PREFIX)).map((b) => b.slice(PREFIX.length))
               // The ticket whose ruling is owed while main holds its file outside the active lane is read as an active one (D258).
@@ -118,7 +124,7 @@ export const show = (folder: string): Flow<Standing | OpenRefused | { readonly r
               const owedAway = [...moved.keys()].filter((n) => !board.active.some((t) => t.name === n)).map((name) => ({ name }))
               const active = each([...board.active, ...owedAway], (t): Flow<View, Fault> => {
                 const has = branches.includes(t.name)
-                return decide(has ? shownBy(ws, ws.on === lineOf(t.name), t.name) : end(undefined), (shows) =>
+                return decide(has ? shownBy(ws, ws.on === lineOf(t.name), t.name, logged?.get(t.name)?.asked) : end(undefined), (shows) =>
                     decide(has ? git.changedLines(root, `${main}...${lineOf(t.name)}`) : end([]), (changes) =>
                       end<View>([t.name, { ...(shows === undefined ? {} : { ticket: shows }), changes }])))
               })
@@ -130,9 +136,8 @@ export const show = (folder: string): Flow<Standing | OpenRefused | { readonly r
                       const first = merge?.parents[0]
                       return decide(merge === undefined || first === undefined ? end([]) : git.changedLines(root, first, merge.commit), (changes) => end<View>([t.name, { changes }]))
                     })), (doneViews) =>
-                    decide(log.fold(logOf(root), startOfLog(), logStep), (logged) =>
-                      end({ ...stands({ graph: ws.graph, board, branches, views: new Map<string, TicketView>([...activeViews, ...doneViews]), foundOf: foundPath, ...(logged === undefined ? {} : { log: logged }), ...(moved.size === 0 ? {} : { moved }) }), within: ws.within, ...(off === undefined ? {} : { elsewhere: off }) })))))
-            }))))
+                      end({ ...stands({ graph: ws.graph, board, branches, views: new Map<string, TicketView>([...activeViews, ...doneViews]), foundOf: foundPath, ...(logged === undefined ? {} : { log: logged }), ...(moved.size === 0 ? {} : { moved }) }), within: ws.within, ...(off === undefined ? {} : { elsewhere: off }) }))))
+            })))))
   })
 
 /** The registry of the governing graph: each graph function by name, with the nodes it writes, what it rests on and what it is for. */

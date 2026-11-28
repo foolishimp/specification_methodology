@@ -83,7 +83,7 @@ const foreignLines = (folder: string, now: string, atStart: string, own: readonl
  * says so (REQ-FLOW-004). `counted` is what changed in the nodes the vector
  * writes since main last held them (`linesChanged`, D211).
  */
-export function questionFor(ws: Workspace, v: Vector, s: Snapshot, ticketText: string, overturned?: string, counted?: Counted): string {
+export function questionFor(ws: Workspace, v: Vector, s: Snapshot, ticketText: string, overturned?: string, counted?: Counted, asWas?: boolean): string {
   const places = new Map(nodes(ws).map((n) => [n.name, { ...n, place: pathsOf(n).join(", ") }]))
   const ticket = s.ticket === "simplest" ? undefined : s.ticket
   if (v.first === true) {
@@ -114,6 +114,8 @@ export function questionFor(ws: Workspace, v: Vector, s: Snapshot, ticketText: s
     `${one ? "It is" : "They are"} to be what the graph says of ${one ? "it" : "them"}: ${results.join(" ")}`,
     `${one ? "It rests" : "They rest"} on ${rests.length === 0 ? "the ticket" : rests.map(seen).join(", ")}.`,
     ...(counted === undefined ? [] : countedWords(counted, (p) => p)),
+    // Where the working session of the step left the nodes as they were, the question says so (REQ-FLOW-005 step 3, D263).
+    ...(asWas === true ? [`The working session of this step left ${one ? "it" : "them"} as ${one ? "it was" : "they were"} when it started.`] : []),
     "Yes: the run goes on from here when you start it again.",
     `No: give your reason; ${listed(writes)} ${one ? "is" : "are"} written again, and the session is told where your reason is kept.`
   ].join("\n")

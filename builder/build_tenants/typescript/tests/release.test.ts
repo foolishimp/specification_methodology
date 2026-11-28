@@ -44,6 +44,9 @@ const GUIDE = "GETTING_STARTED.md"
  * The run the guide is written from, and the figures it gave, as the user
  * records them in ticket 261123-054924-2092 (REQ-INTERFACE-003): the date,
  * the sessions and the costs of the two tickets and of the change by hand.
+ * That run rebuilt the product definition and the requirements after the
+ * change by hand; the guide says so of that run, and says without a figure
+ * that this release asks on them as they stand (REQ-FLOW-005 step 1).
  * Wherever the guide names a version of the product, it names the release it
  * ships in.
  */

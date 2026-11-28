@@ -1,86 +1,83 @@
-# Findings: write-build, ticket 261128-192030-d29f-make-the-whole-build
+# Findings on the build, ticket 261128-192335-897c-a-step-starts-with
 
 Verdict: yes.
 
-## What was judged
+## What was judged, and against what
 
-The design, tests and code as they stand in the folder. That is the branch at
-`d82a3f0` plus five uncommitted changed files and no new file. Since the
-evaluation's yes at `c1371ac`, the commits changed only the ticket. Under the
-gap rule, only these five changes were judged. They answer the user's no at
-`8a83bcf`.
+- Judged in full: what changed since the evaluation's yes at ad0e1d6, after
+  the user's no at b39e4b0. HEAD holds the tenant as ad0e1d6 held it, so that
+  is the working tree against HEAD (`git diff HEAD`), four files:
+  - `design/DECISIONS.md`, D263's "Tests" and "For the PO" entries;
+  - `tests/cases/brief.json`, the case of REQ-ALG-007 acceptance 9;
+  - `tests/gap.scenario.test.ts`, one `describe` title;
+  - `tests/one_rule.scenario.test.ts`, the new trial.
+- The code was judged against what changed since the yes at ad0e1d6, which is
+  the design and the tests. The code itself has not changed. It passes the
+  changed tests, the five new ones among them. Neither the corrected D263 nor
+  the user's reason asks for a change to it.
+- The rest of the branch's diff from 50e0fcb7 falls under the brief's gap
+  clause. The yes at ad0e1d6 holds it, and no gap opens there.
+- The meaning was judged against:
+  - REQ-ALG-007 acceptance 9, at `specification/requirements/ALGORITHMS.md:463`;
+  - REQ-FLOW-005 step 1, the one rule, and REQ-ALG-004;
+  - the user's reason for the no, in the ticket at line 76;
+  - the ticket's scope and its ruling on 3392c08.
+- Checks of form: every `REQ-[A-Z]+-[0-9]+` that the requirements state and
+  do not defer is named in the design, in the tests and in the code. None of
+  the three names one that the requirements do not state. These are checks of
+  form only.
 
-They were tested against:
+## The user's reason, item by item
 
-- the user's reason in the ticket: replace the assessment with the supplied
-  public one, update its digest, its provenance words and the directly affected
-  tests, keep the provider route, the case counts and the fail-closed controls,
-  and qualify the changed bytes through the normal clean run with nothing named;
-- `specification/requirements` as it now is, with REQ-ALG-007 acceptance 15 on
-  the named inputs.
+1. **The regression in the suite.** The user asked that, on a graph of the
+   project's own that declares a check of the requirements, a change of the
+   product definition makes that check say no before any new refusal of the
+   user's, and that the requirements' working session starts. The new
+   `productChanged` case in `one_rule`, with its five tests, does this:
+   - It builds S1 and accepts the requirements under a ticket from the
+     requirements to the code. Then it changes the product definition on
+     main.
+   - The framework itself starts the re-induction: the expected sessions
+     begin with `induct-ticket work`. The test does not edit the ticket's
+     words, so this is the normal entry and not item 5's path.
+   - With the check declared, the check says no, a working session on the
+     requirements is started, and the ticket holds no user no at them.
+   - The first working brief names the ticket's yes and its commit, and the
+     product definition's earlier identity with `git show`. The test runs that
+     command and compares the output with the accepted bytes.
+   - Where the sessions leave the requirements as they were, the run stops
+     there and no session below them starts.
+   - The test is in the tenant's own suite, which `run.sh` runs. That matches
+     how "portable" is used in ticket 261128-192030-d29f: a suite that runs
+     from a clean export with the normal prerequisites.
+2. **Keep the working behaviour.** The same case without the declared check
+   asks the user on the requirements, with no session first. `gap` is
+   unchanged apart from its title.
+3. **Point the case index to it.** `tests/cases/brief.json` adds an entry for
+   acceptance 9 in `one_rule.scenario.test.ts`. The `gap` entry no longer
+   claims a conflict.
+4. **Correct D263.** "For the PO" now says that acceptance 9 and the rule
+   hold together. It separates the method's graph, where the step starts with
+   judgement, from a graph that declares a check, where the check's no is a
+   known gap. The old claim of a conflict is gone from the design and the
+   tests. A search for it found nothing else.
+5. **Change nothing else.** No runtime feature was added and no history across
+   tickets was read: `src`, `scripts` and `packaging` are as the yes held
+   them. The run/show and guide changes are kept.
 
-## Checks of form
+Each changed line is accounted for by one of these items. None was changed
+without need.
 
-- `tests/fixtures/context/hello/assessment.json` is byte-identical (`cmp`) to
-  `.stdo-builder/local/inputs/hello-qualification/assessment.public.json`.
-  Both have sha256 `3f47973d…96f3`, the digest the user gave.
-- The new digest replaces the old one in three places:
-  - `scripts/context_inputs.mjs:47`;
-  - `design/DECISIONS.md:813` (D262, the trial);
-  - `tests/fixtures/context/README.md:10`.
-- No file of the tenant still holds the old digest `cc15186c…`, the old
-  session id or a path on a machine. No file in `tests/fixtures/context/` and
-  no added line holds a UUID-like id, a model name or a machine path.
-- The assessment's index, corpus and query digests are unchanged.
-  `README.md:15-21` still names them correctly.
-- The design, the tests and the code each name every requirement that is not
-  deferred, and none that is not stated. This was compared with
-  `specification/requirements`, and the HELLO family was left out.
+## Test run
 
-## The meaning
+`sh build_tenants/typescript/tests/run.sh`, run in this folder, exited with 0:
 
-- **The assessment's authority.** `DECISIONS.md:813` and `README.md:15-21`
-  now give its authority as the independent source-first assessment, and its
-  `evaluator` as an assessor named by role. The new `evaluator` value matches
-  that. The README no longer claims the assessment was made in the earlier
-  trial; it keeps only the query's provenance. This matches the user's reason.
-- **The added test assertion**, `tests/context_inputs.test.ts:116-123`, with
-  its title at line 98. It changes one field of the assessment in a copied
-  trial, then expects exit 2 and a diagnostic that names the new digest.
-  - I judge it a directly affected test, which the user granted.
-  - Without it, no test shows that the new pin is the one enforced: the
-    existing assertions there change only the query.
-  - It adds no behaviour to the code. It is a test of REQ-ALG-007 acceptance
-    15 on the assessment the user replaced.
-  - The title change at line 98 follows from it.
-- **Unchanged lines.** Every changed line is required by the user's reason or
-  by the digest change. No line outside them changed.
+- 79 test files: 1050 tests passed and 1 was skipped, in
+  `algorithms.test.ts`, which this change does not touch. All 24 tests of
+  `one_rule` passed, the five new ones among them.
+- The 10 cut files: 140 tests passed. Of the real-provider cases, 17 passed
+  and none were skipped.
+- The scale test passed.
+- The compliance check found "no break".
 
-## The tests pass
-
-`sh build_tenants/typescript/tests/run.sh`, run in this folder with no
-`STDO_CONTEXT_*` input named, exited 0.
-
-- It took the default route: the canonical RC3 provider from the Products ZIP
-  in the cache, and the tests' own trial from `tests/fixtures/context`.
-- The unit phase passed 1024 tests, with 1 skipped. `context_inputs.test.ts`
-  ran 9 tests and all passed.
-- The cuts and scenarios passed 140 of 140.
-- The count line gave 17 passed, 0 skipped or not run and 0 failed. By group:
-  10 of 10, 6 of 6 and 1 of 1.
-
-The first run of this session exited 1, and the second run passed. On the
-first run, one case of `tests/cut_fails.test.ts` failed: "step 4: the guide
-gives as printed a line the release does not print". The cut printed the
-expected diagnostic, but the cut process was stopped with status null at the
-driver's 240 s timeout. At the time, the machine's 15-minute load average was
-about 44. Neither the file nor the code it exercises changed in this round. A
-second full run with nothing named passed. I record this as a timing failure
-under load, not a finding against the content.
-
-## Not tested by this session
-
-The README also says the assessment supports a context that the RC3 source
-provider prepares. That claim rests on both providers holding the same index,
-which the earlier yes accepted. This session ran only the default, canonical
-provider route.
+After the run, `git status` showed only the four files listed above.

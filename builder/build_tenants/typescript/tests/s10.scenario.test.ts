@@ -8,7 +8,9 @@
  * Beside it, REQ-PARAM-003's acceptance: a run the settings limit to three
  * sessions ends as stopped after the third. S1's term is the specification and then the build (REQ-METHOD-006),
  * so the run writes the build, its evaluation says no, and the build is
- * written again: the third session.
+ * written again, with one line more each time: the third session. Those
+ * sessions are started by the fixture agent's command, as processes of their
+ * own, so each can leave the design changed (REQ-FLOW-005 step 3).
  *
  * @uses C14 C5 C6
  * @is REQ-VERIFY-002 REQ-FLOW-005 REQ-PARAM-003
@@ -16,7 +18,8 @@
 import { readFileSync, rmSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
-import { build, clean, fixturesLike, S1_FIXTURES, s1ToRequirements, s1Whole, testsPass, ticketFields, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
+import { fixtureAgent } from "./script_agent.js"
+import { build, clean, fixturesLike, S1_FIXTURES, S1_TICKET, s1Whole, testsPass, ticketFields, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
 
 const SETTINGS = [".stdo-builder", "settings.json"] as const
 
@@ -91,11 +94,19 @@ describe("REQ-PARAM-003 limits on a step and on a run", () => {
   beforeAll(async () => {
     const w = new Workspace(cli)
     const no = fixturesLike((f) => write(join(f, "write-build", "evaluation", "files", "build_tenants", "main", "evaluations", "build", "verdict.json"), '{"verdict": "no"}\n'))
-    await s1ToRequirements(w, no)
+    await w.setup()
+    const agent = fixtureAgent(w, no)
+    // Each working session on the build leaves the design with a line of its own more (REQ-FLOW-005 step 3).
+    agent.each("write-build.work", "printf 'Written by the session %s.\\n' \"$$\" >> build_tenants/main/design/DESIGN.md\n")
+    await w.ticket(S1_TICKET)
+    for (let n = 0; n < 2; n++) {
+      await w.run("")
+      await w.answer("yes")
+    }
     const settings = JSON.parse(readFileSync(w.path(...SETTINGS), "utf8")) as Record<string, unknown>
     writeFileSync(w.path(...SETTINGS), `${JSON.stringify({ ...settings, limits: { sessions: 3 } }, null, 2)}\n`)
     const from = w.log().length
-    limited = await w.run(no)
+    limited = await w.run("")
     started = w.log().slice(from).filter((e) => e.event === "session started")
   }, 180_000)
 

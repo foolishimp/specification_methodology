@@ -1399,7 +1399,14 @@
         "REQ-ALG-007 acceptance 9"
       ],
       "in": "gap.scenario.test.ts",
-      "says": "On the workspace S1 left, the user changes the product definition, and then rewords the requirements: the working packet for the requirements and the evaluating packet for the design name the record at their node and what it was given on as it was, the command each names reads it in the workspace's folder, the requirements are left as they were and no session is started below them."
+      "says": "On the workspace S1 left, whose graph is the method's and declares no check of the requirements, the user changes the product definition: the user is asked on it and then on the requirements as they stand, and no session is started, since no gap is known at them (REQ-FLOW-005 step 1, D263); the requirements are left as they were and no session is started below them. Then the user rewords the requirements: the evaluating packet for the design names the evaluation's yes at its node and the requirements as they were, and the command it names reads them in the workspace's folder."
+    },
+    {
+      "covers": [
+        "REQ-ALG-007 acceptance 9"
+      ],
+      "in": "one_rule.scenario.test.ts",
+      "says": "On the product S1 built, whose own graph declares a check of the requirements against a promise of the product definition, every session started by the agent's command as a process of its own: the user accepts the requirements under a ticket from the requirements to the code, then adds the promise to the product definition on main, and the ticket enters again at the product definition. At the requirements the check says no, so a working session is started on them with no question first and no no of the user's; its brief says the user said yes to them, in this ticket on the commit its yes names, and that the product definition changed since, with `git show` of its identity then, which gives those bytes in the workspace's folder. The sessions leave the requirements as they were: the run stops at them, and no session is started on the design, the tests or the code."
     },
     {
       "covers": [

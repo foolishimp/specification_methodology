@@ -157,7 +157,7 @@
       "covers": [
         "REQ-ALG-004 law 2"
       ],
-      "says": "The ticket enters at the design. The verdict was not given on this ticket, so at the entry vector it counts as absent.",
+      "says": "The ticket's confirmed term writes the design. The verdict was not given on this ticket's words, so it counts as absent.",
       "given": {
         "fixture": "method",
         "vector": "write-design",
@@ -172,13 +172,22 @@
             "path": "tickets/active/261119-a.md",
             "identity": "t1",
             "asked": "a1",
-            "enters": "design"
+            "enters": "design",
+            "term": ["write-design", "write-code"]
           },
           "checks": {
             "the design names every requirement and no other": "yes"
           },
           "vectors": {},
           "records": {
+            "induct-ticket": {
+              "answer": {
+                "says": "yes",
+                "on": {
+                  "the ticket": "t1"
+                }
+              }
+            },
             "intent": {
               "answer": {
                 "says": "yes",
@@ -1005,6 +1014,13 @@
       ],
       "in": "one_folder.scenario.test.ts",
       "says": "Main, taken into the ticket's branch after the user's yes, changed a file of the node to what the branch holds: the yes counts as absent, and the user is asked again."
+    },
+    {
+      "covers": [
+        "REQ-ALG-004 acceptance 8"
+      ],
+      "in": "one_rule.scenario.test.ts",
+      "says": "On a built product, under a ticket whose term is the design and then the code, whose sessions change no asset: a working session is started on the code though S1's resolution stands for it as it is, and the ticket waits for the user's answer on the code, unmerged, until a resolution under it accepts the code."
     }
   ]
 }

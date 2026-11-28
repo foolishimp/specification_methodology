@@ -166,9 +166,10 @@ The run waits for your answer on <...>, for the ticket <...>. The question is gi
 
 The run's first words named the intent's file, which it committed on main,
 the branch the folder is on, as your change by hand. The framework then
-asked you to accept the intent, rebuilt the product definition
-and the requirements, and left the design, the tests and the code as they
-were. Answer each question and start a run again, as before:
+asks you to accept the intent, and then the product definition and the
+requirements as they stand, before any session works on them; the design,
+the tests and the code stand as they were. Answer each question and start a
+run again, as before:
 
 ```sh
 stdo-builder answer repo/hello yes
@@ -179,9 +180,12 @@ stdo-builder answer repo/hello yes
 stdo-builder run repo/hello
 ```
 
-It took 2 sessions and 2.10 USD.
+In the run of 23 November 2026 this page is written from, the framework
+did otherwise: once you had accepted the intent, it rebuilt the product
+definition and the requirements, and left the design, the tests and the code
+as they were. That took 2 sessions and 2.10 USD.
 
-More in `INSTRUCTIONS.md`: "Write a ticket", "What changed while a session worked".
+More in `INSTRUCTIONS.md`: "What a step does first", "Write a ticket", "What changed while a session worked".
 
 ## A run with nothing changed
 

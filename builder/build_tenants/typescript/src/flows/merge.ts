@@ -25,7 +25,7 @@ import { move } from "./branch.js"
 import { outsideFiles, topOf } from "./changed.js"
 import { committed, namedFrom } from "./commit.js"
 import { note } from "./events.js"
-import { addLines, at, frameworkPart, lineOf, ticketLines, ticketPath, type Fault, type Workspace } from "./workspace.js"
+import { addWords, at, frameworkPart, lineOf, placesOf, ticketLines, ticketPath, type Fault, type Workspace } from "./workspace.js"
 
 /** Main taken in, or why not: `refused` where git refused and took nothing in, as against a file it could not merge (REQ-FLOW-008). */
 export type Taken = { readonly taken: "yes" } | { readonly stopped: string; readonly files?: readonly string[]; readonly refused?: true }
@@ -73,13 +73,14 @@ export const takeMainIn = (ws: Workspace, ticket: string, run: string): Flow<Tak
      * ticket as main has it holds already, as the branch it left, is not added twice.
      */
     const restore = (before: string | undefined, merged: boolean): Flow<void, Fault> => {
-      const lines = before === undefined ? [] : ticketLines(before)
-      const b = bindingOf(lines)
-      return lines.length === 0 ? end(undefined) : decide(git.tipOf(ws.root, line), (tip) =>
+      // Each line is added back by its text, one of no form the framework reads among them, which it then reads for nothing (D263).
+      const words = before === undefined ? [] : frameworkPart(before).split("\n").filter((w) => w !== "")
+      const b = bindingOf(before === undefined ? [] : ticketLines(before))
+      return words.length === 0 ? end(undefined) : decide(git.tipOf(ws.root, line), (tip) =>
         decide(using(Files, (files) => files.read(at(ws.root, path))), (now) => sequence(
-          addLines(ws.root, path, [
-            ...lines.filter((l) => !new Set(frameworkPart(now ?? "").split("\n")).has(lineText(l))),
-            ...(b !== undefined && b.ended === undefined && tip !== undefined ? [{ line: "unbound", commit: tip } satisfies TicketLine] : [])
+          addWords(ws.root, path, [
+            ...words.filter((w) => !new Set(frameworkPart(now ?? "").split("\n")).has(w)),
+            ...(b !== undefined && b.ended === undefined && tip !== undefined ? [lineText({ line: "unbound", commit: tip } satisfies TicketLine)] : [])
           ]),
           merged
             ? decide(committed({ folder: ws.root, line }, `ticket ${ticket}: the framework's part kept after the user's edit`, [path]), (commit) =>
@@ -134,7 +135,8 @@ export const takeMainIn = (ws: Workspace, ticket: string, run: string): Flow<Tak
  * because git refused or the branch left is checked out elsewhere
  * (REQ-FLOW-008).
  */
-export type Merged = { readonly merged: string; readonly into: string; readonly outside?: readonly string[] } | { readonly stopped: string; readonly files?: readonly string[]; readonly refused?: true }
+/** A ticket merged, with `unchanged` where the merge brought no change of an asset to the branch it left (REQ-FLOW-003, D263); or why it was not. */
+export type Merged = { readonly merged: string; readonly into: string; readonly outside?: readonly string[]; readonly unchanged?: true } | { readonly stopped: string; readonly files?: readonly string[]; readonly refused?: true }
 
 /**
  * Moves the ticket to the done lane on its branch and merges the branch into
@@ -169,7 +171,13 @@ export const mergeIntoMain = (ws: Workspace, ticket: string, run: string): Flow<
             return decide(git.tipOf(ws.root, "HEAD"), (tip) =>
               sequence(
                 note(ws.root, { event: "ticket merged", run, ticket, main: ws.main, commit: tip ?? "" }),
-                decide(takenIn(before, tip), (outside) => end({ merged: tip ?? "", into: ws.main, ...(outside.length === 0 ? {} : { outside }) }))
+                decide(takenIn(before, tip), (outside) =>
+                  // Whether the merge brought a change of an asset to the branch the ticket left: a file at a node's place that differs between the two (D263).
+                  decide(before === undefined || tip === undefined ? end(undefined) : git.changedLines(ws.root, before, tip), (changes) => {
+                    const places = [...placesOf(ws).values()].flat()
+                    const unchanged = changes !== undefined && !changes.some((c) => places.some((p) => covers(p, c.path) || p === c.path))
+                    return end({ merged: tip ?? "", into: ws.main, ...(outside.length === 0 ? {} : { outside }), ...(unchanged ? { unchanged: true as const } : {}) })
+                  }))
               ))
           }))
       ))

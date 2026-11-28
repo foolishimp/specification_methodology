@@ -32,10 +32,18 @@ export type Waits =
   | { readonly on: "ruling"; readonly vector: string; readonly question: string; readonly from: "kept" }
   | { readonly on: "answer"; readonly vector: string; readonly asset: string; readonly question?: string; readonly from: "ticket"; readonly when?: string }
   | { readonly on: "induction"; readonly from: "ticket" }
-  | { readonly on: "held up"; readonly vector: string; readonly checks: readonly string[]; readonly found?: string; readonly from: "log"; readonly when?: string }
+  /** Held up: the checks that said no and where what they found is kept; or, where the last working session left what was refused as it was, where the evaluation's findings or the ticket with the user's reason, and what the session printed, are kept (D263). */
+  | { readonly on: "held up"; readonly vector: string; readonly checks: readonly string[]; readonly found?: string; readonly asWas?: AsWasSeen; readonly from: "log"; readonly when?: string }
   | { readonly on: "work"; readonly vector: string; readonly from: "log"; readonly when?: string }
   | { readonly on: "merge"; readonly from: "log"; readonly when?: string }
   | { readonly on: "unknown" }
+
+/** What the log says of a run that stopped because the last working session left what was refused as it was (REQ-ALG-012, D263). */
+export interface AsWasSeen {
+  readonly findings?: string
+  readonly reason?: string
+  readonly printed?: string
+}
 
 export interface SessionSeen {
   readonly vector: string
@@ -62,8 +70,18 @@ export interface TicketRuns {
   readonly calls?: number
 }
 
+/** The last question a run asked on a ticket's vector, by the commit its delivery names, and whether the working session of that step left the nodes as they were (D263). */
+export interface AskedSeen {
+  readonly vector: string
+  readonly commit?: string
+  readonly asWas: boolean
+}
+
 /** The running result of one fold of the log. The pass over the log is the event log's reader (C10). */
-export type LogFold = Map<string, { last?: { ending: string; why: string; at?: string }; step?: { vector: string; failing: string[] }; sessions: SessionSeen[]; attempts: Record<string, number> }>
+export type LogFold = Map<string, { last?: { ending: string; why: string; at?: string; asWas?: AsWasSeen }; asked?: AskedSeen; step?: { vector: string; failing: string[] }; sessions: SessionSeen[]; attempts: Record<string, number> }>
+
+/** The result a `run ended` entry gives where the last working session left what was refused as it was, and a `user asked` entry where the working session of the step left the nodes as they were (REQ-FLOW-007, D263). */
+export const AS_IT_WAS = "left as it was"
 
 export function startOfLog(): LogFold {
   return new Map()
@@ -76,7 +94,15 @@ export const logStep: Step<LogFold, LogEntry> = (fold, entry) => {
   const runs = fold.get(ticket) ?? { sessions: [], attempts: {} }
   fold.set(ticket, runs)
   if (entry.event === "run ended" && entry.ending !== undefined) {
-    runs.last = { ending: entry.ending, why: entry.why ?? "", ...(entry.at === undefined ? {} : { at: entry.at }) }
+    const asWas: AsWasSeen | undefined = entry.result !== AS_IT_WAS ? undefined : {
+      ...(entry.findings === undefined ? {} : { findings: entry.findings }),
+      ...(entry.path === undefined ? {} : { reason: entry.path }),
+      ...(entry.printed === undefined ? {} : { printed: entry.printed })
+    }
+    runs.last = { ending: entry.ending, why: entry.why ?? "", ...(entry.at === undefined ? {} : { at: entry.at }), ...(asWas === undefined ? {} : { asWas }) }
+  } else if (entry.event === "user asked" && entry.vector !== undefined && entry.named === undefined) {
+    // The question on a vector's delivery, not the one on what changed while a session worked.
+    runs.asked = { vector: entry.vector, ...(entry.commit === undefined ? {} : { commit: entry.commit }), asWas: entry.result === AS_IT_WAS }
   } else if ((entry.event === "check run" || entry.event === "check passed" || entry.event === "check did not pass") && entry.vector !== undefined && entry.check !== undefined) {
     // The last step's vector, and the checks that did not say yes in it.
     if (runs.step?.vector !== entry.vector) runs.step = { vector: entry.vector, failing: [] }
@@ -214,6 +240,7 @@ function waitsOf(shows: TicketShows | undefined, runs: LogFold extends Map<strin
   const last = runs?.last
   const when = last?.at === undefined ? {} : { when: last.at }
   if (!logFound || step === undefined) return { on: "unknown" }
+  if (last?.ending === "stopped" && last.asWas !== undefined) return { on: "held up", vector: step.vector, checks: [], asWas: last.asWas, from: "log", ...when }
   if (last?.ending === "stopped") return { on: "held up", vector: step.vector, checks: step.failing, ...(foundOf === undefined ? {} : { found: foundOf(step.vector) }), from: "log", ...when }
   if (last?.ending === "done") return { on: "merge", from: "log", ...when }
   return { on: "work", vector: step.vector, from: "log", ...when }

@@ -468,7 +468,9 @@ A run ends in exactly one of four ways:
 1. the work is done: the ticket is merged into the branch it left, which the
    run names, with, inside a larger repository, each file outside the
    workspace's folder that the merge took in there (REQ-FLOW-008, step 2),
-   and that branch is what its specification says;
+   and that branch is what its specification says. Where the merge brought
+   no change of an asset to that branch (REQ-ALG-012), the words say that the
+   ticket's work changed no asset;
 2. it is waiting for the user's answer, or for the user's ruling on what
    changed while a session worked;
 3. it has stopped, and states the vector and the reason: a check that could
@@ -557,6 +559,8 @@ Acceptance:
   folder is on.
 - More files lie uncommitted in the folder than REQ-PARAM-001 lets a run
   name: the words name that many and say how many there are.
+- A ticket built to its end whose sessions change no asset: the words that
+  say it is done say that no asset changed.
 - Nothing lies uncommitted in the folder: the run says nothing of a commit
   of the user's change by hand.
 - A folder that was under no git and holds `.env` is set up, and a run is
@@ -574,8 +578,8 @@ From: product definition, "Build" and "Resume"; intent, guard rails 1 and 3
 and outcomes 1 and 4; the user, in tickets 261123-185201-a149,
 261124-001024-40f8, 261124-091541-a64b, 261124-190535-753f,
 261124-220448-c7ab, 261125-014851-46cb, 261125-043021-2fed,
-261125-083337-0fdf, 261125-212850-f248, 261126-021425-37e0 and
-261126-061423-47c0.
+261125-083337-0fdf, 261125-212850-f248, 261126-021425-37e0,
+261126-061423-47c0 and 261128-192335-897c.
 
 ### REQ-FLOW-004 A ticket
 
@@ -628,8 +632,7 @@ As the work goes on, the framework adds to the ticket, in its part
   vector that takes part is delivered, with the commit that holds it. A
   vector that declares a decision by the user is delivered when the user is
   asked; any other, when it closes. The checklist also shows each binding of
-  a session to a stretch, and its end (below), and where the work of a
-  vector began (REQ-FLOW-005, step 1).
+  a session to a stretch, and its end (below).
 - **The resolutions**: each yes or no of an evaluation or of the user, at the
   vector it was given at, with the commit that holds what it was given on. An
   evaluation's names where its verdict and its findings are. The user's no
@@ -663,13 +666,15 @@ when main is next taken in (REQ-FLOW-008):
 
 - **Put a ticket back.** The user moves it to the backlog. It waits like any
   other. Its branch stays and holds the work, and when it is pulled again the
-  work goes on from there, where the result of its last step is judged as an
-  asset that is already there (REQ-FLOW-005, step 1).
+  work goes on from there: each step starts as REQ-FLOW-005, step 1, says.
 - **Withdraw a ticket.** The user deletes its file. No run takes it. Its
   branch stays and holds the work, and nothing of it reaches main.
 - **Edit an active ticket.** Where the edit lies outside the framework's
-  part, the confirmation no longer stands: the ticket is inducted again. An
-  edit of the framework's part is read as it stands.
+  part, the confirmation no longer stands: the ticket is inducted again. Once
+  the user confirms it again, a no under the ticket still starts work at its
+  node, and each node already delivered under the ticket is judged again
+  before any session works on it (REQ-FLOW-005, step 1). An edit of the
+  framework's part is read as it stands.
 - **Say no at the confirmation, with a reason.** The ticket is inducted
   again, and the session's brief names the reason. Where a ticket cannot be
   inducted, the user edits it or withdraws it.
@@ -787,26 +792,44 @@ Acceptance:
   ticket or puts it back, with the folder on the branch the ticket left:
   nothing is asked on what changed, and the runs go on as `take_up` gives
   (REQ-ALG-010).
+- The user edits the words of an active ticket whose requirements the user
+  had accepted, and confirms the induction again: the next run asks the user
+  about the requirements as they stand, and starts no session first.
 
 From: product definition, "Ask" and the term "Ticket"; the user, in tickets
 261122-232152-1198, 261123-021212-4e94, 261123-100659-a0d5,
-261124-001024-40f8, 261124-091541-a64b, 261125-083337-0fdf and
-261125-212850-f248.
+261124-001024-40f8, 261124-091541-a64b, 261125-083337-0fdf,
+261125-212850-f248 and 261128-192335-897c.
 
 ### REQ-FLOW-005 A step
 
 One attempt at one vector.
 
-1. Where the ticket's confirmed term names the vector, the ticket holds no
-   resolution at it and its checklist shows none of its work begun or
-   delivered, the framework adds to the checklist that the vector's work
-   began, commits that, and starts the working session (step 2). Otherwise,
-   where the vector's asset is already there, `passes` is asked first, and
-   where the vector declares an evaluation whose verdict no longer stands, or
-   says that it cannot judge, it is made again (step 4). A working session follows only where a check says
-   no, a verdict says no, the user's answer says no, the ticket is `changed`,
-   or an asset is `changed` and the vector declares no evaluation. An answer
-   that is missing is not a lack: step 6 asks for it.
+1. One rule decides what the step does first. A gap is known at the vector
+   where:
+   - a node it writes is not there; or
+   - a check of a node it writes says no; or
+   - the last resolution under this ticket at a node it writes is a no, of an
+     evaluation or of the user, and that node itself is as the no was given
+     on; or
+   - the vector is of the ticket's confirmed term and nothing has been
+     delivered by it under the ticket: each node it writes is as main holds
+     it where the ticket's branch and main last met, and the ticket holds no
+     resolution at any of them that was given on the content as it is
+     (REQ-ALG-004).
+
+   Where a gap is known, the step starts with a working session (step 2).
+   Otherwise it starts with judgement: the checks, then the evaluation where
+   the vector declares one and no resolution of an evaluation stands for the
+   content as it is (step 4), then the user's question where the vector
+   declares a decision and no answer stands for it (step 6). A resolution
+   that is missing is no gap: the judgement gives it. The rule reads the
+   term, the resolutions the ticket holds, the content as it is and main's
+   content, and nothing else. It reads no line of the checklist, and a line
+   that the work of a vector began, which an earlier release wrote, is not
+   read. An inner vector of a vector of the confirmed term is of the term for
+   this rule. The first vector for a ticket, which writes no node, does first
+   what REQ-FLOW-004 says.
 2. A working session is started in the workspace's own folder, on the
    ticket's branch, with its `brief`.
    It is a new session, of the agent the settings file names for this vector.
@@ -827,8 +850,25 @@ One attempt at one vector.
    workspace's folder, changed, or committed on the ticket's branch or on
    main, while the session worked (REQ-FLOW-001), which, save main where a
    file of the folder differs there, does not hold the ticket.
-4. Where the vector declares an evaluation, its asset is there and every
-   check of the assets it writes says yes, it is made in a new session, of
+
+   Only delivered work is judged. Where a working session returns, `trespass`
+   returns no file, and the session has left every node the vector writes as
+   it was when the session started:
+   - where a node is not there, or a check says no, the step goes on as this
+     flow says below;
+   - otherwise, where the step started on a no (step 1), the no still holds:
+     no evaluation is made and the user is not asked again. The run ends as
+     stopped. It says that the session left what was refused as it was, and
+     names where the findings of the evaluation's no, or the ticket that
+     holds the user's reason, and what the session printed are kept. One
+     working session is made, not two;
+   - otherwise, where the step started because nothing had been delivered
+     under the ticket, the nodes are judged as they stand, and the evaluating
+     packet (REQ-ALG-007), or the user's question (REQ-FLOW-006), says that
+     the working session left them as they were.
+4. Where the vector declares an evaluation, its asset is there, every check
+   of the assets it writes says yes and no resolution of an evaluation stands
+   for the content as it is, it is made in a new session, of
    the agent the settings file names for it, with its `brief`. Its verdict says yes, no, or that it cannot judge, with why in
    its findings. When that session is over, the folder's branch is looked at
    and `trespass` asked, as in step 3. Where `trespass` returns any file, the
@@ -889,6 +929,9 @@ Laws:
   on it, starts no session on it and merges nothing: it reads no verdict, runs
   no check, does not commit what the step itself wrote and takes nothing of
   main into the ticket's branch.
+- Nothing is judged twice. An evaluation is made only where no resolution of
+  an evaluation stands for the content as it is; the user is asked only where
+  no answer of the user does.
 - Nothing passes from one session to the next except the workspace.
 - A session works in the workspace's own folder, reached by its URI, never in
   a copy of it or in a second folder. The framework sets no limit on how a
@@ -931,11 +974,35 @@ Acceptance:
   After the user puts the folder back on the ticket's branch, the next run
   waits for the user's ruling, naming those files as changed on main, and
   takes nothing of main in.
-- A working session writes nothing and prints what change it needs. No
-  evaluating session is started, and the run that stops names where what it
-  printed is kept.
+- A working session on an asset that is not there writes nothing and prints
+  what change it needs. No evaluating session is started, and the run that
+  stops names where what it printed is kept.
 - A requirement is changed by hand. The next run asks the user to accept it
   before any session rewrites it.
+- Under a ticket whose term is the design and then the code, the first
+  working session on the design fails, or its run is killed, having written
+  nothing: the next run starts a working session on the design, and no
+  evaluation is made before one returns.
+- The same, where the killed session had changed the design: the next run
+  starts no working session first, and judges the design as it stands.
+- Under that term, the working session on the design leaves the design as it
+  was: the evaluation is made, its packet says that the session left the
+  design as it was, and after its yes a working session is started on the
+  code.
+- An evaluation says no to the design, and the next working session leaves
+  the design as it was: no second evaluation is made, and the run ends as
+  stopped and says that the session left what was refused as it was.
+- The user says no to the requirements, and the next working session leaves
+  them as they were: one working session is made, and the run ends as
+  stopped; its words, and then `show`, say that the session left what was
+  refused as it was, name where the user's reason is kept, and name no
+  check.
+- A requirement is changed by hand while the requirements wait for the
+  user's answer: the next run asks the user to accept them as they stand,
+  and starts no session first.
+- On main with no ticket, the intent is changed by hand and accepted: the run
+  asks the user about the product definition as it stands before any session
+  works on it.
 - An evaluating session says it cannot judge. The run stops and names where
   its findings are. The next run makes the evaluation again.
 - A check of an asset the vector writes says no, and the asset is there. No
@@ -949,7 +1016,8 @@ From: product definition, the terms "Step", "Session" and "Evaluation", and
 "Change"; intent, guard rails 1, 2, 3 and 7; the user, in tickets
 261123-100659-a0d5, 261123-185201-a149, 261124-001024-40f8,
 261124-091541-a64b, 261124-190535-753f, 261124-220448-c7ab,
-261125-014851-46cb, 261125-043021-2fed and 261125-083337-0fdf.
+261125-014851-46cb, 261125-043021-2fed, 261125-083337-0fdf and
+261128-192335-897c.
 
 ### REQ-FLOW-006 A question and its answer
 
@@ -959,7 +1027,8 @@ From: product definition, the terms "Step", "Session" and "Evaluation", and
    since the content last accepted, as main holds it (REQ-ALG-007), it says
    how many of its lines changed and how many remain as they were, and it
    says that every other file is as it was; where main holds none of a node,
-   it says that the node is new. It is given in the run's ending, and `stands` gives what is
+   it says that the node is new. Where the working session of the step left
+   the nodes as they were (REQ-FLOW-005, step 3), it says so. It is given in the run's ending, and `stands` gives what is
    asked (REQ-ALG-012). No file holds it.
    The question on what changed while a session worked (REQ-ALG-008) names
    each file by its path in the workspace, and whether it was added, changed
@@ -1088,7 +1157,7 @@ purpose and guard rails 1, 2, 3 and 4; the user, in tickets 261120-9636,
 261123-021212-4e94, 261123-100659-a0d5, 261123-185201-a149,
 261124-001024-40f8, 261124-091541-a64b, 261124-190535-753f,
 261124-220448-c7ab, 261125-014851-46cb, 261125-083337-0fdf,
-261125-212850-f248 and 261126-061423-47c0.
+261125-212850-f248, 261126-061423-47c0 and 261128-192335-897c.
 
 ### REQ-FLOW-007 The event log
 
@@ -1300,7 +1369,7 @@ way takes the next ticket. Their work meets on main.
 1. Each time main is taken into a branch, `collides` is asked.
 2. Every vector that writes an asset it returns is open, because no verdict
    or answer was given on the merged content. The merged asset is judged
-   first, as any asset that is already there (REQ-FLOW-005, step 1): by its
+   first, as delivered work is (REQ-FLOW-005, step 1): by its
    checks, by its evaluation and, where the vector declares a decision, by the
    user. The brief of any session on it names both tickets, and where each
    side's content is in the history.

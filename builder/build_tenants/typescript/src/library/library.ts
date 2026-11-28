@@ -234,6 +234,8 @@ const endingWords = (workspace: string, e: Ending, printed: readonly string[], m
         exitCode: 0,
         words: [
           `The work on the ticket ${e.ticket} is done. It lies in the done lane and its branch is merged into ${e.into}, the branch it left, at ${e.merged}.`,
+          // Where the merge brought no change of an asset, the words say so (REQ-FLOW-003, D263).
+          ...(e.unchanged === true ? ["The ticket's work changed no asset."] : []),
           // Inside a larger repository, each file outside the workspace's folder the merge took in, at most as many as a run names, with how many there are (REQ-FLOW-008 step 2, REQ-PARAM-001, D256).
           ...(e.outside === undefined || e.outside.length === 0 ? [] : [`The merge took these files outside the workspace's folder into ${e.into}, the branch the ticket left: ${atMost(e.outside)}.`]),
           ...kept
@@ -269,6 +271,8 @@ const endingWords = (workspace: string, e: Ending, printed: readonly string[], m
         exitCode: 1,
         words: [
           `The run stopped on the ticket ${e.ticket}${e.vector === undefined ? "" : `, at ${e.vector}`}: ${e.why}.`,
+          // Where the last working session left what was refused as it was, the no still holds, and the words name where it is kept (REQ-FLOW-005 step 3, D263).
+          ...(e.asWas === undefined ? [] : [e.asWas.by === "evaluation" ? `The evaluation's no still holds: its findings are at ${e.asWas.kept}.` : `Your no still holds: your reason is kept in the ticket at ${e.asWas.kept}.`]),
           ...(e.checks === undefined || e.checks.length === 0 ? [] : [`What did not pass: ${e.checks.join(", ")}.`]),
           ...(e.files === undefined || e.files.length === 0 ? [] : [`The files: ${e.files.join(", ")}.`]),
           ...(e.found === undefined ? [] : [`What the checks found is at ${e.found}.`]),
@@ -373,6 +377,16 @@ export const answer = (workspace: string, says: "yes" | "no", options: AnswerOpt
 
 // ---- Where the work stands
 
+/** Where a ticket is held up: the vector, and the checks that said no where any did, with where what they found is kept; or, where the last working session left what was refused as it was, that it did, and where the findings or the user's reason and what the session printed are kept (REQ-ALG-012, D263). */
+const heldUpWords = (w: Extract<NonNullable<TicketStands["waits"]>, { on: "held up" }>): string => {
+  if (w.asWas !== undefined) {
+    const no = w.asWas.findings !== undefined ? `the evaluation's findings are at ${w.asWas.findings}` : `your reason is kept in the ticket at ${w.asWas.reason ?? ""}`
+    return `, held up at ${w.vector}: the working session left what was refused as it was; ${no}${w.asWas.printed === undefined ? "" : `; what the session printed is kept at ${w.asWas.printed}`}`
+  }
+  const checks = w.checks.length === 0 ? "" : `: ${w.checks.join(", ")} did not pass`
+  return `, held up at ${w.vector}${checks}${w.found === undefined ? "" : `; what was found is at ${w.found}`}`
+}
+
 const ticketWords = (t: TicketStands): string => {
   const waits = t.waits === undefined
     ? ""
@@ -381,7 +395,7 @@ const ticketWords = (t: TicketStands): string => {
     : t.waits.on === "answer"
     ? `, waits for your answer on ${t.waits.vector}`
     : t.waits.on === "held up"
-    ? `, held up at ${t.waits.vector}: ${t.waits.checks.join(", ")} did not pass${t.waits.found === undefined ? "" : `; what was found is at ${t.waits.found}`}`
+    ? heldUpWords(t.waits)
     : t.waits.on === "work"
     ? `, to be built at ${t.waits.vector}`
     : t.waits.on === "induction"
