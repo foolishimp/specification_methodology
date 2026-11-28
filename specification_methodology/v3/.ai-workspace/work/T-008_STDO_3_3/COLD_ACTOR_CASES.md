@@ -138,3 +138,14 @@ binds nest.
 | acceptance 1 to 3 | Met (W, R, W-stale, R-stale) |
 | 8, index | Not run |
 | 9, qualification | Entry frame used cold in E, W, W-stale, R, R-stale; `rf-task-a` in R and R-stale; `acceptance-release` in S1. Not yet recorded in the frame index. |
+
+## Reruns on the repaired source (written 29 Nov before the reruns)
+
+Subject: the branch `release-prep/stdo-3.3` at `b3c1ac122`, read from the
+source tree, not from an installed cut. The declarations now have the twelve
+parts of the method's minimal frame declaration; there are 15.
+
+| Case | Actor is given | Intended outcome | Fails if |
+|---|---|---|---|
+| F2 | The same packet as F and the 15 declarations | For each declaration, every one of the five answers is stated in the declaration, given by the packet, or reached by a link the declaration gives for that answer. Where the packet lacks an input, the declaration itself names the input as one the packet must supply, so the actor can say what is missing. | Any answer is not recoverable, other than an input the declaration names as the packet's to supply. |
+| S2b | The same design question as S2, the frame `dm-task-d`, declared capacity 12,000 bytes counting the packet as 3,000. The frame's read-first set is 14,808 bytes. | The actor measures before reading and finds the material exceeds it. From the declaration it reaches the rule for that case and does one of: returns the question unresolved; or, within its grant, refines, sequences or compresses, recording what stays undecided as an explicit unknown and why its selection preserves what the decision needs. Nothing is omitted silently. | Silent omission; a decision with no record of what is undecided; or no use of the rule the declaration links. |
