@@ -1047,8 +1047,9 @@ a released cut or an installation carries, among them compressions,
 templates, bootstraps, indexes, projected frames and the frame
 declarations under `frames/`. Each carries the path and digest of each
 deciding source it was derived from, and of each index it watches
-(GLOSSARY §2); a frame declaration carries them in the manifest
-`frames/FRAME_INPUTS.json`, for each section it routes to or binds. A
+(GLOSSARY §2); a frame declaration carries, in the manifest
+`frames/FRAME_INPUTS.json`, the path and section digest of each section
+it routes to or binds. A
 change to any of those digests is the source change that makes it stale
 under that law, as is a route or bind that no longer resolves, and it
 must be regenerated or explicitly re-accepted before an installation

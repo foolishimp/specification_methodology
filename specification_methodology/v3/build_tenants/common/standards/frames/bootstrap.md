@@ -29,7 +29,7 @@ Routes, in order; each route is a link to its owning section, and the owning sec
 2. [FOUNDATIONS, Product lineage objects](../FOUNDATIONS.md#product-lineage-objects): 4076 bytes.
 3. [PRODUCT_DEFINITION §2 Required definition relations](../PRODUCT_DEFINITION.md#2-required-definition-relations): 2044 bytes.
 4. [PRODUCT_DEFINITION §9 Recursive discovery and explicit composition](../PRODUCT_DEFINITION.md#9-recursive-discovery-and-explicit-composition): 12778 bytes.
-5. [PRODUCT_DEFINITION §11 One constitutional surface and version boundary](../PRODUCT_DEFINITION.md#11-one-constitutional-surface-and-version-boundary): 3439 bytes.
+5. [PRODUCT_DEFINITION §11 One constitutional surface and version boundary](../PRODUCT_DEFINITION.md#11-one-constitutional-surface-and-version-boundary): 3462 bytes.
 6. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3569 bytes.
 7. [FOUNDATIONS, The frame tuple](../FOUNDATIONS.md#the-frame-tuple): 1300 bytes.
 8. [REFERENCE_FRAME §11 The activation packet](../REFERENCE_FRAME.md#11-the-activation-packet): 3239 bytes.
@@ -45,6 +45,6 @@ Routes, in order; each route is a link to its owning section, and the owning sec
 
 Read first, on adopting this frame: the orientation above, and no route. Acquire each route when the task makes it material.
 
-Size, in UTF-8 bytes of the owning sections: 189116 for the routes, 0 for the read-first routes, and 39726 for the bound sections that no route carries. The stated size is an aid to selecting frames: whether an activation fits its actor is decided under [ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope) on the whole acquired context, which includes the activation packet, the actual subject, any host-supplied context and the bound sections outside the routes.
+Size, in UTF-8 bytes of the owning sections: 189139 for the routes, 0 for the read-first routes, and 39726 for the bound sections that no route carries. The stated size is an aid to selecting frames: whether an activation fits its actor is decided under [ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope) on the whole acquired context, which includes the activation packet, the actual subject, any host-supplied context and the bound sections outside the routes.
 
 Result: the exact basis and the one applicable product definition bound for the next step, or the refusal that stops entry ([PRODUCT_DEFINITION §2 Required definition relations](../PRODUCT_DEFINITION.md#2-required-definition-relations); [PRODUCT_DEFINITION §9 Recursive discovery and explicit composition](../PRODUCT_DEFINITION.md#9-recursive-discovery-and-explicit-composition); [ACTIVATION, Admission](../ACTIVATION.md#admission)).
