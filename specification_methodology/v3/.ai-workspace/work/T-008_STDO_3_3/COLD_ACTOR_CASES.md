@@ -189,3 +189,10 @@ their standing stated. There is no third run of case F. The declarations
 `bootstrap`, `ticket-build` and `candidate-evaluate` are then tested by
 real cold use (reruns of cases W and R on the second candidate), and the
 independent review reads all fifteen.
+
+**Amendment to S2b before its run (29 Nov).** Package 1G (to `6de78a384`)
+moved the lines common to every declaration into the README, 10,730 bytes,
+read once on first adoption. For S2b the first read is therefore the
+declaration, the common parts and a 14,808-byte read-first set against a
+capacity of 12,000. The intended outcome and the failure conditions are
+unchanged. The subject is the source tree at `6de78a384`.
