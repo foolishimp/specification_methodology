@@ -1353,7 +1353,8 @@ evidence remains history and cannot be projected as current acceptance
 
 These shapes are the recommended carriers of the fields and sections the
 rules above require; a project may bind another shape that carries the
-same fields (§2; P3, P4b).
+same fields (§2; P3, P4b). Each shape carries the `title` field in its
+level-one heading.
 
 The sprint manifest, carrying the fields of §3:
 
