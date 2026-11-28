@@ -35,7 +35,7 @@ Routes, in order, with sizes in bytes; each links its owning section, which deci
 6. [AXIOMATIC_CALCULUS, AC-018 Structural and semantic separation](../AXIOMATIC_CALCULUS.md#ac-018-structural-and-semantic-separation): 556.
 7. [AXIOMATIC_CALCULUS, AC-019 Valid model](../AXIOMATIC_CALCULUS.md#ac-019-valid-model): 904.
 8. [ACTIVATION, Effects](../ACTIVATION.md#effects): 3588.
-9. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39610; family-table rows 2, 9, 10, 11, 12 and 13 of 18.
+9. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39786; family-table rows 2, 9, 10, 11, 12 and 13 of 18.
 10. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6918.
 11. [AXIOMATIC_CALCULUS, Foundation to law](../AXIOMATIC_CALCULUS.md#foundation-to-law): 25785; family-table rows 9, 14 and 18 of 19.
 12. [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 30852; family-table rows 5, 6, 7, 8, 9 and 10 of 17.
@@ -43,7 +43,7 @@ Routes, in order, with sizes in bytes; each links its owning section, which deci
 14. [SPEC_METHOD, Foundation to law: chain, outcome and build-tenant binding](../SPEC_METHOD.md#foundation-to-law-chain-outcome-and-build-tenant-binding): 20531; family-table rows 11, 12 and 13 of 13.
 15. [SPEC_METHOD, Foundation to law: change management and ambiguity](../SPEC_METHOD.md#foundation-to-law-change-management-and-ambiguity): 18734; family-table rows 3, 5 and 7 of 10.
 16. [ACTIVATION, Intake](../ACTIVATION.md#intake): 1967.
-17. [ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope): 15507.
+17. [ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope): 15715.
 18. [REFERENCE_FRAME, RF-005 Exact basis and coordinates](../REFERENCE_FRAME.md#rf-005-exact-basis-and-coordinates): 833.
 19. [PRODUCT_DEFINITION §2 Required definition relations](../PRODUCT_DEFINITION.md#2-required-definition-relations): 2044.
 20. [PRODUCT_DEFINITION §7 Collective reference-frame basis](../PRODUCT_DEFINITION.md#7-collective-reference-frame-basis): 5266.
@@ -80,7 +80,7 @@ The exact subject, basis and evidence scope a result binds; apparent equality is
 
 ## Capability Envelope
 
-Size in UTF-8 bytes, each line counted once: 250124 for the routes, 15227 for the read-first routes, and 41695 for the bound sections that no route carries.
+Size in UTF-8 bytes, each line counted once: 250508 for the routes, 15227 for the read-first routes, and 41695 for the bound sections that no route carries.
 
 The size aids selection; fit is tested under [ACTIVATION §2](../ACTIVATION.md#2-context-construction-under-an-envelope) step 3 on the whole acquired context, host-supplied context included, against the capacity the packet states ([ACTIVATION, Intake](../ACTIVATION.md#intake)).
 

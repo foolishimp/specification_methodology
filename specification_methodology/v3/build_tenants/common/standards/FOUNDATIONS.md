@@ -731,6 +731,8 @@ diagram is notation; it is not law and is carried for falsification with
 
 ### Results
 
+#### Core values
+
 Every performed evaluation returns one value of the core result algebra,
 directly or as a refined value mapped into it (P5):
 
@@ -793,6 +795,8 @@ RF-012 as a law over frames and
 states AC-007 as a law over constraints; each uses this core and neither
 defines it again.
 
+#### Refinements
+
 Refinements. A member, profile or adopting Product that needs finer
 outcomes defines a refinement. The refinement names the question it
 answers and the predicate its mapping is for, and maps every refined value
@@ -816,6 +820,8 @@ refinements for admission, activation and steps are
 member, profile and adopting Product states its mapping where it defines
 its values.
 
+#### Availability, assessment and acceptance
+
 Availability, assessment and acceptance are separate results, each with its
 own predicate: that a step produced a candidate; that the candidate meets
 its declared criteria; and that the
@@ -825,6 +831,8 @@ fitness or acceptance, and acceptance is never inferred from a successful
 step (P6; [ACTIVATION §3](ACTIVATION.md#3-step-results-and-disposition),
 [EVALUATION §4](EVALUATION.md#4-review-results) and
 [§5](EVALUATION.md#5-acceptance)).
+
+#### Out of frame or indeterminate
 
 Out of frame or indeterminate. The boundary between these values is drawn
 on what the activated frame declares and on what the step did with it (P5,
@@ -868,6 +876,8 @@ the third names none:
   The evaluation's result and the step's stop state answer different
   questions, so the step's stop value never becomes the evaluation's
   result.
+
+#### Foundation to law for results and their combination
 
 Foundation to law for results and their combination (family F3). The
 table covers every rule of §4 and the result grounds of §2 Imports

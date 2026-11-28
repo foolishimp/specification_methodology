@@ -39,11 +39,11 @@ Routes, in order, with sizes in bytes; each links its owning section, which deci
 11. [AXIOMATIC_CALCULUS, AC-013 Transformation](../AXIOMATIC_CALCULUS.md#ac-013-transformation): 6793.
 12. [AXIOMATIC_CALCULUS, AC-014 Judgment separation](../AXIOMATIC_CALCULUS.md#ac-014-judgment-separation): 527.
 13. [AXIOMATIC_CALCULUS §5 Traversals and functor kinds](../AXIOMATIC_CALCULUS.md#5-traversals-and-functor-kinds): 10376.
-14. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39610; family-table rows 2, 9, 10, 11, 12, 13 and 14 of 18.
+14. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39786; family-table rows 2, 9, 10, 11, 12, 13 and 14 of 18.
 15. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6918.
 16. [AXIOMATIC_CALCULUS, Foundation to law](../AXIOMATIC_CALCULUS.md#foundation-to-law): 25785; family-table rows 3, 4, 5, 6, 7, 8, 9, 11, 12, 13 and 18 of 19.
 17. [ACTIVATION, Intake](../ACTIVATION.md#intake): 1967.
-18. [ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope): 15507.
+18. [ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope): 15715.
 19. [REFERENCE_FRAME, RF-005 Exact basis and coordinates](../REFERENCE_FRAME.md#rf-005-exact-basis-and-coordinates): 833.
 20. [PRODUCT_DEFINITION §2 Required definition relations](../PRODUCT_DEFINITION.md#2-required-definition-relations): 2044.
 21. [PRODUCT_DEFINITION §7 Collective reference-frame basis](../PRODUCT_DEFINITION.md#7-collective-reference-frame-basis): 5266.
@@ -83,7 +83,7 @@ An identity resolves one member under one type, context, owner, scope and basis,
 
 ## Capability Envelope
 
-Size in UTF-8 bytes, each line counted once: 151333 for the routes, 10536 for the read-first routes, and 41695 for the bound sections that no route carries.
+Size in UTF-8 bytes, each line counted once: 151717 for the routes, 10536 for the read-first routes, and 41695 for the bound sections that no route carries.
 
 The size aids selection; fit is tested under [ACTIVATION §2](../ACTIVATION.md#2-context-construction-under-an-envelope) step 3 on the whole acquired context, host-supplied context included, against the capacity the packet states ([ACTIVATION, Intake](../ACTIVATION.md#intake)).
 

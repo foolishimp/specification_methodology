@@ -40,11 +40,11 @@ Routes, in order, with sizes in bytes; each links its owning section, which deci
 12. [REFERENCE_FRAME §8 Workspace coverage](../REFERENCE_FRAME.md#8-workspace-coverage): 8216.
 13. [REFERENCE_FRAME §10 Discovery and revision](../REFERENCE_FRAME.md#10-discovery-and-revision): 4805.
 14. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5189.
-15. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39610; family-table rows 2, 9, 10, 11, 12 and 13 of 18.
+15. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39786; family-table rows 2, 9, 10, 11, 12 and 13 of 18.
 16. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6918.
 17. [REFERENCE_FRAME, Foundation to law](../REFERENCE_FRAME.md#foundation-to-law): 50429; family-table rows 6, 7, 8, 9, 10, 12, 13, 16, 17, 18, 20, 21, 22, 23, 24, 26, 33, 34, 35 and 36 of 36.
 18. [ACTIVATION, Intake](../ACTIVATION.md#intake): 1967.
-19. [ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope): 15507.
+19. [ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope): 15715.
 20. [PRODUCT_DEFINITION §2 Required definition relations](../PRODUCT_DEFINITION.md#2-required-definition-relations): 2044.
 21. [PRODUCT_DEFINITION §7 Collective reference-frame basis](../PRODUCT_DEFINITION.md#7-collective-reference-frame-basis): 5266.
 22. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970.
@@ -82,7 +82,7 @@ Coverage is evaluated against Coverage(W, G, B, E, S, T), and a change to any ma
 
 ## Capability Envelope
 
-Size in UTF-8 bytes, each line counted once: 184767 for the routes, 13021 for the read-first routes, and 41695 for the bound sections that no route carries.
+Size in UTF-8 bytes, each line counted once: 185151 for the routes, 13021 for the read-first routes, and 41695 for the bound sections that no route carries.
 
 The size aids selection; fit is tested under [ACTIVATION §2](../ACTIVATION.md#2-context-construction-under-an-envelope) step 3 on the whole acquired context, host-supplied context included, against the capacity the packet states ([ACTIVATION, Intake](../ACTIVATION.md#intake)).
 

@@ -29,7 +29,7 @@ Routes, in order, with sizes in bytes; each links its owning section, which deci
 1. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3569.
 2. [FOUNDATIONS, Imports between members](../FOUNDATIONS.md#imports-between-members): 3093.
 3. [FOUNDATIONS, Foundation to law](../FOUNDATIONS.md#foundation-to-law): 10559.
-4. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39610; family-table row 8 of 18.
+4. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39786; family-table row 8 of 18.
 5. [EVALUATION §3 Independent assessment](../EVALUATION.md#3-independent-assessment): 4472.
 6. [EVALUATION §4 Review results](../EVALUATION.md#4-review-results): 5138.
 7. [RELEASE §9 Successor baseline conservation (STDO-UP-015)](../RELEASE.md#9-successor-baseline-conservation-stdo-up-015): 7670.
@@ -38,7 +38,7 @@ Routes, in order, with sizes in bytes; each links its owning section, which deci
 10. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 20121; family-table rows 6 and 13 of 13.
 11. [RELEASE, Foundation to law: release and successor conservation](../RELEASE.md#foundation-to-law-release-and-successor-conservation): 22398; family-table rows 11 and 12 of 12.
 12. [ACTIVATION, Intake](../ACTIVATION.md#intake): 1967.
-13. [ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope): 15507.
+13. [ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope): 15715.
 14. [REFERENCE_FRAME, RF-005 Exact basis and coordinates](../REFERENCE_FRAME.md#rf-005-exact-basis-and-coordinates): 833.
 15. [PRODUCT_DEFINITION §2 Required definition relations](../PRODUCT_DEFINITION.md#2-required-definition-relations): 2044.
 16. [PRODUCT_DEFINITION §7 Collective reference-frame basis](../PRODUCT_DEFINITION.md#7-collective-reference-frame-basis): 5266.
@@ -77,7 +77,7 @@ The exact subject, basis and evidence scope a result binds; apparent equality is
 
 ## Capability Envelope
 
-Size in UTF-8 bytes, each line counted once: 227733 for the routes, 13652 for the read-first routes, and 42851 for the bound sections that no route carries.
+Size in UTF-8 bytes, each line counted once: 228117 for the routes, 13652 for the read-first routes, and 42851 for the bound sections that no route carries.
 
 The size aids selection; fit is tested under [ACTIVATION §2](../ACTIVATION.md#2-context-construction-under-an-envelope) step 3 on the whole acquired context, host-supplied context included, against the capacity the packet states ([ACTIVATION, Intake](../ACTIVATION.md#intake)).
 

@@ -31,7 +31,7 @@ Routes, in order, with sizes in bytes; each links its owning section, which deci
 1. [TICKETS, Ticket records](../TICKETS.md#ticket-records): 383.
 2. [TICKETS, Carrier selection](../TICKETS.md#carrier-selection): 5201.
 3. [ACTIVATION, Transitions](../ACTIVATION.md#transitions): 4680.
-4. [ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope): 15507.
+4. [ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope): 15715.
 5. [ACTIVATION, Construction availability](../ACTIVATION.md#construction-availability): 2888.
 6. [ACTIVATION, Effects](../ACTIVATION.md#effects): 3588.
 7. [ACTIVATION §5 Work state and restart](../ACTIVATION.md#5-work-state-and-restart): 19042.
@@ -41,7 +41,7 @@ Routes, in order, with sizes in bytes; each links its owning section, which deci
 11. [TICKETS, Recorded judgment and owner-ruling continuity](../TICKETS.md#recorded-judgment-and-owner-ruling-continuity): 5763.
 12. [TICKETS, Condition-based closure and reuse](../TICKETS.md#condition-based-closure-and-reuse): 2473.
 13. [TICKETS, One-truth state projection and drift refusal (UP-009)](../TICKETS.md#one-truth-state-projection-and-drift-refusal-up-009): 658.
-14. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39610; family-table rows 2, 7, 9, 10, 11, 12 and 13 of 18.
+14. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39786; family-table rows 2, 7, 9, 10, 11, 12 and 13 of 18.
 15. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6918.
 16. [TICKETS, Foundation to law: work carriers](../TICKETS.md#foundation-to-law-work-carriers): 21491; family-table rows 1, 2, 3, 8 and 9 of 11.
 17. [ACTIVATION, Intake](../ACTIVATION.md#intake): 1967.
@@ -84,7 +84,7 @@ The exact subject, basis and evidence scope a result binds; apparent equality is
 
 ## Capability Envelope
 
-Size in UTF-8 bytes, each line counted once: 158457 for the routes, 8766 for the read-first routes, and 41695 for the bound sections that no route carries.
+Size in UTF-8 bytes, each line counted once: 158841 for the routes, 8766 for the read-first routes, and 41695 for the bound sections that no route carries.
 
 The size aids selection; fit is tested under [ACTIVATION §2](../ACTIVATION.md#2-context-construction-under-an-envelope) step 3 on the whole acquired context, host-supplied context included, against the capacity the packet states ([ACTIVATION, Intake](../ACTIVATION.md#intake)).
 

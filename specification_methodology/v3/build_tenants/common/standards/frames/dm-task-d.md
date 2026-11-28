@@ -41,12 +41,12 @@ Routes, in order, with sizes in bytes; each links its owning section, which deci
 10. [DESIGN_MODULE, Gate and retrospective work](../DESIGN_MODULE.md#gate-and-retrospective-work): 4366, within route 8.
 11. [ACTIVATION, Disposition](../ACTIVATION.md#disposition): 2291.
 12. [SPEC_METHOD, Change classes](../SPEC_METHOD.md#change-classes): 2399.
-13. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39610; family-table rows 2, 9, 10, 11, 12, 13 and 17 of 18.
+13. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39786; family-table rows 2, 9, 10, 11, 12, 13 and 17 of 18.
 14. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6918.
 15. [DESIGN_MODULE, Foundation to law](../DESIGN_MODULE.md#foundation-to-law): 41543; family-table rows 5, 6, 7, 8, 10, 11, 13, 14, 22, 24 and 25 of 26.
 16. [SPEC_METHOD, Foundation to law: change management and ambiguity](../SPEC_METHOD.md#foundation-to-law-change-management-and-ambiguity): 18734; family-table rows 1, 3 and 5 of 10.
 17. [ACTIVATION, Intake](../ACTIVATION.md#intake): 1967.
-18. [ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope): 15507.
+18. [ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope): 15715.
 19. [REFERENCE_FRAME, RF-005 Exact basis and coordinates](../REFERENCE_FRAME.md#rf-005-exact-basis-and-coordinates): 833.
 20. [PRODUCT_DEFINITION §2 Required definition relations](../PRODUCT_DEFINITION.md#2-required-definition-relations): 2044.
 21. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3569.
@@ -87,7 +87,7 @@ The exact subject, basis and evidence scope a result binds; apparent equality is
 
 ## Capability Envelope
 
-Size in UTF-8 bytes, each line counted once: 218995 for the routes, 11389 for the read-first routes, and 41695 for the bound sections that no route carries.
+Size in UTF-8 bytes, each line counted once: 219379 for the routes, 11389 for the read-first routes, and 41695 for the bound sections that no route carries.
 
 The size aids selection; fit is tested under [ACTIVATION §2](../ACTIVATION.md#2-context-construction-under-an-envelope) step 3 on the whole acquired context, host-supplied context included, against the capacity the packet states ([ACTIVATION, Intake](../ACTIVATION.md#intake)).
 

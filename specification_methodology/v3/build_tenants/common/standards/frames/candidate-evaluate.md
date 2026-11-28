@@ -38,9 +38,9 @@ Routes, in order, with sizes in bytes; each links its owning section, which deci
 8. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5189.
 9. [EXECUTIVE_BASELINE, Selected 1–5 severity convention](../EXECUTIVE_BASELINE.md#selected-15-severity-convention): 2148.
 10. [FOUNDATIONS, Parallel derivation and mutual assurance](../FOUNDATIONS.md#parallel-derivation-and-mutual-assurance): 3281.
-11. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39610.
+11. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39786.
 12. [ACTIVATION, Intake](../ACTIVATION.md#intake): 1967.
-13. [ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope): 15507.
+13. [ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope): 15715.
 14. [REFERENCE_FRAME, RF-005 Exact basis and coordinates](../REFERENCE_FRAME.md#rf-005-exact-basis-and-coordinates): 833.
 15. [PRODUCT_DEFINITION §2 Required definition relations](../PRODUCT_DEFINITION.md#2-required-definition-relations): 2044.
 16. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3569.
@@ -80,7 +80,7 @@ The exact subject, basis and evidence scope a result binds; apparent equality is
 
 ## Capability Envelope
 
-Size in UTF-8 bytes, each line counted once: 103371 for the routes, 13780 for the read-first routes, and 38414 for the bound sections that no route carries.
+Size in UTF-8 bytes, each line counted once: 103755 for the routes, 13780 for the read-first routes, and 38414 for the bound sections that no route carries.
 
 The size aids selection; fit is tested under [ACTIVATION §2](../ACTIVATION.md#2-context-construction-under-an-envelope) step 3 on the whole acquired context, host-supplied context included, against the capacity the packet states ([ACTIVATION, Intake](../ACTIVATION.md#intake)).
 

@@ -52,8 +52,8 @@ Routes, in order, with sizes in bytes; each links its owning section, which deci
 10. [TICKETS, Ticket records](../TICKETS.md#ticket-records): 383.
 11. [TICKETS, Carrier selection](../TICKETS.md#carrier-selection): 5201.
 12. [ACTIVATION, Admission](../ACTIVATION.md#admission): 2354.
-13. [ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope): 15507.
-14. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39610.
+13. [ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope): 15715.
+14. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39786.
 15. [PRODUCT_DEFINITION, Foundation to law: binding a project to the method](../PRODUCT_DEFINITION.md#foundation-to-law-binding-a-project-to-the-method): 19759; family-table rows 1, 2, 7 and 9 of 10.
 16. [REFERENCE_FRAME, Foundation to law](../REFERENCE_FRAME.md#foundation-to-law): 50429; family-table rows 5, 7, 8, 9, 10, 11, 12, 18, 19, 20, 21, 33, 34, 35 and 36 of 36.
 17. [SPEC_METHOD, Foundation to law: chain, outcome and build-tenant binding](../SPEC_METHOD.md#foundation-to-law-chain-outcome-and-build-tenant-binding): 20531; family-table row 8 of 13.
@@ -95,7 +95,7 @@ The exact subject, basis and evidence scope a result binds; apparent equality is
 
 ## Capability Envelope
 
-Size in UTF-8 bytes, each line counted once: 209133 for the routes, 0 for the read-first routes, and 39726 for the bound sections that no route carries.
+Size in UTF-8 bytes, each line counted once: 209517 for the routes, 0 for the read-first routes, and 39726 for the bound sections that no route carries.
 
 The size aids selection; fit is tested under [ACTIVATION §2](../ACTIVATION.md#2-context-construction-under-an-envelope) step 3 on the whole acquired context, host-supplied context included, against the capacity the packet states ([ACTIVATION, Intake](../ACTIVATION.md#intake)).
 

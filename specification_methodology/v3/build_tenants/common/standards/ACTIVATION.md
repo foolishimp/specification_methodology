@@ -692,6 +692,8 @@ applicable; an operation grant covering the sequence does not lift it
 
 ## 2. Context construction under an envelope
 
+### Qualified-reference guidance
+
 Qualified-reference guidance. Under
 [AC-003](AXIOMATIC_CALCULUS.md#ac-003-reference-closure) and
 [AC-011](AXIOMATIC_CALCULUS.md#ac-011-projection), a reference can supply
@@ -712,6 +714,8 @@ evaluation has no assessment result; an undeclared required capability is
 a different condition. The [qualified-reference example](examples/DETERMINISTIC_CONTRACTS.md#qualified-references)
 applies the sufficiency law owned by
 [FOUNDATIONS §4](FOUNDATIONS.md#assertions-and-observation).
+
+### Construction steps
 
 Given a seed set Z (the subject, outcome and affected relations named in the
 intake), a relation family R (the dependency relations whose change can
@@ -794,6 +798,8 @@ the actor's envelope B:
    from the actor's materialised view is neither licence to read elsewhere
    nor evidence that it is absent.
 
+### Acquisition
+
 Acquisition. Acquisition is the read-only observation of the material a
 step needs (its frame, its subject and its declared inputs) within the
 inputs its intake permits it to acquire (§1 Intake). It is not an admission and not a further
@@ -834,6 +840,8 @@ support the step, and the outcome is `admission_refused(basis)` at
 admission or `activation_refusal(basis)` at activation. Coupled material that does not fit is handled under
 step 3 (P0, P6, P3).
 
+### Frame activation
+
 Activation. The actor or the assigning authority selects one frame or one
 declared active frame configuration capable of the evaluation. Activation
 binds each reusable frame declaration to the exact subject and basis and
@@ -847,10 +855,14 @@ and otherwise the `activation_refusal` whose cause holds
 outcomes of §3 Admission and activation. Work does not proceed through
 implied context (P0, P5).
 
+### Evaluation
+
 Evaluation. The evaluator applies the activated frame's declared
 invariants, evidence rules and result algebra. It distinguishes semantic
 law, observed evidence, inference and decision, and records every
 assumption whose failure could change the result (P6).
+
+### Standalone scope
 
 Standalone scope. A derived surface or projected frame decides standalone
 only the questions that its own source members own. It refuses to close a
@@ -861,6 +873,8 @@ members, and
 the question is decided from those members at their current digests or
 from a derived surface whose declared sources include every owner of it
 (P6, P1).
+
+### Prompt construction
 
 Prompt construction. A prompt is rendered contract over typed authority;
 it is not source law. Prompt text must project the current authority
@@ -880,6 +894,8 @@ specialisations are
 [UX §7](UX.md#7-carrier-binding) and
 [TICKETS §5](TICKETS.md#5-from-carrier-to-execution) and
 [§7](TICKETS.md#7-authority-judgment-closure-and-state) (P6).
+
+### Joined laws, purpose and material relation
 
 The operation that joins AC-010, AC-011 and RF-002, RF-003, RF-004,
 RF-014 and RF-017 into one procedure is stated here (P0); each of
@@ -1186,6 +1202,8 @@ appetite, an added choice; for this method the owner of the default
 policy is [SPEC_METHOD §5](SPEC_METHOD.md#5-ambiguity-governance-and-lifecycle),
 and this section states none. The outcome is recorded either way.
 
+### Hard stops
+
 Hard stops. Some conditions are not optional ambiguity decisions and
 remain hard stops regardless of risk appetite. Typical hard-stop classes
 include: a violated invariant or guarantee; an absent required authority
@@ -1197,6 +1215,8 @@ otherwise, as a stop of [§1 Transitions](#transitions), Stops. This
 section owns the hard stops;
 [SPEC_METHOD §5](SPEC_METHOD.md#5-ambiguity-governance-and-lifecycle)
 applies them to the method's chain of authority surfaces (P6, P5).
+
+### Reconfiguration
 
 Reconfiguration. An out_of_frame, invalid_basis, repeated indeterminate or
 incompatible result causes one of: supply the missing admissible evidence;

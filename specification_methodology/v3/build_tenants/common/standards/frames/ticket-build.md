@@ -42,14 +42,14 @@ Routes, in order, with sizes in bytes; each links its owning section, which deci
 12. [ACTIVATION, Intake](../ACTIVATION.md#intake): 1967.
 13. [ACTIVATION, Admission](../ACTIVATION.md#admission): 2354.
 14. [ACTIVATION, Roles and delegation](../ACTIVATION.md#roles-and-delegation): 4425.
-15. [ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope): 15507.
+15. [ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope): 15715.
 16. [ACTIVATION, Construction availability](../ACTIVATION.md#construction-availability): 2888.
 17. [ACTIVATION §5 Work state and restart](../ACTIVATION.md#5-work-state-and-restart): 19042.
 18. [ACTIVATION, The workspace and an actor's account](../ACTIVATION.md#the-workspace-and-an-actors-account): 3577, within route 17.
 19. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5189.
 20. [EVALUATION §3 Independent assessment](../EVALUATION.md#3-independent-assessment): 4472.
 21. [EXECUTIVE_BASELINE, Work result](../EXECUTIVE_BASELINE.md#work-result): 3234.
-22. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39610.
+22. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39786.
 23. [REFERENCE_FRAME, RF-005 Exact basis and coordinates](../REFERENCE_FRAME.md#rf-005-exact-basis-and-coordinates): 833.
 24. [PRODUCT_DEFINITION §2 Required definition relations](../PRODUCT_DEFINITION.md#2-required-definition-relations): 2044.
 25. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3569.
@@ -89,7 +89,7 @@ The exact subject, basis and evidence scope a result binds; apparent equality is
 
 ## Capability Envelope
 
-Size in UTF-8 bytes, each line counted once: 151394 for the routes, 13825 for the read-first routes, and 31963 for the bound sections that no route carries.
+Size in UTF-8 bytes, each line counted once: 151778 for the routes, 13825 for the read-first routes, and 31963 for the bound sections that no route carries.
 
 The size aids selection; fit is tested under [ACTIVATION §2](../ACTIVATION.md#2-context-construction-under-an-envelope) step 3 on the whole acquired context, host-supplied context included, against the capacity the packet states ([ACTIVATION, Intake](../ACTIVATION.md#intake)).
 

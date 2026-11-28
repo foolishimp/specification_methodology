@@ -31,7 +31,7 @@ Routes, in order, with sizes in bytes; each links its owning section, which deci
 2. [ACTIVATION, Intake](../ACTIVATION.md#intake): 1967.
 3. [ACTIVATION, Configuration](../ACTIVATION.md#configuration): 7208.
 4. [ACTIVATION, Roles and delegation](../ACTIVATION.md#roles-and-delegation): 4425.
-5. [ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope): 15507.
+5. [ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope): 15715.
 6. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5189.
 7. [ACTIVATION, Construction availability](../ACTIVATION.md#construction-availability): 2888.
 8. [ACTIVATION, Effects](../ACTIVATION.md#effects): 3588.
@@ -45,7 +45,7 @@ Routes, in order, with sizes in bytes; each links its owning section, which deci
 16. [EXECUTIVE_BASELINE, The executive configuration](../EXECUTIVE_BASELINE.md#the-executive-configuration): 4882.
 17. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3569.
 18. [FOUNDATIONS, Disjointness and independence](../FOUNDATIONS.md#disjointness-and-independence): 909.
-19. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39610; family-table rows 2, 7, 9, 10, 11, 12 and 13 of 18.
+19. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39786; family-table rows 2, 7, 9, 10, 11, 12 and 13 of 18.
 20. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6918.
 21. [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 30852; family-table rows 5, 6, 7, 8, 9, 10 and 15 of 17.
 22. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 20121; family-table rows 5 and 6 of 13.
@@ -86,7 +86,7 @@ The exact subject, basis and evidence scope a result binds; apparent equality is
 
 ## Capability Envelope
 
-Size in UTF-8 bytes, each line counted once: 271379 for the routes, 11790 for the read-first routes, and 41695 for the bound sections that no route carries.
+Size in UTF-8 bytes, each line counted once: 271763 for the routes, 11790 for the read-first routes, and 41695 for the bound sections that no route carries.
 
 The size aids selection; fit is tested under [ACTIVATION §2](../ACTIVATION.md#2-context-construction-under-an-envelope) step 3 on the whole acquired context, host-supplied context included, against the capacity the packet states ([ACTIVATION, Intake](../ACTIVATION.md#intake)).
 

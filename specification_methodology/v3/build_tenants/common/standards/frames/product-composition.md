@@ -27,9 +27,9 @@ Read first, acquire when material and named rows mean what the [README, Referenc
 Routes, in order, with sizes in bytes; each links its owning section, which decides:
 
 1. [PRODUCT_DEFINITION §9 Recursive discovery and explicit composition](../PRODUCT_DEFINITION.md#9-recursive-discovery-and-explicit-composition): 12778.
-2. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39610.
+2. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39786.
 3. [ACTIVATION, Intake](../ACTIVATION.md#intake): 1967.
-4. [ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope): 15507.
+4. [ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope): 15715.
 5. [REFERENCE_FRAME, RF-005 Exact basis and coordinates](../REFERENCE_FRAME.md#rf-005-exact-basis-and-coordinates): 833.
 6. [PRODUCT_DEFINITION §2 Required definition relations](../PRODUCT_DEFINITION.md#2-required-definition-relations): 2044.
 7. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3569.
@@ -71,7 +71,7 @@ The exact subject, basis and evidence scope a result binds; apparent equality is
 
 ## Capability Envelope
 
-Size in UTF-8 bytes, each line counted once: 104120 for the routes, 12778 for the read-first routes, and 20712 for the bound sections that no route carries.
+Size in UTF-8 bytes, each line counted once: 104504 for the routes, 12778 for the read-first routes, and 20712 for the bound sections that no route carries.
 
 The size aids selection; fit is tested under [ACTIVATION §2](../ACTIVATION.md#2-context-construction-under-an-envelope) step 3 on the whole acquired context, host-supplied context included, against the capacity the packet states ([ACTIVATION, Intake](../ACTIVATION.md#intake)).
 
