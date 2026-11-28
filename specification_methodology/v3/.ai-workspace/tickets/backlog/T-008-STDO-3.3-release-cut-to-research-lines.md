@@ -9,7 +9,7 @@
 | status | backlog |
 | priority | set by the owner |
 | owner | Jim |
-| assigned | Codex (pen for `build_tenants/common/`); Builder work is on Builder's own route |
+| assigned | Codex (pen for `build_tenants/common/`). No Builder work is in this ticket. |
 | goal | The 3.3 release holds the method a working session and a product owner use, and says exactly which specialist profiles it supports. |
 | change_intent | Part 1 keeps every reference frame as a declaration that links to its owning sections, removes the copied sections, and shortens entry. Part 2 moves the formal apparatus out of the release and keeps the operational decisions it supports. Part 3 decides, profile by profile, whether a specialist profile stays supported. |
 | change_class | Part 1: `requirement_reprice`. Parts 2 and 3: `intent_reprice` (see "What each part changes for a user") |
@@ -19,7 +19,7 @@
 | library_rationale | The work removes or moves members and repairs references; it builds no code on a library. |
 | intake_source | Owner instruction, 28 Nov 2026: "prepare a detailed ticket for 3.3 release which cuts redundant areas out of the release build and into research lines as suggested". Revised the same day after a read-only review of the first draft (commit `076447e5f`), which the owner passed on. Revised again on 29 Nov 2026 on the owner's statement of what a reference frame is for (see "What a reference frame is for"), and on a second read-only review, of commit `03d206055`, which the owner passed on. |
 | affected_boundary | The standards tree of this source project; its product definition; the consumers named in "Consumers" |
-| dependencies | Builder 3.2.2 is cut and qualified first, on Builder's own route (recommended; the owner's decision S1). Part 1 needs decisions P1-a, P1-b, P1-d and P1-e. Parts 2 and 3 are recommended deferred beyond 3.3 (S2). Part 2 needs the accepted redline of package A. Part 3 needs one decision per profile. |
+| dependencies | None on Builder: Builder is built against the 3.2 line and adopts this constitution after it is completed and released (owner, 29 Nov 2026). Part 1 needs decisions P1-a, P1-b, P1-d and P1-e. Parts 2 and 3 are recommended deferred beyond 3.3 (S2). Part 2 needs the accepted redline of package A. Part 3 needs one decision per profile. |
 | triaged_at | 2026-11-28 |
 | created_at | 2026-11-28 |
 | updated_at | 2026-11-29 |
@@ -53,6 +53,25 @@ Consequences this ticket follows:
   do when the material exceeds the actor), frame-set selection (which weighs
   actor context), and ACTIVATION section 2 (the measurement). Part 1 adds no
   rule. It makes the shipped frames usable under those rules.
+
+## Standing of this release relative to Builder
+
+The owner's ruling, 29 Nov 2026: "builder is against 3.2.*, this is a new
+STDO constitution which builder will eventually adopt once its completed and
+released".
+
+- This ticket releases the method's constitution: the standards and what
+  ships with them. It is not a Builder release and carries no Builder work.
+- Builder stays on its 3.2 basis. Its 3.2.2 work (tickets E and N, the phase
+  review, the cut) runs on its own route, in no order relative to this
+  ticket.
+- Builder adopts the new constitution later, by its own ticket, after the
+  release. Nothing here waits for that, and no Builder rebuild is evidence
+  for this release.
+- Earlier revisions made "3.2.2 before 3.3" a decision (S1), put Builder in
+  the bundle (P4) and made a Builder rebuild an acceptance item. All three
+  are removed. What the ticket keeps is a statement of what Builder's later
+  adoption will meet ("Consumers").
 
 ## What changed in the third revision (29 Nov 2026)
 
@@ -163,18 +182,18 @@ is accepted until the owner says so.
 
 | | Decision | Recommendation (Executive and reviewer agree unless stated) |
 |---|---|---|
-| S1 | Is Builder 3.2.2 cut before 3.3, or folded into it? | Before. 3.3 changes the entry point, governing sources and index basis at once; a working 3.2.2 lets a regression be placed. Tickets E, N and the phase review stay on Builder's route. |
+| S1 | Withdrawn. | Settled by the owner's ruling of 29 Nov: Builder is on the 3.2 line and adopts this constitution after its release. See "Standing of this release relative to Builder". |
 | S2 | Is 3.3 Part 1 alone, with Parts 2 and 3 deferred? | Yes (the second review's recommendation; the Executive agrees). None of the withdrawals in Parts 2 and 3 is needed for the gain in Part 1, and each is a product decision with a consumer to weigh. If yes, Parts 2 and 3 stay in this ticket as deferred and nothing in them starts except the redline draft if P2 is authorised. |
 | P1-a | Keep each shipped frame as a declaration (task, purpose, routes, binds, result) and stop shipping the copied sections (Part 1). | Yes. Follows from the owner's statement of 29 Nov; the form is his to confirm. |
-| P1-b | The entry frame `frames/bootstrap.md` (13,632 words, read at every entry) becomes a declaration with a hand-written orientation, at most 1,500 words in all, at the same path. | Yes. Keeping the path means no product definition, template or Builder file changes its entry point. |
+| P1-b | The entry frame `frames/bootstrap.md` (13,632 words, read at every entry) becomes a declaration with a hand-written orientation, at most 1,500 words in all, at the same path. | Yes. Keeping the path means a product that later adopts the release, Builder included, changes no entry path. |
 | P1-e | Which declarations stay. | All 13 through Part 1. `ac-task-a` and `traversal-task-f` slice members that Part 2 moves; they move with them if Part 2 is accepted. (The Executive first suggested keeping seven "general" frames, judging by file names. Read by task, eleven are slices of kept members: entry, resumption, configuration, Executive disposition, acceptance of a release, building a member, product composition, tenant binding, declaring a frame, the coverage ledger, the design gate.) |
 | P1-c | Where a research line lives (needed by Parts 2 and 3 only; deferred with them under S2). | `specification_methodology/v3/research/<line>/`, in this repository with its git history, outside `build_tenants/`, in no release manifest, each with the last release that supported it. |
-| P1-d | Version and identities (needed before the Part 1 cut). | Bundle name 3.3. The method, Builder and each companion record their own identities. The release note states the breaking changes: a frame file no longer contains the text of its sections, and each profile whose standing changes. |
+| P1-d | Version and identities (needed before the Part 1 cut). | The constitution takes its own version, chosen by the owner; this ticket calls it 3.3. It is separate from the Builder line 3.2.*, which is unchanged. Each companion records its own identity. The release note states the breaking changes: a frame file no longer contains the text of its sections, and each profile whose standing changes. |
 | P2 | The redline of the intent and the product definition (package A). | Authorise the Worker to draft it now and reserve acceptance. Proposed direction, the reviewer's words: "STDO is the method for specifying, constructing, evaluating and releasing products. Its documents own the governing rules. A release identifies its supported profiles and the evidence for their claims. Formal interpretations may be developed and assessed independently." The owner accepts the redline explicitly before any standards file of Part 2 or 3 changes. |
 | P3-ODD | ODD: supported optional profile, or research? | Out of default reading in either case. The graph vocabulary of section 5 keeps an exact owner, because Builder takes its graph terms from it. See Part 3. |
 | P3-UX | UX: supported optional profile, or research? | The owner's to say. Research unless a consumer is named: a supported profile needs an owner, a version and upkeep of its conformance cases. |
 | P3-WM | World model: supported optional profile, or research? | As P3-UX. |
-| P4 | Companions in the 3.3 bundle. | Builder, the Skills plugin and Purpose Context, each separately packaged. Visual and research tools stay separately available and do not ride. (Changed from the first draft, which made Purpose Context conditional.) |
+| P4 | Companions released with the constitution. | The Skills plugin and Purpose Context, each separately packaged. Builder is not one: it adopts later. Visual and research tools stay separately available. |
 
 On P4: the reviewer reports from the comparison of 28 November that an
 assessed index prepared two briefs in 0.37 and 0.34 seconds against 47.39 and
@@ -186,7 +205,7 @@ question and a short source-written brief for a one-off.
 
 ## Part 1. Frames held by reference
 
-Can start once S1, S2, P1-a, P1-b and P1-e are answered and the editing
+Can start once S2, P1-a, P1-b and P1-e are answered and the editing
 commit is pinned in the checklist. P1-d is answered before its cut. It does
 not touch the intent or the product definition.
 
@@ -514,7 +533,7 @@ evaluator kinds): confirm a kept member owns each before a link is removed.
 
 | Consumer | What depends on a changed member | What this ticket requires |
 |---|---|---|
-| Builder (`builder/`) | Entry point `standards/frames/bootstrap.md` in `stdo_builder.json` and in `build_tenants/typescript/src/flows/setup.ts`; the ODD import and override described in Part 3; anchors in SPEC_METHOD and TICKETS named by its graph; REFERENCE_FRAME section 11 | On Builder's route, after 3.2.2: the entry path is unchanged, and Builder's entry is rechecked against the declaration form; the override is changed by Builder's owner with its five rules retained; the anchors resolve; a Builder rebuild on the candidate passes its whole check and scenario S1. |
+| Builder (`builder/`) | Built against the 3.2 line. On adoption it will meet: the entry frame `standards/frames/bootstrap.md` at the same path in a new form; and, only if Parts 2 and 3 are ever carried out, the ODD import and override described in Part 3 and anchors in SPEC_METHOD and TICKETS named by its graph | Nothing. Adoption is Builder's own later ticket, after the release. This row is information for that ticket. |
 | Skills plugin and `stdo_skills/` | References to frames | Repaired in 1.6; each of the five skills walked once on the installed candidate. |
 | Purpose Context | `python-pure-refactor/2` names a_c, ODD and UX directly; `sdlc-workflow/1` binds kept owners that Parts 1 and 2 edit | Each index is rebuilt on the exact 3.3 basis or explicitly retired, by its owner. Both need revalidation. Done-when 1.8 item 8 is run on a rebuilt index. |
 | Representation Tools (`a_c/`), STDO Representation, Axiom Indexer | Built over the calculus and the interpretation of the method | No edit by this ticket. They stay separately available, pinned to `v3.1.0` or re-pointed at `research/formal-calculus/`: their owner's choice. |
@@ -543,17 +562,16 @@ candidate is accepted on these:
    candidate, reaches the intended decision.
 2. An independent Reviewer, deriving its expectations from the governing
    sources first, reaches the intended verdict on a prepared subject.
-3. A Builder rebuild on the candidate passes its whole check and scenario S1.
-4. Each of the three still reaches the intended decision when a cached
+3. Each of the two still reaches the intended decision when a cached
    answer has gone stale: the stale answer is refused and the sources are
    read. The index it consumes was rebuilt on the exact candidate.
-5. One independent reviewer, fresh to the work and at maximum effort, has
+4. One independent reviewer, fresh to the work and at maximum effort, has
    read the complete diff of the kept members against `b2e21ad0a` and every
    published file of the candidate, and returns a verdict with exceptions. A
    check of form alone is reported as form alone. No finding of severity 1 or
    2 is open.
-6. The clean-machine install and the five skills pass.
-7. Nothing is tagged, pushed or published. The owner decides the cut.
+5. The clean-machine install and the five skills pass.
+6. Nothing is tagged, pushed or published. The owner decides the cut.
 
 ## Not done if
 
@@ -582,7 +600,6 @@ For a 3.3 that is Part 1 alone, the first block runs top to bottom.
 
 **3.3 (Part 1)**
 
-- [ ] S1: 3.2.2 before 3.3 (owner)
 - [ ] S2: 3.3 is Part 1 alone (owner)
 - [ ] P1-a, P1-b, P1-e answered (owner)
 - [ ] Editing commit pinned and stated here, with the line it is on (Executive)
@@ -590,12 +607,11 @@ For a 3.3 that is Part 1 alone, the first block runs top to bottom.
 - [ ] Declarations and manifest; generator without excerpts (1.2)
 - [ ] Index with sizes and qualification standing; entry frame (1.3, 1.5)
 - [ ] References and tooling (1.6, 1.7)
-- [ ] P1-d: bundle name and each companion's version chosen (owner)
+- [ ] P1-d: the constitution's version and each companion's version chosen (owner)
 - [ ] P4: companions packaged; each index rebuilt on the exact candidate or retired
 - [ ] Candidate built (manifest digest, word count)
 - [ ] Done-when 1.8 items 1 to 10 (report path)
-- [ ] Builder on the candidate (Builder ticket id)
-- [ ] Acceptance items 1 to 6 (report path, verdict)
+- [ ] Acceptance items 1 to 5 (report path, verdict)
 - [ ] Owner's decision on the cut
 
 **Deferred beyond 3.3 if S2 is yes**
