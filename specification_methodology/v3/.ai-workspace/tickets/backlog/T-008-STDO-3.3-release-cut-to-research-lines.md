@@ -1,9 +1,9 @@
-# T-008 STDO 3.3: a smaller core, a short entry route, and a decision on each specialist promise
+# T-008 STDO 3.3: a smaller core, frames held by reference, and a decision on each specialist promise
 
 | Field | Value |
 |---|---|
 | id | T-008 |
-| title | STDO 3.3: a smaller core, a short entry route, and a decision on each specialist promise |
+| title | STDO 3.3: a smaller core, frames held by reference, and a decision on each specialist promise |
 | type | feature |
 | ticket_category | implementation_migration |
 | status | backlog |
@@ -11,24 +11,68 @@
 | owner | Jim |
 | assigned | Codex (pen for `build_tenants/common/`); Builder work is on Builder's own route |
 | goal | The 3.3 release holds the method a working session and a product owner use, and says exactly which specialist profiles it supports. |
-| change_intent | Part 1 removes duplicated reading material and shortens entry. Part 2 moves the formal apparatus out of the release and keeps the operational decisions it supports. Part 3 decides, profile by profile, whether a specialist profile stays supported. |
+| change_intent | Part 1 keeps every reference frame as a declaration that links to its owning sections, removes the copied sections, and shortens entry. Part 2 moves the formal apparatus out of the release and keeps the operational decisions it supports. Part 3 decides, profile by profile, whether a specialist profile stays supported. |
 | change_class | Part 1: `requirement_reprice`. Parts 2 and 3: `intent_reprice` (see "What each part changes for a user") |
 | re_entry_point | Part 1: this source project's requirements, then the standards. Parts 2 and 3: `specification/INTENT.md`, then `specification/PRODUCT.md`, then requirements, then the standards |
 | migration_strategy | move, repair every consumer, then cut; no compatibility copies in the release |
 | library_usage | none |
 | library_rationale | The work removes or moves members and repairs references; it builds no code on a library. |
-| intake_source | Owner instruction, 28 Nov 2026: "prepare a detailed ticket for 3.3 release which cuts redundant areas out of the release build and into research lines as suggested". Revised the same day after a read-only review of the first draft (commit `076447e5f`), which the owner passed on. |
+| intake_source | Owner instruction, 28 Nov 2026: "prepare a detailed ticket for 3.3 release which cuts redundant areas out of the release build and into research lines as suggested". Revised the same day after a read-only review of the first draft (commit `076447e5f`), which the owner passed on. Revised again on 29 Nov 2026 on the owner's statement of what a reference frame is for (see "What a reference frame is for"). |
 | affected_boundary | The standards tree of this source project; its product definition; the consumers named in "Consumers" |
-| dependencies | Builder 3.2.2 is cut and qualified first, on Builder's own route (recommended; the owner's decision S1). Part 1 needs decisions P1-a to P1-c. Part 2 needs the accepted redline of package A. Part 3 needs one decision per profile. |
+| dependencies | Builder 3.2.2 is cut and qualified first, on Builder's own route (recommended; the owner's decision S1). Part 1 needs decisions P1-a, P1-b and P1-e. Part 2 needs the accepted redline of package A. Part 3 needs one decision per profile. |
 | triaged_at | 2026-11-28 |
 | created_at | 2026-11-28 |
-| updated_at | 2026-11-28 |
+| updated_at | 2026-11-29 |
 
 Paths are relative to `specification_methodology/v3/` unless they start with a
 product folder of the repository. "The standards" means
 `build_tenants/common/standards/`.
 
-## What changed in this revision
+## What a reference frame is for
+
+The owner's statement, 29 Nov 2026: the primary purpose is "to have something
+more flexible than a role", inspired from physics, "to give a slice of the
+relevant variables needed to measure that view". It manages the two key
+constraints of an LLM and of a human: operating context and attention. A
+Worker, Executive or Reviewer adopts a set of reference frames based on its
+capacity.
+
+Consequences this ticket follows:
+
+- The two constraints do not go away as models improve. A more capable actor
+  adopts more frames, or wider ones. The frame stays core at any capability.
+- A shipped frame has two layers. The **slice** is its task, its ordered
+  routes to owning sections, the obligations it binds and the result it
+  returns. The **materialisation** is those sections copied byte for byte.
+  Only the materialisation is redundant: it fixes the slice's size, it
+  overlaps with every other frame, and it must be regenerated when an owner
+  changes.
+- The standards already own the capacity rules: REFERENCE_FRAME RF-002
+  (a frame fits the actor's declared capability), RF-010 (several frames
+  need no composition unless the evaluation combines them), RF-014 (what to
+  do when the material exceeds the actor), frame-set selection (which weighs
+  actor context), and ACTIVATION section 2 (the measurement). Part 1 adds no
+  rule. It makes the shipped frames usable under those rules.
+
+## What changed in the second revision (29 Nov 2026)
+
+The revision of 28 Nov removed the 13 shipped frames outright and replaced
+the entry frame with a separate page. That removed the slices along with the
+copies. Now:
+
+- Every shipped frame stays, as a declaration that links to its owners and
+  copies nothing.
+- The entry point stays at `frames/bootstrap.md`, as the entry frame in the
+  same form with a short hand-written orientation. No consumer's entry path
+  changes.
+- Each declaration states the measured size of the sections it routes to, so
+  an actor or an Executive can choose frames to fit a capacity before
+  reading.
+- Part 1 creates no research line. The copied sections are generated from
+  the owners and from the manifest; nothing is lost by no longer generating
+  them, and git keeps the old files.
+
+## What changed in the first revision (28 Nov 2026)
 
 The first draft treated three decisions as one. The review separated them, and
 this revision follows it:
@@ -78,13 +122,13 @@ Corrected from the first draft:
 
 | Part | Leaves the release | Words | What a user gains | What a user gives up |
 |---|---|---|---|---|
-| 1 | The 13 verbatim frames, their manifest and their tooling. The entry point becomes a short page. | 173,168 (38 % of the release) | A short entry route; no copied sections to regenerate or find stale | Ready-made reading selections for twelve named tasks. Reference-frame declarations, activation packets, covered-index reuse and the glossary all stay. |
+| 1 | The copied sections inside the 13 shipped frames. Each frame stays as a declaration. | About 160,000 of the frames' 173,168 (an estimate; the return reports the figure) | Frames an actor can adopt singly or several at once to fit its capacity; a short entry; no copied sections to regenerate or find stale | The text of a frame in one file. An actor follows the routes, or an index materialises them on demand. The claim that each copied frame was qualified as sufficient is not carried over unless rerun (1.8 item 7). |
 | 2 | AXIOMATIC_CALCULUS, TRAVERSAL_OCCURRENCE, the deterministic-contracts example | 27,715 | A method release can be understood and qualified without a formal interpretation delivered beside it | The release's commitment to a recoverable formal account, and the specialised model of traversal history and effects. The operational decisions they support stay (package C). |
 | 3 | Per decision: ODD, UX, WORLD_MODEL | 28,516 in total | Ordinary projects do not carry a graph-runtime, interface or world-model discipline | Whatever each profile's supported claim gave: see Part 3 |
 
 These are words distributed, not words a Worker loads. No measurement here
 shows that removing them shortens a piece of work. Part 1 is justified by
-duplication and by the entry route; Parts 2 and 3 by what the release should
+duplication, by fit to capacity and by the entry route; Parts 2 and 3 by what the release should
 promise.
 
 ## Decisions
@@ -95,10 +139,11 @@ is accepted until the owner says so.
 | | Decision | Recommendation (Executive and reviewer agree unless stated) |
 |---|---|---|
 | S1 | Is Builder 3.2.2 cut before 3.3, or folded into it? | Before. 3.3 changes the entry point, governing sources and index basis at once; a working 3.2.2 lets a regression be placed. Tickets E, N and the phase review stay on Builder's route. |
-| P1-a | Remove the verbatim frames from the release (Part 1). | Yes. |
-| P1-b | Replace `frames/bootstrap.md` (13,632 words, read at every entry) with a hand-written `BOOTSTRAP.md` of at most 1,500 words. | Yes. |
-| P1-c | Where a research line lives. | `specification_methodology/v3/research/<line>/`, in this repository with its git history, outside `build_tenants/`, in no release manifest, each with the last release that supported it. |
-| P1-d | Version and identities. | Bundle name 3.3. The method, Builder and each companion record their own identities. The release note states the breaking changes: the entry point, and each profile whose standing changes. |
+| P1-a | Keep each shipped frame as a declaration (task, purpose, routes, binds, result) and stop shipping the copied sections (Part 1). | Yes. Follows from the owner's statement of 29 Nov; the form is his to confirm. |
+| P1-b | The entry frame `frames/bootstrap.md` (13,632 words, read at every entry) becomes a declaration with a hand-written orientation, at most 1,500 words in all, at the same path. | Yes. Keeping the path means no product definition, template or Builder file changes its entry point. |
+| P1-e | Which declarations stay. | All 13 through Part 1. `ac-task-a` and `traversal-task-f` slice members that Part 2 moves; they move with them if Part 2 is accepted. (The Executive first suggested keeping seven "general" frames, judging by file names. Read by task, eleven are slices of kept members: entry, resumption, configuration, Executive disposition, acceptance of a release, building a member, product composition, tenant binding, declaring a frame, the coverage ledger, the design gate.) |
+| P1-c | Where a research line lives (needed by Parts 2 and 3, not by Part 1). | `specification_methodology/v3/research/<line>/`, in this repository with its git history, outside `build_tenants/`, in no release manifest, each with the last release that supported it. |
+| P1-d | Version and identities. | Bundle name 3.3. The method, Builder and each companion record their own identities. The release note states the breaking changes: a frame file no longer contains the text of its sections, and each profile whose standing changes. |
 | P2 | The redline of the intent and the product definition (package A). | Authorise the Worker to draft it now. Proposed direction, the reviewer's words: "STDO is the method for specifying, constructing, evaluating and releasing products. Its documents own the governing rules. A release identifies its supported profiles and the evidence for their claims. Formal interpretations may be developed and assessed independently." The owner accepts the redline explicitly before any standards file of Part 2 or 3 changes. |
 | P3-ODD | ODD: supported optional profile, or research? | Out of default reading in either case. The graph vocabulary of section 5 keeps an exact owner, because Builder takes its graph terms from it. See Part 3. |
 | P3-UX | UX: supported optional profile, or research? | The owner's to say. Research unless a consumer is named: a supported profile needs an owner, a version and upkeep of its conformance cases. |
@@ -113,96 +158,151 @@ of the index not measured. The Executive has not reproduced those figures.
 Read as reported, they support reuse of an assessed index for a recurring
 question and a short source-written brief for a one-off.
 
-## Part 1. Duplicated reading material and the entry route
+## Part 1. Frames held by reference
 
-Can start once S1, P1-a, P1-b and P1-c are answered. It does not touch the
+Can start once S1, P1-a, P1-b and P1-e are answered. It does not touch the
 intent or the product definition.
 
 ### 1.1 Requirements
 
 Change the requirements of this source project that oblige the release to
-carry verbatim frames (`COMPLETE_RELEASE.md`, `INSTALLED_DOCUMENTATION.md`,
-`INSTALLED_TOOLING.md`, and any other found by
-`grep -rn 'frames' specification/requirements`). Add one requirement that
-states the release's member set as a closed list.
+carry verbatim frames: SDLC-08 in `SDLC_DEFAULTS.md` ("affected verbatim
+frames reproduce from current..."), and any other found by
+`grep -rn 'frames' specification/requirements` (`COMPLETE_RELEASE.md`,
+`REVIEW_FLOW.md`, `PRINCIPLES.md`, `README.md` mention frames). The
+obligation becomes: a shipped frame is a declaration whose every route
+resolves to an owning section of the same release, and which copies none.
 
-### 1.2 Move the frames
+### 1.2 The declaration
 
-1. Create `research/context-surfaces/`. Move `frames/` (13 frames and
-   `FRAME_INPUTS.json`) there with `git mv`.
-2. Move with them every script that only builds or checks frames. Find them
-   with `grep -rln FRAME_INPUTS --include='*.py' .` outside `.ai-workspace/`.
-3. Write the line's `README.md`, at most 200 words: what it holds; that it is
-   research, decides nothing and is in no release; the last release that
-   carried it (`v3.1.0`); the condition under which it could return (a named
-   consumer and the owner's acceptance).
+One file per frame under `frames/`, at its present path and name. It holds:
 
-### 1.3 What stays, stated so it is not removed by mistake
+| Part | Content |
+|---|---|
+| Task | The evaluation the frame serves, as now |
+| Purpose | What the slice covers, as now |
+| Binds | Each obligation in a sentence, with a link to its owning section, as now |
+| Routes | The ordered links to owning sections, as now. A route that selects rows of a family table names the rows. |
+| Read first, acquire when material | Which routes an actor reads on adopting the frame, and which it acquires only when the task makes them material |
+| Size | The measured size of the routed sections, in total and for the read-first set, in the unit ACTIVATION section 2 measures |
+| Result | The result the evaluation returns, by link to its owner |
 
-- REFERENCE_FRAME: the frame as a declared object, the frame set, the
-  activation packet.
+Rules:
+
+1. A declaration copies no section and states no rule. The owning section
+   decides.
+2. `FRAME_INPUTS.json` stays the one source of each declaration's routes,
+   binds, sizes and section digests. The page is generated from it. Digests
+   live in the manifest, not in the page's prose.
+3. The generator loses its excerpt mode. The 160,000-byte limit on a copied
+   frame goes with it; the manifest's other limits stay where they still
+   apply.
+4. The standing boilerplate that explains excerpts is removed from each
+   page. What remains of it is one sentence: the routes are links, and the
+   owner decides.
+5. No declaration is expected to exceed 1,000 words. The return reports each.
+
+### 1.3 Adoption by capacity
+
+No new rule. The work is to make the existing rules usable:
+
+- The frames table in the standards' `README.md` becomes the index an actor
+  or an Executive selects from: frame, task in one line, size of the
+  read-first set, total size.
+- The entry frame says in one sentence, with links to RF-002, RF-014 and
+  ACTIVATION section 2, that an actor adopts the frames its capacity fits,
+  that an Executive may give a Worker one frame or several, and that
+  material which exceeds the actor is handled by RF-014's remedies and never
+  by silent omission.
+- An index (Purpose Context) may materialise a declaration's routed sections
+  for a recurring question. That is a derived surface under the acquisition
+  rule and owns nothing.
+
+### 1.4 What stays, stated so it is not removed by mistake
+
+- REFERENCE_FRAME, whole: the frame as a declared object, the laws, the
+  frame set and its selection, the activation packet.
 - ACTIVATION section 2, Acquisition, with its rule unchanged: an actor uses a
   current derived surface where one covers the question, and acquires the
   deciding owner sections where coverage is missing, stale or insufficient.
-  Edit only the two examples it gives of such a surface: remove "the verbatim
-  frames in `frames/`"; treat the surface projected from an a_c
-  interpretation under Part 2. A covered index remains a derived surface
-  under this rule.
+  Edit only its example "the verbatim frames in `frames/`": a shipped frame
+  is now a declaration, which routes to owners and is not a derived copy of
+  them. Treat the surface projected from an a_c interpretation under Part 2.
 - The subsection that owns when a derived surface is current and when it is
   stale.
 - GLOSSARY, whole.
 
-### 1.4 The entry point
+### 1.5 The entry frame
 
-Write `BOOTSTRAP.md`: what the method is; how to resolve the basis and the
-one applicable product definition; the result values by name; links to the
-owning sections. It copies no section and states no rule. Put it in the
-README's documents table, in `templates/AGENTS_TEMPLATE.md` and
-`templates/CLAUDE_TEMPLATE.md` (each kept minimal), and in
-`templates/PRODUCT_DEFINITION_TEMPLATE.json` in place of the bootstrap frame.
+`frames/bootstrap.md` keeps its path. Its form is the declaration of 1.2
+with a hand-written orientation above the routes: what the method is in a
+paragraph; how to resolve the basis and the one applicable product
+definition; the result values by name; the sentence of 1.3; how to choose
+the next frame from the index. At most 1,500 words in all. The orientation
+is enough to resolve the basis and the product definition and to choose the
+next frame; every route is acquired when the task makes it material. The
+orientation states no rule: each sentence links to the owner that does.
 
-### 1.5 References to the frames
+`templates/AGENTS_TEMPLATE.md`, `templates/CLAUDE_TEMPLATE.md` and
+`templates/PRODUCT_DEFINITION_TEMPLATE.json` keep their entry path. Confirm
+each still reads correctly against the new form.
 
-- `README.md`: 13 links. Remove the frames table and the paragraph on frames
-  under "Library and installed basis"; rewrite the last row of the routes
-  table ("acquire what a task needs") to state the acquisition rule without
-  the frames. Put the SDLC defaults first among the routes.
-- `PRODUCT_DEFINITION.md` section 11: the rule on a stale frame becomes the
-  rule on a stale derived surface, or points at ACTIVATION's, whichever
-  leaves one owner. Section 12 points at `BOOTSTRAP.md`.
+### 1.6 References to the frames
+
+- `README.md`: the frames table becomes the index of 1.3. Rewrite the
+  paragraph on frames under "Library and installed basis" and the last row
+  of the routes table ("acquire what a task needs") to describe declarations
+  and adoption by capacity. Put the SDLC defaults first among the routes.
+- `PRODUCT_DEFINITION.md` section 11: the rule on a stale frame is reread. A
+  declaration goes stale when a route no longer resolves or a routed
+  section's digest differs from the manifest's; state that, or point at the
+  one owner that does.
 - The five skills and `plugins/spec/references/REFRESH.md`,
   `PRODUCT_BASIS.md`, `GETTING_STARTED.md`: an instruction to read a frame
-  becomes an instruction to follow the acquisition rule from `BOOTSTRAP.md`.
-- `schemas/product-definition.schema.json`: confirm it requires no path under
-  `frames/`. A needed schema change is listed in the return.
+  becomes an instruction to adopt it, which means reading its read-first
+  routes and acquiring the rest when material.
+- `schemas/product-definition.schema.json`: no change expected, since the
+  entry path is unchanged. Confirm.
 
-### 1.6 Release tooling
+### 1.7 Release tooling
 
-1. Remove the frames from the release manifest, the documentation build, the
-   installed tooling and the root source check
-   (`scripts/check_development_source.py`).
+1. The documentation build, the installed tooling and the root source check
+   (`scripts/check_development_source.py`) are changed from "each frame
+   reproduces byte for byte from its owners" to "each route and bind of each
+   declaration resolves, and each recorded digest and size matches the
+   owner".
 2. Add one check to the release build, run on every cut: every relative link
    and anchor in the release resolves inside the release, and no manifest
    path lies under `research/`.
 
-### 1.7 Done when (Part 1)
+### 1.8 Done when (Part 1)
 
-1. The candidate's manifest lists no file under `frames/` or `research/`, and
-   every link and anchor in it resolves inside it.
-2. `research/context-surfaces/` holds the frames with their history
-   (`git log --follow` reaches commits before the move).
-3. The acquisition rule's meaning is unchanged: the diff of ACTIVATION
-   section 2 against `b2e21ad0a` shows only the removed example.
-4. **First entry into an unknown project:** a cold session, given only a new
+1. No file under `frames/` contains a copied section. Every route and bind
+   resolves inside the candidate. The index in `README.md` lists every
+   declaration with its sizes.
+2. The acquisition rule's meaning is unchanged: the diff of ACTIVATION
+   section 2 against `b2e21ad0a` shows only the edited example.
+3. **First entry into an unknown project:** a cold session, given only a new
    product's `AGENTS.md`, reaches the product definition, the basis and the
-   owning section for its task, through `BOOTSTRAP.md`.
+   owning section for its task, through the entry frame.
+4. **Adoption by capacity, two cases.** The same task is given once to an
+   actor with a large declared capacity, which adopts several frames at
+   once, and once to an actor with a small one, which is given one frame and
+   the read-first set only. Both reach the intended decision. The small
+   actor's case includes material that exceeds it, and it returns under
+   RF-014 instead of omitting.
 5. **Dispatch of a cold Worker to a known task:** a Worker given a packet
-   that names its source or test reaches it without repeating general
-   discovery. Its first task-specific read is recorded.
+   that names its frame and its source or test reaches it without repeating
+   general discovery. Its first task-specific read is recorded.
 6. **Covered context still serves, and still refuses:** on the installed
    candidate, one covered query is answered from an index rebuilt on the
    exact 3.3 basis, and one changed query is refused.
-7. The return reports the candidate's word count against 456,324.
+7. **Qualification is stated honestly.** The entry frame and two others
+   chosen by the Reviewer are used cold on their own tasks under EVALUATION
+   section 7. For every other declaration the return says its qualification
+   was not rerun in the new form.
+8. The return reports the candidate's word count against 456,324, and the
+   word count of each declaration.
 
 ## Part 2. The formal apparatus
 
@@ -235,9 +335,13 @@ and `PREDECESSOR_CLAIMS.md` lose each obligation that names a moved member.
 
 `AXIOMATIC_CALCULUS.md`, `TRAVERSAL_OCCURRENCE.md`,
 `examples/DETERMINISTIC_CONTRACTS.md` and `examples/deterministic_contracts.py`
-move to `research/formal-calculus/` with `git mv` and a README as in 1.2.
-The frames `ac-task-a.md` and `traversal-task-f.md` are already in
-`context-surfaces`.
+move to `research/formal-calculus/` with `git mv`. The line gets a
+`README.md` of at most 200 words: what it holds; that it is research, decides
+nothing and is in no release; the last release that carried it (`v3.1.0`);
+the condition under which it could return (a named consumer and the owner's
+acceptance).
+The declarations `frames/ac-task-a.md` and `frames/traversal-task-f.md`
+move with them, with their manifest entries (P1-e).
 
 ### C. Conserve the operational decisions
 
@@ -301,7 +405,7 @@ One decision per profile. For each, the two outcomes and what each requires:
 | Outcome | What it means | What the work is |
 |---|---|---|
 | Supported optional profile | The release still supports a conformance claim under it. It is out of default entry and default reading. | The profile gets a named owner and its own version. PROFILES indexes it. Nothing in the core requires it. Its conformance cases are kept and run. |
-| Research | The supported claim is withdrawn from 3.3. Consumers pinned to an earlier cut keep it. | Move to its research line as in 1.2. Each of its claims gets a disposition under RELEASE section 9. Kept members lose their alignment to it under the rules of Part 2 C. |
+| Research | The supported claim is withdrawn from 3.3. Consumers pinned to an earlier cut keep it. | Move to its research line with a README as in Part 2 B. Each of its claims gets a disposition under RELEASE section 9. Kept members lose their alignment to it under the rules of Part 2 C. |
 
 What a user gives up under "research", profile by profile:
 
@@ -351,11 +455,11 @@ evaluator kinds): confirm a kept member owns each before a link is removed.
 
 | Consumer | What depends on a changed member | What this ticket requires |
 |---|---|---|
-| Builder (`builder/`) | Entry point `standards/frames/bootstrap.md` in `stdo_builder.json` and in `build_tenants/typescript/src/flows/setup.ts`; the ODD import and override described in Part 3; anchors in SPEC_METHOD and TICKETS named by its graph; REFERENCE_FRAME section 11 | On Builder's route, after 3.2.2: entry point becomes `BOOTSTRAP.md`; the override is changed by Builder's owner with its five rules retained; the anchors resolve; a Builder rebuild on the candidate passes its whole check and scenario S1. |
-| Skills plugin and `stdo_skills/` | References to frames | Repaired in 1.5; each of the five skills walked once on the installed candidate. |
-| Purpose Context | `python-pure-refactor/2` names a_c, ODD and UX directly; `sdlc-workflow/1` binds kept owners that Parts 1 and 2 edit | Each index is rebuilt on the exact 3.3 basis or explicitly retired, by its owner. Both need revalidation. Done-when 1.7 item 6 is run on a rebuilt index. |
+| Builder (`builder/`) | Entry point `standards/frames/bootstrap.md` in `stdo_builder.json` and in `build_tenants/typescript/src/flows/setup.ts`; the ODD import and override described in Part 3; anchors in SPEC_METHOD and TICKETS named by its graph; REFERENCE_FRAME section 11 | On Builder's route, after 3.2.2: the entry path is unchanged, and Builder's entry is rechecked against the declaration form; the override is changed by Builder's owner with its five rules retained; the anchors resolve; a Builder rebuild on the candidate passes its whole check and scenario S1. |
+| Skills plugin and `stdo_skills/` | References to frames | Repaired in 1.6; each of the five skills walked once on the installed candidate. |
+| Purpose Context | `python-pure-refactor/2` names a_c, ODD and UX directly; `sdlc-workflow/1` binds kept owners that Parts 1 and 2 edit | Each index is rebuilt on the exact 3.3 basis or explicitly retired, by its owner. Both need revalidation. Done-when 1.8 item 6 is run on a rebuilt index. |
 | Representation Tools (`a_c/`), STDO Representation, Axiom Indexer | Built over the calculus and the interpretation of the method | No edit by this ticket. They stay separately available, pinned to `v3.1.0` or re-pointed at `research/formal-calculus/`: their owner's choice. |
-| This source project's `stdo_3.json` | Entry point `standards/frames/bootstrap.md` on basis `v3.0.4` | Unchanged while the basis is an earlier cut. Changed when the basis moves to 3.3. |
+| This source project's `stdo_3.json` | Entry point `standards/frames/bootstrap.md` on basis `v3.0.4` | Unchanged. The path is the same on 3.3. |
 | Root pages (`AGENTS.md`, `CLAUDE.md`, `DEVELOPMENT.md`, `DEVELOPMENT_PRODUCTS.json`) | Describe the products and the frames entry | Updated to the 3.3 standing. They hold other sessions' uncommitted changes: coordinate through the Executive first. |
 
 ## Out of scope
@@ -396,6 +500,7 @@ candidate is accepted on these:
 
 - A kept member links into `research/`, or a kept rule cites a definition
   that no kept member owns.
+- A file under `frames/` copies a section of an owning member.
 - A copy of a moved member, or a stub that redirects to one, remains in the
   release.
 - A claim of a moved member has no disposition.
@@ -416,9 +521,9 @@ candidate is accepted on these:
 
 - [ ] S1: 3.2.2 before 3.3 (owner)
 - [ ] Starting tree fixed and stated here (Executive)
-- [ ] P1-a to P1-d answered (owner)
-- [ ] Part 1: requirements; frames moved; entry point; references; tooling; candidate (manifest digest, word count)
-- [ ] Part 1 done-when items 4 to 6 (first entry, cold Worker, covered and refused query)
+- [ ] P1-a, P1-b, P1-e answered (owner); P1-c and P1-d before Part 2
+- [ ] Part 1: requirements; declarations and manifest; index; entry frame; references; tooling; candidate (manifest digest, word count)
+- [ ] Part 1 done-when items 3 to 7 (first entry, adoption by capacity, cold Worker, covered and refused query, qualification stated)
 - [ ] P2: redline authorised, drafted, accepted (wording, date)
 - [ ] Part 2: moved; disposition table; conserved rules with two cases each
 - [ ] P3-ODD, P3-UX, P3-WM decided (owner), and each carried out
@@ -432,6 +537,7 @@ candidate is accepted on these:
 - The standards: `build_tenants/common/standards/`
 - Comparison subject: tag `specification_methodology/v3.1.0`, commit `b2e21ad0a`
 - First draft of this ticket: commit `076447e5f`
+- Capacity rules: `build_tenants/common/standards/REFERENCE_FRAME.md`, RF-002, RF-010, RF-014 and "Frame-set selection"
 - Acquisition rule: `build_tenants/common/standards/ACTIVATION.md`, section 2, "Acquisition"
 - Successor conservation: `build_tenants/common/standards/RELEASE.md`, section 9
 - Builder's reading of the method: `builder/specification/PRODUCT.md`, "How this product reads the method"
