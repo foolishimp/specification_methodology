@@ -45,7 +45,7 @@ describe("the standing of a context (REQ-ALG-007)", () => {
     expect(standing(given(), SESSION, inputs())).toEqual(standing(given(), SESSION, inputs()))
   })
 
-  it("REQ-ALG-007 acceptance 16: with the method release the provider attests not the one the definition file selects, the provider's check of the method fails, and no earlier answer stands", () => {
+  it("REQ-ALG-007 acceptance 17: with the method release the provider attests not the one the definition file selects, the provider's check of the method fails, and no earlier answer stands", () => {
     const s = standing(given(), { ...SESSION, method: { ...METHOD, manifest: "0".repeat(64) } }, inputs())
     expect(s.reused).toBe(false)
     expect(s.provider).toContainEqual(["the method release against the definition file's", false])
@@ -58,7 +58,7 @@ describe("the standing of a context (REQ-ALG-007)", () => {
     expect(contextLines(given(), s, { definition: "d", rests: "r" }, "work")[1]).toContain("its bytes are verified, with an unassessed answer")
   })
 
-  it("REQ-ALG-007 acceptance 21: a fact the binding names no input for is unresolved, and a fact whose input differs is named with both values; the context then carries no coverage", () => {
+  it("REQ-ALG-007 acceptance 22: a fact the binding names no input for is unresolved, and a fact whose input differs is named with both values; the context then carries no coverage", () => {
     const g = given({ query: { id: "q", facts: { finding_present: false, target_product: "urn:p", grant: "g", action: "work", review_in_scope: false } } })
     const s = standing(g, SESSION, inputs({ "findings kept": true }))
     expect(s.unresolved).toEqual(["review_in_scope"])
@@ -71,7 +71,7 @@ describe("the standing of a context (REQ-ALG-007)", () => {
     expect(standing(g, SESSION, inputs()).differs.map((d) => d.fact)).toEqual(["finding_present"])
   })
 
-  it("REQ-ALG-007 acceptance 17: the query naming another product, or a binding naming no fact for the product, fails the framework's own check of the product, though the provider's checks hold", () => {
+  it("REQ-ALG-007 acceptance 18: the query naming another product, or a binding naming no fact for the product, fails the framework's own check of the product, though the provider's checks hold", () => {
     const s = standing(given(), SESSION, inputs({ "product definition": "urn:other" }))
     expect(s.own).toContainEqual(["the product the query names against the definition file's", false])
     expect(s.provider.every(([, h]) => h)).toBe(true)
@@ -103,7 +103,7 @@ describe("the standing of a context (REQ-ALG-007)", () => {
     expect(kind.own.filter(([, h]) => !h)).toEqual([["the kind of session", false]])
   })
 
-  it("REQ-ALG-007 acceptance 15: a reused context stands for its query's question alone, and its lines name the owners of what lies outside it, each by place", () => {
+  it("REQ-ALG-007 acceptance 16: a reused context stands for its query's question alone, and its lines name the owners of what lies outside it, each by place", () => {
     const s = standing(given(), SESSION, inputs())
     const lines = contextLines(given(), s, { definition: "stdo_p.json", rests: "the assets this session rests on, at specification/requirements" }, "work")
     expect(lines[1]).toContain("for the question of the query q and no other")

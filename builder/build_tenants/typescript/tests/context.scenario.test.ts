@@ -10,7 +10,7 @@
  * that writes each call it is given to a trace outside the workspace and
  * prints nothing, so the trace shows whether the framework ran it. The cases
  * with the real provider are in `context_provider.scenario.test.ts`, which
- * runs only where it is named.
+ * the full check runs with the inputs it provides (D262).
  *
  * - No binding: set-up records none, and no brief says anything of a context.
  * - A binding that is not there refuses set-up; one whose provider is not on
@@ -200,7 +200,7 @@ beforeAll(async () => {
 afterAll(clean)
 
 describe("where no context is given (REQ-ALG-007, REQ-FLOW-002)", () => {
-  it("REQ-ALG-007 acceptance 18: on a product set up with no binding, the settings record none and no brief says anything of a context (REQ-FLOW-002)", () => {
+  it("REQ-ALG-007 acceptance 19: on a product set up with no binding, the settings record none and no brief says anything of a context (REQ-FLOW-002)", () => {
     const n = seen["none"]
     expect(JSON.parse(n?.p.ws.read(".stdo-builder", "settings.json") ?? "{}")).not.toHaveProperty("context")
     expect(n?.p.setup.out).not.toContain("context binding")
@@ -271,17 +271,17 @@ describe("where no context is given (REQ-ALG-007, REQ-FLOW-002)", () => {
 })
 
 describe("where the work starts, from the ticket's words (REQ-ALG-007 acceptance)", () => {
-  it("REQ-ALG-007 acceptance 20: on the product S1 built, under a ticket that names a file of the code and a requirement S1 states, the build's working brief names each as where the work starts, the requirement by the line that states it, beside the test file that what the checks last found names", () => {
+  it("REQ-ALG-007 acceptance 21: on the product S1 built, under a ticket that names a file of the code and a requirement S1 states, the build's working brief names each as where the work starts, the requirement by the line that states it, beside the test file that what the checks last found names", () => {
     expect(lineOf(named.work, "- start:")).toBe("- start: build_tenants/main/code/hello.sh (the ticket names it); build_tenants/main/tests/run.sh (the last findings name it and a check's command names it); REQ-HELLO-001 at specification/requirements/HELLO.md:3.")
   })
 
-  it("REQ-ALG-007 acceptance 20: on the product S1 built, under a ticket whose words name no requirement and no path and ask for an option on the existing command and for its existing tests to cover it, the build's working brief names the test file the command line of the tests' check runs as where the work starts", () => {
+  it("REQ-ALG-007 acceptance 21: on the product S1 built, under a ticket whose words name no requirement and no path and ask for an option on the existing command and for its existing tests to cover it, the build's working brief names the test file the command line of the tests' check runs as where the work starts", () => {
     expect(plain.work).toBeDefined()
     expect(lineOf(plain.work, "- start:")).toBe("- start: build_tenants/main/tests/run.sh (the last findings name it and a check's command names it).")
     expect(lineOf(plain.work, "- not found:")).toBe("")
   })
 
-  it("REQ-ALG-007 acceptance 22: a path the ticket names that the workspace does not hold, and a requirement name none of the assets states, is each named as not found, and the brief's other parts are as they would be", () => {
+  it("REQ-ALG-007 acceptance 23: a path the ticket names that the workspace does not hold, and a requirement name none of the assets states, is each named as not found, and the brief's other parts are as they would be", () => {
     expect(lineOf(named.work, "- not found:")).toBe("- not found: build_tenants/main/tests/name.test.sh (the ticket names it); REQ-HELLO-009 (the ticket gives it, and none of the assets states it).")
     expect(contextLines(named.work)).toEqual([])
     for (const start of ["- produce: design at build_tenants/main/design", "- rests on: requirements at specification/requirements", "- check \"the tests pass\": yes where `sh build_tenants/main/tests/run.sh` exits with 0, run in this folder."]) {

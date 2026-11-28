@@ -180,7 +180,7 @@ any branch before it, and once it is settled the step's result stays on the
 ticket's branch alone, and the run puts the folder on the branch the ticket
 left and says so (REQ-FLOW-004). They set no time at which a ticket may not
 be withdrawn or put back. They say how a context binding is named at
-set-up and what it names, name the Purpose Context provider it needs, which
+set-up and what it names, name the provider it needs, which
 is supplied apart from the product and which the product neither installs
 nor fetches, and say that with no binding a run goes on by the method's own
 sections (REQ-ALG-007). The release holds an example of a binding, which they
@@ -234,7 +234,8 @@ From: goals, "First build"; intent, outcome 5; the user, in tickets
 261123-185201-a149, 261124-001024-40f8, 261124-055459-1851,
 261124-091541-a64b, 261124-220448-c7ab, 261125-014851-46cb,
 261125-043021-2fed, 261125-083337-0fdf, 261125-212850-f248,
-261126-021425-37e0, 261126-061423-47c0 and 261126-142522-5e02.
+261126-021425-37e0, 261126-061423-47c0, 261126-142522-5e02 and
+261128-192030-d29f.
 
 ### REQ-INTERFACE-004 The product is released as its sibling products are
 

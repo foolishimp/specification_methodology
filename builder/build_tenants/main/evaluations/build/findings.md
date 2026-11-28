@@ -1,114 +1,86 @@
-# Findings: write-build, ticket 261126-142522-5e02-give-an-activated-worker
+# Findings: write-build, ticket 261128-192030-d29f-make-the-whole-build
 
 Verdict: yes.
 
-Judged: the design, tests and code as they stand in the folder. That is the
-branch at `2d07299`, plus the working session's uncommitted rework in 10
-changed files. At `2d07299` the trees of design, tests, `src` and `packaging`
-are the ones the last no judged (`f9344a9`, `e4b0a39`, `25c2584`, `9f1d4dd`).
-Under the gap rule, only the rework was judged. It was tested against:
+## What was judged
 
-- `specification/requirements` as it now is: REQ-ALG-007, REQ-FLOW-002 and
-  REQ-INTERFACE-003;
-- the ticket's Tests and Pages clauses and its rulings;
-- the three findings of the last no.
+The design, tests and code as they stand in the folder. That is the branch at
+`d82a3f0` plus five uncommitted changed files and no new file. Since the
+evaluation's yes at `c1371ac`, the commits changed only the ticket. Under the
+gap rule, only these five changes were judged. They answer the user's no at
+`8a83bcf`.
 
-Paths are from `build_tenants/typescript/` unless they begin with
-`specification/`.
+They were tested against:
+
+- the user's reason in the ticket: replace the assessment with the supplied
+  public one, update its digest, its provenance words and the directly affected
+  tests, keep the provider route, the case counts and the fail-closed controls,
+  and qualify the changed bytes through the normal clean run with nothing named;
+- `specification/requirements` as it now is, with REQ-ALG-007 acceptance 15 on
+  the named inputs.
 
 ## Checks of form
 
-- Requirement names, in design, tests and code: each names every requirement
-  that is not deferred, and none that the requirements do not state.
-  REQ-HELLO-* is left out. The tests do not name REQ-FLOW-009, and the code
-  does not name REQ-ALG-013 or REQ-VERIFY-003. All three are deferred.
-- `sh build_tenants/typescript/tests/run.sh`, run in this folder with no
-  variable set: exit 0. run.sh printed no skip line. The typecheck passed.
-  1013 tests passed and 1 was skipped. The cuts passed 140 of 140, among them
-  `tests/context.scenario.test.ts` (10) and
-  `tests/context_provider.scenario.test.ts` (17, none skipped). The scale
-  test (2) and compliance passed.
+- `tests/fixtures/context/hello/assessment.json` is byte-identical (`cmp`) to
+  `.stdo-builder/local/inputs/hello-qualification/assessment.public.json`.
+  Both have sha256 `3f47973d…96f3`, the digest the user gave.
+- The new digest replaces the old one in three places:
+  - `scripts/context_inputs.mjs:47`;
+  - `design/DECISIONS.md:813` (D262, the trial);
+  - `tests/fixtures/context/README.md:10`.
+- No file of the tenant still holds the old digest `cc15186c…`, the old
+  session id or a path on a machine. No file in `tests/fixtures/context/` and
+  no added line holds a UUID-like id, a model name or a machine path.
+- The assessment's index, corpus and query digests are unchanged.
+  `README.md:15-21` still names them correctly.
+- The design, the tests and the code each name every requirement that is not
+  deferred, and none that is not stated. This was compared with
+  `specification/requirements`, and the HELLO family was left out.
 
-## The last findings, as the rework stands
+## The meaning
 
-1. **run.sh skipped "Done when" 1.** Fixed. run.sh and the gated file each
-   default to the provider's `context.py` in the 3.1-rc3 checkout beside this
-   workspace and to `notes/trialCONTEXT/rc3`. Both are on this machine. The
-   file now runs on a plain run.sh (`tests/run.sh`,
-   `tests/context_provider.scenario.test.ts:55-59`), and it skips only where
-   either is absent, which run.sh reports.
-2. **Instruction lines the ticket does not ask for.** Fixed. The paragraphs
-   on the two blocks and `stdo bootstrap` / `--dry-run` are removed from
-   `packaging/INSTRUCTIONS.md`, and so is their test in
-   `tests/release.test.ts`. No mention of either is left in packaging or the
-   tests.
-3. **Acceptance 20's check route, end to end.** Fixed.
-   - `tests/context.scenario.test.ts` now runs the no-path ticket on a built
-     product. It asserts the whole start line, with "a check's command names
-     it".
-   - The evaluating brief asserts that route alone.
-   - The gated file asserts the whole line with its reason.
+- **The assessment's authority.** `DECISIONS.md:813` and `README.md:15-21`
+  now give its authority as the independent source-first assessment, and its
+  `evaluator` as an assessor named by role. The new `evaluator` value matches
+  that. The README no longer claims the assessment was made in the earlier
+  trial; it keeps only the query's provenance. This matches the user's reason.
+- **The added test assertion**, `tests/context_inputs.test.ts:116-123`, with
+  its title at line 98. It changes one field of the assessment in a copied
+  trial, then expects exit 2 and a diagnostic that names the new digest.
+  - I judge it a directly affected test, which the user granted.
+  - Without it, no test shows that the new pin is the one enforced: the
+    existing assertions there change only the query.
+  - It adds no behaviour to the code. It is a test of REQ-ALG-007 acceptance
+    15 on the assessment the user replaced.
+  - The title change at line 98 follows from it.
+- **Unchanged lines.** Every changed line is required by the user's reason or
+  by the digest change. No line outside them changed.
 
-## Rework judged against the unchanged-line rule
+## The tests pass
 
-Each changed hunk traces to the ticket's work or to a finding:
+`sh build_tenants/typescript/tests/run.sh`, run in this folder with no
+`STDO_CONTEXT_*` input named, exited 0.
 
-- **A path is named once, with every input that names it**
-  (`src/algorithms/context.ts` `wanted` and `startLines`,
-  `src/flows/context.ts` `startOf`). This is what makes the check route
-  observable where the last findings also name `run.sh` (finding 3).
-- **The gated file sets its products up with `installed()` instead of
-  `build()`.** The ticket and acceptance 14 ask for "a disposable installed
-  product" and "the ordinary installed Builder path".
-- **`delivered`** (`src/algorithms/context.ts`, used in `brief.ts`), its
-  lines, D261 and the INSTRUCTIONS clause "and only where it is reused".
-  - An evaluating session is given a context's places, and leave to read it,
-    only where it is reused.
-  - No finding asked for it. REQ-ALG-007 asks for it: a context with no
-    coverage "is otherwise as with no binding", and an evaluating session's
-    context is never its evidence. The ticket asks the same: "a separate
-    evaluation receives only its eligible context and evidence".
-  - Working sessions keep the place. REQ-ALG-007's acceptance on a working
-    session after a no requires that ("given the context as verified bytes
-    whose answer does not stand").
-  - It is tested pure (`tests/context.test.ts`), portably
-    (`tests/context.scenario.test.ts`, "evaluation own") and with the real
-    provider: the "purpose" case, where every check holds, `action`
-    differs, the trace shows `select` and `check` only, and no place is
-    named.
-- **The fixture agent's first act now reads the bytes of the file its
-  start line names** (`tests/context_provider.scenario.test.ts`, `opens`).
-  This is acceptance 14: "the place each first opens are inspected".
+- It took the default route: the canonical RC3 provider from the Products ZIP
+  in the cache, and the tests' own trial from `tests/fixtures/context`.
+- The unit phase passed 1024 tests, with 1 skipped. `context_inputs.test.ts`
+  ran 9 tests and all passed.
+- The cuts and scenarios passed 140 of 140.
+- The count line gave 17 passed, 0 skipped or not run and 0 failed. By group:
+  10 of 10, 6 of 6 and 1 of 1.
 
-## Further findings, not grounds
+The first run of this session exited 1, and the second run passed. On the
+first run, one case of `tests/cut_fails.test.ts` failed: "step 4: the guide
+gives as printed a line the release does not print". The cut printed the
+expected diagnostic, but the cut process was stopped with status null at the
+driver's 240 s timeout. At the time, the machine's 15-minute load average was
+about 44. Neither the file nor the code it exercises changed in this round. A
+second full run with nothing named passed. I record this as a timing failure
+under load, not a finding against the content.
 
-- `design/DECISIONS.md:804` (D261, Tests) says `notes/trialCONTEXT/rc3`
-  lies in "the repository it lies in", and
-  `tests/context_provider.scenario.test.ts:9` says "the repository this
-  workspace lies in". The workspace is itself the git repository.
-  `notes/trialCONTEXT/rc3` lies in its parent folder,
-  `stdo-builder-self`, which is not a git repository. The paths in the code
-  are right. Only the wording is wrong, and no behaviour depends on it.
-- The "no such check" half of acceptance 20 is still covered only by the
-  pure test (`tests/context.test.ts`). The last findings did not raise it.
+## Not tested by this session
 
-## Not judged as a ground
-
-- **The qualification measure** (REQ-ALG-007 acceptance 23) is still not
-  made. It is owed, and this verdict does not stand for it.
-- As the last findings left them:
-  - A changed binding runs no provider.
-  - The example binds `task` to `ticket`.
-  - The by-hand paragraph in `packaging/INSTRUCTIONS.md` stands.
-
-## The workspace
-
-- `git status --porcelain --ignored` after the run is as it was before it.
-- The run left no `stdo-builder-*` folder in the system's temporary folder.
-- The gated file only reads the trial: it copies `hello/query.json` and
-  `hello/assessment.json` into a temporary folder.
-- During the run, `notes/trialCONTEXT/rc3/self-first-repair-intake/` and
-  `notes/trialCONTEXT/rc3/assessment-request-review-and-repair.txt`
-  appeared outside this folder (18:48). No test or source names them, and
-  this session did not make them. They are named here and were left as they
-  are.
+The README also says the assessment supports a context that the RC3 source
+provider prepares. That claim rests on both providers holding the same index,
+which the earlier yes accepted. This session ran only the default, canonical
+provider route.

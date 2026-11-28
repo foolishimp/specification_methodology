@@ -469,7 +469,7 @@ Acceptance:
 - Inside a larger repository, a working brief and an evaluating brief each
   hold the sentence on the larger repository that the authority and the
   territory give. At the top of a repository, neither holds it.
-- In a disposable installed product, with a real Purpose Context provider
+- In a disposable installed product, with a real provider of the context
   supplied separately on the machine and a binding whose context an
   independent assessment supports for its query, two working sessions on
   different subjects, each new and started as a process of its own, are each
@@ -482,6 +482,16 @@ Acceptance:
   brief each received and the place each first opens are inspected. The
   evaluating session that follows is given only the context the binding names
   for its frame, or none, and its evidence as above.
+- The product's full check runs the cases of the acceptance above with the
+  real provider on a clean copy of the product's source with the project's
+  normal prerequisites. The provider and the other inputs those cases need are
+  held with the tests or fetched by the check, not by the product, each pinned
+  by its identity and verified before it is used. The check's result counts
+  those cases apart, and it fails where a group of them is skipped or not
+  found. An input the person running the check names explicitly is used where
+  it is valid; where it is missing or not valid, the check stops with a
+  diagnostic that names that input and how to supply it, and no default input
+  stands in for it.
 - With an answer supported for its question and a material question it does
   not cover, the brief names the answer as standing for that question alone,
   and the owners of what lies outside it, each by place.
@@ -522,7 +532,8 @@ Acceptance:
   would be.
 - Qualification of a context measures, from a session's start to its first
   successful read or test that is specific to its work, the time and the
-  input tokens the agent reports, with the brief of release 3.2.1 and with
+  input tokens the agent reports, with the brief of the previous release, the
+  baseline the design names, and with
   the brief with the context, on the same task, model, effort, tools and
   cache conditions; new, cache-write and cache-read input apart where the
   agent reports them, and each measure it does not report named as
@@ -535,7 +546,8 @@ Acceptance:
 From: product definition, "Change" and the term "Ticket"; intent, guard rails
 4, 5 and 7; the method's REFERENCE_FRAME standard, section 11; the user, in
 tickets 261123-100659-a0d5, 261124-001024-40f8, 261124-091541-a64b,
-261124-220448-c7ab, 261125-043021-2fed and 261126-142522-5e02.
+261124-220448-c7ab, 261125-043021-2fed, 261126-142522-5e02 and
+261128-192030-d29f.
 
 ### REQ-ALG-008 `trespass : {what the step writes, the identities taken at the session's start, the workspace as it is, main} → files, each added, changed or removed, those changed on main apart, and whether the identities were missing`
 

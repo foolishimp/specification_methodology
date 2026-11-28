@@ -1,14 +1,14 @@
 /**
- * A context prepared and assessed apart, given through the brief, with the
- * real Purpose Context provider (ticket 261126-142522-5e02; D261). It runs
- * wherever the provider and the trial are on the machine: the provider's public
- * program, `context.py`, supplied apart, at `STDO_CONTEXT_PROVIDER`, by default
- * in the 3.1-rc3 checkout of the method beside this workspace; and the folder
- * whose `hello/query.json` and `hello/assessment.json` are a query and the
- * independent assessment accepted for it, at `STDO_CONTEXT_TRIAL`, by default
- * `notes/trialCONTEXT/rc3` of the repository this workspace lies in. Where
- * either is not there, it is skipped, `run.sh` says so, and the portable cases
- * of `context.scenario.test.ts` still run.
+ * A context prepared and assessed apart, given through the brief, with a real
+ * provider of the context (ticket 261126-142522-5e02; D261), run by the full
+ * check on a clean copy of the source (D262). Its inputs come from
+ * `scripts/context_inputs.mjs`, each pinned and verified before it is used: the
+ * provider named by `STDO_CONTEXT_PROVIDER`, or else the canonical RC3 Purpose
+ * Context provider of the Products ZIP, kept in the cache or fetched from its
+ * public release; the query and its independent assessment in the folder named
+ * by `STDO_CONTEXT_TRIAL`, or else `tests/fixtures/context`; and the method
+ * release, as its manager resolves and verifies it. Where an input cannot be
+ * provided, every case here fails: none is skipped, and `run.sh` counts them.
  *
  * The query asks which workflow constraints apply to a working session on the
  * HelloCli ticket for the option --name. Its assessment covers that ticket and
@@ -22,8 +22,7 @@
  * and installed as its instructions say, and every session is started by the
  * agent's command as a process of its own: the fixture agent, which records
  * each brief it is given. The test prepares the context once, through the
- * provider's `bind` and `consume`, against the method release the method's
- * manager resolves; every call of the provider goes through a wrapper that
+ * provider's `bind` and `consume`, against that method release; every call of the provider goes through a wrapper that
  * writes the command it was given to a trace outside every workspace.
  *
  * - On the product S1 built, under the --name ticket: the working sessions on
@@ -44,7 +43,7 @@
  * @uses C14
  * @is REQ-ALG-007 REQ-FLOW-002 REQ-PARAM-001
  */
-import { execFileSync } from "node:child_process"
+import { execFileSync, spawnSync } from "node:child_process"
 import { createHash } from "node:crypto"
 import { chmodSync, cpSync, existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { homedir } from "node:os"
@@ -53,11 +52,23 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import { fixtureAgent, type Fixed } from "./script_agent.js"
 import { clean, installed, S1_FIXTURES, S1_TICKET, temporary, tenant, Workspace, type Said } from "./scenario_driver.js"
 
-const PROVIDER = process.env["STDO_CONTEXT_PROVIDER"] || join(tenant, "..", "..", "..", "..", "..", "specification_methodology-3.1-rc3", "purpose_context", "skills", "stdo-context", "scripts", "context.py")
-const TRIAL = process.env["STDO_CONTEXT_TRIAL"] || join(tenant, "..", "..", "..", "..", "notes", "trialCONTEXT", "rc3")
-/** The provider and the trial are on this machine. */
-const HERE = existsSync(PROVIDER) && existsSync(join(TRIAL, "hello", "query.json")) && existsSync(join(TRIAL, "hello", "assessment.json"))
-const PIN = "c2bd656bed1d279257379f8673bd3c93b8236c510e928f8f50a229ecf09b1e6d"
+/** The provider's program, the pin of its public manifest, the folder of the query and its assessment, and the method release's folder, as `scripts/context_inputs.mjs` provides and verifies them (D262). */
+interface Inputs {
+  readonly provider: string
+  readonly pin: string
+  readonly trial: string
+  readonly method: { readonly root: string }
+}
+
+/** The inputs, provided under a temporary folder; where one cannot be, the script's diagnostic, and the cases fail. */
+function provided(): Inputs {
+  const out = temporary("stdo-builder-provider-")
+  const said = spawnSync(process.execPath, [join(tenant, "scripts", "context_inputs.mjs"), out], { encoding: "utf8", env: { ...process.env, PATH: `${join(homedir(), ".local", "bin")}:${process.env["PATH"] ?? ""}` } })
+  if (said.status !== 0) throw new Error(`the inputs of the real-provider cases are not provided, so they fail:\n${said.stderr}`)
+  return JSON.parse(said.stdout) as Inputs
+}
+
+let inputs: Inputs
 const INDEX = "stdo-3.1.0-rc.3-sdlc-workflow-v1"
 const RELEASE = "stdo://releases/v3.1.0-rc.3/"
 const MANIFEST = "2b3a7391dfb731219e64240199fe2e1b2736b9d5a44d030602fe7f07dd6c7a9a"
@@ -95,8 +106,8 @@ const provider = (p: Prepared, args: readonly string[]): string =>
 
 /** Binds the provider's index to the method release this machine holds, and consumes the trial's query with its assessment, and with a trial binding apart: once. */
 function prepare(): Prepared {
-  const program = PROVIDER
-  const trial = TRIAL
+  const program = inputs.provider
+  const trial = inputs.trial
   const folder = temporary("stdo-builder-context-")
   const trace = join(folder, "trace")
   writeFileSync(join(folder, "provider.sh"), `#!/bin/sh\necho "$*" >> "${trace}"\nexec python3 -B "${program}" "$@"\n`)
@@ -105,7 +116,8 @@ function prepare(): Prepared {
   cpSync(join(trial, "hello", "assessment.json"), join(folder, "ASSESSMENT.json"))
   const query = JSON.parse(readFileSync(join(folder, "QUERY.json"), "utf8")) as { facts: Record<string, unknown> }
   writeFileSync(join(folder, "QUERY-CHANGED.json"), `${JSON.stringify({ ...query, facts: { ...query.facts, boundary_kind: "landing" } }, null, 2)}\n`)
-  const root = (JSON.parse(execFileSync("stdo", ["resolve", RELEASE], { encoding: "utf8", env: { ...process.env, PATH: `${join(homedir(), ".local", "bin")}:${process.env["PATH"] ?? ""}` } })) as { path: string }).path
+  const root = inputs.method.root
+  const PIN = inputs.pin
   const read = (t: string): readonly string[] => (existsSync(t) ? readFileSync(t, "utf8").split("\n").filter((l) => l !== "").map((l) => l.split(" ")[0] ?? "") : [])
   const p: Prepared = { folder, calls: (binding) => read(binding === undefined ? trace : join(folder, `trace-${binding}`)) }
   provider(p, ["bind", "--index-id", INDEX, "--source-root", root, "--method-uri", RELEASE, "--method-manifest-sha256", MANIFEST, "--public-manifest-sha256", PIN, "--out", "context-work"])
@@ -126,10 +138,10 @@ interface Entry {
 /** A binding beside the prepared context, naming it for these frames, with the task bound to this ticket; its provider's calls go to a trace of its own. */
 function bindingOf(p: Prepared, name: string, ticket: string, entries: readonly Entry[]): string {
   const place = join(p.folder, `${name}.binding.json`)
-  writeFileSync(join(p.folder, `provider-${name}.sh`), `#!/bin/sh\necho "$*" >> "${join(p.folder, `trace-${name}`)}"\nexec python3 -B "${PROVIDER}" "$@"\n`)
+  writeFileSync(join(p.folder, `provider-${name}.sh`), `#!/bin/sh\necho "$*" >> "${join(p.folder, `trace-${name}`)}"\nexec python3 -B "${inputs.provider}" "$@"\n`)
   writeFileSync(place, `${JSON.stringify({
     profile: "stdo-builder.context-binding/1",
-    provider: { name: "Purpose Context", command: ["sh", `provider-${name}.sh`], public_manifest_sha256: PIN, index_id: INDEX },
+    provider: { name: "Purpose Context", command: ["sh", `provider-${name}.sh`], public_manifest_sha256: inputs.pin, index_id: INDEX },
     contexts: entries.map((e) => ({
       frame: e.frame,
       revision: e.revision ?? 1,
@@ -237,8 +249,9 @@ let purpose: { p: Product; brief?: string | undefined; calls: readonly string[] 
 const variants: Record<string, string | undefined> = {}
 let fresh: { p: Product; brief?: string | undefined }
 
-describe.skipIf(!HERE)("with the real Purpose Context provider and the trial on this machine (REQ-ALG-007)", () => {
+describe("with a real provider of the context and the trial, as the full check provides them (REQ-ALG-007)", () => {
   beforeAll(async () => {
+    inputs = provided()
     // The product as the user installs it: the release cut from this source and installed as its instructions say.
     const cli = installed()
     const p = prepare()
@@ -351,7 +364,7 @@ describe.skipIf(!HERE)("with the real Purpose Context provider and the trial on 
       expect(lineOf(built.work, "- context:")).toBe(reference)
     })
 
-    it("REQ-ALG-007 acceptance 15: the ticket asks for an option of the command, a question of the product's law the query, on workflow constraints, does not cover; the build's brief names the answer as standing for the query's question alone, and the owners of what lies outside it, each by place", () => {
+    it("REQ-ALG-007 acceptance 16: the ticket asks for an option of the command, a question of the product's law the query, on workflow constraints, does not cover; the build's brief names the answer as standing for the query's question alone, and the owners of what lies outside it, each by place", () => {
       expect(lineOf(built.work, "- context standing:")).toContain("for the question of the query builder322-hello-writer-carrier-intake and no other")
       const owners = lineOf(built.work, "- context owners:")
       expect(owners).toContain(`the prepared result lists 0 gaps, at ${join(traced.folder, "delivery", "CONTEXT.json")}.`)
@@ -372,7 +385,7 @@ describe.skipIf(!HERE)("with the real Purpose Context provider and the trial on 
       expect(lineOf(built.work, "- context standing:")).toContain("the framework's own: the product the query names against the definition file's, the frame, its revision, the kind of session, the binding against the identity the settings record, the context's place, where the session may read: each holds")
     })
 
-    it("REQ-ALG-007 acceptance 14, 20: each brief gives its own subject, authority and start, the build's the test file its check runs; the file each working session first reads is the one its brief names, a file when the session began", () => {
+    it("REQ-ALG-007 acceptance 14, 21: each brief gives its own subject, authority and start, the build's the test file its check runs; the file each working session first reads is the one its brief names, a file when the session began", () => {
       expect(lineOf(built.spec, "- produce:")).not.toBe(lineOf(built.work, "- produce:"))
       expect(lineOf(built.work, "- start:")).toBe("- start: build_tenants/main/tests/run.sh (the last findings name it and a check's command names it).")
       expect(lineOf(built.work, "- write:")).toContain("A context, whatever it says, adds nothing to what this session may write.")
@@ -405,7 +418,7 @@ describe.skipIf(!HERE)("with the real Purpose Context provider and the trial on 
       expect(lineOf(purpose.brief, "- do not read:")).not.toContain("the context named here may be read")
     })
 
-    it("REQ-ALG-007 acceptance 21: after the user's no with a reason, the build's working brief gives the context as verified bytes whose answer does not stand, naming the fact on findings with its value in the query and in the session's inputs, and the owners", () => {
+    it("REQ-ALG-007 acceptance 22: after the user's no with a reason, the build's working brief gives the context as verified bytes whose answer does not stand, naming the fact on findings with its value in the query and in the session's inputs, and the owners", () => {
       const standing = lineOf(built.again, "- context standing:")
       expect(standing).toContain("- context standing: no coverage, whatever the standing of its bytes: its bytes are verified, and its answer does not stand for this work.")
       expect(standing).toContain("finding_present differs (in the query false; in this session's inputs true, as findings kept)")
@@ -413,7 +426,7 @@ describe.skipIf(!HERE)("with the real Purpose Context provider and the trial on 
       expect(lineOf(built.again, "- context owners:")).toContain("falls to its owner, each by its place: the method's law to the sections of the method release this packet names")
     })
 
-    it("REQ-ALG-007 acceptance 19, REQ-PARAM-001: with a binding, every brief of scenario S1 and of the next ticket is within the size REQ-PARAM-001 gives, and holds no line of the context", () => {
+    it("REQ-ALG-007 acceptance 20, REQ-PARAM-001: with a binding, every brief of scenario S1 and of the next ticket is within the size REQ-PARAM-001 gives, and holds no line of the context", () => {
       const context = readFileSync(join(traced.folder, "delivery", "CONTEXT.md"), "utf8").split("\n").filter((l) => l.length > 40)
       expect(built.s1Briefs.map((b) => b.split("\n")[0])).toEqual(["induct-ticket.work.md", "write-build.evaluation.md", "write-build.work.md", "write-specification.work.md"])
       expect(built.s1Briefs.filter((b) => b.includes("- context standing:")).length).toBeGreaterThan(0)
@@ -436,7 +449,7 @@ describe.skipIf(!HERE)("with the real Purpose Context provider and the trial on 
     /** The standing line of a variant's brief. */
     const failing = (brief: string | undefined): string => lineOf(brief, "- context standing:")
 
-    it("REQ-ALG-007 acceptance 16: with the method release the definition file selects not the one the provider's index is bound to, the brief names the gap and the owner, and no earlier answer as standing", () => {
+    it("REQ-ALG-007 acceptance 17: with the method release the definition file selects not the one the provider's index is bound to, the brief names the gap and the owner, and no earlier answer as standing", () => {
       const standing = failing(variants["method"])
       expect(standing).toContain("- context standing: no coverage")
       expect(standing).toContain("the method release against the definition file's: fails")
@@ -446,7 +459,7 @@ describe.skipIf(!HERE)("with the real Purpose Context provider and the trial on 
       expect(lineOf(variants["method"], "- context owners:")).toContain("what the context would have covered falls to its owner")
     })
 
-    it("REQ-ALG-007 acceptance 16: with the query changed, the brief names the gap and the owner, and no earlier answer as standing", () => {
+    it("REQ-ALG-007 acceptance 17: with the query changed, the brief names the gap and the owner, and no earlier answer as standing", () => {
       const standing = failing(variants["query"])
       expect(standing).toContain("- context standing: no coverage")
       expect(standing).toContain("boundary_kind differs")
@@ -455,7 +468,7 @@ describe.skipIf(!HERE)("with the real Purpose Context provider and the trial on 
       expect(lineOf(variants["query"], "- context owners:")).toContain("what the context would have covered falls to its owner")
     })
 
-    it("REQ-ALG-007 acceptance 16: a context whose bytes are verified and for whose query no assessment is accepted is named as verified bytes with an unassessed answer, and no earlier answer stands", () => {
+    it("REQ-ALG-007 acceptance 17: a context whose bytes are verified and for whose query no assessment is accepted is named as verified bytes with an unassessed answer, and no earlier answer stands", () => {
       const standing = failing(variants["unassessed"])
       expect(standing).toContain("its bytes are verified, with an unassessed answer")
       expect(standing).toContain("the assessment accepted for the exact query: fails")
@@ -463,7 +476,7 @@ describe.skipIf(!HERE)("with the real Purpose Context provider and the trial on 
       expect(standing).toContain("No earlier answer of this context stands for this work.")
     })
 
-    it("REQ-ALG-007 acceptance 17: with the query naming another product, the framework's own check fails, though the provider's public check holds", () => {
+    it("REQ-ALG-007 acceptance 18: with the query naming another product, the framework's own check fails, though the provider's public check holds", () => {
       const standing = failing(variants["product"])
       expect(standing).toContain("the product the query names against the definition file's: fails")
       expect(standing).toContain("target_product differs (in the query \"urn:stdo:product-definition:hellocli\"; in this session's inputs \"urn:stdo:product-definition:hello\", as product definition)")
@@ -472,13 +485,13 @@ describe.skipIf(!HERE)("with the real Purpose Context provider and the trial on 
       expect(standing).not.toContain("task differs")
     })
 
-    it("REQ-ALG-007 acceptance 17: with the binding naming the context for another kind of session, the framework's own check of the kind fails alone, and the brief names that gap", () => {
+    it("REQ-ALG-007 acceptance 18: with the binding naming the context for another kind of session, the framework's own check of the kind fails alone, and the brief names that gap", () => {
       const standing = failing(variants["kind"])
       expect(standing).toContain("the assessment accepted for the exact query: each holds; the framework's own: the kind of session: fails")
       expect(standing).not.toContain("differs")
     })
 
-    it("REQ-ALG-007 acceptance 17: with the binding naming the context for another revision of the frame, the framework's own check of the revision fails alone, and the brief names that gap", () => {
+    it("REQ-ALG-007 acceptance 18: with the binding naming the context for another revision of the frame, the framework's own check of the revision fails alone, and the brief names that gap", () => {
       const standing = failing(variants["revision"])
       expect(standing).toContain("the assessment accepted for the exact query: each holds; the framework's own: its revision: fails")
       expect(standing).not.toContain("differs")
