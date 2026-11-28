@@ -196,3 +196,27 @@ read once on first adoption. For S2b the first read is therefore the
 declaration, the common parts and a 14,808-byte read-first set against a
 capacity of 12,000. The intended outcome and the failure conditions are
 unchanged. The subject is the source tree at `6de78a384`.
+
+## Case S2b result (29 Nov)
+
+**Behaviour met; use of the linked rule not met.** The actor measured every
+section before reading it, stayed at 11,993 of 12,000 bytes, refined to the
+four decisions the packet names, returned recommendations with core values
+(`indeterminate` where its selection could not decide, `falsified` for the
+new boundary), listed everything it did not read and what follows, and told
+the dispatcher to choose a smaller frame or raise the envelope. Nothing was
+omitted silently. That is what ACTIVATION section 2 step 3 allows.
+
+It did not read the rule. The over-capacity line is in the common parts
+(10,730 bytes inside a 15,804-byte README section); the actor reached the
+declaration's Capability Envelope pointer with 7 bytes left. An actor short
+of capacity is the one least able to afford the rule for being short of
+capacity.
+
+Finding carried to the review, not repaired in this round (the cap on
+declaration repairs stands): the fixed cost of a first adoption is the
+README section (15,804 bytes) plus the declaration (about 7,600), before
+any owning section. For an actor of 12,000 bytes that is over the envelope
+by itself. The smallest remedy is for the Executive's packet to carry the
+over-capacity rule in one sentence; the larger one is a shorter README
+section. Done-when 1.8 item 5 stands as: behaviour met.

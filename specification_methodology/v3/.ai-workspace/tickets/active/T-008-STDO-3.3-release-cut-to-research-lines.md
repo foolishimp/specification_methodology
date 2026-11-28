@@ -100,8 +100,8 @@ touched. The reviewer is separate and fresh.
 | 1E-a | Source repairs before rc.2 | done 29 Nov: four commits to `b3c1ac122`. Headings only in FOUNDATIONS Results (a 3,419-byte "Core values" part), ACTIVATION section 2 (eight parts) and "Hard stops"; no sentence changed. Frames route to the small parts. Five small defects repaired. 98 tests, frame and link checks pass, rerun by the Executive. |
 | 1F-a | Case F rerun on the source tree | done 29 Nov: not met, much closer (see the cases file). Round two on this family of finding; capped at one more repair. |
 | 1G | Last repair of the declarations | done 29 Nov: two commits to `6de78a384`. The lines common to every declaration are stated once in the README (10,730 bytes, generated from the manifest) and corrected against their owners; each declaration keeps its own text and points to them. Pages 9,994 words in all, at most 699 each, entry frame 1,296. 117 tests, frame and link checks pass, rerun by the Executive. Six places where no owner says what a line needed are recorded for the review, not repaired. |
-| 1F-b | Case S2b on the source tree | after 1G |
-| 1E-b | rc.2 built once, with the manager package and the companions of P4 (Skills, Purpose Context); install pages and release note say what ships | after 1F-b |
+| 1F-b | Case S2b on the source tree | done 29 Nov: behaviour met, use of the linked rule not met; the fixed cost of a first adoption (README section 15,804 bytes plus the declaration) is carried to the review |
+| 1E-b | rc.2 built once, with the manager package and the companions of P4 (Skills, Purpose Context); install pages and release note say what ships | dispatched 29 Nov |
 | 1F-c | On rc.2: cases W and R rerun with `ticket-build` and `candidate-evaluate`, recorded as qualification; the index case; the independent review at maximum effort | after 1E-b |
 
 **Corrections to this ticket found by the cold-actor cases.**
