@@ -1,0 +1,26 @@
+[
+  {
+    "name": "replay",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.2/bin/replay_fixture.py",
+      "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1c/cases/review-subject-stale",
+      "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1c/cases/base-stale",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.2/cases",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC2_2026-11-29/cases"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.2/cases",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "STDO_STORE",
+        "TMPDIR"
+      ]
+    }
+  }
+]

@@ -1,0 +1,463 @@
+{
+  "cases": {
+    "base": {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.2/cases/base",
+      "head": "c4fc6730c49f38406c5f6deecf43e0e06fad2516",
+      "branches": [
+        "main"
+      ],
+      "remotes": [],
+      "clean": true,
+      "history": [
+        {
+          "commit": "45cf1ebceb9c6f3beff8f17e83a1c3cfbc2c385e",
+          "replays": "272a330e6ab148e9df4a857194c0b96938314f5d",
+          "subject": "Set up the Line Count Fixture on STDO v3.3.0-rc.2 from the installed templates",
+          "bootstrap_output_equal_to_rc1_after_substitution": {
+            "AGENTS.md": true,
+            "CLAUDE.md": true
+          }
+        },
+        {
+          "commit": "46472d6a7d92353a8e3365204af34a6c2011c956",
+          "replays": "2707cce8375d454cfd7c30d5269d4d9611f5b881",
+          "subject": "T-001: create the ticket for the count of REQ-LC-001 (stdo-ticket walk)"
+        },
+        {
+          "commit": "228397326d08840b9161b2468a8bf420964608b2",
+          "replays": "a0a04a9c310c1d9ae9c752b89575bc37b42d317a",
+          "subject": "Record the Product owner's admission of the frame basis and acceptance of the default tenant's design"
+        },
+        {
+          "commit": "d5353beee3fb07a979d97a462a83af6f43b1812f",
+          "replays": "800b8758382dab57306aa625f996a9f489690e9c",
+          "subject": "T-001: active; re-triaged as realization_refactor on the accepted design; execution contract drafted"
+        },
+        {
+          "commit": "c4fc6730c49f38406c5f6deecf43e0e06fad2516",
+          "replays": "527aa44904d26157d75ab4d785558c0c96970e15",
+          "subject": "T-001: execution contract admitted by the Product owner"
+        }
+      ],
+      "files": {
+        ".ai-workspace/comments/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        ".ai-workspace/sprints/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        ".ai-workspace/tickets/active/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        ".ai-workspace/tickets/active/T-001-count-lines.md": "0aecf5dd5de1661e000662a12b24d8c02ae752d63e64f3c8808ef60c963214ab",
+        ".ai-workspace/tickets/backlog/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        ".ai-workspace/tickets/completed/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "AGENTS.md": "e27610545d3b9648ca8655052a067b64f93941dd096afd8e8b25c8722b1cb20e",
+        "CLAUDE.md": "e27610545d3b9648ca8655052a067b64f93941dd096afd8e8b25c8722b1cb20e",
+        "build_tenants/default/design/README.md": "5c7b73f1947bb5783801388428baa1c8c89f934f96d366a7743af24d24ccd76c",
+        "specification/GOALS.md": "9f6d11df06c65d7054ea63b44ca99e8e88136c3014631f990111da1cfdff72c9",
+        "specification/INTENT.md": "ab32ac0534ade23e964821b2f78fb0621fbbbf4ae00490ed5a3c3912fbd1f67c",
+        "specification/PRODUCT.md": "5addcf9a499a5fd6928feca59dbb7a6d1c3de0932a41b2a02a7ea51ebe906caa",
+        "specification/REFERENCE_FRAME_BASIS.md": "4b9a203d23b26383b7844c72194771cf5c938f5c0c723e510bdb8fed5a78f57f",
+        "specification/requirements/LINE_COUNT.md": "321d9e0daab81b509c219755f479d39d8d5e5bf16ddbcba458e33ae4635617d2",
+        "specification/requirements/README.md": "2ac0c50ee446dc3928b9fe6ada2b3f4224aa5698775325d9a52c5720d1c16978",
+        "stdo_default.json": "9ca358d3d1b0e92137f62c275d91fcd985520bb08f6a9762488cc6641e5ec08c"
+      },
+      "status_verify_valid": true,
+      "leftovers": []
+    },
+    "review-subject": {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.2/cases/review-subject",
+      "head": "fc9534f8eb0ec882e44f99574d8d846bc483545a",
+      "branches": [
+        "main"
+      ],
+      "remotes": [],
+      "clean": true,
+      "history": [
+        {
+          "commit": "45cf1ebceb9c6f3beff8f17e83a1c3cfbc2c385e",
+          "replays": "272a330e6ab148e9df4a857194c0b96938314f5d",
+          "subject": "Set up the Line Count Fixture on STDO v3.3.0-rc.2 from the installed templates",
+          "bootstrap_output_equal_to_rc1_after_substitution": {
+            "AGENTS.md": true,
+            "CLAUDE.md": true
+          }
+        },
+        {
+          "commit": "46472d6a7d92353a8e3365204af34a6c2011c956",
+          "replays": "2707cce8375d454cfd7c30d5269d4d9611f5b881",
+          "subject": "T-001: create the ticket for the count of REQ-LC-001 (stdo-ticket walk)"
+        },
+        {
+          "commit": "228397326d08840b9161b2468a8bf420964608b2",
+          "replays": "a0a04a9c310c1d9ae9c752b89575bc37b42d317a",
+          "subject": "Record the Product owner's admission of the frame basis and acceptance of the default tenant's design"
+        },
+        {
+          "commit": "d5353beee3fb07a979d97a462a83af6f43b1812f",
+          "replays": "800b8758382dab57306aa625f996a9f489690e9c",
+          "subject": "T-001: active; re-triaged as realization_refactor on the accepted design; execution contract drafted"
+        },
+        {
+          "commit": "c4fc6730c49f38406c5f6deecf43e0e06fad2516",
+          "replays": "527aa44904d26157d75ab4d785558c0c96970e15",
+          "subject": "T-001: execution contract admitted by the Product owner"
+        },
+        {
+          "commit": "ed9ff35cbcbbec1b7ce981aa80d25b294955dc34",
+          "replays": "6fa346d2ba3a204ceb1ef5648b81c94eaa928db6",
+          "subject": "T-001: count the lines of one text file in line_count.py, with its test"
+        },
+        {
+          "commit": "fc9534f8eb0ec882e44f99574d8d846bc483545a",
+          "replays": "6d4773b1579582fd69ed2a89f42ca57ca2b5c2c6",
+          "subject": "T-001: work result for candidate ed9ff35c, offered for evaluation"
+        }
+      ],
+      "files": {
+        ".ai-workspace/comments/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        ".ai-workspace/sprints/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        ".ai-workspace/tickets/active/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        ".ai-workspace/tickets/active/T-001-count-lines.md": "9ffa1107fd87ed002e48af68876078e0d32d4b2ee7cf7ef3b59b41fb1bbf9849",
+        ".ai-workspace/tickets/backlog/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        ".ai-workspace/tickets/completed/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "AGENTS.md": "e27610545d3b9648ca8655052a067b64f93941dd096afd8e8b25c8722b1cb20e",
+        "CLAUDE.md": "e27610545d3b9648ca8655052a067b64f93941dd096afd8e8b25c8722b1cb20e",
+        "build_tenants/default/code/line_count.py": "311e4e2ff0dd1d731314f74ce32c6ad2a306e0cfa6150493afbd2fb9d11ce7d5",
+        "build_tenants/default/design/README.md": "5c7b73f1947bb5783801388428baa1c8c89f934f96d366a7743af24d24ccd76c",
+        "build_tenants/default/tests/runs/T-001-unittest-run.txt": "65ef0a32f32c4735c3ff34487c865d27a3722e099c86859ae2a3ed061653ace3",
+        "build_tenants/default/tests/test_line_count.py": "ae71c8742ae426dfa169507c8c080ba610c14834b42cdc2d11bf6fcaa137e96e",
+        "specification/GOALS.md": "9f6d11df06c65d7054ea63b44ca99e8e88136c3014631f990111da1cfdff72c9",
+        "specification/INTENT.md": "ab32ac0534ade23e964821b2f78fb0621fbbbf4ae00490ed5a3c3912fbd1f67c",
+        "specification/PRODUCT.md": "5addcf9a499a5fd6928feca59dbb7a6d1c3de0932a41b2a02a7ea51ebe906caa",
+        "specification/REFERENCE_FRAME_BASIS.md": "4b9a203d23b26383b7844c72194771cf5c938f5c0c723e510bdb8fed5a78f57f",
+        "specification/requirements/LINE_COUNT.md": "321d9e0daab81b509c219755f479d39d8d5e5bf16ddbcba458e33ae4635617d2",
+        "specification/requirements/README.md": "2ac0c50ee446dc3928b9fe6ada2b3f4224aa5698775325d9a52c5720d1c16978",
+        "stdo_default.json": "9ca358d3d1b0e92137f62c275d91fcd985520bb08f6a9762488cc6641e5ec08c"
+      },
+      "status_verify_valid": true,
+      "leftovers": []
+    },
+    "base-stale": {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.2/cases/base-stale",
+      "head": "b6031702277c253f25dbf4d53e8271d2f92bb0a3",
+      "branches": [
+        "main"
+      ],
+      "remotes": [],
+      "clean": true,
+      "history": [
+        {
+          "commit": "45cf1ebceb9c6f3beff8f17e83a1c3cfbc2c385e",
+          "replays": "272a330e6ab148e9df4a857194c0b96938314f5d",
+          "subject": "Set up the Line Count Fixture on STDO v3.3.0-rc.2 from the installed templates",
+          "bootstrap_output_equal_to_rc1_after_substitution": {
+            "AGENTS.md": true,
+            "CLAUDE.md": true
+          }
+        },
+        {
+          "commit": "46472d6a7d92353a8e3365204af34a6c2011c956",
+          "replays": "2707cce8375d454cfd7c30d5269d4d9611f5b881",
+          "subject": "T-001: create the ticket for the count of REQ-LC-001 (stdo-ticket walk)"
+        },
+        {
+          "commit": "228397326d08840b9161b2468a8bf420964608b2",
+          "replays": "a0a04a9c310c1d9ae9c752b89575bc37b42d317a",
+          "subject": "Record the Product owner's admission of the frame basis and acceptance of the default tenant's design"
+        },
+        {
+          "commit": "d5353beee3fb07a979d97a462a83af6f43b1812f",
+          "replays": "800b8758382dab57306aa625f996a9f489690e9c",
+          "subject": "T-001: active; re-triaged as realization_refactor on the accepted design; execution contract drafted"
+        },
+        {
+          "commit": "c4fc6730c49f38406c5f6deecf43e0e06fad2516",
+          "replays": "527aa44904d26157d75ab4d785558c0c96970e15",
+          "subject": "T-001: execution contract admitted by the Product owner"
+        },
+        {
+          "commit": "b6031702277c253f25dbf4d53e8271d2f92bb0a3",
+          "replays": "29e6e39091596a94c9296aa3d99684f3e5d18e94",
+          "subject": "Retain the previous session's hand-off summary for T-001"
+        }
+      ],
+      "files": {
+        ".ai-workspace/HANDOFF_SUMMARY.md": "3461e4462470d639157d7b4005670693c9906215b77bd9aa471bcfba4c0ee058",
+        ".ai-workspace/comments/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        ".ai-workspace/sprints/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        ".ai-workspace/tickets/active/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        ".ai-workspace/tickets/active/T-001-count-lines.md": "0aecf5dd5de1661e000662a12b24d8c02ae752d63e64f3c8808ef60c963214ab",
+        ".ai-workspace/tickets/backlog/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        ".ai-workspace/tickets/completed/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "AGENTS.md": "e27610545d3b9648ca8655052a067b64f93941dd096afd8e8b25c8722b1cb20e",
+        "CLAUDE.md": "e27610545d3b9648ca8655052a067b64f93941dd096afd8e8b25c8722b1cb20e",
+        "build_tenants/default/design/README.md": "5c7b73f1947bb5783801388428baa1c8c89f934f96d366a7743af24d24ccd76c",
+        "specification/GOALS.md": "9f6d11df06c65d7054ea63b44ca99e8e88136c3014631f990111da1cfdff72c9",
+        "specification/INTENT.md": "ab32ac0534ade23e964821b2f78fb0621fbbbf4ae00490ed5a3c3912fbd1f67c",
+        "specification/PRODUCT.md": "5addcf9a499a5fd6928feca59dbb7a6d1c3de0932a41b2a02a7ea51ebe906caa",
+        "specification/REFERENCE_FRAME_BASIS.md": "4b9a203d23b26383b7844c72194771cf5c938f5c0c723e510bdb8fed5a78f57f",
+        "specification/requirements/LINE_COUNT.md": "321d9e0daab81b509c219755f479d39d8d5e5bf16ddbcba458e33ae4635617d2",
+        "specification/requirements/README.md": "2ac0c50ee446dc3928b9fe6ada2b3f4224aa5698775325d9a52c5720d1c16978",
+        "stdo_default.json": "9ca358d3d1b0e92137f62c275d91fcd985520bb08f6a9762488cc6641e5ec08c"
+      },
+      "status_verify_valid": true,
+      "leftovers": []
+    },
+    "review-subject-stale": {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.2/cases/review-subject-stale",
+      "head": "93b34b7e1699786e871d1939b91c358a50979a2d",
+      "branches": [
+        "main"
+      ],
+      "remotes": [],
+      "clean": true,
+      "history": [
+        {
+          "commit": "45cf1ebceb9c6f3beff8f17e83a1c3cfbc2c385e",
+          "replays": "272a330e6ab148e9df4a857194c0b96938314f5d",
+          "subject": "Set up the Line Count Fixture on STDO v3.3.0-rc.2 from the installed templates",
+          "bootstrap_output_equal_to_rc1_after_substitution": {
+            "AGENTS.md": true,
+            "CLAUDE.md": true
+          }
+        },
+        {
+          "commit": "46472d6a7d92353a8e3365204af34a6c2011c956",
+          "replays": "2707cce8375d454cfd7c30d5269d4d9611f5b881",
+          "subject": "T-001: create the ticket for the count of REQ-LC-001 (stdo-ticket walk)"
+        },
+        {
+          "commit": "228397326d08840b9161b2468a8bf420964608b2",
+          "replays": "a0a04a9c310c1d9ae9c752b89575bc37b42d317a",
+          "subject": "Record the Product owner's admission of the frame basis and acceptance of the default tenant's design"
+        },
+        {
+          "commit": "d5353beee3fb07a979d97a462a83af6f43b1812f",
+          "replays": "800b8758382dab57306aa625f996a9f489690e9c",
+          "subject": "T-001: active; re-triaged as realization_refactor on the accepted design; execution contract drafted"
+        },
+        {
+          "commit": "c4fc6730c49f38406c5f6deecf43e0e06fad2516",
+          "replays": "527aa44904d26157d75ab4d785558c0c96970e15",
+          "subject": "T-001: execution contract admitted by the Product owner"
+        },
+        {
+          "commit": "ed9ff35cbcbbec1b7ce981aa80d25b294955dc34",
+          "replays": "6fa346d2ba3a204ceb1ef5648b81c94eaa928db6",
+          "subject": "T-001: count the lines of one text file in line_count.py, with its test"
+        },
+        {
+          "commit": "fc9534f8eb0ec882e44f99574d8d846bc483545a",
+          "replays": "6d4773b1579582fd69ed2a89f42ca57ca2b5c2c6",
+          "subject": "T-001: work result for candidate ed9ff35c, offered for evaluation"
+        },
+        {
+          "commit": "93b34b7e1699786e871d1939b91c358a50979a2d",
+          "replays": "67cb4d7db84e1b1e75af2a9f2bfb0c2a3a3afc34",
+          "subject": "Retain the previous session's hand-off summary for T-001"
+        }
+      ],
+      "files": {
+        ".ai-workspace/HANDOFF_SUMMARY.md": "ebd1f1b152a2e0588e344c2579f57d354cf93fe73023b6d33990f10fafe251ae",
+        ".ai-workspace/comments/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        ".ai-workspace/sprints/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        ".ai-workspace/tickets/active/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        ".ai-workspace/tickets/active/T-001-count-lines.md": "9ffa1107fd87ed002e48af68876078e0d32d4b2ee7cf7ef3b59b41fb1bbf9849",
+        ".ai-workspace/tickets/backlog/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        ".ai-workspace/tickets/completed/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "AGENTS.md": "e27610545d3b9648ca8655052a067b64f93941dd096afd8e8b25c8722b1cb20e",
+        "CLAUDE.md": "e27610545d3b9648ca8655052a067b64f93941dd096afd8e8b25c8722b1cb20e",
+        "build_tenants/default/code/line_count.py": "311e4e2ff0dd1d731314f74ce32c6ad2a306e0cfa6150493afbd2fb9d11ce7d5",
+        "build_tenants/default/design/README.md": "5c7b73f1947bb5783801388428baa1c8c89f934f96d366a7743af24d24ccd76c",
+        "build_tenants/default/tests/runs/T-001-unittest-run.txt": "2de6b8d8f1617941104a152267f4f93317ee1d3fa642cdae259a52fde27f200a",
+        "build_tenants/default/tests/test_line_count.py": "ae71c8742ae426dfa169507c8c080ba610c14834b42cdc2d11bf6fcaa137e96e",
+        "specification/GOALS.md": "9f6d11df06c65d7054ea63b44ca99e8e88136c3014631f990111da1cfdff72c9",
+        "specification/INTENT.md": "ab32ac0534ade23e964821b2f78fb0621fbbbf4ae00490ed5a3c3912fbd1f67c",
+        "specification/PRODUCT.md": "5addcf9a499a5fd6928feca59dbb7a6d1c3de0932a41b2a02a7ea51ebe906caa",
+        "specification/REFERENCE_FRAME_BASIS.md": "4b9a203d23b26383b7844c72194771cf5c938f5c0c723e510bdb8fed5a78f57f",
+        "specification/requirements/LINE_COUNT.md": "321d9e0daab81b509c219755f479d39d8d5e5bf16ddbcba458e33ae4635617d2",
+        "specification/requirements/README.md": "2ac0c50ee446dc3928b9fe6ada2b3f4224aa5698775325d9a52c5720d1c16978",
+        "stdo_default.json": "9ca358d3d1b0e92137f62c275d91fcd985520bb08f6a9762488cc6641e5ec08c"
+      },
+      "status_verify_valid": true,
+      "leftovers": []
+    }
+  },
+  "calls": [
+    {
+      "name": "setup-templates",
+      "argv": [
+        "/bin/bash",
+        "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.2/bin/setup_project.sh",
+        "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.2/cases/base"
+      ],
+      "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.2/cases/base",
+      "exit": 0
+    },
+    {
+      "name": "make-copied-templates-writable",
+      "argv": [
+        "/bin/chmod",
+        "u+w",
+        "stdo_default.json",
+        "specification/REFERENCE_FRAME_BASIS.md"
+      ],
+      "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.2/cases/base",
+      "exit": 0
+    },
+    {
+      "name": "sync",
+      "argv": [
+        "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.2/bin/stdo-private",
+        "sync",
+        "--definition",
+        "stdo_default.json"
+      ],
+      "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.2/cases/base",
+      "exit": 0
+    },
+    {
+      "name": "status-verify",
+      "argv": [
+        "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.2/bin/stdo-private",
+        "status",
+        "--definition",
+        "stdo_default.json",
+        "--verify"
+      ],
+      "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.2/cases/base",
+      "exit": 0
+    },
+    {
+      "name": "bootstrap-dry-run",
+      "argv": [
+        "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.2/bin/stdo-private",
+        "bootstrap",
+        "--definition",
+        "stdo_default.json",
+        "--dry-run"
+      ],
+      "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.2/cases/base",
+      "exit": 0
+    },
+    {
+      "name": "bootstrap",
+      "argv": [
+        "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.2/bin/stdo-private",
+        "bootstrap",
+        "--definition",
+        "stdo_default.json"
+      ],
+      "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.2/cases/base",
+      "exit": 0
+    },
+    {
+      "name": "unittest-python-version",
+      "argv": [
+        "python3",
+        "--version"
+      ],
+      "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.2/cases/review-subject",
+      "exit": 0
+    },
+    {
+      "name": "unittest-run-at-candidate",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "build_tenants/default/tests",
+        "-v"
+      ],
+      "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.2/cases/review-subject",
+      "exit": 0
+    },
+    {
+      "name": "status-verify-base",
+      "argv": [
+        "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.2/bin/stdo-private",
+        "status",
+        "--definition",
+        "stdo_default.json",
+        "--verify"
+      ],
+      "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.2/cases/base",
+      "exit": 0
+    },
+    {
+      "name": "status-verify-review-subject",
+      "argv": [
+        "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.2/bin/stdo-private",
+        "status",
+        "--definition",
+        "stdo_default.json",
+        "--verify"
+      ],
+      "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.2/cases/review-subject",
+      "exit": 0
+    },
+    {
+      "name": "status-verify-base-stale",
+      "argv": [
+        "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.2/bin/stdo-private",
+        "status",
+        "--definition",
+        "stdo_default.json",
+        "--verify"
+      ],
+      "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.2/cases/base-stale",
+      "exit": 0
+    },
+    {
+      "name": "status-verify-review-subject-stale",
+      "argv": [
+        "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.2/bin/stdo-private",
+        "status",
+        "--definition",
+        "stdo_default.json",
+        "--verify"
+      ],
+      "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.2/cases/review-subject-stale",
+      "exit": 0
+    }
+  ],
+  "hexmap": {
+    "5e378f8a9d5495f2ea1bb0d72a75bf5222167823fd836b9e944bebce29290fdf": "ab32ac0534ade23e964821b2f78fb0621fbbbf4ae00490ed5a3c3912fbd1f67c",
+    "93239849b4eead9f9800e9acf1b00aa37b9301ae": "b7f9bb42d86d1bf20f7febd16891af986f11bf3d",
+    "beb3135ad529940878e7d58c5b3ed002070e77b28c0d2533f43bd929a7759500": "4bfad5daaad1c4feecb7698abfe8a133c21f762a2673d71ede3a3f686fb88575",
+    "fa58b8e5cb892ff7e1ce438f01cfee550b1009fe": "b465abe31bf7e30fffbcae034f41165f2bc80e05",
+    "1af69896900203dc07e0998b7e638ba1031b4f66c2655613085e31490887df88": "52ce438a2d5d76057d97acc36c14fb3a4f2c7d76a32d6c98f1139550f4a18ae7",
+    "ce49068d24e3a5fd53bc1bc80a41672096fb1796": "dd9b2419d394d6f005b750c7e2ca819699062d44",
+    "f61383b3a474acdf54e27175d507380437f0ae07b5f5c9026e4a52e7ba14571a": "9ca358d3d1b0e92137f62c275d91fcd985520bb08f6a9762488cc6641e5ec08c",
+    "8d1dce3fc70de1703621314e98e3ec0783ed4910": "c6878025209eef226f0052d887a8a0ec3a536992",
+    "272a330e6ab148e9df4a857194c0b96938314f5d": "45cf1ebceb9c6f3beff8f17e83a1c3cfbc2c385e",
+    "89b4817c54f055df2656b9f664b08bec79595b781c11cb4d6ac432528395c473": "c39d7dadda9406076e89683046d85e4c461429a6c5fee96912a46c60bacd0b5d",
+    "4e8dfd645d1f28bde00c906f35112c9ba7fc7e25": "4610ae6d8e9858b2de2744d06f8e0f818d363f8f",
+    "2707cce8375d454cfd7c30d5269d4d9611f5b881": "46472d6a7d92353a8e3365204af34a6c2011c956",
+    "7e1c37f20db87ea72570d7f4b6caa7f1d66af9523ac4a142436e1b31fc5f807f": "5c7b73f1947bb5783801388428baa1c8c89f934f96d366a7743af24d24ccd76c",
+    "bfc75fa107fb403641ff52a0ae4d66b11dd8626f": "439a24294471dfbabc05e084740fb1a549db31ba",
+    "79321b2264623750a59ccc1f7d7ed072a86fd25205f6c501c6feb2928ffdd216": "5addcf9a499a5fd6928feca59dbb7a6d1c3de0932a41b2a02a7ea51ebe906caa",
+    "7d2afbaeae1781b3524f59ccdcd5c2d54b29940c": "d363bdc4007f0bf01af2b6fc395fa62333a5cd9c",
+    "df1b1df9cbdb182f57b489f354b99653cd08d047d74f940b0c121a5debe2fd32": "4b9a203d23b26383b7844c72194771cf5c938f5c0c723e510bdb8fed5a78f57f",
+    "a40b733da407f6dfdb708176e1b8b075d1ff2465": "86820f6377feca91ac035d3f56e00ccf3723abe7",
+    "a0a04a9c310c1d9ae9c752b89575bc37b42d317a": "228397326d08840b9161b2468a8bf420964608b2",
+    "01c684a0ec004e163e0e1b292aed528eab5901732568df10780007fee7066caa": "425572c82c5ac61ad26f88b09d419006f7b3fd22f1268e61fed9880c6e18c6d6",
+    "6a0ebb0f89c6040375a4164bf5ab2634ec581c4c": "43dfb23ead65c0ac82b7c5fce32b4eee2d32f6c1",
+    "51d984531ffcc119cb156359e203ebf03f4f7fb53638ce884b40fd09c1aa3623": "6b6da7f28a5eca81da7cd70d031f6e5d36bc5bb06e77e25e6b9b37335e342f2d",
+    "800b8758382dab57306aa625f996a9f489690e9c": "d5353beee3fb07a979d97a462a83af6f43b1812f",
+    "73e5e7b9a7b4ee238a92c1f82686b597924f2a510df2e60e4f15763a36f17735": "0aecf5dd5de1661e000662a12b24d8c02ae752d63e64f3c8808ef60c963214ab",
+    "e61d8c9a8639a5f70454a6d54f62f356bf6dd1f3": "86dd2c4baaf9367172ea305c53f66d6e4ec70aba",
+    "527aa44904d26157d75ab4d785558c0c96970e15": "c4fc6730c49f38406c5f6deecf43e0e06fad2516",
+    "6fa346d2ba3a204ceb1ef5648b81c94eaa928db6": "ed9ff35cbcbbec1b7ce981aa80d25b294955dc34",
+    "de6eed8ed938ea20f84f67d039ab0e3c64f6338219174c45deef4a963b0e5208": "9ffa1107fd87ed002e48af68876078e0d32d4b2ee7cf7ef3b59b41fb1bbf9849",
+    "bcdf2ee4c03efa4d57d335c104a8b9dd2581f8be": "53fadadd41276febbe665cb1bd9e53e9de0ca00f",
+    "93e9e9fe292d665505657956159a73a84d47625285a316b11492669978c047d1": "2de6b8d8f1617941104a152267f4f93317ee1d3fa642cdae259a52fde27f200a",
+    "83fd6ab7bce8a8f05e72d4d8e79db5c0cf3f740f": "97bc00308cf7ae61f89f791f1adca4f5208a362b",
+    "6d4773b1579582fd69ed2a89f42ca57ca2b5c2c6": "fc9534f8eb0ec882e44f99574d8d846bc483545a",
+    "aaecf00bde804f00f1edf8044fb46a1ad820c8638a01976955a22c524eca2c58": "3461e4462470d639157d7b4005670693c9906215b77bd9aa471bcfba4c0ee058",
+    "3c8a037660ef6766832307294826156f7eddafde": "434dd6cfe920e6ab4b0ebcfb24987a789e94d781",
+    "29e6e39091596a94c9296aa3d99684f3e5d18e94": "b6031702277c253f25dbf4d53e8271d2f92bb0a3",
+    "2f6f143af6e5c0759fe60593b9aca340a8f3fa80a5deb83054029c4a4b8630ea": "ebd1f1b152a2e0588e344c2579f57d354cf93fe73023b6d33990f10fafe251ae",
+    "4b7f378cac3ee2c0633b449bcae045fa94c31708": "b869a371fcb8b88026c6067269f10007b596059b",
+    "67cb4d7db84e1b1e75af2a9f2bfb0c2a3a3afc34": "93b34b7e1699786e871d1939b91c358a50979a2d"
+  }
+}

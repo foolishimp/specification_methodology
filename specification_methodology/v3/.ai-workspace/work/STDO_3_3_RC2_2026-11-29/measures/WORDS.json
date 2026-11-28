@@ -1,0 +1,57 @@
+{
+  "command": "find <root> -type f -name '*.md' -print0 | LC_ALL=C sort -z | xargs -0 cat | LC_ALL=C wc -w; find <root> -type f -name '*.md' | wc -l",
+  "predecessor": {
+    "cut": "3.1.0 (3.1.0-rc.3)",
+    "native_commit": "b2e21ad0a2bab04e59afd5246b990da992417047",
+    "root": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.2/export-b2e21ad0a/specification_methodology/v3"
+  },
+  "candidate": {
+    "cut": "3.3.0-rc.2",
+    "native_commit": "53e2d231b03599c95f66b553a539909af5d6d014",
+    "root": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.2/export-cut/specification_methodology/v3"
+  },
+  "trees": {
+    "whole payload": {
+      "predecessor": {
+        "words": 456324,
+        "files": 77,
+        "record": "measures/words-predecessor-whole.stdout",
+        "record_sha256": "a0a87556b85efa854fce0460442cfb2aa7b02b7db5c3db4d41a3d3df67f4edbc"
+      },
+      "candidate": {
+        "words": 296803,
+        "files": 79,
+        "record": "measures/words-candidate-whole.stdout",
+        "record_sha256": "a5c252cb0cf5042f6fe96c5711cb949cb420e7284203cbd695e595aefc831222"
+      }
+    },
+    "standards/": {
+      "predecessor": {
+        "words": 438528,
+        "files": 65,
+        "record": "measures/words-predecessor-standards.stdout",
+        "record_sha256": "61ba8b321b9d80f00cbbe956091e6689f1fb363cc66541d964e22e9766cb2e81"
+      },
+      "candidate": {
+        "words": 278017,
+        "files": 67,
+        "record": "measures/words-candidate-standards.stdout",
+        "record_sha256": "893b244de53b8302a913b77f4f4cf748002b6322c44550f8d547b9fa4b82dfa8"
+      }
+    },
+    "standards/frames/": {
+      "predecessor": {
+        "words": 173168,
+        "files": 13,
+        "record": "measures/words-predecessor-frames.stdout",
+        "record_sha256": "86c82fb2e119c48e9b787a583e55f708d8c460c505a9d529b8bfb548b5d2ecff"
+      },
+      "candidate": {
+        "words": 9994,
+        "files": 15,
+        "record": "measures/words-candidate-frames.stdout",
+        "record_sha256": "65b9d2ac1af70d84b789474958fe704a30fb825d67dead8a4788311b28408b1b"
+      }
+    }
+  }
+}
