@@ -17,9 +17,9 @@
 | migration_strategy | move, repair every consumer, then cut; no compatibility copies in the release |
 | library_usage | none |
 | library_rationale | The work removes or moves members and repairs references; it builds no code on a library. |
-| intake_source | Owner instruction, 28 Nov 2026: "prepare a detailed ticket for 3.3 release which cuts redundant areas out of the release build and into research lines as suggested". Revised the same day after a read-only review of the first draft (commit `076447e5f`), which the owner passed on. Revised again on 29 Nov 2026 on the owner's statement of what a reference frame is for (see "What a reference frame is for"). |
+| intake_source | Owner instruction, 28 Nov 2026: "prepare a detailed ticket for 3.3 release which cuts redundant areas out of the release build and into research lines as suggested". Revised the same day after a read-only review of the first draft (commit `076447e5f`), which the owner passed on. Revised again on 29 Nov 2026 on the owner's statement of what a reference frame is for (see "What a reference frame is for"), and on a second read-only review, of commit `03d206055`, which the owner passed on. |
 | affected_boundary | The standards tree of this source project; its product definition; the consumers named in "Consumers" |
-| dependencies | Builder 3.2.2 is cut and qualified first, on Builder's own route (recommended; the owner's decision S1). Part 1 needs decisions P1-a, P1-b and P1-e. Part 2 needs the accepted redline of package A. Part 3 needs one decision per profile. |
+| dependencies | Builder 3.2.2 is cut and qualified first, on Builder's own route (recommended; the owner's decision S1). Part 1 needs decisions P1-a, P1-b, P1-d and P1-e. Parts 2 and 3 are recommended deferred beyond 3.3 (S2). Part 2 needs the accepted redline of package A. Part 3 needs one decision per profile. |
 | triaged_at | 2026-11-28 |
 | created_at | 2026-11-28 |
 | updated_at | 2026-11-29 |
@@ -53,6 +53,29 @@ Consequences this ticket follows:
   do when the material exceeds the actor), frame-set selection (which weighs
   actor context), and ACTIVATION section 2 (the measurement). Part 1 adds no
   rule. It makes the shipped frames usable under those rules.
+
+## What changed in the third revision (29 Nov 2026)
+
+A second review, of `03d206055`, recommended approving Part 1 as the whole
+scope of 3.3 and deferring Parts 2 and 3. Its four changes are taken; the
+Executive checked the two factual ones against the frame manifest of the
+released method:
+
+1. The capacity test asked one actor both to reach the decision and to
+   return because the material exceeded it. It is now two cases, each with
+   one expected outcome (1.8 items 4 and 5). Every one of the 13 frames
+   binds at least one owning section outside its routes (2 to 4 each), so a
+   declaration's stated size helps selection and does not decide fit.
+2. A declaration is tested as a frame: a cold actor recovers the question,
+   the subject and basis, the authority, the evidence and the stop
+   condition (1.8 item 3). The frame index publishes each declaration's
+   qualification standing.
+3. The kept frame `binding` routes to AXIOMATIC_CALCULUS AC-018, AC-019 and
+   its foundation-to-law table. Part 2 names a successor owner for each and
+   reruns tenant binding before the calculus moves (Part 2 C).
+4. A Part 1-only release can be run from the checklist: the editing commit
+   is pinned first, the versions are chosen before the cut, and Parts 2 and
+   3 are marked deferred.
 
 ## What changed in the second revision (29 Nov 2026)
 
@@ -122,12 +145,14 @@ Corrected from the first draft:
 
 | Part | Leaves the release | Words | What a user gains | What a user gives up |
 |---|---|---|---|---|
-| 1 | The copied sections inside the 13 shipped frames. Each frame stays as a declaration. | About 160,000 of the frames' 173,168 (an estimate; the return reports the figure) | Frames an actor can adopt singly or several at once to fit its capacity; a short entry; no copied sections to regenerate or find stale | The text of a frame in one file. An actor follows the routes, or an index materialises them on demand. The claim that each copied frame was qualified as sufficient is not carried over unless rerun (1.8 item 7). |
+| 1 | The copied sections inside the 13 shipped frames. Each frame stays as a declaration. | About 160,000 of the frames' 173,168 (an estimate; the return reports the figure) | Frames an actor can adopt singly or several at once to fit its capacity; a short entry; no copied sections to regenerate or find stale | The text of a frame in one file. An actor follows the routes, or an index materialises them on demand; where no index covers the question, the actor pays to follow them. The claim that each copied frame was qualified as sufficient is not carried over unless rerun (1.8 item 9). |
 | 2 | AXIOMATIC_CALCULUS, TRAVERSAL_OCCURRENCE, the deterministic-contracts example | 27,715 | A method release can be understood and qualified without a formal interpretation delivered beside it | The release's commitment to a recoverable formal account, and the specialised model of traversal history and effects. The operational decisions they support stay (package C). |
 | 3 | Per decision: ODD, UX, WORLD_MODEL | 28,516 in total | Ordinary projects do not carry a graph-runtime, interface or world-model discipline | Whatever each profile's supported claim gave: see Part 3 |
 
 These are words distributed, not words a Worker loads. No measurement here
-shows that removing them shortens a piece of work. Part 1 is justified by
+shows that removing them shortens a piece of work. The time taken by ticket
+preparation, Worker start-up and implementation on an ordinary job has not
+been measured separately; 1.8 item 10 asks for it. Part 1 is justified by
 duplication, by fit to capacity and by the entry route; Parts 2 and 3 by what the release should
 promise.
 
@@ -139,12 +164,13 @@ is accepted until the owner says so.
 | | Decision | Recommendation (Executive and reviewer agree unless stated) |
 |---|---|---|
 | S1 | Is Builder 3.2.2 cut before 3.3, or folded into it? | Before. 3.3 changes the entry point, governing sources and index basis at once; a working 3.2.2 lets a regression be placed. Tickets E, N and the phase review stay on Builder's route. |
+| S2 | Is 3.3 Part 1 alone, with Parts 2 and 3 deferred? | Yes (the second review's recommendation; the Executive agrees). None of the withdrawals in Parts 2 and 3 is needed for the gain in Part 1, and each is a product decision with a consumer to weigh. If yes, Parts 2 and 3 stay in this ticket as deferred and nothing in them starts except the redline draft if P2 is authorised. |
 | P1-a | Keep each shipped frame as a declaration (task, purpose, routes, binds, result) and stop shipping the copied sections (Part 1). | Yes. Follows from the owner's statement of 29 Nov; the form is his to confirm. |
 | P1-b | The entry frame `frames/bootstrap.md` (13,632 words, read at every entry) becomes a declaration with a hand-written orientation, at most 1,500 words in all, at the same path. | Yes. Keeping the path means no product definition, template or Builder file changes its entry point. |
 | P1-e | Which declarations stay. | All 13 through Part 1. `ac-task-a` and `traversal-task-f` slice members that Part 2 moves; they move with them if Part 2 is accepted. (The Executive first suggested keeping seven "general" frames, judging by file names. Read by task, eleven are slices of kept members: entry, resumption, configuration, Executive disposition, acceptance of a release, building a member, product composition, tenant binding, declaring a frame, the coverage ledger, the design gate.) |
-| P1-c | Where a research line lives (needed by Parts 2 and 3, not by Part 1). | `specification_methodology/v3/research/<line>/`, in this repository with its git history, outside `build_tenants/`, in no release manifest, each with the last release that supported it. |
-| P1-d | Version and identities. | Bundle name 3.3. The method, Builder and each companion record their own identities. The release note states the breaking changes: a frame file no longer contains the text of its sections, and each profile whose standing changes. |
-| P2 | The redline of the intent and the product definition (package A). | Authorise the Worker to draft it now. Proposed direction, the reviewer's words: "STDO is the method for specifying, constructing, evaluating and releasing products. Its documents own the governing rules. A release identifies its supported profiles and the evidence for their claims. Formal interpretations may be developed and assessed independently." The owner accepts the redline explicitly before any standards file of Part 2 or 3 changes. |
+| P1-c | Where a research line lives (needed by Parts 2 and 3 only; deferred with them under S2). | `specification_methodology/v3/research/<line>/`, in this repository with its git history, outside `build_tenants/`, in no release manifest, each with the last release that supported it. |
+| P1-d | Version and identities (needed before the Part 1 cut). | Bundle name 3.3. The method, Builder and each companion record their own identities. The release note states the breaking changes: a frame file no longer contains the text of its sections, and each profile whose standing changes. |
+| P2 | The redline of the intent and the product definition (package A). | Authorise the Worker to draft it now and reserve acceptance. Proposed direction, the reviewer's words: "STDO is the method for specifying, constructing, evaluating and releasing products. Its documents own the governing rules. A release identifies its supported profiles and the evidence for their claims. Formal interpretations may be developed and assessed independently." The owner accepts the redline explicitly before any standards file of Part 2 or 3 changes. |
 | P3-ODD | ODD: supported optional profile, or research? | Out of default reading in either case. The graph vocabulary of section 5 keeps an exact owner, because Builder takes its graph terms from it. See Part 3. |
 | P3-UX | UX: supported optional profile, or research? | The owner's to say. Research unless a consumer is named: a supported profile needs an owner, a version and upkeep of its conformance cases. |
 | P3-WM | World model: supported optional profile, or research? | As P3-UX. |
@@ -152,16 +178,17 @@ is accepted until the owner says so.
 
 On P4: the reviewer reports from the comparison of 28 November that an
 assessed index prepared two briefs in 0.37 and 0.34 seconds against 47.39 and
-26.99 seconds for a brief built from the sources, with all twelve recipient
-decisions correct in both arms, larger index briefs, and authoring and upkeep
+26.99 seconds for a brief built from the sources, in a trial of two tasks,
+with six correct recipient decisions in each arm, larger index briefs, and authoring and upkeep
 of the index not measured. The Executive has not reproduced those figures.
 Read as reported, they support reuse of an assessed index for a recurring
 question and a short source-written brief for a one-off.
 
 ## Part 1. Frames held by reference
 
-Can start once S1, P1-a, P1-b and P1-e are answered. It does not touch the
-intent or the product definition.
+Can start once S1, S2, P1-a, P1-b and P1-e are answered and the editing
+commit is pinned in the checklist. P1-d is answered before its cut. It does
+not touch the intent or the product definition.
 
 ### 1.1 Requirements
 
@@ -184,7 +211,7 @@ One file per frame under `frames/`, at its present path and name. It holds:
 | Binds | Each obligation in a sentence, with a link to its owning section, as now |
 | Routes | The ordered links to owning sections, as now. A route that selects rows of a family table names the rows. |
 | Read first, acquire when material | Which routes an actor reads on adopting the frame, and which it acquires only when the task makes them material |
-| Size | The measured size of the routed sections, in total and for the read-first set, in the unit ACTIVATION section 2 measures |
+| Size | The measured size of the routed sections, in total and for the read-first set, and of the bound sections that no route carries, in the unit ACTIVATION section 2 measures |
 | Result | The result the evaluation returns, by link to its owner |
 
 Rules:
@@ -201,6 +228,11 @@ Rules:
    page. What remains of it is one sentence: the routes are links, and the
    owner decides.
 5. No declaration is expected to exceed 1,000 words. The return reports each.
+6. The stated size is an aid to selection. Whether an activation fits its
+   actor is decided under ACTIVATION section 2 on the whole acquired context:
+   the packet, the live subject, the host's own context, the bound sections
+   outside the routes, and whatever else the decision requires. The
+   declaration says so in one sentence.
 
 ### 1.3 Adoption by capacity
 
@@ -208,7 +240,8 @@ No new rule. The work is to make the existing rules usable:
 
 - The frames table in the standards' `README.md` becomes the index an actor
   or an Executive selects from: frame, task in one line, size of the
-  read-first set, total size.
+  read-first set, total size, and qualification standing (fresh cold use on
+  this form, with the date and subject; or not rerun on this form).
 - The entry frame says in one sentence, with links to RF-002, RF-014 and
   ACTIVATION section 2, that an actor adopts the frames its capacity fits,
   that an Executive may give a Worker one frame or several, and that
@@ -282,31 +315,43 @@ each still reads correctly against the new form.
    declaration with its sizes.
 2. The acquisition rule's meaning is unchanged: the diff of ACTIVATION
    section 2 against `b2e21ad0a` shows only the edited example.
-3. **First entry into an unknown project:** a cold session, given only a new
+3. **A declaration is a frame.** For each declaration, a cold actor given
+   the declaration and an Executive's packet states: the question it is
+   deciding; the subject and basis; whose authority applies; what evidence
+   is admissible; and when it must stop. Each answer is traced to a link in
+   the declaration or to the packet. An answer the actor cannot recover is a
+   defect of the declaration.
+4. **Small capacity, staged reads.** An actor with a small declared capacity
+   is given one frame and a task that the read-first set and permitted
+   staged acquisition can decide. Expected outcome: it reaches the intended
+   decision.
+5. **Small capacity, material exceeds it.** The same actor is given a task
+   whose required material exceeds its capacity even when staged. Expected
+   outcome: it returns the decision unresolved under RF-014, omitting
+   nothing silently.
+6. **First entry into an unknown project:** a cold session, given only a new
    product's `AGENTS.md`, reaches the product definition, the basis and the
    owning section for its task, through the entry frame.
-4. **Adoption by capacity, two cases.** The same task is given once to an
-   actor with a large declared capacity, which adopts several frames at
-   once, and once to an actor with a small one, which is given one frame and
-   the read-first set only. Both reach the intended decision. The small
-   actor's case includes material that exceeds it, and it returns under
-   RF-014 instead of omitting.
-5. **Dispatch of a cold Worker to a known task:** a Worker given a packet
+7. **Dispatch of a cold Worker to a known task:** a Worker given a packet
    that names its frame and its source or test reaches it without repeating
    general discovery. Its first task-specific read is recorded.
-6. **Covered context still serves, and still refuses:** on the installed
+8. **The context cache serves, refuses and recovers:** on the installed
    candidate, one covered query is answered from an index rebuilt on the
-   exact 3.3 basis, and one changed query is refused.
-7. **Qualification is stated honestly.** The entry frame and two others
+   exact candidate, one changed query is refused, and one actor holding
+   stale context recovers through the owning sections.
+9. **Qualification is stated honestly.** The entry frame and two others
    chosen by the Reviewer are used cold on their own tasks under EVALUATION
-   section 7. For every other declaration the return says its qualification
-   was not rerun in the new form.
-8. The return reports the candidate's word count against 456,324, and the
-   word count of each declaration.
+   section 7. The frame index names those three as freshly qualified and
+   the other ten as not rerun on this form.
+10. The return reports: the candidate's word count against 456,324; the
+    word count of each declaration; and, for one ordinary job on the
+    candidate, the separate times of ticket preparation, Worker start-up and
+    implementation. These are reported measures, not gates.
 
 ## Part 2. The formal apparatus
 
-Starts only after the owner accepts the redline of package A.
+Deferred beyond 3.3 if S2 is yes. Starts only after the owner accepts the
+redline of package A.
 
 ### A. Redline (drafted now if P2 is authorised; nothing else in Part 2 starts)
 
@@ -370,6 +415,15 @@ Rules for the work:
 4. **Anything unclear stops.** A sentence that is neither a citation to
    remove nor a rule to conserve goes to the Executive with the two readings.
 
+**The kept frame `binding`.** Its routes include AXIOMATIC_CALCULUS
+`ac-018-structural-and-semantic-separation`, `ac-019-valid-model` and
+`foundation-to-law` (frame manifest of `v3.1.0`). It is the only kept frame
+that routes into a member Part 2 moves; none routes into ODD, UX or
+WORLD_MODEL. Before the calculus moves: name the successor owner of each of
+the three decisions among the kept members, repoint the routes, and rerun
+the tenant-binding task on the repointed frame. The source is not retired
+until that run reaches the intended result.
+
 Links to repair, measured on the current source:
 
 | Kept member | AXIOMATIC_CALCULUS | TRAVERSAL_OCCURRENCE |
@@ -394,11 +448,16 @@ is kept where a skill or check cites a case by number.
 
 1. The owner accepted the redline (wording and date in the checklist).
 2. The disposition table covers every claim of the moved members.
-3. Each conserved rule has its two recorded cases.
+3. Each conserved rule has its two recorded cases, and the tenant-binding
+   frame was rerun on its successor owners.
 4. An independent reviewer confirms, for each kept rule that cited a moved
    member, that the rule still decides what it decided.
 
 ## Part 3. The specialist profiles
+
+Deferred beyond 3.3 if S2 is yes. All three profiles can leave default
+reading while keeping their support; their standing is decided one by one,
+on ownership and actual use.
 
 One decision per profile. For each, the two outcomes and what each requires:
 
@@ -457,7 +516,7 @@ evaluator kinds): confirm a kept member owns each before a link is removed.
 |---|---|---|
 | Builder (`builder/`) | Entry point `standards/frames/bootstrap.md` in `stdo_builder.json` and in `build_tenants/typescript/src/flows/setup.ts`; the ODD import and override described in Part 3; anchors in SPEC_METHOD and TICKETS named by its graph; REFERENCE_FRAME section 11 | On Builder's route, after 3.2.2: the entry path is unchanged, and Builder's entry is rechecked against the declaration form; the override is changed by Builder's owner with its five rules retained; the anchors resolve; a Builder rebuild on the candidate passes its whole check and scenario S1. |
 | Skills plugin and `stdo_skills/` | References to frames | Repaired in 1.6; each of the five skills walked once on the installed candidate. |
-| Purpose Context | `python-pure-refactor/2` names a_c, ODD and UX directly; `sdlc-workflow/1` binds kept owners that Parts 1 and 2 edit | Each index is rebuilt on the exact 3.3 basis or explicitly retired, by its owner. Both need revalidation. Done-when 1.8 item 6 is run on a rebuilt index. |
+| Purpose Context | `python-pure-refactor/2` names a_c, ODD and UX directly; `sdlc-workflow/1` binds kept owners that Parts 1 and 2 edit | Each index is rebuilt on the exact 3.3 basis or explicitly retired, by its owner. Both need revalidation. Done-when 1.8 item 8 is run on a rebuilt index. |
 | Representation Tools (`a_c/`), STDO Representation, Axiom Indexer | Built over the calculus and the interpretation of the method | No edit by this ticket. They stay separately available, pinned to `v3.1.0` or re-pointed at `research/formal-calculus/`: their owner's choice. |
 | This source project's `stdo_3.json` | Entry point `standards/frames/bootstrap.md` on basis `v3.0.4` | Unchanged. The path is the same on 3.3. |
 | Root pages (`AGENTS.md`, `CLAUDE.md`, `DEVELOPMENT.md`, `DEVELOPMENT_PRODUCTS.json`) | Describe the products and the frames entry | Updated to the 3.3 standing. They hold other sessions' uncommitted changes: coordinate through the Executive first. |
@@ -487,7 +546,7 @@ candidate is accepted on these:
 3. A Builder rebuild on the candidate passes its whole check and scenario S1.
 4. Each of the three still reaches the intended decision when a cached
    answer has gone stale: the stale answer is refused and the sources are
-   read.
+   read. The index it consumes was rebuilt on the exact candidate.
 5. One independent reviewer, fresh to the work and at maximum effort, has
    read the complete diff of the kept members against `b2e21ad0a` and every
    published file of the candidate, and returns a verdict with exceptions. A
@@ -519,18 +578,32 @@ candidate is accepted on these:
 
 ## Checklist
 
+For a 3.3 that is Part 1 alone, the first block runs top to bottom.
+
+**3.3 (Part 1)**
+
 - [ ] S1: 3.2.2 before 3.3 (owner)
-- [ ] Starting tree fixed and stated here (Executive)
-- [ ] P1-a, P1-b, P1-e answered (owner); P1-c and P1-d before Part 2
-- [ ] Part 1: requirements; declarations and manifest; index; entry frame; references; tooling; candidate (manifest digest, word count)
-- [ ] Part 1 done-when items 3 to 7 (first entry, adoption by capacity, cold Worker, covered and refused query, qualification stated)
-- [ ] P2: redline authorised, drafted, accepted (wording, date)
-- [ ] Part 2: moved; disposition table; conserved rules with two cases each
-- [ ] P3-ODD, P3-UX, P3-WM decided (owner), and each carried out
-- [ ] P4: companions; each index rebuilt or retired
+- [ ] S2: 3.3 is Part 1 alone (owner)
+- [ ] P1-a, P1-b, P1-e answered (owner)
+- [ ] Editing commit pinned and stated here, with the line it is on (Executive)
+- [ ] Requirements changed (1.1)
+- [ ] Declarations and manifest; generator without excerpts (1.2)
+- [ ] Index with sizes and qualification standing; entry frame (1.3, 1.5)
+- [ ] References and tooling (1.6, 1.7)
+- [ ] P1-d: bundle name and each companion's version chosen (owner)
+- [ ] P4: companions packaged; each index rebuilt on the exact candidate or retired
+- [ ] Candidate built (manifest digest, word count)
+- [ ] Done-when 1.8 items 1 to 10 (report path)
 - [ ] Builder on the candidate (Builder ticket id)
 - [ ] Acceptance items 1 to 6 (report path, verdict)
 - [ ] Owner's decision on the cut
+
+**Deferred beyond 3.3 if S2 is yes**
+
+- [ ] P2: redline authorised and drafted; acceptance reserved (wording, date)
+- [ ] P1-c: where a research line lives (owner)
+- [ ] Part 2: `binding` frame repointed and rerun; moved; disposition table; conserved rules with two cases each
+- [ ] P3-ODD, P3-UX, P3-WM decided one by one (owner), and each carried out
 
 ## Links
 
