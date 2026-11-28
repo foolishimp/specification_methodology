@@ -76,6 +76,11 @@ frame, so every section a declaration cites is part of its manifold and
 its sizes. The preamble's links, which name the form, are recorded the same
 way and need not be carried. A part with no item reads `None declared.`.
 
+Labels. A route or bind link is labelled with its member and heading. A
+numbered heading whose enclosing heading is numbered too, such as a step
+of a section, is labelled with the enclosing number and the step's title:
+`EXECUTIVE_BASELINE §12, Executive activates Worker`.
+
 Orientation. A frame may carry `"orientation"`: a list of hand-written
 Markdown paragraphs placed above the parts. Every relative link in it must
 name a member under standards/ and an anchor; each is recorded under
@@ -368,11 +373,20 @@ def link_path(owner: str) -> str:
     return posixpath.relpath(posixpath.normpath(owner), FRAMES_RELATIVE.as_posix())
 
 
+NUMBERED = re.compile(r'^(\d+[A-Z]?)\. (.+)$')
+
+
 def link_text(member: Member, anchor: str) -> str:
-    title = member.title(anchor)
-    numbered = re.match(r'^(\d+[A-Z]?)\. (.+)$', title)
+    """`NAME §N Title` for a numbered section, `NAME §N, Title` for a numbered step of a
+    numbered section, and `NAME, Title` otherwise."""
+    index, level, title, _ = next(h for h in member.headings if h[3] == anchor)
+    numbered = NUMBERED.match(title)
     name = Path(member.name).stem
     if numbered:
+        enclosing = [h for h in member.headings if h[0] < index and h[1] < level]
+        parent = NUMBERED.match(enclosing[-1][2]) if enclosing else None
+        if parent:
+            return f'{name} §{parent[1]}, {numbered[2]}'
         return f'{name} §{numbered[1]} {numbered[2]}'
     return f'{name}, {title}'
 

@@ -35,7 +35,7 @@ Routes, in order, with sizes in bytes; each links its owning section, which deci
 6. [EXECUTIVE_BASELINE, Drift locks](../EXECUTIVE_BASELINE.md#drift-locks): 2710, within route 5.
 7. [EXECUTIVE_BASELINE, The executive configuration](../EXECUTIVE_BASELINE.md#the-executive-configuration): 4882.
 8. [EXECUTIVE_BASELINE §12 Complete engagement transition](../EXECUTIVE_BASELINE.md#12-complete-engagement-transition): 13004.
-9. [EXECUTIVE_BASELINE §4 Executive evaluates the work result](../EXECUTIVE_BASELINE.md#4-executive-evaluates-the-work-result): 1706, within route 8.
+9. [EXECUTIVE_BASELINE §12, Executive evaluates the work result](../EXECUTIVE_BASELINE.md#4-executive-evaluates-the-work-result): 1706, within route 8.
 10. [EXECUTIVE_BASELINE §17 Actor binding and independence](../EXECUTIVE_BASELINE.md#17-actor-binding-and-independence): 1343.
 11. [ACTIVATION, Construction availability](../ACTIVATION.md#construction-availability): 2888.
 12. [ACTIVATION, Disposition](../ACTIVATION.md#disposition): 2291.

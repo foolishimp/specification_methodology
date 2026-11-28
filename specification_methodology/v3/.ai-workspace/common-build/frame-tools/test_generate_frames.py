@@ -1316,6 +1316,33 @@ class CheckParts(unittest.TestCase):
             gf.read_first_limit(['A read-first set holds at most 1 bytes.', 'A read-first set holds at most 2 bytes.'])
 
 
+class Labels(unittest.TestCase):
+    """A numbered step inside a numbered section is labelled with the enclosing number."""
+
+    def test_step_label(self):
+        m = member('# E\n\n## 12. Engagement\n\nx\n\n### 4. Evaluates the result\n\ny\n\n## 13. Next\n\n'
+                   '### Plain\n\nz\n', 'standards/EXECUTIVE_BASELINE.md')
+        self.assertEqual(gf.link_text(m, '12-engagement'), 'EXECUTIVE_BASELINE §12 Engagement')
+        self.assertEqual(gf.link_text(m, '4-evaluates-the-result'), 'EXECUTIVE_BASELINE §12, Evaluates the result')
+        self.assertEqual(gf.link_text(m, 'plain'), 'EXECUTIVE_BASELINE, Plain')
+
+    def test_tenant_labels_have_no_bare_step_number(self):
+        outputs = gf.build(TENANT, TENANT / gf.INPUTS_RELATIVE)
+        manifest = json.loads(outputs[TENANT / gf.INPUTS_RELATIVE])
+        for entry in manifest['frames']:
+            for r in entry['routes']:
+                m = gf.load_member(TENANT, r['owner'])
+                index, level, title, _ = next(h for h in m.headings if h[3] == r['anchor'])
+                enclosing = [h for h in m.headings if h[0] < index and h[1] < level]
+                if gf.NUMBERED.match(title) and enclosing and gf.NUMBERED.match(enclosing[-1][2]):
+                    with self.subTest(frame=entry['id'], anchor=r['anchor']):
+                        self.assertIn(f'§{gf.NUMBERED.match(enclosing[-1][2])[1]}, ', gf.link_text(m, r['anchor']))
+        eb = outputs[TENANT / 'standards/frames/eb-task-d.md'].decode()
+        self.assertIn('[EXECUTIVE_BASELINE §12, Executive evaluates the work result]'
+                      '(../EXECUTIVE_BASELINE.md#4-executive-evaluates-the-work-result)', eb)
+        self.assertNotIn('EXECUTIVE_BASELINE §4 ', eb)
+
+
 cl = load('check_links', HERE / 'check_links.py')
 
 
