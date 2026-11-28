@@ -6,15 +6,17 @@ standards/frames/<id>.md for each. A declaration page has the title
 `# Frame: <id>`, the manifest's preamble, for a frame that carries one its
 hand-written orientation, and then the twelve parts of REFERENCE_FRAME
 §13, Minimal frame declaration, as `##` headings in its order (PARTS
-below). Every route, bind, result and part link names an owning section of
-a member under standards/. No section is copied into a page, and no digest
+below). The lines common to every declaration are written once, into
+standards/README.md, and each part points there (Common parts below).
+Every route, bind, result and part link names an owning section of a
+member under standards/. No section is copied into a page, and no digest
 appears in a page's prose: digests and sizes live in the manifest. The
 generator records, back into FRAME_INPUTS.json, for each route, bind,
-result link, orientation link and part link the SHA-256 of the whole
-owning member and of the owning section, the section's size, and, for the
-frame, the page's bytes and SHA-256 and the size totals. Regeneration from
-the same inputs is byte-identical; a changed member changes the recorded
-digests and sizes.
+result link, orientation link, part link, preamble link and common link the
+SHA-256 of the whole owning member and of the owning section, the section's
+size, and, for the frame, the page's bytes and SHA-256 and the size totals.
+Regeneration from the same inputs is byte-identical; a changed member
+changes the recorded digests and sizes.
 
 Section rule (design/CROSS_SYNTHESIS.md, part 5, requirements 1 to 4):
 - one heading-slug rule, `slug` below, copied from the Codex generator;
@@ -63,29 +65,52 @@ Result. Each frame carries `"result"`: `text` and `links`, each link an
 `owner` and `anchor` that is a route or a bind of the same frame, so the
 result adds no target the frame does not already carry.
 
-Parts. The manifest's `"common"` holds, for the preamble and for each part,
-an ordered list of items `{"key", "text"}`; a frame's `"parts"` maps a part
-to `{key: text}`, which replaces the common item of that key (`null` drops
-it) or, for a new key, follows the common items. A frame's `"inputs"` are
+Preamble. The manifest's `"preamble"` is one line placed under the title of
+every page. Its links name the form; they are recorded once, under the
+manifest's `preamble_links`, and need not be carried.
+
+Common parts. The manifest's `"common"` holds, for each part that has them,
+an ordered list of items `{"key", "text"}`: the lines common to every
+shipped declaration. They are written once, into standards/README.md
+between the marker lines COMMON_START and COMMON_END, as one `####`
+heading per part (the part's name) with its items as a list; their links
+are relative to the README. A page holds no common line: each part with
+common items ends with one pointer line, POINTER, to that heading. The
+Invariants items apply only to a frame whose binds name them: a bind with
+`"common": KEY` names the Invariants item of that key, and the Invariants
+pointer appears only where some bind names one. Every link of a common
+item names a member under standards/ and an anchor, or a heading of the
+README (`#anchor`); each is recorded under the manifest's `common_links`
+with its digests. A member section a common item links must lie inside a
+route or a bind of every frame the item applies to, so the common lines
+are part of each declaration's manifold and sizes. The README section
+COMMON_ANCHOR is the common parts; its size in bytes is recorded as
+`common_bytes` and printed in every read-first line. A frame item whose
+text, links aside, equals a common item's is refused: it repeats a common
+line instead of pointing to it.
+
+Parts. A frame's `"parts"` maps a part to `{key: text}`: the lines specific
+to the frame, placed before the part's pointer. A frame's `"inputs"` are
 its Subject And Basis items. Every relative link in a part names a member
 under standards/ and an anchor, or a page under frames/ of a declared
 frame, or the standards README; each member link is recorded under
-`part_links` with its digests. A part link to a member other than the
+`part_links` with its digests, and so is each README heading that a
+pointer or a read-first line links. A part link to a member other than the
 README must name a section that lies inside a route or a bind of the same
 frame, so every section a declaration cites is part of its manifold and
-its sizes. The preamble's links, which name the form, are recorded the same
-way and need not be carried. A part with no item reads `None declared.`.
-
-Labels. A route or bind link is labelled with its member and heading. A
-numbered heading whose enclosing heading is numbered too, such as a step
-of a section, is labelled with the enclosing number and the step's title:
-`EXECUTIVE_BASELINE §12, Executive activates Worker`.
+its sizes. A part with no item and no pointer reads `None declared.`.
 
 Orientation. A frame may carry `"orientation"`: a list of hand-written
 Markdown paragraphs placed above the parts. Every relative link in it must
 name a member under standards/ and an anchor; each is recorded under
 `orientation_links` with its digests, so a changed owner is detected like
-any other.
+any other. Like a part link, an orientation link to a member other than the
+README must name a section that lies inside a route or a bind of the frame.
+
+Labels. A route or bind link is labelled with its member and heading. A
+numbered heading whose enclosing heading is numbered too, such as a step
+of a section, is labelled with the enclosing number and the step's title:
+`EXECUTIVE_BASELINE §12, Executive activates Worker`.
 
 Routes with rows. A rows route whose family table has no row that cites a
 section of the frame renders as a plain route to its section; the manifest
@@ -106,6 +131,10 @@ of the generated files.
 Read-first limit. A manifest limit of the form READ_FIRST_LIMIT records the
 largest read-first set in bytes; `read_first_limit` reads it and
 check_frames.py fails a declaration above it.
+
+Word limit. A manifest limit of the form WORD_LIMIT records the most words
+(whitespace-separated tokens) of a page, and of a page with an orientation;
+`word_limit` reads it and check_frames.py fails a page above it.
 
 `--check` reports, for each frame that would change, whether a section it
 links changed (`section-drift`) or only a member's digest changed while
@@ -136,6 +165,9 @@ FRAMES_RELATIVE = Path('standards') / 'frames'
 README_RELATIVE = Path('standards') / 'README.md'
 INDEX_START = b'<!-- frame-index:start -->'
 INDEX_END = b'<!-- frame-index:end -->'
+COMMON_START = b'<!-- frame-common:start -->'
+COMMON_END = b'<!-- frame-common:end -->'
+COMMON_ANCHOR = 'common-parts-of-every-shipped-declaration'
 FRAME_ID = re.compile(r'^[a-z0-9][a-z0-9-]*$')
 ACQUIRE = ('read_first', 'when_material')
 # The twelve parts of REFERENCE_FRAME §13, Minimal frame declaration, in its order: (key, heading).
@@ -153,10 +185,13 @@ PARTS = (
     ('invalidation', 'Invalidation And Recharting'),
     ('qualification', 'Qualification'),
 )
-TEXT_PARTS = ('preamble',) + tuple(k for k, _ in PARTS if k != 'qualification')
+PART_KEYS = tuple(k for k, _ in PARTS)
+HEADINGS = dict(PARTS)
 BULLET_PARTS = ('authorities', 'evidence')
 NONE_DECLARED = 'None declared.'
 READ_FIRST_LIMIT = re.compile(r'^A read-first set holds at most (\d+) bytes\.')
+WORD_LIMIT = re.compile(r'^A declaration holds at most (\d+) words, and one with an orientation at most (\d+)\.')
+POINTER = '[Common lines](../README.md#{anchor}).'
 
 # Ported verbatim from Codex qualification/C3/refresh_views.py:12-18 at 31f28f9.
 def sha(p):
@@ -419,35 +454,33 @@ def sentence(text: str, parenthetical: str) -> str:
     return f'{text} ({parenthetical}).'
 
 
-def merged(common: dict, parts: dict, part: str):
-    """The texts of one part: the common items in order, each replaced or dropped by the
-    frame's item of the same key, then the frame's items with new keys, in its order."""
-    own = parts.get(part) or {}
-    keys = []
-    out = []
-    for item in common.get(part) or []:
-        keys.append(item['key'])
-        text = own[item['key']] if item['key'] in own else item['text']
-        if text:
-            out.append(text)
-    out += [text for key, text in own.items() if key not in keys and text]
-    return out
-
-
 def body(texts, bullets=False):
-    """The lines of one part body, or `None declared.` when it has no item."""
-    if not texts:
-        return [NONE_DECLARED, '']
+    """The lines of one part body; no line when it has no item."""
     if bullets:
-        return [f'- {t}' for t in texts] + ['']
+        return [f'- {t}' for t in texts] + [''] if texts else []
     lines = []
     for t in texts:
         lines += [t, '']
     return lines
 
 
+def pointer(part: str) -> str:
+    """The one line by which a part points to its common lines in the README."""
+    heading = HEADINGS[part]
+    return POINTER.format(heading=heading, anchor=slug(heading))
+
+
+def common_applies(record: dict, common: dict, part: str) -> bool:
+    """Whether the frame's part points to the common lines of that part."""
+    if not common.get(part):
+        return False
+    if part == 'invariants':
+        return any(b.get('common') for b in record.get('binds') or [])
+    return True
+
+
 def route_lines(routes, members, within) -> list:
-    lines = ['Routes, in order, with sizes in bytes; each links its owning section, which decides:', '']
+    lines = ['Routes, in bytes:', '']
     for n, r in enumerate(routes, 1):
         line = f'{n}. {link(members[r["owner"]], r["anchor"])}: {r["bytes"]}'
         if within.get(n):
@@ -458,26 +491,34 @@ def route_lines(routes, members, within) -> list:
     return lines + ['']
 
 
-def read_first_line(first, count, orientation=False) -> str:
-    above = 'the orientation above and ' if orientation else ''
-    if len(first) == count:
-        return f'Read first, on adopting this frame: {above}every route.'
-    if first:
-        return (f'Read first, on adopting this frame: {above}{name_routes(first)}. '
-                'Acquire every other route when the task makes it material.')
+def common_clause(common_bytes) -> str:
+    return f'the [common parts](../README.md#{COMMON_ANCHOR}) ({common_bytes} bytes)'
+
+
+def read_first_line(first, count, orientation=False, common_bytes=None) -> str:
+    """The read-first line. With common parts, the entry frame reads them with its orientation;
+    any other frame reads them once, on first adopting any shipped frame."""
+    routes = 'every route' if len(first) == count else name_routes(first) if first else 'no route'
     if orientation:
-        return ('Read first, on adopting this frame: the orientation above, and no route. '
-                'Acquire each route when the task makes it material.')
-    return 'Read first, on adopting this frame: no route. Acquire each route when the task makes it material.'
+        common = f' and {common_clause(common_bytes)}' if common_bytes is not None else ''
+        line = f'Read first: the orientation above{common}, and {routes}.'
+    else:
+        common = (f'; once, on first adopting any shipped frame, {common_clause(common_bytes)}'
+                  if common_bytes is not None else '')
+        line = f'Read first: {routes}{common}.'
+    if len(first) == count:
+        return line
+    return f'{line} Acquire the rest when material.' if first else f'{line} Acquire each route when material.'
 
 
-def render(record: dict, members: dict, common: dict, within: dict) -> bytes:
-    """The declaration page: title, preamble, orientation, then the twelve parts in order."""
+def render(record: dict, members: dict, common: dict, within: dict, preamble=None, common_bytes=None) -> bytes:
+    """The declaration page: title, preamble, orientation, then the twelve parts in order. Each part
+    holds the frame's own lines and, where common lines apply, ends with its pointer."""
     parts = record.get('parts') or {}
     routes = record['routes']
     lines = [f'# Frame: {record["id"]}', '']
-    for text in merged(common, parts, 'preamble'):
-        lines += [text, '']
+    if preamble:
+        lines += [preamble, '']
     if record.get('orientation'):
         lines += ['Orientation:', '']
         for paragraph in record['orientation']:
@@ -486,22 +527,21 @@ def render(record: dict, members: dict, common: dict, within: dict) -> bytes:
     targets = '; '.join(link(members[x['owner']], x['anchor']) for x in result['links'])
     for key, heading in PARTS:
         lines += [f'## {heading}', '']
-        texts = merged(common, parts, key) if key in TEXT_PARTS else []
+        own = list((parts.get(key) or {}).values())
+        ptr = [pointer(key)] if common_applies(record, common, key) else []
+        start = len(lines)
         if key == 'evaluation_family':
             lines += [record['task'], '', sentence(f'Result: {result["text"]}', targets), '']
-            lines += body(texts) if texts else []
+            lines += body(own)
         elif key == 'subject_and_basis':
-            inputs = record.get('inputs') or []
-            if not inputs and not texts:
-                lines += body([])
-            else:
-                lines += (body(inputs, bullets=True) if inputs else []) + (body(texts) if texts else [])
+            lines += body(record.get('inputs') or [], bullets=True) + body(own)
         elif key == 'material_manifold':
             lines += [record['scope'], '']
-            lines += body(texts) if texts else []
+            lines += body(own)
             lines += route_lines(routes, members, within)
             first = [n for n, r in enumerate(routes, 1) if r['acquire'] == 'read_first']
-            lines += [read_first_line(first, len(routes), orientation=bool(record.get('orientation'))), '']
+            lines += [read_first_line(first, len(routes), orientation=bool(record.get('orientation')),
+                                      common_bytes=common_bytes if common else None), '']
         elif key == 'invariants':
             bind_lines = []
             for b in record.get('binds') or []:
@@ -513,20 +553,19 @@ def render(record: dict, members: dict, common: dict, within: dict) -> bytes:
                 if b.get('span_until'):
                     target += f' through {link(m, b["span_until"])}'
                 bind_lines.append(sentence(b['text'], f'{target}; {b["bytes"]} bytes'))
-            if bind_lines:
-                lines += body(bind_lines, bullets=True) + (body(texts) if texts else [])
-            else:
-                lines += body(texts)
+            lines += body(bind_lines, bullets=True) + body(own)
         elif key == 'envelope':
             size = record['size']
-            lines += [f'Size in UTF-8 bytes, each line counted once: {size["routes_bytes"]} for the routes, '
-                      f'{size["read_first_bytes"]} for the read-first routes, and '
-                      f'{size["binds_outside_routes_bytes"]} for the bound sections that no route carries.', '']
-            lines += body(texts) if texts else []
+            lines += [f'Bytes: routes {size["routes_bytes"]}; read first {size["read_first_bytes"]}; '
+                      f'bound outside the routes {size["binds_outside_routes_bytes"]}.', '']
+            lines += body(own)
         elif key == 'qualification':
-            lines += body([record['qualification']] if record.get('qualification') else [])
+            lines += body(([record['qualification']] if record.get('qualification') else []) + own)
         else:
-            lines += body(texts, bullets=key in BULLET_PARTS)
+            lines += body(own, bullets=key in BULLET_PARTS)
+        lines += body(ptr)
+        if len(lines) == start:
+            lines += [NONE_DECLARED, '']
     while lines and lines[-1] == '':
         lines.pop()
     return ('\n'.join(lines) + '\n').encode('utf-8')
@@ -591,19 +630,84 @@ def read_first_limit(limits):
     return found[0] if found else None
 
 
+def word_limit(limits):
+    """(words per page, words per page with an orientation) that the manifest's limits record, or None."""
+    found = [(int(m[1]), int(m[2])) for m in (WORD_LIMIT.match(x) for x in limits if isinstance(x, str)) if m]
+    if len(found) > 1:
+        raise Refusal(INPUTS_RELATIVE.as_posix(), None, 'the limits record more than one word limit')
+    return found[0] if found else None
+
+
+def words(data: bytes) -> int:
+    """Whitespace-separated tokens, as `wc -w` counts them."""
+    return len(data.split())
+
+
+def plain(text: str) -> str:
+    """A line's text with link destinations removed and whitespace collapsed, so a common line
+    and a copy of it compare equal whatever their links are relative to."""
+    return ' '.join(re.sub(r'\]\([^)\s]*\)', ']', text).split())
+
+
 def check_common(inputs_path, common):
-    """Refuse a malformed `common`: known parts, each a list of {key, text} with distinct keys."""
+    """Refuse a malformed `common`: known parts, each a non-empty list of {key, text} with distinct
+    keys and non-empty text."""
     if not isinstance(common, dict):
         raise Refusal(str(inputs_path), None, 'common must be an object of parts')
     for part, items in common.items():
-        if part not in TEXT_PARTS:
+        if part not in PART_KEYS:
             raise Refusal(str(inputs_path), None, f'common names an unknown part "{part}"')
-        if (not isinstance(items, list)
+        if (not isinstance(items, list) or not items
                 or not all(isinstance(i, dict) and isinstance(i.get('key'), str) and set(i) == {'key', 'text'}
-                           and (i['text'] is None or isinstance(i['text'], str) and i['text'].strip())
+                           and isinstance(i['text'], str) and i['text'].strip() and '\n' not in i['text']
                            for i in items)
                 or len({i['key'] for i in items}) != len(items)):
             raise Refusal(str(inputs_path), None, f'common part "{part}" must list items with distinct keys and text')
+
+
+def common_block(common) -> bytes:
+    """The common parts as written between the README's common markers: one `####` heading per part
+    that has items, in the order of the twelve parts, with the items as a list."""
+    lines = []
+    for key, heading in PARTS:
+        items = common.get(key) or []
+        if items:
+            lines += [f'#### {heading}', ''] + [f'- {i["text"]}' for i in items] + ['']
+    return '\n'.join(lines[:-1]).encode('utf-8') + b'\n' if lines else b''
+
+
+def between_markers(data: bytes, start: bytes, end: bytes, content, what: str):
+    """`data` with `content()` written between its one start and one end marker line; None when it has neither."""
+    lines = split_lines(data)
+    starts = [i for i, line in enumerate(lines) if line.rstrip(b'\r\n') == start]
+    ends = [i for i, line in enumerate(lines) if line.rstrip(b'\r\n') == end]
+    if not starts and not ends:
+        return None
+    if len(starts) != 1 or len(ends) != 1 or ends[0] < starts[0]:
+        raise Refusal(README_RELATIVE.as_posix(), (starts or ends)[0] + 1,
+                      f'{what} needs one start marker line followed by one end marker line')
+    return b''.join(lines[:starts[0] + 1]) + content() + b''.join(lines[ends[0]:])
+
+
+def with_common(data: bytes, common):
+    """README bytes with the common parts written between their markers; None when it has neither marker."""
+    return between_markers(data, COMMON_START, COMMON_END, lambda: common_block(common), 'the common parts')
+
+
+def readme_targets(inputs_path, text, what='common'):
+    """The (owner, anchor) of each relative link in a text written in the README, in order."""
+    targets = []
+    for destination in LINK_DESTINATION.findall(text):
+        if SCHEME.match(destination) or destination.startswith('/'):
+            raise Refusal(str(inputs_path), None, f'{what} link "{destination}" is not relative')
+        path, _, anchor = destination.partition('#')
+        if not anchor:
+            raise Refusal(str(inputs_path), None, f'{what} link "{destination}" needs an anchor')
+        owner = posixpath.normpath(posixpath.join(README_RELATIVE.parent.as_posix(), path)) if path \
+            else README_RELATIVE.as_posix()
+        if (owner, anchor) not in targets:
+            targets.append((owner, anchor))
+    return targets
 
 
 def index_table(frames) -> bytes:
@@ -625,34 +729,45 @@ def index_table(frames) -> bytes:
 
 def with_index(data: bytes, frames):
     """README bytes with the frame index written between its markers; None when it has neither marker."""
-    lines = split_lines(data)
-    starts = [i for i, line in enumerate(lines) if line.rstrip(b'\r\n') == INDEX_START]
-    ends = [i for i, line in enumerate(lines) if line.rstrip(b'\r\n') == INDEX_END]
-    if not starts and not ends:
-        return None
-    if len(starts) != 1 or len(ends) != 1 or ends[0] < starts[0]:
-        raise Refusal(README_RELATIVE.as_posix(), (starts or ends)[0] + 1,
-                      'the frame index needs one start marker line followed by one end marker line')
-    return b''.join(lines[:starts[0] + 1]) + index_table(frames) + b''.join(lines[ends[0]:])
+    return between_markers(data, INDEX_START, INDEX_END, lambda: index_table(frames), 'the frame index')
+
+
+def manifest_common(inputs_path: Path):
+    try:
+        index = json.loads(inputs_path.read_bytes().decode('utf-8'))
+    except (OSError, ValueError) as exc:
+        raise Refusal(str(inputs_path), None, f'frame inputs unreadable: {exc}')
+    common = index.get('common', {})
+    check_common(inputs_path, common)
+    return common
 
 
 def build(root: Path, inputs_path: Path):
     """Return {path: bytes} for every declaration, the manifest and, when it carries the
-    index markers, standards/README.md; or raise Refusal."""
-    outputs = build_frames(root, inputs_path, {})
+    common or index markers, standards/README.md; or raise Refusal."""
     readme = root / README_RELATIVE
+    common = manifest_common(inputs_path)
     if not readme.is_file():
-        return outputs
-    current = readme.read_bytes()
-    written = with_index(current, json.loads(outputs[inputs_path])['frames'])
-    if written is None:
-        return outputs
-    if written != current:
-        outputs = build_frames(root, inputs_path, {README_RELATIVE.as_posix(): written})
-        if with_index(written, json.loads(outputs[inputs_path])['frames']) != written:
-            raise Refusal(README_RELATIVE.as_posix(), None,
-                          'the frame index changes the sizes it reports; a route or bind into it is refused')
-    outputs[readme] = written
+        if common:
+            raise Refusal(README_RELATIVE.as_posix(), None, 'the common parts need standards/README.md')
+        return build_frames(root, inputs_path, {})
+    written = with_common(readme.read_bytes(), common)
+    if written is None and common:
+        raise Refusal(README_RELATIVE.as_posix(), None, 'the common parts need the common marker lines')
+    generated = written is not None
+    written = written if generated else readme.read_bytes()
+    outputs = build_frames(root, inputs_path, {README_RELATIVE.as_posix(): written})
+    indexed = with_index(written, json.loads(outputs[inputs_path])['frames'])
+    if indexed is not None:
+        generated = True
+        if indexed != written:
+            written = indexed
+            outputs = build_frames(root, inputs_path, {README_RELATIVE.as_posix(): written})
+            if with_index(written, json.loads(outputs[inputs_path])['frames']) != written:
+                raise Refusal(README_RELATIVE.as_posix(), None,
+                              'the frame index changes the sizes it reports; a route or bind into it is refused')
+    if generated:
+        outputs[readme] = written
     return outputs
 
 
@@ -673,7 +788,42 @@ def build_frames(root: Path, inputs_path: Path, overrides: dict):
     common = index.get('common', {})
     check_common(inputs_path, common)
     read_first_limit(index.get('limits', []))
+    word_limit(index.get('limits', []))
+    preamble = index.get('preamble')
+    if preamble is not None and (not isinstance(preamble, str) or not preamble.strip() or '\n' in preamble):
+        raise Refusal(str(inputs_path), None, 'preamble must be one line of text')
     frame_ids = {f.get('id') for f in index.get('frames', [])}
+    # The common parts: each item's member targets, their records, and the README size of the parts.
+    item_targets, common_links, common_bytes = {}, [], None
+    common_texts = [plain(i['text']) for items in common.values() for i in items]
+    if common:
+        readme = member(README_RELATIVE.as_posix())
+        try:
+            common_bytes = len(readme.section(COMMON_ANCHOR)[2])
+        except Refusal as refusal:
+            raise Refusal(refusal.member, refusal.line, f'common parts: {refusal.reason}')
+        for part, items in common.items():
+            for item in items:
+                targets = readme_targets(inputs_path, item['text'])
+                item_targets[(part, item['key'])] = []
+                for owner, anchor in targets:
+                    try:
+                        lines, fields = section_record(member(owner), anchor)
+                    except Refusal as refusal:
+                        raise Refusal(refusal.member, refusal.line, f'common {part} "{item["key"]}": {refusal.reason}')
+                    item_targets[(part, item['key'])].append((owner, anchor, lines))
+                    if not any(x['owner'] == owner and x['anchor'] == anchor for x in common_links):
+                        del fields['bytes']
+                        common_links.append({'owner': owner, 'anchor': anchor, **fields})
+    invariant_keys = {i['key'] for i in common.get('invariants') or []}
+    preamble_links = []
+    for owner, anchor in link_targets(inputs_path, 'preamble', [preamble], 'preamble')[0] if preamble else []:
+        try:
+            _, fields = section_record(member(owner), anchor)
+        except Refusal as refusal:
+            raise Refusal(refusal.member, refusal.line, f'preamble: {refusal.reason}')
+        del fields['bytes']
+        preamble_links.append({'owner': owner, 'anchor': anchor, **fields})
     outputs = {}
     seen_ids = set()
     frames_out = []
@@ -737,6 +887,10 @@ def build_frames(root: Path, inputs_path: Path, overrides: dict):
             binds_out = []
             for b in binds_in:
                 item = {'text': b['text']}
+                if b.get('common') is not None:
+                    if b['common'] not in invariant_keys:
+                        raise malformed(inputs_path, fid, f'bind names no common Invariants item "{b["common"]}"')
+                    item['common'] = b['common']
                 if b.get('owner') or b.get('anchor'):
                     owner, anchor = b.get('owner'), b.get('anchor')
                     if not owner or not anchor:
@@ -768,6 +922,13 @@ def build_frames(root: Path, inputs_path: Path, overrides: dict):
             _, fields = section_record(member(x['owner']), x['anchor'])
             del fields['bytes']
             result_links.append({'owner': x['owner'], 'anchor': x['anchor'], **fields})
+        carried_lines = {}
+        for owner, lines in list(route_lines.items()) + list(bind_lines.items()):
+            carried_lines.setdefault(owner, set()).update(lines)
+
+        def carried(owner, lines):
+            return owner == README_RELATIVE.as_posix() or set(lines) <= carried_lines.get(owner, set())
+
         orientation, orientation_links = frame.get('orientation'), None
         if orientation is not None:
             if (not isinstance(orientation, list) or not orientation
@@ -776,9 +937,12 @@ def build_frames(root: Path, inputs_path: Path, overrides: dict):
             orientation_links = []
             for owner, anchor in orientation_targets(inputs_path, fid, orientation):
                 try:
-                    _, fields = section_record(member(owner), anchor)
+                    lines, fields = section_record(member(owner), anchor)
                 except Refusal as refusal:
                     raise Refusal(refusal.member, refusal.line, f'frame "{fid}": orientation: {refusal.reason}')
+                if not carried(owner, lines):
+                    raise malformed(inputs_path, fid, f'orientation link {owner}#{anchor} names a section '
+                                                      'no route or bind of this frame carries')
                 del fields['bytes']
                 orientation_links.append({'owner': owner, 'anchor': anchor, **fields})
         inputs, parts = frame.get('inputs'), frame.get('parts')
@@ -787,38 +951,43 @@ def build_frames(root: Path, inputs_path: Path, overrides: dict):
             raise malformed(inputs_path, fid, 'inputs must be a non-empty list of texts')
         if parts is not None and (
                 not isinstance(parts, dict) or not all(
-                    k in TEXT_PARTS and isinstance(v, dict) and v and all(
-                        isinstance(t, str) and t.strip() or t is None for t in v.values())
+                    k in PART_KEYS and isinstance(v, dict) and v and all(
+                        isinstance(t, str) and t.strip() for t in v.values())
                     for k, v in parts.items())):
-            raise malformed(inputs_path, fid, 'parts must map known parts to items of text or null')
-        texts = list(inputs or [])
-        for part in TEXT_PARTS[1:]:
-            texts += merged(common, parts or {}, part)
+            raise malformed(inputs_path, fid, 'parts must map known parts to items of text')
+        own_texts = list(inputs or []) + [t for v in (parts or {}).values() for t in v.values()]
+        own_texts += list(orientation or []) + [b['text'] for b in binds_out or []]
+        for text in own_texts:
+            for line in common_texts:
+                if line in plain(text):
+                    raise malformed(inputs_path, fid, f'it repeats a common line instead of pointing to it: '
+                                                      f'{line[:60]}')
+        applying = [k for k in PART_KEYS if common_applies({'binds': binds_out}, common, k)]
+        texts = list(inputs or []) + [t for v in (parts or {}).values() for t in v.values()]
+        texts += [pointer(k) for k in applying]
+        if common:
+            texts.append(common_clause(common_bytes))
         targets, _ = link_targets(inputs_path, fid, texts, 'part', frame_ids)
-        preamble, _ = link_targets(inputs_path, fid, merged(common, parts or {}, 'preamble'), 'preamble')
-        carried_lines = {}
-        for owner, lines in list(route_lines.items()) + list(bind_lines.items()):
-            carried_lines.setdefault(owner, set()).update(lines)
         part_links = []
         for owner, anchor in targets:
             try:
                 lines, fields = section_record(member(owner), anchor)
             except Refusal as refusal:
                 raise Refusal(refusal.member, refusal.line, f'frame "{fid}": part: {refusal.reason}')
-            if owner != README_RELATIVE.as_posix() and not set(lines) <= carried_lines.get(owner, set()):
+            if not carried(owner, lines):
                 raise malformed(inputs_path, fid,
                                 f'part link {owner}#{anchor} names a section no route or bind of this frame carries')
             del fields['bytes']
             part_links.append({'owner': owner, 'anchor': anchor, **fields})
-        for owner, anchor in preamble:
-            if (owner, anchor) in targets:
-                continue
-            try:
-                _, fields = section_record(member(owner), anchor)
-            except Refusal as refusal:
-                raise Refusal(refusal.member, refusal.line, f'frame "{fid}": preamble: {refusal.reason}')
-            del fields['bytes']
-            part_links.append({'owner': owner, 'anchor': anchor, **fields})
+        named = {b['common'] for b in binds_out or [] if b.get('common')}
+        for part in applying:
+            for item in common[part]:
+                if part == 'invariants' and item['key'] not in named:
+                    continue
+                for owner, anchor, lines in item_targets[(part, item['key'])]:
+                    if not carried(owner, lines):
+                        raise malformed(inputs_path, fid, f'common {part} "{item["key"]}" links {owner}#{anchor}, '
+                                                          'a section no route or bind of this frame carries')
         record = {
             'id': fid,
             'path': (FRAMES_RELATIVE / f'{fid}.md').as_posix(),
@@ -848,7 +1017,7 @@ def build_frames(root: Path, inputs_path: Path, overrides: dict):
             record['inputs'] = inputs
         if parts is not None:
             record['parts'] = parts
-        data = render(record, members, common, within)
+        data = render(record, members, common, within, preamble, common_bytes)
         outputs[root / record['path']] = data
         entry = {'id': fid, 'path': record['path'], 'bytes': len(data), 'sha256': digest(data),
                  'task': record['task']}
@@ -876,8 +1045,14 @@ def build_frames(root: Path, inputs_path: Path, overrides: dict):
         'kind': index.get('kind'),
         'limits': index.get('limits', []),
     }
+    if preamble is not None:
+        manifest['preamble'] = preamble
+        manifest['preamble_links'] = preamble_links
     if 'common' in index:
         manifest['common'] = common
+    if common:
+        manifest['common_bytes'] = common_bytes
+        manifest['common_links'] = common_links
     manifest['frames'] = frames_out
     outputs[inputs_path] = (json.dumps(manifest, indent=2, ensure_ascii=False) + '\n').encode('utf-8')
     return outputs
@@ -907,6 +1082,11 @@ def report_section_drift(root: Path, inputs_path: Path, outputs: dict):
         after = json.loads(outputs[inputs_path].decode('utf-8'))
     except (OSError, ValueError, KeyError):
         return
+    for kind in ('preamble', 'common'):
+        old = {(x.get('owner'), x.get('anchor')): x.get('section_sha256') for x in before.get(f'{kind}_links') or []}
+        for x in after.get(f'{kind}_links') or []:
+            if old.get((x['owner'], x['anchor'])) != x['section_sha256']:
+                print(f'section-drift: {kind} {Path(x["owner"]).name}#{x["anchor"]}')
     old = {f.get('id'): f for f in before.get('frames', [])}
     for frame in after.get('frames', []):
         prior = old.get(frame['id'])

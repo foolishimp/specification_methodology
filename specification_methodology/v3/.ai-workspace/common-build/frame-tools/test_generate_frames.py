@@ -4,8 +4,9 @@ generator requirements of design/CROSS_SYNTHESIS.md part 5 (section rule,
 refusal, digests), the RW1 F14 sections, byte-identical regeneration, the
 declaration form with its twelve parts, sizes with nested routes, named
 family-table rows and zero-row routes, binds, parts and part links, the
-orientation, the README frame index, the check over declarations, and the
-link check over the release tree.
+orientation, the common parts written once into the README with a pointer
+per part, the README frame index, route labels, word limits, the check over
+declarations, and the link check over the release tree.
 
 Run from the v3 source root:
   python3 -I -B .ai-workspace/common-build/frame-tools/test_generate_frames.py
@@ -113,8 +114,10 @@ class TempTree:
         self.inputs = self.root / 'standards' / 'frames' / 'FRAME_INPUTS.json'
         self.write(frames, kind)
 
-    def write(self, frames, kind='reference_frame_declarations', common=None, limits=()):
+    def write(self, frames, kind='reference_frame_declarations', common=None, limits=(), preamble=None):
         manifest = {'kind': kind, 'limits': list(limits)}
+        if preamble is not None:
+            manifest['preamble'] = preamble
         if common is not None:
             manifest['common'] = common
         manifest['frames'] = frames
@@ -489,11 +492,11 @@ class Declarations(unittest.TestCase):
         headings = [line[3:] for line in text.splitlines() if line.startswith('## ')]
         self.assertEqual(headings, [h for _, h in gf.PARTS])
         order = [text.index(p) for p in ('\n## Evaluation Family\n', '\nResult: r (', '\n## Material Manifold\n\ns\n',
-                                         '\nRoutes, in order,', '\nRead first, on adopting this frame: route 2.',
-                                         '\n## Invariants\n\n- binds beta', '\n## Capability Envelope\n\nSize in UTF-8',
+                                         '\nRoutes, in bytes:', '\nRead first: route 2.',
+                                         '\n## Invariants\n\n- binds beta', '\n## Capability Envelope\n\nBytes: routes',
                                          '\n## Qualification\n\nNone declared.\n')]
         self.assertEqual(order, sorted(order))
-        self.assertIn('which decides', text)
+        self.assertNotIn('[Common lines]', text)
         self.assertIn('[DOC §1 Alpha](../DOC.md#1-alpha)', text)
         self.assertIn(f'- binds beta ([DOC §2 Beta](../DOC.md#2-beta); {len(member(DOC).section("2-beta")[2])} bytes).', text)
         self.assertIn('## Authorities\n\nNone declared.\n', text)
@@ -508,8 +511,7 @@ class Declarations(unittest.TestCase):
         self.assertEqual(entry['size'], {'routes_bytes': alpha + a + beta, 'read_first_bytes': a,
                                          'binds_outside_routes_bytes': b})
         text = (self.tree.root / 'standards/frames/f.md').read_text()
-        self.assertIn(f': {alpha + a + beta} for the routes, {a} for the read-first routes, and {b} for the '
-                      'bound sections that no route carries.', text)
+        self.assertIn(f'Bytes: routes {alpha + a + beta}; read first {a}; bound outside the routes {b}.', text)
 
     def test_binds_outside_routes_count_each_line_once(self):
         fr = frame('g', ('M.md', 'a'))
@@ -529,10 +531,9 @@ class Declarations(unittest.TestCase):
             tree.close()
 
     def test_read_first_phrasing(self):
-        cases = [((), 'Read first, on adopting this frame: no route. Acquire each route when the task makes it material.'),
-                 (('a', 'b'), 'Read first, on adopting this frame: every route.'),
-                 (('b',), 'Read first, on adopting this frame: route 2. Acquire every other route when the task '
-                          'makes it material.')]
+        cases = [((), 'Read first: no route. Acquire each route when material.'),
+                 (('a', 'b'), 'Read first: every route.'),
+                 (('b',), 'Read first: route 2. Acquire the rest when material.')]
         for first, want in cases:
             tree = TempTree({'M.md': '## A\n\nx\n\n## B\n\ny\n'}, [frame('f', ('M.md', 'a'), ('M.md', 'b'), first=first)])
             try:
@@ -548,20 +549,34 @@ class Orientation(unittest.TestCase):
 
     def test_orientation_rendered_and_links_recorded(self):
         fr = frame('boot', ('M.md', 'a'))
+        fr['binds'] = [{'text': 'binds b', 'owner': 'standards/M.md', 'anchor': 'b'}]
         fr['orientation'] = ['First paragraph, see [B](../M.md#b).', 'Second, see [B](../M.md#b) and [A](../M.md#a).']
         tree = TempTree({'M.md': '## A\n\nx\n\n## B\n\ny\n'}, [fr])
         try:
             self.assertEqual(tree.run(), 0)
             text = (tree.root / 'standards/frames/boot.md').read_text()
             self.assertIn('\nOrientation:\n\nFirst paragraph, see [B](../M.md#b).\n\nSecond, see', text)
-            self.assertLess(text.index('Orientation:'), text.index('Routes, in order'))
-            self.assertIn('Read first, on adopting this frame: the orientation above, and no route.', text)
+            self.assertLess(text.index('Orientation:'), text.index('Routes, in bytes'))
+            self.assertIn('Read first: the orientation above, and no route.', text)
             entry = json.loads(tree.inputs.read_text())['frames'][0]
             self.assertEqual([(x['owner'], x['anchor']) for x in entry['orientation_links']],
                              [('standards/M.md', 'b'), ('standards/M.md', 'a')])
             self.assertEqual(entry['orientation_links'][0]['section_sha256'], sha256(b'## B\n\ny\n'))
             self.assertEqual(entry['orientation'], fr['orientation'])
             self.assertEqual(tree.run('--check'), 0)
+        finally:
+            tree.close()
+
+    def test_orientation_link_outside_routes_and_binds_is_refused(self):
+        fr = frame('boot', ('M.md', 'a'))
+        fr['orientation'] = ['See [B](../M.md#b).']
+        tree = TempTree({'M.md': '## A\n\nx\n\n## B\n\ny\n'}, [fr])
+        try:
+            before = tree.files()
+            with self.assertRaises(gf.Refusal) as caught:
+                gf.build(tree.root, tree.inputs)
+            self.assertIn('orientation link standards/M.md#b names a section no route or bind', caught.exception.reason)
+            self.assertEqual(tree.files(), before)
         finally:
             tree.close()
 
@@ -685,7 +700,7 @@ class TenantFrames(unittest.TestCase):
                 found = re.findall(r'^\d+\. \[[^\]]+\]\(\.\./([^)#]+)#([^)]+)\): (\d+)[.,;]', data, re.M)
                 self.assertEqual(found, [(Path(r['owner']).name, r['anchor'], str(r['bytes'])) for r in entry['routes']])
                 self.assertNotIn('Source:', data)
-                self.assertIn(f'{entry["size"]["routes_bytes"]} for the routes', data)
+                self.assertIn(f'Bytes: routes {entry["size"]["routes_bytes"]};', data)
 
     def test_result_frames_route_results(self):
         for entry in self.manifest['frames']:
@@ -747,20 +762,36 @@ class TenantFrames(unittest.TestCase):
         self.assertEqual(boot['size']['read_first_bytes'], 0)
         anchors = {(x['owner'], x['anchor']) for x in boot['orientation_links']}
         for needed in (('standards/REFERENCE_FRAME.md', 'rf-002-finite-attention'),
-                       ('standards/REFERENCE_FRAME.md', 'rf-014-capability-fit'),
+                       ('standards/ACTIVATION.md', '1-the-step'),
+                       ('standards/ACTIVATION.md', 'configuration'),
+                       ('standards/ACTIVATION.md', 'admission'),
                        ('standards/ACTIVATION.md', '2-context-construction-under-an-envelope'),
-                       ('standards/FOUNDATIONS.md', 'results'),
                        ('standards/README.md', 'reference-frames'),
                        ('standards/README.md', 'frame-index'),
                        ('standards/EXECUTIVE_BASELINE.md', '2-executive-activates-worker')):
             self.assertIn(needed, anchors)
+        # every orientation link other than the README is a route or bind of the frame
+        carried = {(r['owner'], r['anchor']) for r in boot['routes']} | {(b.get('owner'), b.get('anchor'))
+                                                                          for b in boot['binds']}
+        self.assertEqual({x for x in anchors if x[0] != 'standards/README.md'} - carried, set())
         self.assertEqual(self.manifest['frames'][0]['id'], 'bootstrap')
         self.assertEqual([f['id'] for f in self.manifest['frames'][1:3]], list(NEW_FRAMES))
         text = ' '.join(boot['orientation'])
         self.assertIn('`admission_refused`', text)
+        self.assertIn('only an admitted contract activates it', text)
         self.assertIn(('standards/PRODUCT_DEFINITION.md', '9-recursive-discovery-and-explicit-composition'), anchors)
+        page = self.outputs[TENANT / boot['path']].decode()
+        self.assertIn('Read first: the orientation above and the [common parts](../README.md#common-parts-of-every-'
+                      f'shipped-declaration) ({self.manifest["common_bytes"]} bytes), and no route.', page)
+        # the result answers each question of the family: basis and definition, carrier, admission, sections
+        self.assertEqual([x['anchor'] for x in boot['result']['links']],
+                         ['2-required-definition-relations', '9-recursive-discovery-and-explicit-composition',
+                          'carrier-selection', 'admission', 'acquisition'])
+        self.assertNotIn('what the step may do before one does', boot['task'])
+        readme = self.outputs[TENANT / gf.README_RELATIVE].decode()
+        block = readme[readme.index(gf.COMMON_START.decode()):readme.index(gf.COMMON_END.decode())]
         for value in ('satisfied', 'falsified', 'indeterminate', 'out_of_frame', 'invalid_basis'):
-            self.assertIn(f'`{value}`', text)
+            self.assertIn(f'`{value}`', block)
 
     def test_every_orientation_sentence_links_its_owner(self):
         for entry in self.manifest['frames']:
@@ -775,10 +806,37 @@ class TenantFrames(unittest.TestCase):
                 self.assertIsNone(re.search(rb'[0-9a-f]{64}', self.outputs[TENANT / entry['path']]))
 
     def test_word_limits(self):
+        self.assertEqual(gf.word_limit(self.manifest['limits']), (700, 1300))
         for entry in self.manifest['frames']:
             with self.subTest(frame=entry['id']):
-                limit = 1750 if entry['id'] == 'bootstrap' else 1250
+                limit = 1300 if entry.get('orientation') else 700
                 self.assertLessEqual(words(self.outputs[TENANT / entry['path']]), limit)
+
+    def test_common_parts_once_with_pointers(self):
+        common = self.manifest['common']
+        readme = self.outputs[TENANT / gf.README_RELATIVE]
+        self.assertEqual(gf.with_common(readme, common), readme)
+        self.assertEqual(self.manifest['common_bytes'],
+                         len(gf.Member('standards/README.md', readme).section(gf.COMMON_ANCHOR)[2]))
+        for entry in self.manifest['frames']:
+            with self.subTest(frame=entry['id']):
+                data = self.outputs[TENANT / entry['path']]
+                self.assertEqual(cf.common_page_failures(entry, data, common), [])
+                self.assertIn('the orientation above and the [common parts]' if entry.get('orientation')
+                              else 'once, on first adopting any shipped frame, the [common parts]', data.decode())
+
+    def test_route_labels_name_the_enclosing_section(self):
+        eb = self.outputs[TENANT / 'standards/frames/eb-task-d.md'].decode()
+        self.assertIn('[EXECUTIVE_BASELINE §12, Executive evaluates the work result]'
+                      '(../EXECUTIVE_BASELINE.md#4-executive-evaluates-the-work-result)', eb)
+        self.assertNotIn('EXECUTIVE_BASELINE §4 ', eb)
+
+    def test_candidate_and_ticket_inputs_name_author_and_owner(self):
+        fr = {f['id']: f for f in self.manifest['frames']}
+        self.assertIn("the candidate's author", fr['candidate-evaluate']['inputs'])
+        self.assertIn('the owner who evaluates and disposes the work result', fr['ticket-build']['inputs'])
+        self.assertIn('returned to the decision owner through the durable result surface the packet names',
+                      fr['candidate-evaluate']['result']['text'])
 
     def test_current_frames_bind_their_declared_shared_relations(self):
         for fr in self.manifest['frames']:
@@ -1145,57 +1203,110 @@ class ZeroRowRoute(unittest.TestCase):
 
 
 class Parts(unittest.TestCase):
-    """The manifest's common items and a frame's parts and inputs fill the twelve parts; every part link is
-    recorded, and one to a member other than the README must lie inside a route or bind of the frame."""
+    """The common parts are written once into the README, each frame part holds its own items and a pointer
+    where common lines apply; every part and common link is recorded, and one to a member other than the
+    README must lie inside a route or bind of each frame it applies to."""
 
     MEMBERS = {'M.md': '## A\n\nalpha\n\n### A1\n\nsub\n\n## B\n\nbeta\n\n## C\n\ngamma\n',
-               'README.md': '# R\n\n## Reference frames\n\nterms\n'}
-    COMMON = {'preamble': [{'key': 'form', 'text': 'Form: [C](../M.md#c).'}],
-              'authorities': [{'key': 'semantic', 'text': 'Semantic: [A](../M.md#a).'},
-                              {'key': 'operation', 'text': None},
-                              {'key': 'decision', 'text': 'Decision: default.'}],
-              'material_manifold': [{'key': 'senses', 'text': 'Senses: [README](../README.md#reference-frames).'}]}
+               'README.md': ('# R\n\n## Reference frames\n\nterms\n\n### Common parts of every shipped declaration\n\n'
+                             'Intro.\n\n' + gf.COMMON_START.decode() + '\n' + gf.COMMON_END.decode()
+                             + '\n\n### Frame index\n\n' + gf.INDEX_START.decode() + '\n' + gf.INDEX_END.decode()
+                             + '\n\n## After\n\nz\n')}
+    COMMON = {'authorities': [{'key': 'semantic', 'text': 'Semantic: [A](M.md#a).'},
+                              {'key': 'decision', 'text': 'Decision: the common default line.'}],
+              'material_manifold': [{'key': 'senses', 'text': 'Senses: [terms](#reference-frames).'}],
+              'invariants': [{'key': 'bound', 'text': 'Where a declaration binds B: [B](M.md#b).'}],
+              'evidence': [{'key': 'admissible', 'text': 'Admissible: [A](M.md#a).'}],
+              'envelope': [{'key': 'fit', 'text': 'Fit: [A](M.md#a).'}],
+              'boundary': [{'key': 'stops', 'text': 'Stops: [A](M.md#a).'}],
+              'invalidation': [{'key': 'result', 'text': 'Result: [A](M.md#a).'}]}
+    PREAMBLE = 'Form: [A](../M.md#a); terms: [README](../README.md#reference-frames).'
 
     def fr(self, **parts):
         f = frame('f', ('M.md', 'a'), task='the questions')
-        f['binds'] = [{'text': 'binds b', 'owner': 'standards/M.md', 'anchor': 'b'}]
+        f['binds'] = [{'text': 'B', 'owner': 'standards/M.md', 'anchor': 'b', 'common': 'bound'}]
         f['inputs'] = ['the subject, by identity']
         f['qualification_task'] = 'the scenario prompt'
+        f['qualification'] = 'not qualified'
         f['parts'] = parts or {'authorities': {'operation': 'Operation: the grant ([A1](../M.md#a1)).',
-                                               'decision': None, 'extra': 'Extra: [B](../M.md#b).'}}
+                                               'extra': 'Extra: [B](../M.md#b).'}}
         return f
 
-    def build(self, f, common=None):
-        tree = TempTree(self.MEMBERS, [f])
-        tree.write([f], common=self.COMMON if common is None else common)
+    def build(self, f, common=None, readme=None):
+        members = dict(self.MEMBERS)
+        if readme is not None:
+            members['README.md'] = readme
+        tree = TempTree(members, [f])
+        tree.write([f], common=self.COMMON if common is None else common, preamble=self.PREAMBLE)
         return tree
 
-    def test_merge_order_inputs_and_part_links(self):
+    def test_common_written_once_and_pointers(self):
         tree = self.build(self.fr())
         try:
             self.assertEqual(tree.run(), 0)
             text = (tree.root / 'standards/frames/f.md').read_text()
-            self.assertIn('# Frame: f\n\nForm: [C](../M.md#c).\n\n## Evaluation Family\n\nthe questions\n', text)
+            readme = (tree.root / 'standards/README.md').read_text()
+            self.assertIn(gf.COMMON_START.decode() + '\n' + gf.common_block(self.COMMON).decode() + gf.COMMON_END.decode(),
+                          readme)
+            self.assertTrue(gf.common_block(self.COMMON).decode().startswith(
+                '#### Material Manifold\n\n- Senses: [terms](#reference-frames).\n\n#### Invariants\n\n'
+                '- Where a declaration binds B: [B](M.md#b).\n\n#### Authorities\n\n- Semantic: [A](M.md#a).\n'
+                '- Decision: the common default line.\n\n#### Evidence\n'))
+            self.assertIn('# Frame: f\n\n' + self.PREAMBLE + '\n\n## Evaluation Family\n\nthe questions\n', text)
             self.assertIn('## Subject And Basis\n\n- the subject, by identity\n\n## Material Manifold', text)
-            self.assertIn('## Authorities\n\n- Semantic: [A](../M.md#a).\n- Operation: the grant ([A1](../M.md#a1)).\n'
-                          '- Extra: [B](../M.md#b).\n\n## Evidence\n\nNone declared.\n', text)
-            self.assertNotIn('Decision: default.', text)
+            self.assertIn('## Authorities\n\n- Operation: the grant ([A1](../M.md#a1)).\n- Extra: [B](../M.md#b).\n\n'
+                          '[Common lines](../README.md#authorities).\n\n## Evidence\n\n'
+                          '[Common lines](../README.md#evidence).\n', text)
+            self.assertIn('## Coordinates And Equality\n\nNone declared.\n', text)
+            self.assertIn('[Common lines](../README.md#invariants).', text)
+            self.assertIn('[Common lines](../README.md#material-manifold).', text)
+            self.assertIn('the [common parts](../README.md#common-parts-of-every-shipped-declaration)', text)
+            self.assertNotIn('the common default line', text)
             self.assertNotIn('the scenario prompt', text)
-            entry = json.loads(tree.inputs.read_text())['frames'][0]
+            manifest = json.loads(tree.inputs.read_text())
+            self.assertEqual(list(manifest), ['kind', 'limits', 'preamble', 'preamble_links', 'common', 'common_bytes',
+                                              'common_links', 'frames'])
+            readme_member = gf.load_member(tree.root, 'standards/README.md')
+            self.assertEqual(manifest['common_bytes'], len(readme_member.section(gf.COMMON_ANCHOR)[2]))
+            self.assertEqual([(x['owner'], x['anchor']) for x in manifest['common_links']],
+                             [('standards/M.md', 'a'), ('standards/README.md', 'reference-frames'),
+                              ('standards/M.md', 'b')])
+            self.assertEqual([(x['owner'], x['anchor']) for x in manifest['preamble_links']],
+                             [('standards/M.md', 'a'), ('standards/README.md', 'reference-frames')])
+            entry = manifest['frames'][0]
+            self.assertEqual(entry['binds'][0]['common'], 'bound')
             self.assertEqual(list(entry)[:7], ['id', 'path', 'bytes', 'sha256', 'task', 'qualification_task', 'scope'])
-            self.assertEqual(entry['qualification_task'], 'the scenario prompt')
             self.assertEqual([(x['owner'], x['anchor']) for x in entry['part_links']],
-                             [('standards/README.md', 'reference-frames'), ('standards/M.md', 'a'),
-                              ('standards/M.md', 'a1'), ('standards/M.md', 'b'), ('standards/M.md', 'c')])
-            readme = gf.load_member(tree.root, 'standards/README.md')
-            self.assertEqual(entry['part_links'][0]['section_sha256'], gf.digest(readme.section('reference-frames')[2]))
+                             [('standards/M.md', 'a1'), ('standards/M.md', 'b'),
+                              ('standards/README.md', 'material-manifold'), ('standards/README.md', 'invariants'),
+                              ('standards/README.md', 'authorities'), ('standards/README.md', 'evidence'),
+                              ('standards/README.md', 'capability-envelope'),
+                              ('standards/README.md', 'boundary-and-exclusions'),
+                              ('standards/README.md', 'invalidation-and-recharting'),
+                              ('standards/README.md', 'common-parts-of-every-shipped-declaration')])
             self.assertEqual(tree.run('--check'), 0)
+            self.assertEqual(tree.check(), [])
             path = tree.root / 'standards/M.md'
-            path.write_text(path.read_text().replace('sub', 'sub more'))
+            path.write_text(path.read_text().replace('sub', 'sub more').replace('beta', 'beta more'))
             out = io.StringIO()
             with contextlib.redirect_stdout(out):
                 self.assertEqual(gf.main(['--root', str(tree.root), '--check']), 1)
             self.assertIn('section-drift: f part M.md#a1', out.getvalue())
+            self.assertIn('section-drift: common M.md#b', out.getvalue())
+        finally:
+            tree.close()
+
+    def test_invariants_pointer_only_where_a_bind_names_the_line(self):
+        f = self.fr()
+        del f['binds'][0]['common']
+        tree = self.build(f)
+        try:
+            self.assertEqual(tree.run(), 0)
+            text = (tree.root / 'standards/frames/f.md').read_text()
+            self.assertNotIn('[Common lines](../README.md#invariants)', text)
+            f['binds'][0]['common'] = 'absent'
+            tree.write([f], common=self.COMMON, preamble=self.PREAMBLE)
+            self.assertEqual(tree.run(), 2)
         finally:
             tree.close()
 
@@ -1211,6 +1322,34 @@ class Parts(unittest.TestCase):
         finally:
             tree.close()
 
+    def test_common_link_outside_routes_and_binds_is_refused(self):
+        common = dict(self.COMMON, evidence=[{'key': 'x', 'text': 'Excluded: see [C](M.md#c).'}])
+        tree = self.build(self.fr(), common=common)
+        try:
+            with self.assertRaises(gf.Refusal) as caught:
+                gf.build(tree.root, tree.inputs)
+            self.assertIn('common evidence "x" links standards/M.md#c', caught.exception.reason)
+        finally:
+            tree.close()
+
+    def test_repeated_common_line_is_refused(self):
+        tree = self.build(self.fr(evidence={'x': 'Decision: the common default line.'}))
+        try:
+            with self.assertRaises(gf.Refusal) as caught:
+                gf.build(tree.root, tree.inputs)
+            self.assertIn('repeats a common line instead of pointing to it', caught.exception.reason)
+        finally:
+            tree.close()
+
+    def test_common_parts_need_their_markers(self):
+        tree = self.build(self.fr(), readme='# R\n\n## Reference frames\n\nterms\n')
+        try:
+            before = tree.files()
+            self.assertEqual(tree.run(), 2)
+            self.assertEqual(tree.files(), before)
+        finally:
+            tree.close()
+
     def test_frame_page_links(self):
         for target, code in (('f.md', 0), ('absent.md', 2)):
             tree = self.build(self.fr(relations={'next': f'Next: [{target}]({target}).'}))
@@ -1221,8 +1360,10 @@ class Parts(unittest.TestCase):
                 tree.close()
 
     def test_malformed_common_and_parts_are_refused(self):
-        bad_common = [{'nope': []}, {'authorities': [{'key': 'a', 'text': 'x'}, {'key': 'a', 'text': 'y'}]},
-                      {'authorities': [{'key': 'a', 'text': ''}]}, {'authorities': 'x'}]
+        bad_common = [{'nope': []}, {'preamble': [{'key': 'a', 'text': 'x'}]},
+                      {'authorities': [{'key': 'a', 'text': 'x'}, {'key': 'a', 'text': 'y'}]},
+                      {'authorities': [{'key': 'a', 'text': ''}]}, {'authorities': [{'key': 'a', 'text': None}]},
+                      {'authorities': []}, {'authorities': 'x'}]
         for common in bad_common:
             tree = self.build(self.fr(), common=common)
             try:
@@ -1230,7 +1371,8 @@ class Parts(unittest.TestCase):
                     self.assertEqual(tree.run(), 2)
             finally:
                 tree.close()
-        for parts in ({'nope': {'a': 'x'}}, {'authorities': {}}, {'authorities': {'a': 3}}):
+        for parts in ({'nope': {'a': 'x'}}, {'authorities': {}}, {'authorities': {'a': 3}},
+                      {'authorities': {'a': None}}):
             f = self.fr()
             f['parts'] = parts
             tree = self.build(f)
@@ -1246,6 +1388,122 @@ class Parts(unittest.TestCase):
             self.assertEqual(tree.run(), 2)
         finally:
             tree.close()
+
+
+class CheckCommon(unittest.TestCase):
+    """check_frames.py fails when the README common parts drift from the manifest, a page repeats a common
+    line or lacks its pointer, a page says "adopting Product", or a page exceeds the word limit."""
+
+    def setUp(self):
+        self.tree = Parts.build(Parts(), Parts.fr(Parts()))
+        self.assertEqual(self.tree.run(), 0)
+        self.page = self.tree.root / 'standards/frames/f.md'
+        self.readme = self.tree.root / 'standards/README.md'
+
+    def tearDown(self):
+        self.tree.close()
+
+    def rewrite_page(self, change):
+        data = change(self.page.read_text()).encode()
+        self.page.write_bytes(data)
+        m = json.loads(self.tree.inputs.read_text())
+        m['frames'][0].update(bytes=len(data), sha256=sha256(data))
+        self.tree.inputs.write_text(json.dumps(m, indent=2) + '\n')
+        return self.tree.check()
+
+    def test_clean_tree_passes(self):
+        self.assertEqual(self.tree.check(), [])
+
+    def test_common_drift(self):
+        self.readme.write_text(self.readme.read_text().replace('the common default line', 'another line'))
+        failures = self.tree.check()
+        self.assertTrue(any('the common parts differ from the manifest' in f for f in failures), failures)
+        self.assertTrue(any('regeneration' in f for f in failures), failures)
+        self.readme.write_text(Parts.MEMBERS['README.md'].replace(gf.COMMON_START.decode() + '\n', ''))
+        self.assertTrue(any('the common-part markers are missing' in f or 'one start marker' in f
+                            for f in self.tree.check()))
+
+    def test_recorded_common_size_and_links(self):
+        m = json.loads(self.tree.inputs.read_text())
+        m['common_bytes'] = 1
+        m['common_links'][0]['section_sha256'] = '0' * 64
+        self.tree.inputs.write_text(json.dumps(m, indent=2) + '\n')
+        failures = self.tree.check()
+        self.assertTrue(any('recorded common_bytes 1' in f for f in failures), failures)
+        self.assertTrue(any('common link standards/M.md#a: recorded section_sha256' in f for f in failures), failures)
+
+    def test_repeated_line_and_missing_pointer(self):
+        failures = self.rewrite_page(lambda t: t.replace('[Common lines](../README.md#authorities).',
+                                                         '- Decision: the common default line.'))
+        self.assertTrue(any('repeats the common authorities line "decision"' in f for f in failures), failures)
+        self.assertTrue(any('the part "Authorities" lacks its pointer' in f for f in failures), failures)
+
+    def test_pointer_where_none_applies(self):
+        failures = self.rewrite_page(lambda t: t.replace(
+            '## Coordinates And Equality\n\nNone declared.',
+            '## Coordinates And Equality\n\n[Common lines](../README.md#coordinates-and-equality).'))
+        self.assertTrue(any('the part "Coordinates And Equality" points to common lines that do not apply' in f
+                            for f in failures), failures)
+
+    def test_product_adoption_sense(self):
+        failures = self.rewrite_page(lambda t: t.replace('the subject, by identity', 'the scale the adopting Product binds'))
+        self.assertTrue(any('"adopting Product" uses the Product-adoption sense' in f for f in failures), failures)
+
+    def test_word_limit(self):
+        m = json.loads(self.tree.inputs.read_text())
+        m['limits'] = ['A declaration holds at most 10 words, and one with an orientation at most 20.']
+        self.tree.inputs.write_text(json.dumps(m, indent=2) + '\n')
+        failures = self.tree.check()
+        words_now = words(self.page.read_bytes())
+        self.assertTrue(any(f'f: page of {words_now} words exceeds the limit of 10' in f for f in failures), failures)
+        self.assertEqual(gf.word_limit(['x', 'A declaration holds at most 700 words, and one with an orientation '
+                                             'at most 1300.']), (700, 1300))
+        self.assertIsNone(gf.word_limit(['x']))
+        with self.assertRaises(gf.Refusal):
+            gf.word_limit(['A declaration holds at most 1 words, and one with an orientation at most 2.'] * 2)
+
+    def test_uncarried_part_link_in_the_manifest(self):
+        m = json.loads(self.tree.inputs.read_text())
+        m['frames'][0]['binds'] = []
+        m['frames'][0]['size']['binds_outside_routes_bytes'] = 0
+        self.tree.inputs.write_text(json.dumps(m, indent=2) + '\n')
+        failures = self.tree.check()
+        self.assertTrue(any('f part link: standards/M.md#b names a section no route or bind' in f for f in failures),
+                        failures)
+
+    def test_uncarried_common_and_orientation_links_in_the_manifest(self):
+        m = json.loads(self.tree.inputs.read_text())
+        m['frames'][0]['routes'][0]['anchor'] = 'c'
+        m['frames'][0]['orientation_links'] = [dict(m['common_links'][0])]
+        self.tree.inputs.write_text(json.dumps(m, indent=2) + '\n')
+        failures = self.tree.check()
+        self.assertTrue(any('f common authorities "semantic": standards/M.md#a names a section no route or bind'
+                            in f for f in failures), failures)
+        self.assertTrue(any('f orientation link: standards/M.md#a names a section no route or bind' in f
+                            for f in failures), failures)
+
+
+class Labels(unittest.TestCase):
+    """A numbered step inside a numbered section is labelled with the enclosing number."""
+
+    def test_step_label(self):
+        m = member('# E\n\n## 12. Engagement\n\nx\n\n### 4. Evaluates the result\n\ny\n\n## 13. Next\n\n'
+                   '### Plain\n\nz\n', 'standards/EXECUTIVE_BASELINE.md')
+        self.assertEqual(gf.link_text(m, '12-engagement'), 'EXECUTIVE_BASELINE §12 Engagement')
+        self.assertEqual(gf.link_text(m, '4-evaluates-the-result'), 'EXECUTIVE_BASELINE §12, Evaluates the result')
+        self.assertEqual(gf.link_text(m, 'plain'), 'EXECUTIVE_BASELINE, Plain')
+
+    def test_tenant_labels_have_no_bare_step_number(self):
+        outputs = gf.build(TENANT, TENANT / gf.INPUTS_RELATIVE)
+        manifest = json.loads(outputs[TENANT / gf.INPUTS_RELATIVE])
+        for entry in manifest['frames']:
+            for r in entry['routes']:
+                m = gf.load_member(TENANT, r['owner'])
+                index, level, title, _ = next(h for h in m.headings if h[3] == r['anchor'])
+                enclosing = [h for h in m.headings if h[0] < index and h[1] < level]
+                if gf.NUMBERED.match(title) and enclosing and gf.NUMBERED.match(enclosing[-1][2]):
+                    with self.subTest(frame=entry['id'], anchor=r['anchor']):
+                        self.assertIn(f'§{gf.NUMBERED.match(enclosing[-1][2])[1]}, ', gf.link_text(m, r['anchor']))
 
 
 class CheckParts(unittest.TestCase):
@@ -1314,33 +1572,6 @@ class CheckParts(unittest.TestCase):
         self.assertIsNone(gf.read_first_limit(['x']))
         with self.assertRaises(gf.Refusal):
             gf.read_first_limit(['A read-first set holds at most 1 bytes.', 'A read-first set holds at most 2 bytes.'])
-
-
-class Labels(unittest.TestCase):
-    """A numbered step inside a numbered section is labelled with the enclosing number."""
-
-    def test_step_label(self):
-        m = member('# E\n\n## 12. Engagement\n\nx\n\n### 4. Evaluates the result\n\ny\n\n## 13. Next\n\n'
-                   '### Plain\n\nz\n', 'standards/EXECUTIVE_BASELINE.md')
-        self.assertEqual(gf.link_text(m, '12-engagement'), 'EXECUTIVE_BASELINE §12 Engagement')
-        self.assertEqual(gf.link_text(m, '4-evaluates-the-result'), 'EXECUTIVE_BASELINE §12, Evaluates the result')
-        self.assertEqual(gf.link_text(m, 'plain'), 'EXECUTIVE_BASELINE, Plain')
-
-    def test_tenant_labels_have_no_bare_step_number(self):
-        outputs = gf.build(TENANT, TENANT / gf.INPUTS_RELATIVE)
-        manifest = json.loads(outputs[TENANT / gf.INPUTS_RELATIVE])
-        for entry in manifest['frames']:
-            for r in entry['routes']:
-                m = gf.load_member(TENANT, r['owner'])
-                index, level, title, _ = next(h for h in m.headings if h[3] == r['anchor'])
-                enclosing = [h for h in m.headings if h[0] < index and h[1] < level]
-                if gf.NUMBERED.match(title) and enclosing and gf.NUMBERED.match(enclosing[-1][2]):
-                    with self.subTest(frame=entry['id'], anchor=r['anchor']):
-                        self.assertIn(f'§{gf.NUMBERED.match(enclosing[-1][2])[1]}, ', gf.link_text(m, r['anchor']))
-        eb = outputs[TENANT / 'standards/frames/eb-task-d.md'].decode()
-        self.assertIn('[EXECUTIVE_BASELINE §12, Executive evaluates the work result]'
-                      '(../EXECUTIVE_BASELINE.md#4-executive-evaluates-the-work-result)', eb)
-        self.assertNotIn('EXECUTIVE_BASELINE §4 ', eb)
 
 
 cl = load('check_links', HERE / 'check_links.py')

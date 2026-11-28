@@ -4,9 +4,9 @@
 Reads standards/frames/FRAME_INPUTS.json and the pages under standards/frames/
 and reports every failure as `fail: <where>: <reason>`. It fails when:
 
-- a route, bind, result link, orientation link or part link does not
-  resolve to an existing member under standards/ and one heading anchor in
-  it (a bind's `span_until` included);
+- a route, bind, result link, orientation link, part link or common-part
+  link does not resolve to an existing member under standards/ and one
+  heading anchor in it (a bind's `span_until` included);
 - a recorded member digest, section digest, section size, named family-table
   rows or frame size total differs from what the owner gives now; the totals
   count each line once, so a route nested in another route counts once;
@@ -15,8 +15,12 @@ and reports every failure as `fail: <where>: <reason>`. It fails when:
   Authorities, Evidence, Capability Envelope, Boundary And Exclusions and
   Invalidation And Recharting, which carry the authority, evidence and stop
   conditions, has no link to an owning section;
+- an orientation link or a part link to a member other than the README, or
+  a link of a common line that applies to the frame, names a section that
+  no route or bind of the frame carries;
 - a frame's read-first set exceeds the read-first limit that the manifest's
-  limits record;
+  limits record, or a page has more words than the word limit they record
+  (the larger limit for a page with an orientation);
 - a page's bytes or digest differ from the manifest, a page is missing, or a
   page under frames/ has no manifest entry;
 - a relative link in a page does not resolve to a file, or its fragment names
@@ -24,6 +28,12 @@ and reports every failure as `fail: <where>: <reason>`. It fails when:
 - standards/README.md lacks the frame index markers, or the index between
   them differs from the rows the manifest gives (a frame, its task, its
   sizes or its qualification standing);
+- standards/README.md lacks the common-part markers, the common parts
+  between them differ from the manifest's `common` block, or the recorded
+  size of the common parts differs from the README;
+- a page repeats a common line instead of pointing to it, lacks the pointer
+  of a part whose common lines apply to it, points where none apply, or
+  says "adopting Product";
 - a page contains a copied section: a heading line of a member, a fenced
   block, a `Source:` excerpt line, or a line of at least COPY_MIN characters
   that equals a line of a member;
@@ -52,6 +62,7 @@ COPY_MIN = 50
 LINKED_PARTS = ('Authorities', 'Evidence', 'Capability Envelope', 'Boundary And Exclusions',
                 'Invalidation And Recharting')
 MEMBER_LINK = re.compile(r'\]\((\.\./)?[^)\s#]+\.md#[^)\s]+\)')
+PRODUCT_ADOPTION = 'adopting Product'
 PAGE_LINK = re.compile(r'\]\(([^)\s]+)\)')
 SOURCE_LINE = re.compile(r'^Source: \S+#\S+ sha256=[0-9a-f]{64}')
 
@@ -103,6 +114,109 @@ def part_failures(page_name: str, data: bytes):
     return out
 
 
+def part_bodies(data: bytes):
+    """{part heading: [body lines]} of one page."""
+    bodies, current = {}, None
+    for raw in data.decode('utf-8').splitlines():
+        if raw.startswith('## '):
+            current = raw[3:].strip()
+            bodies[current] = []
+        elif current is not None:
+            bodies[current].append(raw)
+    return bodies
+
+
+def common_page_failures(entry: dict, data: bytes, common: dict):
+    """Failures for a page that repeats a common line, lacks a pointer where common lines apply,
+    points where none apply, or uses the Product-adoption sense of "adopt"."""
+    name = entry.get('path', '?')
+    out = []
+    text = data.decode('utf-8')
+    lines = [gf.plain(raw) for raw in text.splitlines()]
+    for part, items in common.items():
+        for item in items:
+            plain = gf.plain(item['text'])
+            for n, line in enumerate(lines, 1):
+                if plain in line:
+                    out.append(f'{name}:{n}: repeats the common {part} line "{item["key"]}" instead of pointing to it')
+    bodies = part_bodies(data)
+    for key, heading in gf.PARTS:
+        has = gf.pointer(key) in bodies.get(heading, [])
+        applies = gf.common_applies(entry, common, key)
+        if applies and not has:
+            out.append(f'{name}: the part "{heading}" lacks its pointer to the common lines')
+        if has and not applies:
+            out.append(f'{name}: the part "{heading}" points to common lines that do not apply to it')
+    for n, raw in enumerate(text.splitlines(), 1):
+        if PRODUCT_ADOPTION in raw:
+            out.append(f'{name}:{n}: "{PRODUCT_ADOPTION}" uses the Product-adoption sense of PRODUCT_DEFINITION §7')
+    return out
+
+
+def common_failures(root: Path, inputs_path: Path, manifest: dict, checker):
+    """Failures of the README common parts against the manifest, and {(part, key): [(owner, anchor,
+    lines)]}, the member sections each common line links."""
+    common = manifest.get('common') or {}
+    out, targets = [], {}
+    try:
+        gf.check_common(inputs_path, common)
+    except gf.Refusal as refusal:
+        return [f'fail: common: {refusal.reason}'], targets
+    readme = root / gf.README_RELATIVE
+    where = gf.README_RELATIVE.as_posix()
+    for x in manifest.get('preamble_links') or []:
+        got = checker.section('preamble link', x.get('owner', ''), x.get('anchor', ''))
+        if got is not None:
+            fields = dict(got[1])
+            del fields['bytes']
+            checker.compare(f'preamble link {x["owner"]}#{x["anchor"]}', x, fields)
+    if not common:
+        return out, targets
+    if not readme.is_file():
+        return [f'fail: {where}: the common parts need the README'], targets
+    data = readme.read_bytes()
+    try:
+        expected = gf.with_common(data, common)
+    except gf.Refusal as refusal:
+        return [f'fail: {where}: {refusal.reason}'], targets
+    if expected is None:
+        out.append(f'fail: {where}: the common-part markers are missing')
+    elif expected != data:
+        out.append(f'fail: {where}: the common parts differ from the manifest')
+    got = checker.section('common parts', where, gf.COMMON_ANCHOR)
+    if got is not None and manifest.get('common_bytes') != got[1]['bytes']:
+        out.append(f'fail: common parts: recorded common_bytes {manifest.get("common_bytes")!r} '
+                   f'differs from the README: {got[1]["bytes"]!r}')
+    recorded = {(x.get('owner'), x.get('anchor')): x for x in manifest.get('common_links') or []}
+    linked = []
+    for part, items in common.items():
+        for item in items:
+            try:
+                pairs = gf.readme_targets(inputs_path, item['text'])
+            except gf.Refusal as refusal:
+                out.append(f'fail: common {part} "{item["key"]}": {refusal.reason}')
+                continue
+            targets[(part, item['key'])] = []
+            for owner, anchor in pairs:
+                got = checker.section(f'common {part} "{item["key"]}"', owner, anchor)
+                if got is None:
+                    continue
+                targets[(part, item['key'])].append((owner, anchor, got[0]))
+                if (owner, anchor) not in linked:
+                    linked.append((owner, anchor))
+                if (owner, anchor) not in recorded:
+                    out.append(f'fail: common {part} "{item["key"]}": link {owner}#{anchor} is not recorded '
+                               'under common_links')
+                    continue
+                fields = dict(got[1])
+                del fields['bytes']
+                checker.compare(f'common link {owner}#{anchor}', recorded[(owner, anchor)], fields)
+    for key in recorded:
+        if key not in linked:
+            out.append(f'fail: common_links: {key[0]}#{key[1]} is linked by no common line')
+    return out, targets
+
+
 def copied(page_name: str, data: bytes, lines: dict, headings: set):
     """Failures for every sign of a copied section in one page."""
     out = []
@@ -149,8 +263,9 @@ class Checker:
             if recorded.get(key) != value:
                 self.fail(where, f'recorded {key} {recorded.get(key)!r} differs from {source}: {value!r}')
 
-    def frame(self, entry: dict):
+    def frame(self, entry: dict, common=None, targets=None):
         fid = entry.get('id', '?')
+        common, targets = common or {}, targets or {}
         route_lines, first_lines, bind_lines = {}, {}, {}
         anchors_by_owner = {}
         for r in entry.get('routes', []):
@@ -194,6 +309,34 @@ class Checker:
                   'read_first_bytes': gf.line_bytes(self.members, first_lines),
                   'binds_outside_routes_bytes': outside}
         self.compare(f'{fid} size', entry.get('size') or {}, totals)
+        carried_lines = {}
+        for owner, lines in list(route_lines.items()) + list(bind_lines.items()):
+            carried_lines.setdefault(owner, set()).update(lines)
+
+        def carried(owner, lines):
+            return owner == gf.README_RELATIVE.as_posix() or set(lines) <= carried_lines.get(owner, set())
+
+        for kind, links in (('orientation', entry.get('orientation_links') or []),
+                            ('part', entry.get('part_links') or [])):
+            for x in links:
+                got = self.section(f'{fid} {kind} link', x.get('owner', ''), x.get('anchor', ''))
+                if got is not None and not carried(x['owner'], got[0]):
+                    self.fail(f'{fid} {kind} link', f'{x["owner"]}#{x["anchor"]} names a section no route or '
+                                                    'bind of this frame carries')
+        named = {b.get('common') for b in entry.get('binds') or [] if b.get('common')}
+        invariant_keys = {i['key'] for i in common.get('invariants') or []}
+        for key in named - invariant_keys:
+            self.fail(f'{fid} bind', f'names no common Invariants item "{key}"')
+        for part, items in common.items():
+            if not gf.common_applies(entry, common, part):
+                continue
+            for item in items:
+                if part == 'invariants' and item['key'] not in named:
+                    continue
+                for owner, anchor, lines in targets.get((part, item['key']), []):
+                    if not carried(owner, lines):
+                        self.fail(f'{fid} common {part} "{item["key"]}"',
+                                  f'{owner}#{anchor} names a section no route or bind of this frame carries')
         for kind, links in (('result', (entry.get('result') or {}).get('links', [])),
                             ('orientation', entry.get('orientation_links') or []),
                             ('part', entry.get('part_links') or [])):
@@ -263,8 +406,16 @@ def check(root: Path, inputs_path: Path):
     except gf.Refusal as refusal:
         checker.fail('limits', str(refusal))
         limit = None
+    try:
+        word_limit = gf.word_limit(manifest.get('limits', []))
+    except gf.Refusal as refusal:
+        checker.fail('limits', str(refusal))
+        word_limit = None
+    common = manifest.get('common') or {}
+    failures, targets = common_failures(root, inputs_path, manifest, checker)
+    checker.failures += failures
     for entry in entries:
-        checker.frame(entry)
+        checker.frame(entry, common, targets)
         read_first = (entry.get('size') or {}).get('read_first_bytes')
         if limit is not None and isinstance(read_first, int) and read_first > limit:
             checker.fail(entry.get('id', '?'), f'read-first set of {read_first} bytes exceeds the limit of {limit}')
@@ -277,6 +428,11 @@ def check(root: Path, inputs_path: Path):
         checker.compare(f'{entry.get("id")} page', entry, {'bytes': len(data), 'sha256': gf.digest(data)}, 'the page')
         checker.failures += [f'fail: {x}' for x in copied(entry['path'], data, lines, headings)]
         checker.failures += [f'fail: {x}' for x in part_failures(entry['path'], data)]
+        checker.failures += [f'fail: {x}' for x in common_page_failures(entry, data, common)]
+        if word_limit is not None:
+            most = word_limit[1] if entry.get('orientation') else word_limit[0]
+            if gf.words(data) > most:
+                checker.fail(entry.get('id', '?'), f'page of {gf.words(data)} words exceeds the limit of {most}')
         links += checker.page_links(page, data)
     for page in sorted((root / gf.FRAMES_RELATIVE).glob('*.md')):
         if page.resolve() not in declared:
@@ -306,10 +462,12 @@ def main(argv=None):
     if failures:
         print(f'{len(failures)} failures over {frames} declarations')
         return 1
-    print(f'ok: {frames} declarations; every route, bind, result, orientation and part link resolves and '
-          f'matches its owner; every declaration has the twelve parts in order, with owner links where '
-          f'required; every read-first set is within the limit; {links} page links resolve; no copied '
-          f'section; the frame index matches the manifest; regeneration is byte-identical')
+    print(f'ok: {frames} declarations; every route, bind, result, orientation, part and common link resolves '
+          f'and matches its owner, and every linked section is carried by a route or bind of its frame; every '
+          f'declaration has the twelve parts in order, with owner links where required and a pointer wherever '
+          f'common lines apply, and repeats no common line; every read-first set and page is within its '
+          f'limit; {links} page links resolve; no copied section; the common parts and the frame index '
+          f'match the manifest; regeneration is byte-identical')
     return 0
 
 
