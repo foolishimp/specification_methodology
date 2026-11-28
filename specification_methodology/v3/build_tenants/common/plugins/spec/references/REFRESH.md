@@ -67,8 +67,11 @@ whose routes name the owning sections its task needs.
 | `task:binding` | `frames/binding.md` |
 | `task:stale-summary` | `frames/stale-summary.md` |
 | `task:bootstrap` | `frames/bootstrap.md` |
+| `task:ticket-build` | `frames/ticket-build.md` |
+| `task:candidate-evaluate` | `frames/candidate-evaluate.md` |
 | `task:acceptance-release` | `frames/acceptance-release.md` |
 | `task:member-build-assess` | `frames/member-build-assess.md` |
+| `task:product-composition` | `frames/product-composition.md` |
 
 Task frames own no determination. Adopt a loaded declaration in the senses
 of the [standards README, Reference frames](../../../standards/README.md#reference-frames):

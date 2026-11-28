@@ -241,8 +241,9 @@ or amendment. A separately admitted projection still cannot change those laws.
 
 Acquire the selected basis's `EVALUATION` §5, `TICKETS` §4 and §7, and, where
 adopted, `EXECUTIVE_BASELINE` §5 and §12. Use their actual clauses. A loaded
-3.0.4 skill cannot amend an older Product-selected method or silently adopt
-the candidate's review cadence or optional priority policy.
+skill cannot amend the method the Product selects, including one older than
+the skill's own release, or silently adopt a candidate method's review
+cadence or optional priority policy.
 
 Where that basis contains **Landing, closure and release**, **Declared Product
 acceptance gates**, **QA cadence and repair rechecks**, and **Review findings

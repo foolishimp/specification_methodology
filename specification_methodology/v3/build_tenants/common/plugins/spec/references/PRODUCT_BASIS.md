@@ -31,6 +31,9 @@ disposition, installation, or continuation authority.
    manifest SHA-256 to match the selected definition, with `installed: true`,
    `valid: true`, and no failures. Do not sync, adopt, install, fall back to
    mutable source, or select a nearby Product during this procedure.
+   Retain only those fields: the command's output also lists every member of
+   the basis, and that inventory is not printed into the actor context
+   ([Control Intake](COORDINATED_HANDOFF.md#control-intake), step 2).
 6. Return the requested Product scope, definition identity and path, immutable
    basis URI or cut, manifest SHA-256, and verification result. Only then may
    the calling skill continue under its own effect and authority boundary.

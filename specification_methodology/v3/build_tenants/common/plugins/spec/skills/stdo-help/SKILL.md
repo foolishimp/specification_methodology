@@ -59,6 +59,9 @@ guidance. This skill remains read-only.
 1. Resolve the verified definition's bootstrap entrypoint and accepted Project
    Reference-Frame Basis.
    Fail closed on a missing, ambiguous, damaged, or placeholder basis.
+   A complete basis that its Product owner has not yet accepted is a draft:
+   as [New Project](../../references/GETTING_STARTED.md#new-project) states,
+   return that exact draft and stop for the Product owner's ratification.
    A fresh actor enters on that entrypoint and adopts it in the senses of
    the selected basis's standards `README.md`, Reference frames: it reads
    what the entry frame marks to read first and acquires each other route
@@ -96,7 +99,9 @@ next action; preserve direct work and any already sufficient ruling.
 
 Answer directly. For re-entry, include definition identity, immutable cut and
 manifest, current outcome, work carrier and re-entry point, role/grant, proof
-boundary, unresolved gaps, and one next already-authorized action.
+boundary, unresolved gaps, and one next already-authorized action. Where the
+only next step is an owner's decision, such as ratifying a draft basis, return
+that decision and its owner as the next step.
 
 Stop when the basis cannot be reconstructed. Do not substitute mutable method
 source, conversation memory, a moving selector, or a nearby Product.
