@@ -28,22 +28,26 @@ Routes, in order, with sizes in bytes; each links its owning section, which deci
 
 1. [PRODUCT_DEFINITION §9 Recursive discovery and explicit composition](../PRODUCT_DEFINITION.md#9-recursive-discovery-and-explicit-composition): 12778.
 2. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39786.
-3. [ACTIVATION, Intake](../ACTIVATION.md#intake): 1967.
-4. [ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope): 15715.
-5. [REFERENCE_FRAME, RF-005 Exact basis and coordinates](../REFERENCE_FRAME.md#rf-005-exact-basis-and-coordinates): 833.
-6. [PRODUCT_DEFINITION §2 Required definition relations](../PRODUCT_DEFINITION.md#2-required-definition-relations): 2044.
-7. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3569.
-8. [PRODUCT_DEFINITION §7 Collective reference-frame basis](../PRODUCT_DEFINITION.md#7-collective-reference-frame-basis): 5266.
-9. [FOUNDATIONS, Assertions and observation](../FOUNDATIONS.md#assertions-and-observation): 5942.
-10. [FOUNDATIONS, Parallel derivation and mutual assurance](../FOUNDATIONS.md#parallel-derivation-and-mutual-assurance): 3281.
-11. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970.
-12. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5189.
-13. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
-14. [REFERENCE_FRAME, RF-017 Proportional compression](../REFERENCE_FRAME.md#rf-017-proportional-compression): 592.
-15. [PRODUCT_DEFINITION §11 One constitutional surface and version boundary](../PRODUCT_DEFINITION.md#11-one-constitutional-surface-and-version-boundary): 3462.
-16. [REFERENCE_FRAME, RF-011 Topology mutation and recharting](../REFERENCE_FRAME.md#rf-011-topology-mutation-and-recharting): 453.
+3. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3419, within route 2.
+4. [ACTIVATION, Intake](../ACTIVATION.md#intake): 1967.
+5. [ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope): 15715.
+6. [ACTIVATION, Construction steps](../ACTIVATION.md#construction-steps): 5244, within route 5.
+7. [ACTIVATION, Acquisition](../ACTIVATION.md#acquisition): 2814, within route 5.
+8. [ACTIVATION, Standalone scope](../ACTIVATION.md#standalone-scope): 541, within route 5.
+9. [REFERENCE_FRAME, RF-005 Exact basis and coordinates](../REFERENCE_FRAME.md#rf-005-exact-basis-and-coordinates): 833.
+10. [PRODUCT_DEFINITION §2 Required definition relations](../PRODUCT_DEFINITION.md#2-required-definition-relations): 2044.
+11. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3569.
+12. [PRODUCT_DEFINITION §7 Collective reference-frame basis](../PRODUCT_DEFINITION.md#7-collective-reference-frame-basis): 5266.
+13. [FOUNDATIONS, Assertions and observation](../FOUNDATIONS.md#assertions-and-observation): 5942.
+14. [FOUNDATIONS, Parallel derivation and mutual assurance](../FOUNDATIONS.md#parallel-derivation-and-mutual-assurance): 3281.
+15. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970.
+16. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5189.
+17. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
+18. [REFERENCE_FRAME, RF-017 Proportional compression](../REFERENCE_FRAME.md#rf-017-proportional-compression): 592.
+19. [PRODUCT_DEFINITION §11 One constitutional surface and version boundary](../PRODUCT_DEFINITION.md#11-one-constitutional-surface-and-version-boundary): 3462.
+20. [REFERENCE_FRAME, RF-011 Topology mutation and recharting](../REFERENCE_FRAME.md#rf-011-topology-mutation-and-recharting): 453.
 
-Read first, on adopting this frame: route 1. Acquire every other route when the task makes it material.
+Read first, on adopting this frame: routes 1 and 3. Acquire every other route when the task makes it material.
 
 ## Coordinates And Equality
 
@@ -71,7 +75,7 @@ The exact subject, basis and evidence scope a result binds; apparent equality is
 
 ## Capability Envelope
 
-Size in UTF-8 bytes, each line counted once: 104504 for the routes, 12778 for the read-first routes, and 20712 for the bound sections that no route carries.
+Size in UTF-8 bytes, each line counted once: 104504 for the routes, 16197 for the read-first routes, and 20712 for the bound sections that no route carries.
 
 The size aids selection; fit is tested under [ACTIVATION §2](../ACTIVATION.md#2-context-construction-under-an-envelope) step 3 on the whole acquired context, host-supplied context included, against the capacity the packet states ([ACTIVATION, Intake](../ACTIVATION.md#intake)).
 
@@ -93,4 +97,4 @@ Result: invalidated before reliance by a material input change, a changed basis 
 
 ## Qualification
 
-not requalified in the declaration form
+not qualified in this form

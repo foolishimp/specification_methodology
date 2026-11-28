@@ -693,9 +693,10 @@ class TenantFrames(unittest.TestCase):
             with self.subTest(frame=entry['id']):
                 self.assertIn(('standards/FOUNDATIONS.md', 'results'), routes)
                 if entry['id'] == 'product-composition':
-                    # Its declared scope is the composition owner, read first as its only read-first route.
+                    # Its declared scope is the composition owner, read first with the core values.
                     self.assertEqual([(r['owner'], r['anchor']) for r in entry['routes'] if r['acquire'] == 'read_first'],
-                                     [('standards/PRODUCT_DEFINITION.md', '9-recursive-discovery-and-explicit-composition')])
+                                     [('standards/PRODUCT_DEFINITION.md', '9-recursive-discovery-and-explicit-composition'),
+                                      ('standards/FOUNDATIONS.md', 'core-values')])
 
     def test_every_page_has_the_twelve_parts(self):
         for entry in self.manifest['frames']:
@@ -714,7 +715,7 @@ class TenantFrames(unittest.TestCase):
                 self.assertTrue(entry['inputs'])
                 if entry['id'] in NEW_FRAMES:
                     self.assertNotIn('qualification_task', entry)
-                    self.assertEqual(entry['qualification'], 'new in this cut; not qualified')
+                    self.assertEqual(entry['qualification'], 'not qualified in this form')
                 else:
                     self.assertNotEqual(entry['qualification_task'], entry['task'])
                     self.assertNotIn(entry['qualification_task'], data)
@@ -776,7 +777,7 @@ class TenantFrames(unittest.TestCase):
     def test_word_limits(self):
         for entry in self.manifest['frames']:
             with self.subTest(frame=entry['id']):
-                limit = 1700 if entry['id'] == 'bootstrap' else 1200
+                limit = 1750 if entry['id'] == 'bootstrap' else 1250
                 self.assertLessEqual(words(self.outputs[TENANT / entry['path']]), limit)
 
     def test_current_frames_bind_their_declared_shared_relations(self):

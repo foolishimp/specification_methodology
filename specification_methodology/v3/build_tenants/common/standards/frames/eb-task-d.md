@@ -44,22 +44,26 @@ Routes, in order, with sizes in bytes; each links its owning section, which deci
 15. [EVALUATION §4 Review results](../EVALUATION.md#4-review-results): 5138.
 16. [ASSURANCE §10 Testing evidence composition](../ASSURANCE.md#10-testing-evidence-composition): 1707.
 17. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39786; family-table rows 2, 7, 9, 10, 11, 12 and 13 of 18.
-18. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6918.
-19. [ASSURANCE, Foundation to law: assurance and testing](../ASSURANCE.md#foundation-to-law-assurance-and-testing): 21313; family-table row 7 of 14.
-20. [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 30852; family-table rows 5, 6, 7, 8, 9, 10, 11, 12 and 15 of 17.
-21. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 20121; family-table row 6 of 13.
-22. [EXECUTIVE_BASELINE, Foundation to law](../EXECUTIVE_BASELINE.md#foundation-to-law): 39029; family-table rows 1, 4, 5, 6, 7, 10, 11, 12, 13, 14, 16 and 18 of 19.
-23. [ACTIVATION, Intake](../ACTIVATION.md#intake): 1967.
-24. [ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope): 15715.
-25. [REFERENCE_FRAME, RF-005 Exact basis and coordinates](../REFERENCE_FRAME.md#rf-005-exact-basis-and-coordinates): 833.
-26. [PRODUCT_DEFINITION §2 Required definition relations](../PRODUCT_DEFINITION.md#2-required-definition-relations): 2044.
-27. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3569.
-28. [PRODUCT_DEFINITION §7 Collective reference-frame basis](../PRODUCT_DEFINITION.md#7-collective-reference-frame-basis): 5266.
-29. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970.
-30. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
-31. [REFERENCE_FRAME, RF-017 Proportional compression](../REFERENCE_FRAME.md#rf-017-proportional-compression): 592.
-32. [PRODUCT_DEFINITION §11 One constitutional surface and version boundary](../PRODUCT_DEFINITION.md#11-one-constitutional-surface-and-version-boundary): 3462.
-33. [REFERENCE_FRAME, RF-011 Topology mutation and recharting](../REFERENCE_FRAME.md#rf-011-topology-mutation-and-recharting): 453.
+18. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3419, within route 17.
+19. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6918.
+20. [ASSURANCE, Foundation to law: assurance and testing](../ASSURANCE.md#foundation-to-law-assurance-and-testing): 21313; family-table row 7 of 14.
+21. [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 30852; family-table rows 5, 6, 7, 8, 9, 10, 11, 12 and 15 of 17.
+22. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 20121; family-table row 6 of 13.
+23. [EXECUTIVE_BASELINE, Foundation to law](../EXECUTIVE_BASELINE.md#foundation-to-law): 39029; family-table rows 1, 4, 5, 6, 7, 10, 11, 12, 13, 14, 16 and 18 of 19.
+24. [ACTIVATION, Intake](../ACTIVATION.md#intake): 1967.
+25. [ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope): 15715.
+26. [ACTIVATION, Construction steps](../ACTIVATION.md#construction-steps): 5244, within route 25.
+27. [ACTIVATION, Acquisition](../ACTIVATION.md#acquisition): 2814, within route 25.
+28. [ACTIVATION, Standalone scope](../ACTIVATION.md#standalone-scope): 541, within route 25.
+29. [REFERENCE_FRAME, RF-005 Exact basis and coordinates](../REFERENCE_FRAME.md#rf-005-exact-basis-and-coordinates): 833.
+30. [PRODUCT_DEFINITION §2 Required definition relations](../PRODUCT_DEFINITION.md#2-required-definition-relations): 2044.
+31. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3569.
+32. [PRODUCT_DEFINITION §7 Collective reference-frame basis](../PRODUCT_DEFINITION.md#7-collective-reference-frame-basis): 5266.
+33. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970.
+34. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
+35. [REFERENCE_FRAME, RF-017 Proportional compression](../REFERENCE_FRAME.md#rf-017-proportional-compression): 592.
+36. [PRODUCT_DEFINITION §11 One constitutional surface and version boundary](../PRODUCT_DEFINITION.md#11-one-constitutional-surface-and-version-boundary): 3462.
+37. [REFERENCE_FRAME, RF-011 Topology mutation and recharting](../REFERENCE_FRAME.md#rf-011-topology-mutation-and-recharting): 453.
 
 Read first, on adopting this frame: routes 3, 4, 6, 9 and 12. Acquire every other route when the task makes it material.
 
@@ -111,4 +115,4 @@ Result: invalidated before reliance by a material input change, a changed basis 
 
 ## Qualification
 
-not requalified in the declaration form
+not qualified in this form

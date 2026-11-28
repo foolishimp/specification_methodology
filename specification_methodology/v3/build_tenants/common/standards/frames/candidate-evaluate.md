@@ -39,18 +39,22 @@ Routes, in order, with sizes in bytes; each links its owning section, which deci
 9. [EXECUTIVE_BASELINE, Selected 1–5 severity convention](../EXECUTIVE_BASELINE.md#selected-15-severity-convention): 2148.
 10. [FOUNDATIONS, Parallel derivation and mutual assurance](../FOUNDATIONS.md#parallel-derivation-and-mutual-assurance): 3281.
 11. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39786.
-12. [ACTIVATION, Intake](../ACTIVATION.md#intake): 1967.
-13. [ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope): 15715.
-14. [REFERENCE_FRAME, RF-005 Exact basis and coordinates](../REFERENCE_FRAME.md#rf-005-exact-basis-and-coordinates): 833.
-15. [PRODUCT_DEFINITION §2 Required definition relations](../PRODUCT_DEFINITION.md#2-required-definition-relations): 2044.
-16. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3569.
-17. [PRODUCT_DEFINITION §7 Collective reference-frame basis](../PRODUCT_DEFINITION.md#7-collective-reference-frame-basis): 5266.
-18. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
-19. [REFERENCE_FRAME, RF-017 Proportional compression](../REFERENCE_FRAME.md#rf-017-proportional-compression): 592.
-20. [PRODUCT_DEFINITION §11 One constitutional surface and version boundary](../PRODUCT_DEFINITION.md#11-one-constitutional-surface-and-version-boundary): 3462.
-21. [REFERENCE_FRAME, RF-011 Topology mutation and recharting](../REFERENCE_FRAME.md#rf-011-topology-mutation-and-recharting): 453.
+12. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3419, within route 11.
+13. [ACTIVATION, Intake](../ACTIVATION.md#intake): 1967.
+14. [ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope): 15715.
+15. [ACTIVATION, Construction steps](../ACTIVATION.md#construction-steps): 5244, within route 14.
+16. [ACTIVATION, Acquisition](../ACTIVATION.md#acquisition): 2814, within route 14.
+17. [ACTIVATION, Standalone scope](../ACTIVATION.md#standalone-scope): 541, within route 14.
+18. [REFERENCE_FRAME, RF-005 Exact basis and coordinates](../REFERENCE_FRAME.md#rf-005-exact-basis-and-coordinates): 833.
+19. [PRODUCT_DEFINITION §2 Required definition relations](../PRODUCT_DEFINITION.md#2-required-definition-relations): 2044.
+20. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3569.
+21. [PRODUCT_DEFINITION §7 Collective reference-frame basis](../PRODUCT_DEFINITION.md#7-collective-reference-frame-basis): 5266.
+22. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
+23. [REFERENCE_FRAME, RF-017 Proportional compression](../REFERENCE_FRAME.md#rf-017-proportional-compression): 592.
+24. [PRODUCT_DEFINITION §11 One constitutional surface and version boundary](../PRODUCT_DEFINITION.md#11-one-constitutional-surface-and-version-boundary): 3462.
+25. [REFERENCE_FRAME, RF-011 Topology mutation and recharting](../REFERENCE_FRAME.md#rf-011-topology-mutation-and-recharting): 453.
 
-Read first, on adopting this frame: routes 1, 2, 3, 4 and 5. Acquire every other route when the task makes it material.
+Read first, on adopting this frame: routes 1, 2, 3, 4, 5 and 12. Acquire every other route when the task makes it material.
 
 ## Coordinates And Equality
 
@@ -80,7 +84,7 @@ The exact subject, basis and evidence scope a result binds; apparent equality is
 
 ## Capability Envelope
 
-Size in UTF-8 bytes, each line counted once: 103755 for the routes, 13780 for the read-first routes, and 38414 for the bound sections that no route carries.
+Size in UTF-8 bytes, each line counted once: 103755 for the routes, 17199 for the read-first routes, and 38414 for the bound sections that no route carries.
 
 The size aids selection; fit is tested under [ACTIVATION §2](../ACTIVATION.md#2-context-construction-under-an-envelope) step 3 on the whole acquired context, host-supplied context included, against the capacity the packet states ([ACTIVATION, Intake](../ACTIVATION.md#intake)).
 
@@ -106,4 +110,4 @@ Result: invalidated before reliance by a material input change, a changed basis 
 
 ## Qualification
 
-new in this cut; not qualified
+not qualified in this form

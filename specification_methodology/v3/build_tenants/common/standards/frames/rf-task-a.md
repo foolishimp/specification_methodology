@@ -50,19 +50,23 @@ Routes, in order, with sizes in bytes; each links its owning section, which deci
 21. [ACTIVATION, Disposition](../ACTIVATION.md#disposition): 2291.
 22. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5189.
 23. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39786; family-table rows 2, 9, 10, 11, 12 and 13 of 18.
-24. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6918.
-25. [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 30852; family-table rows 5 and 6 of 17.
-26. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 20121; family-table rows 5, 6 and 8 of 13.
-27. [REFERENCE_FRAME, Foundation to law](../REFERENCE_FRAME.md#foundation-to-law): 50429; family-table rows 6, 7, 8, 9, 10, 11, 12, 14, 16, 17, 18, 19, 20, 21, 22, 23, 26, 33, 34, 35 and 36 of 36.
-28. [ACTIVATION, Intake](../ACTIVATION.md#intake): 1967.
-29. [ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope): 15715.
-30. [PRODUCT_DEFINITION §2 Required definition relations](../PRODUCT_DEFINITION.md#2-required-definition-relations): 2044.
-31. [PRODUCT_DEFINITION §7 Collective reference-frame basis](../PRODUCT_DEFINITION.md#7-collective-reference-frame-basis): 5266.
-32. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970.
-33. [REFERENCE_FRAME, RF-017 Proportional compression](../REFERENCE_FRAME.md#rf-017-proportional-compression): 592.
-34. [PRODUCT_DEFINITION §11 One constitutional surface and version boundary](../PRODUCT_DEFINITION.md#11-one-constitutional-surface-and-version-boundary): 3462.
+24. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3419, within route 23.
+25. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6918.
+26. [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 30852; family-table rows 5 and 6 of 17.
+27. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 20121; family-table rows 5, 6 and 8 of 13.
+28. [REFERENCE_FRAME, Foundation to law](../REFERENCE_FRAME.md#foundation-to-law): 50429; family-table rows 6, 7, 8, 9, 10, 11, 12, 14, 16, 17, 18, 19, 20, 21, 22, 23, 26, 33, 34, 35 and 36 of 36.
+29. [ACTIVATION, Intake](../ACTIVATION.md#intake): 1967.
+30. [ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope): 15715.
+31. [ACTIVATION, Construction steps](../ACTIVATION.md#construction-steps): 5244, within route 30.
+32. [ACTIVATION, Acquisition](../ACTIVATION.md#acquisition): 2814, within route 30.
+33. [ACTIVATION, Standalone scope](../ACTIVATION.md#standalone-scope): 541, within route 30.
+34. [PRODUCT_DEFINITION §2 Required definition relations](../PRODUCT_DEFINITION.md#2-required-definition-relations): 2044.
+35. [PRODUCT_DEFINITION §7 Collective reference-frame basis](../PRODUCT_DEFINITION.md#7-collective-reference-frame-basis): 5266.
+36. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970.
+37. [REFERENCE_FRAME, RF-017 Proportional compression](../REFERENCE_FRAME.md#rf-017-proportional-compression): 592.
+38. [PRODUCT_DEFINITION §11 One constitutional surface and version boundary](../PRODUCT_DEFINITION.md#11-one-constitutional-surface-and-version-boundary): 3462.
 
-Read first, on adopting this frame: routes 8, 16, 17, 18 and 21. Acquire every other route when the task makes it material.
+Read first, on adopting this frame: routes 8, 16, 17, 18, 21 and 24. Acquire every other route when the task makes it material.
 
 ## Coordinates And Equality
 
@@ -89,7 +93,7 @@ The exact subject, basis and evidence scope a result binds; apparent equality is
 
 ## Capability Envelope
 
-Size in UTF-8 bytes, each line counted once: 234630 for the routes, 7813 for the read-first routes, and 41695 for the bound sections that no route carries.
+Size in UTF-8 bytes, each line counted once: 234630 for the routes, 11232 for the read-first routes, and 41695 for the bound sections that no route carries.
 
 The size aids selection; fit is tested under [ACTIVATION §2](../ACTIVATION.md#2-context-construction-under-an-envelope) step 3 on the whole acquired context, host-supplied context included, against the capacity the packet states ([ACTIVATION, Intake](../ACTIVATION.md#intake)).
 
@@ -111,4 +115,4 @@ Result: invalidated before reliance by a material input change, a changed basis 
 
 ## Qualification
 
-not requalified in the declaration form
+not qualified in this form

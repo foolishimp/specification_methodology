@@ -32,30 +32,34 @@ Routes, in order, with sizes in bytes; each links its owning section, which deci
 2. [TICKETS, Carrier selection](../TICKETS.md#carrier-selection): 5201.
 3. [ACTIVATION, Transitions](../ACTIVATION.md#transitions): 4680.
 4. [ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope): 15715.
-5. [ACTIVATION, Construction availability](../ACTIVATION.md#construction-availability): 2888.
-6. [ACTIVATION, Effects](../ACTIVATION.md#effects): 3588.
-7. [ACTIVATION §5 Work state and restart](../ACTIVATION.md#5-work-state-and-restart): 19042.
-8. [ACTIVATION, The workspace and an actor's account](../ACTIVATION.md#the-workspace-and-an-actors-account): 3577, within route 7.
-9. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5189.
-10. [TICKETS, Execution and verification authority separation (UP-007)](../TICKETS.md#execution-and-verification-authority-separation-up-007): 3253.
-11. [TICKETS, Recorded judgment and owner-ruling continuity](../TICKETS.md#recorded-judgment-and-owner-ruling-continuity): 5763.
-12. [TICKETS, Condition-based closure and reuse](../TICKETS.md#condition-based-closure-and-reuse): 2473.
-13. [TICKETS, One-truth state projection and drift refusal (UP-009)](../TICKETS.md#one-truth-state-projection-and-drift-refusal-up-009): 658.
-14. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39786; family-table rows 2, 7, 9, 10, 11, 12 and 13 of 18.
-15. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6918.
-16. [TICKETS, Foundation to law: work carriers](../TICKETS.md#foundation-to-law-work-carriers): 21491; family-table rows 1, 2, 3, 8 and 9 of 11.
-17. [ACTIVATION, Intake](../ACTIVATION.md#intake): 1967.
-18. [REFERENCE_FRAME, RF-005 Exact basis and coordinates](../REFERENCE_FRAME.md#rf-005-exact-basis-and-coordinates): 833.
-19. [PRODUCT_DEFINITION §2 Required definition relations](../PRODUCT_DEFINITION.md#2-required-definition-relations): 2044.
-20. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3569.
-21. [PRODUCT_DEFINITION §7 Collective reference-frame basis](../PRODUCT_DEFINITION.md#7-collective-reference-frame-basis): 5266.
-22. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970.
-23. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
-24. [REFERENCE_FRAME, RF-017 Proportional compression](../REFERENCE_FRAME.md#rf-017-proportional-compression): 592.
-25. [PRODUCT_DEFINITION §11 One constitutional surface and version boundary](../PRODUCT_DEFINITION.md#11-one-constitutional-surface-and-version-boundary): 3462.
-26. [REFERENCE_FRAME, RF-011 Topology mutation and recharting](../REFERENCE_FRAME.md#rf-011-topology-mutation-and-recharting): 453.
+5. [ACTIVATION, Construction steps](../ACTIVATION.md#construction-steps): 5244, within route 4.
+6. [ACTIVATION, Acquisition](../ACTIVATION.md#acquisition): 2814, within route 4.
+7. [ACTIVATION, Standalone scope](../ACTIVATION.md#standalone-scope): 541, within route 4.
+8. [ACTIVATION, Construction availability](../ACTIVATION.md#construction-availability): 2888.
+9. [ACTIVATION, Effects](../ACTIVATION.md#effects): 3588.
+10. [ACTIVATION §5 Work state and restart](../ACTIVATION.md#5-work-state-and-restart): 19042.
+11. [ACTIVATION, The workspace and an actor's account](../ACTIVATION.md#the-workspace-and-an-actors-account): 3577, within route 10.
+12. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5189.
+13. [TICKETS, Execution and verification authority separation (UP-007)](../TICKETS.md#execution-and-verification-authority-separation-up-007): 3253.
+14. [TICKETS, Recorded judgment and owner-ruling continuity](../TICKETS.md#recorded-judgment-and-owner-ruling-continuity): 5763.
+15. [TICKETS, Condition-based closure and reuse](../TICKETS.md#condition-based-closure-and-reuse): 2473.
+16. [TICKETS, One-truth state projection and drift refusal (UP-009)](../TICKETS.md#one-truth-state-projection-and-drift-refusal-up-009): 658.
+17. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39786; family-table rows 2, 7, 9, 10, 11, 12 and 13 of 18.
+18. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3419, within route 17.
+19. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6918.
+20. [TICKETS, Foundation to law: work carriers](../TICKETS.md#foundation-to-law-work-carriers): 21491; family-table rows 1, 2, 3, 8 and 9 of 11.
+21. [ACTIVATION, Intake](../ACTIVATION.md#intake): 1967.
+22. [REFERENCE_FRAME, RF-005 Exact basis and coordinates](../REFERENCE_FRAME.md#rf-005-exact-basis-and-coordinates): 833.
+23. [PRODUCT_DEFINITION §2 Required definition relations](../PRODUCT_DEFINITION.md#2-required-definition-relations): 2044.
+24. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3569.
+25. [PRODUCT_DEFINITION §7 Collective reference-frame basis](../PRODUCT_DEFINITION.md#7-collective-reference-frame-basis): 5266.
+26. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970.
+27. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
+28. [REFERENCE_FRAME, RF-017 Proportional compression](../REFERENCE_FRAME.md#rf-017-proportional-compression): 592.
+29. [PRODUCT_DEFINITION §11 One constitutional surface and version boundary](../PRODUCT_DEFINITION.md#11-one-constitutional-surface-and-version-boundary): 3462.
+30. [REFERENCE_FRAME, RF-011 Topology mutation and recharting](../REFERENCE_FRAME.md#rf-011-topology-mutation-and-recharting): 453.
 
-Read first, on adopting this frame: routes 8 and 9. Acquire every other route when the task makes it material.
+Read first, on adopting this frame: routes 11, 12 and 18. Acquire every other route when the task makes it material.
 
 ## Coordinates And Equality
 
@@ -84,7 +88,7 @@ The exact subject, basis and evidence scope a result binds; apparent equality is
 
 ## Capability Envelope
 
-Size in UTF-8 bytes, each line counted once: 158841 for the routes, 8766 for the read-first routes, and 41695 for the bound sections that no route carries.
+Size in UTF-8 bytes, each line counted once: 158841 for the routes, 12185 for the read-first routes, and 41695 for the bound sections that no route carries.
 
 The size aids selection; fit is tested under [ACTIVATION §2](../ACTIVATION.md#2-context-construction-under-an-envelope) step 3 on the whole acquired context, host-supplied context included, against the capacity the packet states ([ACTIVATION, Intake](../ACTIVATION.md#intake)).
 
@@ -106,4 +110,4 @@ Result: invalidated before reliance by a material input change, a changed basis 
 
 ## Qualification
 
-not requalified in the declaration form
+not qualified in this form

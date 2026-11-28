@@ -31,28 +31,32 @@ Routes, in order, with sizes in bytes; each links its owning section, which deci
 2. [EVALUATION §5 Acceptance](../EVALUATION.md#5-acceptance): 6488.
 3. [ACTIVATION, Disposition](../ACTIVATION.md#disposition): 2291.
 4. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39786; family-table rows 2, 6, 9, 10, 11, 12 and 13 of 18.
-5. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6918.
-6. [TICKETS, Condition-based closure and reuse](../TICKETS.md#condition-based-closure-and-reuse): 2473.
-7. [RELEASE §8 Acceptance](../RELEASE.md#8-acceptance): 2002.
-8. [RELEASE §9 Successor baseline conservation (STDO-UP-015)](../RELEASE.md#9-successor-baseline-conservation-stdo-up-015): 7670.
-9. [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 30852; family-table rows 5, 6, 11, 14, 15 and 17 of 17.
-10. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 20121; family-table rows 6 and 13 of 13.
-11. [RELEASE, Foundation to law: release and successor conservation](../RELEASE.md#foundation-to-law-release-and-successor-conservation): 22398; family-table rows 7, 11 and 12 of 12.
-12. [TICKETS, Foundation to law: work carriers](../TICKETS.md#foundation-to-law-work-carriers): 21491; family-table rows 8 and 9 of 11.
-13. [ACTIVATION, Intake](../ACTIVATION.md#intake): 1967.
-14. [ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope): 15715.
-15. [REFERENCE_FRAME, RF-005 Exact basis and coordinates](../REFERENCE_FRAME.md#rf-005-exact-basis-and-coordinates): 833.
-16. [PRODUCT_DEFINITION §2 Required definition relations](../PRODUCT_DEFINITION.md#2-required-definition-relations): 2044.
-17. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3569.
-18. [PRODUCT_DEFINITION §7 Collective reference-frame basis](../PRODUCT_DEFINITION.md#7-collective-reference-frame-basis): 5266.
-19. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970.
-20. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5189.
-21. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
-22. [REFERENCE_FRAME, RF-017 Proportional compression](../REFERENCE_FRAME.md#rf-017-proportional-compression): 592.
-23. [PRODUCT_DEFINITION §11 One constitutional surface and version boundary](../PRODUCT_DEFINITION.md#11-one-constitutional-surface-and-version-boundary): 3462.
-24. [REFERENCE_FRAME, RF-011 Topology mutation and recharting](../REFERENCE_FRAME.md#rf-011-topology-mutation-and-recharting): 453.
+5. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3419, within route 4.
+6. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6918.
+7. [TICKETS, Condition-based closure and reuse](../TICKETS.md#condition-based-closure-and-reuse): 2473.
+8. [RELEASE §8 Acceptance](../RELEASE.md#8-acceptance): 2002.
+9. [RELEASE §9 Successor baseline conservation (STDO-UP-015)](../RELEASE.md#9-successor-baseline-conservation-stdo-up-015): 7670.
+10. [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 30852; family-table rows 5, 6, 11, 14, 15 and 17 of 17.
+11. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 20121; family-table rows 6 and 13 of 13.
+12. [RELEASE, Foundation to law: release and successor conservation](../RELEASE.md#foundation-to-law-release-and-successor-conservation): 22398; family-table rows 7, 11 and 12 of 12.
+13. [TICKETS, Foundation to law: work carriers](../TICKETS.md#foundation-to-law-work-carriers): 21491; family-table rows 8 and 9 of 11.
+14. [ACTIVATION, Intake](../ACTIVATION.md#intake): 1967.
+15. [ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope): 15715.
+16. [ACTIVATION, Construction steps](../ACTIVATION.md#construction-steps): 5244, within route 15.
+17. [ACTIVATION, Acquisition](../ACTIVATION.md#acquisition): 2814, within route 15.
+18. [ACTIVATION, Standalone scope](../ACTIVATION.md#standalone-scope): 541, within route 15.
+19. [REFERENCE_FRAME, RF-005 Exact basis and coordinates](../REFERENCE_FRAME.md#rf-005-exact-basis-and-coordinates): 833.
+20. [PRODUCT_DEFINITION §2 Required definition relations](../PRODUCT_DEFINITION.md#2-required-definition-relations): 2044.
+21. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3569.
+22. [PRODUCT_DEFINITION §7 Collective reference-frame basis](../PRODUCT_DEFINITION.md#7-collective-reference-frame-basis): 5266.
+23. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970.
+24. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5189.
+25. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
+26. [REFERENCE_FRAME, RF-017 Proportional compression](../REFERENCE_FRAME.md#rf-017-proportional-compression): 592.
+27. [PRODUCT_DEFINITION §11 One constitutional surface and version boundary](../PRODUCT_DEFINITION.md#11-one-constitutional-surface-and-version-boundary): 3462.
+28. [REFERENCE_FRAME, RF-011 Topology mutation and recharting](../REFERENCE_FRAME.md#rf-011-topology-mutation-and-recharting): 453.
 
-Read first, on adopting this frame: routes 1, 2 and 3. Acquire every other route when the task makes it material.
+Read first, on adopting this frame: routes 1, 2, 3 and 5. Acquire every other route when the task makes it material.
 
 ## Coordinates And Equality
 
@@ -79,7 +83,7 @@ The exact subject, basis and evidence scope a result binds; apparent equality is
 
 ## Capability Envelope
 
-Size in UTF-8 bytes, each line counted once: 210345 for the routes, 13917 for the read-first routes, and 41695 for the bound sections that no route carries.
+Size in UTF-8 bytes, each line counted once: 210345 for the routes, 17336 for the read-first routes, and 41695 for the bound sections that no route carries.
 
 The size aids selection; fit is tested under [ACTIVATION §2](../ACTIVATION.md#2-context-construction-under-an-envelope) step 3 on the whole acquired context, host-supplied context included, against the capacity the packet states ([ACTIVATION, Intake](../ACTIVATION.md#intake)).
 
@@ -101,4 +105,4 @@ Result: invalidated before reliance by a material input change, a changed basis 
 
 ## Qualification
 
-not requalified in the declaration form
+not qualified in this form

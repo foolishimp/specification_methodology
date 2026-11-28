@@ -30,26 +30,30 @@ Routes, in order, with sizes in bytes; each links its owning section, which deci
 2. [FOUNDATIONS, Imports between members](../FOUNDATIONS.md#imports-between-members): 3093.
 3. [FOUNDATIONS, Foundation to law](../FOUNDATIONS.md#foundation-to-law): 10559.
 4. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39786; family-table row 8 of 18.
-5. [EVALUATION §3 Independent assessment](../EVALUATION.md#3-independent-assessment): 4472.
-6. [EVALUATION §4 Review results](../EVALUATION.md#4-review-results): 5138.
-7. [RELEASE §9 Successor baseline conservation (STDO-UP-015)](../RELEASE.md#9-successor-baseline-conservation-stdo-up-015): 7670.
-8. [CONFORMANCE §5 Discriminator coverage](../CONFORMANCE.md#5-discriminator-coverage): 41311.
-9. [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 30852; family-table rows 5, 6, 7, 8, 9, 10, 11, 15 and 17 of 17.
-10. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 20121; family-table rows 6 and 13 of 13.
-11. [RELEASE, Foundation to law: release and successor conservation](../RELEASE.md#foundation-to-law-release-and-successor-conservation): 22398; family-table rows 11 and 12 of 12.
-12. [ACTIVATION, Intake](../ACTIVATION.md#intake): 1967.
-13. [ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope): 15715.
-14. [REFERENCE_FRAME, RF-005 Exact basis and coordinates](../REFERENCE_FRAME.md#rf-005-exact-basis-and-coordinates): 833.
-15. [PRODUCT_DEFINITION §2 Required definition relations](../PRODUCT_DEFINITION.md#2-required-definition-relations): 2044.
-16. [PRODUCT_DEFINITION §7 Collective reference-frame basis](../PRODUCT_DEFINITION.md#7-collective-reference-frame-basis): 5266.
-17. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970.
-18. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5189.
-19. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
-20. [REFERENCE_FRAME, RF-017 Proportional compression](../REFERENCE_FRAME.md#rf-017-proportional-compression): 592.
-21. [PRODUCT_DEFINITION §11 One constitutional surface and version boundary](../PRODUCT_DEFINITION.md#11-one-constitutional-surface-and-version-boundary): 3462.
-22. [REFERENCE_FRAME, RF-011 Topology mutation and recharting](../REFERENCE_FRAME.md#rf-011-topology-mutation-and-recharting): 453.
+5. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3419, within route 4.
+6. [EVALUATION §3 Independent assessment](../EVALUATION.md#3-independent-assessment): 4472.
+7. [EVALUATION §4 Review results](../EVALUATION.md#4-review-results): 5138.
+8. [RELEASE §9 Successor baseline conservation (STDO-UP-015)](../RELEASE.md#9-successor-baseline-conservation-stdo-up-015): 7670.
+9. [CONFORMANCE §5 Discriminator coverage](../CONFORMANCE.md#5-discriminator-coverage): 41311.
+10. [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 30852; family-table rows 5, 6, 7, 8, 9, 10, 11, 15 and 17 of 17.
+11. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 20121; family-table rows 6 and 13 of 13.
+12. [RELEASE, Foundation to law: release and successor conservation](../RELEASE.md#foundation-to-law-release-and-successor-conservation): 22398; family-table rows 11 and 12 of 12.
+13. [ACTIVATION, Intake](../ACTIVATION.md#intake): 1967.
+14. [ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope): 15715.
+15. [ACTIVATION, Construction steps](../ACTIVATION.md#construction-steps): 5244, within route 14.
+16. [ACTIVATION, Acquisition](../ACTIVATION.md#acquisition): 2814, within route 14.
+17. [ACTIVATION, Standalone scope](../ACTIVATION.md#standalone-scope): 541, within route 14.
+18. [REFERENCE_FRAME, RF-005 Exact basis and coordinates](../REFERENCE_FRAME.md#rf-005-exact-basis-and-coordinates): 833.
+19. [PRODUCT_DEFINITION §2 Required definition relations](../PRODUCT_DEFINITION.md#2-required-definition-relations): 2044.
+20. [PRODUCT_DEFINITION §7 Collective reference-frame basis](../PRODUCT_DEFINITION.md#7-collective-reference-frame-basis): 5266.
+21. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970.
+22. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5189.
+23. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
+24. [REFERENCE_FRAME, RF-017 Proportional compression](../REFERENCE_FRAME.md#rf-017-proportional-compression): 592.
+25. [PRODUCT_DEFINITION §11 One constitutional surface and version boundary](../PRODUCT_DEFINITION.md#11-one-constitutional-surface-and-version-boundary): 3462.
+26. [REFERENCE_FRAME, RF-011 Topology mutation and recharting](../REFERENCE_FRAME.md#rf-011-topology-mutation-and-recharting): 453.
 
-Read first, on adopting this frame: routes 2 and 3. Acquire every other route when the task makes it material.
+Read first, on adopting this frame: routes 2, 3 and 5. Acquire every other route when the task makes it material.
 
 ## Coordinates And Equality
 
@@ -77,7 +81,7 @@ The exact subject, basis and evidence scope a result binds; apparent equality is
 
 ## Capability Envelope
 
-Size in UTF-8 bytes, each line counted once: 228117 for the routes, 13652 for the read-first routes, and 42851 for the bound sections that no route carries.
+Size in UTF-8 bytes, each line counted once: 228117 for the routes, 17071 for the read-first routes, and 42851 for the bound sections that no route carries.
 
 The size aids selection; fit is tested under [ACTIVATION §2](../ACTIVATION.md#2-context-construction-under-an-envelope) step 3 on the whole acquired context, host-supplied context included, against the capacity the packet states ([ACTIVATION, Intake](../ACTIVATION.md#intake)).
 
@@ -101,4 +105,4 @@ Result: invalidated before reliance by a material input change, a changed basis 
 
 ## Qualification
 
-not requalified in the declaration form
+not qualified in this form

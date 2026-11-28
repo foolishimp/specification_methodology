@@ -53,18 +53,23 @@ Routes, in order, with sizes in bytes; each links its owning section, which deci
 11. [TICKETS, Carrier selection](../TICKETS.md#carrier-selection): 5201.
 12. [ACTIVATION, Admission](../ACTIVATION.md#admission): 2354.
 13. [ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope): 15715.
-14. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39786.
-15. [PRODUCT_DEFINITION, Foundation to law: binding a project to the method](../PRODUCT_DEFINITION.md#foundation-to-law-binding-a-project-to-the-method): 19759; family-table rows 1, 2, 7 and 9 of 10.
-16. [REFERENCE_FRAME, Foundation to law](../REFERENCE_FRAME.md#foundation-to-law): 50429; family-table rows 5, 7, 8, 9, 10, 11, 12, 18, 19, 20, 21, 33, 34, 35 and 36 of 36.
-17. [SPEC_METHOD, Foundation to law: chain, outcome and build-tenant binding](../SPEC_METHOD.md#foundation-to-law-chain-outcome-and-build-tenant-binding): 20531; family-table row 8 of 13.
-18. [REFERENCE_FRAME, RF-005 Exact basis and coordinates](../REFERENCE_FRAME.md#rf-005-exact-basis-and-coordinates): 833.
-19. [PRODUCT_DEFINITION §7 Collective reference-frame basis](../PRODUCT_DEFINITION.md#7-collective-reference-frame-basis): 5266.
-20. [FOUNDATIONS, Assertions and observation](../FOUNDATIONS.md#assertions-and-observation): 5942.
-21. [FOUNDATIONS, Parallel derivation and mutual assurance](../FOUNDATIONS.md#parallel-derivation-and-mutual-assurance): 3281.
-22. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970.
-23. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
-24. [REFERENCE_FRAME, RF-017 Proportional compression](../REFERENCE_FRAME.md#rf-017-proportional-compression): 592.
-25. [REFERENCE_FRAME, RF-011 Topology mutation and recharting](../REFERENCE_FRAME.md#rf-011-topology-mutation-and-recharting): 453.
+14. [ACTIVATION, Construction steps](../ACTIVATION.md#construction-steps): 5244, within route 13.
+15. [ACTIVATION, Acquisition](../ACTIVATION.md#acquisition): 2814, within route 13.
+16. [ACTIVATION, Frame activation](../ACTIVATION.md#frame-activation): 837, within route 13.
+17. [ACTIVATION, Standalone scope](../ACTIVATION.md#standalone-scope): 541, within route 13.
+18. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39786.
+19. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3419, within route 18.
+20. [PRODUCT_DEFINITION, Foundation to law: binding a project to the method](../PRODUCT_DEFINITION.md#foundation-to-law-binding-a-project-to-the-method): 19759; family-table rows 1, 2, 7 and 9 of 10.
+21. [REFERENCE_FRAME, Foundation to law](../REFERENCE_FRAME.md#foundation-to-law): 50429; family-table rows 5, 7, 8, 9, 10, 11, 12, 18, 19, 20, 21, 33, 34, 35 and 36 of 36.
+22. [SPEC_METHOD, Foundation to law: chain, outcome and build-tenant binding](../SPEC_METHOD.md#foundation-to-law-chain-outcome-and-build-tenant-binding): 20531; family-table row 8 of 13.
+23. [REFERENCE_FRAME, RF-005 Exact basis and coordinates](../REFERENCE_FRAME.md#rf-005-exact-basis-and-coordinates): 833.
+24. [PRODUCT_DEFINITION §7 Collective reference-frame basis](../PRODUCT_DEFINITION.md#7-collective-reference-frame-basis): 5266.
+25. [FOUNDATIONS, Assertions and observation](../FOUNDATIONS.md#assertions-and-observation): 5942.
+26. [FOUNDATIONS, Parallel derivation and mutual assurance](../FOUNDATIONS.md#parallel-derivation-and-mutual-assurance): 3281.
+27. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970.
+28. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
+29. [REFERENCE_FRAME, RF-017 Proportional compression](../REFERENCE_FRAME.md#rf-017-proportional-compression): 592.
+30. [REFERENCE_FRAME, RF-011 Topology mutation and recharting](../REFERENCE_FRAME.md#rf-011-topology-mutation-and-recharting): 453.
 
 Read first, on adopting this frame: the orientation above, and no route. Acquire each route when the task makes it material.
 
@@ -119,4 +124,4 @@ Result: invalidated before reliance by a material input change, a changed basis 
 
 ## Qualification
 
-not requalified in the declaration form
+not qualified in this form

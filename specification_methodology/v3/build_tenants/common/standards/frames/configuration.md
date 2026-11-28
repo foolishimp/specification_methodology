@@ -32,34 +32,38 @@ Routes, in order, with sizes in bytes; each links its owning section, which deci
 3. [ACTIVATION, Configuration](../ACTIVATION.md#configuration): 7208.
 4. [ACTIVATION, Roles and delegation](../ACTIVATION.md#roles-and-delegation): 4425.
 5. [ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope): 15715.
-6. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5189.
-7. [ACTIVATION, Construction availability](../ACTIVATION.md#construction-availability): 2888.
-8. [ACTIVATION, Effects](../ACTIVATION.md#effects): 3588.
-9. [REFERENCE_FRAME, RF-002 Finite attention](../REFERENCE_FRAME.md#rf-002-finite-attention): 686.
-10. [REFERENCE_FRAME, RF-009 No assumed hierarchy](../REFERENCE_FRAME.md#rf-009-no-assumed-hierarchy): 1132.
-11. [REFERENCE_FRAME, RF-012 Closed results](../REFERENCE_FRAME.md#rf-012-closed-results): 796.
-12. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
-13. [REFERENCE_FRAME §11 The activation packet](../REFERENCE_FRAME.md#11-the-activation-packet): 3239.
-14. [EVALUATION §3 Independent assessment](../EVALUATION.md#3-independent-assessment): 4472.
-15. [EVALUATION, Frame qualification](../EVALUATION.md#frame-qualification): 3006.
-16. [EXECUTIVE_BASELINE, The executive configuration](../EXECUTIVE_BASELINE.md#the-executive-configuration): 4882.
-17. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3569.
-18. [FOUNDATIONS, Disjointness and independence](../FOUNDATIONS.md#disjointness-and-independence): 909.
-19. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39786; family-table rows 2, 7, 9, 10, 11, 12 and 13 of 18.
-20. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6918.
-21. [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 30852; family-table rows 5, 6, 7, 8, 9, 10 and 15 of 17.
-22. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 20121; family-table rows 5 and 6 of 13.
-23. [EXECUTIVE_BASELINE, Foundation to law](../EXECUTIVE_BASELINE.md#foundation-to-law): 39029; family-table rows 1, 2, 4, 5, 6, 7, 8, 10, 11, 12 and 18 of 19.
-24. [REFERENCE_FRAME, Foundation to law](../REFERENCE_FRAME.md#foundation-to-law): 50429; family-table rows 7, 8, 9, 10, 11, 12, 14, 15, 16, 18, 19, 20, 21, 33, 34, 35 and 36 of 36.
-25. [REFERENCE_FRAME, RF-005 Exact basis and coordinates](../REFERENCE_FRAME.md#rf-005-exact-basis-and-coordinates): 833.
-26. [PRODUCT_DEFINITION §2 Required definition relations](../PRODUCT_DEFINITION.md#2-required-definition-relations): 2044.
-27. [PRODUCT_DEFINITION §7 Collective reference-frame basis](../PRODUCT_DEFINITION.md#7-collective-reference-frame-basis): 5266.
-28. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970.
-29. [REFERENCE_FRAME, RF-017 Proportional compression](../REFERENCE_FRAME.md#rf-017-proportional-compression): 592.
-30. [PRODUCT_DEFINITION §11 One constitutional surface and version boundary](../PRODUCT_DEFINITION.md#11-one-constitutional-surface-and-version-boundary): 3462.
-31. [REFERENCE_FRAME, RF-011 Topology mutation and recharting](../REFERENCE_FRAME.md#rf-011-topology-mutation-and-recharting): 453.
+6. [ACTIVATION, Construction steps](../ACTIVATION.md#construction-steps): 5244, within route 5.
+7. [ACTIVATION, Acquisition](../ACTIVATION.md#acquisition): 2814, within route 5.
+8. [ACTIVATION, Standalone scope](../ACTIVATION.md#standalone-scope): 541, within route 5.
+9. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5189.
+10. [ACTIVATION, Construction availability](../ACTIVATION.md#construction-availability): 2888.
+11. [ACTIVATION, Effects](../ACTIVATION.md#effects): 3588.
+12. [REFERENCE_FRAME, RF-002 Finite attention](../REFERENCE_FRAME.md#rf-002-finite-attention): 686.
+13. [REFERENCE_FRAME, RF-009 No assumed hierarchy](../REFERENCE_FRAME.md#rf-009-no-assumed-hierarchy): 1132.
+14. [REFERENCE_FRAME, RF-012 Closed results](../REFERENCE_FRAME.md#rf-012-closed-results): 796.
+15. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
+16. [REFERENCE_FRAME §11 The activation packet](../REFERENCE_FRAME.md#11-the-activation-packet): 3239.
+17. [EVALUATION §3 Independent assessment](../EVALUATION.md#3-independent-assessment): 4472.
+18. [EVALUATION, Frame qualification](../EVALUATION.md#frame-qualification): 3006.
+19. [EXECUTIVE_BASELINE, The executive configuration](../EXECUTIVE_BASELINE.md#the-executive-configuration): 4882.
+20. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3569.
+21. [FOUNDATIONS, Disjointness and independence](../FOUNDATIONS.md#disjointness-and-independence): 909.
+22. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39786; family-table rows 2, 7, 9, 10, 11, 12 and 13 of 18.
+23. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3419, within route 22.
+24. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6918.
+25. [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 30852; family-table rows 5, 6, 7, 8, 9, 10 and 15 of 17.
+26. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 20121; family-table rows 5 and 6 of 13.
+27. [EXECUTIVE_BASELINE, Foundation to law](../EXECUTIVE_BASELINE.md#foundation-to-law): 39029; family-table rows 1, 2, 4, 5, 6, 7, 8, 10, 11, 12 and 18 of 19.
+28. [REFERENCE_FRAME, Foundation to law](../REFERENCE_FRAME.md#foundation-to-law): 50429; family-table rows 7, 8, 9, 10, 11, 12, 14, 15, 16, 18, 19, 20, 21, 33, 34, 35 and 36 of 36.
+29. [REFERENCE_FRAME, RF-005 Exact basis and coordinates](../REFERENCE_FRAME.md#rf-005-exact-basis-and-coordinates): 833.
+30. [PRODUCT_DEFINITION §2 Required definition relations](../PRODUCT_DEFINITION.md#2-required-definition-relations): 2044.
+31. [PRODUCT_DEFINITION §7 Collective reference-frame basis](../PRODUCT_DEFINITION.md#7-collective-reference-frame-basis): 5266.
+32. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970.
+33. [REFERENCE_FRAME, RF-017 Proportional compression](../REFERENCE_FRAME.md#rf-017-proportional-compression): 592.
+34. [PRODUCT_DEFINITION §11 One constitutional surface and version boundary](../PRODUCT_DEFINITION.md#11-one-constitutional-surface-and-version-boundary): 3462.
+35. [REFERENCE_FRAME, RF-011 Topology mutation and recharting](../REFERENCE_FRAME.md#rf-011-topology-mutation-and-recharting): 453.
 
-Read first, on adopting this frame: routes 3, 9, 12 and 13. Acquire every other route when the task makes it material.
+Read first, on adopting this frame: routes 3, 12, 15, 16 and 23. Acquire every other route when the task makes it material.
 
 ## Coordinates And Equality
 
@@ -86,7 +90,7 @@ The exact subject, basis and evidence scope a result binds; apparent equality is
 
 ## Capability Envelope
 
-Size in UTF-8 bytes, each line counted once: 271763 for the routes, 11790 for the read-first routes, and 41695 for the bound sections that no route carries.
+Size in UTF-8 bytes, each line counted once: 271763 for the routes, 15209 for the read-first routes, and 41695 for the bound sections that no route carries.
 
 The size aids selection; fit is tested under [ACTIVATION §2](../ACTIVATION.md#2-context-construction-under-an-envelope) step 3 on the whole acquired context, host-supplied context included, against the capacity the packet states ([ACTIVATION, Intake](../ACTIVATION.md#intake)).
 
@@ -108,4 +112,4 @@ Result: invalidated before reliance by a material input change, a changed basis 
 
 ## Qualification
 
-not requalified in the declaration form
+not qualified in this form

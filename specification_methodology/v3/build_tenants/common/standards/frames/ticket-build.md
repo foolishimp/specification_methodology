@@ -43,24 +43,28 @@ Routes, in order, with sizes in bytes; each links its owning section, which deci
 13. [ACTIVATION, Admission](../ACTIVATION.md#admission): 2354.
 14. [ACTIVATION, Roles and delegation](../ACTIVATION.md#roles-and-delegation): 4425.
 15. [ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope): 15715.
-16. [ACTIVATION, Construction availability](../ACTIVATION.md#construction-availability): 2888.
-17. [ACTIVATION §5 Work state and restart](../ACTIVATION.md#5-work-state-and-restart): 19042.
-18. [ACTIVATION, The workspace and an actor's account](../ACTIVATION.md#the-workspace-and-an-actors-account): 3577, within route 17.
-19. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5189.
-20. [EVALUATION §3 Independent assessment](../EVALUATION.md#3-independent-assessment): 4472.
-21. [EXECUTIVE_BASELINE, Work result](../EXECUTIVE_BASELINE.md#work-result): 3234.
-22. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39786.
-23. [REFERENCE_FRAME, RF-005 Exact basis and coordinates](../REFERENCE_FRAME.md#rf-005-exact-basis-and-coordinates): 833.
-24. [PRODUCT_DEFINITION §2 Required definition relations](../PRODUCT_DEFINITION.md#2-required-definition-relations): 2044.
-25. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3569.
-26. [PRODUCT_DEFINITION §7 Collective reference-frame basis](../PRODUCT_DEFINITION.md#7-collective-reference-frame-basis): 5266.
-27. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970.
-28. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
-29. [REFERENCE_FRAME, RF-017 Proportional compression](../REFERENCE_FRAME.md#rf-017-proportional-compression): 592.
-30. [PRODUCT_DEFINITION §11 One constitutional surface and version boundary](../PRODUCT_DEFINITION.md#11-one-constitutional-surface-and-version-boundary): 3462.
-31. [REFERENCE_FRAME, RF-011 Topology mutation and recharting](../REFERENCE_FRAME.md#rf-011-topology-mutation-and-recharting): 453.
+16. [ACTIVATION, Construction steps](../ACTIVATION.md#construction-steps): 5244, within route 15.
+17. [ACTIVATION, Acquisition](../ACTIVATION.md#acquisition): 2814, within route 15.
+18. [ACTIVATION, Standalone scope](../ACTIVATION.md#standalone-scope): 541, within route 15.
+19. [ACTIVATION, Construction availability](../ACTIVATION.md#construction-availability): 2888.
+20. [ACTIVATION §5 Work state and restart](../ACTIVATION.md#5-work-state-and-restart): 19042.
+21. [ACTIVATION, The workspace and an actor's account](../ACTIVATION.md#the-workspace-and-an-actors-account): 3577, within route 20.
+22. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5189.
+23. [EVALUATION §3 Independent assessment](../EVALUATION.md#3-independent-assessment): 4472.
+24. [EXECUTIVE_BASELINE, Work result](../EXECUTIVE_BASELINE.md#work-result): 3234.
+25. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39786.
+26. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3419, within route 25.
+27. [REFERENCE_FRAME, RF-005 Exact basis and coordinates](../REFERENCE_FRAME.md#rf-005-exact-basis-and-coordinates): 833.
+28. [PRODUCT_DEFINITION §2 Required definition relations](../PRODUCT_DEFINITION.md#2-required-definition-relations): 2044.
+29. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3569.
+30. [PRODUCT_DEFINITION §7 Collective reference-frame basis](../PRODUCT_DEFINITION.md#7-collective-reference-frame-basis): 5266.
+31. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970.
+32. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
+33. [REFERENCE_FRAME, RF-017 Proportional compression](../REFERENCE_FRAME.md#rf-017-proportional-compression): 592.
+34. [PRODUCT_DEFINITION §11 One constitutional surface and version boundary](../PRODUCT_DEFINITION.md#11-one-constitutional-surface-and-version-boundary): 3462.
+35. [REFERENCE_FRAME, RF-011 Topology mutation and recharting](../REFERENCE_FRAME.md#rf-011-topology-mutation-and-recharting): 453.
 
-Read first, on adopting this frame: routes 1, 4, 8, 10, 13 and 16. Acquire every other route when the task makes it material.
+Read first, on adopting this frame: routes 1, 4, 8, 10, 13, 19 and 26. Acquire every other route when the task makes it material.
 
 ## Coordinates And Equality
 
@@ -89,7 +93,7 @@ The exact subject, basis and evidence scope a result binds; apparent equality is
 
 ## Capability Envelope
 
-Size in UTF-8 bytes, each line counted once: 151778 for the routes, 13825 for the read-first routes, and 31963 for the bound sections that no route carries.
+Size in UTF-8 bytes, each line counted once: 151778 for the routes, 17244 for the read-first routes, and 31963 for the bound sections that no route carries.
 
 The size aids selection; fit is tested under [ACTIVATION §2](../ACTIVATION.md#2-context-construction-under-an-envelope) step 3 on the whole acquired context, host-supplied context included, against the capacity the packet states ([ACTIVATION, Intake](../ACTIVATION.md#intake)).
 
@@ -115,4 +119,4 @@ Result: invalidated before reliance by a material input change, a changed basis 
 
 ## Qualification
 
-new in this cut; not qualified
+not qualified in this form
