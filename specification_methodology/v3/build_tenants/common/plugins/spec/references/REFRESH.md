@@ -52,7 +52,8 @@ member, using its exact filename without `.md`, such as
 `owner:FOUNDATIONS`, `owner:ACTIVATION` or `owner:WORLD_MODEL`. Accept only a
 member listed in the verified standards inventory; the local
 [method entry](../../../standards/README.md) locates its scope. A full owner
-read has its own acquisition cost; select a task entry when it is sufficient.
+read has its own acquisition cost. A task entry loads one frame declaration,
+whose routes name the owning sections its task needs.
 
 | Name | Member |
 |---|---|
@@ -69,9 +70,11 @@ read has its own acquisition cost; select a task entry when it is sufficient.
 | `task:acceptance-release` | `frames/acceptance-release.md` |
 | `task:member-build-assess` | `frames/member-build-assess.md` |
 
-Task frames own no determination. Check their current source bindings and
-acquire missing deciding owner sections under ACTIVATION §2; do not treat a
-route as proof that the frame is sufficient for every task.
+Task frames own no determination. Adopt a loaded declaration in the senses
+of the [standards README, Reference frames](../../../standards/README.md#reference-frames):
+read what it marks to read first, and acquire each other route when the task
+makes it material, under ACTIVATION §2. Check its current source bindings; do
+not treat a route as proof that the frame is sufficient for every task.
 
 ## Procedure
 

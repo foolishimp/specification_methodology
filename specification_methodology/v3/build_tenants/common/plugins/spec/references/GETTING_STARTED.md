@@ -903,9 +903,11 @@ Definition:
 - `REFERENCE_FRAME.md`, `FOUNDATIONS.md` sections 2 and 4 (Results) and
   `ACTIVATION.md` sections 2 and 3: bounded evaluation, acquisition and
   result law;
-- `frames/` in the standards tree: verbatim frames, each copying the owning
-  sections one task needs, among them the bootstrap frame; a frame owns no
-  determination; and
+- `frames/` in the standards tree: frame declarations, each routing to the
+  owning sections one task needs and copying none, among them the bootstrap
+  frame; the standards' `README.md`, Reference frames, indexes them and says
+  how an actor adopts one, reads its read-first routes and acquires the rest
+  when material; a frame owns no determination; and
 - `EXECUTIVE_BASELINE.md`: optional Executive, Worker, Reviewer,
   technical-triage, and disposition profile, with its testing frames in
   `ASSURANCE.md`.

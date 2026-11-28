@@ -10,12 +10,373 @@
   ],
   "frames": [
     {
+      "id": "bootstrap",
+      "path": "standards/frames/bootstrap.md",
+      "bytes": 10425,
+      "sha256": "7078f6e175aeb9e2f6e4c791b63ee68180a61d1e8d4853ca8951b51d1d12c523",
+      "task": "Enter this method for a task not yet specified: say what the method is, bind the exact basis and the one applicable product definition, identify the smallest lawful work carrier when entering execution, say how a reference frame is activated and what the step may and may not do before its contract is admitted, give the core result values, and acquire the deciding owner sections for the task and any resumption.",
+      "scope": "The owning sections for the method's canonical statement; the product lineage objects; the product definition's required relations, recursive discovery and the one constitutional surface with its staleness binding; the authority kinds, frame tuple and activation packet; ticket records and carrier selection; the step's intake and admission; context construction with size measurement, acquisition, activation and evaluation; and the core result algebra. Resumption and continuity bind their owners below for acquisition when material.",
+      "qualification": "not requalified in the declaration form",
+      "orientation": [
+        "The method defines the process constitution of a product, and the product's intent, product definition and requirements define its project constitution ([SPEC_METHOD, Canonical statement](../SPEC_METHOD.md#canonical-statement)). Specification is constitutional source: it defines WHAT, design and realisation define HOW, and each product publishes one product definition, a routing overlay that locates its constitution, its WHAT, its build tenants, its work surfaces and its composition with other products ([SPEC_METHOD, Canonical statement](../SPEC_METHOD.md#canonical-statement)). Work proceeds in steps, each the activation of one reference frame, or one declared configuration of frames, on an exact subject ([ACTIVATION §1 The step](../ACTIVATION.md#1-the-step)). A reference frame is the finite attention scope that one evaluation family requires: its basis, material relations, authority, admissible evidence, exclusions, result algebra and the capability envelope of the actor that performs it ([FOUNDATIONS, The frame tuple](../FOUNDATIONS.md#the-frame-tuple)).",
+        "First resolve the product definition: product definitions are the `stdo_*.json` files found recursively within the workspace boundary; for the requested product scope exactly one applicable definition is selected, zero or several unresolved definitions fail closed, and a symlinked definition is refused ([PRODUCT_DEFINITION §9 Recursive discovery and explicit composition](../PRODUCT_DEFINITION.md#9-recursive-discovery-and-explicit-composition)). Its `constitution.stdo` names the exact installed release basis with its manifest digest, beside a mutable version-line selector that serves discovery and is not an exact basis ([PRODUCT_DEFINITION §2 Required definition relations](../PRODUCT_DEFINITION.md#2-required-definition-relations); [FOUNDATIONS, Product lineage objects](../FOUNDATIONS.md#product-lineage-objects)). Only that released basis governs: mutable method source may author a future cut and never silently governs a consumer, and a derived surface whose source digests no longer match is stale until it is regenerated or re-accepted ([PRODUCT_DEFINITION §11 One constitutional surface and version boundary](../PRODUCT_DEFINITION.md#11-one-constitutional-surface-and-version-boundary)). The definition's `what` binds the product's current Intent, Product and specification, and its `reference_frame_bases` locate the accepted frame bases for the governed scope ([PRODUCT_DEFINITION §2 Required definition relations](../PRODUCT_DEFINITION.md#2-required-definition-relations)).",
+        "Every performed evaluation returns one value of the core result algebra, directly or through a refinement mapped into it: `satisfied`, `falsified`, `indeterminate`, `out_of_frame` or `invalid_basis`; an evaluation that was not performed has no result and is never reported as one ([FOUNDATIONS, Results](../FOUNDATIONS.md#results)).",
+        "An actor adopts the frames its capacity fits ([REFERENCE_FRAME, RF-002 Finite attention](../REFERENCE_FRAME.md#rf-002-finite-attention)): it reads first the routes each declaration marks and acquires the other routes when the task makes them material, in the senses that the standards' [README, Reference frames](../README.md#reference-frames) gives these terms; the actor or its assigning authority, such as an Executive activating a Worker ([EXECUTIVE_BASELINE §12, Executive activates Worker](../EXECUTIVE_BASELINE.md#2-executive-activates-worker)), selects one frame or a declared configuration of several ([ACTIVATION, Configuration](../ACTIVATION.md#configuration); [ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope), Activation); and material that exceeds the actor is handled by the remedies of [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit), never by silent omission.",
+        "Choose the next frame from the accepted frame basis that the product definition locates ([PRODUCT_DEFINITION §7 Collective reference-frame basis](../PRODUCT_DEFINITION.md#7-collective-reference-frame-basis)). The frames shipped with the method are listed with their tasks, sizes and qualification standing in the standards' [README, Frame index](../README.md#frame-index). Where no available frame declares what the evaluation needs, activation returns `out_of_frame` ([ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope), Activation). Execution begins only after the step's contract is admitted ([ACTIVATION, Admission](../ACTIVATION.md#admission)); acquisition is read-only observation within the inputs the intake permits, and grants no operation ([ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope), Acquisition)."
+      ],
+      "orientation_links": [
+        {
+          "owner": "standards/SPEC_METHOD.md",
+          "anchor": "canonical-statement",
+          "owner_sha256": "3aefe8942bd2a5501367a85f019c8e1d5b8f38e94ddb62fa3a1f5a52036a05c5",
+          "section_sha256": "55fea526d04f5e046c1cf3694485fb54495fa37e69f30d77da048fd9781da229"
+        },
+        {
+          "owner": "standards/ACTIVATION.md",
+          "anchor": "1-the-step",
+          "owner_sha256": "0abbb2def2afade46ccef552c2df3db17024f169df5e42903131829a34feadf6",
+          "section_sha256": "fc38d103ee4c9e335cc1222e3ba20ac7ac1f8e58fd75cab2795787781d407e2b"
+        },
+        {
+          "owner": "standards/FOUNDATIONS.md",
+          "anchor": "the-frame-tuple",
+          "owner_sha256": "4215925741093ab84a0622347452848c97f7788ccad55afa0487ef77f3caaa6e",
+          "section_sha256": "d70e8fd7119c12f5169158e10aa4cda8641eada9b5cda2384d2be8d53f276664"
+        },
+        {
+          "owner": "standards/PRODUCT_DEFINITION.md",
+          "anchor": "9-recursive-discovery-and-explicit-composition",
+          "owner_sha256": "c0b244d9a5583be2844cef2e8154d46ac189ecb23620520ce527fdfa69e2ceff",
+          "section_sha256": "c85b1bfac422d93cee6fbafdd61af11aea9decc078b22c117381d550df1852b9"
+        },
+        {
+          "owner": "standards/PRODUCT_DEFINITION.md",
+          "anchor": "2-required-definition-relations",
+          "owner_sha256": "c0b244d9a5583be2844cef2e8154d46ac189ecb23620520ce527fdfa69e2ceff",
+          "section_sha256": "e3d6fee138ce30376a30d3588544d432e3993191f9236854d391aae7ac2b4a9a"
+        },
+        {
+          "owner": "standards/FOUNDATIONS.md",
+          "anchor": "product-lineage-objects",
+          "owner_sha256": "4215925741093ab84a0622347452848c97f7788ccad55afa0487ef77f3caaa6e",
+          "section_sha256": "81c6db0b5228df5164798661582015e2d87042cf7c8047d1844aaa981a75c21c"
+        },
+        {
+          "owner": "standards/PRODUCT_DEFINITION.md",
+          "anchor": "11-one-constitutional-surface-and-version-boundary",
+          "owner_sha256": "c0b244d9a5583be2844cef2e8154d46ac189ecb23620520ce527fdfa69e2ceff",
+          "section_sha256": "67dc3a01f1e9481801e657919b3fe83813e1e728e6726cfb0d5c9d46b734f899"
+        },
+        {
+          "owner": "standards/FOUNDATIONS.md",
+          "anchor": "results",
+          "owner_sha256": "4215925741093ab84a0622347452848c97f7788ccad55afa0487ef77f3caaa6e",
+          "section_sha256": "f504bdd462ad6b71bb5038ed524c5cd2d600db6f646e92a71b98bdd828d004e8"
+        },
+        {
+          "owner": "standards/REFERENCE_FRAME.md",
+          "anchor": "rf-002-finite-attention",
+          "owner_sha256": "a23ff395f08919ef609141c789ef52970497f91777405325bdcae07de24bfc3f",
+          "section_sha256": "5494127c9ed69f3e0679f499a8f5a853cc4ea8729484a8ed0ab51057ade12e47"
+        },
+        {
+          "owner": "standards/README.md",
+          "anchor": "reference-frames",
+          "owner_sha256": "eeba344b47eeaca8c810d1b09f4cf8720fa4d1108d2d5df1855932f4a13875ad",
+          "section_sha256": "299549d6bbc9736b05b2b37e381f4dbdc21965212b4afac01dd1e6f6b09f2b5e"
+        },
+        {
+          "owner": "standards/EXECUTIVE_BASELINE.md",
+          "anchor": "2-executive-activates-worker",
+          "owner_sha256": "ba089c92bee43891a509788e34b92044b0c8b0c0bb0217271724930a846e24ff",
+          "section_sha256": "43b4f500b021c222353ce116548b52725c7fdfc554a8e9840215379f8661a5bf"
+        },
+        {
+          "owner": "standards/ACTIVATION.md",
+          "anchor": "configuration",
+          "owner_sha256": "0abbb2def2afade46ccef552c2df3db17024f169df5e42903131829a34feadf6",
+          "section_sha256": "ec403de34eac27e779d3208d4365357c011c307d2e878ae79597c77549a13bd8"
+        },
+        {
+          "owner": "standards/ACTIVATION.md",
+          "anchor": "2-context-construction-under-an-envelope",
+          "owner_sha256": "0abbb2def2afade46ccef552c2df3db17024f169df5e42903131829a34feadf6",
+          "section_sha256": "6462161ef3230cf1af67d1bdce2e89f6a87b8aa899dd6a9de7976e952773d4fd"
+        },
+        {
+          "owner": "standards/REFERENCE_FRAME.md",
+          "anchor": "rf-014-capability-fit",
+          "owner_sha256": "a23ff395f08919ef609141c789ef52970497f91777405325bdcae07de24bfc3f",
+          "section_sha256": "b7835e4a96812f63a9710c925731213ab63dfe2d456175e38bd2afabdf52898a"
+        },
+        {
+          "owner": "standards/PRODUCT_DEFINITION.md",
+          "anchor": "7-collective-reference-frame-basis",
+          "owner_sha256": "c0b244d9a5583be2844cef2e8154d46ac189ecb23620520ce527fdfa69e2ceff",
+          "section_sha256": "cf57606beafcaa89a099ab75bcea86f673407dc4d0f2435d4d054ffa2e4ce37d"
+        },
+        {
+          "owner": "standards/README.md",
+          "anchor": "frame-index",
+          "owner_sha256": "eeba344b47eeaca8c810d1b09f4cf8720fa4d1108d2d5df1855932f4a13875ad",
+          "section_sha256": "9323cffb2d8570a4dd6b8404eb79ecbbce4403cb4f58c5359139a9e1c86e2977"
+        },
+        {
+          "owner": "standards/ACTIVATION.md",
+          "anchor": "admission",
+          "owner_sha256": "0abbb2def2afade46ccef552c2df3db17024f169df5e42903131829a34feadf6",
+          "section_sha256": "e85c6fdddd14033688ae2b8285bf4736c055b62ed6d8e5010d69badfec72948b"
+        }
+      ],
+      "size": {
+        "routes_bytes": 189116,
+        "read_first_bytes": 0,
+        "binds_outside_routes_bytes": 39726
+      },
+      "result": {
+        "text": "the exact basis and the one applicable product definition bound for the next step, or the refusal that stops entry",
+        "links": [
+          {
+            "owner": "standards/PRODUCT_DEFINITION.md",
+            "anchor": "2-required-definition-relations",
+            "owner_sha256": "c0b244d9a5583be2844cef2e8154d46ac189ecb23620520ce527fdfa69e2ceff",
+            "section_sha256": "e3d6fee138ce30376a30d3588544d432e3993191f9236854d391aae7ac2b4a9a"
+          },
+          {
+            "owner": "standards/PRODUCT_DEFINITION.md",
+            "anchor": "9-recursive-discovery-and-explicit-composition",
+            "owner_sha256": "c0b244d9a5583be2844cef2e8154d46ac189ecb23620520ce527fdfa69e2ceff",
+            "section_sha256": "c85b1bfac422d93cee6fbafdd61af11aea9decc078b22c117381d550df1852b9"
+          },
+          {
+            "owner": "standards/ACTIVATION.md",
+            "anchor": "admission",
+            "owner_sha256": "0abbb2def2afade46ccef552c2df3db17024f169df5e42903131829a34feadf6",
+            "section_sha256": "e85c6fdddd14033688ae2b8285bf4736c055b62ed6d8e5010d69badfec72948b"
+          }
+        ]
+      },
+      "binds": [
+        {
+          "text": "This task binds the construction relation: A is the exact subject and basis the activation binds, Z is the task's required outcome with the acceptance conditions the task states, and the actor's claims keep preservation, progress and outcome satisfaction distinct; a judgment its evidence cannot decide is `indeterminate`, and work it cannot finish is reported as unresolved work, not as a judgment",
+          "owner": "standards/ACTIVATION.md",
+          "anchor": "construction-relation",
+          "owner_sha256": "0abbb2def2afade46ccef552c2df3db17024f169df5e42903131829a34feadf6",
+          "section_sha256": "6b6c2ce91c5a7e4be765af2f8009252fa8918719e1d885af6b5810ba4eb699da",
+          "bytes": 9732
+        },
+        {
+          "text": "When entry resumes work, acquire current material state and reconcile uncertain effects before a repetition or dependent action; the disposable actor account cannot override current evidence",
+          "owner": "standards/ACTIVATION.md",
+          "anchor": "5-work-state-and-restart",
+          "owner_sha256": "0abbb2def2afade46ccef552c2df3db17024f169df5e42903131829a34feadf6",
+          "section_sha256": "1190f38c5ce844970436e0a0c42a1f4ec510ad3d55107e36d5e1a2460ed26c61",
+          "bytes": 19042
+        },
+        {
+          "text": "Before relying on a retained result, check its exact applicability and invalidators; a new session alone invalidates nothing and reuse does not supply a required independent judgment",
+          "owner": "standards/ACTIVATION.md",
+          "anchor": "7-closed-result-and-reuse",
+          "owner_sha256": "0abbb2def2afade46ccef552c2df3db17024f169df5e42903131829a34feadf6",
+          "section_sha256": "de77417f5ad05583b300f6ef1a77b7b9fcbaf1837207e187bb00086a411e0c01",
+          "bytes": 5189
+        },
+        {
+          "text": "Preserve reusable judgments and original owner rulings with their owning work through the existing named result and evidence surface under the applicable effect grant",
+          "owner": "standards/TICKETS.md",
+          "anchor": "recorded-judgment-and-owner-ruling-continuity",
+          "owner_sha256": "2e601f701170a7eece65153ba707cc7d857bfb7c3b9ce28c283dad199e919748",
+          "section_sha256": "a4d9b8e04f0ca62538f6450df06f54b15ec2047f6442d9a765f484fe934d8617",
+          "bytes": 5763
+        }
+      ],
+      "routes": [
+        {
+          "owner": "standards/SPEC_METHOD.md",
+          "anchor": "canonical-statement",
+          "acquire": "when_material",
+          "owner_sha256": "3aefe8942bd2a5501367a85f019c8e1d5b8f38e94ddb62fa3a1f5a52036a05c5",
+          "section_sha256": "55fea526d04f5e046c1cf3694485fb54495fa37e69f30d77da048fd9781da229",
+          "bytes": 2930
+        },
+        {
+          "owner": "standards/FOUNDATIONS.md",
+          "anchor": "product-lineage-objects",
+          "acquire": "when_material",
+          "owner_sha256": "4215925741093ab84a0622347452848c97f7788ccad55afa0487ef77f3caaa6e",
+          "section_sha256": "81c6db0b5228df5164798661582015e2d87042cf7c8047d1844aaa981a75c21c",
+          "bytes": 4076
+        },
+        {
+          "owner": "standards/PRODUCT_DEFINITION.md",
+          "anchor": "2-required-definition-relations",
+          "acquire": "when_material",
+          "owner_sha256": "c0b244d9a5583be2844cef2e8154d46ac189ecb23620520ce527fdfa69e2ceff",
+          "section_sha256": "e3d6fee138ce30376a30d3588544d432e3993191f9236854d391aae7ac2b4a9a",
+          "bytes": 2044
+        },
+        {
+          "owner": "standards/PRODUCT_DEFINITION.md",
+          "anchor": "9-recursive-discovery-and-explicit-composition",
+          "acquire": "when_material",
+          "owner_sha256": "c0b244d9a5583be2844cef2e8154d46ac189ecb23620520ce527fdfa69e2ceff",
+          "section_sha256": "c85b1bfac422d93cee6fbafdd61af11aea9decc078b22c117381d550df1852b9",
+          "bytes": 12778
+        },
+        {
+          "owner": "standards/PRODUCT_DEFINITION.md",
+          "anchor": "11-one-constitutional-surface-and-version-boundary",
+          "acquire": "when_material",
+          "owner_sha256": "c0b244d9a5583be2844cef2e8154d46ac189ecb23620520ce527fdfa69e2ceff",
+          "section_sha256": "67dc3a01f1e9481801e657919b3fe83813e1e728e6726cfb0d5c9d46b734f899",
+          "bytes": 3439
+        },
+        {
+          "owner": "standards/FOUNDATIONS.md",
+          "anchor": "authority-kinds",
+          "acquire": "when_material",
+          "owner_sha256": "4215925741093ab84a0622347452848c97f7788ccad55afa0487ef77f3caaa6e",
+          "section_sha256": "82d442b13bfaf7d81004d6e2dde7d8819fb5a40b2bd762d2c6ac907c638bb4a5",
+          "bytes": 3569
+        },
+        {
+          "owner": "standards/FOUNDATIONS.md",
+          "anchor": "the-frame-tuple",
+          "acquire": "when_material",
+          "owner_sha256": "4215925741093ab84a0622347452848c97f7788ccad55afa0487ef77f3caaa6e",
+          "section_sha256": "d70e8fd7119c12f5169158e10aa4cda8641eada9b5cda2384d2be8d53f276664",
+          "bytes": 1300
+        },
+        {
+          "owner": "standards/REFERENCE_FRAME.md",
+          "anchor": "11-the-activation-packet",
+          "acquire": "when_material",
+          "owner_sha256": "a23ff395f08919ef609141c789ef52970497f91777405325bdcae07de24bfc3f",
+          "section_sha256": "31b5712cf01b721e258e587b42db633914012353c3fb5e4163f31918347ba71b",
+          "bytes": 3239
+        },
+        {
+          "owner": "standards/ACTIVATION.md",
+          "anchor": "intake",
+          "acquire": "when_material",
+          "owner_sha256": "0abbb2def2afade46ccef552c2df3db17024f169df5e42903131829a34feadf6",
+          "section_sha256": "7f6e6e2ca37cd177cdd23d13dbf025cb6db5f411e256e9463a9a9912db809354",
+          "bytes": 1967
+        },
+        {
+          "owner": "standards/TICKETS.md",
+          "anchor": "ticket-records",
+          "acquire": "when_material",
+          "owner_sha256": "2e601f701170a7eece65153ba707cc7d857bfb7c3b9ce28c283dad199e919748",
+          "section_sha256": "3aa3e0f935cd4290f1d96d90578065a1333d5540a510822113381fc372e465b4",
+          "bytes": 383
+        },
+        {
+          "owner": "standards/TICKETS.md",
+          "anchor": "carrier-selection",
+          "acquire": "when_material",
+          "owner_sha256": "2e601f701170a7eece65153ba707cc7d857bfb7c3b9ce28c283dad199e919748",
+          "section_sha256": "4c7d1b12ae2b558ebcdb523f01e2cd8589c2550557f13b0266de7a91aa05597c",
+          "bytes": 5201
+        },
+        {
+          "owner": "standards/ACTIVATION.md",
+          "anchor": "admission",
+          "acquire": "when_material",
+          "owner_sha256": "0abbb2def2afade46ccef552c2df3db17024f169df5e42903131829a34feadf6",
+          "section_sha256": "e85c6fdddd14033688ae2b8285bf4736c055b62ed6d8e5010d69badfec72948b",
+          "bytes": 2354
+        },
+        {
+          "owner": "standards/ACTIVATION.md",
+          "anchor": "2-context-construction-under-an-envelope",
+          "acquire": "when_material",
+          "owner_sha256": "0abbb2def2afade46ccef552c2df3db17024f169df5e42903131829a34feadf6",
+          "section_sha256": "6462161ef3230cf1af67d1bdce2e89f6a87b8aa899dd6a9de7976e952773d4fd",
+          "bytes": 15507
+        },
+        {
+          "owner": "standards/FOUNDATIONS.md",
+          "anchor": "results",
+          "acquire": "when_material",
+          "rows": {
+            "mode": "frame-anchors",
+            "rows": [],
+            "total": 18
+          },
+          "owner_sha256": "4215925741093ab84a0622347452848c97f7788ccad55afa0487ef77f3caaa6e",
+          "section_sha256": "f504bdd462ad6b71bb5038ed524c5cd2d600db6f646e92a71b98bdd828d004e8",
+          "bytes": 39610
+        },
+        {
+          "owner": "standards/PRODUCT_DEFINITION.md",
+          "anchor": "foundation-to-law-binding-a-project-to-the-method",
+          "acquire": "when_material",
+          "rows": {
+            "mode": "frame-anchors",
+            "rows": [
+              1,
+              2,
+              9
+            ],
+            "total": 10
+          },
+          "owner_sha256": "c0b244d9a5583be2844cef2e8154d46ac189ecb23620520ce527fdfa69e2ceff",
+          "section_sha256": "ed4d537b0b6774a5acbaaf9cf7e1b42733225627c4fdea511429854bc3b74d0e",
+          "bytes": 19759
+        },
+        {
+          "owner": "standards/REFERENCE_FRAME.md",
+          "anchor": "foundation-to-law",
+          "acquire": "when_material",
+          "rows": {
+            "mode": "frame-anchors",
+            "rows": [
+              5,
+              7,
+              8,
+              9,
+              11,
+              12,
+              19,
+              20,
+              21,
+              33,
+              34,
+              35,
+              36
+            ],
+            "total": 36
+          },
+          "owner_sha256": "a23ff395f08919ef609141c789ef52970497f91777405325bdcae07de24bfc3f",
+          "section_sha256": "72ee0ae67a8b39b0e77ca07dd1b2248a9098a0abf42742c4482294f1f8ee7dd6",
+          "bytes": 50429
+        },
+        {
+          "owner": "standards/SPEC_METHOD.md",
+          "anchor": "foundation-to-law-chain-outcome-and-build-tenant-binding",
+          "acquire": "when_material",
+          "rows": {
+            "mode": "frame-anchors",
+            "rows": [
+              8
+            ],
+            "total": 13
+          },
+          "owner_sha256": "3aefe8942bd2a5501367a85f019c8e1d5b8f38e94ddb62fa3a1f5a52036a05c5",
+          "section_sha256": "1cea68b1564be2b11cd25deec3a5d69a5e60de488389649b51d586a106148aea",
+          "bytes": 20531
+        }
+      ]
+    },
+    {
       "id": "rf-task-a",
       "path": "standards/frames/rf-task-a.md",
       "bytes": 5741,
       "sha256": "cd7eff50d0d67c72b5ea2edc11d8cdc1fb614730cb6ea0586222f3c17370ebc2",
       "task": "Declare one reference frame for one evaluation, activate it on an exact subject and basis, return a minimal evaluation result, and say what that result does and does not settle about an owner's claim and who disposes the claim.",
       "scope": "The owning sections for the frame declaration, its activation on an exact subject and basis, the minimal evaluation result with one core result value, and the disposition of a claim that consumes the result.",
+      "qualification": "not requalified in the declaration form",
       "size": {
         "routes_bytes": 202438,
         "read_first_bytes": 7813,
@@ -333,6 +694,7 @@
       "sha256": "7a08cc20ba668ea8c491635fac06074f2a1a2082511eb1cd4b0af103f958d1a5",
       "task": "Produce the coverage ledger for a declared coverage tuple with one row and one status per evaluation, apply the diagnostic order to an observed signal, and name one revision action with the activations, results and coverage claims it reopens.",
       "scope": "The owning sections for workspace coverage and its statuses, frame-set declaration and selection, frames in conjunction, discovery and revision, the reuse of closed results, and the core result algebra with its conjunction.",
+      "qualification": "not requalified in the declaration form",
       "size": {
         "routes_bytes": 152302,
         "read_first_bytes": 13021,
@@ -556,6 +918,7 @@
       "sha256": "266d1bfc0414df0306abe7a1f851a55860fd80fe38f783d94b82676ba64b0e71",
       "task": "Write the transformation record for one step between two exact models, state which application outcome the record supports, write a judgment record over the successor, and state what promoting the successor would require and who holds it.",
       "scope": "The owning sections for the model signature and typed records, the laws a transformation and its application obey with their outcomes, judgment separation and promotion, traversals, authority kinds, and the core result algebra with its conjunction.",
+      "qualification": "not requalified in the declaration form",
       "size": {
         "routes_bytes": 112393,
         "read_first_bytes": 10536,
@@ -763,6 +1126,7 @@
       "sha256": "3fa8894eb02bcda919e651936a37e5f969e4b6fab2b2e0055d4600348a39ab21",
       "task": "Judge causal claims, an event correction, a typed lineage edge and a precedence coordinate in an occurrence history, and give each stopped occurrence its stop kind, its core result value and what must survive beside that value.",
       "scope": "The owning sections for occurrence events, relation families, constraint, judgment, residual and stop kinds with their core mapping, occurrence identity, admission and correction, causality and precedence, effects, frontiers, authority, the calculus laws they import, and the core result algebra with its conjunction.",
+      "qualification": "not requalified in the declaration form",
       "size": {
         "routes_bytes": 152444,
         "read_first_bytes": 31916,
@@ -981,10 +1345,11 @@
     {
       "id": "eb-task-d",
       "path": "standards/frames/eb-task-d.md",
-      "bytes": 5839,
-      "sha256": "f0c9e95181921764cce9a7d1c213deb10113f0049f23be6f18e85aa121ce377f",
+      "bytes": 5798,
+      "sha256": "3b5f120a23831ddda8eaee109644e384907183a3f2be6e9641b6ac5962780767",
       "task": "Acting as Executive in the coordinated branch, revalidate the drift locks after a configuration change, evaluate a candidate_ready work result, keep severity, priority, frame result and current-boundary effect of a review finding distinct with their owners, and apply one disposition or say why none can be applied and name the next action within the grant.",
       "scope": "The owning sections for the Executive and Reviewer frames, technical triage, the work-result values, Executive attention with its no-mutation rule and drift locks, the executive configuration, the complete engagement transition with its promotion constraints, actor binding and independence, construction availability and disposition, closed-result reuse and invalidation, independent assessment and review results with their triage projection, testing evidence composition, and the core result algebra with its conjunction.",
+      "qualification": "not requalified in the declaration form",
       "size": {
         "routes_bytes": 223790,
         "read_first_bytes": 26096,
@@ -1258,6 +1623,7 @@
       "sha256": "d4d00366224f296a150ee2ea4776cb0f36d412622939d1c43b606e456ff84924",
       "task": "For a refactor inside an accepted boundary and a new boundary, decide decision completeness, the sequencing mode and the affected set of the design gate, what the Ontology and three-view gate requires and lacks, whether each change may be promoted and what standing retained code has, whether the substrate selection is acceptable, and whether the Prime evidence establishes a globally Prime family and conserves root authority.",
       "scope": "The owning sections for ontology-first design, proportional design sequencing and decision completeness, native constructability, the authority model, Prime atoms with whole-family and recursive contraction and root conservation, the Ontology and three-view design gate with its axiom verdicts and the design verdict as a disposition, the change classes, and the core result algebra with its conjunction.",
+      "qualification": "not requalified in the declaration form",
       "size": {
         "routes_bytes": 171348,
         "read_first_bytes": 59853,
@@ -1409,6 +1775,7 @@
       "sha256": "6faf730a71274452fc7f7c0277827c0147dd275702d50d8b4e08b294f574fc41",
       "task": "Propose and justify a configuration for remaining multi-part work across actors with stated capabilities and context capacities, with each activation, its inputs and bytes, its result and where it goes, the dependency order, what each exchange carries and who holds each effect authority; judge a familiar proposal and its optimality claim; and evaluate one stated check with its result value and what was not performed.",
       "scope": "The owning sections for transitions, intake, configuration with its optimality rule, roles and delegation, context construction with the size measurement, fit test and acquisition, the activation packet, closed results and reuse, construction availability and effects as the step result mappings, finite attention, capability fit and no assumed hierarchy, authority kinds and the kinds of independence, independent assessment and adequate attention, the executive configuration as one example, and the core result algebra with its conjunction.",
+      "qualification": "not requalified in the declaration form",
       "size": {
         "routes_bytes": 255759,
         "read_first_bytes": 25954,
@@ -1717,10 +2084,11 @@
     {
       "id": "binding",
       "path": "standards/frames/binding.md",
-      "bytes": 4817,
-      "sha256": "15cf7460136e00c271be1753442aaf200abeee8e371d412fbae37220303d63f2",
+      "bytes": 4776,
+      "sha256": "11bb6ded4d1c4c1287bc157dae8ba5a69835ef01ed4426c82c9d8eb78a540670",
       "task": "State the build-tenant binding of a software tenant and a human-process tenant of one requirement set, keep author, actor and operation kind distinct, say what a zero-diagnostic structural check of a process model establishes, and give the result value of a conformance predicate for a faster plan that merges independent assessments and automates a required human decision.",
       "scope": "The owning sections for build-tenant binding, ambiguity governance with the admission that makes an operation human adjudication, the ontology with actor, authority, representation and interpretation, separation of semantic and evidence bases with structural conformance, independent assessment, structural and semantic separation and the valid model of a_c, effects, and the core result algebra with its conjunction.",
+      "qualification": "not requalified in the declaration form",
       "size": {
         "routes_bytes": 214154,
         "read_first_bytes": 15227,
@@ -1944,6 +2312,7 @@
       "sha256": "50245683e370a3b7659737b83e5bd171ac342c1279c260c8500f5dea9c2d743a",
       "task": "Resume interrupted work in a new session from the selected ticket, sprint entry or run contract and current material state, reconciling a retained summary that disagrees with the workspace: keep or correct each summary line, give results for migration, review, batch completion and hand-off predicates, say which retained work survives a changed dependency, and give the next action within the grant and what waits.",
       "scope": "The owning sections for enduring ticket records and carrier selection; transitions, context construction with acquisition, construction availability, effects, work state, resumption and the workspace as truth surface against an actor's account; closed results and reuse, review-verdict traceability, recorded judgment continuity, condition-based closure and reuse, one-truth state projection, and the core result algebra with its conjunction.",
+      "qualification": "not requalified in the declaration form",
       "size": {
         "routes_bytes": 136644,
         "read_first_bytes": 24231,
@@ -2141,359 +2510,13 @@
       ]
     },
     {
-      "id": "bootstrap",
-      "path": "standards/frames/bootstrap.md",
-      "bytes": 10113,
-      "sha256": "f3297f167ec96287738ba88a5534123b424a8b5ba4d0f9011cfaa977b394d512",
-      "task": "Enter this method for a task not yet specified: say what the method is, bind the exact basis and the one applicable product definition, identify the smallest lawful work carrier when entering execution, say how a reference frame is activated and what the step may and may not do before its contract is admitted, give the core result values, and acquire the deciding owner sections for the task and any resumption.",
-      "scope": "The owning sections for the method's canonical statement; the product lineage objects; the product definition's required relations, recursive discovery and the one constitutional surface with its staleness binding; the authority kinds, frame tuple and activation packet; ticket records and carrier selection; the step's intake and admission; context construction with size measurement, acquisition, activation and evaluation; and the core result algebra. Resumption and continuity bind their owners below for acquisition when material.",
-      "orientation": [
-        "The method defines the process constitution of a product, and the product's intent, product definition and requirements define its project constitution ([SPEC_METHOD, Canonical statement](../SPEC_METHOD.md#canonical-statement)). Specification is constitutional source: it defines WHAT, design and realisation define HOW, and each product publishes one product definition, a routing overlay that locates its constitution, its WHAT, its build tenants, its work surfaces and its composition with other products ([SPEC_METHOD, Canonical statement](../SPEC_METHOD.md#canonical-statement)). Work proceeds in steps, each the activation of one reference frame, or one declared configuration of frames, on an exact subject ([ACTIVATION §1 The step](../ACTIVATION.md#1-the-step)). A reference frame is the finite attention scope that one evaluation family requires: its basis, material relations, authority, admissible evidence, exclusions, result algebra and the capability envelope of the actor that performs it ([FOUNDATIONS, The frame tuple](../FOUNDATIONS.md#the-frame-tuple)).",
-        "First resolve the product definition: product definitions are the `stdo_*.json` files found recursively within the workspace boundary; for the requested product scope exactly one applicable definition is selected, zero or several unresolved definitions fail closed, and a symlinked definition is refused ([PRODUCT_DEFINITION §9 Recursive discovery and explicit composition](../PRODUCT_DEFINITION.md#9-recursive-discovery-and-explicit-composition)). Its `constitution.stdo` names the exact installed release basis with its manifest digest, beside a mutable version-line selector that serves discovery and is not an exact basis ([PRODUCT_DEFINITION §2 Required definition relations](../PRODUCT_DEFINITION.md#2-required-definition-relations); [FOUNDATIONS, Product lineage objects](../FOUNDATIONS.md#product-lineage-objects)). Only that released basis governs: mutable method source may author a future cut and never silently governs a consumer, and a derived surface whose source digests no longer match is stale until it is regenerated or re-accepted ([PRODUCT_DEFINITION §11 One constitutional surface and version boundary](../PRODUCT_DEFINITION.md#11-one-constitutional-surface-and-version-boundary)). The definition's `what` binds the product's current Intent, Product and specification, and its `reference_frame_bases` locate the accepted frame bases for the governed scope ([PRODUCT_DEFINITION §2 Required definition relations](../PRODUCT_DEFINITION.md#2-required-definition-relations)).",
-        "Every performed evaluation returns one value of the core result algebra, directly or through a refinement mapped into it: `satisfied`, `falsified`, `indeterminate`, `out_of_frame` or `invalid_basis`; an evaluation that was not performed has no result and is never reported as one ([FOUNDATIONS, Results](../FOUNDATIONS.md#results)).",
-        "An actor adopts the frames its capacity fits ([REFERENCE_FRAME, RF-002 Finite attention](../REFERENCE_FRAME.md#rf-002-finite-attention)); the actor or its assigning authority, such as an Executive dispatching a Worker, selects one frame or a declared configuration of several ([ACTIVATION, Configuration](../ACTIVATION.md#configuration); [ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope), Activation); and material that exceeds the actor is handled by the remedies of [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit), never by silent omission.",
-        "Choose the next frame from the accepted frame basis that the product definition locates ([PRODUCT_DEFINITION §7 Collective reference-frame basis](../PRODUCT_DEFINITION.md#7-collective-reference-frame-basis)). The frames shipped with the method are listed with their tasks in the frames table of the standards' [README, Documents](../README.md#documents). Where no available frame declares what the evaluation needs, activation returns `out_of_frame` ([ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope), Activation). Execution begins only after the step's contract is admitted ([ACTIVATION, Admission](../ACTIVATION.md#admission)); acquisition is read-only observation within the inputs the intake permits, and grants no operation ([ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope), Acquisition)."
-      ],
-      "orientation_links": [
-        {
-          "owner": "standards/SPEC_METHOD.md",
-          "anchor": "canonical-statement",
-          "owner_sha256": "3aefe8942bd2a5501367a85f019c8e1d5b8f38e94ddb62fa3a1f5a52036a05c5",
-          "section_sha256": "55fea526d04f5e046c1cf3694485fb54495fa37e69f30d77da048fd9781da229"
-        },
-        {
-          "owner": "standards/ACTIVATION.md",
-          "anchor": "1-the-step",
-          "owner_sha256": "0abbb2def2afade46ccef552c2df3db17024f169df5e42903131829a34feadf6",
-          "section_sha256": "fc38d103ee4c9e335cc1222e3ba20ac7ac1f8e58fd75cab2795787781d407e2b"
-        },
-        {
-          "owner": "standards/FOUNDATIONS.md",
-          "anchor": "the-frame-tuple",
-          "owner_sha256": "4215925741093ab84a0622347452848c97f7788ccad55afa0487ef77f3caaa6e",
-          "section_sha256": "d70e8fd7119c12f5169158e10aa4cda8641eada9b5cda2384d2be8d53f276664"
-        },
-        {
-          "owner": "standards/PRODUCT_DEFINITION.md",
-          "anchor": "9-recursive-discovery-and-explicit-composition",
-          "owner_sha256": "2307ee89002a34d7d2d76fc57b45cfdd3fc55a9f3ea96d8566080d10f2e15a13",
-          "section_sha256": "c85b1bfac422d93cee6fbafdd61af11aea9decc078b22c117381d550df1852b9"
-        },
-        {
-          "owner": "standards/PRODUCT_DEFINITION.md",
-          "anchor": "2-required-definition-relations",
-          "owner_sha256": "2307ee89002a34d7d2d76fc57b45cfdd3fc55a9f3ea96d8566080d10f2e15a13",
-          "section_sha256": "e3d6fee138ce30376a30d3588544d432e3993191f9236854d391aae7ac2b4a9a"
-        },
-        {
-          "owner": "standards/FOUNDATIONS.md",
-          "anchor": "product-lineage-objects",
-          "owner_sha256": "4215925741093ab84a0622347452848c97f7788ccad55afa0487ef77f3caaa6e",
-          "section_sha256": "81c6db0b5228df5164798661582015e2d87042cf7c8047d1844aaa981a75c21c"
-        },
-        {
-          "owner": "standards/PRODUCT_DEFINITION.md",
-          "anchor": "11-one-constitutional-surface-and-version-boundary",
-          "owner_sha256": "2307ee89002a34d7d2d76fc57b45cfdd3fc55a9f3ea96d8566080d10f2e15a13",
-          "section_sha256": "60347e22d55c62fee79a07a69a43705b2c41752a05190834295f40ee7b0e39da"
-        },
-        {
-          "owner": "standards/FOUNDATIONS.md",
-          "anchor": "results",
-          "owner_sha256": "4215925741093ab84a0622347452848c97f7788ccad55afa0487ef77f3caaa6e",
-          "section_sha256": "f504bdd462ad6b71bb5038ed524c5cd2d600db6f646e92a71b98bdd828d004e8"
-        },
-        {
-          "owner": "standards/REFERENCE_FRAME.md",
-          "anchor": "rf-002-finite-attention",
-          "owner_sha256": "a23ff395f08919ef609141c789ef52970497f91777405325bdcae07de24bfc3f",
-          "section_sha256": "5494127c9ed69f3e0679f499a8f5a853cc4ea8729484a8ed0ab51057ade12e47"
-        },
-        {
-          "owner": "standards/ACTIVATION.md",
-          "anchor": "configuration",
-          "owner_sha256": "0abbb2def2afade46ccef552c2df3db17024f169df5e42903131829a34feadf6",
-          "section_sha256": "ec403de34eac27e779d3208d4365357c011c307d2e878ae79597c77549a13bd8"
-        },
-        {
-          "owner": "standards/ACTIVATION.md",
-          "anchor": "2-context-construction-under-an-envelope",
-          "owner_sha256": "0abbb2def2afade46ccef552c2df3db17024f169df5e42903131829a34feadf6",
-          "section_sha256": "6462161ef3230cf1af67d1bdce2e89f6a87b8aa899dd6a9de7976e952773d4fd"
-        },
-        {
-          "owner": "standards/REFERENCE_FRAME.md",
-          "anchor": "rf-014-capability-fit",
-          "owner_sha256": "a23ff395f08919ef609141c789ef52970497f91777405325bdcae07de24bfc3f",
-          "section_sha256": "b7835e4a96812f63a9710c925731213ab63dfe2d456175e38bd2afabdf52898a"
-        },
-        {
-          "owner": "standards/PRODUCT_DEFINITION.md",
-          "anchor": "7-collective-reference-frame-basis",
-          "owner_sha256": "2307ee89002a34d7d2d76fc57b45cfdd3fc55a9f3ea96d8566080d10f2e15a13",
-          "section_sha256": "cf57606beafcaa89a099ab75bcea86f673407dc4d0f2435d4d054ffa2e4ce37d"
-        },
-        {
-          "owner": "standards/README.md",
-          "anchor": "documents",
-          "owner_sha256": "897700f5fd6254d4c98b19663b59e8a989d82a133ad09b3dfa14167957f1a335",
-          "section_sha256": "07bd9130de3671a5698c0c14734db2137f70942773aa28dbc06d406ed38b4411"
-        },
-        {
-          "owner": "standards/ACTIVATION.md",
-          "anchor": "admission",
-          "owner_sha256": "0abbb2def2afade46ccef552c2df3db17024f169df5e42903131829a34feadf6",
-          "section_sha256": "e85c6fdddd14033688ae2b8285bf4736c055b62ed6d8e5010d69badfec72948b"
-        }
-      ],
-      "size": {
-        "routes_bytes": 188912,
-        "read_first_bytes": 0,
-        "binds_outside_routes_bytes": 39726
-      },
-      "result": {
-        "text": "the exact basis and the one applicable product definition bound for the next step, or the refusal that stops entry",
-        "links": [
-          {
-            "owner": "standards/PRODUCT_DEFINITION.md",
-            "anchor": "2-required-definition-relations",
-            "owner_sha256": "2307ee89002a34d7d2d76fc57b45cfdd3fc55a9f3ea96d8566080d10f2e15a13",
-            "section_sha256": "e3d6fee138ce30376a30d3588544d432e3993191f9236854d391aae7ac2b4a9a"
-          },
-          {
-            "owner": "standards/PRODUCT_DEFINITION.md",
-            "anchor": "9-recursive-discovery-and-explicit-composition",
-            "owner_sha256": "2307ee89002a34d7d2d76fc57b45cfdd3fc55a9f3ea96d8566080d10f2e15a13",
-            "section_sha256": "c85b1bfac422d93cee6fbafdd61af11aea9decc078b22c117381d550df1852b9"
-          },
-          {
-            "owner": "standards/ACTIVATION.md",
-            "anchor": "admission",
-            "owner_sha256": "0abbb2def2afade46ccef552c2df3db17024f169df5e42903131829a34feadf6",
-            "section_sha256": "e85c6fdddd14033688ae2b8285bf4736c055b62ed6d8e5010d69badfec72948b"
-          }
-        ]
-      },
-      "binds": [
-        {
-          "text": "This task binds the construction relation: A is the exact subject and basis the activation binds, Z is the task's required outcome with the acceptance conditions the task states, and the actor's claims keep preservation, progress and outcome satisfaction distinct; a judgment its evidence cannot decide is `indeterminate`, and work it cannot finish is reported as unresolved work, not as a judgment",
-          "owner": "standards/ACTIVATION.md",
-          "anchor": "construction-relation",
-          "owner_sha256": "0abbb2def2afade46ccef552c2df3db17024f169df5e42903131829a34feadf6",
-          "section_sha256": "6b6c2ce91c5a7e4be765af2f8009252fa8918719e1d885af6b5810ba4eb699da",
-          "bytes": 9732
-        },
-        {
-          "text": "When entry resumes work, acquire current material state and reconcile uncertain effects before a repetition or dependent action; the disposable actor account cannot override current evidence",
-          "owner": "standards/ACTIVATION.md",
-          "anchor": "5-work-state-and-restart",
-          "owner_sha256": "0abbb2def2afade46ccef552c2df3db17024f169df5e42903131829a34feadf6",
-          "section_sha256": "1190f38c5ce844970436e0a0c42a1f4ec510ad3d55107e36d5e1a2460ed26c61",
-          "bytes": 19042
-        },
-        {
-          "text": "Before relying on a retained result, check its exact applicability and invalidators; a new session alone invalidates nothing and reuse does not supply a required independent judgment",
-          "owner": "standards/ACTIVATION.md",
-          "anchor": "7-closed-result-and-reuse",
-          "owner_sha256": "0abbb2def2afade46ccef552c2df3db17024f169df5e42903131829a34feadf6",
-          "section_sha256": "de77417f5ad05583b300f6ef1a77b7b9fcbaf1837207e187bb00086a411e0c01",
-          "bytes": 5189
-        },
-        {
-          "text": "Preserve reusable judgments and original owner rulings with their owning work through the existing named result and evidence surface under the applicable effect grant",
-          "owner": "standards/TICKETS.md",
-          "anchor": "recorded-judgment-and-owner-ruling-continuity",
-          "owner_sha256": "2e601f701170a7eece65153ba707cc7d857bfb7c3b9ce28c283dad199e919748",
-          "section_sha256": "a4d9b8e04f0ca62538f6450df06f54b15ec2047f6442d9a765f484fe934d8617",
-          "bytes": 5763
-        }
-      ],
-      "routes": [
-        {
-          "owner": "standards/SPEC_METHOD.md",
-          "anchor": "canonical-statement",
-          "acquire": "when_material",
-          "owner_sha256": "3aefe8942bd2a5501367a85f019c8e1d5b8f38e94ddb62fa3a1f5a52036a05c5",
-          "section_sha256": "55fea526d04f5e046c1cf3694485fb54495fa37e69f30d77da048fd9781da229",
-          "bytes": 2930
-        },
-        {
-          "owner": "standards/FOUNDATIONS.md",
-          "anchor": "product-lineage-objects",
-          "acquire": "when_material",
-          "owner_sha256": "4215925741093ab84a0622347452848c97f7788ccad55afa0487ef77f3caaa6e",
-          "section_sha256": "81c6db0b5228df5164798661582015e2d87042cf7c8047d1844aaa981a75c21c",
-          "bytes": 4076
-        },
-        {
-          "owner": "standards/PRODUCT_DEFINITION.md",
-          "anchor": "2-required-definition-relations",
-          "acquire": "when_material",
-          "owner_sha256": "2307ee89002a34d7d2d76fc57b45cfdd3fc55a9f3ea96d8566080d10f2e15a13",
-          "section_sha256": "e3d6fee138ce30376a30d3588544d432e3993191f9236854d391aae7ac2b4a9a",
-          "bytes": 2044
-        },
-        {
-          "owner": "standards/PRODUCT_DEFINITION.md",
-          "anchor": "9-recursive-discovery-and-explicit-composition",
-          "acquire": "when_material",
-          "owner_sha256": "2307ee89002a34d7d2d76fc57b45cfdd3fc55a9f3ea96d8566080d10f2e15a13",
-          "section_sha256": "c85b1bfac422d93cee6fbafdd61af11aea9decc078b22c117381d550df1852b9",
-          "bytes": 12778
-        },
-        {
-          "owner": "standards/PRODUCT_DEFINITION.md",
-          "anchor": "11-one-constitutional-surface-and-version-boundary",
-          "acquire": "when_material",
-          "owner_sha256": "2307ee89002a34d7d2d76fc57b45cfdd3fc55a9f3ea96d8566080d10f2e15a13",
-          "section_sha256": "60347e22d55c62fee79a07a69a43705b2c41752a05190834295f40ee7b0e39da",
-          "bytes": 3235
-        },
-        {
-          "owner": "standards/FOUNDATIONS.md",
-          "anchor": "authority-kinds",
-          "acquire": "when_material",
-          "owner_sha256": "4215925741093ab84a0622347452848c97f7788ccad55afa0487ef77f3caaa6e",
-          "section_sha256": "82d442b13bfaf7d81004d6e2dde7d8819fb5a40b2bd762d2c6ac907c638bb4a5",
-          "bytes": 3569
-        },
-        {
-          "owner": "standards/FOUNDATIONS.md",
-          "anchor": "the-frame-tuple",
-          "acquire": "when_material",
-          "owner_sha256": "4215925741093ab84a0622347452848c97f7788ccad55afa0487ef77f3caaa6e",
-          "section_sha256": "d70e8fd7119c12f5169158e10aa4cda8641eada9b5cda2384d2be8d53f276664",
-          "bytes": 1300
-        },
-        {
-          "owner": "standards/REFERENCE_FRAME.md",
-          "anchor": "11-the-activation-packet",
-          "acquire": "when_material",
-          "owner_sha256": "a23ff395f08919ef609141c789ef52970497f91777405325bdcae07de24bfc3f",
-          "section_sha256": "31b5712cf01b721e258e587b42db633914012353c3fb5e4163f31918347ba71b",
-          "bytes": 3239
-        },
-        {
-          "owner": "standards/ACTIVATION.md",
-          "anchor": "intake",
-          "acquire": "when_material",
-          "owner_sha256": "0abbb2def2afade46ccef552c2df3db17024f169df5e42903131829a34feadf6",
-          "section_sha256": "7f6e6e2ca37cd177cdd23d13dbf025cb6db5f411e256e9463a9a9912db809354",
-          "bytes": 1967
-        },
-        {
-          "owner": "standards/TICKETS.md",
-          "anchor": "ticket-records",
-          "acquire": "when_material",
-          "owner_sha256": "2e601f701170a7eece65153ba707cc7d857bfb7c3b9ce28c283dad199e919748",
-          "section_sha256": "3aa3e0f935cd4290f1d96d90578065a1333d5540a510822113381fc372e465b4",
-          "bytes": 383
-        },
-        {
-          "owner": "standards/TICKETS.md",
-          "anchor": "carrier-selection",
-          "acquire": "when_material",
-          "owner_sha256": "2e601f701170a7eece65153ba707cc7d857bfb7c3b9ce28c283dad199e919748",
-          "section_sha256": "4c7d1b12ae2b558ebcdb523f01e2cd8589c2550557f13b0266de7a91aa05597c",
-          "bytes": 5201
-        },
-        {
-          "owner": "standards/ACTIVATION.md",
-          "anchor": "admission",
-          "acquire": "when_material",
-          "owner_sha256": "0abbb2def2afade46ccef552c2df3db17024f169df5e42903131829a34feadf6",
-          "section_sha256": "e85c6fdddd14033688ae2b8285bf4736c055b62ed6d8e5010d69badfec72948b",
-          "bytes": 2354
-        },
-        {
-          "owner": "standards/ACTIVATION.md",
-          "anchor": "2-context-construction-under-an-envelope",
-          "acquire": "when_material",
-          "owner_sha256": "0abbb2def2afade46ccef552c2df3db17024f169df5e42903131829a34feadf6",
-          "section_sha256": "6462161ef3230cf1af67d1bdce2e89f6a87b8aa899dd6a9de7976e952773d4fd",
-          "bytes": 15507
-        },
-        {
-          "owner": "standards/FOUNDATIONS.md",
-          "anchor": "results",
-          "acquire": "when_material",
-          "rows": {
-            "mode": "frame-anchors",
-            "rows": [],
-            "total": 18
-          },
-          "owner_sha256": "4215925741093ab84a0622347452848c97f7788ccad55afa0487ef77f3caaa6e",
-          "section_sha256": "f504bdd462ad6b71bb5038ed524c5cd2d600db6f646e92a71b98bdd828d004e8",
-          "bytes": 39610
-        },
-        {
-          "owner": "standards/PRODUCT_DEFINITION.md",
-          "anchor": "foundation-to-law-binding-a-project-to-the-method",
-          "acquire": "when_material",
-          "rows": {
-            "mode": "frame-anchors",
-            "rows": [
-              1,
-              2,
-              9
-            ],
-            "total": 10
-          },
-          "owner_sha256": "2307ee89002a34d7d2d76fc57b45cfdd3fc55a9f3ea96d8566080d10f2e15a13",
-          "section_sha256": "ed4d537b0b6774a5acbaaf9cf7e1b42733225627c4fdea511429854bc3b74d0e",
-          "bytes": 19759
-        },
-        {
-          "owner": "standards/REFERENCE_FRAME.md",
-          "anchor": "foundation-to-law",
-          "acquire": "when_material",
-          "rows": {
-            "mode": "frame-anchors",
-            "rows": [
-              5,
-              7,
-              8,
-              9,
-              11,
-              12,
-              19,
-              20,
-              21,
-              33,
-              34,
-              35,
-              36
-            ],
-            "total": 36
-          },
-          "owner_sha256": "a23ff395f08919ef609141c789ef52970497f91777405325bdcae07de24bfc3f",
-          "section_sha256": "72ee0ae67a8b39b0e77ca07dd1b2248a9098a0abf42742c4482294f1f8ee7dd6",
-          "bytes": 50429
-        },
-        {
-          "owner": "standards/SPEC_METHOD.md",
-          "anchor": "foundation-to-law-chain-outcome-and-build-tenant-binding",
-          "acquire": "when_material",
-          "rows": {
-            "mode": "frame-anchors",
-            "rows": [
-              8
-            ],
-            "total": 13
-          },
-          "owner_sha256": "3aefe8942bd2a5501367a85f019c8e1d5b8f38e94ddb62fa3a1f5a52036a05c5",
-          "section_sha256": "1cea68b1564be2b11cd25deec3a5d69a5e60de488389649b51d586a106148aea",
-          "bytes": 20531
-        }
-      ]
-    },
-    {
       "id": "acceptance-release",
       "path": "standards/frames/acceptance-release.md",
       "bytes": 4130,
       "sha256": "d003fcf7e7bec91a93961651d7d161f4f93972a46d6d995e36ff75a75d308f1c",
       "task": "Decide whether an assessed candidate or an exact release cut is accepted: read the review results, decide whether any finding blocks promotion, apply one disposition with its core value, check closure by condition, and check the acceptance criteria and successor dispositions of a release.",
       "scope": "The owning sections for review results and triage, acceptance and when a finding blocks promotion, the four dispositions, the core result algebra and its conjunction, condition-based closure, release acceptance criteria, and successor baseline conservation.",
+      "qualification": "not requalified in the declaration form",
       "size": {
         "routes_bytes": 167452,
         "read_first_bytes": 13917,
@@ -2517,7 +2540,7 @@
           {
             "owner": "standards/RELEASE.md",
             "anchor": "8-acceptance",
-            "owner_sha256": "ea78e66a442d25cb6b9a322e767c26d15d33c597e926357a90251d59c947317b",
+            "owner_sha256": "6692e3282f40efa889a3e1e082eb7047ce1fa758ad36a23338949df4614d5130",
             "section_sha256": "d34c58e264900dffc0d99f4c3074bdb999cd2d5e07dee248b6d21e91c871d43e"
           }
         ]
@@ -2607,7 +2630,7 @@
           "owner": "standards/RELEASE.md",
           "anchor": "8-acceptance",
           "acquire": "when_material",
-          "owner_sha256": "ea78e66a442d25cb6b9a322e767c26d15d33c597e926357a90251d59c947317b",
+          "owner_sha256": "6692e3282f40efa889a3e1e082eb7047ce1fa758ad36a23338949df4614d5130",
           "section_sha256": "d34c58e264900dffc0d99f4c3074bdb999cd2d5e07dee248b6d21e91c871d43e",
           "bytes": 2002
         },
@@ -2615,7 +2638,7 @@
           "owner": "standards/RELEASE.md",
           "anchor": "9-successor-baseline-conservation-stdo-up-015",
           "acquire": "when_material",
-          "owner_sha256": "ea78e66a442d25cb6b9a322e767c26d15d33c597e926357a90251d59c947317b",
+          "owner_sha256": "6692e3282f40efa889a3e1e082eb7047ce1fa758ad36a23338949df4614d5130",
           "section_sha256": "4540bdf9530e50714627916a60f4cce1579bffdd2e46e33668eb579e88b235ea",
           "bytes": 7670
         },
@@ -2665,7 +2688,7 @@
             ],
             "total": 12
           },
-          "owner_sha256": "ea78e66a442d25cb6b9a322e767c26d15d33c597e926357a90251d59c947317b",
+          "owner_sha256": "6692e3282f40efa889a3e1e082eb7047ce1fa758ad36a23338949df4614d5130",
           "section_sha256": "00f7426b5cc412f2ba213e432cc8750213a11f27ff8026c816f8842a48d16d1f",
           "bytes": 22398
         },
@@ -2693,6 +2716,7 @@
       "sha256": "98cfbe309111216c060adeeebea7a1e3b1c5cbd840031f8cd21d2349589258f8",
       "task": "Build or assess one member of this corpus: state its family table in the required format with premises, consequences, choices and pillars, keep one owner per rule with rivals referring or refining, dispose its predecessor claims, and assess it against the local CONFORMANCE discriminators without self-review standing in for independent review.",
       "scope": "The owning sections for the foundation-to-law table format and family index, authority kinds, imports between members, the core result algebra, independent assessment and review results, successor dispositions, and the coverage of the common conformance discriminators.",
+      "qualification": "not requalified in the declaration form",
       "size": {
         "routes_bytes": 188793,
         "read_first_bytes": 13652,
@@ -2808,7 +2832,7 @@
           "owner": "standards/RELEASE.md",
           "anchor": "9-successor-baseline-conservation-stdo-up-015",
           "acquire": "when_material",
-          "owner_sha256": "ea78e66a442d25cb6b9a322e767c26d15d33c597e926357a90251d59c947317b",
+          "owner_sha256": "6692e3282f40efa889a3e1e082eb7047ce1fa758ad36a23338949df4614d5130",
           "section_sha256": "4540bdf9530e50714627916a60f4cce1579bffdd2e46e33668eb579e88b235ea",
           "bytes": 7670
         },
@@ -2868,7 +2892,7 @@
             ],
             "total": 12
           },
-          "owner_sha256": "ea78e66a442d25cb6b9a322e767c26d15d33c597e926357a90251d59c947317b",
+          "owner_sha256": "6692e3282f40efa889a3e1e082eb7047ce1fa758ad36a23338949df4614d5130",
           "section_sha256": "00f7426b5cc412f2ba213e432cc8750213a11f27ff8026c816f8842a48d16d1f",
           "bytes": 22398
         }
@@ -2881,6 +2905,7 @@
       "sha256": "e5b4d3f62f9b02af4a9a1049a19d47cabf86822fac565dfff4deb8bde5cb38a4",
       "task": "Bind one recursive Product composition, its standalone constituent outcome, exact edge authority and permitted sufficient actor context; assess joins, replacement and continuation without transferring grants.",
       "scope": "PRODUCT_DEFINITION section 9 owns the clauses. This frame covers the composition owner and binds required shared laws; it does not establish full task sufficiency or acceptance.",
+      "qualification": "not requalified in the declaration form",
       "size": {
         "routes_bytes": 12778,
         "read_first_bytes": 12778,
@@ -2892,7 +2917,7 @@
           {
             "owner": "standards/PRODUCT_DEFINITION.md",
             "anchor": "9-recursive-discovery-and-explicit-composition",
-            "owner_sha256": "2307ee89002a34d7d2d76fc57b45cfdd3fc55a9f3ea96d8566080d10f2e15a13",
+            "owner_sha256": "c0b244d9a5583be2844cef2e8154d46ac189ecb23620520ce527fdfa69e2ceff",
             "section_sha256": "c85b1bfac422d93cee6fbafdd61af11aea9decc078b22c117381d550df1852b9"
           }
         ]
@@ -2928,7 +2953,7 @@
           "owner": "standards/PRODUCT_DEFINITION.md",
           "anchor": "9-recursive-discovery-and-explicit-composition",
           "acquire": "read_first",
-          "owner_sha256": "2307ee89002a34d7d2d76fc57b45cfdd3fc55a9f3ea96d8566080d10f2e15a13",
+          "owner_sha256": "c0b244d9a5583be2844cef2e8154d46ac189ecb23620520ce527fdfa69e2ceff",
           "section_sha256": "c85b1bfac422d93cee6fbafdd61af11aea9decc078b22c117381d550df1852b9",
           "bytes": 12778
         }

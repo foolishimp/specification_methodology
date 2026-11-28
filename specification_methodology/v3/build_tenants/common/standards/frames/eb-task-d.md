@@ -30,7 +30,7 @@ Routes, in order; each route is a link to its owning section, and the owning sec
 16. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6918 bytes.
 17. [ASSURANCE, Foundation to law: assurance and testing](../ASSURANCE.md#foundation-to-law-assurance-and-testing): 21313 bytes; row 7 of the 14 rows of its family table.
 18. [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 30852 bytes; rows 5, 7, 8, 9, 10, 11 and 12 of the 17 rows of its family table.
-19. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 20121 bytes; none of the 13 rows of its family table.
+19. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 20121 bytes.
 20. [EXECUTIVE_BASELINE, Foundation to law](../EXECUTIVE_BASELINE.md#foundation-to-law): 39029 bytes; rows 4, 5, 6, 10, 11, 12, 13, 14, 16 and 18 of the 19 rows of its family table.
 
 Read first, on adopting this frame: routes 3, 4, 5 and 10. Acquire every other route when the task makes it material.

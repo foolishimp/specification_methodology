@@ -65,6 +65,20 @@ in it must name a member under standards/ and an anchor; each is recorded
 under `orientation_links` with its digests, so a changed owner is detected
 like any other.
 
+Routes with rows. A rows route whose family table has no row that cites a
+section of the frame renders as a plain route to its section; the manifest
+still records its `rows` (an empty list) and the table's row total.
+
+Frame index. Each frame may carry `"qualification"`, its qualification
+standing as a short text. When standards/README.md holds the two marker
+lines INDEX_START and INDEX_END, the generator writes between them the
+frame index: one row per frame in manifest order, with the frame's link,
+its task, its read-first bytes, its total bytes (the routes and the bound
+sections that no route carries) and its qualification standing. Every
+frame then needs a qualification. The rewritten README is the member that
+orientation links to it are recorded against, so regeneration stays
+byte-identical; README is then one of the generated files.
+
 `--check` reports, for each frame that would change, whether a section it
 links changed (`section-drift`) or only a member's digest changed while
 every linked section is byte-identical (`owner-drift-only`); the exit
@@ -74,7 +88,7 @@ Refusal, never truncation: on any refusal no file is written, the refusal is
 printed as `refusal: <member>:<line>: <reason>` and the exit status is 2.
 
 Usage:
-  generate_frames.py [--root DIR] [--inputs PATH]      write declarations and manifest
+  generate_frames.py [--root DIR] [--inputs PATH]      write declarations, manifest and frame index
   generate_frames.py --check [--root DIR] [--inputs PATH]
                                                        exit 1 if any file would change
   generate_frames.py --list MEMBER [--root DIR]        print anchors, lines, bytes
@@ -91,6 +105,9 @@ import unicodedata
 TENANT_ROOT = Path(__file__).resolve().parents[3] / 'build_tenants' / 'common'
 INPUTS_RELATIVE = Path('standards') / 'frames' / 'FRAME_INPUTS.json'
 FRAMES_RELATIVE = Path('standards') / 'frames'
+README_RELATIVE = Path('standards') / 'README.md'
+INDEX_START = b'<!-- frame-index:start -->'
+INDEX_END = b'<!-- frame-index:end -->'
 FRAME_ID = re.compile(r'^[a-z0-9][a-z0-9-]*$')
 ACQUIRE = ('read_first', 'when_material')
 FIT_OWNER = ('standards/ACTIVATION.md', '2-context-construction-under-an-envelope')
@@ -372,7 +389,7 @@ def render(record: dict, members: dict) -> bytes:
     lines += ['Routes, in order; each route is a link to its owning section, and the owning section decides:', '']
     for n, r in enumerate(routes, 1):
         line = f'{n}. {link(members[r["owner"]], r["anchor"])}: {r["bytes"]} bytes'
-        if 'rows' in r:
+        if r.get('rows', {}).get('rows'):
             line += f'; {name_rows(r["rows"]["rows"], r["rows"]["total"])}'
         lines.append(line + '.')
     lines.append('')
@@ -438,8 +455,59 @@ def orientation_targets(inputs_path, fid, paragraphs):
     return targets
 
 
+def index_table(frames) -> bytes:
+    """The frame index rows, in manifest order, from manifest frame entries."""
+    lines = ['| Frame | Task | Read first (bytes) | Total (bytes) | Qualification |',
+             '|---|---|---|---|---|']
+    for f in frames:
+        if not isinstance(f.get('qualification'), str) or not f['qualification'].strip():
+            raise Refusal(README_RELATIVE.as_posix(), None,
+                          f'frame "{f.get("id")}" has no qualification standing for the frame index')
+        size = f['size']
+        total = size['routes_bytes'] + size['binds_outside_routes_bytes']
+        target = posixpath.relpath(f['path'], README_RELATIVE.parent.as_posix())
+        cells = [f'[{f["id"]}]({target})', f['task'], str(size['read_first_bytes']), str(total),
+                 f['qualification']]
+        lines.append('| ' + ' | '.join(c.replace('|', '\\|') for c in cells) + ' |')
+    return ('\n'.join(lines) + '\n').encode('utf-8')
+
+
+def with_index(data: bytes, frames):
+    """README bytes with the frame index written between its markers; None when it has neither marker."""
+    lines = split_lines(data)
+    starts = [i for i, line in enumerate(lines) if line.rstrip(b'\r\n') == INDEX_START]
+    ends = [i for i, line in enumerate(lines) if line.rstrip(b'\r\n') == INDEX_END]
+    if not starts and not ends:
+        return None
+    if len(starts) != 1 or len(ends) != 1 or ends[0] < starts[0]:
+        raise Refusal(README_RELATIVE.as_posix(), (starts or ends)[0] + 1,
+                      'the frame index needs one start marker line followed by one end marker line')
+    return b''.join(lines[:starts[0] + 1]) + index_table(frames) + b''.join(lines[ends[0]:])
+
+
 def build(root: Path, inputs_path: Path):
-    """Return {path: bytes} for every declaration and the manifest, or raise Refusal."""
+    """Return {path: bytes} for every declaration, the manifest and, when it carries the
+    index markers, standards/README.md; or raise Refusal."""
+    outputs = build_frames(root, inputs_path, {})
+    readme = root / README_RELATIVE
+    if not readme.is_file():
+        return outputs
+    current = readme.read_bytes()
+    written = with_index(current, json.loads(outputs[inputs_path])['frames'])
+    if written is None:
+        return outputs
+    if written != current:
+        outputs = build_frames(root, inputs_path, {README_RELATIVE.as_posix(): written})
+        if with_index(written, json.loads(outputs[inputs_path])['frames']) != written:
+            raise Refusal(README_RELATIVE.as_posix(), None,
+                          'the frame index changes the sizes it reports; a route or bind into it is refused')
+    outputs[readme] = written
+    return outputs
+
+
+def build_frames(root: Path, inputs_path: Path, overrides: dict):
+    """{path: bytes} for every declaration and the manifest; `overrides` maps a member
+    to the bytes read in place of the file."""
     try:
         index = json.loads(inputs_path.read_bytes().decode('utf-8'))
     except (OSError, ValueError) as exc:
@@ -448,7 +516,7 @@ def build(root: Path, inputs_path: Path):
 
     def member(owner):
         if owner not in members:
-            members[owner] = load_member(root, owner)
+            members[owner] = Member(owner, overrides[owner]) if owner in overrides else load_member(root, owner)
         return members[owner]
 
     member(FIT_OWNER[0]).section(FIT_OWNER[1])
@@ -560,6 +628,9 @@ def build(root: Path, inputs_path: Path):
         }
         if not record['task'].strip() or not record['scope'].strip():
             raise malformed(inputs_path, fid, 'task and scope are required')
+        qualification = frame.get('qualification')
+        if qualification is not None and (not isinstance(qualification, str) or not qualification.strip()):
+            raise malformed(inputs_path, fid, 'qualification must be a non-empty text')
         if binds_out is not None:
             record['binds'] = binds_out
         if orientation is not None:
@@ -568,6 +639,8 @@ def build(root: Path, inputs_path: Path):
         outputs[root / record['path']] = data
         entry = {'id': fid, 'path': record['path'], 'bytes': len(data), 'sha256': digest(data),
                  'task': record['task'], 'scope': record['scope']}
+        if qualification is not None:
+            entry['qualification'] = qualification
         if orientation is not None:
             entry['orientation'] = orientation
             entry['orientation_links'] = orientation_links

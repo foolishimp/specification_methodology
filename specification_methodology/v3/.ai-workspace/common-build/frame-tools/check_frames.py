@@ -13,6 +13,9 @@ and reports every failure as `fail: <where>: <reason>`. It fails when:
   page under frames/ has no manifest entry;
 - a relative link in a page does not resolve to a file, or its fragment names
   no heading of that file;
+- standards/README.md lacks the frame index markers, or the index between
+  them differs from the rows the manifest gives (a frame, its task, its
+  sizes or its qualification standing);
 - a page contains a copied section: a heading line of a member, a fenced
   block, a `Source:` excerpt line, or a line of at least COPY_MIN characters
   that equals a line of a member;
@@ -190,6 +193,23 @@ class Checker:
         return count
 
 
+def index_failures(root: Path, frames):
+    """Failures of the frame index in standards/README.md against the manifest's frames."""
+    readme = root / gf.README_RELATIVE
+    if not readme.is_file():
+        return []
+    data = readme.read_bytes()
+    try:
+        expected = gf.with_index(data, frames)
+    except (gf.Refusal, KeyError, TypeError) as exc:
+        return [f'fail: frame index: {exc}']
+    if expected is None:
+        return [f'fail: {gf.README_RELATIVE.as_posix()}: the frame index markers are missing']
+    if expected != data:
+        return [f'fail: {gf.README_RELATIVE.as_posix()}: the frame index differs from the manifest']
+    return []
+
+
 def check(root: Path, inputs_path: Path):
     """(failures, declarations checked, page links resolved)."""
     checker = Checker(root)
@@ -215,6 +235,7 @@ def check(root: Path, inputs_path: Path):
     for page in sorted((root / gf.FRAMES_RELATIVE).glob('*.md')):
         if page.resolve() not in declared:
             checker.fail(page.relative_to(root).as_posix(), 'page has no manifest entry')
+    checker.failures += index_failures(root, entries)
     try:
         outputs = gf.build(root, inputs_path)
     except gf.Refusal as refusal:
@@ -240,7 +261,8 @@ def main(argv=None):
         print(f'{len(failures)} failures over {frames} declarations')
         return 1
     print(f'ok: {frames} declarations; every route, bind, result and orientation link resolves and matches '
-          f'its owner; {links} page links resolve; no copied section; regeneration is byte-identical')
+          f'its owner; {links} page links resolve; no copied section; the frame index matches the manifest; '
+          f'regeneration is byte-identical')
     return 0
 
 

@@ -62,11 +62,14 @@ the skill and any guide only project them.
 
 ## Acquire The Deciding Owners
 
-Enter through the verified definition's declared bootstrap entrypoint. Then
-acquire what this work needs under the selected basis's `ACTIVATION.md`
-section 2, Acquisition: a derived surface whose sources are current where one
-serves the task, such as a verbatim frame of the cut, and otherwise the owning
-sections that decide the task's questions. Acquire only from the exact
+Enter through the verified definition's declared bootstrap entrypoint and
+adopt it in the senses of the selected basis's standards `README.md`,
+Reference frames: read what it marks to read first, and acquire each other
+route when the task makes it material. Then acquire what this work needs
+under the selected basis's `ACTIVATION.md` section 2, Acquisition: a derived
+surface whose sources are current where one serves the task, and otherwise
+the owning sections that decide the task's questions, which a frame
+declaration's routes name. Acquire only from the exact
 selected basis; a candidate source, a version-line selector or another basis
 is no substitute. Acquisition is read-only and grants no role, operation or
 decision; effectful work still needs the admitted contract below. Before

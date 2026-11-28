@@ -23,7 +23,7 @@ Routes, in order; each route is a link to its owning section, and the owning sec
 10. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6918 bytes.
 11. [AXIOMATIC_CALCULUS, Foundation to law](../AXIOMATIC_CALCULUS.md#foundation-to-law): 25785 bytes; row 14 of the 19 rows of its family table.
 12. [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 30852 bytes; rows 5, 6, 7, 8, 9 and 10 of the 17 rows of its family table.
-13. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 20121 bytes; none of the 13 rows of its family table.
+13. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 20121 bytes.
 14. [SPEC_METHOD, Foundation to law: chain, outcome and build-tenant binding](../SPEC_METHOD.md#foundation-to-law-chain-outcome-and-build-tenant-binding): 20531 bytes; rows 11, 12 and 13 of the 13 rows of its family table.
 15. [SPEC_METHOD, Foundation to law: change management and ambiguity](../SPEC_METHOD.md#foundation-to-law-change-management-and-ambiguity): 18734 bytes; row 7 of the 10 rows of its family table.
 

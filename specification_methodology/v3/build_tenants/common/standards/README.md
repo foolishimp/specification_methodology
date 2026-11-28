@@ -19,6 +19,7 @@ their original immutable release and supply no current-source verdict.
 
 | You want to | Read, in order |
 |---|---|
+| select ordinary SDLC QA, causal triage, re-entry and bounded verification defaults | [SDLC default guidance](SDLC_DEFAULTS.md#selected-default-flow), selected through the [Project frame-basis template](templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md#sdlc-default-selection); linked method owners retain authority |
 | understand the method | [FOUNDATIONS](FOUNDATIONS.md) → [REFERENCE_FRAME](REFERENCE_FRAME.md) → [ACTIVATION](ACTIVATION.md) → [EVALUATION](EVALUATION.md) → [AXIOMATIC_CALCULUS](AXIOMATIC_CALCULUS.md) → [SPEC_METHOD](SPEC_METHOD.md) |
 | bind one project to the method | [SPEC_METHOD §1](SPEC_METHOD.md) for the process constitution and its surfaces, then [PRODUCT_DEFINITION](PRODUCT_DEFINITION.md) for the definition overlay, its required relations, bounded-context resolution, the one constitutional surface and bootstrap |
 | realise a product's WHAT as a build tenant, with a technology stack, a human process or both | [SPEC_METHOD §11](SPEC_METHOD.md#11-build-tenant-binding) for the build-tenant binding, then [PRODUCT_DEFINITION §8](PRODUCT_DEFINITION.md#8-what-how-and-work-carriers) for the tenant registry |
@@ -26,7 +27,6 @@ their original immutable release and supply no current-source verdict.
 | migrate a core interface or reset a constitutional line | [SPEC_METHOD §7](SPEC_METHOD.md), then [TICKETS §6](TICKETS.md#6-implementation-migration) for the ticket's declaration and checklist |
 | prove a realisation | [EVALUATION §1–2](EVALUATION.md) for what a proof names, [§6](EVALUATION.md#6-conformance-of-realisations) for conformance and the equivalence ladder, then [ASSURANCE](ASSURANCE.md) for verification layers, the testing taxonomy, test authority, scenario bundles, installed proof and path coverage |
 | interpret a subject as a model, project a frame from it, or encode an accepted model | [AXIOMATIC_CALCULUS §2–4](AXIOMATIC_CALCULUS.md) for the signature, records and laws, [§6–8](AXIOMATIC_CALCULUS.md#6-interpretation-and-models) for interpretation, the three layers and identity, then [EVALUATION §2](EVALUATION.md) for the structural and semantic split of its review |
-| select ordinary SDLC QA, causal triage, re-entry and bounded verification defaults | [SDLC default guidance](SDLC_DEFAULTS.md#selected-default-flow), selected through the [Project frame-basis template](templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md#sdlc-default-selection); linked method owners retain authority |
 | do a bounded piece of work | [ACTIVATION §1](ACTIVATION.md#1-the-step) for the transition, the intake, the admission and the configuration, [§2](ACTIVATION.md#2-context-construction-under-an-envelope) for the context you acquire and its size measurement, [§3](ACTIVATION.md#3-step-results-and-disposition) for the step's results, which map into the core of [FOUNDATIONS §4 Results](FOUNDATIONS.md#results), [REFERENCE_FRAME §11](REFERENCE_FRAME.md#11-the-activation-packet) for the packet you are activated on, then [SPEC_METHOD §4](SPEC_METHOD.md#4-change-management) for where your change re-enters |
 | declare, audit or revise a project's frame set | [REFERENCE_FRAME §4, §8 and §10](REFERENCE_FRAME.md), then [EVALUATION §7](EVALUATION.md) to qualify a frame |
 | resume work someone else left | [ACTIVATION §5](ACTIVATION.md#5-work-state-and-restart) for work state and resumption, with [the workspace and an actor's account](ACTIVATION.md#the-workspace-and-an-actors-account), [§7](ACTIVATION.md#7-closed-result-and-reuse) for reuse, then [TICKETS §7](TICKETS.md#recorded-judgment-and-owner-ruling-continuity) for recorded judgment and owner rulings |
@@ -44,7 +44,7 @@ their original immutable release and supply no current-source verdict.
 | publish analysis, a review, a handoff or a proposed change | [POSTING_GUIDE](POSTING_GUIDE.md), then [SPEC_METHOD §6](SPEC_METHOD.md#shared-method-adoption-and-propagation-stdo-up-012) for how a reusable method change is adopted |
 | find the clause that owns a term | [GLOSSARY](GLOSSARY.md), with its [§17](GLOSSARY.md#17-labels-with-several-senses) for a label that has several senses, then [PRODUCT_DEFINITION §5](PRODUCT_DEFINITION.md#5-bounded-context-semantic-resolution) to resolve the occurrence |
 | see which commitments a rule rests on | [FOUNDATIONS §3 Foundation to law](FOUNDATIONS.md#foundation-to-law) for the table format and the index of material families, then the family table in the member it names |
-| acquire what a task needs | [ACTIVATION §2](ACTIVATION.md#2-context-construction-under-an-envelope), Acquisition: a derived surface whose sources are current where one serves the task, otherwise the deciding owner sections; the verbatim frames in `frames/` are such surfaces, and so is a constraint surface projected from a current `a_c` interpretation under [AXIOMATIC_CALCULUS §9 Constraint surfaces](AXIOMATIC_CALCULUS.md#constraint-surfaces) |
+| adopt frames and acquire what a task needs | [Reference frames](#reference-frames) for the shipped frame declarations, adoption by capacity and the [frame index](#frame-index), then [ACTIVATION §2](ACTIVATION.md#2-context-construction-under-an-envelope), Acquisition: a derived surface whose sources are current where one serves the task, otherwise the deciding owner sections, which a declaration's routes name; a constraint surface projected from a current `a_c` interpretation under [AXIOMATIC_CALCULUS §9 Constraint surfaces](AXIOMATIC_CALCULUS.md#constraint-surfaces) is such a derived surface |
 
 ## Documents
 
@@ -80,33 +80,76 @@ standards and, when a project selects them, its tier 3 profiles (P6, P3).
 
 Each clause names its foundational commitments under
 [FOUNDATIONS §1](FOUNDATIONS.md#1-vocabulary-of-standing) and §3. The
-owning members state the method in full. Frame excerpts and guides route
-attention to those local owners and create no additional authority.
+owning members state the method in full. Frame declarations and guides
+route attention to those local owners and create no additional authority.
 
-The verbatim frames live in `frames/`, with their manifest
-`frames/FRAME_INPUTS.json`. Each frame copies, byte for byte, the owning
-sections that one task needs and names each source with its digest; the
-owning sections decide, and a frame owns no determination. A frame whose
-source digests no longer match the members is stale
-([PRODUCT_DEFINITION §11](PRODUCT_DEFINITION.md#11-one-constitutional-surface-and-version-boundary)).
-When an actor reads a frame and when it reads the owning sections instead
-is [ACTIVATION §2](ACTIVATION.md#2-context-construction-under-an-envelope),
-Acquisition. The frames and their tasks:
+## Reference frames
 
-| Frame | Task |
-|---|---|
-| [bootstrap](frames/bootstrap.md) | enter the method for a task not yet specified: what the method is, the exact basis and the one applicable product definition, frame activation and admission, the core result values, and acquisition of the deciding owner sections |
-| [rf-task-a](frames/rf-task-a.md) | declare one reference frame for one evaluation, activate it on an exact subject and basis, return a minimal result, and say what it settles about an owner's claim and who disposes the claim |
-| [rf-task-b](frames/rf-task-b.md) | produce the coverage ledger for a declared coverage tuple, apply the diagnostic order to an observed signal, and name one revision action with what it reopens |
-| [ac-task-a](frames/ac-task-a.md) | write the transformation record for one step between two exact models with its application outcome, a judgment record over the successor, and what promoting the successor requires and who holds it |
-| [traversal-task-f](frames/traversal-task-f.md) | judge causal claims, an event correction, a typed lineage edge and a precedence coordinate in an occurrence history, and give each stopped occurrence its stop kind, core result value and what survives beside it |
-| [eb-task-d](frames/eb-task-d.md) | as Executive in the coordinated branch, revalidate the drift locks, evaluate a `candidate_ready` work result, keep a finding's severity, priority, frame result and boundary effect distinct, and apply one disposition or say why none applies |
-| [dm-task-d](frames/dm-task-d.md) | for a refactor inside an accepted boundary and a new boundary, decide decision completeness, sequencing and the affected set, the three-view gate, promotion and the standing of retained code, the substrate selection, and the Prime evidence with root authority |
-| [configuration](frames/configuration.md) | propose and justify a configuration for multi-part work across actors with stated capabilities and context capacities, judge a familiar proposal and its optimality claim, and evaluate one stated check |
-| [binding](frames/binding.md) | state the build-tenant binding of a software tenant and a human-process tenant of one requirement set, keep author, actor and operation kind distinct, and give the results of a structural check and a conformance predicate |
-| [stale-summary](frames/stale-summary.md) | resume interrupted work from a retained summary that disagrees with the workspace, give results for its predicates, say which retained work survives a changed dependency, and give the next action |
-| [acceptance-release](frames/acceptance-release.md) | Decide whether an assessed candidate or an exact release cut is accepted: read the review results, decide whether any finding blocks promotion, apply one disposition with its core value, check closure by condition, and check the acceptance criteria and successor dispositions of a release. |
-| [member-build-assess](frames/member-build-assess.md) | Build or assess one member of this corpus: state its family table in the required format with premises, consequences, choices and pillars, keep one owner per rule with rivals referring or refining, dispose its predecessor claims, and assess it against the local CONFORMANCE discriminators without self-review standing in for independent review. |
+A frame shipped in `frames/` is the declaration of one reference frame for
+one task. It states the task and the purpose, the obligations the frame
+binds, the ordered routes, which routes to read first, the sizes and the
+result, and links each bind, route and result to its owning section. It
+copies no section and states no rule; the owning sections decide. The manifest
+`frames/FRAME_INPUTS.json` records the path, digest and size of each
+section a declaration routes to or binds. When a declaration is stale is
+[PRODUCT_DEFINITION §11](PRODUCT_DEFINITION.md#11-one-constitutional-surface-and-version-boundary).
+
+The declarations use three terms in these senses:
+
+- To adopt a frame is to select it for a piece of work. The actor, or the
+  authority that assigns the actor that work, makes the selection that
+  [ACTIVATION §2](ACTIVATION.md#2-context-construction-under-an-envelope),
+  Activation, describes, so that each activated frame fits the actor's
+  declared capability ([RF-002](REFERENCE_FRAME.md#rf-002-finite-attention)).
+  How actor context weighs in choosing a frame set is
+  [Frame-set selection](REFERENCE_FRAME.md#frame-set-selection). An actor
+  may adopt several frames, and their internals are composed only where
+  the evaluation combines them
+  ([RF-010](REFERENCE_FRAME.md#rf-010-composition-on-demand)). Like any frame
+  selection, adoption grants no authority
+  ([RF-006](REFERENCE_FRAME.md#rf-006-authority-conservation)).
+- Read first names the routes a declaration marks for reading on adoption.
+  Acquisition starts there. Marking a route to read first claims no
+  sufficiency for the task: sufficiency is decided for the named question
+  (ACTIVATION §2, Acquisition).
+- To acquire a route when material is to read its owning section once the
+  task makes it material, as ACTIVATION §2, Acquisition, states for the
+  references a task needs
+  ([RF-003](REFERENCE_FRAME.md#rf-003-material-sufficiency)). A route listed
+  in a declaration is no reason by itself to read it
+  ([RF-004](REFERENCE_FRAME.md#rf-004-irrelevance-exclusion)). A bound section
+  that no route carries is acquired in the same way. Material that exceeds
+  the actor is handled by the remedies of
+  [RF-014](REFERENCE_FRAME.md#rf-014-capability-fit), never by silent omission.
+
+A declaration's sizes are the UTF-8 bytes of the sections it routes to or
+binds, and aid selection. Whether an activation fits its actor is tested
+under ACTIVATION §2 step 3.
+
+### Frame index
+
+The frames shipped with the method, in the manifest's order. Read first
+and Total are sizes in UTF-8 bytes; Total counts every route and every
+bound line that no route carries. Qualification is the frame's standing
+under [EVALUATION §7](EVALUATION.md#frame-qualification).
+
+<!-- frame-index:start -->
+| Frame | Task | Read first (bytes) | Total (bytes) | Qualification |
+|---|---|---|---|---|
+| [bootstrap](frames/bootstrap.md) | Enter this method for a task not yet specified: say what the method is, bind the exact basis and the one applicable product definition, identify the smallest lawful work carrier when entering execution, say how a reference frame is activated and what the step may and may not do before its contract is admitted, give the core result values, and acquire the deciding owner sections for the task and any resumption. | 0 | 228842 | not requalified in the declaration form |
+| [rf-task-a](frames/rf-task-a.md) | Declare one reference frame for one evaluation, activate it on an exact subject and basis, return a minimal evaluation result, and say what that result does and does not settle about an owner's claim and who disposes the claim. | 7813 | 244133 | not requalified in the declaration form |
+| [rf-task-b](frames/rf-task-b.md) | Produce the coverage ledger for a declared coverage tuple with one row and one status per evaluation, apply the diagnostic order to an observed signal, and name one revision action with the activations, results and coverage claims it reopens. | 13021 | 193997 | not requalified in the declaration form |
+| [ac-task-a](frames/ac-task-a.md) | Write the transformation record for one step between two exact models, state which application outcome the record supports, write a judgment record over the successor, and state what promoting the successor would require and who holds it. | 10536 | 154088 | not requalified in the declaration form |
+| [traversal-task-f](frames/traversal-task-f.md) | Judge causal claims, an event correction, a typed lineage edge and a precedence coordinate in an occurrence history, and give each stopped occurrence its stop kind, its core result value and what must survive beside that value. | 31916 | 194139 | not requalified in the declaration form |
+| [eb-task-d](frames/eb-task-d.md) | Acting as Executive in the coordinated branch, revalidate the drift locks after a configuration change, evaluate a candidate_ready work result, keep severity, priority, frame result and current-boundary effect of a review finding distinct with their owners, and apply one disposition or say why none can be applied and name the next action within the grant. | 26096 | 265485 | not requalified in the declaration form |
+| [dm-task-d](frames/dm-task-d.md) | For a refactor inside an accepted boundary and a new boundary, decide decision completeness, the sequencing mode and the affected set of the design gate, what the Ontology and three-view gate requires and lacks, whether each change may be promoted and what standing retained code has, whether the substrate selection is acceptable, and whether the Prime evidence establishes a globally Prime family and conserves root authority. | 59853 | 213043 | not requalified in the declaration form |
+| [configuration](frames/configuration.md) | Propose and justify a configuration for remaining multi-part work across actors with stated capabilities and context capacities, with each activation, its inputs and bytes, its result and where it goes, the dependency order, what each exchange carries and who holds each effect authority; judge a familiar proposal and its optimality claim; and evaluate one stated check with its result value and what was not performed. | 25954 | 297454 | not requalified in the declaration form |
+| [binding](frames/binding.md) | State the build-tenant binding of a software tenant and a human-process tenant of one requirement set, keep author, actor and operation kind distinct, say what a zero-diagnostic structural check of a process model establishes, and give the result value of a conformance predicate for a faster plan that merges independent assessments and automates a required human decision. | 15227 | 255849 | not requalified in the declaration form |
+| [stale-summary](frames/stale-summary.md) | Resume interrupted work in a new session from the selected ticket, sprint entry or run contract and current material state, reconciling a retained summary that disagrees with the workspace: keep or correct each summary line, give results for migration, review, batch completion and hand-off predicates, say which retained work survives a changed dependency, and give the next action within the grant and what waits. | 24231 | 178339 | not requalified in the declaration form |
+| [acceptance-release](frames/acceptance-release.md) | Decide whether an assessed candidate or an exact release cut is accepted: read the review results, decide whether any finding blocks promotion, apply one disposition with its core value, check closure by condition, and check the acceptance criteria and successor dispositions of a release. | 13917 | 209147 | not requalified in the declaration form |
+| [member-build-assess](frames/member-build-assess.md) | Build or assess one member of this corpus: state its family table in the required format with premises, consequences, choices and pillars, keep one owner per rule with rivals referring or refining, dispose its predecessor claims, and assess it against the local CONFORMANCE discriminators without self-review standing in for independent review. | 13652 | 231644 | not requalified in the declaration form |
+| [product-composition](frames/product-composition.md) | Bind one recursive Product composition, its standalone constituent outcome, exact edge authority and permitted sufficient actor context; assess joins, replacement and continuation without transferring grants. | 12778 | 33490 | not requalified in the declaration form |
+<!-- frame-index:end -->
 
 ## Library and installed basis
 
@@ -133,8 +176,10 @@ also carry subordinate executable and interaction tooling (P6, P3). A cut carrie
 - self-contained example members under `examples/`, including the D301
   contracts and executable finite model, with their stated local policies and
   evidence limits;
-- task frames under `frames/`, copied from their local owning sections
-  with the source identity and permitted excerpt transformations recorded;
+- frame declarations under `frames/`, which link each task's routes and
+  binds to their owning sections and copy none, with the manifest
+  `frames/FRAME_INPUTS.json` that records the digest and size of each of
+  those sections;
 - normative interoperability schemas under `schemas/`, among them the
   layout-neutral product definition overlay and the deterministic
   installed-release manifest; and
@@ -158,7 +203,7 @@ mutable authoring head nor the moving version-line selector silently
 replaces that consumer basis
 ([RELEASE §4](RELEASE.md#4-selector-and-consumer-adoption)) (P6, P3).
 
-The [Product composition frame](frames/product-composition.md) projects
+The [Product composition frame](frames/product-composition.md) routes to
 PRODUCT_DEFINITION §9 for recursive/standalone boundaries, edge authority and
 context. Its bound shared owners remain required when material; the frame is
-a derived view, not automatic permission or semantic sufficiency.
+a declaration, not automatic permission or semantic sufficiency.

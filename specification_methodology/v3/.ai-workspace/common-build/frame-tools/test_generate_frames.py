@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Tests for generate_frames.py and check_frames.py: the generator requirements
-of design/CROSS_SYNTHESIS.md part 5 (section rule, refusal, digests), the RW1
-F14 sections, byte-identical regeneration, the declaration form, sizes, named
-family-table rows, binds, the orientation, the check over declarations, and the
+"""Tests for generate_frames.py, check_frames.py and check_links.py: the
+generator requirements of design/CROSS_SYNTHESIS.md part 5 (section rule,
+refusal, digests), the RW1 F14 sections, byte-identical regeneration, the
+declaration form, sizes, named family-table rows and zero-row routes, binds,
+the orientation, the README frame index, the check over declarations, and the
 link check over the release tree.
 
 Run from the v3 source root:
@@ -581,8 +582,10 @@ class Regeneration(unittest.TestCase):
         self.assertEqual(gf.TENANT_ROOT, (HERE.parents[2] / 'build_tenants/common').resolve())
 
     def test_tenant_files_are_current(self):
+        """The tenant passes the declaration check: every route and bind resolves and its record matches."""
         with contextlib.redirect_stdout(io.StringIO()) as out:
-            self.assertEqual(gf.main(['--root', str(TENANT), '--check']), 0, out.getvalue())
+            self.assertEqual(cf.main(['--root', str(TENANT)]), 0, out.getvalue())
+        self.assertTrue(out.getvalue().startswith('ok: '), out.getvalue())
 
 
 # RW1 finding F14: sections that end early under the Codex rule at a heading
@@ -679,8 +682,11 @@ class TenantFrames(unittest.TestCase):
                        ('standards/REFERENCE_FRAME.md', 'rf-014-capability-fit'),
                        ('standards/ACTIVATION.md', '2-context-construction-under-an-envelope'),
                        ('standards/FOUNDATIONS.md', 'results'),
-                       ('standards/README.md', 'documents')):
+                       ('standards/README.md', 'reference-frames'),
+                       ('standards/README.md', 'frame-index'),
+                       ('standards/EXECUTIVE_BASELINE.md', '2-executive-activates-worker')):
             self.assertIn(needed, anchors)
+        self.assertEqual(self.manifest['frames'][0]['id'], 'bootstrap')
         text = ' '.join(boot['orientation'])
         for value in ('satisfied', 'falsified', 'indeterminate', 'out_of_frame', 'invalid_basis'):
             self.assertIn(f'`{value}`', text)
@@ -949,6 +955,119 @@ class Check(unittest.TestCase):
         self.assertTrue(any('`Source:`' in f for f in found))
         self.assertTrue(any('member heading line: ### RF-002 Finite attention' in f for f in found))
         self.assertTrue(any('line copied from standards/REFERENCE_FRAME.md' in f for f in found))
+
+
+README = ('# R\n\n## Frames\n\nThe index.\n\n' + gf.INDEX_START.decode() + '\n' + gf.INDEX_END.decode()
+          + '\n\n## After\n\nz\n')
+
+
+def indexed(fid, *routes, qualification='q', **kw):
+    fr = frame(fid, *routes, **kw)
+    if qualification is not None:
+        fr['qualification'] = qualification
+    return fr
+
+
+class FrameIndex(unittest.TestCase):
+    """The README frame index is generated from the manifest between its markers and checked for drift."""
+
+    MEMBERS = {'README.md': README, 'DOC.md': DOC}
+
+    def frames(self):
+        f = indexed('f', ('DOC.md', '1-alpha'), ('DOC.md', '2-beta'), first=('2-beta',), qualification='fresh, 1 Dec')
+        g = indexed('g', ('DOC.md', '2-beta'))
+        f['orientation'] = ['See [the index](../README.md#frames).']
+        return [f, g]
+
+    def test_index_written_in_manifest_order_and_a_fixed_point(self):
+        tree = TempTree(self.MEMBERS, self.frames())
+        try:
+            self.assertEqual(tree.run(), 0)
+            text = (tree.root / 'standards/README.md').read_text()
+            manifest = json.loads(tree.inputs.read_text())
+            f, g = manifest['frames']
+            self.assertEqual(f['qualification'], 'fresh, 1 Dec')
+            total = f['size']['routes_bytes'] + f['size']['binds_outside_routes_bytes']
+            rows = [line for line in text.splitlines() if line.startswith('| [')]
+            self.assertEqual(rows, [f'| [f](frames/f.md) | t | {f["size"]["read_first_bytes"]} | {total} | fresh, 1 Dec |',
+                                    f'| [g](frames/g.md) | t | 0 | {g["size"]["routes_bytes"]} | q |'])
+            self.assertTrue(text.endswith(gf.INDEX_END.decode() + '\n\n## After\n\nz\n'))
+            self.assertEqual(tree.run('--check'), 0)
+            self.assertEqual(tree.check(), [])
+            readme = gf.load_member(tree.root, 'standards/README.md')
+            self.assertEqual(f['orientation_links'][0]['section_sha256'], gf.digest(readme.section('frames')[2]))
+        finally:
+            tree.close()
+
+    def test_index_drift_fails_the_check(self):
+        tree = TempTree(self.MEMBERS, self.frames())
+        try:
+            self.assertEqual(tree.run(), 0)
+            path = tree.root / 'standards/README.md'
+            path.write_text(path.read_text().replace('| q |', '| fresh |'))
+            failures = tree.check()
+            self.assertTrue(any('the frame index differs from the manifest' in x for x in failures), failures)
+            self.assertEqual(tree.run('--check'), 1)
+        finally:
+            tree.close()
+
+    def test_missing_markers_fail_the_check(self):
+        tree = TempTree(self.MEMBERS, self.frames())
+        try:
+            self.assertEqual(tree.run(), 0)
+            (tree.root / 'standards/README.md').write_text('# R\n\n## Frames\n\nNo index.\n')
+            failures = tree.check()
+            self.assertTrue(any('the frame index markers are missing' in x for x in failures), failures)
+        finally:
+            tree.close()
+
+    def test_index_needs_every_qualification(self):
+        frames = self.frames()
+        del frames[1]['qualification']
+        tree = TempTree(self.MEMBERS, frames)
+        try:
+            before = tree.files()
+            self.assertEqual(tree.run(), 2)
+            self.assertEqual(tree.files(), before)
+        finally:
+            tree.close()
+
+    def test_route_into_the_index_is_refused(self):
+        tree = TempTree(self.MEMBERS, [indexed('f', ('README.md', 'frames'))])
+        try:
+            self.assertEqual(tree.run(), 2)
+        finally:
+            tree.close()
+
+    def test_tenant_index_lists_every_frame(self):
+        manifest = json.loads((TENANT / gf.INPUTS_RELATIVE).read_bytes())
+        data = (TENANT / gf.README_RELATIVE).read_bytes()
+        self.assertEqual(gf.with_index(data, manifest['frames']), data)
+        rows = [line for line in data.decode().splitlines() if line.startswith('| [') and '(frames/' in line]
+        self.assertEqual([re.match(r'\| \[([^\]]+)\]', r)[1] for r in rows], [f['id'] for f in manifest['frames']])
+        self.assertEqual(len(rows), len(TENANT_FRAMES))
+
+
+class ZeroRowRoute(unittest.TestCase):
+    """A rows route whose family table cites no section of the frame renders as a plain route."""
+
+    def test_plain_route_and_kept_record(self):
+        tree = TempTree({'M.md': RowSelection.TEXT, 'Z.md': '# Z\n\n## zz\n\nq\n'},
+                        [{'id': 'f', 'task': 't', 'scope': 's',
+                          'result': {'text': 'r', 'links': [{'owner': 'standards/Z.md', 'anchor': 'zz'}]},
+                          'routes': [
+                              {'owner': 'standards/Z.md', 'anchor': 'zz', 'acquire': 'read_first'},
+                              {'owner': 'standards/M.md', 'anchor': 'foundation-to-law', 'acquire': 'when_material',
+                               'rows': {'mode': 'frame-anchors'}}]}])
+        try:
+            out = gf.build(tree.root, tree.inputs)
+            page = out[tree.root / 'standards/frames/f.md'].decode()
+            route = json.loads(out[tree.inputs].decode())['frames'][0]['routes'][1]
+            self.assertEqual(route['rows'], {'mode': 'frame-anchors', 'rows': [], 'total': 4})
+            self.assertIn(f'2. [M, Foundation to law](../M.md#foundation-to-law): {route["bytes"]} bytes.\n', page)
+            self.assertNotIn('rows of its family table', page)
+        finally:
+            tree.close()
 
 
 cl = load('check_links', HERE / 'check_links.py')

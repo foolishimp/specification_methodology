@@ -1044,12 +1044,15 @@ what an actor uses in its place are
 which questions a derived surface decides on its own is ACTIVATION §2,
 Standalone scope. This member refines that law for the derived surfaces
 a released cut or an installation carries, among them compressions,
-templates, bootstraps, indexes and projected frames. Each carries the
-path and digest of each deciding source it was derived from, and of each
-index it watches (GLOSSARY §2). A change to any of those digests is the
-source change that makes it stale under that law, and it must be
-regenerated or explicitly re-accepted before an installation treats it
-as current. What a matching digest establishes is stated above
+templates, bootstraps, indexes, projected frames and the frame
+declarations under `frames/`. Each carries the path and digest of each
+deciding source it was derived from, and of each index it watches
+(GLOSSARY §2); a frame declaration carries them in the manifest
+`frames/FRAME_INPUTS.json`, for each section it routes to or binds. A
+change to any of those digests is the source change that makes it stale
+under that law, as is a route or bind that no longer resolves, and it
+must be regenerated or explicitly re-accepted before an installation
+treats it as current. What a matching digest establishes is stated above
 (EVALUATION §7). The raw owning members of the same
 selected cut remain the deciding authority: a question that a stale or
 insufficient carrier cannot decide is decided from them, as ACTIVATION
