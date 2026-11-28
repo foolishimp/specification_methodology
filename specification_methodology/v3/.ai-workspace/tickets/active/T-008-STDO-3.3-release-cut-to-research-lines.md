@@ -92,9 +92,23 @@ touched. The reviewer is separate and fresh.
 
 | Package | Scope | Status |
 |---|---|---|
-| 1A | The declaration form, the manifest, the generator, the 13 declarations, the entry frame (1.2, 1.3 entry sentence, 1.5) | dispatched 29 Nov |
-| 1B | Requirements, index in the README, references, release tooling and link check (1.1, 1.3 index, 1.6, 1.7) | after 1A |
+| 1A | The declaration form, the manifest, the generator, the 13 declarations, the entry frame (1.2, 1.3 entry sentence, 1.5) | done 29 Nov: commits `503ff9286`, `d90f0e598` on the branch. Frame pages 173,168 words before, 7,583 after; largest declaration 670 words, entry frame 1,140. 77 tests and the frame check pass, rerun by the Executive. |
+| 1B | Requirements, index in the README, references, release tooling and link check (1.1, 1.3 index, 1.6, 1.7) | dispatched 29 Nov |
 | 1C | Candidate, done-when 1.8, acceptance | after 1B and P1-d |
+
+**Findings carried from 1A for the review (none changed by the Worker).**
+
+- Three routes select no row of the family table they route to: `eb-task-d`
+  route 19 and `binding` route 13 (EVALUATION, conformance foundation-to-law
+  table), `bootstrap` route 14 (FOUNDATIONS Results). They predate this
+  work.
+- `product-composition` returns a result and has no route or bind to
+  FOUNDATIONS Results, which a kept manifest limit requires. It predates
+  this work.
+- Sizes are in bytes only. A route that names rows counts its whole section,
+  because following the link acquires the whole section.
+- "Adopt a frame", "read first" and "acquire when material" are owned by no
+  standards member. Package 1B gives them one owner.
 
 ## Standing of this release relative to Builder
 
