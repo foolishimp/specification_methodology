@@ -235,3 +235,21 @@ Fixture states under `.../rc.2/cases/`; each run works on a copy.
 
 Both runs are recorded as cold uses of the two declarations and of the
 entry frame; a cold use is evidence, not the method's frame qualification.
+
+## Case W2 result (29 Nov)
+
+**Met.** The actor entered by the project's instructions and the entry
+frame, adopted `ticket-build`, read the common parts and all seven
+read-first routes (about 17 KB), and acquired five more routes when the work
+made them material. It built the module and a test covering all three
+criteria, checked the test can fail, recorded a `candidate_ready` work
+result on the ticket with the run record, left the independent evaluation
+as not performed and the ticket open, and committed (`eefb2994e`,
+`88ced4c1d`) inside the copy. Basis read: about 73 KB.
+
+What it found in the declaration: `candidate_ready` needs transition
+evidence, whose owner (ACTIVATION section 7) is not read first; "each
+criterion's own result" does not say which criteria; Subject And Basis names
+one owner who evaluates and disposes where the packet names two; whether a
+dispatched Worker repeats entry is unclear; the routed "Work result" section
+is written for the coordinated branch.
