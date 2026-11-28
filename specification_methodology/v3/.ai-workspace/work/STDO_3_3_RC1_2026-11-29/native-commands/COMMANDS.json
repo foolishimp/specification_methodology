@@ -1,0 +1,139 @@
+[
+  {
+    "name": "cut",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/releases/3.3.0-rc.1/tools/native_cut.py",
+      "--repo",
+      "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1c/clone",
+      "--source-commit",
+      "7817aa80c8b074bc372a9b6d0679044d6ba09a8e",
+      "--inventory",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC1_2026-11-29/method/NATIVE_READY_INVENTORY.json",
+      "--inventory-sha256",
+      "3d7076ee1775a74e9e7c0a57ed1baa7e2ea6ece4d916888cf136c0316215d888",
+      "--out",
+      "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1c/native"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0
+  },
+  {
+    "name": "check-frames",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      ".ai-workspace/common-build/frame-tools/check_frames.py",
+      "--root",
+      "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1c/export-cut/specification_methodology/v3"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3",
+    "exit": 0
+  },
+  {
+    "name": "check-links",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      ".ai-workspace/common-build/frame-tools/check_links.py",
+      "--root",
+      "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1c/export-cut/specification_methodology/v3"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3",
+    "exit": 0
+  },
+  {
+    "name": "manifest",
+    "argv": [
+      "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1c/venv1/bin/python",
+      "-I",
+      "-B",
+      "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1c/bin/stdo_from_source.py",
+      "--store",
+      "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1c/store1",
+      "manifest",
+      "v3.3.0-rc.1",
+      "--repository",
+      "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1c/clone"
+    ],
+    "cwd": "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1c",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "STDO_STORE",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "install",
+    "argv": [
+      "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1c/venv1/bin/python",
+      "-I",
+      "-B",
+      "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1c/bin/stdo_from_source.py",
+      "--store",
+      "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1c/store1",
+      "install",
+      "v3.3.0-rc.1",
+      "--repository",
+      "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1c/clone"
+    ],
+    "cwd": "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1c",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "STDO_STORE",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "verify",
+    "argv": [
+      "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1c/venv1/bin/python",
+      "-I",
+      "-B",
+      "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1c/bin/stdo_from_source.py",
+      "--store",
+      "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1c/store1",
+      "verify",
+      "v3.3.0-rc.1",
+      "--manifest-sha256",
+      "4078ec18e3165a0177f15356137467de9712d2d603bafb333f26d2e0fd33e15a"
+    ],
+    "cwd": "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1c",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "STDO_STORE",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "check-links-installed",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      ".ai-workspace/common-build/frame-tools/check_links.py",
+      "--root",
+      "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1c/store1/releases/v3.3.0-rc.1"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3",
+    "exit": 0
+  }
+]
