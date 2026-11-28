@@ -24,8 +24,8 @@ The owner selected K-1, R, E and N after the 3.2.1 cut. K-1 (withdrawn or put-ba
 
 | Remaining work | Outcome |
 |---|---|
-| E · Step entry | A step starts with work where a gap is known, and with judgment otherwise. Only delivered work is judged; the same unchanged result gets no second judgment. |
-| N · Process identity | When Builder names a process, its output and event log expose no process-environment entries. Preserve the identification and bounded ordinary command needed by the user. |
+| [E](../.ai-workspace/tickets/backlog/261128-192335-897c-a-step-starts-with.md) · Step entry | A step starts with work where a gap is known, and with judgment otherwise. Only delivered work is judged; the same unchanged result gets no second judgment. |
+| [N](../.ai-workspace/tickets/backlog/261128-192337-2da4-nothing-the-framework-prints.md) · Process identity | When Builder names a process, its output and event log expose no process-environment entries. Preserve the identification and bounded ordinary command needed by the user. |
 
 ### Deferred scope
 
