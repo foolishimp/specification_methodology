@@ -575,6 +575,10 @@ class Regeneration(unittest.TestCase):
         self.assertEqual({p: v for p, v in second.items() if p != again},
                          {p: v for p, v in outputs.items() if p != inputs})
 
+    def test_default_root_is_the_common_tenant(self):
+        self.assertTrue((gf.TENANT_ROOT / gf.INPUTS_RELATIVE).is_file(), gf.TENANT_ROOT)
+        self.assertEqual(gf.TENANT_ROOT, (HERE.parents[2] / 'build_tenants/common').resolve())
+
     def test_tenant_files_are_current(self):
         with contextlib.redirect_stdout(io.StringIO()) as out:
             self.assertEqual(gf.main(['--root', str(TENANT), '--check']), 0, out.getvalue())
@@ -679,6 +683,18 @@ class TenantFrames(unittest.TestCase):
         text = ' '.join(boot['orientation'])
         for value in ('satisfied', 'falsified', 'indeterminate', 'out_of_frame', 'invalid_basis'):
             self.assertIn(f'`{value}`', text)
+
+    def test_every_orientation_sentence_links_its_owner(self):
+        for entry in self.manifest['frames']:
+            for paragraph in entry.get('orientation') or []:
+                for sentence in re.split(r'(?<=\.)\s+(?=[A-Z])', paragraph):
+                    with self.subTest(frame=entry['id'], sentence=sentence[:60]):
+                        self.assertRegex(sentence, r'\]\(\.\./[^)#]+\.md#[^)]+\)')
+
+    def test_no_digest_in_page_prose(self):
+        for entry in self.manifest['frames']:
+            with self.subTest(frame=entry['id']):
+                self.assertIsNone(re.search(rb'[0-9a-f]{64}', self.outputs[TENANT / entry['path']]))
 
     def test_word_limits(self):
         for entry in self.manifest['frames']:

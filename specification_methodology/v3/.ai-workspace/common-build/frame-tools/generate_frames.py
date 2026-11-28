@@ -88,7 +88,7 @@ import re
 import sys
 import unicodedata
 
-TENANT_ROOT = Path(__file__).resolve().parents[2] / 'build_tenants' / 'common'
+TENANT_ROOT = Path(__file__).resolve().parents[3] / 'build_tenants' / 'common'
 INPUTS_RELATIVE = Path('standards') / 'frames' / 'FRAME_INPUTS.json'
 FRAMES_RELATIVE = Path('standards') / 'frames'
 FRAME_ID = re.compile(r'^[a-z0-9][a-z0-9-]*$')
