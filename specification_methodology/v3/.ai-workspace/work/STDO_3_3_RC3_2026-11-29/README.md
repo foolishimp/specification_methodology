@@ -8,7 +8,12 @@ directory unless absolute. The durable outputs are under
 
 Package 1J repaired these records and the cohort tool after the check of the
 rc.3 repairs (findings N1 to N4); the candidate, its cut and its manifest are
-unchanged.
+unchanged. Package 1K repaired the final mode of the cohort tool after an
+independent review: it now refuses a qualification record that lists no
+qualified files or that does not name by digest the disposition record the
+publication decision accepts. The qualification record, the draft cohort
+record (`cohort/cohort-draft-4`) and the dry runs were rewritten; the
+candidate is unchanged.
 
 ## Cut
 
@@ -48,7 +53,7 @@ The fifth asset of the profile, `cohort-release-v3.3.0-rc.3.json`, is written
 only by the final mode of `releases/3.3.0-rc.3/tools/cohort_record.py`, which
 needs the Product owner's publication decision. It does not exist.
 `COHORT_DRAFT.json` (SHA-256
-`a8de25a860ac334efb196d18e240b7c28e9355318d07a2bb4e6d0237f032710b`) is the
+`6f110be005a7405ded9aa4842ecd5c6d036d90bce69d69c5d27275e109054eb7`) is the
 draft. `EXPECTED_ASSETS.json` lists the four assets and names the fifth.
 
 No Product archive was built. `COMPANIONS.json` (SHA-256
@@ -68,20 +73,24 @@ trees are unchanged since.
   D72 are unchanged. Each disposition is proposed by the build and awaits
   Product-owner acceptance.
 - `PREPUBLICATION.md` and `PREPUBLICATION_QUALIFICATION.json` (SHA-256
-  `ea28c53b8fed19bb0ecce68f449aca9204d43a07a84c764ffd9ad21162ec5b2c`),
+  `ebd6d15d0cfb432019ffd4193ed1b215d099261594efd0ffa31ea4a624829300`),
   written by `write_qualification.py`: status
-  `identity-and-operation-checks-passed-not-qualified`, every recorded command
-  by reference, and the list of what is not qualified.
+  `identity-and-operation-checks-passed-not-qualified`, the disposition
+  record by path and digest in `dispositions_record`, an empty
+  `qualified_files` list, every recorded command by reference, and the list
+  of what is not qualified.
 - `REF_PLAN.json` (SHA-256
   `2422b298e7ed86cece02a7f94636c27d5f28562764333181fe5fcd18d09b7b17`): draft,
   with the version-line selector marked as required by RELEASE §3 and three
   open questions for the release owner: the carrier, the two-commit
   construction and the optional release branch.
 - `final-mode/`: the final mode refusing the real records, and scratch dry
-  runs with dummy inputs; the runs suffixed `-2` and
-  `refuse-plan-without-selector` use the cohort tool as repaired in package
-  1J, and `final-mode/DRY_RUN.json` names each of their dummy inputs by
-  digest.
+  runs with dummy inputs; the runs suffixed `-3`,
+  `refuse-plan-without-selector-2`, `refuse-qualification-without-files` and
+  `refuse-qualification-other-dispositions` use the cohort tool as repaired
+  in package 1K, and `final-mode/DRY_RUN.json` names each of their dummy
+  inputs by digest. The runs suffixed `-2` and `refuse-plan-without-selector`
+  used the tool of package 1J; the unsuffixed runs, the tool of package 1H.
 - `OPEN_FOR_OWNER.md`: what a cut still needs that is not a defect of the
   candidate.
 

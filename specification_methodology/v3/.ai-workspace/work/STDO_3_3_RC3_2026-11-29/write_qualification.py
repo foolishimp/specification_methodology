@@ -6,7 +6,9 @@ usage: write_qualification.py
 Every command recorded under the listed groups appears by name, exit code and the digest of its
 output. A failed command is admitted only as a named earlier attempt with its rerun, or as an
 intended refusal; any other failure stops the writer. The status is the one the evidence supports:
-identity and operation checks passed, nothing qualified.
+identity and operation checks passed, nothing qualified. dispositions_record names the disposition
+record by path and digest; the final mode of the cohort tool refuses unless that digest is the one of
+the disposition record the publication decision accepts.
 """
 import hashlib
 import json
@@ -49,6 +51,9 @@ def outcome(group, row):
     if group == 'method' and name == 'cohort-tool-tests':
         return (f'passed on the cohort tool before package 1J; superseded by cohort-tool-tests-2 (exit {code})'
                 if code == 0 else None)
+    if group == 'method' and name == 'cohort-tool-tests-2':
+        return (f'passed on the cohort tool of package 1J; superseded by cohort-tool-tests-3 (exit {code})'
+                if code == 0 else None)
     return 'passed' if code == 0 else None
 
 
@@ -72,6 +77,8 @@ def main():
         'native': native['native_commit'], 'tag_object': native['tag_object'], 'source': native['source_commit'],
         'expected_remote_main': None,
         'scope_record': {'path': str(W / 'PREPUBLICATION.md'), 'sha256': sha(W / 'PREPUBLICATION.md')},
+        'dispositions_record': {'path': str(W / 'PREDECESSOR_DISPOSITIONS.json'),
+                                'sha256': sha(W / 'PREDECESSOR_DISPOSITIONS.json')},
         'qualified_files': [],
         'records_checked': [{'path': str(W / f), 'sha256': sha(W / f)} for f in
                             ['PREDECESSOR_DISPOSITIONS.json', 'COMPANIONS.json', 'INSTALLS.json', 'ASSETS.json',

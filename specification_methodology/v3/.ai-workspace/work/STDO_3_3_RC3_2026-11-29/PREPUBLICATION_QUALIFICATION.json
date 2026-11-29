@@ -7,7 +7,11 @@
   "expected_remote_main": null,
   "scope_record": {
     "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC3_2026-11-29/PREPUBLICATION.md",
-    "sha256": "5d68520f956badb1534b176c9304ff8a75dbc281ca1c477cc8b36556ba55f9dd"
+    "sha256": "6f739ac82608620111296bfadf0c953d8780ef0cc3b38546cde30f0c55486860"
+  },
+  "dispositions_record": {
+    "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC3_2026-11-29/PREDECESSOR_DISPOSITIONS.json",
+    "sha256": "96dc4938b31369e45c27fd588d23f16ad5c205cccc1952b486aa02063a89f439"
   },
   "qualified_files": [],
   "records_checked": [
@@ -105,7 +109,7 @@
       "group": "method",
       "name": "cohort-tool-tests-2",
       "exit": 0,
-      "outcome": "passed",
+      "outcome": "passed on the cohort tool of package 1J; superseded by cohort-tool-tests-3 (exit 0)",
       "stdout": {
         "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC3_2026-11-29/method/cohort-tool-tests-2.stdout",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
@@ -113,9 +117,19 @@
     },
     {
       "group": "method",
+      "name": "cohort-tool-tests-3",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC3_2026-11-29/method/cohort-tool-tests-3.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "method",
       "commands": {
         "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC3_2026-11-29/method/COMMANDS.json",
-        "sha256": "be562239662dc3a70c42c80436a8a992ad188aadf26e2deae34698415889df68"
+        "sha256": "5b0af7e7ed74627dc07cd346809c055f4392782349c54c50b333fd13deef441a"
       }
     },
     {
