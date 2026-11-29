@@ -109,7 +109,7 @@ export interface Process {
   readonly start: string
   /** What the table gives after when it started: in the reading with the environment, its command and then its environment. */
   readonly line: string
-  /** Its command, as the reading without the environment gives it, where that reading has it with the same start; its line otherwise. */
+  /** Its command, as the reading without the environment gives it, where that reading has it with the same start; empty otherwise. */
   readonly command: string
   /** Its environment, entries `name=value`, each after a space: what the line with it holds after the command the line without it gives, where the two agree; not known where they do not, or where `ps` could read neither. */
   readonly env?: string
@@ -157,7 +157,7 @@ const table = (environment: boolean, only?: readonly number[]): Effect.Effect<re
       // A zombie, or a process trying to exit (`E`), is no live process.
       if (m === null || /^Z|E/.test(m[4] ?? "")) return []
       const line = m[6] ?? ""
-      return [{ pid: Number(m[1]), ppid: Number(m[2]), pgid: Number(m[3]), start: (m[5] ?? "").split(/\s+/).join(" "), line, command: line }]
+      return [{ pid: Number(m[1]), ppid: Number(m[2]), pgid: Number(m[3]), start: (m[5] ?? "").split(/\s+/).join(" "), line, command: environment ? "" : line }]
     })
   })
 
@@ -177,7 +177,7 @@ export const processes = (): Effect.Effect<readonly Process[], CannotTell, Spawn
       const plain = commands.get(p.pid)
       const same = plain !== undefined && plain.start === p.start
       const agree = same && !UNREAD.test(p.line) && (p.line === plain.line || p.line.startsWith(`${plain.line} `))
-      const command = same ? plain.line : p.line
+      const command = same ? plain.line : ""
       return agree ? { ...p, command, env: p.line.slice(plain.line.length) } : { ...p, command }
     })
     // A process `ps` could not read is read again alone, up to `AGAIN` times: a line read then holds all its environment; one that has ended is left out (D212).
@@ -309,7 +309,7 @@ const reading = (sought: Sought, known: Known): Effect.Effect<Placed, CannotTell
     // The command each reading gave of a process, by its number and start, where `ps` could read it (D225).
     const commands = new Map<string, string>()
     const read = Effect.map(processes(), (all) => {
-      for (const p of all) if (!UNREAD.test(p.command)) commands.set(`${p.pid} ${p.start}`, p.command)
+      for (const p of all) if (p.command && !UNREAD.test(p.command)) commands.set(`${p.pid} ${p.start}`, p.command)
       return all
     })
     let last = place(yield* read, known, sought.mark)
@@ -391,7 +391,10 @@ const unplaced = (placed: Placed, sought: Sought): Effect.Effect<readonly Proces
   })
 
 /** A process named to the user: by its number, when it started and its command (REQ-FLOW-001). */
-export const named = (p: Process): string => `the process ${p.pid}, started ${p.start}, running ${p.command.trim()}`
+export const named = (p: Process): string => {
+  const identity = `the process ${p.pid}, started ${p.start}`
+  return p.command ? `${identity}, running ${[...p.command].slice(0, 200).join("")}` : identity
+}
 
 const listed = (ps: readonly Process[]): string => ps.map(named).join("; and ")
 

@@ -19,10 +19,10 @@
 import * as NodeServices from "@effect/platform-node/NodeServices"
 import * as Effect from "effect/Effect"
 import { execFileSync, spawn, type ChildProcess } from "node:child_process"
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
+import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
-import { afterAll, describe, expect, it } from "vitest"
-import { endMarked, marked, startKey, type Sought } from "../src/kit/supervised_child.js"
+import { afterAll, describe, expect, it, vi } from "vitest"
+import { endMarked, marked, named, startKey, type Sought } from "../src/kit/supervised_child.js"
 import { clean, temporary, until } from "./scenario_driver.js"
 
 const started: ChildProcess[] = []
@@ -102,6 +102,41 @@ const SHELL_WAITS = (state: string, name: string): string => {
 const mark = (state: string) => ({ name: "STDO_BUILDER_SESSION_marks_test", value: encodeURIComponent(join(state, "ws")) })
 
 describe("C12 the processes of a session (D212, D222, D223)", () => {
+  it("a later enriched-only row never supplies a command, even after a prior matched reading", async () => {
+    const dir = temporary("stdo-table-race-")
+    const mark = { name: "FIXTURE_MARK", value: "controlled" }
+    const first = "Sun Nov 29 12:00:00 2026"
+    const later = "Sun Nov 29 12:00:01 2026"
+    const row = (pid: number, parent: number, start: string, text: string) => `${pid} ${parent} ${pid} S ${start} ${text}\n`
+    const root = row(900001, 1, first, "agent")
+    const ordinary = row(900002, 900001, later, "make CC=cc two")
+    const stale = row(900003, 900001, first, "earlier reading")
+    writeFileSync(join(dir, "first"), root + ordinary + stale)
+    writeFileSync(join(dir, "later"), root + ordinary + row(900004, 900001, first, "different start"))
+    // The unmatched fifth row requests another reading. All inputs are synthetic.
+    writeFileSync(join(dir, "enriched"), row(900001, 1, first, "agent FIXTURE_MARK=controlled") + ordinary +
+      row(900003, 900001, first, "earlier reading SECRET=fixture") + row(900004, 900001, later, "SECRET=fixture") +
+      row(900005, 1, later, "orphan FIXTURE_MARK=controlled"))
+    const script = join(dir, "ps")
+    writeFileSync(script, `#!/bin/sh
+cd "$(dirname "$0")" || exit 1
+for arg do case "$arg" in e|-E) cat enriched; exit ;; esac; done
+if [ -e read ]; then cat later; else touch read; cat first; fi
+`)
+    chmodSync(script, 0o700)
+    vi.stubEnv("PATH", `${dir}:${process.env.PATH}`)
+    try {
+      const result = await Effect.runPromise(marked({ mark }).pipe(Effect.provide(NodeServices.layer)))
+      const names = result.alive.map(named)
+      expect(names).toContain(`the process 900002, started ${later}, running make CC=cc two`)
+      expect(names).toContain(`the process 900003, started ${first}`)
+      expect(names).toContain(`the process 900004, started ${later}`)
+      expect(names.join(" ")).not.toContain("SECRET")
+    } finally {
+      vi.unstubAllEnvs()
+    }
+  })
+
   it("by its mark, and by its parent: a process whose environment holds the mark's entry whole, and its child that cleared its environment; no process of another workspace's mark, nor one whose command holds the entry as text", { timeout: 60_000 }, async () => {
     const state = temporary("stdo-builder-marks-")
     const m = mark(state)
