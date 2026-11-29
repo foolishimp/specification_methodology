@@ -1,0 +1,53 @@
+{
+  "kind": "stdo.release-tool-provenance/1",
+  "version": "3.3.0-rc.3",
+  "predecessor_source": "20b2e9b3fd33c7f884bc003c76c15467fa16243e",
+  "predecessor_tools": "releases/3.3.0-rc.2/tools",
+  "relation": "The 3.3.0-rc.2 constructors with the version set to 3.3.0-rc.3, and a final mode added to the cohort constructor after the 3.1.0-rc.3 FINAL_COHORT precedent. No companion archive, ref publication or public readback tool is carried, and no historical gate is activated.",
+  "tools": [
+    {
+      "path": "cohort_record.py",
+      "sha256": "a82cdf4707ccf0ab735c2c2fe33d7358562ed5498860366596b32aa70aadda7c",
+      "predecessor_sha256": "56a967fdd6117c50cfe787f720d3a3c61303feeec240971e0cc2b7799b2b70b0",
+      "byte_equal": false
+    },
+    {
+      "path": "native_cut.py",
+      "sha256": "f1ba986c3d3d1e4d1b30dc3e602a5be61abaae37c8897ac3084f6d39ac909cdb",
+      "predecessor_sha256": "d564c7b6f38aeb0c84124d5b41669b153cfcd3c0833557fc2d7ece56ddc19878",
+      "byte_equal": false
+    },
+    {
+      "path": "package_tools.py",
+      "sha256": "c4efb97adeb071a9d2750ebd4bcb69240f8cd09c6ebed2373bf405f61c30a921",
+      "predecessor_sha256": "c4efb97adeb071a9d2750ebd4bcb69240f8cd09c6ebed2373bf405f61c30a921",
+      "byte_equal": true
+    },
+    {
+      "path": "runtime_bundle.py",
+      "sha256": "12fa4cd428f96abe481b1cecc75434dd7d1bd59f8443fe28436f240e75aae592",
+      "predecessor_sha256": "da0fb5d6d1baec17b2aa8288b64d75276fbda57acdfd3032b11b3526679ba725",
+      "byte_equal": false
+    },
+    {
+      "path": "test_cohort_record.py",
+      "sha256": "6735130e22b508c8f48a59bf59e42a2b6c0184513bd0736c351148cfa85762e7",
+      "predecessor_sha256": null,
+      "byte_equal": false
+    }
+  ],
+  "not_carried": [
+    "product_bundle.py",
+    "public_readback.py",
+    "ref_transaction.py",
+    "test_ref_transaction.py"
+  ],
+  "changes": [
+    "native_cut.py and runtime_bundle.py differ from 3.3.0-rc.2 only in the selected version, 3.3.0-rc.3, and manager version, 3.3.0rc3.",
+    "package_tools.py is byte-equal to 3.3.0-rc.2 and to 3.1.0-rc.3.",
+    "cohort_record.py has two modes. draft binds what the 3.3.0-rc.2 constructor bound, plus the successor disposition record, the prepublication qualification record and the draft ref plan, by path and digest, and states that nothing is published and no publication authority exists. final also binds the ref plan with every target object, the remote refs fetched before the push and the Product owner's publication decision; it refuses without an explicit decision input and refuses any input that disagrees.",
+    "test_cohort_record.py is new: it tests the final mode's refusals and its binding.",
+    "product_bundle.py is not carried: no companion Product is packaged. public_readback.py, ref_transaction.py and test_ref_transaction.py publish refs or read public assets back; this candidate publishes nothing.",
+    "Package/member/ref checks supply identity evidence, not semantic assessment."
+  ]
+}

@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+"""Tests for the final mode of cohort_record.py: it refuses without an explicit publication decision,
+and refuses any decision, plan, remote, disposition or qualification input that disagrees.
+
+Run: python3 -I -B releases/3.3.0-rc.3/tools/test_cohort_record.py
+"""
+import contextlib
+import copy
+import hashlib
+import importlib.util
+import io
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+HERE = Path(__file__).resolve().parent
+spec = importlib.util.spec_from_file_location('cohort_record', HERE / 'cohort_record.py')
+cr = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(cr)
+
+COMMIT, TAG, SELECTOR = 'a' * 40, 'b' * 40, 'c' * 40
+NATIVE = {'native_commit': COMMIT, 'tag_object': TAG, 'tag': 'specification_methodology/v3.3.0-rc.3'}
+MANIFEST = 'd' * 64
+
+
+def raw(value):
+    return (json.dumps(value, indent=2) + '\n').encode()
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+class Final(unittest.TestCase):
+
+    def setUp(self):
+        self.plan = {'kind': 'stdo.atomic-ref-transaction/1', 'version': cr.VERSION, 'refs': [
+            {'destination': 'refs/tags/specification_methodology/v3.3.0-rc.3', 'object': TAG, 'commit': COMMIT,
+             'immutable': True, 'expected_remote': ''},
+            {'destination': 'refs/tags/specification_methodology/v3.3.0', 'object': SELECTOR, 'commit': COMMIT,
+             'immutable': False, 'expected_remote': ''},
+            {'destination': 'refs/heads/rc/specification_methodology/3.3.0', 'object': COMMIT, 'commit': COMMIT,
+             'immutable': False, 'expected_remote': ''}], 'protected_predecessor_refs': {}}
+        self.remote = {'kind': 'stdo.expected-remote-refs/1', 'fetched_at': 'test',
+                       'refs': {r['destination']: r['expected_remote'] for r in self.plan['refs']}}
+        self.dispositions = {'kind': 'stdo.successor-dispositions/1', 'claims': [
+            {'claim': 'C1', 'disposition': 'conserved', 'predecessor_sources': [{'sha256': 'e' * 64}]}]}
+        self.qualification = {'kind': 'stdo.prepublication-qualified-subjects/1', 'status': cr.PASSED,
+                              'native': COMMIT, 'qualified_files': []}
+        self.decision = None
+
+    def decide(self, **change):
+        value = {'kind': 'stdo.publication-decision/1', 'decision': 'publish', 'decided_by': 'the owner',
+                 'version': cr.VERSION, 'native_commit': COMMIT, 'tag_object': TAG, 'manifest_sha256': MANIFEST,
+                 'ref_plan_sha256': sha(raw(self.plan)), 'expected_remote_sha256': sha(raw(self.remote)),
+                 'dispositions_sha256': sha(raw(self.dispositions)),
+                 'qualification_sha256': sha(raw(self.qualification)),
+                 'accepts_dispositions_sha256': sha(raw(self.dispositions))}
+        value.update(change)
+        return value
+
+    def run_final(self, decision):
+        return cr.final_contract(NATIVE, MANIFEST, self.plan, raw(self.plan), self.remote, raw(self.remote),
+                                 self.dispositions, raw(self.dispositions), self.qualification,
+                                 raw(self.qualification), decision, raw(decision))
+
+    def refused(self, decision, words):
+        with self.assertRaises(cr.Refusal) as caught:
+            self.run_final(decision)
+        self.assertIn(words, str(caught.exception))
+
+    def test_complete_inputs_bind_the_contract(self):
+        decision = self.decide()
+        got = self.run_final(decision)
+        self.assertEqual(got['publication_contract']['authority'], 'the owner')
+        self.assertEqual(got['publication_contract']['decision_sha256'], sha(raw(decision)))
+        self.assertEqual(got['publication_contract']['atomic_refs'], 3)
+        self.assertEqual(len(got['ref_graph_sha256']), 64)
+
+    def test_decision_must_bind_each_record(self):
+        for key in ['native_commit', 'tag_object', 'manifest_sha256', 'ref_plan_sha256', 'expected_remote_sha256',
+                    'dispositions_sha256', 'qualification_sha256']:
+            with self.subTest(key=key):
+                self.refused(self.decide(**{key: '0' * 64}), f'binds {key}')
+
+    def test_decision_must_decide_and_accept(self):
+        self.refused(self.decide(decision='hold'), 'does not decide to publish')
+        self.refused(self.decide(decided_by=' '), 'names no deciding authority')
+        self.refused(self.decide(accepts_dispositions_sha256=None), 'does not accept this disposition record')
+        self.refused(self.decide(kind='other'), 'wrong kind')
+
+    def test_qualification_must_have_passed(self):
+        self.qualification['status'] = 'identity-and-operation-checks-passed-not-qualified'
+        self.refused(self.decide(), 'prepublication qualification is')
+
+    def test_remote_must_match_the_plan(self):
+        self.remote['refs']['refs/heads/rc/specification_methodology/3.3.0'] = 'f' * 40
+        self.refused(self.decide(), 'differs from the plan')
+        self.remote['refs'].pop('refs/heads/rc/specification_methodology/3.3.0')
+        self.refused(self.decide(), 'do not cover exactly')
+
+    def test_plan_needs_prepared_objects_and_absent_immutable_tags(self):
+        plan = copy.deepcopy(self.plan)
+        self.plan['refs'][1]['object'] = None
+        self.refused(self.decide(), 'has no prepared local object')
+        self.plan = copy.deepcopy(plan)
+        self.plan['refs'][0]['expected_remote'] = 'f' * 40
+        self.remote['refs'][self.plan['refs'][0]['destination']] = 'f' * 40
+        self.refused(self.decide(), 'must be bound absent')
+        self.plan = copy.deepcopy(plan)
+        self.plan['open_questions'] = ['which carrier']
+        self.refused(self.decide(), 'open questions')
+
+    def test_dispositions_need_lawful_values(self):
+        self.dispositions['claims'][0]['disposition'] = 'proposed'
+        self.refused(self.decide(), 'no lawful disposition')
+
+    def test_cli_final_without_decision_refuses_and_writes_nothing(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            out = Path(scratch) / 'out.json'
+            args = ['final'] + [x for name in ['root', 'native', 'assets', 'installs', 'companions',
+                                               'dispositions', 'qualification', 'plan']
+                                for x in (f'--{name}', scratch)] + ['--out', str(out),
+                                                                     '--expected-remote', scratch]
+            printed = io.StringIO()
+            with contextlib.redirect_stdout(printed):
+                self.assertEqual(cr.main(args), 2)
+            self.assertIn('refused: the final mode needs an explicit --decision input; none was given',
+                          printed.getvalue())
+            self.assertFalse(out.exists())
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)
