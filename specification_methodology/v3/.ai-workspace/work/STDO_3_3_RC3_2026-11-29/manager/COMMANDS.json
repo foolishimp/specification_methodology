@@ -1,0 +1,119 @@
+[
+  {
+    "name": "export-source",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "git -C /Users/jim/src/apps/specification_methodology-3.3 archive 61ed9465dd7ae5658713a50b84593d5c0c5cdc80 specification_methodology/v2 | tar -x -C /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/manager-build/source"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/manager-build",
+    "exit": 0
+  },
+  {
+    "name": "venv",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-m",
+      "venv",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/manager-build/venv"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/manager-build",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "STDO_STORE",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "install-build-dependencies",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/manager-build/venv/bin/python",
+      "-m",
+      "pip",
+      "install",
+      "--no-index",
+      "--no-cache-dir",
+      "--disable-pip-version-check",
+      "--find-links",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO305_DELIVERY/manager/build-wheels",
+      "--require-hashes",
+      "-r",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/manager-build/build-requirements.txt"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/manager-build",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "STDO_STORE",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "wheel",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/manager-build/venv/bin/python",
+      "-m",
+      "pip",
+      "wheel",
+      "--no-build-isolation",
+      "--no-deps",
+      "--no-index",
+      "--no-cache-dir",
+      "--disable-pip-version-check",
+      "--wheel-dir",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/manager-build/dist",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/manager-build/source/specification_methodology/v2"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/manager-build",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "STDO_STORE",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "runtime",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/releases/3.3.0-rc.3/tools/runtime_bundle.py",
+      "--predecessor-dir",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO305_DELIVERY/manager/runtime-preparation-001",
+      "--wheel",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/assets/stdo_toolchain-3.3.0rc3-py3-none-any.whl",
+      "--out",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/runtime/build"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0
+  },
+  {
+    "name": "wheel-content-check",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/bin/check_wheel.py",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/assets/stdo_toolchain-3.3.0rc3-py3-none-any.whl",
+      "/Users/jim/src/apps/specification_methodology-3.3",
+      "61ed9465dd7ae5658713a50b84593d5c0c5cdc80"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0
+  }
+]
