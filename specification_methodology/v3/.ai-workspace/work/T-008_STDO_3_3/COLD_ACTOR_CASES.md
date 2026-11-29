@@ -286,3 +286,47 @@ does not say whether a work result's lines count.
 These are single cold uses by one model family on one small fixture. They
 are evidence of use, not the frame qualification EVALUATION defines. The
 other twelve declarations have no cold use in this form.
+
+## Cases W3 and W3-stale (29 Nov, on rc.3, with a Purpose Context index)
+
+Basis: 3.3.0-rc.3, cut `1ebb9d0dc`, manifest `a6743d98…24f2`. Index
+`stdo-3.3.0-rc.3-sdlc-workflow-v1`, built in package 1L, unassessed, so every
+delivery says `covered: false`; used under the trial "T-008 package 1M
+acceptance trial, 29 Nov 2026". Fixture, packets, query and delivery:
+`specification_methodology-3.3-candidates/rc.3/cases-1m/` and, on the work
+branch, `.ai-workspace/work/STDO_3_3_RC3_2026-11-29/cases-1m/`.
+
+**W3: met.** Same ticket as W2, with the index delivery handed over as the
+first reading. Commits `80b84ef`, `5818e62` in the copy; three tests pass on
+rerun by the Executive. Times from the Worker's own `date +%s` lines:
+
+| Phase | Seconds |
+|---|---:|
+| start to reading finished | 113 |
+| reading finished to first edit | 43 |
+| first edit to tests passing | 27 |
+| tests passing to end (run record, work result on the ticket, commit) | 97 |
+| total | 280 |
+
+Ticket preparation: the scripted index commands took 0.87 s, warm. Writing
+the query by hand was not timed.
+
+Reads, from its READS.txt: the delivery (15,835 bytes), the standards README
+lines 1 to 275 (43,804), the frame page (7,856), the entry frame (13,090) and
+twelve owning sections (24,499). About 105 KB. The first read was the
+delivery. The delivery did not replace any read the frame asks for; it was
+added to them.
+
+**W3-stale: refusal met, by the basis rule, not by the index alone.** The
+packet named a copy of the method root with one line of ACTIVATION changed.
+`bind` refused ("actual selected source differs: ACTIVATION"); no delivery
+existed. The Worker then hashed the root against its manifest, found the one
+file that differs, and refused the activation as `activation_refusal(basis)`
+(`invalid_basis`), recorded on the ticket (`082e6ad`), with no build. 291 s.
+
+Limits. One model family, one fixture, one run each. W2 was not timed, so
+there is no before-and-after time. The stale case changed the method source
+under a fixed manifest, which is a broken basis; it does not show an index
+bound to one release refusing against a later release, and no actor held a
+stale delivery. The index is unassessed; a covered answer in the method's
+sense was not observed.
