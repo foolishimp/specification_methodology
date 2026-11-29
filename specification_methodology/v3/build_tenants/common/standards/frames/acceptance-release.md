@@ -43,7 +43,7 @@ Routes, in bytes:
 16. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5189.
 17. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
 
-Read first: routes 1, 2, 3 and 5; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15221 bytes). Acquire the rest when material.
+Read first: routes 1, 2, 3 and 5; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15353 bytes). Acquire the rest when material.
 
 [Common lines](../README.md#material-manifold).
 

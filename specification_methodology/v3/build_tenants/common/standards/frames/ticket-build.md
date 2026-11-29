@@ -54,7 +54,7 @@ Routes, in bytes, each with what it decides:
 25. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970; what counts as evidence.
 26. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657; who may choose a remedy when the context does not fit.
 
-Read first: routes 1, 2, 3, 4, 5, 6, 7, 8, 9 and 10; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15221 bytes). Acquire the rest when material.
+Read first: routes 1, 2, 3, 4, 5, 6, 7, 8, 9 and 10; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15353 bytes). Acquire the rest when material.
 
 [Common lines](../README.md#material-manifold).
 

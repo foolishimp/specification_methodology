@@ -59,7 +59,7 @@ Routes, in bytes:
 21. [REFERENCE_FRAME, RF-002 Finite attention](../REFERENCE_FRAME.md#rf-002-finite-attention): 686.
 22. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
 
-Read first: the orientation above and the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15221 bytes), and no route. Acquire each route when material.
+Read first: the orientation above and the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15353 bytes), and no route. Acquire each route when material.
 
 [Common lines](../README.md#material-manifold).
 
