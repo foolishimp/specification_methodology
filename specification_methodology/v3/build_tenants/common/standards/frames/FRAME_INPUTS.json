@@ -21,7 +21,7 @@
     {
       "owner": "standards/README.md",
       "anchor": "common-parts-of-every-shipped-declaration",
-      "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+      "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
       "section_sha256": "e97b59219b064730ffc8b225e7c99cbdd508894db9f6d2c959a0cf587933935b"
     }
   ],
@@ -184,7 +184,7 @@
     {
       "owner": "standards/README.md",
       "anchor": "terms",
-      "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+      "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
       "section_sha256": "fe068631b9b4fe37835fb071e0d07435a925d043b35f05cab9145107c28561b9"
     },
     {
@@ -444,8 +444,8 @@
     {
       "id": "bootstrap",
       "path": "standards/frames/bootstrap.md",
-      "bytes": 11630,
-      "sha256": "d703b09ac551940c369ed181b5fd4aede2f90fb48fa79c71609f8f905d777a17",
+      "bytes": 11680,
+      "sha256": "23cdbcddb7f30f5152c7d6058276e9a686c3c3a58769796489be9a3517458344",
       "task": "For an actor entering this method on a task not yet specified: which exact basis and which one product definition govern the next step; which smallest lawful carrier holds the work once it enters execution; whether an admitted contract activates the step; and which owning sections decide the task and any resumption.",
       "qualification_task": "Enter this method for a task not yet specified: say what the method is, bind the exact basis and the one applicable product definition, identify the smallest lawful work carrier when entering execution, say how a reference frame is activated and what the step may and may not do before its contract is admitted, give the core result values, and acquire the deciding owner sections for the task and any resumption.",
       "scope": "The owning sections for the method's canonical statement; the product lineage objects; the product definition's required relations, recursive discovery and the one constitutional surface with its staleness binding; the authority kinds, frame tuple and activation packet; ticket records and carrier selection; the step's intake and admission; context construction with size measurement, acquisition, activation and evaluation; and the core result algebra. Resumption and continuity bind their owners below for acquisition when material.",
@@ -453,7 +453,7 @@
       "orientation": [
         "The method defines the process constitution of a product, and the product's intent, product definition and requirements define its project constitution ([SPEC_METHOD, Canonical statement](../SPEC_METHOD.md#canonical-statement)). Specification is constitutional source: it defines WHAT, design and realisation define HOW, and each product publishes one product definition, a routing overlay that locates its constitution, its WHAT, its build tenants, its work surfaces and its composition with other products ([SPEC_METHOD, Canonical statement](../SPEC_METHOD.md#canonical-statement)). Work proceeds in steps, each the activation of one reference frame, or one declared configuration of frames, on an exact subject ([ACTIVATION §1 The step](../ACTIVATION.md#1-the-step)). A reference frame is the finite attention scope that one evaluation family requires: its basis, material relations, authority, admissible evidence, exclusions, result algebra and the capability envelope of the actor that performs it ([FOUNDATIONS, The frame tuple](../FOUNDATIONS.md#the-frame-tuple)).",
         "First resolve the product definition: product definitions are the `stdo_*.json` files found recursively within the workspace boundary; for the requested product scope exactly one applicable definition is selected, zero or several unresolved definitions fail closed, and a symlinked definition is refused ([PRODUCT_DEFINITION §9 Recursive discovery and explicit composition](../PRODUCT_DEFINITION.md#9-recursive-discovery-and-explicit-composition)). Its `constitution.stdo` names the exact installed release basis with its manifest digest, beside a mutable version-line selector that serves discovery and is not an exact basis ([PRODUCT_DEFINITION §2 Required definition relations](../PRODUCT_DEFINITION.md#2-required-definition-relations); [FOUNDATIONS, Product lineage objects](../FOUNDATIONS.md#product-lineage-objects)). Only that released basis governs: mutable method source may author a future cut and never silently governs a consumer, and a derived surface whose source digests no longer match is stale until it is regenerated or re-accepted ([PRODUCT_DEFINITION §11 One constitutional surface and version boundary](../PRODUCT_DEFINITION.md#11-one-constitutional-surface-and-version-boundary)). The definition's `what` binds the product's current Intent, Product and specification, and its `reference_frame_bases` locate the accepted frame bases for the governed scope ([PRODUCT_DEFINITION §2 Required definition relations](../PRODUCT_DEFINITION.md#2-required-definition-relations)).",
-        "An actor adopts the frames its capacity fits ([REFERENCE_FRAME, RF-002 Finite attention](../REFERENCE_FRAME.md#rf-002-finite-attention)): it reads first the routes each declaration marks and acquires the other routes when the task makes them material, in the senses that the standards' [README, Reference frames](../README.md#reference-frames) gives these terms; the actor or its assigning authority, such as an Executive activating a Worker ([EXECUTIVE_BASELINE §12, Executive activates Worker](../EXECUTIVE_BASELINE.md#2-executive-activates-worker)), selects one frame or a declared configuration of several ([ACTIVATION, Configuration](../ACTIVATION.md#configuration); [ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope), Activation).",
+        "An actor adopts the frames its capacity fits ([REFERENCE_FRAME, RF-002 Finite attention](../REFERENCE_FRAME.md#rf-002-finite-attention)): it reads first the routes each declaration marks and acquires the other routes when the task makes them material, in the senses that the standards' [README, Common parts of every shipped declaration](../README.md#common-parts-of-every-shipped-declaration) gives these terms; the actor or its assigning authority, such as an Executive activating a Worker ([EXECUTIVE_BASELINE §12, Executive activates Worker](../EXECUTIVE_BASELINE.md#2-executive-activates-worker)), selects one frame or a declared configuration of several ([ACTIVATION, Configuration](../ACTIVATION.md#configuration); [ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope), Activation).",
         "Choose the next frame from the accepted frame basis that the product definition locates ([PRODUCT_DEFINITION §7 Collective reference-frame basis](../PRODUCT_DEFINITION.md#7-collective-reference-frame-basis)). The frames shipped with the method are listed with their tasks, sizes and qualification standing in the standards' [README, Frame index](../README.md#frame-index). Where no available frame declares what the evaluation needs, activation returns `out_of_frame` ([ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope), Activation). Acquisition is read-only observation within the inputs the intake permits, and grants no operation ([ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope), Acquisition).",
         "Where the packet names no product scope, the actor returns that missing input before any dependent action instead of choosing a definition ([ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope), Acquisition; [PRODUCT_DEFINITION §9 Recursive discovery and explicit composition](../PRODUCT_DEFINITION.md#9-recursive-discovery-and-explicit-composition)). Entry is itself a step, the activation of this frame on the task ([ACTIVATION §1 The step](../ACTIVATION.md#1-the-step)), so only an admitted contract activates it; where the packet gives none, it executes nothing and returns the missing work authority as `admission_refused` with its cause ([ACTIVATION, Admission](../ACTIVATION.md#admission))."
       ],
@@ -508,9 +508,9 @@
         },
         {
           "owner": "standards/README.md",
-          "anchor": "reference-frames",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
-          "section_sha256": "972fe9de8b992f537200f75aa823965dffc15b26fed6e21ec691e570d062be63"
+          "anchor": "common-parts-of-every-shipped-declaration",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
+          "section_sha256": "e97b59219b064730ffc8b225e7c99cbdd508894db9f6d2c959a0cf587933935b"
         },
         {
           "owner": "standards/EXECUTIVE_BASELINE.md",
@@ -539,8 +539,8 @@
         {
           "owner": "standards/README.md",
           "anchor": "frame-index",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
-          "section_sha256": "9738df5fdc4f1122dae272ff97c3f37dd54622e0563295ba6c2fc06d6553f415"
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
+          "section_sha256": "d2a59f4869d05b19381f65d2bd539322169f3b258ceacabcb0f3274b0657d3e4"
         },
         {
           "owner": "standards/ACTIVATION.md",
@@ -563,73 +563,73 @@
         {
           "owner": "standards/README.md",
           "anchor": "evaluation-family",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "0387b87ad0a5fa8a2720d3c35262d9f05ff7f1976edeb1d8bd12f2777f2e2c35"
         },
         {
           "owner": "standards/README.md",
           "anchor": "subject-and-basis",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "ed446df5df44ef4b27edbb9b3351e7501b7ceb9d5992b6d591a7b985f115d793"
         },
         {
           "owner": "standards/README.md",
           "anchor": "material-manifold",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "f5565bf330805d18cec511f0819b28f74b75385419b02cae943e874c9c7cdb97"
         },
         {
           "owner": "standards/README.md",
           "anchor": "coordinates-and-equality",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "10932d552cdce54859964728077fa23cfc73b6762149fa2e204406b735df87ab"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invariants",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "97cc1e26b30a026e57f6e1465dca474e3be8cc7f47b87df572677632734d1406"
         },
         {
           "owner": "standards/README.md",
           "anchor": "authorities",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "3cede58568cce2723bf6202074acbe4928fe9a35e765fb4ac734116d5d490d30"
         },
         {
           "owner": "standards/README.md",
           "anchor": "evidence",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "3608afa874a059fb0ed08e3e3bc6b54cbfcdf43ac8a359813bdda6824a06b766"
         },
         {
           "owner": "standards/README.md",
           "anchor": "capability-envelope",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "05f5b7db5d057401fea784f07930f1f88045038dbec4f5abe3977c6f26a9ac0f"
         },
         {
           "owner": "standards/README.md",
           "anchor": "boundary-and-exclusions",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "f8fd6ca741cfc6e9699ae8e57a1bb4d2fd99a5eea252583fe1f5b560e2aae1d1"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invalidation-and-recharting",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "f3082e98c17e1bebc3a6962e0abb8e5d0c7ff1fba5defd589a3a2556e05e0272"
         },
         {
           "owner": "standards/README.md",
           "anchor": "qualification",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "c684f863223374a41849c23db1e7609ad2c4dd5813e26e110a5cbbdcb2650d6e"
         },
         {
           "owner": "standards/README.md",
           "anchor": "common-parts-of-every-shipped-declaration",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "e97b59219b064730ffc8b225e7c99cbdd508894db9f6d2c959a0cf587933935b"
         }
       ],
@@ -637,7 +637,7 @@
         "routes_bytes": 267747,
         "read_first_bytes": 0,
         "binds_outside_routes_bytes": 29994,
-        "adopt_alone_bytes": 26851
+        "adopt_alone_bytes": 26901
       },
       "result": {
         "text": "the exact basis and the one applicable product definition bound for the next step, or the refusal that stops entry; the carrier that holds the work; whether the step is activated under an admitted contract, or `admission_refused` with its cause; and the owning sections to acquire for the task and any resumption",
@@ -1018,73 +1018,73 @@
         {
           "owner": "standards/README.md",
           "anchor": "evaluation-family",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "0387b87ad0a5fa8a2720d3c35262d9f05ff7f1976edeb1d8bd12f2777f2e2c35"
         },
         {
           "owner": "standards/README.md",
           "anchor": "subject-and-basis",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "ed446df5df44ef4b27edbb9b3351e7501b7ceb9d5992b6d591a7b985f115d793"
         },
         {
           "owner": "standards/README.md",
           "anchor": "material-manifold",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "f5565bf330805d18cec511f0819b28f74b75385419b02cae943e874c9c7cdb97"
         },
         {
           "owner": "standards/README.md",
           "anchor": "coordinates-and-equality",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "10932d552cdce54859964728077fa23cfc73b6762149fa2e204406b735df87ab"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invariants",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "97cc1e26b30a026e57f6e1465dca474e3be8cc7f47b87df572677632734d1406"
         },
         {
           "owner": "standards/README.md",
           "anchor": "authorities",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "3cede58568cce2723bf6202074acbe4928fe9a35e765fb4ac734116d5d490d30"
         },
         {
           "owner": "standards/README.md",
           "anchor": "evidence",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "3608afa874a059fb0ed08e3e3bc6b54cbfcdf43ac8a359813bdda6824a06b766"
         },
         {
           "owner": "standards/README.md",
           "anchor": "capability-envelope",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "05f5b7db5d057401fea784f07930f1f88045038dbec4f5abe3977c6f26a9ac0f"
         },
         {
           "owner": "standards/README.md",
           "anchor": "boundary-and-exclusions",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "f8fd6ca741cfc6e9699ae8e57a1bb4d2fd99a5eea252583fe1f5b560e2aae1d1"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invalidation-and-recharting",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "f3082e98c17e1bebc3a6962e0abb8e5d0c7ff1fba5defd589a3a2556e05e0272"
         },
         {
           "owner": "standards/README.md",
           "anchor": "qualification",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "c684f863223374a41849c23db1e7609ad2c4dd5813e26e110a5cbbdcb2650d6e"
         },
         {
           "owner": "standards/README.md",
           "anchor": "common-parts-of-every-shipped-declaration",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "e97b59219b064730ffc8b225e7c99cbdd508894db9f6d2c959a0cf587933935b"
         }
       ],
@@ -1469,73 +1469,73 @@
         {
           "owner": "standards/README.md",
           "anchor": "evaluation-family",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "0387b87ad0a5fa8a2720d3c35262d9f05ff7f1976edeb1d8bd12f2777f2e2c35"
         },
         {
           "owner": "standards/README.md",
           "anchor": "subject-and-basis",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "ed446df5df44ef4b27edbb9b3351e7501b7ceb9d5992b6d591a7b985f115d793"
         },
         {
           "owner": "standards/README.md",
           "anchor": "material-manifold",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "f5565bf330805d18cec511f0819b28f74b75385419b02cae943e874c9c7cdb97"
         },
         {
           "owner": "standards/README.md",
           "anchor": "coordinates-and-equality",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "10932d552cdce54859964728077fa23cfc73b6762149fa2e204406b735df87ab"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invariants",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "97cc1e26b30a026e57f6e1465dca474e3be8cc7f47b87df572677632734d1406"
         },
         {
           "owner": "standards/README.md",
           "anchor": "authorities",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "3cede58568cce2723bf6202074acbe4928fe9a35e765fb4ac734116d5d490d30"
         },
         {
           "owner": "standards/README.md",
           "anchor": "evidence",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "3608afa874a059fb0ed08e3e3bc6b54cbfcdf43ac8a359813bdda6824a06b766"
         },
         {
           "owner": "standards/README.md",
           "anchor": "capability-envelope",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "05f5b7db5d057401fea784f07930f1f88045038dbec4f5abe3977c6f26a9ac0f"
         },
         {
           "owner": "standards/README.md",
           "anchor": "boundary-and-exclusions",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "f8fd6ca741cfc6e9699ae8e57a1bb4d2fd99a5eea252583fe1f5b560e2aae1d1"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invalidation-and-recharting",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "f3082e98c17e1bebc3a6962e0abb8e5d0c7ff1fba5defd589a3a2556e05e0272"
         },
         {
           "owner": "standards/README.md",
           "anchor": "qualification",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "c684f863223374a41849c23db1e7609ad2c4dd5813e26e110a5cbbdcb2650d6e"
         },
         {
           "owner": "standards/README.md",
           "anchor": "common-parts-of-every-shipped-declaration",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "e97b59219b064730ffc8b225e7c99cbdd508894db9f6d2c959a0cf587933935b"
         }
       ],
@@ -1757,73 +1757,73 @@
         {
           "owner": "standards/README.md",
           "anchor": "evaluation-family",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "0387b87ad0a5fa8a2720d3c35262d9f05ff7f1976edeb1d8bd12f2777f2e2c35"
         },
         {
           "owner": "standards/README.md",
           "anchor": "subject-and-basis",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "ed446df5df44ef4b27edbb9b3351e7501b7ceb9d5992b6d591a7b985f115d793"
         },
         {
           "owner": "standards/README.md",
           "anchor": "material-manifold",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "f5565bf330805d18cec511f0819b28f74b75385419b02cae943e874c9c7cdb97"
         },
         {
           "owner": "standards/README.md",
           "anchor": "coordinates-and-equality",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "10932d552cdce54859964728077fa23cfc73b6762149fa2e204406b735df87ab"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invariants",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "97cc1e26b30a026e57f6e1465dca474e3be8cc7f47b87df572677632734d1406"
         },
         {
           "owner": "standards/README.md",
           "anchor": "authorities",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "3cede58568cce2723bf6202074acbe4928fe9a35e765fb4ac734116d5d490d30"
         },
         {
           "owner": "standards/README.md",
           "anchor": "evidence",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "3608afa874a059fb0ed08e3e3bc6b54cbfcdf43ac8a359813bdda6824a06b766"
         },
         {
           "owner": "standards/README.md",
           "anchor": "capability-envelope",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "05f5b7db5d057401fea784f07930f1f88045038dbec4f5abe3977c6f26a9ac0f"
         },
         {
           "owner": "standards/README.md",
           "anchor": "boundary-and-exclusions",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "f8fd6ca741cfc6e9699ae8e57a1bb4d2fd99a5eea252583fe1f5b560e2aae1d1"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invalidation-and-recharting",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "f3082e98c17e1bebc3a6962e0abb8e5d0c7ff1fba5defd589a3a2556e05e0272"
         },
         {
           "owner": "standards/README.md",
           "anchor": "qualification",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "c684f863223374a41849c23db1e7609ad2c4dd5813e26e110a5cbbdcb2650d6e"
         },
         {
           "owner": "standards/README.md",
           "anchor": "common-parts-of-every-shipped-declaration",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "e97b59219b064730ffc8b225e7c99cbdd508894db9f6d2c959a0cf587933935b"
         }
       ],
@@ -2159,73 +2159,73 @@
         {
           "owner": "standards/README.md",
           "anchor": "evaluation-family",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "0387b87ad0a5fa8a2720d3c35262d9f05ff7f1976edeb1d8bd12f2777f2e2c35"
         },
         {
           "owner": "standards/README.md",
           "anchor": "subject-and-basis",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "ed446df5df44ef4b27edbb9b3351e7501b7ceb9d5992b6d591a7b985f115d793"
         },
         {
           "owner": "standards/README.md",
           "anchor": "material-manifold",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "f5565bf330805d18cec511f0819b28f74b75385419b02cae943e874c9c7cdb97"
         },
         {
           "owner": "standards/README.md",
           "anchor": "coordinates-and-equality",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "10932d552cdce54859964728077fa23cfc73b6762149fa2e204406b735df87ab"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invariants",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "97cc1e26b30a026e57f6e1465dca474e3be8cc7f47b87df572677632734d1406"
         },
         {
           "owner": "standards/README.md",
           "anchor": "authorities",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "3cede58568cce2723bf6202074acbe4928fe9a35e765fb4ac734116d5d490d30"
         },
         {
           "owner": "standards/README.md",
           "anchor": "evidence",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "3608afa874a059fb0ed08e3e3bc6b54cbfcdf43ac8a359813bdda6824a06b766"
         },
         {
           "owner": "standards/README.md",
           "anchor": "capability-envelope",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "05f5b7db5d057401fea784f07930f1f88045038dbec4f5abe3977c6f26a9ac0f"
         },
         {
           "owner": "standards/README.md",
           "anchor": "boundary-and-exclusions",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "f8fd6ca741cfc6e9699ae8e57a1bb4d2fd99a5eea252583fe1f5b560e2aae1d1"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invalidation-and-recharting",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "f3082e98c17e1bebc3a6962e0abb8e5d0c7ff1fba5defd589a3a2556e05e0272"
         },
         {
           "owner": "standards/README.md",
           "anchor": "qualification",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "c684f863223374a41849c23db1e7609ad2c4dd5813e26e110a5cbbdcb2650d6e"
         },
         {
           "owner": "standards/README.md",
           "anchor": "common-parts-of-every-shipped-declaration",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "e97b59219b064730ffc8b225e7c99cbdd508894db9f6d2c959a0cf587933935b"
         }
       ],
@@ -2505,73 +2505,73 @@
         {
           "owner": "standards/README.md",
           "anchor": "evaluation-family",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "0387b87ad0a5fa8a2720d3c35262d9f05ff7f1976edeb1d8bd12f2777f2e2c35"
         },
         {
           "owner": "standards/README.md",
           "anchor": "subject-and-basis",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "ed446df5df44ef4b27edbb9b3351e7501b7ceb9d5992b6d591a7b985f115d793"
         },
         {
           "owner": "standards/README.md",
           "anchor": "material-manifold",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "f5565bf330805d18cec511f0819b28f74b75385419b02cae943e874c9c7cdb97"
         },
         {
           "owner": "standards/README.md",
           "anchor": "coordinates-and-equality",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "10932d552cdce54859964728077fa23cfc73b6762149fa2e204406b735df87ab"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invariants",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "97cc1e26b30a026e57f6e1465dca474e3be8cc7f47b87df572677632734d1406"
         },
         {
           "owner": "standards/README.md",
           "anchor": "authorities",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "3cede58568cce2723bf6202074acbe4928fe9a35e765fb4ac734116d5d490d30"
         },
         {
           "owner": "standards/README.md",
           "anchor": "evidence",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "3608afa874a059fb0ed08e3e3bc6b54cbfcdf43ac8a359813bdda6824a06b766"
         },
         {
           "owner": "standards/README.md",
           "anchor": "capability-envelope",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "05f5b7db5d057401fea784f07930f1f88045038dbec4f5abe3977c6f26a9ac0f"
         },
         {
           "owner": "standards/README.md",
           "anchor": "boundary-and-exclusions",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "f8fd6ca741cfc6e9699ae8e57a1bb4d2fd99a5eea252583fe1f5b560e2aae1d1"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invalidation-and-recharting",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "f3082e98c17e1bebc3a6962e0abb8e5d0c7ff1fba5defd589a3a2556e05e0272"
         },
         {
           "owner": "standards/README.md",
           "anchor": "qualification",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "c684f863223374a41849c23db1e7609ad2c4dd5813e26e110a5cbbdcb2650d6e"
         },
         {
           "owner": "standards/README.md",
           "anchor": "common-parts-of-every-shipped-declaration",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "e97b59219b064730ffc8b225e7c99cbdd508894db9f6d2c959a0cf587933935b"
         }
       ],
@@ -2847,73 +2847,73 @@
         {
           "owner": "standards/README.md",
           "anchor": "evaluation-family",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "0387b87ad0a5fa8a2720d3c35262d9f05ff7f1976edeb1d8bd12f2777f2e2c35"
         },
         {
           "owner": "standards/README.md",
           "anchor": "subject-and-basis",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "ed446df5df44ef4b27edbb9b3351e7501b7ceb9d5992b6d591a7b985f115d793"
         },
         {
           "owner": "standards/README.md",
           "anchor": "material-manifold",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "f5565bf330805d18cec511f0819b28f74b75385419b02cae943e874c9c7cdb97"
         },
         {
           "owner": "standards/README.md",
           "anchor": "coordinates-and-equality",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "10932d552cdce54859964728077fa23cfc73b6762149fa2e204406b735df87ab"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invariants",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "97cc1e26b30a026e57f6e1465dca474e3be8cc7f47b87df572677632734d1406"
         },
         {
           "owner": "standards/README.md",
           "anchor": "authorities",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "3cede58568cce2723bf6202074acbe4928fe9a35e765fb4ac734116d5d490d30"
         },
         {
           "owner": "standards/README.md",
           "anchor": "evidence",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "3608afa874a059fb0ed08e3e3bc6b54cbfcdf43ac8a359813bdda6824a06b766"
         },
         {
           "owner": "standards/README.md",
           "anchor": "capability-envelope",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "05f5b7db5d057401fea784f07930f1f88045038dbec4f5abe3977c6f26a9ac0f"
         },
         {
           "owner": "standards/README.md",
           "anchor": "boundary-and-exclusions",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "f8fd6ca741cfc6e9699ae8e57a1bb4d2fd99a5eea252583fe1f5b560e2aae1d1"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invalidation-and-recharting",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "f3082e98c17e1bebc3a6962e0abb8e5d0c7ff1fba5defd589a3a2556e05e0272"
         },
         {
           "owner": "standards/README.md",
           "anchor": "qualification",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "c684f863223374a41849c23db1e7609ad2c4dd5813e26e110a5cbbdcb2650d6e"
         },
         {
           "owner": "standards/README.md",
           "anchor": "common-parts-of-every-shipped-declaration",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "e97b59219b064730ffc8b225e7c99cbdd508894db9f6d2c959a0cf587933935b"
         }
       ],
@@ -3220,73 +3220,73 @@
         {
           "owner": "standards/README.md",
           "anchor": "evaluation-family",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "0387b87ad0a5fa8a2720d3c35262d9f05ff7f1976edeb1d8bd12f2777f2e2c35"
         },
         {
           "owner": "standards/README.md",
           "anchor": "subject-and-basis",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "ed446df5df44ef4b27edbb9b3351e7501b7ceb9d5992b6d591a7b985f115d793"
         },
         {
           "owner": "standards/README.md",
           "anchor": "material-manifold",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "f5565bf330805d18cec511f0819b28f74b75385419b02cae943e874c9c7cdb97"
         },
         {
           "owner": "standards/README.md",
           "anchor": "coordinates-and-equality",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "10932d552cdce54859964728077fa23cfc73b6762149fa2e204406b735df87ab"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invariants",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "97cc1e26b30a026e57f6e1465dca474e3be8cc7f47b87df572677632734d1406"
         },
         {
           "owner": "standards/README.md",
           "anchor": "authorities",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "3cede58568cce2723bf6202074acbe4928fe9a35e765fb4ac734116d5d490d30"
         },
         {
           "owner": "standards/README.md",
           "anchor": "evidence",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "3608afa874a059fb0ed08e3e3bc6b54cbfcdf43ac8a359813bdda6824a06b766"
         },
         {
           "owner": "standards/README.md",
           "anchor": "capability-envelope",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "05f5b7db5d057401fea784f07930f1f88045038dbec4f5abe3977c6f26a9ac0f"
         },
         {
           "owner": "standards/README.md",
           "anchor": "boundary-and-exclusions",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "f8fd6ca741cfc6e9699ae8e57a1bb4d2fd99a5eea252583fe1f5b560e2aae1d1"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invalidation-and-recharting",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "f3082e98c17e1bebc3a6962e0abb8e5d0c7ff1fba5defd589a3a2556e05e0272"
         },
         {
           "owner": "standards/README.md",
           "anchor": "qualification",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "c684f863223374a41849c23db1e7609ad2c4dd5813e26e110a5cbbdcb2650d6e"
         },
         {
           "owner": "standards/README.md",
           "anchor": "common-parts-of-every-shipped-declaration",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "e97b59219b064730ffc8b225e7c99cbdd508894db9f6d2c959a0cf587933935b"
         }
       ],
@@ -3659,73 +3659,73 @@
         {
           "owner": "standards/README.md",
           "anchor": "evaluation-family",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "0387b87ad0a5fa8a2720d3c35262d9f05ff7f1976edeb1d8bd12f2777f2e2c35"
         },
         {
           "owner": "standards/README.md",
           "anchor": "subject-and-basis",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "ed446df5df44ef4b27edbb9b3351e7501b7ceb9d5992b6d591a7b985f115d793"
         },
         {
           "owner": "standards/README.md",
           "anchor": "material-manifold",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "f5565bf330805d18cec511f0819b28f74b75385419b02cae943e874c9c7cdb97"
         },
         {
           "owner": "standards/README.md",
           "anchor": "coordinates-and-equality",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "10932d552cdce54859964728077fa23cfc73b6762149fa2e204406b735df87ab"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invariants",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "97cc1e26b30a026e57f6e1465dca474e3be8cc7f47b87df572677632734d1406"
         },
         {
           "owner": "standards/README.md",
           "anchor": "authorities",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "3cede58568cce2723bf6202074acbe4928fe9a35e765fb4ac734116d5d490d30"
         },
         {
           "owner": "standards/README.md",
           "anchor": "evidence",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "3608afa874a059fb0ed08e3e3bc6b54cbfcdf43ac8a359813bdda6824a06b766"
         },
         {
           "owner": "standards/README.md",
           "anchor": "capability-envelope",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "05f5b7db5d057401fea784f07930f1f88045038dbec4f5abe3977c6f26a9ac0f"
         },
         {
           "owner": "standards/README.md",
           "anchor": "boundary-and-exclusions",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "f8fd6ca741cfc6e9699ae8e57a1bb4d2fd99a5eea252583fe1f5b560e2aae1d1"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invalidation-and-recharting",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "f3082e98c17e1bebc3a6962e0abb8e5d0c7ff1fba5defd589a3a2556e05e0272"
         },
         {
           "owner": "standards/README.md",
           "anchor": "qualification",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "c684f863223374a41849c23db1e7609ad2c4dd5813e26e110a5cbbdcb2650d6e"
         },
         {
           "owner": "standards/README.md",
           "anchor": "common-parts-of-every-shipped-declaration",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "e97b59219b064730ffc8b225e7c99cbdd508894db9f6d2c959a0cf587933935b"
         }
       ],
@@ -4030,73 +4030,73 @@
         {
           "owner": "standards/README.md",
           "anchor": "evaluation-family",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "0387b87ad0a5fa8a2720d3c35262d9f05ff7f1976edeb1d8bd12f2777f2e2c35"
         },
         {
           "owner": "standards/README.md",
           "anchor": "subject-and-basis",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "ed446df5df44ef4b27edbb9b3351e7501b7ceb9d5992b6d591a7b985f115d793"
         },
         {
           "owner": "standards/README.md",
           "anchor": "material-manifold",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "f5565bf330805d18cec511f0819b28f74b75385419b02cae943e874c9c7cdb97"
         },
         {
           "owner": "standards/README.md",
           "anchor": "coordinates-and-equality",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "10932d552cdce54859964728077fa23cfc73b6762149fa2e204406b735df87ab"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invariants",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "97cc1e26b30a026e57f6e1465dca474e3be8cc7f47b87df572677632734d1406"
         },
         {
           "owner": "standards/README.md",
           "anchor": "authorities",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "3cede58568cce2723bf6202074acbe4928fe9a35e765fb4ac734116d5d490d30"
         },
         {
           "owner": "standards/README.md",
           "anchor": "evidence",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "3608afa874a059fb0ed08e3e3bc6b54cbfcdf43ac8a359813bdda6824a06b766"
         },
         {
           "owner": "standards/README.md",
           "anchor": "capability-envelope",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "05f5b7db5d057401fea784f07930f1f88045038dbec4f5abe3977c6f26a9ac0f"
         },
         {
           "owner": "standards/README.md",
           "anchor": "boundary-and-exclusions",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "f8fd6ca741cfc6e9699ae8e57a1bb4d2fd99a5eea252583fe1f5b560e2aae1d1"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invalidation-and-recharting",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "f3082e98c17e1bebc3a6962e0abb8e5d0c7ff1fba5defd589a3a2556e05e0272"
         },
         {
           "owner": "standards/README.md",
           "anchor": "qualification",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "c684f863223374a41849c23db1e7609ad2c4dd5813e26e110a5cbbdcb2650d6e"
         },
         {
           "owner": "standards/README.md",
           "anchor": "common-parts-of-every-shipped-declaration",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "e97b59219b064730ffc8b225e7c99cbdd508894db9f6d2c959a0cf587933935b"
         }
       ],
@@ -4424,73 +4424,73 @@
         {
           "owner": "standards/README.md",
           "anchor": "evaluation-family",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "0387b87ad0a5fa8a2720d3c35262d9f05ff7f1976edeb1d8bd12f2777f2e2c35"
         },
         {
           "owner": "standards/README.md",
           "anchor": "subject-and-basis",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "ed446df5df44ef4b27edbb9b3351e7501b7ceb9d5992b6d591a7b985f115d793"
         },
         {
           "owner": "standards/README.md",
           "anchor": "material-manifold",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "f5565bf330805d18cec511f0819b28f74b75385419b02cae943e874c9c7cdb97"
         },
         {
           "owner": "standards/README.md",
           "anchor": "coordinates-and-equality",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "10932d552cdce54859964728077fa23cfc73b6762149fa2e204406b735df87ab"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invariants",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "97cc1e26b30a026e57f6e1465dca474e3be8cc7f47b87df572677632734d1406"
         },
         {
           "owner": "standards/README.md",
           "anchor": "authorities",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "3cede58568cce2723bf6202074acbe4928fe9a35e765fb4ac734116d5d490d30"
         },
         {
           "owner": "standards/README.md",
           "anchor": "evidence",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "3608afa874a059fb0ed08e3e3bc6b54cbfcdf43ac8a359813bdda6824a06b766"
         },
         {
           "owner": "standards/README.md",
           "anchor": "capability-envelope",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "05f5b7db5d057401fea784f07930f1f88045038dbec4f5abe3977c6f26a9ac0f"
         },
         {
           "owner": "standards/README.md",
           "anchor": "boundary-and-exclusions",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "f8fd6ca741cfc6e9699ae8e57a1bb4d2fd99a5eea252583fe1f5b560e2aae1d1"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invalidation-and-recharting",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "f3082e98c17e1bebc3a6962e0abb8e5d0c7ff1fba5defd589a3a2556e05e0272"
         },
         {
           "owner": "standards/README.md",
           "anchor": "qualification",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "c684f863223374a41849c23db1e7609ad2c4dd5813e26e110a5cbbdcb2650d6e"
         },
         {
           "owner": "standards/README.md",
           "anchor": "common-parts-of-every-shipped-declaration",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "e97b59219b064730ffc8b225e7c99cbdd508894db9f6d2c959a0cf587933935b"
         }
       ],
@@ -4775,73 +4775,73 @@
         {
           "owner": "standards/README.md",
           "anchor": "evaluation-family",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "0387b87ad0a5fa8a2720d3c35262d9f05ff7f1976edeb1d8bd12f2777f2e2c35"
         },
         {
           "owner": "standards/README.md",
           "anchor": "subject-and-basis",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "ed446df5df44ef4b27edbb9b3351e7501b7ceb9d5992b6d591a7b985f115d793"
         },
         {
           "owner": "standards/README.md",
           "anchor": "material-manifold",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "f5565bf330805d18cec511f0819b28f74b75385419b02cae943e874c9c7cdb97"
         },
         {
           "owner": "standards/README.md",
           "anchor": "coordinates-and-equality",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "10932d552cdce54859964728077fa23cfc73b6762149fa2e204406b735df87ab"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invariants",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "97cc1e26b30a026e57f6e1465dca474e3be8cc7f47b87df572677632734d1406"
         },
         {
           "owner": "standards/README.md",
           "anchor": "authorities",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "3cede58568cce2723bf6202074acbe4928fe9a35e765fb4ac734116d5d490d30"
         },
         {
           "owner": "standards/README.md",
           "anchor": "evidence",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "3608afa874a059fb0ed08e3e3bc6b54cbfcdf43ac8a359813bdda6824a06b766"
         },
         {
           "owner": "standards/README.md",
           "anchor": "capability-envelope",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "05f5b7db5d057401fea784f07930f1f88045038dbec4f5abe3977c6f26a9ac0f"
         },
         {
           "owner": "standards/README.md",
           "anchor": "boundary-and-exclusions",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "f8fd6ca741cfc6e9699ae8e57a1bb4d2fd99a5eea252583fe1f5b560e2aae1d1"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invalidation-and-recharting",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "f3082e98c17e1bebc3a6962e0abb8e5d0c7ff1fba5defd589a3a2556e05e0272"
         },
         {
           "owner": "standards/README.md",
           "anchor": "qualification",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "c684f863223374a41849c23db1e7609ad2c4dd5813e26e110a5cbbdcb2650d6e"
         },
         {
           "owner": "standards/README.md",
           "anchor": "common-parts-of-every-shipped-declaration",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "e97b59219b064730ffc8b225e7c99cbdd508894db9f6d2c959a0cf587933935b"
         }
       ],
@@ -5113,73 +5113,73 @@
         {
           "owner": "standards/README.md",
           "anchor": "evaluation-family",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "0387b87ad0a5fa8a2720d3c35262d9f05ff7f1976edeb1d8bd12f2777f2e2c35"
         },
         {
           "owner": "standards/README.md",
           "anchor": "subject-and-basis",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "ed446df5df44ef4b27edbb9b3351e7501b7ceb9d5992b6d591a7b985f115d793"
         },
         {
           "owner": "standards/README.md",
           "anchor": "material-manifold",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "f5565bf330805d18cec511f0819b28f74b75385419b02cae943e874c9c7cdb97"
         },
         {
           "owner": "standards/README.md",
           "anchor": "coordinates-and-equality",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "10932d552cdce54859964728077fa23cfc73b6762149fa2e204406b735df87ab"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invariants",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "97cc1e26b30a026e57f6e1465dca474e3be8cc7f47b87df572677632734d1406"
         },
         {
           "owner": "standards/README.md",
           "anchor": "authorities",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "3cede58568cce2723bf6202074acbe4928fe9a35e765fb4ac734116d5d490d30"
         },
         {
           "owner": "standards/README.md",
           "anchor": "evidence",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "3608afa874a059fb0ed08e3e3bc6b54cbfcdf43ac8a359813bdda6824a06b766"
         },
         {
           "owner": "standards/README.md",
           "anchor": "capability-envelope",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "05f5b7db5d057401fea784f07930f1f88045038dbec4f5abe3977c6f26a9ac0f"
         },
         {
           "owner": "standards/README.md",
           "anchor": "boundary-and-exclusions",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "f8fd6ca741cfc6e9699ae8e57a1bb4d2fd99a5eea252583fe1f5b560e2aae1d1"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invalidation-and-recharting",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "f3082e98c17e1bebc3a6962e0abb8e5d0c7ff1fba5defd589a3a2556e05e0272"
         },
         {
           "owner": "standards/README.md",
           "anchor": "qualification",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "c684f863223374a41849c23db1e7609ad2c4dd5813e26e110a5cbbdcb2650d6e"
         },
         {
           "owner": "standards/README.md",
           "anchor": "common-parts-of-every-shipped-declaration",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "e97b59219b064730ffc8b225e7c99cbdd508894db9f6d2c959a0cf587933935b"
         }
       ],
@@ -5453,73 +5453,73 @@
         {
           "owner": "standards/README.md",
           "anchor": "evaluation-family",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "0387b87ad0a5fa8a2720d3c35262d9f05ff7f1976edeb1d8bd12f2777f2e2c35"
         },
         {
           "owner": "standards/README.md",
           "anchor": "subject-and-basis",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "ed446df5df44ef4b27edbb9b3351e7501b7ceb9d5992b6d591a7b985f115d793"
         },
         {
           "owner": "standards/README.md",
           "anchor": "material-manifold",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "f5565bf330805d18cec511f0819b28f74b75385419b02cae943e874c9c7cdb97"
         },
         {
           "owner": "standards/README.md",
           "anchor": "coordinates-and-equality",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "10932d552cdce54859964728077fa23cfc73b6762149fa2e204406b735df87ab"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invariants",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "97cc1e26b30a026e57f6e1465dca474e3be8cc7f47b87df572677632734d1406"
         },
         {
           "owner": "standards/README.md",
           "anchor": "authorities",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "3cede58568cce2723bf6202074acbe4928fe9a35e765fb4ac734116d5d490d30"
         },
         {
           "owner": "standards/README.md",
           "anchor": "evidence",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "3608afa874a059fb0ed08e3e3bc6b54cbfcdf43ac8a359813bdda6824a06b766"
         },
         {
           "owner": "standards/README.md",
           "anchor": "capability-envelope",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "05f5b7db5d057401fea784f07930f1f88045038dbec4f5abe3977c6f26a9ac0f"
         },
         {
           "owner": "standards/README.md",
           "anchor": "boundary-and-exclusions",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "f8fd6ca741cfc6e9699ae8e57a1bb4d2fd99a5eea252583fe1f5b560e2aae1d1"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invalidation-and-recharting",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "f3082e98c17e1bebc3a6962e0abb8e5d0c7ff1fba5defd589a3a2556e05e0272"
         },
         {
           "owner": "standards/README.md",
           "anchor": "qualification",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "c684f863223374a41849c23db1e7609ad2c4dd5813e26e110a5cbbdcb2650d6e"
         },
         {
           "owner": "standards/README.md",
           "anchor": "common-parts-of-every-shipped-declaration",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "e97b59219b064730ffc8b225e7c99cbdd508894db9f6d2c959a0cf587933935b"
         }
       ],
@@ -5761,73 +5761,73 @@
         {
           "owner": "standards/README.md",
           "anchor": "evaluation-family",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "0387b87ad0a5fa8a2720d3c35262d9f05ff7f1976edeb1d8bd12f2777f2e2c35"
         },
         {
           "owner": "standards/README.md",
           "anchor": "subject-and-basis",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "ed446df5df44ef4b27edbb9b3351e7501b7ceb9d5992b6d591a7b985f115d793"
         },
         {
           "owner": "standards/README.md",
           "anchor": "material-manifold",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "f5565bf330805d18cec511f0819b28f74b75385419b02cae943e874c9c7cdb97"
         },
         {
           "owner": "standards/README.md",
           "anchor": "coordinates-and-equality",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "10932d552cdce54859964728077fa23cfc73b6762149fa2e204406b735df87ab"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invariants",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "97cc1e26b30a026e57f6e1465dca474e3be8cc7f47b87df572677632734d1406"
         },
         {
           "owner": "standards/README.md",
           "anchor": "authorities",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "3cede58568cce2723bf6202074acbe4928fe9a35e765fb4ac734116d5d490d30"
         },
         {
           "owner": "standards/README.md",
           "anchor": "evidence",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "3608afa874a059fb0ed08e3e3bc6b54cbfcdf43ac8a359813bdda6824a06b766"
         },
         {
           "owner": "standards/README.md",
           "anchor": "capability-envelope",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "05f5b7db5d057401fea784f07930f1f88045038dbec4f5abe3977c6f26a9ac0f"
         },
         {
           "owner": "standards/README.md",
           "anchor": "boundary-and-exclusions",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "f8fd6ca741cfc6e9699ae8e57a1bb4d2fd99a5eea252583fe1f5b560e2aae1d1"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invalidation-and-recharting",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "f3082e98c17e1bebc3a6962e0abb8e5d0c7ff1fba5defd589a3a2556e05e0272"
         },
         {
           "owner": "standards/README.md",
           "anchor": "qualification",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "c684f863223374a41849c23db1e7609ad2c4dd5813e26e110a5cbbdcb2650d6e"
         },
         {
           "owner": "standards/README.md",
           "anchor": "common-parts-of-every-shipped-declaration",
-          "owner_sha256": "f3c20e3a99b1033628dd7daf7e5460774186b7e58455751829f72d1edb381541",
+          "owner_sha256": "504f95804d0742ca29e34628ed2d9f6e1b2001dbe3b352ac5203ac2fcd4daa98",
           "section_sha256": "e97b59219b064730ffc8b225e7c99cbdd508894db9f6d2c959a0cf587933935b"
         }
       ],

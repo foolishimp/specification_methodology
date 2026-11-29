@@ -771,7 +771,7 @@ class TenantFrames(unittest.TestCase):
                        ('standards/ACTIVATION.md', 'configuration'),
                        ('standards/ACTIVATION.md', 'admission'),
                        ('standards/ACTIVATION.md', '2-context-construction-under-an-envelope'),
-                       ('standards/README.md', 'reference-frames'),
+                       ('standards/README.md', 'common-parts-of-every-shipped-declaration'),
                        ('standards/README.md', 'frame-index'),
                        ('standards/EXECUTIVE_BASELINE.md', '2-executive-activates-worker')):
             self.assertIn(needed, anchors)
