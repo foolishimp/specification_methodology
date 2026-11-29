@@ -1,0 +1,63 @@
+{
+  "kind": "stdo.private-install-evidence/1",
+  "version": "3.3.0-rc.5",
+  "stores": [
+    {
+      "store": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/store1",
+      "manager_environment": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/install-1/manager",
+      "manager_version": "stdo 3.3.0rc5",
+      "runtime_asset": "stdo-manager-runtime-v3.3.0-rc.5-macos-arm64-cp313.zip",
+      "repository": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/cut-only.git",
+      "pin_source": "installed manifest of this store",
+      "environment": "complete replacement (env -i): HOME, PATH, STDO_STORE, TMPDIR",
+      "verify_valid": true,
+      "manifest_sha256": "1b58251d2fee8e23de2472b4778d0716d2f238d4768e1ddc38c7582458b8e0d5",
+      "installed_manifest_sha256": "1b58251d2fee8e23de2472b4778d0716d2f238d4768e1ddc38c7582458b8e0d5",
+      "records": [
+        {
+          "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC5_2026-11-30/install-1/COMMANDS.json",
+          "sha256": "3b86de93248f650ef298876cf993a77a5124eef834788407fb284e6afdef542f"
+        },
+        {
+          "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC5_2026-11-30/install-1/install.stdout",
+          "sha256": "0937dd63f6369a57643e6ccc6ae867975eb0c9aacfa788498082f1a3c0fa2888"
+        },
+        {
+          "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC5_2026-11-30/install-1/verify.stdout",
+          "sha256": "df34458fe661d37b863cb09f807b98a767783fa0fcf5dce6a88e33e5c0c25d78"
+        }
+      ]
+    },
+    {
+      "store": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/store2",
+      "manager_environment": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/install-2/manager",
+      "manager_version": "stdo 3.3.0rc5",
+      "runtime_asset": "stdo-manager-runtime-v3.3.0-rc.5-macos-arm64-cp313.zip",
+      "repository": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/cut-only.git",
+      "pin_source": "manifest asset stdo-v3.3.0-rc.5-manifest.json",
+      "environment": "complete replacement (env -i): HOME, PATH, STDO_STORE, TMPDIR",
+      "verify_valid": true,
+      "manifest_sha256": "1b58251d2fee8e23de2472b4778d0716d2f238d4768e1ddc38c7582458b8e0d5",
+      "installed_manifest_sha256": "1b58251d2fee8e23de2472b4778d0716d2f238d4768e1ddc38c7582458b8e0d5",
+      "records": [
+        {
+          "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC5_2026-11-30/install-2/COMMANDS.json",
+          "sha256": "7a10c2e63338ca751c80944fad3e8bc9b2e44060c2a509dbb44a936c03e804ef"
+        },
+        {
+          "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC5_2026-11-30/install-2/install.stdout",
+          "sha256": "042e7ad661b803dd26c593c943612f3e0a29883920b4a41cfece834212bddd55"
+        },
+        {
+          "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC5_2026-11-30/install-2/verify.stdout",
+          "sha256": "9036b50bc5e56c907ae54759373ba73f5ea22904bc3942f7233e77023ed73c6c"
+        }
+      ]
+    }
+  ],
+  "wrapper": {
+    "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/bin/stdo-private",
+    "sha256": "c5d40e7758710c1d4d660afa6337bb6b091b384e14bd5c61476edba1de898d5c",
+    "store": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/store1"
+  }
+}

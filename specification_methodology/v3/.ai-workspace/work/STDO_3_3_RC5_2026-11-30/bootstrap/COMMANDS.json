@@ -1,0 +1,209 @@
+[
+  {
+    "name": "new-setup-templates",
+    "argv": [
+      "/bin/bash",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/cases/bootstrap-copy.sh",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/cases/bootstrap-new"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/cases",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "new-fill-definition",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "cp -p /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/cases/bootstrap-fill/stdo_default.json ./stdo_default.json && cp -pR /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/cases/bootstrap-fill/specification/. ./specification/ && cp -pR /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/cases/bootstrap-fill/build_tenants /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/cases/bootstrap-fill/.ai-workspace . && find . -type f | LC_ALL=C sort"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/cases/bootstrap-new",
+    "exit": 0
+  },
+  {
+    "name": "existing-setup-templates",
+    "argv": [
+      "/bin/bash",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/cases/bootstrap-copy.sh",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/cases/bootstrap-existing"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/cases",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "existing-fill-definition",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "cp -p /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/cases/bootstrap-fill/stdo_default.json ./stdo_default.json && cp -pR /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/cases/bootstrap-fill/specification/. ./specification/ && cp -pR /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/cases/bootstrap-fill/build_tenants /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/cases/bootstrap-fill/.ai-workspace . && find . -type f | LC_ALL=C sort"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/cases/bootstrap-existing",
+    "exit": 0
+  },
+  {
+    "name": "existing-old-block",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/cases/write_old_block.py",
+      "/Users/jim/src/apps/specification_methodology-3.1-rc3/.ai-workspace/work/STDO_3_1_RC3_2026-11-18/assets/stdo_toolchain-3.1.0rc3-py3-none-any.whl",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/cases/bootstrap-existing"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/cases/bootstrap-existing",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "new-agent-files-absent",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "test ! -e AGENTS.md && test ! -e CLAUDE.md && echo AGENTS.md and CLAUDE.md absent"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/cases/bootstrap-new",
+    "exit": 0
+  },
+  {
+    "name": "new-sync",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/bin/stdo-private",
+      "sync",
+      "--definition",
+      "stdo_default.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/cases/bootstrap-new",
+    "exit": 0
+  },
+  {
+    "name": "new-status-verify",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/bin/stdo-private",
+      "status",
+      "--definition",
+      "stdo_default.json",
+      "--verify"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/cases/bootstrap-new",
+    "exit": 0
+  },
+  {
+    "name": "new-bootstrap-dry-run",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/bin/stdo-private",
+      "bootstrap",
+      "--definition",
+      "stdo_default.json",
+      "--dry-run"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/cases/bootstrap-new",
+    "exit": 0
+  },
+  {
+    "name": "new-bootstrap",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/bin/stdo-private",
+      "bootstrap",
+      "--definition",
+      "stdo_default.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/cases/bootstrap-new",
+    "exit": 0
+  },
+  {
+    "name": "new-compare",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/cases/compare_bootstrap.py",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/cases/bootstrap-new",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/store1/releases/v3.3.0-rc.5/standards/templates"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/cases/bootstrap-new",
+    "exit": 0
+  },
+  {
+    "name": "existing-sha-before",
+    "argv": [
+      "shasum",
+      "-a",
+      "256",
+      "AGENTS.md",
+      "CLAUDE.md"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/cases/bootstrap-existing",
+    "exit": 0
+  },
+  {
+    "name": "existing-bootstrap-dry-run",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/bin/stdo-private",
+      "bootstrap",
+      "--definition",
+      "stdo_default.json",
+      "--dry-run"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/cases/bootstrap-existing",
+    "exit": 0
+  },
+  {
+    "name": "existing-sha-after-dry-run",
+    "argv": [
+      "shasum",
+      "-a",
+      "256",
+      "AGENTS.md",
+      "CLAUDE.md"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/cases/bootstrap-existing",
+    "exit": 0
+  },
+  {
+    "name": "existing-bootstrap",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/bin/stdo-private",
+      "bootstrap",
+      "--definition",
+      "stdo_default.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/cases/bootstrap-existing",
+    "exit": 0
+  },
+  {
+    "name": "existing-compare",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/cases/compare_bootstrap.py",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/cases/bootstrap-existing",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/store1/releases/v3.3.0-rc.5/standards/templates",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/cases/bootstrap-existing/OWNER_PREFIX.txt"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/cases/bootstrap-existing",
+    "exit": 0
+  }
+]

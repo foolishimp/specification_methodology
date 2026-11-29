@@ -1,0 +1,138 @@
+{
+  "kind": "stdo.final-mode-dry-run/1",
+  "standing": "Scratch demonstration of tools/cohort_record.py final of 3.3.0-rc.5, with dummy inputs. Every dummy input names itself DUMMY and grants no publication authority; the dummy plan drops the open questions of REF_PLAN.json without answering them; the passing dummy qualification lists the seven records the real qualification record checked as its qualified files and names the real disposition record in dispositions_record. The output lies in scratch only; no final cohort asset exists in the rc.5 output directory or in this repository.",
+  "follows": {
+    "record": {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC4_2026-11-29/final-mode/DRY_RUN.json",
+      "sha256": "9df92c1cc864666d3f59e09c2807552f32a350f2dd9b71cc9abbf95e9e5df8eb"
+    },
+    "note": "the same eleven runs as the dry run of 3.3.0-rc.4, on the rc.5 tool and records"
+  },
+  "scratch": "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1n-e/final-dry-run",
+  "generators": [
+    {
+      "path": "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1n-e/make_dummies.py",
+      "sha256": "5f8e30dd1cdfba75211803cf9d8020adc152d8f8f37c250190ef4aad83b3b3a0"
+    },
+    {
+      "path": "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1n-e/dry_run.py",
+      "sha256": "fea9a517fb7cdfda93fd09483c2380d044445a96f24eeeefc4668ed170dbeb33"
+    }
+  ],
+  "dummy_inputs": [
+    {
+      "path": "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1n-e/final-dry-run/decision-dummy-no-files.json",
+      "sha256": "8a62bdaf1d6cf1f4b34e1d2e8da7e5ee5a8b241d82720599c10a8d879b8bb7cf"
+    },
+    {
+      "path": "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1n-e/final-dry-run/decision-dummy-other-dispositions.json",
+      "sha256": "61385a88ad6e88025405c1a1fe4892fe10906239abec8cbc01f9141551922622"
+    },
+    {
+      "path": "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1n-e/final-dry-run/decision-dummy-real-qualification.json",
+      "sha256": "fd22684acd632ee47404609537be865d27a6df89697c637ebfa9bb417788ab72"
+    },
+    {
+      "path": "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1n-e/final-dry-run/decision-dummy-wrong-acceptance.json",
+      "sha256": "61efd02e8bd3d8c22188d781b235a15a18da670121e2294146ff9596a34d8851"
+    },
+    {
+      "path": "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1n-e/final-dry-run/decision-dummy.json",
+      "sha256": "30d9b4f2616bd661cadbb0e8817cfdc1a0cb5c1cec4b071a03434066aa3f0e51"
+    },
+    {
+      "path": "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1n-e/final-dry-run/plan-without-selector.json",
+      "sha256": "dca4c8119dd75d02ce3f329b1c72878305b45f7a99061c4dab0d1125b72487ee"
+    },
+    {
+      "path": "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1n-e/final-dry-run/plan.json",
+      "sha256": "66f81341733fb37ed694bdff0de220bda05cd0750b5380ba4b975afc731c7c51"
+    },
+    {
+      "path": "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1n-e/final-dry-run/qualification-dummy-passed-no-files.json",
+      "sha256": "1d7d20987b4ddc73b0928ad4011d0a4d0af9132fcb6253b1c94c83ea150bf177"
+    },
+    {
+      "path": "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1n-e/final-dry-run/qualification-dummy-passed-other-dispositions.json",
+      "sha256": "7b320fc041667e89ee82c4bc07582f846c0a00659b7cb69ca67f2c387d3cad83"
+    },
+    {
+      "path": "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1n-e/final-dry-run/qualification-dummy-passed.json",
+      "sha256": "9767fd8233ae55b39dd63e8f6247046f6036664c1339a29fee72da5db5a8aa63"
+    },
+    {
+      "path": "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1n-e/final-dry-run/remote.json",
+      "sha256": "e6892fc4e599dcca17f72233ab119f24ba14c279553a46abe4da254eec5a4716"
+    }
+  ],
+  "dummy_objects": {
+    "clone": "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1n-e/final-dry-run/clone.git",
+    "refs/tags/specification_methodology/v3.3.0": "1a18d5a6c49826e32e31e2821c795015f13475f4",
+    "note": "annotated selector object and two branches made in a scratch clone of the cut-only repository"
+  },
+  "other_dispositions_sha256": {
+    "value": "efed329a58ee56f8cc407903a69e5a0ff3a3ee495020feb75af76cd2e3d59747",
+    "note": "the digest of the 3.3.0-rc.4 disposition record, /Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC4_2026-11-29/PREDECESSOR_DISPOSITIONS.json, named by qualification-dummy-passed-other-dispositions.json"
+  },
+  "scratch_output": {
+    "path": "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1n-e/final-dry-run/cohort-release-v3.3.0-rc.5.json",
+    "sha256": "a4420189a5b8e625e493876febfa4f4967443ec82fd3431724127e63e6840267"
+  },
+  "runs": [
+    {
+      "name": "refuse-real-records-no-decision",
+      "exit": 2,
+      "stdout": "refused: the final mode needs an explicit --decision input; none was given"
+    },
+    {
+      "name": "dry-clone",
+      "exit": 0,
+      "stdout": ""
+    },
+    {
+      "name": "dry-selector-tag",
+      "exit": 0,
+      "stdout": ""
+    },
+    {
+      "name": "dry-branches",
+      "exit": 0,
+      "stdout": "refs/heads/rc/specification_methodology/3.3.0 5700064b02299e323649c66f4787ca1d4e705024 commit\nrefs/heads/release/specification_methodology/3.3.0 5700064b02299e323649c66f4787ca1d4e705024 commit\nrefs/tags/specification_methodology/v3.3.0 1a18d5a6c49826e32e31e2821c795015f13475f4 tag\nrefs/tags/specification_methodology/v3.3.0-rc.5 3357e0f20d675f37336ec8e7273204ce86bbf564 tag"
+    },
+    {
+      "name": "dry-run-final",
+      "exit": 0,
+      "stdout": "{\"mode\": \"final\", \"out\": \"/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1n-e/final-dry-run/cohort-release-v3.3.0-rc.5.json\", \"sha256\": \"a4420189a5b8e625e493876febfa4f4967443ec82fd3431724127e63e6840267\", \"bytes\": 81129, \"products\": 1, \"companions_not_shipped\": 2, \"assets_bound\": 4, \"dispositions\": 88, \"refs\": 4}"
+    },
+    {
+      "name": "refuse-wrong-acceptance",
+      "exit": 2,
+      "stdout": "refused: the disposition record still awaits acceptance, and the publication decision does not accept that exact record by digest"
+    },
+    {
+      "name": "refuse-real-qualification",
+      "exit": 2,
+      "stdout": "refused: prepublication qualification is 'identity-and-operation-checks-passed-not-qualified', not 'qualified-for-declared-prepublication-claims'"
+    },
+    {
+      "name": "refuse-real-plan",
+      "exit": 2,
+      "stdout": "refused: refs/tags/specification_methodology/v3.3.0 has no prepared local object"
+    },
+    {
+      "name": "refuse-plan-without-selector",
+      "exit": 2,
+      "stdout": "refused: ref plan omits the version-line selector refs/tags/specification_methodology/v3.3.0, which RELEASE section 3 requires: an RC publication advances its selector"
+    },
+    {
+      "name": "refuse-qualification-without-files",
+      "exit": 2,
+      "stdout": "refused: qualification record names no qualified files"
+    },
+    {
+      "name": "refuse-qualification-other-dispositions",
+      "exit": 2,
+      "stdout": "refused: qualification identifies disposition record efed329a58ee56f8cc407903a69e5a0ff3a3ee495020feb75af76cd2e3d59747, not the given record 44505a4f4bc3b2a6fef60cb41ba95a683cf0a8a0ba5a9d3fb5371d532a7e1f68"
+    }
+  ]
+}

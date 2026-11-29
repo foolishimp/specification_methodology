@@ -1,0 +1,33 @@
+{
+  "kind": "stdo.expected-public-assets/1",
+  "version": "3.3.0-rc.5",
+  "standing": "draft; the cohort record is bound by name only until the final mode writes it",
+  "assets": [
+    {
+      "name": "stdo-v3.3.0-rc.5-manifest.json",
+      "bytes": 15915,
+      "sha256": "1b58251d2fee8e23de2472b4778d0716d2f238d4768e1ddc38c7582458b8e0d5"
+    },
+    {
+      "name": "stdo_toolchain-3.3.0rc5-py3-none-any.whl",
+      "bytes": 61616,
+      "sha256": "07ea41fe8037cfac1a7be7afc24cc44064213a1d1b54c2fd1f69461768292c6d"
+    },
+    {
+      "name": "stdo-manager-constraints-v3.3.0-rc.5-python313.txt",
+      "bytes": 354,
+      "sha256": "2051b5374e86548a1e85d3cee1c58d43c1c223c7071551ea3e65fa068cd49255"
+    },
+    {
+      "name": "stdo-manager-runtime-v3.3.0-rc.5-macos-arm64-cp313.zip",
+      "bytes": 3000326,
+      "sha256": "6bbcac0c646e25d7be30acbec5a7fc75875b588743874f3cd1e8e5ac3ce6fa62"
+    },
+    {
+      "name": "cohort-release-v3.3.0-rc.5.json",
+      "bytes": null,
+      "sha256": null,
+      "bound_by": "tools/cohort_record.py final, after the Product owner's publication decision"
+    }
+  ]
+}

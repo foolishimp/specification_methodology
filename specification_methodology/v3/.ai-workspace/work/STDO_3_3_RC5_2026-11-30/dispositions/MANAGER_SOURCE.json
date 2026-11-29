@@ -1,0 +1,75 @@
+{
+  "predecessor": {
+    "commit": "be3d42211130b960d325b0415529405dcc76a375",
+    "tree": "24308ec764eac734b1aa59c512521be93e2bccbf",
+    "sha256": "0525d7a01935eb8b5099776ab518728d9e05821c761c222dd3396b3b9fc94cf3",
+    "sha256_scope": "SHA-256 of `git ls-tree -r <commit>:specification_methodology/v2`, which lists every blob id"
+  },
+  "successor": {
+    "commit": "bb49960bfd66bd46a27012e12cd1ba826af8c1a6",
+    "tree": "ae73379c36f504499753ac70344d2a668e7d6293",
+    "sha256": "583cea0123f54a7f3c1e684572731ade2575e2f7a8abfa97f97b44c246f23618",
+    "sha256_scope": "SHA-256 of `git ls-tree -r <commit>:specification_methodology/v2`, which lists every blob id"
+  },
+  "successor_assets": [
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/assets/stdo_toolchain-3.3.0rc5-py3-none-any.whl",
+      "sha256": "07ea41fe8037cfac1a7be7afc24cc44064213a1d1b54c2fd1f69461768292c6d"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/assets/stdo-manager-constraints-v3.3.0-rc.5-python313.txt",
+      "sha256": "2051b5374e86548a1e85d3cee1c58d43c1c223c7071551ea3e65fa068cd49255"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/assets/stdo-manager-runtime-v3.3.0-rc.5-macos-arm64-cp313.zip",
+      "sha256": "6bbcac0c646e25d7be30acbec5a7fc75875b588743874f3cd1e8e5ac3ce6fa62"
+    }
+  ],
+  "difference": {
+    "files": [
+      "specification_methodology/v2/pyproject.toml",
+      "specification_methodology/v2/src/stdo_toolchain/__init__.py",
+      "specification_methodology/v2/src/stdo_toolchain/constants.py",
+      "specification_methodology/v2/tests/test_repository_dogfood.py",
+      "specification_methodology/v2/tests/test_toolchain.py"
+    ],
+    "changed_lines": [
+      "-version = \"3.1.0rc3\"",
+      "+version = \"3.3.0rc5\"",
+      "-__version__ = \"3.1.0rc3\"",
+      "+__version__ = \"3.3.0rc5\"",
+      "-4. Load the Product Definition's declared bootstrap entrypoint, then exact owning standards as needed.",
+      "+4. Load the Product Definition's declared bootstrap entrypoint, then exact owning standards as needed; when your packet names the frame to adopt on an exact basis its assigning authority verified, adopt that frame instead of the entrypoint.",
+      "+            # AGENTS.md and CLAUDE.md here carry the block written before item 4 changed.",
+      "-                [\"unchanged\", \"unchanged\"],",
+      "+                [\"updated\", \"updated\"],",
+      "-        repository = Path(__file__).resolve().parents[1]",
+      "+        # The v3 native cut ships these templates; `stdo bootstrap` writes BOOTSTRAP_TEXT.",
+      "+        templates = (",
+      "+            Path(__file__).resolve().parents[2]",
+      "+            / \"v3/build_tenants/common/standards/templates\"",
+      "+        )",
+      "-            actual = (",
+      "-                repository / \"specification/standards/templates\" / name",
+      "-            ).read_text(encoding=\"utf-8\")",
+      "+            actual = (templates / name).read_text(encoding=\"utf-8\")"
+    ],
+    "wheel_content_check": {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC5_2026-11-30/manager/wheel-content-check.stdout",
+      "sha256": "9408d26ff59fdf92db68228dc96d80a62c496e0982761e1c88cf0554749f8cff"
+    },
+    "runtime": {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC5_2026-11-30/manager/runtime.stdout",
+      "sha256": "87cea47eb7de8183a2a2adbf695507b37f911bb728d04c268b0658e2ea47a304",
+      "third_party_wheels_conserved": 20
+    },
+    "manager_tests": {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC5_2026-11-30/manager-tests/COMMANDS.json",
+      "sha256": "44aadf01f531d05bb2816ae193bc6e5c36fb5215eb707aca5b8e64cffd160573"
+    },
+    "bootstrap_demonstration": {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC5_2026-11-30/bootstrap/COMMANDS.json",
+      "sha256": "cb91d3a84c82f8467cca4057517af455b4bab113faf0d9665a757290d5026bea"
+    }
+  }
+}

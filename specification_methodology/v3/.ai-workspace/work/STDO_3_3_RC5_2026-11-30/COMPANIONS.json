@@ -1,0 +1,92 @@
+{
+  "purpose_context": {
+    "procedure": "purpose_context/scripts/package_release.py, as the 3.1.0-rc.3 cohort ran it; then rebuild_release_indexes.py --check",
+    "outcome": [
+      "package_release.py refused: source release version differs (the source public manifest names release 3.1.0-rc.3)",
+      "rebuild_release_indexes.py --check refused: no authoring/release-targets/3.3.0-rc.2.json",
+      "diagnostic only, on a scratch copy with the 3.1.0-rc.3 indexes as predecessors and no amendments: refused at the first ground not conserved, FOUNDATIONS.md lines 732-789 of 3.1.0"
+    ],
+    "records": [
+      {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC2_2026-11-29/companions/purpose-context-source-manifest.stdout",
+        "sha256": "1433813408309281ca987d0ef0635597b9fb4784e6c08c71a8996b2c5d880fd3"
+      },
+      {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC2_2026-11-29/companions/purpose-context-release.stdout",
+        "sha256": "b538773035f2c50cf909cd2ab65f5d7519a336901d94f13d0f1d8c79c375bb11"
+      },
+      {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC2_2026-11-29/companions/purpose-context-package.stderr",
+        "sha256": "b4c4d3c0c9799e09b333307f99e380e8f5f9a21dab753d876d948151efe69bc2"
+      },
+      {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC2_2026-11-29/companions/purpose-context-index-rebuild-check.stderr",
+        "sha256": "7e9853a8a942e6aac9ca8d4c0709690f332033c24a04ccc4d5bd164a7e62cfd3"
+      },
+      {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC2_2026-11-29/companions/purpose-context-index-rebuild-diagnostic.stderr",
+        "sha256": "23f91e8472341c7566ca25517fe59e394fedb63fa9faa6eea2f8f26ec480b320"
+      },
+      {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC2_2026-11-29/companions/diagnostic-release-target-3.3.0-rc.2.json",
+        "sha256": "cba4759976c5475e8917fe009da8c1d7d0dc8368d4624d824ccee59da24348a5"
+      }
+    ],
+    "carried_from": {
+      "record": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC2_2026-11-29/COMPANIONS.json",
+      "sha256": "f5334b0efe2a451198097d18db9aee7498313630d81bd7365231adef6205de4e",
+      "rerun": false,
+      "via": {
+        "record": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC4_2026-11-29/COMPANIONS.json",
+        "sha256": "7118f934d5cfc5e17cb3e320a782d1fd7158a38751ea14eee1b77253c7d31c83"
+      }
+    },
+    "validity": {
+      "source_tree_at_rc2_records": "2af058a8e2591e1c5d3074d316b5e7917a34702c",
+      "source_tree_at_rc3_freeze": "2af058a8e2591e1c5d3074d316b5e7917a34702c",
+      "source_tree_at_rc4_freeze": "6474f7c46e330df485bdea5cdcf8ae2a157e29d2",
+      "unchanged": false,
+      "changed_by": [
+        "42c0cdd9a0af9328f281343ff4c19dc2a3cc9fc5 context(stdo): 3.3.0-rc.3 release target and the two indexes on that cut"
+      ],
+      "note": "The source changed after the 3.3.0-rc.3 freeze: it now holds a release target and two indexes for 3.3.0-rc.3, and its public manifest names release 3.3.0-rc.3 bound to the 3.3.0-rc.3 native manifest. Those bind the 3.3.0-rc.3 native cut, not this one, and no release target or index for 3.3.0-rc.4 or 3.3.0-rc.5 exists, so no Purpose Context distribution binds this cut. The 3.3.0-rc.2 refusal records are carried as the evidence that packaging needs a target and indexes for the selected native release; they are not rerun on the changed source, and their specific reasons (a public manifest naming 3.1.0-rc.3, no 3.3.0-rc.2 target) describe the source as it stood then. The source tree is unchanged since the 3.3.0-rc.4 freeze.",
+      "source_tree_at_rc5_freeze": "6474f7c46e330df485bdea5cdcf8ae2a157e29d2",
+      "unchanged_since_rc4_freeze": true
+    }
+  },
+  "stdo_skills": {
+    "procedure": "stdo_skills/scripts/package.py in release mode against the installed 3.3.0-rc.2 method root, with the Purpose Context source as its distribution, as the 3.1.0-rc.3 cohort ran it",
+    "outcome": [
+      "package.py refused: Selected Purpose Context distribution does not match the native release",
+      "the Skills guides README.md, GETTING_STARTED.md, RELEASE.md and scripts/INSTALLATION.md name the 3.1.0-rc.3 release, its index ids and its Product archive"
+    ],
+    "records": [
+      {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC2_2026-11-29/companions/skills-package.stderr",
+        "sha256": "712fbe7b53113cd498ba5fcfc8ea4284c8ff7c7a88f337e054d3ee1c6a85cf6a"
+      },
+      {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC2_2026-11-29/companions/skills-guides-release-strings.stdout",
+        "sha256": "aa742c5783fb7b998109b13fb79c35a28029d3e82de35f7e2a8911e60261c945"
+      }
+    ],
+    "carried_from": {
+      "record": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC2_2026-11-29/COMPANIONS.json",
+      "sha256": "f5334b0efe2a451198097d18db9aee7498313630d81bd7365231adef6205de4e",
+      "rerun": false,
+      "via": {
+        "record": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC4_2026-11-29/COMPANIONS.json",
+        "sha256": "7118f934d5cfc5e17cb3e320a782d1fd7158a38751ea14eee1b77253c7d31c83"
+      }
+    },
+    "validity": {
+      "source_tree_at_rc2_records": "4314f3922f3f7192563a3b841edca14c7dbcf6f9",
+      "source_tree_at_rc3_freeze": "4314f3922f3f7192563a3b841edca14c7dbcf6f9",
+      "source_tree_at_rc4_freeze": "4314f3922f3f7192563a3b841edca14c7dbcf6f9",
+      "unchanged": true,
+      "note": "The refusal turns on this companion source and on a Purpose Context distribution of the same native release, which is not packaged for this cut; the source tree is unchanged since the 3.3.0-rc.2 records.",
+      "source_tree_at_rc5_freeze": "4314f3922f3f7192563a3b841edca14c7dbcf6f9",
+      "unchanged_since_rc4_freeze": true
+    }
+  }
+}
