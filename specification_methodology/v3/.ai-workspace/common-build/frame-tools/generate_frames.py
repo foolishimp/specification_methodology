@@ -116,14 +116,42 @@ Routes with rows. A rows route whose family table has no row that cites a
 section of the frame renders as a plain route to its section; the manifest
 still records its `rows` (an empty list) and the table's row total.
 
+Common routes. The manifest's `"common_routes"` lists the routes every
+declaration carries: each names `owner`, `anchor` and `variable`, and each
+is acquired when material. They are written once, into the README common
+parts under the Material Manifold heading, numbered there, with their sizes
+and variables, and recorded once under the manifest's `common_routes` with
+their digests and sizes. A frame's route set is its own routes, in page
+order, followed by every common route (`resolved_routes`): its sizes, its
+named rows, its nesting, the sections its links may name and its result
+links are all taken over that set. A page lists its own routes only. An own
+route to a common route's section is refused: the page would repeat a
+common route instead of pointing to it. An own route nested in a common
+route says `within common route N`. A common route may not name the README.
+
+Variables. A route may carry `"variable"`: one line naming the decision the
+route's owning section supplies, printed after its size. Within one frame
+either every own route carries one or none does; every common route carries
+one. A frame whose routes carry variables heads its list `Routes, in bytes,
+each with what it decides:`.
+
+Adoption. Each frame's `size` records `adopt_alone_bytes`: the bytes of the
+common parts, of the page and of the lines its read-first routes cover, each
+line once. The manifest's `"adoption_pairs"` lists pairs `{first, second}`;
+for each, the generator records each frame's bytes alone and the bytes that
+adopting one adds while the other is held: its page and those of its
+read-first lines the held frame did not already cover. The frame index
+prints each frame's bytes alone and one sentence per pair.
+
 Frame index. Each frame may carry `"qualification"`, its qualification
 standing as a short text, and `"qualification_task"`, the task text a
 qualification case presents, which the page does not print. When
 standards/README.md holds the two marker lines INDEX_START and INDEX_END,
 the generator writes between them the frame index: one row per frame in
 manifest order, with the frame's link, its task, its read-first bytes, its
-total bytes (the routes and the bound sections that no route carries) and
-its qualification standing. Every frame then needs a qualification. The
+total bytes (the routes and the bound sections that no route carries), its
+bytes to adopt alone and its qualification standing, then the sentence of
+each adoption pair. Every frame then needs a qualification. The
 rewritten README is the member that orientation and part links to it are
 recorded against, so regeneration stays byte-identical; README is then one
 of the generated files.
@@ -479,16 +507,118 @@ def common_applies(record: dict, common: dict, part: str) -> bool:
     return True
 
 
+ROUTES_HEAD = 'Routes, in bytes:'
+VARIABLE_ROUTES_HEAD = 'Routes, in bytes, each with what it decides:'
+COMMON_ROUTES_HEAD = ('Common routes of every declaration, in bytes, each acquired when material and shown with '
+                      'what it decides:')
+
+
+def variable_text(text) -> bool:
+    return isinstance(text, str) and bool(text.strip()) and '\n' not in text
+
+
+def route_line(n: int, target: str, r: dict, within=None) -> str:
+    """One numbered route: its link, size, enclosing route, named rows and variable."""
+    line = f'{n}. {target}: {r["bytes"]}'
+    if within:
+        line += f', within {within}'
+    if r.get('rows', {}).get('rows'):
+        line += f'; {name_rows(r["rows"]["rows"], r["rows"]["total"])}'
+    if r.get('variable'):
+        line += f'; {r["variable"].rstrip().rstrip(".")}'
+    return line + '.'
+
+
 def route_lines(routes, members, within) -> list:
-    lines = ['Routes, in bytes:', '']
+    head = VARIABLE_ROUTES_HEAD if routes and all(r.get('variable') for r in routes) else ROUTES_HEAD
+    lines = [head, '']
     for n, r in enumerate(routes, 1):
-        line = f'{n}. {link(members[r["owner"]], r["anchor"])}: {r["bytes"]}'
-        if within.get(n):
-            line += f', within route {within[n]}'
-        if r.get('rows', {}).get('rows'):
-            line += f'; {name_rows(r["rows"]["rows"], r["rows"]["total"])}'
-        lines.append(line + '.')
+        lines.append(route_line(n, link(members[r['owner']], r['anchor']), r, within.get(n)))
     return lines + ['']
+
+
+def resolved_routes(frame: dict, common_routes) -> list:
+    """A frame's route set: its own routes, in page order, then every common route."""
+    return list(frame.get('routes') or []) + list(common_routes or [])
+
+
+def overlap_refusal(owner, lines, anchor, others, what):
+    """Refuse a route that repeats, or overlaps without nesting, one of `others` [(key, lines, anchor)]."""
+    for key, other, other_anchor in others:
+        if other_anchor == anchor:
+            raise Refusal(owner, lines.start + 1, f'{what} "{anchor}" repeats {key}')
+        nested = (other.start <= lines.start and lines.stop <= other.stop
+                  or lines.start <= other.start and other.stop <= lines.stop)
+        if lines.start < other.stop and other.start < lines.stop and not nested:
+            raise Refusal(owner, lines.start + 1, f'{what} "{anchor}" overlaps {key} "{other_anchor}"')
+
+
+def enclosing(lines, candidates):
+    """The label of the smallest candidate (order, label, lines) other than `lines` itself that encloses it,
+    or None; of two of one size the lower order wins."""
+    found = [(c.stop - c.start, order, label) for order, label, c in candidates
+             if c is not lines and c.start <= lines.start and lines.stop <= c.stop]
+    return min(found)[2] if found else None
+
+
+def common_route_records(inputs_path, items, member):
+    """(records, spans): the common routes with their digests and sizes, and {owner: [(label, lines, anchor)]}."""
+    if items is None:
+        return [], {}
+    if not isinstance(items, list) or not all(isinstance(i, dict) for i in items):
+        raise Refusal(str(inputs_path), None, 'common_routes must be a list of routes')
+    records, spans = [], {}
+    for k, item in enumerate(items, 1):
+        owner, anchor = item.get('owner'), item.get('anchor')
+        if not owner or not anchor:
+            raise Refusal(str(inputs_path), None, f'common route {k} names an owner and an anchor')
+        if owner == README_RELATIVE.as_posix():
+            raise Refusal(str(inputs_path), None, f'common route {k} names the README')
+        if not variable_text(item.get('variable')):
+            raise Refusal(str(inputs_path), None, f'common route "{anchor}" needs a variable of one line')
+        if item.get('acquire', 'when_material') != 'when_material' or item.get('rows'):
+            raise Refusal(str(inputs_path), None, f'common route "{anchor}" is acquired when material and names no rows')
+        try:
+            lines, fields = section_record(member(owner), anchor)
+        except Refusal as refusal:
+            raise Refusal(refusal.member, refusal.line, f'common route: {refusal.reason}')
+        overlap_refusal(owner, lines, anchor, spans.get(owner, []), 'common route')
+        spans.setdefault(owner, []).append((f'common route {k}', lines, anchor))
+        records.append({'owner': owner, 'anchor': anchor, 'acquire': 'when_material',
+                        'variable': item['variable'], **fields})
+    return records, spans
+
+
+def common_route_markdown(records, spans, members) -> list:
+    """The README lines of the common routes, numbered, each within the smallest common route enclosing it."""
+    if not records:
+        return []
+    lines = [COMMON_ROUTES_HEAD, '']
+    for k, r in enumerate(records, 1):
+        candidates = [(int(label.rsplit(' ', 1)[1]), label, other) for label, other, _ in spans[r['owner']]]
+        own = next(other for order, _, other in candidates if order == k)
+        within = enclosing(own, candidates)
+        target = f'[{link_text(members[r["owner"]], r["anchor"])}]({readme_path(r["owner"])}#{r["anchor"]})'
+        lines.append(route_line(k, target, r, within and within.replace('common route', 'route')))
+    return lines
+
+
+def readme_path(owner: str) -> str:
+    """The destination of `owner` from the README."""
+    return posixpath.relpath(posixpath.normpath(owner), README_RELATIVE.parent.as_posix())
+
+
+def common_routes_view(root: Path, inputs_path: Path, index: dict):
+    """(records, README lines) of the manifest's common routes, read from the owners under `root`."""
+    members = {}
+
+    def member(owner):
+        if owner not in members:
+            members[owner] = load_member(root, owner)
+        return members[owner]
+
+    records, spans = common_route_records(inputs_path, index.get('common_routes'), member)
+    return records, common_route_markdown(records, spans, members)
 
 
 def common_clause(common_bytes) -> str:
@@ -574,6 +704,24 @@ def render(record: dict, members: dict, common: dict, within: dict, preamble=Non
 def line_bytes(members: dict, lines_by_owner: dict) -> int:
     """The bytes of a set of lines per owner, each line counted once."""
     return sum(len(members[owner].lines[i]) for owner, lines in lines_by_owner.items() for i in lines)
+
+
+def added_bytes(fid, held, first_by_frame, page_bytes, members) -> int:
+    """The bytes adopting `fid` adds while `held` is adopted: its page and its read-first lines `held`
+    did not already cover; the common parts are already held."""
+    extra = {owner: set(lines) - first_by_frame[held].get(owner, set())
+             for owner, lines in first_by_frame[fid].items()}
+    return page_bytes[fid] + line_bytes(members, extra)
+
+
+def adoption_pair(a, b, first_by_frame, page_bytes, adopt_bytes, members, inputs_path) -> dict:
+    """The recorded costs of one adoption pair: each frame alone, and each added to the other."""
+    for fid in (a, b):
+        if fid not in first_by_frame:
+            raise Refusal(str(inputs_path), None, f'adoption pair names no declared frame "{fid}"')
+    return {'first': a, 'second': b, 'first_alone': adopt_bytes[a], 'second_alone': adopt_bytes[b],
+            'second_after_first': added_bytes(b, a, first_by_frame, page_bytes, members),
+            'first_after_second': added_bytes(a, b, first_by_frame, page_bytes, members)}
 
 
 def malformed(inputs_path, fid, what):
@@ -665,14 +813,17 @@ def check_common(inputs_path, common):
             raise Refusal(str(inputs_path), None, f'common part "{part}" must list items with distinct keys and text')
 
 
-def common_block(common) -> bytes:
+def common_block(common, routes=()) -> bytes:
     """The common parts as written between the README's common markers: one `####` heading per part
-    that has items, in the order of the twelve parts, with the items as a list."""
+    that has items, in the order of the twelve parts, with the items as a list; the Material Manifold
+    part ends with `routes`, the lines of the common routes."""
     lines = []
     for key, heading in PARTS:
         items = common.get(key) or []
-        if items:
-            lines += [f'#### {heading}', ''] + [f'- {i["text"]}' for i in items] + ['']
+        extra = list(routes) if key == 'material_manifold' else []
+        if items or extra:
+            lines += [f'#### {heading}', ''] + [f'- {i["text"]}' for i in items] + ([''] if items else [])
+            lines += extra + ([''] if extra else [])
     return '\n'.join(lines[:-1]).encode('utf-8') + b'\n' if lines else b''
 
 
@@ -689,9 +840,10 @@ def between_markers(data: bytes, start: bytes, end: bytes, content, what: str):
     return b''.join(lines[:starts[0] + 1]) + content() + b''.join(lines[ends[0]:])
 
 
-def with_common(data: bytes, common):
-    """README bytes with the common parts written between their markers; None when it has neither marker."""
-    return between_markers(data, COMMON_START, COMMON_END, lambda: common_block(common), 'the common parts')
+def with_common(data: bytes, common, routes=()):
+    """README bytes with the common parts, and the lines `routes` of the common routes, written between
+    their markers; None when it has neither marker."""
+    return between_markers(data, COMMON_START, COMMON_END, lambda: common_block(common, routes), 'the common parts')
 
 
 def readme_targets(inputs_path, text, what='common'):
@@ -710,10 +862,19 @@ def readme_targets(inputs_path, text, what='common'):
     return targets
 
 
-def index_table(frames) -> bytes:
-    """The frame index rows, in manifest order, from manifest frame entries."""
-    lines = ['| Frame | Task | Read first (bytes) | Total (bytes) | Qualification |',
-             '|---|---|---|---|---|']
+def pair_sentence(pair: dict, paths: dict) -> str:
+    """The frame-index sentence of one adoption pair."""
+    a, b = pair['first'], pair['second']
+    return (f'Adopting [{a}]({paths[a]}) alone reads {pair["first_alone"]} bytes and [{b}]({paths[b]}) alone '
+            f'{pair["second_alone"]}; holding {a}, adopting {b} adds {pair["second_after_first"]} bytes, and '
+            f'holding {b}, adopting {a} adds {pair["first_after_second"]}.')
+
+
+def index_table(frames, pairs=()) -> bytes:
+    """The frame index rows, in manifest order, from manifest frame entries, then one sentence per adoption pair."""
+    lines = ['| Frame | Task | Read first (bytes) | Total (bytes) | Adopt alone (bytes) | Qualification |',
+             '|---|---|---|---|---|---|']
+    paths = {}
     for f in frames:
         if not isinstance(f.get('qualification'), str) or not f['qualification'].strip():
             raise Refusal(README_RELATIVE.as_posix(), None,
@@ -721,49 +882,61 @@ def index_table(frames) -> bytes:
         size = f['size']
         total = size['routes_bytes'] + size['binds_outside_routes_bytes']
         target = posixpath.relpath(f['path'], README_RELATIVE.parent.as_posix())
+        paths[f['id']] = target
         cells = [f'[{f["id"]}]({target})', f['task'], str(size['read_first_bytes']), str(total),
-                 f['qualification']]
+                 str(size['adopt_alone_bytes']), f['qualification']]
         lines.append('| ' + ' | '.join(c.replace('|', '\\|') for c in cells) + ' |')
+    for pair in pairs or []:
+        lines += ['', pair_sentence(pair, paths)]
     return ('\n'.join(lines) + '\n').encode('utf-8')
 
 
-def with_index(data: bytes, frames):
+def with_index(data: bytes, frames, pairs=()):
     """README bytes with the frame index written between its markers; None when it has neither marker."""
-    return between_markers(data, INDEX_START, INDEX_END, lambda: index_table(frames), 'the frame index')
+    return between_markers(data, INDEX_START, INDEX_END, lambda: index_table(frames, pairs), 'the frame index')
 
 
 def manifest_common(inputs_path: Path):
+    """(common, index): the manifest's checked common parts and the whole manifest."""
     try:
         index = json.loads(inputs_path.read_bytes().decode('utf-8'))
     except (OSError, ValueError) as exc:
         raise Refusal(str(inputs_path), None, f'frame inputs unreadable: {exc}')
     common = index.get('common', {})
     check_common(inputs_path, common)
-    return common
+    return common, index
 
 
 def build(root: Path, inputs_path: Path):
     """Return {path: bytes} for every declaration, the manifest and, when it carries the
     common or index markers, standards/README.md; or raise Refusal."""
     readme = root / README_RELATIVE
-    common = manifest_common(inputs_path)
+    common, index = manifest_common(inputs_path)
+    routes = common_routes_view(root, inputs_path, index)[1]
+    if routes and not common:
+        raise Refusal(str(inputs_path), None, 'the common routes need the common parts')
     if not readme.is_file():
         if common:
             raise Refusal(README_RELATIVE.as_posix(), None, 'the common parts need standards/README.md')
         return build_frames(root, inputs_path, {})
-    written = with_common(readme.read_bytes(), common)
+    written = with_common(readme.read_bytes(), common, routes)
     if written is None and common:
         raise Refusal(README_RELATIVE.as_posix(), None, 'the common parts need the common marker lines')
     generated = written is not None
     written = written if generated else readme.read_bytes()
+
+    def indexed_by(outputs):
+        manifest = json.loads(outputs[inputs_path])
+        return with_index(written, manifest['frames'], manifest.get('adoption_pairs'))
+
     outputs = build_frames(root, inputs_path, {README_RELATIVE.as_posix(): written})
-    indexed = with_index(written, json.loads(outputs[inputs_path])['frames'])
+    indexed = indexed_by(outputs)
     if indexed is not None:
         generated = True
         if indexed != written:
             written = indexed
             outputs = build_frames(root, inputs_path, {README_RELATIVE.as_posix(): written})
-            if with_index(written, json.loads(outputs[inputs_path])['frames']) != written:
+            if indexed_by(outputs) != written:
                 raise Refusal(README_RELATIVE.as_posix(), None,
                               'the frame index changes the sizes it reports; a route or bind into it is refused')
     if generated:
@@ -816,6 +989,16 @@ def build_frames(root: Path, inputs_path: Path, overrides: dict):
                         del fields['bytes']
                         common_links.append({'owner': owner, 'anchor': anchor, **fields})
     invariant_keys = {i['key'] for i in common.get('invariants') or []}
+    common_records, common_spans = common_route_records(inputs_path, index.get('common_routes'), member)
+    if common_records and not common:
+        raise Refusal(str(inputs_path), None, 'the common routes need the common parts')
+    common_keys = {(r['owner'], r['anchor']): f'common route {k}' for k, r in enumerate(common_records, 1)}
+    pairs_in = index.get('adoption_pairs')
+    if pairs_in is not None and (not isinstance(pairs_in, list) or not all(
+            isinstance(p, dict) and isinstance(p.get('first'), str) and isinstance(p.get('second'), str)
+            and p['first'] != p['second'] for p in pairs_in)):
+        raise Refusal(str(inputs_path), None, 'adoption_pairs must list pairs of two distinct frames')
+    first_by_frame, page_bytes, adopt_bytes = {}, {}, {}
     preamble_links = []
     for owner, anchor in link_targets(inputs_path, 'preamble', [preamble], 'preamble')[0] if preamble else []:
         try:
@@ -834,12 +1017,18 @@ def build_frames(root: Path, inputs_path: Path, overrides: dict):
         seen_ids.add(fid)
         if not frame.get('routes'):
             raise Refusal(str(inputs_path), None, f'frame "{fid}" has no routes')
+        # The frame's route set is its own routes and every common route (resolved_routes).
         anchors_by_owner = {}
-        for route in frame['routes']:
+        for route in resolved_routes(frame, common_records):
             if not (route.get('rows') or {}).get('mode'):
                 anchors_by_owner.setdefault(Path(route['owner']).name, set()).add(route['anchor'])
+        if (any('variable' in r for r in frame['routes'])
+                and not all(variable_text(r.get('variable')) for r in frame['routes'])):
+            raise malformed(inputs_path, fid, 'either every route carries a variable of one line or none does')
         routes_out, spans, within = [], {}, {}
         route_lines, first_lines = {}, {}
+        for owner, owner_spans in common_spans.items():
+            route_lines.setdefault(owner, set()).update(*(lines for _, lines, _ in owner_spans))
         for n, route in enumerate(frame['routes'], 1):
             owner, anchor = route.get('owner'), route.get('anchor')
             if not owner or not anchor:
@@ -848,19 +1037,20 @@ def build_frames(root: Path, inputs_path: Path, overrides: dict):
                 raise malformed(inputs_path, fid, f'route "{anchor}" needs "acquire": one of {", ".join(ACQUIRE)}')
             m = member(owner)
             lines, fields = section_record(m, anchor)
-            for _, other, other_anchor in spans.get(owner, []):
-                if other_anchor == anchor:
-                    raise Refusal(owner, lines.start + 1, f'frame "{fid}": route "{anchor}" is repeated')
-                nested = (other.start <= lines.start and lines.stop <= other.stop
-                          or lines.start <= other.start and other.stop <= lines.stop)
-                if lines.start < other.stop and other.start < lines.stop and not nested:
-                    raise Refusal(owner, lines.start + 1,
-                                  f'frame "{fid}": route "{anchor}" overlaps route "{other_anchor}"')
-            spans.setdefault(owner, []).append((n, lines, anchor))
+            if (owner, anchor) in common_keys:
+                raise Refusal(owner, lines.start + 1, f'frame "{fid}": route "{anchor}" repeats '
+                                                      f'{common_keys[(owner, anchor)]}; a page lists only its own routes')
+            try:
+                overlap_refusal(owner, lines, anchor, spans.get(owner, []) + common_spans.get(owner, []), 'route')
+            except Refusal as refusal:
+                raise Refusal(refusal.member, refusal.line, f'frame "{fid}": {refusal.reason}')
+            spans.setdefault(owner, []).append((f'route {n}', lines, anchor))
             route_lines.setdefault(owner, set()).update(lines)
             if route['acquire'] == 'read_first':
                 first_lines.setdefault(owner, set()).update(lines)
             entry = {'owner': owner, 'anchor': anchor, 'acquire': route['acquire']}
+            if 'variable' in route:
+                entry['variable'] = route['variable']
             mode = (route.get('rows') or {}).get('mode')
             if mode == 'frame-anchors':
                 rows, total = select_rows(m, lines.start, lines.stop, owner, anchors_by_owner)
@@ -869,12 +1059,14 @@ def build_frames(root: Path, inputs_path: Path, overrides: dict):
                 raise malformed(inputs_path, fid, f'unknown rows mode "{mode}"')
             entry.update(fields)
             routes_out.append(entry)
-        for owner_spans in spans.values():
-            for n, lines, _ in owner_spans:
-                enclosing = [(o.stop - o.start, other_n) for other_n, o, _ in owner_spans
-                             if other_n != n and o.start <= lines.start and lines.stop <= o.stop]
-                if enclosing:
-                    within[n] = min(enclosing)[1]
+        for owner, owner_spans in spans.items():
+            candidates = [(int(label.rsplit(' ', 1)[1]), label, other) for label, other, _ in owner_spans]
+            candidates += [(len(frame['routes']) + int(label.rsplit(' ', 1)[1]), label, other)
+                           for label, other, _ in common_spans.get(owner, [])]
+            for label, lines, _ in owner_spans:
+                found = enclosing(lines, candidates)
+                if found:
+                    within[int(label.rsplit(' ', 1)[1])] = found
         routes_bytes = line_bytes(members, route_lines)
         read_first_bytes = line_bytes(members, first_lines)
         binds_out, bind_lines = None, {}
@@ -913,7 +1105,7 @@ def build_frames(root: Path, inputs_path: Path, overrides: dict):
         if (not isinstance(result, dict) or not isinstance(result.get('text'), str) or not result['text'].strip()
                 or not isinstance(result.get('links'), list) or not result['links']):
             raise malformed(inputs_path, fid, 'result needs text and a non-empty list of links')
-        carried = {(r['owner'], r['anchor']) for r in routes_out}
+        carried = {(r['owner'], r['anchor']) for r in resolved_routes({'routes': routes_out}, common_records)}
         carried |= {(b['owner'], b['anchor']) for b in binds_out or [] if b.get('owner')}
         result_links = []
         for x in result['links']:
@@ -1019,6 +1211,8 @@ def build_frames(root: Path, inputs_path: Path, overrides: dict):
             record['parts'] = parts
         data = render(record, members, common, within, preamble, common_bytes)
         outputs[root / record['path']] = data
+        first_by_frame[fid], page_bytes[fid] = first_lines, len(data)
+        adopt_bytes[fid] = (common_bytes or 0) + len(data) + read_first_bytes
         entry = {'id': fid, 'path': record['path'], 'bytes': len(data), 'sha256': digest(data),
                  'task': record['task']}
         if qualification_task is not None:
@@ -1035,7 +1229,7 @@ def build_frames(root: Path, inputs_path: Path, overrides: dict):
             entry['parts'] = parts
         if part_links:
             entry['part_links'] = part_links
-        entry['size'] = record['size']
+        entry['size'] = {**record['size'], 'adopt_alone_bytes': adopt_bytes[fid]}
         entry['result'] = record['result']
         if binds_out is not None:
             entry['binds'] = binds_out
@@ -1053,15 +1247,20 @@ def build_frames(root: Path, inputs_path: Path, overrides: dict):
     if common:
         manifest['common_bytes'] = common_bytes
         manifest['common_links'] = common_links
+    if 'common_routes' in index:
+        manifest['common_routes'] = common_records
+    if pairs_in is not None:
+        manifest['adoption_pairs'] = [adoption_pair(p['first'], p['second'], first_by_frame, page_bytes,
+                                                    adopt_bytes, members, inputs_path) for p in pairs_in]
     manifest['frames'] = frames_out
     outputs[inputs_path] = (json.dumps(manifest, indent=2, ensure_ascii=False) + '\n').encode('utf-8')
     return outputs
 
 
-def linked_sections(frame: dict):
-    """{label: section_sha256} for every section a manifest frame links."""
+def linked_sections(frame: dict, common_routes=()):
+    """{label: section_sha256} for every section a manifest frame links, its common routes included."""
     out = {}
-    for r in frame.get('routes', []):
+    for r in resolved_routes(frame, common_routes):
         out[f'{Path(r["owner"]).name}#{r["anchor"]}'] = r.get('section_sha256')
     for b in frame.get('binds') or []:
         if b.get('owner'):
@@ -1082,9 +1281,9 @@ def report_section_drift(root: Path, inputs_path: Path, outputs: dict):
         after = json.loads(outputs[inputs_path].decode('utf-8'))
     except (OSError, ValueError, KeyError):
         return
-    for kind in ('preamble', 'common'):
-        old = {(x.get('owner'), x.get('anchor')): x.get('section_sha256') for x in before.get(f'{kind}_links') or []}
-        for x in after.get(f'{kind}_links') or []:
+    for kind, key in (('preamble', 'preamble_links'), ('common', 'common_links'), ('common route', 'common_routes')):
+        old = {(x.get('owner'), x.get('anchor')): x.get('section_sha256') for x in before.get(key) or []}
+        for x in after.get(key) or []:
             if old.get((x['owner'], x['anchor'])) != x['section_sha256']:
                 print(f'section-drift: {kind} {Path(x["owner"]).name}#{x["anchor"]}')
     old = {f.get('id'): f for f in before.get('frames', [])}
@@ -1092,8 +1291,9 @@ def report_section_drift(root: Path, inputs_path: Path, outputs: dict):
         prior = old.get(frame['id'])
         if not prior or frame.get('sha256') == prior.get('sha256') and frame == prior:
             continue
-        old_sections = linked_sections(prior)
-        changed = [label for label, value in linked_sections(frame).items() if old_sections.get(label) != value]
+        old_sections = linked_sections(prior, before.get('common_routes'))
+        changed = [label for label, value in linked_sections(frame, after.get('common_routes')).items()
+                   if old_sections.get(label) != value]
         if changed:
             for c in changed:
                 print(f'section-drift: {frame["id"]} {c}')

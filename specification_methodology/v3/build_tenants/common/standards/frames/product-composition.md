@@ -27,28 +27,15 @@ Routes, in bytes:
 1. [PRODUCT_DEFINITION §9 Recursive discovery and explicit composition](../PRODUCT_DEFINITION.md#9-recursive-discovery-and-explicit-composition): 12778.
 2. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39786.
 3. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3419, within route 2.
-4. [ACTIVATION, Intake](../ACTIVATION.md#intake): 1967.
-5. [ACTIVATION, Admission](../ACTIVATION.md#admission): 2354.
-6. [ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope): 15715.
-7. [ACTIVATION, Construction steps](../ACTIVATION.md#construction-steps): 5244, within route 6.
-8. [ACTIVATION, Acquisition](../ACTIVATION.md#acquisition): 2814, within route 6.
-9. [ACTIVATION, Standalone scope](../ACTIVATION.md#standalone-scope): 541, within route 6.
-10. [ACTIVATION, Admission and activation](../ACTIVATION.md#admission-and-activation): 3106.
-11. [REFERENCE_FRAME, RF-005 Exact basis and coordinates](../REFERENCE_FRAME.md#rf-005-exact-basis-and-coordinates): 833.
-12. [PRODUCT_DEFINITION §2 Required definition relations](../PRODUCT_DEFINITION.md#2-required-definition-relations): 2044.
-13. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3569.
-14. [PRODUCT_DEFINITION §7 Collective reference-frame basis](../PRODUCT_DEFINITION.md#7-collective-reference-frame-basis): 5266.
-15. [FOUNDATIONS, Assertions and observation](../FOUNDATIONS.md#assertions-and-observation): 5942.
-16. [FOUNDATIONS, Parallel derivation and mutual assurance](../FOUNDATIONS.md#parallel-derivation-and-mutual-assurance): 3281.
-17. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970.
-18. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5189.
-19. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
-20. [REFERENCE_FRAME, RF-017 Proportional compression](../REFERENCE_FRAME.md#rf-017-proportional-compression): 592.
-21. [PRODUCT_DEFINITION §11 One constitutional surface and version boundary](../PRODUCT_DEFINITION.md#11-one-constitutional-surface-and-version-boundary): 3462.
-22. [REFERENCE_FRAME, RF-011 Topology mutation and recharting](../REFERENCE_FRAME.md#rf-011-topology-mutation-and-recharting): 453.
-23. [EVALUATION, Frame qualification](../EVALUATION.md#frame-qualification): 3006.
+4. [ACTIVATION, Admission](../ACTIVATION.md#admission): 2354.
+5. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3569.
+6. [FOUNDATIONS, Assertions and observation](../FOUNDATIONS.md#assertions-and-observation): 5942.
+7. [FOUNDATIONS, Parallel derivation and mutual assurance](../FOUNDATIONS.md#parallel-derivation-and-mutual-assurance): 3281.
+8. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970.
+9. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5189.
+10. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
 
-Read first: routes 1 and 3; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (11217 bytes). Acquire the rest when material.
+Read first: routes 1 and 3; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (13356 bytes). Acquire the rest when material.
 
 [Common lines](../README.md#material-manifold).
 

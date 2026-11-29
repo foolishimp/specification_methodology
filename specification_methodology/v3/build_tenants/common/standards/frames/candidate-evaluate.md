@@ -39,24 +39,11 @@ Routes, in bytes:
 10. [FOUNDATIONS, Parallel derivation and mutual assurance](../FOUNDATIONS.md#parallel-derivation-and-mutual-assurance): 3281.
 11. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39786.
 12. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3419, within route 11.
-13. [ACTIVATION, Intake](../ACTIVATION.md#intake): 1967.
-14. [ACTIVATION, Admission](../ACTIVATION.md#admission): 2354.
-15. [ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope): 15715.
-16. [ACTIVATION, Construction steps](../ACTIVATION.md#construction-steps): 5244, within route 15.
-17. [ACTIVATION, Acquisition](../ACTIVATION.md#acquisition): 2814, within route 15.
-18. [ACTIVATION, Standalone scope](../ACTIVATION.md#standalone-scope): 541, within route 15.
-19. [ACTIVATION, Admission and activation](../ACTIVATION.md#admission-and-activation): 3106.
-20. [REFERENCE_FRAME, RF-005 Exact basis and coordinates](../REFERENCE_FRAME.md#rf-005-exact-basis-and-coordinates): 833.
-21. [PRODUCT_DEFINITION §2 Required definition relations](../PRODUCT_DEFINITION.md#2-required-definition-relations): 2044.
-22. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3569.
-23. [PRODUCT_DEFINITION §7 Collective reference-frame basis](../PRODUCT_DEFINITION.md#7-collective-reference-frame-basis): 5266.
-24. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
-25. [REFERENCE_FRAME, RF-017 Proportional compression](../REFERENCE_FRAME.md#rf-017-proportional-compression): 592.
-26. [PRODUCT_DEFINITION §11 One constitutional surface and version boundary](../PRODUCT_DEFINITION.md#11-one-constitutional-surface-and-version-boundary): 3462.
-27. [REFERENCE_FRAME, RF-011 Topology mutation and recharting](../REFERENCE_FRAME.md#rf-011-topology-mutation-and-recharting): 453.
-28. [EVALUATION, Frame qualification](../EVALUATION.md#frame-qualification): 3006.
+13. [ACTIVATION, Admission](../ACTIVATION.md#admission): 2354.
+14. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3569.
+15. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
 
-Read first: routes 1, 2, 3, 4, 5 and 12; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (11217 bytes). Acquire the rest when material.
+Read first: routes 1, 2, 3, 4, 5 and 12; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (13356 bytes). Acquire the rest when material.
 
 [Common lines](../README.md#material-manifold).
 

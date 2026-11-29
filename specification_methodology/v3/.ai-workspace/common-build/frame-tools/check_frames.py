@@ -4,12 +4,18 @@
 Reads standards/frames/FRAME_INPUTS.json and the pages under standards/frames/
 and reports every failure as `fail: <where>: <reason>`. It fails when:
 
-- a route, bind, result link, orientation link, part link or common-part
-  link does not resolve to an existing member under standards/ and one
-  heading anchor in it (a bind's `span_until` included);
+- a route, common route, bind, result link, orientation link, part link or
+  common-part link does not resolve to an existing member under standards/
+  and one heading anchor in it (a bind's `span_until` included);
 - a recorded member digest, section digest, section size, named family-table
-  rows or frame size total differs from what the owner gives now; the totals
-  count each line once, so a route nested in another route counts once;
+  rows or frame size total differs from what the owner gives now; a frame's
+  totals and named rows are taken over its route set, its own routes and the
+  common routes, and count each line once, so a route nested in another
+  route counts once;
+- an own route repeats a common route;
+- a frame's recorded bytes to adopt alone differ from the common parts, its
+  page and its read-first lines, or an adoption pair's recorded bytes
+  differ from its two pages and their read-first lines, each line once;
 - a page lacks any of the twelve parts of REFERENCE_FRAME §13, Minimal frame
   declaration, as `##` headings in that order, or one of the parts
   Authorities, Evidence, Capability Envelope, Boundary And Exclusions and
@@ -27,10 +33,10 @@ and reports every failure as `fail: <where>: <reason>`. It fails when:
   no heading of that file;
 - standards/README.md lacks the frame index markers, or the index between
   them differs from the rows the manifest gives (a frame, its task, its
-  sizes or its qualification standing);
+  sizes or its qualification standing) and its adoption-pair sentences;
 - standards/README.md lacks the common-part markers, the common parts
-  between them differ from the manifest's `common` block, or the recorded
-  size of the common parts differs from the README;
+  between them differ from the manifest's `common` block and common routes,
+  or the recorded size of the common parts differs from the README;
 - a bind binds the section that a common Invariants line names first (its
   owner and anchor) without naming that line in `common`, or names a line
   whose first section it does not bind: an Invariants line applies to a
@@ -193,13 +199,24 @@ def common_failures(root: Path, inputs_path: Path, manifest: dict, checker):
             fields = dict(got[1])
             del fields['bytes']
             checker.compare(f'preamble link {x["owner"]}#{x["anchor"]}', x, fields)
+    try:
+        records, route_lines = gf.common_routes_view(root, inputs_path, manifest)
+    except gf.Refusal as refusal:
+        return out + [f'fail: common routes: {refusal}'], targets
+    recorded_routes = manifest.get('common_routes') or []
+    if len(recorded_routes) != len(records):
+        out.append(f'fail: common routes: {len(recorded_routes)} recorded, {len(records)} resolved')
+    for k, (x, fields) in enumerate(zip(recorded_routes, records), 1):
+        checker.compare(f'common route {k}', x, {key: fields[key] for key in ('owner_sha256', 'section_sha256', 'bytes')})
     if not common:
+        if records:
+            out.append('fail: common routes: they need the common parts')
         return out, targets
     if not readme.is_file():
         return [f'fail: {where}: the common parts need the README'], targets
     data = readme.read_bytes()
     try:
-        expected = gf.with_common(data, common)
+        expected = gf.with_common(data, common, route_lines)
     except gf.Refusal as refusal:
         return [f'fail: {where}: {refusal.reason}'], targets
     if expected is None:
@@ -286,14 +303,22 @@ class Checker:
             if recorded.get(key) != value:
                 self.fail(where, f'recorded {key} {recorded.get(key)!r} differs from {source}: {value!r}')
 
-    def frame(self, entry: dict, common=None, targets=None, bound=None):
+    def frame(self, entry: dict, common=None, targets=None, bound=None, common_routes=()):
+        """Check one manifest frame over its route set: its own routes and the common routes."""
         fid = entry.get('id', '?')
         common, targets = common or {}, targets or {}
         route_lines, first_lines, bind_lines = {}, {}, {}
         anchors_by_owner = {}
-        for r in entry.get('routes', []):
+        for r in gf.resolved_routes(entry, common_routes):
             if 'rows' not in r:
                 anchors_by_owner.setdefault(Path(r['owner']).name, set()).add(r['anchor'])
+        own = {(r.get('owner'), r.get('anchor')) for r in entry.get('routes', [])}
+        for k, r in enumerate(common_routes, 1):
+            if (r.get('owner'), r.get('anchor')) in own:
+                self.fail(f'{fid} routes', f'an own route repeats common route {k}')
+            got = self.section(f'{fid} common route {k}', r.get('owner', ''), r.get('anchor', ''))
+            if got is not None:
+                route_lines.setdefault(r['owner'], set()).update(got[0])
         for n, r in enumerate(entry.get('routes', []), 1):
             where = f'{fid} route {n}'
             got = self.section(where, r.get('owner', ''), r.get('anchor', ''))
@@ -378,6 +403,7 @@ class Checker:
                     fields = dict(got[1])
                     del fields['bytes']
                     self.compare(where, x, fields)
+        return first_lines
 
     def page_links(self, page: Path, data: bytes):
         count = 0
@@ -404,14 +430,14 @@ class Checker:
         return count
 
 
-def index_failures(root: Path, frames):
-    """Failures of the frame index in standards/README.md against the manifest's frames."""
+def index_failures(root: Path, frames, pairs=()):
+    """Failures of the frame index in standards/README.md against the manifest's frames and adoption pairs."""
     readme = root / gf.README_RELATIVE
     if not readme.is_file():
         return []
     data = readme.read_bytes()
     try:
-        expected = gf.with_index(data, frames)
+        expected = gf.with_index(data, frames, pairs)
     except (gf.Refusal, KeyError, TypeError) as exc:
         return [f'fail: frame index: {exc}']
     if expected is None:
@@ -445,9 +471,12 @@ def check(root: Path, inputs_path: Path):
     common = manifest.get('common') or {}
     failures, targets = common_failures(root, inputs_path, manifest, checker)
     checker.failures += failures
+    common_routes = manifest.get('common_routes') or []
+    common_bytes = manifest.get('common_bytes') if common else 0
+    first_by_frame, page_bytes = {}, {}
     for entry in entries:
         bound = bound_invariants(entry, common, inputs_path)
-        checker.frame(entry, common, targets, bound)
+        first_lines = checker.frame(entry, common, targets, bound, common_routes)
         read_first = (entry.get('size') or {}).get('read_first_bytes')
         if limit is not None and isinstance(read_first, int) and read_first > limit:
             checker.fail(entry.get('id', '?'), f'read-first set of {read_first} bytes exceeds the limit of {limit}')
@@ -458,6 +487,10 @@ def check(root: Path, inputs_path: Path):
             continue
         data = page.read_bytes()
         checker.compare(f'{entry.get("id")} page', entry, {'bytes': len(data), 'sha256': gf.digest(data)}, 'the page')
+        first_by_frame[entry.get('id')], page_bytes[entry.get('id')] = first_lines, len(data)
+        alone = (common_bytes or 0) + len(data) + gf.line_bytes(checker.members, first_lines)
+        checker.compare(f'{entry.get("id")} size', entry.get('size') or {}, {'adopt_alone_bytes': alone},
+                        'the common parts, the page and its read-first lines')
         checker.failures += [f'fail: {x}' for x in copied(entry['path'], data, lines, headings)]
         checker.failures += [f'fail: {x}' for x in part_failures(entry['path'], data)]
         checker.failures += [f'fail: {x}' for x in common_page_failures(entry, data, common, bound)]
@@ -469,7 +502,19 @@ def check(root: Path, inputs_path: Path):
     for page in sorted((root / gf.FRAMES_RELATIVE).glob('*.md')):
         if page.resolve() not in declared:
             checker.fail(page.relative_to(root).as_posix(), 'page has no manifest entry')
-    checker.failures += index_failures(root, entries)
+    pairs = manifest.get('adoption_pairs') or []
+    alone = {e.get('id'): (e.get('size') or {}).get('adopt_alone_bytes') for e in entries}
+    for n, pair in enumerate(pairs, 1):
+        a, b = pair.get('first'), pair.get('second')
+        if a not in first_by_frame or b not in first_by_frame:
+            checker.fail(f'adoption pair {n}', f'names a frame without a checked page: {a}, {b}')
+            continue
+        checker.compare(f'adoption pair {n}', pair, {
+            'first_alone': alone[a], 'second_alone': alone[b],
+            'second_after_first': gf.added_bytes(b, a, first_by_frame, page_bytes, checker.members),
+            'first_after_second': gf.added_bytes(a, b, first_by_frame, page_bytes, checker.members)},
+            'the pages and their read-first lines')
+    checker.failures += index_failures(root, entries, pairs)
     try:
         outputs = gf.build(root, inputs_path)
     except gf.Refusal as refusal:

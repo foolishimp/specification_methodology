@@ -38,34 +38,21 @@ Routes, in bytes:
 9. [TICKETS, Recorded judgment and owner-ruling continuity](../TICKETS.md#recorded-judgment-and-owner-ruling-continuity): 5763.
 10. [TICKETS, Test case authority](../TICKETS.md#test-case-authority): 2368.
 11. [ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation): 9732.
-12. [ACTIVATION, Intake](../ACTIVATION.md#intake): 1967.
-13. [ACTIVATION, Admission](../ACTIVATION.md#admission): 2354.
-14. [ACTIVATION, Roles and delegation](../ACTIVATION.md#roles-and-delegation): 4425.
-15. [ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope): 15715.
-16. [ACTIVATION, Construction steps](../ACTIVATION.md#construction-steps): 5244, within route 15.
-17. [ACTIVATION, Acquisition](../ACTIVATION.md#acquisition): 2814, within route 15.
-18. [ACTIVATION, Standalone scope](../ACTIVATION.md#standalone-scope): 541, within route 15.
-19. [ACTIVATION, Admission and activation](../ACTIVATION.md#admission-and-activation): 3106.
-20. [ACTIVATION, Construction availability](../ACTIVATION.md#construction-availability): 2888.
-21. [ACTIVATION §5 Work state and restart](../ACTIVATION.md#5-work-state-and-restart): 19042.
-22. [ACTIVATION, The workspace and an actor's account](../ACTIVATION.md#the-workspace-and-an-actors-account): 3577, within route 21.
-23. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5189.
-24. [EVALUATION §3 Independent assessment](../EVALUATION.md#3-independent-assessment): 4472.
-25. [EXECUTIVE_BASELINE, Work result](../EXECUTIVE_BASELINE.md#work-result): 3234.
-26. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39786.
-27. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3419, within route 26.
-28. [REFERENCE_FRAME, RF-005 Exact basis and coordinates](../REFERENCE_FRAME.md#rf-005-exact-basis-and-coordinates): 833.
-29. [PRODUCT_DEFINITION §2 Required definition relations](../PRODUCT_DEFINITION.md#2-required-definition-relations): 2044.
-30. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3569.
-31. [PRODUCT_DEFINITION §7 Collective reference-frame basis](../PRODUCT_DEFINITION.md#7-collective-reference-frame-basis): 5266.
-32. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970.
-33. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
-34. [REFERENCE_FRAME, RF-017 Proportional compression](../REFERENCE_FRAME.md#rf-017-proportional-compression): 592.
-35. [PRODUCT_DEFINITION §11 One constitutional surface and version boundary](../PRODUCT_DEFINITION.md#11-one-constitutional-surface-and-version-boundary): 3462.
-36. [REFERENCE_FRAME, RF-011 Topology mutation and recharting](../REFERENCE_FRAME.md#rf-011-topology-mutation-and-recharting): 453.
-37. [EVALUATION, Frame qualification](../EVALUATION.md#frame-qualification): 3006.
+12. [ACTIVATION, Admission](../ACTIVATION.md#admission): 2354.
+13. [ACTIVATION, Roles and delegation](../ACTIVATION.md#roles-and-delegation): 4425.
+14. [ACTIVATION, Construction availability](../ACTIVATION.md#construction-availability): 2888.
+15. [ACTIVATION §5 Work state and restart](../ACTIVATION.md#5-work-state-and-restart): 19042.
+16. [ACTIVATION, The workspace and an actor's account](../ACTIVATION.md#the-workspace-and-an-actors-account): 3577, within route 15.
+17. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5189.
+18. [EVALUATION §3 Independent assessment](../EVALUATION.md#3-independent-assessment): 4472.
+19. [EXECUTIVE_BASELINE, Work result](../EXECUTIVE_BASELINE.md#work-result): 3234.
+20. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39786.
+21. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3419, within route 20.
+22. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3569.
+23. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970.
+24. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
 
-Read first: routes 1, 4, 8, 10, 13, 20 and 27; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (11217 bytes). Acquire the rest when material.
+Read first: routes 1, 4, 8, 10, 12, 14 and 21; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (13356 bytes). Acquire the rest when material.
 
 [Common lines](../README.md#material-manifold).
 

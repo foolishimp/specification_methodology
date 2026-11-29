@@ -41,25 +41,12 @@ Routes, in bytes:
 15. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3419, within route 14.
 16. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6918.
 17. [AXIOMATIC_CALCULUS, Foundation to law](../AXIOMATIC_CALCULUS.md#foundation-to-law): 25785; family-table rows 3, 4, 5, 6, 7, 8, 9, 11, 12, 13 and 18 of 19.
-18. [ACTIVATION, Intake](../ACTIVATION.md#intake): 1967.
-19. [ACTIVATION, Admission](../ACTIVATION.md#admission): 2354.
-20. [ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope): 15715.
-21. [ACTIVATION, Construction steps](../ACTIVATION.md#construction-steps): 5244, within route 20.
-22. [ACTIVATION, Acquisition](../ACTIVATION.md#acquisition): 2814, within route 20.
-23. [ACTIVATION, Standalone scope](../ACTIVATION.md#standalone-scope): 541, within route 20.
-24. [ACTIVATION, Admission and activation](../ACTIVATION.md#admission-and-activation): 3106.
-25. [REFERENCE_FRAME, RF-005 Exact basis and coordinates](../REFERENCE_FRAME.md#rf-005-exact-basis-and-coordinates): 833.
-26. [PRODUCT_DEFINITION §2 Required definition relations](../PRODUCT_DEFINITION.md#2-required-definition-relations): 2044.
-27. [PRODUCT_DEFINITION §7 Collective reference-frame basis](../PRODUCT_DEFINITION.md#7-collective-reference-frame-basis): 5266.
-28. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970.
-29. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5189.
-30. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
-31. [REFERENCE_FRAME, RF-017 Proportional compression](../REFERENCE_FRAME.md#rf-017-proportional-compression): 592.
-32. [PRODUCT_DEFINITION §11 One constitutional surface and version boundary](../PRODUCT_DEFINITION.md#11-one-constitutional-surface-and-version-boundary): 3462.
-33. [REFERENCE_FRAME, RF-011 Topology mutation and recharting](../REFERENCE_FRAME.md#rf-011-topology-mutation-and-recharting): 453.
-34. [EVALUATION, Frame qualification](../EVALUATION.md#frame-qualification): 3006.
+18. [ACTIVATION, Admission](../ACTIVATION.md#admission): 2354.
+19. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970.
+20. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5189.
+21. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
 
-Read first: routes 3, 11, 12 and 15; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (11217 bytes). Acquire the rest when material.
+Read first: routes 3, 11, 12 and 15; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (13356 bytes). Acquire the rest when material.
 
 [Common lines](../README.md#material-manifold).
 
