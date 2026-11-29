@@ -79,8 +79,10 @@ It covers the basis check (`status --verify` through the wrapper) and
 `bind`, `select`, `consume` and `check`. Writing `QUERY.json` by hand is not
 included. Each command's output is in `W3-context/runs/`, and the exit codes
 are in `W3-context/runs/EXIT.txt` (all 0). A rehearsal with an output
-directory in scratch ran before the timed run and was deleted. The script
-was not edited after the timed run.
+directory in scratch ran just before the timed run, so file caches were warm,
+and its output was deleted. The script was not edited after the timed run.
+The 0.87 s is the mechanical part of ticket preparation only. Writing the
+query, which is most of the preparation, was not timed.
 
 ## Sizes (bytes)
 
@@ -146,5 +148,14 @@ Checks are in `fixture/logs/FIXTURE.json`:
 - Both packets name only the delivery or the commands. Neither points at
   `../index/README.md`, whose command block names the store1 root and whose
   "When it refuses" section states the expected recovery.
+- The shared `QUERY.json` says `source_changed: false`. For W3-stale the
+  dispatcher knows that to be false, and PURPOSE.json says false "must not
+  conceal known drift". It is kept so the query does not tell the Worker
+  what to expect.
+- In W3-stale, `bind` refuses first, so the Worker never holds a delivery
+  or a bundle. It holds only the packet's statement that the index is
+  current. A variant that hands it stale context: bind an unchanged byte
+  copy, change the ground, then hand over that `context-work`. `select`
+  then refuses with `stale source: ACTIVATION`, as in package 1L.
 - This page and `fixture/` sit beside both projects. The packets confine
   each Worker to its project directory and the files they name.
