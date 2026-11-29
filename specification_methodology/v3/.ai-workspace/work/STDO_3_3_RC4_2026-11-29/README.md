@@ -150,6 +150,19 @@ on the exported native trees:
 | `standards/` | 438,528 words, 65 files | 277,650 words, 67 files |
 | `standards/frames/` | 173,168 words, 13 files | 8,995 words, 15 files |
 
+## Seen and left
+
+- `stdo bootstrap` writes the bootstrap block of `AGENTS.md` and `CLAUDE.md`
+  from the manager, `specification_methodology/v2/src/stdo_toolchain/constants.py`,
+  `BOOTSTRAP_TEXT`, whose item 4 is still that of 3.1.0. The cut's
+  `standards/templates/AGENTS_TEMPLATE.md` and `CLAUDE_TEMPLATE.md` carry the
+  new item 4. A Product set up by Getting Started, New Project, on this
+  candidate therefore gets the old item 4, and the release note's sentence
+  that the templates' item 4 is what "a Product's `AGENTS.md` and `CLAUDE.md`
+  carry" does not hold on that route. The manager source and the note are
+  outside package 1N-c's list of changes; a repair needs a new cut. The
+  fixture of `cases-1n/` copies the template bytes over the manager's output.
+
 ## Standing
 
 These records are identity and operation evidence. They are not a
