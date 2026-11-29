@@ -1013,12 +1013,14 @@ class ProductDefinitionTests(unittest.TestCase):
                 definition_status(definition, store)
 
     def test_agent_templates_match_the_manager_bootstrap_exactly(self) -> None:
-        repository = Path(__file__).resolve().parents[1]
+        # The v3 native cut ships these templates; `stdo bootstrap` writes BOOTSTRAP_TEXT.
+        templates = (
+            Path(__file__).resolve().parents[2]
+            / "v3/build_tenants/common/standards/templates"
+        )
         expected = f"{BOOTSTRAP_START}\n{BOOTSTRAP_TEXT}\n{BOOTSTRAP_END}\n"
         for name in ("AGENTS_TEMPLATE.md", "CLAUDE_TEMPLATE.md"):
-            actual = (
-                repository / "specification/standards/templates" / name
-            ).read_text(encoding="utf-8")
+            actual = (templates / name).read_text(encoding="utf-8")
             self.assertEqual(actual, expected)
 
     def test_sync_installs_only_the_selected_exact_basis(self) -> None:

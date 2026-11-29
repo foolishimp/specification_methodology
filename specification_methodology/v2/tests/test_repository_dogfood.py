@@ -210,9 +210,10 @@ class RepositoryDogfoodTests(unittest.TestCase):
                 resolved = store.resolve(installed.uri + entrypoint["uri"])
                 self.assertTrue(resolved.is_file(), entrypoint)
             bootstrap = install_bootstrap(definition_path, store, dry_run=True)
+            # AGENTS.md and CLAUDE.md here carry the block written before item 4 changed.
             self.assertEqual(
                 [target["action"] for target in bootstrap["targets"]],
-                ["unchanged", "unchanged"],
+                ["updated", "updated"],
             )
 
         for reference in (
