@@ -39,10 +39,10 @@ rc.3, FOUNDATIONS and ACTIVATION gained only subheadings with blank lines.
 Three other members changed text: PRODUCT_DEFINITION §11 at lines
 1047-1056, TICKETS at lines 1356-1357, and RELEASE at lines 607-609.
 
-| | Python (190 ground refs, 113 rules) | SDLC (40 rules) |
+| | Python (190 ground refs, 113 rules) | SDLC (74: 64 heading grounds, 10 carried spans; 40 rules) |
 |---|---|---|
-| Conserved, placed by the constructor unaided | 186 (171 in place, 15 moved) | 59 of 64 heading grounds (section hash equal) |
-| Conserved, re-pointed in a carried 3.1.0-rc.3 declaration | – | 7 spans (W11, W38, W40) |
+| Conserved, placed by the constructor unaided | 177 (163 in place, 14 moved, as SOURCE-DELTA records) | 51 heading grounds (section hash equal) |
+| Conserved, carried inside a declaration because the rule has another changed ground | 9 (8 in place, 1 moved) in C01, C06, C09, C10 | 15: 8 equal heading grounds of W01, W12, W18, W30, W33, and 7 carried 3.1.0-rc.3 spans of W11, W38, W40 (3 in place, 4 moved) |
 | Re-anchored: old bytes equal new span minus inserted heading and blank lines | 4 (C01, C06, C09, C10) | 6 (W05, W37, W38 span; W12, W18, W33 on ACTIVATION §4) |
 | Re-entered for meaning | 0 | 2, both on PRODUCT_DEFINITION §11 |
 | Dropped | 0 | 0 |
