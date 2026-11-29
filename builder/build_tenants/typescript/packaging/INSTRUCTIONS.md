@@ -241,10 +241,15 @@ them. A process that has left its parent, is in no group with a process of
 the session, shows no environment, and works in the workspace's folder is one
 the framework cannot place: a job of your own started there is one. It does
 not end it, and names it by its number,
-when it started and its command. Where such a process is there, or one of the
-session's is still alive after the run has tried to end it, the session is not
-over: the run commits, judges and starts nothing more, names each process,
-exits with 1 and is cut off too. End each process it names, then start a run
+when it started and, when available, its executable path. Builder obtains the path separately
+from the kernel and checks the process number and start before reporting it.
+A failed lookup leaves the number and start alone. The executable path is
+limited to 200 characters. This applies to every process Builder names. It omits arguments, including
+ordinary operands such as `CC=cc`, and mutable process titles. Neither
+provides a verified argument vector for the current executable. Where a process it cannot place is
+there, or one of the session's is still alive after the run has tried to end
+it, the session is not over: the run commits, judges and starts nothing more,
+names each process, exits with 1 and is cut off too. End each process it names, then start a run
 again. Where the run cannot read the process table with `ps` when the session
 would be over, the session is not over either: the run is cut off in the same
 way, says in one sentence that `ps` was not found or could not read the table

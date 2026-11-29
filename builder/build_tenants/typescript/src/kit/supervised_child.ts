@@ -109,8 +109,6 @@ export interface Process {
   readonly start: string
   /** What the table gives after when it started: in the reading with the environment, its command and then its environment. */
   readonly line: string
-  /** Its command, as the reading without the environment gives it, where that reading has it with the same start; empty otherwise. */
-  readonly command: string
   /** Its environment, entries `name=value`, each after a space: what the line with it holds after the command the line without it gives, where the two agree; not known where they do not, or where `ps` could read neither. */
   readonly env?: string
 }
@@ -137,6 +135,8 @@ export class CannotTell {
 const LINE = /^\s*(\d+)\s+(\d+)\s+(\d+)\s+(\S+)\s+(\S+\s+\S+\s+\S+\s+\S+\s+\S+)\s?(.*)$/
 /** What `ps` gives where it could read neither a process's command nor its environment, as while the process starts a new program: its short name alone, in brackets, after the spaces of its column. */
 const UNREAD = /^\s*\([^=]*\)$/
+/** Maximum length of the executable identity in a process description (REQ-PARAM-001). */
+const COMMAND_LENGTH = 200
 
 /** The table as `ps` gives it in the C locale; with each process's environment after its command, where asked; of the processes of these numbers alone, where given, of which none may be left. */
 const table = (environment: boolean, only?: readonly number[]): Effect.Effect<readonly Process[], CannotTell, Spawner> =>
@@ -157,7 +157,7 @@ const table = (environment: boolean, only?: readonly number[]): Effect.Effect<re
       // A zombie, or a process trying to exit (`E`), is no live process.
       if (m === null || /^Z|E/.test(m[4] ?? "")) return []
       const line = m[6] ?? ""
-      return [{ pid: Number(m[1]), ppid: Number(m[2]), pgid: Number(m[3]), start: (m[5] ?? "").split(/\s+/).join(" "), line, command: environment ? "" : line }]
+      return [{ pid: Number(m[1]), ppid: Number(m[2]), pgid: Number(m[3]), start: (m[5] ?? "").split(/\s+/).join(" "), line }]
     })
   })
 
@@ -168,7 +168,7 @@ const table = (environment: boolean, only?: readonly number[]): Effect.Effect<re
  * for a process that started a new program or began between the two, or where
  * `ps` could read neither, its environment is not known, and the process is
  * given with its second line alone; it is not passed over. A zombie, or a
- * process trying to exit, is no live process.
+ * process trying to exit, is no live process. The raw lines are for placement only (D264).
  */
 export const processes = (): Effect.Effect<readonly Process[], CannotTell, Spawner> =>
   Effect.gen(function*() {
@@ -177,8 +177,7 @@ export const processes = (): Effect.Effect<readonly Process[], CannotTell, Spawn
       const plain = commands.get(p.pid)
       const same = plain !== undefined && plain.start === p.start
       const agree = same && !UNREAD.test(p.line) && (p.line === plain.line || p.line.startsWith(`${plain.line} `))
-      const command = same ? plain.line : ""
-      return agree ? { ...p, command, env: p.line.slice(plain.line.length) } : { ...p, command }
+      return agree ? { ...p, env: p.line.slice(plain.line.length) } : p
     })
     // A process `ps` could not read is read again alone, up to `AGAIN` times: a line read then holds all its environment; one that has ended is left out (D212).
     for (let n = 0; n < AGAIN; n++) {
@@ -300,23 +299,13 @@ const place = (all: readonly Process[], known: Known, mark: Mark, self: number =
  * that tells of every process of none of the three ways whether it holds the
  * mark. Where none does, the last reading is taken: a process it still does
  * not tell is not of the session by its mark, and may be one the framework
- * cannot place (D212, D223). A process is named by its command, and `ps`
- * cannot read the command of a process at the moment it starts a new program:
- * the command is then the one the last reading that could read it gave (D225).
+ * cannot place (D212, D223). Display identity is read separately (D264).
  */
 const reading = (sought: Sought, known: Known): Effect.Effect<Placed, CannotTell, Spawner> =>
   Effect.gen(function*() {
-    // The command each reading gave of a process, by its number and start, where `ps` could read it (D225).
-    const commands = new Map<string, string>()
-    const read = Effect.map(processes(), (all) => {
-      for (const p of all) if (p.command && !UNREAD.test(p.command)) commands.set(`${p.pid} ${p.start}`, p.command)
-      return all
-    })
-    let last = place(yield* read, known, sought.mark)
-    for (let n = 1; n < READINGS && last.untold.length > 0; n++) last = place(yield* read, known, sought.mark)
-    // A process `ps` could not read in the reading taken is named by the command the last reading that could read it gave.
-    const told = (p: Process): Process => (UNREAD.test(p.command) ? { ...p, command: commands.get(`${p.pid} ${p.start}`) ?? p.command } : p)
-    return { ...last, all: last.all.map(told), of: new Map([...last.of].map(([pid, p]): [number, Process] => [pid, told(p)])) }
+    let last = place(yield* processes(), known, sought.mark)
+    for (let n = 1; n < READINGS && last.untold.length > 0; n++) last = place(yield* processes(), known, sought.mark)
+    return last
   })
 
 /** The real path of a folder, as `pwd -P` in it gives it; the folder as given, where it cannot be read. */
@@ -390,20 +379,46 @@ const unplaced = (placed: Placed, sought: Sought): Effect.Effect<readonly Proces
     })
   })
 
-/** A process named to the user: by its number, when it started and its command (REQ-FLOW-001). */
-export const named = (p: Process): string => {
-  const identity = `the process ${p.pid}, started ${p.start}`
-  return p.command ? `${identity}, running ${[...p.command].slice(0, 200).join("")}` : identity
-}
+/** Read the executable vnode path through macOS's system scripting bridge.
+ * The bridge supplies Foundation; this call addresses libproc only. */
+const DARWIN_EXECUTABLE = `
+ObjC.bindFunction("proc_pidpath", ["int", ["int", "void *", "uint32"]])
+function run(args) {
+  const bytes = $.NSMutableData.dataWithLength(4096)
+  const size = $.proc_pidpath(Number(args[0]), bytes.mutableBytes, 4096)
+  if (size <= 0) return ""
+  return ObjC.unwrap($.NSString.alloc.initWithDataEncoding(bytes.subdataWithRange($.NSMakeRange(0, size)), $.NSUTF8StringEncoding))
+}`
 
-const listed = (ps: readonly Process[]): string => ps.map(named).join("; and ")
+/** Read only the kernel executable path for the reported PID, then check the
+ * start still matches the ownership observation. Either read may fail. The
+ * raw ownership rows, current title and arguments are never display sources. */
+export const processNames = (ps: readonly Pick<Process, "pid" | "start">[]): Effect.Effect<readonly string[], never, Spawner> =>
+  Effect.forEach(ps, ({ pid, start }) => Effect.gen(function*() {
+    const identity = `the process ${pid}, started ${start}`
+    if (process.platform !== "darwin" && process.platform !== "linux") return identity
+    const lookup = process.platform === "darwin"
+      ? { command: "/usr/bin/osascript", args: ["-l", "JavaScript", "-e", DARWIN_EXECUTABLE, String(pid)] }
+      : { command: "/usr/bin/readlink", args: [`/proc/${pid}/exe`] }
+    const options = { cwd: "/", deadline: 2_000, env: { LC_ALL: "C" } }
+    const path = yield* supervise({ ...lookup, ...options })
+    if (path.outcome !== "returned" || path.code !== 0) return identity
+    const executable = path.output.replace(/\n$/, "")
+    if (!executable.startsWith("/") || /[\x00-\x1f\x7f\ufffd]/.test(executable)) return identity
+    const current = yield* supervise({ command: "/bin/ps", args: ["-p", String(pid), "-o", "pid=,lstart="], ...options })
+    if (current.outcome !== "returned" || current.code !== 0 || current.output.trim().replace(/ +/g, " ") !== `${pid} ${start}`) return identity
+    return `${identity}, running ${[...executable].slice(0, COMMAND_LENGTH).join("")}`
+  }))
 
-/** The words that a session is not over: each process still alive after every round, and each the framework cannot place, named (D213, D223). */
-const notOver = (alive: readonly Process[], unknown: readonly Process[], folder: string | undefined): string =>
-  [
-    ...(alive.length === 0 ? [] : [`${listed(alive)}: ${alive.length === 1 ? "it is" : "these are"} of the session and still alive after ${ROUNDS} rounds of ending ${alive.length === 1 ? "it" : "them"}`]),
-    ...(unknown.length === 0 ? [] : [`the framework cannot place ${listed(unknown)}: ${unknown.length === 1 ? "it" : "each"} started after the session did, has no parent left alive, is of the session by neither its parent, its group nor its mark, shows no environment, and works in ${folder ?? "the session's folder"}; it is not ended`])
-  ].join("; and ")
+/** The words that a session is not over, naming the processes still alive or unplaced. */
+const notOver = (alive: readonly Process[], unknown: readonly Process[], folder: string | undefined) =>
+  Effect.gen(function*() {
+    const names = yield* processNames([...alive, ...unknown])
+    return [
+      ...(alive.length === 0 ? [] : [`${names.slice(0, alive.length).join("; and ")}: ${alive.length === 1 ? "it is" : "these are"} of the session and still alive after ${ROUNDS} rounds of ending ${alive.length === 1 ? "it" : "them"}`]),
+      ...(unknown.length === 0 ? [] : [`the framework cannot place ${names.slice(alive.length).join("; and ")}: ${unknown.length === 1 ? "it" : "each"} started after the session did, has no parent left alive, is of the session by neither its parent, its group nor its mark, shows no environment, and works in ${folder ?? "the session's folder"}; it is not ended`])
+    ].join("; and ")
+  })
 
 /** What the framework finds of a session, ending nothing (REQ-FLOW-003 step 1, REQ-FLOW-006): the processes it knows to be of it that are alive, and those it cannot place (D222, D223). */
 export interface Found {
@@ -479,9 +494,9 @@ export const endMarked = (sought: Sought): Effect.Effect<Ended, never, Spawner> 
     const still = knownIn(last.placed)
     const unknown = yield* Effect.match(unplaced(last.placed, sought), { onFailure: (e) => ({ cannot: e }) as const, onSuccess: (ps) => ({ ps }) as const })
     if ("cannot" in unknown) {
-      return unknown.cannot.table !== undefined ? cannot(unknown.cannot) : cannot(new CannotTell([...(still.length === 0 ? [] : [notOver(still, [], sought.folder)]), unknown.cannot.why].join("; and ")))
+      return unknown.cannot.table !== undefined ? cannot(unknown.cannot) : cannot(new CannotTell([...(still.length === 0 ? [] : [yield* notOver(still, [], sought.folder)]), unknown.cannot.why].join("; and ")))
     }
-    return still.length === 0 && unknown.ps.length === 0 ? { ended: gone.size } : { ended: gone.size, unended: notOver(still, unknown.ps, sought.folder) }
+    return still.length === 0 && unknown.ps.length === 0 ? { ended: gone.size } : { ended: gone.size, unended: yield* notOver(still, unknown.ps, sought.folder) }
   })
 
 /** A marked child at work, which a signal cuts off. */

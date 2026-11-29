@@ -14,9 +14,13 @@
  * its further process takes no notice of the terminate signal), `reexec` (it
  * returns, and its further process starts a new program in its place, itself
  * with a new argument, again and again, so its command changes between any
- * two lines the framework reads of it) or `unread` (it makes the process
+ * two lines the framework reads of it), `unread` (it makes the process
  * table unreadable to the framework, through the `ps` the driver puts first
- * on its path, and returns). With `shell-` before `over`, `wait`, `group` or
+ * on its path, and returns), `retitle` (it returns, and its further process
+ * is perl, which rewrites its own title, with an environment of the
+ * synthetic marker `<state>/marker` holds and a `PATH`, nothing of the
+ * test's own) or `ordinary` (as `retitle`, with perl's ordinary command line,
+ * `/usr/bin/perl -e sleep 300 CC=cc two`). With `shell-` before `over`, `wait`, `group` or
  * `place`, its further process is a shell, one of the system's own programs,
  * whose environment the system does not show, that takes no notice of the
  * terminate signal (S14 cases 8 to 10): for `over` and `wait`, in a session of
@@ -43,15 +47,19 @@ import { join } from "node:path"
 const [state, cli] = process.argv.slice(2)
 let n = 1
 while (existsSync(join(state, "agent." + n + ".pid"))) n++
-writeFileSync(join(state, "agent." + n + ".pid"), String(process.pid))
+writeFileSync(join(state, "agent." + n + ".pid"), String(process.pid) + "\\n")
 const list = readFileSync(join(state, "case"), "utf8").trim().split(",")
 const how = list[Math.min(n, list.length) - 1]
 const loop = (how === "ignore" ? "process.on('SIGTERM', () => {}); " : "") + "const { appendFileSync } = require('node:fs'); setInterval(() => appendFileSync('stray.txt', '" + n + " ' + Date.now() + '\\\\n'), 30)"
 const shell = how.startsWith("shell-")
+const perl = how === "retitle" || how === "ordinary"
+const synthetic = () => ({ MARKER_N: readFileSync(join(state, "marker"), "utf8").trim(), PATH: "/usr/bin:/bin" })
 const further = shell
   ? spawn("/bin/zsh", [join(state, "further.zsh"), String(n)], { detached: how !== "shell-group", stdio: ["ignore", "inherit", "inherit"] })
+  : perl
+  ? spawn("/usr/bin/perl", how === "retitle" ? ["-e", '$0 = "retitled-by-itself"; sleep 300', "one", "two", "three"] : ["-e", "sleep 300", "CC=cc", "two"], { detached: true, stdio: "ignore", env: synthetic() })
   : spawn(process.execPath, how === "survive" ? [join(state, "survivor.cjs"), join(state, "chain")] : how === "reexec" ? [join(state, "reexec.cjs"), "0"] : ["-e", loop], { detached: true, stdio: ["ignore", "inherit", "inherit"] })
-writeFileSync(join(state, "further." + n + ".pid"), String(further.pid))
+writeFileSync(join(state, "further." + n + ".pid"), String(further.pid) + "\\n")
 further.unref()
 console.log("the script started its further process " + further.pid)
 if (how === "copy") { cpSync(readFileSync(join(state, "copy"), "utf8").trim(), process.cwd(), { recursive: true }); process.exit(0) }
@@ -65,7 +73,7 @@ else if (how === "trespass") {
   forever()
 }
 else if (how === "wait" || how === "shell-wait") forever()
-else if (how === "shell-group" || how === "shell-place") process.exit(0)
+else if (how === "shell-group" || how === "shell-place" || perl) process.exit(0)
 else if (how === "fail") process.exit(1)
 else if (how === "unread") { writeFileSync(join(state, "unread"), ""); process.exit(0) }
 else if (how === "inside") {
@@ -115,6 +123,50 @@ zmodload zsh/datetime
 while :; do print -r -- "$1 $(( EPOCHREALTIME * 1000 ))" >> stray.txt; /bin/sleep 0.03; done
 `
 
+/** Only identity fields for fixture PIDs are read. The command and environment
+ * in every row come from this fixture, including rows representing Linux
+ * with an ordinary, visible, unmarked environment. */
+const PS = (state: string, identityReader: string): string => `#!/bin/sh
+S="${state}"
+if [ -e "$S/unread" ]; then echo "ps: the table cannot be read" >&2; exit 1; fi
+enriched=no
+only=""
+while [ "$#" -gt 0 ]; do
+  case "$1" in -E|e) enriched=yes ;; -p) shift; only="$1" ;; esac
+  shift
+done
+first=$(cat "$S/further.1.pid" 2>/dev/null)
+way=$(cat "$S/present" 2>/dev/null)
+mark=$(cat "$S/session-mark" 2>/dev/null)
+known=$(cat "$S/mark" 2>/dev/null)
+marker=$(cat "$S/marker" 2>/dev/null)
+ids=$( (echo "$PPID"; cat "$S"/agent.*.pid "$S"/further.*.pid "$S/chain" "$S/external.pid" 2>/dev/null) | tr ' ' '\n' | awk '/^[1-9][0-9]*$/ && !seen[$1]++' | paste -sd, -)
+[ -n "$ids" ] || exit 0
+"${identityReader}" -p "$ids" -o pid=,ppid=,pgid=,stat=,lstart= | awk -v ids=",$ids," -v only="$only" -v first="$first" -v parent="$PPID" -v way="$way" -v enriched="$enriched" -v mark="$mark" -v known="$known" -v marker="$marker" '
+  NF == 9 && index(ids, "," $1 ",") && (!only || index("," only ",", "," $1 ",")) {
+    tail="fixture-process"; entry=mark
+    if ($1 == parent) entry=""
+    if ($1 == first && way != "") {
+      tail="node reexec.cjs"; entry=""
+      if (way == "known") entry=known
+      if (way == "ordinary" || way == "visible") tail="/usr/bin/perl -e sleep 300 CC=cc two"
+      if (way == "retitled") tail="retitled-by-itself MARKER_N=" marker
+      if (way == "fragment") tail="retitled-by-itself " substr(marker, 8)
+      if (way == "visible") entry="MARKER_N=" marker " PATH=/usr/bin:/bin"
+    }
+    print $0 " " tail ((enriched == "yes" && entry != "") ? " " entry : "")
+  }'
+`
+
+/** Write a fixture process-table reader. Its only OS query is limited to the
+ * selected PIDs and the five fixed identity fields. */
+export function fixtureTable(state: string, identityReader = "/bin/ps"): string {
+  const bin = join(state, "bin")
+  write(join(bin, "ps"), PS(state, identityReader))
+  chmodSync(join(bin, "ps"), 0o755)
+  return bin
+}
+
 /** The agent of the other workspace of `inside`: it starts a further process that stays behind, notes its number and returns. */
 const INNER = `
 const { spawn } = require("node:child_process")
@@ -135,10 +187,14 @@ export interface Agent {
   /** The numbers of the processes of `survive`'s chain, and of the other workspace's further processes in `inside`, in the order they started. */
   readonly chain: () => readonly number[]
   readonly inner: () => readonly number[]
-  /** A folder that holds a `ps` that cannot read the table once the script has run `unread`, and runs the system's own until then: put first on the framework's path. */
+  /** A process table restricted to controlled fixture PIDs and fabricated text. */
   readonly bin: string
   /** Makes the table readable again. */
   readonly readable: () => void
+  /** Selects the observation of the first fixture child. */
+  readonly present: (way?: "unplaced" | "known" | "retitled" | "fragment" | "ordinary" | "visible", mark?: string) => void
+  /** Sets the synthetic marker in the environment of the further process of `retitle` and `ordinary`. */
+  readonly marker: (value: string) => void
 }
 
 /**
@@ -159,9 +215,7 @@ export function scriptAgent(ws: Workspace, unwatched = false): Agent {
   write(join(state, "reexec.cjs"), REEXEC)
   write(join(state, "further.zsh"), FURTHER_SHELL)
   write(join(state, "root"), `${ws.root}\n`)
-  const bin = join(state, "bin")
-  write(join(bin, "ps"), `#!/bin/sh\nif [ -e "${join(state, "unread")}" ]; then echo "ps: the table cannot be read" >&2; exit 1; fi\nexec /bin/ps "$@"\n`)
-  chmodSync(join(bin, "ps"), 0o755)
+  const bin = fixtureTable(state)
   const settings = ws.path(".stdo-builder", "settings.json")
   const s = JSON.parse(readFileSync(settings, "utf8")) as { agents: Record<string, string[]>; work: string; evaluation: string }
   s.agents.script = [process.execPath, join(state, "agent.mjs"), state, ws.cli]
@@ -179,7 +233,13 @@ export function scriptAgent(ws: Workspace, unwatched = false): Agent {
     chain: () => listed("chain"),
     inner: () => listed("inner.pids"),
     bin,
-    readable: () => rmSync(join(state, "unread"), { force: true })
+    readable: () => rmSync(join(state, "unread"), { force: true }),
+    present: (way, mark) => {
+      if (way === undefined) rmSync(join(state, "present"), { force: true })
+      else write(join(state, "present"), `${way}\n`)
+      write(join(state, "mark"), `${mark ?? ""}\n`)
+    },
+    marker: (value) => write(join(state, "marker"), `${value}\n`)
   }
 }
 

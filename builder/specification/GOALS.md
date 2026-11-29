@@ -25,7 +25,7 @@ The owner selected K-1, R, E and N after the 3.2.1 cut. K-1 (withdrawn or put-ba
 | Work order | Outcome |
 |---|---|
 | [E](../.ai-workspace/tickets/completed/261128-192335-897c-a-step-starts-with.md) · Step entry | A step starts with work where a gap is known, and with judgment otherwise. Only delivered work is judged; the same unchanged result gets no second judgment. |
-| [N](../.ai-workspace/tickets/backlog/261128-192337-2da4-nothing-the-framework-prints.md) · Process identity | When Builder names a process, its output and event log expose no process-environment entries. Preserve the identification and bounded ordinary command needed by the user. Independent verification passed the unmatched-row repair on main. Main still exposes rewritten titles. The separate candidate omits ordinary arguments, pending the owner’s ruling. |
+| [N](../.ai-workspace/tickets/backlog/261128-192337-2da4-nothing-the-framework-prints.md) · Process identity | When Builder names a process, its output and event log expose no process-environment entries. For 3.2.2 the owner accepts PID/start and the bounded, independently verified executable when available. Ordinary arguments are omitted. The combined source awaits independent verification. |
 
 ### Deferred scope
 

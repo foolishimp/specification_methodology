@@ -60,17 +60,15 @@ parent left alive, is of the session in none of the three ways, shows no
 environment, and has its current folder in the workspace's folder, where the
 session works. Of such a process the framework cannot tell whether it is of
 the session: a job of the user's own that fits all of this is one too. It
-does not end it. It names it to the user, by its number, when it started and
-its command, and goes no further on the ticket (REQ-FLOW-005). Wherever the
-framework names a process, in a run's words, in what `show` says and in the
-event log, the command it gives holds no entry of the process's environment,
-and is no longer than REQ-PARAM-001 lets it be. A process that has rewritten
-its own title may leave entries of its environment, as `NAME=value`, where
-`ps` gives its command, as `ps` on macOS shows. A process that has not
-rewritten its own title has an ordinary command line, and is named by that
-line as `ps` gives it, up to that length. The framework still reads each
-process's environment to find a session's mark, and puts nothing it reads
-there into a word of its own.
+does not end it. It names it to the user and goes no further on the ticket (REQ-FLOW-005).
+In 3.2.2, process descriptions in the run, `show` and the event log give the
+observed PID and start. They may add the executable path, bounded by
+REQ-PARAM-001, only when the operating system independently supplies it for
+that PID and the observed start still matches. An absent, unreadable or
+mismatched lookup gives PID and start alone. The framework omits unverified
+command text, including ordinary arguments and rewritten titles. It still
+reads process environments to find the session's mark. Nothing from that
+reading enters a process description.
 
 One kind of process of a session the framework does not find: a process that
 has left its parent, is in no group with a process the framework knows, shows
@@ -287,13 +285,12 @@ Acceptance:
   names the process by its number, and the marker is in none of the run's
   words, of what `show` says, or of the event log's lines. The same holds of
   the run after it, which is refused.
-- A session leaves a process with an ordinary command line, which the
-  framework cannot place: the run names it by that command line, as `ps`
-  gives it.
-- Given a table of processes in which the reading with each process's
-  environment holds a process that the reading without it does not, the
-  framework names that process by a command that holds no entry of its
-  environment.
+- An ordinary process has an assignment-shaped operand and a separate
+  environment marker. Its description gives PID and start and, when verified,
+  the bounded executable path. Neither the operand nor the marker appears.
+- If the executable lookup is unavailable or the PID/start no longer matches,
+  the description gives the original PID and start alone. A row found only in
+  the reading with environments supplies no command text.
 
 From: intent, model, "in one workspace: the folder that holds the product
 being built", and guard rails 1, 2, 4, 6 and 7; product definition, "The agent

@@ -19,10 +19,10 @@
 import * as NodeServices from "@effect/platform-node/NodeServices"
 import * as Effect from "effect/Effect"
 import { execFileSync, spawn, type ChildProcess } from "node:child_process"
-import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
+import { chmodSync, existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 import { afterAll, describe, expect, it, vi } from "vitest"
-import { endMarked, marked, named, startKey, type Sought } from "../src/kit/supervised_child.js"
+import { endMarked, marked, processNames, startKey, type Sought } from "../src/kit/supervised_child.js"
 import { clean, temporary, until } from "./scenario_driver.js"
 
 const started: ChildProcess[] = []
@@ -127,8 +127,8 @@ if [ -e read ]; then cat later; else touch read; cat first; fi
     vi.stubEnv("PATH", `${dir}:${process.env.PATH}`)
     try {
       const result = await Effect.runPromise(marked({ mark }).pipe(Effect.provide(NodeServices.layer)))
-      const names = result.alive.map(named)
-      expect(names).toContain(`the process 900002, started ${later}, running make CC=cc two`)
+      const names = await Effect.runPromise(processNames(result.alive).pipe(Effect.provide(NodeServices.layer)))
+      expect(names).toContain(`the process 900002, started ${later}`)
       expect(names).toContain(`the process 900003, started ${first}`)
       expect(names).toContain(`the process 900004, started ${later}`)
       expect(names.join(" ")).not.toContain("SECRET")
@@ -228,7 +228,7 @@ if [ -e read ]; then cat later; else touch read; cat first; fi
     // It ends none of them, and names the one it cannot place by its number, when it started and its command.
     const e = await ending({ mark: m, folder, since })
     expect(e.ended).toBe(0)
-    expect(e.unended).toContain(`the process ${inside}, started ${startOf(inside)}, running /bin/zsh`)
+    expect(e.unended).toContain(`the process ${inside}, started ${startOf(inside)}, running ${realpathSync("/bin/zsh")}`)
     expect(e.unended).not.toContain(String(outside))
     expect(alive(inside)).toBe(true)
     expect(alive(outside)).toBe(true)

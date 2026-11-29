@@ -16,7 +16,12 @@
  *   no reading of the process table shows its environment; it has no parent
  *   left and works in the workspace's folder: the framework cannot place it, ends it
  *   not, and names it, at the session's end, in the answer and in the next
- *   run.
+ *   run. Which of two readings a command takes is not the test's to choose,
+ *   so the `ps` the driver puts first on the framework's path gives that
+ *   process's row as the test sets it: with no environment, so every command
+ *   sees it unplaced; and once, as a control, with the ticket's mark, so the
+ *   answer knows it to be of the session and says so, and not that it cannot
+ *   place it.
  *
  * Where the session is not over the run is cut off, or refused, naming each
  * process, and nothing is committed, judged or started on the ticket until
@@ -26,10 +31,11 @@
  * @uses C14 C5 C6
  * @is REQ-VERIFY-002 REQ-FLOW-001 REQ-FLOW-003 REQ-FLOW-005 REQ-FLOW-006 REQ-FLOW-007
  */
+import { join } from "node:path"
 import { spawn, type ChildProcess } from "node:child_process"
 import { afterAll, describe, expect, it } from "vitest"
-import { alive, killAll, scriptAgent, type Agent } from "./script_agent.js"
-import { build, clean, S1_TICKET, until, Workspace, type LogEntry } from "./scenario_driver.js"
+import { alive, fixtureTable, killAll, scriptAgent, type Agent } from "./script_agent.js"
+import { build, clean, S1_TICKET, temporary, until, write, Workspace, type LogEntry } from "./scenario_driver.js"
 
 const cli = build()
 const agents: Agent[] = []
@@ -43,9 +49,12 @@ afterAll(() => {
 /** A governed product set up, its ticket written, and the script named as the agent. */
 async function before(): Promise<{ readonly ws: Workspace; readonly agent: Agent; readonly ticket: string }> {
   const ws = new Workspace(cli)
+  ws.env.PATH = `${fixtureTable(temporary("stdo-empty-table-"))}:${ws.env.PATH ?? ""}`
   await ws.setup()
   const ticket = /The ticket (\S+) is written/.exec((await ws.ticket(S1_TICKET)).out)?.[1] ?? ""
   const agent = scriptAgent(ws, true)
+  ws.env.PATH = `${agent.bin}:${ws.env.PATH ?? ""}`
+  write(join(agent.state, "session-mark"), `STDO_BUILDER_SESSION_${ticket.replace(/[^A-Za-z0-9]/g, "_")}=${encodeURIComponent(ws.root)}\n`)
   agents.push(agent)
   return { ws, agent, ticket }
 }
@@ -98,7 +107,6 @@ describe("a session whose processes cannot all be ended is not over", () => {
 
   it("the process table cannot be read when the session returns: the run goes no further, saying so in one sentence that names no process; the answer and the next run are refused in the same sentence, end nothing and start nothing", async () => {
     const { ws, agent, ticket } = await before()
-    ws.env.PATH = `${agent.bin}:${ws.env.PATH ?? ""}`
     agent.does("unread,fail")
     const first = await ws.run("")
     expect(first.code, first.out).toBe(1)
@@ -144,9 +152,10 @@ describe("a session whose processes cannot all be ended is not over", () => {
     await ws.run("")
     for (const pid of [...agent.agents(), ...agent.further()]) expect(alive(pid), `process ${pid}`).toBe(false)
     const marked = spawn(process.execPath, ["-e", "setInterval(() => {}, 1000)"], {
-      env: { ...process.env, [`STDO_BUILDER_SESSION_${ticket.replace(/[^A-Za-z0-9]/g, "_")}`]: encodeURIComponent(ws.root) },
+      env: { [`STDO_BUILDER_SESSION_${ticket.replace(/[^A-Za-z0-9]/g, "_")}`]: encodeURIComponent(ws.root) },
       stdio: "ignore"
     })
+    write(join(agent.state, "external.pid"), String(marked.pid) + "\n")
     others.push(marked)
     const pid = marked.pid ?? -1
     await until(() => alive(pid), 30)
@@ -166,6 +175,8 @@ describe("a session whose processes cannot all be ended is not over", () => {
 
   it("its further process starts a new program in its place again and again, with no parent left, in the workspace's folder: the framework cannot place it; the run is cut off, and the answer and the next run name it and start nothing", async () => {
     const { ws, agent, ticket } = await before()
+    // Each command is given the further process's row by the test, as one that shows no environment, so each sees it unplaced; the process itself is real, works in the folder and starts a new program again and again.
+    agent.present("unplaced")
     agent.does("reexec,fail")
     const first = await ws.run("")
     const further = agent.further()[0] ?? -1
@@ -173,8 +184,9 @@ describe("a session whose processes cannot all be ended is not over", () => {
     expect(first.code, first.out).toBe(1)
     expect(first.out).toContain("its working session is not over")
     expect(first.out).toContain("cannot place")
+    expect(first.out).not.toContain("of the session and still alive")
     expect(first.out).toContain(named)
-    expect(first.out).toContain("reexec.cjs")
+    expect(first.out).not.toContain("reexec.cjs")
     // Nothing is added after the session's start, committed or judged while it may be alive (REQ-FLOW-005, REQ-FLOW-007).
     const { after, from } = afterLastStart(ws.log())
     expect(after).toEqual([])
@@ -184,22 +196,35 @@ describe("a session whose processes cannot all be ended is not over", () => {
     const answered = await ws.answer("yes")
     expect(answered.code, answered.out).toBe(2)
     expect(answered.out).toContain("cannot place")
+    expect(answered.out).not.toContain(`Processes of a session on the ticket ${ticket} are alive`)
     expect(answered.out).toContain(named)
-    expect(answered.out).toContain("reexec.cjs")
+    expect(answered.out).not.toContain("reexec.cjs")
+    // The control: given the same process's row with the ticket's mark, the answer knows it to be of the session, and says so, not that it cannot place it; it ends nothing.
+    agent.present("known", `STDO_BUILDER_SESSION_${ticket.replace(/[^A-Za-z0-9]/g, "_")}=${encodeURIComponent(ws.root)}`)
+    const known = await ws.answer("yes")
+    expect(known.code, known.out).toBe(2)
+    expect(known.out).toContain(`Processes of a session on the ticket ${ticket} are alive`)
+    expect(known.out).toContain(named)
+    expect(known.out).not.toContain("cannot place")
+    expect(alive(further)).toBe(true)
+    expect(tip(ws, ticket)).toBe(from)
+    agent.present("unplaced")
     // Nor can the next run: it ends nothing and starts nothing, and names the hold and the process (REQ-FLOW-003 step 1).
     const at = ws.log().length
     const second = await ws.run("")
     expect(second.code, second.out).toBe(2)
     expect(second.out).toContain("cannot place")
+    expect(second.out).not.toContain("still alive after")
     expect(second.out).toContain(`holds/${ticket}`)
     expect(second.out).toContain(named)
-    expect(second.out).toContain("reexec.cjs")
+    expect(second.out).not.toContain("reexec.cjs")
     expect(ws.log().slice(at).map((e) => e.event)).toEqual(["run started", "run ended"])
     expect(alive(further)).toBe(true)
     expect(tip(ws, ticket)).toBe(from)
     // The user ends it; the next run goes on, and notes that the run was cut off.
     killAll([further])
     await until(() => !alive(further), 30)
+    agent.present()
     const from3 = ws.log().length
     const third = await ws.run("")
     const events = ws.log().slice(from3).map((e) => e.event)
