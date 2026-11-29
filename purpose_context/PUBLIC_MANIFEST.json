@@ -52,6 +52,11 @@
       "sha256": "8f9da202d4c601246db89bfc32ec5b2884a295b4d4a931142623ce3a6dc5a6fa"
     },
     {
+      "bytes": 34073,
+      "path": "authoring/release-targets/3.3.0-rc.6.json",
+      "sha256": "2e0434bf912eef76641397872542aaced172bfceba2f513960815e83d79fedca"
+    },
+    {
       "bytes": 3492,
       "path": "authoring/sdlc-workflow/PURPOSE.json",
       "sha256": "8ecba436caa12381da0c4b29f479358bc71e0e45fdae449ea1939bbcacdd1795"
@@ -147,9 +152,9 @@
       "sha256": "b82c32ee123abfc4277923f1834576a4d928611e4631cfe0036491d57adeca05"
     },
     {
-      "bytes": 68791,
+      "bytes": 80959,
       "path": "skills/stdo-context/indexes/CATALOG.json",
-      "sha256": "e275af9d11632768e2009ec8c08eab2099bfce9423c8618fe3d99c39cea17aac"
+      "sha256": "abee5e2505f76e150220fcfb0a3cdfe6ffea352d01b2c3e1254c66ee4b6e8514"
     },
     {
       "bytes": 93824,
@@ -442,6 +447,56 @@
       "sha256": "b9ed12bd3e2f3fce9f89d5d6737ecd01f84bf64c465c3c5b2ed2755c4fa3c7ea"
     },
     {
+      "bytes": 163690,
+      "path": "skills/stdo-context/indexes/stdo-3.3.0-rc.6-python-pure-refactor-v2/INDEX.json",
+      "sha256": "72b0ca5a953bcbc46dfa15487531e87ad8437a6928a7e43850c5065bfce64c07"
+    },
+    {
+      "bytes": 8984,
+      "path": "skills/stdo-context/indexes/stdo-3.3.0-rc.6-python-pure-refactor-v2/PROVENANCE.json",
+      "sha256": "1eca40c9c7b2389187ee909a766469d6cf1a563c6999e4af441941d61fed0635"
+    },
+    {
+      "bytes": 6506,
+      "path": "skills/stdo-context/indexes/stdo-3.3.0-rc.6-python-pure-refactor-v2/PURPOSE.json",
+      "sha256": "6f8cefe1fa1c2df190ef764cb2b930f6eecae284141c99e90b613e2b87dcee16"
+    },
+    {
+      "bytes": 31768,
+      "path": "skills/stdo-context/indexes/stdo-3.3.0-rc.6-python-pure-refactor-v2/SOURCE-DELTA.json",
+      "sha256": "95550225673f1d94ddf9705eb2f219d1d78610777e89c1bc49f9443f2d783ca4"
+    },
+    {
+      "bytes": 3228,
+      "path": "skills/stdo-context/indexes/stdo-3.3.0-rc.6-python-pure-refactor-v2/SOURCES.json",
+      "sha256": "6dac2271790e9094f83366642fab5618b6c07feb15e98ea4008d810b1c007270"
+    },
+    {
+      "bytes": 53356,
+      "path": "skills/stdo-context/indexes/stdo-3.3.0-rc.6-sdlc-workflow-v1/INDEX.json",
+      "sha256": "df35d1f7f914d232cde6e85a73cb986d8aeefbfe0ce8682f228fdbbc3a1f722b"
+    },
+    {
+      "bytes": 7366,
+      "path": "skills/stdo-context/indexes/stdo-3.3.0-rc.6-sdlc-workflow-v1/PROVENANCE.json",
+      "sha256": "942fd3d65eae9b6044c6be5934d6b634e879530d388757a91121979eb31828f3"
+    },
+    {
+      "bytes": 3536,
+      "path": "skills/stdo-context/indexes/stdo-3.3.0-rc.6-sdlc-workflow-v1/PURPOSE.json",
+      "sha256": "a6b40767591551071902391ec89f39691edaaeacb8a787eb1e66bc44cd651461"
+    },
+    {
+      "bytes": 22589,
+      "path": "skills/stdo-context/indexes/stdo-3.3.0-rc.6-sdlc-workflow-v1/SOURCE-DELTA.json",
+      "sha256": "5b5b137edf28b8dfcdb37f46bb67dff78f41d99f9272c830fde4bc62f6a920a7"
+    },
+    {
+      "bytes": 2373,
+      "path": "skills/stdo-context/indexes/stdo-3.3.0-rc.6-sdlc-workflow-v1/SOURCES.json",
+      "sha256": "cbf10e325544265a05662d70be8788a3f015e67f7cd49e41444bdb60481512ac"
+    },
+    {
       "bytes": 51500,
       "path": "skills/stdo-context/indexes/stdo-development-sdlc-workflow-v1/INDEX.json",
       "sha256": "a20b77a6ae31cd1e5f0a33cda83e64fc3e447f22b0591c9eb03f45e943e7c723"
@@ -608,11 +663,11 @@
   "profile": "purpose-context.public-manifest/1",
   "release": {
     "native_method": {
-      "manifest_sha256": "a6743d980d37f72d82d1d561a6502ba0eb67a23d8091dc3396da032a6a6424f2",
-      "uri": "stdo://releases/v3.3.0-rc.3/"
+      "manifest_sha256": "2d6c9aa040b6f18d6467dd71f700d50f7d56d049cf57e42442da9a2a5b4cf756",
+      "uri": "stdo://releases/v3.3.0-rc.6/"
     },
     "standing": "Release candidate; publication and qualification are externally recorded.",
-    "version": "3.3.0-rc.3"
+    "version": "3.3.0-rc.6"
   },
   "skill": "skills/stdo-context/SKILL.md"
 }

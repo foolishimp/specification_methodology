@@ -1,0 +1,184 @@
+{
+  "construction_basis": {
+    "manifest_sha256": "102817a3f4bea4dca1d6fa0fc634b94404dd2ba82ba6d8c38b273402dda9f95b",
+    "uri": "stdo://releases/v3.0.4/"
+  },
+  "covered": false,
+  "index_id": "stdo-3.3.0-rc.6-sdlc-workflow-v1",
+  "inputs": [
+    {
+      "path": "scripts/rebuild_release_indexes.py",
+      "sha256": "3eb3f77ef11c543951a58020d2e39ea274cd200b65dfe321c0401bcabf01db31"
+    },
+    {
+      "path": "scripts/rebuild_sdlc_index.py",
+      "sha256": "2d38f6a77be784e4e84df1435b8ae154c098098a4c7cae88865718ca52e79f69"
+    },
+    {
+      "path": "authoring/release-targets/3.3.0-rc.6.json",
+      "sha256": "2e0434bf912eef76641397872542aaced172bfceba2f513960815e83d79fedca"
+    },
+    {
+      "path": "authoring/sdlc-workflow/SOURCE-CLOSURE.json",
+      "sha256": "da81436615f57237b351ab54697dfddd85c8b370375df89c0bf9589fed4b38ff"
+    },
+    {
+      "path": "authoring/sdlc-workflow/PURPOSE.json",
+      "sha256": "8ecba436caa12381da0c4b29f479358bc71e0e45fdae449ea1939bbcacdd1795"
+    },
+    {
+      "path": "authoring/sdlc-workflow/RULES.json",
+      "sha256": "427dda923fb5f9167583a74850a7fc3a66176e4d1b6b0d8e7a664eb3a0b16e9c"
+    }
+  ],
+  "limits": [
+    "Constraint coverage does not prove task admission, implementation correctness or acceptance.",
+    "An exact query needs its applicable external assessment; prior judgments are not transferred.",
+    "No implicit adoption, global installation or all-method compatibility is supplied."
+  ],
+  "mechanical_validation": {
+    "corpus_sha256": "6a1f336a1e83a105750307c3f6884fabca433c19078d767f7afb287b65e49d01",
+    "index_sha256": "b1c0d864d4b0786f0260746231b77978b31cd7d26a84b5b225c104d074b2359e",
+    "limit": "Processing accounting, source intervals and declared relations do not detect omitted source meaning.",
+    "rules": 40,
+    "semantic_coverage": "unassessed",
+    "source_members": 12,
+    "status": "mechanically_valid"
+  },
+  "method": {
+    "manifest_sha256": "2d6c9aa040b6f18d6467dd71f700d50f7d56d049cf57e42442da9a2a5b4cf756",
+    "uri": "stdo://releases/v3.3.0-rc.6/"
+  },
+  "predecessor": {
+    "artifacts": {
+      "index": {
+        "path": "skills/stdo-context/indexes/stdo-3.3.0-rc.3-sdlc-workflow-v1/INDEX.json",
+        "sha256": "bb1d0cebe95d96cd1077a64f321adf8f8dcd2b452db28e3eedc168b484034955"
+      },
+      "provenance": {
+        "path": "skills/stdo-context/indexes/stdo-3.3.0-rc.3-sdlc-workflow-v1/PROVENANCE.json",
+        "sha256": "2450543dac9f79eaa108c45dd1e764a62d78952f560f125f68382bdf1a330f48"
+      },
+      "purpose": {
+        "path": "skills/stdo-context/indexes/stdo-3.3.0-rc.3-sdlc-workflow-v1/PURPOSE.json",
+        "sha256": "f7089a17102c54cea2b3872e021258d4fcbfb9a8ddd91833246ef3a6344469c2"
+      },
+      "sources": {
+        "path": "skills/stdo-context/indexes/stdo-3.3.0-rc.3-sdlc-workflow-v1/SOURCES.json",
+        "sha256": "b9ed12bd3e2f3fce9f89d5d6737ecd01f84bf64c465c3c5b2ed2755c4fa3c7ea"
+      }
+    },
+    "corpus_sha256": "d542134861f8da6c34035d2f4a973e7171359737e1d471a6e753ab8c510bf2fc",
+    "description": "Retain the selected governing source constraints for ordinary SDLC work and incremental QA, evidence-led causal triage and lawful owner re-entry, bounded repair verification and conditional rechecks, named boundary decisions, drift and valid evidence reuse. This is predecision method-workflow constraint coverage over the stated source closure, not proof of task admission, technical design correctness, repair success, performed/independent assessment or boundary acceptance. Technical specialist and Product-specific law remains an explicit task acquisition obligation. The selected guidance belongs to exact native STDO 3.3.0-rc.3; the caller binds its complete operative constitution and actual Product adoption. An index is not a partial constitution or an adoption decision. Exact source, purpose, index and query bind any external assessment.",
+    "family_guard": {
+      "all": [
+        {
+          "fact": "sdlc_workflow",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "fact": "adopted_defaults",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "any": [
+        {
+          "fact": "boundary_kind",
+          "op": "eq",
+          "value": "none"
+        },
+        {
+          "fact": "boundary_kind",
+          "op": "eq",
+          "value": "landing"
+        },
+        {
+          "fact": "boundary_kind",
+          "op": "eq",
+          "value": "work_closure"
+        },
+        {
+          "fact": "boundary_kind",
+          "op": "eq",
+          "value": "product_acceptance"
+        },
+        {
+          "fact": "boundary_kind",
+          "op": "eq",
+          "value": "qualification"
+        },
+        {
+          "fact": "boundary_kind",
+          "op": "eq",
+          "value": "release"
+        }
+      ]
+    },
+    "id": "stdo-3.3.0-rc.3-sdlc-workflow-v1",
+    "method": {
+      "manifest_sha256": "a6743d980d37f72d82d1d561a6502ba0eb67a23d8091dc3396da032a6a6424f2",
+      "uri": "stdo://releases/v3.3.0-rc.3/"
+    },
+    "purpose_id": "sdlc-workflow/1",
+    "purpose_sha256": "bb3c13a8be2a9fe6c576606ccaf42646205eb6d03dbd90d2accb4932760ce08d",
+    "source_members": [
+      {
+        "id": "SDLC_DEFAULTS",
+        "sha256": "a04335fe75f38c665055c8272f6707fe9e244b7fece5bed936332d0c82e1aac8"
+      },
+      {
+        "id": "SPEC_METHOD",
+        "sha256": "3aefe8942bd2a5501367a85f019c8e1d5b8f38e94ddb62fa3a1f5a52036a05c5"
+      },
+      {
+        "id": "FOUNDATIONS",
+        "sha256": "062f69e68eb6075618c56dcae0d3a4089ce025285da0db274bbc4ef44e6665d6"
+      },
+      {
+        "id": "PRODUCT_DEFINITION",
+        "sha256": "00000a15b10a44b351a199d0b015533c9d0dc26ed4090d002b4e91a052237dbb"
+      },
+      {
+        "id": "IDENTITY",
+        "sha256": "c70399311010a8835b00d2a887a2451f11f66f631d6217d8df4be41751a59c08"
+      },
+      {
+        "id": "REFERENCE_FRAME",
+        "sha256": "a23ff395f08919ef609141c789ef52970497f91777405325bdcae07de24bfc3f"
+      },
+      {
+        "id": "ACTIVATION",
+        "sha256": "a02c7ea4f1cc8da6ebab232b82e8e00a4dfc21be05247955508f333a11e334e8"
+      },
+      {
+        "id": "ASSURANCE",
+        "sha256": "5f6740a39355314ea2a9227a8795ea68cdafb2c4c3e9b25e1d9e626eb43f27ca"
+      },
+      {
+        "id": "EVALUATION",
+        "sha256": "b856cf04e2cf6ea0ba8b5f9de8b455a3a5f95cdb05fe7337f077f1b7547c7485"
+      },
+      {
+        "id": "EXECUTIVE_BASELINE",
+        "sha256": "ba089c92bee43891a509788e34b92044b0c8b0c0bb0217271724930a846e24ff"
+      },
+      {
+        "id": "TICKETS",
+        "sha256": "d101dd6a6197cd65394e8b96f6dd4f77d649a9806dcf39dd4c4c9b29f4eb5709"
+      },
+      {
+        "id": "RELEASE",
+        "sha256": "6692e3282f40efa889a3e1e082eb7047ce1fa758ad36a23338949df4614d5130"
+      }
+    ],
+    "standing": "Exact native-cut constraint index; external exact-query assessment required for covered standing.",
+    "subject_id": "urn:purpose-context:corpus:stdo-3.3.0-rc.3:sdlc-workflow-v1",
+    "view_sha256": "e767957aadbf79869209698a208638a3efbefd4912810105753649fbd4352c33"
+  },
+  "profile": "purpose-context.release-provenance/1",
+  "semantic_coverage": "unassessed",
+  "source_delta_sha256": "5b5b137edf28b8dfcdb37f46bb67dff78f41d99f9272c830fde4bc62f6a920a7",
+  "standing": "Exact native-cut index candidate; publication and applicable independent assessment are external records."
+}
