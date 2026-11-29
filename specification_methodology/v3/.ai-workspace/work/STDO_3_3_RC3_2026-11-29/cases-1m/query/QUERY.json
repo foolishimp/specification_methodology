@@ -1,0 +1,21 @@
+{
+  "id": "t008-1m-worker-t001-work",
+  "purpose_id": "sdlc-workflow/1",
+  "facts": {
+    "action": "work",
+    "adopted_defaults": true,
+    "boundary_kind": "none",
+    "finding_present": false,
+    "grant": "T-008 package 1M acceptance trial, 29 Nov 2026 (Executive grant): one cold Worker on T-001 of the Line Count fixture uses the unassessed index stdo-3.3.0-rc.3-sdlc-workflow-v1 (covered: false); no assessment",
+    "operative_basis": "stdo://releases/v3.3.0-rc.3/ manifest a6743d980d37f72d82d1d561a6502ba0eb67a23d8091dc3396da032a6a6424f2",
+    "profile_executive": false,
+    "recurring_failure": false,
+    "repair_planned": false,
+    "reuse_evidence": false,
+    "review_in_scope": false,
+    "sdlc_workflow": true,
+    "source_changed": false,
+    "target_product": "urn:stdo:product-definition:line-count-fixture",
+    "task": "T-001 count lines: a Worker builds build_tenants/default/code/line_count.py and its test for the ticket's three criteria under the admitted execution contract and returns a work result for independent evaluation; it does not accept or close its own work"
+  }
+}
