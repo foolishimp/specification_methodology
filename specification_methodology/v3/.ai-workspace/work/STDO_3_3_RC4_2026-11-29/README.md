@@ -74,8 +74,9 @@ says so under `validity`.
   claims are D29 (SDLC_DEFAULTS, Work reference, context and continuation:
   headings only, conserved) and D36 and D37 (item 4 of the two setup
   templates, superseded), so the ids of rc.3's D29 and later move by one or
-  three. The judgments were re-keyed by title; 37 texts changed with the
-  sources. `derive_dispositions.py` differs from rc.3's in one rule: a
+  three. The judgments were re-keyed by title: 34 rc.3 judgments are
+  re-worded with their sources, 3 are new, and no rc.3 disposition changed
+  its kind. `derive_dispositions.py` differs from rc.3's in one rule: a
   predecessor frame's copied section counts as carried when the frame's page
   routes or binds it or when one of the manifest's 14 `common_routes` does,
   since those are routes of every frame. Without that rule five frames
@@ -159,9 +160,14 @@ on the exported native trees:
   new item 4. A Product set up by Getting Started, New Project, on this
   candidate therefore gets the old item 4, and the release note's sentence
   that the templates' item 4 is what "a Product's `AGENTS.md` and `CLAUDE.md`
-  carry" does not hold on that route. The manager source and the note are
-  outside package 1N-c's list of changes; a repair needs a new cut. The
-  fixture of `cases-1n/` copies the template bytes over the manager's output.
+  carry" does not hold on that route. The release note is on package 1N-c's
+  list of changes, and that sentence is its own; the manager source is not on
+  the list. A repair needs both changes and a new cut; the caller decides.
+  The fixture of `cases-1n/` copies the template bytes over the manager's
+  output.
+- A search for the old item 4 sentence also matched files under
+  `specification_methodology/v2/.ai-workspace/comments/codex/`; nothing from
+  them was used.
 
 ## Standing
 
