@@ -22,3 +22,7 @@ And every acceptance of REQ-FLOW-001 on the processes of a session that this tic
 What stands. Guard rail 6: the log records the framework's own events. The framework still names every process it ends or cannot place, by its number and when it started, so the user can find it. It still reads each process's environment to find a session's mark (D212); what it reads there goes into no word of its own.
 
 Not in this ticket: what a session itself prints; the files of a session's own; and one more thing the trial showed, which a later ticket takes: a process that has rewritten its own title and holds the session's mark is not known by the mark, since `ps` gives the mark's entry as part of its command, so the framework names it and cuts the run off where it could have ended it.
+
+## Source check-in status, 29 November
+
+The approved requirements are on main at `52fbd9ad4`. The narrower runtime repair at `b76698b2a` withholds a command when the current plain PID/start has no match, and retains the matched ordinary command up to 200 characters. A rewritten title in a matching plain row remains a privacy risk on main. The native build evaluation returned no on its original subject. Independent source review also returned no on the executable-only alternative, which omits ordinary arguments. The full ticket remains open for the Product owner's ordinary-command decision and independent recheck. The inherited table-error recovery wording is deferred separately.
