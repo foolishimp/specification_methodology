@@ -1,0 +1,4099 @@
+{
+  "kind": "stdo.successor-dispositions/1",
+  "predecessor": {
+    "cut": "specification_methodology/v3.1.0-rc.3",
+    "tag_object": "61344ea9035ecdce5dbd544b212eebc487c1edff",
+    "native_commit": "b2e21ad0a2bab04e59afd5246b990da992417047",
+    "version_line_selector": "specification_methodology/v3.1.0, discovery only"
+  },
+  "successor": {
+    "version": "3.3.0-rc.3",
+    "native_commit": "1ebb9d0dc8e64e4aa0eab29d81a1ec64dcc2714d",
+    "tag_object": "a084cfaa81ac39b5cec98ea3d8416e656b36326b",
+    "source_commit": "61ed9465dd7ae5658713a50b84593d5c0c5cdc80",
+    "inventory_sha256": "2d0475687b8584d2cbdee7824026926d27aed3b1249f4105064d70e568c3906b"
+  },
+  "source_candidate": "2d0475687b8584d2cbdee7824026926d27aed3b1249f4105064d70e568c3906b",
+  "standing": "Writer comparison for independent assessment and Product-owner acceptance; each disposition is proposed by the build; awaiting Product-owner acceptance; no acceptance is recorded",
+  "derivation": {
+    "tool": "derive_dispositions.py",
+    "tool_sha256": "5f5826183ca638601e5acfba46484c840fa08a27f33473c40333a0995e06d992",
+    "judgments": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC3_2026-11-29/dispositions/JUDGMENTS.json",
+    "judgments_sha256": "558ddeeaa4783f3d7288366d60bcbdc33b04a52a2a9281107aba1957c807bc85",
+    "rule": "native subtree (specification_methodology/v3). The claims are, in order:\n\n1. one per leaf section of a changed Markdown member whose lines a difference touches (a line diff\n   of the member; a section runs from an ATX heading outside fenced code to the next heading);\n2. one per changed non-Markdown member;\n3. one per removed member (none is expected);\n4. for each of the 13 predecessor frames, its copied section text and its prior qualification;\n5. the predecessor cohort's Product archive, each companion Product it shipped, and its\n   dependency edges;\n6. the byte-equal members, as one conserved claim per top-level group, templates apart;\n7. the manager.\n\n--list prints the derived claims without judgments. Otherwise every derived claim needs a judgment\nin --judgments, keyed by claim id, and every judgment a derived claim: a missing or extra judgment\nrefuses. A judgment is a proposal of the build; no Product-owner acceptance is recorded."
+  },
+  "claims": [
+    {
+      "claim": "D01",
+      "title": "plugins/spec/.claude-plugin/plugin.json",
+      "kind": "changed member",
+      "disposition": "superseded",
+      "semantic_comparison": "The declared plugin version 3.1.0-rc.3 is replaced by 3.3.0-rc.3. Every other field is byte-identical.",
+      "successor_locus": "plugins/spec/.claude-plugin/plugin.json, version",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "fa9d0b7cf57d02269f0dd715b9efe3133dbe6f2f6853d70112699a48c94ecd47",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "plugins/spec/.claude-plugin/plugin.json",
+          "sha256": "fa9d0b7cf57d02269f0dd715b9efe3133dbe6f2f6853d70112699a48c94ecd47",
+          "bytes": 554
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "plugins/spec/.claude-plugin/plugin.json",
+          "sha256": "1ee08bae46a3dbdf3adb1f0caa92379f2d684cf09b26c348cb5ae89219b0249b",
+          "bytes": 554
+        }
+      ]
+    },
+    {
+      "claim": "D02",
+      "title": "plugins/spec/.codex-plugin/plugin.json",
+      "kind": "changed member",
+      "disposition": "superseded",
+      "semantic_comparison": "The declared plugin version 3.1.0-rc.3 is replaced by 3.3.0-rc.3. Every other field is byte-identical.",
+      "successor_locus": "plugins/spec/.codex-plugin/plugin.json, version",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "794dd09941eaf9543a702c13a9804401a566c0e368755c08a4980fbbe77568b6",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "plugins/spec/.codex-plugin/plugin.json",
+          "sha256": "794dd09941eaf9543a702c13a9804401a566c0e368755c08a4980fbbe77568b6",
+          "bytes": 1250
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "plugins/spec/.codex-plugin/plugin.json",
+          "sha256": "8bd8a506add641fc48bdd1cb4bacef3a007c725864ebaa594a79a7d38394f71a",
+          "bytes": 1250
+        }
+      ]
+    },
+    {
+      "claim": "D03",
+      "title": "plugins/spec/references/COORDINATED_HANDOFF.md: Review Flow From The Selected Basis",
+      "kind": "changed section",
+      "disposition": "superseded",
+      "semantic_comparison": "The predecessor forbids a 3.0.4 skill to amend an older Product-selected method or to adopt the candidate's review cadence or optional priority policy silently. The successor forbids any skill to amend the method the Product selects, including one older than the skill's own release, or to adopt a candidate method's cadence or policy silently. The prohibition holds in every predecessor case and no longer depends on the skill being 3.0.4.",
+      "successor_locus": "COORDINATED_HANDOFF.md, Review Flow From The Selected Basis",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "18f7895cc3f3dc980f54a3cedaa73d42417ce4b33513e3910403778b00478a77",
+      "predecessor_start_line": 232,
+      "predecessor_sources": [
+        {
+          "path": "plugins/spec/references/COORDINATED_HANDOFF.md",
+          "start_line": 232,
+          "end_line": 302,
+          "sha256": "18f7895cc3f3dc980f54a3cedaa73d42417ce4b33513e3910403778b00478a77",
+          "whole_file_sha256": "3a055b960c51c6f4f0e6500e2ef6938196a3e0a19f0688b25a084cdb71e24e9c"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "plugins/spec/references/COORDINATED_HANDOFF.md",
+          "start_line": 232,
+          "end_line": 303,
+          "sha256": "ffef3e39cd5b42516c46d30f048ea0afb3384cb9329e121018611da84768fd55",
+          "whole_file_sha256": "4c22d25a9acc8d3c45f0a97f895dd92eab5c633404cc4d3b1c4e0fcfa2026e11"
+        }
+      ],
+      "hunks": [
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            244,
+            245
+          ],
+          "successor_lines": [
+            244,
+            246
+          ]
+        }
+      ],
+      "only_headings_inserted": false
+    },
+    {
+      "claim": "D04",
+      "title": "plugins/spec/references/GETTING_STARTED.md: Using STDO",
+      "kind": "changed section",
+      "disposition": "superseded",
+      "semantic_comparison": "The predecessor includes separate Skills and Purpose Context setup in using STDO. The successor names the setup of those separately owned Products and states that this candidate packages neither, pointing to New Project for what it ships.",
+      "successor_locus": "GETTING_STARTED.md, Using STDO",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "a129203a258e1ab5fb810fef963b8b9542947e7e73d03e00c66dbcd4b60cd4b7",
+      "predecessor_start_line": 1,
+      "predecessor_sources": [
+        {
+          "path": "plugins/spec/references/GETTING_STARTED.md",
+          "start_line": 1,
+          "end_line": 13,
+          "sha256": "a129203a258e1ab5fb810fef963b8b9542947e7e73d03e00c66dbcd4b60cd4b7",
+          "whole_file_sha256": "7b9e89b8315a59aebccef6ee121c45239b3a4827094de0e218c16d629d732570"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "plugins/spec/references/GETTING_STARTED.md",
+          "start_line": 1,
+          "end_line": 15,
+          "sha256": "2b73c0fb332bbdaf7d9037ac93981ad69a7de51bed3539feb0eca1b71d29c70b",
+          "whole_file_sha256": "ea193741760e180aa868c4044baf668296cc73a2a74669d9f45084f3e96ea81d"
+        }
+      ],
+      "hunks": [
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            8,
+            9
+          ],
+          "successor_lines": [
+            8,
+            11
+          ]
+        }
+      ],
+      "only_headings_inserted": false
+    },
+    {
+      "claim": "D05",
+      "title": "plugins/spec/references/GETTING_STARTED.md: Existing STDO-Governed Project",
+      "kind": "changed section",
+      "disposition": "superseded",
+      "semantic_comparison": "The predecessor verifies the selected definition with `stdo status --definition ... --verify`, whose output also lists every member of the basis. The successor verifies it with the compact source reader `read_basis.py check` and requires `\"status\": \"checked\"`, which the reader returns only when the same identities match. Read-only verification before use is kept; the member inventory no longer enters the actor context.",
+      "successor_locus": "GETTING_STARTED.md, Existing STDO-Governed Project",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "9f88b0a842a0ef83f29bbf870929d19a0613a1c40a9534c3065ab3da4ad39d0a",
+      "predecessor_start_line": 188,
+      "predecessor_sources": [
+        {
+          "path": "plugins/spec/references/GETTING_STARTED.md",
+          "start_line": 188,
+          "end_line": 242,
+          "sha256": "9f88b0a842a0ef83f29bbf870929d19a0613a1c40a9534c3065ab3da4ad39d0a",
+          "whole_file_sha256": "7b9e89b8315a59aebccef6ee121c45239b3a4827094de0e218c16d629d732570"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "plugins/spec/references/GETTING_STARTED.md",
+          "start_line": 190,
+          "end_line": 253,
+          "sha256": "11afcfd3fe610ec0c891d12c65b52cee1f110073f13d9028766272c0772b93a6",
+          "whole_file_sha256": "ea193741760e180aa868c4044baf668296cc73a2a74669d9f45084f3e96ea81d"
+        }
+      ],
+      "hunks": [
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            198,
+            198
+          ],
+          "successor_lines": [
+            200,
+            202
+          ]
+        },
+        {
+          "op": "insert",
+          "predecessor_lines": [
+            200,
+            199
+          ],
+          "successor_lines": [
+            204,
+            208
+          ]
+        },
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            206,
+            206
+          ],
+          "successor_lines": [
+            215,
+            217
+          ]
+        }
+      ],
+      "only_headings_inserted": false
+    },
+    {
+      "claim": "D06",
+      "title": "plugins/spec/references/GETTING_STARTED.md: Install Current Host Bindings",
+      "kind": "changed section",
+      "disposition": "superseded",
+      "semantic_comparison": "The predecessor directs the reader to obtain an independently selected Skills distribution and its pinned Purpose Context Product. The successor states that this candidate ships neither and installs no host binding, directs the native skills by file or as a Claude plugin, and keeps the Skills-distribution route only where that distribution binds the selected cut.",
+      "successor_locus": "GETTING_STARTED.md, Install Current Host Bindings",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "4d09c874046c2cd8ff40862318fe587b49c1db1ebbcc694c2e3b324b1a75fab8",
+      "predecessor_start_line": 262,
+      "predecessor_sources": [
+        {
+          "path": "plugins/spec/references/GETTING_STARTED.md",
+          "start_line": 262,
+          "end_line": 291,
+          "sha256": "4d09c874046c2cd8ff40862318fe587b49c1db1ebbcc694c2e3b324b1a75fab8",
+          "whole_file_sha256": "7b9e89b8315a59aebccef6ee121c45239b3a4827094de0e218c16d629d732570"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "plugins/spec/references/GETTING_STARTED.md",
+          "start_line": 273,
+          "end_line": 307,
+          "sha256": "5ffdf9aeec06b7c90d4572fd6bb9d254476749fd53d1f4806ebf68ac092d0ef4",
+          "whole_file_sha256": "ea193741760e180aa868c4044baf668296cc73a2a74669d9f45084f3e96ea81d"
+        }
+      ],
+      "hunks": [
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            264,
+            267
+          ],
+          "successor_lines": [
+            275,
+            283
+          ]
+        }
+      ],
+      "only_headings_inserted": false
+    },
+    {
+      "claim": "D07",
+      "title": "plugins/spec/references/GETTING_STARTED.md: Choose And Consume Task Context",
+      "kind": "changed section",
+      "disposition": "superseded",
+      "semantic_comparison": "The predecessor selects the catalog entry that binds the literal native 3.1.0-rc.3 source. The successor selects the entry that binds the exact native source of the selected cut, and states that no index binds the native source of 3.3.0-rc.3, so on this cut an actor decides from the owning sections.",
+      "successor_locus": "GETTING_STARTED.md, Choose And Consume Task Context",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "051baab71d8adc520d0df7e009af2fe6057e817773e96ae519d3f15f83479d15",
+      "predecessor_start_line": 329,
+      "predecessor_sources": [
+        {
+          "path": "plugins/spec/references/GETTING_STARTED.md",
+          "start_line": 329,
+          "end_line": 377,
+          "sha256": "051baab71d8adc520d0df7e009af2fe6057e817773e96ae519d3f15f83479d15",
+          "whole_file_sha256": "7b9e89b8315a59aebccef6ee121c45239b3a4827094de0e218c16d629d732570"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "plugins/spec/references/GETTING_STARTED.md",
+          "start_line": 345,
+          "end_line": 394,
+          "sha256": "d196aaeea7a8476b5372e8ca51648e0bb936250d970bab8265d582934d4a6d70",
+          "whole_file_sha256": "ea193741760e180aa868c4044baf668296cc73a2a74669d9f45084f3e96ea81d"
+        }
+      ],
+      "hunks": [
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            348,
+            348
+          ],
+          "successor_lines": [
+            364,
+            364
+          ]
+        },
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            369,
+            369
+          ],
+          "successor_lines": [
+            385,
+            386
+          ]
+        }
+      ],
+      "only_headings_inserted": false
+    },
+    {
+      "claim": "D08",
+      "title": "plugins/spec/references/GETTING_STARTED.md: New Project",
+      "kind": "changed section",
+      "disposition": "superseded",
+      "semantic_comparison": "The predecessor bootstrap acquires six Products through the Product archive, installs host bindings from it, and copies the templates with their installed read-only mode. The successor ships five assets and no Product archive, installs no host binding from the release, and copies the templates owner-writable (installed mode with 0200 added) while still refusing to overwrite an existing setup file. Version and asset names move to 3.3.0-rc.3.",
+      "successor_locus": "GETTING_STARTED.md, New Project",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "1853628e494d92bddaeeda6d9197a7d618a81c14c0cb9225a0a5466ed737fd56",
+      "predecessor_start_line": 378,
+      "predecessor_sources": [
+        {
+          "path": "plugins/spec/references/GETTING_STARTED.md",
+          "start_line": 378,
+          "end_line": 615,
+          "sha256": "1853628e494d92bddaeeda6d9197a7d618a81c14c0cb9225a0a5466ed737fd56",
+          "whole_file_sha256": "7b9e89b8315a59aebccef6ee121c45239b3a4827094de0e218c16d629d732570"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "plugins/spec/references/GETTING_STARTED.md",
+          "start_line": 395,
+          "end_line": 626,
+          "sha256": "e6caeda77d314b859007a869c26325f1a878c27b9955d924a1abd0cd3f4dad81",
+          "whole_file_sha256": "ea193741760e180aa868c4044baf668296cc73a2a74669d9f45084f3e96ea81d"
+        }
+      ],
+      "hunks": [
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            380,
+            383
+          ],
+          "successor_lines": [
+            397,
+            400
+          ]
+        },
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            385,
+            390
+          ],
+          "successor_lines": [
+            402,
+            410
+          ]
+        },
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            394,
+            398
+          ],
+          "successor_lines": [
+            414,
+            417
+          ]
+        },
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            401,
+            402
+          ],
+          "successor_lines": [
+            420,
+            421
+          ]
+        },
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            410,
+            410
+          ],
+          "successor_lines": [
+            429,
+            429
+          ]
+        },
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            412,
+            415
+          ],
+          "successor_lines": [
+            431,
+            434
+          ]
+        },
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            425,
+            426
+          ],
+          "successor_lines": [
+            444,
+            444
+          ]
+        },
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            432,
+            432
+          ],
+          "successor_lines": [
+            450,
+            450
+          ]
+        },
+        {
+          "op": "delete",
+          "predecessor_lines": [
+            435,
+            435
+          ],
+          "successor_lines": [
+            453,
+            452
+          ]
+        },
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            440,
+            443
+          ],
+          "successor_lines": [
+            457,
+            459
+          ]
+        },
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            445,
+            453
+          ],
+          "successor_lines": [
+            461,
+            464
+          ]
+        },
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            507,
+            507
+          ],
+          "successor_lines": [
+            518,
+            518
+          ]
+        }
+      ],
+      "only_headings_inserted": false
+    },
+    {
+      "claim": "D09",
+      "title": "plugins/spec/references/GETTING_STARTED.md: Read The Installed Documentation",
+      "kind": "changed section",
+      "disposition": "superseded",
+      "semantic_comparison": "The predecessor routes optional visual documentation through Representation Tools via the Skills installer's visual option. The successor supplies the `stdo-project` route only where an independently selected Skills distribution binds the selected cut, and states that this candidate ships none and the 3.1.0 distribution binds native 3.1.0.",
+      "successor_locus": "GETTING_STARTED.md, Read The Installed Documentation",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "288bbc0f84499db85d69825390431e920f886841d93c1f5532fe30d449bdb969",
+      "predecessor_start_line": 852,
+      "predecessor_sources": [
+        {
+          "path": "plugins/spec/references/GETTING_STARTED.md",
+          "start_line": 852,
+          "end_line": 872,
+          "sha256": "288bbc0f84499db85d69825390431e920f886841d93c1f5532fe30d449bdb969",
+          "whole_file_sha256": "7b9e89b8315a59aebccef6ee121c45239b3a4827094de0e218c16d629d732570"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "plugins/spec/references/GETTING_STARTED.md",
+          "start_line": 863,
+          "end_line": 886,
+          "sha256": "d15f542d0910120de9a4832718e6f9f461c4013265fc28c908fb05e619b8a301",
+          "whole_file_sha256": "ea193741760e180aa868c4044baf668296cc73a2a74669d9f45084f3e96ea81d"
+        }
+      ],
+      "hunks": [
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            859,
+            859
+          ],
+          "successor_lines": [
+            870,
+            870
+          ]
+        },
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            862,
+            863
+          ],
+          "successor_lines": [
+            873,
+            877
+          ]
+        }
+      ],
+      "only_headings_inserted": false
+    },
+    {
+      "claim": "D10",
+      "title": "plugins/spec/references/GETTING_STARTED.md: Owning References",
+      "kind": "changed section",
+      "disposition": "superseded",
+      "semantic_comparison": "The predecessor describes `frames/` as verbatim frames that copy the owning sections one task needs. The successor describes frame declarations that route to those sections and copy none, indexed by the standards README, Reference frames, which states adoption. \"A frame owns no determination\" is kept.",
+      "successor_locus": "GETTING_STARTED.md, Owning References",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "cfa4e37fd2243d7a25dc624ba2fe062453bbb4045f4c1e66773c89c9921d56d5",
+      "predecessor_start_line": 890,
+      "predecessor_sources": [
+        {
+          "path": "plugins/spec/references/GETTING_STARTED.md",
+          "start_line": 890,
+          "end_line": 916,
+          "sha256": "cfa4e37fd2243d7a25dc624ba2fe062453bbb4045f4c1e66773c89c9921d56d5",
+          "whole_file_sha256": "7b9e89b8315a59aebccef6ee121c45239b3a4827094de0e218c16d629d732570"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "plugins/spec/references/GETTING_STARTED.md",
+          "start_line": 904,
+          "end_line": 932,
+          "sha256": "b071ea48d2e4f7cb3121ec57d127b5c438ff5b1fbb04dd3b722d66ab2534eb5b",
+          "whole_file_sha256": "ea193741760e180aa868c4044baf668296cc73a2a74669d9f45084f3e96ea81d"
+        }
+      ],
+      "hunks": [
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            906,
+            908
+          ],
+          "successor_lines": [
+            920,
+            924
+          ]
+        }
+      ],
+      "only_headings_inserted": false
+    },
+    {
+      "claim": "D11",
+      "title": "plugins/spec/references/PRODUCT_BASIS.md: Procedure",
+      "kind": "changed section",
+      "disposition": "superseded",
+      "semantic_comparison": "Step 5 verified the definition with `stdo status --verify`. It now uses the compact source reader and requires `\"status\": \"checked\"`, returned only when the same definition path and identity, basis URI and manifest SHA-256 match with `installed: true`, `valid: true` and no failures. The prohibitions on sync, adoption, installation, fallback to mutable source and selecting a nearby Product are byte-identical.",
+      "successor_locus": "PRODUCT_BASIS.md, Procedure, step 5",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "cf47175239ce3b90a105b10324b9de5803a60e1288f4f70c951602e73924d0d4",
+      "predecessor_start_line": 7,
+      "predecessor_sources": [
+        {
+          "path": "plugins/spec/references/PRODUCT_BASIS.md",
+          "start_line": 7,
+          "end_line": 42,
+          "sha256": "cf47175239ce3b90a105b10324b9de5803a60e1288f4f70c951602e73924d0d4",
+          "whole_file_sha256": "d4d1528af1af32e6951cc42e83ce8c55f0b95cfd3594e85a85493ef871ea1979"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "plugins/spec/references/PRODUCT_BASIS.md",
+          "start_line": 7,
+          "end_line": 48,
+          "sha256": "85d94fc3e23388312d25ca6aac877fedede4885bf8dfe780da6137ff67d6b3c6",
+          "whole_file_sha256": "66ca4c0259c4291be0e92782c2a4706a29cdf5448abcf6b932bf6e211467dad7"
+        }
+      ],
+      "hunks": [
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            24,
+            24
+          ],
+          "successor_lines": [
+            24,
+            27
+          ]
+        },
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            27,
+            27
+          ],
+          "successor_lines": [
+            30,
+            32
+          ]
+        },
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            30,
+            33
+          ],
+          "successor_lines": [
+            35,
+            39
+          ]
+        }
+      ],
+      "only_headings_inserted": false
+    },
+    {
+      "claim": "D12",
+      "title": "plugins/spec/references/REFRESH.md: Owner And Task Entries",
+      "kind": "changed section",
+      "disposition": "superseded",
+      "semantic_comparison": "Task entries gain ticket-build, candidate-evaluate and product-composition. A task entry loads one frame declaration whose routes name the owning sections; a loaded declaration is adopted in the senses of the standards README, Reference frames. \"Task frames own no determination\" and \"do not treat a route as proof that the frame is sufficient for every task\" are kept.",
+      "successor_locus": "REFRESH.md, Owner And Task Entries",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "77dc314d206c4ebe87c48af9c8222b82b73057e7a8f4c82df8b84acea48c3fed",
+      "predecessor_start_line": 48,
+      "predecessor_sources": [
+        {
+          "path": "plugins/spec/references/REFRESH.md",
+          "start_line": 48,
+          "end_line": 75,
+          "sha256": "77dc314d206c4ebe87c48af9c8222b82b73057e7a8f4c82df8b84acea48c3fed",
+          "whole_file_sha256": "1db71eddb3e797b84d4092197ccda5ce1f888f035626059d9ba74a21e28028ea"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "plugins/spec/references/REFRESH.md",
+          "start_line": 48,
+          "end_line": 81,
+          "sha256": "f8fab0b7e46ee16da7834f7cd5b36ba6fe3f886b35ef903a1ea4c63b69cebceb",
+          "whole_file_sha256": "64f44ffea206e22ddbac514cf0230aca0c339b8669fa4760dcce761ed7b34eac"
+        }
+      ],
+      "hunks": [
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            55,
+            55
+          ],
+          "successor_lines": [
+            55,
+            56
+          ]
+        },
+        {
+          "op": "insert",
+          "predecessor_lines": [
+            69,
+            68
+          ],
+          "successor_lines": [
+            70,
+            71
+          ]
+        },
+        {
+          "op": "insert",
+          "predecessor_lines": [
+            71,
+            70
+          ],
+          "successor_lines": [
+            74,
+            74
+          ]
+        },
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            72,
+            74
+          ],
+          "successor_lines": [
+            76,
+            80
+          ]
+        }
+      ],
+      "only_headings_inserted": false
+    },
+    {
+      "claim": "D13",
+      "title": "plugins/spec/skills/stdo-help/SKILL.md: Establish The Basis",
+      "kind": "changed section",
+      "disposition": "superseded",
+      "semantic_comparison": "The successor adds that a complete basis its Product owner has not accepted is a draft: return it and stop for ratification. A fresh actor still enters on the entrypoint and now adopts it in the senses of the README, Reference frames.",
+      "successor_locus": "stdo-help SKILL.md, Establish The Basis",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "70366b6f8f8ae09421e2c4ced986c647b6ad7552c30d43b26a9e4bd2775e9ff7",
+      "predecessor_start_line": 57,
+      "predecessor_sources": [
+        {
+          "path": "plugins/spec/skills/stdo-help/SKILL.md",
+          "start_line": 57,
+          "end_line": 91,
+          "sha256": "70366b6f8f8ae09421e2c4ced986c647b6ad7552c30d43b26a9e4bd2775e9ff7",
+          "whole_file_sha256": "2a2d1a431774278c022d61c247a63b2f50505bbffc2ddac6929313df66fea79d"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "plugins/spec/skills/stdo-help/SKILL.md",
+          "start_line": 57,
+          "end_line": 97,
+          "sha256": "42484e8d0bc003fa86dd275792e66f749cf6677a52db7f0103a4f291dd845699",
+          "whole_file_sha256": "0cef6fa8a392733b81df2a7c4efa3624284af1b138bab4f39a6b6bf6b41b344b"
+        }
+      ],
+      "hunks": [
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            62,
+            62
+          ],
+          "successor_lines": [
+            62,
+            68
+          ]
+        }
+      ],
+      "only_headings_inserted": false
+    },
+    {
+      "claim": "D14",
+      "title": "plugins/spec/skills/stdo-help/SKILL.md: Return",
+      "kind": "changed section",
+      "disposition": "superseded",
+      "semantic_comparison": "The predecessor Return names one next already-authorized action. Where the only next step is an owner's decision, the successor returns that decision and its owner as the next step. In every other case the Return is unchanged.",
+      "successor_locus": "stdo-help SKILL.md, Return",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "0f66ecff1c47213f372ec176003d28e15b8ea185add25102bcd05f9f65ee0065",
+      "predecessor_start_line": 92,
+      "predecessor_sources": [
+        {
+          "path": "plugins/spec/skills/stdo-help/SKILL.md",
+          "start_line": 92,
+          "end_line": 99,
+          "sha256": "0f66ecff1c47213f372ec176003d28e15b8ea185add25102bcd05f9f65ee0065",
+          "whole_file_sha256": "2a2d1a431774278c022d61c247a63b2f50505bbffc2ddac6929313df66fea79d"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "plugins/spec/skills/stdo-help/SKILL.md",
+          "start_line": 98,
+          "end_line": 107,
+          "sha256": "6859dfc5d983b5385f68aa33da74967b39050ec12158a53f6aaa064f1e72e388",
+          "whole_file_sha256": "0cef6fa8a392733b81df2a7c4efa3624284af1b138bab4f39a6b6bf6b41b344b"
+        }
+      ],
+      "hunks": [
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            96,
+            96
+          ],
+          "successor_lines": [
+            102,
+            104
+          ]
+        }
+      ],
+      "only_headings_inserted": false
+    },
+    {
+      "claim": "D15",
+      "title": "plugins/spec/skills/stdo-work/SKILL.md: Acquire The Deciding Owners",
+      "kind": "changed section",
+      "disposition": "superseded",
+      "semantic_comparison": "Entry through the bootstrap entrypoint is kept and now adopts it in the README senses. The example of a verbatim frame as a current derived surface is dropped, since frames are declarations; the owning sections are those a declaration's routes name. Acquiring only from the exact basis is kept.",
+      "successor_locus": "stdo-work SKILL.md, Acquire The Deciding Owners",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "72db2a7bb0e52d5a8920cc977d8fc99925f0c6970496fbfaffd629441a1e5061",
+      "predecessor_start_line": 63,
+      "predecessor_sources": [
+        {
+          "path": "plugins/spec/skills/stdo-work/SKILL.md",
+          "start_line": 63,
+          "end_line": 76,
+          "sha256": "72db2a7bb0e52d5a8920cc977d8fc99925f0c6970496fbfaffd629441a1e5061",
+          "whole_file_sha256": "01953a61b54b6a34129b8d5006d66658fef1786866568b9fcb781478a18a33e6"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "plugins/spec/skills/stdo-work/SKILL.md",
+          "start_line": 63,
+          "end_line": 79,
+          "sha256": "954acacdf284f633fe4051e7d89edee2c453c5bbaf824ff71fa7a4e3b05fd716",
+          "whole_file_sha256": "49cdb0220cb7db0b63a5ae742bed00ea54930f4aa1337f0c20599b888b44ed27"
+        }
+      ],
+      "hunks": [
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            65,
+            69
+          ],
+          "successor_lines": [
+            65,
+            72
+          ]
+        }
+      ],
+      "only_headings_inserted": false
+    },
+    {
+      "claim": "D16",
+      "title": "release/release-note.md: STDO 3.1.0-rc.3",
+      "kind": "changed section",
+      "disposition": "superseded",
+      "semantic_comparison": "The predecessor note identifies cut 3.1.0-rc.3 with native predecessor RC2 `21a9d4b93`. The successor note identifies 3.3.0-rc.3 with the exact native predecessor cut `specification_methodology/v3.1.0-rc.3` (`b2e21ad0a`) and names the selector `specification_methodology/v3.1.0` only as discovery.",
+      "successor_locus": "release-note.md, STDO 3.3.0-rc.3",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "becf16f434b4f13f2b0a513e5b2db7b049acf1059bd3f2b87862c5296669421e",
+      "predecessor_start_line": 1,
+      "predecessor_sources": [
+        {
+          "path": "release/release-note.md",
+          "start_line": 1,
+          "end_line": 7,
+          "sha256": "becf16f434b4f13f2b0a513e5b2db7b049acf1059bd3f2b87862c5296669421e",
+          "whole_file_sha256": "a23645c480f131e04efdd3f492aa6df8eabf64291c69b8663bef0f368669c31f"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "release/release-note.md",
+          "start_line": 1,
+          "end_line": 9,
+          "sha256": "5ee551589ca952782693779f8a61837f3dfad14c14345cd8a8bdcb67ebddac3a",
+          "whole_file_sha256": "fe763bb78005391c18fe2346f84208047b8c577ef2928592535f4eb0413d38d9"
+        }
+      ],
+      "hunks": [
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            1,
+            1
+          ],
+          "successor_lines": [
+            1,
+            1
+          ]
+        },
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            3,
+            6
+          ],
+          "successor_lines": [
+            3,
+            8
+          ]
+        }
+      ],
+      "only_headings_inserted": false
+    },
+    {
+      "claim": "D17",
+      "title": "release/release-note.md: Corrected method",
+      "kind": "changed section",
+      "disposition": "superseded",
+      "semantic_comparison": "The section states the 3.1 correction (self-contained tiers, optional register, Product and Goals). Those rules live in the owning standards, which are byte-identical except for the sections dispositioned in this record. The successor note states the 3.3 changes in their place: frames are declarations, the breaking change, and the changes to the standards, the plugin and the documentation.",
+      "successor_locus": "release-note.md, Frames are declarations through Size",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "ffc313678d48cb944a209c1bc66aaec6988efe70b0517c21b763c6e393ba36e6",
+      "predecessor_start_line": 8,
+      "predecessor_sources": [
+        {
+          "path": "release/release-note.md",
+          "start_line": 8,
+          "end_line": 23,
+          "sha256": "ffc313678d48cb944a209c1bc66aaec6988efe70b0517c21b763c6e393ba36e6",
+          "whole_file_sha256": "a23645c480f131e04efdd3f492aa6df8eabf64291c69b8663bef0f368669c31f"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "release/release-note.md",
+          "start_line": 10,
+          "end_line": 44,
+          "sha256": "643ca4e5c0b09c965cbcd5f8429f4e16ee4596243a28b6f2e9bebe9252ca7a34",
+          "whole_file_sha256": "fe763bb78005391c18fe2346f84208047b8c577ef2928592535f4eb0413d38d9"
+        },
+        {
+          "path": "release/release-note.md",
+          "start_line": 45,
+          "end_line": 52,
+          "sha256": "788c2b022419559a47ad3d65bf339551adc59135dd4d04a769c0ee9fa980107e",
+          "whole_file_sha256": "fe763bb78005391c18fe2346f84208047b8c577ef2928592535f4eb0413d38d9"
+        },
+        {
+          "path": "release/release-note.md",
+          "start_line": 53,
+          "end_line": 88,
+          "sha256": "e6d5e9294d1c3d239765c0889707abafcec41fb403ef435d6a93376ae22defe3",
+          "whole_file_sha256": "fe763bb78005391c18fe2346f84208047b8c577ef2928592535f4eb0413d38d9"
+        },
+        {
+          "path": "release/release-note.md",
+          "start_line": 89,
+          "end_line": 125,
+          "sha256": "dea56196e6aa49e08d252fd74ae450276096122e40326fdbd8c738db5e3bd52a",
+          "whole_file_sha256": "fe763bb78005391c18fe2346f84208047b8c577ef2928592535f4eb0413d38d9"
+        },
+        {
+          "path": "release/release-note.md",
+          "start_line": 126,
+          "end_line": 140,
+          "sha256": "1d8c61c5fbca25dad85e0b165f12cc48ec83822017934ffbf083fa0765b0c6b9",
+          "whole_file_sha256": "fe763bb78005391c18fe2346f84208047b8c577ef2928592535f4eb0413d38d9"
+        },
+        {
+          "path": "release/release-note.md",
+          "start_line": 141,
+          "end_line": 165,
+          "sha256": "5fbf3c4c3027bd3b8327a2b7521212b01db2b172b4b08dda61ed1e346f9e8cf7",
+          "whole_file_sha256": "fe763bb78005391c18fe2346f84208047b8c577ef2928592535f4eb0413d38d9"
+        },
+        {
+          "path": "release/release-note.md",
+          "start_line": 166,
+          "end_line": 176,
+          "sha256": "566e3de4e1149b3162009f7f100e618a52dcb72834c0783836c6bf6576222fe5",
+          "whole_file_sha256": "fe763bb78005391c18fe2346f84208047b8c577ef2928592535f4eb0413d38d9"
+        }
+      ],
+      "hunks": [
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            8,
+            8
+          ],
+          "successor_lines": [
+            10,
+            10
+          ]
+        },
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            10,
+            18
+          ],
+          "successor_lines": [
+            12,
+            19
+          ]
+        },
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            20,
+            22
+          ],
+          "successor_lines": [
+            21,
+            175
+          ]
+        }
+      ],
+      "only_headings_inserted": false
+    },
+    {
+      "claim": "D18",
+      "title": "release/release-note.md: Distribution",
+      "kind": "changed section",
+      "disposition": "superseded",
+      "semantic_comparison": "The predecessor ships six Products in one cohort with a Product archive. The successor ships the native cut and five assets, records Purpose Context and STDO Skills as not shipped, and leaves the three visual and formal Products outside the cohort. Manager behaviour, its third-party wheels and constraints, and the construction basis STDO 3.0.4 are kept.",
+      "successor_locus": "release-note.md, Distribution",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "1329bc27708b566eb7f7aa892c66e69d8a94458b3fa6e6f72c2fbe910a43d021",
+      "predecessor_start_line": 24,
+      "predecessor_sources": [
+        {
+          "path": "release/release-note.md",
+          "start_line": 24,
+          "end_line": 40,
+          "sha256": "1329bc27708b566eb7f7aa892c66e69d8a94458b3fa6e6f72c2fbe910a43d021",
+          "whole_file_sha256": "a23645c480f131e04efdd3f492aa6df8eabf64291c69b8663bef0f368669c31f"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "release/release-note.md",
+          "start_line": 177,
+          "end_line": 198,
+          "sha256": "e62dca5c1c249c667164e8245901866668eb06ff5ac3470fec051e54b72adf45",
+          "whole_file_sha256": "fe763bb78005391c18fe2346f84208047b8c577ef2928592535f4eb0413d38d9"
+        }
+      ],
+      "hunks": [
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            26,
+            32
+          ],
+          "successor_lines": [
+            179,
+            188
+          ]
+        },
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            34,
+            37
+          ],
+          "successor_lines": [
+            190,
+            195
+          ]
+        },
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            39,
+            39
+          ],
+          "successor_lines": [
+            197,
+            197
+          ]
+        }
+      ],
+      "only_headings_inserted": false
+    },
+    {
+      "claim": "D19",
+      "title": "release/release-note.md: Evidence boundaries",
+      "kind": "changed section",
+      "disposition": "superseded",
+      "semantic_comparison": "The predecessor boundaries name a Claude-family assessment before owner approval and public acquisition of 3.1.0. The successor names only package identity, the frame and link checks and a private installation, and states they qualify neither the method nor any frame. Human exact-cut acceptance and consumer adoption stay separate in both.",
+      "successor_locus": "release-note.md, Evidence boundaries",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "e656077b3f6cebbca2a110a4f3a65bd176461a737eccb0fcf303997fe9aed964",
+      "predecessor_start_line": 41,
+      "predecessor_sources": [
+        {
+          "path": "release/release-note.md",
+          "start_line": 41,
+          "end_line": 51,
+          "sha256": "e656077b3f6cebbca2a110a4f3a65bd176461a737eccb0fcf303997fe9aed964",
+          "whole_file_sha256": "a23645c480f131e04efdd3f492aa6df8eabf64291c69b8663bef0f368669c31f"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "release/release-note.md",
+          "start_line": 199,
+          "end_line": 207,
+          "sha256": "d0ea911158e26908e0e61b4280f4930388a38f9fcef68003ba68fb83cd5bbc0b",
+          "whole_file_sha256": "fe763bb78005391c18fe2346f84208047b8c577ef2928592535f4eb0413d38d9"
+        }
+      ],
+      "hunks": [
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            43,
+            50
+          ],
+          "successor_lines": [
+            201,
+            206
+          ]
+        }
+      ],
+      "only_headings_inserted": false
+    },
+    {
+      "claim": "D20",
+      "title": "standards/ACTIVATION.md: 2. Context construction under an envelope",
+      "kind": "changed section",
+      "disposition": "conserved",
+      "semantic_comparison": "Only subheadings are inserted. Every predecessor line of the section is byte-identical in the successor, in the same order, so what the section requires, permits and prohibits is unchanged. The subheadings add anchors that frame declarations route to.",
+      "successor_locus": "ACTIVATION.md, 2. Context construction under an envelope",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "a58195ec61973cb6e7f0414cbd3c1bf1787245d182f0eccf72a3632039b76f25",
+      "predecessor_start_line": 693,
+      "predecessor_sources": [
+        {
+          "path": "standards/ACTIVATION.md",
+          "start_line": 693,
+          "end_line": 901,
+          "sha256": "a58195ec61973cb6e7f0414cbd3c1bf1787245d182f0eccf72a3632039b76f25",
+          "whole_file_sha256": "0abbb2def2afade46ccef552c2df3db17024f169df5e42903131829a34feadf6"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/ACTIVATION.md",
+          "start_line": 695,
+          "end_line": 717,
+          "sha256": "0679ceb352fb08b4961605c8c0814837f67f33179a98918262d8ac42904747f5",
+          "whole_file_sha256": "a02c7ea4f1cc8da6ebab232b82e8e00a4dfc21be05247955508f333a11e334e8"
+        },
+        {
+          "path": "standards/ACTIVATION.md",
+          "start_line": 718,
+          "end_line": 800,
+          "sha256": "80fe76033873a45c1bcc7a43cf2a6145d4006d689526cb52f9c06ab3acff7a6e",
+          "whole_file_sha256": "a02c7ea4f1cc8da6ebab232b82e8e00a4dfc21be05247955508f333a11e334e8"
+        },
+        {
+          "path": "standards/ACTIVATION.md",
+          "start_line": 801,
+          "end_line": 842,
+          "sha256": "563f39664a7d2fb5027eff3bfda2faa211fd146490255c91843499595fc3db43",
+          "whole_file_sha256": "a02c7ea4f1cc8da6ebab232b82e8e00a4dfc21be05247955508f333a11e334e8"
+        },
+        {
+          "path": "standards/ACTIVATION.md",
+          "start_line": 843,
+          "end_line": 857,
+          "sha256": "026033d70e0a95bd496a746dc38dec10a38626536ecc06e4051ea88a8a487dba",
+          "whole_file_sha256": "a02c7ea4f1cc8da6ebab232b82e8e00a4dfc21be05247955508f333a11e334e8"
+        },
+        {
+          "path": "standards/ACTIVATION.md",
+          "start_line": 858,
+          "end_line": 864,
+          "sha256": "bc7af65e074d56746549133f8c5a2360bebe0420b52cf4d3f4bc33c6e04709a0",
+          "whole_file_sha256": "a02c7ea4f1cc8da6ebab232b82e8e00a4dfc21be05247955508f333a11e334e8"
+        },
+        {
+          "path": "standards/ACTIVATION.md",
+          "start_line": 865,
+          "end_line": 876,
+          "sha256": "a2a6b6e149f3f3702f20579a1dc40c6a5d4c25275ea46821c46426ef63a89dbc",
+          "whole_file_sha256": "a02c7ea4f1cc8da6ebab232b82e8e00a4dfc21be05247955508f333a11e334e8"
+        },
+        {
+          "path": "standards/ACTIVATION.md",
+          "start_line": 877,
+          "end_line": 897,
+          "sha256": "6c6d299cdb0f4de280fe2fcd560b3ff251f4e51154e8489dbcb23b8395ceb190",
+          "whole_file_sha256": "a02c7ea4f1cc8da6ebab232b82e8e00a4dfc21be05247955508f333a11e334e8"
+        },
+        {
+          "path": "standards/ACTIVATION.md",
+          "start_line": 898,
+          "end_line": 917,
+          "sha256": "ec6b86b8c17629ee9f1455d740fde52de41e080c1faed4774e0f73a444c3d627",
+          "whole_file_sha256": "a02c7ea4f1cc8da6ebab232b82e8e00a4dfc21be05247955508f333a11e334e8"
+        }
+      ],
+      "hunks": [
+        {
+          "op": "insert",
+          "predecessor_lines": [
+            695,
+            694
+          ],
+          "successor_lines": [
+            695,
+            696
+          ]
+        },
+        {
+          "op": "insert",
+          "predecessor_lines": [
+            715,
+            714
+          ],
+          "successor_lines": [
+            717,
+            718
+          ]
+        },
+        {
+          "op": "insert",
+          "predecessor_lines": [
+            797,
+            796
+          ],
+          "successor_lines": [
+            801,
+            802
+          ]
+        },
+        {
+          "op": "insert",
+          "predecessor_lines": [
+            837,
+            836
+          ],
+          "successor_lines": [
+            843,
+            844
+          ]
+        },
+        {
+          "op": "insert",
+          "predecessor_lines": [
+            850,
+            849
+          ],
+          "successor_lines": [
+            858,
+            859
+          ]
+        },
+        {
+          "op": "insert",
+          "predecessor_lines": [
+            854,
+            853
+          ],
+          "successor_lines": [
+            864,
+            865
+          ]
+        },
+        {
+          "op": "insert",
+          "predecessor_lines": [
+            864,
+            863
+          ],
+          "successor_lines": [
+            876,
+            877
+          ]
+        },
+        {
+          "op": "insert",
+          "predecessor_lines": [
+            883,
+            882
+          ],
+          "successor_lines": [
+            897,
+            898
+          ]
+        }
+      ],
+      "only_headings_inserted": true
+    },
+    {
+      "claim": "D21",
+      "title": "standards/ACTIVATION.md: 4. Totality and refinement",
+      "kind": "changed section",
+      "disposition": "conserved",
+      "semantic_comparison": "Only subheadings are inserted. Every predecessor line of the section is byte-identical in the successor, in the same order, so what the section requires, permits and prohibits is unchanged. The subheadings add anchors that frame declarations route to.",
+      "successor_locus": "ACTIVATION.md, 4. Totality and refinement",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "c3f19c8c4a08708eac7455c16e2d2cee6785f1ea2c689fab9aae6f6407ab87bb",
+      "predecessor_start_line": 1164,
+      "predecessor_sources": [
+        {
+          "path": "standards/ACTIVATION.md",
+          "start_line": 1164,
+          "end_line": 1209,
+          "sha256": "c3f19c8c4a08708eac7455c16e2d2cee6785f1ea2c689fab9aae6f6407ab87bb",
+          "whole_file_sha256": "0abbb2def2afade46ccef552c2df3db17024f169df5e42903131829a34feadf6"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/ACTIVATION.md",
+          "start_line": 1205,
+          "end_line": 1218,
+          "sha256": "463a73a99760754e2c3e9658217a36bddc47e23dc71cf937255c733bcedac209",
+          "whole_file_sha256": "a02c7ea4f1cc8da6ebab232b82e8e00a4dfc21be05247955508f333a11e334e8"
+        },
+        {
+          "path": "standards/ACTIVATION.md",
+          "start_line": 1219,
+          "end_line": 1229,
+          "sha256": "0dc2b06be4e17a90e706e729e839e43a6476be4068bb33783403c63f603fe2b5",
+          "whole_file_sha256": "a02c7ea4f1cc8da6ebab232b82e8e00a4dfc21be05247955508f333a11e334e8"
+        }
+      ],
+      "hunks": [
+        {
+          "op": "insert",
+          "predecessor_lines": [
+            1189,
+            1188
+          ],
+          "successor_lines": [
+            1205,
+            1206
+          ]
+        },
+        {
+          "op": "insert",
+          "predecessor_lines": [
+            1200,
+            1199
+          ],
+          "successor_lines": [
+            1218,
+            1219
+          ]
+        }
+      ],
+      "only_headings_inserted": true
+    },
+    {
+      "claim": "D22",
+      "title": "standards/FOUNDATIONS.md: Results",
+      "kind": "changed section",
+      "disposition": "conserved",
+      "semantic_comparison": "Only subheadings are inserted. Every predecessor line of the section is byte-identical in the successor, in the same order, so what the section requires, permits and prohibits is unchanged. The subheadings add anchors that frame declarations route to.",
+      "successor_locus": "FOUNDATIONS.md, Results",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "f504bdd462ad6b71bb5038ed524c5cd2d600db6f646e92a71b98bdd828d004e8",
+      "predecessor_start_line": 732,
+      "predecessor_sources": [
+        {
+          "path": "standards/FOUNDATIONS.md",
+          "start_line": 732,
+          "end_line": 938,
+          "sha256": "f504bdd462ad6b71bb5038ed524c5cd2d600db6f646e92a71b98bdd828d004e8",
+          "whole_file_sha256": "4215925741093ab84a0622347452848c97f7788ccad55afa0487ef77f3caaa6e"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/FOUNDATIONS.md",
+          "start_line": 734,
+          "end_line": 797,
+          "sha256": "d7b51af5ee758155a092cc07f8c110b328d5a5e741c7e3006b1becf990379c82",
+          "whole_file_sha256": "062f69e68eb6075618c56dcae0d3a4089ce025285da0db274bbc4ef44e6665d6"
+        },
+        {
+          "path": "standards/FOUNDATIONS.md",
+          "start_line": 798,
+          "end_line": 822,
+          "sha256": "2bcc7bb79d50d162cb157661e7fc9d861109cf6a87899eb91bc162bf6d556075",
+          "whole_file_sha256": "062f69e68eb6075618c56dcae0d3a4089ce025285da0db274bbc4ef44e6665d6"
+        },
+        {
+          "path": "standards/FOUNDATIONS.md",
+          "start_line": 823,
+          "end_line": 834,
+          "sha256": "3ee27403291fc3c5f0967d64fbc9e3822564b26a39d5d97df0d7a69370e35876",
+          "whole_file_sha256": "062f69e68eb6075618c56dcae0d3a4089ce025285da0db274bbc4ef44e6665d6"
+        },
+        {
+          "path": "standards/FOUNDATIONS.md",
+          "start_line": 835,
+          "end_line": 879,
+          "sha256": "e2f455e2d3959ce16ff8141ea887c9acfdc280be6a3bb3805f488035178272a5",
+          "whole_file_sha256": "062f69e68eb6075618c56dcae0d3a4089ce025285da0db274bbc4ef44e6665d6"
+        },
+        {
+          "path": "standards/FOUNDATIONS.md",
+          "start_line": 880,
+          "end_line": 948,
+          "sha256": "30eae8ba1219823c71427d7437ace7aa5ae49da1b9f1b3da59d8bf377d30180f",
+          "whole_file_sha256": "062f69e68eb6075618c56dcae0d3a4089ce025285da0db274bbc4ef44e6665d6"
+        }
+      ],
+      "hunks": [
+        {
+          "op": "insert",
+          "predecessor_lines": [
+            734,
+            733
+          ],
+          "successor_lines": [
+            734,
+            735
+          ]
+        },
+        {
+          "op": "insert",
+          "predecessor_lines": [
+            796,
+            795
+          ],
+          "successor_lines": [
+            798,
+            799
+          ]
+        },
+        {
+          "op": "insert",
+          "predecessor_lines": [
+            819,
+            818
+          ],
+          "successor_lines": [
+            823,
+            824
+          ]
+        },
+        {
+          "op": "insert",
+          "predecessor_lines": [
+            828,
+            827
+          ],
+          "successor_lines": [
+            834,
+            835
+          ]
+        },
+        {
+          "op": "insert",
+          "predecessor_lines": [
+            871,
+            870
+          ],
+          "successor_lines": [
+            879,
+            880
+          ]
+        }
+      ],
+      "only_headings_inserted": true
+    },
+    {
+      "claim": "D23",
+      "title": "standards/GLOSSARY.md: 17. Labels with several senses",
+      "kind": "changed section",
+      "disposition": "superseded",
+      "semantic_comparison": "Every predecessor row is byte-identical. One row adds the sense of \"adoption\" as an actor's selection of a frame for one piece of work, distinct from Product adoption, owned by the README, Reference frames. An unqualified \"adoption\" in a frame context now reads in that sense.",
+      "successor_locus": "GLOSSARY.md §17",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "4620da835f3a251de9f6b982dc40fb7fd94a321b7389660d4a91cd44fa14ff16",
+      "predecessor_start_line": 369,
+      "predecessor_sources": [
+        {
+          "path": "standards/GLOSSARY.md",
+          "start_line": 369,
+          "end_line": 404,
+          "sha256": "4620da835f3a251de9f6b982dc40fb7fd94a321b7389660d4a91cd44fa14ff16",
+          "whole_file_sha256": "ea2ab0e75a82e361a4716abcdb6fdfa82f5cf93d0730ba3feaa04f8d056d5fb7"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/GLOSSARY.md",
+          "start_line": 369,
+          "end_line": 405,
+          "sha256": "d11ae9e41ef3476ec0b51a7bc3fffe7e71e55b00422382d47b3e1775821cfd3e",
+          "whole_file_sha256": "60b627e95d1196f7dfae5b7c9226ef3fa50215232f80eca22d3e240a0766d782"
+        }
+      ],
+      "hunks": [
+        {
+          "op": "insert",
+          "predecessor_lines": [
+            401,
+            400
+          ],
+          "successor_lines": [
+            401,
+            401
+          ]
+        }
+      ],
+      "only_headings_inserted": false
+    },
+    {
+      "claim": "D24",
+      "title": "standards/PRODUCT_DEFINITION.md: 11. One constitutional surface and version boundary",
+      "kind": "changed section",
+      "disposition": "superseded",
+      "semantic_comparison": "The staleness law extends to frame declarations: the manifest carries the path and section digest of each section a declaration routes to or binds, and a route or bind that no longer resolves also makes it stale. The obligation to regenerate or explicitly re-accept before an installation treats it as current is kept.",
+      "successor_locus": "PRODUCT_DEFINITION.md §11",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "60347e22d55c62fee79a07a69a43705b2c41752a05190834295f40ee7b0e39da",
+      "predecessor_start_line": 1019,
+      "predecessor_sources": [
+        {
+          "path": "standards/PRODUCT_DEFINITION.md",
+          "start_line": 1019,
+          "end_line": 1076,
+          "sha256": "60347e22d55c62fee79a07a69a43705b2c41752a05190834295f40ee7b0e39da",
+          "whole_file_sha256": "2307ee89002a34d7d2d76fc57b45cfdd3fc55a9f3ea96d8566080d10f2e15a13"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/PRODUCT_DEFINITION.md",
+          "start_line": 1019,
+          "end_line": 1080,
+          "sha256": "20419f615cd9cf0bda87308f62acd4a9498a0af185bbc3f2061cf197519aa35c",
+          "whole_file_sha256": "00000a15b10a44b351a199d0b015533c9d0dc26ed4090d002b4e91a052237dbb"
+        }
+      ],
+      "hunks": [
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            1047,
+            1052
+          ],
+          "successor_lines": [
+            1047,
+            1056
+          ]
+        }
+      ],
+      "only_headings_inserted": false
+    },
+    {
+      "claim": "D25",
+      "title": "standards/README.md: Routes",
+      "kind": "changed section",
+      "disposition": "superseded",
+      "semantic_comparison": "The route \"acquire what a task needs\" becomes \"adopt frames and acquire what a task needs\", pointing to Reference frames and the frame index before ACTIVATION §2. Verbatim frames are no longer named as current derived surfaces; the a_c constraint surface still is. The SDLC default route row moves position with its text unchanged.",
+      "successor_locus": "README.md, Routes",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "5017ae54098bbc96002295b4cfb73fbb713ecb94101183b8637a3b3eac48ff97",
+      "predecessor_start_line": 10,
+      "predecessor_sources": [
+        {
+          "path": "standards/README.md",
+          "start_line": 10,
+          "end_line": 48,
+          "sha256": "5017ae54098bbc96002295b4cfb73fbb713ecb94101183b8637a3b3eac48ff97",
+          "whole_file_sha256": "897700f5fd6254d4c98b19663b59e8a989d82a133ad09b3dfa14167957f1a335"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/README.md",
+          "start_line": 10,
+          "end_line": 48,
+          "sha256": "24438e9a62147d564e15a9bd35a938e815700ec84f76f9dde688e9927fafbf87",
+          "whole_file_sha256": "e788c962d6c2d74bac33f93cef45632407d849470826dda290288c46e5288761"
+        }
+      ],
+      "hunks": [
+        {
+          "op": "insert",
+          "predecessor_lines": [
+            22,
+            21
+          ],
+          "successor_lines": [
+            22,
+            22
+          ]
+        },
+        {
+          "op": "delete",
+          "predecessor_lines": [
+            29,
+            29
+          ],
+          "successor_lines": [
+            30,
+            29
+          ]
+        },
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            47,
+            47
+          ],
+          "successor_lines": [
+            47,
+            47
+          ]
+        }
+      ],
+      "only_headings_inserted": false
+    },
+    {
+      "claim": "D26",
+      "title": "standards/README.md: Documents",
+      "kind": "changed section",
+      "disposition": "superseded",
+      "semantic_comparison": "The predecessor describes verbatim frames that copy owning sections and lists 13 frames with their tasks. The successor states that frame declarations and guides route attention and create no authority, and adds Reference frames: declarations, adoption by capacity, the over-capacity rule, the common parts of every declaration, and the frame index of 15 declarations with each one's qualification standing. The 13 predecessor frame paths are kept.",
+      "successor_locus": "README.md, Documents; Reference frames; Common parts of every shipped declaration; Frame index",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "07bd9130de3671a5698c0c14734db2137f70942773aa28dbc06d406ed38b4411",
+      "predecessor_start_line": 49,
+      "predecessor_sources": [
+        {
+          "path": "standards/README.md",
+          "start_line": 49,
+          "end_line": 110,
+          "sha256": "07bd9130de3671a5698c0c14734db2137f70942773aa28dbc06d406ed38b4411",
+          "whole_file_sha256": "897700f5fd6254d4c98b19663b59e8a989d82a133ad09b3dfa14167957f1a335"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/README.md",
+          "start_line": 49,
+          "end_line": 85,
+          "sha256": "dc40bb3d577bef4a37202d5f10111fb23fed17c08d1547abe5da61a8386f9dcd",
+          "whole_file_sha256": "e788c962d6c2d74bac33f93cef45632407d849470826dda290288c46e5288761"
+        },
+        {
+          "path": "standards/README.md",
+          "start_line": 86,
+          "end_line": 177,
+          "sha256": "a5e27798d32c05f61ef4211e3cfffb3e7bfdf1b9df3f940d8afe06560cb0dafb",
+          "whole_file_sha256": "e788c962d6c2d74bac33f93cef45632407d849470826dda290288c46e5288761"
+        },
+        {
+          "path": "standards/README.md",
+          "start_line": 178,
+          "end_line": 188,
+          "sha256": "259a18f7b4a139fbda154ac2662f954159f0163af870bfb4894e11229b193823",
+          "whole_file_sha256": "e788c962d6c2d74bac33f93cef45632407d849470826dda290288c46e5288761"
+        },
+        {
+          "path": "standards/README.md",
+          "start_line": 189,
+          "end_line": 192,
+          "sha256": "0387b87ad0a5fa8a2720d3c35262d9f05ff7f1976edeb1d8bd12f2777f2e2c35",
+          "whole_file_sha256": "e788c962d6c2d74bac33f93cef45632407d849470826dda290288c46e5288761"
+        },
+        {
+          "path": "standards/README.md",
+          "start_line": 193,
+          "end_line": 198,
+          "sha256": "ed446df5df44ef4b27edbb9b3351e7501b7ceb9d5992b6d591a7b985f115d793",
+          "whole_file_sha256": "e788c962d6c2d74bac33f93cef45632407d849470826dda290288c46e5288761"
+        },
+        {
+          "path": "standards/README.md",
+          "start_line": 199,
+          "end_line": 202,
+          "sha256": "b73f9c6f5977c9b98e5d5df238a4605d4ffa55bfc370ae445e0682e247da8f39",
+          "whole_file_sha256": "e788c962d6c2d74bac33f93cef45632407d849470826dda290288c46e5288761"
+        },
+        {
+          "path": "standards/README.md",
+          "start_line": 203,
+          "end_line": 206,
+          "sha256": "10932d552cdce54859964728077fa23cfc73b6762149fa2e204406b735df87ab",
+          "whole_file_sha256": "e788c962d6c2d74bac33f93cef45632407d849470826dda290288c46e5288761"
+        },
+        {
+          "path": "standards/README.md",
+          "start_line": 207,
+          "end_line": 212,
+          "sha256": "97cc1e26b30a026e57f6e1465dca474e3be8cc7f47b87df572677632734d1406",
+          "whole_file_sha256": "e788c962d6c2d74bac33f93cef45632407d849470826dda290288c46e5288761"
+        },
+        {
+          "path": "standards/README.md",
+          "start_line": 213,
+          "end_line": 221,
+          "sha256": "3cede58568cce2723bf6202074acbe4928fe9a35e765fb4ac734116d5d490d30",
+          "whole_file_sha256": "e788c962d6c2d74bac33f93cef45632407d849470826dda290288c46e5288761"
+        },
+        {
+          "path": "standards/README.md",
+          "start_line": 222,
+          "end_line": 227,
+          "sha256": "3608afa874a059fb0ed08e3e3bc6b54cbfcdf43ac8a359813bdda6824a06b766",
+          "whole_file_sha256": "e788c962d6c2d74bac33f93cef45632407d849470826dda290288c46e5288761"
+        },
+        {
+          "path": "standards/README.md",
+          "start_line": 228,
+          "end_line": 233,
+          "sha256": "2051297cf15957f286d7a36d6a2be821a1077bf85d96778a8479b2a54ccf6e77",
+          "whole_file_sha256": "e788c962d6c2d74bac33f93cef45632407d849470826dda290288c46e5288761"
+        },
+        {
+          "path": "standards/README.md",
+          "start_line": 234,
+          "end_line": 237,
+          "sha256": "f8fd6ca741cfc6e9699ae8e57a1bb4d2fd99a5eea252583fe1f5b560e2aae1d1",
+          "whole_file_sha256": "e788c962d6c2d74bac33f93cef45632407d849470826dda290288c46e5288761"
+        },
+        {
+          "path": "standards/README.md",
+          "start_line": 238,
+          "end_line": 242,
+          "sha256": "f3082e98c17e1bebc3a6962e0abb8e5d0c7ff1fba5defd589a3a2556e05e0272",
+          "whole_file_sha256": "e788c962d6c2d74bac33f93cef45632407d849470826dda290288c46e5288761"
+        },
+        {
+          "path": "standards/README.md",
+          "start_line": 243,
+          "end_line": 247,
+          "sha256": "c684f863223374a41849c23db1e7609ad2c4dd5813e26e110a5cbbdcb2650d6e",
+          "whole_file_sha256": "e788c962d6c2d74bac33f93cef45632407d849470826dda290288c46e5288761"
+        },
+        {
+          "path": "standards/README.md",
+          "start_line": 248,
+          "end_line": 275,
+          "sha256": "b79c74dd506c9f957155bd8e2d0575cc902f45fdb94109ba82499d2b176ad403",
+          "whole_file_sha256": "e788c962d6c2d74bac33f93cef45632407d849470826dda290288c46e5288761"
+        }
+      ],
+      "hunks": [
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            83,
+            84
+          ],
+          "successor_lines": [
+            83,
+            84
+          ]
+        },
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            86,
+            94
+          ],
+          "successor_lines": [
+            86,
+            86
+          ]
+        },
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            96,
+            109
+          ],
+          "successor_lines": [
+            88,
+            274
+          ]
+        }
+      ],
+      "only_headings_inserted": false
+    },
+    {
+      "claim": "D27",
+      "title": "standards/README.md: Library and installed basis",
+      "kind": "changed section",
+      "disposition": "superseded",
+      "semantic_comparison": "The library lists frame declarations that link routes and binds to their owning sections and copy none, with the manifest recording each section's digest and size, in place of frames copied from their owners. The Product composition frame routes to its owners and is a declaration, not automatic permission or semantic sufficiency.",
+      "successor_locus": "README.md, Library and installed basis",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "bf1fc483c32beb95ce6b2bb119b02a88d87417c58d687b5f552be409ee77ed94",
+      "predecessor_start_line": 111,
+      "predecessor_sources": [
+        {
+          "path": "standards/README.md",
+          "start_line": 111,
+          "end_line": 164,
+          "sha256": "bf1fc483c32beb95ce6b2bb119b02a88d87417c58d687b5f552be409ee77ed94",
+          "whole_file_sha256": "897700f5fd6254d4c98b19663b59e8a989d82a133ad09b3dfa14167957f1a335"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/README.md",
+          "start_line": 276,
+          "end_line": 331,
+          "sha256": "802a00625deb7fc96849cf66f5bedd589fea836902f158d0100580dafef4d3e8",
+          "whole_file_sha256": "e788c962d6c2d74bac33f93cef45632407d849470826dda290288c46e5288761"
+        }
+      ],
+      "hunks": [
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            136,
+            137
+          ],
+          "successor_lines": [
+            301,
+            304
+          ]
+        },
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            161,
+            161
+          ],
+          "successor_lines": [
+            328,
+            328
+          ]
+        },
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            164,
+            164
+          ],
+          "successor_lines": [
+            331,
+            331
+          ]
+        }
+      ],
+      "only_headings_inserted": false
+    },
+    {
+      "claim": "D28",
+      "title": "standards/RELEASE.md: Source freeze and stable cohort construction",
+      "kind": "changed section",
+      "disposition": "superseded",
+      "semantic_comparison": "Generated frames were projections of their exact owners; generated frame declarations route to their exact owners. That neither is an independent semantic authority is kept.",
+      "successor_locus": "RELEASE.md §7, Source freeze and stable cohort construction",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "4019ebcf5e150268f659c9242db3976ee2256ee8c8238129c2981dec30f2a55a",
+      "predecessor_start_line": 592,
+      "predecessor_sources": [
+        {
+          "path": "standards/RELEASE.md",
+          "start_line": 592,
+          "end_line": 618,
+          "sha256": "4019ebcf5e150268f659c9242db3976ee2256ee8c8238129c2981dec30f2a55a",
+          "whole_file_sha256": "ea78e66a442d25cb6b9a322e767c26d15d33c597e926357a90251d59c947317b"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/RELEASE.md",
+          "start_line": 592,
+          "end_line": 619,
+          "sha256": "56eaff184310c38ce41d43b8fa167fb77fb9bc6c6ee0f77b14581366d4350712",
+          "whole_file_sha256": "6692e3282f40efa889a3e1e082eb7047ce1fa758ad36a23338949df4614d5130"
+        }
+      ],
+      "hunks": [
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            607,
+            608
+          ],
+          "successor_lines": [
+            607,
+            609
+          ]
+        }
+      ],
+      "only_headings_inserted": false
+    },
+    {
+      "claim": "D29",
+      "title": "standards/TICKETS.md: 8. Recommended shapes",
+      "kind": "changed section",
+      "disposition": "superseded",
+      "semantic_comparison": "One sentence is added: each shape carries the `title` field in its level-one heading. The shapes and their fields are otherwise unchanged.",
+      "successor_locus": "TICKETS.md §8",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "a96542d5b5013b9716760128b49bdd910b1bcff4355af6ba8a38803b8561baee",
+      "predecessor_start_line": 1352,
+      "predecessor_sources": [
+        {
+          "path": "standards/TICKETS.md",
+          "start_line": 1352,
+          "end_line": 1506,
+          "sha256": "a96542d5b5013b9716760128b49bdd910b1bcff4355af6ba8a38803b8561baee",
+          "whole_file_sha256": "2e601f701170a7eece65153ba707cc7d857bfb7c3b9ce28c283dad199e919748"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/TICKETS.md",
+          "start_line": 1352,
+          "end_line": 1507,
+          "sha256": "535d65773e9e283c45f8f5b0540483ebf50e4c7db8d69b3aafdc291bfa5be124",
+          "whole_file_sha256": "d101dd6a6197cd65394e8b96f6dd4f77d649a9806dcf39dd4c4c9b29f4eb5709"
+        }
+      ],
+      "hunks": [
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            1356,
+            1356
+          ],
+          "successor_lines": [
+            1356,
+            1357
+          ]
+        }
+      ],
+      "only_headings_inserted": false
+    },
+    {
+      "claim": "D30",
+      "title": "standards/documentation/README.md: Read and use STDO 3.1",
+      "kind": "changed section",
+      "disposition": "superseded",
+      "semantic_comparison": "The page title and the routed cut move from 3.1 and 3.1.0-rc.3 to 3.3 and 3.3.0-rc.3; the anchor changes from `read-and-use-stdo-31` to `read-and-use-stdo-33`.",
+      "successor_locus": "documentation/README.md, Read and use STDO 3.3",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "5030bcd2b074cdf36a0df086241edeafe585efb0c0f924869cc6940171b754fc",
+      "predecessor_start_line": 1,
+      "predecessor_sources": [
+        {
+          "path": "standards/documentation/README.md",
+          "start_line": 1,
+          "end_line": 8,
+          "sha256": "5030bcd2b074cdf36a0df086241edeafe585efb0c0f924869cc6940171b754fc",
+          "whole_file_sha256": "34c4d051af61ea09f802d6c61c0ce00e1f540160307cd9c27e0dc441e347b8b6"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/documentation/README.md",
+          "start_line": 1,
+          "end_line": 8,
+          "sha256": "43b56fbe373aaf59624ca9c6b4e9cbfefc2459f119865c112cdb96abb62d577b",
+          "whole_file_sha256": "25224750aeff0cfe8aa5dc7485a572da208387f41a34fabb1a9bc68259a27402"
+        }
+      ],
+      "hunks": [
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            1,
+            1
+          ],
+          "successor_lines": [
+            1,
+            1
+          ]
+        },
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            3,
+            3
+          ],
+          "successor_lines": [
+            3,
+            3
+          ]
+        }
+      ],
+      "only_headings_inserted": false
+    },
+    {
+      "claim": "D31",
+      "title": "standards/documentation/README.md: Work and context",
+      "kind": "changed section",
+      "disposition": "superseded",
+      "semantic_comparison": "The predecessor obtains the Context and Skills directories from the 3.1.0 Product archive. The successor states this candidate packages neither, names the release's native cut, manager and cohort record, and directs the native skills; it adds that no index binds the native source of 3.3.0-rc.3. Retaining unknown facts and limits is kept.",
+      "successor_locus": "documentation/README.md, Work and context",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "270ee703c5b021356e172e03ba81f4b36e8eaefaa9f51c813cba5a1564ac0368",
+      "predecessor_start_line": 9,
+      "predecessor_sources": [
+        {
+          "path": "standards/documentation/README.md",
+          "start_line": 9,
+          "end_line": 32,
+          "sha256": "270ee703c5b021356e172e03ba81f4b36e8eaefaa9f51c813cba5a1564ac0368",
+          "whole_file_sha256": "34c4d051af61ea09f802d6c61c0ce00e1f540160307cd9c27e0dc441e347b8b6"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/documentation/README.md",
+          "start_line": 9,
+          "end_line": 34,
+          "sha256": "82d6583af88bd6e5f839a26673c82afc41bcb9a16bc90e03eb3bb6367a814a35",
+          "whole_file_sha256": "25224750aeff0cfe8aa5dc7485a572da208387f41a34fabb1a9bc68259a27402"
+        }
+      ],
+      "hunks": [
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            19,
+            25
+          ],
+          "successor_lines": [
+            19,
+            25
+          ]
+        },
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            29,
+            31
+          ],
+          "successor_lines": [
+            29,
+            33
+          ]
+        }
+      ],
+      "only_headings_inserted": false
+    },
+    {
+      "claim": "D32",
+      "title": "standards/documentation/README.md: Optional visual documentation",
+      "kind": "changed section",
+      "disposition": "superseded",
+      "semantic_comparison": "The three visual and formal Products move from members of the release cohort to Products outside it, available from 3.1.0. Their `stdo-project` route is supplied only where an independently selected Skills distribution binds the selected cut; this candidate ships none.",
+      "successor_locus": "documentation/README.md, Optional visual documentation",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "861216f3ebccc6b189a021f56556603ef0ac1a21c1e69d9dd251af59ede15f03",
+      "predecessor_start_line": 33,
+      "predecessor_sources": [
+        {
+          "path": "standards/documentation/README.md",
+          "start_line": 33,
+          "end_line": 41,
+          "sha256": "861216f3ebccc6b189a021f56556603ef0ac1a21c1e69d9dd251af59ede15f03",
+          "whole_file_sha256": "34c4d051af61ea09f802d6c61c0ce00e1f540160307cd9c27e0dc441e347b8b6"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/documentation/README.md",
+          "start_line": 35,
+          "end_line": 47,
+          "sha256": "4b0ed989d63e614ee984910c732007d8d4c623e8f3e3a1ba3558001db553dbd3",
+          "whole_file_sha256": "25224750aeff0cfe8aa5dc7485a572da208387f41a34fabb1a9bc68259a27402"
+        }
+      ],
+      "hunks": [
+        {
+          "op": "replace",
+          "predecessor_lines": [
+            35,
+            38
+          ],
+          "successor_lines": [
+            37,
+            44
+          ]
+        }
+      ],
+      "only_headings_inserted": false
+    },
+    {
+      "claim": "D33",
+      "title": "standards/documentation/index.html",
+      "kind": "changed member",
+      "disposition": "superseded",
+      "semantic_comparison": "The title and version move to 3.3. The table \"Six separate Products\" becomes \"What this release ships\", with three rows and a column stating what ships; the three visual and formal Products are named as outside the cohort and available from 3.1.0.",
+      "successor_locus": "documentation/index.html, What this release ships",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "1d64c512c16d27bd4c92aa6d3e8bafaf9496ba51a8af76056110454c11096368",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "standards/documentation/index.html",
+          "sha256": "1d64c512c16d27bd4c92aa6d3e8bafaf9496ba51a8af76056110454c11096368",
+          "bytes": 3878
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/documentation/index.html",
+          "sha256": "c0e6dcac5700cc494a244698e33daec368dabd76a97d66226172195a8f1018db",
+          "bytes": 3967
+        }
+      ]
+    },
+    {
+      "claim": "D34",
+      "title": "standards/frames/FRAME_INPUTS.json",
+      "kind": "changed member",
+      "disposition": "superseded",
+      "semantic_comparison": "The predecessor manifest records, per frame, the copied excerpts with their source digests. The successor manifest records, per declaration, its task, routes, binds, result, orientation and parts with each section's digest and size, the common block and the frame index; it records no copied text.",
+      "successor_locus": "standards/frames/FRAME_INPUTS.json",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "81cd286bc39948db8b31daac99a46ce29b204bb7fb582a0e1febb73bcaf35633",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "81cd286bc39948db8b31daac99a46ce29b204bb7fb582a0e1febb73bcaf35633",
+          "bytes": 108128
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "d2add25648dc04f6669c8cdf1039c215e0fe0ed147161d1f4077efa1348dfd75",
+          "bytes": 356066
+        }
+      ]
+    },
+    {
+      "claim": "D35",
+      "title": "standards/frames/ac-task-a.md: copied section text",
+      "kind": "frame excerpt",
+      "disposition": "superseded",
+      "semantic_comparison": "The predecessor frame copies 16 owning sections byte for byte. The successor declaration copies none; each of those 16 sections is among its routes or binds (checked by owner file and anchor), so the owning sections still decide and are acquired from the cut.",
+      "successor_locus": "standards/frames/ac-task-a.md, routes and binds",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "a2c1504830cb548ad60febda6acc0624368ee67708a64ca5c414ad273f5e8e7d",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "standards/frames/ac-task-a.md",
+          "sha256": "a2c1504830cb548ad60febda6acc0624368ee67708a64ca5c414ad273f5e8e7d",
+          "bytes": 75112,
+          "source_excerpts": 16
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/frames/ac-task-a.md",
+          "sha256": "1355ac081bc118bbf8d37f69ff987e33e9e88c926a6144b0de26ada708726686",
+          "bytes": 6812
+        },
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "d2add25648dc04f6669c8cdf1039c215e0fe0ed147161d1f4077efa1348dfd75",
+          "excerpt_sections_carried": "16/16",
+          "not_carried": []
+        }
+      ]
+    },
+    {
+      "claim": "D36",
+      "title": "standards/frames/ac-task-a.md: prior qualification",
+      "kind": "frame qualification",
+      "disposition": "intentionally_removed",
+      "semantic_comparison": "Whatever qualification the predecessor frame held applied to its copied text. It does not carry over to the declaration: the frame index records \"not qualified in this form\", and MIGRATION states that a frame's earlier qualification does not carry over.",
+      "successor_locus": "README.md, Frame index, Qualification column",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "a2c1504830cb548ad60febda6acc0624368ee67708a64ca5c414ad273f5e8e7d",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "standards/frames/ac-task-a.md",
+          "sha256": "a2c1504830cb548ad60febda6acc0624368ee67708a64ca5c414ad273f5e8e7d",
+          "bytes": 75112,
+          "source_excerpts": 16,
+          "qualification_heading_line": null
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/README.md",
+          "locus": "Frame index",
+          "sha256": "e788c962d6c2d74bac33f93cef45632407d849470826dda290288c46e5288761"
+        }
+      ]
+    },
+    {
+      "claim": "D37",
+      "title": "standards/frames/acceptance-release.md: copied section text",
+      "kind": "frame excerpt",
+      "disposition": "superseded",
+      "semantic_comparison": "The predecessor frame copies 12 owning sections byte for byte. The successor declaration copies none; each of those 12 sections is among its routes or binds (checked by owner file and anchor), so the owning sections still decide and are acquired from the cut.",
+      "successor_locus": "standards/frames/acceptance-release.md, routes and binds",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "16a70211d92de11ef5e3ba1438ee3c91a8ba8f1903189cd46f922e9a644a5738",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "standards/frames/acceptance-release.md",
+          "sha256": "16a70211d92de11ef5e3ba1438ee3c91a8ba8f1903189cd46f922e9a644a5738",
+          "bytes": 69121,
+          "source_excerpts": 12
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/frames/acceptance-release.md",
+          "sha256": "0f997dfa4ba6500b0aeea29e28610ae9737862c4c9ddeaef9e7362339cda0b92",
+          "bytes": 6450
+        },
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "d2add25648dc04f6669c8cdf1039c215e0fe0ed147161d1f4077efa1348dfd75",
+          "excerpt_sections_carried": "12/12",
+          "not_carried": []
+        }
+      ]
+    },
+    {
+      "claim": "D38",
+      "title": "standards/frames/acceptance-release.md: prior qualification",
+      "kind": "frame qualification",
+      "disposition": "intentionally_removed",
+      "semantic_comparison": "Whatever qualification the predecessor frame held applied to its copied text. It does not carry over to the declaration: the frame index records \"not qualified in this form\", and MIGRATION states that a frame's earlier qualification does not carry over.",
+      "successor_locus": "README.md, Frame index, Qualification column",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "16a70211d92de11ef5e3ba1438ee3c91a8ba8f1903189cd46f922e9a644a5738",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "standards/frames/acceptance-release.md",
+          "sha256": "16a70211d92de11ef5e3ba1438ee3c91a8ba8f1903189cd46f922e9a644a5738",
+          "bytes": 69121,
+          "source_excerpts": 12,
+          "qualification_heading_line": null
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/README.md",
+          "locus": "Frame index",
+          "sha256": "e788c962d6c2d74bac33f93cef45632407d849470826dda290288c46e5288761"
+        }
+      ]
+    },
+    {
+      "claim": "D39",
+      "title": "standards/frames/binding.md: copied section text",
+      "kind": "frame excerpt",
+      "disposition": "superseded",
+      "semantic_comparison": "The predecessor frame copies 15 owning sections byte for byte. The successor declaration copies none; each of those 15 sections is among its routes or binds (checked by owner file and anchor), so the owning sections still decide and are acquired from the cut.",
+      "successor_locus": "standards/frames/binding.md, routes and binds",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "25b319a0fe104836ea6f6a58f899acb1688c7369d4d6ae96e4473fe651f72bfe",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "standards/frames/binding.md",
+          "sha256": "25b319a0fe104836ea6f6a58f899acb1688c7369d4d6ae96e4473fe651f72bfe",
+          "bytes": 98224,
+          "source_excerpts": 15
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/frames/binding.md",
+          "sha256": "feef78d532394a6834332aee2c1759494ea0913970e569f8441b533455dc5999",
+          "bytes": 6602
+        },
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "d2add25648dc04f6669c8cdf1039c215e0fe0ed147161d1f4077efa1348dfd75",
+          "excerpt_sections_carried": "15/15",
+          "not_carried": []
+        }
+      ]
+    },
+    {
+      "claim": "D40",
+      "title": "standards/frames/binding.md: prior qualification",
+      "kind": "frame qualification",
+      "disposition": "intentionally_removed",
+      "semantic_comparison": "Whatever qualification the predecessor frame held applied to its copied text. It does not carry over to the declaration: the frame index records \"not qualified in this form\", and MIGRATION states that a frame's earlier qualification does not carry over.",
+      "successor_locus": "README.md, Frame index, Qualification column",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "25b319a0fe104836ea6f6a58f899acb1688c7369d4d6ae96e4473fe651f72bfe",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "standards/frames/binding.md",
+          "sha256": "25b319a0fe104836ea6f6a58f899acb1688c7369d4d6ae96e4473fe651f72bfe",
+          "bytes": 98224,
+          "source_excerpts": 15,
+          "qualification_heading_line": null
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/README.md",
+          "locus": "Frame index",
+          "sha256": "e788c962d6c2d74bac33f93cef45632407d849470826dda290288c46e5288761"
+        }
+      ]
+    },
+    {
+      "claim": "D41",
+      "title": "standards/frames/bootstrap.md: copied section text",
+      "kind": "frame excerpt",
+      "disposition": "superseded",
+      "semantic_comparison": "The predecessor frame copies 17 owning sections byte for byte. The successor declaration copies none; each of those 17 sections is among its routes or binds (checked by owner file and anchor), so the owning sections still decide and are acquired from the cut.",
+      "successor_locus": "standards/frames/bootstrap.md, routes and binds",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "f705ee5c20fc4d3a661dd000df32e392b586c4d501c2bbda6ee856c898a1d8f5",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "standards/frames/bootstrap.md",
+          "sha256": "f705ee5c20fc4d3a661dd000df32e392b586c4d501c2bbda6ee856c898a1d8f5",
+          "bytes": 101990,
+          "source_excerpts": 17
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/frames/bootstrap.md",
+          "sha256": "cced39eed811bb08bdc8c3012f87fb57fad9cab9f033201f2b63f4db388839d4",
+          "bytes": 13090
+        },
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "d2add25648dc04f6669c8cdf1039c215e0fe0ed147161d1f4077efa1348dfd75",
+          "excerpt_sections_carried": "17/17",
+          "not_carried": []
+        }
+      ]
+    },
+    {
+      "claim": "D42",
+      "title": "standards/frames/bootstrap.md: prior qualification",
+      "kind": "frame qualification",
+      "disposition": "intentionally_removed",
+      "semantic_comparison": "Whatever qualification the predecessor frame held applied to its copied text. It does not carry over to the declaration: the frame index records \"not qualified in this form\", and MIGRATION states that a frame's earlier qualification does not carry over.",
+      "successor_locus": "README.md, Frame index, Qualification column",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "f705ee5c20fc4d3a661dd000df32e392b586c4d501c2bbda6ee856c898a1d8f5",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "standards/frames/bootstrap.md",
+          "sha256": "f705ee5c20fc4d3a661dd000df32e392b586c4d501c2bbda6ee856c898a1d8f5",
+          "bytes": 101990,
+          "source_excerpts": 17,
+          "qualification_heading_line": null
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/README.md",
+          "locus": "Frame index",
+          "sha256": "e788c962d6c2d74bac33f93cef45632407d849470826dda290288c46e5288761"
+        }
+      ]
+    },
+    {
+      "claim": "D43",
+      "title": "standards/frames/configuration.md: copied section text",
+      "kind": "frame excerpt",
+      "disposition": "superseded",
+      "semantic_comparison": "The predecessor frame copies 24 owning sections byte for byte. The successor declaration copies none; each of those 24 sections is among its routes or binds (checked by owner file and anchor), so the owning sections still decide and are acquired from the cut.",
+      "successor_locus": "standards/frames/configuration.md, routes and binds",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "2b5ca38bbcfe18cd3dc4fee16da2d1dad8a2dcfe915a026fc0ef1c29845eade6",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "standards/frames/configuration.md",
+          "sha256": "2b5ca38bbcfe18cd3dc4fee16da2d1dad8a2dcfe915a026fc0ef1c29845eade6",
+          "bytes": 145705,
+          "source_excerpts": 24
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/frames/configuration.md",
+          "sha256": "9b094db7907f7ef596eda1a061a89e6222706f22ad32b1cb504ddd6e9d367392",
+          "bytes": 7436
+        },
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "d2add25648dc04f6669c8cdf1039c215e0fe0ed147161d1f4077efa1348dfd75",
+          "excerpt_sections_carried": "24/24",
+          "not_carried": []
+        }
+      ]
+    },
+    {
+      "claim": "D44",
+      "title": "standards/frames/configuration.md: prior qualification",
+      "kind": "frame qualification",
+      "disposition": "intentionally_removed",
+      "semantic_comparison": "Whatever qualification the predecessor frame held applied to its copied text. It does not carry over to the declaration: the frame index records \"not qualified in this form\", and MIGRATION states that a frame's earlier qualification does not carry over.",
+      "successor_locus": "README.md, Frame index, Qualification column",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "2b5ca38bbcfe18cd3dc4fee16da2d1dad8a2dcfe915a026fc0ef1c29845eade6",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "standards/frames/configuration.md",
+          "sha256": "2b5ca38bbcfe18cd3dc4fee16da2d1dad8a2dcfe915a026fc0ef1c29845eade6",
+          "bytes": 145705,
+          "source_excerpts": 24,
+          "qualification_heading_line": null
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/README.md",
+          "locus": "Frame index",
+          "sha256": "e788c962d6c2d74bac33f93cef45632407d849470826dda290288c46e5288761"
+        }
+      ]
+    },
+    {
+      "claim": "D45",
+      "title": "standards/frames/dm-task-d.md: copied section text",
+      "kind": "frame excerpt",
+      "disposition": "superseded",
+      "semantic_comparison": "The predecessor frame copies 8 owning sections byte for byte. The successor declaration copies none; each of those 8 sections is among its routes or binds (checked by owner file and anchor), so the owning sections still decide and are acquired from the cut.",
+      "successor_locus": "standards/frames/dm-task-d.md, routes and binds",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "576ccae6914b1aee34d1afd231ee3fb1f12cad8f244161948731c8ea72bf9182",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "standards/frames/dm-task-d.md",
+          "sha256": "576ccae6914b1aee34d1afd231ee3fb1f12cad8f244161948731c8ea72bf9182",
+          "bytes": 100719,
+          "source_excerpts": 8
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/frames/dm-task-d.md",
+          "sha256": "d9d925c77b1859f707d028f6d9feffbf534cb16bc97fcfd362d311306aa02e7b",
+          "bytes": 7587
+        },
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "d2add25648dc04f6669c8cdf1039c215e0fe0ed147161d1f4077efa1348dfd75",
+          "excerpt_sections_carried": "8/8",
+          "not_carried": []
+        }
+      ]
+    },
+    {
+      "claim": "D46",
+      "title": "standards/frames/dm-task-d.md: prior qualification",
+      "kind": "frame qualification",
+      "disposition": "intentionally_removed",
+      "semantic_comparison": "Whatever qualification the predecessor frame held applied to its copied text. It does not carry over to the declaration: the frame index records \"not qualified in this form\", and MIGRATION states that a frame's earlier qualification does not carry over.",
+      "successor_locus": "README.md, Frame index, Qualification column",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "576ccae6914b1aee34d1afd231ee3fb1f12cad8f244161948731c8ea72bf9182",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "standards/frames/dm-task-d.md",
+          "sha256": "576ccae6914b1aee34d1afd231ee3fb1f12cad8f244161948731c8ea72bf9182",
+          "bytes": 100719,
+          "source_excerpts": 8,
+          "qualification_heading_line": null
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/README.md",
+          "locus": "Frame index",
+          "sha256": "e788c962d6c2d74bac33f93cef45632407d849470826dda290288c46e5288761"
+        }
+      ]
+    },
+    {
+      "claim": "D47",
+      "title": "standards/frames/eb-task-d.md: copied section text",
+      "kind": "frame excerpt",
+      "disposition": "superseded",
+      "semantic_comparison": "The predecessor frame copies 20 owning sections byte for byte. The successor declaration copies none; each of those 20 sections is among its routes or binds (checked by owner file and anchor), so the owning sections still decide and are acquired from the cut.",
+      "successor_locus": "standards/frames/eb-task-d.md, routes and binds",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "15d0f0bdeff773bfe03a9d4fbea247866369159e3597580fdf0dfb4cc65b5568",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "standards/frames/eb-task-d.md",
+          "sha256": "15d0f0bdeff773bfe03a9d4fbea247866369159e3597580fdf0dfb4cc65b5568",
+          "bytes": 126093,
+          "source_excerpts": 20
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/frames/eb-task-d.md",
+          "sha256": "59983b115e9aee725f603762f1e3bd4091950db6389d79594b4ed1b65cbac871",
+          "bytes": 7977
+        },
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "d2add25648dc04f6669c8cdf1039c215e0fe0ed147161d1f4077efa1348dfd75",
+          "excerpt_sections_carried": "20/20",
+          "not_carried": []
+        }
+      ]
+    },
+    {
+      "claim": "D48",
+      "title": "standards/frames/eb-task-d.md: prior qualification",
+      "kind": "frame qualification",
+      "disposition": "intentionally_removed",
+      "semantic_comparison": "Whatever qualification the predecessor frame held applied to its copied text. It does not carry over to the declaration: the frame index records \"not qualified in this form\", and MIGRATION states that a frame's earlier qualification does not carry over.",
+      "successor_locus": "README.md, Frame index, Qualification column",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "15d0f0bdeff773bfe03a9d4fbea247866369159e3597580fdf0dfb4cc65b5568",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "standards/frames/eb-task-d.md",
+          "sha256": "15d0f0bdeff773bfe03a9d4fbea247866369159e3597580fdf0dfb4cc65b5568",
+          "bytes": 126093,
+          "source_excerpts": 20,
+          "qualification_heading_line": null
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/README.md",
+          "locus": "Frame index",
+          "sha256": "e788c962d6c2d74bac33f93cef45632407d849470826dda290288c46e5288761"
+        }
+      ]
+    },
+    {
+      "claim": "D49",
+      "title": "standards/frames/member-build-assess.md: copied section text",
+      "kind": "frame excerpt",
+      "disposition": "superseded",
+      "semantic_comparison": "The predecessor frame copies 11 owning sections byte for byte. The successor declaration copies none; each of those 11 sections is among its routes or binds (checked by owner file and anchor), so the owning sections still decide and are acquired from the cut.",
+      "successor_locus": "standards/frames/member-build-assess.md, routes and binds",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "ea58d485b5921e4dc9c53c2d5702025b6195ab54737bc3b3361d3fa2a9ef8679",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "standards/frames/member-build-assess.md",
+          "sha256": "ea58d485b5921e4dc9c53c2d5702025b6195ab54737bc3b3361d3fa2a9ef8679",
+          "bytes": 107406,
+          "source_excerpts": 11
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/frames/member-build-assess.md",
+          "sha256": "e122961de7f85d70d3deaad4de58437c681af2aea48c5c5640b3e55644ce7d1f",
+          "bytes": 6422
+        },
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "d2add25648dc04f6669c8cdf1039c215e0fe0ed147161d1f4077efa1348dfd75",
+          "excerpt_sections_carried": "11/11",
+          "not_carried": []
+        }
+      ]
+    },
+    {
+      "claim": "D50",
+      "title": "standards/frames/member-build-assess.md: prior qualification",
+      "kind": "frame qualification",
+      "disposition": "intentionally_removed",
+      "semantic_comparison": "Whatever qualification the predecessor frame held applied to its copied text. It does not carry over to the declaration: the frame index records \"not qualified in this form\", and MIGRATION states that a frame's earlier qualification does not carry over.",
+      "successor_locus": "README.md, Frame index, Qualification column",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "ea58d485b5921e4dc9c53c2d5702025b6195ab54737bc3b3361d3fa2a9ef8679",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "standards/frames/member-build-assess.md",
+          "sha256": "ea58d485b5921e4dc9c53c2d5702025b6195ab54737bc3b3361d3fa2a9ef8679",
+          "bytes": 107406,
+          "source_excerpts": 11,
+          "qualification_heading_line": null
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/README.md",
+          "locus": "Frame index",
+          "sha256": "e788c962d6c2d74bac33f93cef45632407d849470826dda290288c46e5288761"
+        }
+      ]
+    },
+    {
+      "claim": "D51",
+      "title": "standards/frames/product-composition.md: copied section text",
+      "kind": "frame excerpt",
+      "disposition": "superseded",
+      "semantic_comparison": "The predecessor frame copies 1 owning sections byte for byte. The successor declaration copies none; each of those 1 sections is among its routes or binds (checked by owner file and anchor), so the owning sections still decide and are acquired from the cut.",
+      "successor_locus": "standards/frames/product-composition.md, routes and binds",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "de562a880a582da4ee3d5b79c688515b85d0b4cec3c61d6316bbdf49eff8e1c8",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "standards/frames/product-composition.md",
+          "sha256": "de562a880a582da4ee3d5b79c688515b85d0b4cec3c61d6316bbdf49eff8e1c8",
+          "bytes": 15977,
+          "source_excerpts": 1
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/frames/product-composition.md",
+          "sha256": "4c71aede8ea4494e89fad0ab16590f40312e06dbc322fec1ac4dedab0d57f50b",
+          "bytes": 5315
+        },
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "d2add25648dc04f6669c8cdf1039c215e0fe0ed147161d1f4077efa1348dfd75",
+          "excerpt_sections_carried": "1/1",
+          "not_carried": []
+        }
+      ]
+    },
+    {
+      "claim": "D52",
+      "title": "standards/frames/product-composition.md: prior qualification",
+      "kind": "frame qualification",
+      "disposition": "intentionally_removed",
+      "semantic_comparison": "Whatever qualification the predecessor frame held applied to its copied text. It does not carry over to the declaration: the frame index records \"not qualified in this form\", and MIGRATION states that a frame's earlier qualification does not carry over.",
+      "successor_locus": "README.md, Frame index, Qualification column",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "de562a880a582da4ee3d5b79c688515b85d0b4cec3c61d6316bbdf49eff8e1c8",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "standards/frames/product-composition.md",
+          "sha256": "de562a880a582da4ee3d5b79c688515b85d0b4cec3c61d6316bbdf49eff8e1c8",
+          "bytes": 15977,
+          "source_excerpts": 1,
+          "qualification_heading_line": null
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/README.md",
+          "locus": "Frame index",
+          "sha256": "e788c962d6c2d74bac33f93cef45632407d849470826dda290288c46e5288761"
+        }
+      ]
+    },
+    {
+      "claim": "D53",
+      "title": "standards/frames/rf-task-a.md: copied section text",
+      "kind": "frame excerpt",
+      "disposition": "superseded",
+      "semantic_comparison": "The predecessor frame copies 27 owning sections byte for byte. The successor declaration copies none; each of those 27 sections is among its routes or binds (checked by owner file and anchor), so the owning sections still decide and are acquired from the cut.",
+      "successor_locus": "standards/frames/rf-task-a.md, routes and binds",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "ddb4a80ce5539ff842a0716401de13334c3d081f81ba80f19eff2eb9353276fa",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "standards/frames/rf-task-a.md",
+          "sha256": "ddb4a80ce5539ff842a0716401de13334c3d081f81ba80f19eff2eb9353276fa",
+          "bytes": 113789,
+          "source_excerpts": 27
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/frames/rf-task-a.md",
+          "sha256": "4de5ed1bc90b18caa349264df27d66d77da6c372e68dac9417819831c42c3b72",
+          "bytes": 7285
+        },
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "d2add25648dc04f6669c8cdf1039c215e0fe0ed147161d1f4077efa1348dfd75",
+          "excerpt_sections_carried": "27/27",
+          "not_carried": []
+        }
+      ]
+    },
+    {
+      "claim": "D54",
+      "title": "standards/frames/rf-task-a.md: prior qualification",
+      "kind": "frame qualification",
+      "disposition": "intentionally_removed",
+      "semantic_comparison": "Whatever qualification the predecessor frame held applied to its copied text. It does not carry over to the declaration: the frame index records \"not qualified in this form\", and MIGRATION states that a frame's earlier qualification does not carry over.",
+      "successor_locus": "README.md, Frame index, Qualification column",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "ddb4a80ce5539ff842a0716401de13334c3d081f81ba80f19eff2eb9353276fa",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "standards/frames/rf-task-a.md",
+          "sha256": "ddb4a80ce5539ff842a0716401de13334c3d081f81ba80f19eff2eb9353276fa",
+          "bytes": 113789,
+          "source_excerpts": 27,
+          "qualification_heading_line": 750
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/README.md",
+          "locus": "Frame index",
+          "sha256": "e788c962d6c2d74bac33f93cef45632407d849470826dda290288c46e5288761"
+        }
+      ]
+    },
+    {
+      "claim": "D55",
+      "title": "standards/frames/rf-task-b.md: copied section text",
+      "kind": "frame excerpt",
+      "disposition": "superseded",
+      "semantic_comparison": "The predecessor frame copies 17 owning sections byte for byte. The successor declaration copies none; each of those 17 sections is among its routes or binds (checked by owner file and anchor), so the owning sections still decide and are acquired from the cut.",
+      "successor_locus": "standards/frames/rf-task-b.md, routes and binds",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "a15fb27dda2d7cf99d8e58098b6fb24e0318c8685277842fb09da4dfb677d51f",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "standards/frames/rf-task-b.md",
+          "sha256": "a15fb27dda2d7cf99d8e58098b6fb24e0318c8685277842fb09da4dfb677d51f",
+          "bytes": 96378,
+          "source_excerpts": 17
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/frames/rf-task-b.md",
+          "sha256": "0887b2f4641b4d3d604374baec1be41c8bd61feb31b0659699a3128171d6d481",
+          "bytes": 6483
+        },
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "d2add25648dc04f6669c8cdf1039c215e0fe0ed147161d1f4077efa1348dfd75",
+          "excerpt_sections_carried": "17/17",
+          "not_carried": []
+        }
+      ]
+    },
+    {
+      "claim": "D56",
+      "title": "standards/frames/rf-task-b.md: prior qualification",
+      "kind": "frame qualification",
+      "disposition": "intentionally_removed",
+      "semantic_comparison": "Whatever qualification the predecessor frame held applied to its copied text. It does not carry over to the declaration: the frame index records \"not qualified in this form\", and MIGRATION states that a frame's earlier qualification does not carry over.",
+      "successor_locus": "README.md, Frame index, Qualification column",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "a15fb27dda2d7cf99d8e58098b6fb24e0318c8685277842fb09da4dfb677d51f",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "standards/frames/rf-task-b.md",
+          "sha256": "a15fb27dda2d7cf99d8e58098b6fb24e0318c8685277842fb09da4dfb677d51f",
+          "bytes": 96378,
+          "source_excerpts": 17,
+          "qualification_heading_line": null
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/README.md",
+          "locus": "Frame index",
+          "sha256": "e788c962d6c2d74bac33f93cef45632407d849470826dda290288c46e5288761"
+        }
+      ]
+    },
+    {
+      "claim": "D57",
+      "title": "standards/frames/stale-summary.md: copied section text",
+      "kind": "frame excerpt",
+      "disposition": "superseded",
+      "semantic_comparison": "The predecessor frame copies 15 owning sections byte for byte. The successor declaration copies none; each of those 15 sections is among its routes or binds (checked by owner file and anchor), so the owning sections still decide and are acquired from the cut.",
+      "successor_locus": "standards/frames/stale-summary.md, routes and binds",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "e5da8d45608e14d913e55803891dbb3126dc281608418540bf339ddbe479ae59",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "standards/frames/stale-summary.md",
+          "sha256": "e5da8d45608e14d913e55803891dbb3126dc281608418540bf339ddbe479ae59",
+          "bytes": 105728,
+          "source_excerpts": 15
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/frames/stale-summary.md",
+          "sha256": "5655b0fd7ae41568c0c70815f3a7e9973e898bdf8474c2ef480bb25a9e1a7b73",
+          "bytes": 6721
+        },
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "d2add25648dc04f6669c8cdf1039c215e0fe0ed147161d1f4077efa1348dfd75",
+          "excerpt_sections_carried": "15/15",
+          "not_carried": []
+        }
+      ]
+    },
+    {
+      "claim": "D58",
+      "title": "standards/frames/stale-summary.md: prior qualification",
+      "kind": "frame qualification",
+      "disposition": "intentionally_removed",
+      "semantic_comparison": "Whatever qualification the predecessor frame held applied to its copied text. It does not carry over to the declaration: the frame index records \"not qualified in this form\", and MIGRATION states that a frame's earlier qualification does not carry over.",
+      "successor_locus": "README.md, Frame index, Qualification column",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "e5da8d45608e14d913e55803891dbb3126dc281608418540bf339ddbe479ae59",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "standards/frames/stale-summary.md",
+          "sha256": "e5da8d45608e14d913e55803891dbb3126dc281608418540bf339ddbe479ae59",
+          "bytes": 105728,
+          "source_excerpts": 15,
+          "qualification_heading_line": null
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/README.md",
+          "locus": "Frame index",
+          "sha256": "e788c962d6c2d74bac33f93cef45632407d849470826dda290288c46e5288761"
+        }
+      ]
+    },
+    {
+      "claim": "D59",
+      "title": "standards/frames/traversal-task-f.md: copied section text",
+      "kind": "frame excerpt",
+      "disposition": "superseded",
+      "semantic_comparison": "The predecessor frame copies 17 owning sections byte for byte. The successor declaration copies none; each of those 17 sections is among its routes or binds (checked by owner file and anchor), so the owning sections still decide and are acquired from the cut.",
+      "successor_locus": "standards/frames/traversal-task-f.md, routes and binds",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "946cd3c253d8cb9ec2872c90fe15c8b755150a6c98616c395a57a7562a6b787c",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "standards/frames/traversal-task-f.md",
+          "sha256": "946cd3c253d8cb9ec2872c90fe15c8b755150a6c98616c395a57a7562a6b787c",
+          "bytes": 106442,
+          "source_excerpts": 17
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/frames/traversal-task-f.md",
+          "sha256": "9a5bddff1325279cb2b7e7fa9ba1191b998b810b668b3e1dc4156dc31ef7d01a",
+          "bytes": 7274
+        },
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "d2add25648dc04f6669c8cdf1039c215e0fe0ed147161d1f4077efa1348dfd75",
+          "excerpt_sections_carried": "17/17",
+          "not_carried": []
+        }
+      ]
+    },
+    {
+      "claim": "D60",
+      "title": "standards/frames/traversal-task-f.md: prior qualification",
+      "kind": "frame qualification",
+      "disposition": "intentionally_removed",
+      "semantic_comparison": "Whatever qualification the predecessor frame held applied to its copied text. It does not carry over to the declaration: the frame index records \"not qualified in this form\", and MIGRATION states that a frame's earlier qualification does not carry over.",
+      "successor_locus": "README.md, Frame index, Qualification column",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "946cd3c253d8cb9ec2872c90fe15c8b755150a6c98616c395a57a7562a6b787c",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "standards/frames/traversal-task-f.md",
+          "sha256": "946cd3c253d8cb9ec2872c90fe15c8b755150a6c98616c395a57a7562a6b787c",
+          "bytes": 106442,
+          "source_excerpts": 17,
+          "qualification_heading_line": null
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/README.md",
+          "locus": "Frame index",
+          "sha256": "e788c962d6c2d74bac33f93cef45632407d849470826dda290288c46e5288761"
+        }
+      ]
+    },
+    {
+      "claim": "D61",
+      "title": "cohort 3.1.0-rc.3: Product archive stdo-products-v3.1.0-rc.3.zip",
+      "kind": "cohort asset",
+      "disposition": "intentionally_removed",
+      "semantic_comparison": "No Product archive ships with 3.3.0-rc.3: no companion is packaged for this cut. The selection descriptor states the reason; the 3.1.0 archive stays published with its own release.",
+      "successor_locus": "releases/3.3.0-rc.3/COHORT_INPUTS.json, companions",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "a7b70d2d332a4e8d0dc172c95b8500b50eaec5b8010b82eb64a3a6b56fedadbd",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "/Users/jim/src/apps/specification_methodology-3.1-rc3/.ai-workspace/work/STDO_3_1_RC3_2026-11-18/assets/cohort-release-v3.1.0-rc.3.json",
+          "sha256": "a7b70d2d332a4e8d0dc172c95b8500b50eaec5b8010b82eb64a3a6b56fedadbd"
+        },
+        {
+          "path": "/Users/jim/src/apps/specification_methodology-3.1-rc3/.ai-workspace/work/STDO_3_1_RC3_2026-11-18/assets/stdo-products-v3.1.0-rc.3.zip",
+          "sha256": "0975b05589c951c2c1aec08222e0d3ef655bd3fdbf254e71a2df315e2bd70669",
+          "bytes": 2559789
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "/Users/jim/src/apps/specification_methodology-3.3/releases/3.3.0-rc.3/COHORT_INPUTS.json",
+          "sha256": "9b9e6e5a088693dd7036e8ee32ac2057ca9589b83777f228a36f602b17e9e030"
+        }
+      ]
+    },
+    {
+      "claim": "D62",
+      "title": "cohort 3.1.0-rc.3: companion Product purpose_context",
+      "kind": "cohort member",
+      "disposition": "intentionally_removed",
+      "semantic_comparison": "Decision P4 releases this companion with the constitution, separately packaged. This candidate does not ship it: its packaging refused on the 3.3 line (the 3.3.0-rc.2 records, carried by path and digest in COMPANIONS.json). The build proposes removal from this cohort only. Without the Product owner's acceptance the claim is unresolved, which blocks qualification of the cohort membership claim.",
+      "successor_locus": "releases/3.3.0-rc.3/COHORT_INPUTS.json, companions",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "a7b70d2d332a4e8d0dc172c95b8500b50eaec5b8010b82eb64a3a6b56fedadbd",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "/Users/jim/src/apps/specification_methodology-3.1-rc3/.ai-workspace/work/STDO_3_1_RC3_2026-11-18/assets/cohort-release-v3.1.0-rc.3.json",
+          "sha256": "a7b70d2d332a4e8d0dc172c95b8500b50eaec5b8010b82eb64a3a6b56fedadbd",
+          "commit": "be3d42211130b960d325b0415529405dcc76a375",
+          "subtree_tree": "2af058a8e2591e1c5d3074d316b5e7917a34702c"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "/Users/jim/src/apps/specification_methodology-3.3/releases/3.3.0-rc.3/COHORT_INPUTS.json",
+          "sha256": "9b9e6e5a088693dd7036e8ee32ac2057ca9589b83777f228a36f602b17e9e030"
+        }
+      ]
+    },
+    {
+      "claim": "D63",
+      "title": "cohort 3.1.0-rc.3: companion Product stdo_skills",
+      "kind": "cohort member",
+      "disposition": "intentionally_removed",
+      "semantic_comparison": "Decision P4 releases this companion with the constitution, separately packaged. This candidate does not ship it: its packaging refused on the 3.3 line (the 3.3.0-rc.2 records, carried by path and digest in COMPANIONS.json). The build proposes removal from this cohort only. Without the Product owner's acceptance the claim is unresolved, which blocks qualification of the cohort membership claim.",
+      "successor_locus": "releases/3.3.0-rc.3/COHORT_INPUTS.json, companions",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "a7b70d2d332a4e8d0dc172c95b8500b50eaec5b8010b82eb64a3a6b56fedadbd",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "/Users/jim/src/apps/specification_methodology-3.1-rc3/.ai-workspace/work/STDO_3_1_RC3_2026-11-18/assets/cohort-release-v3.1.0-rc.3.json",
+          "sha256": "a7b70d2d332a4e8d0dc172c95b8500b50eaec5b8010b82eb64a3a6b56fedadbd",
+          "commit": "be3d42211130b960d325b0415529405dcc76a375",
+          "subtree_tree": "4314f3922f3f7192563a3b841edca14c7dbcf6f9"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "/Users/jim/src/apps/specification_methodology-3.3/releases/3.3.0-rc.3/COHORT_INPUTS.json",
+          "sha256": "9b9e6e5a088693dd7036e8ee32ac2057ca9589b83777f228a36f602b17e9e030"
+        }
+      ]
+    },
+    {
+      "claim": "D64",
+      "title": "cohort 3.1.0-rc.3: companion Product a_c",
+      "kind": "cohort member",
+      "disposition": "intentionally_removed",
+      "semantic_comparison": "The ticket keeps this Product separately available, pinned to v3.1.0 or re-pointed by its owner, and outside the 3.3 cohort. The 3.3.0-rc.3 cohort does not list it.",
+      "successor_locus": "releases/3.3.0-rc.3/COHORT_INPUTS.json",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "a7b70d2d332a4e8d0dc172c95b8500b50eaec5b8010b82eb64a3a6b56fedadbd",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "/Users/jim/src/apps/specification_methodology-3.1-rc3/.ai-workspace/work/STDO_3_1_RC3_2026-11-18/assets/cohort-release-v3.1.0-rc.3.json",
+          "sha256": "a7b70d2d332a4e8d0dc172c95b8500b50eaec5b8010b82eb64a3a6b56fedadbd",
+          "commit": "be3d42211130b960d325b0415529405dcc76a375",
+          "subtree_tree": "570252fce218a2fe31837472b14e04ed84da157c"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "/Users/jim/src/apps/specification_methodology-3.3/releases/3.3.0-rc.3/COHORT_INPUTS.json",
+          "sha256": "9b9e6e5a088693dd7036e8ee32ac2057ca9589b83777f228a36f602b17e9e030"
+        }
+      ]
+    },
+    {
+      "claim": "D65",
+      "title": "cohort 3.1.0-rc.3: companion Product stdo_representation",
+      "kind": "cohort member",
+      "disposition": "intentionally_removed",
+      "semantic_comparison": "The ticket keeps this Product separately available, pinned to v3.1.0 or re-pointed by its owner, and outside the 3.3 cohort. The 3.3.0-rc.3 cohort does not list it.",
+      "successor_locus": "releases/3.3.0-rc.3/COHORT_INPUTS.json",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "a7b70d2d332a4e8d0dc172c95b8500b50eaec5b8010b82eb64a3a6b56fedadbd",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "/Users/jim/src/apps/specification_methodology-3.1-rc3/.ai-workspace/work/STDO_3_1_RC3_2026-11-18/assets/cohort-release-v3.1.0-rc.3.json",
+          "sha256": "a7b70d2d332a4e8d0dc172c95b8500b50eaec5b8010b82eb64a3a6b56fedadbd",
+          "commit": "be3d42211130b960d325b0415529405dcc76a375",
+          "subtree_tree": "e92406b3beb75e95b731f25e17a1b7dea4ca4f63"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "/Users/jim/src/apps/specification_methodology-3.3/releases/3.3.0-rc.3/COHORT_INPUTS.json",
+          "sha256": "9b9e6e5a088693dd7036e8ee32ac2057ca9589b83777f228a36f602b17e9e030"
+        }
+      ]
+    },
+    {
+      "claim": "D66",
+      "title": "cohort 3.1.0-rc.3: companion Product axiom_indexer",
+      "kind": "cohort member",
+      "disposition": "intentionally_removed",
+      "semantic_comparison": "The ticket keeps this Product separately available, pinned to v3.1.0 or re-pointed by its owner, and outside the 3.3 cohort. The 3.3.0-rc.3 cohort does not list it.",
+      "successor_locus": "releases/3.3.0-rc.3/COHORT_INPUTS.json",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "a7b70d2d332a4e8d0dc172c95b8500b50eaec5b8010b82eb64a3a6b56fedadbd",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "/Users/jim/src/apps/specification_methodology-3.1-rc3/.ai-workspace/work/STDO_3_1_RC3_2026-11-18/assets/cohort-release-v3.1.0-rc.3.json",
+          "sha256": "a7b70d2d332a4e8d0dc172c95b8500b50eaec5b8010b82eb64a3a6b56fedadbd",
+          "commit": "be3d42211130b960d325b0415529405dcc76a375",
+          "subtree_tree": "7dd13ca83e714d168e2392362579f03d3addbe81"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "/Users/jim/src/apps/specification_methodology-3.3/releases/3.3.0-rc.3/COHORT_INPUTS.json",
+          "sha256": "9b9e6e5a088693dd7036e8ee32ac2057ca9589b83777f228a36f602b17e9e030"
+        }
+      ]
+    },
+    {
+      "claim": "D67",
+      "title": "cohort 3.1.0-rc.3: dependency edges",
+      "kind": "cohort relation",
+      "disposition": "intentionally_removed",
+      "semantic_comparison": "The predecessor edges relate the six shipped Products. With only the native Product shipped, the successor cohort has no inter-Product edge.",
+      "successor_locus": "releases/3.3.0-rc.3/COHORT_INPUTS.json",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "a7b70d2d332a4e8d0dc172c95b8500b50eaec5b8010b82eb64a3a6b56fedadbd",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "/Users/jim/src/apps/specification_methodology-3.1-rc3/.ai-workspace/work/STDO_3_1_RC3_2026-11-18/assets/cohort-release-v3.1.0-rc.3.json",
+          "sha256": "a7b70d2d332a4e8d0dc172c95b8500b50eaec5b8010b82eb64a3a6b56fedadbd",
+          "edges": 7
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "/Users/jim/src/apps/specification_methodology-3.3/releases/3.3.0-rc.3/COHORT_INPUTS.json",
+          "sha256": "9b9e6e5a088693dd7036e8ee32ac2057ca9589b83777f228a36f602b17e9e030"
+        }
+      ]
+    },
+    {
+      "claim": "D68",
+      "title": "byte-equal members under LICENSE",
+      "kind": "byte-equal members",
+      "disposition": "conserved",
+      "semantic_comparison": "Each member is byte-identical, so its owning text requires, permits and prohibits the same. Where a predecessor frame copied one of its sections and the successor declaration routes to it, that consumer change is dispositioned in the frame claims.",
+      "successor_locus": "the same paths under LICENSE",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ]
+    },
+    {
+      "claim": "D69",
+      "title": "byte-equal members under plugins",
+      "kind": "byte-equal members",
+      "disposition": "conserved",
+      "semantic_comparison": "Each member is byte-identical, so its owning text requires, permits and prohibits the same. Where a predecessor frame copied one of its sections and the successor declaration routes to it, that consumer change is dispositioned in the frame claims.",
+      "successor_locus": "the same paths under plugins",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "plugins/spec/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "plugins/spec/claude-skills/refresh/SKILL.md",
+          "sha256": "2931f409f8179624035fbc2638e596afe4daca27909064bd731271d651d1a493"
+        },
+        {
+          "path": "plugins/spec/references/HOST_BINDING.md",
+          "sha256": "2d18978da4fbb4bc31fdc1150fb2267d7da536aec5559e7231d80cd5290073b3"
+        },
+        {
+          "path": "plugins/spec/scripts/claude_tool_gate.py",
+          "sha256": "d36b78356f4cc7ae47556fccf703332c7581bc970aeb1a61a486f7a058cc3574"
+        },
+        {
+          "path": "plugins/spec/scripts/read_basis.py",
+          "sha256": "df7730a1f661a8be7a3144feff474f83197987ebfd1cce4063aa9c5504e75c41"
+        },
+        {
+          "path": "plugins/spec/skills/stdo-help/agents/openai.yaml",
+          "sha256": "af3add1ac0464524f1fbb33dd63c49787c1c905e883a3cbd0d48a8075474a20e"
+        },
+        {
+          "path": "plugins/spec/skills/stdo-review/SKILL.md",
+          "sha256": "a694b9d03d8f7b171e37da47ba2493d4aafa53c537c6baafa33e0afae27d44a9"
+        },
+        {
+          "path": "plugins/spec/skills/stdo-review/agents/openai.yaml",
+          "sha256": "e736f9789012d0365e5dec0973cd394a48009aa06548b83cea5912643eb7d9d4"
+        },
+        {
+          "path": "plugins/spec/skills/stdo-status/SKILL.md",
+          "sha256": "23122f6bf8e78d6167fc0e45d24f17421459172ddc41e8ccb6b35a4873b29407"
+        },
+        {
+          "path": "plugins/spec/skills/stdo-status/agents/openai.yaml",
+          "sha256": "b8a9e5843fcb27d5a774ae34ebabe91b039d1999af1b4efd57dcdc5a16383e37"
+        },
+        {
+          "path": "plugins/spec/skills/stdo-ticket/SKILL.md",
+          "sha256": "71755bc6bc91bf21bc6cb0320959f097cd5060f615b731673ec168be9e90c465"
+        },
+        {
+          "path": "plugins/spec/skills/stdo-ticket/agents/openai.yaml",
+          "sha256": "0ca0733a5bf692cf9b9318c1eb1a64d66262b60b2357b59e24fa4d6dfc4d0d99"
+        },
+        {
+          "path": "plugins/spec/skills/stdo-work/agents/openai.yaml",
+          "sha256": "88995a63dc11355deb2f72948a84702f555cc52a4398843f391c7901c0bf7d3f"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "plugins/spec/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "plugins/spec/claude-skills/refresh/SKILL.md",
+          "sha256": "2931f409f8179624035fbc2638e596afe4daca27909064bd731271d651d1a493"
+        },
+        {
+          "path": "plugins/spec/references/HOST_BINDING.md",
+          "sha256": "2d18978da4fbb4bc31fdc1150fb2267d7da536aec5559e7231d80cd5290073b3"
+        },
+        {
+          "path": "plugins/spec/scripts/claude_tool_gate.py",
+          "sha256": "d36b78356f4cc7ae47556fccf703332c7581bc970aeb1a61a486f7a058cc3574"
+        },
+        {
+          "path": "plugins/spec/scripts/read_basis.py",
+          "sha256": "df7730a1f661a8be7a3144feff474f83197987ebfd1cce4063aa9c5504e75c41"
+        },
+        {
+          "path": "plugins/spec/skills/stdo-help/agents/openai.yaml",
+          "sha256": "af3add1ac0464524f1fbb33dd63c49787c1c905e883a3cbd0d48a8075474a20e"
+        },
+        {
+          "path": "plugins/spec/skills/stdo-review/SKILL.md",
+          "sha256": "a694b9d03d8f7b171e37da47ba2493d4aafa53c537c6baafa33e0afae27d44a9"
+        },
+        {
+          "path": "plugins/spec/skills/stdo-review/agents/openai.yaml",
+          "sha256": "e736f9789012d0365e5dec0973cd394a48009aa06548b83cea5912643eb7d9d4"
+        },
+        {
+          "path": "plugins/spec/skills/stdo-status/SKILL.md",
+          "sha256": "23122f6bf8e78d6167fc0e45d24f17421459172ddc41e8ccb6b35a4873b29407"
+        },
+        {
+          "path": "plugins/spec/skills/stdo-status/agents/openai.yaml",
+          "sha256": "b8a9e5843fcb27d5a774ae34ebabe91b039d1999af1b4efd57dcdc5a16383e37"
+        },
+        {
+          "path": "plugins/spec/skills/stdo-ticket/SKILL.md",
+          "sha256": "71755bc6bc91bf21bc6cb0320959f097cd5060f615b731673ec168be9e90c465"
+        },
+        {
+          "path": "plugins/spec/skills/stdo-ticket/agents/openai.yaml",
+          "sha256": "0ca0733a5bf692cf9b9318c1eb1a64d66262b60b2357b59e24fa4d6dfc4d0d99"
+        },
+        {
+          "path": "plugins/spec/skills/stdo-work/agents/openai.yaml",
+          "sha256": "88995a63dc11355deb2f72948a84702f555cc52a4398843f391c7901c0bf7d3f"
+        }
+      ]
+    },
+    {
+      "claim": "D70",
+      "title": "byte-equal members under standards",
+      "kind": "byte-equal members",
+      "disposition": "conserved",
+      "semantic_comparison": "Each member is byte-identical, so its owning text requires, permits and prohibits the same. Where a predecessor frame copied one of its sections and the successor declaration routes to it, that consumer change is dispositioned in the frame claims.",
+      "successor_locus": "the same paths under standards",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "5f6740a39355314ea2a9227a8795ea68cdafb2c4c3e9b25e1d9e626eb43f27ca",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "standards/ASSURANCE.md",
+          "sha256": "5f6740a39355314ea2a9227a8795ea68cdafb2c4c3e9b25e1d9e626eb43f27ca"
+        },
+        {
+          "path": "standards/AXIOMATIC_CALCULUS.md",
+          "sha256": "d2a29d4b9a9a260c364f942285c159dfd1cb439ee528d55146613c23533b9d4a"
+        },
+        {
+          "path": "standards/CONFORMANCE.md",
+          "sha256": "cd8fe87bc527967da595b083e0ecbc39df8fc2ae586606027b30ef346e8f19d1"
+        },
+        {
+          "path": "standards/DESIGN_MODULE.md",
+          "sha256": "a95cbaea8c90edb220944b12e456997670e70d0be086682cf593db236af68716"
+        },
+        {
+          "path": "standards/EVALUATION.md",
+          "sha256": "b856cf04e2cf6ea0ba8b5f9de8b455a3a5f95cdb05fe7337f077f1b7547c7485"
+        },
+        {
+          "path": "standards/EXECUTIVE_BASELINE.md",
+          "sha256": "ba089c92bee43891a509788e34b92044b0c8b0c0bb0217271724930a846e24ff"
+        },
+        {
+          "path": "standards/IDENTITY.md",
+          "sha256": "c70399311010a8835b00d2a887a2451f11f66f631d6217d8df4be41751a59c08"
+        },
+        {
+          "path": "standards/ODD.md",
+          "sha256": "3c5492dc9728aff26916d309758abaf94f39499e325cbfdbee59f738b414e334"
+        },
+        {
+          "path": "standards/POSTING_GUIDE.md",
+          "sha256": "c5930cc1fa7da2324be0baaed970d35450e79f4673b77857f9f84a3fe5611ea0"
+        },
+        {
+          "path": "standards/PROFILES.md",
+          "sha256": "92cb95dbdcc22e34216d8294cf2fefacb0b1c912042b530c0eea90b8961cabc9"
+        },
+        {
+          "path": "standards/REFERENCE_FRAME.md",
+          "sha256": "a23ff395f08919ef609141c789ef52970497f91777405325bdcae07de24bfc3f"
+        },
+        {
+          "path": "standards/SDLC_DEFAULTS.md",
+          "sha256": "a04335fe75f38c665055c8272f6707fe9e244b7fece5bed936332d0c82e1aac8"
+        },
+        {
+          "path": "standards/SPEC_METHOD.md",
+          "sha256": "3aefe8942bd2a5501367a85f019c8e1d5b8f38e94ddb62fa3a1f5a52036a05c5"
+        },
+        {
+          "path": "standards/TRAVERSAL_OCCURRENCE.md",
+          "sha256": "7809ec20f4cf47a299ea3892616b449532a568feeccb50d49d46bbc72be9cba5"
+        },
+        {
+          "path": "standards/UX.md",
+          "sha256": "784349f09670309b52ff1fd3e7cc93a2740efcbb75e32eae89c57ee6ec431bfe"
+        },
+        {
+          "path": "standards/WORLD_MODEL.md",
+          "sha256": "86d946ccd015857051727bae0f9cf3340bf8bebe2e166e40c554173d8ac5a931"
+        },
+        {
+          "path": "standards/WRITING_GUIDE.md",
+          "sha256": "155cb29aee317c189f78954dd210d206206ec5e854a26086d6560288cd51e249"
+        },
+        {
+          "path": "standards/examples/DETERMINISTIC_CONTRACTS.md",
+          "sha256": "1ce623ad76a65b62292c842974811e10a5daa6fda672f836181a220205fbcbcb"
+        },
+        {
+          "path": "standards/examples/GENERIC_REGISTER.md",
+          "sha256": "9c94de3b8f2ef3524f0c9f02bf1c06c493242bbc7b5a0ef663c93c3856e6a9b4"
+        },
+        {
+          "path": "standards/examples/PRODUCT_COMPOSITION.md",
+          "sha256": "306d197b2b983af43328eda0845776ea367530abbd73523723c3f230921df201"
+        },
+        {
+          "path": "standards/examples/SDLC_DEFAULTS.md",
+          "sha256": "0a755316a78b1f53982671618a4172b32cbaafbcfa818b61ad1a77e624e7d606"
+        },
+        {
+          "path": "standards/examples/deterministic_contracts.py",
+          "sha256": "5eb612aac53947a7134d941cdc0433c227637e54509c7d33de211f9ab6ad146e"
+        },
+        {
+          "path": "standards/schemas/installed-release-manifest.schema.json",
+          "sha256": "6454ddae1268e3918785c8bf5203648723390288ef3a8d9da51b7c0193f60eab"
+        },
+        {
+          "path": "standards/schemas/product-definition.schema.json",
+          "sha256": "fefbfa2a5508c7399968b7ebcde83854a416a07d4e794215bdddc38f5e820f0e"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/ASSURANCE.md",
+          "sha256": "5f6740a39355314ea2a9227a8795ea68cdafb2c4c3e9b25e1d9e626eb43f27ca"
+        },
+        {
+          "path": "standards/AXIOMATIC_CALCULUS.md",
+          "sha256": "d2a29d4b9a9a260c364f942285c159dfd1cb439ee528d55146613c23533b9d4a"
+        },
+        {
+          "path": "standards/CONFORMANCE.md",
+          "sha256": "cd8fe87bc527967da595b083e0ecbc39df8fc2ae586606027b30ef346e8f19d1"
+        },
+        {
+          "path": "standards/DESIGN_MODULE.md",
+          "sha256": "a95cbaea8c90edb220944b12e456997670e70d0be086682cf593db236af68716"
+        },
+        {
+          "path": "standards/EVALUATION.md",
+          "sha256": "b856cf04e2cf6ea0ba8b5f9de8b455a3a5f95cdb05fe7337f077f1b7547c7485"
+        },
+        {
+          "path": "standards/EXECUTIVE_BASELINE.md",
+          "sha256": "ba089c92bee43891a509788e34b92044b0c8b0c0bb0217271724930a846e24ff"
+        },
+        {
+          "path": "standards/IDENTITY.md",
+          "sha256": "c70399311010a8835b00d2a887a2451f11f66f631d6217d8df4be41751a59c08"
+        },
+        {
+          "path": "standards/ODD.md",
+          "sha256": "3c5492dc9728aff26916d309758abaf94f39499e325cbfdbee59f738b414e334"
+        },
+        {
+          "path": "standards/POSTING_GUIDE.md",
+          "sha256": "c5930cc1fa7da2324be0baaed970d35450e79f4673b77857f9f84a3fe5611ea0"
+        },
+        {
+          "path": "standards/PROFILES.md",
+          "sha256": "92cb95dbdcc22e34216d8294cf2fefacb0b1c912042b530c0eea90b8961cabc9"
+        },
+        {
+          "path": "standards/REFERENCE_FRAME.md",
+          "sha256": "a23ff395f08919ef609141c789ef52970497f91777405325bdcae07de24bfc3f"
+        },
+        {
+          "path": "standards/SDLC_DEFAULTS.md",
+          "sha256": "a04335fe75f38c665055c8272f6707fe9e244b7fece5bed936332d0c82e1aac8"
+        },
+        {
+          "path": "standards/SPEC_METHOD.md",
+          "sha256": "3aefe8942bd2a5501367a85f019c8e1d5b8f38e94ddb62fa3a1f5a52036a05c5"
+        },
+        {
+          "path": "standards/TRAVERSAL_OCCURRENCE.md",
+          "sha256": "7809ec20f4cf47a299ea3892616b449532a568feeccb50d49d46bbc72be9cba5"
+        },
+        {
+          "path": "standards/UX.md",
+          "sha256": "784349f09670309b52ff1fd3e7cc93a2740efcbb75e32eae89c57ee6ec431bfe"
+        },
+        {
+          "path": "standards/WORLD_MODEL.md",
+          "sha256": "86d946ccd015857051727bae0f9cf3340bf8bebe2e166e40c554173d8ac5a931"
+        },
+        {
+          "path": "standards/WRITING_GUIDE.md",
+          "sha256": "155cb29aee317c189f78954dd210d206206ec5e854a26086d6560288cd51e249"
+        },
+        {
+          "path": "standards/examples/DETERMINISTIC_CONTRACTS.md",
+          "sha256": "1ce623ad76a65b62292c842974811e10a5daa6fda672f836181a220205fbcbcb"
+        },
+        {
+          "path": "standards/examples/GENERIC_REGISTER.md",
+          "sha256": "9c94de3b8f2ef3524f0c9f02bf1c06c493242bbc7b5a0ef663c93c3856e6a9b4"
+        },
+        {
+          "path": "standards/examples/PRODUCT_COMPOSITION.md",
+          "sha256": "306d197b2b983af43328eda0845776ea367530abbd73523723c3f230921df201"
+        },
+        {
+          "path": "standards/examples/SDLC_DEFAULTS.md",
+          "sha256": "0a755316a78b1f53982671618a4172b32cbaafbcfa818b61ad1a77e624e7d606"
+        },
+        {
+          "path": "standards/examples/deterministic_contracts.py",
+          "sha256": "5eb612aac53947a7134d941cdc0433c227637e54509c7d33de211f9ab6ad146e"
+        },
+        {
+          "path": "standards/schemas/installed-release-manifest.schema.json",
+          "sha256": "6454ddae1268e3918785c8bf5203648723390288ef3a8d9da51b7c0193f60eab"
+        },
+        {
+          "path": "standards/schemas/product-definition.schema.json",
+          "sha256": "fefbfa2a5508c7399968b7ebcde83854a416a07d4e794215bdddc38f5e820f0e"
+        }
+      ]
+    },
+    {
+      "claim": "D71",
+      "title": "byte-equal members under standards/templates",
+      "kind": "byte-equal members",
+      "disposition": "conserved",
+      "semantic_comparison": "Each member is byte-identical, so its owning text requires, permits and prohibits the same. Where a predecessor frame copied one of its sections and the successor declaration routes to it, that consumer change is dispositioned in the frame claims.",
+      "successor_locus": "the same paths under standards/templates",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "e27610545d3b9648ca8655052a067b64f93941dd096afd8e8b25c8722b1cb20e",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "standards/templates/AGENTS_TEMPLATE.md",
+          "sha256": "e27610545d3b9648ca8655052a067b64f93941dd096afd8e8b25c8722b1cb20e"
+        },
+        {
+          "path": "standards/templates/CLAUDE_TEMPLATE.md",
+          "sha256": "e27610545d3b9648ca8655052a067b64f93941dd096afd8e8b25c8722b1cb20e"
+        },
+        {
+          "path": "standards/templates/GOALS_TEMPLATE.md",
+          "sha256": "61e92d51728e2b04a25c4a88a0f68c5d69a3ec7ac0df9041872b10839ccd6e2b"
+        },
+        {
+          "path": "standards/templates/INTENT_TEMPLATE.md",
+          "sha256": "85b1e6c83b30d619e9f7f8018315022b6963edaa03f908e7aac38a16d5bdab26"
+        },
+        {
+          "path": "standards/templates/PRODUCT_COMPOSITION_CONTRACT_TEMPLATE.md",
+          "sha256": "0f1ec842a316d78b1cf755176a7e97ac6d7ae54d9d520c5f476c1d3d3f8297ef"
+        },
+        {
+          "path": "standards/templates/PRODUCT_DEFINITION_TEMPLATE.json",
+          "sha256": "84586b352660ff960188663fc21c2634e74c6fc61cba21e9c1a1e80190f92ef5"
+        },
+        {
+          "path": "standards/templates/PRODUCT_TEMPLATE.md",
+          "sha256": "0d11150eed5ea661090e9ab619f6361586b3978ef353b9e75d6cd371ef5ddbfe"
+        },
+        {
+          "path": "standards/templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md",
+          "sha256": "d5afbc7572615e343f3600ed21c0d5edf0cce9116af9d33b7c7817fee3577f35"
+        },
+        {
+          "path": "standards/templates/README.md",
+          "sha256": "250ace771ad250e097a5b9bf5e07f5de74bcad5090701e37d69eddaf4792a807"
+        },
+        {
+          "path": "standards/templates/build_tenants/TENANT_REGISTRY_TEMPLATE.md",
+          "sha256": "8dd5d925a82f63683c9702a5fe8732eaa4afaead626ddfe49e270fb0a79e08a9"
+        },
+        {
+          "path": "standards/templates/build_tenants/common/README_TEMPLATE.md",
+          "sha256": "e88790f0521229ca41cadc82af434908e5d8782748ccc93eb287d0e2fb5efae8"
+        },
+        {
+          "path": "standards/templates/build_tenants/common/design/README_TEMPLATE.md",
+          "sha256": "bfe738647de2010be9571b3f330ee249d4a644f679ce2430312fbd57d5c08d33"
+        },
+        {
+          "path": "standards/templates/build_tenants/common/design/adrs/ADR_TEMPLATE.md",
+          "sha256": "467c02cebf87d393ee7239cc1c80d66eda9485bb251097ef8e87dc7368e19089"
+        },
+        {
+          "path": "standards/templates/build_tenants/common/design/adrs/README_TEMPLATE.md",
+          "sha256": "cb1084ed83594af1f6a6a4103d11b0daa1c13af4c199d2baf95d100db31969e8"
+        },
+        {
+          "path": "standards/templates/build_tenants/variant/README_TEMPLATE.md",
+          "sha256": "0236d71e75b917f4b008474478eda7662e62fc7b11cc7409b8299b2e26f3ef96"
+        },
+        {
+          "path": "standards/templates/build_tenants/variant/design/README_TEMPLATE.md",
+          "sha256": "64237bb1766e83781e1c6e64f0eecf00e21524e007caae3a5651268cf94f7ec0"
+        },
+        {
+          "path": "standards/templates/build_tenants/variant/design/adrs/ADR_TEMPLATE.md",
+          "sha256": "e2f820c3a7b2ed1ae8b97c96706e83ee7cb086e8bef93427813e394cb2ea0929"
+        },
+        {
+          "path": "standards/templates/build_tenants/variant/design/adrs/README_TEMPLATE.md",
+          "sha256": "96c415caa86d9e6e5190c97f99f7fd36ae04a075e5c6da51594024728a562aa2"
+        },
+        {
+          "path": "standards/templates/build_tenants/variant/design/fp/INTENT_TEMPLATE.md",
+          "sha256": "76e33d7a4a75d77644eec20f6d5d3611894320eab05e36580d29cf90c28a4490"
+        },
+        {
+          "path": "standards/templates/build_tenants/variant/design/fp/README_TEMPLATE.md",
+          "sha256": "4542edc7e3a51bfba843530f1ee6b03fd3615f27a65d0f8815ae054225a5594c"
+        },
+        {
+          "path": "standards/templates/build_tenants/variant/design/fp/edge-overrides/EDGE_OVERRIDE_TEMPLATE.json",
+          "sha256": "996e1f2cd55090519e7c487ec46333afd2994a546c15190bb11d862e3a0683c4"
+        },
+        {
+          "path": "standards/templates/build_tenants/variant/design/fp/edge-overrides/README_TEMPLATE.md",
+          "sha256": "1432362afe35b5816259e6bef0163ffc38db6639557cd4541d2804ff04d02991"
+        },
+        {
+          "path": "standards/templates/docs/README_TEMPLATE.md",
+          "sha256": "9c3425ff8b49c2b5573e9b8f0130b7a3e5f7d3ddcc01204aec363327e0872e7f"
+        },
+        {
+          "path": "standards/templates/requirements/README_TEMPLATE.md",
+          "sha256": "4eacc1d3604e4859b60fc29c4bc6555fcd5de11d9ca1773258eedfb398e0f4a9"
+        },
+        {
+          "path": "standards/templates/requirements/STARTER_REQUIREMENTS_TEMPLATE.md",
+          "sha256": "86165ef6955f5f56e096c23bb4bf07b155c75de76060d3e248fcc48b14218077"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/templates/AGENTS_TEMPLATE.md",
+          "sha256": "e27610545d3b9648ca8655052a067b64f93941dd096afd8e8b25c8722b1cb20e"
+        },
+        {
+          "path": "standards/templates/CLAUDE_TEMPLATE.md",
+          "sha256": "e27610545d3b9648ca8655052a067b64f93941dd096afd8e8b25c8722b1cb20e"
+        },
+        {
+          "path": "standards/templates/GOALS_TEMPLATE.md",
+          "sha256": "61e92d51728e2b04a25c4a88a0f68c5d69a3ec7ac0df9041872b10839ccd6e2b"
+        },
+        {
+          "path": "standards/templates/INTENT_TEMPLATE.md",
+          "sha256": "85b1e6c83b30d619e9f7f8018315022b6963edaa03f908e7aac38a16d5bdab26"
+        },
+        {
+          "path": "standards/templates/PRODUCT_COMPOSITION_CONTRACT_TEMPLATE.md",
+          "sha256": "0f1ec842a316d78b1cf755176a7e97ac6d7ae54d9d520c5f476c1d3d3f8297ef"
+        },
+        {
+          "path": "standards/templates/PRODUCT_DEFINITION_TEMPLATE.json",
+          "sha256": "84586b352660ff960188663fc21c2634e74c6fc61cba21e9c1a1e80190f92ef5"
+        },
+        {
+          "path": "standards/templates/PRODUCT_TEMPLATE.md",
+          "sha256": "0d11150eed5ea661090e9ab619f6361586b3978ef353b9e75d6cd371ef5ddbfe"
+        },
+        {
+          "path": "standards/templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md",
+          "sha256": "d5afbc7572615e343f3600ed21c0d5edf0cce9116af9d33b7c7817fee3577f35"
+        },
+        {
+          "path": "standards/templates/README.md",
+          "sha256": "250ace771ad250e097a5b9bf5e07f5de74bcad5090701e37d69eddaf4792a807"
+        },
+        {
+          "path": "standards/templates/build_tenants/TENANT_REGISTRY_TEMPLATE.md",
+          "sha256": "8dd5d925a82f63683c9702a5fe8732eaa4afaead626ddfe49e270fb0a79e08a9"
+        },
+        {
+          "path": "standards/templates/build_tenants/common/README_TEMPLATE.md",
+          "sha256": "e88790f0521229ca41cadc82af434908e5d8782748ccc93eb287d0e2fb5efae8"
+        },
+        {
+          "path": "standards/templates/build_tenants/common/design/README_TEMPLATE.md",
+          "sha256": "bfe738647de2010be9571b3f330ee249d4a644f679ce2430312fbd57d5c08d33"
+        },
+        {
+          "path": "standards/templates/build_tenants/common/design/adrs/ADR_TEMPLATE.md",
+          "sha256": "467c02cebf87d393ee7239cc1c80d66eda9485bb251097ef8e87dc7368e19089"
+        },
+        {
+          "path": "standards/templates/build_tenants/common/design/adrs/README_TEMPLATE.md",
+          "sha256": "cb1084ed83594af1f6a6a4103d11b0daa1c13af4c199d2baf95d100db31969e8"
+        },
+        {
+          "path": "standards/templates/build_tenants/variant/README_TEMPLATE.md",
+          "sha256": "0236d71e75b917f4b008474478eda7662e62fc7b11cc7409b8299b2e26f3ef96"
+        },
+        {
+          "path": "standards/templates/build_tenants/variant/design/README_TEMPLATE.md",
+          "sha256": "64237bb1766e83781e1c6e64f0eecf00e21524e007caae3a5651268cf94f7ec0"
+        },
+        {
+          "path": "standards/templates/build_tenants/variant/design/adrs/ADR_TEMPLATE.md",
+          "sha256": "e2f820c3a7b2ed1ae8b97c96706e83ee7cb086e8bef93427813e394cb2ea0929"
+        },
+        {
+          "path": "standards/templates/build_tenants/variant/design/adrs/README_TEMPLATE.md",
+          "sha256": "96c415caa86d9e6e5190c97f99f7fd36ae04a075e5c6da51594024728a562aa2"
+        },
+        {
+          "path": "standards/templates/build_tenants/variant/design/fp/INTENT_TEMPLATE.md",
+          "sha256": "76e33d7a4a75d77644eec20f6d5d3611894320eab05e36580d29cf90c28a4490"
+        },
+        {
+          "path": "standards/templates/build_tenants/variant/design/fp/README_TEMPLATE.md",
+          "sha256": "4542edc7e3a51bfba843530f1ee6b03fd3615f27a65d0f8815ae054225a5594c"
+        },
+        {
+          "path": "standards/templates/build_tenants/variant/design/fp/edge-overrides/EDGE_OVERRIDE_TEMPLATE.json",
+          "sha256": "996e1f2cd55090519e7c487ec46333afd2994a546c15190bb11d862e3a0683c4"
+        },
+        {
+          "path": "standards/templates/build_tenants/variant/design/fp/edge-overrides/README_TEMPLATE.md",
+          "sha256": "1432362afe35b5816259e6bef0163ffc38db6639557cd4541d2804ff04d02991"
+        },
+        {
+          "path": "standards/templates/docs/README_TEMPLATE.md",
+          "sha256": "9c3425ff8b49c2b5573e9b8f0130b7a3e5f7d3ddcc01204aec363327e0872e7f"
+        },
+        {
+          "path": "standards/templates/requirements/README_TEMPLATE.md",
+          "sha256": "4eacc1d3604e4859b60fc29c4bc6555fcd5de11d9ca1773258eedfb398e0f4a9"
+        },
+        {
+          "path": "standards/templates/requirements/STARTER_REQUIREMENTS_TEMPLATE.md",
+          "sha256": "86165ef6955f5f56e096c23bb4bf07b155c75de76060d3e248fcc48b14218077"
+        }
+      ]
+    },
+    {
+      "claim": "D72",
+      "title": "manager stdo_toolchain",
+      "kind": "manager",
+      "disposition": "conserved",
+      "semantic_comparison": "The manager source differs only in the two version lines (3.1.0rc3 to 3.3.0rc3). The wheel's 13 package files equal the committed source, and the runtime conserves the 20 third-party wheels; the constraints are byte-identical. Behaviour is conserved under the new version.",
+      "successor_locus": "specification_methodology/v2 at the rc.3 freeze; the manager assets of 3.3.0-rc.3",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "0525d7a01935eb8b5099776ab518728d9e05821c761c222dd3396b3b9fc94cf3",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "specification_methodology/v2",
+          "commit": "be3d42211130b960d325b0415529405dcc76a375",
+          "tree": "24308ec764eac734b1aa59c512521be93e2bccbf",
+          "sha256": "0525d7a01935eb8b5099776ab518728d9e05821c761c222dd3396b3b9fc94cf3",
+          "sha256_scope": "SHA-256 of `git ls-tree -r <commit>:specification_methodology/v2`, which lists every blob id"
+        },
+        {
+          "path": "/Users/jim/src/apps/specification_methodology-3.1-rc3/.ai-workspace/work/STDO_3_1_RC3_2026-11-18/assets/stdo_toolchain-3.1.0rc3-py3-none-any.whl",
+          "sha256": "eb46d6c62d444c421da0d4c5c468adbebb972e07861df97a1670f0085c520edb"
+        },
+        {
+          "path": "/Users/jim/src/apps/specification_methodology-3.1-rc3/.ai-workspace/work/STDO_3_1_RC3_2026-11-18/assets/stdo-manager-constraints-v3.1.0-rc.3-python313.txt",
+          "sha256": "2051b5374e86548a1e85d3cee1c58d43c1c223c7071551ea3e65fa068cd49255"
+        },
+        {
+          "path": "/Users/jim/src/apps/specification_methodology-3.1-rc3/.ai-workspace/work/STDO_3_1_RC3_2026-11-18/assets/stdo-manager-runtime-v3.1.0-rc.3-macos-arm64-cp313.zip",
+          "sha256": "4191b24aafb73141527f952de7e80cf6160fd031828bfa94bff5a5416fe0cf67"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "specification_methodology/v2",
+          "commit": "61ed9465dd7ae5658713a50b84593d5c0c5cdc80",
+          "tree": "cf92270736f1a25b066c320766612609dbe03e61",
+          "sha256": "e0e235d1d5f315c55254c221d13f6ef80ea8b6aaf5d834092ba6814975b3acbf",
+          "sha256_scope": "SHA-256 of `git ls-tree -r <commit>:specification_methodology/v2`, which lists every blob id"
+        },
+        {
+          "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/assets/stdo_toolchain-3.3.0rc3-py3-none-any.whl",
+          "sha256": "90c447a4d72666008f619d7c8e732d0f0555ee87f4f6f96680923af4dfe479e0"
+        },
+        {
+          "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/assets/stdo-manager-constraints-v3.3.0-rc.3-python313.txt",
+          "sha256": "2051b5374e86548a1e85d3cee1c58d43c1c223c7071551ea3e65fa068cd49255"
+        },
+        {
+          "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/assets/stdo-manager-runtime-v3.3.0-rc.3-macos-arm64-cp313.zip",
+          "sha256": "4a3065f41bba23d8ae1d89d047203dfa87e24af183888edeb03bfe2881ef0db6"
+        }
+      ],
+      "source_difference": {
+        "files": [
+          "specification_methodology/v2/pyproject.toml",
+          "specification_methodology/v2/src/stdo_toolchain/__init__.py"
+        ],
+        "changed_lines": [
+          "-version = \"3.1.0rc3\"",
+          "+version = \"3.3.0rc3\"",
+          "-__version__ = \"3.1.0rc3\"",
+          "+__version__ = \"3.3.0rc3\""
+        ],
+        "wheel_content_check": {
+          "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC3_2026-11-29/manager/wheel-content-check.stdout",
+          "sha256": "be5f3a5241291f0afc32b80fca4e30183a049c9e2fba2ce0f1db1bf3e9cb55b0"
+        },
+        "runtime": {
+          "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC3_2026-11-29/manager/runtime.stdout",
+          "sha256": "5bb2b9773964df50c5fa14213635dc2835c6e01846925eae06363a667713a0c5",
+          "third_party_wheels_conserved": 20
+        }
+      }
+    }
+  ],
+  "byte_unchanged_members": [
+    {
+      "path": "LICENSE",
+      "before_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "after_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "equal": true
+    },
+    {
+      "path": "plugins/spec/LICENSE",
+      "before_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "after_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "equal": true
+    },
+    {
+      "path": "plugins/spec/claude-skills/refresh/SKILL.md",
+      "before_sha256": "2931f409f8179624035fbc2638e596afe4daca27909064bd731271d651d1a493",
+      "after_sha256": "2931f409f8179624035fbc2638e596afe4daca27909064bd731271d651d1a493",
+      "equal": true
+    },
+    {
+      "path": "plugins/spec/references/HOST_BINDING.md",
+      "before_sha256": "2d18978da4fbb4bc31fdc1150fb2267d7da536aec5559e7231d80cd5290073b3",
+      "after_sha256": "2d18978da4fbb4bc31fdc1150fb2267d7da536aec5559e7231d80cd5290073b3",
+      "equal": true
+    },
+    {
+      "path": "plugins/spec/scripts/claude_tool_gate.py",
+      "before_sha256": "d36b78356f4cc7ae47556fccf703332c7581bc970aeb1a61a486f7a058cc3574",
+      "after_sha256": "d36b78356f4cc7ae47556fccf703332c7581bc970aeb1a61a486f7a058cc3574",
+      "equal": true
+    },
+    {
+      "path": "plugins/spec/scripts/read_basis.py",
+      "before_sha256": "df7730a1f661a8be7a3144feff474f83197987ebfd1cce4063aa9c5504e75c41",
+      "after_sha256": "df7730a1f661a8be7a3144feff474f83197987ebfd1cce4063aa9c5504e75c41",
+      "equal": true
+    },
+    {
+      "path": "plugins/spec/skills/stdo-help/agents/openai.yaml",
+      "before_sha256": "af3add1ac0464524f1fbb33dd63c49787c1c905e883a3cbd0d48a8075474a20e",
+      "after_sha256": "af3add1ac0464524f1fbb33dd63c49787c1c905e883a3cbd0d48a8075474a20e",
+      "equal": true
+    },
+    {
+      "path": "plugins/spec/skills/stdo-review/SKILL.md",
+      "before_sha256": "a694b9d03d8f7b171e37da47ba2493d4aafa53c537c6baafa33e0afae27d44a9",
+      "after_sha256": "a694b9d03d8f7b171e37da47ba2493d4aafa53c537c6baafa33e0afae27d44a9",
+      "equal": true
+    },
+    {
+      "path": "plugins/spec/skills/stdo-review/agents/openai.yaml",
+      "before_sha256": "e736f9789012d0365e5dec0973cd394a48009aa06548b83cea5912643eb7d9d4",
+      "after_sha256": "e736f9789012d0365e5dec0973cd394a48009aa06548b83cea5912643eb7d9d4",
+      "equal": true
+    },
+    {
+      "path": "plugins/spec/skills/stdo-status/SKILL.md",
+      "before_sha256": "23122f6bf8e78d6167fc0e45d24f17421459172ddc41e8ccb6b35a4873b29407",
+      "after_sha256": "23122f6bf8e78d6167fc0e45d24f17421459172ddc41e8ccb6b35a4873b29407",
+      "equal": true
+    },
+    {
+      "path": "plugins/spec/skills/stdo-status/agents/openai.yaml",
+      "before_sha256": "b8a9e5843fcb27d5a774ae34ebabe91b039d1999af1b4efd57dcdc5a16383e37",
+      "after_sha256": "b8a9e5843fcb27d5a774ae34ebabe91b039d1999af1b4efd57dcdc5a16383e37",
+      "equal": true
+    },
+    {
+      "path": "plugins/spec/skills/stdo-ticket/SKILL.md",
+      "before_sha256": "71755bc6bc91bf21bc6cb0320959f097cd5060f615b731673ec168be9e90c465",
+      "after_sha256": "71755bc6bc91bf21bc6cb0320959f097cd5060f615b731673ec168be9e90c465",
+      "equal": true
+    },
+    {
+      "path": "plugins/spec/skills/stdo-ticket/agents/openai.yaml",
+      "before_sha256": "0ca0733a5bf692cf9b9318c1eb1a64d66262b60b2357b59e24fa4d6dfc4d0d99",
+      "after_sha256": "0ca0733a5bf692cf9b9318c1eb1a64d66262b60b2357b59e24fa4d6dfc4d0d99",
+      "equal": true
+    },
+    {
+      "path": "plugins/spec/skills/stdo-work/agents/openai.yaml",
+      "before_sha256": "88995a63dc11355deb2f72948a84702f555cc52a4398843f391c7901c0bf7d3f",
+      "after_sha256": "88995a63dc11355deb2f72948a84702f555cc52a4398843f391c7901c0bf7d3f",
+      "equal": true
+    },
+    {
+      "path": "standards/ASSURANCE.md",
+      "before_sha256": "5f6740a39355314ea2a9227a8795ea68cdafb2c4c3e9b25e1d9e626eb43f27ca",
+      "after_sha256": "5f6740a39355314ea2a9227a8795ea68cdafb2c4c3e9b25e1d9e626eb43f27ca",
+      "equal": true
+    },
+    {
+      "path": "standards/AXIOMATIC_CALCULUS.md",
+      "before_sha256": "d2a29d4b9a9a260c364f942285c159dfd1cb439ee528d55146613c23533b9d4a",
+      "after_sha256": "d2a29d4b9a9a260c364f942285c159dfd1cb439ee528d55146613c23533b9d4a",
+      "equal": true
+    },
+    {
+      "path": "standards/CONFORMANCE.md",
+      "before_sha256": "cd8fe87bc527967da595b083e0ecbc39df8fc2ae586606027b30ef346e8f19d1",
+      "after_sha256": "cd8fe87bc527967da595b083e0ecbc39df8fc2ae586606027b30ef346e8f19d1",
+      "equal": true
+    },
+    {
+      "path": "standards/DESIGN_MODULE.md",
+      "before_sha256": "a95cbaea8c90edb220944b12e456997670e70d0be086682cf593db236af68716",
+      "after_sha256": "a95cbaea8c90edb220944b12e456997670e70d0be086682cf593db236af68716",
+      "equal": true
+    },
+    {
+      "path": "standards/EVALUATION.md",
+      "before_sha256": "b856cf04e2cf6ea0ba8b5f9de8b455a3a5f95cdb05fe7337f077f1b7547c7485",
+      "after_sha256": "b856cf04e2cf6ea0ba8b5f9de8b455a3a5f95cdb05fe7337f077f1b7547c7485",
+      "equal": true
+    },
+    {
+      "path": "standards/EXECUTIVE_BASELINE.md",
+      "before_sha256": "ba089c92bee43891a509788e34b92044b0c8b0c0bb0217271724930a846e24ff",
+      "after_sha256": "ba089c92bee43891a509788e34b92044b0c8b0c0bb0217271724930a846e24ff",
+      "equal": true
+    },
+    {
+      "path": "standards/IDENTITY.md",
+      "before_sha256": "c70399311010a8835b00d2a887a2451f11f66f631d6217d8df4be41751a59c08",
+      "after_sha256": "c70399311010a8835b00d2a887a2451f11f66f631d6217d8df4be41751a59c08",
+      "equal": true
+    },
+    {
+      "path": "standards/ODD.md",
+      "before_sha256": "3c5492dc9728aff26916d309758abaf94f39499e325cbfdbee59f738b414e334",
+      "after_sha256": "3c5492dc9728aff26916d309758abaf94f39499e325cbfdbee59f738b414e334",
+      "equal": true
+    },
+    {
+      "path": "standards/POSTING_GUIDE.md",
+      "before_sha256": "c5930cc1fa7da2324be0baaed970d35450e79f4673b77857f9f84a3fe5611ea0",
+      "after_sha256": "c5930cc1fa7da2324be0baaed970d35450e79f4673b77857f9f84a3fe5611ea0",
+      "equal": true
+    },
+    {
+      "path": "standards/PROFILES.md",
+      "before_sha256": "92cb95dbdcc22e34216d8294cf2fefacb0b1c912042b530c0eea90b8961cabc9",
+      "after_sha256": "92cb95dbdcc22e34216d8294cf2fefacb0b1c912042b530c0eea90b8961cabc9",
+      "equal": true
+    },
+    {
+      "path": "standards/REFERENCE_FRAME.md",
+      "before_sha256": "a23ff395f08919ef609141c789ef52970497f91777405325bdcae07de24bfc3f",
+      "after_sha256": "a23ff395f08919ef609141c789ef52970497f91777405325bdcae07de24bfc3f",
+      "equal": true
+    },
+    {
+      "path": "standards/SDLC_DEFAULTS.md",
+      "before_sha256": "a04335fe75f38c665055c8272f6707fe9e244b7fece5bed936332d0c82e1aac8",
+      "after_sha256": "a04335fe75f38c665055c8272f6707fe9e244b7fece5bed936332d0c82e1aac8",
+      "equal": true
+    },
+    {
+      "path": "standards/SPEC_METHOD.md",
+      "before_sha256": "3aefe8942bd2a5501367a85f019c8e1d5b8f38e94ddb62fa3a1f5a52036a05c5",
+      "after_sha256": "3aefe8942bd2a5501367a85f019c8e1d5b8f38e94ddb62fa3a1f5a52036a05c5",
+      "equal": true
+    },
+    {
+      "path": "standards/TRAVERSAL_OCCURRENCE.md",
+      "before_sha256": "7809ec20f4cf47a299ea3892616b449532a568feeccb50d49d46bbc72be9cba5",
+      "after_sha256": "7809ec20f4cf47a299ea3892616b449532a568feeccb50d49d46bbc72be9cba5",
+      "equal": true
+    },
+    {
+      "path": "standards/UX.md",
+      "before_sha256": "784349f09670309b52ff1fd3e7cc93a2740efcbb75e32eae89c57ee6ec431bfe",
+      "after_sha256": "784349f09670309b52ff1fd3e7cc93a2740efcbb75e32eae89c57ee6ec431bfe",
+      "equal": true
+    },
+    {
+      "path": "standards/WORLD_MODEL.md",
+      "before_sha256": "86d946ccd015857051727bae0f9cf3340bf8bebe2e166e40c554173d8ac5a931",
+      "after_sha256": "86d946ccd015857051727bae0f9cf3340bf8bebe2e166e40c554173d8ac5a931",
+      "equal": true
+    },
+    {
+      "path": "standards/WRITING_GUIDE.md",
+      "before_sha256": "155cb29aee317c189f78954dd210d206206ec5e854a26086d6560288cd51e249",
+      "after_sha256": "155cb29aee317c189f78954dd210d206206ec5e854a26086d6560288cd51e249",
+      "equal": true
+    },
+    {
+      "path": "standards/examples/DETERMINISTIC_CONTRACTS.md",
+      "before_sha256": "1ce623ad76a65b62292c842974811e10a5daa6fda672f836181a220205fbcbcb",
+      "after_sha256": "1ce623ad76a65b62292c842974811e10a5daa6fda672f836181a220205fbcbcb",
+      "equal": true
+    },
+    {
+      "path": "standards/examples/GENERIC_REGISTER.md",
+      "before_sha256": "9c94de3b8f2ef3524f0c9f02bf1c06c493242bbc7b5a0ef663c93c3856e6a9b4",
+      "after_sha256": "9c94de3b8f2ef3524f0c9f02bf1c06c493242bbc7b5a0ef663c93c3856e6a9b4",
+      "equal": true
+    },
+    {
+      "path": "standards/examples/PRODUCT_COMPOSITION.md",
+      "before_sha256": "306d197b2b983af43328eda0845776ea367530abbd73523723c3f230921df201",
+      "after_sha256": "306d197b2b983af43328eda0845776ea367530abbd73523723c3f230921df201",
+      "equal": true
+    },
+    {
+      "path": "standards/examples/SDLC_DEFAULTS.md",
+      "before_sha256": "0a755316a78b1f53982671618a4172b32cbaafbcfa818b61ad1a77e624e7d606",
+      "after_sha256": "0a755316a78b1f53982671618a4172b32cbaafbcfa818b61ad1a77e624e7d606",
+      "equal": true
+    },
+    {
+      "path": "standards/examples/deterministic_contracts.py",
+      "before_sha256": "5eb612aac53947a7134d941cdc0433c227637e54509c7d33de211f9ab6ad146e",
+      "after_sha256": "5eb612aac53947a7134d941cdc0433c227637e54509c7d33de211f9ab6ad146e",
+      "equal": true
+    },
+    {
+      "path": "standards/schemas/installed-release-manifest.schema.json",
+      "before_sha256": "6454ddae1268e3918785c8bf5203648723390288ef3a8d9da51b7c0193f60eab",
+      "after_sha256": "6454ddae1268e3918785c8bf5203648723390288ef3a8d9da51b7c0193f60eab",
+      "equal": true
+    },
+    {
+      "path": "standards/schemas/product-definition.schema.json",
+      "before_sha256": "fefbfa2a5508c7399968b7ebcde83854a416a07d4e794215bdddc38f5e820f0e",
+      "after_sha256": "fefbfa2a5508c7399968b7ebcde83854a416a07d4e794215bdddc38f5e820f0e",
+      "equal": true
+    },
+    {
+      "path": "standards/templates/AGENTS_TEMPLATE.md",
+      "before_sha256": "e27610545d3b9648ca8655052a067b64f93941dd096afd8e8b25c8722b1cb20e",
+      "after_sha256": "e27610545d3b9648ca8655052a067b64f93941dd096afd8e8b25c8722b1cb20e",
+      "equal": true
+    },
+    {
+      "path": "standards/templates/CLAUDE_TEMPLATE.md",
+      "before_sha256": "e27610545d3b9648ca8655052a067b64f93941dd096afd8e8b25c8722b1cb20e",
+      "after_sha256": "e27610545d3b9648ca8655052a067b64f93941dd096afd8e8b25c8722b1cb20e",
+      "equal": true
+    },
+    {
+      "path": "standards/templates/GOALS_TEMPLATE.md",
+      "before_sha256": "61e92d51728e2b04a25c4a88a0f68c5d69a3ec7ac0df9041872b10839ccd6e2b",
+      "after_sha256": "61e92d51728e2b04a25c4a88a0f68c5d69a3ec7ac0df9041872b10839ccd6e2b",
+      "equal": true
+    },
+    {
+      "path": "standards/templates/INTENT_TEMPLATE.md",
+      "before_sha256": "85b1e6c83b30d619e9f7f8018315022b6963edaa03f908e7aac38a16d5bdab26",
+      "after_sha256": "85b1e6c83b30d619e9f7f8018315022b6963edaa03f908e7aac38a16d5bdab26",
+      "equal": true
+    },
+    {
+      "path": "standards/templates/PRODUCT_COMPOSITION_CONTRACT_TEMPLATE.md",
+      "before_sha256": "0f1ec842a316d78b1cf755176a7e97ac6d7ae54d9d520c5f476c1d3d3f8297ef",
+      "after_sha256": "0f1ec842a316d78b1cf755176a7e97ac6d7ae54d9d520c5f476c1d3d3f8297ef",
+      "equal": true
+    },
+    {
+      "path": "standards/templates/PRODUCT_DEFINITION_TEMPLATE.json",
+      "before_sha256": "84586b352660ff960188663fc21c2634e74c6fc61cba21e9c1a1e80190f92ef5",
+      "after_sha256": "84586b352660ff960188663fc21c2634e74c6fc61cba21e9c1a1e80190f92ef5",
+      "equal": true
+    },
+    {
+      "path": "standards/templates/PRODUCT_TEMPLATE.md",
+      "before_sha256": "0d11150eed5ea661090e9ab619f6361586b3978ef353b9e75d6cd371ef5ddbfe",
+      "after_sha256": "0d11150eed5ea661090e9ab619f6361586b3978ef353b9e75d6cd371ef5ddbfe",
+      "equal": true
+    },
+    {
+      "path": "standards/templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md",
+      "before_sha256": "d5afbc7572615e343f3600ed21c0d5edf0cce9116af9d33b7c7817fee3577f35",
+      "after_sha256": "d5afbc7572615e343f3600ed21c0d5edf0cce9116af9d33b7c7817fee3577f35",
+      "equal": true
+    },
+    {
+      "path": "standards/templates/README.md",
+      "before_sha256": "250ace771ad250e097a5b9bf5e07f5de74bcad5090701e37d69eddaf4792a807",
+      "after_sha256": "250ace771ad250e097a5b9bf5e07f5de74bcad5090701e37d69eddaf4792a807",
+      "equal": true
+    },
+    {
+      "path": "standards/templates/build_tenants/TENANT_REGISTRY_TEMPLATE.md",
+      "before_sha256": "8dd5d925a82f63683c9702a5fe8732eaa4afaead626ddfe49e270fb0a79e08a9",
+      "after_sha256": "8dd5d925a82f63683c9702a5fe8732eaa4afaead626ddfe49e270fb0a79e08a9",
+      "equal": true
+    },
+    {
+      "path": "standards/templates/build_tenants/common/README_TEMPLATE.md",
+      "before_sha256": "e88790f0521229ca41cadc82af434908e5d8782748ccc93eb287d0e2fb5efae8",
+      "after_sha256": "e88790f0521229ca41cadc82af434908e5d8782748ccc93eb287d0e2fb5efae8",
+      "equal": true
+    },
+    {
+      "path": "standards/templates/build_tenants/common/design/README_TEMPLATE.md",
+      "before_sha256": "bfe738647de2010be9571b3f330ee249d4a644f679ce2430312fbd57d5c08d33",
+      "after_sha256": "bfe738647de2010be9571b3f330ee249d4a644f679ce2430312fbd57d5c08d33",
+      "equal": true
+    },
+    {
+      "path": "standards/templates/build_tenants/common/design/adrs/ADR_TEMPLATE.md",
+      "before_sha256": "467c02cebf87d393ee7239cc1c80d66eda9485bb251097ef8e87dc7368e19089",
+      "after_sha256": "467c02cebf87d393ee7239cc1c80d66eda9485bb251097ef8e87dc7368e19089",
+      "equal": true
+    },
+    {
+      "path": "standards/templates/build_tenants/common/design/adrs/README_TEMPLATE.md",
+      "before_sha256": "cb1084ed83594af1f6a6a4103d11b0daa1c13af4c199d2baf95d100db31969e8",
+      "after_sha256": "cb1084ed83594af1f6a6a4103d11b0daa1c13af4c199d2baf95d100db31969e8",
+      "equal": true
+    },
+    {
+      "path": "standards/templates/build_tenants/variant/README_TEMPLATE.md",
+      "before_sha256": "0236d71e75b917f4b008474478eda7662e62fc7b11cc7409b8299b2e26f3ef96",
+      "after_sha256": "0236d71e75b917f4b008474478eda7662e62fc7b11cc7409b8299b2e26f3ef96",
+      "equal": true
+    },
+    {
+      "path": "standards/templates/build_tenants/variant/design/README_TEMPLATE.md",
+      "before_sha256": "64237bb1766e83781e1c6e64f0eecf00e21524e007caae3a5651268cf94f7ec0",
+      "after_sha256": "64237bb1766e83781e1c6e64f0eecf00e21524e007caae3a5651268cf94f7ec0",
+      "equal": true
+    },
+    {
+      "path": "standards/templates/build_tenants/variant/design/adrs/ADR_TEMPLATE.md",
+      "before_sha256": "e2f820c3a7b2ed1ae8b97c96706e83ee7cb086e8bef93427813e394cb2ea0929",
+      "after_sha256": "e2f820c3a7b2ed1ae8b97c96706e83ee7cb086e8bef93427813e394cb2ea0929",
+      "equal": true
+    },
+    {
+      "path": "standards/templates/build_tenants/variant/design/adrs/README_TEMPLATE.md",
+      "before_sha256": "96c415caa86d9e6e5190c97f99f7fd36ae04a075e5c6da51594024728a562aa2",
+      "after_sha256": "96c415caa86d9e6e5190c97f99f7fd36ae04a075e5c6da51594024728a562aa2",
+      "equal": true
+    },
+    {
+      "path": "standards/templates/build_tenants/variant/design/fp/INTENT_TEMPLATE.md",
+      "before_sha256": "76e33d7a4a75d77644eec20f6d5d3611894320eab05e36580d29cf90c28a4490",
+      "after_sha256": "76e33d7a4a75d77644eec20f6d5d3611894320eab05e36580d29cf90c28a4490",
+      "equal": true
+    },
+    {
+      "path": "standards/templates/build_tenants/variant/design/fp/README_TEMPLATE.md",
+      "before_sha256": "4542edc7e3a51bfba843530f1ee6b03fd3615f27a65d0f8815ae054225a5594c",
+      "after_sha256": "4542edc7e3a51bfba843530f1ee6b03fd3615f27a65d0f8815ae054225a5594c",
+      "equal": true
+    },
+    {
+      "path": "standards/templates/build_tenants/variant/design/fp/edge-overrides/EDGE_OVERRIDE_TEMPLATE.json",
+      "before_sha256": "996e1f2cd55090519e7c487ec46333afd2994a546c15190bb11d862e3a0683c4",
+      "after_sha256": "996e1f2cd55090519e7c487ec46333afd2994a546c15190bb11d862e3a0683c4",
+      "equal": true
+    },
+    {
+      "path": "standards/templates/build_tenants/variant/design/fp/edge-overrides/README_TEMPLATE.md",
+      "before_sha256": "1432362afe35b5816259e6bef0163ffc38db6639557cd4541d2804ff04d02991",
+      "after_sha256": "1432362afe35b5816259e6bef0163ffc38db6639557cd4541d2804ff04d02991",
+      "equal": true
+    },
+    {
+      "path": "standards/templates/docs/README_TEMPLATE.md",
+      "before_sha256": "9c3425ff8b49c2b5573e9b8f0130b7a3e5f7d3ddcc01204aec363327e0872e7f",
+      "after_sha256": "9c3425ff8b49c2b5573e9b8f0130b7a3e5f7d3ddcc01204aec363327e0872e7f",
+      "equal": true
+    },
+    {
+      "path": "standards/templates/requirements/README_TEMPLATE.md",
+      "before_sha256": "4eacc1d3604e4859b60fc29c4bc6555fcd5de11d9ca1773258eedfb398e0f4a9",
+      "after_sha256": "4eacc1d3604e4859b60fc29c4bc6555fcd5de11d9ca1773258eedfb398e0f4a9",
+      "equal": true
+    },
+    {
+      "path": "standards/templates/requirements/STARTER_REQUIREMENTS_TEMPLATE.md",
+      "before_sha256": "86165ef6955f5f56e096c23bb4bf07b155c75de76060d3e248fcc48b14218077",
+      "after_sha256": "86165ef6955f5f56e096c23bb4bf07b155c75de76060d3e248fcc48b14218077",
+      "equal": true
+    }
+  ],
+  "byte_unchanged_standing": "Identity evidence only. No package-wide semantic conservation claim beyond the claims above."
+}
