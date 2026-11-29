@@ -29,7 +29,8 @@
       "commit": "1ebb9d0dc8e64e4aa0eab29d81a1ec64dcc2714d",
       "immutable": false,
       "expected_remote": "",
-      "note": "version-line selector; its annotated object is prepared only once publication is decided"
+      "required_by": "RELEASE section 3, Immutable RC publication",
+      "note": "version-line selector, required: \"A published higher RC without matching selector advancement is an invalid, fail-closed release state\" (RELEASE section 3, Immutable RC publication); its step 7 creates the annotated selector tag over the same commit as the RC tag. Its annotated object is prepared only once publication is decided."
     },
     {
       "destination": "refs/heads/rc/specification_methodology/3.3.0",
@@ -46,7 +47,7 @@
       "commit": "1ebb9d0dc8e64e4aa0eab29d81a1ec64dcc2714d",
       "immutable": false,
       "expected_remote": "",
-      "note": "optional; the 3.1.0 transaction carried it"
+      "note": "optional (RELEASE section 2, Release Branch); whether the transaction carries it is open question release-branch; the 3.1.0 transaction carried it"
     }
   ],
   "expected_remote_basis": "Local remote-tracking refs and tags of the source repository as of its last fetch, 2026-11-28 16:34:52 (FETCH_HEAD time); no network read. None of these destinations is present there. The final mode binds a fresh fetch made immediately before the push.",
@@ -70,8 +71,8 @@
       "owner": "release owner"
     },
     {
-      "id": "selector",
-      "question": "Whether the version-line selector v3.3.0 and the release branch move to a release candidate, as they did for 3.1.0-rc.3.",
+      "id": "release-branch",
+      "question": "Whether the transaction carries the optional release branch refs/heads/release/specification_methodology/3.3.0, which RELEASE section 2 defines as \"an optional mutable project-qualified convenience carrier aligned to the same latest-published commit as the selector\", as the 3.1.0-rc.3 transaction did. The version-line selector is not a question: RELEASE section 3 requires it.",
       "owner": "release owner"
     }
   ]
