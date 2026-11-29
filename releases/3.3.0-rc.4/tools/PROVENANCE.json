@@ -1,0 +1,52 @@
+{
+  "kind": "stdo.release-tool-provenance/1",
+  "version": "3.3.0-rc.4",
+  "predecessor_source": "33e582ae2cbfc8492c6be916c03c9459c99f71a4",
+  "predecessor_tools": "releases/3.3.0-rc.3/tools",
+  "relation": "The 3.3.0-rc.3 tools, as packages 1J and 1K last repaired them, with the version set to 3.3.0-rc.4. No companion archive, ref publication or public readback tool is carried, and no historical gate is activated.",
+  "tools": [
+    {
+      "path": "cohort_record.py",
+      "sha256": "1a543825438a1d82ae8b4a7f6aa0f3172d6f1db060695da4fe9ee6801ecd793f",
+      "predecessor_sha256": "847b3029cb5bccaed21f25107ab785212c078dec1d61bda567a5a1763af334da",
+      "byte_equal": false
+    },
+    {
+      "path": "native_cut.py",
+      "sha256": "47f3adf34dc72d7b285b40eadf761a5b4bf3e3e1ef640a5cac16ae2555e33563",
+      "predecessor_sha256": "f1ba986c3d3d1e4d1b30dc3e602a5be61abaae37c8897ac3084f6d39ac909cdb",
+      "byte_equal": false
+    },
+    {
+      "path": "package_tools.py",
+      "sha256": "c4efb97adeb071a9d2750ebd4bcb69240f8cd09c6ebed2373bf405f61c30a921",
+      "predecessor_sha256": "c4efb97adeb071a9d2750ebd4bcb69240f8cd09c6ebed2373bf405f61c30a921",
+      "byte_equal": true
+    },
+    {
+      "path": "runtime_bundle.py",
+      "sha256": "d9c8a174b59b3797cef9d913975e3d667b6b8a8fd1020d68b74bce7a2dc176f7",
+      "predecessor_sha256": "12fa4cd428f96abe481b1cecc75434dd7d1bd59f8443fe28436f240e75aae592",
+      "byte_equal": false
+    },
+    {
+      "path": "test_cohort_record.py",
+      "sha256": "c5b69865dc5735fa23e066fdc4c427fda189dcb51dbe8d87d792a0ba9bc6bb2f",
+      "predecessor_sha256": "c504966bd9e219f5ef314137a7a33e16d670284ad85d51411f763d362ebbd3f6",
+      "byte_equal": false
+    }
+  ],
+  "not_carried": [
+    "product_bundle.py",
+    "public_readback.py",
+    "ref_transaction.py",
+    "test_ref_transaction.py"
+  ],
+  "changes": [
+    "cohort_record.py, native_cut.py, runtime_bundle.py and test_cohort_record.py differ from 3.3.0-rc.3 only in the selected version, 3.3.0-rc.4, and manager version, 3.3.0rc4.",
+    "package_tools.py is byte-equal to 3.3.0-rc.3, 3.3.0-rc.2 and 3.1.0-rc.3.",
+    "The cohort tool keeps the two modes of 3.3.0-rc.3, with the final-mode refusals of packages 1J and 1K; its 18 tests are those of 3.3.0-rc.3.",
+    "product_bundle.py is not carried: no companion Product is packaged. public_readback.py, ref_transaction.py and test_ref_transaction.py publish refs or read public assets back; this candidate publishes nothing.",
+    "Package/member/ref checks supply identity evidence, not semantic assessment."
+  ]
+}
