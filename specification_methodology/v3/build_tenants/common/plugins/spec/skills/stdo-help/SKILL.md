@@ -63,10 +63,13 @@ guidance. This skill remains read-only.
    as [New Project](../../references/GETTING_STARTED.md#new-project) states,
    return that exact draft and stop for the Product owner's ratification.
    A fresh actor enters on that entrypoint, or on the frame its packet
-   names on an exact basis its assigning authority verified, and adopts it
-   in the senses of the selected basis's standards `README.md`, Reference
-   frames: it reads what that frame marks to read first and acquires each
-   other route when the task makes it material. Acquire any further owning
+   names on an exact basis its assigning authority verified, unless the
+   procedure governing its work requires the declared entrypoint, as the
+   selected basis's `SPEC_METHOD.md` section 4, Procedures, does when
+   bootstrapping a project or repricing a requirement surface. It adopts the
+   frame it enters on in the senses of the selected basis's standards
+   `README.md`, Reference frames: it reads what that frame marks to read
+   first and acquires each other route when the task makes it material. Acquire any further owning
    section under the selected basis's `ACTIVATION.md` section 2,
    Acquisition, from that exact basis only.
 2. Read the smallest relevant project surface: Goals, Intent, Product, affected

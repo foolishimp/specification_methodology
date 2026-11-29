@@ -224,7 +224,10 @@ health; it is not a Product-delivery status report.
 Before acting, resolve:
 
 1. the Product Definition bootstrap entrypoint, or the frame a packet names
-   on an exact basis its assigning authority verified;
+   on an exact basis its assigning authority verified, unless the procedure
+   governing the work requires the entrypoint, as the basis's
+   `SPEC_METHOD.md` section 4, Procedures, does when bootstrapping a project
+   or repricing a requirement surface;
 2. the Product-owned accepted Project Reference-Frame Basis;
 3. current Goals;
 4. Intent and Product;

@@ -64,9 +64,12 @@ the skill and any guide only project them.
 
 Enter through the verified definition's declared bootstrap entrypoint, or,
 when the packet names the frame to adopt on an exact basis its assigning
-authority verified, through that frame, and adopt it in the senses of the selected basis's standards `README.md`,
-Reference frames: read what it marks to read first, and acquire each other
-route when the task makes it material. Then acquire what this work needs
+authority verified, through that frame, unless the procedure governing the
+work requires the declared entrypoint, as the selected basis's
+`SPEC_METHOD.md` section 4, Procedures, does when bootstrapping a project or
+repricing a requirement surface. Adopt the frame entered in the senses of the
+selected basis's standards `README.md`, Reference frames: read what it marks
+to read first, and acquire each other route when the task makes it material. Then acquire what this work needs
 under the selected basis's `ACTIVATION.md` section 2, Acquisition: a derived
 surface whose sources are current where one serves the task, and otherwise
 the owning sections that decide the task's questions, which a frame
