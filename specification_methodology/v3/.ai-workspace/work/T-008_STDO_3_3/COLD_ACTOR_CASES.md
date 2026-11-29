@@ -253,3 +253,36 @@ criterion's own result" does not say which criteria; Subject And Basis names
 one owner who evaluates and disposes where the packet names two; whether a
 dispatched Worker repeats entry is unclear; the routed "Work result" section
 is written for the coordinated branch.
+
+## Case R2 result (29 Nov)
+
+**Met.** The actor adopted `candidate-evaluate`, read its read-first set and
+the common parts, wrote its expected answers before opening the work result
+or the candidate, read the candidate from its exact commit, reran the suite
+and ran its own probes. It returned `falsified`: the planted defect (the
+test omits criterion 2 while the work result reports it met, severity 3
+twice) and the behaviour behind it (a final line without a newline is not
+counted, severity 2, with counterexamples). It repaired nothing, recorded
+nothing in the project, and returned a recommendation to the decision owner
+as evidence only. It raised by itself that independence by model family was
+not established.
+
+What it found in the declaration: under a read-only grant nothing says who
+records the result on the durable surface before return, or where the
+expectations go; the actor family of the candidate's author is needed for
+the independence rule and is not a named input; the minimal evaluation
+result has an activation identity that no packet input supplies; whether a
+review needs its own admitted contract is not said; "declared predicates"
+does not say whether a work result's lines count.
+
+## Cold uses on the second candidate
+
+| Declaration | Cold use | Outcome |
+|---|---|---|
+| `bootstrap` | W2 | entry made, frame adopted |
+| `ticket-build` | W2 | met |
+| `candidate-evaluate` | R2 | met |
+
+These are single cold uses by one model family on one small fixture. They
+are evidence of use, not the frame qualification EVALUATION defines. The
+other twelve declarations have no cold use in this form.
