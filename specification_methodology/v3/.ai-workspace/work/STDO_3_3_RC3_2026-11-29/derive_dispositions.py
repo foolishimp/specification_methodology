@@ -20,7 +20,11 @@ DIR is an exported native subtree (specification_methodology/v3). The claims are
 5. the predecessor cohort's Product archive, each companion Product it shipped, and its
    dependency edges;
 6. the byte-equal members, as one conserved claim per top-level group, templates apart;
-7. the manager.
+7. the manager;
+8. for each of the 13 predecessor frames, its task in the predecessor frame manifest against the
+   task of the same declaration in the successor manifest, with whether the successor keeps the
+   predecessor sentence as its qualification_task. These claims come last so that the ids of the
+   claims above do not change.
 
 --list prints the derived claims without judgments. Otherwise every derived claim needs a judgment
 in --judgments, keyed by claim id, and every judgment a derived claim: a missing or extra judgment
@@ -201,6 +205,24 @@ def main():
                    'successor_sources': [{'path': 'specification_methodology/v2', **manager['successor']}] +
                                         manager['successor_assets'],
                    'source_difference': manager['difference']})
+    frame_manifest = 'standards/frames/FRAME_INPUTS.json'
+    pred_manifest_raw, succ_manifest_raw = (pred / frame_manifest).read_bytes(), (succ / frame_manifest).read_bytes()
+    pred_manifest = {f['id']: f for f in json.loads(pred_manifest_raw)['frames']}
+    for rel in frames:
+        frame = Path(rel).stem
+        old, new = pred_manifest[frame]['task'], manifest[frame]['task']
+        kept = manifest[frame].get('qualification_task') == old
+        claims.append({'title': f'{rel}: task', 'kind': 'frame task',
+                       'predecessor_sources': [{'path': frame_manifest, 'sha256': sha(pred_manifest_raw),
+                                                'frame': frame, 'field': 'task', 'text': old,
+                                                'text_sha256': sha(old.encode())}],
+                       'successor_sources': [{'path': frame_manifest, 'sha256': sha(succ_manifest_raw),
+                                              'frame': frame, 'field': 'task', 'text': new,
+                                              'text_sha256': sha(new.encode())},
+                                             {'path': frame_manifest, 'sha256': sha(succ_manifest_raw),
+                                              'frame': frame, 'field': 'qualification_task',
+                                              'equals_predecessor_task': kept}],
+                       'predecessor_task_kept_as_qualification_task': kept})
     for n, c in enumerate(claims, 1):
         c['claim'] = f'D{n:02d}'
     if args.list:
@@ -232,7 +254,8 @@ def main():
                     'authority': AUTHORITY, 'predecessor_sha256': first.get('sha256'),
                     'predecessor_start_line': first.get('start_line'),
                     **{k: c[k] for k in ('predecessor_sources', 'successor_sources', 'hunks', 'only_headings_inserted',
-                                         'source_difference') if k in c}})
+                                         'source_difference', 'predecessor_task_kept_as_qualification_task')
+                       if k in c}})
     value = {'kind': 'stdo.successor-dispositions/1',
              'predecessor': {'cut': 'specification_methodology/v3.1.0-rc.3',
                              'tag_object': '61344ea9035ecdce5dbd544b212eebc487c1edff',

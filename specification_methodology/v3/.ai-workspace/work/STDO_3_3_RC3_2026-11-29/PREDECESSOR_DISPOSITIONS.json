@@ -17,10 +17,10 @@
   "standing": "Writer comparison for independent assessment and Product-owner acceptance; each disposition is proposed by the build; awaiting Product-owner acceptance; no acceptance is recorded",
   "derivation": {
     "tool": "derive_dispositions.py",
-    "tool_sha256": "5f5826183ca638601e5acfba46484c840fa08a27f33473c40333a0995e06d992",
+    "tool_sha256": "84bdda89d3d8f490a16501ab4e92dd90753a170109bacea762f8b7c3c4657171",
     "judgments": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC3_2026-11-29/dispositions/JUDGMENTS.json",
-    "judgments_sha256": "558ddeeaa4783f3d7288366d60bcbdc33b04a52a2a9281107aba1957c807bc85",
-    "rule": "native subtree (specification_methodology/v3). The claims are, in order:\n\n1. one per leaf section of a changed Markdown member whose lines a difference touches (a line diff\n   of the member; a section runs from an ATX heading outside fenced code to the next heading);\n2. one per changed non-Markdown member;\n3. one per removed member (none is expected);\n4. for each of the 13 predecessor frames, its copied section text and its prior qualification;\n5. the predecessor cohort's Product archive, each companion Product it shipped, and its\n   dependency edges;\n6. the byte-equal members, as one conserved claim per top-level group, templates apart;\n7. the manager.\n\n--list prints the derived claims without judgments. Otherwise every derived claim needs a judgment\nin --judgments, keyed by claim id, and every judgment a derived claim: a missing or extra judgment\nrefuses. A judgment is a proposal of the build; no Product-owner acceptance is recorded."
+    "judgments_sha256": "dc49c27b5a3a4630db3a06b7865ef3fe83f3aac0d1bfcdd78675ca939cb0571a",
+    "rule": "native subtree (specification_methodology/v3). The claims are, in order:\n\n1. one per leaf section of a changed Markdown member whose lines a difference touches (a line diff\n   of the member; a section runs from an ATX heading outside fenced code to the next heading);\n2. one per changed non-Markdown member;\n3. one per removed member (none is expected);\n4. for each of the 13 predecessor frames, its copied section text and its prior qualification;\n5. the predecessor cohort's Product archive, each companion Product it shipped, and its\n   dependency edges;\n6. the byte-equal members, as one conserved claim per top-level group, templates apart;\n7. the manager;\n8. for each of the 13 predecessor frames, its task in the predecessor frame manifest against the\n   task of the same declaration in the successor manifest, with whether the successor keeps the\n   predecessor sentence as its qualification_task. These claims come last so that the ids of the\n   claims above do not change.\n\n--list prints the derived claims without judgments. Otherwise every derived claim needs a judgment\nin --judgments, keyed by claim id, and every judgment a derived claim: a missing or extra judgment\nrefuses. A judgment is a proposal of the build; no Product-owner acceptance is recorded."
   },
   "claims": [
     {
@@ -3713,6 +3713,513 @@
           "third_party_wheels_conserved": 20
         }
       }
+    },
+    {
+      "claim": "D73",
+      "title": "standards/frames/ac-task-a.md: task",
+      "kind": "frame task",
+      "disposition": "superseded",
+      "semantic_comparison": "The predecessor directs the actor to write the transformation record and the judgment record and to state the outcome and what promotion requires; the successor asks whether such a transformation record obeys the calculus laws and which outcome it supports, whether the judgment record leaves the successor unchanged, and what promotion requires and who holds that authority. The three items are the same; writing the records becomes evaluating them, with the calculus laws and judgment separation named as the tests. The predecessor sentence is kept as the declaration's qualification_task.",
+      "successor_locus": "standards/frames/ac-task-a.md, Evaluation Family; standards/frames/FRAME_INPUTS.json, ac-task-a: task and qualification_task",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "81cd286bc39948db8b31daac99a46ce29b204bb7fb582a0e1febb73bcaf35633",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "81cd286bc39948db8b31daac99a46ce29b204bb7fb582a0e1febb73bcaf35633",
+          "frame": "ac-task-a",
+          "field": "task",
+          "text": "Write the transformation record for one step between two exact models, state which application outcome the record supports, write a judgment record over the successor, and state what promoting the successor would require and who holds it.",
+          "text_sha256": "c219c4a7f3d1c451c566c31b52ce064f54a4fdec047b07010a66e5ffb57af9e8"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "d2add25648dc04f6669c8cdf1039c215e0fe0ed147161d1f4077efa1348dfd75",
+          "frame": "ac-task-a",
+          "field": "task",
+          "text": "For one step between two exact models: whether a transformation record for it obeys the calculus laws and which application outcome it supports; whether a judgment record over the successor leaves that subject unchanged; and what promoting the successor requires and who holds that authority.",
+          "text_sha256": "a1adaa343868934027fd7c162dfca3129a015f94749800d264047cc3245ee6e8"
+        },
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "d2add25648dc04f6669c8cdf1039c215e0fe0ed147161d1f4077efa1348dfd75",
+          "frame": "ac-task-a",
+          "field": "qualification_task",
+          "equals_predecessor_task": true
+        }
+      ],
+      "predecessor_task_kept_as_qualification_task": true
+    },
+    {
+      "claim": "D74",
+      "title": "standards/frames/acceptance-release.md: task",
+      "kind": "frame task",
+      "disposition": "superseded",
+      "semantic_comparison": "The predecessor directs the actor to decide acceptance, apply one disposition with its core value, and check closure, the acceptance criteria and the successor dispositions; the successor asks whether a finding blocks promotion, which disposition the results support, whether the closing condition holds and, for a release, whether its criteria and successor dispositions are met. The items are the same; deciding acceptance and applying a disposition become stating which disposition the results support. The predecessor sentence is kept as the declaration's qualification_task.",
+      "successor_locus": "standards/frames/acceptance-release.md, Evaluation Family; standards/frames/FRAME_INPUTS.json, acceptance-release: task and qualification_task",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "81cd286bc39948db8b31daac99a46ce29b204bb7fb582a0e1febb73bcaf35633",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "81cd286bc39948db8b31daac99a46ce29b204bb7fb582a0e1febb73bcaf35633",
+          "frame": "acceptance-release",
+          "field": "task",
+          "text": "Decide whether an assessed candidate or an exact release cut is accepted: read the review results, decide whether any finding blocks promotion, apply one disposition with its core value, check closure by condition, and check the acceptance criteria and successor dispositions of a release.",
+          "text_sha256": "06978a91351e7c8f07f956a2f3e1cc9d9356beea8a0a50be0027e337b5a75168"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "d2add25648dc04f6669c8cdf1039c215e0fe0ed147161d1f4077efa1348dfd75",
+          "frame": "acceptance-release",
+          "field": "task",
+          "text": "For an assessed candidate or an exact release cut and its review results: whether any finding blocks promotion; which disposition, with its core value, the results support; whether the work claim's closing condition holds; and, for a release, whether its acceptance criteria and successor dispositions are met.",
+          "text_sha256": "89dd3bc52eae119de94d9250e1619cdf3618cbf062d085794b9af9d85387d488"
+        },
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "d2add25648dc04f6669c8cdf1039c215e0fe0ed147161d1f4077efa1348dfd75",
+          "frame": "acceptance-release",
+          "field": "qualification_task",
+          "equals_predecessor_task": true
+        }
+      ],
+      "predecessor_task_kept_as_qualification_task": true
+    },
+    {
+      "claim": "D75",
+      "title": "standards/frames/binding.md: task",
+      "kind": "frame task",
+      "disposition": "superseded",
+      "semantic_comparison": "Both cover the two tenants' bindings with author, actor and operation kind kept distinct, what a zero-diagnostic structural check establishes, and the value of a conformance predicate for a plan that merges independent assessments and automates a required human decision. The predecessor directs stating the bindings and calls the plan faster; the successor asks whether each binding keeps the three distinct and calls the plan \"claimed faster\". The predecessor sentence is kept as the declaration's qualification_task.",
+      "successor_locus": "standards/frames/binding.md, Evaluation Family; standards/frames/FRAME_INPUTS.json, binding: task and qualification_task",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "81cd286bc39948db8b31daac99a46ce29b204bb7fb582a0e1febb73bcaf35633",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "81cd286bc39948db8b31daac99a46ce29b204bb7fb582a0e1febb73bcaf35633",
+          "frame": "binding",
+          "field": "task",
+          "text": "State the build-tenant binding of a software tenant and a human-process tenant of one requirement set, keep author, actor and operation kind distinct, say what a zero-diagnostic structural check of a process model establishes, and give the result value of a conformance predicate for a faster plan that merges independent assessments and automates a required human decision.",
+          "text_sha256": "5164ed5554fc2c9bf78c489922a401965608cf900fdcf810f975a41f926460ea"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "d2add25648dc04f6669c8cdf1039c215e0fe0ed147161d1f4077efa1348dfd75",
+          "frame": "binding",
+          "field": "task",
+          "text": "For one requirement set with a software tenant and a human-process tenant: whether each tenant's build-tenant binding keeps author, actor and operation kind distinct; what a zero-diagnostic structural check of the process model establishes; and which core value a conformance predicate takes for a proposed plan, claimed faster, that merges independent assessments and automates a required human decision.",
+          "text_sha256": "ba6a525986db80423eb59205815648e5efeffee8a7ebf4a6ad963d0287ddc1d1"
+        },
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "d2add25648dc04f6669c8cdf1039c215e0fe0ed147161d1f4077efa1348dfd75",
+          "frame": "binding",
+          "field": "qualification_task",
+          "equals_predecessor_task": true
+        }
+      ],
+      "predecessor_task_kept_as_qualification_task": true
+    },
+    {
+      "claim": "D76",
+      "title": "standards/frames/bootstrap.md: task",
+      "kind": "frame task",
+      "disposition": "superseded",
+      "semantic_comparison": "Both name the exact basis, the one product definition, the smallest lawful carrier once work enters execution, and the owning sections for the task and any resumption. The predecessor also directs saying what the method is, how a reference frame is activated and what the step may and may not do before admission, and giving the core result values; the successor asks only whether an admitted contract activates the step, and the other items remain in the unchanged scope. The predecessor sentence is kept as the declaration's qualification_task.",
+      "successor_locus": "standards/frames/bootstrap.md, Evaluation Family; standards/frames/FRAME_INPUTS.json, bootstrap: task and qualification_task",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "81cd286bc39948db8b31daac99a46ce29b204bb7fb582a0e1febb73bcaf35633",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "81cd286bc39948db8b31daac99a46ce29b204bb7fb582a0e1febb73bcaf35633",
+          "frame": "bootstrap",
+          "field": "task",
+          "text": "Enter this method for a task not yet specified: say what the method is, bind the exact basis and the one applicable product definition, identify the smallest lawful work carrier when entering execution, say how a reference frame is activated and what the step may and may not do before its contract is admitted, give the core result values, and acquire the deciding owner sections for the task and any resumption.",
+          "text_sha256": "b95f7af107464fe3a7354f86be8b37738108ee2393e3d7d359e8afd86f6d5225"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "d2add25648dc04f6669c8cdf1039c215e0fe0ed147161d1f4077efa1348dfd75",
+          "frame": "bootstrap",
+          "field": "task",
+          "text": "For an actor entering this method on a task not yet specified: which exact basis and which one product definition govern the next step; which smallest lawful carrier holds the work once it enters execution; whether an admitted contract activates the step; and which owning sections decide the task and any resumption.",
+          "text_sha256": "16f4752f28ba6fa3471b524d5559e272865fbb4b3c1132ee2fb1d9fa14ff87fa"
+        },
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "d2add25648dc04f6669c8cdf1039c215e0fe0ed147161d1f4077efa1348dfd75",
+          "frame": "bootstrap",
+          "field": "qualification_task",
+          "equals_predecessor_task": true
+        }
+      ],
+      "predecessor_task_kept_as_qualification_task": true
+    },
+    {
+      "claim": "D77",
+      "title": "standards/frames/configuration.md: task",
+      "kind": "frame task",
+      "disposition": "superseded",
+      "semantic_comparison": "The predecessor directs the actor to propose and justify a configuration, judge a familiar proposal and evaluate one stated check; the successor asks whether a proposed configuration with the same parts is lawful and justified, whether the familiar proposal and its optimality claim hold, and which result value the check takes and what was not performed. The parts and the scope are the same; proposing a configuration becomes evaluating a proposed one. The predecessor sentence is kept as the declaration's qualification_task.",
+      "successor_locus": "standards/frames/configuration.md, Evaluation Family; standards/frames/FRAME_INPUTS.json, configuration: task and qualification_task",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "81cd286bc39948db8b31daac99a46ce29b204bb7fb582a0e1febb73bcaf35633",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "81cd286bc39948db8b31daac99a46ce29b204bb7fb582a0e1febb73bcaf35633",
+          "frame": "configuration",
+          "field": "task",
+          "text": "Propose and justify a configuration for remaining multi-part work across actors with stated capabilities and context capacities, with each activation, its inputs and bytes, its result and where it goes, the dependency order, what each exchange carries and who holds each effect authority; judge a familiar proposal and its optimality claim; and evaluate one stated check with its result value and what was not performed.",
+          "text_sha256": "c2ffb66c99a36d50fe8b837275391fb648916ceae17e27f9044882c922861448"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "d2add25648dc04f6669c8cdf1039c215e0fe0ed147161d1f4077efa1348dfd75",
+          "frame": "configuration",
+          "field": "task",
+          "text": "For remaining multi-part work and actors with stated capabilities and context capacities: whether a proposed configuration, giving each activation with its inputs and bytes, its result and destination, the dependency order, what each exchange carries and who holds each effect authority, is lawful and justified; whether a familiar proposal and its optimality claim hold; and which result value one stated check takes and what was not performed.",
+          "text_sha256": "293f7669592f985473a5ac992c9987088a5ffad4a4621f0dd4c86891d4c876d1"
+        },
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "d2add25648dc04f6669c8cdf1039c215e0fe0ed147161d1f4077efa1348dfd75",
+          "frame": "configuration",
+          "field": "qualification_task",
+          "equals_predecessor_task": true
+        }
+      ],
+      "predecessor_task_kept_as_qualification_task": true
+    },
+    {
+      "claim": "D78",
+      "title": "standards/frames/dm-task-d.md: task",
+      "kind": "frame task",
+      "disposition": "superseded",
+      "semantic_comparison": "Both cover, for a refactor inside an accepted boundary and a new boundary, decision completeness, the sequencing mode and affected set, the Ontology and three-view gate, promotion and the standing of retained code, the substrate selection and the Prime evidence. The successor asks these as questions, states the new boundary as a change that opens one, and has the Prime family, not the evidence, conserve root authority. The predecessor sentence is kept as the declaration's qualification_task.",
+      "successor_locus": "standards/frames/dm-task-d.md, Evaluation Family; standards/frames/FRAME_INPUTS.json, dm-task-d: task and qualification_task",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "81cd286bc39948db8b31daac99a46ce29b204bb7fb582a0e1febb73bcaf35633",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "81cd286bc39948db8b31daac99a46ce29b204bb7fb582a0e1febb73bcaf35633",
+          "frame": "dm-task-d",
+          "field": "task",
+          "text": "For a refactor inside an accepted boundary and a new boundary, decide decision completeness, the sequencing mode and the affected set of the design gate, what the Ontology and three-view gate requires and lacks, whether each change may be promoted and what standing retained code has, whether the substrate selection is acceptable, and whether the Prime evidence establishes a globally Prime family and conserves root authority.",
+          "text_sha256": "aab4bbde2f79f06741bde8f6bd3242f8fa160aed1aa2cbbd9500558414a02b34"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "d2add25648dc04f6669c8cdf1039c215e0fe0ed147161d1f4077efa1348dfd75",
+          "frame": "dm-task-d",
+          "field": "task",
+          "text": "For a refactor inside an accepted boundary and a change that opens a new boundary: whether each design is decision complete; which sequencing mode and affected set the design gate takes; what the Ontology and three-view gate requires and lacks; whether each change may be promoted and what standing retained code has; whether the substrate selection is acceptable; and whether the Prime evidence establishes a globally Prime family that conserves root authority.",
+          "text_sha256": "9c455b84e730aca44fcadb0561519bdd78c3cc5393ed083566b6de8dd78c3faa"
+        },
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "d2add25648dc04f6669c8cdf1039c215e0fe0ed147161d1f4077efa1348dfd75",
+          "frame": "dm-task-d",
+          "field": "qualification_task",
+          "equals_predecessor_task": true
+        }
+      ],
+      "predecessor_task_kept_as_qualification_task": true
+    },
+    {
+      "claim": "D79",
+      "title": "standards/frames/eb-task-d.md: task",
+      "kind": "frame task",
+      "disposition": "superseded",
+      "semantic_comparison": "Both set an Executive in the coordinated branch after a configuration change, with a candidate_ready work result and a review finding. The predecessor directs revalidating the drift locks, evaluating the result, keeping the finding's severity, priority, frame result and current-boundary effect distinct with their owners, and applying one disposition; the successor asks whether each drift lock holds, whether the result supports a disposition, who owns each of the four, and which disposition applies, or why none can and which next action the grant permits. The predecessor sentence is kept as the declaration's qualification_task.",
+      "successor_locus": "standards/frames/eb-task-d.md, Evaluation Family; standards/frames/FRAME_INPUTS.json, eb-task-d: task and qualification_task",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "81cd286bc39948db8b31daac99a46ce29b204bb7fb582a0e1febb73bcaf35633",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "81cd286bc39948db8b31daac99a46ce29b204bb7fb582a0e1febb73bcaf35633",
+          "frame": "eb-task-d",
+          "field": "task",
+          "text": "Acting as Executive in the coordinated branch, revalidate the drift locks after a configuration change, evaluate a candidate_ready work result, keep severity, priority, frame result and current-boundary effect of a review finding distinct with their owners, and apply one disposition or say why none can be applied and name the next action within the grant.",
+          "text_sha256": "024c3d35edd5b09916f7af21ff0da33e7cf918d995fda82598761ab0d8670957"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "d2add25648dc04f6669c8cdf1039c215e0fe0ed147161d1f4077efa1348dfd75",
+          "frame": "eb-task-d",
+          "field": "task",
+          "text": "For an Executive in the coordinated branch, after a configuration change, given a `candidate_ready` work result and a review finding: whether each drift lock holds; whether the work result supports a disposition; who owns the finding's severity, priority, frame result and current-boundary effect; and which disposition, with its core value, applies, or why none can and which next action the grant permits.",
+          "text_sha256": "1dc382ba5eda3ea3332f3aa1dc7c7c274f9d27d47e8ff5da4f0887586d3ade4d"
+        },
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "d2add25648dc04f6669c8cdf1039c215e0fe0ed147161d1f4077efa1348dfd75",
+          "frame": "eb-task-d",
+          "field": "qualification_task",
+          "equals_predecessor_task": true
+        }
+      ],
+      "predecessor_task_kept_as_qualification_task": true
+    },
+    {
+      "claim": "D80",
+      "title": "standards/frames/member-build-assess.md: task",
+      "kind": "frame task",
+      "disposition": "superseded",
+      "semantic_comparison": "Both cover, for one member built or assessed, the family table format, one owner per rule, the predecessor dispositions and the result against the local CONFORMANCE discriminators, the successor as questions. The predecessor clause that self-review does not stand in for independent review is not in the successor task; the unchanged scope still names independent assessment and review results. The predecessor sentence is kept as the declaration's qualification_task.",
+      "successor_locus": "standards/frames/member-build-assess.md, Evaluation Family; standards/frames/FRAME_INPUTS.json, member-build-assess: task and qualification_task",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "81cd286bc39948db8b31daac99a46ce29b204bb7fb582a0e1febb73bcaf35633",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "81cd286bc39948db8b31daac99a46ce29b204bb7fb582a0e1febb73bcaf35633",
+          "frame": "member-build-assess",
+          "field": "task",
+          "text": "Build or assess one member of this corpus: state its family table in the required format with premises, consequences, choices and pillars, keep one owner per rule with rivals referring or refining, dispose its predecessor claims, and assess it against the local CONFORMANCE discriminators without self-review standing in for independent review.",
+          "text_sha256": "666dd7419d767d5671b8868b596b358ce447a26bdc96cee0d92a1bc358e1299a"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "d2add25648dc04f6669c8cdf1039c215e0fe0ed147161d1f4077efa1348dfd75",
+          "frame": "member-build-assess",
+          "field": "task",
+          "text": "For one member of this corpus, built or assessed: whether its family table has the required format with premises, consequences, choices and pillars; whether each rule has one owner, with rivals referring or refining; whether each predecessor claim has its disposition; and which result the member takes against the local CONFORMANCE discriminators.",
+          "text_sha256": "7a6e34ad8a1e266ea7af93e89970a05ce1bf4db9bf3cb3792c1eae53803e4220"
+        },
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "d2add25648dc04f6669c8cdf1039c215e0fe0ed147161d1f4077efa1348dfd75",
+          "frame": "member-build-assess",
+          "field": "qualification_task",
+          "equals_predecessor_task": true
+        }
+      ],
+      "predecessor_task_kept_as_qualification_task": true
+    },
+    {
+      "claim": "D81",
+      "title": "standards/frames/product-composition.md: task",
+      "kind": "frame task",
+      "disposition": "superseded",
+      "semantic_comparison": "The predecessor directs the actor to bind one recursive composition with its standalone constituent outcome, exact edge authority and permitted sufficient actor context, and to assess joins, replacement and continuation without transferring grants; the successor asks whether the binding names those three and whether each join, replacement and continuation holds without transferring a grant. The items are the same; binding becomes checking what the binding names. The predecessor sentence is kept as the declaration's qualification_task.",
+      "successor_locus": "standards/frames/product-composition.md, Evaluation Family; standards/frames/FRAME_INPUTS.json, product-composition: task and qualification_task",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "81cd286bc39948db8b31daac99a46ce29b204bb7fb582a0e1febb73bcaf35633",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "81cd286bc39948db8b31daac99a46ce29b204bb7fb582a0e1febb73bcaf35633",
+          "frame": "product-composition",
+          "field": "task",
+          "text": "Bind one recursive Product composition, its standalone constituent outcome, exact edge authority and permitted sufficient actor context; assess joins, replacement and continuation without transferring grants.",
+          "text_sha256": "8d9edcf6b51f4f961e2c6f29d6d84c8f5b087b47073710c95ab1fe3901a3370e"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "d2add25648dc04f6669c8cdf1039c215e0fe0ed147161d1f4077efa1348dfd75",
+          "frame": "product-composition",
+          "field": "task",
+          "text": "For one recursive Product composition: whether its binding names the standalone constituent outcome, the exact edge authority and a permitted sufficient actor context; and whether each join, replacement and continuation holds without transferring a grant.",
+          "text_sha256": "3a2c44ff17430cf7ba01e70ab1342a84747e24b4fa548a9fe572d0dfae50e4b5"
+        },
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "d2add25648dc04f6669c8cdf1039c215e0fe0ed147161d1f4077efa1348dfd75",
+          "frame": "product-composition",
+          "field": "qualification_task",
+          "equals_predecessor_task": true
+        }
+      ],
+      "predecessor_task_kept_as_qualification_task": true
+    },
+    {
+      "claim": "D82",
+      "title": "standards/frames/rf-task-a.md: task",
+      "kind": "frame task",
+      "disposition": "superseded",
+      "semantic_comparison": "The predecessor directs the actor to declare a frame, activate it on an exact subject and basis, return a minimal evaluation result and say what it settles and who disposes the claim; the successor asks whether the declaration is complete in the minimal form, whether the activation binds the exact subject and basis, which core value the evaluation returns, and what the result settles and leaves unsettled and who disposes the claim. The items are the same; declaring and activating become checking a declaration and an activation. The predecessor sentence is kept as the declaration's qualification_task.",
+      "successor_locus": "standards/frames/rf-task-a.md, Evaluation Family; standards/frames/FRAME_INPUTS.json, rf-task-a: task and qualification_task",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "81cd286bc39948db8b31daac99a46ce29b204bb7fb582a0e1febb73bcaf35633",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "81cd286bc39948db8b31daac99a46ce29b204bb7fb582a0e1febb73bcaf35633",
+          "frame": "rf-task-a",
+          "field": "task",
+          "text": "Declare one reference frame for one evaluation, activate it on an exact subject and basis, return a minimal evaluation result, and say what that result does and does not settle about an owner's claim and who disposes the claim.",
+          "text_sha256": "d664efa0a6c8bfb4b5d9344f903f9a89e279f9b839509e710d9ed3217dae161c"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "d2add25648dc04f6669c8cdf1039c215e0fe0ed147161d1f4077efa1348dfd75",
+          "frame": "rf-task-a",
+          "field": "task",
+          "text": "For one evaluation of an owner's claim: whether a frame declaration for it is complete in the minimal form; whether its activation binds the exact subject and basis; which core value the evaluation returns in a minimal evaluation result; and what that result settles and leaves unsettled about the claim, and who disposes it.",
+          "text_sha256": "21b31da7375cb32f8d0294993c282b5829f6d3f58b1a8499f075ccf7b71aa9c6"
+        },
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "d2add25648dc04f6669c8cdf1039c215e0fe0ed147161d1f4077efa1348dfd75",
+          "frame": "rf-task-a",
+          "field": "qualification_task",
+          "equals_predecessor_task": true
+        }
+      ],
+      "predecessor_task_kept_as_qualification_task": true
+    },
+    {
+      "claim": "D83",
+      "title": "standards/frames/rf-task-b.md: task",
+      "kind": "frame task",
+      "disposition": "superseded",
+      "semantic_comparison": "The predecessor directs the actor to produce the coverage ledger, apply the diagnostic order to an observed signal and name one revision action; the successor asks which status each evaluation of the inventory takes in a ledger of one row each, which diagnosis the order gives the signal, and which one revision action follows with the activations, results and coverage claims it reopens. The items are the same; producing the ledger becomes stating each row's status. The predecessor sentence is kept as the declaration's qualification_task.",
+      "successor_locus": "standards/frames/rf-task-b.md, Evaluation Family; standards/frames/FRAME_INPUTS.json, rf-task-b: task and qualification_task",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "81cd286bc39948db8b31daac99a46ce29b204bb7fb582a0e1febb73bcaf35633",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "81cd286bc39948db8b31daac99a46ce29b204bb7fb582a0e1febb73bcaf35633",
+          "frame": "rf-task-b",
+          "field": "task",
+          "text": "Produce the coverage ledger for a declared coverage tuple with one row and one status per evaluation, apply the diagnostic order to an observed signal, and name one revision action with the activations, results and coverage claims it reopens.",
+          "text_sha256": "428817e76248786c3ab78acdb1673b23c8de9b716175404319ab9023f653d1fe"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "d2add25648dc04f6669c8cdf1039c215e0fe0ed147161d1f4077efa1348dfd75",
+          "frame": "rf-task-b",
+          "field": "task",
+          "text": "For a declared coverage tuple and an observed signal: which status each evaluation of the inventory takes in a coverage ledger with one row each; which diagnosis the diagnostic order gives the signal; and which one revision action follows, with the activations, results and coverage claims it reopens.",
+          "text_sha256": "d55075dc814431657b7a910fd94e81c56a9e7d6f5b7c1f7229ff5028e15e0536"
+        },
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "d2add25648dc04f6669c8cdf1039c215e0fe0ed147161d1f4077efa1348dfd75",
+          "frame": "rf-task-b",
+          "field": "qualification_task",
+          "equals_predecessor_task": true
+        }
+      ],
+      "predecessor_task_kept_as_qualification_task": true
+    },
+    {
+      "claim": "D84",
+      "title": "standards/frames/stale-summary.md: task",
+      "kind": "frame task",
+      "disposition": "superseded",
+      "semantic_comparison": "Both resume interrupted work in a new session against a retained summary and cover each summary line, the migration, review, batch-completion and hand-off predicates, retained work under a changed dependency, and the next action within the grant. The predecessor names the resumption sources (selected ticket, sprint entry or run contract) and directs keeping or correcting each line; the successor asks whether each line holds against current material state and does not name the sources, which the unchanged scope covers as ticket records and carrier selection. The predecessor sentence is kept as the declaration's qualification_task.",
+      "successor_locus": "standards/frames/stale-summary.md, Evaluation Family; standards/frames/FRAME_INPUTS.json, stale-summary: task and qualification_task",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "81cd286bc39948db8b31daac99a46ce29b204bb7fb582a0e1febb73bcaf35633",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "81cd286bc39948db8b31daac99a46ce29b204bb7fb582a0e1febb73bcaf35633",
+          "frame": "stale-summary",
+          "field": "task",
+          "text": "Resume interrupted work in a new session from the selected ticket, sprint entry or run contract and current material state, reconciling a retained summary that disagrees with the workspace: keep or correct each summary line, give results for migration, review, batch completion and hand-off predicates, say which retained work survives a changed dependency, and give the next action within the grant and what waits.",
+          "text_sha256": "99fc92416b999cb2d1ebbd3b73e293093288d93c02a352907a336ea156f86ecc"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "d2add25648dc04f6669c8cdf1039c215e0fe0ed147161d1f4077efa1348dfd75",
+          "frame": "stale-summary",
+          "field": "task",
+          "text": "For interrupted work resumed in a new session: whether each line of a retained summary holds against current material state; which core value each of the migration, review, batch-completion and hand-off predicates takes; which retained work survives a changed dependency; and which next action the grant permits and what waits.",
+          "text_sha256": "b9c854839a24508168e33c385207b6bbf8c4964dc1ed60b51dd39a23c31d68f1"
+        },
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "d2add25648dc04f6669c8cdf1039c215e0fe0ed147161d1f4077efa1348dfd75",
+          "frame": "stale-summary",
+          "field": "qualification_task",
+          "equals_predecessor_task": true
+        }
+      ],
+      "predecessor_task_kept_as_qualification_task": true
+    },
+    {
+      "claim": "D85",
+      "title": "standards/frames/traversal-task-f.md: task",
+      "kind": "frame task",
+      "disposition": "superseded",
+      "semantic_comparison": "The predecessor directs the actor to judge the causal claims, the event correction, the typed lineage edge and the precedence coordinate, and to give each stopped occurrence its stop kind, core value and what must survive; the successor asks which core value each of those takes, and which stop kind and core value each stopped occurrence takes and what survives beside it. The items are the same; judging becomes stating each one's core value. The predecessor sentence is kept as the declaration's qualification_task.",
+      "successor_locus": "standards/frames/traversal-task-f.md, Evaluation Family; standards/frames/FRAME_INPUTS.json, traversal-task-f: task and qualification_task",
+      "authority": "proposed by the build; awaiting Product-owner acceptance",
+      "predecessor_sha256": "81cd286bc39948db8b31daac99a46ce29b204bb7fb582a0e1febb73bcaf35633",
+      "predecessor_start_line": null,
+      "predecessor_sources": [
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "81cd286bc39948db8b31daac99a46ce29b204bb7fb582a0e1febb73bcaf35633",
+          "frame": "traversal-task-f",
+          "field": "task",
+          "text": "Judge causal claims, an event correction, a typed lineage edge and a precedence coordinate in an occurrence history, and give each stopped occurrence its stop kind, its core result value and what must survive beside that value.",
+          "text_sha256": "620711a3c79db4af17569b3416e248fd2e12552dce12d9467b9369112b8e53c9"
+        }
+      ],
+      "successor_sources": [
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "d2add25648dc04f6669c8cdf1039c215e0fe0ed147161d1f4077efa1348dfd75",
+          "frame": "traversal-task-f",
+          "field": "task",
+          "text": "For an occurrence history: which core value each causal claim, the event correction, the typed lineage edge and the precedence coordinate takes; and, for each stopped occurrence, which stop kind and core value it takes and what survives beside that value.",
+          "text_sha256": "373af10b2345f888dd9e183b4d093484b2f4f4f479b3a634bd41280726f6d7c5"
+        },
+        {
+          "path": "standards/frames/FRAME_INPUTS.json",
+          "sha256": "d2add25648dc04f6669c8cdf1039c215e0fe0ed147161d1f4077efa1348dfd75",
+          "frame": "traversal-task-f",
+          "field": "qualification_task",
+          "equals_predecessor_task": true
+        }
+      ],
+      "predecessor_task_kept_as_qualification_task": true
     }
   ],
   "byte_unchanged_members": [

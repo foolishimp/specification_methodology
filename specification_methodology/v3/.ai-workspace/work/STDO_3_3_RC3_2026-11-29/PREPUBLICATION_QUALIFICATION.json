@@ -7,13 +7,13 @@
   "expected_remote_main": null,
   "scope_record": {
     "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC3_2026-11-29/PREPUBLICATION.md",
-    "sha256": "43174d7fbcdc97e4f59f6e1fe0f196770353229a4bca9689d74dfdd0d9ae306e"
+    "sha256": "5d68520f956badb1534b176c9304ff8a75dbc281ca1c477cc8b36556ba55f9dd"
   },
   "qualified_files": [],
   "records_checked": [
     {
       "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC3_2026-11-29/PREDECESSOR_DISPOSITIONS.json",
-      "sha256": "8ffb765e99bebcb51f8b09a0700d7079c934a486e89e1832d4d74c70379f00fe"
+      "sha256": "96dc4938b31369e45c27fd588d23f16ad5c205cccc1952b486aa02063a89f439"
     },
     {
       "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC3_2026-11-29/COMPANIONS.json",
@@ -95,7 +95,7 @@
       "group": "method",
       "name": "cohort-tool-tests",
       "exit": 0,
-      "outcome": "passed",
+      "outcome": "passed on the cohort tool before package 1J; superseded by cohort-tool-tests-2 (exit 0)",
       "stdout": {
         "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC3_2026-11-29/method/cohort-tool-tests.stdout",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
@@ -103,9 +103,19 @@
     },
     {
       "group": "method",
+      "name": "cohort-tool-tests-2",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC3_2026-11-29/method/cohort-tool-tests-2.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "method",
       "commands": {
         "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC3_2026-11-29/method/COMMANDS.json",
-        "sha256": "ccfe7f41f5fed892697fc16f75aa45a6916a15dfcd04895de81f23d4862eb581"
+        "sha256": "be562239662dc3a70c42c80436a8a992ad188aadf26e2deae34698415889df68"
       }
     },
     {
@@ -707,7 +717,7 @@
       "group": "dispositions",
       "name": "derive",
       "exit": 0,
-      "outcome": "passed; its output was replaced by derive-3 (exit 0)",
+      "outcome": "passed; its output was replaced by derive-4 (exit 0)",
       "stdout": {
         "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC3_2026-11-29/dispositions/derive.stdout",
         "sha256": "37d3e35bd8d295871f6650c587a7bc0d5a9113c363ca2162616efd377775be73"
@@ -717,7 +727,7 @@
       "group": "dispositions",
       "name": "derive-2",
       "exit": 0,
-      "outcome": "passed; its output was replaced by derive-3 (exit 0)",
+      "outcome": "passed; its output was replaced by derive-4 (exit 0)",
       "stdout": {
         "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC3_2026-11-29/dispositions/derive-2.stdout",
         "sha256": "4a37fdbc72831e5599a5b9ff956b99ea228aefbcc48c2fdd3e34ecba8c459eb0"
@@ -737,7 +747,7 @@
       "group": "dispositions",
       "name": "derive-3",
       "exit": 0,
-      "outcome": "passed",
+      "outcome": "passed; its output was replaced by derive-4 (exit 0)",
       "stdout": {
         "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC3_2026-11-29/dispositions/derive-3.stdout",
         "sha256": "e1aad5a7e31c2ff20f343dd487e38f08b0e47c382ab1dde989d832878747e1f5"
@@ -745,9 +755,19 @@
     },
     {
       "group": "dispositions",
+      "name": "derive-4",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC3_2026-11-29/dispositions/derive-4.stdout",
+        "sha256": "ec961f918e87a650e9dade7b35ced9b5ff9ff9c3097e97903a1065ed739d294e"
+      }
+    },
+    {
+      "group": "dispositions",
       "commands": {
         "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC3_2026-11-29/dispositions/COMMANDS.json",
-        "sha256": "d4878d1479e5e9f94881b1036f21204611c81edc8561c1d43851dbb21ee1ec2d"
+        "sha256": "a1c0029be3fd38c141db4127617cc43d05c9859791fc730324d11f44521f605b"
       }
     },
     {

@@ -44,8 +44,11 @@ def outcome(group, row):
         return f'ran on the absent result of the failed fetch (exit {code}); superseded by its rerun {name}-2'
     if group == 'cases' and name in ('basis-check', 'status-verify-for-size'):
         return f'failed: the fixture named the rc.2 schema; superseded by its rerun {name}-2'
-    if group == 'dispositions' and name in ('derive', 'derive-2'):
-        return f'passed; its output was replaced by derive-3 (exit {code})' if code == 0 else None
+    if group == 'dispositions' and name in ('derive', 'derive-2', 'derive-3'):
+        return f'passed; its output was replaced by derive-4 (exit {code})' if code == 0 else None
+    if group == 'method' and name == 'cohort-tool-tests':
+        return (f'passed on the cohort tool before package 1J; superseded by cohort-tool-tests-2 (exit {code})'
+                if code == 0 else None)
     return 'passed' if code == 0 else None
 
 
