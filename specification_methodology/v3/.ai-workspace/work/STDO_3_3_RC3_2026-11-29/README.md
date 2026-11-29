@@ -6,6 +6,10 @@ pushed, published or qualified here. Paths below are relative to this
 directory unless absolute. The durable outputs are under
 `/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/` (`D` below).
 
+Package 1J repaired these records and the cohort tool after the check of the
+rc.3 repairs (findings N1 to N4); the candidate, its cut and its manifest are
+unchanged.
+
 ## Cut
 
 - source commit `61ed9465dd7ae5658713a50b84593d5c0c5cdc80` on
@@ -44,7 +48,7 @@ The fifth asset of the profile, `cohort-release-v3.3.0-rc.3.json`, is written
 only by the final mode of `releases/3.3.0-rc.3/tools/cohort_record.py`, which
 needs the Product owner's publication decision. It does not exist.
 `COHORT_DRAFT.json` (SHA-256
-`fb80963e2c6dbd6b37312546b1929315f61a9569082b88b7ae3e57e2c8acda9d`) is the
+`a8de25a860ac334efb196d18e240b7c28e9355318d07a2bb4e6d0237f032710b`) is the
 draft. `EXPECTED_ASSETS.json` lists the four assets and names the fifth.
 
 No Product archive was built. `COMPANIONS.json` (SHA-256
@@ -56,22 +60,30 @@ trees are unchanged since.
 ## Release records
 
 - `PREDECESSOR_DISPOSITIONS.json` (SHA-256
-  `8ffb765e99bebcb51f8b09a0700d7079c934a486e89e1832d4d74c70379f00fe`): 72
+  `96dc4938b31369e45c27fd588d23f16ad5c205cccc1952b486aa02063a89f439`): 85
   claims against `b2e21ad0a`, derived by `derive_dispositions.py` from the two
   exported native trees, the 3.1.0-rc.3 cohort and its assets, with the
-  build's judgments in `dispositions/JUDGMENTS.json`. Each disposition is
-  proposed by the build and awaits Product-owner acceptance.
+  build's judgments in `dispositions/JUDGMENTS.json`. D73 to D85 compare the
+  task of each of the 13 predecessor frames with its restated task; D01 to
+  D72 are unchanged. Each disposition is proposed by the build and awaits
+  Product-owner acceptance.
 - `PREPUBLICATION.md` and `PREPUBLICATION_QUALIFICATION.json` (SHA-256
-  `ddd1705c5d28269bd1e437415013576c76f82bf8b85524a98b5431b83f37236d`),
+  `ea28c53b8fed19bb0ecce68f449aca9204d43a07a84c764ffd9ad21162ec5b2c`),
   written by `write_qualification.py`: status
   `identity-and-operation-checks-passed-not-qualified`, every recorded command
   by reference, and the list of what is not qualified.
 - `REF_PLAN.json` (SHA-256
-  `849ff5a4199409f8b51cbecb9ee07ef44040f30c4e1c4bcec45dd39e02209964`): draft,
-  with three open questions for the release owner.
-- `final-mode/`: the final mode refusing the real records, and one scratch dry
-  run with dummy inputs; `final-mode/DRY_RUN.json` names each dummy input by
+  `2422b298e7ed86cece02a7f94636c27d5f28562764333181fe5fcd18d09b7b17`): draft,
+  with the version-line selector marked as required by RELEASE §3 and three
+  open questions for the release owner: the carrier, the two-commit
+  construction and the optional release branch.
+- `final-mode/`: the final mode refusing the real records, and scratch dry
+  runs with dummy inputs; the runs suffixed `-2` and
+  `refuse-plan-without-selector` use the cohort tool as repaired in package
+  1J, and `final-mode/DRY_RUN.json` names each of their dummy inputs by
   digest.
+- `OPEN_FOR_OWNER.md`: what a cut still needs that is not a defect of the
+  candidate.
 
 ## Commands and outputs
 
