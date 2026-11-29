@@ -1,0 +1,82 @@
+{
+  "kind": "stdo.final-mode-dry-run/1",
+  "standing": "Scratch demonstration of tools/cohort_record.py final with dummy inputs. Every dummy input names itself DUMMY and grants no publication authority. The output lies in scratch only; no final cohort asset exists in the rc.3 output directory or in this repository.",
+  "scratch": "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1h/final-dry-run",
+  "dummy_inputs": [
+    {
+      "path": "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1h/final-dry-run/decision-dummy-real-qualification.json",
+      "sha256": "0f2605366902d818b5bfd6c8958fb5f9002937c6d47f98f340a4099b885a68c1"
+    },
+    {
+      "path": "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1h/final-dry-run/decision-dummy-wrong-acceptance.json",
+      "sha256": "cfd0b4c02cbd43237b7b33e6894fddbb0bb8833b35b93bb0161350c07753aeac"
+    },
+    {
+      "path": "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1h/final-dry-run/decision-dummy.json",
+      "sha256": "8d3c981d2017e2b197fa0d44ef5ec2cf422a9235ba13aae7813f39efc4afaea6"
+    },
+    {
+      "path": "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1h/final-dry-run/plan.json",
+      "sha256": "fabbadfcfdbe887f9484a1425ca13d45f8249d1563ab69e1cad9312515a47c73"
+    },
+    {
+      "path": "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1h/final-dry-run/qualification-dummy-passed.json",
+      "sha256": "00f41df3bd52a830df3e14e7791008d94708ee92b1ee273e189e97dd7b327eb4"
+    },
+    {
+      "path": "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1h/final-dry-run/remote.json",
+      "sha256": "dbc9da797585d82a80c8dc393d4f70c0b940dbbd4adb9015e2494b3ddbc875d4"
+    }
+  ],
+  "dummy_objects": {
+    "clone": "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1h/final-dry-run/clone.git",
+    "refs/tags/specification_methodology/v3.3.0": "89dc37f96003ccfe24d63534830b9f25a4a48e59",
+    "note": "annotated selector object and two branches made in a scratch clone of the cut-only repository"
+  },
+  "scratch_output": {
+    "path": "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1h/final-dry-run/cohort-release-v3.3.0-rc.3.json",
+    "sha256": "8cbfa19a0e326503105d150705aa4eae2736354f1712d03b5248ae99de689258"
+  },
+  "runs": [
+    {
+      "name": "refuse-real-records-no-decision",
+      "exit": 2,
+      "stdout": "refused: the final mode needs an explicit --decision input; none was given"
+    },
+    {
+      "name": "dry-clone",
+      "exit": 0,
+      "stdout": ""
+    },
+    {
+      "name": "dry-selector-tag",
+      "exit": 0,
+      "stdout": ""
+    },
+    {
+      "name": "dry-branches",
+      "exit": 0,
+      "stdout": "refs/heads/rc/specification_methodology/3.3.0 1ebb9d0dc8e64e4aa0eab29d81a1ec64dcc2714d commit\nrefs/heads/release/specification_methodology/3.3.0 1ebb9d0dc8e64e4aa0eab29d81a1ec64dcc2714d commit\nrefs/tags/specification_methodology/v3.3.0 89dc37f96003ccfe24d63534830b9f25a4a48e59 tag\nrefs/tags/specification_methodology/v3.3.0-rc.3 a084cfaa81ac39b5cec98ea3d8416e656b36326b tag"
+    },
+    {
+      "name": "dry-run-final",
+      "exit": 0,
+      "stdout": "{\"mode\": \"final\", \"out\": \"/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1h/final-dry-run/cohort-release-v3.3.0-rc.3.json\", \"sha256\": \"8cbfa19a0e326503105d150705aa4eae2736354f1712d03b5248ae99de689258\", \"bytes\": 66248, \"products\": 1, \"companions_not_shipped\": 2, \"assets_bound\": 4, \"dispositions\": 72, \"refs\": 4}"
+    },
+    {
+      "name": "refuse-wrong-acceptance",
+      "exit": 2,
+      "stdout": "refused: the publication decision does not accept this disposition record"
+    },
+    {
+      "name": "refuse-real-qualification",
+      "exit": 2,
+      "stdout": "refused: prepublication qualification is 'identity-and-operation-checks-passed-not-qualified', not 'qualified-for-declared-prepublication-claims'"
+    },
+    {
+      "name": "refuse-real-plan",
+      "exit": 2,
+      "stdout": "refused: refs/tags/specification_methodology/v3.3.0 has no prepared local object"
+    }
+  ]
+}
