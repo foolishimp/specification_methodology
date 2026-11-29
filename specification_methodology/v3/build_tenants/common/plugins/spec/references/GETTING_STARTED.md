@@ -197,19 +197,24 @@ Start read-only, setting `STDO_DEFINITION` to the actual selected file:
 
 ```sh
 STDO_DEFINITION='/absolute/path/to/stdo_definition.json'
-stdo status --definition "$STDO_DEFINITION" --verify
+python3 -B <plugin-root>/scripts/read_basis.py check \
+  --stdo <existing-manager> --store <selected-store> \
+  --definition "$STDO_DEFINITION"
 ```
 
-Retain only the fields that [Product Basis Selection](PRODUCT_BASIS.md#procedure),
-step 5, names; do not paste the member inventory the command also prints
-into the actor context.
+`<plugin-root>` is the root of the `spec` plugin that holds this guide.
+Require `"status": "checked"`, as [Product Basis Selection](PRODUCT_BASIS.md#procedure),
+step 5, states; the [compact source reader](COORDINATED_HANDOFF.md#compact-source-acquisition)
+prints the verified identities and not the basis's member inventory.
 
 If the selected cut is absent and installation is authorized, synchronize that
 exact pinned basis and verify it again:
 
 ```sh
 stdo sync --definition "$STDO_DEFINITION"
-stdo status --definition "$STDO_DEFINITION" --verify
+python3 -B <plugin-root>/scripts/read_basis.py check \
+  --stdo <existing-manager> --store <selected-store> \
+  --definition "$STDO_DEFINITION"
 ```
 
 `sync` may install bytes. It never follows the moving selector or edits the
@@ -510,7 +515,7 @@ for source, target in pairs:
         ancestor = ancestor.parent
     if not ancestor.is_dir():
         raise SystemExit(f"STDO setup target parent is not a directory: {ancestor}")
-    prepared.append((target, payload, source.stat().st_mode & 0o777))
+    prepared.append((target, payload, (source.stat().st_mode & 0o777) | 0o200))
 
 created_directories = []
 staged = []
@@ -865,8 +870,11 @@ exact native method, default and independent Product setup. Resolve the page:
 stdo resolve stdo://releases/v3.3.0-rc.3/standards/documentation/index.html
 ```
 
-For optional current visual documentation, select Representation Tools through
-the independent Skills installer's visual option and follow `stdo-project`.
+For optional visual documentation, the visual option of an independently
+selected Skills distribution supplies the `stdo-project` route only where that
+distribution binds the selected cut, as
+[Install Current Host Bindings](#install-current-host-bindings) states. This
+candidate ships none, and the 3.1.0 distribution binds native 3.1.0.
 Use each visual Product's exact native binding, source inventory and declared
 coverage. A generated view is explanatory and cannot replace the method owners.
 

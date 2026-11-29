@@ -21,19 +21,22 @@ disposition, installation, or continuation authority.
    return the unresolved scope. For multiple applicable definitions, return
    every remaining definition identity and path and request Product-scope
    disambiguation. Do not choose by proximity, familiarity, recency, or label.
-5. Verify the selected definition read-only:
+5. Verify the selected definition read-only with the
+   [compact source reader](COORDINATED_HANDOFF.md#compact-source-acquisition),
+   which does not print the basis's member inventory into the actor context
+   ([Control Intake](COORDINATED_HANDOFF.md#control-intake), step 2):
 
    ```sh
-   stdo status --definition <selected-definition> --verify
+   python3 -B <plugin-root>/scripts/read_basis.py check \
+     --stdo <existing-manager> --store <selected-store> \
+     --definition <selected-definition>
    ```
 
-   Require the reported definition path and identity, immutable basis URI, and
-   manifest SHA-256 to match the selected definition, with `installed: true`,
-   `valid: true`, and no failures. Do not sync, adopt, install, fall back to
-   mutable source, or select a nearby Product during this procedure.
-   Retain only those fields: the command's output also lists every member of
-   the basis, and that inventory is not printed into the actor context
-   ([Control Intake](COORDINATED_HANDOFF.md#control-intake), step 2).
+   Require `"status": "checked"`: the reader returns it only when the reported
+   definition path and identity, immutable basis URI, and manifest SHA-256
+   match the selected definition, with `installed: true`, `valid: true`, and
+   no failures. Do not sync, adopt, install, fall back to mutable source, or
+   select a nearby Product during this procedure.
 6. Return the requested Product scope, definition identity and path, immutable
    basis URI or cut, manifest SHA-256, and verification result. Only then may
    the calling skill continue under its own effect and authority boundary.

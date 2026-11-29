@@ -36,8 +36,12 @@ release acceptance.
 
 Representation Tools, STDO Representation and Axiom Indexer are separate
 Products outside this release's cohort; each stays separately available
-from the STDO 3.1.0 release. Use their own guides and exact public manifests. The Skills installer's optional visual binding supplies the
-`stdo-project` route. Visual documents explain their selected source and
+from the STDO 3.1.0 release. Use their own guides and exact public manifests.
+The visual option of an independently selected Skills distribution supplies
+their `stdo-project` route only where that distribution binds the selected
+cut, as [Getting Started](../../plugins/spec/references/GETTING_STARTED.md#install-current-host-bindings)
+states. This candidate ships none, and the 3.1.0 distribution binds native
+3.1.0. Visual documents explain their selected source and
 coverage; they do not replace governing clauses or prove prose semantics.
 Context use requires no visual representation or Lean installation.
 
