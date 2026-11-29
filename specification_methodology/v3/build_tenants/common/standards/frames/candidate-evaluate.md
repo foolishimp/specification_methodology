@@ -43,7 +43,7 @@ Routes, in bytes, each with what it decides:
 14. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3569; which authority each decision needs, and what creates none.
 15. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657; who may choose a remedy when the context does not fit.
 
-Read first: routes 1, 2, 3, 4, 5, 6 and 13; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15131 bytes). Acquire the rest when material.
+Read first: routes 1, 2, 3, 4, 5, 6 and 13; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15221 bytes). Acquire the rest when material.
 
 [Common lines](../README.md#material-manifold).
 

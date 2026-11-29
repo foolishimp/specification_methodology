@@ -43,7 +43,7 @@ Routes, in bytes:
 17. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970.
 18. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
 
-Read first: routes 10, 11 and 14; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15131 bytes). Acquire the rest when material.
+Read first: routes 10, 11 and 14; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15221 bytes). Acquire the rest when material.
 
 [Common lines](../README.md#material-manifold).
 

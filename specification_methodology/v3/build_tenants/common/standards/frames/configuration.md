@@ -49,7 +49,7 @@ Routes, in bytes:
 22. [REFERENCE_FRAME, Foundation to law](../REFERENCE_FRAME.md#foundation-to-law): 50429; family-table rows 7, 8, 9, 10, 11, 12, 14, 15, 16, 18, 19, 20, 21, 33, 34, 35 and 36 of 36.
 23. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970.
 
-Read first: routes 2, 7, 10, 11 and 17; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15131 bytes). Acquire the rest when material.
+Read first: routes 2, 7, 10, 11 and 17; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15221 bytes). Acquire the rest when material.
 
 [Common lines](../README.md#material-manifold).
 
