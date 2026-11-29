@@ -1,0 +1,34 @@
+test_calculus_basis_is_exact_jcs_acyclic_and_cross_carrier (test_axiomatic_calculus.AxiomaticCalculusTests.test_calculus_basis_is_exact_jcs_acyclic_and_cross_carrier) ... FAIL
+test_basis_requires_exact_jcs_uris_digests_and_manifest_membership (test_traversal_occurrence_profile.TraversalOccurrenceProfileTests.test_basis_requires_exact_jcs_uris_digests_and_manifest_membership) ... FAIL
+
+======================================================================
+FAIL: test_calculus_basis_is_exact_jcs_acyclic_and_cross_carrier (test_axiomatic_calculus.AxiomaticCalculusTests.test_calculus_basis_is_exact_jcs_acyclic_and_cross_carrier)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/manager-tests/rc5-v2/specification_methodology/v2/tests/test_axiomatic_calculus.py", line 1771, in test_calculus_basis_is_exact_jcs_acyclic_and_cross_carrier
+    ) = calculus_basis_fixture()
+        ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/manager-tests/rc5-v2/specification_methodology/v2/tests/test_axiomatic_calculus.py", line 880, in calculus_basis_fixture
+    raise AssertionError(
+        f"missing installed RC3 manifest: {derivation_manifest_path}"
+    )
+AssertionError: missing installed RC3 manifest: /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/home/tests/Library/Application Support/STDO/releases/v2.4.3-rc.3/manifest.json
+
+======================================================================
+FAIL: test_basis_requires_exact_jcs_uris_digests_and_manifest_membership (test_traversal_occurrence_profile.TraversalOccurrenceProfileTests.test_basis_requires_exact_jcs_uris_digests_and_manifest_membership)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/manager-tests/rc5-v2/specification_methodology/v2/tests/test_traversal_occurrence_profile.py", line 2313, in test_basis_requires_exact_jcs_uris_digests_and_manifest_membership
+    basis, basis_bytes, manifest_bytes, resolution, identity = basis_fixture()
+                                                               ~~~~~~~~~~~~~^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/manager-tests/rc5-v2/specification_methodology/v2/tests/test_traversal_occurrence_profile.py", line 1311, in basis_fixture
+    path: installed_standard_bytes(path) for path in PREDECESSOR_MEMBER_SHA256
+          ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/manager-tests/rc5-v2/specification_methodology/v2/tests/test_traversal_occurrence_profile.py", line 202, in installed_standard_bytes
+    raise AssertionError(f"missing installed RC3 member: {member_path}")
+AssertionError: missing installed RC3 member: /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/home/tests/Library/Application Support/STDO/releases/v2.4.3-rc.3/standards/IDENTITY_METHOD.md
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+FAILED (failures=2)

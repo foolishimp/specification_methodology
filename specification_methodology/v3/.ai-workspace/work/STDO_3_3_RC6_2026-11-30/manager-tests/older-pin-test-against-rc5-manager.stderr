@@ -1,0 +1,26 @@
+test_older_pin_keeps_its_release_block_and_writes_nothing (test_repository_dogfood.OlderPinBootstrapTests.test_older_pin_keeps_its_release_block_and_writes_nothing) ... FAIL
+
+======================================================================
+FAIL: test_older_pin_keeps_its_release_block_and_writes_nothing (test_repository_dogfood.OlderPinBootstrapTests.test_older_pin_keeps_its_release_block_and_writes_nothing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_repository_dogfood.py", line 339, in test_older_pin_keeps_its_release_block_and_writes_nothing
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        [target["action"] for target in plan["targets"]], ["unchanged", "unchanged"]
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: Lists differ: ['updated', 'updated'] != ['unchanged', 'unchanged']
+
+First differing element 0:
+'updated'
+'unchanged'
+
+- ['updated', 'updated']
++ ['unchanged', 'unchanged']
+
+----------------------------------------------------------------------
+Ran 1 test in 4.390s
+
+FAILED (failures=1)
