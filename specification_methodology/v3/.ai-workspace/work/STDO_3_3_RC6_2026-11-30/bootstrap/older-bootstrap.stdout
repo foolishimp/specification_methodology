@@ -1,0 +1,19 @@
+{
+  "block": {
+    "basis": "stdo://releases/v3.1.0-rc.3/",
+    "sha256": "3dfc0dcfae5c655e177d36c31eee25886c4e59d0514f54faf1925cf2384b2714",
+    "source": "basis-templates"
+  },
+  "definition": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/cases/bootstrap-older/stdo_default.json",
+  "dry_run": false,
+  "targets": [
+    {
+      "action": "unchanged",
+      "target": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/cases/bootstrap-older/AGENTS.md"
+    },
+    {
+      "action": "unchanged",
+      "target": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/cases/bootstrap-older/CLAUDE.md"
+    }
+  ]
+}

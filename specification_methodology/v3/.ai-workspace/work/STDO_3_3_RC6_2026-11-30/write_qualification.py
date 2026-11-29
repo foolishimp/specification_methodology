@@ -20,8 +20,9 @@ GROUPS = ['method', 'manager-tests', 'native-commands', 'manager', 'install-1', 
           'dispositions', 'measures']
 INTENDED_REFUSALS = {('cases', 'basis-check-wrong-digest'): 1, ('dispositions', 'derive-refuses-missing-judgment'): 2,
                      ('manager-tests', 'older-pin-test-against-rc5-manager'): 1}
-# No earlier attempt failed in this build.
-EARLIER_ATTEMPTS = {}
+EARLIER_ATTEMPTS = {('cases', 'setup-templates', 0):
+                    'failed: the rebuild had not recreated the target directory cases/new-project; superseded by the '
+                    'later row of the same name, whose output files replaced this one\'s'}
 NOT_QUALIFIED = [
     'Frame qualification under EVALUATION section 7: every declaration stands "not qualified in this form" in the '
     'frame index.',
