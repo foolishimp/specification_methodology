@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Tests for the final mode of cohort_record.py: it refuses without an explicit publication decision,
-and refuses any decision, plan, remote, disposition or qualification input that disagrees.
+and refuses any decision, plan, remote, disposition or qualification input that disagrees. It records
+the owner's acceptance of the dispositions, binds the decision by path and digest, requires the
+version-line selector in the ref plan, and takes the Product's commit role from the ref plan.
 
 Run: python3 -I -B releases/3.3.0-rc.3/tools/test_cohort_record.py
 """
@@ -21,7 +23,19 @@ spec.loader.exec_module(cr)
 
 COMMIT, TAG, SELECTOR = 'a' * 40, 'b' * 40, 'c' * 40
 NATIVE = {'native_commit': COMMIT, 'tag_object': TAG, 'tag': 'specification_methodology/v3.3.0-rc.3'}
+NATIVE_FULL = {**NATIVE, **{k: f'value of {k}' for k in cr.CUT_FIELDS if k not in NATIVE}}
 MANIFEST = 'd' * 64
+AWAITING = ('Writer comparison for independent assessment and Product-owner acceptance; each disposition is '
+            'proposed by the build; awaiting Product-owner acceptance; no acceptance is recorded')
+DISPOSITIONS_PATH, DECISION_PATH = 'records/PREDECESSOR_DISPOSITIONS.json', 'records/decision.json'
+
+
+def strings(value):
+    if isinstance(value, dict):
+        return [s for k, v in value.items() for s in [k] + strings(v)]
+    if isinstance(value, list):
+        return [s for v in value for s in strings(v)]
+    return [value] if isinstance(value, str) else []
 
 
 def raw(value):
@@ -41,10 +55,11 @@ class Final(unittest.TestCase):
             {'destination': 'refs/tags/specification_methodology/v3.3.0', 'object': SELECTOR, 'commit': COMMIT,
              'immutable': False, 'expected_remote': ''},
             {'destination': 'refs/heads/rc/specification_methodology/3.3.0', 'object': COMMIT, 'commit': COMMIT,
-             'immutable': False, 'expected_remote': ''}], 'protected_predecessor_refs': {}}
+             'immutable': False, 'expected_remote': ''}], 'protected_predecessor_refs': {},
+            'products': [{'namespace': 'specification_methodology', 'commit_role': 'native', 'commit': COMMIT}]}
         self.remote = {'kind': 'stdo.expected-remote-refs/1', 'fetched_at': 'test',
                        'refs': {r['destination']: r['expected_remote'] for r in self.plan['refs']}}
-        self.dispositions = {'kind': 'stdo.successor-dispositions/1', 'claims': [
+        self.dispositions = {'kind': 'stdo.successor-dispositions/1', 'standing': AWAITING, 'claims': [
             {'claim': 'C1', 'disposition': 'conserved', 'predecessor_sources': [{'sha256': 'e' * 64}]}]}
         self.qualification = {'kind': 'stdo.prepublication-qualified-subjects/1', 'status': cr.PASSED,
                               'native': COMMIT, 'qualified_files': []}
@@ -63,7 +78,8 @@ class Final(unittest.TestCase):
     def run_final(self, decision):
         return cr.final_contract(NATIVE, MANIFEST, self.plan, raw(self.plan), self.remote, raw(self.remote),
                                  self.dispositions, raw(self.dispositions), self.qualification,
-                                 raw(self.qualification), decision, raw(decision))
+                                 raw(self.qualification), decision, raw(decision), DISPOSITIONS_PATH,
+                                 DECISION_PATH)
 
     def refused(self, decision, words):
         with self.assertRaises(cr.Refusal) as caught:
@@ -87,7 +103,7 @@ class Final(unittest.TestCase):
     def test_decision_must_decide_and_accept(self):
         self.refused(self.decide(decision='hold'), 'does not decide to publish')
         self.refused(self.decide(decided_by=' '), 'names no deciding authority')
-        self.refused(self.decide(accepts_dispositions_sha256=None), 'does not accept this disposition record')
+        self.refused(self.decide(accepts_dispositions_sha256=None), 'decision does not accept')
         self.refused(self.decide(kind='other'), 'wrong kind')
 
     def test_qualification_must_have_passed(self):
@@ -115,6 +131,66 @@ class Final(unittest.TestCase):
     def test_dispositions_need_lawful_values(self):
         self.dispositions['claims'][0]['disposition'] = 'proposed'
         self.refused(self.decide(), 'no lawful disposition')
+
+    def test_acceptance_is_recorded_under_the_dispositions(self):
+        decision = self.decide()
+        got = self.run_final(decision)['successor_dispositions']
+        decided = {'path': str(Path(DECISION_PATH).resolve()), 'sha256': sha(raw(decision))}
+        self.assertEqual(got['acceptance'], {'decided_by': 'the owner', 'decision': decided,
+                                             'accepts_dispositions_sha256': sha(raw(self.dispositions))})
+        self.assertEqual(got['sha256'], sha(raw(self.dispositions)))
+        self.assertEqual(got['path'], str(Path(DISPOSITIONS_PATH).resolve()))
+        self.assertTrue(got['standing'].startswith('accepted by the publication decision of the owner, '
+                                                   + decided['path'] + ', SHA-256 ' + decided['sha256']))
+
+    def test_awaiting_standing_is_never_copied(self):
+        got = self.run_final(self.decide())
+        for text in strings(got):
+            for word in cr.AWAITING:
+                self.assertNotIn(word, text.lower())
+
+    def test_awaiting_record_needs_acceptance_of_that_record_by_digest(self):
+        self.refused(self.decide(accepts_dispositions_sha256='0' * 64), 'still awaits acceptance')
+        self.dispositions['standing'] = 'accepted by the Product owner'
+        self.refused(self.decide(accepts_dispositions_sha256='0' * 64), 'does not accept this disposition record')
+        reissued = self.run_final(self.decide())['successor_dispositions']
+        self.assertTrue(reissued['standing'].startswith('accepted by the publication decision of the owner'))
+
+    def test_decision_is_bound_by_path_and_digest(self):
+        decision = self.decide()
+        got = self.run_final(decision)['publication_contract']
+        self.assertEqual(got['decision'], {'path': str(Path(DECISION_PATH).resolve()), 'sha256': sha(raw(decision))})
+        self.assertEqual(got['decision_sha256'], sha(raw(decision)))
+
+    def test_plan_must_carry_the_version_line_selector(self):
+        plan = copy.deepcopy(self.plan)
+        self.assertEqual(cr.selector_ref(NATIVE), 'refs/tags/specification_methodology/v3.3.0')
+        self.plan['refs'] = [r for r in plan['refs'] if r['destination'] != cr.selector_ref(NATIVE)]
+        self.remote['refs'].pop(cr.selector_ref(NATIVE))
+        self.refused(self.decide(), 'omits the version-line selector refs/tags/specification_methodology/v3.3.0')
+        with self.assertRaises(cr.Refusal):
+            cr.check_plan(self.plan, NATIVE, False)
+        self.plan = copy.deepcopy(plan)
+        self.remote['refs'][cr.selector_ref(NATIVE)] = ''
+        self.plan['refs'][1]['object'] = COMMIT
+        self.refused(self.decide(), 'names no annotated selector object')
+        self.plan = copy.deepcopy(plan)
+        self.plan['refs'][1]['immutable'] = True
+        self.refused(self.decide(), 'mutable version-line selector')
+
+    def test_commit_role_comes_from_the_plan(self):
+        self.assertEqual(cr.plan_commit_role(self.plan, NATIVE, 'specification_methodology'), 'native')
+        for change in [{'products': []}, {'products': [{'namespace': 'specification_methodology', 'commit': COMMIT}]},
+                       {'products': [{'namespace': 'specification_methodology', 'commit_role': 'native',
+                                      'commit': 'f' * 40}]}]:
+            with self.subTest(change=change):
+                with self.assertRaises(cr.Refusal):
+                    cr.plan_commit_role({**self.plan, **change}, NATIVE, 'specification_methodology')
+
+    def test_final_record_names_the_cut_native_cut(self):
+        self.assertEqual(list(cr.cut_entry(NATIVE_FULL, True)), ['native_cut'])
+        self.assertEqual(list(cr.cut_entry(NATIVE_FULL, False)), ['native_local_cut'])
+        self.assertEqual(cr.cut_entry(NATIVE_FULL, True)['native_cut']['tag_object'], TAG)
 
     def test_cli_final_without_decision_refuses_and_writes_nothing(self):
         with tempfile.TemporaryDirectory() as scratch:

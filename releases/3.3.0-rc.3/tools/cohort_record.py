@@ -19,17 +19,32 @@ Two modes:
          given explicitly and agrees: the decision names the digest of each
          record it rests on, accepts the disposition record by digest, and the
          qualification record states a passed prepublication qualification.
+         It records that acceptance under the successor dispositions: who
+         decided, and the decision by path and digest. It refuses a
+         disposition record whose standing still says it awaits acceptance
+         unless the decision accepts that exact record by digest, and it never
+         copies such a standing into the asset.
          The final mode creates no ref, pushes nothing and reads no network.
+
+In both modes the ref plan must carry the version-line selector
+refs/tags/<project>/v<public version> (RELEASE section 3: an RC publication
+advances its selector), and the Product row's commit role is the one the ref
+plan names, not the label of the cohort inputs. The final record names the cut
+`native_cut`; the draft names it `native_local_cut`.
 
 A refusal prints `refused: <reason>` and exits 2 without writing.
 """
 from pathlib import Path
 import argparse, hashlib, json, subprocess, sys, zipfile
 VERSION = '3.3.0-rc.3'
+PUBLIC_VERSION = '3.3.0'
 DISTRIBUTION = '3.3.0rc3'
 DEFINITION = 'specification_methodology/v3/stdo_3.json'
 PASSED = 'qualified-for-declared-prepublication-claims'
 DISPOSITIONS = {'conserved', 'superseded', 'intentionally_removed', 'not_applicable'}
+AWAITING = ('awaiting', 'awaits', 'no acceptance is recorded')
+CUT_FIELDS = ['native_commit', 'native_tree', 'tag', 'tag_object', 'predecessor', 'source_commit', 'source_path',
+              'source_tree', 'subtree', 'subtree_tree', 'file_count', 'inventory_sha256', 'source_record_sha256']
 
 
 class Refusal(Exception):
@@ -73,6 +88,11 @@ def check_dispositions(value):
                     f'claim {c.get("claim")} names evidence without a digest')
 
 
+def selector_ref(native):
+    """The version-line selector of the cut's line, refs/tags/<project>/v<version> (RELEASE section 2)."""
+    return 'refs/tags/' + native['tag'].rsplit('/v', 1)[0] + '/v' + PUBLIC_VERSION
+
+
 def check_plan(plan, native, final):
     require(plan.get('kind') == 'stdo.atomic-ref-transaction/1' and plan.get('version') == VERSION,
             'ref plan has the wrong kind or version')
@@ -82,11 +102,19 @@ def check_plan(plan, native, final):
     require(len(set(destinations)) == len(destinations), 'ref plan repeats a destination')
     cut = 'refs/tags/' + native['tag']
     require(cut in destinations, 'ref plan omits the immutable cut tag')
+    selector = selector_ref(native)
+    require(selector in destinations, f'ref plan omits the version-line selector {selector}, which RELEASE '
+                                      f'section 3 requires: an RC publication advances its selector')
     for r in refs:
         require(r.get('commit') == native['native_commit'], f'{r["destination"]} does not target the native commit')
         if r['destination'] == cut:
             require(r.get('object') == native['tag_object'] and r.get('immutable') is True,
                     'the immutable cut tag differs from the local cut')
+        if r['destination'] == selector:
+            require(r.get('immutable') is False, f'{selector} is the mutable version-line selector, not immutable')
+            if final:
+                require(r.get('object') not in (native['native_commit'], native['tag_object']),
+                        f'{selector} names no annotated selector object of its own')
         if r.get('immutable'):
             require(r.get('expected_remote') == '', f'{r["destination"]} is immutable and must be bound absent')
         if final:
@@ -97,8 +125,41 @@ def check_plan(plan, native, final):
         require(not plan.get('open_questions'), 'ref plan still holds open questions')
 
 
+def plan_commit_role(plan, native, namespace):
+    """The commit role the ref plan gives the Product, or a Refusal."""
+    rows = [p for p in plan.get('products') or [] if p.get('namespace') == namespace]
+    require(len(rows) == 1, f'ref plan names no single product row for {namespace}')
+    require(rows[0].get('commit') == native['native_commit'], f'ref plan binds {namespace} to another commit')
+    role = rows[0].get('commit_role')
+    require(isinstance(role, str) and role.strip(), f'ref plan names no commit role for {namespace}')
+    return role
+
+
+def cut_entry(native, final):
+    """The cut binding: `native_cut` in the final record, `native_local_cut` in the draft."""
+    return {('native_cut' if final else 'native_local_cut'): {k: native[k] for k in CUT_FIELDS}}
+
+
+def accepted_dispositions(dispositions, dispositions_path, dispositions_raw, decision, decision_path, decision_raw):
+    """The successor-dispositions entry of the final record with the owner's acceptance, or a Refusal."""
+    digest = sha(dispositions_raw)
+    accepts = decision.get('accepts_dispositions_sha256') == digest
+    standing = dispositions.get('standing') or ''
+    if any(word in standing.lower() for word in AWAITING):
+        require(accepts, 'the disposition record still awaits acceptance, and the publication decision does not '
+                         'accept that exact record by digest')
+    require(accepts, 'the publication decision does not accept this disposition record')
+    decided = {'path': str(Path(decision_path).resolve()), 'sha256': sha(decision_raw)}
+    return {**record_ref(dispositions_path, dispositions_raw), 'claims': len(dispositions['claims']),
+            'standing': f'accepted by the publication decision of {decision["decided_by"]}, {decided["path"]}, '
+                        f'SHA-256 {decided["sha256"]}, which accepts this record by its digest; each disposition '
+                        f'was proposed by the build',
+            'acceptance': {'decided_by': decision['decided_by'], 'decision': decided,
+                           'accepts_dispositions_sha256': digest}}
+
+
 def final_contract(native, manifest_sha, plan, plan_raw, remote, remote_raw, dispositions, dispositions_raw,
-                   qualification, qualification_raw, decision, decision_raw):
+                   qualification, qualification_raw, decision, decision_raw, dispositions_path, decision_path):
     """The publication binding of the final record, or a Refusal. Every input is required."""
     check_plan(plan, native, True)
     require(remote.get('kind') == 'stdo.expected-remote-refs/1', 'expected remote refs have the wrong kind')
@@ -130,14 +191,16 @@ def final_contract(native, manifest_sha, plan, plan_raw, remote, remote_raw, dis
     for key, value in bound.items():
         require(decision.get(key) == value, f'the publication decision binds {key} {decision.get(key)!r}, '
                                             f'not {value!r}')
-    require(decision.get('accepts_dispositions_sha256') == sha(dispositions_raw),
-            'the publication decision does not accept this disposition record')
+    successor_dispositions = accepted_dispositions(dispositions, dispositions_path, dispositions_raw, decision,
+                                                   decision_path, decision_raw)
     graph = {k: plan[k] for k in ['refs', 'protected_predecessor_refs'] if k in plan}
-    return {'refs': plan['refs'], 'protected_predecessor_refs': plan.get('protected_predecessor_refs', {}),
+    return {'successor_dispositions': successor_dispositions,
+            'refs': plan['refs'], 'protected_predecessor_refs': plan.get('protected_predecessor_refs', {}),
             'ref_graph_sha256': sha(canonical(graph)),
             'ref_graph_hash_scope': 'Canonical JSON of refs and protected_predecessor_refs.',
             'expected_remote': {'fetched_at': remote.get('fetched_at'), 'sha256': sha(remote_raw)},
             'publication_contract': {'authority': decision['decided_by'], 'decision_sha256': sha(decision_raw),
+                                     'decision': successor_dispositions['acceptance']['decision'],
                                      'atomic_refs': len(plan['refs']), 'immutable_tags_create_only': True,
                                      'mutable_destinations_explicit_leases': True,
                                      'github_normal_release': bool(decision.get('github_normal_release')),
@@ -175,6 +238,7 @@ def build(args):
     native, _ = load(args.native, 'native record')
     source = native['source_commit']
     require(selection['version'] == native['version'] == VERSION, 'version differs')
+    require(selection['public_version'] == PUBLIC_VERSION, 'public version differs')
     require(git('show', source + f':releases/{VERSION}/COHORT_INPUTS.json') == selection_path.read_bytes(),
             'release selection differs from the frozen source')
 
@@ -216,8 +280,12 @@ def build(args):
                                                  and s['installed_manifest_sha256'] == manifest_sha
                                                  for s in installs['stores']), 'a private install does not verify')
 
+    plan, plan_raw = load(args.plan, 'ref plan')
+    check_plan(plan, native, final)
     basis = json.loads((root / DEFINITION).read_text())['constitution']['stdo']['basis']
-    products = [{**selection['products'][0], 'source_commit': source, 'subtree_tree': native['subtree_tree'],
+    product = selection['products'][0]
+    products = [{**product, 'commit_role': plan_commit_role(plan, native, product['namespace']),
+                 'source_commit': source, 'subtree_tree': native['subtree_tree'],
                  'definition': {**committed(DEFINITION), 'construction_basis': basis},
                  'distribution': {'asset': manifest_name, 'manifest_sha256': manifest_sha,
                                   'native_members': native['file_count']}}]
@@ -234,16 +302,11 @@ def build(args):
     check_dispositions(dispositions)
     qualification, qualification_raw = load(args.qualification, 'qualification record')
     require(qualification.get('native') == native['native_commit'], 'qualification binds another native commit')
-    plan, plan_raw = load(args.plan, 'ref plan')
-    check_plan(plan, native, final)
 
     value = {'kind': 'stdo.release-cohort/1', 'profile': selection['release_profile'], 'version': VERSION,
              'public_version': selection['public_version'], 'repository': selection['repository'],
              'native': release, 'native_manifest_sha256': manifest_sha,
-             'native_local_cut': {k: native[k] for k in ['native_commit', 'native_tree', 'tag', 'tag_object',
-                                                          'predecessor', 'source_commit', 'source_path',
-                                                          'source_tree', 'subtree', 'subtree_tree', 'file_count',
-                                                          'inventory_sha256', 'source_record_sha256']},
+             **cut_entry(native, final),
              'predecessor': {'version': selection['predecessor_cohort'], 'cut': selection['native_predecessor_cut'],
                              'native_commit': selection['native_predecessor'],
                              'version_line_selector': selection['native_predecessor_selector'],
@@ -271,7 +334,8 @@ def build(args):
         remote, remote_raw = load(args.expected_remote, 'expected remote refs')
         decision, decision_raw = load(args.decision, 'publication decision')
         binding = final_contract(native, manifest_sha, plan, plan_raw, remote, remote_raw, dispositions,
-                                 dispositions_raw, qualification, qualification_raw, decision, decision_raw)
+                                 dispositions_raw, qualification, qualification_raw, decision, decision_raw,
+                                 args.dispositions, args.decision)
         value['qualification']['prepublication'] = {**value['qualification']['prepublication'],
                                                     'record': qualification}
         value['qualification']['public_verification'] = ('Recorded separately after actual public acquisition '

@@ -50,7 +50,12 @@ fetched before the push, the successor disposition record, the
 prepublication qualification record and the Product owner's publication
 decision. It refuses without an explicit decision input, and refuses a
 decision that does not name the digest of each of those records, accept the
-disposition record by digest and decide to publish. It refuses a
+disposition record by digest and decide to publish. It records that
+acceptance under the successor dispositions, with who decided and the
+decision by path and digest, and never copies a standing that says the
+record awaits acceptance. It refuses a ref plan without the version-line
+selector, which RELEASE §3 requires with every RC publication, and takes the
+Product's commit role from the ref plan. It refuses a
 qualification record whose status is not
 `qualified-for-declared-prepublication-claims`. The build ran it only as a
 scratch dry run with a dummy decision; no final asset exists.
