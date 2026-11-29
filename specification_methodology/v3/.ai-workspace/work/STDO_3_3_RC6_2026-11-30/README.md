@@ -328,11 +328,13 @@ the template's block itself.
 - The worktree's commits freshen the modification time of object files in
   its object store that the clones of rc.2 to rc.5 share by hard link from
   their builds: pack files and some loose objects. Measured after the
-  records commit, the count and the check are in the follow-up commit that
-  records them. Each file found is checked read-only by
-  `check_untouched.py` in the scratch directory above: every pack's
-  trailing SHA-1 matches and every loose object hashes to its name. This
-  build's own clone takes `--no-hardlinks` and adds no shared file.
+  records commit `961d9af4d`, 40 files of rc.2 to rc.5 changed status since
+  02:25, when this package began (3 in rc.2, 6 in rc.3, 13 in rc.4, 18 in
+  rc.5), all under `repo.git/objects/`, and each is intact: every pack's
+  trailing SHA-1 matches and every loose object hashes to its name
+  (`check_untouched.py` in the scratch directory above, read-only). No
+  content changed. This build's own clone takes `--no-hardlinks` and adds
+  no shared file.
 
 ## Standing
 
