@@ -1,8 +1,8 @@
-# STDO 3.3.0-rc.3
+# STDO 3.3.0-rc.4
 
 This candidate cut belongs to public line **STDO 3.3.0**. Its immutable tag is
-`specification_methodology/v3.3.0-rc.3`; the logical cut is
-`stdo://releases/v3.3.0-rc.3/`. Its exact native predecessor is the immutable
+`specification_methodology/v3.3.0-rc.4`; the logical cut is
+`stdo://releases/v3.3.0-rc.4/`. Its exact native predecessor is the immutable
 cut `specification_methodology/v3.1.0-rc.3` (commit
 `b2e21ad0a2bab04e59afd5246b990da992417047`), which the version-line selector
 `specification_methodology/v3.1.0` names. Earlier releases remain immutable.
@@ -33,14 +33,45 @@ The standards' `README.md` has a new section,
 the rule for a frame whose selected context does not fit the actor's
 capacity: silent omission to fit is never a remedy, and the remedies are
 those of the common Over capacity line, which ACTIVATION §2, Construction
-steps, step 3, owns. It owns the three terms the declarations use: to adopt
-a frame, read first, and acquire when material. It states once, in
-[Common parts of every shipped declaration](../standards/README.md#common-parts-of-every-shipped-declaration),
-the lines that every declaration shares; each declaration points there. Its
-generated [frame index](../standards/README.md#frame-index) lists each
-declaration with its task, the size of its read-first set, its total size
-and its qualification standing. Every declaration is marked "not qualified
-in this form".
+steps, step 3, owns. It says what it is to adopt a frame: an actor's
+selection of a frame for one piece of work, which grants no authority and
+is not Product adoption. Its subsection
+[Common parts of every shipped declaration](../standards/README.md#common-parts-of-every-shipped-declaration)
+is the only part of the README an actor reads to adopt a frame. It gives
+the terms read first, acquire when material, routes, named rows and sizes;
+it states once the lines that every declaration shares, and each
+declaration points there; and it lists the 14 routes common to every frame,
+each with what its section decides. Its generated
+[frame index](../standards/README.md#frame-index) lists each declaration
+with its task, the size of its read-first set, its total size, the bytes to
+adopt it alone and its qualification standing, and states what adopting
+`candidate-evaluate` adds to `ticket-build` and the reverse. Every
+declaration is marked "not qualified in this form".
+
+## How an actor reads the method, since 3.1.0
+
+- A frame of 3.1.0 held the copied text of its sections, and an actor read
+  the frame. A frame of this cut is a page of routes. To adopt one, an actor
+  reads the README common parts once, then the frame's page and the routes
+  it marks to read first, and acquires each other route only when the task
+  makes it material. The manifest bounds each read-first set at 20,000
+  bytes and the bytes to adopt a frame alone at 43,000; the frame index
+  gives each frame's figures.
+- Item 4 of the bootstrap block in the setup templates
+  [`AGENTS_TEMPLATE.md`](../standards/templates/AGENTS_TEMPLATE.md) and
+  [`CLAUDE_TEMPLATE.md`](../standards/templates/CLAUDE_TEMPLATE.md), which a
+  Product's `AGENTS.md` and `CLAUDE.md` carry, now ends: "when your packet
+  names the frame to adopt on an exact basis its assigning authority
+  verified, adopt that frame instead of the entrypoint". In 3.1.0 every
+  actor loaded the entrypoint first. The README common parts say the same,
+  and that the actor still binds that basis; the skills `stdo-help` and
+  `stdo-work` and Getting Started name the same alternative.
+- Each frame names its own read-first set. `ticket-build` reads first the
+  default flow, recording before return, evaluation criteria and
+  non-closure conditions, test case authority, construction availability,
+  transition evidence, core values, the work result, ticket status and
+  lanes; `candidate-evaluate` reads first EVALUATION §2 to §4, RF-007, the
+  minimal evaluation result, recording before return and core values.
 
 ## Breaking change
 
@@ -67,7 +98,10 @@ carry over to its declaration.
   gains eight, from Qualified-reference guidance to Joined laws, and
   [ACTIVATION §4](../standards/ACTIVATION.md#4-totality-and-refinement) gains
   [Hard stops](../standards/ACTIVATION.md#hard-stops) and Reconfiguration.
-  No sentence of either member changes; a declaration routes to these
+  [SDLC_DEFAULTS](../standards/SDLC_DEFAULTS.md) gains two,
+  [Recording before return](../standards/SDLC_DEFAULTS.md#recording-before-return)
+  and [Resuming work](../standards/SDLC_DEFAULTS.md#resuming-work). No
+  sentence of these three members changes; a declaration routes to these
   parts.
 - [RELEASE §7](../standards/RELEASE.md#7-coordinated-release-matched-asset-cohorts)
   says that generated frame declarations route to their exact owners and
@@ -85,22 +119,27 @@ carry over to its declaration.
   sections and copy none; and its Product composition frame routes to
   PRODUCT_DEFINITION §9 and is a declaration, not automatic permission or
   semantic sufficiency.
+- The setup templates `AGENTS_TEMPLATE.md` and `CLAUDE_TEMPLATE.md` change
+  item 4 of their bootstrap block, as above.
 
 ## Changes to the plugin
 
-- The skills `stdo-help` and `stdo-work` tell an actor to adopt the entry
-  frame in the README's sense: read what it marks to read first, and
-  acquire each other route when the task makes it material. `stdo-help`
-  treats a complete basis that its Product owner has not accepted as a
-  draft: it returns the draft for ratification and names that decision and
-  its owner as the next step.
+- The skills `stdo-help` and `stdo-work` tell an actor to enter on the
+  entry frame, or on the frame its packet names on an exact basis its
+  assigning authority verified, and to adopt it in the README's sense: read
+  what it marks to read first, and acquire each other route when the task
+  makes it material. `stdo-help` treats a complete basis that its Product
+  owner has not accepted as a draft: it returns the draft for ratification
+  and names that decision and its owner as the next step.
 - `references/REFRESH.md` lists all 15 frames in its registry and says how
   to adopt a loaded declaration.
 - `references/PRODUCT_BASIS.md` step 5 verifies the selected definition with
   the compact source reader, `scripts/read_basis.py check`, and requires its
   `"status": "checked"`; the reader prints the verified identities and not
   the basis's member inventory. `references/GETTING_STARTED.md` section 1
-  gives the same command, before and after `stdo sync`.
+  gives the same command, before and after `stdo sync`, and its list of
+  what to resolve before acting names the frame a packet names beside the
+  entrypoint.
 - `references/COORDINATED_HANDOFF.md` states, with no version name, that a
   loaded skill cannot amend the method its Product selects.
 - `references/GETTING_STARTED.md` describes frames as declarations. Its New
@@ -138,53 +177,57 @@ them.
   distributes the native manifest, the manager assets and the cohort
   record.
 
-## Since 3.3.0-rc.2
+## Since 3.3.0-rc.3
 
-- The common Evidence line admits the artifacts, events, logs, tests and
-  observations of the subject and the declared inputs, the evidence basis
-  of EVALUATION §2; the owning sections of the exact basis belong to the
-  semantic basis and are not evidence.
-- The common Semantic authority line returns an authority the packet does
-  not name as `admission_refused(authority)` at admission or
-  `activation_refusal(authority)` at activation, naming that authority's
-  owner.
-- The common Evaluation authority line reads "the role permitted to
-  perform the evaluation, which the packet names under its existing grant".
-- The common construction line scopes the four claims to recursive and
-  repeated work.
-- Adopting several frames names RF-010's three conditions for composing
-  their internals.
-- The README's Reference frames opens with the over-capacity rule, by
-  pointer; GLOSSARY §17 gains the actor sense of adoption.
-- `product-composition` binds the assurance relations through Formal
-  representation and names the common assurance and reuse lines, so its
-  Invariants part points to the common lines.
-- PRODUCT_BASIS step 5 and GETTING_STARTED section 1 use the compact source
-  reader; the New Project template copy is owner-writable; the visual route
-  is qualified.
+- The 14 routes common to every frame are listed once in the common parts,
+  each with what its section decides: ACTIVATION Intake, Admission, §2 with
+  its Construction steps, Acquisition and Standalone scope, and Admission
+  and activation; REFERENCE_FRAME RF-005, RF-011 and RF-017;
+  PRODUCT_DEFINITION §2, §7 and §11; and EVALUATION Frame qualification. A
+  frame's routes are those its page lists and these. The common parts now
+  hold the terms adoption needs and are the only README part an actor
+  reads to adopt a frame.
+- `ticket-build` and `candidate-evaluate` name, beside each route, what its
+  section decides. `ticket-build` reads first the set listed above, in
+  place of ticket records, the separation of execution and verification
+  authority (UP-007) and ACTIVATION Admission, which it now acquires when
+  material; `candidate-evaluate` adds recording before return to its
+  read-first set.
+- The page limit of 700 words, or 1,300 with an orientation, is replaced
+  by the limit of 43,000 bytes to adopt a frame alone. The frame index
+  gains the column "Adopt alone" and the line on adopting `ticket-build`
+  and `candidate-evaluate` together.
+- SDLC_DEFAULTS gains the two subheadings named above.
+- Item 4 of the setup templates, the README common parts, the skills
+  `stdo-help` and `stdo-work` and Getting Started let an actor whose packet
+  names its frame on a verified basis adopt that frame instead of the entry
+  frame.
+- The entry frame's orientation links the common parts, not the whole
+  Reference frames section, for the senses of read first and acquire when
+  material.
 
 ## Size
 
 Markdown words of the cut's payload, counted with
 `find <root> -type f -name '*.md' -print0 | LC_ALL=C sort -z | xargs -0 cat | LC_ALL=C wc -w`:
 
-| Tree | 3.1.0, `b2e21ad0a` | 3.3.0-rc.3 |
+| Tree | 3.1.0, `b2e21ad0a` | 3.3.0-rc.4 |
 |---|---|---|
-| whole payload | 456,324 words, 77 files | 297,574 words, 79 files |
-| `standards/` | 438,528 words, 65 files | 278,183 words, 67 files |
-| `standards/frames/` | 173,168 words, 13 frames | 10,000 words, 15 frames |
+| whole payload | 456,324 words, 77 files | 297,522 words, 79 files |
+| `standards/` | 438,528 words, 65 files | 277,650 words, 67 files |
+| `standards/frames/` | 173,168 words, 13 frames | 8,995 words, 15 frames |
 
 ## Distribution
 
 The cut holds the standards, templates, default guidance, frame
 declarations, the [reading page](../standards/documentation/index.html) and
 the workflow plugin `plugins/spec` with its five skills. The release ships
-five assets: the native manifest `stdo-v3.3.0-rc.3-manifest.json`, the
-manager wheel `stdo_toolchain-3.3.0rc3-py3-none-any.whl`, its constraints
-`stdo-manager-constraints-v3.3.0-rc.3-python313.txt`, its offline runtime
-`stdo-manager-runtime-v3.3.0-rc.3-macos-arm64-cp313.zip`, and the cohort
-record `cohort-release-v3.3.0-rc.3.json`. The manager behaves as in 3.1.0
-under its own version, 3.3.0rc3; its third-party wheels and constraints are
+five assets: the native manifest `stdo-v3.3.0-rc.4-manifest.json`, the
+manager wheel `stdo_toolchain-3.3.0rc4-py3-none-any.whl`, its constraints
+`stdo-manager-constraints-v3.3.0-rc.4-python313.txt`, its offline runtime
+`stdo-manager-runtime-v3.3.0-rc.4-macos-arm64-cp313.zip`, and the cohort
+record `cohort-release-v3.3.0-rc.4.json`. The manager behaves as in 3.1.0
+under its own version, 3.3.0rc4; its third-party wheels and constraints are
 those of 3.1.0.
 
 No Product archive ships. No Purpose Context index binds this cut's native
