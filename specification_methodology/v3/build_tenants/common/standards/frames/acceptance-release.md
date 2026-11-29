@@ -1,6 +1,6 @@
 # Frame: acceptance-release
 
-Form: [REFERENCE_FRAME, Minimal frame declaration](../REFERENCE_FRAME.md#minimal-frame-declaration). Each linked section decides. Terms and common parts: [README, Reference frames](../README.md#reference-frames).
+Form: [REFERENCE_FRAME, Minimal frame declaration](../REFERENCE_FRAME.md#minimal-frame-declaration). Each linked section decides. Terms and common parts: [README, Common parts of every shipped declaration](../README.md#common-parts-of-every-shipped-declaration).
 
 ## Evaluation Family
 
@@ -38,13 +38,12 @@ Routes, in bytes:
 11. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 20121; family-table rows 5, 6 and 13 of 13.
 12. [RELEASE, Foundation to law: release and successor conservation](../RELEASE.md#foundation-to-law-release-and-successor-conservation): 22398; family-table rows 7, 11 and 12 of 12.
 13. [TICKETS, Foundation to law: work carriers](../TICKETS.md#foundation-to-law-work-carriers): 21491; family-table rows 2, 8 and 9 of 11.
-14. [ACTIVATION, Admission](../ACTIVATION.md#admission): 2354.
-15. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3569.
-16. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970.
-17. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5189.
-18. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
+14. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3569.
+15. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970.
+16. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5189.
+17. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
 
-Read first: routes 1, 2, 3 and 5; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (13356 bytes). Acquire the rest when material.
+Read first: routes 1, 2, 3 and 5; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15131 bytes). Acquire the rest when material.
 
 [Common lines](../README.md#material-manifold).
 

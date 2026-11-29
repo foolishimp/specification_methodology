@@ -1,6 +1,6 @@
 # Frame: rf-task-a
 
-Form: [REFERENCE_FRAME, Minimal frame declaration](../REFERENCE_FRAME.md#minimal-frame-declaration). Each linked section decides. Terms and common parts: [README, Reference frames](../README.md#reference-frames).
+Form: [REFERENCE_FRAME, Minimal frame declaration](../REFERENCE_FRAME.md#minimal-frame-declaration). Each linked section decides. Terms and common parts: [README, Common parts of every shipped declaration](../README.md#common-parts-of-every-shipped-declaration).
 
 ## Evaluation Family
 
@@ -49,10 +49,9 @@ Routes, in bytes:
 22. [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 30852; family-table rows 5 and 6 of 17.
 23. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 20121; family-table rows 5, 6 and 8 of 13.
 24. [REFERENCE_FRAME, Foundation to law](../REFERENCE_FRAME.md#foundation-to-law): 50429; family-table rows 6, 7, 8, 9, 10, 11, 12, 14, 16, 17, 18, 19, 20, 21, 22, 23, 26, 33, 34, 35 and 36 of 36.
-25. [ACTIVATION, Admission](../ACTIVATION.md#admission): 2354.
-26. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970.
+25. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970.
 
-Read first: routes 7, 14, 15, 16, 17 and 20; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (13356 bytes). Acquire the rest when material.
+Read first: routes 7, 14, 15, 16, 17 and 20; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15131 bytes). Acquire the rest when material.
 
 [Common lines](../README.md#material-manifold).
 

@@ -1,6 +1,6 @@
 # Frame: eb-task-d
 
-Form: [REFERENCE_FRAME, Minimal frame declaration](../REFERENCE_FRAME.md#minimal-frame-declaration). Each linked section decides. Terms and common parts: [README, Reference frames](../README.md#reference-frames).
+Form: [REFERENCE_FRAME, Minimal frame declaration](../REFERENCE_FRAME.md#minimal-frame-declaration). Each linked section decides. Terms and common parts: [README, Common parts of every shipped declaration](../README.md#common-parts-of-every-shipped-declaration).
 
 ## Evaluation Family
 
@@ -48,12 +48,11 @@ Routes, in bytes:
 21. [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 30852; family-table rows 5, 6, 7, 8, 9, 10, 11, 12 and 15 of 17.
 22. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 20121; family-table rows 5 and 6 of 13.
 23. [EXECUTIVE_BASELINE, Foundation to law](../EXECUTIVE_BASELINE.md#foundation-to-law): 39029; family-table rows 1, 4, 5, 6, 7, 10, 11, 12, 13, 14, 16 and 18 of 19.
-24. [ACTIVATION, Admission](../ACTIVATION.md#admission): 2354.
-25. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3569.
-26. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970.
-27. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
+24. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3569.
+25. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970.
+26. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
 
-Read first: routes 3, 4, 6, 9 and 12; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (13356 bytes). Acquire the rest when material.
+Read first: routes 3, 4, 6, 9 and 12; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15131 bytes). Acquire the rest when material.
 
 [Common lines](../README.md#material-manifold).
 

@@ -84,6 +84,8 @@ judgment remains unresolved unless a measured excess falsifies it. Where no
 capacity is declared, no measurement gate is added. Source:
 [ACTIVATION §2](ACTIVATION.md#2-context-construction-under-an-envelope).
 
+### Recording before return
+
 Before return, a permitted Writer records the closed result, step-produced
 facts needed later, evidence, unresolved work, original owner rulings and the
 next authorized action or owner re-entry in the existing named durable
@@ -94,6 +96,8 @@ mutation in that role. Sources:
 [ACTIVATION admission](ACTIVATION.md#admission),
 [closed results](ACTIVATION.md#7-closed-result-and-reuse),
 [TICKETS continuity](TICKETS.md#recorded-judgment-and-owner-ruling-continuity).
+
+### Resuming work
 
 Resume from current material state, correct a contrary retained account,
 check exact applicability and invalidators, and reopen only affected support.

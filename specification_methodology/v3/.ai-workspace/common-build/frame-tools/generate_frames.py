@@ -160,9 +160,9 @@ Read-first limit. A manifest limit of the form READ_FIRST_LIMIT records the
 largest read-first set in bytes; `read_first_limit` reads it and
 check_frames.py fails a declaration above it.
 
-Word limit. A manifest limit of the form WORD_LIMIT records the most words
-(whitespace-separated tokens) of a page, and of a page with an orientation;
-`word_limit` reads it and check_frames.py fails a page above it.
+Adoption limit. A manifest limit of the form ADOPT_LIMIT records the most
+bytes that adopting one declaration alone reads, its `adopt_alone_bytes`;
+`adopt_limit` reads it and check_frames.py fails a declaration above it.
 
 `--check` reports, for each frame that would change, whether a section it
 links changed (`section-drift`) or only a member's digest changed while
@@ -218,7 +218,8 @@ HEADINGS = dict(PARTS)
 BULLET_PARTS = ('authorities', 'evidence')
 NONE_DECLARED = 'None declared.'
 READ_FIRST_LIMIT = re.compile(r'^A read-first set holds at most (\d+) bytes\.')
-WORD_LIMIT = re.compile(r'^A declaration holds at most (\d+) words, and one with an orientation at most (\d+)\.')
+ADOPT_LIMIT = re.compile(r'^Adopting a declaration alone reads at most (\d+) bytes: the common parts, its page '
+                         r'and its read-first set\.')
 POINTER = '[Common lines](../README.md#{anchor}).'
 
 # Ported verbatim from Codex qualification/C3/refresh_views.py:12-18 at 31f28f9.
@@ -778,17 +779,12 @@ def read_first_limit(limits):
     return found[0] if found else None
 
 
-def word_limit(limits):
-    """(words per page, words per page with an orientation) that the manifest's limits record, or None."""
-    found = [(int(m[1]), int(m[2])) for m in (WORD_LIMIT.match(x) for x in limits if isinstance(x, str)) if m]
+def adopt_limit(limits):
+    """The most bytes that adopting one declaration alone may read, as the manifest's limits record, or None."""
+    found = [int(m[1]) for m in (ADOPT_LIMIT.match(x) for x in limits if isinstance(x, str)) if m]
     if len(found) > 1:
-        raise Refusal(INPUTS_RELATIVE.as_posix(), None, 'the limits record more than one word limit')
+        raise Refusal(INPUTS_RELATIVE.as_posix(), None, 'the limits record more than one adoption limit')
     return found[0] if found else None
-
-
-def words(data: bytes) -> int:
-    """Whitespace-separated tokens, as `wc -w` counts them."""
-    return len(data.split())
 
 
 def plain(text: str) -> str:
@@ -961,7 +957,7 @@ def build_frames(root: Path, inputs_path: Path, overrides: dict):
     common = index.get('common', {})
     check_common(inputs_path, common)
     read_first_limit(index.get('limits', []))
-    word_limit(index.get('limits', []))
+    adopt_limit(index.get('limits', []))
     preamble = index.get('preamble')
     if preamble is not None and (not isinstance(preamble, str) or not preamble.strip() or '\n' in preamble):
         raise Refusal(str(inputs_path), None, 'preamble must be one line of text')

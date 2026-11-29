@@ -7,7 +7,7 @@ family-table rows and zero-row routes, binds, parts and part links, the
 orientation, the common parts written once into the README with a pointer
 per part, the common routes written once and resolved with each frame's own,
 route variables, the bytes to adopt a frame alone and a pair of frames, the
-README frame index, route labels, word limits, the check over
+README frame index, route labels, the adoption limit, the check over
 declarations, and the link check over the release tree.
 
 Run from the v3 source root:
@@ -88,11 +88,6 @@ def sha256(data: bytes) -> str:
 
 def member(text: str, name='standards/X.md'):
     return gf.Member(name, text.encode('utf-8'))
-
-
-def words(data: bytes) -> int:
-    """`wc -w`: whitespace-separated tokens."""
-    return len(data.split())
 
 
 def codex_extent(text: str, anchor: str) -> str:
@@ -690,7 +685,7 @@ NEW_FRAMES = ('ticket-build', 'candidate-evaluate')
 
 
 class TenantFrames(unittest.TestCase):
-    """The shipped declarations: every frame present, routes as links, the entry frame's form, word limits."""
+    """The shipped declarations: every frame present, routes as links, the entry frame's form, the adoption limit."""
 
     @classmethod
     def setUpClass(cls):
@@ -815,12 +810,15 @@ class TenantFrames(unittest.TestCase):
             with self.subTest(frame=entry['id']):
                 self.assertIsNone(re.search(rb'[0-9a-f]{64}', self.outputs[TENANT / entry['path']]))
 
-    def test_word_limits(self):
-        self.assertEqual(gf.word_limit(self.manifest['limits']), (700, 1300))
+    def test_adoption_limit(self):
+        most = gf.adopt_limit(self.manifest['limits'])
+        self.assertEqual(most, 43000)
         for entry in self.manifest['frames']:
             with self.subTest(frame=entry['id']):
-                limit = 1300 if entry.get('orientation') else 700
-                self.assertLessEqual(words(self.outputs[TENANT / entry['path']]), limit)
+                page = self.outputs[TENANT / entry['path']]
+                alone = self.manifest['common_bytes'] + len(page) + entry['size']['read_first_bytes']
+                self.assertEqual(entry['size']['adopt_alone_bytes'], alone)
+                self.assertLessEqual(alone, most)
 
     def test_common_parts_once_with_pointers(self):
         common = self.manifest['common']
@@ -1214,7 +1212,7 @@ class FrameIndex(unittest.TestCase):
     def test_tenant_index_lists_every_frame(self):
         manifest = json.loads((TENANT / gf.INPUTS_RELATIVE).read_bytes())
         data = (TENANT / gf.README_RELATIVE).read_bytes()
-        self.assertEqual(gf.with_index(data, manifest['frames']), data)
+        self.assertEqual(gf.with_index(data, manifest['frames'], manifest['adoption_pairs']), data)
         rows = [line for line in data.decode().splitlines() if line.startswith('| [') and '(frames/' in line]
         self.assertEqual([re.match(r'\| \[([^\]]+)\]', r)[1] for r in rows], [f['id'] for f in manifest['frames']])
         self.assertEqual(len(rows), len(TENANT_FRAMES))
@@ -1462,7 +1460,8 @@ class Parts(unittest.TestCase):
 
 class CheckCommon(unittest.TestCase):
     """check_frames.py fails when the README common parts drift from the manifest, a page repeats a common
-    line or lacks its pointer, a page says "adopting Product", or a page exceeds the word limit."""
+    line or lacks its pointer, a page says "adopting Product", or adopting a page alone exceeds the adoption
+    limit."""
 
     def setUp(self):
         self.tree = Parts.build(Parts(), Parts.fr(Parts()))
@@ -1519,18 +1518,22 @@ class CheckCommon(unittest.TestCase):
         failures = self.rewrite_page(lambda t: t.replace('the subject, by identity', 'the scale the adopting Product binds'))
         self.assertTrue(any('"adopting Product" uses the Product-adoption sense' in f for f in failures), failures)
 
-    def test_word_limit(self):
+    def test_adoption_limit(self):
+        limit = 'Adopting a declaration alone reads at most {} bytes: the common parts, its page and its read-first set.'
         m = json.loads(self.tree.inputs.read_text())
-        m['limits'] = ['A declaration holds at most 10 words, and one with an orientation at most 20.']
+        alone = m['frames'][0]['size']['adopt_alone_bytes']
+        m['limits'] = [limit.format(alone - 1)]
         self.tree.inputs.write_text(json.dumps(m, indent=2) + '\n')
         failures = self.tree.check()
-        words_now = words(self.page.read_bytes())
-        self.assertTrue(any(f'f: page of {words_now} words exceeds the limit of 10' in f for f in failures), failures)
-        self.assertEqual(gf.word_limit(['x', 'A declaration holds at most 700 words, and one with an orientation '
-                                             'at most 1300.']), (700, 1300))
-        self.assertIsNone(gf.word_limit(['x']))
+        self.assertTrue(any(f'f: adopting it alone reads {alone} bytes, above the limit of {alone - 1}' in f
+                            for f in failures), failures)
+        m['limits'] = [limit.format(alone)]
+        self.tree.inputs.write_text(json.dumps(m, indent=2) + '\n')
+        self.assertFalse(any('above the limit' in f for f in self.tree.check()))
+        self.assertEqual(gf.adopt_limit(['x', limit.format(43000)]), 43000)
+        self.assertIsNone(gf.adopt_limit(['x']))
         with self.assertRaises(gf.Refusal):
-            gf.word_limit(['A declaration holds at most 1 words, and one with an orientation at most 2.'] * 2)
+            gf.adopt_limit([limit.format(1)] * 2)
 
     def test_uncarried_part_link_in_the_manifest(self):
         m = json.loads(self.tree.inputs.read_text())

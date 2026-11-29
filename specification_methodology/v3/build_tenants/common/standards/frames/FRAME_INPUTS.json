@@ -8,9 +8,9 @@
     "A frame returning a result binds FOUNDATIONS Results and the applicable assurance relations. A task deciding reuse also binds Change impact and evidence reuse. The reconstruction task binds EVALUATION Conformance of realisations.",
     "A family-table route names the rows that cite a section the frame routes to. The other rows stay in the owning section, and naming rows changes no governing owner.",
     "A read-first set holds at most 20000 bytes.",
-    "A declaration holds at most 700 words, and one with an orientation at most 1300."
+    "Adopting a declaration alone reads at most 43000 bytes: the common parts, its page and its read-first set."
   ],
-  "preamble": "Form: [REFERENCE_FRAME, Minimal frame declaration](../REFERENCE_FRAME.md#minimal-frame-declaration). Each linked section decides. Terms and common parts: [README, Reference frames](../README.md#reference-frames).",
+  "preamble": "Form: [REFERENCE_FRAME, Minimal frame declaration](../REFERENCE_FRAME.md#minimal-frame-declaration). Each linked section decides. Terms and common parts: [README, Common parts of every shipped declaration](../README.md#common-parts-of-every-shipped-declaration).",
   "preamble_links": [
     {
       "owner": "standards/REFERENCE_FRAME.md",
@@ -20,9 +20,9 @@
     },
     {
       "owner": "standards/README.md",
-      "anchor": "reference-frames",
-      "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
-      "section_sha256": "2a20bfda75e91a75c685b1f0582fa9276a02f4c9f0e80018d0c360c9f48c0f24"
+      "anchor": "common-parts-of-every-shipped-declaration",
+      "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
+      "section_sha256": "9eb4b9a5723c4b02b87259f9f0b9cfd962cc946aea6cd9f2730e2dc295c1ed13"
     }
   ],
   "common": {
@@ -49,7 +49,7 @@
     "material_manifold": [
       {
         "key": "senses",
-        "text": "Read first, acquire when material and named rows have the senses that [Reference frames](#reference-frames) gives them."
+        "text": "Read first, acquire when material and named rows have the senses that [Terms](#terms) gives them."
       }
     ],
     "coordinates": [
@@ -115,7 +115,7 @@
     "envelope": [
       {
         "key": "sizes",
-        "text": "Sizes: a declaration states its sizes in the sense that [Reference frames](#reference-frames) gives them; they aid selection and do not settle fit."
+        "text": "Sizes: a declaration states its sizes in the sense that [Terms](#terms) gives them; they aid selection and do not settle fit."
       },
       {
         "key": "fit",
@@ -149,7 +149,7 @@
       }
     ]
   },
-  "common_bytes": 13356,
+  "common_bytes": 15131,
   "common_links": [
     {
       "owner": "standards/FOUNDATIONS.md",
@@ -183,9 +183,9 @@
     },
     {
       "owner": "standards/README.md",
-      "anchor": "reference-frames",
-      "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
-      "section_sha256": "2a20bfda75e91a75c685b1f0582fa9276a02f4c9f0e80018d0c360c9f48c0f24"
+      "anchor": "terms",
+      "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
+      "section_sha256": "fe068631b9b4fe37835fb071e0d07435a925d043b35f05cab9145107c28561b9"
     },
     {
       "owner": "standards/REFERENCE_FRAME.md",
@@ -314,6 +314,15 @@
     },
     {
       "owner": "standards/ACTIVATION.md",
+      "anchor": "admission",
+      "acquire": "when_material",
+      "variable": "whether work may start, and where its results are recorded",
+      "owner_sha256": "a02c7ea4f1cc8da6ebab232b82e8e00a4dfc21be05247955508f333a11e334e8",
+      "section_sha256": "e85c6fdddd14033688ae2b8285bf4736c055b62ed6d8e5010d69badfec72948b",
+      "bytes": 2354
+    },
+    {
+      "owner": "standards/ACTIVATION.md",
       "anchor": "2-context-construction-under-an-envelope",
       "acquire": "when_material",
       "variable": "which material enters the step's context",
@@ -421,12 +430,22 @@
       "bytes": 3006
     }
   ],
+  "adoption_pairs": [
+    {
+      "first": "ticket-build",
+      "second": "candidate-evaluate",
+      "first_alone": 42754,
+      "second_alone": 40154,
+      "second_after_first": 20886,
+      "first_after_second": 23486
+    }
+  ],
   "frames": [
     {
       "id": "bootstrap",
       "path": "standards/frames/bootstrap.md",
-      "bytes": 11659,
-      "sha256": "c81f7e2a5dc25a4695055f24ffef99f98f5efbbf5c74cc0ca60e34eee6a87b99",
+      "bytes": 11630,
+      "sha256": "21ffba4a6ce1d9ea74593ffda87296894c837b6ccf8784bda7921ad1fe4a7eb3",
       "task": "For an actor entering this method on a task not yet specified: which exact basis and which one product definition govern the next step; which smallest lawful carrier holds the work once it enters execution; whether an admitted contract activates the step; and which owning sections decide the task and any resumption.",
       "qualification_task": "Enter this method for a task not yet specified: say what the method is, bind the exact basis and the one applicable product definition, identify the smallest lawful work carrier when entering execution, say how a reference frame is activated and what the step may and may not do before its contract is admitted, give the core result values, and acquire the deciding owner sections for the task and any resumption.",
       "scope": "The owning sections for the method's canonical statement; the product lineage objects; the product definition's required relations, recursive discovery and the one constitutional surface with its staleness binding; the authority kinds, frame tuple and activation packet; ticket records and carrier selection; the step's intake and admission; context construction with size measurement, acquisition, activation and evaluation; and the core result algebra. Resumption and continuity bind their owners below for acquisition when material.",
@@ -490,8 +509,8 @@
         {
           "owner": "standards/README.md",
           "anchor": "reference-frames",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
-          "section_sha256": "2a20bfda75e91a75c685b1f0582fa9276a02f4c9f0e80018d0c360c9f48c0f24"
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
+          "section_sha256": "52f7bfa72b030b9f9966fb371ce9814977e66ee94497cf30e6b75d701315db2e"
         },
         {
           "owner": "standards/EXECUTIVE_BASELINE.md",
@@ -520,8 +539,8 @@
         {
           "owner": "standards/README.md",
           "anchor": "frame-index",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
-          "section_sha256": "3a4ab3d0db24f16252c2d121be9975026849fda7e59da7a617d6f21b7fdcd34b"
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
+          "section_sha256": "7cb8642d6a9eeb8020105b505feb483ac89b7c4e9135abf52d2f4a81fa697395"
         },
         {
           "owner": "standards/ACTIVATION.md",
@@ -544,81 +563,81 @@
         {
           "owner": "standards/README.md",
           "anchor": "evaluation-family",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "0387b87ad0a5fa8a2720d3c35262d9f05ff7f1976edeb1d8bd12f2777f2e2c35"
         },
         {
           "owner": "standards/README.md",
           "anchor": "subject-and-basis",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "ed446df5df44ef4b27edbb9b3351e7501b7ceb9d5992b6d591a7b985f115d793"
         },
         {
           "owner": "standards/README.md",
           "anchor": "material-manifold",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
-          "section_sha256": "2e9cdba0e9e672f99c42749f0bcbd5f3aa037c6eef5ec0410b6ebcf8c8567644"
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
+          "section_sha256": "f5565bf330805d18cec511f0819b28f74b75385419b02cae943e874c9c7cdb97"
         },
         {
           "owner": "standards/README.md",
           "anchor": "coordinates-and-equality",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "10932d552cdce54859964728077fa23cfc73b6762149fa2e204406b735df87ab"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invariants",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "97cc1e26b30a026e57f6e1465dca474e3be8cc7f47b87df572677632734d1406"
         },
         {
           "owner": "standards/README.md",
           "anchor": "authorities",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "3cede58568cce2723bf6202074acbe4928fe9a35e765fb4ac734116d5d490d30"
         },
         {
           "owner": "standards/README.md",
           "anchor": "evidence",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "3608afa874a059fb0ed08e3e3bc6b54cbfcdf43ac8a359813bdda6824a06b766"
         },
         {
           "owner": "standards/README.md",
           "anchor": "capability-envelope",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
-          "section_sha256": "2051297cf15957f286d7a36d6a2be821a1077bf85d96778a8479b2a54ccf6e77"
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
+          "section_sha256": "05f5b7db5d057401fea784f07930f1f88045038dbec4f5abe3977c6f26a9ac0f"
         },
         {
           "owner": "standards/README.md",
           "anchor": "boundary-and-exclusions",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "f8fd6ca741cfc6e9699ae8e57a1bb4d2fd99a5eea252583fe1f5b560e2aae1d1"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invalidation-and-recharting",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "f3082e98c17e1bebc3a6962e0abb8e5d0c7ff1fba5defd589a3a2556e05e0272"
         },
         {
           "owner": "standards/README.md",
           "anchor": "qualification",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "c684f863223374a41849c23db1e7609ad2c4dd5813e26e110a5cbbdcb2650d6e"
         },
         {
           "owner": "standards/README.md",
           "anchor": "common-parts-of-every-shipped-declaration",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
-          "section_sha256": "b42006206e6592bbf78e77608937203fde7167879776940c9d7075b6b6c6f1ee"
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
+          "section_sha256": "9eb4b9a5723c4b02b87259f9f0b9cfd962cc946aea6cd9f2730e2dc295c1ed13"
         }
       ],
       "size": {
         "routes_bytes": 267747,
         "read_first_bytes": 0,
         "binds_outside_routes_bytes": 29994,
-        "adopt_alone_bytes": 25015
+        "adopt_alone_bytes": 26761
       },
       "result": {
         "text": "the exact basis and the one applicable product definition bound for the next step, or the refusal that stops entry; the carrier that holds the work; whether the step is activated under an admitted contract, or `admission_refused` with its cause; and the owning sections to acquire for the task and any resumption",
@@ -762,14 +781,6 @@
           "owner_sha256": "d101dd6a6197cd65394e8b96f6dd4f77d649a9806dcf39dd4c4c9b29f4eb5709",
           "section_sha256": "4c7d1b12ae2b558ebcdb523f01e2cd8589c2550557f13b0266de7a91aa05597c",
           "bytes": 5201
-        },
-        {
-          "owner": "standards/ACTIVATION.md",
-          "anchor": "admission",
-          "acquire": "when_material",
-          "owner_sha256": "a02c7ea4f1cc8da6ebab232b82e8e00a4dfc21be05247955508f333a11e334e8",
-          "section_sha256": "e85c6fdddd14033688ae2b8285bf4736c055b62ed6d8e5010d69badfec72948b",
-          "bytes": 2354
         },
         {
           "owner": "standards/ACTIVATION.md",
@@ -923,10 +934,10 @@
     {
       "id": "ticket-build",
       "path": "standards/frames/ticket-build.md",
-      "bytes": 6435,
-      "sha256": "18e8411c211ab17c8c5132cc6d1f4d140f6f7c45e658a070b7c9bf58d8a6fcd6",
+      "bytes": 8396,
+      "sha256": "b69374de2415fb561a0a3cea6659147154a20fdc92ce3bfec4c4f9d7ac0f427c",
       "task": "For one admitted ticket: whether the change built under its contract meets each evaluation criterion on the exact basis, and which construction-availability value the work result returns.",
-      "scope": "The owning sections for the default flow, ticket records, status, admission, criteria and test authority, construction availability, work state, independent assessment, reuse and the work result.",
+      "scope": "The owning sections for the default flow, recording before return, criteria and test authority, construction availability, transition evidence, the work result, ticket status and lanes, work state, independent assessment and reuse.",
       "qualification": "not qualified in this form",
       "inputs": [
         "the ticket, by identity",
@@ -1007,90 +1018,114 @@
         {
           "owner": "standards/README.md",
           "anchor": "evaluation-family",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "0387b87ad0a5fa8a2720d3c35262d9f05ff7f1976edeb1d8bd12f2777f2e2c35"
         },
         {
           "owner": "standards/README.md",
           "anchor": "subject-and-basis",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "ed446df5df44ef4b27edbb9b3351e7501b7ceb9d5992b6d591a7b985f115d793"
         },
         {
           "owner": "standards/README.md",
           "anchor": "material-manifold",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
-          "section_sha256": "2e9cdba0e9e672f99c42749f0bcbd5f3aa037c6eef5ec0410b6ebcf8c8567644"
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
+          "section_sha256": "f5565bf330805d18cec511f0819b28f74b75385419b02cae943e874c9c7cdb97"
         },
         {
           "owner": "standards/README.md",
           "anchor": "coordinates-and-equality",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "10932d552cdce54859964728077fa23cfc73b6762149fa2e204406b735df87ab"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invariants",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "97cc1e26b30a026e57f6e1465dca474e3be8cc7f47b87df572677632734d1406"
         },
         {
           "owner": "standards/README.md",
           "anchor": "authorities",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "3cede58568cce2723bf6202074acbe4928fe9a35e765fb4ac734116d5d490d30"
         },
         {
           "owner": "standards/README.md",
           "anchor": "evidence",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "3608afa874a059fb0ed08e3e3bc6b54cbfcdf43ac8a359813bdda6824a06b766"
         },
         {
           "owner": "standards/README.md",
           "anchor": "capability-envelope",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
-          "section_sha256": "2051297cf15957f286d7a36d6a2be821a1077bf85d96778a8479b2a54ccf6e77"
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
+          "section_sha256": "05f5b7db5d057401fea784f07930f1f88045038dbec4f5abe3977c6f26a9ac0f"
         },
         {
           "owner": "standards/README.md",
           "anchor": "boundary-and-exclusions",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "f8fd6ca741cfc6e9699ae8e57a1bb4d2fd99a5eea252583fe1f5b560e2aae1d1"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invalidation-and-recharting",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "f3082e98c17e1bebc3a6962e0abb8e5d0c7ff1fba5defd589a3a2556e05e0272"
         },
         {
           "owner": "standards/README.md",
           "anchor": "qualification",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "c684f863223374a41849c23db1e7609ad2c4dd5813e26e110a5cbbdcb2650d6e"
         },
         {
           "owner": "standards/README.md",
           "anchor": "common-parts-of-every-shipped-declaration",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
-          "section_sha256": "b42006206e6592bbf78e77608937203fde7167879776940c9d7075b6b6c6f1ee"
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
+          "section_sha256": "9eb4b9a5723c4b02b87259f9f0b9cfd962cc946aea6cd9f2730e2dc295c1ed13"
         }
       ],
       "size": {
-        "routes_bytes": 157890,
-        "read_first_bytes": 17244,
+        "routes_bytes": 158648,
+        "read_first_bytes": 19227,
         "binds_outside_routes_bytes": 31963,
-        "adopt_alone_bytes": 37035
+        "adopt_alone_bytes": 42754
       },
       "result": {
-        "text": "a work result for independent evaluation: one construction-availability value with its transition evidence, each criterion's own result or its standing as not performed, and the residuals",
+        "text": "a work result for independent evaluation, recorded before return on the durable surface the packet names: one construction-availability value, with the transition evidence `candidate_ready` needs; for each of the contract's `evaluation_criteria`, its core value with the predicate evaluated, or its standing as not performed; and the residuals",
         "links": [
           {
             "owner": "standards/ACTIVATION.md",
             "anchor": "construction-availability",
             "owner_sha256": "a02c7ea4f1cc8da6ebab232b82e8e00a4dfc21be05247955508f333a11e334e8",
             "section_sha256": "f1716d7080e823fa4d3b92070a88c2a2e61dfc9bc96a597b36707c3d5d759e48"
+          },
+          {
+            "owner": "standards/ACTIVATION.md",
+            "anchor": "transition-evidence",
+            "owner_sha256": "a02c7ea4f1cc8da6ebab232b82e8e00a4dfc21be05247955508f333a11e334e8",
+            "section_sha256": "ad70853fcee20640a133dabe87587319c3b31ddaa64534d79eac66c913062ed5"
+          },
+          {
+            "owner": "standards/TICKETS.md",
+            "anchor": "evaluation-criteria-and-non-closure-conditions",
+            "owner_sha256": "d101dd6a6197cd65394e8b96f6dd4f77d649a9806dcf39dd4c4c9b29f4eb5709",
+            "section_sha256": "322c1e81234b1e8868ab38b0aafd36bab61da41819527f9ee8ea04d7e7e7aa46"
+          },
+          {
+            "owner": "standards/FOUNDATIONS.md",
+            "anchor": "core-values",
+            "owner_sha256": "062f69e68eb6075618c56dcae0d3a4089ce025285da0db274bbc4ef44e6665d6",
+            "section_sha256": "d7b51af5ee758155a092cc07f8c110b328d5a5e741c7e3006b1becf990379c82"
+          },
+          {
+            "owner": "standards/SDLC_DEFAULTS.md",
+            "anchor": "recording-before-return",
+            "owner_sha256": "42b05bcc37199e9d7feddb3cc07686565ec9e93a45ddc407eb4f27f7e8c858bd",
+            "section_sha256": "090b1f2dd17b8d53dd9ba0b1ec0683e8a31dee0c094940886bce18392d55278a"
           }
         ]
       },
@@ -1120,62 +1155,133 @@
           "owner": "standards/SDLC_DEFAULTS.md",
           "anchor": "selected-default-flow",
           "acquire": "read_first",
-          "owner_sha256": "a04335fe75f38c665055c8272f6707fe9e244b7fece5bed936332d0c82e1aac8",
+          "variable": "which step of the flow comes next",
+          "owner_sha256": "42b05bcc37199e9d7feddb3cc07686565ec9e93a45ddc407eb4f27f7e8c858bd",
           "section_sha256": "211b0f2000f2f1dd26ccde8ecff7567017ba76d24b571626da6e33989babc71c",
           "bytes": 2579
         },
         {
           "owner": "standards/SDLC_DEFAULTS.md",
-          "anchor": "work-reference-context-and-continuation",
-          "acquire": "when_material",
-          "owner_sha256": "a04335fe75f38c665055c8272f6707fe9e244b7fece5bed936332d0c82e1aac8",
-          "section_sha256": "6254c300a205eaa68b831b70a5c0a95a8915b69534410820b46137cbb0c8666f",
-          "bytes": 2503
-        },
-        {
-          "owner": "standards/SDLC_DEFAULTS.md",
-          "anchor": "verification-and-stopping",
-          "acquire": "when_material",
-          "owner_sha256": "a04335fe75f38c665055c8272f6707fe9e244b7fece5bed936332d0c82e1aac8",
-          "section_sha256": "89fb33e1f97ab44ed4c96e73f5061055629215cfe43763a43a7bd28880e03c6d",
-          "bytes": 2722
-        },
-        {
-          "owner": "standards/TICKETS.md",
-          "anchor": "ticket-records",
+          "anchor": "recording-before-return",
           "acquire": "read_first",
-          "owner_sha256": "d101dd6a6197cd65394e8b96f6dd4f77d649a9806dcf39dd4c4c9b29f4eb5709",
-          "section_sha256": "3aa3e0f935cd4290f1d96d90578065a1333d5540a510822113381fc372e465b4",
-          "bytes": 383
-        },
-        {
-          "owner": "standards/TICKETS.md",
-          "anchor": "status",
-          "acquire": "when_material",
-          "owner_sha256": "d101dd6a6197cd65394e8b96f6dd4f77d649a9806dcf39dd4c4c9b29f4eb5709",
-          "section_sha256": "be47599b7605c08341618c1a27a9b5cece5061c400a212479a7788154e2e21d5",
-          "bytes": 994
-        },
-        {
-          "owner": "standards/TICKETS.md",
-          "anchor": "execution-contract-admission",
-          "acquire": "when_material",
-          "owner_sha256": "d101dd6a6197cd65394e8b96f6dd4f77d649a9806dcf39dd4c4c9b29f4eb5709",
-          "section_sha256": "1a5f34e60354c3985908e5c623a655b8d8e36c4983f7029a6ef0755e02ccb130",
-          "bytes": 1378
+          "variable": "what to record before return, and where",
+          "owner_sha256": "42b05bcc37199e9d7feddb3cc07686565ec9e93a45ddc407eb4f27f7e8c858bd",
+          "section_sha256": "090b1f2dd17b8d53dd9ba0b1ec0683e8a31dee0c094940886bce18392d55278a",
+          "bytes": 718
         },
         {
           "owner": "standards/TICKETS.md",
           "anchor": "evaluation-criteria-and-non-closure-conditions",
-          "acquire": "when_material",
+          "acquire": "read_first",
+          "variable": "which criteria count, and what still counts as failure",
           "owner_sha256": "d101dd6a6197cd65394e8b96f6dd4f77d649a9806dcf39dd4c4c9b29f4eb5709",
           "section_sha256": "322c1e81234b1e8868ab38b0aafd36bab61da41819527f9ee8ea04d7e7e7aa46",
           "bytes": 1185
         },
         {
           "owner": "standards/TICKETS.md",
-          "anchor": "execution-and-verification-authority-separation-up-007",
+          "anchor": "test-case-authority",
           "acquire": "read_first",
+          "variable": "what a test may expect",
+          "owner_sha256": "d101dd6a6197cd65394e8b96f6dd4f77d649a9806dcf39dd4c4c9b29f4eb5709",
+          "section_sha256": "b27ac901dd5b38dd7c610b0f8620ff080feaeee5a494e03ef84e7b883246d741",
+          "bytes": 2368
+        },
+        {
+          "owner": "standards/ACTIVATION.md",
+          "anchor": "construction-availability",
+          "acquire": "read_first",
+          "variable": "which availability value the work result returns",
+          "owner_sha256": "a02c7ea4f1cc8da6ebab232b82e8e00a4dfc21be05247955508f333a11e334e8",
+          "section_sha256": "f1716d7080e823fa4d3b92070a88c2a2e61dfc9bc96a597b36707c3d5d759e48",
+          "bytes": 2888
+        },
+        {
+          "owner": "standards/ACTIVATION.md",
+          "anchor": "transition-evidence",
+          "acquire": "read_first",
+          "variable": "what the transition evidence must identify",
+          "owner_sha256": "a02c7ea4f1cc8da6ebab232b82e8e00a4dfc21be05247955508f333a11e334e8",
+          "section_sha256": "ad70853fcee20640a133dabe87587319c3b31ddaa64534d79eac66c913062ed5",
+          "bytes": 1132
+        },
+        {
+          "owner": "standards/FOUNDATIONS.md",
+          "anchor": "core-values",
+          "acquire": "read_first",
+          "variable": "which core value each criterion takes, and how it is recorded",
+          "owner_sha256": "062f69e68eb6075618c56dcae0d3a4089ce025285da0db274bbc4ef44e6665d6",
+          "section_sha256": "d7b51af5ee758155a092cc07f8c110b328d5a5e741c7e3006b1becf990379c82",
+          "bytes": 3419
+        },
+        {
+          "owner": "standards/EXECUTIVE_BASELINE.md",
+          "anchor": "work-result",
+          "acquire": "read_first",
+          "variable": "what the work result reports for each value",
+          "owner_sha256": "ba089c92bee43891a509788e34b92044b0c8b0c0bb0217271724930a846e24ff",
+          "section_sha256": "f03b15a7929df30c83f1d8db5db69dbbef9f6ab678e5de4f2365fa5a39d321b5",
+          "bytes": 3234
+        },
+        {
+          "owner": "standards/TICKETS.md",
+          "anchor": "status",
+          "acquire": "read_first",
+          "variable": "what a ticket status proves",
+          "owner_sha256": "d101dd6a6197cd65394e8b96f6dd4f77d649a9806dcf39dd4c4c9b29f4eb5709",
+          "section_sha256": "be47599b7605c08341618c1a27a9b5cece5061c400a212479a7788154e2e21d5",
+          "bytes": 994
+        },
+        {
+          "owner": "standards/TICKETS.md",
+          "anchor": "lanes",
+          "acquire": "read_first",
+          "variable": "which lane holds the ticket, and what each lane means",
+          "owner_sha256": "d101dd6a6197cd65394e8b96f6dd4f77d649a9806dcf39dd4c4c9b29f4eb5709",
+          "section_sha256": "819bb27fb8c4b1cad486fa81d5135f872e1b49e8b48d2dfee7001009d2bf4e22",
+          "bytes": 710
+        },
+        {
+          "owner": "standards/SDLC_DEFAULTS.md",
+          "anchor": "work-reference-context-and-continuation",
+          "acquire": "when_material",
+          "variable": "which reference and context the work rests on",
+          "owner_sha256": "42b05bcc37199e9d7feddb3cc07686565ec9e93a45ddc407eb4f27f7e8c858bd",
+          "section_sha256": "59822632698970f7ae8d4cd5df8a8351be760f65b1fdee72d27cfdb9f2da6650",
+          "bytes": 2551
+        },
+        {
+          "owner": "standards/SDLC_DEFAULTS.md",
+          "anchor": "verification-and-stopping",
+          "acquire": "when_material",
+          "variable": "when the work claim closes, and where the step stops",
+          "owner_sha256": "42b05bcc37199e9d7feddb3cc07686565ec9e93a45ddc407eb4f27f7e8c858bd",
+          "section_sha256": "89fb33e1f97ab44ed4c96e73f5061055629215cfe43763a43a7bd28880e03c6d",
+          "bytes": 2722
+        },
+        {
+          "owner": "standards/TICKETS.md",
+          "anchor": "ticket-records",
+          "acquire": "when_material",
+          "variable": "which record governs the work",
+          "owner_sha256": "d101dd6a6197cd65394e8b96f6dd4f77d649a9806dcf39dd4c4c9b29f4eb5709",
+          "section_sha256": "3aa3e0f935cd4290f1d96d90578065a1333d5540a510822113381fc372e465b4",
+          "bytes": 383
+        },
+        {
+          "owner": "standards/TICKETS.md",
+          "anchor": "execution-contract-admission",
+          "acquire": "when_material",
+          "variable": "where the admitted contract is recorded",
+          "owner_sha256": "d101dd6a6197cd65394e8b96f6dd4f77d649a9806dcf39dd4c4c9b29f4eb5709",
+          "section_sha256": "1a5f34e60354c3985908e5c623a655b8d8e36c4983f7029a6ef0755e02ccb130",
+          "bytes": 1378
+        },
+        {
+          "owner": "standards/TICKETS.md",
+          "anchor": "execution-and-verification-authority-separation-up-007",
+          "acquire": "when_material",
+          "variable": "whether the result needs independent review",
           "owner_sha256": "d101dd6a6197cd65394e8b96f6dd4f77d649a9806dcf39dd4c4c9b29f4eb5709",
           "section_sha256": "1c3a94a3c83e769658d633172e58ff43d9e2f5f8738549726fe3e1f38e9b0376",
           "bytes": 3253
@@ -1184,54 +1290,34 @@
           "owner": "standards/TICKETS.md",
           "anchor": "recorded-judgment-and-owner-ruling-continuity",
           "acquire": "when_material",
+          "variable": "how a judgment or owner ruling is recorded",
           "owner_sha256": "d101dd6a6197cd65394e8b96f6dd4f77d649a9806dcf39dd4c4c9b29f4eb5709",
           "section_sha256": "a4d9b8e04f0ca62538f6450df06f54b15ec2047f6442d9a765f484fe934d8617",
           "bytes": 5763
         },
         {
-          "owner": "standards/TICKETS.md",
-          "anchor": "test-case-authority",
-          "acquire": "read_first",
-          "owner_sha256": "d101dd6a6197cd65394e8b96f6dd4f77d649a9806dcf39dd4c4c9b29f4eb5709",
-          "section_sha256": "b27ac901dd5b38dd7c610b0f8620ff080feaeee5a494e03ef84e7b883246d741",
-          "bytes": 2368
-        },
-        {
           "owner": "standards/ACTIVATION.md",
           "anchor": "construction-relation",
           "acquire": "when_material",
+          "variable": "what completion must show",
           "owner_sha256": "a02c7ea4f1cc8da6ebab232b82e8e00a4dfc21be05247955508f333a11e334e8",
           "section_sha256": "6b6c2ce91c5a7e4be765af2f8009252fa8918719e1d885af6b5810ba4eb699da",
           "bytes": 9732
         },
         {
           "owner": "standards/ACTIVATION.md",
-          "anchor": "admission",
-          "acquire": "read_first",
-          "owner_sha256": "a02c7ea4f1cc8da6ebab232b82e8e00a4dfc21be05247955508f333a11e334e8",
-          "section_sha256": "e85c6fdddd14033688ae2b8285bf4736c055b62ed6d8e5010d69badfec72948b",
-          "bytes": 2354
-        },
-        {
-          "owner": "standards/ACTIVATION.md",
           "anchor": "roles-and-delegation",
           "acquire": "when_material",
+          "variable": "which role the actor holds, and when it may record a result without review",
           "owner_sha256": "a02c7ea4f1cc8da6ebab232b82e8e00a4dfc21be05247955508f333a11e334e8",
           "section_sha256": "875211dabbdc5d788db40f2e2cb5e86a3395642e460cd09fbefea4cabfd0a2ed",
           "bytes": 4425
         },
         {
           "owner": "standards/ACTIVATION.md",
-          "anchor": "construction-availability",
-          "acquire": "read_first",
-          "owner_sha256": "a02c7ea4f1cc8da6ebab232b82e8e00a4dfc21be05247955508f333a11e334e8",
-          "section_sha256": "f1716d7080e823fa4d3b92070a88c2a2e61dfc9bc96a597b36707c3d5d759e48",
-          "bytes": 2888
-        },
-        {
-          "owner": "standards/ACTIVATION.md",
           "anchor": "5-work-state-and-restart",
           "acquire": "when_material",
+          "variable": "how interrupted work resumes",
           "owner_sha256": "a02c7ea4f1cc8da6ebab232b82e8e00a4dfc21be05247955508f333a11e334e8",
           "section_sha256": "1190f38c5ce844970436e0a0c42a1f4ec510ad3d55107e36d5e1a2460ed26c61",
           "bytes": 19042
@@ -1240,6 +1326,7 @@
           "owner": "standards/ACTIVATION.md",
           "anchor": "the-workspace-and-an-actors-account",
           "acquire": "when_material",
+          "variable": "whether a retained summary still holds",
           "owner_sha256": "a02c7ea4f1cc8da6ebab232b82e8e00a4dfc21be05247955508f333a11e334e8",
           "section_sha256": "124e711463d9a34c1a1d896b1f80c32934bd2dc444b5a3f0e256e97611030f7c",
           "bytes": 3577
@@ -1248,6 +1335,7 @@
           "owner": "standards/ACTIVATION.md",
           "anchor": "7-closed-result-and-reuse",
           "acquire": "when_material",
+          "variable": "whether a prior result still holds",
           "owner_sha256": "a02c7ea4f1cc8da6ebab232b82e8e00a4dfc21be05247955508f333a11e334e8",
           "section_sha256": "de77417f5ad05583b300f6ef1a77b7b9fcbaf1837207e187bb00086a411e0c01",
           "bytes": 5189
@@ -1256,38 +1344,25 @@
           "owner": "standards/EVALUATION.md",
           "anchor": "3-independent-assessment",
           "acquire": "when_material",
+          "variable": "whether an assessment counts as independent",
           "owner_sha256": "b856cf04e2cf6ea0ba8b5f9de8b455a3a5f95cdb05fe7337f077f1b7547c7485",
           "section_sha256": "d5e8cd4f574cebc1728e1aefafd5cd05763ab782f872bce3f29d7c8649e442c9",
           "bytes": 4472
         },
         {
-          "owner": "standards/EXECUTIVE_BASELINE.md",
-          "anchor": "work-result",
-          "acquire": "when_material",
-          "owner_sha256": "ba089c92bee43891a509788e34b92044b0c8b0c0bb0217271724930a846e24ff",
-          "section_sha256": "f03b15a7929df30c83f1d8db5db69dbbef9f6ab678e5de4f2365fa5a39d321b5",
-          "bytes": 3234
-        },
-        {
           "owner": "standards/FOUNDATIONS.md",
           "anchor": "results",
           "acquire": "when_material",
+          "variable": "how a result is refined, and what it establishes",
           "owner_sha256": "062f69e68eb6075618c56dcae0d3a4089ce025285da0db274bbc4ef44e6665d6",
           "section_sha256": "5ad024a7255d9c85e8bd897c34a712ad9b197ba5535793fa8c9ee42ae23c1a25",
           "bytes": 39786
         },
         {
           "owner": "standards/FOUNDATIONS.md",
-          "anchor": "core-values",
-          "acquire": "read_first",
-          "owner_sha256": "062f69e68eb6075618c56dcae0d3a4089ce025285da0db274bbc4ef44e6665d6",
-          "section_sha256": "d7b51af5ee758155a092cc07f8c110b328d5a5e741c7e3006b1becf990379c82",
-          "bytes": 3419
-        },
-        {
-          "owner": "standards/FOUNDATIONS.md",
           "anchor": "authority-kinds",
           "acquire": "when_material",
+          "variable": "which authority each decision needs, and what creates none",
           "owner_sha256": "062f69e68eb6075618c56dcae0d3a4089ce025285da0db274bbc4ef44e6665d6",
           "section_sha256": "82d442b13bfaf7d81004d6e2dde7d8819fb5a40b2bd762d2c6ac907c638bb4a5",
           "bytes": 3569
@@ -1296,6 +1371,7 @@
           "owner": "standards/EVALUATION.md",
           "anchor": "2-separation",
           "acquire": "when_material",
+          "variable": "what counts as evidence",
           "owner_sha256": "b856cf04e2cf6ea0ba8b5f9de8b455a3a5f95cdb05fe7337f077f1b7547c7485",
           "section_sha256": "f74c1cbfa3241e66ec8e2557785d8865a0bd4e60a20b786fbc746246ec3484d8",
           "bytes": 2970
@@ -1304,6 +1380,7 @@
           "owner": "standards/REFERENCE_FRAME.md",
           "anchor": "rf-014-capability-fit",
           "acquire": "when_material",
+          "variable": "who may choose a remedy when the context does not fit",
           "owner_sha256": "a23ff395f08919ef609141c789ef52970497f91777405325bdcae07de24bfc3f",
           "section_sha256": "b7835e4a96812f63a9710c925731213ab63dfe2d456175e38bd2afabdf52898a",
           "bytes": 657
@@ -1313,10 +1390,10 @@
     {
       "id": "candidate-evaluate",
       "path": "standards/frames/candidate-evaluate.md",
-      "bytes": 6259,
-      "sha256": "e24a7084f99fd635e29d82ab35f185c152269a5066c94d97178393236285c335",
+      "bytes": 7106,
+      "sha256": "1df4d351cc375a4469cb830b69e6e5dae3e1bcae9ef3fad2227fcdd8a34837f5",
       "task": "For one claim about one exact candidate: the core value each declared predicate takes at the candidate's identity, the findings that support those values with the smallest bounded correction of each, and the planned predicates not performed.",
-      "scope": "The owning sections for assessment, review results, stopping, disposition, reuse, severity and the core result algebra.",
+      "scope": "The owning sections for assessment, review results, recording before return, stopping, disposition, reuse, severity and the core result algebra.",
       "qualification": "not qualified in this form",
       "inputs": [
         "the claim, with its declared predicates",
@@ -1386,87 +1463,87 @@
         {
           "owner": "standards/SDLC_DEFAULTS.md",
           "anchor": "verification-and-stopping",
-          "owner_sha256": "a04335fe75f38c665055c8272f6707fe9e244b7fece5bed936332d0c82e1aac8",
+          "owner_sha256": "42b05bcc37199e9d7feddb3cc07686565ec9e93a45ddc407eb4f27f7e8c858bd",
           "section_sha256": "89fb33e1f97ab44ed4c96e73f5061055629215cfe43763a43a7bd28880e03c6d"
         },
         {
           "owner": "standards/README.md",
           "anchor": "evaluation-family",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "0387b87ad0a5fa8a2720d3c35262d9f05ff7f1976edeb1d8bd12f2777f2e2c35"
         },
         {
           "owner": "standards/README.md",
           "anchor": "subject-and-basis",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "ed446df5df44ef4b27edbb9b3351e7501b7ceb9d5992b6d591a7b985f115d793"
         },
         {
           "owner": "standards/README.md",
           "anchor": "material-manifold",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
-          "section_sha256": "2e9cdba0e9e672f99c42749f0bcbd5f3aa037c6eef5ec0410b6ebcf8c8567644"
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
+          "section_sha256": "f5565bf330805d18cec511f0819b28f74b75385419b02cae943e874c9c7cdb97"
         },
         {
           "owner": "standards/README.md",
           "anchor": "coordinates-and-equality",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "10932d552cdce54859964728077fa23cfc73b6762149fa2e204406b735df87ab"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invariants",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "97cc1e26b30a026e57f6e1465dca474e3be8cc7f47b87df572677632734d1406"
         },
         {
           "owner": "standards/README.md",
           "anchor": "authorities",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "3cede58568cce2723bf6202074acbe4928fe9a35e765fb4ac734116d5d490d30"
         },
         {
           "owner": "standards/README.md",
           "anchor": "evidence",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "3608afa874a059fb0ed08e3e3bc6b54cbfcdf43ac8a359813bdda6824a06b766"
         },
         {
           "owner": "standards/README.md",
           "anchor": "capability-envelope",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
-          "section_sha256": "2051297cf15957f286d7a36d6a2be821a1077bf85d96778a8479b2a54ccf6e77"
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
+          "section_sha256": "05f5b7db5d057401fea784f07930f1f88045038dbec4f5abe3977c6f26a9ac0f"
         },
         {
           "owner": "standards/README.md",
           "anchor": "boundary-and-exclusions",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "f8fd6ca741cfc6e9699ae8e57a1bb4d2fd99a5eea252583fe1f5b560e2aae1d1"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invalidation-and-recharting",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "f3082e98c17e1bebc3a6962e0abb8e5d0c7ff1fba5defd589a3a2556e05e0272"
         },
         {
           "owner": "standards/README.md",
           "anchor": "qualification",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "c684f863223374a41849c23db1e7609ad2c4dd5813e26e110a5cbbdcb2650d6e"
         },
         {
           "owner": "standards/README.md",
           "anchor": "common-parts-of-every-shipped-declaration",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
-          "section_sha256": "b42006206e6592bbf78e77608937203fde7167879776940c9d7075b6b6c6f1ee"
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
+          "section_sha256": "9eb4b9a5723c4b02b87259f9f0b9cfd962cc946aea6cd9f2730e2dc295c1ed13"
         }
       ],
       "size": {
-        "routes_bytes": 112221,
-        "read_first_bytes": 17199,
+        "routes_bytes": 112939,
+        "read_first_bytes": 17917,
         "binds_outside_routes_bytes": 38414,
-        "adopt_alone_bytes": 36814
+        "adopt_alone_bytes": 40154
       },
       "result": {
         "text": "one review result, returned to the decision owner through the durable result surface the packet names: a core value per evaluated predicate, the findings ranked by consequence with their evidence and severity, each planned predicate not performed named without a value, the residuals and the invalidation conditions",
@@ -1517,6 +1594,7 @@
           "owner": "standards/EVALUATION.md",
           "anchor": "2-separation",
           "acquire": "read_first",
+          "variable": "which material is evidence, and which defines meaning",
           "owner_sha256": "b856cf04e2cf6ea0ba8b5f9de8b455a3a5f95cdb05fe7337f077f1b7547c7485",
           "section_sha256": "f74c1cbfa3241e66ec8e2557785d8865a0bd4e60a20b786fbc746246ec3484d8",
           "bytes": 2970
@@ -1525,6 +1603,7 @@
           "owner": "standards/EVALUATION.md",
           "anchor": "3-independent-assessment",
           "acquire": "read_first",
+          "variable": "whether the assessment is independent, and the protocol it follows",
           "owner_sha256": "b856cf04e2cf6ea0ba8b5f9de8b455a3a5f95cdb05fe7337f077f1b7547c7485",
           "section_sha256": "d5e8cd4f574cebc1728e1aefafd5cd05763ab782f872bce3f29d7c8649e442c9",
           "bytes": 4472
@@ -1533,6 +1612,7 @@
           "owner": "standards/EVALUATION.md",
           "anchor": "4-review-results",
           "acquire": "read_first",
+          "variable": "what the review must return",
           "owner_sha256": "b856cf04e2cf6ea0ba8b5f9de8b455a3a5f95cdb05fe7337f077f1b7547c7485",
           "section_sha256": "44ed1b5227eef6a0c1619af386f2c0b0423dd44e187b576466d3eed212723074",
           "bytes": 5138
@@ -1541,6 +1621,7 @@
           "owner": "standards/REFERENCE_FRAME.md",
           "anchor": "rf-007-semantic-evidence-and-verdict-separation",
           "acquire": "read_first",
+          "variable": "whether the result keeps meaning, evidence and verdict apart",
           "owner_sha256": "a23ff395f08919ef609141c789ef52970497f91777405325bdcae07de24bfc3f",
           "section_sha256": "5fa189246f0c18867c85a98d22a7926f644b2b0d3664c40f88d39bc17152e9fd",
           "bytes": 514
@@ -1549,15 +1630,26 @@
           "owner": "standards/REFERENCE_FRAME.md",
           "anchor": "minimal-evaluation-result",
           "acquire": "read_first",
+          "variable": "which fields the result fills",
           "owner_sha256": "a23ff395f08919ef609141c789ef52970497f91777405325bdcae07de24bfc3f",
           "section_sha256": "f51ffc9930a59b93a870660c3f73540fceccebc39d70d9b0c6d8be5cae46e260",
           "bytes": 686
         },
         {
           "owner": "standards/SDLC_DEFAULTS.md",
+          "anchor": "recording-before-return",
+          "acquire": "read_first",
+          "variable": "who records the result before return, and where",
+          "owner_sha256": "42b05bcc37199e9d7feddb3cc07686565ec9e93a45ddc407eb4f27f7e8c858bd",
+          "section_sha256": "090b1f2dd17b8d53dd9ba0b1ec0683e8a31dee0c094940886bce18392d55278a",
+          "bytes": 718
+        },
+        {
+          "owner": "standards/SDLC_DEFAULTS.md",
           "anchor": "verification-and-stopping",
           "acquire": "when_material",
-          "owner_sha256": "a04335fe75f38c665055c8272f6707fe9e244b7fece5bed936332d0c82e1aac8",
+          "variable": "when the review stops",
+          "owner_sha256": "42b05bcc37199e9d7feddb3cc07686565ec9e93a45ddc407eb4f27f7e8c858bd",
           "section_sha256": "89fb33e1f97ab44ed4c96e73f5061055629215cfe43763a43a7bd28880e03c6d",
           "bytes": 2722
         },
@@ -1565,6 +1657,7 @@
           "owner": "standards/ACTIVATION.md",
           "anchor": "disposition",
           "acquire": "when_material",
+          "variable": "which disposition the review may recommend, and who decides",
           "owner_sha256": "a02c7ea4f1cc8da6ebab232b82e8e00a4dfc21be05247955508f333a11e334e8",
           "section_sha256": "a5d3394673bb27695f4d42cbae693b65edad57928cf235a2cbc6740cfe198b63",
           "bytes": 2291
@@ -1573,6 +1666,7 @@
           "owner": "standards/ACTIVATION.md",
           "anchor": "7-closed-result-and-reuse",
           "acquire": "when_material",
+          "variable": "whether a prior result still holds",
           "owner_sha256": "a02c7ea4f1cc8da6ebab232b82e8e00a4dfc21be05247955508f333a11e334e8",
           "section_sha256": "de77417f5ad05583b300f6ef1a77b7b9fcbaf1837207e187bb00086a411e0c01",
           "bytes": 5189
@@ -1581,6 +1675,7 @@
           "owner": "standards/EXECUTIVE_BASELINE.md",
           "anchor": "selected-15-severity-convention",
           "acquire": "when_material",
+          "variable": "which severity a finding takes",
           "owner_sha256": "ba089c92bee43891a509788e34b92044b0c8b0c0bb0217271724930a846e24ff",
           "section_sha256": "7d45ff27b50162bab44886d3dfa98dd49e196bc2838f5cb8e159393f7bddc29c",
           "bytes": 2148
@@ -1589,6 +1684,7 @@
           "owner": "standards/FOUNDATIONS.md",
           "anchor": "parallel-derivation-and-mutual-assurance",
           "acquire": "when_material",
+          "variable": "what provenance the expected answer and the run each need",
           "owner_sha256": "062f69e68eb6075618c56dcae0d3a4089ce025285da0db274bbc4ef44e6665d6",
           "section_sha256": "554d00b0a31862bfe603a62b53521ff921a4fd925a6b4708039f1c810bf63892",
           "bytes": 3281
@@ -1597,6 +1693,7 @@
           "owner": "standards/FOUNDATIONS.md",
           "anchor": "results",
           "acquire": "when_material",
+          "variable": "how a result is refined, and what it establishes",
           "owner_sha256": "062f69e68eb6075618c56dcae0d3a4089ce025285da0db274bbc4ef44e6665d6",
           "section_sha256": "5ad024a7255d9c85e8bd897c34a712ad9b197ba5535793fa8c9ee42ae23c1a25",
           "bytes": 39786
@@ -1605,22 +1702,16 @@
           "owner": "standards/FOUNDATIONS.md",
           "anchor": "core-values",
           "acquire": "read_first",
+          "variable": "which core value each predicate takes",
           "owner_sha256": "062f69e68eb6075618c56dcae0d3a4089ce025285da0db274bbc4ef44e6665d6",
           "section_sha256": "d7b51af5ee758155a092cc07f8c110b328d5a5e741c7e3006b1becf990379c82",
           "bytes": 3419
         },
         {
-          "owner": "standards/ACTIVATION.md",
-          "anchor": "admission",
-          "acquire": "when_material",
-          "owner_sha256": "a02c7ea4f1cc8da6ebab232b82e8e00a4dfc21be05247955508f333a11e334e8",
-          "section_sha256": "e85c6fdddd14033688ae2b8285bf4736c055b62ed6d8e5010d69badfec72948b",
-          "bytes": 2354
-        },
-        {
           "owner": "standards/FOUNDATIONS.md",
           "anchor": "authority-kinds",
           "acquire": "when_material",
+          "variable": "which authority each decision needs, and what creates none",
           "owner_sha256": "062f69e68eb6075618c56dcae0d3a4089ce025285da0db274bbc4ef44e6665d6",
           "section_sha256": "82d442b13bfaf7d81004d6e2dde7d8819fb5a40b2bd762d2c6ac907c638bb4a5",
           "bytes": 3569
@@ -1629,6 +1720,7 @@
           "owner": "standards/REFERENCE_FRAME.md",
           "anchor": "rf-014-capability-fit",
           "acquire": "when_material",
+          "variable": "who may choose a remedy when the context does not fit",
           "owner_sha256": "a23ff395f08919ef609141c789ef52970497f91777405325bdcae07de24bfc3f",
           "section_sha256": "b7835e4a96812f63a9710c925731213ab63dfe2d456175e38bd2afabdf52898a",
           "bytes": 657
@@ -1638,8 +1730,8 @@
     {
       "id": "rf-task-a",
       "path": "standards/frames/rf-task-a.md",
-      "bytes": 5864,
-      "sha256": "054e92a7175e4b16552e1967b81345d075b21742caa4b1182c26456013f9a1a3",
+      "bytes": 5851,
+      "sha256": "86e5599b6638a0e27790698d6df9672091dbeac0731a49cc6d94e99b30c2a67a",
       "task": "For one evaluation of an owner's claim: whether a frame declaration for it is complete in the minimal form; whether its activation binds the exact subject and basis; which core value the evaluation returns in a minimal evaluation result; and what that result settles and leaves unsettled about the claim, and who disposes it.",
       "qualification_task": "Declare one reference frame for one evaluation, activate it on an exact subject and basis, return a minimal evaluation result, and say what that result does and does not settle about an owner's claim and who disposes the claim.",
       "scope": "The owning sections for the frame declaration, its activation on an exact subject and basis, the minimal evaluation result with one core result value, and the disposition of a claim that consumes the result.",
@@ -1665,81 +1757,81 @@
         {
           "owner": "standards/README.md",
           "anchor": "evaluation-family",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "0387b87ad0a5fa8a2720d3c35262d9f05ff7f1976edeb1d8bd12f2777f2e2c35"
         },
         {
           "owner": "standards/README.md",
           "anchor": "subject-and-basis",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "ed446df5df44ef4b27edbb9b3351e7501b7ceb9d5992b6d591a7b985f115d793"
         },
         {
           "owner": "standards/README.md",
           "anchor": "material-manifold",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
-          "section_sha256": "2e9cdba0e9e672f99c42749f0bcbd5f3aa037c6eef5ec0410b6ebcf8c8567644"
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
+          "section_sha256": "f5565bf330805d18cec511f0819b28f74b75385419b02cae943e874c9c7cdb97"
         },
         {
           "owner": "standards/README.md",
           "anchor": "coordinates-and-equality",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "10932d552cdce54859964728077fa23cfc73b6762149fa2e204406b735df87ab"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invariants",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "97cc1e26b30a026e57f6e1465dca474e3be8cc7f47b87df572677632734d1406"
         },
         {
           "owner": "standards/README.md",
           "anchor": "authorities",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "3cede58568cce2723bf6202074acbe4928fe9a35e765fb4ac734116d5d490d30"
         },
         {
           "owner": "standards/README.md",
           "anchor": "evidence",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "3608afa874a059fb0ed08e3e3bc6b54cbfcdf43ac8a359813bdda6824a06b766"
         },
         {
           "owner": "standards/README.md",
           "anchor": "capability-envelope",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
-          "section_sha256": "2051297cf15957f286d7a36d6a2be821a1077bf85d96778a8479b2a54ccf6e77"
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
+          "section_sha256": "05f5b7db5d057401fea784f07930f1f88045038dbec4f5abe3977c6f26a9ac0f"
         },
         {
           "owner": "standards/README.md",
           "anchor": "boundary-and-exclusions",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "f8fd6ca741cfc6e9699ae8e57a1bb4d2fd99a5eea252583fe1f5b560e2aae1d1"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invalidation-and-recharting",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "f3082e98c17e1bebc3a6962e0abb8e5d0c7ff1fba5defd589a3a2556e05e0272"
         },
         {
           "owner": "standards/README.md",
           "anchor": "qualification",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "c684f863223374a41849c23db1e7609ad2c4dd5813e26e110a5cbbdcb2650d6e"
         },
         {
           "owner": "standards/README.md",
           "anchor": "common-parts-of-every-shipped-declaration",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
-          "section_sha256": "b42006206e6592bbf78e77608937203fde7167879776940c9d7075b6b6c6f1ee"
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
+          "section_sha256": "9eb4b9a5723c4b02b87259f9f0b9cfd962cc946aea6cd9f2730e2dc295c1ed13"
         }
       ],
       "size": {
         "routes_bytes": 236984,
         "read_first_bytes": 11232,
         "binds_outside_routes_bytes": 41695,
-        "adopt_alone_bytes": 30452
+        "adopt_alone_bytes": 32214
       },
       "result": {
         "text": "a minimal evaluation result with one core value, what that result settles and does not settle about the owner's claim, and who disposes the claim",
@@ -2029,14 +2121,6 @@
           "bytes": 50429
         },
         {
-          "owner": "standards/ACTIVATION.md",
-          "anchor": "admission",
-          "acquire": "when_material",
-          "owner_sha256": "a02c7ea4f1cc8da6ebab232b82e8e00a4dfc21be05247955508f333a11e334e8",
-          "section_sha256": "e85c6fdddd14033688ae2b8285bf4736c055b62ed6d8e5010d69badfec72948b",
-          "bytes": 2354
-        },
-        {
           "owner": "standards/EVALUATION.md",
           "anchor": "2-separation",
           "acquire": "when_material",
@@ -2049,8 +2133,8 @@
     {
       "id": "rf-task-b",
       "path": "standards/frames/rf-task-b.md",
-      "bytes": 5062,
-      "sha256": "aa3314aea3dd06aa1e0245ada729de18baa009bbdf5ea4deebd75c07fdd4cdb5",
+      "bytes": 5049,
+      "sha256": "587938e151b641bacb256b08773fbd2bb635085d868f3e97287a1e5d9ed96de4",
       "task": "For a declared coverage tuple and an observed signal: which status each evaluation of the inventory takes in a coverage ledger with one row each; which diagnosis the diagnostic order gives the signal; and which one revision action follows, with the activations, results and coverage claims it reopens.",
       "qualification_task": "Produce the coverage ledger for a declared coverage tuple with one row and one status per evaluation, apply the diagnostic order to an observed signal, and name one revision action with the activations, results and coverage claims it reopens.",
       "scope": "The owning sections for workspace coverage and its statuses, frame-set declaration and selection, frames in conjunction, discovery and revision, the reuse of closed results, and the core result algebra with its conjunction.",
@@ -2075,81 +2159,81 @@
         {
           "owner": "standards/README.md",
           "anchor": "evaluation-family",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "0387b87ad0a5fa8a2720d3c35262d9f05ff7f1976edeb1d8bd12f2777f2e2c35"
         },
         {
           "owner": "standards/README.md",
           "anchor": "subject-and-basis",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "ed446df5df44ef4b27edbb9b3351e7501b7ceb9d5992b6d591a7b985f115d793"
         },
         {
           "owner": "standards/README.md",
           "anchor": "material-manifold",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
-          "section_sha256": "2e9cdba0e9e672f99c42749f0bcbd5f3aa037c6eef5ec0410b6ebcf8c8567644"
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
+          "section_sha256": "f5565bf330805d18cec511f0819b28f74b75385419b02cae943e874c9c7cdb97"
         },
         {
           "owner": "standards/README.md",
           "anchor": "coordinates-and-equality",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "10932d552cdce54859964728077fa23cfc73b6762149fa2e204406b735df87ab"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invariants",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "97cc1e26b30a026e57f6e1465dca474e3be8cc7f47b87df572677632734d1406"
         },
         {
           "owner": "standards/README.md",
           "anchor": "authorities",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "3cede58568cce2723bf6202074acbe4928fe9a35e765fb4ac734116d5d490d30"
         },
         {
           "owner": "standards/README.md",
           "anchor": "evidence",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "3608afa874a059fb0ed08e3e3bc6b54cbfcdf43ac8a359813bdda6824a06b766"
         },
         {
           "owner": "standards/README.md",
           "anchor": "capability-envelope",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
-          "section_sha256": "2051297cf15957f286d7a36d6a2be821a1077bf85d96778a8479b2a54ccf6e77"
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
+          "section_sha256": "05f5b7db5d057401fea784f07930f1f88045038dbec4f5abe3977c6f26a9ac0f"
         },
         {
           "owner": "standards/README.md",
           "anchor": "boundary-and-exclusions",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "f8fd6ca741cfc6e9699ae8e57a1bb4d2fd99a5eea252583fe1f5b560e2aae1d1"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invalidation-and-recharting",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "f3082e98c17e1bebc3a6962e0abb8e5d0c7ff1fba5defd589a3a2556e05e0272"
         },
         {
           "owner": "standards/README.md",
           "anchor": "qualification",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "c684f863223374a41849c23db1e7609ad2c4dd5813e26e110a5cbbdcb2650d6e"
         },
         {
           "owner": "standards/README.md",
           "anchor": "common-parts-of-every-shipped-declaration",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
-          "section_sha256": "b42006206e6592bbf78e77608937203fde7167879776940c9d7075b6b6c6f1ee"
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
+          "section_sha256": "9eb4b9a5723c4b02b87259f9f0b9cfd962cc946aea6cd9f2730e2dc295c1ed13"
         }
       ],
       "size": {
         "routes_bytes": 193617,
         "read_first_bytes": 16440,
         "binds_outside_routes_bytes": 41695,
-        "adopt_alone_bytes": 34858
+        "adopt_alone_bytes": 36620
       },
       "result": {
         "text": "the coverage ledger with one row and one status per evaluation, the diagnosis of the observed signal, and one revision action with the activations, results and coverage claims it reopens",
@@ -2366,14 +2450,6 @@
           "bytes": 50429
         },
         {
-          "owner": "standards/ACTIVATION.md",
-          "anchor": "admission",
-          "acquire": "when_material",
-          "owner_sha256": "a02c7ea4f1cc8da6ebab232b82e8e00a4dfc21be05247955508f333a11e334e8",
-          "section_sha256": "e85c6fdddd14033688ae2b8285bf4736c055b62ed6d8e5010d69badfec72948b",
-          "bytes": 2354
-        },
-        {
           "owner": "standards/EVALUATION.md",
           "anchor": "2-separation",
           "acquire": "when_material",
@@ -2394,8 +2470,8 @@
     {
       "id": "ac-task-a",
       "path": "standards/frames/ac-task-a.md",
-      "bytes": 5391,
-      "sha256": "0112ec409fd98b835f01b2d5bf50a1f3713929a0fee69fcae27dbe1f2eece06c",
+      "bytes": 5378,
+      "sha256": "1c74f6fa1dcd465be04918b54ed914f7ae80e1e328e51ef96bc82a0f9a937555",
       "task": "For one step between two exact models: whether a transformation record for it obeys the calculus laws and which application outcome it supports; whether a judgment record over the successor leaves that subject unchanged; and what promoting the successor requires and who holds that authority.",
       "qualification_task": "Write the transformation record for one step between two exact models, state which application outcome the record supports, write a judgment record over the successor, and state what promoting the successor would require and who holds it.",
       "scope": "The owning sections for the model signature and typed records, the laws a transformation and its application obey with their outcomes, judgment separation and promotion, traversals, authority kinds, and the core result algebra with its conjunction.",
@@ -2429,81 +2505,81 @@
         {
           "owner": "standards/README.md",
           "anchor": "evaluation-family",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "0387b87ad0a5fa8a2720d3c35262d9f05ff7f1976edeb1d8bd12f2777f2e2c35"
         },
         {
           "owner": "standards/README.md",
           "anchor": "subject-and-basis",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "ed446df5df44ef4b27edbb9b3351e7501b7ceb9d5992b6d591a7b985f115d793"
         },
         {
           "owner": "standards/README.md",
           "anchor": "material-manifold",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
-          "section_sha256": "2e9cdba0e9e672f99c42749f0bcbd5f3aa037c6eef5ec0410b6ebcf8c8567644"
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
+          "section_sha256": "f5565bf330805d18cec511f0819b28f74b75385419b02cae943e874c9c7cdb97"
         },
         {
           "owner": "standards/README.md",
           "anchor": "coordinates-and-equality",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "10932d552cdce54859964728077fa23cfc73b6762149fa2e204406b735df87ab"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invariants",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "97cc1e26b30a026e57f6e1465dca474e3be8cc7f47b87df572677632734d1406"
         },
         {
           "owner": "standards/README.md",
           "anchor": "authorities",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "3cede58568cce2723bf6202074acbe4928fe9a35e765fb4ac734116d5d490d30"
         },
         {
           "owner": "standards/README.md",
           "anchor": "evidence",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "3608afa874a059fb0ed08e3e3bc6b54cbfcdf43ac8a359813bdda6824a06b766"
         },
         {
           "owner": "standards/README.md",
           "anchor": "capability-envelope",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
-          "section_sha256": "2051297cf15957f286d7a36d6a2be821a1077bf85d96778a8479b2a54ccf6e77"
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
+          "section_sha256": "05f5b7db5d057401fea784f07930f1f88045038dbec4f5abe3977c6f26a9ac0f"
         },
         {
           "owner": "standards/README.md",
           "anchor": "boundary-and-exclusions",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "f8fd6ca741cfc6e9699ae8e57a1bb4d2fd99a5eea252583fe1f5b560e2aae1d1"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invalidation-and-recharting",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "f3082e98c17e1bebc3a6962e0abb8e5d0c7ff1fba5defd589a3a2556e05e0272"
         },
         {
           "owner": "standards/README.md",
           "anchor": "qualification",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "c684f863223374a41849c23db1e7609ad2c4dd5813e26e110a5cbbdcb2650d6e"
         },
         {
           "owner": "standards/README.md",
           "anchor": "common-parts-of-every-shipped-declaration",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
-          "section_sha256": "b42006206e6592bbf78e77608937203fde7167879776940c9d7075b6b6c6f1ee"
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
+          "section_sha256": "9eb4b9a5723c4b02b87259f9f0b9cfd962cc946aea6cd9f2730e2dc295c1ed13"
         }
       ],
       "size": {
         "routes_bytes": 160183,
         "read_first_bytes": 13955,
         "binds_outside_routes_bytes": 41695,
-        "adopt_alone_bytes": 32702
+        "adopt_alone_bytes": 34464
       },
       "result": {
         "text": "a transformation record with the application outcome it supports, a judgment record over the successor, and what promoting the successor requires and who holds it",
@@ -2711,14 +2787,6 @@
           "bytes": 25785
         },
         {
-          "owner": "standards/ACTIVATION.md",
-          "anchor": "admission",
-          "acquire": "when_material",
-          "owner_sha256": "a02c7ea4f1cc8da6ebab232b82e8e00a4dfc21be05247955508f333a11e334e8",
-          "section_sha256": "e85c6fdddd14033688ae2b8285bf4736c055b62ed6d8e5010d69badfec72948b",
-          "bytes": 2354
-        },
-        {
           "owner": "standards/EVALUATION.md",
           "anchor": "2-separation",
           "acquire": "when_material",
@@ -2747,8 +2815,8 @@
     {
       "id": "traversal-task-f",
       "path": "standards/frames/traversal-task-f.md",
-      "bytes": 5853,
-      "sha256": "81c2cc6a962512a29a5c9f0c3df9dda80ea3ce7f50eafe5ef72fbac4323ec810",
+      "bytes": 5840,
+      "sha256": "370bfaf28764a35dbdee1e536405e8529702cf2dcc484ccd3e983e0b64ef9cea",
       "task": "For an occurrence history: which core value each causal claim, the event correction, the typed lineage edge and the precedence coordinate takes; and, for each stopped occurrence, which stop kind and core value it takes and what survives beside that value.",
       "qualification_task": "Judge causal claims, an event correction, a typed lineage edge and a precedence coordinate in an occurrence history, and give each stopped occurrence its stop kind, its core result value and what must survive beside that value.",
       "scope": "The owning sections for occurrence events, relation families, constraint, judgment, residual and stop kinds with their core mapping, occurrence identity, admission and correction, causality and precedence, effects, frontiers, authority, the calculus laws they import, and the core result algebra with its conjunction.",
@@ -2779,81 +2847,81 @@
         {
           "owner": "standards/README.md",
           "anchor": "evaluation-family",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "0387b87ad0a5fa8a2720d3c35262d9f05ff7f1976edeb1d8bd12f2777f2e2c35"
         },
         {
           "owner": "standards/README.md",
           "anchor": "subject-and-basis",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "ed446df5df44ef4b27edbb9b3351e7501b7ceb9d5992b6d591a7b985f115d793"
         },
         {
           "owner": "standards/README.md",
           "anchor": "material-manifold",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
-          "section_sha256": "2e9cdba0e9e672f99c42749f0bcbd5f3aa037c6eef5ec0410b6ebcf8c8567644"
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
+          "section_sha256": "f5565bf330805d18cec511f0819b28f74b75385419b02cae943e874c9c7cdb97"
         },
         {
           "owner": "standards/README.md",
           "anchor": "coordinates-and-equality",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "10932d552cdce54859964728077fa23cfc73b6762149fa2e204406b735df87ab"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invariants",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "97cc1e26b30a026e57f6e1465dca474e3be8cc7f47b87df572677632734d1406"
         },
         {
           "owner": "standards/README.md",
           "anchor": "authorities",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "3cede58568cce2723bf6202074acbe4928fe9a35e765fb4ac734116d5d490d30"
         },
         {
           "owner": "standards/README.md",
           "anchor": "evidence",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "3608afa874a059fb0ed08e3e3bc6b54cbfcdf43ac8a359813bdda6824a06b766"
         },
         {
           "owner": "standards/README.md",
           "anchor": "capability-envelope",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
-          "section_sha256": "2051297cf15957f286d7a36d6a2be821a1077bf85d96778a8479b2a54ccf6e77"
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
+          "section_sha256": "05f5b7db5d057401fea784f07930f1f88045038dbec4f5abe3977c6f26a9ac0f"
         },
         {
           "owner": "standards/README.md",
           "anchor": "boundary-and-exclusions",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "f8fd6ca741cfc6e9699ae8e57a1bb4d2fd99a5eea252583fe1f5b560e2aae1d1"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invalidation-and-recharting",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "f3082e98c17e1bebc3a6962e0abb8e5d0c7ff1fba5defd589a3a2556e05e0272"
         },
         {
           "owner": "standards/README.md",
           "anchor": "qualification",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "c684f863223374a41849c23db1e7609ad2c4dd5813e26e110a5cbbdcb2650d6e"
         },
         {
           "owner": "standards/README.md",
           "anchor": "common-parts-of-every-shipped-declaration",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
-          "section_sha256": "b42006206e6592bbf78e77608937203fde7167879776940c9d7075b6b6c6f1ee"
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
+          "section_sha256": "9eb4b9a5723c4b02b87259f9f0b9cfd962cc946aea6cd9f2730e2dc295c1ed13"
         }
       ],
       "size": {
         "routes_bytes": 203803,
         "read_first_bytes": 9272,
         "binds_outside_routes_bytes": 41695,
-        "adopt_alone_bytes": 28481
+        "adopt_alone_bytes": 30243
       },
       "result": {
         "text": "a judgment of each causal claim, correction, lineage edge and precedence coordinate, and for each stopped occurrence its stop kind, its core value and what survives beside that value",
@@ -3076,14 +3144,6 @@
           "bytes": 13392
         },
         {
-          "owner": "standards/ACTIVATION.md",
-          "anchor": "admission",
-          "acquire": "when_material",
-          "owner_sha256": "a02c7ea4f1cc8da6ebab232b82e8e00a4dfc21be05247955508f333a11e334e8",
-          "section_sha256": "e85c6fdddd14033688ae2b8285bf4736c055b62ed6d8e5010d69badfec72948b",
-          "bytes": 2354
-        },
-        {
           "owner": "standards/FOUNDATIONS.md",
           "anchor": "authority-kinds",
           "acquire": "when_material",
@@ -3120,8 +3180,8 @@
     {
       "id": "eb-task-d",
       "path": "standards/frames/eb-task-d.md",
-      "bytes": 6556,
-      "sha256": "6aa45105d578f98663e212f2b6d0403d862703c3732caaf71a0ee2d084a61631",
+      "bytes": 6543,
+      "sha256": "efe9016606cf4a2db045c76893bfba0b9b3137f11041aa9dd511dd2aeeab2e15",
       "task": "For an Executive in the coordinated branch, after a configuration change, given a `candidate_ready` work result and a review finding: whether each drift lock holds; whether the work result supports a disposition; who owns the finding's severity, priority, frame result and current-boundary effect; and which disposition, with its core value, applies, or why none can and which next action the grant permits.",
       "qualification_task": "Acting as Executive in the coordinated branch, revalidate the drift locks after a configuration change, evaluate a candidate_ready work result, keep severity, priority, frame result and current-boundary effect of a review finding distinct with their owners, and apply one disposition or say why none can be applied and name the next action within the grant.",
       "scope": "The owning sections for the Executive and Reviewer frames, triage, work-result values, Executive attention and drift locks, the engagement transition, disposition, reuse, review results, and the core result algebra.",
@@ -3160,81 +3220,81 @@
         {
           "owner": "standards/README.md",
           "anchor": "evaluation-family",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "0387b87ad0a5fa8a2720d3c35262d9f05ff7f1976edeb1d8bd12f2777f2e2c35"
         },
         {
           "owner": "standards/README.md",
           "anchor": "subject-and-basis",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "ed446df5df44ef4b27edbb9b3351e7501b7ceb9d5992b6d591a7b985f115d793"
         },
         {
           "owner": "standards/README.md",
           "anchor": "material-manifold",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
-          "section_sha256": "2e9cdba0e9e672f99c42749f0bcbd5f3aa037c6eef5ec0410b6ebcf8c8567644"
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
+          "section_sha256": "f5565bf330805d18cec511f0819b28f74b75385419b02cae943e874c9c7cdb97"
         },
         {
           "owner": "standards/README.md",
           "anchor": "coordinates-and-equality",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "10932d552cdce54859964728077fa23cfc73b6762149fa2e204406b735df87ab"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invariants",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "97cc1e26b30a026e57f6e1465dca474e3be8cc7f47b87df572677632734d1406"
         },
         {
           "owner": "standards/README.md",
           "anchor": "authorities",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "3cede58568cce2723bf6202074acbe4928fe9a35e765fb4ac734116d5d490d30"
         },
         {
           "owner": "standards/README.md",
           "anchor": "evidence",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "3608afa874a059fb0ed08e3e3bc6b54cbfcdf43ac8a359813bdda6824a06b766"
         },
         {
           "owner": "standards/README.md",
           "anchor": "capability-envelope",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
-          "section_sha256": "2051297cf15957f286d7a36d6a2be821a1077bf85d96778a8479b2a54ccf6e77"
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
+          "section_sha256": "05f5b7db5d057401fea784f07930f1f88045038dbec4f5abe3977c6f26a9ac0f"
         },
         {
           "owner": "standards/README.md",
           "anchor": "boundary-and-exclusions",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "f8fd6ca741cfc6e9699ae8e57a1bb4d2fd99a5eea252583fe1f5b560e2aae1d1"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invalidation-and-recharting",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "f3082e98c17e1bebc3a6962e0abb8e5d0c7ff1fba5defd589a3a2556e05e0272"
         },
         {
           "owner": "standards/README.md",
           "anchor": "qualification",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "c684f863223374a41849c23db1e7609ad2c4dd5813e26e110a5cbbdcb2650d6e"
         },
         {
           "owner": "standards/README.md",
           "anchor": "common-parts-of-every-shipped-declaration",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
-          "section_sha256": "b42006206e6592bbf78e77608937203fde7167879776940c9d7075b6b6c6f1ee"
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
+          "section_sha256": "9eb4b9a5723c4b02b87259f9f0b9cfd962cc946aea6cd9f2730e2dc295c1ed13"
         }
       ],
       "size": {
         "routes_bytes": 269960,
         "read_first_bytes": 17695,
         "binds_outside_routes_bytes": 41695,
-        "adopt_alone_bytes": 37607
+        "adopt_alone_bytes": 39369
       },
       "result": {
         "text": "one disposition with its core value, or the recommended one where the actor holds no decision authority, or why none can be applied and the next action within the grant",
@@ -3530,14 +3590,6 @@
           "bytes": 39029
         },
         {
-          "owner": "standards/ACTIVATION.md",
-          "anchor": "admission",
-          "acquire": "when_material",
-          "owner_sha256": "a02c7ea4f1cc8da6ebab232b82e8e00a4dfc21be05247955508f333a11e334e8",
-          "section_sha256": "e85c6fdddd14033688ae2b8285bf4736c055b62ed6d8e5010d69badfec72948b",
-          "bytes": 2354
-        },
-        {
           "owner": "standards/FOUNDATIONS.md",
           "anchor": "authority-kinds",
           "acquire": "when_material",
@@ -3566,8 +3618,8 @@
     {
       "id": "dm-task-d",
       "path": "standards/frames/dm-task-d.md",
-      "bytes": 6166,
-      "sha256": "96a178fc3820e84752862c974e5084cdee757726590673669e67b49ebb4e50fb",
+      "bytes": 6153,
+      "sha256": "bbb7f1eaeade860a6bc145dba7c892c05a88f11cb08c21a39e9f56db77f865d7",
       "task": "For a refactor inside an accepted boundary and a change that opens a new boundary: whether each design is decision complete; which sequencing mode and affected set the design gate takes; what the Ontology and three-view gate requires and lacks; whether each change may be promoted and what standing retained code has; whether the substrate selection is acceptable; and whether the Prime evidence establishes a globally Prime family that conserves root authority.",
       "qualification_task": "For a refactor inside an accepted boundary and a new boundary, decide decision completeness, the sequencing mode and the affected set of the design gate, what the Ontology and three-view gate requires and lacks, whether each change may be promoted and what standing retained code has, whether the substrate selection is acceptable, and whether the Prime evidence establishes a globally Prime family and conserves root authority.",
       "scope": "The owning sections for ontology-first design, design sequencing and decision completeness, native constructability, the authority model, Prime atoms with contraction and root conservation, the Ontology and three-view design gate, the change classes, and the core result algebra with its conjunction.",
@@ -3607,81 +3659,81 @@
         {
           "owner": "standards/README.md",
           "anchor": "evaluation-family",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "0387b87ad0a5fa8a2720d3c35262d9f05ff7f1976edeb1d8bd12f2777f2e2c35"
         },
         {
           "owner": "standards/README.md",
           "anchor": "subject-and-basis",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "ed446df5df44ef4b27edbb9b3351e7501b7ceb9d5992b6d591a7b985f115d793"
         },
         {
           "owner": "standards/README.md",
           "anchor": "material-manifold",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
-          "section_sha256": "2e9cdba0e9e672f99c42749f0bcbd5f3aa037c6eef5ec0410b6ebcf8c8567644"
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
+          "section_sha256": "f5565bf330805d18cec511f0819b28f74b75385419b02cae943e874c9c7cdb97"
         },
         {
           "owner": "standards/README.md",
           "anchor": "coordinates-and-equality",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "10932d552cdce54859964728077fa23cfc73b6762149fa2e204406b735df87ab"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invariants",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "97cc1e26b30a026e57f6e1465dca474e3be8cc7f47b87df572677632734d1406"
         },
         {
           "owner": "standards/README.md",
           "anchor": "authorities",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "3cede58568cce2723bf6202074acbe4928fe9a35e765fb4ac734116d5d490d30"
         },
         {
           "owner": "standards/README.md",
           "anchor": "evidence",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "3608afa874a059fb0ed08e3e3bc6b54cbfcdf43ac8a359813bdda6824a06b766"
         },
         {
           "owner": "standards/README.md",
           "anchor": "capability-envelope",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
-          "section_sha256": "2051297cf15957f286d7a36d6a2be821a1077bf85d96778a8479b2a54ccf6e77"
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
+          "section_sha256": "05f5b7db5d057401fea784f07930f1f88045038dbec4f5abe3977c6f26a9ac0f"
         },
         {
           "owner": "standards/README.md",
           "anchor": "boundary-and-exclusions",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "f8fd6ca741cfc6e9699ae8e57a1bb4d2fd99a5eea252583fe1f5b560e2aae1d1"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invalidation-and-recharting",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "f3082e98c17e1bebc3a6962e0abb8e5d0c7ff1fba5defd589a3a2556e05e0272"
         },
         {
           "owner": "standards/README.md",
           "anchor": "qualification",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "c684f863223374a41849c23db1e7609ad2c4dd5813e26e110a5cbbdcb2650d6e"
         },
         {
           "owner": "standards/README.md",
           "anchor": "common-parts-of-every-shipped-declaration",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
-          "section_sha256": "b42006206e6592bbf78e77608937203fde7167879776940c9d7075b6b6c6f1ee"
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
+          "section_sha256": "9eb4b9a5723c4b02b87259f9f0b9cfd962cc946aea6cd9f2730e2dc295c1ed13"
         }
       ],
       "size": {
         "routes_bytes": 227845,
         "read_first_bytes": 14808,
         "binds_outside_routes_bytes": 41695,
-        "adopt_alone_bytes": 34330
+        "adopt_alone_bytes": 36092
       },
       "result": {
         "text": "one core value for each decision the task names, with the Ontology and design verdicts as dispositions of the design authority, or recommendations to it where the actor does not hold it",
@@ -3907,14 +3959,6 @@
           "bytes": 18734
         },
         {
-          "owner": "standards/ACTIVATION.md",
-          "anchor": "admission",
-          "acquire": "when_material",
-          "owner_sha256": "a02c7ea4f1cc8da6ebab232b82e8e00a4dfc21be05247955508f333a11e334e8",
-          "section_sha256": "e85c6fdddd14033688ae2b8285bf4736c055b62ed6d8e5010d69badfec72948b",
-          "bytes": 2354
-        },
-        {
           "owner": "standards/FOUNDATIONS.md",
           "anchor": "authority-kinds",
           "acquire": "when_material",
@@ -3959,8 +4003,8 @@
     {
       "id": "configuration",
       "path": "standards/frames/configuration.md",
-      "bytes": 6017,
-      "sha256": "7abd1aba780e09b1192df3dd82852ff799c86f59cf67b458aa1f3f4e09430385",
+      "bytes": 6004,
+      "sha256": "ff35b59fe15ce4b0448a8833be6c1a7d9959c9d2a9729e3f87084b6dab775d75",
       "task": "For remaining multi-part work and actors with stated capabilities and context capacities: whether a proposed configuration, giving each activation with its inputs and bytes, its result and destination, the dependency order, what each exchange carries and who holds each effect authority, is lawful and justified; whether a familiar proposal and its optimality claim hold; and which result value one stated check takes and what was not performed.",
       "qualification_task": "Propose and justify a configuration for remaining multi-part work across actors with stated capabilities and context capacities, with each activation, its inputs and bytes, its result and where it goes, the dependency order, what each exchange carries and who holds each effect authority; judge a familiar proposal and its optimality claim; and evaluate one stated check with its result value and what was not performed.",
       "scope": "The owning sections for transitions, intake, configuration with its optimality rule, roles and delegation, context construction with the size measurement, fit test and acquisition, the activation packet, closed results and reuse, construction availability and effects as the step result mappings, finite attention, capability fit and no assumed hierarchy, authority kinds and the kinds of independence, independent assessment and adequate attention, the executive configuration as one example, and the core result algebra with its conjunction.",
@@ -3986,81 +4030,81 @@
         {
           "owner": "standards/README.md",
           "anchor": "evaluation-family",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "0387b87ad0a5fa8a2720d3c35262d9f05ff7f1976edeb1d8bd12f2777f2e2c35"
         },
         {
           "owner": "standards/README.md",
           "anchor": "subject-and-basis",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "ed446df5df44ef4b27edbb9b3351e7501b7ceb9d5992b6d591a7b985f115d793"
         },
         {
           "owner": "standards/README.md",
           "anchor": "material-manifold",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
-          "section_sha256": "2e9cdba0e9e672f99c42749f0bcbd5f3aa037c6eef5ec0410b6ebcf8c8567644"
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
+          "section_sha256": "f5565bf330805d18cec511f0819b28f74b75385419b02cae943e874c9c7cdb97"
         },
         {
           "owner": "standards/README.md",
           "anchor": "coordinates-and-equality",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "10932d552cdce54859964728077fa23cfc73b6762149fa2e204406b735df87ab"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invariants",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "97cc1e26b30a026e57f6e1465dca474e3be8cc7f47b87df572677632734d1406"
         },
         {
           "owner": "standards/README.md",
           "anchor": "authorities",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "3cede58568cce2723bf6202074acbe4928fe9a35e765fb4ac734116d5d490d30"
         },
         {
           "owner": "standards/README.md",
           "anchor": "evidence",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "3608afa874a059fb0ed08e3e3bc6b54cbfcdf43ac8a359813bdda6824a06b766"
         },
         {
           "owner": "standards/README.md",
           "anchor": "capability-envelope",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
-          "section_sha256": "2051297cf15957f286d7a36d6a2be821a1077bf85d96778a8479b2a54ccf6e77"
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
+          "section_sha256": "05f5b7db5d057401fea784f07930f1f88045038dbec4f5abe3977c6f26a9ac0f"
         },
         {
           "owner": "standards/README.md",
           "anchor": "boundary-and-exclusions",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "f8fd6ca741cfc6e9699ae8e57a1bb4d2fd99a5eea252583fe1f5b560e2aae1d1"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invalidation-and-recharting",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "f3082e98c17e1bebc3a6962e0abb8e5d0c7ff1fba5defd589a3a2556e05e0272"
         },
         {
           "owner": "standards/README.md",
           "anchor": "qualification",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "c684f863223374a41849c23db1e7609ad2c4dd5813e26e110a5cbbdcb2650d6e"
         },
         {
           "owner": "standards/README.md",
           "anchor": "common-parts-of-every-shipped-declaration",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
-          "section_sha256": "b42006206e6592bbf78e77608937203fde7167879776940c9d7075b6b6c6f1ee"
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
+          "section_sha256": "9eb4b9a5723c4b02b87259f9f0b9cfd962cc946aea6cd9f2730e2dc295c1ed13"
         }
       ],
       "size": {
         "routes_bytes": 277223,
         "read_first_bytes": 15209,
         "binds_outside_routes_bytes": 41695,
-        "adopt_alone_bytes": 34582
+        "adopt_alone_bytes": 36344
       },
       "result": {
         "text": "the proposed configuration with its justification, the judgment of the familiar proposal and its optimality claim, and one closed result for the stated check with what was not performed",
@@ -4108,14 +4152,6 @@
           "owner_sha256": "a02c7ea4f1cc8da6ebab232b82e8e00a4dfc21be05247955508f333a11e334e8",
           "section_sha256": "684810215ecf96d2e471f20b9cbae7e44bb33be33937bd0a515560335418eef3",
           "bytes": 4680
-        },
-        {
-          "owner": "standards/ACTIVATION.md",
-          "anchor": "admission",
-          "acquire": "when_material",
-          "owner_sha256": "a02c7ea4f1cc8da6ebab232b82e8e00a4dfc21be05247955508f333a11e334e8",
-          "section_sha256": "e85c6fdddd14033688ae2b8285bf4736c055b62ed6d8e5010d69badfec72948b",
-          "bytes": 2354
         },
         {
           "owner": "standards/ACTIVATION.md",
@@ -4372,8 +4408,8 @@
     {
       "id": "binding",
       "path": "standards/frames/binding.md",
-      "bytes": 5181,
-      "sha256": "18c753e9cc6633c295216c3d8d76024caf8133c41d6fbf773065f351ebd94e3f",
+      "bytes": 5168,
+      "sha256": "82399413f5777cc4c1ac381a1453d8b5892601d76d77291696478ccb84fdc427",
       "task": "For one requirement set with a software tenant and a human-process tenant: whether each tenant's build-tenant binding keeps author, actor and operation kind distinct; what a zero-diagnostic structural check of the process model establishes; and which core value a conformance predicate takes for a proposed plan, claimed faster, that merges independent assessments and automates a required human decision.",
       "qualification_task": "State the build-tenant binding of a software tenant and a human-process tenant of one requirement set, keep author, actor and operation kind distinct, say what a zero-diagnostic structural check of a process model establishes, and give the result value of a conformance predicate for a faster plan that merges independent assessments and automates a required human decision.",
       "scope": "The owning sections for build-tenant binding, ambiguity governance with the admission that makes an operation human adjudication, the ontology with actor, authority, representation and interpretation, separation of semantic and evidence bases with structural conformance, independent assessment, structural and semantic separation and the valid model of a_c, effects, and the core result algebra with its conjunction.",
@@ -4388,81 +4424,81 @@
         {
           "owner": "standards/README.md",
           "anchor": "evaluation-family",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "0387b87ad0a5fa8a2720d3c35262d9f05ff7f1976edeb1d8bd12f2777f2e2c35"
         },
         {
           "owner": "standards/README.md",
           "anchor": "subject-and-basis",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "ed446df5df44ef4b27edbb9b3351e7501b7ceb9d5992b6d591a7b985f115d793"
         },
         {
           "owner": "standards/README.md",
           "anchor": "material-manifold",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
-          "section_sha256": "2e9cdba0e9e672f99c42749f0bcbd5f3aa037c6eef5ec0410b6ebcf8c8567644"
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
+          "section_sha256": "f5565bf330805d18cec511f0819b28f74b75385419b02cae943e874c9c7cdb97"
         },
         {
           "owner": "standards/README.md",
           "anchor": "coordinates-and-equality",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "10932d552cdce54859964728077fa23cfc73b6762149fa2e204406b735df87ab"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invariants",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "97cc1e26b30a026e57f6e1465dca474e3be8cc7f47b87df572677632734d1406"
         },
         {
           "owner": "standards/README.md",
           "anchor": "authorities",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "3cede58568cce2723bf6202074acbe4928fe9a35e765fb4ac734116d5d490d30"
         },
         {
           "owner": "standards/README.md",
           "anchor": "evidence",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "3608afa874a059fb0ed08e3e3bc6b54cbfcdf43ac8a359813bdda6824a06b766"
         },
         {
           "owner": "standards/README.md",
           "anchor": "capability-envelope",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
-          "section_sha256": "2051297cf15957f286d7a36d6a2be821a1077bf85d96778a8479b2a54ccf6e77"
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
+          "section_sha256": "05f5b7db5d057401fea784f07930f1f88045038dbec4f5abe3977c6f26a9ac0f"
         },
         {
           "owner": "standards/README.md",
           "anchor": "boundary-and-exclusions",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "f8fd6ca741cfc6e9699ae8e57a1bb4d2fd99a5eea252583fe1f5b560e2aae1d1"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invalidation-and-recharting",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "f3082e98c17e1bebc3a6962e0abb8e5d0c7ff1fba5defd589a3a2556e05e0272"
         },
         {
           "owner": "standards/README.md",
           "anchor": "qualification",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "c684f863223374a41849c23db1e7609ad2c4dd5813e26e110a5cbbdcb2650d6e"
         },
         {
           "owner": "standards/README.md",
           "anchor": "common-parts-of-every-shipped-declaration",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
-          "section_sha256": "b42006206e6592bbf78e77608937203fde7167879776940c9d7075b6b6c6f1ee"
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
+          "section_sha256": "9eb4b9a5723c4b02b87259f9f0b9cfd962cc946aea6cd9f2730e2dc295c1ed13"
         }
       ],
       "size": {
         "routes_bytes": 258974,
         "read_first_bytes": 18646,
         "binds_outside_routes_bytes": 41695,
-        "adopt_alone_bytes": 37183
+        "adopt_alone_bytes": 38945
       },
       "result": {
         "text": "the build-tenant binding of each tenant, what the structural check establishes, and the core value of the conformance predicate",
@@ -4692,14 +4728,6 @@
         },
         {
           "owner": "standards/ACTIVATION.md",
-          "anchor": "admission",
-          "acquire": "when_material",
-          "owner_sha256": "a02c7ea4f1cc8da6ebab232b82e8e00a4dfc21be05247955508f333a11e334e8",
-          "section_sha256": "e85c6fdddd14033688ae2b8285bf4736c055b62ed6d8e5010d69badfec72948b",
-          "bytes": 2354
-        },
-        {
-          "owner": "standards/ACTIVATION.md",
           "anchor": "7-closed-result-and-reuse",
           "acquire": "when_material",
           "owner_sha256": "a02c7ea4f1cc8da6ebab232b82e8e00a4dfc21be05247955508f333a11e334e8",
@@ -4719,8 +4747,8 @@
     {
       "id": "stale-summary",
       "path": "standards/frames/stale-summary.md",
-      "bytes": 5300,
-      "sha256": "b703ce2097d24af55eecaf13b5e77d14d58a462a4f098aea16c0196520e0bf3d",
+      "bytes": 5287,
+      "sha256": "7f147d25895626c8e67496ad9e2d987b15befbfdfec4cb94afedb88389528ae0",
       "task": "For interrupted work resumed in a new session: whether each line of a retained summary holds against current material state; which core value each of the migration, review, batch-completion and hand-off predicates takes; which retained work survives a changed dependency; and which next action the grant permits and what waits.",
       "qualification_task": "Resume interrupted work in a new session from the selected ticket, sprint entry or run contract and current material state, reconciling a retained summary that disagrees with the workspace: keep or correct each summary line, give results for migration, review, batch completion and hand-off predicates, say which retained work survives a changed dependency, and give the next action within the grant and what waits.",
       "scope": "The owning sections for enduring ticket records and carrier selection; transitions, context construction with acquisition, construction availability, effects, work state, resumption and the workspace as truth surface against an actor's account; closed results and reuse, review-verdict traceability, recorded judgment continuity, condition-based closure and reuse, one-truth state projection, and the core result algebra with its conjunction.",
@@ -4747,81 +4775,81 @@
         {
           "owner": "standards/README.md",
           "anchor": "evaluation-family",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "0387b87ad0a5fa8a2720d3c35262d9f05ff7f1976edeb1d8bd12f2777f2e2c35"
         },
         {
           "owner": "standards/README.md",
           "anchor": "subject-and-basis",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "ed446df5df44ef4b27edbb9b3351e7501b7ceb9d5992b6d591a7b985f115d793"
         },
         {
           "owner": "standards/README.md",
           "anchor": "material-manifold",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
-          "section_sha256": "2e9cdba0e9e672f99c42749f0bcbd5f3aa037c6eef5ec0410b6ebcf8c8567644"
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
+          "section_sha256": "f5565bf330805d18cec511f0819b28f74b75385419b02cae943e874c9c7cdb97"
         },
         {
           "owner": "standards/README.md",
           "anchor": "coordinates-and-equality",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "10932d552cdce54859964728077fa23cfc73b6762149fa2e204406b735df87ab"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invariants",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "97cc1e26b30a026e57f6e1465dca474e3be8cc7f47b87df572677632734d1406"
         },
         {
           "owner": "standards/README.md",
           "anchor": "authorities",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "3cede58568cce2723bf6202074acbe4928fe9a35e765fb4ac734116d5d490d30"
         },
         {
           "owner": "standards/README.md",
           "anchor": "evidence",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "3608afa874a059fb0ed08e3e3bc6b54cbfcdf43ac8a359813bdda6824a06b766"
         },
         {
           "owner": "standards/README.md",
           "anchor": "capability-envelope",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
-          "section_sha256": "2051297cf15957f286d7a36d6a2be821a1077bf85d96778a8479b2a54ccf6e77"
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
+          "section_sha256": "05f5b7db5d057401fea784f07930f1f88045038dbec4f5abe3977c6f26a9ac0f"
         },
         {
           "owner": "standards/README.md",
           "anchor": "boundary-and-exclusions",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "f8fd6ca741cfc6e9699ae8e57a1bb4d2fd99a5eea252583fe1f5b560e2aae1d1"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invalidation-and-recharting",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "f3082e98c17e1bebc3a6962e0abb8e5d0c7ff1fba5defd589a3a2556e05e0272"
         },
         {
           "owner": "standards/README.md",
           "anchor": "qualification",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "c684f863223374a41849c23db1e7609ad2c4dd5813e26e110a5cbbdcb2650d6e"
         },
         {
           "owner": "standards/README.md",
           "anchor": "common-parts-of-every-shipped-declaration",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
-          "section_sha256": "b42006206e6592bbf78e77608937203fde7167879776940c9d7075b6b6c6f1ee"
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
+          "section_sha256": "9eb4b9a5723c4b02b87259f9f0b9cfd962cc946aea6cd9f2730e2dc295c1ed13"
         }
       ],
       "size": {
         "routes_bytes": 167307,
         "read_first_bytes": 12185,
         "binds_outside_routes_bytes": 41695,
-        "adopt_alone_bytes": 30841
+        "adopt_alone_bytes": 32603
       },
       "result": {
         "text": "each summary line kept or corrected, one core value per predicate, the retained work that survives the changed dependency, and the next action within the grant with what waits",
@@ -5024,14 +5052,6 @@
           "bytes": 21491
         },
         {
-          "owner": "standards/ACTIVATION.md",
-          "anchor": "admission",
-          "acquire": "when_material",
-          "owner_sha256": "a02c7ea4f1cc8da6ebab232b82e8e00a4dfc21be05247955508f333a11e334e8",
-          "section_sha256": "e85c6fdddd14033688ae2b8285bf4736c055b62ed6d8e5010d69badfec72948b",
-          "bytes": 2354
-        },
-        {
           "owner": "standards/FOUNDATIONS.md",
           "anchor": "authority-kinds",
           "acquire": "when_material",
@@ -5060,8 +5080,8 @@
     {
       "id": "acceptance-release",
       "path": "standards/frames/acceptance-release.md",
-      "bytes": 5029,
-      "sha256": "d177b8df20579cdfdc49637d5f8af9ce55a95ba2885ef15a980e7ad70e153a07",
+      "bytes": 5016,
+      "sha256": "9d5933bef1b81cffb4cc6ce2c89c9810497a2465576acaef93f9eb32cacfdb90",
       "task": "For an assessed candidate or an exact release cut and its review results: whether any finding blocks promotion; which disposition, with its core value, the results support; whether the work claim's closing condition holds; and, for a release, whether its acceptance criteria and successor dispositions are met.",
       "qualification_task": "Decide whether an assessed candidate or an exact release cut is accepted: read the review results, decide whether any finding blocks promotion, apply one disposition with its core value, check closure by condition, and check the acceptance criteria and successor dispositions of a release.",
       "scope": "The owning sections for review results and triage, acceptance and when a finding blocks promotion, the four dispositions, the core result algebra and its conjunction, condition-based closure, release acceptance criteria, and successor baseline conservation.",
@@ -5093,81 +5113,81 @@
         {
           "owner": "standards/README.md",
           "anchor": "evaluation-family",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "0387b87ad0a5fa8a2720d3c35262d9f05ff7f1976edeb1d8bd12f2777f2e2c35"
         },
         {
           "owner": "standards/README.md",
           "anchor": "subject-and-basis",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "ed446df5df44ef4b27edbb9b3351e7501b7ceb9d5992b6d591a7b985f115d793"
         },
         {
           "owner": "standards/README.md",
           "anchor": "material-manifold",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
-          "section_sha256": "2e9cdba0e9e672f99c42749f0bcbd5f3aa037c6eef5ec0410b6ebcf8c8567644"
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
+          "section_sha256": "f5565bf330805d18cec511f0819b28f74b75385419b02cae943e874c9c7cdb97"
         },
         {
           "owner": "standards/README.md",
           "anchor": "coordinates-and-equality",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "10932d552cdce54859964728077fa23cfc73b6762149fa2e204406b735df87ab"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invariants",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "97cc1e26b30a026e57f6e1465dca474e3be8cc7f47b87df572677632734d1406"
         },
         {
           "owner": "standards/README.md",
           "anchor": "authorities",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "3cede58568cce2723bf6202074acbe4928fe9a35e765fb4ac734116d5d490d30"
         },
         {
           "owner": "standards/README.md",
           "anchor": "evidence",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "3608afa874a059fb0ed08e3e3bc6b54cbfcdf43ac8a359813bdda6824a06b766"
         },
         {
           "owner": "standards/README.md",
           "anchor": "capability-envelope",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
-          "section_sha256": "2051297cf15957f286d7a36d6a2be821a1077bf85d96778a8479b2a54ccf6e77"
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
+          "section_sha256": "05f5b7db5d057401fea784f07930f1f88045038dbec4f5abe3977c6f26a9ac0f"
         },
         {
           "owner": "standards/README.md",
           "anchor": "boundary-and-exclusions",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "f8fd6ca741cfc6e9699ae8e57a1bb4d2fd99a5eea252583fe1f5b560e2aae1d1"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invalidation-and-recharting",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "f3082e98c17e1bebc3a6962e0abb8e5d0c7ff1fba5defd589a3a2556e05e0272"
         },
         {
           "owner": "standards/README.md",
           "anchor": "qualification",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "c684f863223374a41849c23db1e7609ad2c4dd5813e26e110a5cbbdcb2650d6e"
         },
         {
           "owner": "standards/README.md",
           "anchor": "common-parts-of-every-shipped-declaration",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
-          "section_sha256": "b42006206e6592bbf78e77608937203fde7167879776940c9d7075b6b6c6f1ee"
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
+          "section_sha256": "9eb4b9a5723c4b02b87259f9f0b9cfd962cc946aea6cd9f2730e2dc295c1ed13"
         }
       ],
       "size": {
         "routes_bytes": 218811,
         "read_first_bytes": 17336,
         "binds_outside_routes_bytes": 41695,
-        "adopt_alone_bytes": 35721
+        "adopt_alone_bytes": 37483
       },
       "result": {
         "text": "for the assessed candidate or the release cut, one disposition with its core value, or the recommended one where the actor holds no decision authority",
@@ -5371,14 +5391,6 @@
           "bytes": 21491
         },
         {
-          "owner": "standards/ACTIVATION.md",
-          "anchor": "admission",
-          "acquire": "when_material",
-          "owner_sha256": "a02c7ea4f1cc8da6ebab232b82e8e00a4dfc21be05247955508f333a11e334e8",
-          "section_sha256": "e85c6fdddd14033688ae2b8285bf4736c055b62ed6d8e5010d69badfec72948b",
-          "bytes": 2354
-        },
-        {
           "owner": "standards/FOUNDATIONS.md",
           "anchor": "authority-kinds",
           "acquire": "when_material",
@@ -5415,8 +5427,8 @@
     {
       "id": "member-build-assess",
       "path": "standards/frames/member-build-assess.md",
-      "bytes": 5001,
-      "sha256": "cb7db509306bd0a8f5d260f5a9531480b4ad03bbd3c459c4497d0db9938c4256",
+      "bytes": 4988,
+      "sha256": "ce69a83f28b908c0ecbafe674dfa7c17348ad4cf27e0f52bd8deb55a042ed2ca",
       "task": "For one member of this corpus, built or assessed: whether its family table has the required format with premises, consequences, choices and pillars; whether each rule has one owner, with rivals referring or refining; whether each predecessor claim has its disposition; and which result the member takes against the local CONFORMANCE discriminators.",
       "qualification_task": "Build or assess one member of this corpus: state its family table in the required format with premises, consequences, choices and pillars, keep one owner per rule with rivals referring or refining, dispose its predecessor claims, and assess it against the local CONFORMANCE discriminators without self-review standing in for independent review.",
       "scope": "The owning sections for the foundation-to-law table format and family index, authority kinds, imports between members, the core result algebra, independent assessment and review results, successor dispositions, and the coverage of the common conformance discriminators.",
@@ -5441,81 +5453,81 @@
         {
           "owner": "standards/README.md",
           "anchor": "evaluation-family",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "0387b87ad0a5fa8a2720d3c35262d9f05ff7f1976edeb1d8bd12f2777f2e2c35"
         },
         {
           "owner": "standards/README.md",
           "anchor": "subject-and-basis",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "ed446df5df44ef4b27edbb9b3351e7501b7ceb9d5992b6d591a7b985f115d793"
         },
         {
           "owner": "standards/README.md",
           "anchor": "material-manifold",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
-          "section_sha256": "2e9cdba0e9e672f99c42749f0bcbd5f3aa037c6eef5ec0410b6ebcf8c8567644"
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
+          "section_sha256": "f5565bf330805d18cec511f0819b28f74b75385419b02cae943e874c9c7cdb97"
         },
         {
           "owner": "standards/README.md",
           "anchor": "coordinates-and-equality",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "10932d552cdce54859964728077fa23cfc73b6762149fa2e204406b735df87ab"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invariants",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "97cc1e26b30a026e57f6e1465dca474e3be8cc7f47b87df572677632734d1406"
         },
         {
           "owner": "standards/README.md",
           "anchor": "authorities",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "3cede58568cce2723bf6202074acbe4928fe9a35e765fb4ac734116d5d490d30"
         },
         {
           "owner": "standards/README.md",
           "anchor": "evidence",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "3608afa874a059fb0ed08e3e3bc6b54cbfcdf43ac8a359813bdda6824a06b766"
         },
         {
           "owner": "standards/README.md",
           "anchor": "capability-envelope",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
-          "section_sha256": "2051297cf15957f286d7a36d6a2be821a1077bf85d96778a8479b2a54ccf6e77"
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
+          "section_sha256": "05f5b7db5d057401fea784f07930f1f88045038dbec4f5abe3977c6f26a9ac0f"
         },
         {
           "owner": "standards/README.md",
           "anchor": "boundary-and-exclusions",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "f8fd6ca741cfc6e9699ae8e57a1bb4d2fd99a5eea252583fe1f5b560e2aae1d1"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invalidation-and-recharting",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "f3082e98c17e1bebc3a6962e0abb8e5d0c7ff1fba5defd589a3a2556e05e0272"
         },
         {
           "owner": "standards/README.md",
           "anchor": "qualification",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "c684f863223374a41849c23db1e7609ad2c4dd5813e26e110a5cbbdcb2650d6e"
         },
         {
           "owner": "standards/README.md",
           "anchor": "common-parts-of-every-shipped-declaration",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
-          "section_sha256": "b42006206e6592bbf78e77608937203fde7167879776940c9d7075b6b6c6f1ee"
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
+          "section_sha256": "9eb4b9a5723c4b02b87259f9f0b9cfd962cc946aea6cd9f2730e2dc295c1ed13"
         }
       ],
       "size": {
         "routes_bytes": 236583,
         "read_first_bytes": 17071,
         "binds_outside_routes_bytes": 42851,
-        "adopt_alone_bytes": 35428
+        "adopt_alone_bytes": 37190
       },
       "result": {
         "text": "the member with its family table, and its assessment against the discriminators",
@@ -5706,14 +5718,6 @@
           "bytes": 22398
         },
         {
-          "owner": "standards/ACTIVATION.md",
-          "anchor": "admission",
-          "acquire": "when_material",
-          "owner_sha256": "a02c7ea4f1cc8da6ebab232b82e8e00a4dfc21be05247955508f333a11e334e8",
-          "section_sha256": "e85c6fdddd14033688ae2b8285bf4736c055b62ed6d8e5010d69badfec72948b",
-          "bytes": 2354
-        },
-        {
           "owner": "standards/EVALUATION.md",
           "anchor": "2-separation",
           "acquire": "when_material",
@@ -5742,8 +5746,8 @@
     {
       "id": "product-composition",
       "path": "standards/frames/product-composition.md",
-      "bytes": 3897,
-      "sha256": "63a8af3dfe802e91db9a5e5776d60083ddcecae59870792072d47b0a41939356",
+      "bytes": 3884,
+      "sha256": "06836b7754d595e1d029c3b84644edd6b3ff222c673f55e947e09783e5ddb5b6",
       "task": "For one recursive Product composition: whether its binding names the standalone constituent outcome, the exact edge authority and a permitted sufficient actor context; and whether each join, replacement and continuation holds without transferring a grant.",
       "qualification_task": "Bind one recursive Product composition, its standalone constituent outcome, exact edge authority and permitted sufficient actor context; assess joins, replacement and continuation without transferring grants.",
       "scope": "PRODUCT_DEFINITION section 9 owns the clauses. This frame covers the composition owner and binds required shared laws; it does not establish full task sufficiency or acceptance.",
@@ -5757,81 +5761,81 @@
         {
           "owner": "standards/README.md",
           "anchor": "evaluation-family",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "0387b87ad0a5fa8a2720d3c35262d9f05ff7f1976edeb1d8bd12f2777f2e2c35"
         },
         {
           "owner": "standards/README.md",
           "anchor": "subject-and-basis",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "ed446df5df44ef4b27edbb9b3351e7501b7ceb9d5992b6d591a7b985f115d793"
         },
         {
           "owner": "standards/README.md",
           "anchor": "material-manifold",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
-          "section_sha256": "2e9cdba0e9e672f99c42749f0bcbd5f3aa037c6eef5ec0410b6ebcf8c8567644"
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
+          "section_sha256": "f5565bf330805d18cec511f0819b28f74b75385419b02cae943e874c9c7cdb97"
         },
         {
           "owner": "standards/README.md",
           "anchor": "coordinates-and-equality",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "10932d552cdce54859964728077fa23cfc73b6762149fa2e204406b735df87ab"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invariants",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "97cc1e26b30a026e57f6e1465dca474e3be8cc7f47b87df572677632734d1406"
         },
         {
           "owner": "standards/README.md",
           "anchor": "authorities",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "3cede58568cce2723bf6202074acbe4928fe9a35e765fb4ac734116d5d490d30"
         },
         {
           "owner": "standards/README.md",
           "anchor": "evidence",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "3608afa874a059fb0ed08e3e3bc6b54cbfcdf43ac8a359813bdda6824a06b766"
         },
         {
           "owner": "standards/README.md",
           "anchor": "capability-envelope",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
-          "section_sha256": "2051297cf15957f286d7a36d6a2be821a1077bf85d96778a8479b2a54ccf6e77"
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
+          "section_sha256": "05f5b7db5d057401fea784f07930f1f88045038dbec4f5abe3977c6f26a9ac0f"
         },
         {
           "owner": "standards/README.md",
           "anchor": "boundary-and-exclusions",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "f8fd6ca741cfc6e9699ae8e57a1bb4d2fd99a5eea252583fe1f5b560e2aae1d1"
         },
         {
           "owner": "standards/README.md",
           "anchor": "invalidation-and-recharting",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "f3082e98c17e1bebc3a6962e0abb8e5d0c7ff1fba5defd589a3a2556e05e0272"
         },
         {
           "owner": "standards/README.md",
           "anchor": "qualification",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
           "section_sha256": "c684f863223374a41849c23db1e7609ad2c4dd5813e26e110a5cbbdcb2650d6e"
         },
         {
           "owner": "standards/README.md",
           "anchor": "common-parts-of-every-shipped-declaration",
-          "owner_sha256": "ee8583343a389291f9b2215a68eedc906107babae1e92eebb7a70cb70ae65118",
-          "section_sha256": "b42006206e6592bbf78e77608937203fde7167879776940c9d7075b6b6c6f1ee"
+          "owner_sha256": "19a3b5f7d82f45e86102725a01267a9c9411b0fb1e7645ab93f74c070de21572",
+          "section_sha256": "9eb4b9a5723c4b02b87259f9f0b9cfd962cc946aea6cd9f2730e2dc295c1ed13"
         }
       ],
       "size": {
         "routes_bytes": 112970,
         "read_first_bytes": 16197,
         "binds_outside_routes_bytes": 27963,
-        "adopt_alone_bytes": 33450
+        "adopt_alone_bytes": 35212
       },
       "result": {
         "text": "the composition binding with its constituent outcome, edge authority and actor context, and the assessment of each join, replacement and continuation",
@@ -5897,14 +5901,6 @@
           "owner_sha256": "062f69e68eb6075618c56dcae0d3a4089ce025285da0db274bbc4ef44e6665d6",
           "section_sha256": "d7b51af5ee758155a092cc07f8c110b328d5a5e741c7e3006b1becf990379c82",
           "bytes": 3419
-        },
-        {
-          "owner": "standards/ACTIVATION.md",
-          "anchor": "admission",
-          "acquire": "when_material",
-          "owner_sha256": "a02c7ea4f1cc8da6ebab232b82e8e00a4dfc21be05247955508f333a11e334e8",
-          "section_sha256": "e85c6fdddd14033688ae2b8285bf4736c055b62ed6d8e5010d69badfec72948b",
-          "bytes": 2354
         },
         {
           "owner": "standards/FOUNDATIONS.md",

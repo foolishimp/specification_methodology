@@ -25,8 +25,8 @@ and reports every failure as `fail: <where>: <reason>`. It fails when:
   a link of a common line that applies to the frame, names a section that
   no route or bind of the frame carries;
 - a frame's read-first set exceeds the read-first limit that the manifest's
-  limits record, or a page has more words than the word limit they record
-  (the larger limit for a page with an orientation);
+  limits record, or adopting it alone reads more bytes than the adoption
+  limit they record;
 - a page's bytes or digest differ from the manifest, a page is missing, or a
   page under frames/ has no manifest entry;
 - a relative link in a page does not resolve to a file, or its fragment names
@@ -464,10 +464,10 @@ def check(root: Path, inputs_path: Path):
         checker.fail('limits', str(refusal))
         limit = None
     try:
-        word_limit = gf.word_limit(manifest.get('limits', []))
+        most = gf.adopt_limit(manifest.get('limits', []))
     except gf.Refusal as refusal:
         checker.fail('limits', str(refusal))
-        word_limit = None
+        most = None
     common = manifest.get('common') or {}
     failures, targets = common_failures(root, inputs_path, manifest, checker)
     checker.failures += failures
@@ -491,13 +491,11 @@ def check(root: Path, inputs_path: Path):
         alone = (common_bytes or 0) + len(data) + gf.line_bytes(checker.members, first_lines)
         checker.compare(f'{entry.get("id")} size', entry.get('size') or {}, {'adopt_alone_bytes': alone},
                         'the common parts, the page and its read-first lines')
+        if most is not None and alone > most:
+            checker.fail(entry.get('id', '?'), f'adopting it alone reads {alone} bytes, above the limit of {most}')
         checker.failures += [f'fail: {x}' for x in copied(entry['path'], data, lines, headings)]
         checker.failures += [f'fail: {x}' for x in part_failures(entry['path'], data)]
         checker.failures += [f'fail: {x}' for x in common_page_failures(entry, data, common, bound)]
-        if word_limit is not None:
-            most = word_limit[1] if entry.get('orientation') else word_limit[0]
-            if gf.words(data) > most:
-                checker.fail(entry.get('id', '?'), f'page of {gf.words(data)} words exceeds the limit of {most}')
         links += checker.page_links(page, data)
     for page in sorted((root / gf.FRAMES_RELATIVE).glob('*.md')):
         if page.resolve() not in declared:
@@ -543,8 +541,8 @@ def main(argv=None):
           f'and matches its owner, and every linked section is carried by a route or bind of its frame; every '
           f'declaration has the twelve parts in order, with owner links where required and a pointer wherever '
           f'common lines apply, an Invariants line applying where a bind names its first section, and '
-          f'repeats no common line; every read-first set and page is within its '
-          f'limit; {links} page links resolve; no copied section; the common parts and the frame index '
+          f'repeats no common line; every read-first set and the bytes to adopt each declaration alone are '
+          f'within their limits; the recorded adoption costs match; {links} page links resolve; no copied section; the common parts and the frame index '
           f'match the manifest; regeneration is byte-identical')
     return 0
 
