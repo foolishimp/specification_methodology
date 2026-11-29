@@ -1,8 +1,8 @@
-# STDO 3.3.0-rc.5
+# STDO 3.3.0-rc.6
 
 This candidate cut belongs to public line **STDO 3.3.0**. Its immutable tag is
-`specification_methodology/v3.3.0-rc.5`; the logical cut is
-`stdo://releases/v3.3.0-rc.5/`. Its exact native predecessor is the immutable
+`specification_methodology/v3.3.0-rc.6`; the logical cut is
+`stdo://releases/v3.3.0-rc.6/`. Its exact native predecessor is the immutable
 cut `specification_methodology/v3.1.0-rc.3` (commit
 `b2e21ad0a2bab04e59afd5246b990da992417047`), which the version-line selector
 `specification_methodology/v3.1.0` names. Earlier releases remain immutable.
@@ -60,13 +60,18 @@ declaration is marked "not qualified in this form".
 - Item 4 of the bootstrap block in the setup templates
   [`AGENTS_TEMPLATE.md`](../standards/templates/AGENTS_TEMPLATE.md) and
   [`CLAUDE_TEMPLATE.md`](../standards/templates/CLAUDE_TEMPLATE.md), which
-  `stdo bootstrap` writes into a Product's `AGENTS.md` and `CLAUDE.md`, now
-  ends: "when your packet names the frame to adopt on an exact basis its
-  assigning authority verified, adopt that frame instead of the entrypoint".
-  In 3.1.0 every
-  actor loaded the entrypoint first. The README common parts say the same,
-  and that the actor still binds that basis; the skills `stdo-help` and
-  `stdo-work` and Getting Started name the same alternative.
+  `stdo bootstrap` writes into the `AGENTS.md` and `CLAUDE.md` of a Product
+  that pins this cut, now ends: "when your packet names the frame to adopt
+  on an exact basis its assigning authority verified, adopt that frame
+  instead of the entrypoint, unless the procedure that governs your work
+  requires the entrypoint, as SPEC_METHOD §4 Procedures does when
+  bootstrapping a project or repricing a requirement surface". In 3.1.0
+  every actor loaded the entrypoint first. The README common parts say the
+  same, link
+  [SPEC_METHOD §4 Procedures](../standards/SPEC_METHOD.md#procedures), and
+  say that the actor still binds that basis; the skills `stdo-help` and
+  `stdo-work` and Getting Started name the same alternative and the same
+  exception.
 - Each frame names its own read-first set. `ticket-build` reads first the
   default flow, recording before return, evaluation criteria and
   non-closure conditions, test case authority, construction availability,
@@ -127,9 +132,10 @@ carry over to its declaration.
 
 - The skills `stdo-help` and `stdo-work` tell an actor to enter on the
   entry frame, or on the frame its packet names on an exact basis its
-  assigning authority verified, and to adopt it in the README's sense: read
-  what it marks to read first, and acquire each other route when the task
-  makes it material. `stdo-help` treats a complete basis that its Product
+  assigning authority verified unless the procedure governing the work
+  requires the declared entrypoint, and to adopt it in the README's sense:
+  read what it marks to read first, and acquire each other route when the
+  task makes it material. `stdo-help` treats a complete basis that its Product
   owner has not accepted as a draft: it returns the draft for ratification
   and names that decision and its owner as the next step.
 - `references/REFRESH.md` lists all 15 frames in its registry and says how
@@ -140,7 +146,7 @@ carry over to its declaration.
   the basis's member inventory. `references/GETTING_STARTED.md` section 1
   gives the same command, before and after `stdo sync`, and its list of
   what to resolve before acting names the frame a packet names beside the
-  entrypoint.
+  entrypoint, with the same exception.
 - `references/COORDINATED_HANDOFF.md` states, with no version name, that a
   loaded skill cannot amend the method its Product selects.
 - `references/GETTING_STARTED.md` describes frames as declarations. Its New
@@ -165,10 +171,22 @@ them.
 
 ## Changes to the manager
 
-`stdo bootstrap` writes the bootstrap block of the setup templates, with its
-new item 4. In a Product whose `AGENTS.md` and `CLAUDE.md` carry the block of
-3.1.0, `stdo bootstrap --dry-run` now reports that it would update both
-files; `stdo bootstrap` replaces only the text between the block's markers.
+`stdo bootstrap` takes the bootstrap block from the Product's own basis. It
+verifies the installed release that the Product Definition pins against the
+definition's manifest digest, then writes the block of that release's setup
+templates, `templates/AGENTS_TEMPLATE.md` and `templates/CLAUDE_TEMPLATE.md`,
+into the Product's `AGENTS.md` and `CLAUDE.md`. A Product that pins this cut
+receives this cut's block, with the new item 4: where its two files carry
+the block of 3.1.0, `stdo bootstrap --dry-run` reports that it would update
+both. A Product on an earlier basis keeps that release's block: on 3.1.0,
+with that block in its files, the dry run reports both files unchanged, and
+the Product receives this cut's wording only when it adopts this cut. A basis whose setup templates carry no
+block, a release before 2.4.3-rc.2, receives the block that the manager
+wrote before 3.3, the block of 3.1.0. `stdo bootstrap` refuses a basis that
+is not installed or does not verify, so run `stdo sync` first, as Getting
+Started does; it also refuses setup templates with malformed markers or two
+different blocks. It still replaces only the text between the block's
+markers, and its result names the block's source and digest.
 
 ## Changes to the documentation
 
@@ -185,21 +203,28 @@ files; `stdo bootstrap` replaces only the text between the block's markers.
   distributes the native manifest, the manager assets and the cohort
   record.
 
-## Since 3.3.0-rc.4
+## Since 3.3.0-rc.5
 
-- `stdo bootstrap` writes item 4 of the setup templates. In 3.3.0-rc.4 it
-  wrote item 4 of 3.1.0, so a Product set up by Getting Started, New
-  Project, received the earlier entry rule.
+- `stdo bootstrap` writes the block of the basis the Product pins. In
+  3.3.0-rc.5 it wrote one fixed block, that candidate's 3.3 block, into
+  every Product, so a Product still on 3.1.0 received the 3.3 entry rule
+  before adopting 3.3.
+- Item 4 of the setup templates, the README common parts, the skills
+  `stdo-help` and `stdo-work` and Getting Started keep the named-frame entry
+  unless the procedure governing the work requires the declared entrypoint.
+  In 3.3.0-rc.5 they stated the named-frame entry without that exception,
+  which SPEC_METHOD §4 Procedures requires when bootstrapping a project or
+  repricing a requirement surface.
 
 ## Size
 
 Markdown words of the cut's payload, counted with
 `find <root> -type f -name '*.md' -print0 | LC_ALL=C sort -z | xargs -0 cat | LC_ALL=C wc -w`:
 
-| Tree | 3.1.0, `b2e21ad0a` | 3.3.0-rc.5 |
+| Tree | 3.1.0, `b2e21ad0a` | 3.3.0-rc.6 |
 |---|---|---|
-| whole payload | 456,324 words, 77 files | 297,373 words, 79 files |
-| `standards/` | 438,528 words, 65 files | 277,650 words, 67 files |
+| whole payload | 456,324 words, 77 files | 297,788 words, 79 files |
+| `standards/` | 438,528 words, 65 files | 277,711 words, 67 files |
 | `standards/frames/` | 173,168 words, 13 frames | 8,995 words, 15 frames |
 
 ## Distribution
@@ -207,13 +232,14 @@ Markdown words of the cut's payload, counted with
 The cut holds the standards, templates, default guidance, frame
 declarations, the [reading page](../standards/documentation/index.html) and
 the workflow plugin `plugins/spec` with its five skills. The release ships
-five assets: the native manifest `stdo-v3.3.0-rc.5-manifest.json`, the
-manager wheel `stdo_toolchain-3.3.0rc5-py3-none-any.whl`, its constraints
-`stdo-manager-constraints-v3.3.0-rc.5-python313.txt`, its offline runtime
-`stdo-manager-runtime-v3.3.0-rc.5-macos-arm64-cp313.zip`, and the cohort
-record `cohort-release-v3.3.0-rc.5.json`. The manager behaves as in 3.1.0
-under its own version, 3.3.0rc5, except that `stdo bootstrap` writes the new
-item 4; its third-party wheels and constraints are those of 3.1.0.
+five assets: the native manifest `stdo-v3.3.0-rc.6-manifest.json`, the
+manager wheel `stdo_toolchain-3.3.0rc6-py3-none-any.whl`, its constraints
+`stdo-manager-constraints-v3.3.0-rc.6-python313.txt`, its offline runtime
+`stdo-manager-runtime-v3.3.0-rc.6-macos-arm64-cp313.zip`, and the cohort
+record `cohort-release-v3.3.0-rc.6.json`. The manager behaves as in 3.1.0
+under its own version, 3.3.0rc6, except that `stdo bootstrap` writes the
+block of the verified basis the Product pins; its third-party wheels and
+constraints are those of 3.1.0.
 
 No Product archive ships. No Purpose Context index binds this cut's native
 source, so no Purpose Context distribution is packaged for it, and the
