@@ -1,8 +1,8 @@
-# STDO 3.3.0-rc.4
+# STDO 3.3.0-rc.5
 
 This candidate cut belongs to public line **STDO 3.3.0**. Its immutable tag is
-`specification_methodology/v3.3.0-rc.4`; the logical cut is
-`stdo://releases/v3.3.0-rc.4/`. Its exact native predecessor is the immutable
+`specification_methodology/v3.3.0-rc.5`; the logical cut is
+`stdo://releases/v3.3.0-rc.5/`. Its exact native predecessor is the immutable
 cut `specification_methodology/v3.1.0-rc.3` (commit
 `b2e21ad0a2bab04e59afd5246b990da992417047`), which the version-line selector
 `specification_methodology/v3.1.0` names. Earlier releases remain immutable.
@@ -59,10 +59,11 @@ declaration is marked "not qualified in this form".
   gives each frame's figures.
 - Item 4 of the bootstrap block in the setup templates
   [`AGENTS_TEMPLATE.md`](../standards/templates/AGENTS_TEMPLATE.md) and
-  [`CLAUDE_TEMPLATE.md`](../standards/templates/CLAUDE_TEMPLATE.md), which a
-  Product's `AGENTS.md` and `CLAUDE.md` carry, now ends: "when your packet
-  names the frame to adopt on an exact basis its assigning authority
-  verified, adopt that frame instead of the entrypoint". In 3.1.0 every
+  [`CLAUDE_TEMPLATE.md`](../standards/templates/CLAUDE_TEMPLATE.md), which
+  `stdo bootstrap` writes into a Product's `AGENTS.md` and `CLAUDE.md`, now
+  ends: "when your packet names the frame to adopt on an exact basis its
+  assigning authority verified, adopt that frame instead of the entrypoint".
+  In 3.1.0 every
   actor loaded the entrypoint first. The README common parts say the same,
   and that the actor still binds that basis; the skills `stdo-help` and
   `stdo-work` and Getting Started name the same alternative.
@@ -162,6 +163,13 @@ sizes match the frame manifest. QF-08 says that the skills project the
 single owners and that the generated frames are declarations routing to
 them.
 
+## Changes to the manager
+
+`stdo bootstrap` writes the bootstrap block of the setup templates, with its
+new item 4. In a Product whose `AGENTS.md` and `CLAUDE.md` carry the block of
+3.1.0, `stdo bootstrap --dry-run` now reports that it would update both
+files; `stdo bootstrap` replaces only the text between the block's markers.
+
 ## Changes to the documentation
 
 - `standards/documentation/README.md` is retitled "Read and use STDO 3.3",
@@ -177,43 +185,20 @@ them.
   distributes the native manifest, the manager assets and the cohort
   record.
 
-## Since 3.3.0-rc.3
+## Since 3.3.0-rc.4
 
-- The 14 routes common to every frame are listed once in the common parts,
-  each with what its section decides: ACTIVATION Intake, Admission, §2 with
-  its Construction steps, Acquisition and Standalone scope, and Admission
-  and activation; REFERENCE_FRAME RF-005, RF-011 and RF-017;
-  PRODUCT_DEFINITION §2, §7 and §11; and EVALUATION Frame qualification. A
-  frame's routes are those its page lists and these. The common parts now
-  hold the terms adoption needs and are the only README part an actor
-  reads to adopt a frame.
-- `ticket-build` and `candidate-evaluate` name, beside each route, what its
-  section decides. `ticket-build` reads first the set listed above, in
-  place of ticket records, the separation of execution and verification
-  authority (UP-007) and ACTIVATION Admission, which it now acquires when
-  material; `candidate-evaluate` adds recording before return to its
-  read-first set.
-- The page limit of 700 words, or 1,300 with an orientation, is replaced
-  by the limit of 43,000 bytes to adopt a frame alone. The frame index
-  gains the column "Adopt alone" and the line on adopting `ticket-build`
-  and `candidate-evaluate` together.
-- SDLC_DEFAULTS gains the two subheadings named above.
-- Item 4 of the setup templates, the README common parts, the skills
-  `stdo-help` and `stdo-work` and Getting Started let an actor whose packet
-  names its frame on a verified basis adopt that frame instead of the entry
-  frame.
-- The entry frame's orientation links the common parts, not the whole
-  Reference frames section, for the senses of read first and acquire when
-  material.
+- `stdo bootstrap` writes item 4 of the setup templates. In 3.3.0-rc.4 it
+  wrote item 4 of 3.1.0, so a Product set up by Getting Started, New
+  Project, received the earlier entry rule.
 
 ## Size
 
 Markdown words of the cut's payload, counted with
 `find <root> -type f -name '*.md' -print0 | LC_ALL=C sort -z | xargs -0 cat | LC_ALL=C wc -w`:
 
-| Tree | 3.1.0, `b2e21ad0a` | 3.3.0-rc.4 |
+| Tree | 3.1.0, `b2e21ad0a` | 3.3.0-rc.5 |
 |---|---|---|
-| whole payload | 456,324 words, 77 files | 297,522 words, 79 files |
+| whole payload | 456,324 words, 77 files | 297,373 words, 79 files |
 | `standards/` | 438,528 words, 65 files | 277,650 words, 67 files |
 | `standards/frames/` | 173,168 words, 13 frames | 8,995 words, 15 frames |
 
@@ -222,13 +207,13 @@ Markdown words of the cut's payload, counted with
 The cut holds the standards, templates, default guidance, frame
 declarations, the [reading page](../standards/documentation/index.html) and
 the workflow plugin `plugins/spec` with its five skills. The release ships
-five assets: the native manifest `stdo-v3.3.0-rc.4-manifest.json`, the
-manager wheel `stdo_toolchain-3.3.0rc4-py3-none-any.whl`, its constraints
-`stdo-manager-constraints-v3.3.0-rc.4-python313.txt`, its offline runtime
-`stdo-manager-runtime-v3.3.0-rc.4-macos-arm64-cp313.zip`, and the cohort
-record `cohort-release-v3.3.0-rc.4.json`. The manager behaves as in 3.1.0
-under its own version, 3.3.0rc4; its third-party wheels and constraints are
-those of 3.1.0.
+five assets: the native manifest `stdo-v3.3.0-rc.5-manifest.json`, the
+manager wheel `stdo_toolchain-3.3.0rc5-py3-none-any.whl`, its constraints
+`stdo-manager-constraints-v3.3.0-rc.5-python313.txt`, its offline runtime
+`stdo-manager-runtime-v3.3.0-rc.5-macos-arm64-cp313.zip`, and the cohort
+record `cohort-release-v3.3.0-rc.5.json`. The manager behaves as in 3.1.0
+under its own version, 3.3.0rc5, except that `stdo bootstrap` writes the new
+item 4; its third-party wheels and constraints are those of 3.1.0.
 
 No Product archive ships. No Purpose Context index binds this cut's native
 source, so no Purpose Context distribution is packaged for it, and the
