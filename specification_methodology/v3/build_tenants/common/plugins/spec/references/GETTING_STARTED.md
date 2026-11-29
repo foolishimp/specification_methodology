@@ -5,7 +5,7 @@ it. Resolve the exact method and existing work grant, then use the smallest
 sufficient work or review path. This guide and the skills route attention;
 the selected installed standards and Product-owned authority decide.
 
-This guide belongs to the exact native 3.3.0-rc.5 cut. It includes the
+This guide belongs to the exact native 3.3.0-rc.6 cut. It includes the
 adoptable SDLC default and the setup of the separately owned Skills and
 Purpose Context Products. This candidate packages neither; the
 [New Project](#new-project) bootstrap lists what it ships. An existing
@@ -386,7 +386,7 @@ A changed query, including its identity, inherits no verdict. Where existing
 authority permits experimental use, an explicit trial binding retains its
 uncovered standing; it does not bypass a required assessment. If no matching
 index, binding or coverage is available, re-enter the deciding source and retain
-the limitation. No index binds the native source of 3.3.0-rc.5, so on this cut
+the limitation. No index binds the native source of 3.3.0-rc.6, so on this cut
 an actor decides from the owning sections. Source-first independent review derives expectations before
 opening candidate-derived indexes or judgments.
 
@@ -398,13 +398,13 @@ retain unrelated evidence whose validity still holds.
 
 ### New Project
 
-This is the **fixed 3.3.0-rc.5 release bootstrap** for a new Product that
+This is the **fixed 3.3.0-rc.6 release bootstrap** for a new Product that
 explicitly selects this release. It installs the exact native method and its
 manager. Existing Products use their actual basis and an explicit migration
 plan.
 
-The normal public release titled STDO 3.3.0 selects immutable cut 3.3.0-rc.5.
-Its assets use that suffix; the Python manager uses PEP 440 spelling 3.3.0rc5.
+The normal public release titled STDO 3.3.0 selects immutable cut 3.3.0-rc.6.
+Its assets use that suffix; the Python manager uses PEP 440 spelling 3.3.0rc6.
 The release ships five assets: the native manifest, the manager wheel, its
 constraints, its offline runtime for macOS arm64 and CPython 3.13, and the
 cohort record. It ships no Product archive: no Skills or Purpose Context
@@ -415,14 +415,14 @@ wheel acquisition and verification; the listed runtime does not qualify them.
 
 ```sh
 set -eu
-STDO_CUT='v3.3.0-rc.5'
-STDO_ASSETS='https://github.com/foolishimp/specification_methodology/releases/download/specification_methodology%2Fv3.3.0-rc.5'
-STDO_MANAGER_ENV="$HOME/.local/share/stdo-toolchain-3.3.0-rc.5"
-STDO_STORE_ROOT="$HOME/.local/share/stdo-store-3.3.0-rc.5"
+STDO_CUT='v3.3.0-rc.6'
+STDO_ASSETS='https://github.com/foolishimp/specification_methodology/releases/download/specification_methodology%2Fv3.3.0-rc.6'
+STDO_MANAGER_ENV="$HOME/.local/share/stdo-toolchain-3.3.0-rc.6"
+STDO_STORE_ROOT="$HOME/.local/share/stdo-store-3.3.0-rc.6"
 STDO_DOWNLOAD_DIR="$(mktemp -d)"
 curl --fail --location --output "$STDO_DOWNLOAD_DIR/release.json" \
-  'https://api.github.com/repos/foolishimp/specification_methodology/releases/tags/specification_methodology%2Fv3.3.0-rc.5'
-for asset in stdo_toolchain-3.3.0rc5-py3-none-any.whl stdo-v3.3.0-rc.5-manifest.json stdo-manager-runtime-v3.3.0-rc.5-macos-arm64-cp313.zip stdo-manager-constraints-v3.3.0-rc.5-python313.txt cohort-release-v3.3.0-rc.5.json; do
+  'https://api.github.com/repos/foolishimp/specification_methodology/releases/tags/specification_methodology%2Fv3.3.0-rc.6'
+for asset in stdo_toolchain-3.3.0rc6-py3-none-any.whl stdo-v3.3.0-rc.6-manifest.json stdo-manager-runtime-v3.3.0-rc.6-macos-arm64-cp313.zip stdo-manager-constraints-v3.3.0-rc.6-python313.txt cohort-release-v3.3.0-rc.6.json; do
   curl --fail --location --output "$STDO_DOWNLOAD_DIR/$asset" "$STDO_ASSETS/$asset"
 done
 python3.13 - "$STDO_DOWNLOAD_DIR" <<'PYVERIFY'
@@ -430,12 +430,12 @@ from pathlib import Path
 import hashlib, json, sys
 root = Path(sys.argv[1])
 release = json.loads((root / 'release.json').read_bytes())
-if release.get('tag_name') != 'specification_methodology/v3.3.0-rc.5' or release.get('draft') is not False or release.get('prerelease') is not False:
+if release.get('tag_name') != 'specification_methodology/v3.3.0-rc.6' or release.get('draft') is not False or release.get('prerelease') is not False:
     raise SystemExit('wrong fixed RC release or publication status')
-names = {'stdo_toolchain-3.3.0rc5-py3-none-any.whl', 'stdo-v3.3.0-rc.5-manifest.json',
-         'stdo-manager-runtime-v3.3.0-rc.5-macos-arm64-cp313.zip',
-         'stdo-manager-constraints-v3.3.0-rc.5-python313.txt',
-         'cohort-release-v3.3.0-rc.5.json'}
+names = {'stdo_toolchain-3.3.0rc6-py3-none-any.whl', 'stdo-v3.3.0-rc.6-manifest.json',
+         'stdo-manager-runtime-v3.3.0-rc.6-macos-arm64-cp313.zip',
+         'stdo-manager-constraints-v3.3.0-rc.6-python313.txt',
+         'cohort-release-v3.3.0-rc.6.json'}
 assets = release.get('assets', [])
 if len(assets) != len(names) or {a['name'] for a in assets} != names:
     raise SystemExit('release asset population differs')
@@ -445,13 +445,13 @@ for asset in assets:
         raise SystemExit('release asset checksum mismatch: ' + asset['name'])
 PYVERIFY
 test ! -e "$STDO_MANAGER_ENV" && test ! -L "$STDO_MANAGER_ENV"
-python3.13 -m zipfile -e "$STDO_DOWNLOAD_DIR/stdo-manager-runtime-v3.3.0-rc.5-macos-arm64-cp313.zip" "$STDO_DOWNLOAD_DIR/runtime"
+python3.13 -m zipfile -e "$STDO_DOWNLOAD_DIR/stdo-manager-runtime-v3.3.0-rc.6-macos-arm64-cp313.zip" "$STDO_DOWNLOAD_DIR/runtime"
 python3.13 -m venv "$STDO_MANAGER_ENV"
 "$STDO_MANAGER_ENV/bin/python" -m pip install --no-index --find-links "$STDO_DOWNLOAD_DIR/runtime/wheels" --require-hashes --no-deps -r "$STDO_DOWNLOAD_DIR/runtime/requirements-macos-arm64-cp313.txt"
 "$STDO_MANAGER_ENV/bin/python" -m pip check
 stdo() { "$STDO_MANAGER_ENV/bin/stdo" --store "$STDO_STORE_ROOT" "$@"; }
 stdo --version
-STDO_MANIFEST="$(python3.13 -c 'import hashlib,sys; print(hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest())' "$STDO_DOWNLOAD_DIR/stdo-v3.3.0-rc.5-manifest.json")"
+STDO_MANIFEST="$(python3.13 -c 'import hashlib,sys; print(hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest())' "$STDO_DOWNLOAD_DIR/stdo-v3.3.0-rc.6-manifest.json")"
 stdo install "$STDO_CUT" --repository https://github.com/foolishimp/specification_methodology.git --manifest-sha256 "$STDO_MANIFEST"
 stdo verify "$STDO_CUT" --manifest-sha256 "$STDO_MANIFEST"
 ```
@@ -871,7 +871,7 @@ and [reading guide](../../../standards/documentation/README.md) route this
 exact native method, default and independent Product setup. Resolve the page:
 
 ```sh
-stdo resolve stdo://releases/v3.3.0-rc.5/standards/documentation/index.html
+stdo resolve stdo://releases/v3.3.0-rc.6/standards/documentation/index.html
 ```
 
 For optional visual documentation, the visual option of an independently
