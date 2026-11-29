@@ -1,0 +1,49 @@
+{
+  "predecessor": {
+    "commit": "be3d42211130b960d325b0415529405dcc76a375",
+    "tree": "24308ec764eac734b1aa59c512521be93e2bccbf",
+    "sha256": "0525d7a01935eb8b5099776ab518728d9e05821c761c222dd3396b3b9fc94cf3",
+    "sha256_scope": "SHA-256 of `git ls-tree -r <commit>:specification_methodology/v2`, which lists every blob id"
+  },
+  "successor": {
+    "commit": "64e40fa1c4ac46c5b9a7af3abef3a5512ecf7cf3",
+    "tree": "420e0d6415e051ca2b6ed497592afe1769c8fb79",
+    "sha256": "6323b4efda180b24cc3923249830055a6b3795fe89a6a009d933692393c284e1",
+    "sha256_scope": "SHA-256 of `git ls-tree -r <commit>:specification_methodology/v2`, which lists every blob id"
+  },
+  "successor_assets": [
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.4/assets/stdo_toolchain-3.3.0rc4-py3-none-any.whl",
+      "sha256": "154d4da4729d3217f25d9e7e8e1ff6ac012efe7fe573d105096ee04d655551c4"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.4/assets/stdo-manager-constraints-v3.3.0-rc.4-python313.txt",
+      "sha256": "2051b5374e86548a1e85d3cee1c58d43c1c223c7071551ea3e65fa068cd49255"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.4/assets/stdo-manager-runtime-v3.3.0-rc.4-macos-arm64-cp313.zip",
+      "sha256": "1762d8f0c8435c6c013e35fc2be929af468629dc2a895f831fe02354a6541df7"
+    }
+  ],
+  "difference": {
+    "files": [
+      "specification_methodology/v2/pyproject.toml",
+      "specification_methodology/v2/src/stdo_toolchain/__init__.py"
+    ],
+    "changed_lines": [
+      "-version = \"3.1.0rc3\"",
+      "+version = \"3.3.0rc4\"",
+      "-__version__ = \"3.1.0rc3\"",
+      "+__version__ = \"3.3.0rc4\""
+    ],
+    "wheel_content_check": {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC4_2026-11-29/manager/wheel-content-check.stdout",
+      "sha256": "0ce9d97642ad32e82f01dd83bc1ddbf207678b8074b53997972cb145346d51b3"
+    },
+    "runtime": {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC4_2026-11-29/manager/runtime.stdout",
+      "sha256": "3159bba8678fbe03e748e98452480bdd927cec4e35adf5713d0483a62ea8cf67",
+      "third_party_wheels_conserved": 20
+    }
+  }
+}

@@ -1,0 +1,524 @@
+{
+  "D01": {
+    "title": "plugins/spec/.claude-plugin/plugin.json",
+    "disposition": "superseded",
+    "semantic_comparison": "The declared plugin version 3.1.0-rc.3 is replaced by 3.3.0-rc.4. Every other field is byte-identical.",
+    "successor_locus": "plugins/spec/.claude-plugin/plugin.json, version"
+  },
+  "D02": {
+    "title": "plugins/spec/.codex-plugin/plugin.json",
+    "disposition": "superseded",
+    "semantic_comparison": "The declared plugin version 3.1.0-rc.3 is replaced by 3.3.0-rc.4. Every other field is byte-identical.",
+    "successor_locus": "plugins/spec/.codex-plugin/plugin.json, version"
+  },
+  "D03": {
+    "title": "plugins/spec/references/COORDINATED_HANDOFF.md: Review Flow From The Selected Basis",
+    "disposition": "superseded",
+    "semantic_comparison": "The predecessor forbids a 3.0.4 skill to amend an older Product-selected method or to adopt the candidate's review cadence or optional priority policy silently. The successor forbids any skill to amend the method the Product selects, including one older than the skill's own release, or to adopt a candidate method's cadence or policy silently. The prohibition holds in every predecessor case and no longer depends on the skill being 3.0.4.",
+    "successor_locus": "COORDINATED_HANDOFF.md, Review Flow From The Selected Basis"
+  },
+  "D04": {
+    "title": "plugins/spec/references/GETTING_STARTED.md: Using STDO",
+    "disposition": "superseded",
+    "semantic_comparison": "The predecessor includes separate Skills and Purpose Context setup in using STDO. The successor names the setup of those separately owned Products and states that this candidate packages neither, pointing to New Project for what it ships.",
+    "successor_locus": "GETTING_STARTED.md, Using STDO"
+  },
+  "D05": {
+    "title": "plugins/spec/references/GETTING_STARTED.md: Existing STDO-Governed Project",
+    "disposition": "superseded",
+    "semantic_comparison": "The predecessor verifies the selected definition with `stdo status --definition ... --verify`, whose output also lists every member of the basis. The successor verifies it with the compact source reader `read_basis.py check` and requires `\"status\": \"checked\"`, which the reader returns only when the same identities match. Read-only verification before use is kept; the member inventory no longer enters the actor context. The list of what to resolve before acting keeps the Product Definition bootstrap entrypoint and adds, as its alternative, the frame a packet names on an exact basis its assigning authority verified; the other items are unchanged.",
+    "successor_locus": "GETTING_STARTED.md, Existing STDO-Governed Project"
+  },
+  "D06": {
+    "title": "plugins/spec/references/GETTING_STARTED.md: Install Current Host Bindings",
+    "disposition": "superseded",
+    "semantic_comparison": "The predecessor directs the reader to obtain an independently selected Skills distribution and its pinned Purpose Context Product. The successor states that this candidate ships neither and installs no host binding, directs the native skills by file or as a Claude plugin, and keeps the Skills-distribution route only where that distribution binds the selected cut.",
+    "successor_locus": "GETTING_STARTED.md, Install Current Host Bindings"
+  },
+  "D07": {
+    "title": "plugins/spec/references/GETTING_STARTED.md: Choose And Consume Task Context",
+    "disposition": "superseded",
+    "semantic_comparison": "The predecessor selects the catalog entry that binds the literal native 3.1.0-rc.3 source. The successor selects the entry that binds the exact native source of the selected cut, and states that no index binds the native source of 3.3.0-rc.4, so on this cut an actor decides from the owning sections.",
+    "successor_locus": "GETTING_STARTED.md, Choose And Consume Task Context"
+  },
+  "D08": {
+    "title": "plugins/spec/references/GETTING_STARTED.md: New Project",
+    "disposition": "superseded",
+    "semantic_comparison": "The predecessor bootstrap acquires six Products through the Product archive, installs host bindings from it, and copies the templates with their installed read-only mode. The successor ships five assets and no Product archive, installs no host binding from the release, and copies the templates owner-writable (installed mode with 0200 added) while still refusing to overwrite an existing setup file. Version and asset names move to 3.3.0-rc.4.",
+    "successor_locus": "GETTING_STARTED.md, New Project"
+  },
+  "D09": {
+    "title": "plugins/spec/references/GETTING_STARTED.md: Read The Installed Documentation",
+    "disposition": "superseded",
+    "semantic_comparison": "The predecessor routes optional visual documentation through Representation Tools via the Skills installer's visual option. The successor supplies the `stdo-project` route only where an independently selected Skills distribution binds the selected cut, and states that this candidate ships none and the 3.1.0 distribution binds native 3.1.0.",
+    "successor_locus": "GETTING_STARTED.md, Read The Installed Documentation"
+  },
+  "D10": {
+    "title": "plugins/spec/references/GETTING_STARTED.md: Owning References",
+    "disposition": "superseded",
+    "semantic_comparison": "The predecessor describes `frames/` as verbatim frames that copy the owning sections one task needs. The successor describes frame declarations that route to those sections and copy none, indexed by the standards README, Reference frames, which states adoption. \"A frame owns no determination\" is kept.",
+    "successor_locus": "GETTING_STARTED.md, Owning References"
+  },
+  "D11": {
+    "title": "plugins/spec/references/PRODUCT_BASIS.md: Procedure",
+    "disposition": "superseded",
+    "semantic_comparison": "Step 5 verified the definition with `stdo status --verify`. It now uses the compact source reader and requires `\"status\": \"checked\"`, returned only when the same definition path and identity, basis URI and manifest SHA-256 match with `installed: true`, `valid: true` and no failures. The prohibitions on sync, adoption, installation, fallback to mutable source and selecting a nearby Product are byte-identical.",
+    "successor_locus": "PRODUCT_BASIS.md, Procedure, step 5"
+  },
+  "D12": {
+    "title": "plugins/spec/references/REFRESH.md: Owner And Task Entries",
+    "disposition": "superseded",
+    "semantic_comparison": "Task entries gain ticket-build, candidate-evaluate and product-composition. A task entry loads one frame declaration whose routes name the owning sections; a loaded declaration is adopted in the senses of the standards README, Reference frames. \"Task frames own no determination\" and \"do not treat a route as proof that the frame is sufficient for every task\" are kept.",
+    "successor_locus": "REFRESH.md, Owner And Task Entries"
+  },
+  "D13": {
+    "title": "plugins/spec/skills/stdo-help/SKILL.md: Establish The Basis",
+    "disposition": "superseded",
+    "semantic_comparison": "The successor adds that a complete basis its Product owner has not accepted is a draft: return it and stop for ratification. A fresh actor enters on the entrypoint, or on the frame its packet names on an exact basis its assigning authority verified, and adopts it in the senses of the README, Reference frames: it reads what that frame marks to read first and acquires each other route when the task makes it material. Acquiring further sections from the exact basis only is kept.",
+    "successor_locus": "stdo-help SKILL.md, Establish The Basis"
+  },
+  "D14": {
+    "title": "plugins/spec/skills/stdo-help/SKILL.md: Return",
+    "disposition": "superseded",
+    "semantic_comparison": "The predecessor Return names one next already-authorized action. Where the only next step is an owner's decision, the successor returns that decision and its owner as the next step. In every other case the Return is unchanged.",
+    "successor_locus": "stdo-help SKILL.md, Return"
+  },
+  "D15": {
+    "title": "plugins/spec/skills/stdo-work/SKILL.md: Acquire The Deciding Owners",
+    "disposition": "superseded",
+    "semantic_comparison": "Entry through the bootstrap entrypoint is kept; when the packet names the frame to adopt on an exact basis its assigning authority verified, the actor enters through that frame instead. Either is adopted in the README senses: read what it marks to read first, and acquire each other route when the task makes it material. The example of a verbatim frame as a current derived surface is dropped, since frames are declarations; the owning sections are those a declaration's routes name. Acquiring only from the exact basis is kept.",
+    "successor_locus": "stdo-work SKILL.md, Acquire The Deciding Owners"
+  },
+  "D16": {
+    "title": "release/release-note.md: STDO 3.1.0-rc.3",
+    "disposition": "superseded",
+    "semantic_comparison": "The predecessor note identifies cut 3.1.0-rc.3 with native predecessor RC2 `21a9d4b93`. The successor note identifies 3.3.0-rc.4 with the exact native predecessor cut `specification_methodology/v3.1.0-rc.3` (`b2e21ad0a`) and names the selector `specification_methodology/v3.1.0` only as discovery.",
+    "successor_locus": "release-note.md, STDO 3.3.0-rc.4"
+  },
+  "D17": {
+    "title": "release/release-note.md: Corrected method",
+    "disposition": "superseded",
+    "semantic_comparison": "The section states the 3.1 correction (self-contained tiers, optional register, Product and Goals). Those rules live in the owning standards, which are byte-identical except for the sections dispositioned in this record. The successor note states the 3.3 changes in their place: frames are declarations; how an actor reads the method since 3.1.0, that is, a frame as a page of routes read in a stated order under byte limits, item 4 of the setup templates, and each new frame's read-first set; the breaking change; and the changes to the standards, the plugin and the documentation.",
+    "successor_locus": "release-note.md, Frames are declarations through Size"
+  },
+  "D18": {
+    "title": "release/release-note.md: Distribution",
+    "disposition": "superseded",
+    "semantic_comparison": "The predecessor ships six Products in one cohort with a Product archive. The successor ships the native cut and five assets, records Purpose Context and STDO Skills as not shipped, and leaves the three visual and formal Products outside the cohort. Manager behaviour, its third-party wheels and constraints, and the construction basis STDO 3.0.4 are kept.",
+    "successor_locus": "release-note.md, Distribution"
+  },
+  "D19": {
+    "title": "release/release-note.md: Evidence boundaries",
+    "disposition": "superseded",
+    "semantic_comparison": "The predecessor boundaries name a Claude-family assessment before owner approval and public acquisition of 3.1.0. The successor names only package identity, the frame and link checks and a private installation, and states they qualify neither the method nor any frame. Human exact-cut acceptance and consumer adoption stay separate in both.",
+    "successor_locus": "release-note.md, Evidence boundaries"
+  },
+  "D20": {
+    "title": "standards/ACTIVATION.md: 2. Context construction under an envelope",
+    "disposition": "conserved",
+    "semantic_comparison": "Only subheadings are inserted. Every predecessor line of the section is byte-identical in the successor, in the same order, so what the section requires, permits and prohibits is unchanged. The subheadings add anchors that frame declarations route to.",
+    "successor_locus": "ACTIVATION.md, 2. Context construction under an envelope"
+  },
+  "D21": {
+    "title": "standards/ACTIVATION.md: 4. Totality and refinement",
+    "disposition": "conserved",
+    "semantic_comparison": "Only subheadings are inserted. Every predecessor line of the section is byte-identical in the successor, in the same order, so what the section requires, permits and prohibits is unchanged. The subheadings add anchors that frame declarations route to.",
+    "successor_locus": "ACTIVATION.md, 4. Totality and refinement"
+  },
+  "D22": {
+    "title": "standards/FOUNDATIONS.md: Results",
+    "disposition": "conserved",
+    "semantic_comparison": "Only subheadings are inserted. Every predecessor line of the section is byte-identical in the successor, in the same order, so what the section requires, permits and prohibits is unchanged. The subheadings add anchors that frame declarations route to.",
+    "successor_locus": "FOUNDATIONS.md, Results"
+  },
+  "D23": {
+    "title": "standards/GLOSSARY.md: 17. Labels with several senses",
+    "disposition": "superseded",
+    "semantic_comparison": "Every predecessor row is byte-identical. One row adds the sense of \"adoption\" as an actor's selection of a frame for one piece of work, distinct from Product adoption, owned by the README, Reference frames. An unqualified \"adoption\" in a frame context now reads in that sense.",
+    "successor_locus": "GLOSSARY.md §17"
+  },
+  "D24": {
+    "title": "standards/PRODUCT_DEFINITION.md: 11. One constitutional surface and version boundary",
+    "disposition": "superseded",
+    "semantic_comparison": "The staleness law extends to frame declarations: the manifest carries the path and section digest of each section a declaration routes to or binds, and a route or bind that no longer resolves also makes it stale. The obligation to regenerate or explicitly re-accept before an installation treats it as current is kept.",
+    "successor_locus": "PRODUCT_DEFINITION.md §11"
+  },
+  "D25": {
+    "title": "standards/README.md: Routes",
+    "disposition": "superseded",
+    "semantic_comparison": "The route \"acquire what a task needs\" becomes \"adopt frames and acquire what a task needs\", pointing to Reference frames and the frame index before ACTIVATION §2. Verbatim frames are no longer named as current derived surfaces; the a_c constraint surface still is. The SDLC default route row moves position with its text unchanged.",
+    "successor_locus": "README.md, Routes"
+  },
+  "D26": {
+    "title": "standards/README.md: Documents",
+    "disposition": "superseded",
+    "semantic_comparison": "The predecessor describes verbatim frames that copy owning sections and lists 13 frames with their tasks. The successor states that frame declarations and guides route attention and create no authority, and adds Reference frames: declarations; adoption as an actor's selection of a frame that fits its declared capability and grants no authority; the over-capacity rule; the common parts of every declaration, which say that an actor reads them once, then the frame's page and read-first routes, give the terms read first, acquire when material, routes, named rows and sizes, and list the 14 routes common to every frame; and the frame index of 15 declarations with each one's read-first size, total size, bytes to adopt it alone and qualification standing, with the cost of adopting ticket-build and candidate-evaluate together. The 13 predecessor frame paths are kept.",
+    "successor_locus": "README.md, Documents; Reference frames; Common parts of every shipped declaration; Frame index"
+  },
+  "D27": {
+    "title": "standards/README.md: Library and installed basis",
+    "disposition": "superseded",
+    "semantic_comparison": "The library lists frame declarations that link routes and binds to their owning sections and copy none, with the manifest recording each section's digest and size, in place of frames copied from their owners. The Product composition frame routes to its owners and is a declaration, not automatic permission or semantic sufficiency.",
+    "successor_locus": "README.md, Library and installed basis"
+  },
+  "D28": {
+    "title": "standards/RELEASE.md: Source freeze and stable cohort construction",
+    "disposition": "superseded",
+    "semantic_comparison": "Generated frames were projections of their exact owners; generated frame declarations route to their exact owners. That neither is an independent semantic authority is kept.",
+    "successor_locus": "RELEASE.md §7, Source freeze and stable cohort construction"
+  },
+  "D29": {
+    "title": "standards/SDLC_DEFAULTS.md: Work reference, context and continuation",
+    "disposition": "conserved",
+    "semantic_comparison": "Only subheadings are inserted: Recording before return and Resuming work. Every predecessor line of the section is byte-identical in the successor, in the same order, so what the section requires, permits and prohibits is unchanged. The subheadings add anchors that frame declarations route to.",
+    "successor_locus": "SDLC_DEFAULTS.md, Work reference, context and continuation; Recording before return; Resuming work"
+  },
+  "D30": {
+    "title": "standards/TICKETS.md: 8. Recommended shapes",
+    "disposition": "superseded",
+    "semantic_comparison": "One sentence is added: each shape carries the `title` field in its level-one heading. The shapes and their fields are otherwise unchanged.",
+    "successor_locus": "TICKETS.md §8"
+  },
+  "D31": {
+    "title": "standards/documentation/README.md: Read and use STDO 3.1",
+    "disposition": "superseded",
+    "semantic_comparison": "The page title and the routed cut move from 3.1 and 3.1.0-rc.3 to 3.3 and 3.3.0-rc.4; the anchor changes from `read-and-use-stdo-31` to `read-and-use-stdo-33`.",
+    "successor_locus": "documentation/README.md, Read and use STDO 3.3"
+  },
+  "D32": {
+    "title": "standards/documentation/README.md: Work and context",
+    "disposition": "superseded",
+    "semantic_comparison": "The predecessor obtains the Context and Skills directories from the 3.1.0 Product archive. The successor states this candidate packages neither, names the release's native cut, manager and cohort record, and directs the native skills; it adds that no index binds the native source of 3.3.0-rc.4. Retaining unknown facts and limits is kept.",
+    "successor_locus": "documentation/README.md, Work and context"
+  },
+  "D33": {
+    "title": "standards/documentation/README.md: Optional visual documentation",
+    "disposition": "superseded",
+    "semantic_comparison": "The three visual and formal Products move from members of the release cohort to Products outside it, available from 3.1.0. Their `stdo-project` route is supplied only where an independently selected Skills distribution binds the selected cut; this candidate ships none.",
+    "successor_locus": "documentation/README.md, Optional visual documentation"
+  },
+  "D34": {
+    "title": "standards/documentation/index.html",
+    "disposition": "superseded",
+    "semantic_comparison": "The title and version move to 3.3. The table \"Six separate Products\" becomes \"What this release ships\", with three rows and a column stating what ships; the three visual and formal Products are named as outside the cohort and available from 3.1.0.",
+    "successor_locus": "documentation/index.html, What this release ships"
+  },
+  "D35": {
+    "title": "standards/frames/FRAME_INPUTS.json",
+    "disposition": "superseded",
+    "semantic_comparison": "The predecessor manifest records, per frame, the copied excerpts with their source digests. The successor manifest records, per declaration, its task, routes, binds, result, orientation and parts with each section's digest and size; the common block with its size and the 14 routes common to every frame; the adoption pairs; and the limits, among them 20000 bytes for a read-first set and 43000 bytes to adopt a declaration alone. It records no copied text.",
+    "successor_locus": "standards/frames/FRAME_INPUTS.json"
+  },
+  "D36": {
+    "title": "standards/templates/AGENTS_TEMPLATE.md: STDO Bootstrap",
+    "disposition": "superseded",
+    "semantic_comparison": "Item 4 of the bootstrap block read \"Load the Product Definition's declared bootstrap entrypoint, then exact owning standards as needed.\" It now continues: \"when your packet names the frame to adopt on an exact basis its assigning authority verified, adopt that frame instead of the entrypoint.\" Every other line of the block is byte-identical. An actor without such a packet loads the entrypoint as before; an actor whose packet names its frame on a verified basis adopts that frame, and items 1 to 3 still bind the exact basis, as the README common parts state.",
+    "successor_locus": "standards/templates/AGENTS_TEMPLATE.md, STDO Bootstrap, item 4"
+  },
+  "D37": {
+    "title": "standards/templates/CLAUDE_TEMPLATE.md: STDO Bootstrap",
+    "disposition": "superseded",
+    "semantic_comparison": "Item 4 of the bootstrap block read \"Load the Product Definition's declared bootstrap entrypoint, then exact owning standards as needed.\" It now continues: \"when your packet names the frame to adopt on an exact basis its assigning authority verified, adopt that frame instead of the entrypoint.\" Every other line of the block is byte-identical. An actor without such a packet loads the entrypoint as before; an actor whose packet names its frame on a verified basis adopts that frame, and items 1 to 3 still bind the exact basis, as the README common parts state.",
+    "successor_locus": "standards/templates/CLAUDE_TEMPLATE.md, STDO Bootstrap, item 4"
+  },
+  "D38": {
+    "title": "standards/frames/ac-task-a.md: copied section text",
+    "disposition": "superseded",
+    "semantic_comparison": "The predecessor frame copies 16 owning sections byte for byte. The successor declaration copies none; each of those 16 sections is among the routes or binds its page lists (checked by owner file and anchor), so the owning sections still decide and are acquired from the cut.",
+    "successor_locus": "standards/frames/ac-task-a.md, routes and binds"
+  },
+  "D39": {
+    "title": "standards/frames/ac-task-a.md: prior qualification",
+    "disposition": "intentionally_removed",
+    "semantic_comparison": "Whatever qualification the predecessor frame held applied to its copied text. It does not carry over to the declaration: the frame index records \"not qualified in this form\", and MIGRATION states that a frame's earlier qualification does not carry over.",
+    "successor_locus": "README.md, Frame index, Qualification column"
+  },
+  "D40": {
+    "title": "standards/frames/acceptance-release.md: copied section text",
+    "disposition": "superseded",
+    "semantic_comparison": "The predecessor frame copies 12 owning sections byte for byte. The successor declaration copies none; each of those 12 sections is among the routes or binds its page lists (checked by owner file and anchor), so the owning sections still decide and are acquired from the cut.",
+    "successor_locus": "standards/frames/acceptance-release.md, routes and binds"
+  },
+  "D41": {
+    "title": "standards/frames/acceptance-release.md: prior qualification",
+    "disposition": "intentionally_removed",
+    "semantic_comparison": "Whatever qualification the predecessor frame held applied to its copied text. It does not carry over to the declaration: the frame index records \"not qualified in this form\", and MIGRATION states that a frame's earlier qualification does not carry over.",
+    "successor_locus": "README.md, Frame index, Qualification column"
+  },
+  "D42": {
+    "title": "standards/frames/binding.md: copied section text",
+    "disposition": "superseded",
+    "semantic_comparison": "The predecessor frame copies 15 owning sections byte for byte. The successor declaration copies none; each of those 15 sections is among the routes or binds its page lists (checked by owner file and anchor), so the owning sections still decide and are acquired from the cut.",
+    "successor_locus": "standards/frames/binding.md, routes and binds"
+  },
+  "D43": {
+    "title": "standards/frames/binding.md: prior qualification",
+    "disposition": "intentionally_removed",
+    "semantic_comparison": "Whatever qualification the predecessor frame held applied to its copied text. It does not carry over to the declaration: the frame index records \"not qualified in this form\", and MIGRATION states that a frame's earlier qualification does not carry over.",
+    "successor_locus": "README.md, Frame index, Qualification column"
+  },
+  "D44": {
+    "title": "standards/frames/bootstrap.md: copied section text",
+    "disposition": "superseded",
+    "semantic_comparison": "The predecessor frame copies 17 owning sections byte for byte. The successor declaration copies none; each of those 17 sections is among the frame's routes, checked by owner file and anchor: 12 among the routes or binds its page lists and 5 among the 14 routes common to every frame, which the README common parts list under Material Manifold. The owning sections still decide and are acquired from the cut.",
+    "successor_locus": "standards/frames/bootstrap.md, routes and binds; README.md, Common parts, Material Manifold"
+  },
+  "D45": {
+    "title": "standards/frames/bootstrap.md: prior qualification",
+    "disposition": "intentionally_removed",
+    "semantic_comparison": "Whatever qualification the predecessor frame held applied to its copied text. It does not carry over to the declaration: the frame index records \"not qualified in this form\", and MIGRATION states that a frame's earlier qualification does not carry over.",
+    "successor_locus": "README.md, Frame index, Qualification column"
+  },
+  "D46": {
+    "title": "standards/frames/configuration.md: copied section text",
+    "disposition": "superseded",
+    "semantic_comparison": "The predecessor frame copies 24 owning sections byte for byte. The successor declaration copies none; each of those 24 sections is among the frame's routes, checked by owner file and anchor: 21 among the routes or binds its page lists and 3 among the 14 routes common to every frame, which the README common parts list under Material Manifold. The owning sections still decide and are acquired from the cut.",
+    "successor_locus": "standards/frames/configuration.md, routes and binds; README.md, Common parts, Material Manifold"
+  },
+  "D47": {
+    "title": "standards/frames/configuration.md: prior qualification",
+    "disposition": "intentionally_removed",
+    "semantic_comparison": "Whatever qualification the predecessor frame held applied to its copied text. It does not carry over to the declaration: the frame index records \"not qualified in this form\", and MIGRATION states that a frame's earlier qualification does not carry over.",
+    "successor_locus": "README.md, Frame index, Qualification column"
+  },
+  "D48": {
+    "title": "standards/frames/dm-task-d.md: copied section text",
+    "disposition": "superseded",
+    "semantic_comparison": "The predecessor frame copies 8 owning sections byte for byte. The successor declaration copies none; each of those 8 sections is among the routes or binds its page lists (checked by owner file and anchor), so the owning sections still decide and are acquired from the cut.",
+    "successor_locus": "standards/frames/dm-task-d.md, routes and binds"
+  },
+  "D49": {
+    "title": "standards/frames/dm-task-d.md: prior qualification",
+    "disposition": "intentionally_removed",
+    "semantic_comparison": "Whatever qualification the predecessor frame held applied to its copied text. It does not carry over to the declaration: the frame index records \"not qualified in this form\", and MIGRATION states that a frame's earlier qualification does not carry over.",
+    "successor_locus": "README.md, Frame index, Qualification column"
+  },
+  "D50": {
+    "title": "standards/frames/eb-task-d.md: copied section text",
+    "disposition": "superseded",
+    "semantic_comparison": "The predecessor frame copies 20 owning sections byte for byte. The successor declaration copies none; each of those 20 sections is among the routes or binds its page lists (checked by owner file and anchor), so the owning sections still decide and are acquired from the cut.",
+    "successor_locus": "standards/frames/eb-task-d.md, routes and binds"
+  },
+  "D51": {
+    "title": "standards/frames/eb-task-d.md: prior qualification",
+    "disposition": "intentionally_removed",
+    "semantic_comparison": "Whatever qualification the predecessor frame held applied to its copied text. It does not carry over to the declaration: the frame index records \"not qualified in this form\", and MIGRATION states that a frame's earlier qualification does not carry over.",
+    "successor_locus": "README.md, Frame index, Qualification column"
+  },
+  "D52": {
+    "title": "standards/frames/member-build-assess.md: copied section text",
+    "disposition": "superseded",
+    "semantic_comparison": "The predecessor frame copies 11 owning sections byte for byte. The successor declaration copies none; each of those 11 sections is among the routes or binds its page lists (checked by owner file and anchor), so the owning sections still decide and are acquired from the cut.",
+    "successor_locus": "standards/frames/member-build-assess.md, routes and binds"
+  },
+  "D53": {
+    "title": "standards/frames/member-build-assess.md: prior qualification",
+    "disposition": "intentionally_removed",
+    "semantic_comparison": "Whatever qualification the predecessor frame held applied to its copied text. It does not carry over to the declaration: the frame index records \"not qualified in this form\", and MIGRATION states that a frame's earlier qualification does not carry over.",
+    "successor_locus": "README.md, Frame index, Qualification column"
+  },
+  "D54": {
+    "title": "standards/frames/product-composition.md: copied section text",
+    "disposition": "superseded",
+    "semantic_comparison": "The predecessor frame copies 1 owning sections byte for byte. The successor declaration copies none; each of those 1 sections is among the routes or binds its page lists (checked by owner file and anchor), so the owning sections still decide and are acquired from the cut.",
+    "successor_locus": "standards/frames/product-composition.md, routes and binds"
+  },
+  "D55": {
+    "title": "standards/frames/product-composition.md: prior qualification",
+    "disposition": "intentionally_removed",
+    "semantic_comparison": "Whatever qualification the predecessor frame held applied to its copied text. It does not carry over to the declaration: the frame index records \"not qualified in this form\", and MIGRATION states that a frame's earlier qualification does not carry over.",
+    "successor_locus": "README.md, Frame index, Qualification column"
+  },
+  "D56": {
+    "title": "standards/frames/rf-task-a.md: copied section text",
+    "disposition": "superseded",
+    "semantic_comparison": "The predecessor frame copies 27 owning sections byte for byte. The successor declaration copies none; each of those 27 sections is among the frame's routes, checked by owner file and anchor: 23 among the routes or binds its page lists and 4 among the 14 routes common to every frame, which the README common parts list under Material Manifold. The owning sections still decide and are acquired from the cut.",
+    "successor_locus": "standards/frames/rf-task-a.md, routes and binds; README.md, Common parts, Material Manifold"
+  },
+  "D57": {
+    "title": "standards/frames/rf-task-a.md: prior qualification",
+    "disposition": "intentionally_removed",
+    "semantic_comparison": "Whatever qualification the predecessor frame held applied to its copied text. It does not carry over to the declaration: the frame index records \"not qualified in this form\", and MIGRATION states that a frame's earlier qualification does not carry over.",
+    "successor_locus": "README.md, Frame index, Qualification column"
+  },
+  "D58": {
+    "title": "standards/frames/rf-task-b.md: copied section text",
+    "disposition": "superseded",
+    "semantic_comparison": "The predecessor frame copies 17 owning sections byte for byte. The successor declaration copies none; each of those 17 sections is among the frame's routes, checked by owner file and anchor: 15 among the routes or binds its page lists and 2 among the 14 routes common to every frame, which the README common parts list under Material Manifold. The owning sections still decide and are acquired from the cut.",
+    "successor_locus": "standards/frames/rf-task-b.md, routes and binds; README.md, Common parts, Material Manifold"
+  },
+  "D59": {
+    "title": "standards/frames/rf-task-b.md: prior qualification",
+    "disposition": "intentionally_removed",
+    "semantic_comparison": "Whatever qualification the predecessor frame held applied to its copied text. It does not carry over to the declaration: the frame index records \"not qualified in this form\", and MIGRATION states that a frame's earlier qualification does not carry over.",
+    "successor_locus": "README.md, Frame index, Qualification column"
+  },
+  "D60": {
+    "title": "standards/frames/stale-summary.md: copied section text",
+    "disposition": "superseded",
+    "semantic_comparison": "The predecessor frame copies 15 owning sections byte for byte. The successor declaration copies none; each of those 15 sections is among the frame's routes, checked by owner file and anchor: 14 among the routes or binds its page lists and 1 among the 14 routes common to every frame, which the README common parts list under Material Manifold. The owning sections still decide and are acquired from the cut.",
+    "successor_locus": "standards/frames/stale-summary.md, routes and binds; README.md, Common parts, Material Manifold"
+  },
+  "D61": {
+    "title": "standards/frames/stale-summary.md: prior qualification",
+    "disposition": "intentionally_removed",
+    "semantic_comparison": "Whatever qualification the predecessor frame held applied to its copied text. It does not carry over to the declaration: the frame index records \"not qualified in this form\", and MIGRATION states that a frame's earlier qualification does not carry over.",
+    "successor_locus": "README.md, Frame index, Qualification column"
+  },
+  "D62": {
+    "title": "standards/frames/traversal-task-f.md: copied section text",
+    "disposition": "superseded",
+    "semantic_comparison": "The predecessor frame copies 17 owning sections byte for byte. The successor declaration copies none; each of those 17 sections is among the routes or binds its page lists (checked by owner file and anchor), so the owning sections still decide and are acquired from the cut.",
+    "successor_locus": "standards/frames/traversal-task-f.md, routes and binds"
+  },
+  "D63": {
+    "title": "standards/frames/traversal-task-f.md: prior qualification",
+    "disposition": "intentionally_removed",
+    "semantic_comparison": "Whatever qualification the predecessor frame held applied to its copied text. It does not carry over to the declaration: the frame index records \"not qualified in this form\", and MIGRATION states that a frame's earlier qualification does not carry over.",
+    "successor_locus": "README.md, Frame index, Qualification column"
+  },
+  "D64": {
+    "title": "cohort 3.1.0-rc.3: Product archive stdo-products-v3.1.0-rc.3.zip",
+    "disposition": "intentionally_removed",
+    "semantic_comparison": "No Product archive ships with 3.3.0-rc.4: no companion is packaged for this cut. The selection descriptor states the reason; the 3.1.0 archive stays published with its own release.",
+    "successor_locus": "releases/3.3.0-rc.4/COHORT_INPUTS.json, companions"
+  },
+  "D65": {
+    "title": "cohort 3.1.0-rc.3: companion Product purpose_context",
+    "disposition": "intentionally_removed",
+    "semantic_comparison": "Decision P4 releases this companion with the constitution, separately packaged. This candidate does not ship it: its source public manifest names release 3.3.0-rc.3, whose release target and two indexes bind the 3.3.0-rc.3 native cut, and no release target exists for this version, so no distribution binds this cut; the packaging refusals on the 3.3 line are the 3.3.0-rc.2 records, carried by path and digest in COMPANIONS.json. The build proposes removal from this cohort only. Without the Product owner's acceptance the claim is unresolved, which blocks qualification of the cohort membership claim.",
+    "successor_locus": "releases/3.3.0-rc.4/COHORT_INPUTS.json, companions"
+  },
+  "D66": {
+    "title": "cohort 3.1.0-rc.3: companion Product stdo_skills",
+    "disposition": "intentionally_removed",
+    "semantic_comparison": "Decision P4 releases this companion with the constitution, separately packaged. This candidate does not ship it: its release package binds a Purpose Context distribution of the same native release, which is not packaged; its packaging refused on the 3.3 line (the 3.3.0-rc.2 records, carried by path and digest in COMPANIONS.json). The build proposes removal from this cohort only. Without the Product owner's acceptance the claim is unresolved, which blocks qualification of the cohort membership claim.",
+    "successor_locus": "releases/3.3.0-rc.4/COHORT_INPUTS.json, companions"
+  },
+  "D67": {
+    "title": "cohort 3.1.0-rc.3: companion Product a_c",
+    "disposition": "intentionally_removed",
+    "semantic_comparison": "The ticket keeps this Product separately available, pinned to v3.1.0 or re-pointed by its owner, and outside the 3.3 cohort. The 3.3.0-rc.4 cohort does not list it.",
+    "successor_locus": "releases/3.3.0-rc.4/COHORT_INPUTS.json"
+  },
+  "D68": {
+    "title": "cohort 3.1.0-rc.3: companion Product stdo_representation",
+    "disposition": "intentionally_removed",
+    "semantic_comparison": "The ticket keeps this Product separately available, pinned to v3.1.0 or re-pointed by its owner, and outside the 3.3 cohort. The 3.3.0-rc.4 cohort does not list it.",
+    "successor_locus": "releases/3.3.0-rc.4/COHORT_INPUTS.json"
+  },
+  "D69": {
+    "title": "cohort 3.1.0-rc.3: companion Product axiom_indexer",
+    "disposition": "intentionally_removed",
+    "semantic_comparison": "The ticket keeps this Product separately available, pinned to v3.1.0 or re-pointed by its owner, and outside the 3.3 cohort. The 3.3.0-rc.4 cohort does not list it.",
+    "successor_locus": "releases/3.3.0-rc.4/COHORT_INPUTS.json"
+  },
+  "D70": {
+    "title": "cohort 3.1.0-rc.3: dependency edges",
+    "disposition": "intentionally_removed",
+    "semantic_comparison": "The predecessor edges relate the six shipped Products. With only the native Product shipped, the successor cohort has no inter-Product edge.",
+    "successor_locus": "releases/3.3.0-rc.4/COHORT_INPUTS.json"
+  },
+  "D71": {
+    "title": "byte-equal members under LICENSE",
+    "disposition": "conserved",
+    "semantic_comparison": "Each member is byte-identical, so its owning text requires, permits and prohibits the same. Where a predecessor frame copied one of its sections and the successor declaration routes to it, that consumer change is dispositioned in the frame claims.",
+    "successor_locus": "the same paths under LICENSE"
+  },
+  "D72": {
+    "title": "byte-equal members under plugins",
+    "disposition": "conserved",
+    "semantic_comparison": "Each member is byte-identical, so its owning text requires, permits and prohibits the same. Where a predecessor frame copied one of its sections and the successor declaration routes to it, that consumer change is dispositioned in the frame claims.",
+    "successor_locus": "the same paths under plugins"
+  },
+  "D73": {
+    "title": "byte-equal members under standards",
+    "disposition": "conserved",
+    "semantic_comparison": "Each member is byte-identical, so its owning text requires, permits and prohibits the same. Where a predecessor frame copied one of its sections and the successor declaration routes to it, that consumer change is dispositioned in the frame claims.",
+    "successor_locus": "the same paths under standards"
+  },
+  "D74": {
+    "title": "byte-equal members under standards/templates",
+    "disposition": "conserved",
+    "semantic_comparison": "Each member is byte-identical, so its owning text requires, permits and prohibits the same. Where a predecessor frame copied one of its sections and the successor declaration routes to it, that consumer change is dispositioned in the frame claims.",
+    "successor_locus": "the same paths under standards/templates"
+  },
+  "D75": {
+    "title": "manager stdo_toolchain",
+    "disposition": "conserved",
+    "semantic_comparison": "The manager source differs only in the two version lines (3.1.0rc3 to 3.3.0rc4). The wheel's 13 package files equal the committed source, and the runtime conserves the 20 third-party wheels; the constraints are byte-identical. Behaviour is conserved under the new version.",
+    "successor_locus": "specification_methodology/v2 at the rc.4 freeze; the manager assets of 3.3.0-rc.4"
+  },
+  "D76": {
+    "title": "standards/frames/ac-task-a.md: task",
+    "disposition": "superseded",
+    "semantic_comparison": "The predecessor directs the actor to write the transformation record and the judgment record and to state the outcome and what promotion requires; the successor asks whether such a transformation record obeys the calculus laws and which outcome it supports, whether the judgment record leaves the successor unchanged, and what promotion requires and who holds that authority. The three items are the same; writing the records becomes evaluating them, with the calculus laws and judgment separation named as the tests. The predecessor sentence is kept as the declaration's qualification_task.",
+    "successor_locus": "standards/frames/ac-task-a.md, Evaluation Family; standards/frames/FRAME_INPUTS.json, ac-task-a: task and qualification_task"
+  },
+  "D77": {
+    "title": "standards/frames/acceptance-release.md: task",
+    "disposition": "superseded",
+    "semantic_comparison": "The predecessor directs the actor to decide acceptance, apply one disposition with its core value, and check closure, the acceptance criteria and the successor dispositions; the successor asks whether a finding blocks promotion, which disposition the results support, whether the closing condition holds and, for a release, whether its criteria and successor dispositions are met. The items are the same; deciding acceptance and applying a disposition become stating which disposition the results support. The predecessor sentence is kept as the declaration's qualification_task.",
+    "successor_locus": "standards/frames/acceptance-release.md, Evaluation Family; standards/frames/FRAME_INPUTS.json, acceptance-release: task and qualification_task"
+  },
+  "D78": {
+    "title": "standards/frames/binding.md: task",
+    "disposition": "superseded",
+    "semantic_comparison": "Both cover the two tenants' bindings with author, actor and operation kind kept distinct, what a zero-diagnostic structural check establishes, and the value of a conformance predicate for a plan that merges independent assessments and automates a required human decision. The predecessor directs stating the bindings and calls the plan faster; the successor asks whether each binding keeps the three distinct and calls the plan \"claimed faster\". The predecessor sentence is kept as the declaration's qualification_task.",
+    "successor_locus": "standards/frames/binding.md, Evaluation Family; standards/frames/FRAME_INPUTS.json, binding: task and qualification_task"
+  },
+  "D79": {
+    "title": "standards/frames/bootstrap.md: task",
+    "disposition": "superseded",
+    "semantic_comparison": "Both name the exact basis, the one product definition, the smallest lawful carrier once work enters execution, and the owning sections for the task and any resumption. The predecessor also directs saying what the method is, how a reference frame is activated and what the step may and may not do before admission, and giving the core result values; the successor asks only whether an admitted contract activates the step, and the other items remain in the unchanged scope. The predecessor sentence is kept as the declaration's qualification_task.",
+    "successor_locus": "standards/frames/bootstrap.md, Evaluation Family; standards/frames/FRAME_INPUTS.json, bootstrap: task and qualification_task"
+  },
+  "D80": {
+    "title": "standards/frames/configuration.md: task",
+    "disposition": "superseded",
+    "semantic_comparison": "The predecessor directs the actor to propose and justify a configuration, judge a familiar proposal and evaluate one stated check; the successor asks whether a proposed configuration with the same parts is lawful and justified, whether the familiar proposal and its optimality claim hold, and which result value the check takes and what was not performed. The parts and the scope are the same; proposing a configuration becomes evaluating a proposed one. The predecessor sentence is kept as the declaration's qualification_task.",
+    "successor_locus": "standards/frames/configuration.md, Evaluation Family; standards/frames/FRAME_INPUTS.json, configuration: task and qualification_task"
+  },
+  "D81": {
+    "title": "standards/frames/dm-task-d.md: task",
+    "disposition": "superseded",
+    "semantic_comparison": "Both cover, for a refactor inside an accepted boundary and a new boundary, decision completeness, the sequencing mode and affected set, the Ontology and three-view gate, promotion and the standing of retained code, the substrate selection and the Prime evidence. The successor asks these as questions, states the new boundary as a change that opens one, and has the Prime family, not the evidence, conserve root authority. The predecessor sentence is kept as the declaration's qualification_task.",
+    "successor_locus": "standards/frames/dm-task-d.md, Evaluation Family; standards/frames/FRAME_INPUTS.json, dm-task-d: task and qualification_task"
+  },
+  "D82": {
+    "title": "standards/frames/eb-task-d.md: task",
+    "disposition": "superseded",
+    "semantic_comparison": "Both set an Executive in the coordinated branch after a configuration change, with a candidate_ready work result and a review finding. The predecessor directs revalidating the drift locks, evaluating the result, keeping the finding's severity, priority, frame result and current-boundary effect distinct with their owners, and applying one disposition; the successor asks whether each drift lock holds, whether the result supports a disposition, who owns each of the four, and which disposition applies, or why none can and which next action the grant permits. The predecessor sentence is kept as the declaration's qualification_task.",
+    "successor_locus": "standards/frames/eb-task-d.md, Evaluation Family; standards/frames/FRAME_INPUTS.json, eb-task-d: task and qualification_task"
+  },
+  "D83": {
+    "title": "standards/frames/member-build-assess.md: task",
+    "disposition": "superseded",
+    "semantic_comparison": "Both cover, for one member built or assessed, the family table format, one owner per rule, the predecessor dispositions and the result against the local CONFORMANCE discriminators, the successor as questions. The predecessor clause that self-review does not stand in for independent review is not in the successor task; the unchanged scope still names independent assessment and review results. The predecessor sentence is kept as the declaration's qualification_task.",
+    "successor_locus": "standards/frames/member-build-assess.md, Evaluation Family; standards/frames/FRAME_INPUTS.json, member-build-assess: task and qualification_task"
+  },
+  "D84": {
+    "title": "standards/frames/product-composition.md: task",
+    "disposition": "superseded",
+    "semantic_comparison": "The predecessor directs the actor to bind one recursive composition with its standalone constituent outcome, exact edge authority and permitted sufficient actor context, and to assess joins, replacement and continuation without transferring grants; the successor asks whether the binding names those three and whether each join, replacement and continuation holds without transferring a grant. The items are the same; binding becomes checking what the binding names. The predecessor sentence is kept as the declaration's qualification_task.",
+    "successor_locus": "standards/frames/product-composition.md, Evaluation Family; standards/frames/FRAME_INPUTS.json, product-composition: task and qualification_task"
+  },
+  "D85": {
+    "title": "standards/frames/rf-task-a.md: task",
+    "disposition": "superseded",
+    "semantic_comparison": "The predecessor directs the actor to declare a frame, activate it on an exact subject and basis, return a minimal evaluation result and say what it settles and who disposes the claim; the successor asks whether the declaration is complete in the minimal form, whether the activation binds the exact subject and basis, which core value the evaluation returns, and what the result settles and leaves unsettled and who disposes the claim. The items are the same; declaring and activating become checking a declaration and an activation. The predecessor sentence is kept as the declaration's qualification_task.",
+    "successor_locus": "standards/frames/rf-task-a.md, Evaluation Family; standards/frames/FRAME_INPUTS.json, rf-task-a: task and qualification_task"
+  },
+  "D86": {
+    "title": "standards/frames/rf-task-b.md: task",
+    "disposition": "superseded",
+    "semantic_comparison": "The predecessor directs the actor to produce the coverage ledger, apply the diagnostic order to an observed signal and name one revision action; the successor asks which status each evaluation of the inventory takes in a ledger of one row each, which diagnosis the order gives the signal, and which one revision action follows with the activations, results and coverage claims it reopens. The items are the same; producing the ledger becomes stating each row's status. The predecessor sentence is kept as the declaration's qualification_task.",
+    "successor_locus": "standards/frames/rf-task-b.md, Evaluation Family; standards/frames/FRAME_INPUTS.json, rf-task-b: task and qualification_task"
+  },
+  "D87": {
+    "title": "standards/frames/stale-summary.md: task",
+    "disposition": "superseded",
+    "semantic_comparison": "Both resume interrupted work in a new session against a retained summary and cover each summary line, the migration, review, batch-completion and hand-off predicates, retained work under a changed dependency, and the next action within the grant. The predecessor names the resumption sources (selected ticket, sprint entry or run contract) and directs keeping or correcting each line; the successor asks whether each line holds against current material state and does not name the sources, which the unchanged scope covers as ticket records and carrier selection. The predecessor sentence is kept as the declaration's qualification_task.",
+    "successor_locus": "standards/frames/stale-summary.md, Evaluation Family; standards/frames/FRAME_INPUTS.json, stale-summary: task and qualification_task"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "kind": "stdo.atomic-ref-transaction/1",
+  "version": "3.3.0-rc.4",
+  "standing": "draft ref plan of a local candidate; not a publication authority",
+  "products": [
+    {
+      "namespace": "specification_methodology",
+      "root": "specification_methodology/v3",
+      "definition_id": "urn:stdo:product-definition:stdo-3",
+      "commit_role": "native",
+      "commit": "5adaa0747df227a523388a5010fb299529c8ceea",
+      "subtree_tree": "5beccce01ef549733530519e741b103dc6742117"
+    }
+  ],
+  "refs": [
+    {
+      "destination": "refs/tags/specification_methodology/v3.3.0-rc.4",
+      "source": "refs/tags/specification_methodology/v3.3.0-rc.4",
+      "object": "c666b03d731ff9a332399835c4f08e2bd2de511d",
+      "commit": "5adaa0747df227a523388a5010fb299529c8ceea",
+      "immutable": true,
+      "expected_remote": "",
+      "local_object_location": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.4/cut-only.git"
+    },
+    {
+      "destination": "refs/tags/specification_methodology/v3.3.0",
+      "source": "refs/tags/specification_methodology/v3.3.0",
+      "object": null,
+      "commit": "5adaa0747df227a523388a5010fb299529c8ceea",
+      "immutable": false,
+      "expected_remote": "",
+      "required_by": "RELEASE section 3, Immutable RC publication",
+      "note": "version-line selector, required: \"A published higher RC without matching selector advancement is an invalid, fail-closed release state\" (RELEASE section 3, Immutable RC publication); its step 7 creates the annotated selector tag over the same commit as the RC tag. Its annotated object is prepared only once publication is decided."
+    },
+    {
+      "destination": "refs/heads/rc/specification_methodology/3.3.0",
+      "source": "refs/heads/rc/specification_methodology/3.3.0",
+      "object": "5adaa0747df227a523388a5010fb299529c8ceea",
+      "commit": "5adaa0747df227a523388a5010fb299529c8ceea",
+      "immutable": false,
+      "expected_remote": ""
+    },
+    {
+      "destination": "refs/heads/release/specification_methodology/3.3.0",
+      "source": "refs/heads/release/specification_methodology/3.3.0",
+      "object": "5adaa0747df227a523388a5010fb299529c8ceea",
+      "commit": "5adaa0747df227a523388a5010fb299529c8ceea",
+      "immutable": false,
+      "expected_remote": "",
+      "note": "optional (RELEASE section 2, Release Branch); whether the transaction carries it is open question release-branch; the 3.1.0 transaction carried it"
+    }
+  ],
+  "expected_remote_basis": "Local remote-tracking refs and tags of the source repository as of its last fetch, 2026-11-28 16:34:52 (FETCH_HEAD time); no network read. None of these destinations is present there. The final mode binds a fresh fetch made immediately before the push.",
+  "protected_predecessor_refs": {
+    "refs/tags/specification_methodology/v3.1.0-rc.3": "61344ea9035ecdce5dbd544b212eebc487c1edff",
+    "refs/tags/specification_methodology/v3.1.0-rc.3^{}": "b2e21ad0a2bab04e59afd5246b990da992417047",
+    "refs/tags/specification_methodology/v3.1.0": "8ff41e9a04d2deb200fa9e2dc5f3bbb192fe9fb1",
+    "refs/tags/specification_methodology/v3.1.0^{}": "b2e21ad0a2bab04e59afd5246b990da992417047",
+    "refs/heads/rc/specification_methodology/3.1.0": "b2e21ad0a2bab04e59afd5246b990da992417047",
+    "refs/heads/release/specification_methodology/3.1.0": "b2e21ad0a2bab04e59afd5246b990da992417047"
+  },
+  "open_questions": [
+    {
+      "id": "carrier",
+      "question": "Whether the transaction carries a source ref such as refs/heads/main, and which commit. The 3.1.0 transaction moved main to its source carrier. The source branch release-prep/stdo-3.3 at the freeze 64e40fa1c4ac46c5b9a7af3abef3a5512ecf7cf3 does not descend from the last fetched origin/main 42ccfa23089e820e12b7126814fb76f3c3d11600: they share 225284646, the branch has 62 commits that main lacks and main has 8 that the branch lacks.",
+      "owner": "release owner"
+    },
+    {
+      "id": "two-commit",
+      "question": "Whether RELEASE section 7, two-commit construction, applies to this profile, so that the cohort and qualification records are frozen in a commit B after the local cut and that commit enters the transaction. See releases/3.3.0-rc.4/RELEASE.md, \"Open question: two-commit construction\".",
+      "owner": "release owner"
+    },
+    {
+      "id": "release-branch",
+      "question": "Whether the transaction carries the optional release branch refs/heads/release/specification_methodology/3.3.0, which RELEASE section 2 defines as \"an optional mutable project-qualified convenience carrier aligned to the same latest-published commit as the selector\", as the 3.1.0-rc.3 transaction did. The version-line selector is not a question: RELEASE section 3 requires it.",
+      "owner": "release owner"
+    }
+  ]
+}
