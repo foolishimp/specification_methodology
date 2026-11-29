@@ -24,7 +24,7 @@
  * @uses C14 C17 H1 H2
  * @is REQ-ALG-007 REQ-FLOW-002
  */
-import { decide, each, end, sequence, using } from "../kit/calculus.js"
+import { decide, each, end, outcome, sequence, using } from "../kit/calculus.js"
 import { anything, count, list, names, optional, read, record, text, write } from "../kit/lossless_encoding.js"
 import { byName } from "../kit/order_by_name.js"
 import { covers } from "../kit/place_containment.js"
@@ -162,15 +162,19 @@ const holdsName = (line: string, name: string): boolean => {
 }
 
 /** Where the work starts, from what the step's inputs name: each path that is a file in the folder now, and the line that locates each requirement name (REQ-ALG-007, D261). */
-export const startOf = (folder: string, w: Wanted): Flow<Start, Fault> =>
-  using(Files, (files) =>
+export const startOf = (folder: string, w: Wanted & { readonly may: readonly string[] }): Flow<Start, Fault> =>
+  using(Files, (files) => decide(files.real(folder), (root) => {
+    // A named link may be read only when its actual target lies in a granted asset.
+    const grants = w.may.map((place) => at(root, place.replace(/\/+$/, "")))
+    const readGranted = (path: string) => decide(outcome(files.real(at(folder, path))), (got) =>
+      "value" in got && grants.some((place) => covers(place, got.value)) ? files.read(got.value) : end(undefined))
     // A path that names a folder the workspace holds is no file to start at, and is not named as not found.
-    decide(each(w.paths, (p) => decide(files.read(at(folder, p.path)), (t) => decide(t === undefined ? files.exists(at(folder, p.path)) : end(false), (folderThere) => end({ ...p, held: t !== undefined, folderThere })))), (named) => {
+    return decide(each(w.paths, (p) => decide(readGranted(p.path), (t) => decide(t === undefined ? files.exists(at(folder, p.path)) : end(false), (folderThere) => end({ ...p, held: t !== undefined, folderThere })))), (named) => {
       const paths = named.filter((p) => !p.folderThere)
       return decide(w.names.length === 0 ? end([] as readonly string[]) : using(Git, (git) => git.files(folder)), (held) =>
         decide(each(w.names, (n) => {
           const candidates = byName(held.filter((f) => n.in.some((place) => covers(place, f))))
-          return decide(each(candidates, (f) => decide(files.read(at(folder, f)), (t) => {
+          return decide(each(candidates, (f) => decide(readGranted(f), (t) => {
             const line = (t ?? "").split("\n").findIndex((l) => holdsName(l, n.name))
             return end(line < 0 ? undefined : { path: f, line: line + 1 })
           })), (found) => end({ name: n.name, at: found.find((x) => x !== undefined) }))
@@ -188,4 +192,5 @@ export const startOf = (folder: string, w: Wanted): Flow<Start, Fault> =>
             ...located.filter((l) => l.at === undefined).map((l) => ({ what: l.name, by: "name" as const }))
           ]
         })))
-    }))
+    })
+  }))

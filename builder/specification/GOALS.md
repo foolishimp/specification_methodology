@@ -29,14 +29,14 @@ The owner selected K-1, R, E and N after the 3.2.1 cut. K-1 (withdrawn or put-ba
 
 ### Deferred scope
 
-H (commit exactly what was compared), I (keep session-start identities beyond an agent's Git reach) and F (check the actual disk before a path from main can overwrite an ignored file) remain deferred. The eight further priority-two groups are:
+H (commit exactly what was compared), I (keep session-start identities beyond an agent's Git reach) and F (check the actual disk before a path from main can overwrite an ignored file) remain deferred. F includes an incoming path differing only by case overwriting an ignored local file on a case-insensitive filesystem. The eight further priority-two groups are:
 
 | Group | Work retained |
 |---|---|
 | M · Status wording | Make `show` and run wording agree with what actually happened (G-7, G-18, C-20). This is a separate item from the completed M on session-result commits. |
 | L | Make event-log entries describe Builder's own actions (C-15, C-19, G-14). |
 | Q2 | Correct question counts for new, binary, emptied and removed files (C-14). |
-| S2 | Recover interrupted setup, bind one Definition per folder, and refuse unusable or out-of-scope graphs (R-14, R-15, G-8). |
+| S2 | Recover interrupted setup, bind one Definition per folder, and refuse unusable or out-of-scope graphs (R-14, R-15, G-8). Repeated setup with First then Second reports Second while settings still select First (P3). |
 | W2 | Describe Git settings/hooks/exclusions, pushes, amended commits, stopping merges and the scope of decisions about main, including K-2 and K-3. |
 | P2 | Correct the user pages for repository boundaries, push, reset, stale packet wording and unfinished merges. |
 | T | Bound surviving test processes, remove network prerequisites from test execution, address temporary directories and isolate the timing test. |

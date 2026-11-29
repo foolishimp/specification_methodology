@@ -47,15 +47,19 @@ export interface Start {
   readonly unfound: readonly { readonly what: string; readonly by: "ticket" | "findings" | "check" | "name" }[]
 }
 
-/**
- * The words of a text that read as a path, by one rule: a word, cut at white
- * space, quotes, backticks and brackets, with a trailing stop, colon or line
- * number taken off, made of letters, digits, `_`, `-`, `.` and `/`, holding a
- * `/`, neither starting with one nor holding `..` or `//`.
- */
-export const pathsIn = (text: string): readonly string[] =>
-  [...new Set(text.split(/[\s`"'()<>[\]{},;]+/).map((w) => w.replace(/(:\d+)+$/, "").replace(/[.:]+$/, "").replace(/\/$/, "")).filter((w) =>
-    /^[A-Za-z0-9_.\-/]+$/.test(w) && w.includes("/") && !w.startsWith("/") && !w.includes("..") && !w.includes("//")))]
+/** Quoted file references are a single token, including spaces. Bare paths
+ * end at whitespace or prose punctuation. Line numbers belong to the reference. */
+export const pathsIn = (text: string): readonly string[] => {
+  const paths: string[] = []
+  const references = /(?<![\p{L}\p{N}_])(?:"[^"\r\n]*"|'[^'\r\n]*'|`[^`\r\n]*`)|(?:\\ |[^\s`"'()<>[\]{},;])+/gu
+  for (const token of text.match(references) ?? []) {
+    const quoted = /^["'`]/.test(token)
+    const word = quoted ? token.slice(1, -1) : token.replace(/\\ /g, " ").replace(/[.:]+$/, "")
+    const path = word.replace(/(:\d+)+$/, "").replace(/\/$/, "")
+    if (/^[\p{L}\p{M}\p{N}_. /-]+$/u.test(path) && path.includes("/") && !path.startsWith("/") && !path.includes("..") && !path.includes("//")) paths.push(path)
+  }
+  return [...new Set(paths)]
+}
 
 /** A place as a path: without a trailing `/`. */
 const placeOf = (p: string): string => p.replace(/\/+$/, "")
@@ -70,7 +74,7 @@ export function wanted(given: {
   readonly traced: readonly { readonly pattern: string; readonly from: readonly string[] }[]
 }): Wanted {
   const may = given.may.map(placeOf)
-  const inside = (path: string): boolean => may.some((place) => covers(place, path))
+  const inside = (path: string): boolean => !path.split("/").some((part) => part === ".." || part === "." || !part) && may.some((place) => covers(place, path))
   const named = (text: string | undefined, by: By) => pathsIn(text ?? "").filter(inside).map((path) => ({ path, by }))
   const argued = given.commands.flatMap((argv) => argv.slice(1).map(placeOf).filter(inside)).map((path) => ({ path, by: "check" as const }))
   const paths = [...named(given.ticket, "ticket"), ...named(given.findings, "findings"), ...argued, ...given.single.map(placeOf).filter(inside).map((path) => ({ path, by: "asset" as const }))]

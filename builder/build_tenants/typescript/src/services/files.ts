@@ -30,8 +30,6 @@ import { supervise } from "../kit/supervised_child.js"
 
 /** The method's release manager, which installs and verifies the release a definition file selects. */
 export const METHOD_MANAGER = ["stdo", "sync", "--definition"] as const
-/** The same manager, asked where it keeps a release, by the release's identity. */
-export const METHOD_RESOLVER = ["stdo", "resolve"] as const
 
 /** When a file was last written, in milliseconds, and the node of the disk that holds it. */
 export interface Stamp {
@@ -70,7 +68,7 @@ export class Files extends Context.Service<Files, {
   /** Has the method's release manager install and verify the release the definition file selects. */
   readonly installMethod: (definition: string, folder: string) => Effect.Effect<{ readonly installed: string } | { readonly refused: string }>
   /** Where the method's release manager keeps the release of this identity, or undefined where it cannot say. */
-  readonly methodAt: (uri: string, folder: string) => Effect.Effect<string | undefined>
+  readonly methodAt: (uri: string, manifest: string, folder: string) => Effect.Effect<string | undefined>
   /** Runs a Purpose Context provider's public command, as the binding gives it, in the binding's folder, and gives back what it printed; it installs and fetches nothing (REQ-ALG-007, REQ-FLOW-002, D261). */
   readonly provide: (command: readonly string[], folder: string) => Effect.Effect<{ readonly code: number; readonly output: string; readonly errors: string } | { readonly unstarted: string }>
 }>()("stdo-builder/Files") {}
@@ -134,16 +132,19 @@ export const filesLive: Layer.Layer<Files, never, FileSystem.FileSystem | ChildP
           Effect.map((o) => (o.outcome === "returned" ? { code: o.code, output: o.output, errors: o.errors } : { unstarted: o.outcome === "could not start" ? o.why : o.outcome }))
         )
       },
-      methodAt: (uri, folder) => {
-        const [command, ...args] = METHOD_RESOLVER
-        return supervise({ command, args: [...args, uri], cwd: folder, deadline: 60_000 }).pipe(
+      methodAt: (uri, manifest, folder) => {
+        const cut = /^stdo:\/\/releases\/([A-Za-z0-9][A-Za-z0-9._-]*)\/$/.exec(uri)?.[1]
+        if (cut === undefined || !/^[0-9a-f]{64}$/.test(manifest)) return Effect.succeed(undefined)
+        return supervise({ command: "stdo", args: ["verify", "--manifest-sha256", manifest, cut], cwd: folder, deadline: 60_000 }).pipe(
           Effect.provideContext(context),
           Effect.map((o) => {
             const got = o.outcome === "returned" && o.code === 0 ? read(anything, o.output) : undefined
-            const said = got !== undefined && "value" in got && typeof got.value === "object" && got.value !== null && !Array.isArray(got.value)
-              ? new Map(Object.entries(got.value)).get("path")
-              : undefined
-            return typeof said === "string" ? said : undefined
+            if (got === undefined || !("value" in got) || typeof got.value !== "object" || got.value === null || Array.isArray(got.value)) return undefined
+            const report = got.value as Record<string, unknown>
+            const path = report["path"]
+            return report["valid"] === true && report["uri"] === uri && report["manifest_sha256"] === manifest &&
+              Array.isArray(report["failures"]) && report["failures"].length === 0 &&
+              typeof path === "string" && path.startsWith("/") && !/[\x00-\x1f\x7f]/.test(path) ? path : undefined
           })
         )
       }

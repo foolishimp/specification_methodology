@@ -593,7 +593,7 @@ export function inputsOf(basis: Basis, ticketPath: string | undefined, frame: Fr
  * file, and the requirement names the ticket gives that a `traced` check the
  * brief gives matches, in the asset that check reads from.
  */
-export function wantedOf(graph: WellFormed, vector: Vector, kind: "work" | "evaluation", words: { readonly ticket?: string; readonly findings?: string; readonly ticketPath?: string }): Wanted {
+export function wantedOf(graph: WellFormed, vector: Vector, kind: "work" | "evaluation", words: { readonly ticket?: string; readonly findings?: string; readonly ticketPath?: string }): Wanted & { readonly may: readonly string[] } {
   const nodes = nodesOf(graph.graph, graph.registry)
   const places = new Map(nodes.map((n) => [n.name, pathsOf(n)]))
   const placed = placedOf(graph, vector)
@@ -602,7 +602,7 @@ export function wantedOf(graph: WellFormed, vector: Vector, kind: "work" | "eval
   const ownPaths = vector.first === true && kind === "work" ? (words.ticketPath === undefined ? [] : [words.ticketPath]) : own.flatMap((n) => places.get(n) ?? [])
   const may = [...ownPaths, ...(kind === "evaluation" ? against(graph, vector) : placed.rests).flatMap((n) => places.get(n) ?? [])]
   const declared = own.flatMap((n) => declaredAt(graph, n))
-  return wanted({
+  const start = wanted({
     may,
     ...(words.ticket === undefined ? {} : { ticket: words.ticket }),
     ...(kind === "work" && words.findings !== undefined ? { findings: words.findings } : {}),
@@ -611,4 +611,5 @@ export function wantedOf(graph: WellFormed, vector: Vector, kind: "work" | "eval
     single: ownPaths.length === 1 ? ownPaths : [],
     traced: declared.flatMap((c) => (c.run.kind === "traced" ? [{ pattern: c.run.pattern, from: places.get(c.run.from) ?? [] }] : []))
   })
+  return { ...start, may }
 }

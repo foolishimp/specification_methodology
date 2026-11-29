@@ -180,6 +180,11 @@ describe("where the work starts (REQ-ALG-007)", () => {
     expect(w.names).toEqual([{ name: "REQ-HELLO-001", in: ["specification/requirements"] }])
   })
 
+  it("preserves explicit spaced and Unicode findings and rejects traversal in a check argument", () => {
+    const w = wanted({ may: ["src"], findings: "Worker's finding: 'src/read me.ts', src/other\\ file.ts:17 and src/résumé.ts.", commands: [["sh", "src/../outside", "src/tests.sh"]], single: [], traced: [] })
+    expect(w.paths.map((p) => p.path)).toEqual(["src/read me.ts", "src/other file.ts", "src/résumé.ts", "src/tests.sh"])
+  })
+
   it("the last findings name a path where it lies in what the session may open, and the asset's file where the whole asset is a single file", () => {
     const w = wanted({ may: [".ai-workspace/tickets/active/t.md"], findings: "build_tenants/main/tests/run.sh exited with 1", commands: [], single: [".ai-workspace/tickets/active/t.md"], traced: [] })
     expect(w.paths).toEqual([{ path: ".ai-workspace/tickets/active/t.md", by: ["asset"] }])

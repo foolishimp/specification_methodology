@@ -47,3 +47,9 @@ The self-build can use the dispatch practice now through its host. Qualification
 - framework: resolved evaluation yes at code on c895332b8c1021dff73c15ec7ec59150bdc315d1; verdict build_tenants/main/evaluations/build/verdict.json; findings build_tenants/main/evaluations/build/findings.md
 - framework: delivered write-build for the user's decision at 921ab8c85c7c69f523ff7717c2d012384941a6bb (2026-11-26T07:59:42.434Z)
 - framework: resolved user yes at code on 921ab8c85c7c69f523ff7717c2d012384941a6bb
+
+## Post-review source correction, 29 November 2026
+
+Two P3 corrections apply to the ordinary Worker brief. The materialized Method path now comes from a successful manager verification of the Definition's immutable URI and digest. A missing or mismatched report gives the existing packet-only recovery. Explicit project paths retain quoted spaces and Unicode. Both named files and files searched for a requirement line must resolve inside the step's read grant. The earlier brief offered a direct link, a linked-parent path and a requirement-line reference outside that grant. The synthetic target's content marker did not appear in the brief.
+
+Source tests are in `tests/worker_context.scenario.test.ts` and `tests/context.test.ts` in the TypeScript tenant. S9 and S10 cover rebuilding just the missing code with the existing tests. The original native verdict above applies to its recorded subject. The read-boundary repair goes to targeted independent review. The [release scope](../../../specification/GOALS.md) records the separate open N and deferred setup and ignored-file findings.

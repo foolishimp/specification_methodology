@@ -171,7 +171,7 @@ interface Building {
 const releaseOf = (ws: Workspace): Flow<Release | undefined> => {
   const release = ws.release
   if (release === undefined) return end(undefined)
-  return using(Files, (files) => decide(files.methodAt(release.uri, ws.root), (path) => end(path === undefined ? release : { ...release, path })))
+  return using(Files, (files) => decide(files.methodAt(release.uri, release.manifest, ws.root), (path) => end(path === undefined ? release : { ...release, path })))
 }
 
 /**
