@@ -65,7 +65,7 @@ Routes, in bytes:
 38. [REFERENCE_FRAME, RF-017 Proportional compression](../REFERENCE_FRAME.md#rf-017-proportional-compression): 592.
 39. [PRODUCT_DEFINITION §11 One constitutional surface and version boundary](../PRODUCT_DEFINITION.md#11-one-constitutional-surface-and-version-boundary): 3462.
 
-Read first: routes 8, 16, 17, 18, 21 and 24; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (10730 bytes). Acquire the rest when material.
+Read first: routes 8, 16, 17, 18, 21 and 24; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (11217 bytes). Acquire the rest when material.
 
 [Common lines](../README.md#material-manifold).
 

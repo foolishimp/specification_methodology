@@ -63,7 +63,7 @@ Routes, in bytes:
 36. [PRODUCT_DEFINITION §11 One constitutional surface and version boundary](../PRODUCT_DEFINITION.md#11-one-constitutional-surface-and-version-boundary): 3462.
 37. [REFERENCE_FRAME, RF-011 Topology mutation and recharting](../REFERENCE_FRAME.md#rf-011-topology-mutation-and-recharting): 453.
 
-Read first: routes 4, 14, 17, 18 and 25; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (10730 bytes). Acquire the rest when material.
+Read first: routes 4, 14, 17, 18 and 25; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (11217 bytes). Acquire the rest when material.
 
 [Common lines](../README.md#material-manifold).
 

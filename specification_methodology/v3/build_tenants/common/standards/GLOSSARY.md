@@ -398,6 +398,7 @@ owner.
 | disposition | a planning choice for an evaluation in a basis inventory, not a coverage status | `templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md`, Coverage And Residuals |
 | missing | the absence of a closed result | [FOUNDATIONS §4 Results](FOUNDATIONS.md#results), Not performed |
 | adoption | Product adoption of an available profile | [PRODUCT_DEFINITION §7](PRODUCT_DEFINITION.md#7-collective-reference-frame-basis) |
+| adoption | an actor's selection of a frame for one piece of work, not Product adoption | [README, Reference frames](README.md#reference-frames) |
 | adoption | adoption of a shared method lesson | [SPEC_METHOD §6](SPEC_METHOD.md#shared-method-adoption-and-propagation-stdo-up-012) |
 | adoption | a consumer's adoption of a release basis | [RELEASE §4](RELEASE.md#4-selector-and-consumer-adoption) |
 | `Closed`, `closed` | a post's discussion state | [POSTING_GUIDE §7](POSTING_GUIDE.md#7-discussion-state-and-mutability) |

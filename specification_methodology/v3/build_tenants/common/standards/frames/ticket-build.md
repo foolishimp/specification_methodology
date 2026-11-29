@@ -65,7 +65,7 @@ Routes, in bytes:
 36. [REFERENCE_FRAME, RF-011 Topology mutation and recharting](../REFERENCE_FRAME.md#rf-011-topology-mutation-and-recharting): 453.
 37. [EVALUATION, Frame qualification](../EVALUATION.md#frame-qualification): 3006.
 
-Read first: routes 1, 4, 8, 10, 13, 20 and 27; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (10730 bytes). Acquire the rest when material.
+Read first: routes 1, 4, 8, 10, 13, 20 and 27; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (11217 bytes). Acquire the rest when material.
 
 [Common lines](../README.md#material-manifold).
 

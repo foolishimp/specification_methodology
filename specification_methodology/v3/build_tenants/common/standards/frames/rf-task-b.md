@@ -57,7 +57,7 @@ Routes, in bytes:
 31. [PRODUCT_DEFINITION §11 One constitutional surface and version boundary](../PRODUCT_DEFINITION.md#11-one-constitutional-surface-and-version-boundary): 3462.
 32. [EVALUATION, Frame qualification](../EVALUATION.md#frame-qualification): 3006.
 
-Read first: routes 12, 13 and 16; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (10730 bytes). Acquire the rest when material.
+Read first: routes 12, 13 and 16; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (11217 bytes). Acquire the rest when material.
 
 [Common lines](../README.md#material-manifold).
 

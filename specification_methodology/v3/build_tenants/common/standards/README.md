@@ -85,6 +85,12 @@ route attention to those local owners and create no additional authority.
 
 ## Reference frames
 
+Where the context that adopting a frame selects does not fit the actor's
+declared capacity, silent omission to fit is never a remedy: the remedies
+are those of the common [Over capacity](#capability-envelope) line, which
+[ACTIVATION, Construction steps](ACTIVATION.md#construction-steps), step 3,
+owns.
+
 A frame shipped in `frames/` is the declaration of one reference frame for
 one evaluation family. It has the twelve parts of
 [REFERENCE_FRAME, Minimal frame declaration](REFERENCE_FRAME.md#minimal-frame-declaration),
@@ -117,7 +123,9 @@ The declarations use three terms in these senses:
   How actor context weighs in choosing a frame set is
   [Frame-set selection](REFERENCE_FRAME.md#frame-set-selection). An actor
   may adopt several frames, and their internals are composed only where
-  the evaluation combines them
+  the governing evaluation combines their internal variables, carries
+  evidence or values from one to another, or treats their operations as
+  one material execution relation
   ([RF-010](REFERENCE_FRAME.md#rf-010-composition-on-demand)). Like any frame
   selection, adoption grants no authority
   ([RF-006](REFERENCE_FRAME.md#rf-006-authority-conservation)). This is an
@@ -198,22 +206,22 @@ orientation. The lines are generated from the manifest's `common` block.
 
 #### Invariants
 
-- Where a declaration binds the construction relation, a construction binds its current state, with its account, and its destination, a predicate over realised states that includes the acceptance conditions of the selected outcome and that the governing specification supplies; the workspace, not the account, is the subject. Preservation, progress, termination and outcome satisfaction are four distinct claims. Completion requires sufficient evidence against the destination, including its acceptance conditions, and exhaustion or an unresolved attempt proves neither completion nor impossibility ([ACTIVATION, Construction relation](ACTIVATION.md#construction-relation)).
+- Where a declaration binds the construction relation, a construction binds its current state, with its account, and its destination, a predicate over realised states that includes the acceptance conditions of the selected outcome and that the governing specification supplies; the workspace, not the account, is the subject. For recursive and repeated work, preservation, progress, termination and outcome satisfaction are four distinct claims. Completion requires sufficient evidence against the destination, including its acceptance conditions, and exhaustion or an unresolved attempt proves neither completion nor impossibility ([ACTIVATION, Construction relation](ACTIVATION.md#construction-relation)).
 - Where a declaration binds the assurance relations, it binds the relations that connect construction to the assertions, observations and evidence that support claims about it, the owner of the preservation, assertion, provenance, quantified-assurance, reuse and formal-representation obligations ([FOUNDATIONS, Assurance relations](FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](FOUNDATIONS.md#formal-representation)).
 - Where a declaration binds change impact and evidence reuse, a reuse decision acquires the change and the evidence-validity conditions that support applicability: the impact cover of the change, the dependencies of each retained result and its retention conditions ([FOUNDATIONS, Change impact and evidence reuse](FOUNDATIONS.md#change-impact-and-evidence-reuse)).
 
 #### Authorities
 
 - Frame set: the human authority that declares or accepts the project frame set ([FOUNDATIONS, Authority kinds](FOUNDATIONS.md#authority-kinds)); the Product's existing authority owns the Project Reference-Frame Basis, the accepted declaration of that frame set, and every grant it contains ([PRODUCT_DEFINITION §7](PRODUCT_DEFINITION.md#7-collective-reference-frame-basis)).
-- Semantic: the owner of meaning for each material relation ([FOUNDATIONS, Authority kinds](FOUNDATIONS.md#authority-kinds)); the packet names the holder ([ACTIVATION, Intake](ACTIVATION.md#intake)), and an authority it does not name is a missing binding, returned as Subject And Basis states.
-- Evaluation: the role the packet grants, permitted to perform the evaluation ([FOUNDATIONS, Authority kinds](FOUNDATIONS.md#authority-kinds); [ACTIVATION, Intake](ACTIVATION.md#intake)); actor identity is an identity and not an authority, and declaring, selecting or activating a frame creates none ([FOUNDATIONS, Authority kinds](FOUNDATIONS.md#authority-kinds)).
+- Semantic: the owner of meaning for each material relation ([FOUNDATIONS, Authority kinds](FOUNDATIONS.md#authority-kinds)); the packet names the holder ([ACTIVATION, Intake](ACTIVATION.md#intake)), and an authority it does not name is a missing binding, returned as `admission_refused(authority)` at admission or `activation_refusal(authority)` at activation, naming that authority's owner ([ACTIVATION, Admission and activation](ACTIVATION.md#admission-and-activation)).
+- Evaluation: the role permitted to perform the evaluation, which the packet names under its existing grant ([FOUNDATIONS, Authority kinds](FOUNDATIONS.md#authority-kinds); [ACTIVATION, Intake](ACTIVATION.md#intake)); actor identity is an identity and not an authority, and declaring, selecting or activating a frame creates none ([FOUNDATIONS, Authority kinds](FOUNDATIONS.md#authority-kinds)).
 - Operation: a read-only evaluation declares none; an effectful evaluation inherits the exact operation grant from its existing owner, and the frame creates no grant ([FOUNDATIONS, Authority kinds](FOUNDATIONS.md#authority-kinds)); the packet carries the grant, with the operations permitted, the territory that may change and the decisions reserved to others ([ACTIVATION, Intake](ACTIVATION.md#intake)).
 - Decision: the role permitted to accept, reject or otherwise dispose a result ([FOUNDATIONS, Authority kinds](FOUNDATIONS.md#authority-kinds)), named by the packet ([ACTIVATION, Intake](ACTIVATION.md#intake)).
 - Admission: only an admitted contract activates a step, and absent or rejected admission returns the missing work authority without execution, as `admission_refused` with its cause. The admitted contract names one durable result and evidence surface; every result, withheld closure and residual obligation is recorded there before return; a conversation return alone is not durable evidence; and where no such surface is authorised and available, admission refuses ([ACTIVATION, Admission](ACTIVATION.md#admission)).
 
 #### Evidence
 
-- Admissible: the subject, the declared inputs and the owning sections of the exact basis, acquired by read-only observation within the inputs the packet permits; a candidate source, a version-line selector or another basis is no substitute for the exact basis ([ACTIVATION, Acquisition](ACTIVATION.md#acquisition)).
+- Admissible: the artifacts, events, logs, tests and observations of the subject and the declared inputs, which make up the evidence basis of [EVALUATION §2](EVALUATION.md#2-separation), acquired within the inputs the packet permits; a candidate source, a version-line selector or another basis is no substitute for the exact basis ([ACTIVATION, Acquisition](ACTIVATION.md#acquisition)). The owning sections of the exact basis belong to the semantic basis, which defines what a claim means, and are not evidence ([EVALUATION §2](EVALUATION.md#2-separation)).
 - Provenance: an observed pass, or a reported failure, stays an observation while the oracle's fidelity is unestablished ([FOUNDATIONS, Assertions and observation](FOUNDATIONS.md#assertions-and-observation)); assertion provenance and execution provenance are both needed for the claims they support ([FOUNDATIONS, Parallel derivation and mutual assurance](FOUNDATIONS.md#parallel-derivation-and-mutual-assurance)).
 - Excluded: evidence bound to a basis other than the evaluated one, which is excluded by basis and not admitted with a narrower scope ([EVALUATION §2](EVALUATION.md#2-separation)); a retained result not checked for exact applicability and invalidators ([ACTIVATION §7](ACTIVATION.md#7-closed-result-and-reuse)); and, offered as authority, anything that creates none, such as a label or a passing check ([FOUNDATIONS, Authority kinds](FOUNDATIONS.md#authority-kinds)).
 
