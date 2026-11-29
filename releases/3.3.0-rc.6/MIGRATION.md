@@ -15,9 +15,12 @@ makes it material.
 
 `stdo bootstrap` with this manager writes the bootstrap block of the basis
 a Product pins, from that release's setup templates. A Product that keeps
-its current basis keeps that release's block: on 3.1.0, with that block in
-its `AGENTS.md` and `CLAUDE.md`, `stdo bootstrap --dry-run` reports both
-files unchanged. After the Product adopts this cut, the dry run reports
+its current basis receives that release's block. On 3.1.0, with that
+release's block in its `AGENTS.md` and `CLAUDE.md`,
+`stdo bootstrap --dry-run` reports both files unchanged. On a 2.4 or 2.5
+release whose templates carry an earlier block, such as v2.5.0-rc.4, the dry
+run reports that it would update both files where they hold the block the
+3.1.0 manager wrote. After the Product adopts this cut, the dry run reports
 that it would update both files, because item 4 of the block changed;
 `stdo bootstrap` replaces only the text between the block's markers. The
 manager refuses to bootstrap from a basis that is not installed and

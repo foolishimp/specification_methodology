@@ -178,15 +178,20 @@ templates, `templates/AGENTS_TEMPLATE.md` and `templates/CLAUDE_TEMPLATE.md`,
 into the Product's `AGENTS.md` and `CLAUDE.md`. A Product that pins this cut
 receives this cut's block, with the new item 4: where its two files carry
 the block of 3.1.0, `stdo bootstrap --dry-run` reports that it would update
-both. A Product on an earlier basis keeps that release's block: on 3.1.0,
-with that block in its files, the dry run reports both files unchanged, and
-the Product receives this cut's wording only when it adopts this cut. A basis whose setup templates carry no
-block, a release before 2.4.3-rc.2, receives the block that the manager
-wrote before 3.3, the block of 3.1.0. `stdo bootstrap` refuses a basis that
-is not installed or does not verify, so run `stdo sync` first, as Getting
-Started does; it also refuses setup templates with malformed markers or two
-different blocks. It still replaces only the text between the block's
-markers, and its result names the block's source and digest.
+both. A Product on an earlier basis receives that release's block, and this
+cut's wording only when it adopts this cut. On 3.1.0, where the files hold
+the block the 3.1.0 manager wrote, which is that release's block, the dry
+run reports both files unchanged. Some 2.4 and 2.5
+releases, among them v2.5.0-rc.4, carry an earlier block: where a Product on
+such a basis holds the block the 3.1.0 manager wrote, the dry run reports
+that it would update both files, and `stdo bootstrap` writes that release's
+block. A basis whose setup templates carry no block, a release before
+2.4.3-rc.2, receives the block of 3.1.0, which the 3.1.0 manager wrote for
+every basis. `stdo bootstrap` refuses a basis that is not installed or does
+not verify, so run `stdo sync` first, as Getting Started does; it also
+refuses setup templates with malformed markers or two different blocks. It
+still replaces only the text between the block's markers, and its result
+names the block's source and digest.
 
 ## Changes to the documentation
 
@@ -223,7 +228,7 @@ Markdown words of the cut's payload, counted with
 
 | Tree | 3.1.0, `b2e21ad0a` | 3.3.0-rc.6 |
 |---|---|---|
-| whole payload | 456,324 words, 77 files | 297,788 words, 79 files |
+| whole payload | 456,324 words, 77 files | 297,837 words, 79 files |
 | `standards/` | 438,528 words, 65 files | 277,711 words, 67 files |
 | `standards/frames/` | 173,168 words, 13 frames | 8,995 words, 15 frames |
 
