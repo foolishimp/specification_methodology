@@ -31,6 +31,10 @@ and reports every failure as `fail: <where>: <reason>`. It fails when:
 - standards/README.md lacks the common-part markers, the common parts
   between them differ from the manifest's `common` block, or the recorded
   size of the common parts differs from the README;
+- a bind binds the section that a common Invariants line names first (its
+  owner and anchor) without naming that line in `common`, or names a line
+  whose first section it does not bind: an Invariants line applies to a
+  frame by the sections its binds name, and the tag must agree;
 - a page repeats a common line instead of pointing to it, lacks the pointer
   of a part whose common lines apply to it, points where none apply, or
   says "adopting Product";
@@ -126,9 +130,26 @@ def part_bodies(data: bytes):
     return bodies
 
 
-def common_page_failures(entry: dict, data: bytes, common: dict):
+def bound_invariants(entry: dict, common: dict, inputs_path: Path) -> set:
+    """The keys of the common Invariants lines that apply to a frame by its binds: a line applies
+    where a bind names, by owner and anchor, the first member section the line links. The bind's
+    `common` tag is not consulted."""
+    binds = {(b.get('owner'), b.get('anchor')) for b in entry.get('binds') or [] if b.get('owner')}
+    out = set()
+    for item in common.get('invariants') or []:
+        try:
+            pairs = gf.readme_targets(inputs_path, item['text'])
+        except gf.Refusal:
+            continue
+        if pairs and pairs[0] in binds:
+            out.add(item['key'])
+    return out
+
+
+def common_page_failures(entry: dict, data: bytes, common: dict, bound=None):
     """Failures for a page that repeats a common line, lacks a pointer where common lines apply,
-    points where none apply, or uses the Product-adoption sense of "adopt"."""
+    points where none apply, or uses the Product-adoption sense of "adopt". `bound` is the set of
+    common Invariants lines that apply by the frame's binds; without it the binds' tags decide."""
     name = entry.get('path', '?')
     out = []
     text = data.decode('utf-8')
@@ -143,6 +164,8 @@ def common_page_failures(entry: dict, data: bytes, common: dict):
     for key, heading in gf.PARTS:
         has = gf.pointer(key) in bodies.get(heading, [])
         applies = gf.common_applies(entry, common, key)
+        if key == 'invariants' and bound is not None:
+            applies = applies or bool(bound)
         if applies and not has:
             out.append(f'{name}: the part "{heading}" lacks its pointer to the common lines')
         if has and not applies:
@@ -263,7 +286,7 @@ class Checker:
             if recorded.get(key) != value:
                 self.fail(where, f'recorded {key} {recorded.get(key)!r} differs from {source}: {value!r}')
 
-    def frame(self, entry: dict, common=None, targets=None):
+    def frame(self, entry: dict, common=None, targets=None, bound=None):
         fid = entry.get('id', '?')
         common, targets = common or {}, targets or {}
         route_lines, first_lines, bind_lines = {}, {}, {}
@@ -327,11 +350,19 @@ class Checker:
         invariant_keys = {i['key'] for i in common.get('invariants') or []}
         for key in named - invariant_keys:
             self.fail(f'{fid} bind', f'names no common Invariants item "{key}"')
+        bound = set(named) if bound is None else bound
+        for key in sorted(bound - named):
+            self.fail(f'{fid} bind', f'binds the section the common Invariants line "{key}" names first '
+                                     'but does not name that line')
+        for key in sorted((named & invariant_keys) - bound):
+            self.fail(f'{fid} bind', f'names the common Invariants line "{key}" but binds no section at '
+                                     'the anchor that line names first')
+        applying = named | bound
         for part, items in common.items():
-            if not gf.common_applies(entry, common, part):
+            if not (gf.common_applies(entry, common, part) or (part == 'invariants' and applying)):
                 continue
             for item in items:
-                if part == 'invariants' and item['key'] not in named:
+                if part == 'invariants' and item['key'] not in applying:
                     continue
                 for owner, anchor, lines in targets.get((part, item['key']), []):
                     if not carried(owner, lines):
@@ -415,7 +446,8 @@ def check(root: Path, inputs_path: Path):
     failures, targets = common_failures(root, inputs_path, manifest, checker)
     checker.failures += failures
     for entry in entries:
-        checker.frame(entry, common, targets)
+        bound = bound_invariants(entry, common, inputs_path)
+        checker.frame(entry, common, targets, bound)
         read_first = (entry.get('size') or {}).get('read_first_bytes')
         if limit is not None and isinstance(read_first, int) and read_first > limit:
             checker.fail(entry.get('id', '?'), f'read-first set of {read_first} bytes exceeds the limit of {limit}')
@@ -428,7 +460,7 @@ def check(root: Path, inputs_path: Path):
         checker.compare(f'{entry.get("id")} page', entry, {'bytes': len(data), 'sha256': gf.digest(data)}, 'the page')
         checker.failures += [f'fail: {x}' for x in copied(entry['path'], data, lines, headings)]
         checker.failures += [f'fail: {x}' for x in part_failures(entry['path'], data)]
-        checker.failures += [f'fail: {x}' for x in common_page_failures(entry, data, common)]
+        checker.failures += [f'fail: {x}' for x in common_page_failures(entry, data, common, bound)]
         if word_limit is not None:
             most = word_limit[1] if entry.get('orientation') else word_limit[0]
             if gf.words(data) > most:
@@ -465,7 +497,8 @@ def main(argv=None):
     print(f'ok: {frames} declarations; every route, bind, result, orientation, part and common link resolves '
           f'and matches its owner, and every linked section is carried by a route or bind of its frame; every '
           f'declaration has the twelve parts in order, with owner links where required and a pointer wherever '
-          f'common lines apply, and repeats no common line; every read-first set and page is within its '
+          f'common lines apply, an Invariants line applying where a bind names its first section, and '
+          f'repeats no common line; every read-first set and page is within its '
           f'limit; {links} page links resolve; no copied section; the common parts and the frame index '
           f'match the manifest; regeneration is byte-identical')
     return 0

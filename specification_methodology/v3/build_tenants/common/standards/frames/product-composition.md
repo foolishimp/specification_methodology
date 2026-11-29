@@ -59,8 +59,10 @@ Read first: routes 1 and 3; once, on first adopting any shipped frame, the [comm
 ## Invariants
 
 - Use the shared preservation and licensing contract for any replacement or refinement ([ACTIVATION, Refinement](../ACTIVATION.md#refinement); 5223 bytes).
-- Retain the distinctions required by the actual decision/continuation under its fixed conditions; permission is not adequacy ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations); 10818 bytes).
+- Retain the distinctions required by the actual decision/continuation under its fixed conditions; permission is not adequacy ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 31963 bytes).
 - Reassess material changed reliance while retaining original evidence and established applicability ([FOUNDATIONS, Change impact and evidence reuse](../FOUNDATIONS.md#change-impact-and-evidence-reuse); 4671 bytes).
+
+[Common lines](../README.md#invariants).
 
 ## Authorities
 
@@ -72,7 +74,7 @@ Read first: routes 1 and 3; once, on first adopting any shipped frame, the [comm
 
 ## Capability Envelope
 
-Bytes: routes 112970; read first 16197; bound outside the routes 20712.
+Bytes: routes 112970; read first 16197; bound outside the routes 27963.
 
 [Common lines](../README.md#capability-envelope).
 

@@ -20,6 +20,7 @@ import io
 import json
 from pathlib import Path
 import re
+import shutil
 import sys
 import tempfile
 import unittest
@@ -850,6 +851,33 @@ class TenantFrames(unittest.TestCase):
             else:
                 self.assertIn(('standards/ACTIVATION.md', 'construction-relation'), owners, fr['id'])
 
+    def test_untagged_shared_relation_binds_fail_the_check(self):
+        """product-composition as cut in 3.3.0-rc.2: its assurance and reuse binds had no `common` tag
+        and no span, so its Invariants part had no pointer. The generator accepts that input; the
+        check derives applicability from the bound anchors and fails it."""
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch) / 'tenant'
+            shutil.copytree(TENANT, root, symlinks=True, copy_function=shutil.copyfile)
+            inputs = root / gf.INPUTS_RELATIVE
+            manifest = json.loads(inputs.read_text(encoding='utf-8'))
+            entry = next(f for f in manifest['frames'] if f['id'] == 'product-composition')
+            for b in entry['binds']:
+                if b.get('anchor') in ('assurance-relations', 'change-impact-and-evidence-reuse'):
+                    b.pop('common', None)
+                    b.pop('span_until', None)
+            inputs.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(gf.main(['--root', str(root)]), 0)
+            page = (root / entry['path']).read_text(encoding='utf-8')
+            self.assertNotIn('[Common lines](../README.md#invariants)', page)
+            failures = cf.check(root, inputs)[0]
+            for key in ('assurance', 'reuse'):
+                self.assertTrue(any(f'product-composition bind: binds the section the common Invariants line '
+                                    f'"{key}" names first but does not name that line' in x for x in failures),
+                                failures)
+            self.assertTrue(any('product-composition.md: the part "Invariants" lacks its pointer' in x
+                                for x in failures), failures)
+
 
 class RowSelection(unittest.TestCase):
     """A `rows: frame-anchors` route names the family-table rows that cite a section the frame carries."""
@@ -1307,6 +1335,36 @@ class Parts(unittest.TestCase):
             f['binds'][0]['common'] = 'absent'
             tree.write([f], common=self.COMMON, preamble=self.PREAMBLE)
             self.assertEqual(tree.run(), 2)
+        finally:
+            tree.close()
+
+    def test_invariants_apply_by_the_bound_anchor_not_the_tag(self):
+        """An Invariants line applies to a frame whose bind names the section the line names first.
+        The generator renders the pointer from the bind's tag; the check derives applicability from
+        the bound anchors and fails a tag that disagrees, in either direction."""
+        f = self.fr()
+        del f['binds'][0]['common']
+        tree = self.build(f)
+        try:
+            self.assertEqual(tree.run(), 0)
+            failures = tree.check()
+            self.assertTrue(any('f bind: binds the section the common Invariants line "bound" names first but '
+                                'does not name that line' in x for x in failures), failures)
+            self.assertTrue(any('the part "Invariants" lacks its pointer' in x for x in failures), failures)
+        finally:
+            tree.close()
+        f = frame('f', ('M.md', 'a'), ('M.md', 'b'), task='the questions')
+        f['binds'] = [{'text': 'C', 'owner': 'standards/M.md', 'anchor': 'c', 'common': 'bound'}]
+        f['inputs'] = ['the subject, by identity']
+        f['qualification_task'] = 'the scenario prompt'
+        f['qualification'] = 'not qualified'
+        f['parts'] = {'authorities': {'operation': 'Operation: the grant ([A1](../M.md#a1)).'}}
+        tree = self.build(f)
+        try:
+            self.assertEqual(tree.run(), 0)
+            failures = tree.check()
+            self.assertTrue(any('f bind: names the common Invariants line "bound" but binds no section at the '
+                                'anchor that line names first' in x for x in failures), failures)
         finally:
             tree.close()
 
