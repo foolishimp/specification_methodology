@@ -330,3 +330,34 @@ under a fixed manifest, which is a broken basis; it does not show an index
 bound to one release refusing against a later release, and no actor held a
 stale delivery. The index is unassessed; a covered answer in the method's
 sense was not observed.
+
+## Case W4 (30 Nov, on rc.4, no index)
+
+Basis: 3.3.0-rc.4, cut `5adaa0747`, manifest `0820a2c1…7ca794`. Same fixture
+and ticket as W3; the packet is W3's without the two context bullets. rc.4
+carries package 1N-b: common routes declared once, variables beside owners in
+`ticket-build`, a read-first set drawn from what W2 and W3 had to find, and a
+template line that lets a dispatched actor adopt its named frame without the
+entry frame. Fixture and packet: `specification_methodology-3.3-candidates/rc.4/cases-1n/W4`.
+
+**Met.** Commits `6c70a16`, `7b032cc`; three tests pass on rerun by the
+Executive; `candidate_ready` recorded, independent evaluation left open.
+
+| | W3 (rc.3) | W4 (rc.4) |
+|---|---:|---:|
+| Method bytes read (W3 without its 15,835-byte delivery) | 89,249 | 57,263 |
+| of which README | 43,804 | 26,918 |
+| of which entry frame | 13,090 | 0 |
+| Owning sections found outside read-first | 5 | 1 |
+| start to reading finished, s | 113 | 95 |
+| reading finished to first edit, s | 43 | 39 |
+| first edit to tests passing, s | 27 | 82 |
+| tests passing to end, s | 97 | 112 |
+| total, s | 280 | 328 |
+
+Reading fell by about a third and the hunting stopped. Wall time did not
+fall. One run each, so the time difference either way is inside what one run
+can show; W4 lost time on the fixture ticket's digest command, which reads
+one line past the contract. W4 read the whole "Reference frames" section
+because the packet names it; the page's own first line names the common
+parts (15,221 bytes), which would give about 45.6 KB.
