@@ -1,0 +1,433 @@
+{
+  "profile": "purpose-context.release-authoring/1",
+  "python_carrier_amendment": {
+    "append_text": "",
+    "disposition": "Conserved carrier rule from 3.1.0-rc.3; its section is byte-equal at the 3.3.0-rc.3 cut. No prior assessment transferred.",
+    "expected_text": "Use the smallest lawful work carrier under existing upstream authority. Reuse an exact admitted ticket; otherwise use a durable ticket only when work or an open obligation needs independent surviving state and ticket-state authority permits it; within an admitted sprint use its manifest-local iteration when state ends there; otherwise a one-run contract suffices. No applicable upstream authority means stop/re-entry, not creation of a ticket as substitute. Where surviving state is needed but ticket-state authority is absent, retain the obligation in an already authorized durable surface, withhold the dependent closure and name the re-entry. Carrier, execution and closure retain the same criteria, proof and non-closure conditions. Use that selected carrier as the current work reference for context construction and continuation: bind its question, subject/basis, result/evidence references and surviving obligations. Apply bounded qualified acquisition, current-state resumption and exact-result reuse; an actor account cannot replace the carrier, governing sources or current evidence. Preserve required step-produced facts, results and original owner rulings through the admitted result/evidence route. This application creates neither another carrier requirement nor ticket-state authority.",
+    "heading": "### Carrier selection",
+    "rule_id": "C04",
+    "section_sha256": "4c7d1b12ae2b558ebcdb523f01e2cd8589c2550557f13b0266de7a91aa05597c",
+    "source_id": "standards/TICKETS.md"
+  },
+  "python_predecessor_index": "stdo-3.1.0-rc.3-python-pure-refactor-v2",
+  "python_source_amendments": {
+    "C01": {
+      "disposition": "Re-anchored at the 3.3.0-rc.3 cut: the text of every ground is conserved; only subheadings with their blank lines were inserted inside a span, so the span moved and its bytes changed. Rule text unchanged. No prior assessment transferred.",
+      "expected_text": "Constraint coverage, execution readiness and task success answer different predicates. A source-complete instruction to establish a domain, grant, design premise or verification result is not an assertion that it is established. Before the dependent action, acquire the actual Product meaning, accepted design, admitted domains, scope, operation authority and evidence; missing or ambiguous material inputs withhold that action/claim. Future unperformed typing, preservation, admission and acceptance checks have no result. Do not turn them into satisfied, indeterminate or a fictitious pre-build fact. This method-constraint index never supplies Product-specific behavior or acceptance authority.",
+      "grounds": [
+        {
+          "end_line": 57,
+          "path": "standards/EVALUATION.md",
+          "sha256": "638fff10531014b7cddfa847f745d85a22f247a0e1ee3c852051a69da7e2c024",
+          "source_id": "standards/EVALUATION.md",
+          "start_line": 11
+        },
+        {
+          "end_line": 188,
+          "path": "standards/EVALUATION.md",
+          "sha256": "52023eca5774e7c7457cfc18a56d4cabd648ecddb68eb6855e6414c4a239fb54",
+          "source_id": "standards/EVALUATION.md",
+          "start_line": 175
+        },
+        {
+          "end_line": 791,
+          "path": "standards/FOUNDATIONS.md",
+          "sha256": "98089dab9b4304c9d28c9ce2ed138573188b39701c0a468e8ff46b7a0d4e6af0",
+          "source_id": "standards/FOUNDATIONS.md",
+          "start_line": 732
+        },
+        {
+          "end_line": 488,
+          "path": "standards/ACTIVATION.md",
+          "sha256": "aa856ea6346c3c4370ed949373c5cca2fe258672319cdc602aa1e8607f07a99d",
+          "source_id": "standards/ACTIVATION.md",
+          "start_line": 353
+        }
+      ],
+      "replacement_text": "Constraint coverage, execution readiness and task success answer different predicates. A source-complete instruction to establish a domain, grant, design premise or verification result is not an assertion that it is established. Before the dependent action, acquire the actual Product meaning, accepted design, admitted domains, scope, operation authority and evidence; missing or ambiguous material inputs withhold that action/claim. Future unperformed typing, preservation, admission and acceptance checks have no result. Do not turn them into satisfied, indeterminate or a fictitious pre-build fact. This method-constraint index never supplies Product-specific behavior or acceptance authority."
+    },
+    "C06": {
+      "disposition": "Re-anchored at the 3.3.0-rc.3 cut: the text of every ground is conserved; only subheadings with their blank lines were inserted inside a span, so the span moved and its bytes changed. Rule text unchanged. No prior assessment transferred.",
+      "expected_text": "Bind every result to its exact predicate, subject, basis, evidence, evaluator and invalidators. Satisfied, falsified, indeterminate, out_of_frame and invalid_basis retain their owning meanings; a profile refinement maps each value once and never upgrades standing. A combined result must retain closed results beside planned/unperformed assessments and uncovered required obligations: an unresolved required member prevents satisfaction. An absent result differs from an undeciding performed assessment; a stale evaluation basis differs from a missing current component result. A code test, schema check, context receipt or construction success proves only its declared predicate.",
+      "grounds": [
+        {
+          "end_line": 791,
+          "path": "standards/FOUNDATIONS.md",
+          "sha256": "98089dab9b4304c9d28c9ce2ed138573188b39701c0a468e8ff46b7a0d4e6af0",
+          "source_id": "standards/FOUNDATIONS.md",
+          "start_line": 732
+        },
+        {
+          "end_line": 1009,
+          "path": "standards/FOUNDATIONS.md",
+          "sha256": "ae4689791efe1fe74d7156ff014cbcfde8a6354d8e7610cce2cc46fb5bb45bae",
+          "source_id": "standards/FOUNDATIONS.md",
+          "start_line": 949
+        },
+        {
+          "end_line": 57,
+          "path": "standards/EVALUATION.md",
+          "sha256": "638fff10531014b7cddfa847f745d85a22f247a0e1ee3c852051a69da7e2c024",
+          "source_id": "standards/EVALUATION.md",
+          "start_line": 11
+        }
+      ],
+      "replacement_text": "Bind every result to its exact predicate, subject, basis, evidence, evaluator and invalidators. Satisfied, falsified, indeterminate, out_of_frame and invalid_basis retain their owning meanings; a profile refinement maps each value once and never upgrades standing. A combined result must retain closed results beside planned/unperformed assessments and uncovered required obligations: an unresolved required member prevents satisfaction. An absent result differs from an undeciding performed assessment; a stale evaluation basis differs from a missing current component result. A code test, schema check, context receipt or construction success proves only its declared predicate."
+    },
+    "C09": {
+      "disposition": "Re-anchored at the 3.3.0-rc.3 cut: the text of every ground is conserved; only subheadings with their blank lines were inserted inside a span, so the span moved and its bytes changed. Rule text unchanged. No prior assessment transferred.",
+      "expected_text": "Handle every material failure, unknown, refusal and unavailable capability with a known lawful next move under the actual contract; this is not a proof of external termination. Hard stops remain violated invariant, missing authority/capability, undeclared irreversible effect or an explicit approval gate regardless of risk appetite. Diagnose whether to repair implementation, re-enter insufficient law, revise an inaccurate prediction or obtain missing observation. Difficulty, a slow provider or test count alone does not authorize new scope or governing change.",
+      "grounds": [
+        {
+          "end_line": 1228,
+          "path": "standards/ACTIVATION.md",
+          "sha256": "0cef305b38e3fe9f5169b312b2178323b981ae19518c47cefd6d2afd6350145a",
+          "source_id": "standards/ACTIVATION.md",
+          "start_line": 1180
+        },
+        {
+          "end_line": 892,
+          "path": "standards/SPEC_METHOD.md",
+          "sha256": "c72b6757f2205b7a4e4b41fa95f78eb875e36ef872be24db57ba4a8f1c97e39d",
+          "source_id": "standards/SPEC_METHOD.md",
+          "start_line": 822
+        }
+      ],
+      "replacement_text": "Handle every material failure, unknown, refusal and unavailable capability with a known lawful next move under the actual contract; this is not a proof of external termination. Hard stops remain violated invariant, missing authority/capability, undeclared irreversible effect or an explicit approval gate regardless of risk appetite. Diagnose whether to repair implementation, re-enter insufficient law, revise an inaccurate prediction or obtain missing observation. Difficulty, a slow provider or test count alone does not authorize new scope or governing change."
+    },
+    "C10": {
+      "disposition": "Re-anchored at the 3.3.0-rc.3 cut: the text of every ground is conserved; only subheadings with their blank lines were inserted inside a span, so the span moved and its bytes changed. Rule text unchanged. No prior assessment transferred.",
+      "expected_text": "Context is a declared, finite material closure under exact seed, scope, basis and dependency relations; unresolved, nonfinite or nonunique closure refuses or remains a gap. Preserve excluded, external, unresolved, translated and invalidation-sensitive seams. Include every known material relation or a declared authoritative input; exclude irrelevant workspace context. Where fit is claimed, measure the declared complete body in the actor's budget unit before receipt. Fit does not prove actual receipt or adequate attention. Overflow requires lawful refinement/sequencing/compression or another envelope, never silent truncation; a narrow projection cannot drop required meaning to fit. A local corpus inventory cannot prove absence of undiscovered material relations.",
+      "grounds": [
+        {
+          "end_line": 780,
+          "path": "standards/ACTIVATION.md",
+          "sha256": "12689084120dc7ff04fddad45fd0cdd9e6214df5ec650331481a423b9b7bc934",
+          "source_id": "standards/ACTIVATION.md",
+          "start_line": 693
+        },
+        {
+          "end_line": 327,
+          "path": "standards/REFERENCE_FRAME.md",
+          "sha256": "fbf471c35afb693640f11a076f5651e1f60bcc1166f3cdd65c20445f8f0f5454",
+          "source_id": "standards/REFERENCE_FRAME.md",
+          "start_line": 273
+        },
+        {
+          "end_line": 838,
+          "path": "standards/REFERENCE_FRAME.md",
+          "sha256": "7c3d0da7e5c38eafc4e6114b6ecaff9a92402ab4ab6ede709b8a6b1604312ffa",
+          "source_id": "standards/REFERENCE_FRAME.md",
+          "start_line": 820
+        },
+        {
+          "end_line": 697,
+          "path": "standards/AXIOMATIC_CALCULUS.md",
+          "sha256": "0ca942e531312a0bcdf8993cb2c5fba4e86b75294981cdcd66106b6d632985a4",
+          "source_id": "standards/AXIOMATIC_CALCULUS.md",
+          "start_line": 644
+        }
+      ],
+      "replacement_text": "Context is a declared, finite material closure under exact seed, scope, basis and dependency relations; unresolved, nonfinite or nonunique closure refuses or remains a gap. Preserve excluded, external, unresolved, translated and invalidation-sensitive seams. Include every known material relation or a declared authoritative input; exclude irrelevant workspace context. Where fit is claimed, measure the declared complete body in the actor's budget unit before receipt. Fit does not prove actual receipt or adequate attention. Overflow requires lawful refinement/sequencing/compression or another envelope, never silent truncation; a narrow projection cannot drop required meaning to fit. A local corpus inventory cannot prove absence of undiscovered material relations."
+    }
+  },
+  "sdlc_predecessor_index": "stdo-3.1.0-rc.3-sdlc-workflow-v1",
+  "sdlc_rule_amendments": [
+    {
+      "disposition": "Superseded selector: include product_acceptance because EVALUATION section 5 applies RELEASE section 9 to successor acceptance. Preserve the complete existing obligation, qualification/release branches, dependencies, exceptions and unknown handling. This supplies a constraint, not authority or an acceptance verdict.",
+      "fields": {
+        "when": {
+          "expected": {
+            "all": [],
+            "any": [
+              {
+                "fact": "boundary_kind",
+                "op": "eq",
+                "value": "qualification"
+              },
+              {
+                "fact": "boundary_kind",
+                "op": "eq",
+                "value": "release"
+              }
+            ]
+          },
+          "replacement": {
+            "all": [],
+            "any": [
+              {
+                "fact": "boundary_kind",
+                "op": "eq",
+                "value": "product_acceptance"
+              },
+              {
+                "fact": "boundary_kind",
+                "op": "eq",
+                "value": "qualification"
+              },
+              {
+                "fact": "boundary_kind",
+                "op": "eq",
+                "value": "release"
+              }
+            ]
+          }
+        }
+      },
+      "grounds": [
+        {
+          "heading": "## 5. Acceptance",
+          "section_sha256": "3631c6764f4fb16b46fcc0b0d62794d33ff2fdf982560de466bbe9478dcb13ee",
+          "source_id": "EVALUATION"
+        },
+        {
+          "heading": "## 9. Successor baseline conservation (STDO-UP-015)",
+          "section_sha256": "4540bdf9530e50714627916a60f4cce1579bffdd2e46e33668eb579e88b235ea",
+          "source_id": "RELEASE"
+        }
+      ],
+      "rule_id": "W35"
+    }
+  ],
+  "sdlc_source_amendments": {
+    "W01": {
+      "disposition": "Re-entered PRODUCT_DEFINITION section 11 at the 3.3.0-rc.3 cut. The changed paragraph adds frame declarations under frames/ and their section-digest manifest to the derived surfaces that become stale, and adds an unresolved route or bind as a staleness cause; W01's binding, adoption and no-partial-constitution claims rest on paragraphs that are byte-equal. Rule text unchanged; the source-role amendment applies after. No prior assessment transferred.",
+      "expected_text": "Bind the owning Product, exact complete operative method, selected frame/default projection, governed outcome, subject, basis, grant, evidence and return/stop conditions. The Product owns adoption. Discovery or installation selects nothing. The development source target is not a selectable partial constitution, immutable release or implicit migration.",
+      "grounds": [
+        {
+          "end_line": 27,
+          "path": "standards/SDLC_DEFAULTS.md",
+          "sha256": "c69fb2c0d4153cdd8418c5399bdab21a549b1777fbfe2ed9b0feb30166621c7b",
+          "source_id": "SDLC_DEFAULTS",
+          "start_line": 9
+        },
+        {
+          "end_line": 731,
+          "path": "standards/PRODUCT_DEFINITION.md",
+          "sha256": "cf57606beafcaa89a099ab75bcea86f673407dc4d0f2435d4d054ffa2e4ce37d",
+          "source_id": "PRODUCT_DEFINITION",
+          "start_line": 637
+        },
+        {
+          "end_line": 1080,
+          "path": "standards/PRODUCT_DEFINITION.md",
+          "sha256": "20419f615cd9cf0bda87308f62acd4a9498a0af185bbc3f2061cf197519aa35c",
+          "source_id": "PRODUCT_DEFINITION",
+          "start_line": 1019
+        }
+      ],
+      "replacement_text": "Bind the owning Product, exact complete operative method, selected frame/default projection, governed outcome, subject, basis, grant, evidence and return/stop conditions. The Product owns adoption. Discovery or installation selects nothing. The development source target is not a selectable partial constitution, immutable release or implicit migration."
+    },
+    "W05": {
+      "disposition": "Re-entered changed source grounds; retain applicable meaning and explicitly align Product/Goals or generic role wording where changed. Re-anchored at the 3.3.0-rc.3 cut: ground text conserved; inserted subheadings and blank lines only.",
+      "expected_text": "A performed evaluation returns satisfied, falsified, indeterminate, out_of_frame or invalid_basis for its named predicate and exact basis. Only satisfied establishes that predicate. An unperformed evaluation has no result, not indeterminate; an unknown effect is not no effect. Keep original domain outcomes and the evidence, missing relation/capability or basis repair that would decide the claim.",
+      "grounds": [
+        {
+          "end_line": 948,
+          "path": "standards/FOUNDATIONS.md",
+          "sha256": "5ad024a7255d9c85e8bd897c34a712ad9b197ba5535793fa8c9ee42ae23c1a25",
+          "source_id": "FOUNDATIONS",
+          "start_line": 732
+        }
+      ],
+      "replacement_text": "A performed evaluation returns satisfied, falsified, indeterminate, out_of_frame or invalid_basis for its named predicate and exact basis. Only satisfied establishes that predicate. An unperformed evaluation has no result, not indeterminate; an unknown effect is not no effect. Keep original domain outcomes and the evidence, missing relation/capability or basis repair that would decide the claim."
+    },
+    "W11": {
+      "disposition": "Re-entered changed source grounds; retain applicable meaning and explicitly align Product/Goals or generic role wording where changed. Re-anchored at the 3.3.0-rc.3 cut: ground text conserved; inserted subheadings and blank lines only.",
+      "expected_text": "Choose the first actually changed layer: goal_reprice at Goals, intent_reprice at Intent, product_reprice at Product, requirement_reprice at Requirements, design_reframe at Design, or realization_refactor at the realized surface with no-upstream-drift proof. Derive affected downstream work and evidence. A supported implementation defect under sufficient law is repaired within its grant; a changed requested outcome, scope or territory re-enters its owner before effects.",
+      "grounds": [
+        {
+          "end_line": 905,
+          "path": "standards/SPEC_METHOD.md",
+          "sha256": "5ff297af53850271901f24c1cb6d1c188fbfa80d6657ef44887a5de8e1699d50",
+          "source_id": "SPEC_METHOD",
+          "start_line": 872
+        },
+        {
+          "end_line": 65,
+          "path": "standards/SDLC_DEFAULTS.md",
+          "sha256": "211b0f2000f2f1dd26ccde8ecff7567017ba76d24b571626da6e33989babc71c",
+          "source_id": "SDLC_DEFAULTS",
+          "start_line": 28
+        }
+      ],
+      "replacement_text": "Choose the first actually changed layer: goal_reprice for current epics/work-wave focus re-enters Goals; intent_reprice for direction/scope re-enters Intent; product_reprice for the adopted Product definition or intended end state re-enters Product; requirement_reprice for constitutional truth re-enters Requirements; design_reframe for realization structure re-enters Design; realization_refactor for local realization change re-enters only that surface and must prove no upstream drift. A smaller change re-enters below Goals only with an explicit no-upstream-change assertion. A declared change class is never a result: realization_refactor cannot stand in for a satisfied result that no upstream drift occurred. Product may include capabilities still to be built. Derive affected downstream work and evidence. A supported implementation defect under sufficient law is repaired within its grant; changed outcome, scope or territory re-enters its owner before effects."
+    },
+    "W12": {
+      "disposition": "Re-anchored at the 3.3.0-rc.3 cut: ACTIVATION section 4 gained two subheadings with blank lines and no changed sentence. Rule text unchanged. No prior assessment transferred.",
+      "expected_text": "On repeated failure or insufficient evaluation, diagnose in order: correct evaluation family, exact subject/basis, actor capability, admissible evidence, missing material variables/invariants, missing conjunction/translation, wrong/incomplete family, then need for another frame. A frame name or membership does not prove family inclusion. Select evidence acquisition, capable actor, lawful refinement/decomposition or owner re-entry according to the supported cause; repetition or difficulty authorizes neither another code patch nor requirement change.",
+      "grounds": [
+        {
+          "end_line": 883,
+          "path": "standards/REFERENCE_FRAME.md",
+          "sha256": "071c611a8562d120f20590cac634848e7d2191716308893b06560874b7b8c749",
+          "source_id": "REFERENCE_FRAME",
+          "start_line": 858
+        },
+        {
+          "end_line": 1389,
+          "path": "standards/ACTIVATION.md",
+          "sha256": "bc32d0f7f6101ce1c5ff5dafb19ddf53fb86c8f2653fd710e5a2de983a381cd6",
+          "source_id": "ACTIVATION",
+          "start_line": 1180
+        },
+        {
+          "end_line": 138,
+          "path": "standards/SDLC_DEFAULTS.md",
+          "sha256": "368d7417cc5028e041920bfeb399397f8774a0884723beea8794567817d3eee3",
+          "source_id": "SDLC_DEFAULTS",
+          "start_line": 107
+        }
+      ],
+      "replacement_text": "On repeated failure or insufficient evaluation, diagnose in order: correct evaluation family, exact subject/basis, actor capability, admissible evidence, missing material variables/invariants, missing conjunction/translation, wrong/incomplete family, then need for another frame. A frame name or membership does not prove family inclusion. Select evidence acquisition, capable actor, lawful refinement/decomposition or owner re-entry according to the supported cause; repetition or difficulty authorizes neither another code patch nor requirement change."
+    },
+    "W18": {
+      "disposition": "Re-anchored at the 3.3.0-rc.3 cut: ACTIVATION section 4 gained two subheadings with blank lines and no changed sentence. Rule text unchanged. No prior assessment transferred.",
+      "expected_text": "A finding can block current promotion only when it falsifies the exact claim, exposes competing/ambiguous authority on its acceptance path, violates active authority/safety/retained accepted behavior, or establishes a durable architectural decision foreclosing an admitted outcome. Non-waivable hard stops block regardless of priority/cutoff. For other findings meeting a condition, the decision owner applies actual claim/outcome, hard stops and Product cutoff, retaining accepted residuals. Severity alone chooses neither priority nor blocking, and lowered priority waives no hard stop.",
+      "grounds": [
+        {
+          "end_line": 444,
+          "path": "standards/EVALUATION.md",
+          "sha256": "1e55b06fb26a9c6c204dba61e32bece659a120ae71bba11379e1fc1e2610f752",
+          "source_id": "EVALUATION",
+          "start_line": 406
+        },
+        {
+          "end_line": 1389,
+          "path": "standards/ACTIVATION.md",
+          "sha256": "bc32d0f7f6101ce1c5ff5dafb19ddf53fb86c8f2653fd710e5a2de983a381cd6",
+          "source_id": "ACTIVATION",
+          "start_line": 1180
+        }
+      ],
+      "replacement_text": "A finding can block current promotion only when it falsifies the exact claim, exposes competing/ambiguous authority on its acceptance path, violates active authority/safety/retained accepted behavior, or establishes a durable architectural decision foreclosing an admitted outcome. Non-waivable hard stops block regardless of priority/cutoff. For other findings meeting a condition, the decision owner applies actual claim/outcome, hard stops and Product cutoff, retaining accepted residuals. Severity alone chooses neither priority nor blocking, and lowered priority waives no hard stop."
+    },
+    "W30": {
+      "disposition": "Re-entered PRODUCT_DEFINITION section 11 at the 3.3.0-rc.3 cut, read in full with ACTIVATION section 2 'Staleness of derived surfaces' (byte-equal). Section 11 now also makes stale a carried derived surface with a route or bind that no longer resolves, and names frame declarations under frames/ among those surfaces. Added only that staleness cause; the rest of the rule is byte-equal. Authored amendment; unassessed.",
+      "expected_text": "A derived context/index/default surface names every deciding source identity and source whose change can alter it. Any mismatch makes it stale; do not use it as current. Regenerate from selected sources or explicitly re-accept with new identities and a supported fidelity finding; until then acquire deciding owner sections. Matching digests establish derivation identity, never semantic fidelity/sufficiency. Rebuild affected source, purpose, rule grounds, index and consumer bindings; exact-subject assessments cannot be relabeled.",
+      "grounds": [
+        {
+          "end_line": 953,
+          "path": "standards/ACTIVATION.md",
+          "sha256": "e03ba44ae809603f12c8ddfc59dc254cdd6b4cf45ac98828cea837d82cb2a705",
+          "source_id": "ACTIVATION",
+          "start_line": 918
+        },
+        {
+          "end_line": 1080,
+          "path": "standards/PRODUCT_DEFINITION.md",
+          "sha256": "20419f615cd9cf0bda87308f62acd4a9498a0af185bbc3f2061cf197519aa35c",
+          "source_id": "PRODUCT_DEFINITION",
+          "start_line": 1019
+        }
+      ],
+      "replacement_text": "A derived context/index/default surface names every deciding source identity and source whose change can alter it. Any mismatch makes it stale, as does a route or bind that no longer resolves in a frame declaration that a released cut or installation carries; do not use it as current. Regenerate from selected sources or explicitly re-accept with new identities and a supported fidelity finding; until then acquire deciding owner sections. Matching digests establish derivation identity, never semantic fidelity/sufficiency. Rebuild affected source, purpose, rule grounds, index and consumer bindings; exact-subject assessments cannot be relabeled."
+    },
+    "W33": {
+      "disposition": "Re-anchored at the 3.3.0-rc.3 cut: ACTIVATION section 4 gained two subheadings with blank lines and no changed sentence. Rule text unchanged. No prior assessment transferred.",
+      "expected_text": "Continue only for supported progress, evidence acquisition or a bounded hypothesis under the selected strategy and grant. On failure, unavailable information, unknown effects or exhausted resources use the declared continue/refine/recover/re-enter/yield/terminate route. Resolve unknown effects sufficiently before dependent work. A hard stop remains effective regardless of risk appetite. Return at the activation boundary with exact unresolved condition, evidence need and owner; no automatic repeated repair/review or silent outcome change.",
+      "grounds": [
+        {
+          "end_line": 352,
+          "path": "standards/ACTIVATION.md",
+          "sha256": "6b6c2ce91c5a7e4be765af2f8009252fa8918719e1d885af6b5810ba4eb699da",
+          "source_id": "ACTIVATION",
+          "start_line": 199
+        },
+        {
+          "end_line": 1389,
+          "path": "standards/ACTIVATION.md",
+          "sha256": "bc32d0f7f6101ce1c5ff5dafb19ddf53fb86c8f2653fd710e5a2de983a381cd6",
+          "source_id": "ACTIVATION",
+          "start_line": 1180
+        },
+        {
+          "end_line": 181,
+          "path": "standards/SDLC_DEFAULTS.md",
+          "sha256": "89fb33e1f97ab44ed4c96e73f5061055629215cfe43763a43a7bd28880e03c6d",
+          "source_id": "SDLC_DEFAULTS",
+          "start_line": 139
+        }
+      ],
+      "replacement_text": "Continue only for supported progress, evidence acquisition or a bounded hypothesis under the selected strategy and grant. On failure, unavailable information, unknown effects or exhausted resources use the declared continue/refine/recover/re-enter/yield/terminate route. Resolve unknown effects sufficiently before dependent work. A hard stop remains effective regardless of risk appetite. Return at the activation boundary with exact unresolved condition, evidence need and owner; no automatic repeated repair/review or silent outcome change."
+    },
+    "W37": {
+      "disposition": "Re-entered changed source grounds; retain applicable meaning and explicitly align Product/Goals or generic role wording where changed. Re-anchored at the 3.3.0-rc.3 cut: ground text conserved; inserted subheadings and blank lines only.",
+      "expected_text": "Construct the next decision context from the exact subject, outcome, material relations and selected basis. If required closure or projection is unresolved, return closure_unresolved before proceeding. Preserve excluded, external, unresolved, translated and invalidation-sensitive seams; omit irrelevant material, not material obligations. Retain a required body or qualified resolvable reference that preserves subject, basis, assessment standing, provenance, active obligation/version and invalidators; a candidate pointer or typed annotation alone proves no sufficiency. Acquire exact declared inputs read-only. Use a current sufficient derived surface or enter deciding source owners when it is stale, missing or insufficient; a candidate or selector cannot replace the selected operative basis. Render current obligations, proof expectations and fallback conditions without giving the prompt authority or importing historical workarounds that current law no longer needs.",
+      "grounds": [
+        {
+          "end_line": 953,
+          "path": "standards/ACTIVATION.md",
+          "sha256": "2589770ff0575a33fe0d607366b1de79b0d758b03d67fbf52952df53f473fb84",
+          "source_id": "ACTIVATION",
+          "start_line": 693
+        }
+      ],
+      "replacement_text": "Construct the next decision context from the exact subject, outcome, material relations and selected basis. If required closure or projection is unresolved, return closure_unresolved before proceeding. Preserve excluded, external, unresolved, translated and invalidation-sensitive seams; omit irrelevant material, not material obligations. Retain a required body or qualified resolvable reference that preserves subject, basis, assessment standing, provenance, active obligation/version and invalidators; a candidate pointer or typed annotation alone proves no sufficiency. Acquire exact declared inputs read-only. Use a current sufficient derived surface or enter deciding source owners when it is stale, missing or insufficient; a candidate or selector cannot replace the selected operative basis. Render current obligations, proof expectations and fallback conditions without giving the prompt authority or importing historical workarounds that current law no longer needs."
+    },
+    "W38": {
+      "disposition": "Re-entered changed source grounds; retain applicable meaning and explicitly align Product/Goals or generic role wording where changed. Re-anchored at the 3.3.0-rc.3 cut: ground text conserved; inserted subheadings and blank lines only.",
+      "expected_text": "Where the activation declares a context capacity, measure the selected context before reading it in the declared unit over the selected execution boundary; record size, capacity and comparison. A measured-body fit covers only that boundary. Complete active inputs or a supported bound including host-supplied context are needed for the whole-step fit judgment; otherwise retain indeterminate unless evidence such as measured excess falsifies it. Keep starting bytes, cumulative acquisition including rereads, and the bound held at once distinct. Where no context capacity is declared, impose no universal measurement gate. If context does not fit, lawfully refine, sequence, compress with a recorded preservation argument, select a capable actor under the applicable grant, or return out_of_frame. Never silently omit material obligations, narrow the required predicate or enlarge another owner's envelope. Fit establishes neither adequate attention, task success nor authority.",
+      "grounds": [
+        {
+          "end_line": 953,
+          "path": "standards/ACTIVATION.md",
+          "sha256": "2589770ff0575a33fe0d607366b1de79b0d758b03d67fbf52952df53f473fb84",
+          "source_id": "ACTIVATION",
+          "start_line": 693
+        },
+        {
+          "end_line": 1700,
+          "path": "standards/ACTIVATION.md",
+          "sha256": "92ab379aae0fb61566894e2278729d41919f8363f6e4cf174388865fe6165bfe",
+          "source_id": "ACTIVATION",
+          "start_line": 1647
+        }
+      ],
+      "replacement_text": "Where the activation declares a context capacity, measure the selected context before reading it in the declared unit over the selected execution boundary; record size, capacity and comparison. A measured-body fit covers only that boundary. Complete active inputs or a supported bound including host-supplied context are needed for the whole-step fit judgment; otherwise retain indeterminate unless evidence such as measured excess falsifies it. Keep starting bytes, cumulative acquisition including rereads, and the bound held at once distinct. Where no context capacity is declared, impose no universal measurement gate. If context does not fit, lawfully refine, sequence, compress with a recorded preservation argument, select a capable actor under the applicable grant, or return out_of_frame. Never silently omit material obligations, narrow the required predicate or enlarge another owner's envelope. Fit establishes neither adequate attention, task success nor authority."
+    },
+    "W40": {
+      "disposition": "Re-entered changed source grounds; retain applicable meaning and explicitly align Product/Goals or generic role wording where changed. Re-anchored at the 3.3.0-rc.3 cut: ground text conserved; inserted subheadings and blank lines only.",
+      "expected_text": "On resumption, reconstruct from the current work carrier, persistent workspace, governing basis, applicable recorded results and residuals without requiring the previous actor's private context. Reacquire the actual material state, including partial writes; contrary current evidence corrects a stale summary or belief and undecided disagreement stays unknown. Check every reused result's applicability and invalidators, reopening only affected support. Context loss resets no progress or obligation and proves neither undone work nor an absent effect. Before repeating or depending on an uncertain effect, reconcile its completion and whether it has ended sufficiently for that action, or yield/stop. Preserve completion_unknown; not_effected with an unestablished end is also uncertain and licenses no blind retry. Resume the next already-authorized bounded action without renewed unchanged approval, while required independence and grant boundaries remain. No universal reset or complete-history replay follows.",
+      "grounds": [
+        {
+          "end_line": 1538,
+          "path": "standards/ACTIVATION.md",
+          "sha256": "1190f38c5ce844970436e0a0c42a1f4ec510ad3d55107e36d5e1a2460ed26c61",
+          "source_id": "ACTIVATION",
+          "start_line": 1390
+        },
+        {
+          "end_line": 1179,
+          "path": "standards/ACTIVATION.md",
+          "sha256": "5256dd7b7399fdeb0176decb43623660821eb5ff038867b2193f8b7922e73e29",
+          "source_id": "ACTIVATION",
+          "start_line": 1130
+        },
+        {
+          "end_line": 1789,
+          "path": "standards/ACTIVATION.md",
+          "sha256": "de77417f5ad05583b300f6ef1a77b7b9fcbaf1837207e187bb00086a411e0c01",
+          "source_id": "ACTIVATION",
+          "start_line": 1701
+        },
+        {
+          "end_line": 745,
+          "path": "standards/TICKETS.md",
+          "sha256": "4c7d1b12ae2b558ebcdb523f01e2cd8589c2550557f13b0266de7a91aa05597c",
+          "source_id": "TICKETS",
+          "start_line": 672
+        }
+      ],
+      "replacement_text": "On resumption, reconstruct from the current work carrier, persistent workspace, governing basis, applicable recorded results and residuals without requiring the previous actor's private context. Reacquire the actual material state, including partial writes; contrary current evidence corrects a stale summary or belief and undecided disagreement stays unknown. Check every reused result's applicability and invalidators, reopening only affected support. Context loss resets no progress or obligation and proves neither undone work nor an absent effect. Before repeating or depending on an uncertain effect, reconcile its completion and whether it has ended sufficiently for that action, or yield/stop. Preserve completion_unknown; not_effected with an unestablished end is also uncertain and licenses no blind retry. Resume the next already-authorized bounded action without renewed unchanged approval, while required independence and grant boundaries remain. No universal reset or complete-history replay follows."
+    }
+  },
+  "sdlc_source_role_amendment": {
+    "disposition": "Preserve released-source W01 and RC2 W35 acceptance selection. RC3 source-ground amendments are explicit below.",
+    "expected_text": "Bind the owning Product, exact complete operative method, selected frame/default projection, governed outcome, subject, basis, grant, evidence and return/stop conditions. The Product owns adoption. Discovery or installation selects nothing. The development source target is not a selectable partial constitution, immutable release or implicit migration.",
+    "replacement_text": "Bind the owning Product, exact complete operative method, selected frame/default projection, governed outcome, subject, basis, grant, evidence and return/stop conditions. The Product owns adoption. Discovery or installation selects nothing. A source projection or purpose index cannot substitute for the complete operative constitution or implicitly migrate a consumer.",
+    "rule_id": "W01"
+  },
+  "standing": "Private T-008 package 1L authoring input for the unpublished 3.3.0-rc.3 candidate; not an owner-approved release target; no native cut identity or semantic assessment is supplied.",
+  "target_version": "3.3.0-rc.3"
+}
