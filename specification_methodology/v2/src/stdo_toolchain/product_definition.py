@@ -14,7 +14,8 @@ from urllib.parse import unquote, urlparse
 from .constants import (
     BOOTSTRAP_END,
     BOOTSTRAP_START,
-    BOOTSTRAP_TEXT,
+    BOOTSTRAP_TEMPLATES,
+    FALLBACK_BOOTSTRAP_TEXT,
     PRODUCT_DEFINITION_KIND,
 )
 from .errors import StdoError
@@ -30,6 +31,7 @@ from .store import Store
 from .util import (
     atomic_write,
     canonical_json_bytes,
+    ensure_relative_member,
     load_json,
     sha256_bytes,
 )
@@ -647,8 +649,91 @@ def _target_path(source_root: Path, reference: str) -> Path:
     return resolved
 
 
-def _bootstrap_section() -> str:
-    return f"{BOOTSTRAP_START}\n{BOOTSTRAP_TEXT}\n{BOOTSTRAP_END}"
+def _marked_span(data: bytes, start: bytes, end: bytes) -> bytes | None:
+    """The bytes from the start marker through the end marker, None if neither occurs."""
+    starts = data.count(start)
+    ends = data.count(end)
+    if starts == 0 and ends == 0:
+        return None
+    start_index = data.find(start)
+    end_index = data.find(end)
+    if starts != 1 or ends != 1 or end_index < start_index:
+        raise StdoError("malformed, duplicate or reversed STDO bootstrap markers")
+    return data[start_index : end_index + len(end)]
+
+
+def _basis_bootstrap_section(
+    binding: ProductDefinitionBinding, store: Store
+) -> tuple[bytes, str]:
+    """The marked block `stdo bootstrap` writes for this Product, and its source.
+
+    The block comes from the Product's own basis: the exact release its
+    definition pins, installed and verified against the definition's manifest
+    digest. A Product on an older pin keeps that release's block and receives
+    a later release's wording only when it adopts that release. The cases:
+
+    - Both setup templates of BOOTSTRAP_TEMPLATES are standards members of the
+      verified basis, each holds exactly one start marker before one end
+      marker, and the two spans are equal: that span is the block
+      ("basis-templates"). Releases 2.4.3-rc.2 and later ship these templates,
+      2.5.x, 3.0.x, 3.1.0 and 3.3 among them.
+    - No setup template of the basis carries either marker, because the basis
+      does not ship it or ships it without the block: the block is
+      FALLBACK_BOOTSTRAP_TEXT, the block of 3.1.0 that this manager wrote
+      before 3.3 ("pre-3.3-fallback"), never the block of 3.3. These are the
+      releases before 2.4.3-rc.2: v1.0.0 ships no template, and v1.0.1 to
+      v2.4.3-rc.1 ship workspace templates without markers.
+    - Any other basis is refused: a basis that is not installed or does not
+      verify, a template with malformed, duplicate or reversed markers, one
+      template with the block and the other without, or two different blocks.
+    """
+    try:
+        report = store.verify(
+            binding.cut, expected_manifest_sha256=binding.manifest_sha256
+        )
+    except StdoError as exc:
+        raise StdoError(
+            f"Agent bootstrap requires the Product Definition basis {binding.cut} "
+            f"installed and verified; run stdo sync first: {exc}"
+        ) from exc
+    if not report["valid"]:
+        raise StdoError(
+            f"Agent bootstrap requires the Product Definition basis {binding.cut} "
+            f"installed and verified: {'; '.join(report['failures'])}"
+        )
+    standards = report["manifest"]["standards"]
+    members = {member["path"]: member["sha256"] for member in standards["members"]}
+    standards_root = Path(report["path"]) / ensure_relative_member(
+        standards["installed_root"]
+    )
+    start_marker = BOOTSTRAP_START.encode("utf-8")
+    end_marker = BOOTSTRAP_END.encode("utf-8")
+    spans: dict[str, bytes | None] = {}
+    for member in BOOTSTRAP_TEMPLATES:
+        digest = members.get(member)
+        if digest is None:
+            spans[member] = None
+            continue
+        template = standards_root / member
+        if not stat.S_ISREG(template.lstat().st_mode):
+            raise StdoError(f"Basis setup template is not a regular file: {template}")
+        data = template.read_bytes()
+        if sha256_bytes(data) != digest:
+            raise StdoError(f"Basis setup template changed after verification: {template}")
+        try:
+            spans[member] = _marked_span(data, start_marker, end_marker)
+        except StdoError as exc:
+            raise StdoError(f"Basis setup template has {exc}: {template}") from exc
+    blocks = set(spans.values())
+    if blocks == {None}:
+        fallback = f"{BOOTSTRAP_START}\n{FALLBACK_BOOTSTRAP_TEXT}\n{BOOTSTRAP_END}"
+        return fallback.encode("utf-8"), "pre-3.3-fallback"
+    if None in blocks or len(blocks) != 1:
+        raise StdoError(
+            f"Basis {binding.cut} setup templates do not carry one common bootstrap block: "
+            + ", ".join(BOOTSTRAP_TEMPLATES)
+        )
+    return blocks.pop(), "basis-templates"
 
 
 def install_bootstrap(
@@ -676,7 +761,7 @@ def install_bootstrap(
             raise StdoError(
                 f"Product source project escapes authorized fleet root {scope}: {source_root}"
             ) from exc
-    section = _bootstrap_section().encode("utf-8")
+    section, block_source = _basis_bootstrap_section(binding, store)
     start_marker = BOOTSTRAP_START.encode("utf-8")
     end_marker = BOOTSTRAP_END.encode("utf-8")
     results: list[dict[str, str]] = []
@@ -723,5 +808,10 @@ def install_bootstrap(
     return {
         "definition": str(binding.path),
         "dry_run": dry_run,
+        "block": {
+            "source": block_source,
+            "basis": binding.basis_uri,
+            "sha256": sha256_bytes(section),
+        },
         "targets": results,
     }

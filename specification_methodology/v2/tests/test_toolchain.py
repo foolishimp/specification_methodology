@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import subprocess
 import tempfile
@@ -27,7 +28,7 @@ from stdo_toolchain.store import Store
 from stdo_toolchain.constants import (
     BOOTSTRAP_END,
     BOOTSTRAP_START,
-    BOOTSTRAP_TEXT,
+    FALLBACK_BOOTSTRAP_TEXT,
 )
 from stdo_toolchain.cli import _parser, run
 
@@ -203,6 +204,60 @@ class ReleaseFixture:
         run_git(self.repository, "tag", "v1.0.0-rc.2")
 
 
+# The setup templates the v3 native cut ships, from this source tree.
+SHIPPED_TEMPLATES = (
+    Path(__file__).resolve().parents[2] / "v3/build_tenants/common/standards/templates"
+)
+TEMPLATE_NAMES = ("AGENTS_TEMPLATE.md", "CLAUDE_TEMPLATE.md")
+FALLBACK_SECTION = (
+    f"{BOOTSTRAP_START}\n{FALLBACK_BOOTSTRAP_TEXT}\n{BOOTSTRAP_END}".encode("utf-8")
+)
+# SHA-256 of the marked block of the 3.1.0 setup templates, which the 3.1.0
+# manager wrote for every basis.
+FALLBACK_SECTION_SHA256 = (
+    "3dfc0dcfae5c655e177d36c31eee25886c4e59d0514f54faf1925cf2384b2714"
+)
+
+
+def marked_span(data: bytes) -> bytes:
+    start, end = BOOTSTRAP_START.encode("utf-8"), BOOTSTRAP_END.encode("utf-8")
+    if data.count(start) != 1 or data.count(end) != 1:
+        raise AssertionError("expected exactly one pair of bootstrap markers")
+    start_index, end_index = data.find(start), data.find(end)
+    if end_index < start_index:
+        raise AssertionError("bootstrap markers are reversed")
+    return data[start_index : end_index + len(end)]
+
+
+def release_with_templates(
+    root: Path, templates: dict[str, bytes]
+) -> tuple[ReleaseFixture, Store, object]:
+    """A fixture whose cut v1.0.0-rc.2 ships the given setup templates, installed."""
+    fixture = ReleaseFixture(root)
+    directory = fixture.project_root / "specification" / "standards" / "templates"
+    directory.mkdir()
+    for name, data in templates.items():
+        (directory / name).write_bytes(data)
+    run_git(fixture.repository, "add", ".")
+    run_git(fixture.repository, "commit", "--allow-empty", "-qm", "setup templates")
+    run_git(fixture.repository, "tag", "-a", "v1.0.0-rc.2", "-m", "RC2")
+    store = Store(root / "store")
+    return fixture, store, store.install(str(fixture.repository), "v1.0.0-rc.2")
+
+
+def write_definition(project: Path, repository: Path, installed: object) -> Path:
+    project.mkdir(parents=True, exist_ok=True)
+    document = definition_document(
+        repository, installed.uri, installed.manifest_sha256
+    )
+    document["$schema"] = (
+        installed.uri + "standards/schemas/product-definition.schema.json"
+    )
+    definition = project / "stdo_default.json"
+    definition.write_text(json.dumps(document, indent=2) + "\n", encoding="utf-8")
+    return definition
+
+
 def definition_document(repository: Path, basis_uri: str, digest: str) -> dict:
     return {
         "$schema": "stdo://releases/v1.0.0-rc.1/standards/schemas/product-definition.schema.json",
@@ -277,6 +332,128 @@ def definition_document(repository: Path, basis_uri: str, digest: str) -> dict:
         "composition": [],
         "unrelated": {"preserved": True},
     }
+
+
+class BootstrapBlockTests(unittest.TestCase):
+    """`stdo bootstrap` writes the block of the Product's own verified basis."""
+
+    def test_shipped_setup_templates_carry_one_common_block(self) -> None:
+        spans = {
+            marked_span((SHIPPED_TEMPLATES / name).read_bytes())
+            for name in TEMPLATE_NAMES
+        }
+        self.assertEqual(len(spans), 1)
+
+    def test_fallback_is_the_3_1_0_block_and_not_the_shipped_block(self) -> None:
+        self.assertEqual(
+            hashlib.sha256(FALLBACK_SECTION).hexdigest(), FALLBACK_SECTION_SHA256
+        )
+        shipped = marked_span((SHIPPED_TEMPLATES / TEMPLATE_NAMES[0]).read_bytes())
+        self.assertNotEqual(FALLBACK_SECTION, shipped)
+
+    def test_basis_templates_supply_a_new_products_files_byte_for_byte(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            shipped = {
+                name: (SHIPPED_TEMPLATES / name).read_bytes() for name in TEMPLATE_NAMES
+            }
+            fixture, store, installed = release_with_templates(root, shipped)
+            project = root / "project"
+            definition = write_definition(project, fixture.repository, installed)
+            plan = install_bootstrap(definition, store, dry_run=True)
+            self.assertEqual(
+                [target["action"] for target in plan["targets"]],
+                ["created", "created"],
+            )
+            self.assertFalse((project / "AGENTS.md").exists())
+            first = install_bootstrap(definition, store)
+            self.assertEqual(first["block"]["source"], "basis-templates")
+            self.assertEqual(
+                (project / "AGENTS.md").read_bytes(), shipped["AGENTS_TEMPLATE.md"]
+            )
+            self.assertEqual(
+                (project / "CLAUDE.md").read_bytes(), shipped["CLAUDE_TEMPLATE.md"]
+            )
+            second = install_bootstrap(definition, store)
+            self.assertEqual(
+                [target["action"] for target in second["targets"]],
+                ["unchanged", "unchanged"],
+            )
+
+    def test_basis_without_marked_templates_receives_the_pre_3_3_block(self) -> None:
+        for label, templates in (
+            ("no templates", {}),
+            (
+                "templates without markers",
+                {name: b"# Workspace Bootstrap\n\nOwned text.\n" for name in TEMPLATE_NAMES},
+            ),
+        ):
+            with self.subTest(label), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                fixture, store, installed = release_with_templates(root, templates)
+                project = root / "project"
+                definition = write_definition(project, fixture.repository, installed)
+                result = install_bootstrap(definition, store)
+                self.assertEqual(result["block"]["source"], "pre-3.3-fallback")
+                for name in ("AGENTS.md", "CLAUDE.md"):
+                    self.assertEqual(
+                        (project / name).read_bytes(), FALLBACK_SECTION + b"\n"
+                    )
+
+    def test_bootstrap_refuses_basis_templates_without_one_common_block(self) -> None:
+        block = (SHIPPED_TEMPLATES / TEMPLATE_NAMES[0]).read_bytes()
+        other = block.replace(b"## STDO Bootstrap", b"## STDO Bootstrap, other")
+        for label, templates in (
+            ("different blocks", {TEMPLATE_NAMES[0]: block, TEMPLATE_NAMES[1]: other}),
+            ("one template only", {TEMPLATE_NAMES[0]: block}),
+            (
+                "one template without markers",
+                {TEMPLATE_NAMES[0]: block, TEMPLATE_NAMES[1]: b"# Owned\n"},
+            ),
+            (
+                "duplicate markers",
+                {name: block + block for name in TEMPLATE_NAMES},
+            ),
+        ):
+            with self.subTest(label), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                fixture, store, installed = release_with_templates(root, templates)
+                project = root / "project"
+                definition = write_definition(project, fixture.repository, installed)
+                with self.assertRaises(StdoError):
+                    install_bootstrap(definition, store, dry_run=True)
+                with self.assertRaises(StdoError):
+                    install_bootstrap(definition, store)
+                self.assertFalse((project / "AGENTS.md").exists())
+                self.assertFalse((project / "CLAUDE.md").exists())
+
+    def test_bootstrap_refuses_an_unverified_or_absent_basis(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            fixture, store, installed = release_with_templates(root, {})
+            project = root / "project"
+            definition = write_definition(project, fixture.repository, installed)
+            document = json.loads(definition.read_text(encoding="utf-8"))
+            document["constitution"]["stdo"]["basis"]["manifest_sha256"] = "0" * 64
+            definition.write_text(json.dumps(document, indent=2) + "\n", encoding="utf-8")
+            with self.assertRaisesRegex(StdoError, "installed and verified"):
+                install_bootstrap(definition, store)
+            self.assertFalse((project / "AGENTS.md").exists())
+
+            # A local schema lets validation pass without the basis installed.
+            document["constitution"]["stdo"]["basis"] = {
+                "uri": installed.uri,
+                "manifest_sha256": installed.manifest_sha256,
+            }
+            document["$schema"] = str(
+                fixture.project_root
+                / "specification/standards/schemas/product-definition.schema.json"
+            )
+            definition.write_text(json.dumps(document, indent=2) + "\n", encoding="utf-8")
+            empty = Store(root / "empty-store")
+            with self.assertRaisesRegex(StdoError, "run stdo sync first"):
+                install_bootstrap(definition, empty)
+            self.assertFalse((project / "AGENTS.md").exists())
 
 
 class StoreTests(unittest.TestCase):
@@ -1011,17 +1188,6 @@ class ProductDefinitionTests(unittest.TestCase):
             )
             with self.assertRaisesRegex(StdoError, "differs from its basis"):
                 definition_status(definition, store)
-
-    def test_agent_templates_match_the_manager_bootstrap_exactly(self) -> None:
-        # The v3 native cut ships these templates; `stdo bootstrap` writes BOOTSTRAP_TEXT.
-        templates = (
-            Path(__file__).resolve().parents[2]
-            / "v3/build_tenants/common/standards/templates"
-        )
-        expected = f"{BOOTSTRAP_START}\n{BOOTSTRAP_TEXT}\n{BOOTSTRAP_END}\n"
-        for name in ("AGENTS_TEMPLATE.md", "CLAUDE_TEMPLATE.md"):
-            actual = (templates / name).read_text(encoding="utf-8")
-            self.assertEqual(actual, expected)
 
     def test_sync_installs_only_the_selected_exact_basis(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:

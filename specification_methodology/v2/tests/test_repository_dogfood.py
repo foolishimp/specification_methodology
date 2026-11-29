@@ -210,7 +210,8 @@ class RepositoryDogfoodTests(unittest.TestCase):
                 resolved = store.resolve(installed.uri + entrypoint["uri"])
                 self.assertTrue(resolved.is_file(), entrypoint)
             bootstrap = install_bootstrap(definition_path, store, dry_run=True)
-            # AGENTS.md and CLAUDE.md here carry the block written before item 4 changed.
+            # AGENTS.md and CLAUDE.md here carry the 3.1.0 block; the pinned basis
+            # v2.5.0-rc.4 ships its own block, which differs from it in item 6.
             self.assertEqual(
                 [target["action"] for target in bootstrap["targets"]],
                 ["updated", "updated"],
@@ -224,6 +225,159 @@ class RepositoryDogfoodTests(unittest.TestCase):
             *definition["how"]["build_tenants"][0]["implementation"],
         ):
             self.assertTrue((repository / reference).exists(), reference)
+
+
+PREDECESSOR_CUT = "v3.1.0-rc.3"
+PREDECESSOR_MANIFEST_SHA256 = (
+    "2b3a7391dfb731219e64240199fe2e1b2736b9d5a44d030602fe7f07dd6c7a9a"
+)
+CANDIDATE_CUT = "v3.3.0-rc.1"
+OWNER_PREFIX = (
+    b"# Owner notes\n\n"
+    b"This paragraph is the Product's own and lies outside the STDO block.\n\n"
+)
+TARGETS = (("AGENTS.md", "AGENTS_TEMPLATE.md"), ("CLAUDE.md", "CLAUDE_TEMPLATE.md"))
+COMMON_STANDARDS = Path(__file__).resolve().parents[2] / "v3/build_tenants/common/standards"
+
+
+def run_git(repository: Path, *arguments: str) -> None:
+    subprocess.run(["git", *arguments], cwd=repository, check=True, capture_output=True)
+
+
+def candidate_repository(root: Path) -> Path:
+    """A standalone v3 cut that ships this source tree's setup templates and schema."""
+    repository = root / "candidate"
+    project = repository / "specification_methodology/v3"
+    payloads = {
+        "standards/README.md": b"# Candidate fixture\n",
+        "standards/SPEC_METHOD.md": b"# Method\n",
+        "standards/frames/bootstrap.md": b"# Entry frame\n",
+        "LICENSE": b"fixture license\n",
+        "release/release-note.md": b"# Candidate fixture release\n",
+    }
+    for relative in (
+        "schemas/product-definition.schema.json",
+        "templates/AGENTS_TEMPLATE.md",
+        "templates/CLAUDE_TEMPLATE.md",
+    ):
+        payloads[f"standards/{relative}"] = (COMMON_STANDARDS / relative).read_bytes()
+    for relative, data in payloads.items():
+        path = project / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+    run_git(repository, "init", "-q")
+    run_git(repository, "config", "user.name", "STDO Test")
+    run_git(repository, "config", "user.email", "stdo-test@example.invalid")
+    run_git(repository, "add", ".")
+    run_git(repository, "commit", "-qm", "candidate fixture")
+    run_git(
+        repository, "tag", "-a", f"specification_methodology/{CANDIDATE_CUT}", "-m", "fixture"
+    )
+    return repository
+
+
+def pin(document: dict, repository: Path, installed, version_line: str) -> dict:
+    """The document re-pinned to an installed cut, as an adoption writes it."""
+    value = json.loads(json.dumps(document))
+    value["$schema"] = installed.uri + "standards/schemas/product-definition.schema.json"
+    value["constitution"]["stdo"]["source"]["repository"] = str(repository)
+    value["constitution"]["stdo"]["selector"] = f"stdo://channels/{version_line}"
+    value["constitution"]["stdo"]["basis"] = {
+        "uri": installed.uri,
+        "manifest_sha256": installed.manifest_sha256,
+    }
+    return value
+
+
+class OlderPinBootstrapTests(unittest.TestCase):
+    """A Product pinned to 3.1.0-rc.3 keeps that release's block until it adopts a later cut."""
+
+    def setUp(self) -> None:
+        source = Path(__file__).resolve().parents[1]
+        available = subprocess.run(
+            ["git", "cat-file", "-e", f"specification_methodology/{PREDECESSOR_CUT}^{{tag}}"],
+            cwd=source,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        if available.returncode != 0:
+            self.skipTest(f"repository checkout does not contain {PREDECESSOR_CUT}")
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.repository = git_repository(source)
+        self.store = Store(self.root / "store")
+        self.older = self.store.install(str(self.repository), PREDECESSOR_CUT)
+        self.assertEqual(self.older.manifest_sha256, PREDECESSOR_MANIFEST_SHA256)
+        self.older_templates = Path(self.older.path) / "standards/templates"
+        template = json.loads(
+            (self.older_templates / "PRODUCT_DEFINITION_TEMPLATE.json").read_bytes()
+        )
+        self.document = pin(template, self.repository, self.older, "3.1.0")
+        self.project = self.root / "product"
+        self.project.mkdir()
+        self.definition = self.project / "stdo_default.json"
+        self.write(self.document)
+        for name, template_name in TARGETS:
+            (self.project / name).write_bytes(
+                OWNER_PREFIX + (self.older_templates / template_name).read_bytes()
+            )
+
+    def write(self, document: dict) -> None:
+        self.definition.write_text(json.dumps(document, indent=2) + "\n", encoding="utf-8")
+
+    def files(self) -> dict[str, tuple[bytes, int]]:
+        return {
+            name: ((self.project / name).read_bytes(), (self.project / name).stat().st_mtime_ns)
+            for name, _ in TARGETS
+        }
+
+    def test_older_pin_keeps_its_release_block_and_writes_nothing(self) -> None:
+        self.assertTrue(definition_status(self.definition, self.store, verify=True)["valid"])
+        before = self.files()
+        plan = install_bootstrap(self.definition, self.store, dry_run=True)
+        self.assertEqual(
+            [target["action"] for target in plan["targets"]], ["unchanged", "unchanged"]
+        )
+        applied = install_bootstrap(self.definition, self.store)
+        self.assertEqual(
+            [target["action"] for target in applied["targets"]], ["unchanged", "unchanged"]
+        )
+        self.assertEqual(self.files(), before)
+
+    def test_repinned_to_the_candidate_writes_the_candidate_block(self) -> None:
+        candidate = candidate_repository(self.root)
+        installed = self.store.install(str(candidate), CANDIDATE_CUT)
+        self.write(pin(self.document, candidate, installed, "3.3.0"))
+        self.assertTrue(definition_status(self.definition, self.store, verify=True)["valid"])
+        before = self.files()
+        plan = install_bootstrap(self.definition, self.store, dry_run=True)
+        self.assertEqual(
+            [target["action"] for target in plan["targets"]], ["updated", "updated"]
+        )
+        self.assertEqual(self.files(), before)
+        install_bootstrap(self.definition, self.store)
+        for name, template_name in TARGETS:
+            self.assertEqual(
+                (self.project / name).read_bytes(),
+                OWNER_PREFIX + (COMMON_STANDARDS / "templates" / template_name).read_bytes(),
+            )
+
+    def test_the_fallback_block_is_the_3_1_0_rc_3_release_block(self) -> None:
+        from stdo_toolchain.constants import (
+            BOOTSTRAP_END,
+            BOOTSTRAP_START,
+            FALLBACK_BOOTSTRAP_TEXT,
+        )
+
+        fallback = f"{BOOTSTRAP_START}\n{FALLBACK_BOOTSTRAP_TEXT}\n{BOOTSTRAP_END}\n"
+        for _, template_name in TARGETS:
+            self.assertEqual(
+                (self.older_templates / template_name).read_bytes(),
+                fallback.encode("utf-8"),
+            )
+        plan = install_bootstrap(self.definition, self.store, dry_run=True)
+        self.assertEqual(plan["block"]["source"], "basis-templates")
 
 
 if __name__ == "__main__":
