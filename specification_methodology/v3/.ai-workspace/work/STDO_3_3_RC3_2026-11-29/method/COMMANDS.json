@@ -89,5 +89,16 @@
     ],
     "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
     "exit": 0
+  },
+  {
+    "name": "cohort-tool-tests-3",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/releases/3.3.0-rc.3/tools/test_cohort_record.py"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0
   }
 ]

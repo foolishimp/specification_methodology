@@ -2,7 +2,9 @@
 """Tests for the final mode of cohort_record.py: it refuses without an explicit publication decision,
 and refuses any decision, plan, remote, disposition or qualification input that disagrees. It records
 the owner's acceptance of the dispositions, binds the decision by path and digest, requires the
-version-line selector in the ref plan, and takes the Product's commit role from the ref plan.
+version-line selector in the ref plan, and takes the Product's commit role from the ref plan. A
+passed qualification must list its evidence files, each present with its recorded digest, and name
+the given disposition record by digest.
 
 Run: python3 -I -B releases/3.3.0-rc.3/tools/test_cohort_record.py
 """
@@ -61,9 +63,20 @@ class Final(unittest.TestCase):
                        'refs': {r['destination']: r['expected_remote'] for r in self.plan['refs']}}
         self.dispositions = {'kind': 'stdo.successor-dispositions/1', 'standing': AWAITING, 'claims': [
             {'claim': 'C1', 'disposition': 'conserved', 'predecessor_sources': [{'sha256': 'e' * 64}]}]}
+        scratch = tempfile.TemporaryDirectory()
+        self.addCleanup(scratch.cleanup)
+        self.evidence = Path(scratch.name) / 'evidence.json'
+        self.evidence.write_bytes(b'{"evidence": "qualified subject"}\n')
         self.qualification = {'kind': 'stdo.prepublication-qualified-subjects/1', 'status': cr.PASSED,
-                              'native': COMMIT, 'qualified_files': []}
+                              'native': COMMIT, 'qualified_files': [{'path': str(self.evidence),
+                                                                     'sha256': sha(self.evidence.read_bytes())}]}
+        self.qualify()
         self.decision = None
+
+    def qualify(self):
+        """Name the current disposition record by digest in the qualification record."""
+        self.qualification['dispositions_record'] = {'path': DISPOSITIONS_PATH,
+                                                     'sha256': sha(raw(self.dispositions))}
 
     def decide(self, **change):
         value = {'kind': 'stdo.publication-decision/1', 'decision': 'publish', 'decided_by': 'the owner',
@@ -110,6 +123,40 @@ class Final(unittest.TestCase):
         self.qualification['status'] = 'identity-and-operation-checks-passed-not-qualified'
         self.refused(self.decide(), 'prepublication qualification is')
 
+    def test_qualification_must_list_its_evidence_files(self):
+        passed = copy.deepcopy(self.qualification)
+        for change, words in [({'qualified_files': []}, 'names no qualified files'),
+                              ({'qualified_files': None}, 'names no qualified files'),
+                              ({'qualified_files': {'path': str(self.evidence)}}, 'names no qualified files'),
+                              ({'qualified_files': [{'path': str(self.evidence)}]}, 'has no path and SHA-256'),
+                              ({'qualified_files': [{'sha256': passed['qualified_files'][0]['sha256']}]},
+                               'has no path and SHA-256'),
+                              ({'qualified_files': [{'path': str(self.evidence) + '.absent',
+                                                     'sha256': passed['qualified_files'][0]['sha256']}]},
+                               'is missing')]:
+            with self.subTest(change=change):
+                self.qualification = {**copy.deepcopy(passed), **change}
+                self.refused(self.decide(), words)
+        with self.subTest(change='absent'):
+            self.qualification = copy.deepcopy(passed)
+            del self.qualification['qualified_files']
+            self.refused(self.decide(), 'names no qualified files')
+
+    def test_qualified_file_bytes_must_match(self):
+        self.evidence.write_bytes(b'{"evidence": "changed after qualification"}\n')
+        self.refused(self.decide(), f'qualified file {self.evidence} changed')
+
+    def test_qualification_must_identify_the_disposition_record(self):
+        passed = copy.deepcopy(self.qualification)
+        del self.qualification['dispositions_record']
+        self.refused(self.decide(), 'identifies no disposition record by SHA-256')
+        self.qualification = copy.deepcopy(passed)
+        self.qualification['dispositions_record'] = {'path': DISPOSITIONS_PATH}
+        self.refused(self.decide(), 'identifies no disposition record by SHA-256')
+        self.qualification = copy.deepcopy(passed)
+        self.qualification['dispositions_record']['sha256'] = '0' * 64
+        self.refused(self.decide(), 'not the given record ' + sha(raw(self.dispositions)))
+
     def test_remote_must_match_the_plan(self):
         self.remote['refs']['refs/heads/rc/specification_methodology/3.3.0'] = 'f' * 40
         self.refused(self.decide(), 'differs from the plan')
@@ -152,6 +199,7 @@ class Final(unittest.TestCase):
     def test_awaiting_record_needs_acceptance_of_that_record_by_digest(self):
         self.refused(self.decide(accepts_dispositions_sha256='0' * 64), 'still awaits acceptance')
         self.dispositions['standing'] = 'accepted by the Product owner'
+        self.qualify()
         self.refused(self.decide(accepts_dispositions_sha256='0' * 64), 'does not accept this disposition record')
         reissued = self.run_final(self.decide())['successor_dispositions']
         self.assertTrue(reissued['standing'].startswith('accepted by the publication decision of the owner'))

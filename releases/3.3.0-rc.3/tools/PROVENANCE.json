@@ -7,7 +7,7 @@
   "tools": [
     {
       "path": "cohort_record.py",
-      "sha256": "d3cc35f4255e1c28c741d5e783828caa9cd3f6c9cbe903ff48d3220eee8c8f2d",
+      "sha256": "847b3029cb5bccaed21f25107ab785212c078dec1d61bda567a5a1763af334da",
       "predecessor_sha256": "56a967fdd6117c50cfe787f720d3a3c61303feeec240971e0cc2b7799b2b70b0",
       "freeze_sha256": "a82cdf4707ccf0ab735c2c2fe33d7358562ed5498860366596b32aa70aadda7c",
       "byte_equal": false
@@ -32,7 +32,7 @@
     },
     {
       "path": "test_cohort_record.py",
-      "sha256": "a749a79082f15f7eb7d9089706d02d27af0561a6148b8c276ebc03600f26d347",
+      "sha256": "c504966bd9e219f5ef314137a7a33e16d670284ad85d51411f763d362ebbd3f6",
       "predecessor_sha256": null,
       "freeze_sha256": "6735130e22b508c8f48a59bf59e42a2b6c0184513bd0736c351148cfa85762e7",
       "byte_equal": false
@@ -50,6 +50,7 @@
     "cohort_record.py has two modes. draft binds what the 3.3.0-rc.2 constructor bound, plus the successor disposition record, the prepublication qualification record and the draft ref plan, by path and digest, and states that nothing is published and no publication authority exists. final also binds the ref plan with every target object, the remote refs fetched before the push and the Product owner's publication decision; it refuses without an explicit decision input and refuses any input that disagrees.",
     "test_cohort_record.py is new: it tests the final mode's refusals and its binding.",
     "Package 1J changed cohort_record.py and test_cohort_record.py after the freeze (freeze_sha256 is the frozen digest at 61ed9465d). The final mode records the owner's acceptance of the dispositions under the successor-dispositions entry (who decided, the decision by path and digest), refuses a disposition record that awaits acceptance unless the decision accepts that record by digest, and never copies such a standing; it binds the decision by path as well as digest and names the cut native_cut. Both modes require the version-line selector in the ref plan (RELEASE section 3) and take the Product's commit role from the ref plan. The tests grow from 8 to 15.",
+    "Package 1K changed cohort_record.py and test_cohort_record.py again. The final mode refuses a qualification record whose qualified_files is absent, not a list or empty, or holds a row without a path and SHA-256, a missing file or changed bytes, and refuses unless the record's dispositions_record names by SHA-256 the disposition record the final mode is given and the publication decision accepts. The tests grow from 15 to 18.",
     "product_bundle.py is not carried: no companion Product is packaged. public_readback.py, ref_transaction.py and test_ref_transaction.py publish refs or read public assets back; this candidate publishes nothing.",
     "Package/member/ref checks supply identity evidence, not semantic assessment."
   ]

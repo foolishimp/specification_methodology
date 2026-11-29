@@ -18,7 +18,11 @@ Two modes:
          publication decision. It refuses unless every one of those inputs is
          given explicitly and agrees: the decision names the digest of each
          record it rests on, accepts the disposition record by digest, and the
-         qualification record states a passed prepublication qualification.
+         qualification record states a passed prepublication qualification,
+         lists at least one qualified file by path and SHA-256, each present
+         with those bytes, and names in dispositions_record the SHA-256 of the
+         same disposition record, so qualification, decision and dispositions
+         bind one record.
          It records that acceptance under the successor dispositions: who
          decided, and the decision by path and digest. It refuses a
          disposition record whose standing still says it awaits acceptance
@@ -158,6 +162,29 @@ def accepted_dispositions(dispositions, dispositions_path, dispositions_raw, dec
                            'accepts_dispositions_sha256': digest}}
 
 
+def is_digest(value):
+    return isinstance(value, str) and len(value) == 64 and all(c in '0123456789abcdef' for c in value)
+
+
+def check_qualified_evidence(qualification, dispositions_raw):
+    """A passed qualification names its evidence files by path and digest, each present with those bytes, and
+    identifies by digest the disposition record the final mode is given, or a Refusal."""
+    files = qualification.get('qualified_files')
+    require(isinstance(files, list) and files, 'qualification record names no qualified files')
+    for row in files:
+        require(isinstance(row, dict) and isinstance(row.get('path'), str) and row['path'].strip()
+                and is_digest(row.get('sha256')), f'qualified file row {row!r} has no path and SHA-256')
+        path = Path(row['path'])
+        require(path.is_file(), f'qualified file {row["path"]} is missing')
+        require(sha(path.read_bytes()) == row['sha256'], f'qualified file {row["path"]} changed')
+    record = qualification.get('dispositions_record')
+    require(isinstance(record, dict) and is_digest(record.get('sha256')),
+            'qualification record identifies no disposition record by SHA-256')
+    require(record['sha256'] == sha(dispositions_raw),
+            f'qualification identifies disposition record {record["sha256"]}, not the given record '
+            f'{sha(dispositions_raw)}')
+
+
 def final_contract(native, manifest_sha, plan, plan_raw, remote, remote_raw, dispositions, dispositions_raw,
                    qualification, qualification_raw, decision, decision_raw, dispositions_path, decision_path):
     """The publication binding of the final record, or a Refusal. Every input is required."""
@@ -176,9 +203,7 @@ def final_contract(native, manifest_sha, plan, plan_raw, remote, remote_raw, dis
     require(qualification.get('status') == PASSED,
             f'prepublication qualification is {qualification.get("status")!r}, not {PASSED!r}')
     require(qualification.get('native') == native['native_commit'], 'qualification binds another native commit')
-    for row in qualification.get('qualified_files', []):
-        require(Path(row['path']).is_file() and sha(Path(row['path']).read_bytes()) == row['sha256'],
-                f'qualified file {row["path"]} changed')
+    check_qualified_evidence(qualification, dispositions_raw)
     require(decision.get('kind') == 'stdo.publication-decision/1', 'publication decision has the wrong kind')
     require(decision.get('decision') == 'publish', 'the publication decision does not decide to publish')
     require(isinstance(decision.get('decided_by'), str) and decision['decided_by'].strip(),
