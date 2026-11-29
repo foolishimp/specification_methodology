@@ -20,12 +20,12 @@ The first wave has four goals.
 
 ## Release 3.2.2 work
 
-The owner selected K-1, R, E and N after the 3.2.1 cut. K-1 (withdrawn or put-back tickets), R (reporting the user's changes by hand), the corrective M (committing a session's files as that step's result) and the later covered-context work have reached local main. The [completed context ticket](../.ai-workspace/tickets/completed/261126-142522-5e02-give-an-activated-worker.md) records its boundary. The portable provider qualification and E are complete on local main. N, independent phase review and the local cut follow. Publication needs the owner's decision.
+The owner selected K-1, R, E and N after the 3.2.1 cut. K-1 (withdrawn or put-back tickets), R (reporting the user's changes by hand), the corrective M (committing a session's files as that step's result) and the later covered-context work have reached local main. The [completed context ticket](../.ai-workspace/tickets/completed/261126-142522-5e02-give-an-activated-worker.md) records its boundary. The portable provider qualification and E are complete on local main. Independent review accepted the combined N source. Formal native acceptance and merge, remaining phase and installed gates, and the local cut are pending. Publication needs the owner's decision.
 
 | Work order | Outcome |
 |---|---|
 | [E](../.ai-workspace/tickets/completed/261128-192335-897c-a-step-starts-with.md) · Step entry | A step starts with work where a gap is known, and with judgment otherwise. Only delivered work is judged; the same unchanged result gets no second judgment. |
-| [N](../.ai-workspace/tickets/backlog/261128-192337-2da4-nothing-the-framework-prints.md) · Process identity | When Builder names a process, its output and event log expose no process-environment entries. For 3.2.2 the owner accepts PID/start and the bounded, independently verified executable when available. Ordinary arguments are omitted. The combined source awaits independent verification. |
+| [N](../.ai-workspace/tickets/backlog/261128-192337-2da4-nothing-the-framework-prints.md) · Process identity | When Builder names a process, its output and event log expose no process-environment entries. For 3.2.2 the owner accepts PID/start and the bounded, independently verified executable when available. Ordinary arguments are omitted. Independent source YES at e241795e91d1185f04586c18f99c9ba45f3cf639. The former ordinary-argument P2 is resolved for 3.2.2. |
 
 ### Deferred scope
 

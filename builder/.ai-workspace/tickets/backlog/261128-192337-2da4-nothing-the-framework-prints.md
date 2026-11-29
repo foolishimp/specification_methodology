@@ -32,3 +32,7 @@ On the separate source candidate `10c5f37df`, controlled tests closed the S14 en
 ## Owner ruling, 30 November 2026
 
 Jim accepted the reporting limitation for 3.2.2: “its acceptable design limitation for 3.2.2”. The run, `show` and event log identify a process by PID/start and may add its independently verified, bounded executable path. An unavailable or mismatched lookup yields PID/start alone. All current arguments, including ordinary operands, are omitted. This supersedes the ordinary-command acceptance above for 3.2.2 and does not change process ownership, refusal or signalling. The earlier native NO remains on its evaluated subject. The combined source is submitted for independent verification under the revised criterion.
+
+## Independent source verdict, 30 November 2026
+
+YES on combined source e241795e91d1185f04586c18f99c9ba45f3cf639. Five fresh macOS reporting cases passed. Initial run, later refusal, show and the persisted log for ordinary and rewritten children omitted the checked arguments and synthetic environment markers across all eight observations. The former ordinary-argument P2 is resolved under the owner’s 3.2.2 ruling. No P1 or P2 remains in the reviewed N scope. Native Linux remains unverified and the inherited table-error wording P4 stays deferred. The formal native NO stands on its original subject. Formal native acceptance and merge of the revised subject and final installed qualification are pending under the installation hold.
