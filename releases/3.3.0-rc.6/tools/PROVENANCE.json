@@ -1,0 +1,54 @@
+{
+  "kind": "stdo.release-tool-provenance/1",
+  "version": "3.3.0-rc.6",
+  "predecessor_source": "f5c206ae32c631d32e3495ea51c77eac87d14e48",
+  "predecessor_tools": "releases/3.3.0-rc.5/tools",
+  "relation": "The 3.3.0-rc.5 tools with the version set to 3.3.0-rc.6, and the final mode of the cohort tool requiring every planned ref object to be 40 lowercase hexadecimal characters. No companion archive, ref publication or public readback tool is carried, and no historical gate is activated.",
+  "tools": [
+    {
+      "path": "cohort_record.py",
+      "sha256": "1d89f4530678013eee7802637e5b0bf0bc44ae553e2e02c4c35651271722b5c6",
+      "predecessor_sha256": "160f1a75cfb8d3a4d424c46b2496b40c3a74f5180884315fd4154894ff9148f4",
+      "byte_equal": false
+    },
+    {
+      "path": "native_cut.py",
+      "sha256": "fc2f12a6df7a31e297b4206b45d0b75ec39fba10edef85f1c25820b6b43f9ea8",
+      "predecessor_sha256": "473c7818d0995956c4fc8fe4f89d94ef55cca49ad22ac4025caf286388d4e379",
+      "byte_equal": false
+    },
+    {
+      "path": "package_tools.py",
+      "sha256": "c4efb97adeb071a9d2750ebd4bcb69240f8cd09c6ebed2373bf405f61c30a921",
+      "predecessor_sha256": "c4efb97adeb071a9d2750ebd4bcb69240f8cd09c6ebed2373bf405f61c30a921",
+      "byte_equal": true
+    },
+    {
+      "path": "runtime_bundle.py",
+      "sha256": "f3dbab69ce2031fcbb2a28aa92bd1df504dec529d78ebd7141004c5dabf054de",
+      "predecessor_sha256": "ec5d2d74f1e984ceeb19e52660128a10b1e10f43476c39e964a1bbf66978c2d3",
+      "byte_equal": false
+    },
+    {
+      "path": "test_cohort_record.py",
+      "sha256": "91e0fcc67d6a0108a3bf7b46afa9ed8a0eaf2f8455d32e6f584a5ecff9ea84c4",
+      "predecessor_sha256": "331d66933a8b110f73fc66a52bd0b02c5c67c76f935baf31733a422d48278f8e",
+      "byte_equal": false
+    }
+  ],
+  "not_carried": [
+    "product_bundle.py",
+    "public_readback.py",
+    "ref_transaction.py",
+    "test_ref_transaction.py"
+  ],
+  "changes": [
+    "native_cut.py and runtime_bundle.py differ from 3.3.0-rc.5 only in the selected version, 3.3.0-rc.6, and manager version, 3.3.0rc6.",
+    "cohort_record.py differs from 3.3.0-rc.5 in the selected version and in one check: in the final mode, each planned ref object must be 40 lowercase hexadecimal characters (is_object_name). The 3.3.0-rc.5 tool checked only that the object was a string of 40 characters, while its OPEN_FOR_OWNER.md said 40 hexadecimal characters.",
+    "test_cohort_record.py differs from 3.3.0-rc.5 in the selected version and adds one test, test_plan_objects_must_be_40_lowercase_hexadecimal_characters, which refuses 40 \"g\", 40 uppercase \"C\", 39 and 41 characters; the tool has 19 tests, the 18 of 3.3.0-rc.5 and that one.",
+    "package_tools.py is byte-equal to 3.3.0-rc.5, 3.3.0-rc.4, 3.3.0-rc.3, 3.3.0-rc.2, 3.3.0-rc.1 and 3.1.0-rc.3.",
+    "The cohort tool keeps the two modes of 3.3.0-rc.5, with the final-mode refusals of packages 1J and 1K.",
+    "product_bundle.py is not carried: no companion Product is packaged. public_readback.py, ref_transaction.py and test_ref_transaction.py publish refs or read public assets back; this candidate publishes nothing.",
+    "Package/member/ref checks supply identity evidence, not semantic assessment."
+  ]
+}
