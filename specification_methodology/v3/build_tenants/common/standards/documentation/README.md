@@ -1,6 +1,6 @@
 # Read and use STDO 3.3
 
-The [installed reading page](index.html) routes the native **3.3.0-rc.3**
+The [installed reading page](index.html) routes the native **3.3.0-rc.4**
 method. Start with [the method index](../README.md) or
 [Getting Started](../../plugins/spec/references/GETTING_STARTED.md).
 The exact installed standards own meaning; this guide adds no rule, adoption
@@ -17,9 +17,9 @@ installation do not select a default for an existing Product.
 
 Purpose Context owns context construction and purpose indexes. STDO Skills
 owns the receipt-based host bindings. This candidate packages neither.
-[The release](https://github.com/foolishimp/specification_methodology/releases/tag/specification_methodology%2Fv3.3.0-rc.3)
+[The release](https://github.com/foolishimp/specification_methodology/releases/tag/specification_methodology%2Fv3.3.0-rc.4)
 ships the native cut, its manager and its
-[cohort record](https://github.com/foolishimp/specification_methodology/releases/download/specification_methodology%2Fv3.3.0-rc.3/cohort-release-v3.3.0-rc.3.json),
+[cohort record](https://github.com/foolishimp/specification_methodology/releases/download/specification_methodology%2Fv3.3.0-rc.4/cohort-release-v3.3.0-rc.4.json),
 which records both companions as not shipped. Use the native skills of this
 installation as [Getting Started](../../plugins/spec/references/GETTING_STARTED.md#use-the-selected-native-skills)
 states. An installed native method assumes no sibling checkout.
@@ -27,7 +27,7 @@ states. An installed native method assumes no sibling checkout.
 Choose the context purpose and index matching the actual native source and
 query. `sdlc-workflow/1` and `python-pure-refactor/2` serve different decisions;
 the Product catalog and exact applicability determine the selection. No index
-binds the native source of 3.3.0-rc.3; on this cut, decide from the owning
+binds the native source of 3.3.0-rc.4; on this cut, decide from the owning
 sections. Retain unknown facts, uncovered obligations, source re-entry and
 assessment limits. Context coverage does not establish task success or
 release acceptance.
