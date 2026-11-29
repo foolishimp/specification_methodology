@@ -1,0 +1,35 @@
+{
+  "version": "3.3.0-rc.6",
+  "assets": [
+    {
+      "name": "stdo-v3.3.0-rc.6-manifest.json",
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/assets/stdo-v3.3.0-rc.6-manifest.json",
+      "bytes": 15915,
+      "sha256": "309fd57c2e6b9d50bba62e314e2195323abd944bd482aa5604e71088ae7a831d"
+    },
+    {
+      "name": "stdo_toolchain-3.3.0rc6-py3-none-any.whl",
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/assets/stdo_toolchain-3.3.0rc6-py3-none-any.whl",
+      "bytes": 63016,
+      "sha256": "95bf51822bfb12985d75d4efe124bf0a02a82e9311ac3ce749a777d2d40abec7"
+    },
+    {
+      "name": "stdo-manager-constraints-v3.3.0-rc.6-python313.txt",
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/assets/stdo-manager-constraints-v3.3.0-rc.6-python313.txt",
+      "bytes": 354,
+      "sha256": "2051b5374e86548a1e85d3cee1c58d43c1c223c7071551ea3e65fa068cd49255"
+    },
+    {
+      "name": "stdo-manager-runtime-v3.3.0-rc.6-macos-arm64-cp313.zip",
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/assets/stdo-manager-runtime-v3.3.0-rc.6-macos-arm64-cp313.zip",
+      "bytes": 3001718,
+      "sha256": "bb4c623e49e25a001b7cb5edf6739f13cd99a21990f7de757549a7861bee087d"
+    }
+  ],
+  "not_built": [
+    {
+      "name": "cohort-release-v3.3.0-rc.6.json",
+      "reason": "written only by the final mode of tools/cohort_record.py, which needs the Product owner's publication decision; the draft is COHORT_DRAFT.json in this directory"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+[
+  {
+    "name": "export-predecessor",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "git -C /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/repo.git archive b2e21ad0a2bab04e59afd5246b990da992417047 | tar -x -C /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/export-b2e21ad0a"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "STDO_STORE",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "words-predecessor-whole",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "find . -type f -name \"*.md\" -print0 | LC_ALL=C sort -z | xargs -0 cat | LC_ALL=C wc -w; find . -type f -name \"*.md\" | wc -l"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/export-b2e21ad0a/specification_methodology/v3",
+    "exit": 0
+  },
+  {
+    "name": "words-predecessor-standards",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "find . -type f -name \"*.md\" -print0 | LC_ALL=C sort -z | xargs -0 cat | LC_ALL=C wc -w; find . -type f -name \"*.md\" | wc -l"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/export-b2e21ad0a/specification_methodology/v3/standards",
+    "exit": 0
+  },
+  {
+    "name": "words-predecessor-frames",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "find . -type f -name \"*.md\" -print0 | LC_ALL=C sort -z | xargs -0 cat | LC_ALL=C wc -w; find . -type f -name \"*.md\" | wc -l"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/export-b2e21ad0a/specification_methodology/v3/standards/frames",
+    "exit": 0
+  },
+  {
+    "name": "words-candidate-whole",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "find . -type f -name \"*.md\" -print0 | LC_ALL=C sort -z | xargs -0 cat | LC_ALL=C wc -w; find . -type f -name \"*.md\" | wc -l"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/export-cut/specification_methodology/v3",
+    "exit": 0
+  },
+  {
+    "name": "words-candidate-standards",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "find . -type f -name \"*.md\" -print0 | LC_ALL=C sort -z | xargs -0 cat | LC_ALL=C wc -w; find . -type f -name \"*.md\" | wc -l"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/export-cut/specification_methodology/v3/standards",
+    "exit": 0
+  },
+  {
+    "name": "words-candidate-frames",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "find . -type f -name \"*.md\" -print0 | LC_ALL=C sort -z | xargs -0 cat | LC_ALL=C wc -w; find . -type f -name \"*.md\" | wc -l"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/export-cut/specification_methodology/v3/standards/frames",
+    "exit": 0
+  },
+  {
+    "name": "frame-words",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "for f in $(ls *.md | LC_ALL=C sort); do printf \"%s %s\\n\" \"$(LC_ALL=C wc -w < $f | tr -d \" \")\" $f; done"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/export-cut/specification_methodology/v3/standards/frames",
+    "exit": 0
+  },
+  {
+    "name": "frame-bytes",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "for f in $(ls *.md | LC_ALL=C sort); do printf \"%s %s\\n\" \"$(wc -c < $f | tr -d \" \")\" $f; done"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/export-cut/specification_methodology/v3/standards/frames",
+    "exit": 0
+  }
+]
