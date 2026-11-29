@@ -61,6 +61,15 @@ export const pathsIn = (text: string): readonly string[] => {
   return [...new Set(paths)]
 }
 
+/** A requirement name counts wherever its literal occurrence has no digit after it. */
+export function holdsName(line: string, name: string): boolean {
+  if (name.length === 0) return false
+  for (let at = line.indexOf(name); at >= 0; at = line.indexOf(name, at + 1)) {
+    if (!/[0-9]/.test(line.charAt(at + name.length))) return true
+  }
+  return false
+}
+
 /** A place as a path: without a trailing `/`. */
 const placeOf = (p: string): string => p.replace(/\/+$/, "")
 

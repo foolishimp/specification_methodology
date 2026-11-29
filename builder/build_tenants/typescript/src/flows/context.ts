@@ -28,7 +28,7 @@ import { decide, each, end, outcome, sequence, using } from "../kit/calculus.js"
 import { anything, count, list, names, optional, read, record, text, write } from "../kit/lossless_encoding.js"
 import { byName } from "../kit/order_by_name.js"
 import { covers } from "../kit/place_containment.js"
-import type { ContextGiven, Start, Wanted } from "../algorithms/context.js"
+import { holdsName, type ContextGiven, type Start, type Wanted } from "../algorithms/context.js"
 import type { Frame } from "../graph/terms.js"
 import { Files } from "../services/files.js"
 import { Git } from "../services/git.js"
@@ -153,12 +153,6 @@ export const contextFor = (root: string, bound: { readonly place: string; readon
             })))
       }))
   })
-}
-
-/** A line holds the name, and no further digit follows it. */
-const holdsName = (line: string, name: string): boolean => {
-  const i = line.indexOf(name)
-  return i >= 0 && !/[0-9]/.test(line.charAt(i + name.length))
 }
 
 /** Where the work starts, from what the step's inputs name: each path that is a file in the folder now, and the line that locates each requirement name (REQ-ALG-007, D261). */

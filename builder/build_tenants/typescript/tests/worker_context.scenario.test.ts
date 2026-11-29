@@ -64,6 +64,40 @@ printf '%s\\n' '${response}'
     }
   }, 120_000)
 
+  it("locates the first line with an exact requirement regardless of occurrence order", async () => {
+    const ws = new Workspace(cli)
+    await s1Whole(ws, S1_FIXTURES)
+    const owned = "specification/requirements/001-occurrences.md"
+    write(ws.path(owned), [
+      "REQ-HELLO-9110 and REQ-HELLO-911",
+      "REQ-HELLO-912 and REQ-HELLO-9120",
+      "REQ-HELLO-9130 and REQ-HELLO-9131",
+      "REQ-HELLO-912",
+    ].join("\n"))
+    write(ws.path("outside-fixtures/other.md"), "REQ-HELLO-913\n")
+    symlinkSync(ws.path("outside-fixtures/other.md"), ws.path("specification/requirements/000-link.md"))
+    ws.git(["add", "--", "specification/requirements", "outside-fixtures"])
+    ws.git(["commit", "-qm", "record requirement lookup inputs"])
+    const fixtures = temporary("stdo-occurrence-fixtures-")
+    cpSync(S1_FIXTURES, fixtures, { recursive: true })
+    cpSync(join(S1_FIXTURES, "..", "s1-name"), fixtures, { recursive: true })
+    const agent = fixtureAgent(ws, fixtures)
+    await ws.ticket("Add --name. Locate REQ-HELLO-911, REQ-HELLO-912 and REQ-HELLO-913.")
+    // This test observes the delivered brief before any judgement on the synthetic requirements.
+    for (let i = 0; i < 12; i++) {
+      const ran = await ws.run("")
+      if (agent.brief("write-build.work") !== undefined) break
+      expect(ran.out).toContain("waits for your answer")
+      await ws.answer("yes")
+    }
+    const received = agent.brief("write-build.work") ?? ""
+    const start = part(received, "- start:")
+    expect(start).toContain(`REQ-HELLO-911 at ${owned}:1`)
+    expect(start).toContain(`REQ-HELLO-912 at ${owned}:2`)
+    expect(start).not.toMatch(/REQ-HELLO-913|000-link/)
+    expect(part(received, "- not found:")).toContain("REQ-HELLO-913")
+  }, 180_000)
+
   it("gives exact in-grant code and test files, including quoted spaces and unquoted Unicode", async () => {
     const ws = new Workspace(cli)
     await s1Whole(ws, S1_FIXTURES)
