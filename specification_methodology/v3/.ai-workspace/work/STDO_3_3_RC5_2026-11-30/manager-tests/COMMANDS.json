@@ -1,0 +1,180 @@
+[
+  {
+    "name": "test-requirements",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "grep -v \"^stdo-toolchain==\" /Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO305_DELIVERY/manager/runtime-preparation-001/requirements-macos-arm64-cp313.txt > /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/manager-tests/test-requirements.txt && wc -l < /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/manager-tests/test-requirements.txt"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/manager-tests",
+    "exit": 0
+  },
+  {
+    "name": "venv",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-m",
+      "venv",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/manager-tests/venv"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/manager-tests",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "PYTHONPATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "install-test-dependencies",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/manager-tests/venv/bin/python",
+      "-m",
+      "pip",
+      "install",
+      "--no-index",
+      "--no-cache-dir",
+      "--disable-pip-version-check",
+      "--find-links",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO305_DELIVERY/manager/runtime-preparation-001/wheels",
+      "--require-hashes",
+      "--no-deps",
+      "-r",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/manager-tests/test-requirements.txt"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/manager-tests",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "PYTHONPATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "pip-check",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/manager-tests/venv/bin/python",
+      "-m",
+      "pip",
+      "check",
+      "--disable-pip-version-check"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/manager-tests",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "PYTHONPATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "test-toolchain",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/manager-tests/venv/bin/python",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_toolchain"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "PYTHONPATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "test-repository-dogfood",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/manager-tests/venv/bin/python",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_repository_dogfood"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "PYTHONPATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "test-v3-package",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/manager-tests/venv/bin/python",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_v3_package"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "PYTHONPATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "export-rc4-manager-source",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "git -C /Users/jim/src/apps/specification_methodology-3.3 archive 3a524409204626b8785e01bc40153034946035ee specification_methodology/v2/src | tar -x -C /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/manager-tests/rc4-source"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/manager-tests",
+    "exit": 0
+  },
+  {
+    "name": "template-test-against-rc4-constant",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/manager-tests/venv/bin/python",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_toolchain.ProductDefinitionTests.test_agent_templates_match_the_manager_bootstrap_exactly"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests",
+    "exit": 1,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "PYTHONPATH",
+        "TMPDIR"
+      ]
+    }
+  }
+]

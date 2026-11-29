@@ -1,0 +1,16 @@
+test_agent_templates_match_the_manager_bootstrap_exactly (test_toolchain.ProductDefinitionTests.test_agent_templates_match_the_manager_bootstrap_exactly) ... FAIL
+
+======================================================================
+FAIL: test_agent_templates_match_the_manager_bootstrap_exactly (test_toolchain.ProductDefinitionTests.test_agent_templates_match_the_manager_bootstrap_exactly)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_toolchain.py", line 1024, in test_agent_templates_match_the_manager_bootstrap_exactly
+    self.assertEqual(actual, expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: "<!--[491 chars]eeded; when your packet names the frame to ado[1121 chars]->\n" != "<!--[491 chars]eeded.\n5. Resolve the applicable accepted Pro[983 chars]->\n"
+Diff is 1792 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

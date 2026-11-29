@@ -1,0 +1,61 @@
+[
+  {
+    "name": "whole-suite",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/manager-tests/venv/bin/python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-v",
+      "-s",
+      "tests",
+      "-t",
+      "tests"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2",
+    "exit": 1,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "PYTHONPATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "export-rc4-v2",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "git -C /Users/jim/src/apps/specification_methodology-3.3 archive 3a524409204626b8785e01bc40153034946035ee specification_methodology/v2/src specification_methodology/v2/tests specification_methodology/v2/specification | tar -x -C /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/manager-tests/rc4-v2"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/manager-tests",
+    "exit": 0
+  },
+  {
+    "name": "two-failures-at-rc4-head",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/manager-tests/venv/bin/python",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_axiomatic_calculus.AxiomaticCalculusTests.test_calculus_basis_is_exact_jcs_acyclic_and_cross_carrier",
+      "test_traversal_occurrence_profile.TraversalOccurrenceProfileTests.test_basis_requires_exact_jcs_uris_digests_and_manifest_membership"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.5/manager-tests/rc4-v2/specification_methodology/v2",
+    "exit": 1,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "PYTHONPATH",
+        "TMPDIR"
+      ]
+    }
+  }
+]
