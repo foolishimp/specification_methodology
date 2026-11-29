@@ -1,0 +1,396 @@
+{
+  "product_source": {
+    "path": "/Users/jim/src/apps/specification_methodology-3.3/purpose_context",
+    "commit": "42c0cdd9a",
+    "files": [
+      {
+        "path": "purpose_context/authoring/release-targets/3.3.0-rc.3.json",
+        "sha256": "8f9da202d4c601246db89bfc32ec5b2884a295b4d4a931142623ce3a6dc5a6fa"
+      },
+      {
+        "path": "purpose_context/PUBLIC_MANIFEST.json",
+        "sha256": "5e13a9d6e473bd9a31ee306da9393304e4a105d03ac678b3a488403bfac1b4a7"
+      },
+      {
+        "path": "purpose_context/skills/stdo-context/indexes/CATALOG.json",
+        "sha256": "e275af9d11632768e2009ec8c08eab2099bfce9423c8618fe3d99c39cea17aac"
+      },
+      {
+        "path": "purpose_context/skills/stdo-context/indexes/stdo-3.3.0-rc.3-sdlc-workflow-v1/INDEX.json",
+        "sha256": "bb1d0cebe95d96cd1077a64f321adf8f8dcd2b452db28e3eedc168b484034955"
+      },
+      {
+        "path": "purpose_context/skills/stdo-context/indexes/stdo-3.3.0-rc.3-sdlc-workflow-v1/SOURCE-DELTA.json",
+        "sha256": "5457afa28446ede312e2b120d563996b019fa4e2167f509da13f8979cf7f6c58"
+      },
+      {
+        "path": "purpose_context/skills/stdo-context/indexes/stdo-3.3.0-rc.3-python-pure-refactor-v2/INDEX.json",
+        "sha256": "a30bc488dace4a6ef71456bf9d9f144aeab243f5d462f6c9e4a06bfc1a9d4d75"
+      },
+      {
+        "path": "purpose_context/skills/stdo-context/indexes/stdo-3.3.0-rc.3-python-pure-refactor-v2/SOURCE-DELTA.json",
+        "sha256": "bf0844d54eb44f998809f4c47aaf0d8cc85d91151a20f7d9a0d430d9edde2ba4"
+      }
+    ]
+  },
+  "distribution": {
+    "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/purpose-context",
+    "public_manifest_sha256": "86bee9ca1b865c8e2ed761baf8ac61679b5e9f6402b382993670bd5b0e9db908",
+    "files": 53,
+    "bytes": 734776
+  },
+  "index_directory_files": [
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/README.md",
+      "bytes": 3897,
+      "sha256": "4d512c2e6c5765b3116f34c96006b4db57bef1ab3a790a76713e7385775d10b4"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/README.md",
+      "bytes": 1275,
+      "sha256": "2c2d584e3405007ed68f2a187fd47e591dda28baf3524fe9789af21088867031"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/refused/context-work/AUTHORING.md",
+      "bytes": 16759,
+      "sha256": "594675a12fcabe233459d1f3332231cea151ebc71000fe89c64409057f32ae2e"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/refused/context-work/BUNDLE.json",
+      "bytes": 369,
+      "sha256": "8411ceba7cbb32bbe4c79cb05c3d6d9d7fdd465036d442469da28b1b78a0166d"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/refused/context-work/INDEX-TEMPLATE.json",
+      "bytes": 1932,
+      "sha256": "31ec4987d89011fd8041370be13ba70517dbb8e465da78603c6f5a8f96dc7144"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/refused/context-work/MANIFEST.json",
+      "bytes": 3612,
+      "sha256": "06270583c79c37bb7cdaf451011589e50dd725309f55875707ab8d1a8fb7131e"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/refused/context-work/PURPOSE.json",
+      "bytes": 3430,
+      "sha256": "38d49be8c0726dde3c05c4c37fe5feabf06387e0817d27cb372d633866cf5829"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/refused/context-work/REUSE-BINDING.json",
+      "bytes": 769,
+      "sha256": "eaaca7a1608d3f4c8c51390111e89a71298b144ba30d2153ce2bfec659ff9eee"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/runs/10-indexes.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/runs/10-indexes.stdout",
+      "bytes": 8444,
+      "sha256": "d2154bc76d6b45551ee16b9a52f7b86b3df8c020c1b57f7fa6eda208b97f436b"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/runs/11-bind.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/runs/11-bind.stdout",
+      "bytes": 4703,
+      "sha256": "768600c7796dba6121fbe70bbcf58f1ef4f39f842e6b21931f51b7ee0bccb931"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/runs/12-select.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/runs/12-select.stdout",
+      "bytes": 4595,
+      "sha256": "a625e4344457a1246ff6764c7d02752801e19818edb2d7743b037757310b8fca"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/runs/13-consume.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/runs/13-consume.stdout",
+      "bytes": 5186,
+      "sha256": "0704af3af5b2181c049ad1b80809e75c3396d158ae7ad8a512ff0ed423001073"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/runs/14-check.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/runs/14-check.stdout",
+      "bytes": 619,
+      "sha256": "7bd8c8f667a900ea719b1ee4cf6ff72c6c6608aeca04cacc6e9858fd45eae672"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/runs/20-bind-scratch.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/runs/20-bind-scratch.stdout",
+      "bytes": 4758,
+      "sha256": "23adbecfd47d3b18c1cca5ccc9630474b1b8c355998d85246fbe769159aa58ea"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/runs/21-change-ground.stdout",
+      "bytes": 451,
+      "sha256": "ec366a9774674608a580a498c97d11c8b762aa2a9b8ff04b3cdef030785167df"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/runs/22-select-after-change.stderr",
+      "bytes": 60,
+      "sha256": "7d75e7efcce483c73af0eaa4c7d6be3621ee1c5014fc2af62b7f5ec0d2f95ef0"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/runs/22-select-after-change.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/runs/23-bind-changed.stderr",
+      "bytes": 78,
+      "sha256": "66d4bb9eaa880d037d817cb61a54dad03a81f21f46258cc491f60a4eaefac8ec"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/runs/23-bind-changed.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/runs/attempt-1-copy-kept-readonly/20-bind-scratch.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/runs/attempt-1-copy-kept-readonly/20-bind-scratch.stdout",
+      "bytes": 4756,
+      "sha256": "af5a3331b483ef0f27c7423e3ae2910063f6a23c4aacd1f95034539aafece5d6"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/runs/attempt-1-copy-kept-readonly/21-change-ground.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/runs/attempt-1-copy-kept-readonly/22-select-after-change.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/runs/attempt-1-copy-kept-readonly/22-select-after-change.stdout",
+      "bytes": 4595,
+      "sha256": "a625e4344457a1246ff6764c7d02752801e19818edb2d7743b037757310b8fca"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/runs/attempt-1-copy-kept-readonly/23-bind-changed.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/runs/attempt-1-copy-kept-readonly/23-bind-changed.stdout",
+      "bytes": 4758,
+      "sha256": "eb97362cd3497aabc1e43f3a76ebecae4e31f3eb66083a92b7e2e1e321431cbf"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/runs/attempt-1-copy-kept-readonly/refused/context-work/AUTHORING.md",
+      "bytes": 16759,
+      "sha256": "594675a12fcabe233459d1f3332231cea151ebc71000fe89c64409057f32ae2e"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/runs/attempt-1-copy-kept-readonly/refused/context-work/BUNDLE.json",
+      "bytes": 369,
+      "sha256": "f428696fb10d7f9b8499b8e365ead62f3df9c5d4d108a10ede5b23d341bb87a6"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/runs/attempt-1-copy-kept-readonly/refused/context-work/INDEX-TEMPLATE.json",
+      "bytes": 1932,
+      "sha256": "31ec4987d89011fd8041370be13ba70517dbb8e465da78603c6f5a8f96dc7144"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/runs/attempt-1-copy-kept-readonly/refused/context-work/MANIFEST.json",
+      "bytes": 3588,
+      "sha256": "ad747e52e811d72ddb2dd834a453b9e7b2a9b21b1544bf6412d50a9e1063f343"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/runs/attempt-1-copy-kept-readonly/refused/context-work/PURPOSE.json",
+      "bytes": 3430,
+      "sha256": "38d49be8c0726dde3c05c4c37fe5feabf06387e0817d27cb372d633866cf5829"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/runs/attempt-1-copy-kept-readonly/refused/context-work/REUSE-BINDING.json",
+      "bytes": 767,
+      "sha256": "6f20203735565cb0ec1b983050f8ac72e3487603bbb588bfcf42f667c97800c0"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/runs/attempt-1-copy-kept-readonly/refused/context-work-2/AUTHORING.md",
+      "bytes": 16759,
+      "sha256": "594675a12fcabe233459d1f3332231cea151ebc71000fe89c64409057f32ae2e"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/runs/attempt-1-copy-kept-readonly/refused/context-work-2/BUNDLE.json",
+      "bytes": 369,
+      "sha256": "f428696fb10d7f9b8499b8e365ead62f3df9c5d4d108a10ede5b23d341bb87a6"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/runs/attempt-1-copy-kept-readonly/refused/context-work-2/INDEX-TEMPLATE.json",
+      "bytes": 1932,
+      "sha256": "31ec4987d89011fd8041370be13ba70517dbb8e465da78603c6f5a8f96dc7144"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/runs/attempt-1-copy-kept-readonly/refused/context-work-2/MANIFEST.json",
+      "bytes": 3588,
+      "sha256": "ad747e52e811d72ddb2dd834a453b9e7b2a9b21b1544bf6412d50a9e1063f343"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/runs/attempt-1-copy-kept-readonly/refused/context-work-2/PURPOSE.json",
+      "bytes": 3430,
+      "sha256": "38d49be8c0726dde3c05c4c37fe5feabf06387e0817d27cb372d633866cf5829"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/runs/attempt-1-copy-kept-readonly/refused/context-work-2/REUSE-BINDING.json",
+      "bytes": 767,
+      "sha256": "6f20203735565cb0ec1b983050f8ac72e3487603bbb588bfcf42f667c97800c0"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/served/QUERY.json",
+      "bytes": 1027,
+      "sha256": "0996f154782e71f364d1ce5c489661aa849f05f4dfa4143b14fb27d81c93e96c"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/served/context-work/AUTHORING.md",
+      "bytes": 16759,
+      "sha256": "594675a12fcabe233459d1f3332231cea151ebc71000fe89c64409057f32ae2e"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/served/context-work/BUNDLE.json",
+      "bytes": 369,
+      "sha256": "364d679343822d1e4012ead6a28c05bcd5b0cd44e885a95d1bd68678bf64aef3"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/served/context-work/INDEX-TEMPLATE.json",
+      "bytes": 1932,
+      "sha256": "31ec4987d89011fd8041370be13ba70517dbb8e465da78603c6f5a8f96dc7144"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/served/context-work/MANIFEST.json",
+      "bytes": 2964,
+      "sha256": "2a155dda67324e192078a01d186661cab69a99083d93ae75e9c8d947ff7f97ed"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/served/context-work/PURPOSE.json",
+      "bytes": 3430,
+      "sha256": "38d49be8c0726dde3c05c4c37fe5feabf06387e0817d27cb372d633866cf5829"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/served/context-work/REUSE-BINDING.json",
+      "bytes": 715,
+      "sha256": "3642ff955e7f6580345493f52634379e6e5b0ff16d7de6446cf45edf3b3e2907"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/served/delivery/CONTEXT.json",
+      "bytes": 40288,
+      "sha256": "bbdb1e294a082115264513072922ecafd422684bfa147ba59a72891e44919bd1"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/served/delivery/CONTEXT.md",
+      "bytes": 15840,
+      "sha256": "05881f8a1f2eb5d1c661a58daf73c07433494e84d5e3d6b084db2f654d70ca7d"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/served/delivery/SELECTION.json",
+      "bytes": 4595,
+      "sha256": "a625e4344457a1246ff6764c7d02752801e19818edb2d7743b037757310b8fca"
+    }
+  ],
+  "record_files": [
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC3_2026-11-29/index/evidence/GROUNDS-DIAGNOSTIC.json",
+      "sha256": "20a97e083cde910e11c8f7c60bf864c50527610b716f8292fd06fc1be4deb935"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC3_2026-11-29/index/evidence/REANCHOR-EVIDENCE.json",
+      "sha256": "d99486949064ba8a8d0771027ccb9102d4c00917f4fbc1bf4774e643e4570f78"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC3_2026-11-29/index/runs/01-rebuild-check.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC3_2026-11-29/index/runs/01-rebuild-check.stdout",
+      "sha256": "0897156afe441b1d324329a3481db3a5d8b3c8cfaabb7c00f882f73d50fd7080"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC3_2026-11-29/index/runs/02-rebuild.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC3_2026-11-29/index/runs/02-rebuild.stdout",
+      "sha256": "0a34dbf4e3213234900fb28c0f4bc6ab603a71cafe675a3be7200ae340eba156"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC3_2026-11-29/index/runs/03-rebuild-recheck.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC3_2026-11-29/index/runs/03-rebuild-recheck.stdout",
+      "sha256": "8c1045c4db0e2ac93795804df7aa6cb47c49ec20a86a48fdadfe871a22a2ca89"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC3_2026-11-29/index/runs/04-test-successor.stderr",
+      "sha256": "382314d5915dfdd6faa06205cadcafa646c27cd3cd13a72a1fbcb100c535929b"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC3_2026-11-29/index/runs/04-test-successor.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC3_2026-11-29/index/runs/05-test-sdlc.stderr",
+      "sha256": "406a20ea0782c84d48462c511abb1aa3f6be0beed279d11ee7ad58eccd1a0ce7"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC3_2026-11-29/index/runs/05-test-sdlc.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC3_2026-11-29/index/runs/07-package.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC3_2026-11-29/index/runs/07-package.stdout",
+      "sha256": "9768429bc2c4f053ce006b0696bbb3251a23b4a3f9a4d7a2a1ff5419fd02194d"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC3_2026-11-29/index/scripts/demo.sh",
+      "sha256": "0500ba9940f308205edcb590a8ab5002f94c45d5a80fd3d1f7e7d63fe0aa8a97"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC3_2026-11-29/index/scripts/diag.py",
+      "sha256": "1eb555362c1edac43bd5f3d3f826d785b4a51f84f79168f092e6762d88fce33b"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC3_2026-11-29/index/scripts/make_target.py",
+      "sha256": "dc077f5d5c5c64e3350d1a3c69547f56281ed865e9e2b0a1f472f3c324dfd007"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC3_2026-11-29/index/scripts/write_record.py",
+      "sha256": "a4df1104bdc2048d2a625daf71c663e51820301d8104dbade1d18e739d636486"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC3_2026-11-29/index/smoke/out.txt",
+      "sha256": "8bbdece4d9e6144468398f6f88d92b346524f526d08435490b9e7f65e3e9d879"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC3_2026-11-29/index/smoke/run.sh",
+      "sha256": "61ddd20a45d5a83101370b81ae312c900a97bd208f143227a7eb83f24df6b93c"
+    }
+  ]
+}
