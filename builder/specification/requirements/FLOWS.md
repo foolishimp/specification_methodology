@@ -61,7 +61,16 @@ environment, and has its current folder in the workspace's folder, where the
 session works. Of such a process the framework cannot tell whether it is of
 the session: a job of the user's own that fits all of this is one too. It
 does not end it. It names it to the user, by its number, when it started and
-its command, and goes no further on the ticket (REQ-FLOW-005).
+its command, and goes no further on the ticket (REQ-FLOW-005). Wherever the
+framework names a process, in a run's words, in what `show` says and in the
+event log, the command it gives holds no entry of the process's environment,
+and is no longer than REQ-PARAM-001 lets it be. A process that has rewritten
+its own title may leave entries of its environment, as `NAME=value`, where
+`ps` gives its command, as `ps` on macOS shows. A process that has not
+rewritten its own title has an ordinary command line, and is named by that
+line as `ps` gives it, up to that length. The framework still reads each
+process's environment to find a session's mark, and puts nothing it reads
+there into a word of its own.
 
 One kind of process of a session the framework does not find: a process that
 has left its parent, is in no group with a process the framework knows, shows
@@ -272,6 +281,19 @@ Acceptance:
   committed on main while the session worked.
 - Two products lie in one repository. While one holds an active ticket, a run
   of the other is refused and names the branch the folder is on.
+- A session leaves a process that has rewritten its own title, in a session
+  of processes of its own, with its current folder in the workspace's folder
+  and an entry with a marker value in its environment. The run is cut off and
+  names the process by its number, and the marker is in none of the run's
+  words, of what `show` says, or of the event log's lines. The same holds of
+  the run after it, which is refused.
+- A session leaves a process with an ordinary command line, which the
+  framework cannot place: the run names it by that command line, as `ps`
+  gives it.
+- Given a table of processes in which the reading with each process's
+  environment holds a process that the reading without it does not, the
+  framework names that process by a command that holds no entry of its
+  environment.
 
 From: intent, model, "in one workspace: the folder that holds the product
 being built", and guard rails 1, 2, 4, 6 and 7; product definition, "The agent
@@ -280,7 +302,7 @@ writes the product's assets and the framework writes its own files", the term
 no copies!"; the user, in tickets 261123-001543-eae1, 261123-021212-4e94,
 261123-185201-a149, 261124-001024-40f8, 261124-091541-a64b,
 261124-190535-753f, 261124-220448-c7ab, 261125-043021-2fed,
-261125-083337-0fdf and 261125-212850-f248.
+261125-083337-0fdf, 261125-212850-f248 and 261128-192337-2da4.
 
 ### REQ-FLOW-002 Set-up
 
@@ -380,10 +402,10 @@ works on one ticket, and goes on without the user until it ends.
    (REQ-FLOW-001), before anything else is done on that ticket. Where one of
    them is still alive after that, or it finds a process it cannot place that
    started after the cut-off run did, it starts nothing, and the run is
-   refused and names each such process. Then, where a run was cut off while
-   its session worked, the run says that it cannot tell what changed among
-   the branches, tags and stash, nor, inside a larger repository, outside the
-   workspace's folder (REQ-FLOW-001).
+   refused and names each such process (REQ-FLOW-001). Then, where a run
+   was cut off while its session worked, the run says that it cannot tell
+   what changed among the branches, tags and stash, nor, inside a larger
+   repository, outside the workspace's folder (REQ-FLOW-001).
 
    Then, before anything is committed, the branch the folder is on is looked
    at (REQ-FLOW-001). Where a ticket is active and the folder is not on its
@@ -915,9 +937,9 @@ Laws:
 - Where a process it knows to be of the session is still alive after the
   framework has tried to end it, or it finds a process it cannot place, the
   session is not over. The framework then commits nothing, judges nothing
-  and starts nothing on the ticket. The run names each such process and says
-  what the user can do: end it, then start a run again. The run is cut off
-  (REQ-FLOW-003).
+  and starts nothing on the ticket. The run names each such process
+  (REQ-FLOW-001) and says what the user can do: end it, then start a run
+  again. The run is cut off (REQ-FLOW-003).
 - Where the framework cannot read the table of processes when a session would
   be over, the session is not over either, and the run is cut off: it says so
   in the words REQ-FLOW-001 gives, and names no process where it found none.
