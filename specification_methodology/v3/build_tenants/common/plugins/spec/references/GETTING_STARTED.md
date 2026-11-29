@@ -223,7 +223,8 @@ health; it is not a Product-delivery status report.
 
 Before acting, resolve:
 
-1. the Product Definition bootstrap entrypoint;
+1. the Product Definition bootstrap entrypoint, or the frame a packet names
+   on an exact basis its assigning authority verified;
 2. the Product-owned accepted Project Reference-Frame Basis;
 3. current Goals;
 4. Intent and Product;

@@ -62,10 +62,11 @@ guidance. This skill remains read-only.
    A complete basis that its Product owner has not yet accepted is a draft:
    as [New Project](../../references/GETTING_STARTED.md#new-project) states,
    return that exact draft and stop for the Product owner's ratification.
-   A fresh actor enters on that entrypoint and adopts it in the senses of
-   the selected basis's standards `README.md`, Reference frames: it reads
-   what the entry frame marks to read first and acquires each other route
-   when the task makes it material. Acquire any further owning
+   A fresh actor enters on that entrypoint, or on the frame its packet
+   names on an exact basis its assigning authority verified, and adopts it
+   in the senses of the selected basis's standards `README.md`, Reference
+   frames: it reads what that frame marks to read first and acquires each
+   other route when the task makes it material. Acquire any further owning
    section under the selected basis's `ACTIVATION.md` section 2,
    Acquisition, from that exact basis only.
 2. Read the smallest relevant project surface: Goals, Intent, Product, affected

@@ -62,8 +62,9 @@ the skill and any guide only project them.
 
 ## Acquire The Deciding Owners
 
-Enter through the verified definition's declared bootstrap entrypoint and
-adopt it in the senses of the selected basis's standards `README.md`,
+Enter through the verified definition's declared bootstrap entrypoint, or,
+when the packet names the frame to adopt on an exact basis its assigning
+authority verified, through that frame, and adopt it in the senses of the selected basis's standards `README.md`,
 Reference frames: read what it marks to read first, and acquire each other
 route when the task makes it material. Then acquire what this work needs
 under the selected basis's `ACTIVATION.md` section 2, Acquisition: a derived
