@@ -1,0 +1,43 @@
+test_delivery_does_not_manufacture_semantic_support_or_acceptance (__main__.SuccessorBoundaries.test_delivery_does_not_manufacture_semantic_support_or_acceptance) ... ok
+test_dependencies_keep_their_own_applicability (__main__.SuccessorBoundaries.test_dependencies_keep_their_own_applicability) ... ok
+test_only_w35_guard_changes_from_rc1 (__main__.SuccessorBoundaries.test_only_w35_guard_changes_from_rc1) ... FAIL
+test_ordinary_work_does_not_become_successor_acceptance (__main__.SuccessorBoundaries.test_ordinary_work_does_not_become_successor_acceptance) ... ok
+test_preimage_guard_mismatch_refuses_reapplication (__main__.SuccessorBoundaries.test_preimage_guard_mismatch_refuses_reapplication) ... ok
+test_qualification_and_release_preserve_conservation (__main__.SuccessorBoundaries.test_qualification_and_release_preserve_conservation) ... ok
+test_successor_acceptance_receives_predecessor_dispositions (__main__.SuccessorBoundaries.test_successor_acceptance_receives_predecessor_dispositions) ... ok
+test_unknown_boundary_retains_the_obligation_as_unresolved (__main__.SuccessorBoundaries.test_unknown_boundary_retains_the_obligation_as_unresolved) ... ok
+
+======================================================================
+FAIL: test_only_w35_guard_changes_from_rc1 (__main__.SuccessorBoundaries.test_only_w35_guard_changes_from_rc1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/scripts/test_successor_boundaries.py", line 114, in test_only_w35_guard_changes_from_rc1
+    self.assertEqual({ident: fields for ident, fields in changes.items() if fields}, {"W35": ["when"]})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'W01': ['source_refs'], 'W05': ['source_ref[463 chars]fs']} != {'W35': ['when']}
++ {'W35': ['when']}
+- {'W01': ['source_refs'],
+-  'W05': ['source_refs'],
+-  'W06': ['source_refs'],
+-  'W09': ['source_refs'],
+-  'W10': ['source_refs'],
+-  'W11': ['source_refs', 'text'],
+-  'W12': ['source_refs'],
+-  'W14': ['source_refs'],
+-  'W18': ['source_refs'],
+-  'W26': ['source_refs'],
+-  'W27': ['source_refs'],
+-  'W28': ['source_refs'],
+-  'W29': ['source_refs'],
+-  'W30': ['source_refs', 'text'],
+-  'W33': ['source_refs'],
+-  'W35': ['source_refs', 'when'],
+-  'W37': ['source_refs'],
+-  'W38': ['source_refs'],
+-  'W39': ['source_refs', 'text'],
+-  'W40': ['source_refs']}
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.189s
+
+FAILED (failures=1)

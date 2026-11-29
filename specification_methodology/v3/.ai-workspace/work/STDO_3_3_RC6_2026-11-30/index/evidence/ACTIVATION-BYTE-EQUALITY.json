@@ -1,0 +1,72 @@
+{
+  "profile": "package-1p.activation-byte-equality/1",
+  "assessed": {
+    "root": "/Users/jim/src/apps/specification_methodology-3.3-candidates/assessments/t008-rc6-worker/rc6/audit-store/releases/v3.3.0-rc.6",
+    "manifest_sha256": "309fd57c2e6b9d50bba62e314e2195323abd944bd482aa5604e71088ae7a831d",
+    "activation_sha256": "a02c7ea4f1cc8da6ebab232b82e8e00a4dfc21be05247955508f333a11e334e8"
+  },
+  "current": {
+    "root": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/store1/releases/v3.3.0-rc.6",
+    "manifest_sha256": "2d6c9aa040b6f18d6467dd71f700d50f7d56d049cf57e42442da9a2a5b4cf756",
+    "activation_sha256": "a02c7ea4f1cc8da6ebab232b82e8e00a4dfc21be05247955508f333a11e334e8"
+  },
+  "file_bytes_equal": true,
+  "sections": [
+    {
+      "heading": "### Construction availability",
+      "assessed_lines": [
+        1018,
+        1064
+      ],
+      "current_lines": [
+        1018,
+        1064
+      ],
+      "assessed_sha256": "f1716d7080e823fa4d3b92070a88c2a2e61dfc9bc96a597b36707c3d5d759e48",
+      "current_sha256": "f1716d7080e823fa4d3b92070a88c2a2e61dfc9bc96a597b36707c3d5d759e48",
+      "bytes_equal": true
+    },
+    {
+      "heading": "### Transition evidence",
+      "assessed_lines": [
+        1770,
+        1789
+      ],
+      "current_lines": [
+        1770,
+        1789
+      ],
+      "assessed_sha256": "ad70853fcee20640a133dabe87587319c3b31ddaa64534d79eac66c913062ed5",
+      "current_sha256": "ad70853fcee20640a133dabe87587319c3b31ddaa64534d79eac66c913062ed5",
+      "bytes_equal": true
+    }
+  ],
+  "finding_owner_spans": [
+    {
+      "owner": "ready",
+      "lines": [
+        1018,
+        1042
+      ],
+      "findings_sha256": "e7211fb50ba4887795ef34637aad661ca1eaa5609afdedc3a3c898e570ad1a93",
+      "assessed_sha256": "e7211fb50ba4887795ef34637aad661ca1eaa5609afdedc3a3c898e570ad1a93",
+      "current_sha256": "e7211fb50ba4887795ef34637aad661ca1eaa5609afdedc3a3c898e570ad1a93",
+      "bytes_equal": true,
+      "current_equals_findings": true,
+      "findings_exact_text_equal": true
+    },
+    {
+      "owner": "transition",
+      "lines": [
+        1770,
+        1789
+      ],
+      "findings_sha256": "ad70853fcee20640a133dabe87587319c3b31ddaa64534d79eac66c913062ed5",
+      "assessed_sha256": "ad70853fcee20640a133dabe87587319c3b31ddaa64534d79eac66c913062ed5",
+      "current_sha256": "ad70853fcee20640a133dabe87587319c3b31ddaa64534d79eac66c913062ed5",
+      "bytes_equal": true,
+      "current_equals_findings": true,
+      "findings_exact_text_equal": true
+    }
+  ]
+}

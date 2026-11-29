@@ -1,0 +1,133 @@
+{
+  "profile": "package-1p.delivery-text-check/1",
+  "new": {
+    "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/index/demo/served/delivery/CONTEXT.md",
+    "sha256": "00a2ee3302b05f567af9c38439a3d699ecdce82370d1ff4733329a81e31081d1",
+    "rules": [
+      "W01",
+      "W02",
+      "W03",
+      "W04",
+      "W05",
+      "W06",
+      "W07",
+      "W08",
+      "W09",
+      "W10",
+      "W12",
+      "W23",
+      "W24",
+      "W33",
+      "W34",
+      "W36",
+      "W37",
+      "W38",
+      "W39",
+      "W40"
+    ]
+  },
+  "old": {
+    "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/served/delivery/CONTEXT.md",
+    "sha256": "05881f8a1f2eb5d1c661a58daf73c07433494e84d5e3d6b084db2f654d70ca7d",
+    "rules": [
+      "W01",
+      "W02",
+      "W03",
+      "W04",
+      "W05",
+      "W06",
+      "W07",
+      "W08",
+      "W09",
+      "W10",
+      "W12",
+      "W23",
+      "W24",
+      "W33",
+      "W34",
+      "W36",
+      "W37",
+      "W38",
+      "W39",
+      "W40"
+    ]
+  },
+  "phrases": [
+    {
+      "phrase": "`candidate_ready` only when an exact candidate and its transition evidence are available",
+      "new_rules": [
+        "W39"
+      ],
+      "old_rules": []
+    },
+    {
+      "phrase": "the changed realisation paths",
+      "new_rules": [
+        "W39"
+      ],
+      "old_rules": []
+    },
+    {
+      "phrase": "the authority paths added or removed",
+      "new_rules": [
+        "W39"
+      ],
+      "old_rules": []
+    },
+    {
+      "phrase": "the retained and open seams",
+      "new_rules": [
+        "W39"
+      ],
+      "old_rules": []
+    },
+    {
+      "phrase": "the focused proof, any required integration proof",
+      "new_rules": [
+        "W39"
+      ],
+      "old_rules": []
+    },
+    {
+      "phrase": "the explicit non-changes",
+      "new_rules": [
+        "W39"
+      ],
+      "old_rules": []
+    },
+    {
+      "phrase": "read ACTIVATION, Construction availability and ACTIVATION, Transition evidence",
+      "new_rules": [
+        "W39"
+      ],
+      "old_rules": []
+    },
+    {
+      "phrase": "the cause of the stop selects the value",
+      "new_rules": [
+        "W39"
+      ],
+      "old_rules": []
+    }
+  ],
+  "sources": [
+    {
+      "line": "Source: ACTIVATION:1018-1064",
+      "new_rules": [
+        "W39"
+      ],
+      "old_rules": []
+    },
+    {
+      "line": "Source: ACTIVATION:1770-1789",
+      "new_rules": [
+        "W39"
+      ],
+      "old_rules": []
+    }
+  ],
+  "w39_applicability_line": "Applicability: true",
+  "w39_delivered_text": "Before return or handoff, record every step result, withheld closure, residual obligation and step-produced fact needed by the outer contract on the admitted durable result/evidence surface linked to the selected work carrier. Retain exact subject/basis, evidence and changed state, relevant decisions and uncertainty over effects, plus the next authorized action or return/stop condition. A conversation return alone is not durable evidence. Keep a needed residual judgment with its question, actor/authority, conclusion/scope, uncertainty and concrete revising observation; retain owner rulings in their original wording with exact scope, conditions and source, separately from interpretation. Recording grants no effect, admission or continuation, and missing ticket-edit authority routes the return to its granted owner. Private context can be discarded after the necessary facts and results are retained; no separate judgment registry, transcript or new approval is required. Report construction availability `candidate_ready` only when an exact candidate and its transition evidence are available. A reviewable transition identifies the exact candidate, the affected relations, the changed realisation paths, the authority paths added or removed, the retained and open seams, the focused proof, any required integration proof, the explicit non-changes, and, where an assessor was activated, the assessor's recommended disposition, with the decision owner's disposition beside it once one is made. Consumers choose the representation. Where an exact candidate or its transition evidence is not available, read ACTIVATION, Construction availability and ACTIVATION, Transition evidence before returning a value: the cause of the stop selects the value, and payload wording, stop timing or actor preference cannot select another.",
+  "all_new_in_w39_only": true,
+  "none_in_old": true
+}

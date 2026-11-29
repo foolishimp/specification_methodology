@@ -1,0 +1,275 @@
+[
+  {
+    "name": "make-target",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "scripts/make_target.py",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/store1/releases/v3.3.0-rc.3",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/store1/releases/v3.3.0-rc.6",
+      "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1p/out/3.3.0-rc.6.json",
+      "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1p/evidence/REANCHOR-EVIDENCE.json"
+    ],
+    "cwd": "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1p",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "PATH",
+        "TMPDIR"
+      ]
+    },
+    "result": "11 SDLC source amendments (10 carried from 3.3.0-rc.3, W39 authored); W12 and W33 moved 107-138 to 111-142 and 139-181 to 143-185 with equal bytes; no Python source amendment",
+    "outputs": [
+      "purpose_context/authoring/release-targets/3.3.0-rc.6.json (copied into the Product)",
+      "evidence/REANCHOR-EVIDENCE.json"
+    ]
+  },
+  {
+    "name": "rebuild-check-before",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/scripts/rebuild_release_indexes.py",
+      "--version",
+      "3.3.0-rc.6",
+      "--method-root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/store1/releases/v3.3.0-rc.6",
+      "--method-manifest-sha256",
+      "2d6c9aa040b6f18d6467dd71f700d50f7d56d049cf57e42442da9a2a5b4cf756",
+      "--predecessor-source-root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/store1/releases/v3.3.0-rc.6",
+      "--check"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 1,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "PATH",
+        "TMPDIR"
+      ]
+    },
+    "stdout": "runs/01-rebuild-check.stdout",
+    "stderr": "runs/01-rebuild-check.stderr",
+    "result": "stale (no refusal): 12 files to generate"
+  },
+  {
+    "name": "rebuild",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/scripts/rebuild_release_indexes.py",
+      "--version",
+      "3.3.0-rc.6",
+      "--method-root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/store1/releases/v3.3.0-rc.6",
+      "--method-manifest-sha256",
+      "2d6c9aa040b6f18d6467dd71f700d50f7d56d049cf57e42442da9a2a5b4cf756",
+      "--predecessor-source-root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/store1/releases/v3.3.0-rc.6"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "PATH",
+        "TMPDIR"
+      ]
+    },
+    "stdout": "runs/02-rebuild.stdout",
+    "stderr": "runs/02-rebuild.stderr",
+    "result": "rebuilt"
+  },
+  {
+    "name": "rebuild-check-after",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/scripts/rebuild_release_indexes.py",
+      "--version",
+      "3.3.0-rc.6",
+      "--method-root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/store1/releases/v3.3.0-rc.6",
+      "--method-manifest-sha256",
+      "2d6c9aa040b6f18d6467dd71f700d50f7d56d049cf57e42442da9a2a5b4cf756",
+      "--predecessor-source-root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/store1/releases/v3.3.0-rc.6",
+      "--check"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "PATH",
+        "TMPDIR"
+      ]
+    },
+    "stdout": "runs/03-rebuild-recheck.stdout",
+    "stderr": "runs/03-rebuild-recheck.stderr",
+    "result": "current, no changed files"
+  },
+  {
+    "name": "test-successor-boundaries",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "purpose_context/scripts/test_successor_boundaries.py",
+      "--method-root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/store1/releases/v3.3.0-rc.6",
+      "--index-id",
+      "stdo-3.3.0-rc.6-sdlc-workflow-v1"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 1,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "PATH",
+        "TMPDIR"
+      ]
+    },
+    "stdout": "runs/04-test-successor.stdout",
+    "stderr": "runs/04-test-successor.stderr",
+    "result": "7 of 8 pass. test_only_w35_guard_changes_from_rc1 fails as in 1L: it compares with 3.1.0-rc.1 and allows only W35.when. Against 1L's failing set, this run adds W10 and W14 (source_refs, moved by heading) and W39 text."
+  },
+  {
+    "name": "test-sdlc-index",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "purpose_context/scripts/test_sdlc_index.py"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "PATH",
+        "TMPDIR"
+      ]
+    },
+    "stdout": "runs/05-test-sdlc.stdout",
+    "stderr": "runs/05-test-sdlc.stderr",
+    "result": "28 tests OK"
+  },
+  {
+    "name": "package-distribution",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/scripts/package_release.py",
+      "--out",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/index/purpose-context",
+      "--version",
+      "3.3.0-rc.6",
+      "--public-manifest-sha256",
+      "a3636e763712810aeb0774598074897713c401ff5ce63218f9d9264a48803b6b"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "PATH",
+        "TMPDIR"
+      ]
+    },
+    "stdout": "runs/07-package.stdout",
+    "stderr": "runs/07-package.stderr",
+    "result": "packaged, 54 files, public manifest b5d71c0098677b30ac490f0a2ee23ade48ca43766b3d7ba44b5987030607ffa0"
+  },
+  {
+    "name": "activation-byte-equality",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "scripts/byte_equal.py",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/assessments/t008-rc6-worker/rc6/audit-store/releases/v3.3.0-rc.6",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/store1/releases/v3.3.0-rc.6",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/assessments/t008-rc6-worker/rc6/FINDINGS.json"
+    ],
+    "cwd": "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1p",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "PATH",
+        "TMPDIR"
+      ]
+    },
+    "stdout": "evidence/ACTIVATION-BYTE-EQUALITY.json",
+    "result": "ACTIVATION.md byte-equal (a02c7ea4...34e8); both sections and both FINDINGS owner spans equal"
+  },
+  {
+    "name": "trial",
+    "argv": [
+      "/bin/bash",
+      "scripts/demo.sh"
+    ],
+    "cwd": "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1p",
+    "exit": 0,
+    "note": "indexes, bind, select, consume and check from the distribution's context.py, each under env -i with PATH and TMPDIR only, trial 'T-008 package 1P repair trial, 30 Nov 2026'.",
+    "outputs_under": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/index/demo"
+  },
+  {
+    "name": "delivery-text-check",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "scripts/delivery_check.py",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/index/demo/served/delivery/CONTEXT.md",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.3/index/demo/served/delivery/CONTEXT.md"
+    ],
+    "cwd": "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1p",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "PATH",
+        "TMPDIR"
+      ]
+    },
+    "stdout": "evidence/DELIVERY-TEXT-CHECK.json",
+    "result": "each deciding phrase and both Source lines occur in W39 only; none occurs in the 1L delivery over the same 20 rule ids"
+  },
+  {
+    "name": "readme-smoke-test",
+    "argv": [
+      "/usr/bin/env",
+      "-i",
+      "PATH=/usr/bin:/bin",
+      "TMPDIR=/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1p/",
+      "/bin/bash",
+      "smoke/run.sh"
+    ],
+    "cwd": "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/1p",
+    "exit": 0,
+    "stdout": "smoke/out.txt",
+    "result": "the assessor README command block binds, selects, consumes and checks (content_verified); CONTEXT.md and CONTEXT.json byte-equal to the trial delivery"
+  },
+  {
+    "name": "frozen-path-diff",
+    "argv": [
+      "git",
+      "diff",
+      "7d3818a53",
+      "--stat",
+      "--",
+      "specification_methodology/v3/build_tenants",
+      "plugins",
+      "releases",
+      "specification_methodology/v2"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0,
+    "stdout": "runs/08-frozen-diff.stdout",
+    "result": "empty"
+  }
+]

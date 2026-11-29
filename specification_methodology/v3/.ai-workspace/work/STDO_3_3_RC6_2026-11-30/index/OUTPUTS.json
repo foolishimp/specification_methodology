@@ -1,0 +1,271 @@
+{
+  "product_source": {
+    "path": "/Users/jim/src/apps/specification_methodology-3.3/purpose_context",
+    "commit": "bcc5ede2e",
+    "files": [
+      {
+        "path": "purpose_context/authoring/release-targets/3.3.0-rc.6.json",
+        "sha256": "2e0434bf912eef76641397872542aaced172bfceba2f513960815e83d79fedca"
+      },
+      {
+        "path": "purpose_context/PUBLIC_MANIFEST.json",
+        "sha256": "a3636e763712810aeb0774598074897713c401ff5ce63218f9d9264a48803b6b"
+      },
+      {
+        "path": "purpose_context/skills/stdo-context/indexes/CATALOG.json",
+        "sha256": "abee5e2505f76e150220fcfb0a3cdfe6ffea352d01b2c3e1254c66ee4b6e8514"
+      },
+      {
+        "path": "purpose_context/skills/stdo-context/indexes/stdo-3.3.0-rc.6-sdlc-workflow-v1/INDEX.json",
+        "sha256": "df35d1f7f914d232cde6e85a73cb986d8aeefbfe0ce8682f228fdbbc3a1f722b"
+      },
+      {
+        "path": "purpose_context/skills/stdo-context/indexes/stdo-3.3.0-rc.6-sdlc-workflow-v1/PURPOSE.json",
+        "sha256": "a6b40767591551071902391ec89f39691edaaeacb8a787eb1e66bc44cd651461"
+      },
+      {
+        "path": "purpose_context/skills/stdo-context/indexes/stdo-3.3.0-rc.6-sdlc-workflow-v1/SOURCES.json",
+        "sha256": "cbf10e325544265a05662d70be8788a3f015e67f7cd49e41444bdb60481512ac"
+      },
+      {
+        "path": "purpose_context/skills/stdo-context/indexes/stdo-3.3.0-rc.6-sdlc-workflow-v1/PROVENANCE.json",
+        "sha256": "942fd3d65eae9b6044c6be5934d6b634e879530d388757a91121979eb31828f3"
+      },
+      {
+        "path": "purpose_context/skills/stdo-context/indexes/stdo-3.3.0-rc.6-sdlc-workflow-v1/SOURCE-DELTA.json",
+        "sha256": "5b5b137edf28b8dfcdb37f46bb67dff78f41d99f9272c830fde4bc62f6a920a7"
+      },
+      {
+        "path": "purpose_context/skills/stdo-context/indexes/stdo-3.3.0-rc.6-python-pure-refactor-v2/INDEX.json",
+        "sha256": "72b0ca5a953bcbc46dfa15487531e87ad8437a6928a7e43850c5065bfce64c07"
+      },
+      {
+        "path": "purpose_context/skills/stdo-context/indexes/stdo-3.3.0-rc.6-python-pure-refactor-v2/PURPOSE.json",
+        "sha256": "6f8cefe1fa1c2df190ef764cb2b930f6eecae284141c99e90b613e2b87dcee16"
+      },
+      {
+        "path": "purpose_context/skills/stdo-context/indexes/stdo-3.3.0-rc.6-python-pure-refactor-v2/SOURCES.json",
+        "sha256": "6dac2271790e9094f83366642fab5618b6c07feb15e98ea4008d810b1c007270"
+      },
+      {
+        "path": "purpose_context/skills/stdo-context/indexes/stdo-3.3.0-rc.6-python-pure-refactor-v2/PROVENANCE.json",
+        "sha256": "1eca40c9c7b2389187ee909a766469d6cf1a563c6999e4af441941d61fed0635"
+      },
+      {
+        "path": "purpose_context/skills/stdo-context/indexes/stdo-3.3.0-rc.6-python-pure-refactor-v2/SOURCE-DELTA.json",
+        "sha256": "95550225673f1d94ddf9705eb2f219d1d78610777e89c1bc49f9443f2d783ca4"
+      }
+    ]
+  },
+  "distribution": {
+    "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/index/purpose-context",
+    "public_manifest_sha256": "b5d71c0098677b30ac490f0a2ee23ade48ca43766b3d7ba44b5987030607ffa0",
+    "files": 54,
+    "bytes": 766066
+  },
+  "index_directory_files": [
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/index/QUERY.json",
+      "bytes": 1185,
+      "sha256": "d0ed8d066963ae7e16bba50d49e98321467cf0024f6a4258cdc3a2844bcf36ab"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/index/README.md",
+      "bytes": 7519,
+      "sha256": "ea6e441272741692aa6366238dcf06819a55a82c5190fa9a76c3eb4559905760"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/index/demo/runs/10-indexes.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/index/demo/runs/10-indexes.stdout",
+      "bytes": 8444,
+      "sha256": "7e5a3eb62265c1dcda50070c3809e1d8c3893314108cea6a053c8d12b10b9211"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/index/demo/runs/11-bind.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/index/demo/runs/11-bind.stdout",
+      "bytes": 4703,
+      "sha256": "0ef8b67f19a32866934964c0638d0816f988f5fa59a91958d855584e9fe0d5c8"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/index/demo/runs/12-select.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/index/demo/runs/12-select.stdout",
+      "bytes": 4595,
+      "sha256": "b953da8040f52c65b1a3bd6560c3ff180f671946bb5cce99a60628eef1dae140"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/index/demo/runs/13-consume.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/index/demo/runs/13-consume.stdout",
+      "bytes": 5186,
+      "sha256": "a0e2de4ebdf0271fa723a0d65f81a47ecf3bf7bce2ae60c773f9456360d39808"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/index/demo/runs/14-check.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/index/demo/runs/14-check.stdout",
+      "bytes": 619,
+      "sha256": "549387f502c4999f918281777abd21a6e309158d780f29e0ac59260f1d0a0e72"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/index/demo/served/context-work/AUTHORING.md",
+      "bytes": 16759,
+      "sha256": "a51e9be620adf4e9b9242bde9e3d5a8f6666f38a374b95b8e4645a8e2257f6f2"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/index/demo/served/context-work/BUNDLE.json",
+      "bytes": 369,
+      "sha256": "162d6daca8f6e0f88ffbc39fd78c8987a7eabdab5e46e9f6422f46a59dcf44af"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/index/demo/served/context-work/INDEX-TEMPLATE.json",
+      "bytes": 1932,
+      "sha256": "8b41272201515b630c731bc9769fb1b7e800a8700acf76d3af8e338886c68d89"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/index/demo/served/context-work/MANIFEST.json",
+      "bytes": 2964,
+      "sha256": "2b733b3aab58ef8b5e3a7724026f951adadd22b0d0689f2c6739892abd434549"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/index/demo/served/context-work/PURPOSE.json",
+      "bytes": 3430,
+      "sha256": "7eb4d25a360df4e1c921552bcb11dc5ba84b328097409fdbb5babaf53ab0b215"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/index/demo/served/context-work/REUSE-BINDING.json",
+      "bytes": 715,
+      "sha256": "32a3c3d15039dd2bbfb15e301b9c5dc2ede6a4c3e369fc7c387ca42ad7209cac"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/index/demo/served/delivery/CONTEXT.json",
+      "bytes": 42284,
+      "sha256": "d67923d6d199cb6a4ff1f136ea584ff8cb8756b3ccb05f8b52076228c137c84a"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/index/demo/served/delivery/CONTEXT.md",
+      "bytes": 16754,
+      "sha256": "00a2ee3302b05f567af9c38439a3d699ecdce82370d1ff4733329a81e31081d1"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/index/demo/served/delivery/SELECTION.json",
+      "bytes": 4595,
+      "sha256": "b953da8040f52c65b1a3bd6560c3ff180f671946bb5cce99a60628eef1dae140"
+    }
+  ],
+  "record_files": [
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC6_2026-11-30/index/evidence/ACTIVATION-BYTE-EQUALITY.json",
+      "sha256": "338fe3975769838c7d3dffbba474ca2710914e804158c7838e2db2cb6a094aab"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC6_2026-11-30/index/evidence/DELIVERY-TEXT-CHECK.json",
+      "sha256": "74710156a750e77bc48c262aeb66d1f53e8ad6fc6aa691729a539afcc4c69983"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC6_2026-11-30/index/evidence/REANCHOR-EVIDENCE.json",
+      "sha256": "8942e3aff250b00f446702b56e1f94eb639c82d0fdf9df9aee1dd91ee603948b"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC6_2026-11-30/index/runs/01-rebuild-check.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC6_2026-11-30/index/runs/01-rebuild-check.stdout",
+      "sha256": "b4d05dee26ce6a7771a39f37e2c75d8d4b9c3fb0778754f3a9c624fa61cc2c8f"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC6_2026-11-30/index/runs/02-rebuild.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC6_2026-11-30/index/runs/02-rebuild.stdout",
+      "sha256": "81123a9a9cdb3468a6cafd9e88f66e8a49e2a7d17f3b4ede9bd23230154e8a26"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC6_2026-11-30/index/runs/03-rebuild-recheck.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC6_2026-11-30/index/runs/03-rebuild-recheck.stdout",
+      "sha256": "563aa515b69999a9efe439445884d6548157b19f58526d9fc5dcc84dc7267bf4"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC6_2026-11-30/index/runs/04-test-successor.stderr",
+      "sha256": "d5dfe2304a540c18e1b1b6117ff3c9b09c5dd97dd65d48298f7419d204297a08"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC6_2026-11-30/index/runs/04-test-successor.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC6_2026-11-30/index/runs/05-test-sdlc.stderr",
+      "sha256": "51150d540fda2dd28bfacbc0b6e11b7f423e1e90a6f827224499b02bee82d930"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC6_2026-11-30/index/runs/05-test-sdlc.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC6_2026-11-30/index/runs/07-package.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC6_2026-11-30/index/runs/07-package.stdout",
+      "sha256": "8d23fd9a4312bc84ee862373cef1a076823e32705abcd2098205168cba7315bf"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC6_2026-11-30/index/runs/08-frozen-diff.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC6_2026-11-30/index/runs/08-frozen-diff.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC6_2026-11-30/index/scripts/byte_equal.py",
+      "sha256": "c44c664e35d0fe59038e988262c1072579977e46df99b622f02a6a98451f38d5"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC6_2026-11-30/index/scripts/delivery_check.py",
+      "sha256": "ded220075bd2af34b186d04fd3da948c7d24008a4bbe01ddafbe3cf2d2e687e3"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC6_2026-11-30/index/scripts/demo.sh",
+      "sha256": "74f173e9bf386a8dd44f2d66dd7966db96d32703848d863e9f159d9ed17f22e8"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC6_2026-11-30/index/scripts/make_target.py",
+      "sha256": "1aabe21e95fd015d2507148ed77bc7f674e8c37179e690c7bdd4e743408a0045"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC6_2026-11-30/index/scripts/write_record.py",
+      "sha256": "f51a42efb20c5eb527249b25cf22293cd29933ba0fb56b2cdf74719624f62de3"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC6_2026-11-30/index/smoke/out.txt",
+      "sha256": "5e6cb3fa506636e556c717b2eb070be259ef72304ba0d90bf0ca863daee2ce99"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC6_2026-11-30/index/smoke/run.sh",
+      "sha256": "b71115aac8569c39c0c40fd197bb09dabf514f0f07b32ea8154762ab18d7c8a8"
+    }
+  ]
+}
