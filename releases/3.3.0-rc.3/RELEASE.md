@@ -14,8 +14,9 @@ states what 3.3 changes for a consumer, and what changed since 3.3.0-rc.2.
 The exact predecessor is the immutable cut
 `specification_methodology/v3.1.0-rc.3`: tag object
 `61344ea9035ecdce5dbd544b212eebc487c1edff`, native commit
-`b2e21ad0a2bab04e59afd5246b990da992417047`, source
-`be3d42211130b960d325b0415529405dcc76a375`, native manifest
+`b2e21ad0a2bab04e59afd5246b990da992417047`, source carrier
+`be3d42211130b960d325b0415529405dcc76a375` (frozen source
+`d52f6df8fae0028cda213e5dfb7104a6a81d2970`), native manifest
 `2b3a7391dfb731219e64240199fe2e1b2736b9d5a44d030602fe7f07dd6c7a9a`. The
 version-line selector `specification_methodology/v3.1.0` (tag object
 `8ff41e9a04d2deb200fa9e2dc5f3bbb192fe9fb1`) names that cut; it is
