@@ -61,7 +61,7 @@ environment, and has its current folder in the workspace's folder, where the
 session works. Of such a process the framework cannot tell whether it is of
 the session: a job of the user's own that fits all of this is one too. It
 does not end it. It names it to the user and goes no further on the ticket (REQ-FLOW-005).
-In 3.2.2, process descriptions in the run, `show` and the event log give the
+Process descriptions in the run, `show` and the event log give the
 observed PID and start. They may add the executable path, bounded by
 REQ-PARAM-001, only when the operating system independently supplies it for
 that PID and the observed start still matches. An absent, unreadable or
