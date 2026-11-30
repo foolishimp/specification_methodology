@@ -5,10 +5,8 @@ it. Resolve the exact method and existing work grant, then use the smallest
 sufficient work or review path. This guide and the skills route attention;
 the selected installed standards and Product-owned authority decide.
 
-This guide belongs to the exact native 3.3.0-rc.6 cut. It includes the
-adoptable SDLC default and the setup of the separately owned Skills and
-Purpose Context Products. This candidate packages neither; the
-[New Project](#new-project) bootstrap lists what it ships. An existing
+This guide belongs to the exact native 3.3.0-rc.7 cut. It includes the
+adoptable SDLC default and separate Skills/Purpose Context setup. An existing
 Product retains its selected complete method and frame basis until its own
 authorized adoption. The fixed bootstrap below is for a Product explicitly
 selecting this release.
@@ -276,14 +274,9 @@ selected method basis.
 
 ### Install Current Host Bindings
 
-This candidate ships no **STDO Skills** or **Purpose Context** distribution,
-so no host binding is installed from it. Load the native skills by file or as
-a Claude plugin, as [Use The Selected Native Skills](#use-the-selected-native-skills)
-states; a Codex binding needs a Skills distribution that binds this cut.
-
-Where an independently selected Skills release distribution and its pinned
-Purpose Context Product bind the selected cut, read that Skills
-distribution's `scripts/INSTALLATION.md` for package/host setup and
+Obtain an independently selected **STDO Skills release distribution** that
+binds the selected cut, and its pinned **Purpose Context** Product. In that
+Skills distribution, read `scripts/INSTALLATION.md` for package/host setup and
 `GETTING_STARTED.md` for first use. These are distribution-relative paths: an installed native plugin
 does not assume a sibling source checkout. In the source repository only,
 the corresponding paths begin `stdo_skills/`.
@@ -386,8 +379,7 @@ A changed query, including its identity, inherits no verdict. Where existing
 authority permits experimental use, an explicit trial binding retains its
 uncovered standing; it does not bypass a required assessment. If no matching
 index, binding or coverage is available, re-enter the deciding source and retain
-the limitation. No index binds the native source of 3.3.0-rc.6, so on this cut
-an actor decides from the owning sections. Source-first independent review derives expectations before
+the limitation. Source-first independent review derives expectations before
 opening candidate-derived indexes or judgments.
 
 Return from context acquisition to the native work/review route with the actual
@@ -398,31 +390,33 @@ retain unrelated evidence whose validity still holds.
 
 ### New Project
 
-This is the **fixed 3.3.0-rc.6 release bootstrap** for a new Product that
+This is the **fixed 3.3.0-rc.7 release bootstrap** for a new Product that
 explicitly selects this release. It installs the exact native method and its
-manager. Existing Products use their actual basis and an explicit migration
-plan.
+manager and acquires the separate Purpose Context and STDO Skills
+distributions. Existing Products use their actual basis and an explicit
+migration plan.
 
-The normal public release titled STDO 3.3.0 selects immutable cut 3.3.0-rc.6.
-Its assets use that suffix; the Python manager uses PEP 440 spelling 3.3.0rc6.
-The release ships five assets: the native manifest, the manager wheel, its
-constraints, its offline runtime for macOS arm64 and CPython 3.13, and the
-cohort record. It ships no Product archive: no Skills or Purpose Context
-distribution is packaged for this cut. The following manager recipe selects
-Git, macOS arm64 and CPython 3.13. It creates a new explicit environment and
-store. Other platforms use the exact constraints with their own compatible
-wheel acquisition and verification; the listed runtime does not qualify them.
+The normal public release titled STDO 3.3.0 selects immutable cut 3.3.0-rc.7.
+Its assets use that suffix; the Python manager uses PEP 440 spelling 3.3.0rc7.
+The release ships seven assets: the native manifest, the manager wheel, its
+constraints, its offline runtime for macOS arm64 and CPython 3.13, one archive
+each for Purpose Context and STDO Skills, and the cohort record. The following
+manager recipe selects Git, macOS arm64 and CPython 3.13. It creates a new
+explicit environment, store and Product directory. Other platforms use the
+exact constraints with their own compatible wheel acquisition and
+verification; the listed runtime does not qualify them.
 
 ```sh
 set -eu
-STDO_CUT='v3.3.0-rc.6'
-STDO_ASSETS='https://github.com/foolishimp/specification_methodology/releases/download/specification_methodology%2Fv3.3.0-rc.6'
-STDO_MANAGER_ENV="$HOME/.local/share/stdo-toolchain-3.3.0-rc.6"
-STDO_STORE_ROOT="$HOME/.local/share/stdo-store-3.3.0-rc.6"
+STDO_CUT='v3.3.0-rc.7'
+STDO_ASSETS='https://github.com/foolishimp/specification_methodology/releases/download/specification_methodology%2Fv3.3.0-rc.7'
+STDO_MANAGER_ENV="$HOME/.local/share/stdo-toolchain-3.3.0-rc.7"
+STDO_STORE_ROOT="$HOME/.local/share/stdo-store-3.3.0-rc.7"
+STDO_PRODUCTS_ROOT="$HOME/.local/share/stdo-products-3.3.0-rc.7"
 STDO_DOWNLOAD_DIR="$(mktemp -d)"
 curl --fail --location --output "$STDO_DOWNLOAD_DIR/release.json" \
-  'https://api.github.com/repos/foolishimp/specification_methodology/releases/tags/specification_methodology%2Fv3.3.0-rc.6'
-for asset in stdo_toolchain-3.3.0rc6-py3-none-any.whl stdo-v3.3.0-rc.6-manifest.json stdo-manager-runtime-v3.3.0-rc.6-macos-arm64-cp313.zip stdo-manager-constraints-v3.3.0-rc.6-python313.txt cohort-release-v3.3.0-rc.6.json; do
+  'https://api.github.com/repos/foolishimp/specification_methodology/releases/tags/specification_methodology%2Fv3.3.0-rc.7'
+for asset in stdo_toolchain-3.3.0rc7-py3-none-any.whl stdo-v3.3.0-rc.7-manifest.json stdo-manager-runtime-v3.3.0-rc.7-macos-arm64-cp313.zip stdo-manager-constraints-v3.3.0-rc.7-python313.txt stdo-purpose-context-v3.3.0-rc.7.zip stdo-skills-v3.3.0-rc.7.zip cohort-release-v3.3.0-rc.7.json; do
   curl --fail --location --output "$STDO_DOWNLOAD_DIR/$asset" "$STDO_ASSETS/$asset"
 done
 python3.13 - "$STDO_DOWNLOAD_DIR" <<'PYVERIFY'
@@ -430,12 +424,13 @@ from pathlib import Path
 import hashlib, json, sys
 root = Path(sys.argv[1])
 release = json.loads((root / 'release.json').read_bytes())
-if release.get('tag_name') != 'specification_methodology/v3.3.0-rc.6' or release.get('draft') is not False or release.get('prerelease') is not False:
+if release.get('tag_name') != 'specification_methodology/v3.3.0-rc.7' or release.get('draft') is not False or release.get('prerelease') is not False:
     raise SystemExit('wrong fixed RC release or publication status')
-names = {'stdo_toolchain-3.3.0rc6-py3-none-any.whl', 'stdo-v3.3.0-rc.6-manifest.json',
-         'stdo-manager-runtime-v3.3.0-rc.6-macos-arm64-cp313.zip',
-         'stdo-manager-constraints-v3.3.0-rc.6-python313.txt',
-         'cohort-release-v3.3.0-rc.6.json'}
+names = {'stdo_toolchain-3.3.0rc7-py3-none-any.whl', 'stdo-v3.3.0-rc.7-manifest.json',
+         'stdo-manager-runtime-v3.3.0-rc.7-macos-arm64-cp313.zip',
+         'stdo-manager-constraints-v3.3.0-rc.7-python313.txt',
+         'stdo-purpose-context-v3.3.0-rc.7.zip', 'stdo-skills-v3.3.0-rc.7.zip',
+         'cohort-release-v3.3.0-rc.7.json'}
 assets = release.get('assets', [])
 if len(assets) != len(names) or {a['name'] for a in assets} != names:
     raise SystemExit('release asset population differs')
@@ -445,27 +440,36 @@ for asset in assets:
         raise SystemExit('release asset checksum mismatch: ' + asset['name'])
 PYVERIFY
 test ! -e "$STDO_MANAGER_ENV" && test ! -L "$STDO_MANAGER_ENV"
-python3.13 -m zipfile -e "$STDO_DOWNLOAD_DIR/stdo-manager-runtime-v3.3.0-rc.6-macos-arm64-cp313.zip" "$STDO_DOWNLOAD_DIR/runtime"
+test ! -e "$STDO_PRODUCTS_ROOT" && test ! -L "$STDO_PRODUCTS_ROOT"
+python3.13 -m zipfile -e "$STDO_DOWNLOAD_DIR/stdo-manager-runtime-v3.3.0-rc.7-macos-arm64-cp313.zip" "$STDO_DOWNLOAD_DIR/runtime"
 python3.13 -m venv "$STDO_MANAGER_ENV"
 "$STDO_MANAGER_ENV/bin/python" -m pip install --no-index --find-links "$STDO_DOWNLOAD_DIR/runtime/wheels" --require-hashes --no-deps -r "$STDO_DOWNLOAD_DIR/runtime/requirements-macos-arm64-cp313.txt"
 "$STDO_MANAGER_ENV/bin/python" -m pip check
 stdo() { "$STDO_MANAGER_ENV/bin/stdo" --store "$STDO_STORE_ROOT" "$@"; }
 stdo --version
-STDO_MANIFEST="$(python3.13 -c 'import hashlib,sys; print(hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest())' "$STDO_DOWNLOAD_DIR/stdo-v3.3.0-rc.6-manifest.json")"
+STDO_MANIFEST="$(python3.13 -c 'import hashlib,sys; print(hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest())' "$STDO_DOWNLOAD_DIR/stdo-v3.3.0-rc.7-manifest.json")"
 stdo install "$STDO_CUT" --repository https://github.com/foolishimp/specification_methodology.git --manifest-sha256 "$STDO_MANIFEST"
 stdo verify "$STDO_CUT" --manifest-sha256 "$STDO_MANIFEST"
+python3.13 -m zipfile -e "$STDO_DOWNLOAD_DIR/stdo-purpose-context-v3.3.0-rc.7.zip" "$STDO_PRODUCTS_ROOT"
+python3.13 -m zipfile -e "$STDO_DOWNLOAD_DIR/stdo-skills-v3.3.0-rc.7.zip" "$STDO_PRODUCTS_ROOT"
 ```
 
 A failed download, checksum, dependency installation or exact-cut verification
 stops this sequence. The fixed-tag GitHub release API supplies exact asset
-SHA-256 and size over verified HTTPS. The cohort record declares the cut's
-Product membership, the identity of each shipped asset, and the companion
-Products it does not ship.
+SHA-256 and size over verified HTTPS. The cohort record declares the complete
+Product membership and dependency graph. Its inventories and the public
+manifests in the extracted Product directories bind the exact selected bytes;
+follow the Skills installation guide before host installation.
 
-With no Product archive, this sequence installs no host binding. Use the
-native skills as [Use The Selected Native Skills](#use-the-selected-native-skills)
-states. No Graphify or Lean setup is needed. Installation does not adopt
-this method or default for an existing Product.
+Each archive holds one Product directory, `purpose_context/` or
+`stdo_skills/`, and the two extract side by side. Keep this extracted source
+at its selected durable location. Read
+`$STDO_PRODUCTS_ROOT/stdo_skills/scripts/INSTALLATION.md` and
+`$STDO_PRODUCTS_ROOT/stdo_skills/GETTING_STARTED.md`, then follow the independent
+[host binding setup](#install-current-host-bindings) with the actual native
+method, manager/store and Purpose Context public pin. No Graphify or Lean
+setup is needed for context use. Installation does not adopt this method or
+default for an existing Product.
 
 Resolve and copy the Product Definition and Project Reference-Frame Basis
 templates from that same installed cut:
@@ -871,14 +875,13 @@ and [reading guide](../../../standards/documentation/README.md) route this
 exact native method, default and independent Product setup. Resolve the page:
 
 ```sh
-stdo resolve stdo://releases/v3.3.0-rc.6/standards/documentation/index.html
+stdo resolve stdo://releases/v3.3.0-rc.7/standards/documentation/index.html
 ```
 
 For optional visual documentation, the visual option of an independently
 selected Skills distribution supplies the `stdo-project` route only where that
 distribution binds the selected cut, as
-[Install Current Host Bindings](#install-current-host-bindings) states. This
-candidate ships none, and the 3.1.0 distribution binds native 3.1.0.
+[Install Current Host Bindings](#install-current-host-bindings) states.
 Use each visual Product's exact native binding, source inventory and declared
 coverage. A generated view is explanatory and cannot replace the method owners.
 

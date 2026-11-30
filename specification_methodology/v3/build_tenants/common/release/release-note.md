@@ -1,8 +1,8 @@
-# STDO 3.3.0-rc.6
+# STDO 3.3.0-rc.7
 
 This candidate cut belongs to public line **STDO 3.3.0**. Its immutable tag is
-`specification_methodology/v3.3.0-rc.6`; the logical cut is
-`stdo://releases/v3.3.0-rc.6/`. Its exact native predecessor is the immutable
+`specification_methodology/v3.3.0-rc.7`; the logical cut is
+`stdo://releases/v3.3.0-rc.7/`. Its exact native predecessor is the immutable
 cut `specification_methodology/v3.1.0-rc.3` (commit
 `b2e21ad0a2bab04e59afd5246b990da992417047`), which the version-line selector
 `specification_methodology/v3.1.0` names. Earlier releases remain immutable.
@@ -45,8 +45,8 @@ each with what its section decides. Its generated
 [frame index](../standards/README.md#frame-index) lists each declaration
 with its task, the size of its read-first set, its total size, the bytes to
 adopt it alone and its qualification standing, and states what adopting
-`candidate-evaluate` adds to `ticket-build` and the reverse. Every
-declaration is marked "not qualified in this form".
+`candidate-evaluate` adds to `ticket-build` and the reverse. The index
+states each declaration's qualification standing.
 
 ## How an actor reads the method, since 3.1.0
 
@@ -150,16 +150,15 @@ carry over to its declaration.
 - `references/COORDINATED_HANDOFF.md` states, with no version name, that a
   loaded skill cannot amend the method its Product selects.
 - `references/GETTING_STARTED.md` describes frames as declarations. Its New
-  Project bootstrap installs the assets listed under Distribution, and its
-  template copy writes owner-writable copies. Its host-binding section says
-  that this candidate ships no Skills or Purpose Context distribution, that
-  the native skills load by file or as a Claude plugin, and that a Codex
-  binding needs a Skills distribution that binds this cut. Its context
-  section says that no index binds the native source of this cut, so an
-  actor decides from the owning sections. Its visual route says that the
+  Project bootstrap installs the assets listed under Distribution, extracting
+  the Purpose Context and STDO Skills archives side by side where 3.1.0
+  extracted one archive of five Products, and its template copy writes
+  owner-writable copies. Its host-binding section asks for a Skills
+  distribution that binds the selected cut. Its context section selects the
+  `sdlc-workflow/1` entry that binds the native source of the selected cut,
+  where 3.1.0 named its own cut. Its visual route says that the
   `stdo-project` route comes from a Skills distribution only where that
-  distribution binds the selected cut; this candidate ships none, and the
-  3.1.0 distribution binds native 3.1.0.
+  distribution binds the selected cut.
 
 Two requirements of this method's source project change. SDLC-08 requires
 each shipped frame to be a declaration with the parts of the minimal frame
@@ -197,39 +196,25 @@ names the block's source and digest.
 
 - `standards/documentation/README.md` is retitled "Read and use STDO 3.3",
   so its heading anchor changes from `read-and-use-stdo-31` to
-  `read-and-use-stdo-33`. It says that this candidate packages neither
-  Purpose Context nor STDO Skills, that the cohort record lists both as not
-  shipped, that no index binds this cut's native source, and that
-  Representation Tools, STDO Representation and Axiom Indexer stay
+  `read-and-use-stdo-33`. It links the Purpose Context and STDO Skills
+  archives of this release where 3.1.0 linked one Product archive, and it
+  says that Representation Tools, STDO Representation and Axiom Indexer stay
   separately available from the 3.1.0 release. Its visual route carries the
   same qualification as the guide's.
 - `standards/documentation/index.html` replaces its table of six Products
   with a table of what this release ships, and says that the release
-  distributes the native manifest, the manager assets and the cohort
-  record.
-
-## Since 3.3.0-rc.5
-
-- `stdo bootstrap` writes the block of the basis the Product pins. In
-  3.3.0-rc.5 it wrote one fixed block, that candidate's 3.3 block, into
-  every Product, so a Product still on 3.1.0 received the 3.3 entry rule
-  before adopting 3.3.
-- Item 4 of the setup templates, the README common parts, the skills
-  `stdo-help` and `stdo-work` and Getting Started keep the named-frame entry
-  unless the procedure governing the work requires the declared entrypoint.
-  In 3.3.0-rc.5 they stated the named-frame entry without that exception,
-  which SPEC_METHOD §4 Procedures requires when bootstrapping a project or
-  repricing a requirement surface.
+  distributes the native manifest, the manager assets, one archive for each
+  companion Product and the cohort record.
 
 ## Size
 
 Markdown words of the cut's payload, counted with
 `find <root> -type f -name '*.md' -print0 | LC_ALL=C sort -z | xargs -0 cat | LC_ALL=C wc -w`:
 
-| Tree | 3.1.0, `b2e21ad0a` | 3.3.0-rc.6 |
+| Tree | 3.1.0, `b2e21ad0a` | 3.3.0-rc.7 |
 |---|---|---|
-| whole payload | 456,324 words, 77 files | 297,837 words, 79 files |
-| `standards/` | 438,528 words, 65 files | 277,711 words, 67 files |
+| whole payload | 456,324 words, 77 files | 297,656 words, 79 files |
+| `standards/` | 438,528 words, 65 files | 277,677 words, 67 files |
 | `standards/frames/` | 173,168 words, 13 frames | 8,995 words, 15 frames |
 
 ## Distribution
@@ -237,21 +222,21 @@ Markdown words of the cut's payload, counted with
 The cut holds the standards, templates, default guidance, frame
 declarations, the [reading page](../standards/documentation/index.html) and
 the workflow plugin `plugins/spec` with its five skills. The release ships
-five assets: the native manifest `stdo-v3.3.0-rc.6-manifest.json`, the
-manager wheel `stdo_toolchain-3.3.0rc6-py3-none-any.whl`, its constraints
-`stdo-manager-constraints-v3.3.0-rc.6-python313.txt`, its offline runtime
-`stdo-manager-runtime-v3.3.0-rc.6-macos-arm64-cp313.zip`, and the cohort
-record `cohort-release-v3.3.0-rc.6.json`. The manager behaves as in 3.1.0
-under its own version, 3.3.0rc6, except that `stdo bootstrap` writes the
+seven assets: the native manifest `stdo-v3.3.0-rc.7-manifest.json`, the
+manager wheel `stdo_toolchain-3.3.0rc7-py3-none-any.whl`, its constraints
+`stdo-manager-constraints-v3.3.0-rc.7-python313.txt`, its offline runtime
+`stdo-manager-runtime-v3.3.0-rc.7-macos-arm64-cp313.zip`, the Purpose Context
+archive `stdo-purpose-context-v3.3.0-rc.7.zip`, the STDO Skills archive
+`stdo-skills-v3.3.0-rc.7.zip`, and the cohort record
+`cohort-release-v3.3.0-rc.7.json`. The manager behaves as in 3.1.0
+under its own version, 3.3.0rc7, except that `stdo bootstrap` writes the
 block of the verified basis the Product pins; its third-party wheels and
 constraints are those of 3.1.0.
 
-No Product archive ships. No Purpose Context index binds this cut's native
-source, so no Purpose Context distribution is packaged for it, and the
-Skills package needs a Purpose Context distribution of the same cut. The
-cohort record lists both companions as not shipped. Representation Tools,
-STDO Representation and Axiom Indexer stay separately available from the
-3.1.0 release. The method's construction basis remains STDO 3.0.4. Follow
+Purpose Context and STDO Skills ship with this cut, each in its own archive,
+where 3.1.0 shipped one archive of five Products; the cohort record binds
+each to this cut. Representation Tools, STDO Representation and Axiom
+Indexer stay separately available from the 3.1.0 release. The method's construction basis remains STDO 3.0.4. Follow
 [Getting Started](../plugins/spec/references/GETTING_STARTED.md#new-project)
 for the installation.
 
