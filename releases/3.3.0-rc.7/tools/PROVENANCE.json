@@ -3,13 +3,20 @@
   "version": "3.3.0-rc.7",
   "predecessor_source": "2593fe288cdc24241189c090e126b17b36e93a8c",
   "predecessor_tools": "releases/3.3.0-rc.6/tools; ref_transaction.py, public_readback.py and test_ref_transaction.py from releases/3.1.0-rc.3/tools",
-  "relation": "The 3.3.0-rc.6 tools with the version set to 3.3.0-rc.7, the profile rc-native-manager-companions-v1 that ships Purpose Context and STDO Skills, a cohort tool whose final mode checks every planned ref in the repository that holds it, a tool that derives the expected public asset list, and the 3.1.0-rc.3 ref publication and public readback tools carried for three Products. No historical gate is activated.",
+  "relation": "The 3.3.0-rc.6 tools with the version set to 3.3.0-rc.7, the profile rc-native-manager-companions-v1 that ships Purpose Context and STDO Skills, a cohort tool whose final mode checks every planned ref in the repository that holds it, a tool that derives the expected public asset list, and the 3.1.0-rc.3 ref publication and public readback tools carried for three Products. No historical gate is activated. T-008 package B8 adds a deterministic companion archive tool and the qualification record tool whose record ref_transaction.py prepare reads, and makes prepare refuse cleanly.",
   "tools": [
     {
       "path": "cohort_record.py",
       "sha256": "397d0913c6fb5ede108e6b080dcccdc120bf0b69135404eb4323a7ae9ed349d5",
       "predecessor": "3.3.0-rc.6/tools/cohort_record.py",
       "predecessor_sha256": "1d89f4530678013eee7802637e5b0bf0bc44ae553e2e02c4c35651271722b5c6",
+      "byte_equal": false
+    },
+    {
+      "path": "companion_archive.py",
+      "sha256": "3d167379f921bae34d4abe75ca9cb29cdee33195edde9a1cad3c92a214733124",
+      "predecessor": null,
+      "predecessor_sha256": null,
       "byte_equal": false
     },
     {
@@ -41,8 +48,15 @@
       "byte_equal": false
     },
     {
+      "path": "qualification_record.py",
+      "sha256": "7d8889f743fdfc4861e9525fc4f5e70e519a537e68b5eb9460d0c202335240dc",
+      "predecessor": null,
+      "predecessor_sha256": null,
+      "byte_equal": false
+    },
+    {
       "path": "ref_transaction.py",
-      "sha256": "85dc1fdbcb85514c4f9f518b3371c2b30be64d1372ce5bbdf20203726abed69c",
+      "sha256": "593c53ea58219260bc9f579732886b660c575f0b5a6b0fbbf68de2d61411b3ff",
       "predecessor": "3.1.0-rc.3/tools/ref_transaction.py",
       "predecessor_sha256": "ec6773476dd2bef54882279685b5d66346fabab0d90556de701b3875fb2cbf39",
       "byte_equal": false
@@ -62,6 +76,13 @@
       "byte_equal": false
     },
     {
+      "path": "test_companion_archive.py",
+      "sha256": "7e5d86db5326f1879f97c5a06bd8d5dcb33cfeef071d945dd67da3da8c26942c",
+      "predecessor": null,
+      "predecessor_sha256": null,
+      "byte_equal": false
+    },
+    {
       "path": "test_expected_assets.py",
       "sha256": "89f0fecde09c107b088b58c3d15fe09b49a373ce2d5836a703d2b4a455d588fc",
       "predecessor": null,
@@ -76,15 +97,22 @@
       "byte_equal": false
     },
     {
+      "path": "test_qualification_record.py",
+      "sha256": "c1d318817c93cfaac32c99bb699be4a5d18a79a719d608dd7a2953ce2f2c94bd",
+      "predecessor": null,
+      "predecessor_sha256": null,
+      "byte_equal": false
+    },
+    {
       "path": "test_ref_transaction.py",
-      "sha256": "81d16ab7239c03eea36fbd0fb0f96b5c62d2a2d8e217248c9755315e71de9357",
+      "sha256": "935e0d7b014a34a060b88ac75f85bbb3ce35989378ed8b22b3bc64ecbcbb5c94",
       "predecessor": "3.1.0-rc.3/tools/test_ref_transaction.py",
       "predecessor_sha256": "8b3753bb735ee8ad64db76074c64d476b6464b2786503e7d2d6c64960a4c2ae9",
       "byte_equal": false
     }
   ],
   "not_carried": [
-    "product_bundle.py: the 3.1.0 packager of one archive of five Products; each companion is packaged on the exact installed cut by its own package (T-008 B8)"
+    "product_bundle.py: the 3.1.0 packager of one archive of five Products; each companion is packaged on the exact installed cut by its own packager and archived alone by companion_archive.py (T-008 B8)"
   ],
   "changes": [
     "native_cut.py: version 3.3.0-rc.7, profile rc-native-manager-companions-v1, and the tag message scope naming the companion archives and cohort record as bound separately.",
@@ -93,8 +121,10 @@
     "cohort_record.py: three Products; draft records an unpackaged companion archive as pending, final requires it and binds it by digest with every member under its Product directory; dependency edges with the selected provider; every ref of a Product targets that Product's planned commit and the carrier refs/heads/main targets the plan's carrier; final requires --repository and refuses a planned object that does not exist there, a tag ref whose object is not an annotated tag of its own name, a branch ref whose object is not a commit, an object that does not peel to the planned commit, and a local ref that does not resolve to the planned object. The --companions input of rc.6 is removed.",
     "test_cohort_record.py: 26 tests, the 19 of 3.3.0-rc.6 run against a temporary Git repository with an isolated configuration, and 7 more for repository objects and peel, the final mode without --repository, companion ref targets, the carrier, and companion archives.",
     "expected_assets.py and test_expected_assets.py are new: EXPECTED_ASSETS.json is derived from the asset files, never written by hand; 4 tests.",
-    "ref_transaction.py: carried from 3.1.0-rc.3 for the three selected Products on the new line 3.3.0 with 13 refs; the predecessor protected is each Product's 3.1.0-rc.3 cut tag and peel; a selector or branch of the new line must be absent or name a lower RC of the line; the plan records the carrier. test_ref_transaction.py is a unittest over a disposable Git remote, 2 tests, and checks its plan with the final-mode ref checks, the commit roles and the companion rows of cohort_record.py.",
+    "ref_transaction.py: carried from 3.1.0-rc.3 for the three selected Products on the new line 3.3.0 with 13 refs; the predecessor protected is each Product's 3.1.0-rc.3 cut tag and peel; a selector or branch of the new line must be absent or name a lower RC of the line; the plan records the carrier. test_ref_transaction.py is a unittest over a disposable Git remote, 3 tests, and checks its plan with the final-mode ref checks, the commit roles and the companion rows of cohort_record.py. B8: prepare checks the qualification record before any ref changes: its kind, the status qualified-for-declared-prepublication-claims, the native, carrier and remote main commits, the subjects, non-empty unchanged qualified files, a present and unchanged remote main and the carrier's descent from it; every refusal exits 2 with one JSON line and no traceback. The third test covers each refusal before mutation, and the fixture's passing record is written by qualification_record.py.",
     "public_readback.py: carried from 3.1.0-rc.3 for tag specification_methodology/v3.3.0-rc.7; it reads the final expected-asset list, refuses a draft list, and takes an injectable opener; test_public_readback.py is new, 5 tests, no network.",
+    "companion_archive.py and test_companion_archive.py are new (B8): one companion's archive from its packaged distribution, refused unless the files are exactly its own inventory (PUBLIC_MANIFEST.json or INVENTORY.json) with the listed digests for this release and native manifest; sorted members under the archive root, fixed timestamp, mode 0644, DEFLATE level 9; 3 tests.",
+    "qualification_record.py and test_qualification_record.py are new (B8): the owner of the prepublication qualification record (RELEASE section 7 step 5). It binds the native commit (the local cut tag's peel), the carrier and the remote main it descends from, the scope, dispositions and evidence files by digest. Without a decision record the status is identity-and-operation-checks-passed-not-qualified; the passing status is written only from a decision record that states it, names its decider and binds exactly the evidence, dispositions and subjects. 4 tests; both consumers judge its records.",
     "Package, member and ref checks supply identity evidence, not semantic assessment."
   ]
 }

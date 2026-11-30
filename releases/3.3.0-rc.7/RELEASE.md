@@ -82,6 +82,23 @@ commits of the last fetched `origin/main`, so the fetched `origin/main`
   Product's planned commit, and a local ref that does not resolve to the
   planned object. Every ref of a Product targets that Product's commit; the
   carrier `refs/heads/main` targets the plan's carrier. 26 tests.
+- `tools/companion_archive.py`: writes one companion's archive from the
+  distribution its own packager wrote, only when the files are exactly the
+  distribution's inventory (Purpose Context's `PUBLIC_MANIFEST.json`, STDO
+  Skills' `INVENTORY.json`) with the listed digests for this release and
+  native manifest; members sorted under the archive root with a fixed
+  timestamp, mode and compression, so equal distributions give equal bytes.
+  3 tests.
+- `tools/qualification_record.py`: writes the prepublication qualification
+  record (RELEASE §7 step 5) that `ref_transaction.py prepare` and
+  `cohort_record.py final` read. It binds the native commit, as the peel of
+  the local cut tag; the carrier, commit B; the remote `main` the operator
+  read, which the carrier must descend from; and the scope, dispositions
+  and evidence files by digest. It decides nothing: without a decision
+  record the status is `identity-and-operation-checks-passed-not-qualified`,
+  and it writes `qualified-for-declared-prepublication-claims` only from a
+  decision record that states that status, names its decider and binds
+  exactly the evidence, the dispositions and the subjects. 4 tests.
 - `tools/expected_assets.py`: derives `EXPECTED_ASSETS.json` from the asset
   files; `final` requires every asset and a final cohort record that binds
   the same bytes. Nothing in the list is written by hand. 4 tests.
@@ -92,9 +109,14 @@ commits of the last fetched `origin/main`, so the fetched `origin/main`
   the new line that names no lower RC, or a remote `main` that the carrier
   does not descend from; `check` re-runs every local and remote check;
   `publish` pushes all 13 refs in one `git push --atomic` with a lease per
-  ref and reads them back. Carried from 3.1.0-rc.3. Its test runs against a
-  disposable Git remote, and the plan it writes passes the final-mode ref
-  checks of `cohort_record.py`.
+  ref and reads them back. Before any ref changes, `prepare` refuses a
+  qualification record that is not passing, lacks or differs in a subject,
+  names no qualified file or a changed one, or names a remote `main` that is
+  absent, has moved or is not an ancestor of the carrier. A refusal exits 2
+  with one JSON line and no traceback. Carried from 3.1.0-rc.3. Its 3 tests
+  run against a disposable Git remote; the fixture's record is written by
+  `qualification_record.py`, and the plan passes the final-mode ref checks
+  of `cohort_record.py`.
 - `tools/public_readback.py`: RELEASE §3 step 9; reads the public release
   back and requires the final expected-asset list byte for byte and
   GitHub's metadata to agree. Carried from 3.1.0-rc.3; 5 tests with a fake

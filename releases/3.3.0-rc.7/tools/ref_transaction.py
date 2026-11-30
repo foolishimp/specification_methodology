@@ -9,10 +9,15 @@ RC and release branches are absent remotely or name a lower RC of the same line,
 predecessor refs are each Product's immutable 3.1.0-rc.3 cut tag and its peel; the plan records the
 carrier commit for the cohort record.
 
-  prepare  reads the remote refs (git ls-remote origin), refuses when any Product already has an RC of
+  prepare  reads the remote refs (git ls-remote origin) and the qualification record that
+           qualification_record.py writes; refuses when that record is not of its kind, its status is not
+           qualified-for-declared-prepublication-claims, it lacks the native, carrier or remote main commit,
+           its subjects differ from --native and --carrier, it names no qualified file or one has changed,
+           the remote main is absent or differs from the record's, or the carrier does not descend from it;
+           refuses when any Product already has an RC of
            this line at this ordinal or higher, when a predecessor cut tag is missing or peels elsewhere,
-           when a selector or branch of the new line names anything but a lower RC of the line, or when
-           the remote main is not an ancestor of the carrier; then creates locally, in one update-ref
+           or when a selector or branch of the new line names anything but a lower RC of the line; every
+           refusal comes before any local ref changes. It then creates locally, in one update-ref
            transaction, every child cut tag and selector (annotated), and every RC and release branch,
            and writes the plan. The native cut tag already exists locally (native_cut.py) and is verified.
   check    re-runs the local and remote checks over the written plan: every annotated tag object and
@@ -22,7 +27,8 @@ carrier commit for the cohort record.
            (absence for every immutable tag); there is no sequential fallback. It then reads the remote
            back and refuses on any ref, peel or protected predecessor that differs.
 
-The commit role native-A targets the native commit; source-B targets the carrier commit B.
+The commit role native-A targets the native commit; source-B targets the carrier commit B. A refusal prints
+one JSON line {"status": "refused", ...} to stderr and exits 2; it prints no traceback.
 """
 import argparse
 import hashlib
@@ -30,12 +36,15 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import sys
 
 VERSION = '3.3.0-rc.7'
 LINE = '3.3.0'
 ORDINAL = 7
 PREDECESSOR = '3.1.0-rc.3'
 CARRIER = 'refs/heads/main'
+QUALIFICATION_KIND = 'stdo.prepublication-qualified-subjects/1'
+PASSED = 'qualified-for-declared-prepublication-claims'
 
 
 def git(root, *args):
@@ -155,18 +164,44 @@ def check(root, plan, remote, namespaces):
             raise ValueError('Changed qualification input: ' + item['path'])
 
 
+def qualified_subjects(root, qualification, args, remote):
+    """Refuse, before any ref is created, a qualification record that does not pass the carrier it names over
+    the remote main it names, with every qualified file unchanged (record: tools/qualification_record.py)."""
+    if not isinstance(qualification, dict) or qualification.get('kind') != QUALIFICATION_KIND:
+        raise ValueError('Qualification record is not of kind ' + QUALIFICATION_KIND)
+    if qualification.get('status') != PASSED:
+        raise ValueError(f'Incomplete qualification: status {qualification.get("status")!r}, not {PASSED!r}')
+    for field in ['native', 'carrier', 'expected_remote_main']:
+        if not re.fullmatch(r'[0-9a-f]{40}', str(qualification.get(field))):
+            raise ValueError(f'Qualification record names no {field} commit')
+    if qualification['carrier'] != args.carrier or qualification['native'] != args.native:
+        raise ValueError('Qualification subjects differ')
+    files = qualification.get('qualified_files')
+    if not isinstance(files, list) or not files:
+        raise ValueError('Qualification record names no qualified files')
+    for item in files:
+        path = Path(str(item.get('path'))) if isinstance(item, dict) else None
+        if path is None or not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != item.get('sha256'):
+            raise ValueError('Changed qualification input: ' + str(item))
+    if CARRIER not in remote:
+        raise ValueError('Remote main absent')
+    if remote[CARRIER] != qualification['expected_remote_main']:
+        raise ValueError('Remote main changed')
+    ancestor = subprocess.run(['git', '-C', str(root), 'merge-base', '--is-ancestor', remote[CARRIER], args.carrier],
+                              capture_output=True)
+    if ancestor.returncode != 0:
+        raise ValueError('Carrier does not descend from the remote main')
+
+
 def prepare(root, args, remote):
     inputs = json.loads((root / f'releases/{VERSION}/COHORT_INPUTS.json').read_text())
     namespaces = names(inputs)
+    if inputs['version'] != VERSION:
+        raise ValueError('Wrong selection')
+    if not (args.carrier and args.native and args.qualification):
+        raise ValueError('prepare needs --carrier, --native and --qualification')
     qualification = json.loads(args.qualification.read_text())
-    if inputs['version'] != VERSION or qualification['status'] != 'qualified-for-declared-prepublication-claims':
-        raise ValueError('Wrong selection or incomplete qualification')
-    if qualification['carrier'] != args.carrier or qualification['native'] != args.native:
-        raise ValueError('Qualification subjects differ')
-    if remote.get(CARRIER) != qualification['expected_remote_main']:
-        raise ValueError('Remote main changed')
-    subprocess.run(['git', '-C', str(root), 'merge-base', '--is-ancestor', remote[CARRIER], args.carrier],
-                   check=True)
+    qualified_subjects(root, qualification, args, remote)
     no_published_successor(remote, namespaces)
     for namespace in namespaces:
         line_state(remote, namespace)
@@ -225,11 +260,20 @@ def main(argv=None):
     parser.add_argument('--qualification', type=Path)
     parser.add_argument('--result', type=Path, required=True)
     args = parser.parse_args(argv)
+    try:
+        run(args)
+    except (ValueError, KeyError, TypeError, OSError, subprocess.CalledProcessError) as error:
+        reason = str(error) if not isinstance(error, KeyError) else 'Missing field ' + str(error)
+        print(json.dumps({'status': 'refused', 'mode': args.mode, 'reason': reason}), file=sys.stderr)
+        raise SystemExit(2)
+
+
+def run(args):
     root = args.root
+    if args.mode == 'prepare' and args.plan.exists():
+        raise FileExistsError(f'Plan exists: {args.plan}')
     remote = remote_refs(root)
     if args.mode == 'prepare':
-        if args.plan.exists():
-            raise FileExistsError(args.plan)
         namespaces = prepare(root, args, remote)
     else:
         namespaces = names(json.loads((root / f'releases/{VERSION}/COHORT_INPUTS.json').read_text()))

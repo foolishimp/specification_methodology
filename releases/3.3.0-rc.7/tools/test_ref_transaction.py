@@ -2,7 +2,11 @@
 """Exercise the 3.3.0-rc.7 ref transaction against a disposable real Git remote.
 
 Refusals before any ref mutation: a published RC of this line at this ordinal or higher, a missing
-predecessor cut, a selector of the new line that names no lower RC. Then prepare and check the complete
+predecessor cut, a selector of the new line that names no lower RC; and a qualification record that does not
+pass: another status (the record qualification_record.py writes without a decision included), a missing
+subject, other subjects, no or changed qualified files, a changed or absent remote main, a carrier that does
+not descend from it, malformed JSON. Each refusal exits 2 without a traceback. The fixture's passing record is
+written by qualification_record.py from a fixture owner decision and passes cohort_record.py's evidence check. Then prepare and check the complete
 13-ref set; refuse an incomplete graph, drift of qualified evidence, remote drift (no partial publication)
 and an atomic server rejection (remote unchanged); publish atomically and read back every ref, peel and
 protected predecessor. The written plan passes the final-mode ref checks of cohort_record.py against the
@@ -97,12 +101,31 @@ class Transaction(unittest.TestCase):
         self.evidence = self.base / 'evidence.txt'
         self.evidence.write_text('qualified fixture only\n')
         self.qualification = self.base / 'qualification.json'
-        self.qualification.write_text(json.dumps({
-            'status': 'qualified-for-declared-prepublication-claims', 'carrier': self.carrier,
-            'native': self.native, 'expected_remote_main': self.old,
-            'qualified_files': [{'path': str(self.evidence),
-                                 'sha256': hashlib.sha256(self.evidence.read_bytes()).hexdigest()}]}))
+        self.write_record(self.qualification)
+        self.passing = self.qualification.read_bytes()
         self.plan = self.base / 'plan.json'
+
+    def write_record(self, out, decided=True):
+        """The qualification record as qualification_record.py writes it, from a fixture owner decision."""
+        scope, dispositions = self.base / 'scope.md', self.base / 'dispositions.json'
+        scope.write_text('fixture scope\n')
+        dispositions.write_text(json.dumps({'kind': 'stdo.successor-dispositions/1', 'claims': []}))
+        argv = [sys.executable, '-I', '-B', str(HERE / 'qualification_record.py'), '--repository', str(self.repo),
+                '--native', self.native, '--carrier', self.carrier, '--expected-remote-main', self.old,
+                '--scope-record', str(scope), '--dispositions', str(dispositions), '--evidence', str(self.evidence),
+                '--out', str(out)]
+        if decided:
+            decision = self.base / 'decision.json'
+            decision.write_text(json.dumps({
+                'kind': 'stdo.prepublication-qualification-decision/1',
+                'status': 'qualified-for-declared-prepublication-claims', 'decided_by': 'fixture owner',
+                'native': self.native, 'carrier': self.carrier, 'expected_remote_main': self.old,
+                'evidence_sha256': [hashlib.sha256(self.evidence.read_bytes()).hexdigest()],
+                'dispositions_sha256': hashlib.sha256(dispositions.read_bytes()).hexdigest()}))
+            argv += ['--decision', str(decision)]
+        proc = subprocess.run(argv, env=self.env, capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        return json.loads(out.read_text())
 
     def refused_before_mutation(self, mode='prepare'):
         local = self.git('for-each-ref')
@@ -187,6 +210,56 @@ class Transaction(unittest.TestCase):
             self.assertEqual(after[row['destination']], row['object'])
         for ref, obj in plan['protected_predecessor_refs'].items():
             self.assertEqual(after[ref], obj)
+
+    def test_prepare_refuses_a_record_that_does_not_pass_cleanly_and_before_mutation(self):
+        self.build_fixture()
+        record = json.loads(self.passing)
+        side = self.git('commit-tree', self.git('rev-parse', self.old + '^{tree}'), '-p', self.old, '-m', 'side')
+        variants = [
+            ('Incomplete qualification', dict(record, status='identity-and-operation-checks-passed-not-qualified')),
+            ('names no carrier commit', {k: v for k, v in record.items() if k != 'carrier'}),
+            ('names no expected_remote_main commit', dict(record, expected_remote_main=None)),
+            ('not of kind', {k: v for k, v in record.items() if k != 'kind'}),
+            ('Qualification subjects differ', dict(record, carrier=self.native)),
+            ('names no qualified files', dict(record, qualified_files=[])),
+            ('Remote main changed', dict(record, expected_remote_main=side)),
+        ]
+        for reason, value in variants:
+            with self.subTest(reason=reason):
+                self.qualification.write_text(json.dumps(value))
+                proc = self.refused_before_mutation()
+                self.assertEqual(proc.returncode, 2)
+                self.assertIn(reason, proc.stderr)
+                self.assertNotIn('Traceback', proc.stderr)
+                self.assertFalse(self.plan.exists())
+        not_decided = self.write_record(self.base / 'not-decided.json', decided=False)
+        self.assertEqual(not_decided['status'], 'identity-and-operation-checks-passed-not-qualified')
+        self.assertEqual((not_decided['carrier'], not_decided['expected_remote_main']), (self.carrier, self.old))
+        self.qualification.write_text(json.dumps(not_decided))
+        self.assertIn('Incomplete qualification', self.refused_before_mutation().stderr)
+        self.qualification.write_bytes(self.passing)
+        self.evidence.write_text('changed fixture\n')
+        proc = self.refused_before_mutation()
+        self.assertIn('Changed qualification input', proc.stderr)
+        self.assertNotIn('Traceback', proc.stderr)
+        self.evidence.write_text('qualified fixture only\n')
+        self.qualification.write_text('{not json')
+        self.assertNotIn('Traceback', self.refused_before_mutation().stderr)
+        self.qualification.write_bytes(self.passing)
+        self.git('push', '-q', 'origin', side + ':refs/heads/main')
+        self.qualification.write_text(json.dumps(dict(record, expected_remote_main=side)))
+        proc = self.refused_before_mutation()
+        self.assertIn('Carrier does not descend from the remote main', proc.stderr)
+        self.remote_git('update-ref', '-d', 'refs/heads/main')
+        proc = self.refused_before_mutation()
+        self.assertIn('Remote main absent', proc.stderr)
+        self.assertNotIn('Traceback', proc.stderr)
+        self.remote_git('update-ref', 'refs/heads/main', self.old)
+        self.qualification.write_bytes(self.passing)
+        proc = self.cli('prepare')
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        dispositions = (self.base / 'dispositions.json').read_bytes()
+        cr.check_qualified_evidence(record, dispositions)
 
     def test_line_state_admits_absence_or_a_lower_rc(self):
         remote = {}
