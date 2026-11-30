@@ -1,4 +1,25 @@
-# STDO 3.1
+# STDO 3.2
+
+STDO 3.2 is one release of two parts: the STDO standards, and STDO Builder, a
+framework that builds a product to its specification under those standards.
+Exact cut: **3.2.1**. Release 3.2.0 was reviewed in full and the verdict was no:
+do not use it on real work.
+
+Download `stdo-3.2.1.tar.gz` from the
+[3.2.1 release](https://github.com/foolishimp/specification_methodology/releases/tag/stdo%2Fv3.2.1),
+unpack it, run `sh stdo-3.2.1/install.sh <folder>` and put `<folder>/bin` on your
+PATH. Then start with `builder/GETTING_STARTED.md` in the unpacked folder.
+
+Builder's source is in [builder/](builder/README.md): its intent, product
+definition, requirements, design, tests and code.
+
+The standards in 3.2.1 are release 3.1.0-rc.3, the exact cut of the public 3.1.0
+line. The rest of this page describes the 3.1 standards and their companion
+Products. The [release note](releases/3.2.1/RELEASE.md) says what 3.2.1 repairs
+and what it does not. [The history](history.html) says how STDO came to 3.2.0
+and is not yet brought up to this release.
+
+## The standards: STDO 3.1
 
 STDO supplies rules for the software development lifecycle. Version 3.1 brings
 Purpose Context, default QA and causal triage, and ticket-based context continuity
@@ -19,6 +40,7 @@ provides the native manifest, manager, companion Products and cohort inventory.
 | [STDO Skills](stdo_skills/README.md) | Codex/Claude adapters that consume Purpose Context and preserve native workflow ownership |
 | [Representation Tools](a_c/README.md) | Source-linked visual generation and exploration; stable namespace remains `a_c` |
 | [STDO Representation](stdo_representation/README.md) | Visual documentation of selected STDO sources with declared coverage and residuals |
+| [STDO Builder](builder/README.md) | New in 3.2: builds a product to its specification under the standards, by governed LLM agent sessions |
 | [Axiom Indexer](axiom_indexer/README.md) | Retained conversion, validation and visual projection |
 
 The [SDLC default](specification_methodology/v3/build_tenants/common/standards/SDLC_DEFAULTS.md)
