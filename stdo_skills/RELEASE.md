@@ -26,9 +26,10 @@ every public component member, then writes fresh workspace bindings and an exact
 receipt. Codex receives the native five core workflows; Claude also receives
 native refresh. Both consume the canonical Purpose Context Product. Visual
 documentation is explicitly selected and has no Lean or context prerequisite.
-The visual Product is not a member of this release's cohort; the package's
-dependency declaration pins its public manifest, so `--visual-root` accepts only
-that exact, separately acquired tree.
+The visual Product is not a member of this release's cohort. Its pinned tree is
+the `a_c/` directory of `stdo-products-v3.1.0-rc.3.zip` in the STDO 3.1.0
+release; the package's dependency declaration pins that tree's public manifest,
+so `--visual-root` accepts only that exact tree.
 
 The release runtime uses `stdo-skills/` under the selected host root and a
 `stdo-skills.receipt.json`. Development mode retains `stdo-skills-dev/` and its

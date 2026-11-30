@@ -61,7 +61,9 @@ Inspect the selected components and destination roots. The installer validates
 the package, method manager/store, complete native plugin, interpreter and
 Purpose Context before writing. It refuses collisions with existing owned roots.
 To include optional visual documentation, add `--visual-root /absolute/selected/a_c`
-to both plan and install. That separately pinned component adds `stdo-project`;
+to both plan and install. The visual Product is not in this release; its pinned
+tree is the `a_c/` directory of `stdo-products-v3.1.0-rc.3.zip` in the STDO 3.1.0
+release. That separately pinned component adds `stdo-project`;
 its extraction prerequisites belong to Representation Tools. No Lean is required.
 
 ## Install and verify
@@ -119,7 +121,8 @@ For a full runtime recheck, use:
 Installation verifies a binding. It does not adopt the SDLC default, replace
 the target constitution, prove semantic coverage or demonstrate automatic host
 pickup. The release package requires its actual native method to match the
-consumer's verified Product basis. Both new indexes bind that exact native cut.
+consumer's verified Product basis. Both new indexes bind that exact native cut; both are unassessed, and a delivery
+reports `covered: false` until an applicable external assessment binds it.
 The retained development SDLC entry remains a separate explicit source selection.
 For development mode, use `stdo-skills-dev/CONFIG.json` for the runtime check.
 

@@ -10,7 +10,9 @@ source grounds changed are re-entered against the released text; W11
 distinguishes Product end state from current Goals epics, and W35's selector
 includes successor `product_acceptance`, so the predecessor-disposition
 obligation required at qualification and release also applies there. These constraints do not solve a task or prove
-admission, repair, independent assessment, acceptance or release.
+admission, repair, independent assessment, acceptance or release. The entry is
+unassessed: a delivery reports `covered: false` until an applicable external
+assessment binds its exact index, corpus and query.
 
 This release-target entry binds exact native `stdo://releases/v3.3.0-rc.7/`
 and the actual manifest digest returned by its pinned catalog entry. Verify that

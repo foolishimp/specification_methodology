@@ -24,6 +24,9 @@ the current work record and its linked evidence.
 | Work and ticket continuity, bounded context, QA, causal triage/re-entry, repair, boundary decisions and evidence reuse | `stdo-3.3.0-rc.7-sdlc-workflow-v1`; 40 rules over 12 owners from the exact selected native cut | [SDLC workflow](skills/stdo-context/references/sdlc-workflow.md) |
 | Pure/local Python 3.12 refactoring under adopted DESIGN_MODULE, including conditional ODD/UX law | `stdo-3.3.0-rc.7-python-pure-refactor-v2`; 113 rules over 16 owners from exact STDO 3.3.0-rc.7 | [Python refactoring](skills/stdo-context/references/python-pure-refactor.md) |
 
+Both entries are unassessed: a delivery reports `covered: false` until an
+applicable external assessment binds its exact index, corpus and query.
+
 Bind the actual selected source, choose the matching purpose, supply observed
 query facts, then select, consume and check the complete received context. Read
 the deciding source whenever context is missing, uncertain or insufficient.

@@ -6,8 +6,10 @@ as its construction basis. The release target is exact native
 its release-target indexes are generated. A version label cannot select bytes.
 
 The release contains separate `stdo-3.3.0-rc.7-python-pure-refactor-v2` and
-`stdo-3.3.0-rc.7-sdlc-workflow-v1` entries. Read their exact method URI/digest,
-source membership/order, purpose and family from the pinned catalog. The native
+`stdo-3.3.0-rc.7-sdlc-workflow-v1` entries. Both are unassessed: a delivery
+reports `covered: false` until an applicable external assessment binds its exact
+index, corpus and query. Read their exact method URI/digest, source
+membership/order, purpose and family from the pinned catalog. The native
 method is installed and verified by its manager; the catalog independently
 checks the actual manifest and selected source bytes at binding and reuse.
 
