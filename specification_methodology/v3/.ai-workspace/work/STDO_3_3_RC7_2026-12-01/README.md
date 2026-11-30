@@ -99,9 +99,10 @@ the conditions, is in `qualification/` (see its `README.md`).
 
 Package B9 repaired what the rerun found in the payload, at `a0e797295`
 and `080f71138`, and built the source privately again in `rc.7-pre4/`,
-which is not rc.7 either. It is meant to become rc.7 unchanged if a
-review passes it. The earlier pre-builds and their qualification directories are unchanged. The
-repairs were made after the runs, and no cold actor has used them.
+which is not rc.7 either. Review B10 found it not ready to cut, so its
+identities do not carry to rc.7. The earlier pre-builds and their
+qualification directories are unchanged. The repairs were made after the
+runs, and no cold actor has used them.
 
 - F2: the read-first Fit line of the README common parts now records the
   comparison before the read on the durable result and evidence surface
@@ -218,8 +219,8 @@ Not run:
 1. Review B10 checks every change since review B5 on the fourth
    pre-build. No frame qualification is written: all 15 frames keep "not
    qualified in this form".
-2. Merge `main` into the branch. The carrier must descend from the remote
-   `main`.
+2. Merge the fetched `origin/main` (`42ccfa230`), never local `main`,
+   into the branch. The carrier must descend from the remote `main`.
 3. Freeze and check the source, then construct the native cut, the manager
    and the two installs. Run every group above into this directory.
    Record the whole manager suite in its own group, `manager-suite`, as

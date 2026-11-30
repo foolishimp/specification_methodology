@@ -64,8 +64,8 @@ every asset from outside them, as an external final binding. The 3.1.0
 transaction carried `refs/heads/main` as the carrier at commit B and the
 optional RC and release branches; this cohort follows it. The carrier must
 descend from the remote `main`: at the rc.6 freeze the branch lacked 8
-commits of the last fetched `origin/main`, so `main` is merged into the
-branch before commit B.
+commits of the last fetched `origin/main`, so the fetched `origin/main`
+(`42ccfa230`), never local `main`, is merged into the branch before commit B.
 
 ## Tools
 
