@@ -60,8 +60,8 @@ export const NOT_GIVEN = 2
 
 /** The method release set-up names where the user names none: the release this build was tested on. */
 export const RELEASE: Release = {
-  uri: "stdo://releases/v3.1.0-rc.3/",
-  manifest: "2b3a7391dfb731219e64240199fe2e1b2736b9d5a44d030602fe7f07dd6c7a9a"
+  uri: "stdo://releases/v3.3.0-rc.6/",
+  manifest: "2d6c9aa040b6f18d6467dd71f700d50f7d56d049cf57e42442da9a2a5b4cf756"
 }
 
 export interface Options {
