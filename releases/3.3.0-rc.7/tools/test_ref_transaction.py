@@ -142,6 +142,18 @@ class Transaction(unittest.TestCase):
                   'tag_object': self.git('rev-parse', 'refs/tags/specification_methodology/v3.3.0-rc.7')}
         cr.check_plan(plan, native, True)
         cr.check_plan_objects(plan, self.repo)
+        self.assertEqual([cr.plan_commit_role(plan, native, n) for n in NAMES], ['native-A', 'source-B', 'source-B'])
+        assets = self.base / 'assets'
+        assets.mkdir()
+        selection = {'products': [{'namespace': 'specification_methodology', 'root': ROOTS[NAMES[0]]}] + [
+            {'namespace': n, 'root': ROOTS[n], 'commit_role': 'source-B', 'asset': f'{n}.zip',
+             'archive_root': ROOTS[n] + '/'} for n in NAMES[1:]]}
+        for n in NAMES[1:]:
+            subprocess.run(['git', '-C', str(self.repo), 'archive', '--format=zip', '--prefix=' + ROOTS[n] + '/',
+                            '-o', str(assets / f'{n}.zip'), f'{self.carrier}:{ROOTS[n]}'], env=self.env, check=True)
+        rows = cr.companion_rows(selection, assets, plan, native, True)
+        self.assertEqual([(r['namespace'], r['commit'], r['commit_role'], r['distribution']['members'])
+                          for r in rows], [(n, self.carrier, 'source-B', 2) for n in NAMES[1:]])  # directory entry and README.md
 
         saved_plan = self.plan.read_bytes()
         bad = json.loads(saved_plan)

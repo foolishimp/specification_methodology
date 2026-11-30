@@ -77,7 +77,7 @@
     },
     {
       "path": "test_ref_transaction.py",
-      "sha256": "60ded9ef6542c93cfec61510f89bd580cf6e12feafea6fbee8a93b901680b17f",
+      "sha256": "81d16ab7239c03eea36fbd0fb0f96b5c62d2a2d8e217248c9755315e71de9357",
       "predecessor": "3.1.0-rc.3/tools/test_ref_transaction.py",
       "predecessor_sha256": "8b3753bb735ee8ad64db76074c64d476b6464b2786503e7d2d6c64960a4c2ae9",
       "byte_equal": false
@@ -93,7 +93,7 @@
     "cohort_record.py: three Products; draft records an unpackaged companion archive as pending, final requires it and binds it by digest with every member under its Product directory; dependency edges with the selected provider; every ref of a Product targets that Product's planned commit and the carrier refs/heads/main targets the plan's carrier; final requires --repository and refuses a planned object that does not exist there, a tag ref whose object is not an annotated tag of its own name, a branch ref whose object is not a commit, an object that does not peel to the planned commit, and a local ref that does not resolve to the planned object. The --companions input of rc.6 is removed.",
     "test_cohort_record.py: 26 tests, the 19 of 3.3.0-rc.6 run against a temporary Git repository with an isolated configuration, and 7 more for repository objects and peel, the final mode without --repository, companion ref targets, the carrier, and companion archives.",
     "expected_assets.py and test_expected_assets.py are new: EXPECTED_ASSETS.json is derived from the asset files, never written by hand; 4 tests.",
-    "ref_transaction.py: carried from 3.1.0-rc.3 for the three selected Products on the new line 3.3.0 with 13 refs; the predecessor protected is each Product's 3.1.0-rc.3 cut tag and peel; a selector or branch of the new line must be absent or name a lower RC of the line; the plan records the carrier. test_ref_transaction.py is a unittest over a disposable Git remote, 2 tests, and checks its plan with the final-mode ref checks of cohort_record.py.",
+    "ref_transaction.py: carried from 3.1.0-rc.3 for the three selected Products on the new line 3.3.0 with 13 refs; the predecessor protected is each Product's 3.1.0-rc.3 cut tag and peel; a selector or branch of the new line must be absent or name a lower RC of the line; the plan records the carrier. test_ref_transaction.py is a unittest over a disposable Git remote, 2 tests, and checks its plan with the final-mode ref checks, the commit roles and the companion rows of cohort_record.py.",
     "public_readback.py: carried from 3.1.0-rc.3 for tag specification_methodology/v3.3.0-rc.7; it reads the final expected-asset list, refuses a draft list, and takes an injectable opener; test_public_readback.py is new, 5 tests, no network.",
     "Package, member and ref checks supply identity evidence, not semantic assessment."
   ]
