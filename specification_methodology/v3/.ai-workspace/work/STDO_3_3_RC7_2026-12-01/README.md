@@ -52,6 +52,11 @@ nothing about another Product's index.
 - `run.py`: rc.6's command runner.
 - `OPEN_FOR_OWNER.md`.
 
+Unlike rc.6's directory, this one holds no `ASSETS.json`, `INSTALLS.json`,
+qualification, cohort draft or command records of the build. Those belong
+to the cut and are written here from its own frozen source. The pre-build's
+equivalents are in `rc.7-pre/`.
+
 ## Pre-build checks
 
 Records are under `rc.7-pre/records/`, one `COMMANDS.json` per group.
@@ -71,10 +76,23 @@ Records are under `rc.7-pre/records/`, one `COMMANDS.json` per group.
 - `cases` (6), `bootstrap` (28), `measures` (9): rc.6's checks. The one
   refusal is the intended wrong-digest refusal. The three bootstrap
   comparisons and the frame words and bytes are byte-equal to rc.6's.
+- `cohort`: `cohort_record.py draft` on the real assets with stand-in plan
+  and qualification inputs (`rc.7-pre/cohort-draft/`). It reports 3
+  Products, both companions pending, 4 assets bound, 88 dispositions and
+  3 dependency edges. Its asset rows equal the rows that
+  `expected_assets.py draft` derives (`rc.7-pre/EXPECTED_ASSETS.draft.json`).
+- `tools`: the four tool test files at `63a17960c` (26, 4, 5 and 2 tests
+  pass). The ref transaction test passes the plan it writes through the
+  cohort tool's final-mode ref checks, commit roles and companion rows.
 
-Not run: rc.6's `index` group, which is the Purpose Context index work of
-package B8. Also not run: the final-mode dry run, which the 26 cohort tool
-tests and the ref transaction test cover against real repositories.
+Not run:
+
+- rc.6's `index` group, which is the Purpose Context index work of package
+  B8.
+- rc.6's `final-mode` dry-run group. The cohort tool tests and the ref
+  transaction test cover the final mode against real Git repositories.
+- The 2 suite tests that need v2.4.3-rc.3 in the default store.
+- rc.6's control that ran those 2 tests at the rc.5 head.
 
 ## Steps left for the cut
 
@@ -85,6 +103,9 @@ tests and the ref transaction test cover against real repositories.
    `main`.
 3. Freeze and check the source, then construct the native cut, the manager
    and the two installs. Run every group above into this directory.
+   Record the whole manager suite in its own group, `manager-suite`, as
+   rc.6 did. `write_qualification.py` admits no failure inside
+   `manager-tests`, and the pre-build recorded the suite there.
 4. Re-derive the dispositions. Rewrite the judgments of D35 and of the
    three B7 frames' prior-qualification claims, because those judgments
    cite "not qualified in this form".
