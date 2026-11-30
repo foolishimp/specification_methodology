@@ -16,9 +16,9 @@ Where the packet names no product scope, the actor returns that missing input be
 
 ## Evaluation Family
 
-For an actor entering this method on a task not yet specified: which exact basis and which one product definition govern the next step; which smallest lawful carrier holds the work once it enters execution; whether an admitted contract activates the step; and which owning sections decide the task and any resumption.
+For an actor entering this method on a task not yet specified: which exact basis and which one product definition govern the next step; which smallest lawful carrier holds the work once it enters execution; whether an admitted contract activates entry; and which owning sections decide the task and any resumption.
 
-Result: the exact basis and the one applicable product definition bound for the next step, or the refusal that stops entry; the carrier that holds the work; whether the step is activated under an admitted contract, or `admission_refused` with its cause; and the owning sections to acquire for the task and any resumption ([PRODUCT_DEFINITION §2 Required definition relations](../PRODUCT_DEFINITION.md#2-required-definition-relations); [PRODUCT_DEFINITION §9 Recursive discovery and explicit composition](../PRODUCT_DEFINITION.md#9-recursive-discovery-and-explicit-composition); [TICKETS, Carrier selection](../TICKETS.md#carrier-selection); [ACTIVATION, Admission](../ACTIVATION.md#admission); [ACTIVATION, Acquisition](../ACTIVATION.md#acquisition)).
+Result: the exact basis and the one applicable product definition bound for the next step, or the refusal that stops entry; the carrier that holds the work; whether entry is activated under an admitted contract, or `admission_refused` with its cause; and the owning sections to acquire for the task and any resumption ([PRODUCT_DEFINITION §2 Required definition relations](../PRODUCT_DEFINITION.md#2-required-definition-relations); [PRODUCT_DEFINITION §9 Recursive discovery and explicit composition](../PRODUCT_DEFINITION.md#9-recursive-discovery-and-explicit-composition); [TICKETS, Carrier selection](../TICKETS.md#carrier-selection); [ACTIVATION, Admission](../ACTIVATION.md#admission); [ACTIVATION, Acquisition](../ACTIVATION.md#acquisition)).
 
 [Common lines](../README.md#evaluation-family).
 
@@ -71,7 +71,7 @@ Read first: the orientation above and the [common parts](../README.md#common-par
 
 - Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 9732 bytes).
 - When entry resumes work, acquire current material state and reconcile uncertain effects before a repetition or dependent action; the disposable actor account cannot override current evidence ([ACTIVATION §5 Work state and restart](../ACTIVATION.md#5-work-state-and-restart); 19042 bytes).
-- Before relying on a retained result, check its exact applicability and invalidators; a new session alone invalidates nothing and reuse does not supply a required independent judgment ([ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse); 5189 bytes).
+- Before relying on a retained result, check its exact applicability and invalidators; a new session alone invalidates nothing and reuse does not supply a required independent judgment ([ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse); 5208 bytes).
 - Preserve reusable judgments and original owner rulings with their owning work through the existing named result and evidence surface under the applicable effect grant ([TICKETS, Recorded judgment and owner-ruling continuity](../TICKETS.md#recorded-judgment-and-owner-ruling-continuity); 5763 bytes).
 
 [Common lines](../README.md#invariants).
@@ -86,7 +86,7 @@ Read first: the orientation above and the [common parts](../README.md#common-par
 
 ## Capability Envelope
 
-Bytes: routes 267747; read first 0; bound outside the routes 29994.
+Bytes: routes 268656; read first 0; bound outside the routes 30013.
 
 [Common lines](../README.md#capability-envelope).
 

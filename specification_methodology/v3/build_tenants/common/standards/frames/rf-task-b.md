@@ -35,7 +35,7 @@ Routes, in bytes:
 9. [REFERENCE_FRAME §6 Frames in conjunction](../REFERENCE_FRAME.md#6-frames-in-conjunction): 2228.
 10. [REFERENCE_FRAME §8 Workspace coverage](../REFERENCE_FRAME.md#8-workspace-coverage): 8216.
 11. [REFERENCE_FRAME §10 Discovery and revision](../REFERENCE_FRAME.md#10-discovery-and-revision): 4805.
-12. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5189.
+12. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5208.
 13. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39786; family-table rows 2, 9, 10, 11, 12 and 13 of 18.
 14. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3419, within route 13.
 15. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6918.
@@ -71,7 +71,7 @@ Coverage is evaluated against Coverage(W, G, B, E, S, T), and a change to any ma
 
 ## Capability Envelope
 
-Bytes: routes 193617; read first 16440; bound outside the routes 41695.
+Bytes: routes 194545; read first 16440; bound outside the routes 41695.
 
 [Common lines](../README.md#capability-envelope).
 

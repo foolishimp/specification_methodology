@@ -339,7 +339,8 @@ to make a dispatch work without the existing authority for those effects.
 
 Use the bundled [read_basis.py](../scripts/read_basis.py) with the exact manager,
 store and definition already selected by the control intake. It calls the
-existing manager's read-only `status --verify` and `resolve`, checks manifest
+existing manager's read-only `status --definition <exact-definition> --verify`
+and `resolve`, checks manifest
 and member digests, and returns identities plus only requested source sections.
 It performs no discovery, admission, access-policy decision or dispatch.
 

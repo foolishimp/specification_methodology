@@ -204,8 +204,10 @@ Protocol: where method qualification applies
 frozen by identity before material reference exposure; elsewhere it is
 stabilised by an immutable identity or an equivalent exact-subject relation
 sufficient for the claimed assessment. The assessor records its
-expectations from the governing source before opening the candidate; it
-reads the subject at that identity or relation, never a mutable working
+expectations from the governing source on the durable result and evidence
+surface of its admitted contract
+([ACTIVATION §1 Admission](ACTIVATION.md#admission)) before opening the
+candidate; it reads the subject at that identity or relation, never a mutable working
 tree; it makes no repair; it does not assess its
 own authorship. Reusing the constructor's judgment does not satisfy
 independence; shared mechanical evidence may be reused, judgment may not

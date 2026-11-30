@@ -743,14 +743,20 @@ the actor's envelope B:
    in the unit the capacity is declared in (bytes or tokens) and over the
    boundary that the selected execution binding states for it (§6), and is
    compared with that capacity. The measurement, the capacity and the
-   outcome of the comparison are recorded before the read. A fit holds
-   only for the measured boundary: context outside it is recorded as not
-   measured, and no fit claim covers it. The fit claim for a measured
+   outcome of the comparison are recorded before the read, on the durable
+   result and evidence surface the admitted contract names
+   ([§1 Admission](#admission)). Output read to locate material, such as
+   a heading listing or a search result, counts toward the measured
+   boundary at the bytes returned, unless that boundary excludes it. A fit
+   holds only for the measured boundary: context outside it is recorded as
+   not measured, and no fit claim covers it. The fit claim for a measured
    boundary and the step's fit judgment are distinct: the judgment is
    established from the recorded complete active inputs, or from a
    supported upper bound that includes any host-supplied context; where
    neither exists it is `indeterminate`, unless a counterexample, such as
-   a measured excess, establishes `falsified`. A correct task result keeps
+   a measured excess, establishes `falsified`. A result that states a fit
+   claim for a measured boundary states the step's fit judgment beside
+   it. A correct task result keeps
    its own bounded standing and does not satisfy a missing fit judgment
    (P0, P5). The measurement applies wherever B declares a
    context capacity, whatever question the step governs, because without
@@ -823,6 +829,11 @@ basis is acquired: where that basis has no derived surface for the task,
 its exact owner sections are used, and a candidate source, a version-line
 selector or another basis is no substitute for it
 ([FOUNDATIONS §2 Product lineage objects](FOUNDATIONS.md#product-lineage-objects)).
+An owning section runs from its heading to the next heading at its own
+level or shallower, or to the end of its member; a line inside a fenced
+code block is never a heading, so a `#` line in an example does not end
+the section. The `spec` plugin's `scripts/read_basis.py read --heading`
+returns one section of a verified basis by this rule.
 The actor reads the selected material and the actual subject, and follows
 the material source and coupled-obligation references the task needs
 (step 2; [RF-003](REFERENCE_FRAME.md#rf-003-material-sufficiency));
@@ -837,7 +848,10 @@ naming what is missing: where no available frame declares what the
 evaluation needs, `out_of_frame`; where the basis the step requires is
 absent, or cannot be verified as the exact basis named, the basis cannot
 support the step, and the outcome is `admission_refused(basis)` at
-admission or `activation_refusal(basis)` at activation. Coupled material that does not fit is handled under
+admission or `activation_refusal(basis)` at activation. Where the named
+basis fails verification, the actor may read the members installed under
+its URI only to word that refusal; they do not become the basis and decide
+nothing else. Coupled material that does not fit is handled under
 step 3 (P0, P6, P3).
 
 ### Frame activation
@@ -1769,13 +1783,13 @@ whether a result it touches stays valid is this section's.
 
 ### Transition evidence
 
-A reviewable transition identifies the exact candidate, the affected
-relations, the changed realisation paths, the authority paths added or
-removed, the retained and open seams, the focused proof, any required
-integration proof, the explicit non-changes, and, where an assessor was
-activated, the assessor's recommended disposition, with the decision
-owner's disposition beside it once one is made (§3). Consumers
-choose the representation. Transition evidence is a read
+A reviewable transition identifies the exact candidate and its authors,
+adopted contributions included (EVALUATION §3), the affected relations,
+the changed realisation paths, the authority paths added or removed, the
+retained and open seams, the focused proof, any required integration
+proof, the explicit non-changes, and any assessor's recommended
+disposition, with the decision owner's beside it once one is made (§3).
+Consumers choose the representation. Transition evidence is a read
 model; it does not become specification, design or admission authority
 (P6, P4b).
 

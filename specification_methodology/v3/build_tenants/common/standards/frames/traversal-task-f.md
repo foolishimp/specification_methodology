@@ -44,7 +44,7 @@ Routes, in bytes:
 18. [TRAVERSAL_OCCURRENCE, Foundation to law](../TRAVERSAL_OCCURRENCE.md#foundation-to-law): 13392; family-table rows 1, 2, 4, 5, 6, 7, 8 and 9 of 9.
 19. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3569.
 20. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970.
-21. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5189.
+21. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5208.
 22. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
 
 Read first: routes 8, 9 and 15; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15353 bytes). Acquire the rest when material.
@@ -74,7 +74,7 @@ Occurrence identity binds only facts available before the occurrence is admitted
 
 ## Capability Envelope
 
-Bytes: routes 203803; read first 9272; bound outside the routes 41695.
+Bytes: routes 204731; read first 9272; bound outside the routes 41695.
 
 [Common lines](../README.md#capability-envelope).
 

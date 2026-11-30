@@ -28,14 +28,14 @@ The owning sections for assessment, review results, recording before return, sto
 Routes, in bytes, each with what it decides:
 
 1. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970; which material is evidence, and which defines meaning.
-2. [EVALUATION §3 Independent assessment](../EVALUATION.md#3-independent-assessment): 4472; whether the assessment is independent, and the protocol it follows.
+2. [EVALUATION §3 Independent assessment](../EVALUATION.md#3-independent-assessment): 4594; whether the assessment is independent, and the protocol it follows.
 3. [EVALUATION §4 Review results](../EVALUATION.md#4-review-results): 5138; what the review must return.
 4. [REFERENCE_FRAME, RF-007 Semantic, evidence and verdict separation](../REFERENCE_FRAME.md#rf-007-semantic-evidence-and-verdict-separation): 514; whether the result keeps meaning, evidence and verdict apart.
 5. [REFERENCE_FRAME, Minimal evaluation result](../REFERENCE_FRAME.md#minimal-evaluation-result): 686; which fields the result fills.
 6. [SDLC_DEFAULTS, Recording before return](../SDLC_DEFAULTS.md#recording-before-return): 718; who records the result before return, and where.
 7. [SDLC_DEFAULTS, Verification and stopping](../SDLC_DEFAULTS.md#verification-and-stopping): 2722; when the review stops.
 8. [ACTIVATION, Disposition](../ACTIVATION.md#disposition): 2291; which disposition the review may recommend, and who decides.
-9. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5189; whether a prior result still holds.
+9. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5208; whether a prior result still holds.
 10. [EXECUTIVE_BASELINE, Selected 1–5 severity convention](../EXECUTIVE_BASELINE.md#selected-15-severity-convention): 2148; which severity a finding takes.
 11. [FOUNDATIONS, Parallel derivation and mutual assurance](../FOUNDATIONS.md#parallel-derivation-and-mutual-assurance): 3281; what provenance the expected answer and the run each need.
 12. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39786; how a result is refined, and what it establishes.
@@ -67,7 +67,7 @@ Read first: routes 1, 2, 3, 4, 5, 6 and 13; once, on first adopting any shipped 
 
 ## Evidence
 
-- Expected answer: recorded from the governing source before the candidate is opened; the candidate is read at its identity, never a mutable working tree or the constructor's summary ([EVALUATION §3](../EVALUATION.md#3-independent-assessment)).
+- Expected answer: recorded from the governing source on the durable surface the packet names, before the candidate is opened; the candidate is read at its identity, never a mutable working tree or the constructor's summary ([EVALUATION §3](../EVALUATION.md#3-independent-assessment)).
 - Retained results: shared mechanical evidence may be reused; judgment, the constructor's included, may not ([ACTIVATION §7](../ACTIVATION.md#7-closed-result-and-reuse)).
 - Severity: the assessor grades consequence on the Product's scale; priority, boundary effect and disposition stay the decision owner's ([EVALUATION, Result and triage projection](../EVALUATION.md#result-and-triage-projection); [EXECUTIVE_BASELINE, Selected 1–5 severity convention](../EXECUTIVE_BASELINE.md#selected-15-severity-convention) where selected).
 
@@ -75,7 +75,7 @@ Read first: routes 1, 2, 3, 4, 5, 6 and 13; once, on first adopting any shipped 
 
 ## Capability Envelope
 
-Bytes: routes 112939; read first 17917; bound outside the routes 38414.
+Bytes: routes 113989; read first 18039; bound outside the routes 38414.
 
 Independence: the assessor is not the candidate's author; a fresh context establishes none, and two activations of one model family are not independent for a semantic judgment unless the governing basis says so ([EVALUATION §3](../EVALUATION.md#3-independent-assessment)).
 

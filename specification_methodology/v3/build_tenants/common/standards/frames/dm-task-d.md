@@ -46,7 +46,7 @@ Routes, in bytes:
 17. [SPEC_METHOD, Foundation to law: change management and ambiguity](../SPEC_METHOD.md#foundation-to-law-change-management-and-ambiguity): 18734; family-table rows 1, 3 and 5 of 10.
 18. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3569.
 19. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970.
-20. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5189.
+20. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5208.
 21. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
 22. [EVALUATION §4 Review results](../EVALUATION.md#4-review-results): 5138.
 
@@ -78,7 +78,7 @@ Read first: routes 2, 3, 9, 10 and 14; once, on first adopting any shipped frame
 
 ## Capability Envelope
 
-Bytes: routes 227845; read first 14808; bound outside the routes 41695.
+Bytes: routes 228773; read first 14808; bound outside the routes 41695.
 
 [Common lines](../README.md#capability-envelope).
 

@@ -32,7 +32,7 @@ Routes, in bytes, each with what it decides:
 3. [TICKETS, Evaluation criteria and non-closure conditions](../TICKETS.md#evaluation-criteria-and-non-closure-conditions): 1185; which criteria count, and what still counts as failure.
 4. [TICKETS, Test case authority](../TICKETS.md#test-case-authority): 2368; what a test may expect.
 5. [ACTIVATION, Construction availability](../ACTIVATION.md#construction-availability): 2888; which availability value the work result returns.
-6. [ACTIVATION, Transition evidence](../ACTIVATION.md#transition-evidence): 1132, within route 21; what the transition evidence must identify.
+6. [ACTIVATION, Transition evidence](../ACTIVATION.md#transition-evidence): 1151, within route 21; what the transition evidence must identify.
 7. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3419, within route 23; which core value each criterion takes, and how it is recorded.
 8. [EXECUTIVE_BASELINE, Work result](../EXECUTIVE_BASELINE.md#work-result): 3234; what the work result reports for each value.
 9. [TICKETS, Status](../TICKETS.md#status): 994; what a ticket status proves.
@@ -47,8 +47,8 @@ Routes, in bytes, each with what it decides:
 18. [ACTIVATION, Roles and delegation](../ACTIVATION.md#roles-and-delegation): 4425; which role the actor holds, and when it may record a result without review.
 19. [ACTIVATION §5 Work state and restart](../ACTIVATION.md#5-work-state-and-restart): 19042; how interrupted work resumes.
 20. [ACTIVATION, The workspace and an actor's account](../ACTIVATION.md#the-workspace-and-an-actors-account): 3577, within route 19; whether a retained summary still holds.
-21. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5189; whether a prior result still holds.
-22. [EVALUATION §3 Independent assessment](../EVALUATION.md#3-independent-assessment): 4472; whether an assessment counts as independent.
+21. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5208; whether a prior result still holds.
+22. [EVALUATION §3 Independent assessment](../EVALUATION.md#3-independent-assessment): 4594; whether an assessment counts as independent.
 23. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39786; how a result is refined, and what it establishes.
 24. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3569; which authority each decision needs, and what creates none.
 25. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970; what counts as evidence.
@@ -85,7 +85,7 @@ Read first: routes 1, 2, 3, 4, 5, 6, 7, 8, 9 and 10; once, on first adopting any
 
 ## Capability Envelope
 
-Bytes: routes 158648; read first 19227; bound outside the routes 31963.
+Bytes: routes 159698; read first 19246; bound outside the routes 31963.
 
 Independence: none claimed; where the boundary requires it, the work result goes to an evaluation independent of its author ([TICKETS UP-007](../TICKETS.md#execution-and-verification-authority-separation-up-007)).
 

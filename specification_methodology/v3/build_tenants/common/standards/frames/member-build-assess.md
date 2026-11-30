@@ -29,7 +29,7 @@ Routes, in bytes:
 3. [FOUNDATIONS, Foundation to law](../FOUNDATIONS.md#foundation-to-law): 10559.
 4. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39786; family-table row 8 of 18.
 5. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3419, within route 4.
-6. [EVALUATION §3 Independent assessment](../EVALUATION.md#3-independent-assessment): 4472.
+6. [EVALUATION §3 Independent assessment](../EVALUATION.md#3-independent-assessment): 4594.
 7. [EVALUATION §4 Review results](../EVALUATION.md#4-review-results): 5138.
 8. [RELEASE §9 Successor baseline conservation (STDO-UP-015)](../RELEASE.md#9-successor-baseline-conservation-stdo-up-015): 7670.
 9. [CONFORMANCE §5 Discriminator coverage](../CONFORMANCE.md#5-discriminator-coverage): 41311.
@@ -37,7 +37,7 @@ Routes, in bytes:
 11. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 20121; family-table rows 5, 6 and 13 of 13.
 12. [RELEASE, Foundation to law: release and successor conservation](../RELEASE.md#foundation-to-law-release-and-successor-conservation): 22398; family-table rows 11 and 12 of 12.
 13. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970.
-14. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5189.
+14. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5208.
 15. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
 
 Read first: routes 2, 3 and 5; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15353 bytes). Acquire the rest when material.
@@ -66,7 +66,7 @@ Read first: routes 2, 3 and 5; once, on first adopting any shipped frame, the [c
 
 ## Capability Envelope
 
-Bytes: routes 236583; read first 17071; bound outside the routes 42851.
+Bytes: routes 237633; read first 17071; bound outside the routes 42851.
 
 Independence: where the member's assessment must be independent, its author's self-review is construction output and cannot stand in for it ([EVALUATION §3](../EVALUATION.md#3-independent-assessment)).
 

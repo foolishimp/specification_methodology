@@ -37,8 +37,8 @@ Routes, in bytes:
 10. [EXECUTIVE_BASELINE §17 Actor binding and independence](../EXECUTIVE_BASELINE.md#17-actor-binding-and-independence): 1343.
 11. [ACTIVATION, Construction availability](../ACTIVATION.md#construction-availability): 2888.
 12. [ACTIVATION, Disposition](../ACTIVATION.md#disposition): 2291.
-13. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5189.
-14. [EVALUATION §3 Independent assessment](../EVALUATION.md#3-independent-assessment): 4472.
+13. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5208.
+14. [EVALUATION §3 Independent assessment](../EVALUATION.md#3-independent-assessment): 4594.
 15. [EVALUATION §4 Review results](../EVALUATION.md#4-review-results): 5138.
 16. [ASSURANCE §10 Testing evidence composition](../ASSURANCE.md#10-testing-evidence-composition): 1707.
 17. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39786; family-table rows 2, 7, 9, 10, 11, 12 and 13 of 18.
@@ -81,7 +81,7 @@ Read first: routes 3, 4, 6, 9 and 12; once, on first adopting any shipped frame,
 
 ## Capability Envelope
 
-Bytes: routes 269960; read first 17695; bound outside the routes 41695.
+Bytes: routes 271010; read first 17695; bound outside the routes 41695.
 
 [Common lines](../README.md#capability-envelope).
 

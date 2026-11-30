@@ -40,7 +40,7 @@ Routes, in bytes:
 13. [TICKETS, Foundation to law: work carriers](../TICKETS.md#foundation-to-law-work-carriers): 21491; family-table rows 2, 8 and 9 of 11.
 14. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3569.
 15. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970.
-16. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5189.
+16. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5208.
 17. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
 
 Read first: routes 1, 2, 3 and 5; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15353 bytes). Acquire the rest when material.
@@ -70,7 +70,7 @@ Read first: routes 1, 2, 3 and 5; once, on first adopting any shipped frame, the
 
 ## Capability Envelope
 
-Bytes: routes 218811; read first 17336; bound outside the routes 41695.
+Bytes: routes 219739; read first 17336; bound outside the routes 41695.
 
 [Common lines](../README.md#capability-envelope).
 

@@ -29,7 +29,7 @@ Routes, in bytes:
 2. [SPEC_METHOD §5 Ambiguity governance and lifecycle](../SPEC_METHOD.md#5-ambiguity-governance-and-lifecycle): 3982.
 3. [FOUNDATIONS §2 Ontology](../FOUNDATIONS.md#2-ontology): 22874.
 4. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970.
-5. [EVALUATION §3 Independent assessment](../EVALUATION.md#3-independent-assessment): 4472.
+5. [EVALUATION §3 Independent assessment](../EVALUATION.md#3-independent-assessment): 4594.
 6. [AXIOMATIC_CALCULUS, AC-018 Structural and semantic separation](../AXIOMATIC_CALCULUS.md#ac-018-structural-and-semantic-separation): 556.
 7. [AXIOMATIC_CALCULUS, AC-019 Valid model](../AXIOMATIC_CALCULUS.md#ac-019-valid-model): 904.
 8. [ACTIVATION, Effects](../ACTIVATION.md#effects): 3588.
@@ -41,7 +41,7 @@ Routes, in bytes:
 14. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 20121; family-table rows 5 and 6 of 13.
 15. [SPEC_METHOD, Foundation to law: chain, outcome and build-tenant binding](../SPEC_METHOD.md#foundation-to-law-chain-outcome-and-build-tenant-binding): 20531; family-table rows 11, 12 and 13 of 13.
 16. [SPEC_METHOD, Foundation to law: change management and ambiguity](../SPEC_METHOD.md#foundation-to-law-change-management-and-ambiguity): 18734; family-table rows 3, 5 and 7 of 10.
-17. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5189.
+17. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5208.
 18. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
 
 Read first: routes 1, 4 and 10; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15353 bytes). Acquire the rest when material.
@@ -69,7 +69,7 @@ Read first: routes 1, 4 and 10; once, on first adopting any shipped frame, the [
 
 ## Capability Envelope
 
-Bytes: routes 258974; read first 18646; bound outside the routes 41695.
+Bytes: routes 260024; read first 18646; bound outside the routes 41695.
 
 [Common lines](../README.md#capability-envelope).
 

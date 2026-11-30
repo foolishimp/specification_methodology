@@ -107,8 +107,30 @@ carry over to its declaration.
   [SDLC_DEFAULTS](../standards/SDLC_DEFAULTS.md) gains two,
   [Recording before return](../standards/SDLC_DEFAULTS.md#recording-before-return)
   and [Resuming work](../standards/SDLC_DEFAULTS.md#resuming-work). No
-  sentence of these three members changes; a declaration routes to these
-  parts.
+  sentence of FOUNDATIONS or SDLC_DEFAULTS changes, and ACTIVATION changes
+  only as the next three items say; a declaration routes to these parts.
+- [ACTIVATION, Construction steps](../standards/ACTIVATION.md#construction-steps),
+  step 3, records the fit measurement, the capacity and the comparison
+  before the read on the durable result and evidence surface the admitted
+  contract names. Output read to locate material, such as a heading listing
+  or a search result, counts toward the measured boundary at the bytes
+  returned unless that boundary excludes it. A result that states a fit
+  claim for a measured boundary states the step's fit judgment beside it.
+- [ACTIVATION, Acquisition](../standards/ACTIVATION.md#acquisition) states
+  the extent of an owning section: from its heading to the next heading at
+  its own level or shallower, where a line inside a fenced code block is
+  never a heading. It names the plugin's
+  `scripts/read_basis.py read --heading` as a reader that applies the rule.
+  Where the named basis fails
+  verification, the actor may read the members installed under its URI
+  only to word the refusal.
+- [ACTIVATION, Transition evidence](../standards/ACTIVATION.md#transition-evidence)
+  adds the candidate's authors, adopted contributions included, to what a
+  reviewable transition identifies, so that an assigning authority can tell
+  who may not assess the candidate independently.
+- [EVALUATION §3](../standards/EVALUATION.md#3-independent-assessment) has
+  the assessor record its expectations on the durable result and evidence
+  surface of its admitted contract before it opens the candidate.
 - [RELEASE §7](../standards/RELEASE.md#7-coordinated-release-matched-asset-cohorts)
   says that generated frame declarations route to their exact owners and
   are not independent semantic authorities.
@@ -149,6 +171,8 @@ carry over to its declaration.
   entrypoint, with the same exception.
 - `references/COORDINATED_HANDOFF.md` states, with no version name, that a
   loaded skill cannot amend the method its Product selects.
+- `references/GETTING_STARTED.md` and `references/COORDINATED_HANDOFF.md`
+  give the `status` command with the `--definition` argument it requires.
 - `references/GETTING_STARTED.md` describes frames as declarations. Its New
   Project bootstrap installs the assets listed under Distribution, extracting
   the Purpose Context and STDO Skills archives side by side where 3.1.0
@@ -192,6 +216,12 @@ refuses setup templates with malformed markers or two different blocks. It
 still replaces only the text between the block's markers, and its result
 names the block's source and digest.
 
+`stdo verify` accepts the release URI, such as
+`stdo://releases/v3.3.0-rc.7/`, as `stdo resolve` does, beside the cut
+name, and reports the same result for both. It refuses a URI that names a
+member below the release root or carries a query or fragment; a Product
+Definition whose basis URI carries a query or fragment is refused too.
+
 ## Changes to the documentation
 
 - `standards/documentation/README.md` is retitled "Read and use STDO 3.3",
@@ -213,9 +243,9 @@ Markdown words of the cut's payload, counted with
 
 | Tree | 3.1.0, `b2e21ad0a` | 3.3.0-rc.7 |
 |---|---|---|
-| whole payload | 456,324 words, 77 files | 297,656 words, 79 files |
-| `standards/` | 438,528 words, 65 files | 277,677 words, 67 files |
-| `standards/frames/` | 173,168 words, 13 frames | 8,995 words, 15 frames |
+| whole payload | 456,324 words, 77 files | 298,122 words, 79 files |
+| `standards/` | 438,528 words, 65 files | 277,850 words, 67 files |
+| `standards/frames/` | 173,168 words, 13 frames | 9,000 words, 15 frames |
 
 ## Distribution
 
@@ -230,8 +260,8 @@ archive `stdo-purpose-context-v3.3.0-rc.7.zip`, the STDO Skills archive
 `stdo-skills-v3.3.0-rc.7.zip`, and the cohort record
 `cohort-release-v3.3.0-rc.7.json`. The manager behaves as in 3.1.0
 under its own version, 3.3.0rc7, except that `stdo bootstrap` writes the
-block of the verified basis the Product pins; its third-party wheels and
-constraints are those of 3.1.0.
+block of the verified basis the Product pins and `stdo verify` accepts the
+release URI; its third-party wheels and constraints are those of 3.1.0.
 
 Purpose Context and STDO Skills ship with this cut, each in its own archive,
 where 3.1.0 shipped one archive of five Products; the cohort record binds

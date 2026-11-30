@@ -42,7 +42,7 @@ Routes, in bytes:
 16. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6918.
 17. [AXIOMATIC_CALCULUS, Foundation to law](../AXIOMATIC_CALCULUS.md#foundation-to-law): 25785; family-table rows 3, 4, 5, 6, 7, 8, 9, 11, 12, 13 and 18 of 19.
 18. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970.
-19. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5189.
+19. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5208.
 20. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
 
 Read first: routes 3, 11, 12 and 15; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15353 bytes). Acquire the rest when material.
@@ -74,7 +74,7 @@ An identity resolves one member under one type, context, owner, scope and basis,
 
 ## Capability Envelope
 
-Bytes: routes 160183; read first 13955; bound outside the routes 41695.
+Bytes: routes 161111; read first 13955; bound outside the routes 41695.
 
 [Common lines](../README.md#capability-envelope).
 

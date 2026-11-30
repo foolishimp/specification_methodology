@@ -28,7 +28,7 @@ Routes, in bytes:
 1. [ACTIVATION, Transitions](../ACTIVATION.md#transitions): 4680.
 2. [ACTIVATION, Configuration](../ACTIVATION.md#configuration): 7208.
 3. [ACTIVATION, Roles and delegation](../ACTIVATION.md#roles-and-delegation): 4425.
-4. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5189.
+4. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5208.
 5. [ACTIVATION, Construction availability](../ACTIVATION.md#construction-availability): 2888.
 6. [ACTIVATION, Effects](../ACTIVATION.md#effects): 3588.
 7. [REFERENCE_FRAME, RF-002 Finite attention](../REFERENCE_FRAME.md#rf-002-finite-attention): 686.
@@ -36,7 +36,7 @@ Routes, in bytes:
 9. [REFERENCE_FRAME, RF-012 Closed results](../REFERENCE_FRAME.md#rf-012-closed-results): 796.
 10. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
 11. [REFERENCE_FRAME §11 The activation packet](../REFERENCE_FRAME.md#11-the-activation-packet): 3239.
-12. [EVALUATION §3 Independent assessment](../EVALUATION.md#3-independent-assessment): 4472.
+12. [EVALUATION §3 Independent assessment](../EVALUATION.md#3-independent-assessment): 4594.
 13. [EXECUTIVE_BASELINE, The executive configuration](../EXECUTIVE_BASELINE.md#the-executive-configuration): 4882.
 14. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3569.
 15. [FOUNDATIONS, Disjointness and independence](../FOUNDATIONS.md#disjointness-and-independence): 909.
@@ -76,7 +76,7 @@ Read first: routes 2, 7, 10, 11 and 17; once, on first adopting any shipped fram
 
 ## Capability Envelope
 
-Bytes: routes 277223; read first 15209; bound outside the routes 41695.
+Bytes: routes 278273; read first 15209; bound outside the routes 41695.
 
 [Common lines](../README.md#capability-envelope).
 

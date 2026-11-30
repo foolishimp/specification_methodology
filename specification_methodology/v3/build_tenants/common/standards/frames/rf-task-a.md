@@ -42,7 +42,7 @@ Routes, in bytes:
 15. [REFERENCE_FRAME, Minimal frame declaration](../REFERENCE_FRAME.md#minimal-frame-declaration): 1083.
 16. [REFERENCE_FRAME, Minimal evaluation result](../REFERENCE_FRAME.md#minimal-evaluation-result): 686.
 17. [ACTIVATION, Disposition](../ACTIVATION.md#disposition): 2291.
-18. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5189.
+18. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5208.
 19. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39786; family-table rows 2, 9, 10, 11, 12 and 13 of 18.
 20. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3419, within route 19.
 21. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6918.
@@ -78,7 +78,7 @@ Read first: routes 7, 14, 15, 16, 17 and 20; once, on first adopting any shipped
 
 ## Capability Envelope
 
-Bytes: routes 236984; read first 11232; bound outside the routes 41695.
+Bytes: routes 237912; read first 11232; bound outside the routes 41695.
 
 [Common lines](../README.md#capability-envelope).
 

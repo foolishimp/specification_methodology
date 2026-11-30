@@ -216,8 +216,9 @@ python3 -B <plugin-root>/scripts/read_basis.py check \
 ```
 
 `sync` may install bytes. It never follows the moving selector or edits the
-Product Definition. The shell command `stdo status` reports basis and install
-health; it is not a Product-delivery status report.
+Product Definition. The shell command
+`stdo status --definition "$STDO_DEFINITION" --verify` reports basis and
+install health; it is not a Product-delivery status report.
 
 Before acting, resolve:
 
@@ -337,7 +338,8 @@ cannot replace those files or establish their deployment. Required acquisition
 or isolation constraints still need the declared [host binding](HOST_BINDING.md).
 
 In chat, `stdo status` requests Product/work status through the skill. In a
-shell, `stdo status --definition ... --verify` checks installed-basis health.
+shell, `stdo status --definition "$STDO_DEFINITION" --verify` checks
+installed-basis health.
 
 ### Choose And Consume Task Context
 
