@@ -54,10 +54,48 @@ applies to this cohort, as it did to 3.1.0: its derived assets lie outside
 the native package, and Purpose Context's release indexes are
 semantic-index bytes derived from the exact installed cut (step 4). Commit
 A is the native freeze; the annotated cut tag is created locally over the
-native commit; the companions' release indexes, distributions and the
-cohort record are derived on that installed cut and frozen in commit B;
-prepublication qualification evaluates commit B against the local tag;
-then the child tags, selectors, RC and release branches are prepared and
-checked, and one atomic transaction publishes them with the carrier. The
-3.1.0 transaction carried `refs/heads/main` as the carrier at commit B and
-the optional release branches; this cohort follows it.
+native commit; the companions' release indexes and source changes are
+derived on that installed cut and frozen in commit B, from which their
+archives are packaged; prepublication qualification evaluates commit B
+against the local tag; then the child tags, selectors, RC and release
+branches are prepared and checked, and one atomic transaction publishes
+them with the carrier. The cohort record binds commit B, the ref plan and
+every asset from outside them, as an external final binding. The 3.1.0
+transaction carried `refs/heads/main` as the carrier at commit B and the
+optional RC and release branches; this cohort follows it. The carrier must
+descend from the remote `main`: at the rc.6 freeze the branch lacked 8
+commits of the last fetched `origin/main`, so `main` is merged into the
+branch before commit B.
+
+## Tools
+
+- `tools/native_cut.py`, `tools/runtime_bundle.py`, `tools/package_tools.py`:
+  rc.6's, with the version and, in the cut's tag message and the runtime's
+  README, the companions shipped.
+- `tools/cohort_record.py`: `draft` binds what exists and records each
+  companion archive not yet packaged as pending; `final` requires every
+  asset, binds each companion archive by digest with every member under its
+  Product directory, and requires `--repository`, the local repository of
+  the prepared refs: it refuses a planned object that does not exist there,
+  a tag ref whose object is not an annotated tag of that name, a branch ref
+  whose object is not a commit, an object that does not peel to its
+  Product's planned commit, and a local ref that does not resolve to the
+  planned object. Every ref of a Product targets that Product's commit; the
+  carrier `refs/heads/main` targets the plan's carrier. 26 tests.
+- `tools/expected_assets.py`: derives `EXPECTED_ASSETS.json` from the asset
+  files; `final` requires every asset and a final cohort record that binds
+  the same bytes. Nothing in the list is written by hand. 4 tests.
+- `tools/ref_transaction.py`: RELEASE §7 steps 6 to 8 for the three
+  Products: `prepare` creates the child tags, selectors, RC and release
+  branches in one local transaction after refusing a published RC of this
+  line at this ordinal or higher, a changed predecessor cut, a selector of
+  the new line that names no lower RC, or a remote `main` that the carrier
+  does not descend from; `check` re-runs every local and remote check;
+  `publish` pushes all 13 refs in one `git push --atomic` with a lease per
+  ref and reads them back. Carried from 3.1.0-rc.3. Its test runs against a
+  disposable Git remote, and the plan it writes passes the final-mode ref
+  checks of `cohort_record.py`.
+- `tools/public_readback.py`: RELEASE §3 step 9; reads the public release
+  back and requires the final expected-asset list byte for byte and
+  GitHub's metadata to agree. Carried from 3.1.0-rc.3; 5 tests with a fake
+  opener and no network.

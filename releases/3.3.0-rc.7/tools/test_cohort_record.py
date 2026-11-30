@@ -5,7 +5,12 @@ the owner's acceptance of the dispositions, binds the decision by path and diges
 version-line selector in the ref plan, and takes the Product's commit role from the ref plan. A
 passed qualification must list its evidence files, each present with its recorded digest, and name
 the given disposition record by digest. Every planned ref object must be 40 lowercase hexadecimal
-characters.
+characters, must exist in the repository that holds the prepared refs, must be an annotated tag of its own
+name for a tag ref and a commit for a branch ref, must peel to the planned commit, and must be what the
+planned local ref resolves to. Every ref of a Product targets that Product's planned commit; the carrier
+targets the plan's carrier commit. A companion archive is bound by digest with every member under its
+Product directory, is pending only in the draft, and is required by the final mode. The repository is a
+temporary one built by setUpModule with an isolated Git configuration.
 
 Run: python3 -I -B releases/3.3.0-rc.7/tools/test_cohort_record.py
 """
@@ -15,18 +20,61 @@ import hashlib
 import importlib.util
 import io
 import json
+import os
 from pathlib import Path
+import subprocess
 import tempfile
 import unittest
+import zipfile
 
 HERE = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location('cohort_record', HERE / 'cohort_record.py')
 cr = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(cr)
 
-COMMIT, TAG, SELECTOR = 'a' * 40, 'b' * 40, 'c' * 40
-NATIVE = {'native_commit': COMMIT, 'tag_object': TAG, 'tag': 'specification_methodology/v3.3.0-rc.7'}
-NATIVE_FULL = {**NATIVE, **{k: f'value of {k}' for k in cr.CUT_FIELDS if k not in NATIVE}}
+COMMIT = TAG = SELECTOR = OTHER = REPO = None
+NATIVE = NATIVE_FULL = None
+REPOSITORY = None
+
+
+def git(*argv, data=None):
+    env = {'PATH': os.environ.get('PATH', '/usr/bin:/bin'), 'HOME': str(REPO), 'GIT_CONFIG_NOSYSTEM': '1',
+           'GIT_CONFIG_GLOBAL': os.devnull, 'GIT_AUTHOR_NAME': 't', 'GIT_AUTHOR_EMAIL': 't@example.invalid',
+           'GIT_COMMITTER_NAME': 't', 'GIT_COMMITTER_EMAIL': 't@example.invalid',
+           'GIT_AUTHOR_DATE': '2026-12-01T00:00:00Z', 'GIT_COMMITTER_DATE': '2026-12-01T00:00:00Z'}
+    return subprocess.run(['git', '-C', str(REPO), *argv], input=data, capture_output=True, text=True, env=env,
+                          check=True).stdout.strip()
+
+
+def annotated(name, commit, ref=True, message='message'):
+    """An annotated tag object named `name` over `commit`; with ref, also the local ref refs/tags/<name>."""
+    obj = git('mktag', data=f'object {commit}\ntype commit\ntag {name}\ntagger t <t@example.invalid> '
+                            f'1796000000 +0000\n\n{message}\n')
+    if ref:
+        git('update-ref', 'refs/tags/' + name, obj)
+    return obj
+
+
+def setUpModule():
+    global COMMIT, TAG, SELECTOR, OTHER, REPO, NATIVE, NATIVE_FULL, REPOSITORY
+    REPOSITORY = tempfile.TemporaryDirectory()
+    REPO = Path(REPOSITORY.name) / 'repo'
+    REPO.mkdir()
+    git('init', '--quiet', '--bare')
+    tree = git('mktree', data='')
+    COMMIT = git('commit-tree', tree, '-m', 'native')
+    OTHER = git('commit-tree', tree, '-p', COMMIT, '-m', 'source B')
+    TAG = annotated('specification_methodology/v3.3.0-rc.7', COMMIT)
+    SELECTOR = annotated('specification_methodology/v3.3.0', COMMIT)
+    git('update-ref', 'refs/heads/rc/specification_methodology/3.3.0', COMMIT)
+    git('update-ref', 'refs/heads/main', OTHER)
+    NATIVE = {'native_commit': COMMIT, 'tag_object': TAG, 'tag': 'specification_methodology/v3.3.0-rc.7'}
+    NATIVE_FULL = {**NATIVE, **{k: f'value of {k}' for k in cr.CUT_FIELDS if k not in NATIVE}}
+
+
+def tearDownModule():
+    REPOSITORY.cleanup()
+
 MANIFEST = 'd' * 64
 AWAITING = ('Writer comparison for independent assessment and Product-owner acceptance; each disposition is '
             'proposed by the build; awaiting Product-owner acceptance; no acceptance is recorded')
@@ -93,7 +141,7 @@ class Final(unittest.TestCase):
         return cr.final_contract(NATIVE, MANIFEST, self.plan, raw(self.plan), self.remote, raw(self.remote),
                                  self.dispositions, raw(self.dispositions), self.qualification,
                                  raw(self.qualification), decision, raw(decision), DISPOSITIONS_PATH,
-                                 DECISION_PATH)
+                                 DECISION_PATH, REPO)
 
     def refused(self, decision, words):
         with self.assertRaises(cr.Refusal) as caught:
@@ -252,7 +300,7 @@ class Final(unittest.TestCase):
     def test_cli_final_without_decision_refuses_and_writes_nothing(self):
         with tempfile.TemporaryDirectory() as scratch:
             out = Path(scratch) / 'out.json'
-            args = ['final'] + [x for name in ['root', 'native', 'assets', 'installs', 'companions',
+            args = ['final'] + [x for name in ['root', 'native', 'assets', 'installs',
                                                'dispositions', 'qualification', 'plan']
                                 for x in (f'--{name}', scratch)] + ['--out', str(out),
                                                                      '--expected-remote', scratch]
@@ -262,6 +310,135 @@ class Final(unittest.TestCase):
             self.assertIn('refused: the final mode needs an explicit --decision input; none was given',
                           printed.getvalue())
             self.assertFalse(out.exists())
+
+    def test_cli_final_without_repository_refuses_and_writes_nothing(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            out = Path(scratch) / 'out.json'
+            args = ['final'] + [x for name in ['root', 'native', 'assets', 'installs', 'dispositions',
+                                               'qualification', 'plan', 'expected-remote', 'decision']
+                                for x in (f'--{name}', scratch)] + ['--out', str(out)]
+            printed = io.StringIO()
+            with contextlib.redirect_stdout(printed):
+                self.assertEqual(cr.main(args), 2)
+            self.assertIn('needs the repository that holds the prepared refs', printed.getvalue())
+            self.assertFalse(out.exists())
+
+    def test_plan_objects_must_exist_and_peel_in_the_repository(self):
+        plan = copy.deepcopy(self.plan)
+        cases = [(2, 'f' * 40, 'does not exist in'),
+                 (1, OTHER, 'is a commit, not an annotated tag'),
+                 (1, annotated('specification_methodology/v3.3.0', OTHER, ref=False), 'peels to ' + OTHER),
+                 (1, annotated('another/v3.3.0', COMMIT, ref=False), 'names another tag'),
+                 (1, annotated('specification_methodology/v3.3.0', COMMIT, ref=False, message='unprepared'),
+                  'local ref'),
+                 (2, SELECTOR, 'is a tag, not a commit')]
+        for index, obj, words in cases:
+            with self.subTest(words=words):
+                self.plan = copy.deepcopy(plan)
+                self.plan['refs'][index]['object'] = obj
+                self.refused(self.decide(), words)
+        self.plan = copy.deepcopy(plan)
+        self.plan['refs'][2]['source'] = 'refs/heads/absent'
+        self.refused(self.decide(), 'local ref refs/heads/absent resolves to None')
+        with self.assertRaises(cr.Refusal) as caught:
+            cr.check_plan_objects(plan, None)
+        self.assertIn('--repository', str(caught.exception))
+
+    def companion_plan(self):
+        """The plan with Purpose Context at commit B (OTHER): its cut tag, selector and RC branch prepared."""
+        cut = annotated('purpose_context/v3.3.0-rc.7', OTHER)
+        selector = annotated('purpose_context/v3.3.0', OTHER)
+        git('update-ref', 'refs/heads/rc/purpose_context/3.3.0', OTHER)
+        self.plan['products'].append({'namespace': 'purpose_context', 'commit_role': 'source-B', 'commit': OTHER})
+        self.plan['refs'] += [
+            {'destination': 'refs/tags/purpose_context/v3.3.0-rc.7', 'object': cut, 'commit': OTHER,
+             'immutable': True, 'expected_remote': ''},
+            {'destination': 'refs/tags/purpose_context/v3.3.0', 'object': selector, 'commit': OTHER,
+             'immutable': False, 'expected_remote': ''},
+            {'destination': 'refs/heads/rc/purpose_context/3.3.0', 'object': OTHER, 'commit': OTHER,
+             'immutable': False, 'expected_remote': ''}]
+        self.remote['refs'] = {r['destination']: r['expected_remote'] for r in self.plan['refs']}
+
+    def test_companion_refs_target_their_own_commit(self):
+        self.companion_plan()
+        plan = copy.deepcopy(self.plan)
+        self.assertEqual(self.run_final(self.decide())['publication_contract']['atomic_refs'], 6)
+        self.plan['refs'][-1]['commit'] = COMMIT
+        self.refused(self.decide(), 'does not target the planned commit of purpose_context')
+        self.plan = copy.deepcopy(plan)
+        self.plan['refs'] = [r for r in plan['refs'] if r['destination'] != 'refs/tags/purpose_context/v3.3.0']
+        self.remote['refs'].pop('refs/tags/purpose_context/v3.3.0')
+        self.refused(self.decide(), 'omits the version-line selector refs/tags/purpose_context/v3.3.0')
+        self.plan = copy.deepcopy(plan)
+        self.plan['refs'][0]['commit'] = OTHER
+        self.refused(self.decide(), 'does not target the planned commit of specification_methodology, the native')
+
+    def test_carrier_targets_the_plan_carrier_commit(self):
+        self.plan['carrier'] = OTHER
+        self.plan['refs'].append({'destination': 'refs/heads/main', 'object': OTHER, 'commit': OTHER,
+                                  'immutable': False, 'expected_remote': 'e' * 40})
+        self.remote['refs']['refs/heads/main'] = 'e' * 40
+        plan = copy.deepcopy(self.plan)
+        self.assertEqual(self.run_final(self.decide())['publication_contract']['atomic_refs'], 4)
+        self.plan['refs'][-1]['commit'] = COMMIT
+        self.refused(self.decide(), "does not target the plan's carrier commit")
+        self.plan = copy.deepcopy(plan)
+        self.plan['refs'][-1]['destination'] = 'refs/heads/other'
+        self.remote['refs'] = {r['destination']: r['expected_remote'] for r in self.plan['refs']}
+        self.refused(self.decide(), 'is not the carrier refs/heads/main')
+
+
+class Companions(unittest.TestCase):
+
+    def setUp(self):
+        scratch = tempfile.TemporaryDirectory()
+        self.addCleanup(scratch.cleanup)
+        self.assets = Path(scratch.name)
+        self.selection = {'products': [
+            {'namespace': 'specification_methodology', 'root': 'specification_methodology/v3'},
+            {'namespace': 'purpose_context', 'root': 'purpose_context', 'commit_role': 'source-B',
+             'asset': 'stdo-purpose-context-v3.3.0-rc.7.zip', 'archive_root': 'purpose_context/'}],
+            'dependency_edges': [{'consumer': 'purpose_context', 'provider': 'specification_methodology',
+                                  'relation': 'indexes'}]}
+        self.plan = {'products': [{'namespace': 'specification_methodology', 'commit': COMMIT,
+                                   'commit_role': 'native'},
+                                  {'namespace': 'purpose_context', 'commit': OTHER, 'commit_role': 'source-B'}]}
+
+    def archive(self, *names):
+        with zipfile.ZipFile(self.assets / 'stdo-purpose-context-v3.3.0-rc.7.zip', 'w') as z:
+            for name in names:
+                z.writestr(name, b'member\n')
+
+    def test_draft_records_a_missing_archive_as_pending_and_final_refuses(self):
+        rows = cr.companion_rows(self.selection, self.assets, {'products': self.plan['products'][:1]}, NATIVE,
+                                 False)
+        self.assertTrue(rows[0]['distribution']['pending'])
+        self.assertEqual(rows[0]['commit_role'], 'source-B')
+        with self.assertRaises(cr.Refusal) as caught:
+            cr.companion_rows(self.selection, self.assets, self.plan, NATIVE, True)
+        self.assertIn('companion archive stdo-purpose-context-v3.3.0-rc.7.zip is missing', str(caught.exception))
+
+    def test_archive_is_bound_and_its_members_lie_under_the_product_directory(self):
+        self.archive('purpose_context/PUBLIC_MANIFEST.json', 'purpose_context/README.md')
+        row = cr.companion_rows(self.selection, self.assets, self.plan, NATIVE, True)[0]
+        data = (self.assets / 'stdo-purpose-context-v3.3.0-rc.7.zip').read_bytes()
+        self.assertEqual(row['distribution']['sha256'], sha(data))
+        self.assertEqual((row['commit'], row['commit_role'], row['distribution']['members']), (OTHER, 'source-B', 2))
+        edges = cr.dependency_edges(self.selection, [{'namespace': 'specification_methodology', 'distribution': {}},
+                                                     row], MANIFEST)
+        self.assertEqual(edges[0]['selected']['manifest_sha256'], MANIFEST)
+        for names in [('purpose_context/a', 'PRODUCTS.json'), ('purpose_context/../x',), ('stdo_skills/a',)]:
+            with self.subTest(names=names):
+                self.archive(*names)
+                with self.assertRaises(cr.Refusal) as caught:
+                    cr.companion_rows(self.selection, self.assets, self.plan, NATIVE, True)
+                self.assertIn('outside purpose_context/', str(caught.exception))
+
+    def test_final_needs_a_plan_row_for_each_companion(self):
+        self.archive('purpose_context/a')
+        with self.assertRaises(cr.Refusal) as caught:
+            cr.companion_rows(self.selection, self.assets, {'products': self.plan['products'][:1]}, NATIVE, True)
+        self.assertIn('names no single product row for purpose_context', str(caught.exception))
 
 
 if __name__ == '__main__':

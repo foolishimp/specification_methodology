@@ -2,21 +2,29 @@
 """Bind the actual 3.3.0-rc.7 native cut, manager assets, private install evidence and release records.
 
 Adapted from the 3.3.0-rc.2 constructor, which bound a local candidate only, and
-from the 3.1.0-rc.3 final cohort constructor. This cohort ships one Product, the
-native method, with its manager assets; it ships no Product archive. The two
-companions selected by T-008 decision P4 are recorded as not shipped, each bound
-to the recorded refusal of its own packaging procedure.
+from the 3.1.0-rc.3 final cohort constructor. This cohort ships three Products:
+the native method with its manager assets, and the two companions of T-008
+decision P4, Purpose Context and STDO Skills, each in its own archive whose
+members all lie under the Product's own directory. Each companion archive is
+packaged on the exact installed cut, after the native cut exists.
 
 Two modes:
 
-  draft  binds the cut, the assets, the two private installs, the companions,
-         the successor disposition record, the prepublication qualification
-         record and the draft ref plan, by path and digest. It describes a local
-         candidate: nothing is published and no publication authority exists.
-  final  binds, in addition, the ref plan with every target object, the expected
-         remote refs fetched before the push, and the Product owner's
-         publication decision. It refuses unless every one of those inputs is
-         given explicitly and agrees: the decision names the digest of each
+  draft  binds the cut, the assets present, the two private installs, the
+         successor disposition record, the prepublication qualification record
+         and the draft ref plan, by path and digest, and records each companion
+         archive not yet packaged as pending. It describes a local candidate:
+         nothing is published and no publication authority exists.
+  final  binds, in addition, every companion archive, the ref plan with every
+         target object, the expected remote refs fetched before the push, and
+         the Product owner's publication decision. It refuses unless every one
+         of those inputs is given explicitly and agrees. It reads the local
+         repository that holds the prepared refs (--repository) and refuses a
+         planned object that does not exist there, a tag ref whose object is
+         not an annotated tag of that name, a branch ref whose object is not a
+         commit, an object that does not peel to the planned commit, and a
+         planned local ref that does not resolve to the planned object. The
+         decision must name the digest of each
          record it rests on, accepts the disposition record by digest, and the
          qualification record states a passed prepublication qualification,
          lists at least one qualified file by path and SHA-256, each present
@@ -31,10 +39,13 @@ Two modes:
          The final mode creates no ref, pushes nothing and reads no network.
 
 In both modes the ref plan must carry the version-line selector
-refs/tags/<project>/v<public version> (RELEASE section 3: an RC publication
-advances its selector), and the Product row's commit role is the one the ref
-plan names, not the label of the cohort inputs. The final record names the cut
-`native_cut`; the draft names it `native_local_cut`.
+refs/tags/<project>/v<public version> of every Product it names (RELEASE
+section 3: an RC publication advances its selector); every ref under a
+Product's namespace targets that Product's planned commit, the native one the
+native commit; a ref outside every namespace is the carrier refs/heads/main and
+targets the plan's carrier commit. A Product row's commit role is the one the
+ref plan names, not the label of the cohort inputs. The final record names the
+cut `native_cut`; the draft names it `native_local_cut`.
 
 A refusal prints `refused: <reason>` and exits 2 without writing.
 """
@@ -92,9 +103,35 @@ def check_dispositions(value):
                     f'claim {c.get("claim")} names evidence without a digest')
 
 
-def selector_ref(native):
-    """The version-line selector of the cut's line, refs/tags/<project>/v<version> (RELEASE section 2)."""
-    return 'refs/tags/' + native['tag'].rsplit('/v', 1)[0] + '/v' + PUBLIC_VERSION
+NATIVE_NAMESPACE = 'specification_methodology'
+CARRIER = 'refs/heads/main'
+
+
+def selector_ref(native, namespace=None):
+    """The version-line selector of a Product's line, refs/tags/<project>/v<version> (RELEASE section 2)."""
+    return 'refs/tags/' + (namespace or native['tag'].rsplit('/v', 1)[0]) + '/v' + PUBLIC_VERSION
+
+
+def ref_namespace(destination):
+    """The Product namespace of a planned ref, or None for a ref outside every Product namespace."""
+    parts = destination.split('/')
+    if destination.startswith('refs/tags/') and len(parts) >= 4:
+        return parts[2]
+    if destination.startswith(('refs/heads/rc/', 'refs/heads/release/')) and len(parts) >= 5:
+        return parts[3]
+    return None
+
+
+def plan_commits(plan, native):
+    """{namespace: planned commit} of the plan's Product rows; the native Product targets the native commit."""
+    commits = {}
+    for row in plan.get('products') or []:
+        namespace = row.get('namespace')
+        require(isinstance(namespace, str) and namespace not in commits, 'ref plan repeats or omits a namespace')
+        commits[namespace] = row.get('commit')
+    require(commits.get(NATIVE_NAMESPACE) == native['native_commit'],
+            f'ref plan binds {NATIVE_NAMESPACE} to another commit')
+    return commits
 
 
 def check_plan(plan, native, final):
@@ -106,19 +143,35 @@ def check_plan(plan, native, final):
     require(len(set(destinations)) == len(destinations), 'ref plan repeats a destination')
     cut = 'refs/tags/' + native['tag']
     require(cut in destinations, 'ref plan omits the immutable cut tag')
-    selector = selector_ref(native)
-    require(selector in destinations, f'ref plan omits the version-line selector {selector}, which RELEASE '
-                                      f'section 3 requires: an RC publication advances its selector')
+    commits = plan_commits(plan, native)
+    selectors = {selector_ref(native, namespace) for namespace in commits}
+    for selector in sorted(selectors):
+        require(selector in destinations, f'ref plan omits the version-line selector {selector}, which RELEASE '
+                                          f'section 3 requires: an RC publication advances its selector')
+    for namespace in commits:
+        require(f'refs/tags/{namespace}/v{VERSION}' in destinations,
+                f'ref plan omits the immutable cut tag of {namespace}')
     for r in refs:
-        require(r.get('commit') == native['native_commit'], f'{r["destination"]} does not target the native commit')
+        namespace = ref_namespace(r['destination'])
+        if namespace is None:
+            require(r['destination'] == CARRIER, f'{r["destination"]} lies outside every Product namespace and is '
+                                                 f'not the carrier {CARRIER}')
+            require(is_object_name(plan.get('carrier')) and r.get('commit') == plan['carrier'],
+                    f'{CARRIER} does not target the plan\'s carrier commit')
+        else:
+            require(namespace in commits, f'{r["destination"]} names a Product the plan does not bind')
+            require(r.get('commit') == commits[namespace],
+                    f'{r["destination"]} does not target the planned commit of {namespace}'
+                    + (', the native commit' if namespace == NATIVE_NAMESPACE else ''))
         if r['destination'] == cut:
             require(r.get('object') == native['tag_object'] and r.get('immutable') is True,
                     'the immutable cut tag differs from the local cut')
-        if r['destination'] == selector:
-            require(r.get('immutable') is False, f'{selector} is the mutable version-line selector, not immutable')
+        if r['destination'] in selectors:
+            require(r.get('immutable') is False,
+                    f'{r["destination"]} is the mutable version-line selector, not immutable')
             if final:
-                require(r.get('object') not in (native['native_commit'], native['tag_object']),
-                        f'{selector} names no annotated selector object of its own')
+                require(r.get('object') not in (r.get('commit'), native['tag_object']),
+                        f'{r["destination"]} names no annotated selector object of its own')
         if r.get('immutable'):
             require(r.get('expected_remote') == '', f'{r["destination"]} is immutable and must be bound absent')
         if final:
@@ -129,11 +182,52 @@ def check_plan(plan, native, final):
         require(not plan.get('open_questions'), 'ref plan still holds open questions')
 
 
+def git_text(repository, *argv):
+    """Stripped stdout of a git command in the repository, or None when it fails."""
+    result = subprocess.run(['git', '-C', str(repository), *argv], capture_output=True, text=True)
+    return result.stdout.strip() if result.returncode == 0 else None
+
+
+def check_plan_objects(plan, repository):
+    """Every planned object exists in the repository, has the kind its ref needs, names its tag, peels to the
+    planned commit, and is what the planned local ref resolves to; or a Refusal."""
+    require(repository is not None, 'the final mode needs the repository that holds the prepared refs '
+                                    '(--repository)')
+    require(Path(repository).is_dir(), f'repository {repository} is missing')
+    for r in plan['refs']:
+        destination, obj, commit = r['destination'], r.get('object'), r.get('commit')
+        kind = git_text(repository, 'cat-file', '-t', obj)
+        require(kind is not None, f'{destination}: object {obj} does not exist in {repository}')
+        if destination.startswith('refs/tags/'):
+            require(kind == 'tag', f'{destination}: object {obj} is a {kind}, not an annotated tag')
+            header = (git_text(repository, 'cat-file', 'tag', obj) or '').split('\n\n', 1)[0].splitlines()
+            require(f'tag {destination[len("refs/tags/"):]}' in header,
+                    f'{destination}: tag object {obj} names another tag')
+        else:
+            require(kind == 'commit', f'{destination}: object {obj} is a {kind}, not a commit')
+        peeled = git_text(repository, 'rev-parse', '--verify', '--quiet', obj + '^{commit}')
+        require(peeled == commit, f'{destination}: object {obj} peels to {peeled}, not the planned commit {commit}')
+        source = r.get('source') or destination
+        local = git_text(repository, 'rev-parse', '--verify', '--quiet', source)
+        require(local == obj, f'{destination}: local ref {source} resolves to {local}, not the planned object {obj}')
+    if plan.get('carrier'):
+        require(git_text(repository, 'cat-file', '-t', plan['carrier']) == 'commit',
+                f'carrier {plan["carrier"]} is not a commit in {repository}')
+    for row in plan.get('products') or []:
+        if row.get('subtree_tree'):
+            tree = git_text(repository, 'rev-parse', '--verify', '--quiet', f'{row["commit"]}:{row["root"]}')
+            require(tree == row['subtree_tree'], f'{row["namespace"]}: {row["root"]} at {row["commit"]} is tree '
+                                                 f'{tree}, not the planned {row["subtree_tree"]}')
+
+
 def plan_commit_role(plan, native, namespace):
     """The commit role the ref plan gives the Product, or a Refusal."""
     rows = [p for p in plan.get('products') or [] if p.get('namespace') == namespace]
     require(len(rows) == 1, f'ref plan names no single product row for {namespace}')
-    require(rows[0].get('commit') == native['native_commit'], f'ref plan binds {namespace} to another commit')
+    if namespace == NATIVE_NAMESPACE:
+        require(rows[0].get('commit') == native['native_commit'], f'ref plan binds {namespace} to another commit')
+    else:
+        require(is_object_name(rows[0].get('commit')), f'ref plan binds {namespace} to no commit')
     role = rows[0].get('commit_role')
     require(isinstance(role, str) and role.strip(), f'ref plan names no commit role for {namespace}')
     return role
@@ -191,9 +285,11 @@ def check_qualified_evidence(qualification, dispositions_raw):
 
 
 def final_contract(native, manifest_sha, plan, plan_raw, remote, remote_raw, dispositions, dispositions_raw,
-                   qualification, qualification_raw, decision, decision_raw, dispositions_path, decision_path):
+                   qualification, qualification_raw, decision, decision_raw, dispositions_path, decision_path,
+                   repository):
     """The publication binding of the final record, or a Refusal. Every input is required."""
     check_plan(plan, native, True)
+    check_plan_objects(plan, repository)
     require(remote.get('kind') == 'stdo.expected-remote-refs/1', 'expected remote refs have the wrong kind')
     observed = remote.get('refs')
     require(isinstance(observed, dict), 'expected remote refs hold no ref map')
@@ -237,12 +333,69 @@ def final_contract(native, manifest_sha, plan, plan_raw, remote, remote_raw, dis
                                      'existing_consumers_adopted': False}}
 
 
+def companion_rows(selection, assets_dir, plan, native, final):
+    """The cohort rows of the companions the selection ships: each archive bound by bytes and digest, its members
+    all under the Product's archive root; in the draft, an archive not yet packaged is pending. Or a Refusal."""
+    rows = []
+    for item in selection['products'][1:]:
+        namespace, asset, archive_root = item['namespace'], item['asset'], item['archive_root']
+        require(archive_root == item['root'].rstrip('/') + '/', f'{namespace}: archive root {archive_root} is not '
+                                                                 f'the Product directory {item["root"]}/')
+        planned = [p for p in plan.get('products') or [] if p.get('namespace') == namespace]
+        if final or planned:
+            role = plan_commit_role(plan, native, namespace)
+            commit = planned[0]['commit']
+        else:
+            role, commit = item['commit_role'], None
+        row = {k: v for k, v in item.items() if k not in ('asset', 'archive_root', 'commit_role')}
+        row.update({'commit_role': role, 'commit': commit})
+        path = Path(assets_dir) / asset
+        if path.is_file():
+            data = path.read_bytes()
+            try:
+                with zipfile.ZipFile(path) as archive:
+                    names = archive.namelist()
+            except zipfile.BadZipFile:
+                raise Refusal(f'{asset} is not a zip archive')
+            require(names, f'{asset} holds no member')
+            outside = sorted(n for n in names if not n.startswith(archive_root) or '..' in n.split('/'))
+            require(not outside, f'{asset} holds members outside {archive_root}: {outside[:3]}')
+            row['distribution'] = {'asset': asset, 'archive_root': archive_root, 'bytes': len(data),
+                                   'sha256': sha(data), 'members': len(names)}
+        else:
+            require(not final, f'companion archive {asset} is missing; the final mode binds every selected asset')
+            row['distribution'] = {'asset': asset, 'archive_root': archive_root, 'pending': True,
+                                   'standing': 'not yet packaged; packaged on the exact installed cut before '
+                                               'the final mode'}
+        rows.append(row)
+    return rows
+
+
+def dependency_edges(selection, products, manifest_sha):
+    """The selection's dependency edges, each bound to the provider's distribution digest where it exists."""
+    by_namespace = {p['namespace']: p for p in products}
+    edges = []
+    for edge in selection.get('dependency_edges', []):
+        require(edge['consumer'] in by_namespace and edge['provider'] in by_namespace,
+                f'dependency edge {edge} names a Product outside the cohort')
+        provider = by_namespace[edge['provider']]
+        row = dict(edge)
+        if edge['provider'] == NATIVE_NAMESPACE:
+            row['selected'] = {'uri': f'stdo://releases/v{VERSION}/', 'manifest_sha256': manifest_sha}
+        elif provider['distribution'].get('sha256'):
+            row['distribution_sha256'] = provider['distribution']['sha256']
+        else:
+            row['distribution_sha256'] = None
+        edges.append(row)
+    return edges
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument('mode', choices=['draft', 'final'])
-    for name in ['root', 'native', 'assets', 'installs', 'companions', 'dispositions', 'qualification', 'plan',
-                 'out']:
+    for name in ['root', 'native', 'assets', 'installs', 'dispositions', 'qualification', 'plan', 'out']:
         p.add_argument('--' + name, type=Path, required=True)
+    p.add_argument('--repository', type=Path, help='final: the local repository that holds the prepared refs')
     p.add_argument('--expected-remote', type=Path, help='final: the remote refs fetched before the push')
     p.add_argument('--decision', type=Path, help="final: the Product owner's explicit publication decision")
     args = p.parse_args(argv)
@@ -259,6 +412,8 @@ def build(args):
     if final:
         require(args.decision is not None, 'the final mode needs an explicit --decision input; none was given')
         require(args.expected_remote is not None, 'the final mode needs an explicit --expected-remote input')
+        require(args.repository is not None, 'the final mode needs the repository that holds the prepared refs '
+                                             '(--repository)')
     require(not args.out.exists(), f'{args.out} exists')
 
     def git(*argv): return subprocess.check_output(['git', '-C', str(root), *argv])
@@ -287,9 +442,13 @@ def build(args):
             'manifest binds another subtree')
     manifest_sha = sha(manifest_raw)
 
+    companion_assets = {item['asset'] for item in selection['products'][1:]}
     assets = []
     for name in selection['assets']:
         if name.startswith('cohort-release-'):
+            continue
+        if name in companion_assets and not (args.assets / name).is_file():
+            require(not final, f'companion archive {name} is missing; the final mode binds every selected asset')
             continue
         data = (args.assets / name).read_bytes()
         assets.append({'name': name, 'bytes': len(data), 'sha256': sha(data)})
@@ -314,19 +473,14 @@ def build(args):
     check_plan(plan, native, final)
     basis = json.loads((root / DEFINITION).read_text())['constitution']['stdo']['basis']
     product = selection['products'][0]
+    require(product['namespace'] == NATIVE_NAMESPACE, 'the first selected Product is not the native method')
     products = [{**product, 'commit_role': plan_commit_role(plan, native, product['namespace']),
                  'source_commit': source, 'subtree_tree': native['subtree_tree'],
                  'definition': {**committed(DEFINITION), 'construction_basis': basis},
                  'distribution': {'asset': manifest_name, 'manifest_sha256': manifest_sha,
                                   'native_members': native['file_count']}}]
-
-    companion_evidence, _ = load(args.companions, 'companion record')
-    not_shipped = []
-    for item in selection['companions_not_shipped']:
-        evidence = companion_evidence[item['namespace']]
-        for row in evidence['records']:
-            require(sha(Path(row['path']).read_bytes()) == row['sha256'], f'{row["path"]} changed')
-        not_shipped.append({**item, 'evidence': evidence})
+    products += companion_rows(selection, args.assets, plan, native, final)
+    edges = dependency_edges(selection, products, manifest_sha)
 
     dispositions, dispositions_raw = load(args.dispositions, 'disposition record')
     check_dispositions(dispositions)
@@ -342,8 +496,7 @@ def build(args):
                              'version_line_selector': selection['native_predecessor_selector'],
                              'source_carrier': selection['source_predecessor']},
              'products': products,
-             'companions_not_shipped': not_shipped,
-             'dependency_edges': [],
+             'dependency_edges': edges,
              'manager': {'distribution_version': DISTRIBUTION, 'source': selection['manager_source'],
                          'runtime_inventory': wheels, 'build_dependencies': selection['build_dependencies']},
              'assets': assets,
@@ -356,8 +509,8 @@ def build(args):
              'qualification': {'prepublication': {**record_ref(args.qualification, qualification_raw),
                                                   'status': qualification.get('status')}},
              'limits': ['Finite declared claims only; no whole-method qualification or arbitrary-query coverage.',
-                        'No Product archive ships; the companions selected by decision P4 are recorded as not '
-                        'shipped with their packaging refusals.',
+                        'Purpose Context and STDO Skills, selected by decision P4, ship each in its own archive; '
+                        'a companion archive not yet packaged is recorded as pending and only the draft admits it.',
                         'Human exact-cut acceptance and consumer adoption remain separate.',
                         'Earlier immutable cuts, index assets, models and judgments retain their original subjects.']}
     if final:
@@ -365,7 +518,7 @@ def build(args):
         decision, decision_raw = load(args.decision, 'publication decision')
         binding = final_contract(native, manifest_sha, plan, plan_raw, remote, remote_raw, dispositions,
                                  dispositions_raw, qualification, qualification_raw, decision, decision_raw,
-                                 args.dispositions, args.decision)
+                                 args.dispositions, args.decision, args.repository)
         value['qualification']['prepublication'] = {**value['qualification']['prepublication'],
                                                     'record': qualification}
         value['qualification']['public_verification'] = ('Recorded separately after actual public acquisition '
@@ -383,7 +536,8 @@ def build(args):
     args.out.write_text(json.dumps(value, indent=2) + '\n')
     print(json.dumps({'mode': args.mode, 'out': str(args.out), 'sha256': sha(args.out.read_bytes()),
                       'bytes': args.out.stat().st_size, 'products': len(products),
-                      'companions_not_shipped': len(not_shipped), 'assets_bound': len(assets),
+                      'companions_pending': sum(1 for p in products if p['distribution'].get('pending')),
+                      'assets_bound': len(assets),
                       'dispositions': len(dispositions['claims']), 'refs': len(value['refs'])}))
     return 0
 
