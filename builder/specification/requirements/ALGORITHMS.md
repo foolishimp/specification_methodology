@@ -232,11 +232,17 @@ keeps it installed. The brief is sufficient: a session needs to read nothing
 of the framework, of the graph or of the method outside the sections it names
 to do its work. It holds:
 
-- **The frame and its closed result.** The frame's name and revision. For a
-  working session: the asset to produce, and that the checks judge what it
-  leaves there. For an evaluating session: the asset to judge, the assets to
-  judge it against, where its findings are written, the exact content of its
-  verdict, and what each verdict means. Yes: the asset is what the graph
+- **The frame and its closed result.** The frame's name and revision, and
+  that the graph declares it for the session. Where the framework verified
+  the method release in the run, also that the brief activates that frame as
+  the one the session adopts, on that release, and that the framework
+  verified it; otherwise, that the release was not verified and that the
+  session judges by the brief alone. For a working session: the asset to
+  produce, and that the checks judge what it leaves there. For an evaluating
+  session: the asset to judge, the assets to judge it against, where its
+  findings are written, the exact content of its verdict, that its yes, no
+  and cannot are the method's core values satisfied, falsified and
+  indeterminate, and what each verdict means. Yes: the asset is what the graph
   declares it must be. No: the asset is written again, with the findings as
   the reason. Cannot: the session could not judge, the findings say why, and
   the run stops for the user. For both, but for inducting the ticket, whose
@@ -255,10 +261,10 @@ to do its work. It holds:
   the context the session starts from, and that the rulings in it bind the
   session; the definition file and the method release. For each term of the method that
   the frame names, the file and the section of the release that state it.
-  Where the frame names terms and the release is not found on this machine,
-  the brief says so, names it by its identity alone, and says that the session
-  judges by the brief alone. Where the settings record a context binding
-  (REQ-FLOW-002) that names a context for the session's frame, by the frame's
+  Where the frame names terms and the framework did not verify the release,
+  the brief names it by its identity alone and names no section of it.
+  Where the settings record a context binding (REQ-FLOW-002) that names a
+  context for the session's frame, by the frame's
   name and revision and the kind of session, the brief names that context:
   the place and content identity of its prepared result, its query by name
   and exact identity, and the provider and its index by identity. It is
@@ -369,9 +375,10 @@ to do its work. It holds:
   reads from and into, the word that marks a requirement as deferred, and the
   families of another product. For the first vector's working session, also
   that the ticket's term composes (REQ-METHOD-006).
-- **The authority and the territory.** What the session may write: a working
-  session its asset and the workspace's own `.gitignore`, and the first
-  vector's session also the triage and the term in the branch's ticket; an
+- **The authority and the territory.** That no capability envelope, and so
+  no context capacity, is declared for the session. What the session may
+  write: a working session its asset and the workspace's own `.gitignore`,
+  and the first vector's session also the triage and the term in the branch's ticket; an
   evaluating session its findings and its verdict, and nothing else. That
   anything else in the workspace that differs when the session is over is
   named to the user, who rules on it before
@@ -554,12 +561,31 @@ Acceptance:
   is kept in the workspace, outside the event log, the ticket and the
   product's records. The size of the method's own bootstrap is not a measure
   of it.
+- On a built product, where the method's manager verifies the release the
+  definition file selects, the working and the evaluating briefs of the
+  build each say that the graph declares their frame, that the brief
+  activates it as the frame the session adopts, and that the framework
+  verified the release in the run. Neither names a section of the method or
+  where the release is installed, and neither has more lines than before.
+  Where the manager's report is missing, wrong or not valid, the brief for
+  inducting the ticket says that the release was not verified and that the
+  session judges by the brief alone, names no section of the method, and
+  does not say that it activates the frame the session adopts.
+- On a verified release, the brief for inducting a ticket names its three
+  sections of the method and where the release is installed, and says of its
+  frame what the build's briefs say; so does the working brief for the
+  specification.
+- Every brief says that no capability envelope, and so no context capacity,
+  is declared for its session. Every evaluating brief says that its yes, no
+  and cannot are the method's core values satisfied, falsified and
+  indeterminate.
 
 From: product definition, "Change" and the term "Ticket"; intent, guard rails
-4, 5 and 7; the method's REFERENCE_FRAME standard, section 11; the user, in
+1, 4, 5 and 7; the method's REFERENCE_FRAME standard, section 11, and its
+FOUNDATIONS standard, "Core values"; the user, in
 tickets 261123-100659-a0d5, 261124-001024-40f8, 261124-091541-a64b,
 261124-220448-c7ab, 261125-043021-2fed, 261126-142522-5e02,
-261128-192030-d29f and 261128-192335-897c.
+261128-192030-d29f, 261128-192335-897c and 261201-083214-d257.
 
 ### REQ-ALG-008 `trespass : {what the step writes, the identities taken at the session's start, the workspace as it is, main} → files, each added, changed or removed, those changed on main apart, and whether the identities were missing`
 
