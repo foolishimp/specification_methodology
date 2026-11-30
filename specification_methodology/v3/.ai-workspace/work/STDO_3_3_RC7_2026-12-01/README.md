@@ -61,6 +61,28 @@ qualification directory are unchanged.
   D20, D79 and D83 are amended. Every later claim number moves; the
   numbers below are those derived on `rc.7-pre2`.
 
+## B7c repairs and the third pre-build
+
+The first part of B7c found two inconsistencies in the second pre-build's
+frame texts. The second part repaired them at `70c47fa4d` and built the
+source privately again in `rc.7-pre3/`, which is not rc.7 either. The
+earlier pre-builds and their qualification directories are unchanged.
+
+- F1: candidate-evaluate's expected answer now says "on the durable result
+  and evidence surface of the assessor's admitted contract", as EVALUATION
+  §3 does; its Result names "the durable result and evidence surface the
+  admitted contract names", and ticket-build's Result "the durable surface
+  the contract names". Each said "the packet names". ticket-build adopts
+  alone at 42,997 bytes of 43,000; candidate-evaluate at 40,602.
+- F3: bootstrap's `qualification_task` says "what entry may and may not do
+  before its contract is admitted", as its task and Result do.
+- The release note's Size table (298,130 words in 79 files; `standards/`
+  277,858 in 67; frames 9,008 in 15) and the dispositions follow. D83's
+  judgment names the entry wording. The claims and their values are
+  unchanged; the numbers below are those derived on `rc.7-pre3`.
+- The frame qualification cases are regenerated in
+  `rc.7-pre3/qualification/` and committed there before any run.
+
 ## Contents
 
 - `derive_dispositions.py`: rc.6's, with the version in its first line.
@@ -70,11 +92,12 @@ qualification directory are unchanged.
   the shipped companions, where rc.6 proposed them removed for false
   reasons. D05, D07, D09 to D11, D20 and D36 to D38 describe the successor
   text as it now stands. D79 no longer names an unpublished manager.
-- `dispositions/MANAGER_SOURCE.json`: the manager source at `6c30fa35b`
-  and the second pre-build's manager assets and records.
-- `PREDECESSOR_DISPOSITIONS.json`: derived on the second pre-build (92
+- `dispositions/MANAGER_SOURCE.json`: the manager source at `70c47fa4d`
+  (its v2 tree is the same as at `6c30fa35b`) and the third pre-build's
+  manager assets and records.
+- `PREDECESSOR_DISPOSITIONS.json`: derived on the third pre-build (92
   claims: 67 superseded, 9 conserved, 16 intentionally removed; SHA-256
-  `a65778fa34fc37f1bb1463cde645bde61c48e5091118a305ec3b6ef1bd408f66`). The
+  `487c1083a06bc6f05c5bb1a74d189420d37924c3ba4d027d119feeef9ff6c64f`). The
   refusal without one judgment (D92) wrote nothing. The claim list is
   rc.6's 88 with the four B7b leaves.
 - `REF_PLAN.json`: the draft of the 13 refs, with the carrier, two-commit
@@ -88,7 +111,7 @@ qualification directory are unchanged.
 Unlike rc.6's directory, this one holds no `ASSETS.json`, `INSTALLS.json`,
 qualification, cohort draft or command records of the build. Those belong
 to the cut and are written here from its own frozen source. The pre-build's
-equivalents are in `rc.7-pre/` and `rc.7-pre2/`.
+equivalents are in `rc.7-pre/`, `rc.7-pre2/` and `rc.7-pre3/`.
 
 ## Pre-build checks
 
@@ -101,7 +124,10 @@ digest exits 1, a member URI is refused, Getting Started's `status`
 command runs as written, and the plugin reader returns the three
 REFERENCE_FRAME sections that contain fenced headings whole).
 `rc.7-pre2/README.md` lists its identities and its payload difference
-from `rc.7-pre`.
+from `rc.7-pre`. The third pre-build ran the same groups into
+`rc.7-pre3/records/` with the same results as the second;
+`rc.7-pre3/README.md` lists its identities and its five-member payload
+difference from `rc.7-pre2`.
 
 - `method`: freeze (97 members), package check (valid, 7 advisory
   signals, as rc.6), 127 frame tests, frame check, link check, cohort tool

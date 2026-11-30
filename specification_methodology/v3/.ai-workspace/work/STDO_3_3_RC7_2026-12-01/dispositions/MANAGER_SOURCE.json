@@ -6,24 +6,24 @@
     "sha256_scope": "SHA-256 of `git ls-tree -r <commit>:specification_methodology/v2`, which lists every blob id"
   },
   "successor": {
-    "commit": "6c30fa35b3a77f1169cc435ebfeceec4910c4147",
+    "commit": "70c47fa4d8952fea8aaf736ff5a8e14c6cd1c398",
     "tree": "2eebf05da86af5330d1db6fa54aabda35fbfebcf",
     "sha256": "54163eb957508e502692a0aa8cacb1c1f4f6ab0e64d77e84f79dd2afbabc634d",
     "sha256_scope": "SHA-256 of `git ls-tree -r <commit>:specification_methodology/v2`, which lists every blob id"
   },
-  "successor_standing": "the second pre-build of the rc.7 repair source (B7b); re-derived on the cut",
+  "successor_standing": "the third pre-build of the rc.7 repair source (B7c); re-derived on the cut",
   "successor_assets": [
     {
-      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre2/assets/stdo_toolchain-3.3.0rc7-py3-none-any.whl",
-      "sha256": "9d9c63b933caa46b138b238eaad5403c743d8a079fe80f9be2d62ebbc7023b0b"
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre3/assets/stdo_toolchain-3.3.0rc7-py3-none-any.whl",
+      "sha256": "b5aa8ebf910d86cd7a27b0fdda14dc58adc35fd9d3b17531bb7c2b9865102ad8"
     },
     {
-      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre2/assets/stdo-manager-constraints-v3.3.0-rc.7-python313.txt",
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre3/assets/stdo-manager-constraints-v3.3.0-rc.7-python313.txt",
       "sha256": "2051b5374e86548a1e85d3cee1c58d43c1c223c7071551ea3e65fa068cd49255"
     },
     {
-      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre2/assets/stdo-manager-runtime-v3.3.0-rc.7-macos-arm64-cp313.zip",
-      "sha256": "32bf34f08c1f3ec5303a2f21b428bda23748ce6307e7d851458129b1190a3dea"
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre3/assets/stdo-manager-runtime-v3.3.0-rc.7-macos-arm64-cp313.zip",
+      "sha256": "2a982a9377230798509204a8f2dd76a86ac935d5415f56f830abd1d37ce663f6"
     }
   ],
   "difference": {
@@ -574,25 +574,25 @@
       "-"
     ],
     "wheel_content_check": {
-      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre2/records/manager/wheel-content-check.stdout",
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre3/records/manager/wheel-content-check.stdout",
       "sha256": "c810dbab208a5eb632d30394201ccd7aff12b72b94921a72ce2a0fd6934b9aba"
     },
     "runtime": {
-      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre2/records/manager/runtime.stdout",
-      "sha256": "151930d43d803889aa15fa779c81dfa85fbbf8539a5310a290a22e72ff9c90cd",
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre3/records/manager/runtime.stdout",
+      "sha256": "841bd50bf5e9ed0b28e2c98555dded029047e09023c117934b5447b6a3f169d7",
       "third_party_wheels_conserved": 20
     },
     "manager_tests": {
-      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre2/records/manager-tests/COMMANDS.json",
-      "sha256": "28acf152b9a60925250a1abe248797c69a156293ab029af6dd168e65927bbf1e"
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre3/records/manager-tests/COMMANDS.json",
+      "sha256": "32990997c533cae563c148dc9342df8c6ac23741212b1450dacd749b2491a089"
     },
     "bootstrap_demonstration": {
-      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre2/records/bootstrap/COMMANDS.json",
-      "sha256": "1e14dd4941d3625c3100a19a5b145ed76d4415736a7ea8debca33627a4509f3f"
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre3/records/bootstrap/COMMANDS.json",
+      "sha256": "463adc7db90d4b0b0294bf012eb53f2943709493d45dac468447f36b58aa9f3f"
     },
     "verify_by_uri_demonstration": {
-      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre2/records/repairs/COMMANDS.json",
-      "sha256": "cda22e38630fa8b4ec6c0a8b6b4859a8d2aab7270290206ff7f1b8aaee2e0c4c"
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre3/records/repairs/COMMANDS.json",
+      "sha256": "3e24a1df679a3f8d2cd6cecd2a838ea67658691274a5363b9a114e23cf1f2c19"
     }
   }
 }

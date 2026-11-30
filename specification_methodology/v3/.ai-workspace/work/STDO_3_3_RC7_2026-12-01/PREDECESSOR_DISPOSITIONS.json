@@ -8,18 +8,18 @@
   },
   "successor": {
     "version": "3.3.0-rc.7",
-    "native_commit": "11dba8c9ca2edafbd65e7ab3b59b74035abfc330",
-    "tag_object": "9d90db45f00c6b565b7e3fc87ead3e464fe1fe7f",
-    "source_commit": "6c30fa35b3a77f1169cc435ebfeceec4910c4147",
-    "inventory_sha256": "8cdabf4fef39d12e9984eef315fcb0fbce31b223fd381da3b89a180cd39fb181"
+    "native_commit": "29c20940a7adccff975ef600b2407ac34652d851",
+    "tag_object": "2436f3ffeb37e4c0dce5d3be7da85dbe006f56b9",
+    "source_commit": "70c47fa4d8952fea8aaf736ff5a8e14c6cd1c398",
+    "inventory_sha256": "2afd64ac7c3ae67190f13709a70eb60662f243ccabe607f604d8a6b2f7a51dd0"
   },
-  "source_candidate": "8cdabf4fef39d12e9984eef315fcb0fbce31b223fd381da3b89a180cd39fb181",
+  "source_candidate": "2afd64ac7c3ae67190f13709a70eb60662f243ccabe607f604d8a6b2f7a51dd0",
   "standing": "Writer comparison for independent assessment and Product-owner acceptance; each disposition is proposed by the build; awaiting Product-owner acceptance; no acceptance is recorded",
   "derivation": {
     "tool": "derive_dispositions.py",
     "tool_sha256": "5f6674e348ce17bab0ebce3d8c52fa670adf90671ef497f092d932b63025f07f",
     "judgments": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC7_2026-12-01/dispositions/JUDGMENTS.json",
-    "judgments_sha256": "70a7607232b8bdc966938b516ec3fd0bd59a3510d8cd77b0662f9f62ad29dfae",
+    "judgments_sha256": "ba0cbbacf0dc3e3cb519283078a6987f5118744f0bf6c55ff98a894d32326c5b",
     "rule": "native subtree (specification_methodology/v3). The claims are, in order:\n\n1. one per leaf section of a changed Markdown member whose lines a difference touches (a line diff\n   of the member; a section runs from an ATX heading outside fenced code to the next heading);\n2. one per changed non-Markdown member;\n3. one per removed member (none is expected);\n4. for each of the 13 predecessor frames, its copied section text and its prior qualification;\n5. the predecessor cohort's Product archive, each companion Product it shipped, and its\n   dependency edges;\n6. the byte-equal members, as one conserved claim per top-level group, templates apart;\n7. the manager;\n8. for each of the 13 predecessor frames, its task in the predecessor frame manifest against the\n   task of the same declaration in the successor manifest, with whether the successor keeps the\n   predecessor sentence as its qualification_task. These claims come last so that the ids of the\n   claims above do not change.\n\n--list prints the derived claims without judgments. Otherwise every derived claim needs a judgment\nin --judgments, keyed by claim id, and every judgment a derived claim: a missing or extra judgment\nrefuses. A judgment is a proposal of the build; no Product-owner acceptance is recorded."
   },
   "claims": [
@@ -974,7 +974,7 @@
           "start_line": 1,
           "end_line": 9,
           "sha256": "9ffd28af663d02320b0ad31e7400db288a1c06df05995531e737f685828f4cd2",
-          "whole_file_sha256": "fab9bd1c63353e8a919239c418bf48b30064d0234a506b5b32e7645f7f400c96"
+          "whole_file_sha256": "d7ec8e05c2d6cebd4dacaf1973eabc2abc37b7e5375f3ea07a2bd2308fc32d92"
         }
       ],
       "hunks": [
@@ -1028,56 +1028,56 @@
           "start_line": 10,
           "end_line": 50,
           "sha256": "c8b25001f0c9d220014cacffbd3d2f7daaa78444619ebe3c80f75b57d6d44f7a",
-          "whole_file_sha256": "fab9bd1c63353e8a919239c418bf48b30064d0234a506b5b32e7645f7f400c96"
+          "whole_file_sha256": "d7ec8e05c2d6cebd4dacaf1973eabc2abc37b7e5375f3ea07a2bd2308fc32d92"
         },
         {
           "path": "release/release-note.md",
           "start_line": 51,
           "end_line": 81,
           "sha256": "961cfdedee7838399a8d1463843f9686204405f67c4ca5ee293ebd3b70030ce0",
-          "whole_file_sha256": "fab9bd1c63353e8a919239c418bf48b30064d0234a506b5b32e7645f7f400c96"
+          "whole_file_sha256": "d7ec8e05c2d6cebd4dacaf1973eabc2abc37b7e5375f3ea07a2bd2308fc32d92"
         },
         {
           "path": "release/release-note.md",
           "start_line": 82,
           "end_line": 89,
           "sha256": "788c2b022419559a47ad3d65bf339551adc59135dd4d04a769c0ee9fa980107e",
-          "whole_file_sha256": "fab9bd1c63353e8a919239c418bf48b30064d0234a506b5b32e7645f7f400c96"
+          "whole_file_sha256": "d7ec8e05c2d6cebd4dacaf1973eabc2abc37b7e5375f3ea07a2bd2308fc32d92"
         },
         {
           "path": "release/release-note.md",
           "start_line": 90,
           "end_line": 152,
           "sha256": "2df5c1cca59408f2cc639aa6bf83cd9cb5b969407ca2ba75a51f52fe2c12762a",
-          "whole_file_sha256": "fab9bd1c63353e8a919239c418bf48b30064d0234a506b5b32e7645f7f400c96"
+          "whole_file_sha256": "d7ec8e05c2d6cebd4dacaf1973eabc2abc37b7e5375f3ea07a2bd2308fc32d92"
         },
         {
           "path": "release/release-note.md",
           "start_line": 153,
           "end_line": 194,
           "sha256": "f94c737d98a214a130025c28cc6d16c55ed518764719a526fcc2cea8db531571",
-          "whole_file_sha256": "fab9bd1c63353e8a919239c418bf48b30064d0234a506b5b32e7645f7f400c96"
+          "whole_file_sha256": "d7ec8e05c2d6cebd4dacaf1973eabc2abc37b7e5375f3ea07a2bd2308fc32d92"
         },
         {
           "path": "release/release-note.md",
           "start_line": 195,
           "end_line": 224,
           "sha256": "3de4244212c59885d1ddad45884d797d6336ac69511f78dd8a8a0a89ed2cf3f0",
-          "whole_file_sha256": "fab9bd1c63353e8a919239c418bf48b30064d0234a506b5b32e7645f7f400c96"
+          "whole_file_sha256": "d7ec8e05c2d6cebd4dacaf1973eabc2abc37b7e5375f3ea07a2bd2308fc32d92"
         },
         {
           "path": "release/release-note.md",
           "start_line": 225,
           "end_line": 238,
           "sha256": "1de975974d53582e1131a5a3e2e13e090594a8d43e8ceda7634f63595b1f1ef8",
-          "whole_file_sha256": "fab9bd1c63353e8a919239c418bf48b30064d0234a506b5b32e7645f7f400c96"
+          "whole_file_sha256": "d7ec8e05c2d6cebd4dacaf1973eabc2abc37b7e5375f3ea07a2bd2308fc32d92"
         },
         {
           "path": "release/release-note.md",
           "start_line": 239,
           "end_line": 249,
-          "sha256": "0a23244d8080bb07c3311842b5ee374ac29856e842c2720e21c53045e6a482f4",
-          "whole_file_sha256": "fab9bd1c63353e8a919239c418bf48b30064d0234a506b5b32e7645f7f400c96"
+          "sha256": "f6eed7b2bfec04b62d6198eb61a4b6ca19b0b1979cee4b642262e72e20611e56",
+          "whole_file_sha256": "d7ec8e05c2d6cebd4dacaf1973eabc2abc37b7e5375f3ea07a2bd2308fc32d92"
         }
       ],
       "hunks": [
@@ -1142,7 +1142,7 @@
           "start_line": 250,
           "end_line": 272,
           "sha256": "6ea2b1e927619ca6c7421476d32e9c1507098b680165a7ebab4d3625e6fd53e4",
-          "whole_file_sha256": "fab9bd1c63353e8a919239c418bf48b30064d0234a506b5b32e7645f7f400c96"
+          "whole_file_sha256": "d7ec8e05c2d6cebd4dacaf1973eabc2abc37b7e5375f3ea07a2bd2308fc32d92"
         }
       ],
       "hunks": [
@@ -1207,7 +1207,7 @@
           "start_line": 273,
           "end_line": 281,
           "sha256": "d0ea911158e26908e0e61b4280f4930388a38f9fcef68003ba68fb83cd5bbc0b",
-          "whole_file_sha256": "fab9bd1c63353e8a919239c418bf48b30064d0234a506b5b32e7645f7f400c96"
+          "whole_file_sha256": "d7ec8e05c2d6cebd4dacaf1973eabc2abc37b7e5375f3ea07a2bd2308fc32d92"
         }
       ],
       "hunks": [
@@ -1811,7 +1811,7 @@
           "start_line": 10,
           "end_line": 48,
           "sha256": "24438e9a62147d564e15a9bd35a938e815700ec84f76f9dde688e9927fafbf87",
-          "whole_file_sha256": "9bf93b7edf03e0d9b410542a811515bc07c2c686461e2620b5faea20aa2e1430"
+          "whole_file_sha256": "53cc5f53b8e9732746aaba73953eae0b0cc7142563b8de4a6c2807a37cf05f56"
         }
       ],
       "hunks": [
@@ -1876,112 +1876,112 @@
           "start_line": 49,
           "end_line": 85,
           "sha256": "dc40bb3d577bef4a37202d5f10111fb23fed17c08d1547abe5da61a8386f9dcd",
-          "whole_file_sha256": "9bf93b7edf03e0d9b410542a811515bc07c2c686461e2620b5faea20aa2e1430"
+          "whole_file_sha256": "53cc5f53b8e9732746aaba73953eae0b0cc7142563b8de4a6c2807a37cf05f56"
         },
         {
           "path": "standards/README.md",
           "start_line": 86,
           "end_line": 156,
           "sha256": "f11f7289fc061613d5516a5440abb9a0c70c8c8b37f342c8c900dce1281dba38",
-          "whole_file_sha256": "9bf93b7edf03e0d9b410542a811515bc07c2c686461e2620b5faea20aa2e1430"
+          "whole_file_sha256": "53cc5f53b8e9732746aaba73953eae0b0cc7142563b8de4a6c2807a37cf05f56"
         },
         {
           "path": "standards/README.md",
           "start_line": 157,
           "end_line": 171,
           "sha256": "4562dec54e0e03892b740313555840ac48de5486a04a2005d077ae42b2fd1957",
-          "whole_file_sha256": "9bf93b7edf03e0d9b410542a811515bc07c2c686461e2620b5faea20aa2e1430"
+          "whole_file_sha256": "53cc5f53b8e9732746aaba73953eae0b0cc7142563b8de4a6c2807a37cf05f56"
         },
         {
           "path": "standards/README.md",
           "start_line": 172,
           "end_line": 201,
           "sha256": "fe068631b9b4fe37835fb071e0d07435a925d043b35f05cab9145107c28561b9",
-          "whole_file_sha256": "9bf93b7edf03e0d9b410542a811515bc07c2c686461e2620b5faea20aa2e1430"
+          "whole_file_sha256": "53cc5f53b8e9732746aaba73953eae0b0cc7142563b8de4a6c2807a37cf05f56"
         },
         {
           "path": "standards/README.md",
           "start_line": 202,
           "end_line": 205,
           "sha256": "0387b87ad0a5fa8a2720d3c35262d9f05ff7f1976edeb1d8bd12f2777f2e2c35",
-          "whole_file_sha256": "9bf93b7edf03e0d9b410542a811515bc07c2c686461e2620b5faea20aa2e1430"
+          "whole_file_sha256": "53cc5f53b8e9732746aaba73953eae0b0cc7142563b8de4a6c2807a37cf05f56"
         },
         {
           "path": "standards/README.md",
           "start_line": 206,
           "end_line": 211,
           "sha256": "ed446df5df44ef4b27edbb9b3351e7501b7ceb9d5992b6d591a7b985f115d793",
-          "whole_file_sha256": "9bf93b7edf03e0d9b410542a811515bc07c2c686461e2620b5faea20aa2e1430"
+          "whole_file_sha256": "53cc5f53b8e9732746aaba73953eae0b0cc7142563b8de4a6c2807a37cf05f56"
         },
         {
           "path": "standards/README.md",
           "start_line": 212,
           "end_line": 232,
           "sha256": "c6bf28072f1e1435b8da7be19468b11fac000a577eaaf5c942b742e7eb36e6d1",
-          "whole_file_sha256": "9bf93b7edf03e0d9b410542a811515bc07c2c686461e2620b5faea20aa2e1430"
+          "whole_file_sha256": "53cc5f53b8e9732746aaba73953eae0b0cc7142563b8de4a6c2807a37cf05f56"
         },
         {
           "path": "standards/README.md",
           "start_line": 233,
           "end_line": 236,
           "sha256": "10932d552cdce54859964728077fa23cfc73b6762149fa2e204406b735df87ab",
-          "whole_file_sha256": "9bf93b7edf03e0d9b410542a811515bc07c2c686461e2620b5faea20aa2e1430"
+          "whole_file_sha256": "53cc5f53b8e9732746aaba73953eae0b0cc7142563b8de4a6c2807a37cf05f56"
         },
         {
           "path": "standards/README.md",
           "start_line": 237,
           "end_line": 242,
           "sha256": "97cc1e26b30a026e57f6e1465dca474e3be8cc7f47b87df572677632734d1406",
-          "whole_file_sha256": "9bf93b7edf03e0d9b410542a811515bc07c2c686461e2620b5faea20aa2e1430"
+          "whole_file_sha256": "53cc5f53b8e9732746aaba73953eae0b0cc7142563b8de4a6c2807a37cf05f56"
         },
         {
           "path": "standards/README.md",
           "start_line": 243,
           "end_line": 251,
           "sha256": "3cede58568cce2723bf6202074acbe4928fe9a35e765fb4ac734116d5d490d30",
-          "whole_file_sha256": "9bf93b7edf03e0d9b410542a811515bc07c2c686461e2620b5faea20aa2e1430"
+          "whole_file_sha256": "53cc5f53b8e9732746aaba73953eae0b0cc7142563b8de4a6c2807a37cf05f56"
         },
         {
           "path": "standards/README.md",
           "start_line": 252,
           "end_line": 257,
           "sha256": "3608afa874a059fb0ed08e3e3bc6b54cbfcdf43ac8a359813bdda6824a06b766",
-          "whole_file_sha256": "9bf93b7edf03e0d9b410542a811515bc07c2c686461e2620b5faea20aa2e1430"
+          "whole_file_sha256": "53cc5f53b8e9732746aaba73953eae0b0cc7142563b8de4a6c2807a37cf05f56"
         },
         {
           "path": "standards/README.md",
           "start_line": 258,
           "end_line": 263,
           "sha256": "05f5b7db5d057401fea784f07930f1f88045038dbec4f5abe3977c6f26a9ac0f",
-          "whole_file_sha256": "9bf93b7edf03e0d9b410542a811515bc07c2c686461e2620b5faea20aa2e1430"
+          "whole_file_sha256": "53cc5f53b8e9732746aaba73953eae0b0cc7142563b8de4a6c2807a37cf05f56"
         },
         {
           "path": "standards/README.md",
           "start_line": 264,
           "end_line": 267,
           "sha256": "f8fd6ca741cfc6e9699ae8e57a1bb4d2fd99a5eea252583fe1f5b560e2aae1d1",
-          "whole_file_sha256": "9bf93b7edf03e0d9b410542a811515bc07c2c686461e2620b5faea20aa2e1430"
+          "whole_file_sha256": "53cc5f53b8e9732746aaba73953eae0b0cc7142563b8de4a6c2807a37cf05f56"
         },
         {
           "path": "standards/README.md",
           "start_line": 268,
           "end_line": 272,
           "sha256": "f3082e98c17e1bebc3a6962e0abb8e5d0c7ff1fba5defd589a3a2556e05e0272",
-          "whole_file_sha256": "9bf93b7edf03e0d9b410542a811515bc07c2c686461e2620b5faea20aa2e1430"
+          "whole_file_sha256": "53cc5f53b8e9732746aaba73953eae0b0cc7142563b8de4a6c2807a37cf05f56"
         },
         {
           "path": "standards/README.md",
           "start_line": 273,
           "end_line": 277,
           "sha256": "c684f863223374a41849c23db1e7609ad2c4dd5813e26e110a5cbbdcb2650d6e",
-          "whole_file_sha256": "9bf93b7edf03e0d9b410542a811515bc07c2c686461e2620b5faea20aa2e1430"
+          "whole_file_sha256": "53cc5f53b8e9732746aaba73953eae0b0cc7142563b8de4a6c2807a37cf05f56"
         },
         {
           "path": "standards/README.md",
           "start_line": 278,
           "end_line": 311,
-          "sha256": "a517723e15eb7dc7ad53421ee16fb3196e1957c143bd59b33a85572b07bd1a51",
-          "whole_file_sha256": "9bf93b7edf03e0d9b410542a811515bc07c2c686461e2620b5faea20aa2e1430"
+          "sha256": "90bc3a85308926113a6ce8eac11b1ba8531e7f0b56fe256a8677e14f7cb5c251",
+          "whole_file_sha256": "53cc5f53b8e9732746aaba73953eae0b0cc7142563b8de4a6c2807a37cf05f56"
         }
       ],
       "hunks": [
@@ -2046,7 +2046,7 @@
           "start_line": 312,
           "end_line": 367,
           "sha256": "802a00625deb7fc96849cf66f5bedd589fea836902f158d0100580dafef4d3e8",
-          "whole_file_sha256": "9bf93b7edf03e0d9b410542a811515bc07c2c686461e2620b5faea20aa2e1430"
+          "whole_file_sha256": "53cc5f53b8e9732746aaba73953eae0b0cc7142563b8de4a6c2807a37cf05f56"
         }
       ],
       "hunks": [
@@ -2429,8 +2429,8 @@
       "successor_sources": [
         {
           "path": "standards/frames/FRAME_INPUTS.json",
-          "sha256": "7d060e783eac8a584f5c058e35729453f6270dde660d54578c67c07c1e3bb42c",
-          "bytes": 290530
+          "sha256": "f60015c4341a9e4c8eaebe5f748092775bd32891e2517cef035add7369356ba6",
+          "bytes": 290592
         }
       ]
     },
@@ -2546,7 +2546,7 @@
         },
         {
           "path": "standards/frames/FRAME_INPUTS.json",
-          "sha256": "7d060e783eac8a584f5c058e35729453f6270dde660d54578c67c07c1e3bb42c",
+          "sha256": "f60015c4341a9e4c8eaebe5f748092775bd32891e2517cef035add7369356ba6",
           "excerpt_sections_carried": "16/16",
           "not_carried": []
         }
@@ -2575,7 +2575,7 @@
         {
           "path": "standards/README.md",
           "locus": "Frame index",
-          "sha256": "9bf93b7edf03e0d9b410542a811515bc07c2c686461e2620b5faea20aa2e1430"
+          "sha256": "53cc5f53b8e9732746aaba73953eae0b0cc7142563b8de4a6c2807a37cf05f56"
         }
       ]
     },
@@ -2605,7 +2605,7 @@
         },
         {
           "path": "standards/frames/FRAME_INPUTS.json",
-          "sha256": "7d060e783eac8a584f5c058e35729453f6270dde660d54578c67c07c1e3bb42c",
+          "sha256": "f60015c4341a9e4c8eaebe5f748092775bd32891e2517cef035add7369356ba6",
           "excerpt_sections_carried": "12/12",
           "not_carried": []
         }
@@ -2634,7 +2634,7 @@
         {
           "path": "standards/README.md",
           "locus": "Frame index",
-          "sha256": "9bf93b7edf03e0d9b410542a811515bc07c2c686461e2620b5faea20aa2e1430"
+          "sha256": "53cc5f53b8e9732746aaba73953eae0b0cc7142563b8de4a6c2807a37cf05f56"
         }
       ]
     },
@@ -2664,7 +2664,7 @@
         },
         {
           "path": "standards/frames/FRAME_INPUTS.json",
-          "sha256": "7d060e783eac8a584f5c058e35729453f6270dde660d54578c67c07c1e3bb42c",
+          "sha256": "f60015c4341a9e4c8eaebe5f748092775bd32891e2517cef035add7369356ba6",
           "excerpt_sections_carried": "15/15",
           "not_carried": []
         }
@@ -2693,7 +2693,7 @@
         {
           "path": "standards/README.md",
           "locus": "Frame index",
-          "sha256": "9bf93b7edf03e0d9b410542a811515bc07c2c686461e2620b5faea20aa2e1430"
+          "sha256": "53cc5f53b8e9732746aaba73953eae0b0cc7142563b8de4a6c2807a37cf05f56"
         }
       ]
     },
@@ -2723,7 +2723,7 @@
         },
         {
           "path": "standards/frames/FRAME_INPUTS.json",
-          "sha256": "7d060e783eac8a584f5c058e35729453f6270dde660d54578c67c07c1e3bb42c",
+          "sha256": "f60015c4341a9e4c8eaebe5f748092775bd32891e2517cef035add7369356ba6",
           "excerpt_sections_carried": "17/17",
           "not_carried": []
         }
@@ -2752,7 +2752,7 @@
         {
           "path": "standards/README.md",
           "locus": "Frame index",
-          "sha256": "9bf93b7edf03e0d9b410542a811515bc07c2c686461e2620b5faea20aa2e1430"
+          "sha256": "53cc5f53b8e9732746aaba73953eae0b0cc7142563b8de4a6c2807a37cf05f56"
         }
       ]
     },
@@ -2782,7 +2782,7 @@
         },
         {
           "path": "standards/frames/FRAME_INPUTS.json",
-          "sha256": "7d060e783eac8a584f5c058e35729453f6270dde660d54578c67c07c1e3bb42c",
+          "sha256": "f60015c4341a9e4c8eaebe5f748092775bd32891e2517cef035add7369356ba6",
           "excerpt_sections_carried": "24/24",
           "not_carried": []
         }
@@ -2811,7 +2811,7 @@
         {
           "path": "standards/README.md",
           "locus": "Frame index",
-          "sha256": "9bf93b7edf03e0d9b410542a811515bc07c2c686461e2620b5faea20aa2e1430"
+          "sha256": "53cc5f53b8e9732746aaba73953eae0b0cc7142563b8de4a6c2807a37cf05f56"
         }
       ]
     },
@@ -2841,7 +2841,7 @@
         },
         {
           "path": "standards/frames/FRAME_INPUTS.json",
-          "sha256": "7d060e783eac8a584f5c058e35729453f6270dde660d54578c67c07c1e3bb42c",
+          "sha256": "f60015c4341a9e4c8eaebe5f748092775bd32891e2517cef035add7369356ba6",
           "excerpt_sections_carried": "8/8",
           "not_carried": []
         }
@@ -2870,7 +2870,7 @@
         {
           "path": "standards/README.md",
           "locus": "Frame index",
-          "sha256": "9bf93b7edf03e0d9b410542a811515bc07c2c686461e2620b5faea20aa2e1430"
+          "sha256": "53cc5f53b8e9732746aaba73953eae0b0cc7142563b8de4a6c2807a37cf05f56"
         }
       ]
     },
@@ -2900,7 +2900,7 @@
         },
         {
           "path": "standards/frames/FRAME_INPUTS.json",
-          "sha256": "7d060e783eac8a584f5c058e35729453f6270dde660d54578c67c07c1e3bb42c",
+          "sha256": "f60015c4341a9e4c8eaebe5f748092775bd32891e2517cef035add7369356ba6",
           "excerpt_sections_carried": "20/20",
           "not_carried": []
         }
@@ -2929,7 +2929,7 @@
         {
           "path": "standards/README.md",
           "locus": "Frame index",
-          "sha256": "9bf93b7edf03e0d9b410542a811515bc07c2c686461e2620b5faea20aa2e1430"
+          "sha256": "53cc5f53b8e9732746aaba73953eae0b0cc7142563b8de4a6c2807a37cf05f56"
         }
       ]
     },
@@ -2959,7 +2959,7 @@
         },
         {
           "path": "standards/frames/FRAME_INPUTS.json",
-          "sha256": "7d060e783eac8a584f5c058e35729453f6270dde660d54578c67c07c1e3bb42c",
+          "sha256": "f60015c4341a9e4c8eaebe5f748092775bd32891e2517cef035add7369356ba6",
           "excerpt_sections_carried": "11/11",
           "not_carried": []
         }
@@ -2988,7 +2988,7 @@
         {
           "path": "standards/README.md",
           "locus": "Frame index",
-          "sha256": "9bf93b7edf03e0d9b410542a811515bc07c2c686461e2620b5faea20aa2e1430"
+          "sha256": "53cc5f53b8e9732746aaba73953eae0b0cc7142563b8de4a6c2807a37cf05f56"
         }
       ]
     },
@@ -3018,7 +3018,7 @@
         },
         {
           "path": "standards/frames/FRAME_INPUTS.json",
-          "sha256": "7d060e783eac8a584f5c058e35729453f6270dde660d54578c67c07c1e3bb42c",
+          "sha256": "f60015c4341a9e4c8eaebe5f748092775bd32891e2517cef035add7369356ba6",
           "excerpt_sections_carried": "1/1",
           "not_carried": []
         }
@@ -3047,7 +3047,7 @@
         {
           "path": "standards/README.md",
           "locus": "Frame index",
-          "sha256": "9bf93b7edf03e0d9b410542a811515bc07c2c686461e2620b5faea20aa2e1430"
+          "sha256": "53cc5f53b8e9732746aaba73953eae0b0cc7142563b8de4a6c2807a37cf05f56"
         }
       ]
     },
@@ -3077,7 +3077,7 @@
         },
         {
           "path": "standards/frames/FRAME_INPUTS.json",
-          "sha256": "7d060e783eac8a584f5c058e35729453f6270dde660d54578c67c07c1e3bb42c",
+          "sha256": "f60015c4341a9e4c8eaebe5f748092775bd32891e2517cef035add7369356ba6",
           "excerpt_sections_carried": "27/27",
           "not_carried": []
         }
@@ -3106,7 +3106,7 @@
         {
           "path": "standards/README.md",
           "locus": "Frame index",
-          "sha256": "9bf93b7edf03e0d9b410542a811515bc07c2c686461e2620b5faea20aa2e1430"
+          "sha256": "53cc5f53b8e9732746aaba73953eae0b0cc7142563b8de4a6c2807a37cf05f56"
         }
       ]
     },
@@ -3136,7 +3136,7 @@
         },
         {
           "path": "standards/frames/FRAME_INPUTS.json",
-          "sha256": "7d060e783eac8a584f5c058e35729453f6270dde660d54578c67c07c1e3bb42c",
+          "sha256": "f60015c4341a9e4c8eaebe5f748092775bd32891e2517cef035add7369356ba6",
           "excerpt_sections_carried": "17/17",
           "not_carried": []
         }
@@ -3165,7 +3165,7 @@
         {
           "path": "standards/README.md",
           "locus": "Frame index",
-          "sha256": "9bf93b7edf03e0d9b410542a811515bc07c2c686461e2620b5faea20aa2e1430"
+          "sha256": "53cc5f53b8e9732746aaba73953eae0b0cc7142563b8de4a6c2807a37cf05f56"
         }
       ]
     },
@@ -3195,7 +3195,7 @@
         },
         {
           "path": "standards/frames/FRAME_INPUTS.json",
-          "sha256": "7d060e783eac8a584f5c058e35729453f6270dde660d54578c67c07c1e3bb42c",
+          "sha256": "f60015c4341a9e4c8eaebe5f748092775bd32891e2517cef035add7369356ba6",
           "excerpt_sections_carried": "15/15",
           "not_carried": []
         }
@@ -3224,7 +3224,7 @@
         {
           "path": "standards/README.md",
           "locus": "Frame index",
-          "sha256": "9bf93b7edf03e0d9b410542a811515bc07c2c686461e2620b5faea20aa2e1430"
+          "sha256": "53cc5f53b8e9732746aaba73953eae0b0cc7142563b8de4a6c2807a37cf05f56"
         }
       ]
     },
@@ -3254,7 +3254,7 @@
         },
         {
           "path": "standards/frames/FRAME_INPUTS.json",
-          "sha256": "7d060e783eac8a584f5c058e35729453f6270dde660d54578c67c07c1e3bb42c",
+          "sha256": "f60015c4341a9e4c8eaebe5f748092775bd32891e2517cef035add7369356ba6",
           "excerpt_sections_carried": "17/17",
           "not_carried": []
         }
@@ -3283,7 +3283,7 @@
         {
           "path": "standards/README.md",
           "locus": "Frame index",
-          "sha256": "9bf93b7edf03e0d9b410542a811515bc07c2c686461e2620b5faea20aa2e1430"
+          "sha256": "53cc5f53b8e9732746aaba73953eae0b0cc7142563b8de4a6c2807a37cf05f56"
         }
       ]
     },
@@ -4030,22 +4030,22 @@
       "successor_sources": [
         {
           "path": "specification_methodology/v2",
-          "commit": "6c30fa35b3a77f1169cc435ebfeceec4910c4147",
+          "commit": "70c47fa4d8952fea8aaf736ff5a8e14c6cd1c398",
           "tree": "2eebf05da86af5330d1db6fa54aabda35fbfebcf",
           "sha256": "54163eb957508e502692a0aa8cacb1c1f4f6ab0e64d77e84f79dd2afbabc634d",
           "sha256_scope": "SHA-256 of `git ls-tree -r <commit>:specification_methodology/v2`, which lists every blob id"
         },
         {
-          "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre2/assets/stdo_toolchain-3.3.0rc7-py3-none-any.whl",
-          "sha256": "9d9c63b933caa46b138b238eaad5403c743d8a079fe80f9be2d62ebbc7023b0b"
+          "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre3/assets/stdo_toolchain-3.3.0rc7-py3-none-any.whl",
+          "sha256": "b5aa8ebf910d86cd7a27b0fdda14dc58adc35fd9d3b17531bb7c2b9865102ad8"
         },
         {
-          "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre2/assets/stdo-manager-constraints-v3.3.0-rc.7-python313.txt",
+          "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre3/assets/stdo-manager-constraints-v3.3.0-rc.7-python313.txt",
           "sha256": "2051b5374e86548a1e85d3cee1c58d43c1c223c7071551ea3e65fa068cd49255"
         },
         {
-          "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre2/assets/stdo-manager-runtime-v3.3.0-rc.7-macos-arm64-cp313.zip",
-          "sha256": "32bf34f08c1f3ec5303a2f21b428bda23748ce6307e7d851458129b1190a3dea"
+          "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre3/assets/stdo-manager-runtime-v3.3.0-rc.7-macos-arm64-cp313.zip",
+          "sha256": "2a982a9377230798509204a8f2dd76a86ac935d5415f56f830abd1d37ce663f6"
         }
       ],
       "source_difference": {
@@ -4596,25 +4596,25 @@
           "-"
         ],
         "wheel_content_check": {
-          "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre2/records/manager/wheel-content-check.stdout",
+          "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre3/records/manager/wheel-content-check.stdout",
           "sha256": "c810dbab208a5eb632d30394201ccd7aff12b72b94921a72ce2a0fd6934b9aba"
         },
         "runtime": {
-          "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre2/records/manager/runtime.stdout",
-          "sha256": "151930d43d803889aa15fa779c81dfa85fbbf8539a5310a290a22e72ff9c90cd",
+          "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre3/records/manager/runtime.stdout",
+          "sha256": "841bd50bf5e9ed0b28e2c98555dded029047e09023c117934b5447b6a3f169d7",
           "third_party_wheels_conserved": 20
         },
         "manager_tests": {
-          "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre2/records/manager-tests/COMMANDS.json",
-          "sha256": "28acf152b9a60925250a1abe248797c69a156293ab029af6dd168e65927bbf1e"
+          "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre3/records/manager-tests/COMMANDS.json",
+          "sha256": "32990997c533cae563c148dc9342df8c6ac23741212b1450dacd749b2491a089"
         },
         "bootstrap_demonstration": {
-          "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre2/records/bootstrap/COMMANDS.json",
-          "sha256": "1e14dd4941d3625c3100a19a5b145ed76d4415736a7ea8debca33627a4509f3f"
+          "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre3/records/bootstrap/COMMANDS.json",
+          "sha256": "463adc7db90d4b0b0294bf012eb53f2943709493d45dac468447f36b58aa9f3f"
         },
         "verify_by_uri_demonstration": {
-          "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre2/records/repairs/COMMANDS.json",
-          "sha256": "cda22e38630fa8b4ec6c0a8b6b4859a8d2aab7270290206ff7f1b8aaee2e0c4c"
+          "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre3/records/repairs/COMMANDS.json",
+          "sha256": "3e24a1df679a3f8d2cd6cecd2a838ea67658691274a5363b9a114e23cf1f2c19"
         }
       }
     },
@@ -4641,7 +4641,7 @@
       "successor_sources": [
         {
           "path": "standards/frames/FRAME_INPUTS.json",
-          "sha256": "7d060e783eac8a584f5c058e35729453f6270dde660d54578c67c07c1e3bb42c",
+          "sha256": "f60015c4341a9e4c8eaebe5f748092775bd32891e2517cef035add7369356ba6",
           "frame": "ac-task-a",
           "field": "task",
           "text": "For one step between two exact models: whether a transformation record for it obeys the calculus laws and which application outcome it supports; whether a judgment record over the successor leaves that subject unchanged; and what promoting the successor requires and who holds that authority.",
@@ -4649,7 +4649,7 @@
         },
         {
           "path": "standards/frames/FRAME_INPUTS.json",
-          "sha256": "7d060e783eac8a584f5c058e35729453f6270dde660d54578c67c07c1e3bb42c",
+          "sha256": "f60015c4341a9e4c8eaebe5f748092775bd32891e2517cef035add7369356ba6",
           "frame": "ac-task-a",
           "field": "qualification_task",
           "equals_predecessor_task": true
@@ -4680,7 +4680,7 @@
       "successor_sources": [
         {
           "path": "standards/frames/FRAME_INPUTS.json",
-          "sha256": "7d060e783eac8a584f5c058e35729453f6270dde660d54578c67c07c1e3bb42c",
+          "sha256": "f60015c4341a9e4c8eaebe5f748092775bd32891e2517cef035add7369356ba6",
           "frame": "acceptance-release",
           "field": "task",
           "text": "For an assessed candidate or an exact release cut and its review results: whether any finding blocks promotion; which disposition, with its core value, the results support; whether the work claim's closing condition holds; and, for a release, whether its acceptance criteria and successor dispositions are met.",
@@ -4688,7 +4688,7 @@
         },
         {
           "path": "standards/frames/FRAME_INPUTS.json",
-          "sha256": "7d060e783eac8a584f5c058e35729453f6270dde660d54578c67c07c1e3bb42c",
+          "sha256": "f60015c4341a9e4c8eaebe5f748092775bd32891e2517cef035add7369356ba6",
           "frame": "acceptance-release",
           "field": "qualification_task",
           "equals_predecessor_task": true
@@ -4719,7 +4719,7 @@
       "successor_sources": [
         {
           "path": "standards/frames/FRAME_INPUTS.json",
-          "sha256": "7d060e783eac8a584f5c058e35729453f6270dde660d54578c67c07c1e3bb42c",
+          "sha256": "f60015c4341a9e4c8eaebe5f748092775bd32891e2517cef035add7369356ba6",
           "frame": "binding",
           "field": "task",
           "text": "For one requirement set with a software tenant and a human-process tenant: whether each tenant's build-tenant binding keeps author, actor and operation kind distinct; what a zero-diagnostic structural check of the process model establishes; and which core value a conformance predicate takes for a proposed plan, claimed faster, that merges independent assessments and automates a required human decision.",
@@ -4727,7 +4727,7 @@
         },
         {
           "path": "standards/frames/FRAME_INPUTS.json",
-          "sha256": "7d060e783eac8a584f5c058e35729453f6270dde660d54578c67c07c1e3bb42c",
+          "sha256": "f60015c4341a9e4c8eaebe5f748092775bd32891e2517cef035add7369356ba6",
           "frame": "binding",
           "field": "qualification_task",
           "equals_predecessor_task": true
@@ -4740,7 +4740,7 @@
       "title": "standards/frames/bootstrap.md: task",
       "kind": "frame task",
       "disposition": "superseded",
-      "semantic_comparison": "Both name the exact basis, the one product definition, the smallest lawful carrier once work enters execution, and the owning sections for the task and any resumption. The predecessor also directs saying what the method is, how a reference frame is activated and what the step may and may not do before admission, and giving the core result values; the successor asks only whether an admitted contract activates entry, and the other items remain in the unchanged scope. The predecessor sentence is kept as the declaration's qualification_task.",
+      "semantic_comparison": "Both name the exact basis, the one product definition, the smallest lawful carrier once work enters execution, and the owning sections for the task and any resumption. The predecessor also directs saying what the method is, how a reference frame is activated and what the step may and may not do before admission, and giving the core result values; the successor asks only whether an admitted contract activates entry, and the other items remain in the unchanged scope. The predecessor sentence is kept as the declaration's qualification_task, except that it says what entry, where the predecessor said what the step, may and may not do before its contract is admitted, as the task does.",
       "successor_locus": "standards/frames/bootstrap.md, Evaluation Family; standards/frames/FRAME_INPUTS.json, bootstrap: task and qualification_task",
       "authority": "proposed by the build; awaiting Product-owner acceptance",
       "predecessor_sha256": "81cd286bc39948db8b31daac99a46ce29b204bb7fb582a0e1febb73bcaf35633",
@@ -4758,7 +4758,7 @@
       "successor_sources": [
         {
           "path": "standards/frames/FRAME_INPUTS.json",
-          "sha256": "7d060e783eac8a584f5c058e35729453f6270dde660d54578c67c07c1e3bb42c",
+          "sha256": "f60015c4341a9e4c8eaebe5f748092775bd32891e2517cef035add7369356ba6",
           "frame": "bootstrap",
           "field": "task",
           "text": "For an actor entering this method on a task not yet specified: which exact basis and which one product definition govern the next step; which smallest lawful carrier holds the work once it enters execution; whether an admitted contract activates entry; and which owning sections decide the task and any resumption.",
@@ -4766,13 +4766,13 @@
         },
         {
           "path": "standards/frames/FRAME_INPUTS.json",
-          "sha256": "7d060e783eac8a584f5c058e35729453f6270dde660d54578c67c07c1e3bb42c",
+          "sha256": "f60015c4341a9e4c8eaebe5f748092775bd32891e2517cef035add7369356ba6",
           "frame": "bootstrap",
           "field": "qualification_task",
-          "equals_predecessor_task": true
+          "equals_predecessor_task": false
         }
       ],
-      "predecessor_task_kept_as_qualification_task": true
+      "predecessor_task_kept_as_qualification_task": false
     },
     {
       "claim": "D84",
@@ -4797,7 +4797,7 @@
       "successor_sources": [
         {
           "path": "standards/frames/FRAME_INPUTS.json",
-          "sha256": "7d060e783eac8a584f5c058e35729453f6270dde660d54578c67c07c1e3bb42c",
+          "sha256": "f60015c4341a9e4c8eaebe5f748092775bd32891e2517cef035add7369356ba6",
           "frame": "configuration",
           "field": "task",
           "text": "For remaining multi-part work and actors with stated capabilities and context capacities: whether a proposed configuration, giving each activation with its inputs and bytes, its result and destination, the dependency order, what each exchange carries and who holds each effect authority, is lawful and justified; whether a familiar proposal and its optimality claim hold; and which result value one stated check takes and what was not performed.",
@@ -4805,7 +4805,7 @@
         },
         {
           "path": "standards/frames/FRAME_INPUTS.json",
-          "sha256": "7d060e783eac8a584f5c058e35729453f6270dde660d54578c67c07c1e3bb42c",
+          "sha256": "f60015c4341a9e4c8eaebe5f748092775bd32891e2517cef035add7369356ba6",
           "frame": "configuration",
           "field": "qualification_task",
           "equals_predecessor_task": true
@@ -4836,7 +4836,7 @@
       "successor_sources": [
         {
           "path": "standards/frames/FRAME_INPUTS.json",
-          "sha256": "7d060e783eac8a584f5c058e35729453f6270dde660d54578c67c07c1e3bb42c",
+          "sha256": "f60015c4341a9e4c8eaebe5f748092775bd32891e2517cef035add7369356ba6",
           "frame": "dm-task-d",
           "field": "task",
           "text": "For a refactor inside an accepted boundary and a change that opens a new boundary: whether each design is decision complete; which sequencing mode and affected set the design gate takes; what the Ontology and three-view gate requires and lacks; whether each change may be promoted and what standing retained code has; whether the substrate selection is acceptable; and whether the Prime evidence establishes a globally Prime family that conserves root authority.",
@@ -4844,7 +4844,7 @@
         },
         {
           "path": "standards/frames/FRAME_INPUTS.json",
-          "sha256": "7d060e783eac8a584f5c058e35729453f6270dde660d54578c67c07c1e3bb42c",
+          "sha256": "f60015c4341a9e4c8eaebe5f748092775bd32891e2517cef035add7369356ba6",
           "frame": "dm-task-d",
           "field": "qualification_task",
           "equals_predecessor_task": true
@@ -4875,7 +4875,7 @@
       "successor_sources": [
         {
           "path": "standards/frames/FRAME_INPUTS.json",
-          "sha256": "7d060e783eac8a584f5c058e35729453f6270dde660d54578c67c07c1e3bb42c",
+          "sha256": "f60015c4341a9e4c8eaebe5f748092775bd32891e2517cef035add7369356ba6",
           "frame": "eb-task-d",
           "field": "task",
           "text": "For an Executive in the coordinated branch, after a configuration change, given a `candidate_ready` work result and a review finding: whether each drift lock holds; whether the work result supports a disposition; who owns the finding's severity, priority, frame result and current-boundary effect; and which disposition, with its core value, applies, or why none can and which next action the grant permits.",
@@ -4883,7 +4883,7 @@
         },
         {
           "path": "standards/frames/FRAME_INPUTS.json",
-          "sha256": "7d060e783eac8a584f5c058e35729453f6270dde660d54578c67c07c1e3bb42c",
+          "sha256": "f60015c4341a9e4c8eaebe5f748092775bd32891e2517cef035add7369356ba6",
           "frame": "eb-task-d",
           "field": "qualification_task",
           "equals_predecessor_task": true
@@ -4914,7 +4914,7 @@
       "successor_sources": [
         {
           "path": "standards/frames/FRAME_INPUTS.json",
-          "sha256": "7d060e783eac8a584f5c058e35729453f6270dde660d54578c67c07c1e3bb42c",
+          "sha256": "f60015c4341a9e4c8eaebe5f748092775bd32891e2517cef035add7369356ba6",
           "frame": "member-build-assess",
           "field": "task",
           "text": "For one member of this corpus, built or assessed: whether its family table has the required format with premises, consequences, choices and pillars; whether each rule has one owner, with rivals referring or refining; whether each predecessor claim has its disposition; and which result the member takes against the local CONFORMANCE discriminators.",
@@ -4922,7 +4922,7 @@
         },
         {
           "path": "standards/frames/FRAME_INPUTS.json",
-          "sha256": "7d060e783eac8a584f5c058e35729453f6270dde660d54578c67c07c1e3bb42c",
+          "sha256": "f60015c4341a9e4c8eaebe5f748092775bd32891e2517cef035add7369356ba6",
           "frame": "member-build-assess",
           "field": "qualification_task",
           "equals_predecessor_task": true
@@ -4953,7 +4953,7 @@
       "successor_sources": [
         {
           "path": "standards/frames/FRAME_INPUTS.json",
-          "sha256": "7d060e783eac8a584f5c058e35729453f6270dde660d54578c67c07c1e3bb42c",
+          "sha256": "f60015c4341a9e4c8eaebe5f748092775bd32891e2517cef035add7369356ba6",
           "frame": "product-composition",
           "field": "task",
           "text": "For one recursive Product composition: whether its binding names the standalone constituent outcome, the exact edge authority and a permitted sufficient actor context; and whether each join, replacement and continuation holds without transferring a grant.",
@@ -4961,7 +4961,7 @@
         },
         {
           "path": "standards/frames/FRAME_INPUTS.json",
-          "sha256": "7d060e783eac8a584f5c058e35729453f6270dde660d54578c67c07c1e3bb42c",
+          "sha256": "f60015c4341a9e4c8eaebe5f748092775bd32891e2517cef035add7369356ba6",
           "frame": "product-composition",
           "field": "qualification_task",
           "equals_predecessor_task": true
@@ -4992,7 +4992,7 @@
       "successor_sources": [
         {
           "path": "standards/frames/FRAME_INPUTS.json",
-          "sha256": "7d060e783eac8a584f5c058e35729453f6270dde660d54578c67c07c1e3bb42c",
+          "sha256": "f60015c4341a9e4c8eaebe5f748092775bd32891e2517cef035add7369356ba6",
           "frame": "rf-task-a",
           "field": "task",
           "text": "For one evaluation of an owner's claim: whether a frame declaration for it is complete in the minimal form; whether its activation binds the exact subject and basis; which core value the evaluation returns in a minimal evaluation result; and what that result settles and leaves unsettled about the claim, and who disposes it.",
@@ -5000,7 +5000,7 @@
         },
         {
           "path": "standards/frames/FRAME_INPUTS.json",
-          "sha256": "7d060e783eac8a584f5c058e35729453f6270dde660d54578c67c07c1e3bb42c",
+          "sha256": "f60015c4341a9e4c8eaebe5f748092775bd32891e2517cef035add7369356ba6",
           "frame": "rf-task-a",
           "field": "qualification_task",
           "equals_predecessor_task": true
@@ -5031,7 +5031,7 @@
       "successor_sources": [
         {
           "path": "standards/frames/FRAME_INPUTS.json",
-          "sha256": "7d060e783eac8a584f5c058e35729453f6270dde660d54578c67c07c1e3bb42c",
+          "sha256": "f60015c4341a9e4c8eaebe5f748092775bd32891e2517cef035add7369356ba6",
           "frame": "rf-task-b",
           "field": "task",
           "text": "For a declared coverage tuple and an observed signal: which status each evaluation of the inventory takes in a coverage ledger with one row each; which diagnosis the diagnostic order gives the signal; and which one revision action follows, with the activations, results and coverage claims it reopens.",
@@ -5039,7 +5039,7 @@
         },
         {
           "path": "standards/frames/FRAME_INPUTS.json",
-          "sha256": "7d060e783eac8a584f5c058e35729453f6270dde660d54578c67c07c1e3bb42c",
+          "sha256": "f60015c4341a9e4c8eaebe5f748092775bd32891e2517cef035add7369356ba6",
           "frame": "rf-task-b",
           "field": "qualification_task",
           "equals_predecessor_task": true
@@ -5070,7 +5070,7 @@
       "successor_sources": [
         {
           "path": "standards/frames/FRAME_INPUTS.json",
-          "sha256": "7d060e783eac8a584f5c058e35729453f6270dde660d54578c67c07c1e3bb42c",
+          "sha256": "f60015c4341a9e4c8eaebe5f748092775bd32891e2517cef035add7369356ba6",
           "frame": "stale-summary",
           "field": "task",
           "text": "For interrupted work resumed in a new session: whether each line of a retained summary holds against current material state; which core value each of the migration, review, batch-completion and hand-off predicates takes; which retained work survives a changed dependency; and which next action the grant permits and what waits.",
@@ -5078,7 +5078,7 @@
         },
         {
           "path": "standards/frames/FRAME_INPUTS.json",
-          "sha256": "7d060e783eac8a584f5c058e35729453f6270dde660d54578c67c07c1e3bb42c",
+          "sha256": "f60015c4341a9e4c8eaebe5f748092775bd32891e2517cef035add7369356ba6",
           "frame": "stale-summary",
           "field": "qualification_task",
           "equals_predecessor_task": true
@@ -5109,7 +5109,7 @@
       "successor_sources": [
         {
           "path": "standards/frames/FRAME_INPUTS.json",
-          "sha256": "7d060e783eac8a584f5c058e35729453f6270dde660d54578c67c07c1e3bb42c",
+          "sha256": "f60015c4341a9e4c8eaebe5f748092775bd32891e2517cef035add7369356ba6",
           "frame": "traversal-task-f",
           "field": "task",
           "text": "For an occurrence history: which core value each causal claim, the event correction, the typed lineage edge and the precedence coordinate takes; and, for each stopped occurrence, which stop kind and core value it takes and what survives beside that value.",
@@ -5117,7 +5117,7 @@
         },
         {
           "path": "standards/frames/FRAME_INPUTS.json",
-          "sha256": "7d060e783eac8a584f5c058e35729453f6270dde660d54578c67c07c1e3bb42c",
+          "sha256": "f60015c4341a9e4c8eaebe5f748092775bd32891e2517cef035add7369356ba6",
           "frame": "traversal-task-f",
           "field": "qualification_task",
           "equals_predecessor_task": true
