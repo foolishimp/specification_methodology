@@ -120,8 +120,9 @@ repairs were made after the runs, and no cold actor has used them.
   acquire".
 - The adoption limit moves from 43,000 to 44,000 bytes. ticket-build now
   adopts alone at 43,331 bytes, candidate-evaluate at 40,936, and the
-  common parts are 15,687 bytes. The 43,000 figure was the Executive's,
-  not the owner's.
+  common parts are 15,687 bytes. Package 1N-b set 43,000 at `5a2643fc8`
+  in place of the 700-word limit the ticket records as the Executive's;
+  no owner ruling names either figure.
 - The release note follows: the limit, the Acquisition bullet, the
   qualification sentence and the Size table (298,311 words in 79 files;
   `standards/` 277,981 in 67; frames 9,014 in 15). D21, D22, D30, D39 and
