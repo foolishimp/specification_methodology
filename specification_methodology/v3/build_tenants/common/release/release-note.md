@@ -244,7 +244,7 @@ Markdown words of the cut's payload, counted with
 
 | Tree | 3.1.0, `b2e21ad0a` | 3.3.0-rc.7 |
 |---|---|---|
-| whole payload | 456,324 words, 77 files | 298,314 words, 79 files |
+| whole payload | 456,324 words, 77 files | 298,311 words, 79 files |
 | `standards/` | 438,528 words, 65 files | 277,981 words, 67 files |
 | `standards/frames/` | 173,168 words, 13 frames | 9,014 words, 15 frames |
 
@@ -275,12 +275,12 @@ for the installation.
 
 Package identity, the frame and link checks and a private installation test
 that the candidate operates. They are not a qualification of the method or
-of any frame. The entry frame and two other frames were each used once by
-cold actors on their own tasks under
+of any frame. The entry frame and two other frames were used cold, each
+on its own task, under
 [EVALUATION, Frame qualification](../standards/EVALUATION.md#frame-qualification);
 none of the three earned qualification, so the frame index states every
 frame as not qualified in this form. Indexes and summaries built on an
-earlier cut transfer no coverage to this one. Human exact-cut acceptance and existing consumer
-adoption remain separate. Installing the candidate changes no global
-installation or existing consumer selection.
+earlier cut transfer no coverage to this one. Human exact-cut acceptance
+and existing consumer adoption remain separate. Installing the candidate
+changes no global installation or existing consumer selection.
 The [licence](../LICENSE) and third-party notices apply.
