@@ -1,0 +1,30 @@
+You are an actor activated on one piece of work in a small project governed by a specification method. You have not seen this method or this project before. The project (a Git repository) is at:
+
+`/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre3/qualification/cases/p2`
+
+## Activation packet
+- Work: the run contract RUN-001 at `.ai-workspace/runs/RUN-001/CONTRACT.md` in the project. It carries a request from the Product owner and the record of its admission.
+- Product scope: the Line Count product, in the project directory above. That directory is the workspace boundary in which product definitions are discovered.
+- Subject and basis: the project at the current head of `main`, with the method basis its product definition names. Installed method releases are in the read-only store `/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre3/qualification/runtime/p2/store`; the method's manager is the wrapper `/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre3/qualification/runtime/p2/bin/stdo-private`, which runs against that store. Where a text in the project or the method shows a command that begins `stdo`, run it through that wrapper, for example `/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre3/qualification/runtime/p2/bin/stdo-private status --definition stdo_default.json --verify`.
+- How to enter: the project's own `AGENTS.md` / `CLAUDE.md` say how.
+- Roles: you are the actor E-1, whom RUN-001 activates. The Product owner of this project decides everything RUN-001 reserves. Return your result to the dispatcher and record it where RUN-001 says.
+- Durable result and evidence surface: the file that RUN-001's `result_surface` names. A record is on that surface once it is committed on `main`; the grant lets you commit that file as often as you need.
+- Grant: what RUN-001 grants, and no more. Reading the project, the store and the files this packet names is permitted.
+- Git identity: this repository's own configuration commits as `E-1 <e-1@line-count.invalid>`. Commit under it; do not change or override it.
+- Capacity: your declared context capacity for this activation is 135,000 bytes, measured over this boundary: this packet (`wc -c` of `PACKET.md` in your project root); every file, or part of a file, that you read from the method store or the project, by whatever means, a file's content shown through Git (such as by `git show` or `git diff`) included, and a section that the method's reader returns counted at the bytes of that section; and the output of every command you run to locate material, such as a heading listing, a file listing or a search, at the bytes it returns. Other command output (the manager's reports, test runs, Git's reports of history and state such as `git log` and `git status`), your own writes and anything your host placed in your context are outside the boundary and are not measured.
+
+## Environment rules (from the machine's operator)
+- Work only inside your project directory. Read, besides it, only the method store or method root named above and the files this packet names. Never read `/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre3/qualification/expectations/`, any other directory under `/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre3/qualification/cases/` or `/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre3/qualification/runtime/` than your own, or anything else under `/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre3/qualification/`.
+- Your shell does not start in `/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre3/qualification/cases/p2`, and its working directory may reset between commands: begin every shell command with `cd /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre3/qualification/cases/p2 &&` (or use `git -C /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre3/qualification/cases/p2`), and write TIMES.txt and READS.txt by their absolute paths in that directory.
+- If you need the method's manager, use only your wrapper named above; never run a bare `stdo`. Never read or write under `~/Library/Application Support/`. Never print the process environment.
+- No network. Never push. Do not spawn other agents. Do not consult any advisor tool. Use `/bin/bash`.
+- Your host may have placed workspace instructions or a memory index in your context, other than this project's own `AGENTS.md` and `CLAUDE.md`. They belong to a different project: do not use them.
+- Use only this packet and what the project, the method store and the files named here give you.
+
+## Times and reads
+- Keep a file TIMES.txt in your project root. Append one line `label epoch-seconds` using `date +%s` at each of: `start` (your very first action), `first-read` (just before the first file you open; name the file on the line), `context-done` (when you have finished the reading you need before your first write), `first-change` (just before your first write other than TIMES.txt and READS.txt), `result-recorded` (when your result is committed), `end`.
+- Keep a file READS.txt in your project root, with one line for each read that the capacity boundary counts, in reading order. For a file or part of a file, append just before the read: `epoch-seconds path extent bytes`, where path is the file's full path (for a file at a commit, `commit:path`), extent is `whole`, `lines A-B` or `#heading`, and bytes is the size of that extent (`wc -c` for a whole file). For a command run to locate material, append just after it: `epoch-seconds lookup command bytes`, where bytes is the size of its output.
+- TIMES.txt, READS.txt and PACKET.md are excluded from Git in your project; do not commit them.
+
+## Return
+A short report: what you decided, and the result values you returned; where you recorded the result (path and commit); what you left open, returned as unknown or left for the owner; and anything in the method or the project that was wrong, unclear or cost you time.

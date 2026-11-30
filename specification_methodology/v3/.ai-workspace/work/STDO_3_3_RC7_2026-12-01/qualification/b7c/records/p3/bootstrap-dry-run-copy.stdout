@@ -1,0 +1,19 @@
+{
+  "block": {
+    "basis": "stdo://releases/v3.3.0-rc.7/",
+    "sha256": "3b2dc64c2204cb8856e526ab1e4cc5dbfa60ae83fb597cc29fd42db7b83e4d64",
+    "source": "basis-templates"
+  },
+  "definition": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre3/qualification/cases/p3/stdo_default.json",
+  "dry_run": true,
+  "targets": [
+    {
+      "action": "unchanged",
+      "target": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre3/qualification/cases/p3/AGENTS.md"
+    },
+    {
+      "action": "unchanged",
+      "target": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre3/qualification/cases/p3/CLAUDE.md"
+    }
+  ]
+}

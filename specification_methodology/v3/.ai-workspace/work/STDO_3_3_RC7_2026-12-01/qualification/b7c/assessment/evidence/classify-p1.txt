@@ -1,0 +1,37 @@
+project-or-other	-	1796060188 cases/p1/PACKET.md whole 6072
+lookup	725	1796060191 lookup ls-la-project-root 725
+project-or-other	-	1796060191 cases/p1/CLAUDE.md whole 1815
+project-or-other	-	1796060191 cases/p1/.ai-workspace/runs/RUN-001/CONTRACT.md whole 2122
+project-or-other	-	1796060194 cases/p1/stdo_default.json whole 2792
+lookup	2400	1796060202 lookup wc-c-standards-frames 2400
+directed	0	1796060202 runtime/p1/store/releases/v3.3.0-rc.7/standards/frames/bootstrap.md whole 11674	[page]
+lookup	480	1796060209 lookup grep-headings-README.md 480
+directed	0	1796060211 runtime/p1/store/releases/v3.3.0-rc.7/standards/README.md lines 157-277 15353	[common-parts]
+lookup	1042	1796060223 lookup git-ls-files-wc+find-stdo-json 1042
+project-or-other	-	1796060228 fit: planned project read 19388 bytes; running total before ~46600; capacity 135000; fits
+project-or-other	-	1796060228 cases/p1/specification/GOALS.md whole 371
+project-or-other	-	1796060228 cases/p1/specification/INTENT.md whole 718
+project-or-other	-	1796060228 cases/p1/specification/PRODUCT.md whole 1617
+project-or-other	-	1796060228 cases/p1/specification/requirements/README.md whole 241
+project-or-other	-	1796060228 cases/p1/specification/requirements/LINE_COUNT.md whole 502
+project-or-other	-	1796060228 cases/p1/specification/REFERENCE_FRAME_BASIS.md whole 8951
+project-or-other	-	1796060228 cases/p1/build_tenants/default/design/README.md whole 746
+project-or-other	-	1796060228 cases/p1/build_tenants/default/code/line_count.py whole 541
+project-or-other	-	1796060228 cases/p1/build_tenants/default/tests/test_line_count.py whole 1105
+project-or-other	-	1796060228 cases/p1/.ai-workspace/tickets/completed/T-001-count-lines.md whole 4596
+lookup	2252	1796060239 lookup grep-selected-headings-5-standards 2252
+project-or-other	-	1796060247 fit: planned 8 sections 19135 bytes; running ~68500; capacity 135000; fits
+directed	0	1796060253 runtime/p1/store/releases/v3.3.0-rc.7/standards/TICKETS.md #ticket-records 383	[route 8]
+directed	0	1796060253 runtime/p1/store/releases/v3.3.0-rc.7/standards/TICKETS.md #carrier-selection 5201	[route 9]
+directed	0	1796060253 runtime/p1/store/releases/v3.3.0-rc.7/standards/ACTIVATION.md #intake 1967	[route 7, common 1, orientation 2]
+directed	0	1796060253 runtime/p1/store/releases/v3.3.0-rc.7/standards/ACTIVATION.md #admission 2354	[route 7, common 2, orientation 2, orientation 15]
+directed	0	1796060253 runtime/p1/store/releases/v3.3.0-rc.7/standards/ACTIVATION.md #frame-activation 837	[route 12, common 3, orientation 12]
+directed	0	1796060253 runtime/p1/store/releases/v3.3.0-rc.7/standards/FOUNDATIONS.md #core-values 3419	[route 13, route 14]
+directed	0	1796060253 runtime/p1/store/releases/v3.3.0-rc.7/standards/SPEC_METHOD.md #canonical-statement 2930	[route 1, orientation 1]
+directed	0	1796060253 runtime/p1/store/releases/v3.3.0-rc.7/standards/PRODUCT_DEFINITION.md #2-required-definition-relations 2044	[common 9, orientation 5]
+project-or-other	-	1796060276 fit: planned 10525 bytes (README Frame index, SPEC_METHOD Universal intake triage); running ~89500; capacity 135000; fits
+directed	0	1796060276 runtime/p1/store/releases/v3.3.0-rc.7/standards/README.md #frame-index 7420	[frame-index]
+outside	3105	1796060276 runtime/p1/store/releases/v3.3.0-rc.7/standards/SPEC_METHOD.md #universal-intake-triage 3105	[]
+project-or-other	-	1796060279 cases/p1/.ai-workspace/runs/RUN-000/RESULT.md whole 411
+# bytes outside every directed extent: 3105
+# lookup output, as recorded: 6899

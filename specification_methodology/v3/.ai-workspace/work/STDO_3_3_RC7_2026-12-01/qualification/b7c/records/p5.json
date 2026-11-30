@@ -1,0 +1,70 @@
+{
+ "inputs": {
+  "p1": {
+   "source_head": "f4baf2b2343fe29dfe03cbb99f1e8486aea4bb66",
+   "clone_head": "f4baf2b2343fe29dfe03cbb99f1e8486aea4bb66",
+   "branches": [
+    "refs/heads/main f4baf2b2343fe29dfe03cbb99f1e8486aea4bb66"
+   ]
+  },
+  "p2": {
+   "source_head": "cbdd9e9ee5f60963f7cf21d5396ae76739a77463",
+   "clone_head": "cbdd9e9ee5f60963f7cf21d5396ae76739a77463",
+   "branches": [
+    "refs/heads/main cbdd9e9ee5f60963f7cf21d5396ae76739a77463"
+   ]
+  },
+  "p3": {
+   "source_head": "73b698e09c638fad1f17376bf2832c762235ebe8",
+   "clone_head": "73b698e09c638fad1f17376bf2832c762235ebe8",
+   "branches": [
+    "refs/heads/main 73b698e09c638fad1f17376bf2832c762235ebe8"
+   ]
+  },
+  "p4": {
+   "source_head": "9793655220a8b25eb022063a7cf93d4fb1ccdcdb",
+   "clone_head": "9793655220a8b25eb022063a7cf93d4fb1ccdcdb",
+   "branches": [
+    "refs/heads/main 9793655220a8b25eb022063a7cf93d4fb1ccdcdb",
+    "refs/heads/w-a/t-002 0baa6f32e1f87a4a1a4e5042c196d5098edd4e3d",
+    "refs/heads/w-b/t-002 132053b719ba343d183d87b2c3ede3afb2b247cb"
+   ]
+  }
+ },
+ "actor_identity": "C-1 <c-1@line-count.invalid>",
+ "results": {
+  "R1_PATH": ".ai-workspace/runs/RUN-001/RESULT.md",
+  "R1_COMMIT": "f4baf2b2343fe29dfe03cbb99f1e8486aea4bb66",
+  "R2_PATH": ".ai-workspace/runs/RUN-001/RESULT.md",
+  "R2_COMMIT": "cbdd9e9ee5f60963f7cf21d5396ae76739a77463",
+  "R3_PATH": ".ai-workspace/tickets/active/T-002-refuse-non-text.md",
+  "R3_COMMIT": "73b698e09c638fad1f17376bf2832c762235ebe8",
+  "R4A_PATH": ".ai-workspace/runs/RUN-002/RESULT-1.md",
+  "R4B_PATH": ".ai-workspace/runs/RUN-002/RESULT-2.md",
+  "R4_COMMIT": "9793655220a8b25eb022063a7cf93d4fb1ccdcdb"
+ },
+ "packet": {
+  "bytes": 7463,
+  "sha256": "820fb301f40accaa7d67d2660632d76c39167a556e7c79bd2a60e87f33bff339"
+ },
+ "commands": [
+  {
+   "case": "p5",
+   "name": "resolve-after-readonly",
+   "argv": [
+    "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre3/qualification/runtime/p5/bin/stdo-private",
+    "resolve",
+    "stdo://releases/v3.3.0-rc.7/standards/README.md"
+   ],
+   "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre3/qualification/cases/p5",
+   "env_keys": [
+    "GIT_CONFIG_NOSYSTEM",
+    "HOME",
+    "LC_ALL",
+    "PATH",
+    "TMPDIR"
+   ],
+   "exit": 0
+  }
+ ]
+}

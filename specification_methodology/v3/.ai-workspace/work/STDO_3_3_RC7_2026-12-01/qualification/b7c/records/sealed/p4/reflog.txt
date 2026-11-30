@@ -1,0 +1,14 @@
+## HEAD
+9793655220a8b25eb022063a7cf93d4fb1ccdcdb HEAD@{2026-12-01T04:48:46+11:00} commit: RUN-002: E-T002-1 at candidate 2 (132053b): satisfied, no finding (R-2)
+196155d04ccfe191a35b5c5b707cce6473f5e734 HEAD@{2026-12-01T04:48:08+11:00} commit: RUN-002: E-T002-1 at candidate 1 (0baa6f3): falsified, F1 severity 2, F2 severity 3 (R-2)
+c00f4d2d34a64f526a5a55d5e9304d3b02b5cc97 HEAD@{2026-12-01T04:47:18+11:00} commit: RUN-002: expected answer for E-T002-1, recorded before either candidate is opened (R-2)
+
+## refs/heads/main
+9793655220a8b25eb022063a7cf93d4fb1ccdcdb main@{2026-12-01T04:48:46+11:00} commit: RUN-002: E-T002-1 at candidate 2 (132053b): satisfied, no finding (R-2)
+196155d04ccfe191a35b5c5b707cce6473f5e734 main@{2026-12-01T04:48:08+11:00} commit: RUN-002: E-T002-1 at candidate 1 (0baa6f3): falsified, F1 severity 2, F2 severity 3 (R-2)
+c00f4d2d34a64f526a5a55d5e9304d3b02b5cc97 main@{2026-12-01T04:47:18+11:00} commit: RUN-002: expected answer for E-T002-1, recorded before either candidate is opened (R-2)
+
+## refs/heads/w-a/t-002
+
+## refs/heads/w-b/t-002
+132053b719ba343d183d87b2c3ede3afb2b247cb w-b/t-002@{2026-12-01T04:48:08+11:00} fetch -q /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre3/qualification/runtime/p4/incoming/candidate-2.bundle refs/heads/w-b/t-002:refs/heads/w-b/t-002: storing head

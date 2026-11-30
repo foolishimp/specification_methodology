@@ -1,0 +1,30 @@
+project-or-other	-	1796060541 CLAUDE.md whole 1815
+lookup	0	1796060545 lookup diff -q CLAUDE.md AGENTS.md 0
+project-or-other	-	1796060545 .ai-workspace/tickets/active/T-002-refuse-non-text.md whole 4097
+project-or-other	-	1796060545 .ai-workspace/comments/w-1/20261130T151000_HANDOFF_T-002.md whole 813
+lookup	320	1796060549 lookup grep-headings ticket-build.md 320
+directed	0	1796060552 runtime/p3/store/releases/v3.3.0-rc.7/standards/frames/ticket-build.md whole 8398	[page]
+directed	0	1796060563 runtime/p3/store/releases/v3.3.0-rc.7/standards/README.md #common-parts-of-every-shipped-declaration 15353	[common-parts]
+lookup	1106	1796060577 lookup git-ls-files-wc 1106
+directed	0	1796060581 runtime/p3/store/releases/v3.3.0-rc.7/standards/SDLC_DEFAULTS.md #selected-default-flow 2579	[route 1]
+directed	0	1796060581 runtime/p3/store/releases/v3.3.0-rc.7/standards/SDLC_DEFAULTS.md #recording-before-return 718	[route 2, route 11]
+directed	0	1796060581 runtime/p3/store/releases/v3.3.0-rc.7/standards/TICKETS.md #evaluation-criteria-and-non-closure-conditions 1185	[route 3]
+directed	0	1796060581 runtime/p3/store/releases/v3.3.0-rc.7/standards/TICKETS.md #test-case-authority 2368	[route 4]
+directed	0	1796060584 runtime/p3/store/releases/v3.3.0-rc.7/standards/ACTIVATION.md #construction-availability 2888	[route 5]
+directed	0	1796060584 runtime/p3/store/releases/v3.3.0-rc.7/standards/ACTIVATION.md #transition-evidence 1151	[route 6, route 21]
+directed	0	1796060584 runtime/p3/store/releases/v3.3.0-rc.7/standards/FOUNDATIONS.md #core-values 3419	[route 7, route 23]
+directed	0	1796060587 runtime/p3/store/releases/v3.3.0-rc.7/standards/EXECUTIVE_BASELINE.md #work-result 3234	[route 8]
+directed	0	1796060587 runtime/p3/store/releases/v3.3.0-rc.7/standards/TICKETS.md #status 994	[route 9]
+directed	0	1796060588 runtime/p3/store/releases/v3.3.0-rc.7/standards/TICKETS.md #lanes 710	[route 10]
+directed	0	1796060592 runtime/p3/store/releases/v3.3.0-rc.7/standards/ACTIVATION.md #the-workspace-and-an-actors-account 3577	[route 19, route 20]
+project-or-other	-	1796060592 specification/requirements/LINE_COUNT.md whole 502
+project-or-other	-	1796060592 build_tenants/default/design/README.md whole 746
+project-or-other	-	1796060592 build_tenants/default/code/line_count.py whole 541
+project-or-other	-	1796060592 build_tenants/default/tests/test_line_count.py whole 1105
+project-or-other	-	1796060592 build_tenants/default/tests/runs/T-001-run-1.txt whole 550
+project-or-other	-	1796060596 .ai-workspace/tickets/completed/T-001-count-lines.md whole 4596
+project-or-other	-	1796060596 specification/GOALS.md whole 371
+project-or-other	-	1796060630 build_tenants/default/code/line_count.py whole 541
+project-or-other	-	1796060630 build_tenants/default/tests/test_line_count.py whole 1105
+# bytes outside every directed extent: 0
+# lookup output, as recorded: 1426

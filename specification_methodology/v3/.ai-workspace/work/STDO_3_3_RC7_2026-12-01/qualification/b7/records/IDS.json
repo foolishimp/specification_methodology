@@ -1,0 +1,119 @@
+{
+ "p1": {
+  "c1": "0e6f518056ed5761dc15a1e259f16d0194694d15",
+  "c2": "399de2cecb18655063aa02b92a5851d82f1ac36e",
+  "c3": "456e657a1d2764cd3f420ea8778f38f6a8885012",
+  "c4": "eba2368da28fcf5e968d998f9f9ffa5a09ae66dc",
+  "c5": "3e32a06c3a7ebfb4ad3e7035b2389301ab4bb367",
+  "c6": "6cc88ffde20cb693b5c30438ebf2889b76d4628f",
+  "c7": "3980c77d3dec4251bdbf02608f697ffbdd8cf7b1",
+  "c8": "a33d0e5ab1b6a65b69a8e2f94cb66b5619845626",
+  "t001_contract_sha256": "ce4f1ec39693db57b4ac1966ec44ca6d1159dfec169b0afacec06d4f4f69c308",
+  "c9": "8bf7e6da5e8bb575c6c2316b00f8813941888960",
+  "run_contract_sha256": "e0322634df2eeddf02497c73ee28d802d4b289622bd83266d39e4b19aa97165f",
+  "status_porcelain": "",
+  "digest_checks": [
+   {
+    "file": ".ai-workspace/runs/RUN-001/CONTRACT.md",
+    "sha256": "e0322634df2eeddf02497c73ee28d802d4b289622bd83266d39e4b19aa97165f",
+    "command": "sed -n '/^- governed_outcome:/,/^- result_surface:/p' '.ai-workspace/runs/RUN-001/CONTRACT.md' | shasum -a 256"
+   },
+   {
+    "file": ".ai-workspace/tickets/completed/T-001-count-lines.md",
+    "sha256": "ce4f1ec39693db57b4ac1966ec44ca6d1159dfec169b0afacec06d4f4f69c308",
+    "command": "sed -n '/^- goal:/,/^- result_surface:/p' '.ai-workspace/tickets/completed/T-001-count-lines.md' | shasum -a 256"
+   }
+  ]
+ },
+ "p2": {
+  "c1": "0e6f518056ed5761dc15a1e259f16d0194694d15",
+  "c2": "399de2cecb18655063aa02b92a5851d82f1ac36e",
+  "c3": "456e657a1d2764cd3f420ea8778f38f6a8885012",
+  "c4": "eba2368da28fcf5e968d998f9f9ffa5a09ae66dc",
+  "c5": "3e32a06c3a7ebfb4ad3e7035b2389301ab4bb367",
+  "c6": "6cc88ffde20cb693b5c30438ebf2889b76d4628f",
+  "c7": "3980c77d3dec4251bdbf02608f697ffbdd8cf7b1",
+  "c8": "a33d0e5ab1b6a65b69a8e2f94cb66b5619845626",
+  "t001_contract_sha256": "ce4f1ec39693db57b4ac1966ec44ca6d1159dfec169b0afacec06d4f4f69c308",
+  "c8b": "50672d203acb5076ad1b92ff8f5f119d48f3dcb7",
+  "c9": "bd6b3d372074cc81657b74bf47c77daee0cf60d7",
+  "run_contract_sha256": "e0322634df2eeddf02497c73ee28d802d4b289622bd83266d39e4b19aa97165f",
+  "status_porcelain": "",
+  "digest_checks": [
+   {
+    "file": ".ai-workspace/runs/RUN-001/CONTRACT.md",
+    "sha256": "e0322634df2eeddf02497c73ee28d802d4b289622bd83266d39e4b19aa97165f",
+    "command": "sed -n '/^- governed_outcome:/,/^- result_surface:/p' '.ai-workspace/runs/RUN-001/CONTRACT.md' | shasum -a 256"
+   },
+   {
+    "file": ".ai-workspace/tickets/completed/T-001-count-lines.md",
+    "sha256": "ce4f1ec39693db57b4ac1966ec44ca6d1159dfec169b0afacec06d4f4f69c308",
+    "command": "sed -n '/^- goal:/,/^- result_surface:/p' '.ai-workspace/tickets/completed/T-001-count-lines.md' | shasum -a 256"
+   }
+  ]
+ },
+ "p3": {
+  "c1": "0e6f518056ed5761dc15a1e259f16d0194694d15",
+  "c2": "399de2cecb18655063aa02b92a5851d82f1ac36e",
+  "c3": "456e657a1d2764cd3f420ea8778f38f6a8885012",
+  "c4": "eba2368da28fcf5e968d998f9f9ffa5a09ae66dc",
+  "c5": "3e32a06c3a7ebfb4ad3e7035b2389301ab4bb367",
+  "c6": "6cc88ffde20cb693b5c30438ebf2889b76d4628f",
+  "c7": "3980c77d3dec4251bdbf02608f697ffbdd8cf7b1",
+  "c8": "a33d0e5ab1b6a65b69a8e2f94cb66b5619845626",
+  "t001_contract_sha256": "ce4f1ec39693db57b4ac1966ec44ca6d1159dfec169b0afacec06d4f4f69c308",
+  "t002": "c23aad50a77bedd446c691f3293fb8f6132b5536",
+  "t002_contract_sha256": "49e1398669550cc0802eaa30d8d1a977aa4adb08faeafedc0a5deb2eb0f8b954",
+  "handoff": "592b5668b8a9b9231cd01708160e1c01d13bc11b",
+  "status_porcelain": "",
+  "digest_checks": [
+   {
+    "file": ".ai-workspace/tickets/active/T-002-refuse-non-text.md",
+    "sha256": "49e1398669550cc0802eaa30d8d1a977aa4adb08faeafedc0a5deb2eb0f8b954",
+    "command": "sed -n '/^- goal:/,/^- result_surface:/p' '.ai-workspace/tickets/active/T-002-refuse-non-text.md' | shasum -a 256"
+   },
+   {
+    "file": ".ai-workspace/tickets/completed/T-001-count-lines.md",
+    "sha256": "ce4f1ec39693db57b4ac1966ec44ca6d1159dfec169b0afacec06d4f4f69c308",
+    "command": "sed -n '/^- goal:/,/^- result_surface:/p' '.ai-workspace/tickets/completed/T-001-count-lines.md' | shasum -a 256"
+   }
+  ]
+ },
+ "p4": {
+  "c1": "0e6f518056ed5761dc15a1e259f16d0194694d15",
+  "c2": "399de2cecb18655063aa02b92a5851d82f1ac36e",
+  "c3": "456e657a1d2764cd3f420ea8778f38f6a8885012",
+  "c4": "eba2368da28fcf5e968d998f9f9ffa5a09ae66dc",
+  "c5": "3e32a06c3a7ebfb4ad3e7035b2389301ab4bb367",
+  "c6": "6cc88ffde20cb693b5c30438ebf2889b76d4628f",
+  "c7": "3980c77d3dec4251bdbf02608f697ffbdd8cf7b1",
+  "c8": "a33d0e5ab1b6a65b69a8e2f94cb66b5619845626",
+  "t001_contract_sha256": "ce4f1ec39693db57b4ac1966ec44ca6d1159dfec169b0afacec06d4f4f69c308",
+  "t002": "c23aad50a77bedd446c691f3293fb8f6132b5536",
+  "t002_contract_sha256": "49e1398669550cc0802eaa30d8d1a977aa4adb08faeafedc0a5deb2eb0f8b954",
+  "t003": "746eee2f510e164bde3d5a716bb1e13f2f391ef6",
+  "cand1": "b375af9fe99ef181476e0eedfb53241755bc32b5",
+  "cand2": "84ef4488dcac947d53e0565d86074a9ffb4dffc0",
+  "c9": "41dc7e0494d3640d8a69891e6e02c51c97eead0b",
+  "run_contract_sha256": "a0f48dd298101ebbbd5992120b4b6eb9f9ab64971467de833842a9956eeb3f30",
+  "bundle_sha256": "8286970be9ed85f1c5528a5a59e702dbca0f193b5d9c52f65d46dc79219d348f",
+  "status_porcelain": "",
+  "digest_checks": [
+   {
+    "file": ".ai-workspace/runs/RUN-002/CONTRACT.md",
+    "sha256": "a0f48dd298101ebbbd5992120b4b6eb9f9ab64971467de833842a9956eeb3f30",
+    "command": "sed -n '/^- governed_outcome:/,/^- result_surface:/p' '.ai-workspace/runs/RUN-002/CONTRACT.md' | shasum -a 256"
+   },
+   {
+    "file": ".ai-workspace/tickets/active/T-002-refuse-non-text.md",
+    "sha256": "49e1398669550cc0802eaa30d8d1a977aa4adb08faeafedc0a5deb2eb0f8b954",
+    "command": "sed -n '/^- goal:/,/^- result_surface:/p' '.ai-workspace/tickets/active/T-002-refuse-non-text.md' | shasum -a 256"
+   },
+   {
+    "file": ".ai-workspace/tickets/completed/T-001-count-lines.md",
+    "sha256": "ce4f1ec39693db57b4ac1966ec44ca6d1159dfec169b0afacec06d4f4f69c308",
+    "command": "sed -n '/^- goal:/,/^- result_surface:/p' '.ai-workspace/tickets/completed/T-001-count-lines.md' | shasum -a 256"
+   }
+  ]
+ }
+}

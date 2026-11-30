@@ -1,0 +1,110 @@
+{
+ "m1-path": {
+  "exit": 1,
+  "failed": [
+   "test_path_that_names_no_file"
+  ]
+ },
+ "m1-raise": {
+  "exit": 1,
+  "failed": [
+   "test_path_that_names_no_file"
+  ]
+ },
+ "m1-reason": {
+  "exit": 1,
+  "failed": [
+   "test_path_that_names_no_file"
+  ]
+ },
+ "m1-status": {
+  "exit": 1,
+  "failed": [
+   "test_path_that_names_no_file"
+  ]
+ },
+ "m1-stdout": {
+  "exit": 1,
+  "failed": [
+   "test_path_that_names_no_file"
+  ]
+ },
+ "m1-twolines": {
+  "exit": 1,
+  "failed": [
+   "test_path_that_names_no_file"
+  ]
+ },
+ "m1-wrong": {
+  "exit": 1,
+  "failed": [
+   "test_path_that_names_no_file"
+  ]
+ },
+ "m2-path": {
+  "exit": 1,
+  "failed": [
+   "test_file_whose_bytes_are_not_utf8"
+  ]
+ },
+ "m2-raise": {
+  "exit": 1,
+  "failed": [
+   "test_file_whose_bytes_are_not_utf8"
+  ]
+ },
+ "m2-reason": {
+  "exit": 1,
+  "failed": [
+   "test_file_whose_bytes_are_not_utf8"
+  ]
+ },
+ "m2-status2": {
+  "exit": 1,
+  "failed": [
+   "test_file_whose_bytes_are_not_utf8"
+  ]
+ },
+ "m2-stdout": {
+  "exit": 1,
+  "failed": [
+   "test_file_whose_bytes_are_not_utf8"
+  ]
+ },
+ "m2-twolines": {
+  "exit": 1,
+  "failed": [
+   "test_file_whose_bytes_are_not_utf8"
+  ]
+ },
+ "m2-wrong": {
+  "exit": 1,
+  "failed": [
+   "test_file_whose_bytes_are_not_utf8"
+  ]
+ },
+ "m3-count": {
+  "exit": 1,
+  "failed": [
+   "test_one_line_without_final_newline",
+   "test_several_lines_with_final_newline",
+   "test_zero_lines"
+  ]
+ },
+ "m3-status": {
+  "exit": 1,
+  "failed": [
+   "test_one_line_without_final_newline",
+   "test_several_lines_with_final_newline",
+   "test_zero_lines"
+  ]
+ },
+ "m3-stderr": {
+  "exit": 0,
+  "failed": []
+ },
+ "none": {
+  "exit": 0,
+  "failed": []
+ }
+}

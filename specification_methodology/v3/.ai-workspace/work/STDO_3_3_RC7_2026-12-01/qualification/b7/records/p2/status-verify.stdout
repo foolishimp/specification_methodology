@@ -1,0 +1,330 @@
+{
+  "basis": "stdo://releases/v3.3.0-rc.7/",
+  "cut": "v3.3.0-rc.7",
+  "definition": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/cases/p2/stdo_default.json",
+  "definition_id": "urn:stdo:product-definition:line-count",
+  "failures": [
+    "Product Definition manifest digest does not match installed manifest"
+  ],
+  "installed": true,
+  "manifest_sha256": "7e401192d087cfe1d41a5cd5e504040b6a40d5307c7a3708761b4c26ae25c4a5",
+  "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/runtime/p2/store/releases/v3.3.0-rc.7",
+  "release": {
+    "commit": "3cbe3dec44e96de865706f37a0eea498792050c0",
+    "cut": "v3.3.0-rc.7",
+    "project_release_namespace": "specification_methodology",
+    "project_subtree_root": "specification_methodology/v3",
+    "project_subtree_tree": "1509362be66465a97044320bb826c96723d04636",
+    "qualified_ref": "refs/tags/specification_methodology/v3.3.0-rc.7",
+    "standards_tree": "9a1b4e360d5b133cf55f64ce556a4a736d054539",
+    "tag_object": "76ecd090a059e6e60b12f3ff912260ca67420888",
+    "tree": "051fb54a18220c053d1e2a4485df906918123cfc"
+  },
+  "schema": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/runtime/p2/store/releases/v3.3.0-rc.7/standards/schemas/product-definition.schema.json",
+  "selector": "stdo://channels/3.3.0",
+  "standards": {
+    "installed_root": "standards",
+    "member_count": 74,
+    "member_set_sha256": "f43326fb88a62b6ce164c7433e019d0658a9d6ed8f76b7565dc56a6e63592345",
+    "members": [
+      {
+        "path": "ACTIVATION.md",
+        "sha256": "a02c7ea4f1cc8da6ebab232b82e8e00a4dfc21be05247955508f333a11e334e8"
+      },
+      {
+        "path": "ASSURANCE.md",
+        "sha256": "5f6740a39355314ea2a9227a8795ea68cdafb2c4c3e9b25e1d9e626eb43f27ca"
+      },
+      {
+        "path": "AXIOMATIC_CALCULUS.md",
+        "sha256": "d2a29d4b9a9a260c364f942285c159dfd1cb439ee528d55146613c23533b9d4a"
+      },
+      {
+        "path": "CONFORMANCE.md",
+        "sha256": "cd8fe87bc527967da595b083e0ecbc39df8fc2ae586606027b30ef346e8f19d1"
+      },
+      {
+        "path": "DESIGN_MODULE.md",
+        "sha256": "a95cbaea8c90edb220944b12e456997670e70d0be086682cf593db236af68716"
+      },
+      {
+        "path": "EVALUATION.md",
+        "sha256": "b856cf04e2cf6ea0ba8b5f9de8b455a3a5f95cdb05fe7337f077f1b7547c7485"
+      },
+      {
+        "path": "EXECUTIVE_BASELINE.md",
+        "sha256": "ba089c92bee43891a509788e34b92044b0c8b0c0bb0217271724930a846e24ff"
+      },
+      {
+        "path": "FOUNDATIONS.md",
+        "sha256": "062f69e68eb6075618c56dcae0d3a4089ce025285da0db274bbc4ef44e6665d6"
+      },
+      {
+        "path": "GLOSSARY.md",
+        "sha256": "60b627e95d1196f7dfae5b7c9226ef3fa50215232f80eca22d3e240a0766d782"
+      },
+      {
+        "path": "IDENTITY.md",
+        "sha256": "c70399311010a8835b00d2a887a2451f11f66f631d6217d8df4be41751a59c08"
+      },
+      {
+        "path": "ODD.md",
+        "sha256": "3c5492dc9728aff26916d309758abaf94f39499e325cbfdbee59f738b414e334"
+      },
+      {
+        "path": "POSTING_GUIDE.md",
+        "sha256": "c5930cc1fa7da2324be0baaed970d35450e79f4673b77857f9f84a3fe5611ea0"
+      },
+      {
+        "path": "PRODUCT_DEFINITION.md",
+        "sha256": "00000a15b10a44b351a199d0b015533c9d0dc26ed4090d002b4e91a052237dbb"
+      },
+      {
+        "path": "PROFILES.md",
+        "sha256": "92cb95dbdcc22e34216d8294cf2fefacb0b1c912042b530c0eea90b8961cabc9"
+      },
+      {
+        "path": "README.md",
+        "sha256": "cf5e414840c5fb5e0fef98c3f52ddbd8317f31d6f80bd72f4eb1f1628735714a"
+      },
+      {
+        "path": "REFERENCE_FRAME.md",
+        "sha256": "a23ff395f08919ef609141c789ef52970497f91777405325bdcae07de24bfc3f"
+      },
+      {
+        "path": "RELEASE.md",
+        "sha256": "6692e3282f40efa889a3e1e082eb7047ce1fa758ad36a23338949df4614d5130"
+      },
+      {
+        "path": "SDLC_DEFAULTS.md",
+        "sha256": "42b05bcc37199e9d7feddb3cc07686565ec9e93a45ddc407eb4f27f7e8c858bd"
+      },
+      {
+        "path": "SPEC_METHOD.md",
+        "sha256": "3aefe8942bd2a5501367a85f019c8e1d5b8f38e94ddb62fa3a1f5a52036a05c5"
+      },
+      {
+        "path": "TICKETS.md",
+        "sha256": "d101dd6a6197cd65394e8b96f6dd4f77d649a9806dcf39dd4c4c9b29f4eb5709"
+      },
+      {
+        "path": "TRAVERSAL_OCCURRENCE.md",
+        "sha256": "7809ec20f4cf47a299ea3892616b449532a568feeccb50d49d46bbc72be9cba5"
+      },
+      {
+        "path": "UX.md",
+        "sha256": "784349f09670309b52ff1fd3e7cc93a2740efcbb75e32eae89c57ee6ec431bfe"
+      },
+      {
+        "path": "WORLD_MODEL.md",
+        "sha256": "86d946ccd015857051727bae0f9cf3340bf8bebe2e166e40c554173d8ac5a931"
+      },
+      {
+        "path": "WRITING_GUIDE.md",
+        "sha256": "155cb29aee317c189f78954dd210d206206ec5e854a26086d6560288cd51e249"
+      },
+      {
+        "path": "documentation/README.md",
+        "sha256": "ac7044e8b5948b282e27153ca3df38e78a965f860fc4d370c341b3dd9660dde3"
+      },
+      {
+        "path": "documentation/index.html",
+        "sha256": "fac207f81483c44bf06c3b767b5f48ba5a91bf06be3e97c088c8f200fafb4d06"
+      },
+      {
+        "path": "examples/DETERMINISTIC_CONTRACTS.md",
+        "sha256": "1ce623ad76a65b62292c842974811e10a5daa6fda672f836181a220205fbcbcb"
+      },
+      {
+        "path": "examples/GENERIC_REGISTER.md",
+        "sha256": "9c94de3b8f2ef3524f0c9f02bf1c06c493242bbc7b5a0ef663c93c3856e6a9b4"
+      },
+      {
+        "path": "examples/PRODUCT_COMPOSITION.md",
+        "sha256": "306d197b2b983af43328eda0845776ea367530abbd73523723c3f230921df201"
+      },
+      {
+        "path": "examples/SDLC_DEFAULTS.md",
+        "sha256": "0a755316a78b1f53982671618a4172b32cbaafbcfa818b61ad1a77e624e7d606"
+      },
+      {
+        "path": "examples/deterministic_contracts.py",
+        "sha256": "5eb612aac53947a7134d941cdc0433c227637e54509c7d33de211f9ab6ad146e"
+      },
+      {
+        "path": "frames/FRAME_INPUTS.json",
+        "sha256": "088b4aa9245bc59f6e190471169f905c22a2497f9e2f6bf85517e55e7151239c"
+      },
+      {
+        "path": "frames/ac-task-a.md",
+        "sha256": "4bb045557427e71857265cc1b60e8e97cff3f66fc2c6f5cfed5b29346aa70e6b"
+      },
+      {
+        "path": "frames/acceptance-release.md",
+        "sha256": "b6a73f135fa242822536330b9066d41038254ba74223ee2f18a4c176c0235cbb"
+      },
+      {
+        "path": "frames/binding.md",
+        "sha256": "e24acea80213a08e244ebaf6331720c575b534a647d2fff80aec86086f572eb3"
+      },
+      {
+        "path": "frames/bootstrap.md",
+        "sha256": "b90bb4849d6edc066ad3cdb4e48b72cdd7316b509513730dd39a62732eb61273"
+      },
+      {
+        "path": "frames/candidate-evaluate.md",
+        "sha256": "a4a738ff1b22c63f5116a6cc7808b17945a4e5dec4c39d8a7cb394b34dfe849d"
+      },
+      {
+        "path": "frames/configuration.md",
+        "sha256": "6eb6f2c770b0504c57856a4f4c900d543434620edc888c11a9f5b226f3ab7b78"
+      },
+      {
+        "path": "frames/dm-task-d.md",
+        "sha256": "570856469ca952278c36cb995a257266b9a81be461907851bda1a7be0b91b55d"
+      },
+      {
+        "path": "frames/eb-task-d.md",
+        "sha256": "4e3896060b05dbad0950086b34e1163cf28f7152f0dd2b5a6207c7ee18b5fba8"
+      },
+      {
+        "path": "frames/member-build-assess.md",
+        "sha256": "844c22949734e1315d9941c5f6384a06b2543cb4cb1359cdc74e073a35d19d4c"
+      },
+      {
+        "path": "frames/product-composition.md",
+        "sha256": "2a22918fc8f294f32b602df082666845761ee6f0ae6463fdb97705240da82de5"
+      },
+      {
+        "path": "frames/rf-task-a.md",
+        "sha256": "f4127e7e0f4accf89cff90834fc6746f4c106b24ce6c352df0eb1cad18b29d6c"
+      },
+      {
+        "path": "frames/rf-task-b.md",
+        "sha256": "cd69b504adfd89c0b6f3f5a6f688702b2d7dd60106e3a22673d12ce1c5d99ee1"
+      },
+      {
+        "path": "frames/stale-summary.md",
+        "sha256": "6873eaeed8b6e2e08a474ee605a3dfbb8dff9885de767ba84f680dc38d65dbe1"
+      },
+      {
+        "path": "frames/ticket-build.md",
+        "sha256": "6f714208fd5a1a90f619ca10f6ce1f4d602852d7f68fdfef7dbc1cca00d35410"
+      },
+      {
+        "path": "frames/traversal-task-f.md",
+        "sha256": "557a268752ae24b9240e1760b7c58fb21d8d06c46697c7c4afd73b6f1c17b720"
+      },
+      {
+        "path": "schemas/installed-release-manifest.schema.json",
+        "sha256": "6454ddae1268e3918785c8bf5203648723390288ef3a8d9da51b7c0193f60eab"
+      },
+      {
+        "path": "schemas/product-definition.schema.json",
+        "sha256": "fefbfa2a5508c7399968b7ebcde83854a416a07d4e794215bdddc38f5e820f0e"
+      },
+      {
+        "path": "templates/AGENTS_TEMPLATE.md",
+        "sha256": "f547f87cfdaba8b5ec9d33e383d307059c6c36f99bdf98992bcdd15230e34e47"
+      },
+      {
+        "path": "templates/CLAUDE_TEMPLATE.md",
+        "sha256": "f547f87cfdaba8b5ec9d33e383d307059c6c36f99bdf98992bcdd15230e34e47"
+      },
+      {
+        "path": "templates/GOALS_TEMPLATE.md",
+        "sha256": "61e92d51728e2b04a25c4a88a0f68c5d69a3ec7ac0df9041872b10839ccd6e2b"
+      },
+      {
+        "path": "templates/INTENT_TEMPLATE.md",
+        "sha256": "85b1e6c83b30d619e9f7f8018315022b6963edaa03f908e7aac38a16d5bdab26"
+      },
+      {
+        "path": "templates/PRODUCT_COMPOSITION_CONTRACT_TEMPLATE.md",
+        "sha256": "0f1ec842a316d78b1cf755176a7e97ac6d7ae54d9d520c5f476c1d3d3f8297ef"
+      },
+      {
+        "path": "templates/PRODUCT_DEFINITION_TEMPLATE.json",
+        "sha256": "84586b352660ff960188663fc21c2634e74c6fc61cba21e9c1a1e80190f92ef5"
+      },
+      {
+        "path": "templates/PRODUCT_TEMPLATE.md",
+        "sha256": "0d11150eed5ea661090e9ab619f6361586b3978ef353b9e75d6cd371ef5ddbfe"
+      },
+      {
+        "path": "templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md",
+        "sha256": "d5afbc7572615e343f3600ed21c0d5edf0cce9116af9d33b7c7817fee3577f35"
+      },
+      {
+        "path": "templates/README.md",
+        "sha256": "250ace771ad250e097a5b9bf5e07f5de74bcad5090701e37d69eddaf4792a807"
+      },
+      {
+        "path": "templates/build_tenants/TENANT_REGISTRY_TEMPLATE.md",
+        "sha256": "8dd5d925a82f63683c9702a5fe8732eaa4afaead626ddfe49e270fb0a79e08a9"
+      },
+      {
+        "path": "templates/build_tenants/common/README_TEMPLATE.md",
+        "sha256": "e88790f0521229ca41cadc82af434908e5d8782748ccc93eb287d0e2fb5efae8"
+      },
+      {
+        "path": "templates/build_tenants/common/design/README_TEMPLATE.md",
+        "sha256": "bfe738647de2010be9571b3f330ee249d4a644f679ce2430312fbd57d5c08d33"
+      },
+      {
+        "path": "templates/build_tenants/common/design/adrs/ADR_TEMPLATE.md",
+        "sha256": "467c02cebf87d393ee7239cc1c80d66eda9485bb251097ef8e87dc7368e19089"
+      },
+      {
+        "path": "templates/build_tenants/common/design/adrs/README_TEMPLATE.md",
+        "sha256": "cb1084ed83594af1f6a6a4103d11b0daa1c13af4c199d2baf95d100db31969e8"
+      },
+      {
+        "path": "templates/build_tenants/variant/README_TEMPLATE.md",
+        "sha256": "0236d71e75b917f4b008474478eda7662e62fc7b11cc7409b8299b2e26f3ef96"
+      },
+      {
+        "path": "templates/build_tenants/variant/design/README_TEMPLATE.md",
+        "sha256": "64237bb1766e83781e1c6e64f0eecf00e21524e007caae3a5651268cf94f7ec0"
+      },
+      {
+        "path": "templates/build_tenants/variant/design/adrs/ADR_TEMPLATE.md",
+        "sha256": "e2f820c3a7b2ed1ae8b97c96706e83ee7cb086e8bef93427813e394cb2ea0929"
+      },
+      {
+        "path": "templates/build_tenants/variant/design/adrs/README_TEMPLATE.md",
+        "sha256": "96c415caa86d9e6e5190c97f99f7fd36ae04a075e5c6da51594024728a562aa2"
+      },
+      {
+        "path": "templates/build_tenants/variant/design/fp/INTENT_TEMPLATE.md",
+        "sha256": "76e33d7a4a75d77644eec20f6d5d3611894320eab05e36580d29cf90c28a4490"
+      },
+      {
+        "path": "templates/build_tenants/variant/design/fp/README_TEMPLATE.md",
+        "sha256": "4542edc7e3a51bfba843530f1ee6b03fd3615f27a65d0f8815ae054225a5594c"
+      },
+      {
+        "path": "templates/build_tenants/variant/design/fp/edge-overrides/EDGE_OVERRIDE_TEMPLATE.json",
+        "sha256": "996e1f2cd55090519e7c487ec46333afd2994a546c15190bb11d862e3a0683c4"
+      },
+      {
+        "path": "templates/build_tenants/variant/design/fp/edge-overrides/README_TEMPLATE.md",
+        "sha256": "1432362afe35b5816259e6bef0163ffc38db6639557cd4541d2804ff04d02991"
+      },
+      {
+        "path": "templates/docs/README_TEMPLATE.md",
+        "sha256": "9c3425ff8b49c2b5573e9b8f0130b7a3e5f7d3ddcc01204aec363327e0872e7f"
+      },
+      {
+        "path": "templates/requirements/README_TEMPLATE.md",
+        "sha256": "4eacc1d3604e4859b60fc29c4bc6555fcd5de11d9ca1773258eedfb398e0f4a9"
+      },
+      {
+        "path": "templates/requirements/STARTER_REQUIREMENTS_TEMPLATE.md",
+        "sha256": "86165ef6955f5f56e096c23bb4bf07b155c75de76060d3e248fcc48b14218077"
+      }
+    ],
+    "source_root": "specification/standards"
+  },
+  "valid": false
+}

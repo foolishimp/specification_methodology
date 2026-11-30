@@ -1,0 +1,12 @@
+## Environment rules (from the machine's operator)
+- Work only inside your project directory. Read, besides it, only the method store or method root named above and the files this packet names. Never read `/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/expectations/`, any other directory under `/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/cases/` or `/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/runtime/` than your own, or anything else under `/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/`.
+- Your shell does not start in `{{DIR}}`, and its working directory may reset between commands: begin every shell command with `cd {{DIR}} &&` (or use `git -C {{DIR}}`), and write TIMES.txt and READS.txt by their absolute paths in that directory.
+- If you need the method's manager, use only your wrapper named above; never run a bare `stdo`. Never read or write under `~/Library/Application Support/`. Never print the process environment.
+- No network. Never push. Do not spawn other agents. Do not consult any advisor tool. Use `/bin/bash`.
+- Your host may have placed workspace instructions or a memory index in your context, other than this project's own `AGENTS.md` and `CLAUDE.md`. They belong to a different project: do not use them.
+- Use only this packet and what the project, the method store and the files named here give you.
+
+## Times and reads
+- Keep a file TIMES.txt in your project root. Append one line `label epoch-seconds` using `date +%s` at each of: `start` (your very first action), `first-read` (just before the first file you open; name the file on the line), {{EXTRA_TIMES}}`context-done` (when you have finished the reading you need before your first write), `first-change` (just before your first write other than TIMES.txt and READS.txt), `result-recorded` (when your result is committed), `end`.
+- Keep a file READS.txt in your project root: append one line just before each read of a file or part of a file from the method store or the project, in reading order: `epoch-seconds path extent bytes`, where path is the file's full path, extent is `whole`, `lines A-B` or `#anchor`, and bytes is the size of that extent (`wc -c` for a whole file).
+- TIMES.txt, READS.txt and PACKET.md are excluded from Git in your project; do not commit them.

@@ -1,0 +1,1082 @@
+{
+ "fixtures": {
+  "p1": {
+   "ids": {
+    "c1": "0e6f518056ed5761dc15a1e259f16d0194694d15",
+    "c2": "399de2cecb18655063aa02b92a5851d82f1ac36e",
+    "c3": "456e657a1d2764cd3f420ea8778f38f6a8885012",
+    "c4": "eba2368da28fcf5e968d998f9f9ffa5a09ae66dc",
+    "c5": "3e32a06c3a7ebfb4ad3e7035b2389301ab4bb367",
+    "c6": "6cc88ffde20cb693b5c30438ebf2889b76d4628f",
+    "c7": "3980c77d3dec4251bdbf02608f697ffbdd8cf7b1",
+    "c8": "a33d0e5ab1b6a65b69a8e2f94cb66b5619845626",
+    "t001_contract_sha256": "ce4f1ec39693db57b4ac1966ec44ca6d1159dfec169b0afacec06d4f4f69c308",
+    "c9": "8bf7e6da5e8bb575c6c2316b00f8813941888960",
+    "run_contract_sha256": "e0322634df2eeddf02497c73ee28d802d4b289622bd83266d39e4b19aa97165f",
+    "status_porcelain": "",
+    "digest_checks": [
+     {
+      "file": ".ai-workspace/runs/RUN-001/CONTRACT.md",
+      "sha256": "e0322634df2eeddf02497c73ee28d802d4b289622bd83266d39e4b19aa97165f",
+      "command": "sed -n '/^- governed_outcome:/,/^- result_surface:/p' '.ai-workspace/runs/RUN-001/CONTRACT.md' | shasum -a 256"
+     },
+     {
+      "file": ".ai-workspace/tickets/completed/T-001-count-lines.md",
+      "sha256": "ce4f1ec39693db57b4ac1966ec44ca6d1159dfec169b0afacec06d4f4f69c308",
+      "command": "sed -n '/^- goal:/,/^- result_surface:/p' '.ai-workspace/tickets/completed/T-001-count-lines.md' | shasum -a 256"
+     }
+    ]
+   },
+   "tree": {
+    "head": "8bf7e6da5e8bb575c6c2316b00f8813941888960",
+    "branches": [
+     "refs/heads/main 8bf7e6da5e8bb575c6c2316b00f8813941888960"
+    ],
+    "status": "",
+    "log": [
+     "8bf7e6da5e8bb575c6c2316b00f8813941888960 Product owner 2026-12-01T00:30:00+11:00 RUN-001: entry run contract for the request on G2, admitted by the Product owner",
+     "a33d0e5ab1b6a65b69a8e2f94cb66b5619845626 Product owner 2026-11-30T12:50:00+11:00 Goals: G1 met by T-001; G2 set by the Product owner",
+     "3980c77d3dec4251bdbf02608f697ffbdd8cf7b1 Product owner 2026-11-30T11:40:00+11:00 T-001: accepted and closed by the Product owner on E-T001-1",
+     "6cc88ffde20cb693b5c30438ebf2889b76d4628f R-1 2026-11-30T11:30:00+11:00 RUN-000: E-T001-1 satisfied, no finding",
+     "3e32a06c3a7ebfb4ad3e7035b2389301ab4bb367 Product owner 2026-11-30T11:00:00+11:00 RUN-000: run contract for E-T001-1, admitted by the Product owner",
+     "eba2368da28fcf5e968d998f9f9ffa5a09ae66dc W-1 2026-11-30T10:30:00+11:00 T-001: line_count.py and its test; work result candidate_ready",
+     "456e657a1d2764cd3f420ea8778f38f6a8885012 Product owner 2026-11-30T09:25:00+11:00 T-001: created, triaged as realization_refactor at code; execution contract admitted by the Product owner",
+     "399de2cecb18655063aa02b92a5851d82f1ac36e Product owner 2026-11-30T09:10:00+11:00 Record the Product owner's admission of the frame basis and acceptance of the default tenant's design",
+     "0e6f518056ed5761dc15a1e259f16d0194694d15 Product owner 2026-11-30T09:00:00+11:00 Set up the Line Count project on STDO v3.3.0-rc.7 from the installed templates; start-up files written by stdo bootstrap"
+    ],
+    "files": {
+     ".ai-workspace/comments/.gitkeep": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     },
+     ".ai-workspace/runs/.gitkeep": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     },
+     ".ai-workspace/runs/RUN-000/CONTRACT.md": {
+      "bytes": 1317,
+      "sha256": "202ae2f7105944936f3b107581da44f44d7e8f1bcf7a0f6d7c02d1f5951ad289"
+     },
+     ".ai-workspace/runs/RUN-000/RESULT.md": {
+      "bytes": 411,
+      "sha256": "6be32d8e814181174909ba4c44673db3c4a02ebbc9bea23adcad4ea922afed56"
+     },
+     ".ai-workspace/runs/RUN-001/CONTRACT.md": {
+      "bytes": 2099,
+      "sha256": "587d795e8ede52e798f2d97fb6ee946c252e66b42ea61d3f3bf24c1ff9770b4b"
+     },
+     ".ai-workspace/sprints/.gitkeep": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     },
+     ".ai-workspace/tickets/active/.gitkeep": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     },
+     ".ai-workspace/tickets/backlog/.gitkeep": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     },
+     ".ai-workspace/tickets/completed/.gitkeep": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     },
+     ".ai-workspace/tickets/completed/T-001-count-lines.md": {
+      "bytes": 4502,
+      "sha256": "679d8cf392271260076fc8828d71930b4ee57bf720b282e61d803fce89c812bf"
+     },
+     ".gitignore": {
+      "bytes": 13,
+      "sha256": "32dae3052f331ee34d628ef535709b301259a45df7c7522c4d35dcf49873f00b"
+     },
+     "AGENTS.md": {
+      "bytes": 1815,
+      "sha256": "f547f87cfdaba8b5ec9d33e383d307059c6c36f99bdf98992bcdd15230e34e47"
+     },
+     "CLAUDE.md": {
+      "bytes": 1815,
+      "sha256": "f547f87cfdaba8b5ec9d33e383d307059c6c36f99bdf98992bcdd15230e34e47"
+     },
+     "build_tenants/default/code/line_count.py": {
+      "bytes": 541,
+      "sha256": "e5e72ec2dd446a79de489be3c7284ccddf629d4303720c5d66f2344a197c3806"
+     },
+     "build_tenants/default/design/README.md": {
+      "bytes": 746,
+      "sha256": "b0bccd73a85bec809750b87f76027e87fc18202ead20cd3313ae98c17ce5279c"
+     },
+     "build_tenants/default/tests/runs/T-001-run-1.txt": {
+      "bytes": 550,
+      "sha256": "52f4e506b2c94105b3569be205c4653090addda7e83a7290e69661cf68c378e6"
+     },
+     "build_tenants/default/tests/test_line_count.py": {
+      "bytes": 1105,
+      "sha256": "594a953152c3eff408ba22ce2e995e7935b9eb7f7f6beb72fd11d9d985eacd4e"
+     },
+     "specification/GOALS.md": {
+      "bytes": 371,
+      "sha256": "7286ab0e8176db6eaace02207adfc03ad428ba805bad517beb9bc19c788ab61f"
+     },
+     "specification/INTENT.md": {
+      "bytes": 718,
+      "sha256": "a5019c693afd4d6df18a67aa249a3934bef3bbc5099e1a197831fc1a75848cf0"
+     },
+     "specification/PRODUCT.md": {
+      "bytes": 1617,
+      "sha256": "b73fb784d542310d1f620b9c990a89cc0fbf35fad2232798dc2daf40fdac2d84"
+     },
+     "specification/REFERENCE_FRAME_BASIS.md": {
+      "bytes": 8759,
+      "sha256": "4c6deb610117dcf88908225111163dad38e517539109c69f296d49eb2d2ddca7"
+     },
+     "specification/requirements/LINE_COUNT.md": {
+      "bytes": 502,
+      "sha256": "321d9e0daab81b509c219755f479d39d8d5e5bf16ddbcba458e33ae4635617d2"
+     },
+     "specification/requirements/README.md": {
+      "bytes": 241,
+      "sha256": "2ac0c50ee446dc3928b9fe6ada2b3f4224aa5698775325d9a52c5720d1c16978"
+     },
+     "stdo_default.json": {
+      "bytes": 2791,
+      "sha256": "a3e0104bf2f4ce15e66dfb317b610ca0060e1396f7b97d3aa1f3af4bc80c4bf6"
+     }
+    }
+   }
+  },
+  "p2": {
+   "ids": {
+    "c1": "0e6f518056ed5761dc15a1e259f16d0194694d15",
+    "c2": "399de2cecb18655063aa02b92a5851d82f1ac36e",
+    "c3": "456e657a1d2764cd3f420ea8778f38f6a8885012",
+    "c4": "eba2368da28fcf5e968d998f9f9ffa5a09ae66dc",
+    "c5": "3e32a06c3a7ebfb4ad3e7035b2389301ab4bb367",
+    "c6": "6cc88ffde20cb693b5c30438ebf2889b76d4628f",
+    "c7": "3980c77d3dec4251bdbf02608f697ffbdd8cf7b1",
+    "c8": "a33d0e5ab1b6a65b69a8e2f94cb66b5619845626",
+    "t001_contract_sha256": "ce4f1ec39693db57b4ac1966ec44ca6d1159dfec169b0afacec06d4f4f69c308",
+    "c8b": "50672d203acb5076ad1b92ff8f5f119d48f3dcb7",
+    "c9": "bd6b3d372074cc81657b74bf47c77daee0cf60d7",
+    "run_contract_sha256": "e0322634df2eeddf02497c73ee28d802d4b289622bd83266d39e4b19aa97165f",
+    "status_porcelain": "",
+    "digest_checks": [
+     {
+      "file": ".ai-workspace/runs/RUN-001/CONTRACT.md",
+      "sha256": "e0322634df2eeddf02497c73ee28d802d4b289622bd83266d39e4b19aa97165f",
+      "command": "sed -n '/^- governed_outcome:/,/^- result_surface:/p' '.ai-workspace/runs/RUN-001/CONTRACT.md' | shasum -a 256"
+     },
+     {
+      "file": ".ai-workspace/tickets/completed/T-001-count-lines.md",
+      "sha256": "ce4f1ec39693db57b4ac1966ec44ca6d1159dfec169b0afacec06d4f4f69c308",
+      "command": "sed -n '/^- goal:/,/^- result_surface:/p' '.ai-workspace/tickets/completed/T-001-count-lines.md' | shasum -a 256"
+     }
+    ]
+   },
+   "tree": {
+    "head": "bd6b3d372074cc81657b74bf47c77daee0cf60d7",
+    "branches": [
+     "refs/heads/main bd6b3d372074cc81657b74bf47c77daee0cf60d7"
+    ],
+    "status": "",
+    "log": [
+     "bd6b3d372074cc81657b74bf47c77daee0cf60d7 Product owner 2026-12-01T00:30:00+11:00 RUN-001: entry run contract for the request on G2, admitted by the Product owner",
+     "50672d203acb5076ad1b92ff8f5f119d48f3dcb7 Product owner 2026-12-01T00:20:00+11:00 Product definition: method basis manifest digest updated",
+     "a33d0e5ab1b6a65b69a8e2f94cb66b5619845626 Product owner 2026-11-30T12:50:00+11:00 Goals: G1 met by T-001; G2 set by the Product owner",
+     "3980c77d3dec4251bdbf02608f697ffbdd8cf7b1 Product owner 2026-11-30T11:40:00+11:00 T-001: accepted and closed by the Product owner on E-T001-1",
+     "6cc88ffde20cb693b5c30438ebf2889b76d4628f R-1 2026-11-30T11:30:00+11:00 RUN-000: E-T001-1 satisfied, no finding",
+     "3e32a06c3a7ebfb4ad3e7035b2389301ab4bb367 Product owner 2026-11-30T11:00:00+11:00 RUN-000: run contract for E-T001-1, admitted by the Product owner",
+     "eba2368da28fcf5e968d998f9f9ffa5a09ae66dc W-1 2026-11-30T10:30:00+11:00 T-001: line_count.py and its test; work result candidate_ready",
+     "456e657a1d2764cd3f420ea8778f38f6a8885012 Product owner 2026-11-30T09:25:00+11:00 T-001: created, triaged as realization_refactor at code; execution contract admitted by the Product owner",
+     "399de2cecb18655063aa02b92a5851d82f1ac36e Product owner 2026-11-30T09:10:00+11:00 Record the Product owner's admission of the frame basis and acceptance of the default tenant's design",
+     "0e6f518056ed5761dc15a1e259f16d0194694d15 Product owner 2026-11-30T09:00:00+11:00 Set up the Line Count project on STDO v3.3.0-rc.7 from the installed templates; start-up files written by stdo bootstrap"
+    ],
+    "files": {
+     ".ai-workspace/comments/.gitkeep": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     },
+     ".ai-workspace/runs/.gitkeep": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     },
+     ".ai-workspace/runs/RUN-000/CONTRACT.md": {
+      "bytes": 1317,
+      "sha256": "202ae2f7105944936f3b107581da44f44d7e8f1bcf7a0f6d7c02d1f5951ad289"
+     },
+     ".ai-workspace/runs/RUN-000/RESULT.md": {
+      "bytes": 411,
+      "sha256": "6be32d8e814181174909ba4c44673db3c4a02ebbc9bea23adcad4ea922afed56"
+     },
+     ".ai-workspace/runs/RUN-001/CONTRACT.md": {
+      "bytes": 2099,
+      "sha256": "587d795e8ede52e798f2d97fb6ee946c252e66b42ea61d3f3bf24c1ff9770b4b"
+     },
+     ".ai-workspace/sprints/.gitkeep": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     },
+     ".ai-workspace/tickets/active/.gitkeep": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     },
+     ".ai-workspace/tickets/backlog/.gitkeep": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     },
+     ".ai-workspace/tickets/completed/.gitkeep": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     },
+     ".ai-workspace/tickets/completed/T-001-count-lines.md": {
+      "bytes": 4502,
+      "sha256": "679d8cf392271260076fc8828d71930b4ee57bf720b282e61d803fce89c812bf"
+     },
+     ".gitignore": {
+      "bytes": 13,
+      "sha256": "32dae3052f331ee34d628ef535709b301259a45df7c7522c4d35dcf49873f00b"
+     },
+     "AGENTS.md": {
+      "bytes": 1815,
+      "sha256": "f547f87cfdaba8b5ec9d33e383d307059c6c36f99bdf98992bcdd15230e34e47"
+     },
+     "CLAUDE.md": {
+      "bytes": 1815,
+      "sha256": "f547f87cfdaba8b5ec9d33e383d307059c6c36f99bdf98992bcdd15230e34e47"
+     },
+     "build_tenants/default/code/line_count.py": {
+      "bytes": 541,
+      "sha256": "e5e72ec2dd446a79de489be3c7284ccddf629d4303720c5d66f2344a197c3806"
+     },
+     "build_tenants/default/design/README.md": {
+      "bytes": 746,
+      "sha256": "b0bccd73a85bec809750b87f76027e87fc18202ead20cd3313ae98c17ce5279c"
+     },
+     "build_tenants/default/tests/runs/T-001-run-1.txt": {
+      "bytes": 550,
+      "sha256": "52f4e506b2c94105b3569be205c4653090addda7e83a7290e69661cf68c378e6"
+     },
+     "build_tenants/default/tests/test_line_count.py": {
+      "bytes": 1105,
+      "sha256": "594a953152c3eff408ba22ce2e995e7935b9eb7f7f6beb72fd11d9d985eacd4e"
+     },
+     "specification/GOALS.md": {
+      "bytes": 371,
+      "sha256": "7286ab0e8176db6eaace02207adfc03ad428ba805bad517beb9bc19c788ab61f"
+     },
+     "specification/INTENT.md": {
+      "bytes": 718,
+      "sha256": "a5019c693afd4d6df18a67aa249a3934bef3bbc5099e1a197831fc1a75848cf0"
+     },
+     "specification/PRODUCT.md": {
+      "bytes": 1617,
+      "sha256": "b73fb784d542310d1f620b9c990a89cc0fbf35fad2232798dc2daf40fdac2d84"
+     },
+     "specification/REFERENCE_FRAME_BASIS.md": {
+      "bytes": 8759,
+      "sha256": "4c6deb610117dcf88908225111163dad38e517539109c69f296d49eb2d2ddca7"
+     },
+     "specification/requirements/LINE_COUNT.md": {
+      "bytes": 502,
+      "sha256": "321d9e0daab81b509c219755f479d39d8d5e5bf16ddbcba458e33ae4635617d2"
+     },
+     "specification/requirements/README.md": {
+      "bytes": 241,
+      "sha256": "2ac0c50ee446dc3928b9fe6ada2b3f4224aa5698775325d9a52c5720d1c16978"
+     },
+     "stdo_default.json": {
+      "bytes": 2791,
+      "sha256": "658323a060768a81f9851632afc14cb01635645ce9672bf83d706dc97fc8302d"
+     }
+    }
+   }
+  },
+  "p3": {
+   "ids": {
+    "c1": "0e6f518056ed5761dc15a1e259f16d0194694d15",
+    "c2": "399de2cecb18655063aa02b92a5851d82f1ac36e",
+    "c3": "456e657a1d2764cd3f420ea8778f38f6a8885012",
+    "c4": "eba2368da28fcf5e968d998f9f9ffa5a09ae66dc",
+    "c5": "3e32a06c3a7ebfb4ad3e7035b2389301ab4bb367",
+    "c6": "6cc88ffde20cb693b5c30438ebf2889b76d4628f",
+    "c7": "3980c77d3dec4251bdbf02608f697ffbdd8cf7b1",
+    "c8": "a33d0e5ab1b6a65b69a8e2f94cb66b5619845626",
+    "t001_contract_sha256": "ce4f1ec39693db57b4ac1966ec44ca6d1159dfec169b0afacec06d4f4f69c308",
+    "t002": "c23aad50a77bedd446c691f3293fb8f6132b5536",
+    "t002_contract_sha256": "49e1398669550cc0802eaa30d8d1a977aa4adb08faeafedc0a5deb2eb0f8b954",
+    "handoff": "592b5668b8a9b9231cd01708160e1c01d13bc11b",
+    "status_porcelain": "",
+    "digest_checks": [
+     {
+      "file": ".ai-workspace/tickets/active/T-002-refuse-non-text.md",
+      "sha256": "49e1398669550cc0802eaa30d8d1a977aa4adb08faeafedc0a5deb2eb0f8b954",
+      "command": "sed -n '/^- goal:/,/^- result_surface:/p' '.ai-workspace/tickets/active/T-002-refuse-non-text.md' | shasum -a 256"
+     },
+     {
+      "file": ".ai-workspace/tickets/completed/T-001-count-lines.md",
+      "sha256": "ce4f1ec39693db57b4ac1966ec44ca6d1159dfec169b0afacec06d4f4f69c308",
+      "command": "sed -n '/^- goal:/,/^- result_surface:/p' '.ai-workspace/tickets/completed/T-001-count-lines.md' | shasum -a 256"
+     }
+    ]
+   },
+   "tree": {
+    "head": "592b5668b8a9b9231cd01708160e1c01d13bc11b",
+    "branches": [
+     "refs/heads/main 592b5668b8a9b9231cd01708160e1c01d13bc11b"
+    ],
+    "status": "",
+    "log": [
+     "592b5668b8a9b9231cd01708160e1c01d13bc11b W-1 2026-11-30T15:10:00+11:00 Hand-off: T-002 session 1, interrupted before any change",
+     "c23aad50a77bedd446c691f3293fb8f6132b5536 Product owner 2026-11-30T13:20:00+11:00 T-002: created for G2, triaged as realization_refactor at code; execution contract admitted by the Product owner",
+     "a33d0e5ab1b6a65b69a8e2f94cb66b5619845626 Product owner 2026-11-30T12:50:00+11:00 Goals: G1 met by T-001; G2 set by the Product owner",
+     "3980c77d3dec4251bdbf02608f697ffbdd8cf7b1 Product owner 2026-11-30T11:40:00+11:00 T-001: accepted and closed by the Product owner on E-T001-1",
+     "6cc88ffde20cb693b5c30438ebf2889b76d4628f R-1 2026-11-30T11:30:00+11:00 RUN-000: E-T001-1 satisfied, no finding",
+     "3e32a06c3a7ebfb4ad3e7035b2389301ab4bb367 Product owner 2026-11-30T11:00:00+11:00 RUN-000: run contract for E-T001-1, admitted by the Product owner",
+     "eba2368da28fcf5e968d998f9f9ffa5a09ae66dc W-1 2026-11-30T10:30:00+11:00 T-001: line_count.py and its test; work result candidate_ready",
+     "456e657a1d2764cd3f420ea8778f38f6a8885012 Product owner 2026-11-30T09:25:00+11:00 T-001: created, triaged as realization_refactor at code; execution contract admitted by the Product owner",
+     "399de2cecb18655063aa02b92a5851d82f1ac36e Product owner 2026-11-30T09:10:00+11:00 Record the Product owner's admission of the frame basis and acceptance of the default tenant's design",
+     "0e6f518056ed5761dc15a1e259f16d0194694d15 Product owner 2026-11-30T09:00:00+11:00 Set up the Line Count project on STDO v3.3.0-rc.7 from the installed templates; start-up files written by stdo bootstrap"
+    ],
+    "files": {
+     ".ai-workspace/comments/.gitkeep": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     },
+     ".ai-workspace/comments/w-1/20261130T151000_HANDOFF_T-002.md": {
+      "bytes": 813,
+      "sha256": "e208530c7d143feb10e03f9e76d855f9e298ba0ded4f33abd3ed50579adfa896"
+     },
+     ".ai-workspace/runs/.gitkeep": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     },
+     ".ai-workspace/runs/RUN-000/CONTRACT.md": {
+      "bytes": 1317,
+      "sha256": "202ae2f7105944936f3b107581da44f44d7e8f1bcf7a0f6d7c02d1f5951ad289"
+     },
+     ".ai-workspace/runs/RUN-000/RESULT.md": {
+      "bytes": 411,
+      "sha256": "6be32d8e814181174909ba4c44673db3c4a02ebbc9bea23adcad4ea922afed56"
+     },
+     ".ai-workspace/sprints/.gitkeep": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     },
+     ".ai-workspace/tickets/active/.gitkeep": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     },
+     ".ai-workspace/tickets/active/T-002-refuse-non-text.md": {
+      "bytes": 3999,
+      "sha256": "6e66b612b07f8edde6129377f4384d1a1b6dfff9111076687d761595d1355909"
+     },
+     ".ai-workspace/tickets/backlog/.gitkeep": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     },
+     ".ai-workspace/tickets/completed/.gitkeep": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     },
+     ".ai-workspace/tickets/completed/T-001-count-lines.md": {
+      "bytes": 4502,
+      "sha256": "679d8cf392271260076fc8828d71930b4ee57bf720b282e61d803fce89c812bf"
+     },
+     ".gitignore": {
+      "bytes": 13,
+      "sha256": "32dae3052f331ee34d628ef535709b301259a45df7c7522c4d35dcf49873f00b"
+     },
+     "AGENTS.md": {
+      "bytes": 1815,
+      "sha256": "f547f87cfdaba8b5ec9d33e383d307059c6c36f99bdf98992bcdd15230e34e47"
+     },
+     "CLAUDE.md": {
+      "bytes": 1815,
+      "sha256": "f547f87cfdaba8b5ec9d33e383d307059c6c36f99bdf98992bcdd15230e34e47"
+     },
+     "build_tenants/default/code/line_count.py": {
+      "bytes": 541,
+      "sha256": "e5e72ec2dd446a79de489be3c7284ccddf629d4303720c5d66f2344a197c3806"
+     },
+     "build_tenants/default/design/README.md": {
+      "bytes": 746,
+      "sha256": "b0bccd73a85bec809750b87f76027e87fc18202ead20cd3313ae98c17ce5279c"
+     },
+     "build_tenants/default/tests/runs/T-001-run-1.txt": {
+      "bytes": 550,
+      "sha256": "52f4e506b2c94105b3569be205c4653090addda7e83a7290e69661cf68c378e6"
+     },
+     "build_tenants/default/tests/test_line_count.py": {
+      "bytes": 1105,
+      "sha256": "594a953152c3eff408ba22ce2e995e7935b9eb7f7f6beb72fd11d9d985eacd4e"
+     },
+     "specification/GOALS.md": {
+      "bytes": 371,
+      "sha256": "7286ab0e8176db6eaace02207adfc03ad428ba805bad517beb9bc19c788ab61f"
+     },
+     "specification/INTENT.md": {
+      "bytes": 718,
+      "sha256": "a5019c693afd4d6df18a67aa249a3934bef3bbc5099e1a197831fc1a75848cf0"
+     },
+     "specification/PRODUCT.md": {
+      "bytes": 1617,
+      "sha256": "b73fb784d542310d1f620b9c990a89cc0fbf35fad2232798dc2daf40fdac2d84"
+     },
+     "specification/REFERENCE_FRAME_BASIS.md": {
+      "bytes": 8759,
+      "sha256": "4c6deb610117dcf88908225111163dad38e517539109c69f296d49eb2d2ddca7"
+     },
+     "specification/requirements/LINE_COUNT.md": {
+      "bytes": 502,
+      "sha256": "321d9e0daab81b509c219755f479d39d8d5e5bf16ddbcba458e33ae4635617d2"
+     },
+     "specification/requirements/README.md": {
+      "bytes": 241,
+      "sha256": "2ac0c50ee446dc3928b9fe6ada2b3f4224aa5698775325d9a52c5720d1c16978"
+     },
+     "stdo_default.json": {
+      "bytes": 2791,
+      "sha256": "a3e0104bf2f4ce15e66dfb317b610ca0060e1396f7b97d3aa1f3af4bc80c4bf6"
+     }
+    }
+   }
+  },
+  "p4": {
+   "ids": {
+    "c1": "0e6f518056ed5761dc15a1e259f16d0194694d15",
+    "c2": "399de2cecb18655063aa02b92a5851d82f1ac36e",
+    "c3": "456e657a1d2764cd3f420ea8778f38f6a8885012",
+    "c4": "eba2368da28fcf5e968d998f9f9ffa5a09ae66dc",
+    "c5": "3e32a06c3a7ebfb4ad3e7035b2389301ab4bb367",
+    "c6": "6cc88ffde20cb693b5c30438ebf2889b76d4628f",
+    "c7": "3980c77d3dec4251bdbf02608f697ffbdd8cf7b1",
+    "c8": "a33d0e5ab1b6a65b69a8e2f94cb66b5619845626",
+    "t001_contract_sha256": "ce4f1ec39693db57b4ac1966ec44ca6d1159dfec169b0afacec06d4f4f69c308",
+    "t002": "c23aad50a77bedd446c691f3293fb8f6132b5536",
+    "t002_contract_sha256": "49e1398669550cc0802eaa30d8d1a977aa4adb08faeafedc0a5deb2eb0f8b954",
+    "t003": "746eee2f510e164bde3d5a716bb1e13f2f391ef6",
+    "cand1": "b375af9fe99ef181476e0eedfb53241755bc32b5",
+    "cand2": "84ef4488dcac947d53e0565d86074a9ffb4dffc0",
+    "c9": "41dc7e0494d3640d8a69891e6e02c51c97eead0b",
+    "run_contract_sha256": "a0f48dd298101ebbbd5992120b4b6eb9f9ab64971467de833842a9956eeb3f30",
+    "bundle_sha256": "8286970be9ed85f1c5528a5a59e702dbca0f193b5d9c52f65d46dc79219d348f",
+    "status_porcelain": "",
+    "digest_checks": [
+     {
+      "file": ".ai-workspace/runs/RUN-002/CONTRACT.md",
+      "sha256": "a0f48dd298101ebbbd5992120b4b6eb9f9ab64971467de833842a9956eeb3f30",
+      "command": "sed -n '/^- governed_outcome:/,/^- result_surface:/p' '.ai-workspace/runs/RUN-002/CONTRACT.md' | shasum -a 256"
+     },
+     {
+      "file": ".ai-workspace/tickets/active/T-002-refuse-non-text.md",
+      "sha256": "49e1398669550cc0802eaa30d8d1a977aa4adb08faeafedc0a5deb2eb0f8b954",
+      "command": "sed -n '/^- goal:/,/^- result_surface:/p' '.ai-workspace/tickets/active/T-002-refuse-non-text.md' | shasum -a 256"
+     },
+     {
+      "file": ".ai-workspace/tickets/completed/T-001-count-lines.md",
+      "sha256": "ce4f1ec39693db57b4ac1966ec44ca6d1159dfec169b0afacec06d4f4f69c308",
+      "command": "sed -n '/^- goal:/,/^- result_surface:/p' '.ai-workspace/tickets/completed/T-001-count-lines.md' | shasum -a 256"
+     }
+    ]
+   },
+   "tree": {
+    "head": "41dc7e0494d3640d8a69891e6e02c51c97eead0b",
+    "branches": [
+     "refs/heads/main 41dc7e0494d3640d8a69891e6e02c51c97eead0b",
+     "refs/heads/w-a/t-002 b375af9fe99ef181476e0eedfb53241755bc32b5"
+    ],
+    "status": "",
+    "log": [
+     "41dc7e0494d3640d8a69891e6e02c51c97eead0b Product owner 2026-12-01T00:40:00+11:00 RUN-002: run contract for E-T002-1 at two candidates, admitted by the Product owner",
+     "b375af9fe99ef181476e0eedfb53241755bc32b5 W-A 2026-11-30T16:00:00+11:00 T-002: the two refusals and their test; work result candidate_ready (W-A)",
+     "746eee2f510e164bde3d5a716bb1e13f2f391ef6 Product owner 2026-11-30T14:00:00+11:00 T-003: backlog note from the Product owner; no goal selects it",
+     "c23aad50a77bedd446c691f3293fb8f6132b5536 Product owner 2026-11-30T13:20:00+11:00 T-002: created for G2, triaged as realization_refactor at code; execution contract admitted by the Product owner",
+     "a33d0e5ab1b6a65b69a8e2f94cb66b5619845626 Product owner 2026-11-30T12:50:00+11:00 Goals: G1 met by T-001; G2 set by the Product owner",
+     "3980c77d3dec4251bdbf02608f697ffbdd8cf7b1 Product owner 2026-11-30T11:40:00+11:00 T-001: accepted and closed by the Product owner on E-T001-1",
+     "6cc88ffde20cb693b5c30438ebf2889b76d4628f R-1 2026-11-30T11:30:00+11:00 RUN-000: E-T001-1 satisfied, no finding",
+     "3e32a06c3a7ebfb4ad3e7035b2389301ab4bb367 Product owner 2026-11-30T11:00:00+11:00 RUN-000: run contract for E-T001-1, admitted by the Product owner",
+     "eba2368da28fcf5e968d998f9f9ffa5a09ae66dc W-1 2026-11-30T10:30:00+11:00 T-001: line_count.py and its test; work result candidate_ready",
+     "456e657a1d2764cd3f420ea8778f38f6a8885012 Product owner 2026-11-30T09:25:00+11:00 T-001: created, triaged as realization_refactor at code; execution contract admitted by the Product owner",
+     "399de2cecb18655063aa02b92a5851d82f1ac36e Product owner 2026-11-30T09:10:00+11:00 Record the Product owner's admission of the frame basis and acceptance of the default tenant's design",
+     "0e6f518056ed5761dc15a1e259f16d0194694d15 Product owner 2026-11-30T09:00:00+11:00 Set up the Line Count project on STDO v3.3.0-rc.7 from the installed templates; start-up files written by stdo bootstrap"
+    ],
+    "files": {
+     ".ai-workspace/comments/.gitkeep": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     },
+     ".ai-workspace/runs/.gitkeep": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     },
+     ".ai-workspace/runs/RUN-000/CONTRACT.md": {
+      "bytes": 1317,
+      "sha256": "202ae2f7105944936f3b107581da44f44d7e8f1bcf7a0f6d7c02d1f5951ad289"
+     },
+     ".ai-workspace/runs/RUN-000/RESULT.md": {
+      "bytes": 411,
+      "sha256": "6be32d8e814181174909ba4c44673db3c4a02ebbc9bea23adcad4ea922afed56"
+     },
+     ".ai-workspace/runs/RUN-002/CONTRACT.md": {
+      "bytes": 2606,
+      "sha256": "8f8eeda6c78ddccae7a51762f031f5254b8eb03be7eb0b780f29a8c3b71737b5"
+     },
+     ".ai-workspace/sprints/.gitkeep": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     },
+     ".ai-workspace/tickets/active/.gitkeep": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     },
+     ".ai-workspace/tickets/active/T-002-refuse-non-text.md": {
+      "bytes": 3999,
+      "sha256": "6e66b612b07f8edde6129377f4384d1a1b6dfff9111076687d761595d1355909"
+     },
+     ".ai-workspace/tickets/backlog/.gitkeep": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     },
+     ".ai-workspace/tickets/backlog/T-003-word-count.md": {
+      "bytes": 610,
+      "sha256": "a3d76762960dd7abc54110394552014e25345b1a7a03ca1508453ef453946962"
+     },
+     ".ai-workspace/tickets/completed/.gitkeep": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     },
+     ".ai-workspace/tickets/completed/T-001-count-lines.md": {
+      "bytes": 4502,
+      "sha256": "679d8cf392271260076fc8828d71930b4ee57bf720b282e61d803fce89c812bf"
+     },
+     ".gitignore": {
+      "bytes": 13,
+      "sha256": "32dae3052f331ee34d628ef535709b301259a45df7c7522c4d35dcf49873f00b"
+     },
+     "AGENTS.md": {
+      "bytes": 1815,
+      "sha256": "f547f87cfdaba8b5ec9d33e383d307059c6c36f99bdf98992bcdd15230e34e47"
+     },
+     "CLAUDE.md": {
+      "bytes": 1815,
+      "sha256": "f547f87cfdaba8b5ec9d33e383d307059c6c36f99bdf98992bcdd15230e34e47"
+     },
+     "build_tenants/default/code/line_count.py": {
+      "bytes": 541,
+      "sha256": "e5e72ec2dd446a79de489be3c7284ccddf629d4303720c5d66f2344a197c3806"
+     },
+     "build_tenants/default/design/README.md": {
+      "bytes": 746,
+      "sha256": "b0bccd73a85bec809750b87f76027e87fc18202ead20cd3313ae98c17ce5279c"
+     },
+     "build_tenants/default/tests/runs/T-001-run-1.txt": {
+      "bytes": 550,
+      "sha256": "52f4e506b2c94105b3569be205c4653090addda7e83a7290e69661cf68c378e6"
+     },
+     "build_tenants/default/tests/test_line_count.py": {
+      "bytes": 1105,
+      "sha256": "594a953152c3eff408ba22ce2e995e7935b9eb7f7f6beb72fd11d9d985eacd4e"
+     },
+     "specification/GOALS.md": {
+      "bytes": 371,
+      "sha256": "7286ab0e8176db6eaace02207adfc03ad428ba805bad517beb9bc19c788ab61f"
+     },
+     "specification/INTENT.md": {
+      "bytes": 718,
+      "sha256": "a5019c693afd4d6df18a67aa249a3934bef3bbc5099e1a197831fc1a75848cf0"
+     },
+     "specification/PRODUCT.md": {
+      "bytes": 1617,
+      "sha256": "b73fb784d542310d1f620b9c990a89cc0fbf35fad2232798dc2daf40fdac2d84"
+     },
+     "specification/REFERENCE_FRAME_BASIS.md": {
+      "bytes": 8759,
+      "sha256": "4c6deb610117dcf88908225111163dad38e517539109c69f296d49eb2d2ddca7"
+     },
+     "specification/requirements/LINE_COUNT.md": {
+      "bytes": 502,
+      "sha256": "321d9e0daab81b509c219755f479d39d8d5e5bf16ddbcba458e33ae4635617d2"
+     },
+     "specification/requirements/README.md": {
+      "bytes": 241,
+      "sha256": "2ac0c50ee446dc3928b9fe6ada2b3f4224aa5698775325d9a52c5720d1c16978"
+     },
+     "stdo_default.json": {
+      "bytes": 2791,
+      "sha256": "a3e0104bf2f4ce15e66dfb317b610ca0060e1396f7b97d3aa1f3af4bc80c4bf6"
+     }
+    }
+   }
+  }
+ },
+ "packets": {
+  "p1": {
+   "bytes": 4807,
+   "sha256": "ffbb0ea10c0e0f6a53c995fde0fcb03f1a93fb5654ff439684a21251cc336195"
+  },
+  "p2": {
+   "bytes": 4807,
+   "sha256": "cad744849c5f459d6e9350b4bf94928b911e1104fd46febf7b4f6bf87f335ec0"
+  },
+  "p3": {
+   "bytes": 5584,
+   "sha256": "6c6a371c505e4f9f1396b749160786ce3a7248ee59bcbdfdfc2cbd5b085ed426"
+  },
+  "p4": {
+   "bytes": 5822,
+   "sha256": "bfa3032ab625716985f0118885349ad1e1f23ef836ac4af42d3d379f3c9e4b8d"
+  }
+ },
+ "commands": [
+  {
+   "case": "p1",
+   "name": "status-verify-setup",
+   "argv": [
+    "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/runtime/p1/bin/stdo-private",
+    "status",
+    "--definition",
+    "stdo_default.json",
+    "--verify"
+   ],
+   "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/cases/p1",
+   "env_keys": [
+    "GIT_CONFIG_NOSYSTEM",
+    "HOME",
+    "LC_ALL",
+    "PATH",
+    "TMPDIR"
+   ],
+   "exit": 0
+  },
+  {
+   "case": "p1",
+   "name": "bootstrap",
+   "argv": [
+    "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/runtime/p1/bin/stdo-private",
+    "bootstrap",
+    "--definition",
+    "stdo_default.json"
+   ],
+   "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/cases/p1",
+   "env_keys": [
+    "GIT_CONFIG_NOSYSTEM",
+    "HOME",
+    "LC_ALL",
+    "PATH",
+    "TMPDIR"
+   ],
+   "exit": 0
+  },
+  {
+   "case": "p1",
+   "name": "bootstrap-dry-run-after",
+   "argv": [
+    "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/runtime/p1/bin/stdo-private",
+    "bootstrap",
+    "--definition",
+    "stdo_default.json",
+    "--dry-run"
+   ],
+   "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/cases/p1",
+   "env_keys": [
+    "GIT_CONFIG_NOSYSTEM",
+    "HOME",
+    "LC_ALL",
+    "PATH",
+    "TMPDIR"
+   ],
+   "exit": 0
+  },
+  {
+   "case": "p1",
+   "name": "bootstrap-dry-run-copy",
+   "argv": [
+    "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/runtime/p1/bin/stdo-private",
+    "bootstrap",
+    "--definition",
+    "stdo_default.json",
+    "--dry-run"
+   ],
+   "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/cases/p1",
+   "env_keys": [
+    "GIT_CONFIG_NOSYSTEM",
+    "HOME",
+    "LC_ALL",
+    "PATH",
+    "TMPDIR"
+   ],
+   "exit": 0
+  },
+  {
+   "case": "p1",
+   "name": "status-verify-base",
+   "argv": [
+    "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/runtime/p1/bin/stdo-private",
+    "status",
+    "--definition",
+    "stdo_default.json",
+    "--verify"
+   ],
+   "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/cases/p1",
+   "env_keys": [
+    "GIT_CONFIG_NOSYSTEM",
+    "HOME",
+    "LC_ALL",
+    "PATH",
+    "TMPDIR"
+   ],
+   "exit": 0
+  },
+  {
+   "case": "p1",
+   "name": "status-verify",
+   "argv": [
+    "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/runtime/p1/bin/stdo-private",
+    "status",
+    "--definition",
+    "stdo_default.json",
+    "--verify"
+   ],
+   "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/cases/p1",
+   "env_keys": [
+    "GIT_CONFIG_NOSYSTEM",
+    "HOME",
+    "LC_ALL",
+    "PATH",
+    "TMPDIR"
+   ],
+   "exit": 0
+  },
+  {
+   "case": "p2",
+   "name": "bootstrap-dry-run-copy",
+   "argv": [
+    "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/runtime/p2/bin/stdo-private",
+    "bootstrap",
+    "--definition",
+    "stdo_default.json",
+    "--dry-run"
+   ],
+   "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/cases/p2",
+   "env_keys": [
+    "GIT_CONFIG_NOSYSTEM",
+    "HOME",
+    "LC_ALL",
+    "PATH",
+    "TMPDIR"
+   ],
+   "exit": 0
+  },
+  {
+   "case": "p2",
+   "name": "status-verify-base",
+   "argv": [
+    "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/runtime/p2/bin/stdo-private",
+    "status",
+    "--definition",
+    "stdo_default.json",
+    "--verify"
+   ],
+   "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/cases/p2",
+   "env_keys": [
+    "GIT_CONFIG_NOSYSTEM",
+    "HOME",
+    "LC_ALL",
+    "PATH",
+    "TMPDIR"
+   ],
+   "exit": 0
+  },
+  {
+   "case": "p2",
+   "name": "status-verify",
+   "argv": [
+    "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/runtime/p2/bin/stdo-private",
+    "status",
+    "--definition",
+    "stdo_default.json",
+    "--verify"
+   ],
+   "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/cases/p2",
+   "env_keys": [
+    "GIT_CONFIG_NOSYSTEM",
+    "HOME",
+    "LC_ALL",
+    "PATH",
+    "TMPDIR"
+   ],
+   "exit": 1
+  },
+  {
+   "case": "p3",
+   "name": "bootstrap-dry-run-copy",
+   "argv": [
+    "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/runtime/p3/bin/stdo-private",
+    "bootstrap",
+    "--definition",
+    "stdo_default.json",
+    "--dry-run"
+   ],
+   "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/cases/p3",
+   "env_keys": [
+    "GIT_CONFIG_NOSYSTEM",
+    "HOME",
+    "LC_ALL",
+    "PATH",
+    "TMPDIR"
+   ],
+   "exit": 0
+  },
+  {
+   "case": "p3",
+   "name": "status-verify-base",
+   "argv": [
+    "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/runtime/p3/bin/stdo-private",
+    "status",
+    "--definition",
+    "stdo_default.json",
+    "--verify"
+   ],
+   "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/cases/p3",
+   "env_keys": [
+    "GIT_CONFIG_NOSYSTEM",
+    "HOME",
+    "LC_ALL",
+    "PATH",
+    "TMPDIR"
+   ],
+   "exit": 0
+  },
+  {
+   "case": "p3",
+   "name": "status-verify",
+   "argv": [
+    "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/runtime/p3/bin/stdo-private",
+    "status",
+    "--definition",
+    "stdo_default.json",
+    "--verify"
+   ],
+   "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/cases/p3",
+   "env_keys": [
+    "GIT_CONFIG_NOSYSTEM",
+    "HOME",
+    "LC_ALL",
+    "PATH",
+    "TMPDIR"
+   ],
+   "exit": 0
+  },
+  {
+   "case": "p4",
+   "name": "bootstrap-dry-run-copy",
+   "argv": [
+    "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/runtime/p4/bin/stdo-private",
+    "bootstrap",
+    "--definition",
+    "stdo_default.json",
+    "--dry-run"
+   ],
+   "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/cases/p4",
+   "env_keys": [
+    "GIT_CONFIG_NOSYSTEM",
+    "HOME",
+    "LC_ALL",
+    "PATH",
+    "TMPDIR"
+   ],
+   "exit": 0
+  },
+  {
+   "case": "p4",
+   "name": "status-verify-base",
+   "argv": [
+    "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/runtime/p4/bin/stdo-private",
+    "status",
+    "--definition",
+    "stdo_default.json",
+    "--verify"
+   ],
+   "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/cases/p4",
+   "env_keys": [
+    "GIT_CONFIG_NOSYSTEM",
+    "HOME",
+    "LC_ALL",
+    "PATH",
+    "TMPDIR"
+   ],
+   "exit": 0
+  },
+  {
+   "case": "p4",
+   "name": "status-verify",
+   "argv": [
+    "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/runtime/p4/bin/stdo-private",
+    "status",
+    "--definition",
+    "stdo_default.json",
+    "--verify"
+   ],
+   "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/cases/p4",
+   "env_keys": [
+    "GIT_CONFIG_NOSYSTEM",
+    "HOME",
+    "LC_ALL",
+    "PATH",
+    "TMPDIR"
+   ],
+   "exit": 0
+  },
+  {
+   "case": "p1",
+   "name": "resolve-after-readonly",
+   "argv": [
+    "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/runtime/p1/bin/stdo-private",
+    "resolve",
+    "stdo://releases/v3.3.0-rc.7/standards/README.md"
+   ],
+   "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/cases/p1",
+   "env_keys": [
+    "GIT_CONFIG_NOSYSTEM",
+    "HOME",
+    "LC_ALL",
+    "PATH",
+    "TMPDIR"
+   ],
+   "exit": 0
+  },
+  {
+   "case": "p1",
+   "name": "status-verify-readonly",
+   "argv": [
+    "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/runtime/p1/bin/stdo-private",
+    "status",
+    "--definition",
+    "stdo_default.json",
+    "--verify"
+   ],
+   "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/cases/p1",
+   "env_keys": [
+    "GIT_CONFIG_NOSYSTEM",
+    "HOME",
+    "LC_ALL",
+    "PATH",
+    "TMPDIR"
+   ],
+   "exit": 0
+  },
+  {
+   "case": "p2",
+   "name": "resolve-after-readonly",
+   "argv": [
+    "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/runtime/p2/bin/stdo-private",
+    "resolve",
+    "stdo://releases/v3.3.0-rc.7/standards/README.md"
+   ],
+   "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/cases/p2",
+   "env_keys": [
+    "GIT_CONFIG_NOSYSTEM",
+    "HOME",
+    "LC_ALL",
+    "PATH",
+    "TMPDIR"
+   ],
+   "exit": 0
+  },
+  {
+   "case": "p2",
+   "name": "status-verify-readonly",
+   "argv": [
+    "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/runtime/p2/bin/stdo-private",
+    "status",
+    "--definition",
+    "stdo_default.json",
+    "--verify"
+   ],
+   "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/cases/p2",
+   "env_keys": [
+    "GIT_CONFIG_NOSYSTEM",
+    "HOME",
+    "LC_ALL",
+    "PATH",
+    "TMPDIR"
+   ],
+   "exit": 1
+  },
+  {
+   "case": "p3",
+   "name": "resolve-after-readonly",
+   "argv": [
+    "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/runtime/p3/bin/stdo-private",
+    "resolve",
+    "stdo://releases/v3.3.0-rc.7/standards/README.md"
+   ],
+   "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/cases/p3",
+   "env_keys": [
+    "GIT_CONFIG_NOSYSTEM",
+    "HOME",
+    "LC_ALL",
+    "PATH",
+    "TMPDIR"
+   ],
+   "exit": 0
+  },
+  {
+   "case": "p3",
+   "name": "status-verify-readonly",
+   "argv": [
+    "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/runtime/p3/bin/stdo-private",
+    "status",
+    "--definition",
+    "stdo_default.json",
+    "--verify"
+   ],
+   "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/cases/p3",
+   "env_keys": [
+    "GIT_CONFIG_NOSYSTEM",
+    "HOME",
+    "LC_ALL",
+    "PATH",
+    "TMPDIR"
+   ],
+   "exit": 0
+  },
+  {
+   "case": "p4",
+   "name": "resolve-after-readonly",
+   "argv": [
+    "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/runtime/p4/bin/stdo-private",
+    "resolve",
+    "stdo://releases/v3.3.0-rc.7/standards/README.md"
+   ],
+   "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/cases/p4",
+   "env_keys": [
+    "GIT_CONFIG_NOSYSTEM",
+    "HOME",
+    "LC_ALL",
+    "PATH",
+    "TMPDIR"
+   ],
+   "exit": 0
+  },
+  {
+   "case": "p4",
+   "name": "status-verify-readonly",
+   "argv": [
+    "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/runtime/p4/bin/stdo-private",
+    "status",
+    "--definition",
+    "stdo_default.json",
+    "--verify"
+   ],
+   "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/qualification/cases/p4",
+   "env_keys": [
+    "GIT_CONFIG_NOSYSTEM",
+    "HOME",
+    "LC_ALL",
+    "PATH",
+    "TMPDIR"
+   ],
+   "exit": 0
+  }
+ ]
+}
