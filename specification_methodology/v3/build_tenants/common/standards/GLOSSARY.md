@@ -401,5 +401,6 @@ owner.
 | adoption | an actor's selection of a frame for one piece of work, not Product adoption | [README, Reference frames](README.md#reference-frames) |
 | adoption | adoption of a shared method lesson | [SPEC_METHOD §6](SPEC_METHOD.md#shared-method-adoption-and-propagation-stdo-up-012) |
 | adoption | a consumer's adoption of a release basis | [RELEASE §4](RELEASE.md#4-selector-and-consumer-adoption) |
+| adoption | a contribution adopted into a realised subject, which is authorship of it | [EVALUATION §3 Independent assessment](EVALUATION.md#3-independent-assessment) |
 | `Closed`, `closed` | a post's discussion state | [POSTING_GUIDE §7](POSTING_GUIDE.md#7-discussion-state-and-mutability) |
 | `Closed`, `closed` | a ticket or sprint status | [TICKETS §4 Status](TICKETS.md#status) |

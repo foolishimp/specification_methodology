@@ -252,7 +252,8 @@ consumer adoption retain their separate conditions.
 
 ## Return
 
-Return the exact candidate/checkpoint, changed paths, affected authority,
+Return the exact candidate/checkpoint and its authors, adopted contributions
+included, changed paths, affected authority,
 execution-contract admission mechanism/result/evidence, focused and broader
 proof, non-changes, residuals, and closed or withheld work result. Do not
 claim acceptance beyond the grant, discard a surviving obligation, or silently

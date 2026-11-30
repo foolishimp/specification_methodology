@@ -459,9 +459,10 @@ python3.13 -m zipfile -e "$STDO_DOWNLOAD_DIR/stdo-skills-v3.3.0-rc.7.zip" "$STDO
 A failed download, checksum, dependency installation or exact-cut verification
 stops this sequence. The fixed-tag GitHub release API supplies exact asset
 SHA-256 and size over verified HTTPS. The cohort record declares the complete
-Product membership and dependency graph. Its inventories and the public
-manifests in the extracted Product directories bind the exact selected bytes;
-follow the Skills installation guide before host installation.
+Product membership and dependency graph and binds each companion archive by
+its bytes and digest. Its inventories, and the public manifest in the
+extracted `purpose_context/`, bind the exact selected bytes; follow the
+Skills installation guide before host installation.
 
 Each archive holds one Product directory, `purpose_context/` or
 `stdo_skills/`, and the two extract side by side. Keep this extracted source

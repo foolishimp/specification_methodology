@@ -138,9 +138,10 @@ carry over to its declaration.
 - [TICKETS §8](../standards/TICKETS.md#8-recommended-shapes) says that each
   recommended shape carries the `title` field in its level-one heading.
 - [GLOSSARY §17](../standards/GLOSSARY.md#17-labels-with-several-senses)
-  gains a row for the actor's sense of adoption: an actor's selection of a
-  frame for one piece of work, not Product adoption, owned by the README's
-  Reference frames.
+  gains two rows for senses of adoption: an actor's selection of a frame for
+  one piece of work, not Product adoption, owned by the README's Reference
+  frames; and a contribution adopted into a realised subject, which is
+  authorship of it, owned by EVALUATION §3.
 - The standards' `README.md` lists the SDLC default first among its routes;
   its routes table sends an actor that adopts frames to Reference frames and
   the frame index; its list of installed members describes frame
@@ -160,7 +161,9 @@ carry over to its declaration.
   read what it marks to read first, and acquire each other route when the
   task makes it material. `stdo-help` treats a complete basis that its Product
   owner has not accepted as a draft: it returns the draft for ratification
-  and names that decision and its owner as the next step.
+  and names that decision and its owner as the next step. `stdo-work`
+  returns the candidate's authors, adopted contributions included, as
+  ACTIVATION, Transition evidence asks.
 - `references/REFRESH.md` lists all 15 frames in its registry and says how
   to adopt a loaded declaration.
 - `references/PRODUCT_BASIS.md` step 5 verifies the selected definition with
@@ -244,9 +247,9 @@ Markdown words of the cut's payload, counted with
 
 | Tree | 3.1.0, `b2e21ad0a` | 3.3.0-rc.7 |
 |---|---|---|
-| whole payload | 456,324 words, 77 files | 298,311 words, 79 files |
-| `standards/` | 438,528 words, 65 files | 277,981 words, 67 files |
-| `standards/frames/` | 173,168 words, 13 frames | 9,014 words, 15 frames |
+| whole payload | 456,324 words, 77 files | 298,401 words, 79 files |
+| `standards/` | 438,528 words, 65 files | 278,006 words, 67 files |
+| `standards/frames/` | 173,168 words, 13 frames | 9,018 words, 15 frames |
 
 ## Distribution
 
@@ -274,12 +277,13 @@ for the installation.
 ## Evidence boundaries
 
 Package identity, the frame and link checks and a private installation test
-that the candidate operates. They are not a qualification of the method or
-of any frame. The entry frame and two other frames were used cold, each
-on its own task, under
+show that this cut operates; they qualify neither the method nor any frame.
+Before the cut, two rounds of cold actors used earlier private builds of the
+entry frame and two other frames, each on its own task, under
 [EVALUATION, Frame qualification](../standards/EVALUATION.md#frame-qualification);
-none of the three earned qualification, so the frame index states every
-frame as not qualified in this form. Indexes and summaries built on an
+none earned qualification. Those frames were repaired after the runs, and no
+cold actor has used the repaired text. No frame is qualified; the frame index
+states each as not qualified in this form. Indexes and summaries built on an
 earlier cut transfer no coverage to this one. Human exact-cut acceptance
 and existing consumer adoption remain separate. Installing the candidate
 changes no global installation or existing consumer selection.
