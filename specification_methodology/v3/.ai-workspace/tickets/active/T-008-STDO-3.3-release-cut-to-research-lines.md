@@ -116,6 +116,7 @@ touched. The reviewer is separate and fresh.
 | 1N-e | `stdo bootstrap` writes item 4 of the shipped templates (the manager's built-in block, held equal to the v3 common templates by a test); rebuilt as rc.5 | done 30 Nov: commits `6d71b5147` to `d98a29c22`; frozen source `bb49960bf`, cut `5700064b0`, manifest `1b58251d…b8e0d5`, both stores verify; 88 dispositions proposed (60 superseded, 8 conserved, 20 removed). rc.5 is the candidate; rc.3 and rc.4 are superseded. A review of the changes since rc.3 is owed before any cut and is not started. Records: `.ai-workspace/work/STDO_3_3_RC5_2026-11-30/` on the work branch |
 | 1O | Repairs from the third pasted review (30 Nov): `stdo bootstrap` writes the block of the Product's own verified basis, so a Product on an older pin is left unchanged; the named-frame shortcut gains its exception (SPEC_METHOD section 4, Procedures); the ref check tests for 40 hex characters; rebuilt as rc.6 | done 30 Nov: commits `9978a0a00` to `7d3818a53`; frozen source `063736e3e`, cut `0b36fb65d`, manifest `2d6c9aa0…4cf756`, both stores verify; 88 dispositions proposed (60, 8, 20). rc.6 is the candidate. Open and not met, listed in `work/STDO_3_3_RC6_2026-11-30/OPEN_FOR_OWNER.md`: done-when 1.8 items 8 and 9, the companions, no cold run on rc.6. No review covers the changes since rc.5 |
 | 1P | Index repair after the external assessment of 30 Nov (falsified: the workflow index did not state when `candidate_ready` holds). The assessment is at `specification_methodology-3.3-candidates/assessments/t008-rc6-worker/`; it bound the first rc.6 build (native `a3c793f3d`, manifest `309fd57c…`), superseded the same night; ACTIVATION is byte-equal in the current rc.6 | done 30 Nov: `bcc5ede2e`, `2593fe288`. W39 amended by a declared source amendment (earlier text kept as prefix; grounds add ACTIVATION Construction availability and Transition evidence); index `stdo-3.3.0-rc.6-sdlc-workflow-v1`, file `df35d1f7…`, corpus `6a1f336a…`, bound to the current rc.6 (manifest `2d6c9aa0…`); packaged at `rc.6/index/` with the assessor's README and query. Unassessed, `covered: false`; waits on an external reassessment, which the owner starts. rc.6 payload unchanged |
+| B1 | Adoption trial: Builder repinned to the private rc.6 in its own worktree, start-up files regenerated, Builder's suite run; report of what breaks and what adoption needs | started 30 Nov |
 | cut | Waits on the owner: acceptance of the dispositions; the companions decision; the carrier and two-commit answers; the publication decision | open |
 
 **Corrections to this ticket found by the cold-actor cases.**
@@ -174,6 +175,15 @@ for after 3.3, with the owner. The frames an ordinary session adopts are
   standards member. Package 1B gives them one owner.
 
 ## Standing of this release relative to Builder
+
+**Changed by the owner, 30 Nov 2026: "i want to go with B".** Asked to choose
+between releasing 3.3 alone and updating Builder to 3.3 and releasing the
+whole thing, the owner chose the second. From this date Builder adopts the
+3.3 constitution before the release, and the two are released together. The
+ruling of 29 Nov below is kept as the record of the earlier standing; where
+it says Builder adopts later, or that no Builder work is evidence, it no
+longer holds. Publication, tags and pushes still wait on the owner's word at
+the time. Packages B1 onward in the package table carry this work.
 
 The owner's ruling, 29 Nov 2026: "builder is against 3.2.*, this is a new
 STDO constitution which builder will eventually adopt once its completed and
