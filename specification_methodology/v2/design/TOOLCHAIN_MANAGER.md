@@ -222,6 +222,9 @@ special entries without following them; every undeclared entry is damage.
 ## Operations
 
 - `install` names an immutable RC cut directly and changes only the store.
+- `verify` names a cut, or the release URI `stdo://releases/<cut>/` that
+  `resolve` takes, and reports the same result for both; a URI that names a
+  member, a query or a fragment is refused.
 - `sync` installs and verifies the basis already pinned in one definition; it
   never follows the selector and never edits the definition.
 - `adopt --dry-run` resolves and reports the exact latest selector target plus a

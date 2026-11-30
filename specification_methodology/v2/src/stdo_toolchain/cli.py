@@ -16,6 +16,7 @@ from .git_source import GitSnapshot
 from .manifest import build_manifest, manifest_sha256
 from .product_definition import (
     adopt_definition,
+    basis_cut,
     definition_status,
     discover_definitions,
     install_bootstrap,
@@ -62,7 +63,10 @@ def _parser() -> argparse.ArgumentParser:
     verify = subparsers.add_parser(
         "verify", help="Verify an installed immutable STDO cut"
     )
-    verify.add_argument("cut")
+    verify.add_argument(
+        "cut",
+        help="the cut, such as v3.3.0, or its release URI stdo://releases/<cut>/",
+    )
     verify.add_argument("--manifest-sha256")
 
     manifest = subparsers.add_parser(
@@ -297,8 +301,11 @@ def run(arguments: argparse.Namespace) -> tuple[Any, int]:
     if arguments.command == "resolve":
         return {"uri": arguments.uri, "path": str(store.resolve(arguments.uri))}, 0
     if arguments.command == "verify":
+        cut = arguments.cut
+        if cut.startswith("stdo:"):
+            cut = basis_cut(cut)
         report = store.verify(
-            arguments.cut,
+            cut,
             expected_manifest_sha256=arguments.manifest_sha256,
         )
         return report, 0 if report["valid"] else 1

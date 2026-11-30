@@ -914,6 +914,59 @@ class StoreTests(unittest.TestCase):
                 report["failures"],
             )
 
+    def test_verify_accepts_the_release_uri_as_resolve_does(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            fixture = ReleaseFixture(root)
+            store = Store(root / "store")
+            installed = store.install(str(fixture.repository), "v1.0.0-rc.1")
+            parser = _parser()
+            by_cut, cut_exit = run(
+                parser.parse_args(["--store", str(store.root), "verify", installed.cut])
+            )
+            by_uri, uri_exit = run(
+                parser.parse_args(
+                    [
+                        "--store",
+                        str(store.root),
+                        "verify",
+                        installed.uri,
+                        "--manifest-sha256",
+                        installed.manifest_sha256,
+                    ]
+                )
+            )
+            self.assertEqual((cut_exit, uri_exit), (0, 0))
+            self.assertEqual(installed.uri, "stdo://releases/v1.0.0-rc.1/")
+            self.assertEqual(by_uri, by_cut)
+            wrong, wrong_exit = run(
+                parser.parse_args(
+                    [
+                        "--store",
+                        str(store.root),
+                        "verify",
+                        installed.uri,
+                        "--manifest-sha256",
+                        "0" * 64,
+                    ]
+                )
+            )
+            self.assertEqual(wrong_exit, 1)
+            self.assertFalse(wrong["valid"])
+            for refused in (
+                installed.uri + "standards/SPEC_METHOD.md",
+                installed.uri + "?x=1",
+                installed.uri + "#top",
+                "stdo://channels/1.0/",
+            ):
+                with self.subTest(refused=refused):
+                    with self.assertRaises(StdoError):
+                        run(
+                            parser.parse_args(
+                                ["--store", str(store.root), "verify", refused]
+                            )
+                        )
+
     def test_install_refuses_unexpected_manifest_digest(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

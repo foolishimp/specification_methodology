@@ -93,12 +93,15 @@ def _channel_version(uri: str) -> str:
     return normalize_version_line(parts[0])
 
 
-def _basis_cut(uri: str) -> str:
+def basis_cut(uri: str) -> str:
+    """The immutable cut named by a release-root URI, stdo://releases/<cut>/."""
     parsed = urlparse(uri)
     if parsed.scheme != "stdo" or parsed.netloc != "releases":
         raise StdoError(
             f"STDO basis must use stdo://releases/<immutable-cut>/, got {uri!r}"
         )
+    if parsed.query or parsed.fragment:
+        raise StdoError(f"STDO basis URI cannot contain query or fragment: {uri!r}")
     parts = [unquote(part) for part in parsed.path.split("/") if part]
     if len(parts) != 1:
         raise StdoError(f"STDO basis must identify a release root: {uri!r}")
@@ -174,7 +177,7 @@ def load_binding(path: Path | str) -> ProductDefinitionBinding:
             f"Product Definition has an invalid manifest SHA-256: {definition_path}"
         )
     version_line = _channel_version(selector)
-    cut = _basis_cut(basis_uri)
+    cut = basis_cut(basis_uri)
     schema_reference = value.get("$schema")
     if isinstance(schema_reference, str):
         parsed_schema = urlparse(schema_reference)
