@@ -10,12 +10,16 @@ provided, the check stops; where a group of those cases is skipped or not found,
 - Node.js 24 or later, and pnpm;
 - git 2.38 or later, and `ps`;
 - python3, which runs the provider and reads the Products ZIP;
-- the method's release manager, `stdo`, on the PATH, with the method release `v3.1.0-rc.3` installed. If
+- the method's release manager, `stdo`, on the PATH, with the method release `v3.3.0-rc.6` installed. If
   it is not, install it with
-  `stdo install --manifest-sha256 2b3a7391dfb731219e64240199fe2e1b2736b9d5a44d030602fe7f07dd6c7a9a v3.1.0-rc.3`.
+  `stdo install --manifest-sha256 2d6c9aa040b6f18d6467dd71f700d50f7d56d049cf57e42442da9a2a5b4cf756 v3.3.0-rc.6`.
   One case sets up a product under `v3.1.0-rc.2`, which set-up installs through `stdo`.
 
 It needs nothing beside the product's folder: no other checkout, no notes and no store at a fixed place.
+
+While 3.3 is a candidate, neither `v3.3.0-rc.6` nor its Products ZIP is published: the release is installed
+from a private copy of the method's repository, and the ZIP is named or put in the cache as under Offline
+below. The independent assessment of the query is pending, so the check stops until it is supplied (D265).
 
 ## A clean set-up
 
@@ -31,11 +35,11 @@ The first run installs the tenant's packages by its lockfile and fetches one fil
 Fetch the Products ZIP once on a machine with a network, and give it to the check on the machine without:
 
 ```
-STDO_CONTEXT_PRODUCTS=<path>/stdo-products-v3.1.0-rc.3.zip sh build_tenants/typescript/tests/run.sh
+STDO_CONTEXT_PRODUCTS=<path>/stdo-products-v3.3.0-rc.6.zip sh build_tenants/typescript/tests/run.sh
 ```
 
 The check verifies its sha256 and keeps a copy in the cache, so later runs need nothing named. Putting the
-ZIP at `build_tenants/typescript/.cache/context/stdo-products-v3.1.0-rc.3.zip` does the same. The tenant's
+ZIP at `build_tenants/typescript/.cache/context/stdo-products-v3.3.0-rc.6.zip` does the same. The tenant's
 packages must be installed, or in pnpm's store, beforehand.
 
 ## What is fetched, and from where
@@ -44,10 +48,10 @@ One file, only where it is not named and not in the cache:
 
 | What | From | sha256 |
 | --- | --- | --- |
-| The Products ZIP of STDO 3.1.0 RC3 | `https://github.com/foolishimp/specification_methodology/releases/download/specification_methodology/v3.1.0-rc.3/stdo-products-v3.1.0-rc.3.zip` | `0975b05589c951c2c1aec08222e0d3ef655bd3fdbf254e71a2df315e2bd70669` |
+| The Products ZIP of STDO 3.3.0-rc.6 | `https://github.com/foolishimp/specification_methodology/releases/download/specification_methodology/v3.3.0-rc.6/stdo-products-v3.3.0-rc.6.zip`, where a published release would hold it; not published while 3.3 is a candidate | `0cb76474b4eca6d22aa4a118138c8ff4dc04868054eb5efce96d4ea6d405fe6b` |
 
-Its `purpose_context/` is the canonical RC3 Purpose Context provider, whose `PUBLIC_MANIFEST.json` has
-sha256 `5a9ecd765558932dd7c7768ffe6690b0c1b7d5466c1b5d668db8d97a816e8e5e`; every file that manifest lists
+Its `purpose_context/` is the canonical 3.3.0-rc.6 Purpose Context provider, whose `PUBLIC_MANIFEST.json`
+has sha256 `b5d71c0098677b30ac490f0a2ee23ade48ca43766b3d7ba44b5987030607ffa0`; every file that manifest lists
 is verified before the provider is run. The method's public source is
 `https://github.com/foolishimp/specification_methodology`, and its releases are at
 `https://github.com/foolishimp/specification_methodology/releases`. The cache is
@@ -58,9 +62,10 @@ provenance.
 
 ## Naming other inputs
 
-- `STDO_CONTEXT_PROVIDER`: the path of a provider's `context.py`. Accepted are the canonical RC3 provider
-  and the RC3 source provider, `purpose_context/` of the method's source at RC3, whose `PUBLIC_MANIFEST.json`
-  has sha256 `c2bd656bed1d279257379f8673bd3c93b8236c510e928f8f50a229ecf09b1e6d`.
+- `STDO_CONTEXT_PROVIDER`: the path of a provider's `context.py`. Accepted are the canonical 3.3.0-rc.6
+  provider and the 3.3.0-rc.6 source provider, `purpose_context/` of the method's source at the commit that
+  built its index, whose `PUBLIC_MANIFEST.json` has sha256
+  `a3636e763712810aeb0774598074897713c401ff5ce63218f9d9264a48803b6b`.
 - `STDO_CONTEXT_TRIAL`: a folder holding `hello/query.json` and `hello/assessment.json` with the sha256 of
   those in `fixtures/context`.
 - `STDO_CONTEXT_PRODUCTS`: a copy of the Products ZIP, as above. Named with `STDO_CONTEXT_PROVIDER`, the
@@ -74,7 +79,7 @@ An input named that is missing or not valid stops the check before any test, wit
 The check prints, before the tests:
 
 ```
-run.sh: the real-provider cases use the canonical RC3 provider the Products ZIP ships, from …; the trial the tests' own, …; the method release stdo://releases/v3.1.0-rc.3/, verified by stdo
+run.sh: the real-provider cases use the canonical 3.3.0-rc.6 provider the Products ZIP ships, from …; the trial the tests' own, …; the method release stdo://releases/v3.3.0-rc.6/, verified by stdo
 ```
 
 and, after the cuts' tests, their count apart, by group:

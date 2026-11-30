@@ -10,7 +10,7 @@
 //
 // The inputs, each pinned by its identity and verified before it is used:
 //   the provider   STDO_CONTEXT_PROVIDER, the path of a provider's context.py, where it is named; else the canonical
-//                  RC3 provider, purpose_context/ of the Products ZIP, which is STDO_CONTEXT_PRODUCTS where it is
+//                  3.3.0-rc.6 provider, purpose_context/ of the Products ZIP, which is STDO_CONTEXT_PRODUCTS where it is
 //                  named, else the ZIP kept in the cache, else the ZIP fetched from its public release and kept
 //                  there. The cache is STDO_CONTEXT_CACHE, by default .cache/context of this tenant, which git
 //                  ignores. A ZIP named is kept in the cache too, where a provider is also named. A provider is
@@ -18,7 +18,8 @@
 //                  manifest lists has the sha256 it gives.
 //   the trial      STDO_CONTEXT_TRIAL, a folder whose hello/query.json and hello/assessment.json are the query and its
 //                  independent assessment, where it is named; else tests/fixtures/context. Each file is taken only
-//                  with the sha256 below.
+//                  with the sha256 below. While no assessment of the query is accepted, no sha256 is given for it,
+//                  and the check stops (D265).
 //   the method     the release the provider's verified manifest names as its own (release.native_method), which its
 //                  index is bound to, as the method's release manager, stdo, verifies and resolves it.
 // An input the person running the check names is used where it is valid. Where it is missing or not valid, the
@@ -34,17 +35,19 @@ import { fileURLToPath } from "node:url"
 
 const tenant = resolve(dirname(fileURLToPath(import.meta.url)), "..")
 
+/** The Products ZIP of 3.3.0-rc.6. While 3.3 is a candidate it is made privately and published nowhere, so it is found only where it is named or kept in the cache; the place given is where a published release would hold it (D265). */
 const PRODUCTS = {
-  name: "stdo-products-v3.1.0-rc.3.zip",
-  url: "https://github.com/foolishimp/specification_methodology/releases/download/specification_methodology/v3.1.0-rc.3/stdo-products-v3.1.0-rc.3.zip",
-  sha256: "0975b05589c951c2c1aec08222e0d3ef655bd3fdbf254e71a2df315e2bd70669"
+  name: "stdo-products-v3.3.0-rc.6.zip",
+  url: "https://github.com/foolishimp/specification_methodology/releases/download/specification_methodology/v3.3.0-rc.6/stdo-products-v3.3.0-rc.6.zip",
+  sha256: "0cb76474b4eca6d22aa4a118138c8ff4dc04868054eb5efce96d4ea6d405fe6b"
 }
 /** The sha256 of each provider's PUBLIC_MANIFEST.json the check accepts, and what it is. */
 const PINS = {
-  "5a9ecd765558932dd7c7768ffe6690b0c1b7d5466c1b5d668db8d97a816e8e5e": "the canonical RC3 provider the Products ZIP ships",
-  c2bd656bed1d279257379f8673bd3c93b8236c510e928f8f50a229ecf09b1e6d: "the RC3 source provider"
+  b5d71c0098677b30ac490f0a2ee23ade48ca43766b3d7ba44b5987030607ffa0: "the canonical 3.3.0-rc.6 provider the Products ZIP ships",
+  a3636e763712810aeb0774598074897713c401ff5ce63218f9d9264a48803b6b: "the 3.3.0-rc.6 source provider"
 }
-const TRIAL = { "hello/query.json": "cf75ba86127d2982e0b12064df1af60cacf1dc2cf284428a525dcaa32b69ac39", "hello/assessment.json": "3f47973de3ffa1e2304e4ef18efb24391ee8a3a985fd3fb79b22083aa0b396f3" }
+/** The sha256 of each file of the trial the check accepts; the assessment's is pending until the owner accepts an independent assessor's file (D265). */
+const TRIAL = { "hello/query.json": "9c24742488ccff3472655fb56bb44a82a2898f5b947326e6aa34b67a4e6e7450", "hello/assessment.json": "pending: no independent assessment of the query is accepted yet (D265)" }
 const ENTRY = join("skills", "stdo-context", "scripts", "context.py")
 const FILE = "tests/context_provider.scenario.test.ts"
 /** The groups of that file, each by its title under the file's own. */
@@ -100,7 +103,7 @@ const cacheOf = () => resolve(process.env["STDO_CONTEXT_CACHE"] || join(tenant, 
 
 /** The Products ZIP named by STDO_CONTEXT_PRODUCTS, verified; it writes nothing. */
 function namedZip(given) {
-  const how = `Name the Products ZIP of STDO 3.1.0 RC3, ${PRODUCTS.url}, of sha256 ${PRODUCTS.sha256}, or leave STDO_CONTEXT_PRODUCTS unset to use the cache at ${cacheOf()} or fetch it.`
+  const how = `Name the Products ZIP of STDO 3.3.0-rc.6, ${PRODUCTS.url}, of sha256 ${PRODUCTS.sha256}, or leave STDO_CONTEXT_PRODUCTS unset to use the cache at ${cacheOf()} or fetch it.`
   if (!isFile(given)) throw named("STDO_CONTEXT_PRODUCTS", `no file at ${given}`, how)
   if (sha256(given) !== PRODUCTS.sha256) throw named("STDO_CONTEXT_PRODUCTS", `a file of sha256 ${sha256(given)} at ${given}, not the Products ZIP`, how)
   return { zip: given, provided: `the Products ZIP named by STDO_CONTEXT_PRODUCTS, ${given}` }
@@ -186,7 +189,7 @@ async function provide(out) {
   const program = process.env["STDO_CONTEXT_PROVIDER"]
   const trial = process.env["STDO_CONTEXT_TRIAL"]
   const products = process.env["STDO_CONTEXT_PRODUCTS"]
-  const howProvider = `Name the context.py of a provider whose PUBLIC_MANIFEST.json, three folders above it, has one of the sha256 ${Object.keys(PINS).join(" or ")}, or leave STDO_CONTEXT_PROVIDER unset to use the canonical RC3 provider of the Products ZIP.`
+  const howProvider = `Name the context.py of a provider whose PUBLIC_MANIFEST.json, three folders above it, has one of the sha256 ${Object.keys(PINS).join(" or ")}, or leave STDO_CONTEXT_PROVIDER unset to use the canonical 3.3.0-rc.6 provider of the Products ZIP.`
   const howTrial = `Name a folder whose hello/query.json and hello/assessment.json have the sha256 ${Object.values(TRIAL).join(" and ")}, or leave STDO_CONTEXT_TRIAL unset to use tests/fixtures/context.`
   const zipNamed = products !== undefined && products !== "" ? namedZip(resolve(products)) : undefined
   let given
