@@ -6,7 +6,7 @@ Form: [REFERENCE_FRAME, Minimal frame declaration](../REFERENCE_FRAME.md#minimal
 
 For one claim about one exact candidate: the core value each declared predicate takes at the candidate's identity, the findings that support those values with the smallest bounded correction of each, and the planned predicates not performed.
 
-Result: one review result, returned to the decision owner through the durable result surface the packet names: a core value per evaluated predicate, the findings ranked by consequence with their evidence and severity, each planned predicate not performed named without a value, the residuals and the invalidation conditions ([REFERENCE_FRAME, Minimal evaluation result](../REFERENCE_FRAME.md#minimal-evaluation-result); [EVALUATION §4 Review results](../EVALUATION.md#4-review-results); [ACTIVATION, Admission](../ACTIVATION.md#admission)).
+Result: one review result, returned to the decision owner through the durable result and evidence surface the admitted contract names: a core value per evaluated predicate, the findings ranked by consequence with their evidence and severity, each planned predicate not performed named without a value, the residuals and the invalidation conditions ([REFERENCE_FRAME, Minimal evaluation result](../REFERENCE_FRAME.md#minimal-evaluation-result); [EVALUATION §4 Review results](../EVALUATION.md#4-review-results); [ACTIVATION, Admission](../ACTIVATION.md#admission)).
 
 [Common lines](../README.md#evaluation-family).
 
@@ -67,7 +67,7 @@ Read first: routes 1, 2, 3, 4, 5, 6 and 13; once, on first adopting any shipped 
 
 ## Evidence
 
-- Expected answer: recorded from the governing source on the durable surface the packet names, before the candidate is opened; the candidate is read at its identity, never a mutable working tree or the constructor's summary ([EVALUATION §3](../EVALUATION.md#3-independent-assessment)).
+- Expected answer: recorded from the governing source on the durable result and evidence surface of the assessor's admitted contract, before the candidate is opened; the candidate is read at its identity, never a mutable working tree or the constructor's summary ([EVALUATION §3](../EVALUATION.md#3-independent-assessment)).
 - Retained results: shared mechanical evidence may be reused; judgment, the constructor's included, may not ([ACTIVATION §7](../ACTIVATION.md#7-closed-result-and-reuse)).
 - Severity: the assessor grades consequence on the Product's scale; priority, boundary effect and disposition stay the decision owner's ([EVALUATION, Result and triage projection](../EVALUATION.md#result-and-triage-projection); [EXECUTIVE_BASELINE, Selected 1–5 severity convention](../EXECUTIVE_BASELINE.md#selected-15-severity-convention) where selected).
 

@@ -243,9 +243,9 @@ Markdown words of the cut's payload, counted with
 
 | Tree | 3.1.0, `b2e21ad0a` | 3.3.0-rc.7 |
 |---|---|---|
-| whole payload | 456,324 words, 77 files | 298,122 words, 79 files |
-| `standards/` | 438,528 words, 65 files | 277,850 words, 67 files |
-| `standards/frames/` | 173,168 words, 13 frames | 9,000 words, 15 frames |
+| whole payload | 456,324 words, 77 files | 298,130 words, 79 files |
+| `standards/` | 438,528 words, 65 files | 277,858 words, 67 files |
+| `standards/frames/` | 173,168 words, 13 frames | 9,008 words, 15 frames |
 
 ## Distribution
 

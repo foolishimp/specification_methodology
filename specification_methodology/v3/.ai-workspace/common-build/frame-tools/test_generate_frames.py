@@ -844,7 +844,7 @@ class TenantFrames(unittest.TestCase):
         fr = {f['id']: f for f in self.manifest['frames']}
         self.assertIn("the candidate's author", fr['candidate-evaluate']['inputs'])
         self.assertIn('the owner who evaluates and disposes the work result', fr['ticket-build']['inputs'])
-        self.assertIn('returned to the decision owner through the durable result surface the packet names',
+        self.assertIn('returned to the decision owner through the durable result and evidence surface the admitted contract names',
                       fr['candidate-evaluate']['result']['text'])
 
     def test_current_frames_bind_their_declared_shared_relations(self):
