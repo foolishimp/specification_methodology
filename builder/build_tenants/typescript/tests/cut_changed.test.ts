@@ -4,7 +4,7 @@
  * of the standards set-up installs where the user names none is stated once in
  * the product, in `RELEASE`: as the owner ruled on 30 November 2026 in ticket
  * T-008 of the method's repository, package B3 ("everything on 3.3
- * released"), it is 3.3.0-rc.6, the candidate of 3.3 (D265); before that, as
+ * released"), it is 3.3.0-rc.7, the cut of 3.3 (D265, D266); before that, as
  * the user ruled in ticket 261124-055459-1851, it was 3.1.0-rc.3, where
  * release 3.2.0 pinned 3.1.0-rc.2 (R-6). A copy of the
  * source project with that one statement changed, and with the put-off marks
@@ -63,7 +63,7 @@ const note = (): string => readFileSync(join(out, `stdo-${VERSION}`, "RELEASE_NO
 
 describe("REQ-INTERFACE-004 the release of the standards is stated once, and what the note says of it and of what is put off is read by the cut", () => {
   it("the release of the standards set-up installs where the user names none is the one the user ruled, stated in one place in the product", () => {
-    expect(RELEASE).toEqual({ uri: "stdo://releases/v3.3.0-rc.6/", manifest: "2d6c9aa040b6f18d6467dd71f700d50f7d56d049cf57e42442da9a2a5b4cf756" })
+    expect(RELEASE).toEqual({ uri: "stdo://releases/v3.3.0-rc.7/", manifest: "dd07f9fc03c3ad5cd512df51040cd2fcb0b0f4adb645db1ac1fbce5fab86a1d9" })
     const stating: string[] = []
     for (const top of ["src", "scripts", "packaging"]) {
       for (const f of readdirSync(join(tenant, top), { recursive: true }).map(String)) {
