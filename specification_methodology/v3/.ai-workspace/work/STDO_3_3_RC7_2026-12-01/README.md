@@ -371,31 +371,33 @@ directory, `D` the cut's directory, `M` the manifest digest `dd07f9fc…a1d9`,
 `N` the native commit `6a81893c…23f7`; `<repo>` is the repository with the
 public remote that the transaction runs in.
 
-1. **Companions (package B8).** Derive Purpose Context's release indexes on
-   the installed cut (`D/store1/releases/v3.3.0-rc.7`, manifest `M`) and
-   commit them, with the companions' source changes, as commit B on
-   `release-prep/stdo-3.3`. Package `stdo-purpose-context-v3.3.0-rc.7.zip`
-   (archive root `purpose_context/`) by Purpose Context's procedure and
-   `stdo-skills-v3.3.0-rc.7.zip` (archive root `stdo_skills/`) from
-   `python3 -I -B stdo_skills/scripts/package.py --out <fresh>/stdo_skills
-   --version 3.3.0-rc.7 --method-root D/store1/releases/v3.3.0-rc.7
-   --method-manifest-sha256 M --purpose-context <extracted purpose_context>`,
-   both into `D/assets/`. Then rerun `python3 -I -B T/expected_assets.py
-   draft --root <work tree> --assets D/assets --out W/EXPECTED_ASSETS.json`
-   and the cohort draft (`D/scripts/s13b-cohort-standin.sh`): both
-   archives bound, the cohort record pending.
+1. **Companions (package B8), done.** Commit B is `fb432503…6d3166`:
+   Purpose Context's rc.7 indexes (unassessed, `covered: false`) and both
+   companions' source changes. The archives are in `D/assets/`
+   (`stdo-purpose-context-v3.3.0-rc.7.zip` `57e0b261…3062`,
+   `stdo-skills-v3.3.0-rc.7.zip` `5aa04340…ad3e`), packaged from commit B
+   and archived by `T/companion_archive.py`. `W/EXPECTED_ASSETS.json` and
+   `W/COHORT_DRAFT.json` are rerun on them: both archives bound, the cohort
+   record pending. Records: `index/README.md`, `companions/README.md`. The
+   release tools and these records are committed after commit B; commit B's
+   `purpose_context/` and `stdo_skills/` trees equal those of the later
+   commits. Which commit the transaction carries as `main` is the owner's.
 2. **Owner and assessor.** The independent exact-cut review; the owner's
-   acceptance of the 93 dispositions by the digest `c8cab1ab…72b5`; and a
-   prepublication qualification record with status
-   `qualified-for-declared-prepublication-claims`, a non-empty
-   `qualified_files`, `native` `N`, `carrier` commit B and
-   `expected_remote_main` read fresh. No tool here writes that record:
-   `write_qualification.py` writes only
-   `identity-and-operation-checks-passed-not-qualified`, with
-   `expected_remote_main` null and no `carrier` field, and
-   `ref_transaction.py prepare` refuses that status and reads `carrier`.
-   Who writes the passing record, and on what evidence, is the owner's
-   decision.
+   acceptance of the 93 dispositions by the digest `c8cab1ab…72b5`; and the
+   prepublication qualification record that `prepare` reads, written by
+   `python3 -I -B T/qualification_record.py --repository <repo> --native N
+   --carrier <carrier> --expected-remote-main <remote main read fresh>
+   --scope-record W/PREPUBLICATION.md --dispositions
+   W/PREDECESSOR_DISPOSITIONS.json --evidence <each evidence file>
+   --decision <the owner's decision> --out <new file>`. The tool writes
+   `qualified-for-declared-prepublication-claims` only from a decision record
+   of kind `stdo.prepublication-qualification-decision/1` that states that
+   status, names its decider and binds exactly the evidence digests, the
+   dispositions digest, `N`, the carrier and the remote main; without one it
+   writes `identity-and-operation-checks-passed-not-qualified`, which
+   `prepare` refuses. The decision, and the evidence it rests on, are the
+   owner's. `W/PREPUBLICATION_QUALIFICATION.json` (`write_qualification.py`)
+   stays the check-evidence record, not-qualified.
 3. **Owner's act, the shared repository.** Put the native cut tag into
    `<repo>`, where `prepare` verifies it: `git -C <repo> fetch --no-tags
    D/cut-only.git

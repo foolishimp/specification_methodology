@@ -1,0 +1,480 @@
+[
+  {
+    "name": "01-store-install",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/bin/stdo-b8",
+      "install",
+      "v3.3.0-rc.7",
+      "--repository",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/cut-only.git",
+      "--manifest-sha256",
+      "dd07f9fc03c3ad5cd512df51040cd2fcb0b0f4adb645db1ac1fbce5fab86a1d9"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8",
+    "exit": 0
+  },
+  {
+    "name": "02-store-verify",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/bin/stdo-b8",
+      "verify",
+      "v3.3.0-rc.7",
+      "--manifest-sha256",
+      "dd07f9fc03c3ad5cd512df51040cd2fcb0b0f4adb645db1ac1fbce5fab86a1d9"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8",
+    "exit": 0
+  },
+  {
+    "name": "03-status-verify-codex",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/bin/stdo-b8",
+      "status",
+      "--definition",
+      "stdo_default.json",
+      "--verify"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/proj-codex",
+    "exit": 0
+  },
+  {
+    "name": "03-status-verify-claude",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/bin/stdo-b8",
+      "status",
+      "--definition",
+      "stdo_default.json",
+      "--verify"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/proj-claude",
+    "exit": 0
+  },
+  {
+    "name": "04-plan-codex",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/products/stdo_skills/scripts/manage_skills.py",
+      "plan",
+      "--package",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/products/stdo_skills",
+      "--workspace",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/proj-codex",
+      "--host",
+      "codex",
+      "--definition",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/proj-codex/stdo_default.json",
+      "--method-root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/store-b8/releases/v3.3.0-rc.7",
+      "--stdo",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/bin/stdo-b8",
+      "--python",
+      "/opt/homebrew/bin/python3.13",
+      "--purpose-context",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/products/purpose_context"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/proj-codex",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "05-install-codex",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/products/stdo_skills/scripts/manage_skills.py",
+      "install",
+      "--package",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/products/stdo_skills",
+      "--workspace",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/proj-codex",
+      "--host",
+      "codex",
+      "--definition",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/proj-codex/stdo_default.json",
+      "--method-root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/store-b8/releases/v3.3.0-rc.7",
+      "--stdo",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/bin/stdo-b8",
+      "--python",
+      "/opt/homebrew/bin/python3.13",
+      "--purpose-context",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/products/purpose_context"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/proj-codex",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "04-plan-claude",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/products/stdo_skills/scripts/manage_skills.py",
+      "plan",
+      "--package",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/products/stdo_skills",
+      "--workspace",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/proj-claude",
+      "--host",
+      "claude",
+      "--definition",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/proj-claude/stdo_default.json",
+      "--method-root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/store-b8/releases/v3.3.0-rc.7",
+      "--stdo",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/bin/stdo-b8",
+      "--python",
+      "/opt/homebrew/bin/python3.13",
+      "--purpose-context",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/products/purpose_context"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/proj-claude",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "05-install-claude",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/products/stdo_skills/scripts/manage_skills.py",
+      "install",
+      "--package",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/products/stdo_skills",
+      "--workspace",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/proj-claude",
+      "--host",
+      "claude",
+      "--definition",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/proj-claude/stdo_default.json",
+      "--method-root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/store-b8/releases/v3.3.0-rc.7",
+      "--stdo",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/bin/stdo-b8",
+      "--python",
+      "/opt/homebrew/bin/python3.13",
+      "--purpose-context",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/products/purpose_context"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/proj-claude",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "06-verify-codex",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/products/stdo_skills/scripts/manage_skills.py",
+      "verify",
+      "--workspace",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/proj-codex",
+      "--host",
+      "codex",
+      "--receipt-sha256",
+      "f3cc886da2cfcbdf62d1ddba1d3d391910edc08f0de68c290a11479d872e74d8"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/proj-codex",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "07-describe-codex",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/proj-codex/.agents/skills/stdo-context/scripts/provider.py",
+      "describe"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/proj-codex",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "08-check-runtime-codex",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/products/stdo_skills/scripts/manage_skills.py",
+      "check-runtime",
+      "--configuration",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/proj-codex/.agents/stdo-skills/CONFIG.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/proj-codex",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "06-verify-claude",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/products/stdo_skills/scripts/manage_skills.py",
+      "verify",
+      "--workspace",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/proj-claude",
+      "--host",
+      "claude",
+      "--receipt-sha256",
+      "2321dd200c9b2b009c9a3418d097f3257a82e870eb504a3e40dc85b51cc3895f"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/proj-claude",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "07-describe-claude",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/proj-claude/.claude/skills/stdo-context/scripts/provider.py",
+      "describe"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/proj-claude",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "08-check-runtime-claude",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/products/stdo_skills/scripts/manage_skills.py",
+      "check-runtime",
+      "--configuration",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/proj-claude/.claude/stdo-skills/CONFIG.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/proj-claude",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "09-plan-visual-codex",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/products/stdo_skills/scripts/manage_skills.py",
+      "plan",
+      "--package",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/products/stdo_skills",
+      "--workspace",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/proj-visual",
+      "--host",
+      "codex",
+      "--definition",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/proj-visual/stdo_default.json",
+      "--method-root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/store-b8/releases/v3.3.0-rc.7",
+      "--stdo",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/bin/stdo-b8",
+      "--python",
+      "/opt/homebrew/bin/python3.13",
+      "--purpose-context",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/products/purpose_context",
+      "--visual-root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/visual/a_c"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/proj-visual",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "10-install-visual-codex",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/products/stdo_skills/scripts/manage_skills.py",
+      "install",
+      "--package",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/products/stdo_skills",
+      "--workspace",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/proj-visual",
+      "--host",
+      "codex",
+      "--definition",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/proj-visual/stdo_default.json",
+      "--method-root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/store-b8/releases/v3.3.0-rc.7",
+      "--stdo",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/bin/stdo-b8",
+      "--python",
+      "/opt/homebrew/bin/python3.13",
+      "--purpose-context",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/products/purpose_context",
+      "--visual-root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/visual/a_c"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/proj-visual",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "11-verify-visual-codex",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/products/stdo_skills/scripts/manage_skills.py",
+      "verify",
+      "--workspace",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/proj-visual",
+      "--host",
+      "codex",
+      "--receipt-sha256",
+      "ffae4fda3c55714130061eb68c78e3b81b957209fadbe7282bd919f6d044f3a5"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/proj-visual",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "12-describe-visual-codex",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/proj-visual/.agents/skills/stdo-context/scripts/provider.py",
+      "describe"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/proj-visual",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "13-remove-visual-codex",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/products/stdo_skills/scripts/manage_skills.py",
+      "remove",
+      "--workspace",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/proj-visual",
+      "--host",
+      "codex",
+      "--receipt-sha256",
+      "ffae4fda3c55714130061eb68c78e3b81b957209fadbe7282bd919f6d044f3a5"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/proj-visual",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  }
+]

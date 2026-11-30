@@ -1,0 +1,612 @@
+{
+  "new_root": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/store1/releases/v3.3.0-rc.7",
+  "old_root": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/store1/releases/v3.3.0-rc.6",
+  "profile": "package-b8.reanchor-evidence/1",
+  "python_carrier": {
+    "equal": true,
+    "heading": "### Carrier selection",
+    "new": [
+      672,
+      745
+    ],
+    "section_sha256": "4c7d1b12ae2b558ebcdb523f01e2cd8589c2550557f13b0266de7a91aa05597c"
+  },
+  "python_reentered": {
+    "C10": {
+      "after": "Context is a declared, finite material closure under exact seed, scope, basis and dependency relations; unresolved, nonfinite or nonunique closure refuses or remains a gap. Preserve excluded, external, unresolved, translated and invalidation-sensitive seams. Include every known material relation or a declared authoritative input; exclude irrelevant workspace context. Where the envelope declares a context capacity, measure the selected context before reading it, in the declared unit over the boundary the execution binding states, and record the measurement, the capacity and the comparison before the read on the durable result and evidence surface the admitted contract names; output read to locate material, such as a heading listing or a search result, counts toward that boundary at the bytes returned unless the boundary excludes it. A fit holds only for the measured boundary, and a result that states a fit claim for it states the step's fit judgment beside it. Fit does not prove actual receipt or adequate attention. Overflow requires lawful refinement/sequencing/compression or another envelope, never silent truncation; a narrow projection cannot drop required meaning to fit. A local corpus inventory cannot prove absence of undiscovered material relations.",
+      "before": "Context is a declared, finite material closure under exact seed, scope, basis and dependency relations; unresolved, nonfinite or nonunique closure refuses or remains a gap. Preserve excluded, external, unresolved, translated and invalidation-sensitive seams. Include every known material relation or a declared authoritative input; exclude irrelevant workspace context. Where fit is claimed, measure the declared complete body in the actor's budget unit before receipt. Fit does not prove actual receipt or adequate attention. Overflow requires lawful refinement/sequencing/compression or another envelope, never silent truncation; a narrow projection cannot drop required meaning to fit. A local corpus inventory cannot prove absence of undiscovered material relations.",
+      "grounds": [
+        {
+          "bytes_equal": false,
+          "diff": "--- standards/ACTIVATION.md (before)\n+++ standards/ACTIVATION.md (after)\n@@ -54,3 +54,7 @@\n-   outcome of the comparison are recorded before the read. A fit holds\n-   only for the measured boundary: context outside it is recorded as not\n-   measured, and no fit claim covers it. The fit claim for a measured\n+   outcome of the comparison are recorded before the read, on the durable\n+   result and evidence surface the admitted contract names\n+   ([§1 Admission](#admission)). Output read to locate material, such as\n+   a heading listing or a search result, counts toward the measured\n+   boundary at the bytes returned, unless that boundary excludes it. A fit\n+   holds only for the measured boundary: context outside it is recorded as\n+   not measured, and no fit claim covers it. The fit claim for a measured\n@@ -61 +65,3 @@\n-   a measured excess, establishes `falsified`. A correct task result keeps\n+   a measured excess, establishes `falsified`. A result that states a fit\n+   claim for a measured boundary states the step's fit judgment beside\n+   it. A correct task result keeps\n",
+          "new": [
+            693,
+            786
+          ],
+          "old": [
+            693,
+            780
+          ],
+          "old_sha256": "12689084120dc7ff04fddad45fd0cdd9e6214df5ec650331481a423b9b7bc934",
+          "path": "standards/ACTIVATION.md",
+          "sha256": "d55cd421b90073d12a908250ba2cb69f74d87d363d6d9f9a8594427de28986a6"
+        },
+        {
+          "bytes_equal": true,
+          "new": [
+            273,
+            327
+          ],
+          "old": [
+            273,
+            327
+          ],
+          "old_sha256": "fbf471c35afb693640f11a076f5651e1f60bcc1166f3cdd65c20445f8f0f5454",
+          "path": "standards/REFERENCE_FRAME.md",
+          "sha256": "fbf471c35afb693640f11a076f5651e1f60bcc1166f3cdd65c20445f8f0f5454"
+        },
+        {
+          "bytes_equal": true,
+          "new": [
+            820,
+            838
+          ],
+          "old": [
+            820,
+            838
+          ],
+          "old_sha256": "7c3d0da7e5c38eafc4e6114b6ecaff9a92402ab4ab6ede709b8a6b1604312ffa",
+          "path": "standards/REFERENCE_FRAME.md",
+          "sha256": "7c3d0da7e5c38eafc4e6114b6ecaff9a92402ab4ab6ede709b8a6b1604312ffa"
+        },
+        {
+          "bytes_equal": true,
+          "new": [
+            644,
+            697
+          ],
+          "old": [
+            644,
+            697
+          ],
+          "old_sha256": "0ca942e531312a0bcdf8993cb2c5fba4e86b75294981cdcd66106b6d632985a4",
+          "path": "standards/AXIOMATIC_CALCULUS.md",
+          "sha256": "0ca942e531312a0bcdf8993cb2c5fba4e86b75294981cdcd66106b6d632985a4"
+        }
+      ],
+      "text_changed": true
+    },
+    "E03": {
+      "after": "Where independent assessment is required, constructor self-review is construction output. Assess the exact immutable/stabilised subject and live authority/proof state, not the author's summary; derive source expectations and record them on the durable result and evidence surface of the admitted contract before opening candidate, make no repair, and do not assess own authorship. Shared mechanical evidence may be reused, judgment may not. Authenticate producer/subject/basis/evidence separately from expected-answer and execution provenance. Fresh context creates no independence; actor-family independence requires declared policy, defaulting to non-independence when unstated.",
+      "before": "Where independent assessment is required, constructor self-review is construction output. Assess the exact immutable/stabilised subject and live authority/proof state, not the author's summary; derive source expectations before opening candidate, make no repair, and do not assess own authorship. Shared mechanical evidence may be reused, judgment may not. Authenticate producer/subject/basis/evidence separately from expected-answer and execution provenance. Fresh context creates no independence; actor-family independence requires declared policy, defaulting to non-independence when unstated.",
+      "grounds": [
+        {
+          "bytes_equal": false,
+          "diff": "--- standards/EVALUATION.md (before)\n+++ standards/EVALUATION.md (after)\n@@ -18,2 +18,4 @@\n-expectations from the governing source before opening the candidate; it\n-reads the subject at that identity or relation, never a mutable working\n+expectations from the governing source on the durable result and evidence\n+surface of its admitted contract\n+([ACTIVATION §1 Admission](ACTIVATION.md#admission)) before opening the\n+candidate; it reads the subject at that identity or relation, never a mutable working\n",
+          "new": [
+            190,
+            262
+          ],
+          "old": [
+            190,
+            260
+          ],
+          "old_sha256": "f1dd2e510d22f5428764835759bb86c761c7c6f7cf4b9a042a0cb907af98522a",
+          "path": "standards/EVALUATION.md",
+          "sha256": "51916e6ae2d0f3c2c6e308f4d7fdf841c7cff03ba79cf5fa41054a2731590b65"
+        }
+      ],
+      "text_changed": true
+    }
+  },
+  "r310_root": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/store-older/releases/v3.1.0-rc.3",
+  "recipe_pin_root": "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/skills/stdo-context/indexes/stdo-development-sdlc-workflow-v1/source",
+  "sdlc_carried": {
+    "W01": [
+      {
+        "matches": 1,
+        "moved": false,
+        "new": [
+          9,
+          27
+        ],
+        "old": [
+          9,
+          27
+        ],
+        "path": "standards/SDLC_DEFAULTS.md",
+        "sha256": "c69fb2c0d4153cdd8418c5399bdab21a549b1777fbfe2ed9b0feb30166621c7b"
+      },
+      {
+        "matches": 1,
+        "moved": false,
+        "new": [
+          637,
+          731
+        ],
+        "old": [
+          637,
+          731
+        ],
+        "path": "standards/PRODUCT_DEFINITION.md",
+        "sha256": "cf57606beafcaa89a099ab75bcea86f673407dc4d0f2435d4d054ffa2e4ce37d"
+      },
+      {
+        "matches": 1,
+        "moved": false,
+        "new": [
+          1019,
+          1080
+        ],
+        "old": [
+          1019,
+          1080
+        ],
+        "path": "standards/PRODUCT_DEFINITION.md",
+        "sha256": "20419f615cd9cf0bda87308f62acd4a9498a0af185bbc3f2061cf197519aa35c"
+      }
+    ],
+    "W05": [
+      {
+        "matches": 1,
+        "moved": false,
+        "new": [
+          732,
+          948
+        ],
+        "old": [
+          732,
+          948
+        ],
+        "path": "standards/FOUNDATIONS.md",
+        "sha256": "5ad024a7255d9c85e8bd897c34a712ad9b197ba5535793fa8c9ee42ae23c1a25"
+      }
+    ],
+    "W11": [
+      {
+        "matches": 1,
+        "moved": false,
+        "new": [
+          872,
+          905
+        ],
+        "old": [
+          872,
+          905
+        ],
+        "path": "standards/SPEC_METHOD.md",
+        "sha256": "5ff297af53850271901f24c1cb6d1c188fbfa80d6657ef44887a5de8e1699d50"
+      },
+      {
+        "matches": 1,
+        "moved": false,
+        "new": [
+          28,
+          65
+        ],
+        "old": [
+          28,
+          65
+        ],
+        "path": "standards/SDLC_DEFAULTS.md",
+        "sha256": "211b0f2000f2f1dd26ccde8ecff7567017ba76d24b571626da6e33989babc71c"
+      }
+    ],
+    "W12": [
+      {
+        "matches": 1,
+        "moved": false,
+        "new": [
+          858,
+          883
+        ],
+        "old": [
+          858,
+          883
+        ],
+        "path": "standards/REFERENCE_FRAME.md",
+        "sha256": "071c611a8562d120f20590cac634848e7d2191716308893b06560874b7b8c749"
+      },
+      {
+        "matches": 1,
+        "moved": true,
+        "new": [
+          1207,
+          1416
+        ],
+        "old": [
+          1180,
+          1389
+        ],
+        "path": "standards/ACTIVATION.md",
+        "sha256": "bc32d0f7f6101ce1c5ff5dafb19ddf53fb86c8f2653fd710e5a2de983a381cd6"
+      },
+      {
+        "matches": 1,
+        "moved": false,
+        "new": [
+          111,
+          142
+        ],
+        "old": [
+          111,
+          142
+        ],
+        "path": "standards/SDLC_DEFAULTS.md",
+        "sha256": "368d7417cc5028e041920bfeb399397f8774a0884723beea8794567817d3eee3"
+      }
+    ],
+    "W18": [
+      {
+        "matches": 1,
+        "moved": true,
+        "new": [
+          408,
+          446
+        ],
+        "old": [
+          406,
+          444
+        ],
+        "path": "standards/EVALUATION.md",
+        "sha256": "1e55b06fb26a9c6c204dba61e32bece659a120ae71bba11379e1fc1e2610f752"
+      },
+      {
+        "matches": 1,
+        "moved": true,
+        "new": [
+          1207,
+          1416
+        ],
+        "old": [
+          1180,
+          1389
+        ],
+        "path": "standards/ACTIVATION.md",
+        "sha256": "bc32d0f7f6101ce1c5ff5dafb19ddf53fb86c8f2653fd710e5a2de983a381cd6"
+      }
+    ],
+    "W30": [
+      {
+        "matches": 1,
+        "moved": true,
+        "new": [
+          945,
+          980
+        ],
+        "old": [
+          918,
+          953
+        ],
+        "path": "standards/ACTIVATION.md",
+        "sha256": "e03ba44ae809603f12c8ddfc59dc254cdd6b4cf45ac98828cea837d82cb2a705"
+      },
+      {
+        "matches": 1,
+        "moved": false,
+        "new": [
+          1019,
+          1080
+        ],
+        "old": [
+          1019,
+          1080
+        ],
+        "path": "standards/PRODUCT_DEFINITION.md",
+        "sha256": "20419f615cd9cf0bda87308f62acd4a9498a0af185bbc3f2061cf197519aa35c"
+      }
+    ],
+    "W33": [
+      {
+        "matches": 1,
+        "moved": false,
+        "new": [
+          199,
+          352
+        ],
+        "old": [
+          199,
+          352
+        ],
+        "path": "standards/ACTIVATION.md",
+        "sha256": "6b6c2ce91c5a7e4be765af2f8009252fa8918719e1d885af6b5810ba4eb699da"
+      },
+      {
+        "matches": 1,
+        "moved": true,
+        "new": [
+          1207,
+          1416
+        ],
+        "old": [
+          1180,
+          1389
+        ],
+        "path": "standards/ACTIVATION.md",
+        "sha256": "bc32d0f7f6101ce1c5ff5dafb19ddf53fb86c8f2653fd710e5a2de983a381cd6"
+      },
+      {
+        "matches": 1,
+        "moved": false,
+        "new": [
+          143,
+          185
+        ],
+        "old": [
+          143,
+          185
+        ],
+        "path": "standards/SDLC_DEFAULTS.md",
+        "sha256": "89fb33e1f97ab44ed4c96e73f5061055629215cfe43763a43a7bd28880e03c6d"
+      }
+    ]
+  },
+  "sdlc_reentered": {
+    "W14": {
+      "after": "Where review is selected or required, stabilize the exact candidate and declare claim, population, exclusions, capability and time/attention envelope. The assessor derives expectations from governing source and records them on the durable result and evidence surface of its admitted contract before acquiring that candidate, makes no repair and does not assess its own authorship. Required independence includes authorship and evidence conditions; a fresh context/name is insufficient and same-model-family semantic judgment defaults non-independent unless governing policy establishes otherwise. Shared valid mechanical evidence may be reused; the judgment is the assessor own.",
+      "before": "Where review is selected or required, stabilize the exact candidate and declare claim, population, exclusions, capability and time/attention envelope. The assessor derives expectations from governing source before acquiring that candidate, makes no repair and does not assess its own authorship. Required independence includes authorship and evidence conditions; a fresh context/name is insufficient and same-model-family semantic judgment defaults non-independent unless governing policy establishes otherwise. Shared valid mechanical evidence may be reused; the judgment is the assessor own.",
+      "grounds": [
+        {
+          "diff_from_recipe_pin": "--- EVALUATION ## 3. Independent assessment (before)\n+++ EVALUATION ## 3. Independent assessment (after)\n@@ -18,2 +18,4 @@\n-expectations from the governing source before opening the candidate; it\n-reads the subject at that identity or relation, never a mutable working\n+expectations from the governing source on the durable result and evidence\n+surface of its admitted contract\n+([ACTIVATION §1 Admission](ACTIVATION.md#admission)) before opening the\n+candidate; it reads the subject at that identity or relation, never a mutable working\n",
+          "equal_to_recipe_pin": false,
+          "heading": "## 3. Independent assessment",
+          "lines": [
+            190,
+            263
+          ],
+          "path": "standards/EVALUATION.md",
+          "recipe_section_sha256": "d5e8cd4f574cebc1728e1aefafd5cd05763ab782f872bce3f29d7c8649e442c9",
+          "sha256": "123924467bbf259edc6568ebffd0426fdb485e5d0db54e5a820c1b15265073a1"
+        },
+        {
+          "equal_to_recipe_pin": true,
+          "heading": "## Verification and stopping",
+          "lines": [
+            143,
+            185
+          ],
+          "path": "standards/SDLC_DEFAULTS.md",
+          "recipe_section_sha256": "89fb33e1f97ab44ed4c96e73f5061055629215cfe43763a43a7bd28880e03c6d",
+          "sha256": "89fb33e1f97ab44ed4c96e73f5061055629215cfe43763a43a7bd28880e03c6d"
+        }
+      ],
+      "text_changed": true
+    },
+    "W29": {
+      "after": "A reused closed result carries activation/frame, subject, basis, evaluation, actor, evidence, verdict, residuals and invalidators. Check exact consumer applicability. Material input/evidence change, changed bound basis, or a declared revising observation invalidates affected reliance before use, retaining predecessor relations and demonstrably independent surviving results. Role/conversation/resumption alone invalidates nothing unless a bound actor condition changes. Reused judgment never supplies a separately required independent judgment.",
+      "before": "A reused closed result carries activation/frame, subject, basis, evaluation, actor, evidence, verdict, residuals and invalidators. Check exact consumer applicability. Material input/evidence change, changed bound basis, or a declared revising observation invalidates affected reliance before use, retaining predecessor relations and demonstrably independent surviving results. Role/conversation/resumption alone invalidates nothing unless a bound actor condition changes. Reused judgment never supplies a separately required independent judgment.",
+      "grounds": [
+        {
+          "diff_from_recipe_pin": "--- ACTIVATION ## 7. Closed result and reuse (before)\n+++ ACTIVATION ## 7. Closed result and reuse (after)\n@@ -72,7 +72,7 @@\n-A reviewable transition identifies the exact candidate, the affected\n-relations, the changed realisation paths, the authority paths added or\n-removed, the retained and open seams, the focused proof, any required\n-integration proof, the explicit non-changes, and, where an assessor was\n-activated, the assessor's recommended disposition, with the decision\n-owner's disposition beside it once one is made (§3). Consumers\n-choose the representation. Transition evidence is a read\n+A reviewable transition identifies the exact candidate and its authors,\n+adopted contributions included (EVALUATION §3), the affected relations,\n+the changed realisation paths, the authority paths added or removed, the\n+retained and open seams, the focused proof, any required integration\n+proof, the explicit non-changes, and any assessor's recommended\n+disposition, with the decision owner's beside it once one is made (§3).\n+Consumers choose the representation. Transition evidence is a read\n",
+          "equal_to_recipe_pin": false,
+          "heading": "## 7. Closed result and reuse",
+          "lines": [
+            1728,
+            1816
+          ],
+          "path": "standards/ACTIVATION.md",
+          "recipe_section_sha256": "de77417f5ad05583b300f6ef1a77b7b9fcbaf1837207e187bb00086a411e0c01",
+          "sha256": "23053a44ad1ee61240a264611c3f6f61812c18480c767923053d583b9b676b01"
+        }
+      ],
+      "text_changed": false
+    },
+    "W37": {
+      "after": "Construct the next decision context from the exact subject, outcome, material relations and selected basis. If required closure or projection is unresolved, return closure_unresolved before proceeding. Preserve excluded, external, unresolved, translated and invalidation-sensitive seams; omit irrelevant material, not material obligations. Retain a required body or qualified resolvable reference that preserves subject, basis, assessment standing, provenance, active obligation/version and invalidators; a candidate pointer or typed annotation alone proves no sufficiency. Acquire exact declared inputs read-only. Use a current sufficient derived surface or enter deciding source owners when it is stale, missing or insufficient; a candidate or selector cannot replace the selected operative basis. An owning section runs from its heading to the next heading at its own level or shallower, or to the end of its member; a line inside a fenced code block is never a heading. The installed `spec` plugin's reader, `plugins/spec/scripts/read_basis.py`, returns one section of a verified basis by that rule and refuses a basis that fails verification. Where the named basis fails verification, read the members installed under its URI only to word that refusal; they do not become the basis and decide nothing else. Render current obligations, proof expectations and fallback conditions without giving the prompt authority or importing historical workarounds that current law no longer needs.",
+      "before": "Construct the next decision context from the exact subject, outcome, material relations and selected basis. If required closure or projection is unresolved, return closure_unresolved before proceeding. Preserve excluded, external, unresolved, translated and invalidation-sensitive seams; omit irrelevant material, not material obligations. Retain a required body or qualified resolvable reference that preserves subject, basis, assessment standing, provenance, active obligation/version and invalidators; a candidate pointer or typed annotation alone proves no sufficiency. Acquire exact declared inputs read-only. Use a current sufficient derived surface or enter deciding source owners when it is stale, missing or insufficient; a candidate or selector cannot replace the selected operative basis. Render current obligations, proof expectations and fallback conditions without giving the prompt authority or importing historical workarounds that current law no longer needs.",
+      "grounds": [
+        {
+          "diff_from_recipe_pin": "--- ACTIVATION ## 2. Context construction under an envelope (before)\n+++ ACTIVATION ## 2. Context construction under an envelope (after)\n@@ -1,0 +2,2 @@\n+\n+### Qualified-reference guidance\n@@ -22,0 +25,2 @@\n+\n+### Construction steps\n@@ -50,3 +54,7 @@\n-   outcome of the comparison are recorded before the read. A fit holds\n-   only for the measured boundary: context outside it is recorded as not\n-   measured, and no fit claim covers it. The fit claim for a measured\n+   outcome of the comparison are recorded before the read, on the durable\n+   result and evidence surface the admitted contract names\n+   ([§1 Admission](#admission)). Output read to locate material, such as\n+   a heading listing or a search result, counts toward the measured\n+   boundary at the bytes returned, unless that boundary excludes it. A fit\n+   holds only for the measured boundary: context outside it is recorded as\n+   not measured, and no fit claim covers it. The fit claim for a measured\n@@ -57 +65,3 @@\n-   a measured excess, establishes `falsified`. A correct task result keeps\n+   a measured excess, establishes `falsified`. A result that states a fit\n+   claim for a measured boundary states the step's fit judgment beside\n+   it. A correct task result keeps\n@@ -104,0 +115,2 @@\n+### Acquisition\n+\n@@ -127,0 +140,18 @@\n+An owning section runs from its heading to the next heading at its own\n+level or shallower, or to the end of its member; a line inside a fenced\n+code block is never a heading, so a `#` line in an example does not end\n+the section. The `spec` plugin's reader returns one section of a verified\n+basis by this rule and refuses a basis that fails verification. Its call,\n+from the installed release root, which is the `path` that\n+`stdo status --definition <exact-definition> --verify` reports, is:\n+\n+```sh\n+python3 -B plugins/spec/scripts/read_basis.py read \\\n+  --stdo <existing-manager> --store <selected-store> \\\n+  --definition <exact-definition> \\\n+  --member standards/<MEMBER>.md --heading '<heading text>'\n+```\n+\n+The heading text is the heading as the member writes it, its number\n+included; `--list-headings` in place of `--heading` lists the member's\n+headings.\n@@ -142 +172,4 @@\n-admission or `activation_refusal(basis)` at activation. Coupled material that does not fit is handled under\n+admission or `activation_refusal(basis)` at activation. Where the named\n+basis fails verification, the actor may read the members installed under\n+its URI only to word that refusal; they do not become the basis and decide\n+nothing else. Coupled material that does not fit is handled under\n@@ -143,0 +177,2 @@\n+\n+### Frame activation\n@@ -157,0 +193,2 @@\n+### Evaluation\n+\n@@ -161,0 +199,2 @@\n+\n+### Standalone scope\n@@ -171,0 +211,2 @@\n+\n+### Prompt construction\n@@ -186 +227 @@\n-[ODD §11.5D](ODD.md#115d-constructive-evaluation-and-yield-loop) A5 and\n+[ODD §11.5D](ODD.md#115d-evidence-and-bounded-decisions) and\n@@ -190,0 +232,2 @@\n+\n+### Joined laws, purpose and material relation\n",
+          "equal_to_recipe_pin": false,
+          "heading": "## 2. Context construction under an envelope",
+          "lines": [
+            693,
+            980
+          ],
+          "path": "standards/ACTIVATION.md",
+          "recipe_section_sha256": "e03f6d3e474243a650c6742c09b8c6b690380381000275165429bf5cfcb0bfbf",
+          "sha256": "727994fc2514fa86d91ac11a4fb2d6b7f2a5465b6dc1554ddba8f08d4b0caf5b"
+        }
+      ],
+      "text_changed": true
+    },
+    "W38": {
+      "after": "Where the activation declares a context capacity, measure the selected context before reading it in the declared unit over the selected execution boundary; record size, capacity and comparison before the read, on the durable result and evidence surface the admitted contract names. Output read to locate material, such as a heading listing or a search result, counts toward the measured boundary at the bytes returned unless that boundary excludes it. A measured-body fit covers only that boundary. Complete active inputs or a supported bound including host-supplied context are needed for the whole-step fit judgment; otherwise retain indeterminate unless evidence such as measured excess falsifies it. A result that states a fit claim for a measured boundary states the step's fit judgment beside it. Keep starting bytes, cumulative acquisition including rereads, and the bound held at once distinct. Where no context capacity is declared, impose no universal measurement gate. If context does not fit, lawfully refine, sequence, compress with a recorded preservation argument, select a capable actor under the applicable grant, or return out_of_frame. Never silently omit material obligations, narrow the required predicate or enlarge another owner's envelope. Fit establishes neither adequate attention, task success nor authority.",
+      "before": "Where the activation declares a context capacity, measure the selected context before reading it in the declared unit over the selected execution boundary; record size, capacity and comparison. A measured-body fit covers only that boundary. Complete active inputs or a supported bound including host-supplied context are needed for the whole-step fit judgment; otherwise retain indeterminate unless evidence such as measured excess falsifies it. Keep starting bytes, cumulative acquisition including rereads, and the bound held at once distinct. Where no context capacity is declared, impose no universal measurement gate. If context does not fit, lawfully refine, sequence, compress with a recorded preservation argument, select a capable actor under the applicable grant, or return out_of_frame. Never silently omit material obligations, narrow the required predicate or enlarge another owner's envelope. Fit establishes neither adequate attention, task success nor authority.",
+      "grounds": [
+        {
+          "diff_from_recipe_pin": "--- ACTIVATION ## 2. Context construction under an envelope (before)\n+++ ACTIVATION ## 2. Context construction under an envelope (after)\n@@ -1,0 +2,2 @@\n+\n+### Qualified-reference guidance\n@@ -22,0 +25,2 @@\n+\n+### Construction steps\n@@ -50,3 +54,7 @@\n-   outcome of the comparison are recorded before the read. A fit holds\n-   only for the measured boundary: context outside it is recorded as not\n-   measured, and no fit claim covers it. The fit claim for a measured\n+   outcome of the comparison are recorded before the read, on the durable\n+   result and evidence surface the admitted contract names\n+   ([§1 Admission](#admission)). Output read to locate material, such as\n+   a heading listing or a search result, counts toward the measured\n+   boundary at the bytes returned, unless that boundary excludes it. A fit\n+   holds only for the measured boundary: context outside it is recorded as\n+   not measured, and no fit claim covers it. The fit claim for a measured\n@@ -57 +65,3 @@\n-   a measured excess, establishes `falsified`. A correct task result keeps\n+   a measured excess, establishes `falsified`. A result that states a fit\n+   claim for a measured boundary states the step's fit judgment beside\n+   it. A correct task result keeps\n@@ -104,0 +115,2 @@\n+### Acquisition\n+\n@@ -127,0 +140,18 @@\n+An owning section runs from its heading to the next heading at its own\n+level or shallower, or to the end of its member; a line inside a fenced\n+code block is never a heading, so a `#` line in an example does not end\n+the section. The `spec` plugin's reader returns one section of a verified\n+basis by this rule and refuses a basis that fails verification. Its call,\n+from the installed release root, which is the `path` that\n+`stdo status --definition <exact-definition> --verify` reports, is:\n+\n+```sh\n+python3 -B plugins/spec/scripts/read_basis.py read \\\n+  --stdo <existing-manager> --store <selected-store> \\\n+  --definition <exact-definition> \\\n+  --member standards/<MEMBER>.md --heading '<heading text>'\n+```\n+\n+The heading text is the heading as the member writes it, its number\n+included; `--list-headings` in place of `--heading` lists the member's\n+headings.\n@@ -142 +172,4 @@\n-admission or `activation_refusal(basis)` at activation. Coupled material that does not fit is handled under\n+admission or `activation_refusal(basis)` at activation. Where the named\n+basis fails verification, the actor may read the members installed under\n+its URI only to word that refusal; they do not become the basis and decide\n+nothing else. Coupled material that does not fit is handled under\n@@ -143,0 +177,2 @@\n+\n+### Frame activation\n@@ -157,0 +193,2 @@\n+### Evaluation\n+\n@@ -161,0 +199,2 @@\n+\n+### Standalone scope\n@@ -171,0 +211,2 @@\n+\n+### Prompt construction\n@@ -186 +227 @@\n-[ODD §11.5D](ODD.md#115d-constructive-evaluation-and-yield-loop) A5 and\n+[ODD §11.5D](ODD.md#115d-evidence-and-bounded-decisions) and\n@@ -190,0 +232,2 @@\n+\n+### Joined laws, purpose and material relation\n",
+          "equal_to_recipe_pin": false,
+          "heading": "## 2. Context construction under an envelope",
+          "lines": [
+            693,
+            980
+          ],
+          "path": "standards/ACTIVATION.md",
+          "recipe_section_sha256": "e03f6d3e474243a650c6742c09b8c6b690380381000275165429bf5cfcb0bfbf",
+          "sha256": "727994fc2514fa86d91ac11a4fb2d6b7f2a5465b6dc1554ddba8f08d4b0caf5b"
+        },
+        {
+          "equal_to_recipe_pin": true,
+          "heading": "### Resource limits",
+          "lines": [
+            1674,
+            1727
+          ],
+          "path": "standards/ACTIVATION.md",
+          "recipe_section_sha256": "92ab379aae0fb61566894e2278729d41919f8363f6e4cf174388865fe6165bfe",
+          "sha256": "92ab379aae0fb61566894e2278729d41919f8363f6e4cf174388865fe6165bfe"
+        }
+      ],
+      "text_changed": true
+    },
+    "W39": {
+      "after": "Before return or handoff, record every step result, withheld closure, residual obligation and step-produced fact needed by the outer contract on the admitted durable result/evidence surface linked to the selected work carrier. Retain exact subject/basis, evidence and changed state, relevant decisions and uncertainty over effects, plus the next authorized action or return/stop condition. A conversation return alone is not durable evidence. Keep a needed residual judgment with its question, actor/authority, conclusion/scope, uncertainty and concrete revising observation; retain owner rulings in their original wording with exact scope, conditions and source, separately from interpretation. Recording grants no effect, admission or continuation, and missing ticket-edit authority routes the return to its granted owner. Private context can be discarded after the necessary facts and results are retained; no separate judgment registry, transcript or new approval is required. Report construction availability `candidate_ready` only when an exact candidate and its transition evidence are available. A reviewable transition identifies the exact candidate and its authors, adopted contributions included (EVALUATION §3), the affected relations, the changed realisation paths, the authority paths added or removed, the retained and open seams, the focused proof, any required integration proof, the explicit non-changes, and any assessor's recommended disposition, with the decision owner's beside it once one is made (§3). Consumers choose the representation. Where an exact candidate or its transition evidence is not available, read ACTIVATION, Construction availability and ACTIVATION, Transition evidence before returning a value: the cause of the stop selects the value, and payload wording, stop timing or actor preference cannot select another.",
+      "before": "Before return or handoff, record every step result, withheld closure, residual obligation and step-produced fact needed by the outer contract on the admitted durable result/evidence surface linked to the selected work carrier. Retain exact subject/basis, evidence and changed state, relevant decisions and uncertainty over effects, plus the next authorized action or return/stop condition. A conversation return alone is not durable evidence. Keep a needed residual judgment with its question, actor/authority, conclusion/scope, uncertainty and concrete revising observation; retain owner rulings in their original wording with exact scope, conditions and source, separately from interpretation. Recording grants no effect, admission or continuation, and missing ticket-edit authority routes the return to its granted owner. Private context can be discarded after the necessary facts and results are retained; no separate judgment registry, transcript or new approval is required.",
+      "grounds": [
+        {
+          "equal_to_recipe_pin": true,
+          "heading": "### Admission",
+          "lines": [
+            402,
+            438
+          ],
+          "path": "standards/ACTIVATION.md",
+          "recipe_section_sha256": "e85c6fdddd14033688ae2b8285bf4736c055b62ed6d8e5010d69badfec72948b",
+          "sha256": "e85c6fdddd14033688ae2b8285bf4736c055b62ed6d8e5010d69badfec72948b"
+        },
+        {
+          "equal_to_recipe_pin": false,
+          "heading": "### Construction availability",
+          "lines": [
+            1045,
+            1091
+          ],
+          "path": "standards/ACTIVATION.md",
+          "recipe_section_sha256": null,
+          "sha256": "f1716d7080e823fa4d3b92070a88c2a2e61dfc9bc96a597b36707c3d5d759e48"
+        },
+        {
+          "equal_to_recipe_pin": true,
+          "heading": "### The workspace and an actor's account",
+          "lines": [
+            1505,
+            1565
+          ],
+          "path": "standards/ACTIVATION.md",
+          "recipe_section_sha256": "124e711463d9a34c1a1d896b1f80c32934bd2dc444b5a3f0e256e97611030f7c",
+          "sha256": "124e711463d9a34c1a1d896b1f80c32934bd2dc444b5a3f0e256e97611030f7c"
+        },
+        {
+          "equal_to_recipe_pin": false,
+          "heading": "### Transition evidence",
+          "lines": [
+            1797,
+            1816
+          ],
+          "path": "standards/ACTIVATION.md",
+          "recipe_section_sha256": null,
+          "sha256": "c2f0d851725dbfc51386049f78cc6221bf38dc60f53d11593dc48e253f6755c9"
+        },
+        {
+          "equal_to_recipe_pin": true,
+          "heading": "### Carrier selection",
+          "lines": [
+            672,
+            745
+          ],
+          "path": "standards/TICKETS.md",
+          "recipe_section_sha256": "4c7d1b12ae2b558ebcdb523f01e2cd8589c2550557f13b0266de7a91aa05597c",
+          "sha256": "4c7d1b12ae2b558ebcdb523f01e2cd8589c2550557f13b0266de7a91aa05597c"
+        },
+        {
+          "equal_to_recipe_pin": true,
+          "heading": "### Recorded judgment and owner-ruling continuity",
+          "lines": [
+            1161,
+            1248
+          ],
+          "path": "standards/TICKETS.md",
+          "recipe_section_sha256": "a4d9b8e04f0ca62538f6450df06f54b15ec2047f6442d9a765f484fe934d8617",
+          "sha256": "a4d9b8e04f0ca62538f6450df06f54b15ec2047f6442d9a765f484fe934d8617"
+        }
+      ],
+      "rc6_replacement_text": "Before return or handoff, record every step result, withheld closure, residual obligation and step-produced fact needed by the outer contract on the admitted durable result/evidence surface linked to the selected work carrier. Retain exact subject/basis, evidence and changed state, relevant decisions and uncertainty over effects, plus the next authorized action or return/stop condition. A conversation return alone is not durable evidence. Keep a needed residual judgment with its question, actor/authority, conclusion/scope, uncertainty and concrete revising observation; retain owner rulings in their original wording with exact scope, conditions and source, separately from interpretation. Recording grants no effect, admission or continuation, and missing ticket-edit authority routes the return to its granted owner. Private context can be discarded after the necessary facts and results are retained; no separate judgment registry, transcript or new approval is required. Report construction availability `candidate_ready` only when an exact candidate and its transition evidence are available. A reviewable transition identifies the exact candidate, the affected relations, the changed realisation paths, the authority paths added or removed, the retained and open seams, the focused proof, any required integration proof, the explicit non-changes, and, where an assessor was activated, the assessor's recommended disposition, with the decision owner's disposition beside it once one is made. Consumers choose the representation. Where an exact candidate or its transition evidence is not available, read ACTIVATION, Construction availability and ACTIVATION, Transition evidence before returning a value: the cause of the stop selects the value, and payload wording, stop timing or actor preference cannot select another.",
+      "text_changed": true
+    },
+    "W40": {
+      "after": "On resumption, reconstruct from the current work carrier, persistent workspace, governing basis, applicable recorded results and residuals without requiring the previous actor's private context. Reacquire the actual material state, including partial writes; contrary current evidence corrects a stale summary or belief and undecided disagreement stays unknown. Check every reused result's applicability and invalidators, reopening only affected support. Context loss resets no progress or obligation and proves neither undone work nor an absent effect. Before repeating or depending on an uncertain effect, reconcile its completion and whether it has ended sufficiently for that action, or yield/stop. Preserve completion_unknown; not_effected with an unestablished end is also uncertain and licenses no blind retry. Resume the next already-authorized bounded action without renewed unchanged approval, while required independence and grant boundaries remain. No universal reset or complete-history replay follows.",
+      "before": "On resumption, reconstruct from the current work carrier, persistent workspace, governing basis, applicable recorded results and residuals without requiring the previous actor's private context. Reacquire the actual material state, including partial writes; contrary current evidence corrects a stale summary or belief and undecided disagreement stays unknown. Check every reused result's applicability and invalidators, reopening only affected support. Context loss resets no progress or obligation and proves neither undone work nor an absent effect. Before repeating or depending on an uncertain effect, reconcile its completion and whether it has ended sufficiently for that action, or yield/stop. Preserve completion_unknown; not_effected with an unestablished end is also uncertain and licenses no blind retry. Resume the next already-authorized bounded action without renewed unchanged approval, while required independence and grant boundaries remain. No universal reset or complete-history replay follows.",
+      "grounds": [
+        {
+          "diff_from_recipe_pin": "--- ACTIVATION ## 5. Work state and restart (before)\n+++ ACTIVATION ## 5. Work state and restart (after)\n@@ -79 +79 @@\n-- Row 1, work state as an object: [§1 Transitions](#transitions), where the current state is the work state this section records; [FOUNDATIONS §4 Results](FOUNDATIONS.md#results), Not performed, and [Assertions and observation](FOUNDATIONS.md#assertions-and-observation), where unresolved work and an unexercised capability are a state of the work, carried as a residual and not a result; [WORLD_MODEL §14](WORLD_MODEL.md#14-results-of-this-profile), where a step's work state carries an unrun verification as a residual; [REFERENCE_FRAME §10 Revision actions](REFERENCE_FRAME.md#revision-actions), where results reopened without a material revision are recorded in the work state; [UX §8 Msg-replay proof](UX.md#msg-replay-proof), whose Msg log is the surface's recorded work state, and the [UX family table](UX.md#foundation-to-law), whose row for continuation and replay imports F4; the [ODD family table](ODD.md#foundation-to-law), whose rows for the immutable ledger and for yield import F4 for a replay-visible work state.\n+- Row 1, work state as an object: [§1 Transitions](#transitions), where the current state is the work state this section records; [FOUNDATIONS §4 Results](FOUNDATIONS.md#results), Not performed, and [Assertions and observation](FOUNDATIONS.md#assertions-and-observation), where unresolved work and an unexercised capability are a state of the work, carried as a residual and not a result; [WORLD_MODEL §14](WORLD_MODEL.md#14-results-of-this-profile), where a step's work state carries an unrun verification as a residual; [REFERENCE_FRAME §10 Revision actions](REFERENCE_FRAME.md#revision-actions), where results reopened without a material revision are recorded in the work state; [UX §8 Msg-replay proof](UX.md#msg-replay-proof), whose Msg log is the surface's recorded work state, and the [UX family table](UX.md#foundation-to-law), whose row for continuation and replay imports F4; the [ODD family table](ODD.md#foundation-to-law), whose conservation row imports F4 for records of needed step-produced facts and reconciliation with current workspace evidence.\n",
+          "equal_to_recipe_pin": false,
+          "heading": "## 5. Work state and restart",
+          "lines": [
+            1417,
+            1565
+          ],
+          "path": "standards/ACTIVATION.md",
+          "recipe_section_sha256": "90095da7fe254f4a91588870665c8cf0f5000f2c41c6fbfa250ef7d8f9020faa",
+          "sha256": "1190f38c5ce844970436e0a0c42a1f4ec510ad3d55107e36d5e1a2460ed26c61"
+        },
+        {
+          "equal_to_recipe_pin": true,
+          "heading": "### Effects",
+          "lines": [
+            1157,
+            1206
+          ],
+          "path": "standards/ACTIVATION.md",
+          "recipe_section_sha256": "5256dd7b7399fdeb0176decb43623660821eb5ff038867b2193f8b7922e73e29",
+          "sha256": "5256dd7b7399fdeb0176decb43623660821eb5ff038867b2193f8b7922e73e29"
+        },
+        {
+          "diff_from_recipe_pin": "--- ACTIVATION ## 7. Closed result and reuse (before)\n+++ ACTIVATION ## 7. Closed result and reuse (after)\n@@ -72,7 +72,7 @@\n-A reviewable transition identifies the exact candidate, the affected\n-relations, the changed realisation paths, the authority paths added or\n-removed, the retained and open seams, the focused proof, any required\n-integration proof, the explicit non-changes, and, where an assessor was\n-activated, the assessor's recommended disposition, with the decision\n-owner's disposition beside it once one is made (§3). Consumers\n-choose the representation. Transition evidence is a read\n+A reviewable transition identifies the exact candidate and its authors,\n+adopted contributions included (EVALUATION §3), the affected relations,\n+the changed realisation paths, the authority paths added or removed, the\n+retained and open seams, the focused proof, any required integration\n+proof, the explicit non-changes, and any assessor's recommended\n+disposition, with the decision owner's beside it once one is made (§3).\n+Consumers choose the representation. Transition evidence is a read\n",
+          "equal_to_recipe_pin": false,
+          "heading": "## 7. Closed result and reuse",
+          "lines": [
+            1728,
+            1816
+          ],
+          "path": "standards/ACTIVATION.md",
+          "recipe_section_sha256": "de77417f5ad05583b300f6ef1a77b7b9fcbaf1837207e187bb00086a411e0c01",
+          "sha256": "23053a44ad1ee61240a264611c3f6f61812c18480c767923053d583b9b676b01"
+        },
+        {
+          "equal_to_recipe_pin": true,
+          "heading": "### Carrier selection",
+          "lines": [
+            672,
+            745
+          ],
+          "path": "standards/TICKETS.md",
+          "recipe_section_sha256": "4c7d1b12ae2b558ebcdb523f01e2cd8589c2550557f13b0266de7a91aa05597c",
+          "sha256": "4c7d1b12ae2b558ebcdb523f01e2cd8589c2550557f13b0266de7a91aa05597c"
+        }
+      ],
+      "text_changed": false
+    }
+  },
+  "w37_w38_section_2_history": {
+    "diff_3.1.0-rc.3_to_3.3.0-rc.6": "--- ACTIVATION section 2 (before)\n+++ ACTIVATION section 2 (after)\n@@ -1,0 +2,2 @@\n+\n+### Qualified-reference guidance\n@@ -22,0 +25,2 @@\n+\n+### Construction steps\n@@ -104,0 +109,2 @@\n+### Acquisition\n+\n@@ -144,0 +151,2 @@\n+### Frame activation\n+\n@@ -157,0 +166,2 @@\n+### Evaluation\n+\n@@ -161,0 +172,2 @@\n+\n+### Standalone scope\n@@ -171,0 +184,2 @@\n+\n+### Prompt construction\n@@ -190,0 +205,2 @@\n+\n+### Joined laws, purpose and material relation\n",
+    "diff_3.3.0-rc.6_to_3.3.0-rc.7": "--- ACTIVATION section 2 (before)\n+++ ACTIVATION section 2 (after)\n@@ -54,3 +54,7 @@\n-   outcome of the comparison are recorded before the read. A fit holds\n-   only for the measured boundary: context outside it is recorded as not\n-   measured, and no fit claim covers it. The fit claim for a measured\n+   outcome of the comparison are recorded before the read, on the durable\n+   result and evidence surface the admitted contract names\n+   ([§1 Admission](#admission)). Output read to locate material, such as\n+   a heading listing or a search result, counts toward the measured\n+   boundary at the bytes returned, unless that boundary excludes it. A fit\n+   holds only for the measured boundary: context outside it is recorded as\n+   not measured, and no fit claim covers it. The fit claim for a measured\n@@ -61 +65,3 @@\n-   a measured excess, establishes `falsified`. A correct task result keeps\n+   a measured excess, establishes `falsified`. A result that states a fit\n+   claim for a measured boundary states the step's fit judgment beside\n+   it. A correct task result keeps\n@@ -133,0 +140,18 @@\n+An owning section runs from its heading to the next heading at its own\n+level or shallower, or to the end of its member; a line inside a fenced\n+code block is never a heading, so a `#` line in an example does not end\n+the section. The `spec` plugin's reader returns one section of a verified\n+basis by this rule and refuses a basis that fails verification. Its call,\n+from the installed release root, which is the `path` that\n+`stdo status --definition <exact-definition> --verify` reports, is:\n+\n+```sh\n+python3 -B plugins/spec/scripts/read_basis.py read \\\n+  --stdo <existing-manager> --store <selected-store> \\\n+  --definition <exact-definition> \\\n+  --member standards/<MEMBER>.md --heading '<heading text>'\n+```\n+\n+The heading text is the heading as the member writes it, its number\n+included; `--list-headings` in place of `--heading` lists the member's\n+headings.\n@@ -148 +172,4 @@\n-admission or `activation_refusal(basis)` at activation. Coupled material that does not fit is handled under\n+admission or `activation_refusal(basis)` at activation. Where the named\n+basis fails verification, the actor may read the members installed under\n+its URI only to word that refusal; they do not become the basis and decide\n+nothing else. Coupled material that does not fit is handled under\n",
+    "diff_recipe_pin_to_3.1.0-rc.3": "--- ACTIVATION section 2 (before)\n+++ ACTIVATION section 2 (after)\n@@ -186 +186 @@\n-[ODD §11.5D](ODD.md#115d-constructive-evaluation-and-yield-loop) A5 and\n+[ODD §11.5D](ODD.md#115d-evidence-and-bounded-decisions) and\n",
+    "earlier_dispositions": {
+      "3.1.0-rc.3": "Re-entered changed source grounds; retain applicable meaning and explicitly align Product/Goals or generic role wording where changed.",
+      "3.3.0-rc.3": "Re-entered changed source grounds; retain applicable meaning and explicitly align Product/Goals or generic role wording where changed. Re-anchored at the 3.3.0-rc.3 cut: ground text conserved; inserted subheadings and blank lines only.",
+      "3.3.0-rc.6": "Re-entered changed source grounds; retain applicable meaning and explicitly align Product/Goals or generic role wording where changed. Re-anchored at the 3.3.0-rc.3 cut: ground text conserved; inserted subheadings and blank lines only. Carried to the 3.3.0-rc.6 cut: span bytes and lines equal."
+    },
+    "recipe_pin_sha256": "e03f6d3e474243a650c6742c09b8c6b690380381000275165429bf5cfcb0bfbf",
+    "states": {
+      "3.1.0-rc.3": {
+        "lines": [
+          693,
+          937
+        ],
+        "sha256": "6462161ef3230cf1af67d1bdce2e89f6a87b8aa899dd6a9de7976e952773d4fd"
+      },
+      "3.3.0-rc.6": {
+        "lines": [
+          693,
+          953
+        ],
+        "sha256": "2589770ff0575a33fe0d607366b1de79b0d758b03d67fbf52952df53f473fb84"
+      },
+      "3.3.0-rc.7": {
+        "lines": [
+          693,
+          980
+        ],
+        "sha256": "727994fc2514fa86d91ac11a4fb2d6b7f2a5465b6dc1554ddba8f08d4b0caf5b"
+      },
+      "recipe_pin": {
+        "lines": [
+          693,
+          937
+        ],
+        "sha256": "e03f6d3e474243a650c6742c09b8c6b690380381000275165429bf5cfcb0bfbf"
+      }
+    }
+  }
+}

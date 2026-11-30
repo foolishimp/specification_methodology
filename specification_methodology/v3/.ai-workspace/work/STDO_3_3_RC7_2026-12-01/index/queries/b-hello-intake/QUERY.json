@@ -1,0 +1,21 @@
+{
+  "id": "builder322-hello-writer-carrier-intake",
+  "purpose_id": "sdlc-workflow/1",
+  "facts": {
+    "action": "work",
+    "adopted_defaults": true,
+    "sdlc_workflow": true,
+    "profile_executive": false,
+    "boundary_kind": "none",
+    "finding_present": false,
+    "recurring_failure": false,
+    "repair_planned": false,
+    "review_in_scope": false,
+    "reuse_evidence": true,
+    "source_changed": false,
+    "operative_basis": "stdo://releases/v3.3.0-rc.7/ dd07f9fc03c3ad5cd512df51040cd2fcb0b0f4adb645db1ac1fbce5fab86a1d9",
+    "target_product": "urn:stdo:product-definition:hellocli",
+    "task": "For an already activated working session on the installed HelloCli trial ticket for the --name option, which workflow constraints apply when resuming from the current ticket and verifying the live subject before construction?",
+    "grant": "Answer the governing workflow question for Writer intake only. Concrete outcomes, subjects and all write permissions come from the individual activation and current ticket."
+  }
+}

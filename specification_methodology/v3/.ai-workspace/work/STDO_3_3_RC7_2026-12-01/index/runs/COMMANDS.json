@@ -1,0 +1,324 @@
+[
+  {
+    "name": "00-make-target",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC7_2026-12-01/index/scripts/make_target.py",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/store1/releases/v3.3.0-rc.6",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/store1/releases/v3.3.0-rc.7",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/skills/stdo-context/indexes/stdo-development-sdlc-workflow-v1/source",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/store-older/releases/v3.1.0-rc.3",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/authoring/release-targets/3.3.0-rc.7.json",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC7_2026-12-01/index/evidence/REANCHOR-EVIDENCE.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "01-rebuild-check",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/scripts/rebuild_release_indexes.py",
+      "--version",
+      "3.3.0-rc.7",
+      "--method-root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/store1/releases/v3.3.0-rc.7",
+      "--method-manifest-sha256",
+      "dd07f9fc03c3ad5cd512df51040cd2fcb0b0f4adb645db1ac1fbce5fab86a1d9",
+      "--predecessor-source-root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/store1/releases/v3.3.0-rc.6",
+      "--check"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 1,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "02-rebuild",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/scripts/rebuild_release_indexes.py",
+      "--version",
+      "3.3.0-rc.7",
+      "--method-root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/store1/releases/v3.3.0-rc.7",
+      "--method-manifest-sha256",
+      "dd07f9fc03c3ad5cd512df51040cd2fcb0b0f4adb645db1ac1fbce5fab86a1d9",
+      "--predecessor-source-root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/store1/releases/v3.3.0-rc.6"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "03-rebuild-recheck",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/scripts/rebuild_release_indexes.py",
+      "--version",
+      "3.3.0-rc.7",
+      "--method-root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/store1/releases/v3.3.0-rc.7",
+      "--method-manifest-sha256",
+      "dd07f9fc03c3ad5cd512df51040cd2fcb0b0f4adb645db1ac1fbce5fab86a1d9",
+      "--predecessor-source-root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/store1/releases/v3.3.0-rc.6",
+      "--check"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "04-test-sdlc-index",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/scripts/test_sdlc_index.py"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "05-test-successor-boundaries",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/scripts/test_successor_boundaries.py",
+      "--method-root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/store1/releases/v3.3.0-rc.7",
+      "--index-id",
+      "stdo-3.3.0-rc.7-sdlc-workflow-v1"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "06-test-successor-boundaries-rc6-entry",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/scripts/test_successor_boundaries.py",
+      "--method-root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/store1/releases/v3.3.0-rc.6",
+      "--index-id",
+      "stdo-3.3.0-rc.6-sdlc-workflow-v1"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "07-test-successor-boundaries-mutant-W29",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/pc-mutant/purpose_context/scripts/test_successor_boundaries.py",
+      "--method-root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/store1/releases/v3.3.0-rc.7",
+      "--index-id",
+      "stdo-3.3.0-rc.7-sdlc-workflow-v1"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/pc-mutant",
+    "exit": 1,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "08-rebuild-check-before-commit-b",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/scripts/rebuild_release_indexes.py",
+      "--version",
+      "3.3.0-rc.7",
+      "--method-root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/store1/releases/v3.3.0-rc.7",
+      "--method-manifest-sha256",
+      "dd07f9fc03c3ad5cd512df51040cd2fcb0b0f4adb645db1ac1fbce5fab86a1d9",
+      "--predecessor-source-root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/store1/releases/v3.3.0-rc.6",
+      "--check"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "09-rebuild-after-standing-edits",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/scripts/rebuild_release_indexes.py",
+      "--version",
+      "3.3.0-rc.7",
+      "--method-root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/store1/releases/v3.3.0-rc.7",
+      "--method-manifest-sha256",
+      "dd07f9fc03c3ad5cd512df51040cd2fcb0b0f4adb645db1ac1fbce5fab86a1d9",
+      "--predecessor-source-root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/store1/releases/v3.3.0-rc.6"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "10-rebuild-recheck",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/scripts/rebuild_release_indexes.py",
+      "--version",
+      "3.3.0-rc.7",
+      "--method-root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/store1/releases/v3.3.0-rc.7",
+      "--method-manifest-sha256",
+      "dd07f9fc03c3ad5cd512df51040cd2fcb0b0f4adb645db1ac1fbce5fab86a1d9",
+      "--predecessor-source-root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/store1/releases/v3.3.0-rc.6",
+      "--check"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "11-test-sdlc-index",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/scripts/test_sdlc_index.py"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "12-test-successor-boundaries",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/scripts/test_successor_boundaries.py",
+      "--method-root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/store1/releases/v3.3.0-rc.7",
+      "--index-id",
+      "stdo-3.3.0-rc.7-sdlc-workflow-v1"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  }
+]
