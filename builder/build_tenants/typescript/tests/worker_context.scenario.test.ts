@@ -14,6 +14,27 @@ afterAll(clean)
 const cli = build()
 const part = (brief: string, prefix: string) => brief.split("\n").filter((line) => line.startsWith(prefix)).join("\n")
 
+/** The frame line where the framework verified the release in the run, and where it did not (REQ-ALG-007, D267). */
+const verifiedFrame = (frame: string): string =>
+  `- frame: ${frame}, revision 1, declared in the graph for this session; this packet activates it as the frame this session adopts, on the method release below, which the framework verified in this run.`
+const unverifiedFrame = (frame: string): string =>
+  `- frame: ${frame}, revision 1, declared in the graph for this session; the framework did not verify the method release in this run, so judge by this packet alone.`
+
+/** A stand-in for the method's manager, first on the path: it answers `verify` of the selected release with the response given (D89). */
+function manager(basis: { readonly uri: string; readonly manifest_sha256: string }, response: string): string {
+  const bin = temporary("stdo-method-report-")
+  write(join(bin, "stdo"), `#!/bin/sh
+case "$1" in
+verify) [ "$2" = "--manifest-sha256" ] && [ "$3" = "${basis.manifest_sha256}" ] && [ "$4" = "${basis.uri.split("/")[3]}" ] || exit 2 ;;
+resolve) ;;
+*) exit 2 ;;
+esac
+printf '%s\\n' '${response}'
+`)
+  chmodSync(join(bin, "stdo"), 0o700)
+  return bin
+}
+
 describe("ordinary Worker dispatch", () => {
   it.each(["real matching", "real wrong pin", "matching", "wrong digest", "wrong URI", "unverified", "missing", "malformed"])("Method evidence: %s", async (mode) => {
     const ws = new Workspace(cli)
@@ -28,41 +49,68 @@ describe("ordinary Worker dispatch", () => {
       ws.git(["commit", "-qm", "select another manifest for the same immutable URI"])
     }
     const agent = fixtureAgent(ws, S1_FIXTURES)
-    const bin = temporary("stdo-method-report-")
-    const manager = join(bin, "stdo")
     const report = { uri: basis.uri, manifest_sha256: basis.manifest_sha256, valid: true, failures: [], path: "/verified/fixture-method" }
     if (mode === "wrong digest") report.manifest_sha256 = "0".repeat(64)
     if (mode === "wrong URI") report.uri += "different/"
     if (mode === "unverified") report.valid = false
     const response = mode === "malformed" ? "{" : JSON.stringify(mode === "missing" ? { uri: report.uri, path: report.path } : report)
-    write(manager, `#!/bin/sh
-case "$1" in
-verify) [ "$2" = "--manifest-sha256" ] && [ "$3" = "${basis.manifest_sha256}" ] && [ "$4" = "${basis.uri.split("/")[3]}" ] || exit 2 ;;
-resolve) ;;
-*) exit 2 ;;
-esac
-printf '%s\\n' '${response}'
-`)
-    chmodSync(manager, 0o700)
+    const bin = manager(basis, response)
     if (!mode.startsWith("real ")) ws.env.PATH = `${bin}:${ws.env.PATH}`
     await ws.ticket(S1_TICKET)
     await ws.run("")
     const brief = agent.brief("induct-ticket.work") ?? ""
     expect(part(brief, "- method release:")).toContain(basis.uri)
+    // The frame line says whether the framework verified the release in this run (REQ-ALG-007 acceptance 25, REQ-ALG-007 acceptance 26, D267).
     if (mode === "real matching") {
+      expect(part(brief, "- frame:")).toBe(verifiedFrame("induct-ticket"))
       expect(part(brief, "- method release:")).toContain('installed at "/')
       expect(part(brief, "- method term")).toContain("triage")
     } else if (mode === "matching") {
+      expect(part(brief, "- frame:")).toBe(verifiedFrame("induct-ticket"))
       expect(part(brief, "- method release:")).toContain(`installed at "${report.path}"`)
       expect(part(brief, "- method term")).toContain("triage")
     } else {
-      expect(part(brief, "- method release:")).not.toContain("installed at")
+      expect(part(brief, "- frame:")).toBe(unverifiedFrame("induct-ticket"))
+      expect(part(brief, "- frame:")).not.toContain("adopts")
+      expect(part(brief, "- method release:")).toBe(`- method release: ${basis.uri}, manifest sha256 ${basis.manifest_sha256}.`)
       expect(brief).not.toContain(report.path)
-      expect(part(brief, "- method release:")).toContain("judge by this packet alone")
       expect(part(brief, "- method term")).toBe("")
       expect(part(brief, "- do not read:")).toContain("nor anything of the method.")
     }
   }, 120_000)
+
+  it("on a built product, with a manager that verifies the release, the build's working and evaluating packets adopt the graph's frame on the verified release, name no section of the method, declare no capability envelope, and keep their number of lines (REQ-ALG-007 acceptance 25, REQ-ALG-007 acceptance 27, ticket 261201-083214-d257)", async () => {
+    const ws = new Workspace(cli)
+    await s1Whole(ws, S1_FIXTURES)
+    const settings = JSON.parse(readFileSync(ws.path(".stdo-builder", "settings.json"), "utf8"))
+    const basis = JSON.parse(readFileSync(ws.path(settings.definition), "utf8")).constitution.stdo.basis
+    const report = { uri: basis.uri, manifest_sha256: basis.manifest_sha256, valid: true, failures: [], path: "/verified/fixture-method" }
+    ws.env.PATH = `${manager(basis, JSON.stringify(report))}:${ws.env.PATH}`
+    const fixtures = temporary("stdo-frame-fixtures-")
+    cpSync(S1_FIXTURES, fixtures, { recursive: true })
+    cpSync(join(S1_FIXTURES, "..", "s1-name"), fixtures, { recursive: true })
+    const agent = fixtureAgent(ws, fixtures)
+    await ws.ticket("Add an option --name to the existing hello command. Preserve its no-argument output and cover both invocations in the existing tests.")
+    for (let i = 0; i < 12; i++) {
+      const ran = await ws.run("")
+      if (ran.out.includes("waits for your answer on write-build")) break
+      expect(ran.out).toContain("waits for your answer")
+      await ws.answer("yes")
+    }
+    const work = agent.brief("write-build.work") ?? ""
+    const judge = agent.brief("write-build.evaluation") ?? ""
+    // The number of lines each had before this ticket, read on 5ed628cde, which adds none: the frame line is rewritten.
+    for (const [b, frame, before] of [[work, "write-build", 51], [judge, "judge-build", 57]] as const) {
+      expect(b.split("\n").length - 1, `${frame}: lines`).toBe(before)
+      expect(part(b, "- frame:"), frame).toBe(verifiedFrame(frame))
+      expect(part(b, "- method release:"), frame).toBe(`- method release: ${basis.uri}, manifest sha256 ${basis.manifest_sha256}.`)
+      expect(part(b, "- method term"), frame).toBe("")
+      expect(b, frame).not.toContain(report.path)
+      expect(part(b, "- do not read:"), frame).toMatch(/; nor anything of the method\.$/)
+      expect(part(b, "- write:"), frame).toMatch(/ No capability envelope, and so no context capacity, is declared for this session\.$/)
+    }
+    expect(part(judge, "- verdict:")).toMatch(/; yes, no and cannot are the method's core values satisfied, falsified and indeterminate\.$/)
+  }, 180_000)
 
   it("locates the first line with an exact requirement regardless of occurrence order", async () => {
     const ws = new Workspace(cli)

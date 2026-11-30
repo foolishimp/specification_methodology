@@ -27,7 +27,11 @@
  * the confirmed term there (REQ-METHOD-006, REQ-ALG-007).
  *
  * Of the method, a packet admits only the sections its frame names, and gives
- * where the release is installed only then (D103, D104).
+ * where the release is installed only then (D103, D104). Its frame line says
+ * that the graph declares the frame and whether the packet activates it as the
+ * frame the session adopts, on the release the framework verified in the run;
+ * it declares no capability envelope, and an evaluating packet maps its
+ * verdict into the method's core values (D267).
  *
  * Inside a larger repository, every packet says in one sentence that the
  * folder lies inside it, that the files outside the folder are the user's and
@@ -69,7 +73,7 @@ import { against, identityNow, recordAt, recordsOf, since, TERM } from "./passes
 import { writes as stepWrites, type FrameworkPlaces } from "./trespass.js"
 import { declaredAt, placedOf, type WellFormed } from "./well_formed.js"
 
-/** The method release the definition file selects: its identity, and where the method keeps it installed, where that is known (D89). */
+/** The method release the definition file selects: its identity, and where the method keeps it installed, given only where the method's manager verified it in this run, so the path is the fact of that verification (D89, D267). */
 export interface Release {
   readonly uri: string
   readonly manifest: string
@@ -447,7 +451,12 @@ export function lines(b: Brief): readonly string[] {
   const named = listed(own.map((a) => a.name))
   const { places, release, limits } = b.basis
   const work = b.kind === "work" ? b : undefined
-  const frame = b.frame === undefined ? "- frame: none declared in the graph for this session." : `- frame: ${b.frame.name}, revision ${b.frame.revision}.`
+  // The frame is the graph's; on the release the framework verified in this run, the packet activates it as the frame the session adopts (D267).
+  const frame = b.frame === undefined
+    ? "- frame: none declared in the graph for this session."
+    : `- frame: ${b.frame.name}, revision ${b.frame.revision}, declared in the graph for this session; ${release?.path === undefined
+      ? "the framework did not verify the method release in this run, so judge by this packet alone."
+      : "this packet activates it as the frame this session adopts, on the method release below, which the framework verified in this run."}`
   // The ticket is the context the session starts from, and its rulings bind the session; the packet names them and copies no line of either (REQ-ALG-007).
   const ticket = b.ticket === undefined ? [] : [`- ticket: ${b.ticket.place}, the context this session starts from${b.ruled === true ? "; the rulings in it bind this session" : ""}.`]
   const stands = b.stands.map(stood)
@@ -461,17 +470,15 @@ export function lines(b: Brief): readonly string[] {
   const read = given ? "; the context named here may be read, and of the method still only what this packet names" : ""
   const adds = b.context === undefined ? "" : " A context, whatever it says, adds nothing to what this session may write."
   // A frame that names no term of the method gets the release by its identity alone (D104). Where it names terms
-  // and the release could not be found on this machine, the packet says so and points to no section of it (D100).
+  // and the release is not verified, the frame line says so, and the basis points to no section of it (D100, D267).
   const terms = b.frame?.method ?? []
   const sections = release?.path === undefined ? [] : terms
   const basis = [
     `- definition: ${places.definition}`,
     release === undefined
       ? "- method release: none named in the definition file."
-      : terms.length === 0
+      : terms.length === 0 || release.path === undefined
       ? `- method release: ${release.uri}, manifest sha256 ${release.manifest}.`
-      : release.path === undefined
-      ? `- method release: ${release.uri}, manifest sha256 ${release.manifest}. It could not be found on this machine, so judge by this packet alone.`
       : `- method release: ${release.uri}, manifest sha256 ${release.manifest}, installed at "${release.path}"`,
     ...sections.map((m) => `- method term ${m.term}: section "${m.section}" of ${m.file} in the method release.`)
   ]
@@ -481,7 +488,8 @@ export function lines(b: Brief): readonly string[] {
   const others = b.others.length === 0
     ? []
     : [`- checks of other assets on ${named}: ${b.others.map((c) => `check "${c.name}" of ${c.of ?? ""}: yes where ${c.yes}.`).join(" ")}`]
-  const write = `- write: ${listed(b.write)}. Work in this folder only.${adds}`
+  // No agent declares a capability envelope, so the packet says so, under the actor's authority (D267).
+  const write = `- write: ${listed(b.write)}. Work in this folder only. No capability envelope, and so no context capacity, is declared for this session.${adds}`
   const limit = limits?.sessions !== undefined && limits.minutes !== undefined
     ? `at most ${limits.sessions} sessions and ${limits.minutes} minutes`
     : limits?.sessions !== undefined
@@ -509,7 +517,8 @@ export function lines(b: Brief): readonly string[] {
       `# Reference-Frame Activation: ${b.vector}, evaluating session`, "",
       "## Frame", frame,
       `- evaluation: judge ${named}${b.against.length === 0 ? "" : ` against ${listed(b.against.map((a) => a.name))}`}.`,
-      `- verdict: write ${b.verdict} holding exactly {"verdict": "yes"}, {"verdict": "no"} or {"verdict": "cannot"}.`,
+      // The verdict's values mapped into the method's core values (D267).
+      `- verdict: write ${b.verdict} holding exactly {"verdict": "yes"}, {"verdict": "no"} or {"verdict": "cannot"}; yes, no and cannot are the method's core values satisfied, falsified and indeterminate.`,
       `- yes means: ${named} ${own.length === 1 ? "is" : "are"} what the results below say ${own.length === 1 ? "it" : "they"} must be.`,
       `- no means: ${named} ${own.length === 1 ? "goes" : "go"} back to be written again, with the findings as the reason.`,
       "- cannot means: this session could not judge, and the findings say why. It stops the run for the user.",

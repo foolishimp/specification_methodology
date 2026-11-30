@@ -60,6 +60,11 @@ const runAndAnswer = async (ws: Workspace, fixtures: string, steps: number): Pro
 
 const lineOf = (said: readonly string[], prefix: string): string => said.find((l) => l.startsWith(prefix)) ?? ""
 
+/** The frame line on the release the framework verified in the run, and the end of the `write:` line: no capability envelope is declared (REQ-ALG-007, D267). */
+const adopted = (frame: string): string =>
+  `- frame: ${frame}, revision 1, declared in the graph for this session; this packet activates it as the frame this session adopts, on the method release below, which the framework verified in this run.`
+const NO_ENVELOPE = " No capability envelope, and so no context capacity, is declared for this session."
+
 describe("REQ-METHOD-006 S1, inducted with the specification and then the build: four sessions", () => {
   let ws: Workspace
   let ticket = ""
@@ -127,12 +132,12 @@ describe("REQ-METHOD-006 S1, inducted with the specification and then the build:
       for (const node of ["design", "tests", "code"]) expect(b.join("\n"), node).toContain(`${node} at ${places.get(node) ?? ""}`)
       for (const c of checks) expect(lineOf(b, `- check "${c.name}": yes where `), c.name).not.toBe("")
     }
-    expect(lineOf(work, "- frame: ")).toBe("- frame: write-build, revision 1.")
-    expect(lineOf(work, "- write: ")).toBe(`- write: ${places.get("design") ?? ""}, ${places.get("tests") ?? ""}, ${places.get("code") ?? ""} and .gitignore. Work in this folder only.`)
+    expect(lineOf(work, "- frame: ")).toBe(adopted("write-build"))
+    expect(lineOf(work, "- write: ")).toBe(`- write: ${places.get("design") ?? ""}, ${places.get("tests") ?? ""}, ${places.get("code") ?? ""} and .gitignore. Work in this folder only.${NO_ENVELOPE}`)
     // Anything else that differs when the session is over is named to the user (REQ-ALG-007 acceptance 12).
     expect(lineOf(work, "- what changed: ")).toContain("is named to the user, who rules on it before anything of the step is judged or committed")
     expect(lineOf(work, "- what changed: ")).not.toContain(places.get("code") ?? "")
-    expect(lineOf(judge, "- frame: ")).toBe("- frame: judge-build, revision 1.")
+    expect(lineOf(judge, "- frame: ")).toBe(adopted("judge-build"))
     expect(lineOf(judge, "- evaluation: ")).toBe("- evaluation: judge design, tests and code against requirements.")
     expect(lineOf(judge, "- findings: ")).toBe("- findings: write why at build_tenants/main/evaluations/build/findings.md.")
   })
@@ -142,11 +147,11 @@ describe("REQ-METHOD-006 S1, inducted with the specification and then the build:
     expect(ground).toHaveLength(1)
   })
 
-  it("the specification's packet names the intent, the product definition and the requirements, and lets its session write the three", () => {
+  it("the specification's packet names the intent, the product definition and the requirements, lets its session write the three, and adopts its frame on the verified release as the build's does (REQ-ALG-007 acceptance 26, D267)", () => {
     const places = new Map([...placesIn(ws)].map(([name, paths]) => [name, paths.join(", ")]))
     const spec = briefOf("write-specification.work.md")
-    expect(lineOf(spec, "- frame: ")).toBe("- frame: write-specification, revision 1.")
-    expect(lineOf(spec, "- write: ")).toBe(`- write: ${places.get("intent") ?? ""}, ${places.get("product") ?? ""}, ${places.get("requirements") ?? ""} and .gitignore. Work in this folder only.`)
+    expect(lineOf(spec, "- frame: ")).toBe(adopted("write-specification"))
+    expect(lineOf(spec, "- write: ")).toBe(`- write: ${places.get("intent") ?? ""}, ${places.get("product") ?? ""}, ${places.get("requirements") ?? ""} and .gitignore. Work in this folder only.${NO_ENVELOPE}`)
     for (const part of ["intent", "product", "requirements"]) expect(spec.join("\n"), part).toContain(`${part} at ${places.get(part) ?? ""}`)
     expect(spec.some((l) => l.startsWith("- judged: "))).toBe(false)
   })

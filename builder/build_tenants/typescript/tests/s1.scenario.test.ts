@@ -181,7 +181,8 @@ describe(`S1 Set up and build the smallest product, on ${on}`, () => {
           expect(said, `${b}: ${heading}`).toContain(heading)
         }
         const frame = kind === "work" ? v.frames?.work : v.frames?.evaluation
-        expect(said, b).toContain(`- frame: ${frame?.name ?? ""}, revision ${frame?.revision ?? 0}.`)
+        // On the release the framework verified in the run, every frame is the graph's, adopted on it (REQ-ALG-007 acceptance 26, D267).
+        expect(said, b).toContain(`- frame: ${frame?.name ?? ""}, revision ${frame?.revision ?? 0}, declared in the graph for this session; this packet activates it as the frame this session adopts, on the method release below, which the framework verified in this run.`)
         expect(said, b).toContain(`- definition: ${definition}`)
         // Only a frame that names terms of the method gives where the release is, and admits those sections alone (D103, D104).
         const named = (frame?.method ?? []).length > 0
@@ -194,6 +195,9 @@ describe(`S1 Set up and build the smallest product, on ${on}`, () => {
         expect(starts("- do not read: ")[0], b).toMatch(named ? /; nor anything of the method but the sections named in this packet\.$/ : /; nor anything of the method\.$/)
         expect(starts("- what changed: ")[0], b).toContain(definition)
         expect(starts("- write: "), b).toHaveLength(1)
+        // Every brief declares no capability envelope; every evaluating brief maps its verdict into the method's core values (REQ-ALG-007 acceptance 27, D267).
+        expect(starts("- write: ")[0], b).toMatch(/ No capability envelope, and so no context capacity, is declared for this session\.$/)
+        if (kind === "evaluation") expect(starts("- verdict: ")[0], b).toMatch(/; yes, no and cannot are the method's core values satisfied, falsified and indeterminate\.$/)
         expect(starts("- decision: "), b).toHaveLength(1)
         expect(starts("- evidence: ")[0], b).toContain("The event log is no evidence.")
         expect(starts("- stop: "), b).toHaveLength(1)
