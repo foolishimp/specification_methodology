@@ -131,7 +131,8 @@ runs, and no cold actor has used them.
   qualification sentence and the Size table (298,311 words in 79 files;
   `standards/` 277,981 in 67; frames 9,014 in 15). D21, D22, D30, D39 and
   D83 describe the new text. The claims and their values are unchanged;
-  the numbers below are those derived on `rc.7-pre4`.
+  the numbers in this section are those derived on `rc.7-pre4` (B11 moves
+  D18 onward by one; see below).
 
 ## B11 repairs
 
@@ -293,6 +294,20 @@ differ. Spans whose content differs: in sdlc-workflow, W14 (EVALUATION
 those two members keeps its bytes and moves, by 27 lines in ACTIVATION
 and by 2 in EVALUATION (the file lists each).
 None of the B11 members is a source of either index.
+
+## Contents
+
+- `derive_dispositions.py`: rc.6's, with the version in its first line.
+- `dispositions/JUDGMENTS.json`: the build's judgment of each of the 93
+  claims; `dispositions/judgments-missing-one.json`, the same without D93,
+  for the refusal; `dispositions/MANAGER_SOURCE.json`, the manager source
+  at the freeze and the cut's manager assets and records.
+- `write_qualification.py`: rc.6's, with the limits stated under P4 and no
+  `COMPANIONS.json`. `run.py`: rc.6's command runner.
+- The cut's records, listed in [The cut](#the-cut), and one directory per
+  command group.
+- `qualification/`: the evidence of the two frame qualification rounds.
+- `OPEN_FOR_OWNER.md`.
 
 ## Pre-build checks
 
