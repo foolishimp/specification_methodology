@@ -260,7 +260,13 @@ to do its work. It holds:
 - **The subject and the basis.** The asset's place; the branch's ticket, as
   the context the session starts from, and that the rulings in it bind the
   session; the definition file and the method release. For each term of the method that
-  the frame names, the file and the section of the release that state it.
+  the frame names, the file and the section of the release that state it,
+  and how to read exactly that section: where the release holds the method's
+  reader of a section, the reader's call, from the session's folder;
+  otherwise, that a section ends at the next heading of its own level or a
+  higher one, or at the end of its file, and that a line inside a fenced
+  code block is no heading. Which of the two the brief gives, the framework
+  knows from the release as it is installed, and from no version.
   Where the frame names terms and the framework did not verify the release,
   the brief names it by its identity alone and names no section of it.
   Where the settings record a context binding (REQ-FLOW-002) that names a
@@ -455,6 +461,10 @@ Acceptance:
   brief holds each check of the assets its vector writes in its exact form.
 - The brief for inducting a ticket names, for the ticket's kind, its class and
   the triage, the file and the section of the method release that state them.
+  On a release the framework verified that holds the method's reader, the
+  reader's call the brief gives, run in the workspace's folder for each
+  section it names, returns that section; on one that holds no reader, the
+  brief says where a section ends and names no reader.
   It lists each entry of the registry the term may name, with the nodes it
   writes, what it rests on and when it fits, and gives the check of the term
   in its form, with the nodes each node depends on. Where the run has reached
