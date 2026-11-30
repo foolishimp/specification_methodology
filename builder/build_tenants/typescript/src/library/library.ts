@@ -46,7 +46,7 @@ import { setUp, type Bound, type Method, type Refused, type Release, type SetUp 
 import { PROFILE } from "../flows/context.js"
 import { registryOf, show as showFlow } from "../flows/show.js"
 import { ticket as ticketFlow, type TicketWritten, type Written } from "../flows/ticket.js"
-import { GIT_NEEDED, lineOf, PLACES, UNRELEASED, type Builder, type BuilderRecord, type Fault, type Opened } from "../flows/workspace.js"
+import { GIT_NEEDED, lineOf, MANAGER, PLACES, UNRELEASED, type Builder, type BuilderRecord, type Fault, type Opened } from "../flows/workspace.js"
 
 /** What every command gives back: its result, the same in plain words, and the exit code a program gives. */
 export interface Said<A> {
@@ -195,9 +195,14 @@ export const setup = (workspace: string, options: SetupOptions): Promise<Said<Se
         ...(done.inside === undefined ? [] : [`The product lies inside a larger git repository, at ${done.inside}. The framework commits only the files under ${done.root}, on the branch the folder is on; what is not committed outside the folder and the repository's other branches are left as they are. A merge of a ticket's branch carries the whole of the branch's tree, so a commit of yours outside the folder, made on the ticket's branch, reaches the branch the ticket left with it.`]),
         done.wrote.length === 0 ? "It wrote nothing: the workspace was already set up." : `It wrote: ${done.wrote.join(", ")}.`,
         ...(done.there.length === 0 ? [] : [`These were there already and were left as they are: ${done.there.join(", ")}.`]),
-        "installed" in done.method
-          ? `The method release ${release.uri} is installed and verified.`
-          : `The method release ${release.uri} could not be installed or verified: ${done.method.refused}`,
+        ...("installed" in done.method
+          ? [
+            `The method release ${release.uri} is installed and verified.`,
+            ...(done.method.at === undefined ? [] : [`It is kept at ${done.method.at}, in the store of the stdo first on your PATH.`]),
+            // Set-up writes no start-up block of the method; it names the files the definition names for it and the command that writes it there (D106, D270).
+            `The definition file names ${PLACES.agentFiles.join(" and ")} for the method's start-up block, which set-up does not write. To add it there: stdo bootstrap --definition "${done.root}/${done.definition}"`
+          ]
+          : [`The method release ${release.uri} could not be installed or verified: ${done.method.refused}`, MANAGER]),
         ...(done.wrote.includes(PLACES.settings) ? [`The settings record ${builderWords(done.builder)} as the one that builds this product.`] : []),
         ...(done.context === undefined || !done.wrote.includes(PLACES.settings) ? [] : [contextWords(done.context)]),
         ...(done.ticket === undefined ? [] : [`A first ticket is written: ${done.ticket}, to write the intent and the product definition of what is here.`]),

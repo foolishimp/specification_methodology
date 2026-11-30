@@ -65,8 +65,8 @@ export class Files extends Context.Service<Files, {
   readonly real: (path: string) => Effect.Effect<string, FileRefused>
   /** Makes a folder, and the folders it lies in, where they are not there. */
   readonly makeFolder: (path: string) => Effect.Effect<void, FileRefused>
-  /** Has the method's release manager install and verify the release the definition file selects. */
-  readonly installMethod: (definition: string, folder: string) => Effect.Effect<{ readonly installed: string } | { readonly refused: string }>
+  /** Has the method's release manager install and verify the release the definition file selects; with where it keeps it, where its report says (D270). */
+  readonly installMethod: (definition: string, folder: string) => Effect.Effect<{ readonly installed: string; readonly at?: string } | { readonly refused: string }>
   /** Where the method's release manager keeps the release of this identity, or undefined where it cannot say. */
   readonly methodAt: (uri: string, manifest: string, folder: string) => Effect.Effect<string | undefined>
   /** Runs a Purpose Context provider's public command, as the binding gives it, in the binding's folder, and gives back what it printed; it installs and fetches nothing (REQ-ALG-007, REQ-FLOW-002, D261). */
@@ -118,11 +118,18 @@ export const filesLive: Layer.Layer<Files, never, FileSystem.FileSystem | ChildP
         const [command, ...args] = METHOD_MANAGER
         return supervise({ command, args: [...args, definition], cwd: folder, deadline: 10 * 60_000 }).pipe(
           Effect.provideContext(context),
-          Effect.map((o) =>
-            o.outcome === "returned" && o.code === 0
-              ? { installed: o.output.trim() }
-              : { refused: o.outcome === "returned" ? (o.errors || o.output).trim() : o.outcome === "ran over" ? "it ran over" : `${o.outcome}: ${o.why}` }
-          )
+          Effect.map((o) => {
+            if (o.outcome === "returned" && o.code === 0) {
+              // Where the manager's report gives where it keeps the release, set-up names that place, so the store the `stdo` first on the PATH used is seen (D270).
+              const got = read(anything, o.output)
+              const value = got !== undefined && "value" in got ? got.value : undefined
+              const at = typeof value === "object" && value !== null && !Array.isArray(value) ? (value as Record<string, unknown>)["path"] : undefined
+              return { installed: o.output.trim(), ...(typeof at === "string" && at.startsWith("/") && !/[\x00-\x1f\x7f]/.test(at) ? { at } : {}) }
+            }
+            // A manager that cannot be started for want of the program is not on the PATH, said in plain words, as for `ps` (D249, D270).
+            if (o.outcome === "could not start" && /NotFound|ENOENT/.test(o.why)) return { refused: "no program stdo was found on your PATH." }
+            return { refused: o.outcome === "returned" ? (o.errors || o.output).trim() : o.outcome === "ran over" ? "it ran over" : `${o.outcome}: ${o.why}` }
+          })
         )
       },
       provide: (argv, folder) => {

@@ -59,8 +59,10 @@ export interface SetUp {
   readonly wrote: readonly string[]
   /** The paths it found there and left as they were. */
   readonly there: readonly string[]
-  /** What the method's release manager said, or why it refused. */
-  readonly method: { readonly installed: string } | { readonly refused: string }
+  /** What the method's release manager said, with where it keeps the release where it says, or why it refused (D270). */
+  readonly method: { readonly installed: string; readonly at?: string } | { readonly refused: string }
+  /** The definition file, by its name in the workspace's folder (D270). */
+  readonly definition: string
   /** The first ticket, over an existing system with no specification. */
   readonly ticket?: string
   /** Over an existing system, those of its design, tests and code that set-up did not find: each is given a folder of that name at the top. */
@@ -150,7 +152,7 @@ export const definitionOf = (name: string, label: string, release: Release, syst
   })
 }
 
-/** The page on how work is done. The method's bootstrap block sends an agent here; a session with a packet stays with the packet (D106). */
+/** The page on how work is done. The method's bootstrap block sends an agent here; a session with a packet stays with the packet (D106). Set-up writes no such block; its words give the command that does (D270). */
 const FRAME = `# How work on this product is done and accepted
 
 Work on this product is done by STDO Builder, under the governing graph at
@@ -322,7 +324,7 @@ const setUpOn = (root: string, line: string, before: readonly string[], name: st
                             why: "refused" in method ? `the method release was not installed: ${method.refused}` : `the method release ${release.uri} is installed and verified`
                           }),
                           commit === undefined ? end(undefined) : note(root, { event: "commit made", commit, why: "set-up" }),
-                          end({ root, wrote, there, method, builder, ...(ticket === undefined ? {} : { ticket }), ...(unfound.length === 0 ? {} : { unfound }), ...(inside === undefined ? {} : { inside }), ...(bound === undefined ? {} : { context: bound }) })
+                          end({ root, wrote, there, method, definition, builder, ...(ticket === undefined ? {} : { ticket }), ...(unfound.length === 0 ? {} : { unfound }), ...(inside === undefined ? {} : { inside }), ...(bound === undefined ? {} : { context: bound }) })
                         ))
                     })))))
           })

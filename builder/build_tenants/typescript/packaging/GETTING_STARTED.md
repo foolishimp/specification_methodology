@@ -11,7 +11,8 @@ hold the details.
 
 ## Install
 
-`INSTALL.md` says what you need. From the release's folder:
+`INSTALL.md` says what you need, the method's release manager `stdo` among
+it, first on your PATH and bound to its store. From the release's folder:
 
 ```sh
 sh install.sh <folder>
@@ -27,7 +28,7 @@ stdo-builder --version
 stdo-builder v<version>
 ```
 
-More in `INSTRUCTIONS.md`: "Install".
+More in `INSTRUCTIONS.md`: "Install", "The method's manager".
 
 ## Set up a product
 
@@ -39,17 +40,23 @@ stdo-builder setup repo/hello --name HelloCli
 ```
 
 Set-up printed that the product lies inside a larger repository, named it,
-and listed the eight files it wrote:
+listed the eight files it wrote, said where the method release is kept, and
+gave the command that adds the method's start-up block:
 
 ```text
 Set up HelloCli in <...>/repo/hello.
 The product lies inside a larger git repository, at <...>. The framework commits only the files under <...>/repo/hello, on the branch the folder is on; what is not committed outside the folder and the repository's other branches are left as they are. A merge of a ticket's branch carries the whole of the branch's tree, so a commit of yours outside the folder, made on the ticket's branch, reaches the branch the ticket left with it.
 It wrote: stdo_hellocli.json, specification/REFERENCE_FRAME_BASIS.md, .stdo-builder/settings.json, .stdo-builder/.gitignore, .stdo-builder/graph.json, .stdo-builder/registry.json, AGENTS.md, CLAUDE.md.
+The method release <...> is installed and verified.
+It is kept at <...>, in the store of the stdo first on your PATH.
+The definition file names AGENTS.md and CLAUDE.md for the method's start-up block, which set-up does not write. To add it there: stdo bootstrap --definition "<...>/repo/hello/stdo_hellocli.json"
 ```
 
 Nothing outside the folder changed, the uncommitted and staged files
 elsewhere in the repository included. Each ticket's work is done on a branch
-of that repository, `stdo/<ticket>`.
+of that repository, `stdo/<ticket>`. This guide leaves the start-up block
+out: it is for an agent you start in the folder yourself, and the sessions
+STDO Builder starts take what they need of the method from their packets.
 
 More in `INSTRUCTIONS.md`: "Set up a product", "Inside a larger git repository".
 

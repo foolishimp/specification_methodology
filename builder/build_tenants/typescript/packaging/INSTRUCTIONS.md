@@ -17,8 +17,11 @@ You need:
 - git 2.38 or later on your PATH, for every product;
 - `ps` on your PATH, which reads the table of processes; on Debian and Ubuntu
   it comes with the package procps, which a clean machine may lack;
-- the method's release manager, `stdo`, on your PATH: set-up uses it to
-  install and verify the method release the product is built under;
+- the method's release manager, `stdo`, on your PATH as a program, bound to
+  the store that holds the product's method release: set-up uses it to
+  install and verify that release, and each run to verify it (see "The
+  method's manager", below);
+- python3 on your PATH, which the method's reader of a section needs;
 - an LLM agent that runs from the command line. By default this is `claude`
   (Claude Code). Another is named in the settings file (below).
 
@@ -46,6 +49,33 @@ export PATH="<folder>/bin:$PATH"
 
 Installing writes nothing outside `<folder>`.
 
+### The method's manager
+
+STDO Builder runs the `stdo` first on your PATH, as a program. A shell
+function named `stdo`, such as the method's getting-started guide defines, is
+not seen by it. That program keeps method releases in a store: the folder
+`STDO_STORE` names, or else its own default, which `stdo --help` gives.
+Set-up has it install and verify the product's method release there, and
+fetch the release where the store does not hold it; each run has it verify
+the release there once. A session STDO Builder starts has the same PATH and
+`STDO_STORE`, so the method's reader its packet names uses the same store.
+
+Where you made the manager and the store by the method's getting-started
+guide, its `STDO_MANAGER_ENV` is `<manager>` below and its `STDO_STORE_ROOT`
+is `<store>`. Bind them in the shell you run STDO Builder from:
+
+```
+export PATH="<manager>/bin:$PATH"
+export STDO_STORE="<store>"
+env stdo list
+```
+
+`env stdo list` runs the `stdo` STDO Builder would run and lists the releases
+in its store. Where set-up says the release could not be installed or
+verified, put this right and set up again: set-up leaves what it wrote as it
+is and installs the release. Where a run says the release was not verified,
+put it right before the next run.
+
 ## Set up a product
 
 ```
@@ -65,6 +95,19 @@ method release, and writes:
   Builder builds the product (the one that set it up), and the method's graph;
 - a block of the product's commands in `AGENTS.md` and `CLAUDE.md`, so that an
   agent started in the folder can run them for you.
+
+Set-up writes no start-up block of the method. The definition file names
+`AGENTS.md` and `CLAUDE.md` for it, and once the release is installed set-up
+gives the command that adds it there, with the workspace's full path:
+
+```
+stdo bootstrap --definition "<workspace>/stdo_<name>.json"
+```
+
+With `--dry-run` it says what it would change and changes nothing. The block
+is for an agent you start in the folder yourself; a session STDO Builder
+starts takes its frame and the sections of the method it names from its
+packet. The next run commits the two files as your change by hand.
 
 ### With a prepared context
 

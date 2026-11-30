@@ -89,7 +89,7 @@ import { atMost, changedQuestion, recordOf, resultPaths, settle, standing, stood
 import { fromTop, mergeIntoMain, resolveWhere, takeMainIn } from "./merge.js"
 import { faultEnding, minutesReached, steps, type Ending, type RunState } from "./step.js"
 import { writeSimplest } from "./ticket.js"
-import { at, boardAt, boardOf, builds, frameworkPart, holdOf, markOf, open, openWorkspace, PLACES, recordedIn, releaseWords, running, ticketPath, vectors, type Fault, type Opened, type Workspace } from "./workspace.js"
+import { at, boardAt, boardOf, builds, frameworkPart, holdOf, MANAGER, markOf, open, openWorkspace, PLACES, recordedIn, releaseWords, running, ticketPath, vectors, type Fault, type Opened, type Workspace } from "./workspace.js"
 
 /** The limit on active tickets while REQ-FLOW-009 is not in force (REQ-PARAM-001). */
 const LIMIT = 1
@@ -167,6 +167,10 @@ interface Building {
   readonly release?: Release
 }
 
+/** The run's words where the method release the definition file names was not verified in this run (D89, D270). */
+const unverified = (release: Release): string =>
+  `The method release ${release.uri} was not verified in this run, so each session's packet says so and names none of its sections. ${MANAGER}`
+
 /** Where the method keeps its reader of one section of a verified basis, in a release as it is installed (ACTIVATION section 2, "Acquisition"; D269). */
 const READER = "plugins/spec/scripts/read_basis.py"
 
@@ -230,10 +234,12 @@ const build = (ws: Workspace, ticket: string, lane: "active" | "backlog", run: s
       ? end(built(stopped))
       : decide(hereOf(ws, ticket), (here) => decide(releaseOf(ws), (release) => {
         const state: RunState = { attempts: new Map(), began: now().millis, sessions: 0, failed: [] }
-        return repeat<RunState, Built, never, Services>(state, round({ ...b, ...(release === undefined ? {} : { release }) }, here), {
+        // Where the definition file names a release and the run's one verification of it did not hold, the run says so once, after its
+        // ending, and goes on as D89 gives it (D270).
+        return withSaid(release !== undefined && release.path === undefined ? [unverified(release)] : [], repeat<RunState, Built, never, Services>(state, round({ ...b, ...(release === undefined ? {} : { release }) }, here), {
           reached: (st) => minutesReached(ws, st) !== undefined,
           leave: (st) => built({ ending: "stopped", ticket, ...(st.vector === undefined ? {} : { vector: st.vector }), why: minutesReached(ws, st) ?? "" }, st.failed)
-        })
+        }))
       })))
   const inHold: Flow<Built, Fault> = lane === "backlog"
     ? decide(pull(ws, ticket, run), (refused): Flow<Built, Fault> => (refused !== undefined ? end(built({ ending: "refused", why: "branch", fault: refused })) : rounds))

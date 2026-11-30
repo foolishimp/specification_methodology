@@ -58,12 +58,15 @@ describe("ordinary Worker dispatch", () => {
     const bin = manager(basis, response)
     if (!mode.startsWith("real ")) ws.env.PATH = `${bin}:${ws.env.PATH}`
     await ws.ticket(S1_TICKET)
-    await ws.run("")
+    const ran = await ws.run("")
     const brief = agent.brief("induct-ticket.work") ?? ""
+    // The run says once, after its ending, where the release it names was not verified in this run, and goes on (D89, D270).
+    const unverified = `The method release ${basis.uri} was not verified in this run, so each session's packet says so and names none of its sections. The framework runs the program stdo first on your PATH`
     expect(part(brief, "- method release:")).toContain(basis.uri)
     // The frame line says whether the framework verified the release in this run (REQ-ALG-007 acceptance 25, REQ-ALG-007 acceptance 26, D267).
     if (mode === "real matching") {
       expect(part(brief, "- frame:")).toBe(verifiedFrame("induct-ticket"))
+      expect(ran.out).not.toContain(unverified)
       expect(part(brief, "- method release:")).toContain('installed at "/')
       expect(part(brief, "- method term")).toContain("triage")
       // The method's reader, called as the packet gives it, in the product's folder, returns each section the packet names, checked (REQ-ALG-007 acceptance 6, D269).
@@ -80,10 +83,12 @@ describe("ordinary Worker dispatch", () => {
       ])
     } else if (mode === "matching") {
       expect(part(brief, "- frame:")).toBe(verifiedFrame("induct-ticket"))
+      expect(ran.out).not.toContain(unverified)
       expect(part(brief, "- method release:")).toContain(`installed at "${report.path}"`)
       expect(part(brief, "- method term")).toContain("triage")
     } else {
       expect(part(brief, "- frame:")).toBe(unverifiedFrame("induct-ticket"))
+      expect(ran.out.split("\n").filter((l) => l.startsWith(unverified))).toHaveLength(1)
       expect(part(brief, "- frame:")).not.toContain("adopts")
       expect(part(brief, "- method release:")).toBe(`- method release: ${basis.uri}, manifest sha256 ${basis.manifest_sha256}.`)
       expect(brief).not.toContain(report.path)

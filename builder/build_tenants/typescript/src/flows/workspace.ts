@@ -397,6 +397,9 @@ export interface Workspace {
 /** The version of git the product needs, for every product: 2.38 or later, as `git --version` gives it (REQ-PARAM-001, D248). */
 export const GIT_NEEDED = "2.38"
 
+/** Which method manager the framework runs and in which store, and where the instructions say how to bind them: said where set-up could not install or verify the method release, or a run could not verify it (D270). */
+export const MANAGER = `The framework runs the program stdo first on your PATH, which uses the store STDO_STORE names, or else its own default store; the instructions, INSTRUCTIONS.md, say how to bind them, under "The method's manager".`
+
 /** Whether a version, as git gives it, is older than the one needed: at the first of the needed version's numbers it differs in, it is the smaller; a number not given counts as 0. */
 const olderThan = (found: string, needed: string): boolean => {
   const a = found.split(".").map(Number)

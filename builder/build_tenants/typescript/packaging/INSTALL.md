@@ -9,7 +9,10 @@ need, on your PATH:
 - git 2.38 or later, for every product;
 - `ps`, which reads the table of processes; on Debian and Ubuntu it comes
   with the package procps, which a clean machine may lack;
-- the method's release manager `stdo`;
+- the method's release manager `stdo`, as a program, bound to the store that
+  holds the product's method release, as `INSTRUCTIONS.md` says under "The
+  method's manager";
+- python3, which the method's reader of a section needs;
 - an LLM agent that runs from the command line, as `INSTRUCTIONS.md` says.
 
 Install it into a folder of your choice, from this folder:
