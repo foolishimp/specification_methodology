@@ -389,9 +389,13 @@ public remote that the transaction runs in.
    prepublication qualification record with status
    `qualified-for-declared-prepublication-claims`, a non-empty
    `qualified_files`, `native` `N`, `carrier` commit B and
-   `expected_remote_main` read fresh. `write_qualification.py` as it stands
-   writes only `identity-and-operation-checks-passed-not-qualified`, which
-   `ref_transaction.py prepare` refuses.
+   `expected_remote_main` read fresh. No tool here writes that record:
+   `write_qualification.py` writes only
+   `identity-and-operation-checks-passed-not-qualified`, with
+   `expected_remote_main` null and no `carrier` field, and
+   `ref_transaction.py prepare` refuses that status and reads `carrier`.
+   Who writes the passing record, and on what evidence, is the owner's
+   decision.
 3. **Owner's act, the shared repository.** Put the native cut tag into
    `<repo>`, where `prepare` verifies it: `git -C <repo> fetch --no-tags
    D/cut-only.git
