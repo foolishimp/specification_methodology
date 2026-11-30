@@ -23,7 +23,8 @@ are to `standards/` in the cut.
   owner allowed included (1 December 2026), none of the three frames used
   cold earned qualification. The cut ships stated as such: every frame
   stays "not qualified in this form", and the release note says so. The
-  exact-cut acceptance accepts the cut with this criterion not met.
+  exact-cut acceptance, if given, accepts the cut with this criterion
+  unmet.
   Evidence: `qualification/README.md`.
 - **Publication.** The owner's explicit publication decision names the
   digest of each record it rests on and authorises the atomic transaction

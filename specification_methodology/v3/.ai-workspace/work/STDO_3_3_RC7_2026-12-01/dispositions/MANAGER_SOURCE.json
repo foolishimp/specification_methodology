@@ -6,7 +6,7 @@
     "sha256_scope": "SHA-256 of `git ls-tree -r <commit>:specification_methodology/v2`, which lists every blob id"
   },
   "successor": {
-    "commit": "b79e3f3b87a3f9b5699074799d5e89cc1eb1bc2d",
+    "commit": "080f7113813580aac92e6cb83daedf223a71a485",
     "tree": "2eebf05da86af5330d1db6fa54aabda35fbfebcf",
     "sha256": "54163eb957508e502692a0aa8cacb1c1f4f6ab0e64d77e84f79dd2afbabc634d",
     "sha256_scope": "SHA-256 of `git ls-tree -r <commit>:specification_methodology/v2`, which lists every blob id"
@@ -15,7 +15,7 @@
   "successor_assets": [
     {
       "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre4/assets/stdo_toolchain-3.3.0rc7-py3-none-any.whl",
-      "sha256": "50631ddc996949e30007186bd5a9555473c660f91a1b55fd74575ee849b5c3d9"
+      "sha256": "20acf569bb956ed9a663e420733124a8684afe61e72389d731cc60c909472feb"
     },
     {
       "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre4/assets/stdo-manager-constraints-v3.3.0-rc.7-python313.txt",
@@ -23,7 +23,7 @@
     },
     {
       "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre4/assets/stdo-manager-runtime-v3.3.0-rc.7-macos-arm64-cp313.zip",
-      "sha256": "36613ecd1c35567ecc1d9f5ed581dd7572b94c70a85ca91f1e4736d828d0ee3c"
+      "sha256": "9c04c9c7de8c6e12988d95ed40a2156193499a0ad9050b7747f0586424fbbb78"
     }
   ],
   "difference": {
@@ -579,7 +579,7 @@
     },
     "runtime": {
       "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre4/records/manager/runtime.stdout",
-      "sha256": "044c97e799eef2922d0735b6d59ba8ce603cc40e03ddd46cdb7c869a1ea99d0f",
+      "sha256": "a989969c6eb77f42363016baca6e1afa649c1dd011442489d0a9129aa9b4fc6e",
       "third_party_wheels_conserved": 20
     },
     "manager_tests": {
@@ -588,11 +588,11 @@
     },
     "bootstrap_demonstration": {
       "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre4/records/bootstrap/COMMANDS.json",
-      "sha256": "d6b7e38825ffc223f7a763804c52fe1776f789518e88bdc7b83c916c5de10908"
+      "sha256": "7879b5c2c2cdf5fa4660416cdcf6f2a2026c06101cde573592ab46f26d5a98a1"
     },
     "verify_by_uri_demonstration": {
       "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre4/records/repairs/COMMANDS.json",
-      "sha256": "e8dfe4024c253a176202fd433c867e91cb1ac89fbc7e970cf2edfef42d3d695e"
+      "sha256": "fd5ae68f39ac1f7487750d37c0118ebd8ff8ccb517bbaf7d7b03bedcd6d82239"
     }
   }
 }

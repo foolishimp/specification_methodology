@@ -97,10 +97,10 @@ the conditions, is in `qualification/` (see its `README.md`).
 
 ## B9 repairs and the fourth pre-build
 
-Package B9 repaired what the rerun found in the payload, at `a0e797295`,
-and built the source privately again in `rc.7-pre4/`, which is not rc.7
-either. It is meant to become rc.7 unchanged if a review passes it. The
-earlier pre-builds and their qualification directories are unchanged. The
+Package B9 repaired what the rerun found in the payload, at `a0e797295`
+and `080f71138`, and built the source privately again in `rc.7-pre4/`,
+which is not rc.7 either. It is meant to become rc.7 unchanged if a
+review passes it. The earlier pre-builds and their qualification directories are unchanged. The
 repairs were made after the runs, and no cold actor has used them.
 
 - F2: the read-first Fit line of the README common parts now records the
@@ -123,7 +123,7 @@ repairs were made after the runs, and no cold actor has used them.
   common parts are 15,687 bytes. The 43,000 figure was the Executive's,
   not the owner's.
 - The release note follows: the limit, the Acquisition bullet, the
-  qualification sentences and the Size table (298,314 words in 79 files;
+  qualification sentence and the Size table (298,311 words in 79 files;
   `standards/` 277,981 in 67; frames 9,014 in 15). D21, D22, D30, D39 and
   D83 describe the new text. The claims and their values are unchanged;
   the numbers below are those derived on `rc.7-pre4`.
@@ -137,12 +137,12 @@ repairs were made after the runs, and no cold actor has used them.
   the shipped companions, where rc.6 proposed them removed for false
   reasons. D05, D07, D09 to D11, D20 and D36 to D38 describe the successor
   text as it now stands. D79 no longer names an unpublished manager.
-- `dispositions/MANAGER_SOURCE.json`: the manager source at `b79e3f3b8`
+- `dispositions/MANAGER_SOURCE.json`: the manager source at `080f71138`
   (its v2 tree is the same as at `6c30fa35b`) and the fourth pre-build's
   manager assets and records.
 - `PREDECESSOR_DISPOSITIONS.json`: derived on the fourth pre-build (92
   claims: 67 superseded, 9 conserved, 16 intentionally removed; SHA-256
-  `3a41baeac93d01a665e58a97547620ee8e2c39ce6a595ce4d8c4e55309e0a9ef`). The
+  `582155cc3e7d6dd66173725eb287a299370b5bfdfb95be96100d85054fed90e1`). The
   refusal without one judgment (D92) wrote nothing. The claim list is
   rc.6's 88 with the four B7b leaves.
 - `REF_PLAN.json`: the draft of the 13 refs, with the carrier, two-commit
