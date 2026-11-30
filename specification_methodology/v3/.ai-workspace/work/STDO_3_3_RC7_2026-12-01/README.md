@@ -1,11 +1,14 @@
-# STDO 3.3.0-rc.7 repair source: records before the cut
+# STDO 3.3.0-rc.7: the repair source and the private cut
 
 Ticket T-008, package B6, prepared the repair source for candidate
 3.3.0-rc.7 on the branch `release-prep/stdo-3.3` and built it privately in
-`/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/`.
-**Nothing here is the rc.7 cut.** No rc.7 tag exists in a shared
-repository, no source is frozen as rc.7 and no final record is written. The
-cut re-runs every check into this directory from its own frozen source.
+`/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/`;
+packages B7b to B9 built three more pre-builds. Package B11 repaired what
+review B10 found and cut rc.7 privately in
+`/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/` (`D`
+below); [The cut](#the-cut) has its identities and checks. Its tag exists
+only in `D/repo.git` and `D/cut-only.git`. Nothing is pushed, tagged in a
+shared repository, published or qualified.
 
 ## Repairs
 
@@ -130,37 +133,166 @@ runs, and no cold actor has used them.
   D83 describe the new text. The claims and their values are unchanged;
   the numbers below are those derived on `rc.7-pre4`.
 
-## Contents
+## B11 repairs
 
-- `derive_dispositions.py`: rc.6's, with the version in its first line.
-- `dispositions/JUDGMENTS.json`: rc.6's judgments with the version moved,
-  and these corrected. D68 (the 3.1.0 Product archive), D69 (Purpose
-  Context), D70 (STDO Skills) and D74 (dependency edges) are superseded by
-  the shipped companions, where rc.6 proposed them removed for false
-  reasons. D05, D07, D09 to D11, D20 and D36 to D38 describe the successor
-  text as it now stands. D79 no longer names an unpublished manager.
-- `dispositions/MANAGER_SOURCE.json`: the manager source at `080f71138`
-  (its v2 tree is the same as at `6c30fa35b`) and the fourth pre-build's
-  manager assets and records.
-- `PREDECESSOR_DISPOSITIONS.json`: derived on the fourth pre-build (92
-  claims: 67 superseded, 9 conserved, 16 intentionally removed; SHA-256
-  `582155cc3e7d6dd66173725eb287a299370b5bfdfb95be96100d85054fed90e1`). The
-  refusal without one judgment (D92) wrote nothing. The claim list is
-  rc.6's 88 with the four B7b leaves.
-- `REF_PLAN.json`: the draft of the 13 refs, with the carrier, two-commit
-  and release-branch questions answered from RELEASE §2, §7 and the
-  3.1.0-rc.3 transaction.
-- `write_qualification.py`: rc.6's, with the limits stated under P4 and no
-  `COMPANIONS.json`.
-- `run.py`: rc.6's command runner.
-- `qualification/`: the evidence of the two frame qualification rounds.
-- `OPEN_FOR_OWNER.md`.
+Review B10 (verdict No) found two payload defects and two records defects of
+severity 2, and three of severity 3. Package B11 repaired them at
+`faf7decd4` (payload) and `3cc0cd56d` and `0ad30a633` (records), then
+merged the fetched public `origin/main` and cut rc.7.
 
-Unlike rc.6's directory, this one holds no `ASSETS.json`, `INSTALLS.json`,
-prepublication qualification record, cohort draft or command records of
-the build. Those belong
-to the cut and are written here from its own frozen source. The pre-build's
-equivalents are in `rc.7-pre/` to `rc.7-pre4/`.
+- `ticket-build`'s Result says "the durable result and evidence surface the
+  admitted contract names", the owner's words in ACTIVATION §1 Admission.
+  The page grows by 29 bytes, to 8,427; ticket-build adopts alone in 43,360
+  of 44,000 bytes, and holding candidate-evaluate, adopting ticket-build
+  adds 23,536. No other frame figure moves.
+- The release note's Evidence boundaries say that the cold runs used earlier
+  private builds of the three frames, that the frames were repaired after
+  them and no cold actor has used the repaired text, and that no frame is
+  qualified.
+- GLOSSARY §17 gains a row for "adoption" as a contribution adopted into a
+  realised subject, owned by EVALUATION §3. The `stdo-work` skill's Return
+  names the candidate's authors, adopted contributions included. The
+  release note states both.
+- Getting Started, New Project, and the documentation page say that the
+  cohort record binds each companion archive by bytes and digest, and name
+  only Purpose Context's public manifest. STDO Skills ships no public
+  manifest: its source has `stdo_skills.json`, and its packaging procedure
+  (`stdo_skills/scripts/package.py`) writes an `INVENTORY.json` into the
+  package it makes; neither guide now names a Skills file.
+- The Size table: 298,401 words in 79 files; `standards/` 278,006 in 67;
+  frames 9,018 in 15.
+- The `stdo-work` Return is a new leaf, D18, so every later claim moves by
+  one: 93 claims, 68 superseded, 9 conserved, 16 intentionally removed. D22
+  (Evidence boundaries), D28 (GLOSSARY §17), D10 (New Project) and D39 (the
+  documentation page) describe the repaired text. B10's "D21" is D22 here.
+- The records: merge the fetched `origin/main`, never local `main`; the
+  fourth pre-build's identities do not carry to rc.7; `OPEN_FOR_OWNER.md`
+  adds the carrier answer and done-when 1.8 items 2 and 8.
+
+## The cut
+
+The work branch merged the fetched `origin/main` (`42ccfa230`) at
+`1c73cbb60`. No path had changed on both sides since the shared base
+`225284646`, and none of the 316 public-side paths lies under the payload,
+the manager, the rc.7 tools or the companions. Local `main` is not merged.
+The step scripts are `D/scripts/s0-setup.sh` to `s15-compare.sh`; each
+command is recorded here by `run.py`, one `COMMANDS.json` per group.
+
+- frozen source `0ad30a63351c6ba8aa2e13e74f447b2734931eb2`, tree of
+  `specification_methodology/v3/build_tenants/common`
+  `d37942bc9918bb74a0a50310624ce4d770cef681`, 97 members; freeze inventory
+  `method/NATIVE_READY_INVENTORY.json`, SHA-256
+  `3c59f2e23ac88f936a707c6eb5620ee5cac317fc85c6e3e8f558fc74b31a0405`
+- native commit `6a81893c4b271b90d4242634ea38a77f6d0823f7`, tree
+  `54c24eeb7743cf42721cef05db0769f68dd00a66`, parent `b2e21ad0a`
+  (native 3.1.0-rc.3); annotated tag `specification_methodology/v3.3.0-rc.7`,
+  object `ac6247ced10284809a3707a95ee4084ab3684023`, only in `D/repo.git`
+  and `D/cut-only.git`
+- installed manifest SHA-256
+  `dd07f9fc03c3ad5cd512df51040cd2fcb0b0f4adb645db1ac1fbce5fab86a1d9`;
+  `D/store1` and `D/store2` both verify valid against it
+- manager `stdo 3.3.0rc7`: wheel
+  `45fa3ab9f15e3c456a42347503856189ab36c3ec561d8f7568680618c8ee1810`
+  (63,138 bytes), runtime
+  `fa49243d4addbe0e2adae4e1c4777cbfb18b29d157844acb9f9afef0a7e2cf2d`
+  (3,001,861 bytes), constraints
+  `2051b5374e86548a1e85d3cee1c58d43c1c223c7071551ea3e65fa068cd49255`,
+  byte-equal to 3.1.0's. The wheel's 19 members are byte-equal to the
+  fourth pre-build's; the runtime differs from it only in that wheel,
+  `WHEELS.json` and the requirements file.
+- `PREDECESSOR_DISPOSITIONS.json`, SHA-256
+  `c8cab1ab2d2b8cb4f36db84bbfa5140e03887a3963aaea984fa2165aeef072b5`: 93
+  claims, 68 superseded, 9 conserved, 16 intentionally removed, each
+  proposed by the build and awaiting the owner's acceptance.
+- `PREPUBLICATION_QUALIFICATION.json`, written by `write_qualification.py`,
+  SHA-256 `d8c0b742de2e3220452725e04b346f4bd58c8446c6d9e8955145b97f8cb9f011`:
+  status `identity-and-operation-checks-passed-not-qualified`, 103 commands
+  of ten groups (101 passed, 2 refused as intended), an empty
+  `qualified_files`. `PREPUBLICATION.md` states its scope.
+- `ASSETS.json`, `INSTALLS.json`, `REF_PLAN.json` (the draft with this cut's
+  identities and the carrier answered), `dispositions/MANAGER_SOURCE.json`,
+  written by `D/scripts/s14-records.py` and `s10a-manager-source.py`;
+  `EXPECTED_ASSETS.json`, derived by `expected_assets.py draft` (four
+  bound, three pending); `COHORT_DRAFT.json` (3 Products, both companions
+  pending, 4 assets bound, 93 dispositions, 3 dependency edges), whose asset
+  rows equal `EXPECTED_ASSETS.json`'s.
+
+### Equal to what was reviewed, except the repair
+
+`compare/`: of the 97 member digests in the installed manifest, 89 equal the
+fourth pre-build's and 8 differ, the same 8 as a byte comparison of the two
+exported trees. Each is a member the B11 repair changed:
+`standards/frames/FRAME_INPUTS.json` (the ticket-build result text and the
+recorded digests and sizes), `standards/frames/ticket-build.md` (its
+Result), `standards/README.md` (ticket-build's adopt-alone figures in the
+frame index), `release/release-note.md` (Evidence boundaries, the GLOSSARY
+and `stdo-work` bullets, the Size table), `standards/GLOSSARY.md` (the §17
+row), `plugins/spec/skills/stdo-work/SKILL.md` (Return),
+`plugins/spec/references/GETTING_STARTED.md` and
+`standards/documentation/index.html` (the companion manifest sentence).
+
+### Groups
+
+Every group of the fourth pre-build ran again here with the same command
+names and exits, except as stated.
+
+- `method`: freeze (97 members); package check valid with the 7 advisory
+  signals of rc.6 (Getting Started's at line 864); 127 frame tests; frame
+  check over 15 declarations; link check over 80 files and 4,717 relative
+  links; 26 cohort-tool tests.
+- `native-commands` (14, one more than the pre-build: the copy of the cut
+  records into `native/`), `manager` (10), `install-1` (12, with 127 frame
+  tests, the frame check and the link check on the installed tree),
+  `install-2` (9).
+- `manager-tests`: 47, 7 and 8 tests pass. `manager-suite`, kept out of the
+  qualification record as rc.6 did: 221 tests, 2 fail,
+  `test_calculus_basis_is_exact_jcs_acyclic_and_cross_carrier` and
+  `test_basis_requires_exact_jcs_uris_digests_and_manifest_membership`;
+  both need v2.4.3-rc.3 in the default store under the replaced `HOME`,
+  which this build does not touch.
+- `cases` (6), `bootstrap` (28), `measures` (9): the one refusal is the
+  intended wrong-digest refusal; the three bootstrap comparisons are
+  byte-equal to the fourth pre-build's; the words are those of the Size
+  table, and the words and bytes per frame differ from the fourth
+  pre-build's only for ticket-build (865 to 869 words, 8,398 to 8,427
+  bytes).
+- `repairs` (15): verify by cut and by URI give the same report, a wrong
+  digest exits 1, a member URI is refused, Getting Started's `status`
+  command runs as written, the reader returns the three REFERENCE_FRAME
+  sections with fenced headings whole, and the reader's call as
+  Acquisition writes it returns Acquisition (3,846 bytes, its digest equal
+  to the one `FRAME_INPUTS.json` records) on the valid basis and refuses
+  the failed one.
+- `dispositions`: the derivation, and the refusal without D93, which
+  writes nothing. The pre-builds' rows of this group were removed first;
+  git keeps them.
+- `tools`: 26, 4, 5 and 2 tests pass; `expected-assets-draft`.
+- `cohort`: the first `cohort-draft` refused `REF_PLAN.json`, whose kind is
+  the draft's; the tool takes a plan of kind
+  `stdo.atomic-ref-transaction/1`, which only `ref_transaction.py prepare`
+  writes, after commit B. The second ran, as the pre-builds did, on a
+  stand-in plan with this cut's identities (`D/cohort-draft/PLAN.json`,
+  `D/scripts/s13b-cohort-standin.sh`), and on this cut's own installs and
+  qualification record.
+- `compare`: the comparison above, and the index sources below.
+
+Not run: rc.6's `index` and `final-mode` groups (package B8 and the
+publication route); the 2 suite tests that need v2.4.3-rc.3 in the default
+store; any network command.
+
+### Index sources against rc.6
+
+`compare/index-sources-against-rc6.stdout` reads the two Purpose Context
+indexes bound to 3.3.0-rc.6 (`stdo-3.3.0-rc.6-sdlc-workflow-v1`,
+`stdo-3.3.0-rc.6-python-pure-refactor-v2`) against this cut. Of their source
+members only `standards/ACTIVATION.md` and `standards/EVALUATION.md`
+differ. Spans whose content differs: in sdlc-workflow, W14 (EVALUATION
+190-261), W29 and W40 (ACTIVATION 1701-1789), W37 and W38 (ACTIVATION
+693-953) and W39 (ACTIVATION 1770-1789); in python-pure-refactor, E03
+(EVALUATION 190-260) and C10 (ACTIVATION 693-780). Every other span of
+those two members keeps its bytes and moves, by 27 lines in ACTIVATION
+and by 2 in EVALUATION (the file lists each).
+None of the B11 members is a source of either index.
 
 ## Pre-build checks
 
@@ -214,26 +346,62 @@ Not run:
 - The 2 suite tests that need v2.4.3-rc.3 in the default store.
 - rc.6's control that ran those 2 tests at the rc.5 head.
 
-## Steps left for the cut
+## Steps left to publication
 
-1. Review B10 checks every change since review B5 on the fourth
-   pre-build. No frame qualification is written: all 15 frames keep "not
-   qualified in this form".
-2. Merge the fetched `origin/main` (`42ccfa230`), never local `main`,
-   into the branch. The carrier must descend from the remote `main`.
-3. Freeze and check the source, then construct the native cut, the manager
-   and the two installs. Run every group above into this directory.
-   Record the whole manager suite in its own group, `manager-suite`, as
-   rc.6 did. `write_qualification.py` admits no failure inside
-   `manager-tests`, and the pre-build recorded the suite there.
-4. Re-derive the dispositions. The judgments of the frames'
-   prior-qualification claims, which cite "not qualified in this form",
-   stay true.
-5. Package B8 derives the companions' release indexes on the installed
-   cut, commits them as commit B, and packages the two archives.
-6. Run `expected_assets.py draft` and `write_qualification.py`. The
-   publication route needs the status
-   `qualified-for-declared-prepublication-claims`.
-7. Run `ref_transaction.py prepare` and `check`. Run `cohort_record.py
-   final --repository` and `expected_assets.py final`.
-8. Then the owner's items, the atomic publish and `public_readback.py`.
+Done for the cut: review B10, the merge of the fetched `origin/main`, the
+freeze, the native cut, the manager, the two installs, every group above,
+the dispositions, `expected_assets.py draft` and `write_qualification.py`.
+What remains, in order. `T` is `releases/3.3.0-rc.7/tools`, `W` this
+directory, `D` the cut's directory, `M` the manifest digest `dd07f9fc…a1d9`,
+`N` the native commit `6a81893c…23f7`; `<repo>` is the repository with the
+public remote that the transaction runs in.
+
+1. **Companions (package B8).** Derive Purpose Context's release indexes on
+   the installed cut (`D/store1/releases/v3.3.0-rc.7`, manifest `M`) and
+   commit them, with the companions' source changes, as commit B on
+   `release-prep/stdo-3.3`. Package `stdo-purpose-context-v3.3.0-rc.7.zip`
+   (archive root `purpose_context/`) by Purpose Context's procedure and
+   `stdo-skills-v3.3.0-rc.7.zip` (archive root `stdo_skills/`) from
+   `python3 -I -B stdo_skills/scripts/package.py --out <fresh>/stdo_skills
+   --version 3.3.0-rc.7 --method-root D/store1/releases/v3.3.0-rc.7
+   --method-manifest-sha256 M --purpose-context <extracted purpose_context>`,
+   both into `D/assets/`. Then rerun `python3 -I -B T/expected_assets.py
+   draft --root <work tree> --assets D/assets --out W/EXPECTED_ASSETS.json`
+   and the cohort draft (`D/scripts/s13b-cohort-standin.sh`): both
+   archives bound, the cohort record pending.
+2. **Owner and assessor.** The independent exact-cut review; the owner's
+   acceptance of the 93 dispositions by the digest `c8cab1ab…72b5`; and a
+   prepublication qualification record with status
+   `qualified-for-declared-prepublication-claims`, a non-empty
+   `qualified_files`, `native` `N`, `carrier` commit B and
+   `expected_remote_main` read fresh. `write_qualification.py` as it stands
+   writes only `identity-and-operation-checks-passed-not-qualified`, which
+   `ref_transaction.py prepare` refuses.
+3. **Owner's act, the shared repository.** Put the native cut tag into
+   `<repo>`, where `prepare` verifies it: `git -C <repo> fetch --no-tags
+   D/cut-only.git
+   refs/tags/specification_methodology/v3.3.0-rc.7:refs/tags/specification_methodology/v3.3.0-rc.7`
+   (object `ac6247ce…4023`). Carry commit B to `<repo>`.
+4. **Network, under the owner's grant.** `python3 -I -B
+   T/ref_transaction.py prepare --root <repo> --plan W/REF_TRANSACTION.json
+   --carrier <commit B> --native N --qualification <the qualified record>
+   --result W/ref-prepare.json`, then `check` with the same `--root`,
+   `--plan` and `--result W/ref-check.json`. Both read `git ls-remote
+   origin`.
+5. **Owner's publication decision**, naming the digest of each record it
+   rests on. Then `python3 -I -B T/cohort_record.py final --root <work
+   tree> --native W/native/NATIVE.json --assets D/assets --installs
+   W/INSTALLS.json --dispositions W/PREDECESSOR_DISPOSITIONS.json
+   --qualification <the qualified record> --plan W/REF_TRANSACTION.json
+   --repository <repo> --expected-remote <remote refs fetched before the
+   push> --decision <the decision> --out
+   D/assets/cohort-release-v3.3.0-rc.7.json`, and `python3 -I -B
+   T/expected_assets.py final --root <work tree> --assets D/assets --out
+   W/EXPECTED_ASSETS.json`.
+6. **Owner's act, network.** `python3 -I -B T/ref_transaction.py publish
+   --root <repo> --plan W/REF_TRANSACTION.json --result W/ref-publish.json`
+   (the 13 refs in one atomic push with a lease per ref); then the GitHub
+   release at the fixed tag with the seven assets.
+7. **Network.** `python3 -I -B T/public_readback.py --release-id <id>
+   --expected W/EXPECTED_ASSETS.json --out W/readback`.
+8. **Owner.** The exact-cut acceptance (`OPEN_FOR_OWNER.md`).

@@ -1,15 +1,15 @@
 {
   "kind": "stdo.atomic-ref-transaction-draft/1",
   "version": "3.3.0-rc.7",
-  "standing": "draft ref plan of the rc.7 repair source and its pre-build; not a publication authority. releases/3.3.0-rc.7/tools/ref_transaction.py prepare writes the operative plan, with every object, after commit B and the qualification.",
+  "standing": "draft ref plan of the private cut of 3.3.0-rc.7; not a publication authority. releases/3.3.0-rc.7/tools/ref_transaction.py prepare writes the operative plan, with every object, after commit B and the qualification.",
   "products": [
     {
       "namespace": "specification_methodology",
       "root": "specification_methodology/v3",
       "definition_id": "urn:stdo:product-definition:stdo-3",
       "commit_role": "native-A",
-      "commit": "3cbe3dec44e96de865706f37a0eea498792050c0",
-      "commit_standing": "native commit of the pre-build; the cut makes its own"
+      "commit": "6a81893c4b271b90d4242634ea38a77f6d0823f7",
+      "commit_standing": "native commit of the private cut"
     },
     {
       "namespace": "purpose_context",
@@ -41,16 +41,17 @@
       "destination": "refs/tags/specification_methodology/v3.3.0-rc.7",
       "kind": "cut",
       "commit_role": "native-A",
-      "commit": "3cbe3dec44e96de865706f37a0eea498792050c0",
-      "object": "76ecd090a059e6e60b12f3ff912260ca67420888",
+      "commit": "6a81893c4b271b90d4242634ea38a77f6d0823f7",
+      "object": "ac6247ced10284809a3707a95ee4084ab3684023",
       "immutable": true,
-      "expected_remote": ""
+      "expected_remote": "",
+      "local_object_location": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/cut-only.git"
     },
     {
       "destination": "refs/tags/specification_methodology/v3.3.0",
       "kind": "selector",
       "commit_role": "native-A",
-      "commit": "3cbe3dec44e96de865706f37a0eea498792050c0",
+      "commit": "6a81893c4b271b90d4242634ea38a77f6d0823f7",
       "object": null,
       "immutable": false,
       "expected_remote": ""
@@ -59,7 +60,7 @@
       "destination": "refs/heads/rc/specification_methodology/3.3.0",
       "kind": "rc",
       "commit_role": "native-A",
-      "commit": "3cbe3dec44e96de865706f37a0eea498792050c0",
+      "commit": "6a81893c4b271b90d4242634ea38a77f6d0823f7",
       "object": null,
       "immutable": false,
       "expected_remote": ""
@@ -68,7 +69,7 @@
       "destination": "refs/heads/release/specification_methodology/3.3.0",
       "kind": "release",
       "commit_role": "native-A",
-      "commit": "3cbe3dec44e96de865706f37a0eea498792050c0",
+      "commit": "6a81893c4b271b90d4242634ea38a77f6d0823f7",
       "object": null,
       "immutable": false,
       "expected_remote": ""
@@ -161,7 +162,7 @@
       "id": "carrier",
       "answer": "The transaction carries refs/heads/main to commit B, which must descend from the remote main it leases.",
       "basis": "RELEASE section 7 step 7 and the 3.1.0-rc.3 transaction (25 refs, main to its source carrier); releases/3.3.0-rc.7/RELEASE.md, Construction of the cohort.",
-      "consequence": "The branch head does not descend from the last fetched origin/main 42ccfa23089e820e12b7126814fb76f3c3d11600: main has 8 commits the branch lacks. Merge main into the branch before commit B; prepare refuses otherwise."
+      "consequence": "The freeze 0ad30a63351c6ba8aa2e13e74f447b2734931eb2 descends from the last fetched origin/main 42ccfa23089e820e12b7126814fb76f3c3d11600: the work branch merged that fetched origin/main, never local main, at 1c73cbb60, and lacks none of its commits. Commit B, made on this branch, descends from it; prepare re-reads the remote main and refuses a carrier that does not descend from it."
     },
     {
       "id": "two-commit",

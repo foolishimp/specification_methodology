@@ -1,0 +1,274 @@
+[
+  {
+    "name": "verify-cut",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/bin/stdo-private",
+      "verify",
+      "v3.3.0-rc.7",
+      "--manifest-sha256",
+      "dd07f9fc03c3ad5cd512df51040cd2fcb0b0f4adb645db1ac1fbce5fab86a1d9"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7",
+    "exit": 0
+  },
+  {
+    "name": "verify-uri",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/bin/stdo-private",
+      "verify",
+      "stdo://releases/v3.3.0-rc.7/",
+      "--manifest-sha256",
+      "dd07f9fc03c3ad5cd512df51040cd2fcb0b0f4adb645db1ac1fbce5fab86a1d9"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7",
+    "exit": 0
+  },
+  {
+    "name": "verify-uri-wrong-digest",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/bin/stdo-private",
+      "verify",
+      "stdo://releases/v3.3.0-rc.7/",
+      "--manifest-sha256",
+      "0000000000000000000000000000000000000000000000000000000000000000"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7",
+    "exit": 1
+  },
+  {
+    "name": "verify-uri-member-refused",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/bin/stdo-private",
+      "verify",
+      "stdo://releases/v3.3.0-rc.7/standards/README.md"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7",
+    "exit": 2
+  },
+  {
+    "name": "verify-same-report",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "-c",
+      "import json,sys; a=json.load(open(sys.argv[1])); b=json.load(open(sys.argv[2])); print('same report' if a==b else 'reports differ'); sys.exit(a!=b)",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC7_2026-12-01/repairs/verify-cut.stdout",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC7_2026-12-01/repairs/verify-uri.stdout"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7",
+    "exit": 0
+  },
+  {
+    "name": "getting-started-status",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "stdo() { /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/bin/stdo-private \"$@\"; }; STDO_DEFINITION='/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/cases/basis/stdo_default.json'; stdo status --definition \"$STDO_DEFINITION\" --verify"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/cases",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "reader-minimal-evaluation-result",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/store1/releases/v3.3.0-rc.7/plugins/spec/scripts/read_basis.py",
+      "read",
+      "--stdo",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/install-1/manager/bin/stdo",
+      "--store",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/store1",
+      "--definition",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/cases/basis/stdo_default.json",
+      "--member",
+      "standards/REFERENCE_FRAME.md",
+      "--heading",
+      "Minimal evaluation result"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/cases",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "reader-minimal-frame-declaration",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/store1/releases/v3.3.0-rc.7/plugins/spec/scripts/read_basis.py",
+      "read",
+      "--stdo",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/install-1/manager/bin/stdo",
+      "--store",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/store1",
+      "--definition",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/cases/basis/stdo_default.json",
+      "--member",
+      "standards/REFERENCE_FRAME.md",
+      "--heading",
+      "Minimal frame declaration"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/cases",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "reader-activation-packet",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/store1/releases/v3.3.0-rc.7/plugins/spec/scripts/read_basis.py",
+      "read",
+      "--stdo",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/install-1/manager/bin/stdo",
+      "--store",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/store1",
+      "--definition",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/cases/basis/stdo_default.json",
+      "--member",
+      "standards/REFERENCE_FRAME.md",
+      "--heading",
+      "11. The activation packet"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/cases",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "acquisition-root",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/bin/stdo-private",
+      "status",
+      "--definition",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/cases/basis/stdo_default.json",
+      "--verify"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/cases",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "acquisition-call-valid",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "python3 -B plugins/spec/scripts/read_basis.py read --stdo /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/install-1/manager/bin/stdo --store /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/store1 --definition /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/cases/basis/stdo_default.json --member standards/ACTIVATION.md --heading 'Acquisition'"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/store1/releases/v3.3.0-rc.7",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "acquisition-call-numbered",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "python3 -B plugins/spec/scripts/read_basis.py read --stdo /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/install-1/manager/bin/stdo --store /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/store1 --definition /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/cases/basis/stdo_default.json --member standards/ACTIVATION.md --heading '2. Context construction under an envelope'"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/store1/releases/v3.3.0-rc.7",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "acquisition-call-list-headings",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "python3 -B plugins/spec/scripts/read_basis.py read --stdo /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/install-1/manager/bin/stdo --store /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/store1 --definition /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/cases/basis/stdo_default.json --member standards/ACTIVATION.md --list-headings"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/store1/releases/v3.3.0-rc.7",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "acquisition-call-failed-basis",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "python3 -B plugins/spec/scripts/read_basis.py read --stdo /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/install-1/manager/bin/stdo --store /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/store1 --definition /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/cases/basis-wrong-digest/stdo_default.json --member standards/ACTIVATION.md --heading 'Acquisition'"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/store1/releases/v3.3.0-rc.7",
+    "exit": 1,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "acquisition-verify-after",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/bin/stdo-private",
+      "verify",
+      "v3.3.0-rc.7",
+      "--manifest-sha256",
+      "dd07f9fc03c3ad5cd512df51040cd2fcb0b0f4adb645db1ac1fbce5fab86a1d9"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7",
+    "exit": 0
+  }
+]
