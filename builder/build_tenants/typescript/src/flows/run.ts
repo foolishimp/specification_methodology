@@ -167,11 +167,21 @@ interface Building {
   readonly release?: Release
 }
 
-/** The method release the definition file selects, with where its manager keeps it, where it says (D89). Where it cannot say, the release is named by its identity alone. */
+/** Where the method keeps its reader of one section of a verified basis, in a release as it is installed (ACTIVATION section 2, "Acquisition"; D269). */
+const READER = "plugins/spec/scripts/read_basis.py"
+
+/**
+ * The method release the definition file selects, with where its manager keeps it, where it says (D89), and there, where a file is at the
+ * reader's place in it, where its reader is (D269). Where it cannot say, the release is named by its identity alone. No version is read.
+ */
 const releaseOf = (ws: Workspace): Flow<Release | undefined> => {
   const release = ws.release
   if (release === undefined) return end(undefined)
-  return using(Files, (files) => decide(files.methodAt(release.uri, release.manifest, ws.root), (path) => end(path === undefined ? release : { ...release, path })))
+  return using(Files, (files) =>
+    decide(files.methodAt(release.uri, release.manifest, ws.root), (path): Flow<Release> =>
+      path === undefined
+        ? end(release)
+        : decide(files.exists(`${path}/${READER}`), (there) => end({ ...release, path, ...(there ? { reader: `${path}/${READER}` } : {}) }))))
 }
 
 /**

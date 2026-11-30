@@ -4,6 +4,7 @@
  * @uses C14
  * @is REQ-ALG-007 REQ-FLOW-001
  */
+import { spawnSync } from "node:child_process"
 import { chmodSync, cpSync, readFileSync, symlinkSync } from "node:fs"
 import { join } from "node:path"
 import { afterAll, describe, expect, it } from "vitest"
@@ -65,6 +66,18 @@ describe("ordinary Worker dispatch", () => {
       expect(part(brief, "- frame:")).toBe(verifiedFrame("induct-ticket"))
       expect(part(brief, "- method release:")).toContain('installed at "/')
       expect(part(brief, "- method term")).toContain("triage")
+      // The method's reader, called as the packet gives it, in the product's folder, returns each section the packet names, checked (REQ-ALG-007 acceptance 6, D269).
+      const call = /: (python3 -B "[^"]+" read .+)$/.exec(part(brief, "- method release:"))?.[1] ?? "no call"
+      const read = [...brief.matchAll(/^- method term \S+: section "([^"]+)" of (\S+) in the method release\.$/gm)].map(([, section = "", file = ""]) => {
+        const r = spawnSync("sh", ["-c", call.replace("<file>", file).replace("<section>", section)], { cwd: ws.root, env: ws.env, encoding: "utf8" })
+        const reply = JSON.parse(r.stdout || "{}") as { status?: string; sections?: readonly { heading: string; text: string }[] }
+        return [reply.status, reply.sections?.map((s) => [s.heading, s.text.split("\n")[0]])]
+      })
+      expect(read, call).toEqual([
+        ["checked", [["Types", "### Types"]]],
+        ["checked", [["Change classes", "### Change classes"]]],
+        ["checked", [["Universal intake triage", "### Universal intake triage"]]]
+      ])
     } else if (mode === "matching") {
       expect(part(brief, "- frame:")).toBe(verifiedFrame("induct-ticket"))
       expect(part(brief, "- method release:")).toContain(`installed at "${report.path}"`)

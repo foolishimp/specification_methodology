@@ -184,10 +184,10 @@ describe(`S1 Set up and build the smallest product, on ${on}`, () => {
         // On the release the framework verified in the run, every frame is the graph's, adopted on it (REQ-ALG-007 acceptance 26, D267).
         expect(said, b).toContain(`- frame: ${frame?.name ?? ""}, revision ${frame?.revision ?? 0}, declared in the graph for this session; this packet activates it as the frame this session adopts, on the method release below, which the framework verified in this run.`)
         expect(said, b).toContain(`- definition: ${definition}`)
-        // Only a frame that names terms of the method gives where the release is, and admits those sections alone (D103, D104).
+        // Only a frame that names terms of the method gives where the release is, and the call of the method's reader that gives each of those sections, and admits those sections alone (D103, D104, D269).
         const named = (frame?.method ?? []).length > 0
         expect(said, b).toContain(named
-          ? `- method release: ${RELEASE.uri}, manifest sha256 ${RELEASE.manifest}, installed at "${release}"`
+          ? `- method release: ${RELEASE.uri}, manifest sha256 ${RELEASE.manifest}, installed at "${release}"; the method's reader gives each section named below and no more of its file, called from this folder with <file> and <section> as that section's line gives them: python3 -B "${release}/plugins/spec/scripts/read_basis.py" read --stdo stdo --definition ${definition} --member <file> --heading '<section>'`
           : `- method release: ${RELEASE.uri}, manifest sha256 ${RELEASE.manifest}.`)
         const starts = (prefix: string): readonly string[] => said.filter((l) => l.startsWith(prefix))
         expect(starts("- ticket: "), b).toHaveLength(1)

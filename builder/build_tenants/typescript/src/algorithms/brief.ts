@@ -27,7 +27,9 @@
  * the confirmed term there (REQ-METHOD-006, REQ-ALG-007).
  *
  * Of the method, a packet admits only the sections its frame names, and gives
- * where the release is installed only then (D103, D104). Its frame line says
+ * where the release is installed only then (D103, D104), with how to read
+ * exactly those sections: the call of the method's reader where the release
+ * holds it, and otherwise where a section ends (D269). Its frame line says
  * that the graph declares the frame and whether the packet activates it as the
  * frame the session adopts, on the release the framework verified in the run;
  * it declares no capability envelope, and an evaluating packet maps its
@@ -78,6 +80,8 @@ export interface Release {
   readonly uri: string
   readonly manifest: string
   readonly path?: string
+  /** Where that verified release holds the method's reader of one section, given only where a file is at the reader's place in it (D269). */
+  readonly reader?: string
 }
 
 /** What a packet is bound to beside the graph and the workspace: the framework's places, the method release and the limits the settings set on a run. */
@@ -473,13 +477,18 @@ export function lines(b: Brief): readonly string[] {
   // and the release is not verified, the frame line says so, and the basis points to no section of it (D100, D267).
   const terms = b.frame?.method ?? []
   const sections = release?.path === undefined ? [] : terms
+  // Where it names sections, the line that gives the verified release says how to read exactly them: by the method's reader where the
+  // release holds it, called from the session's folder, and otherwise where a section ends (D269).
+  const reads = release?.reader === undefined
+    ? "; each section named below runs from its heading to the next heading of its own level or a higher one, or to the end of its file, and a line inside a fenced code block is no heading."
+    : `; the method's reader gives each section named below and no more of its file, called from this folder with <file> and <section> as that section's line gives them: python3 -B "${release.reader}" read --stdo stdo --definition ${places.definition} --member <file> --heading '<section>'`
   const basis = [
     `- definition: ${places.definition}`,
     release === undefined
       ? "- method release: none named in the definition file."
       : terms.length === 0 || release.path === undefined
       ? `- method release: ${release.uri}, manifest sha256 ${release.manifest}.`
-      : `- method release: ${release.uri}, manifest sha256 ${release.manifest}, installed at "${release.path}"`,
+      : `- method release: ${release.uri}, manifest sha256 ${release.manifest}, installed at "${release.path}"${reads}`,
     ...sections.map((m) => `- method term ${m.term}: section "${m.section}" of ${m.file} in the method release.`)
   ]
   const results = b.result.map((r) => `- result: ${r}`)
