@@ -1,12 +1,12 @@
 # Selected method target and construction basis
 
 Purpose Context's Product Definition continues to select installed STDO 3.0.4
-as its construction basis. The owner-approved release target is exact native
-3.1.0-rc.3. The actual annotated cut and installed manifest are required before
+as its construction basis. The release target is exact native
+3.3.0-rc.7. The actual annotated cut and installed manifest are required before
 its release-target indexes are generated. A version label cannot select bytes.
 
-The release contains separate `stdo-3.1.0-rc.3-python-pure-refactor-v2` and
-`stdo-3.1.0-rc.3-sdlc-workflow-v1` entries. Read their exact method URI/digest,
+The release contains separate `stdo-3.3.0-rc.7-python-pure-refactor-v2` and
+`stdo-3.3.0-rc.7-sdlc-workflow-v1` entries. Read their exact method URI/digest,
 source membership/order, purpose and family from the pinned catalog. The native
 method is installed and verified by its manager; the catalog independently
 checks the actual manifest and selected source bytes at binding and reuse.
@@ -26,7 +26,7 @@ and all old index assets, and records source/rule impact. Cited sections that
 change require source re-entry. The explicit release authoring record accounts
 for released-source wording and the TICKETS carrier/context application; it
 cannot supply an independent semantic verdict. The [current authoring selection](../../../authoring/README.md)
-also declares RC2's source-grounded W35 acceptance-selector repair, with its
+also declares the source-grounded W35 acceptance-selector repair, with its
 preimage checked before application. Historical recipes and indexes remain exact.
 
 Generate the two entries only after native commit/tag A and its verified local
@@ -46,7 +46,7 @@ judgments are separately supplied under the governing assessment contract.
 
 The historical 3.0.4 and 3.0.5 coverage records retain their original judgments.
 The corrected development SDLC delivery retained unknown semantic standing.
-Neither establishes the standing of a 3.1 query. New assessment and actual-use
+Neither establishes the standing of a 3.3 query. New assessment and actual-use
 records stay outside the public manifest to avoid circular identity. Independent
 review derives expectations from source before candidate exposure.
 

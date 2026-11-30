@@ -1,0 +1,711 @@
+{
+  "authoring_disposition": "Preserve released-source W01 and RC2 W35 acceptance selection. RC3 source-ground amendments are explicit below.",
+  "declared_rule_amendments": [
+    {
+      "disposition": "Superseded selector: include product_acceptance because EVALUATION section 5 applies RELEASE section 9 to successor acceptance. Preserve the complete existing obligation, qualification/release branches, dependencies, exceptions and unknown handling. This supplies a constraint, not authority or an acceptance verdict.",
+      "fields": {
+        "when": {
+          "expected": {
+            "all": [],
+            "any": [
+              {
+                "fact": "boundary_kind",
+                "op": "eq",
+                "value": "qualification"
+              },
+              {
+                "fact": "boundary_kind",
+                "op": "eq",
+                "value": "release"
+              }
+            ]
+          },
+          "replacement": {
+            "all": [],
+            "any": [
+              {
+                "fact": "boundary_kind",
+                "op": "eq",
+                "value": "product_acceptance"
+              },
+              {
+                "fact": "boundary_kind",
+                "op": "eq",
+                "value": "qualification"
+              },
+              {
+                "fact": "boundary_kind",
+                "op": "eq",
+                "value": "release"
+              }
+            ]
+          }
+        }
+      },
+      "grounds": [
+        {
+          "heading": "## 5. Acceptance",
+          "section_sha256": "3631c6764f4fb16b46fcc0b0d62794d33ff2fdf982560de466bbe9478dcb13ee",
+          "source_id": "EVALUATION"
+        },
+        {
+          "heading": "## 9. Successor baseline conservation (STDO-UP-015)",
+          "section_sha256": "4540bdf9530e50714627916a60f4cce1579bffdd2e46e33668eb579e88b235ea",
+          "source_id": "RELEASE"
+        }
+      ],
+      "rule_id": "W35"
+    }
+  ],
+  "fact_wording_changes": {},
+  "family_guard_equal": true,
+  "predecessor_index": "stdo-3.3.0-rc.6-sdlc-workflow-v1",
+  "profile": "purpose-context.release-source-delta/1",
+  "purpose_changed_fields": [
+    "description"
+  ],
+  "rule_changes": [
+    {
+      "after_sha256": "110f7c95dff8a7ce7c4f438641d60e2d2b89d6aa40231189e4273479c5faf3a8",
+      "before_sha256": "110f7c95dff8a7ce7c4f438641d60e2d2b89d6aa40231189e4273479c5faf3a8",
+      "changed_fields": [],
+      "id": "W01"
+    },
+    {
+      "after_sha256": "6d301982e9be62f9be55f82f6eeb9503d6f5dd815341e41b1bef4fe176fa84c8",
+      "before_sha256": "6d301982e9be62f9be55f82f6eeb9503d6f5dd815341e41b1bef4fe176fa84c8",
+      "changed_fields": [],
+      "id": "W02"
+    },
+    {
+      "after_sha256": "17b5d3c2b7d313a42bf97d946c29b79f360ae1deba426e79e966d02d0a707ea7",
+      "before_sha256": "17b5d3c2b7d313a42bf97d946c29b79f360ae1deba426e79e966d02d0a707ea7",
+      "changed_fields": [],
+      "id": "W03"
+    },
+    {
+      "after_sha256": "c95a0795c6ce9be74adc430b23217c7488425f1e61f5ea01635d654ace6823ea",
+      "before_sha256": "c95a0795c6ce9be74adc430b23217c7488425f1e61f5ea01635d654ace6823ea",
+      "changed_fields": [],
+      "id": "W04"
+    },
+    {
+      "after_sha256": "00aa08cb572da48fe56af239ae66f7fa49d070e41653fdf48f41086a6e3d5c7f",
+      "before_sha256": "00aa08cb572da48fe56af239ae66f7fa49d070e41653fdf48f41086a6e3d5c7f",
+      "changed_fields": [],
+      "id": "W05"
+    },
+    {
+      "after_sha256": "a30d696e63f12350d9c5ca6fc9a8852cc91d893153e572e7cf79b4200e9b20f0",
+      "before_sha256": "a30d696e63f12350d9c5ca6fc9a8852cc91d893153e572e7cf79b4200e9b20f0",
+      "changed_fields": [],
+      "id": "W06"
+    },
+    {
+      "after_sha256": "33a41ea7c69322ec0e54c5df4ddb04e2ada9fcc0016211b21df4a2ccdd063384",
+      "before_sha256": "33a41ea7c69322ec0e54c5df4ddb04e2ada9fcc0016211b21df4a2ccdd063384",
+      "changed_fields": [],
+      "id": "W07"
+    },
+    {
+      "after_sha256": "6e7394d372a01e79ca770d2d3f21d39a54219f35778ab5973cb9472e0e7a71b9",
+      "before_sha256": "6e7394d372a01e79ca770d2d3f21d39a54219f35778ab5973cb9472e0e7a71b9",
+      "changed_fields": [],
+      "id": "W08"
+    },
+    {
+      "after_sha256": "6101785489952fe664ee4248438bb8f26b228c93cd7055fe5d127647744293f2",
+      "before_sha256": "6101785489952fe664ee4248438bb8f26b228c93cd7055fe5d127647744293f2",
+      "changed_fields": [],
+      "id": "W09"
+    },
+    {
+      "after_sha256": "f637e6094ffafe2be722974874d1f024b99ae3e052ad7eefbe2311909384b158",
+      "before_sha256": "f637e6094ffafe2be722974874d1f024b99ae3e052ad7eefbe2311909384b158",
+      "changed_fields": [],
+      "id": "W10"
+    },
+    {
+      "after_sha256": "527fb75dc4d2606b086538ae6d103d3ebf05ab7a2168f05d8dddbce2f8d9cdf2",
+      "before_sha256": "527fb75dc4d2606b086538ae6d103d3ebf05ab7a2168f05d8dddbce2f8d9cdf2",
+      "changed_fields": [],
+      "id": "W11"
+    },
+    {
+      "after_sha256": "b877c18565727d37367c537b0510b4c492890d2bdc99216493b38370daf0fd1d",
+      "before_sha256": "5e3ed9fff9299ee4f4412fe3bf8252b7a6d847c07b7e90804a1504c486235b9b",
+      "changed_fields": [
+        "source_refs"
+      ],
+      "id": "W12"
+    },
+    {
+      "after_sha256": "7491416c03570ebb928af0262c8c18892e0a835048cf89fad2d6d62405b7c364",
+      "before_sha256": "7491416c03570ebb928af0262c8c18892e0a835048cf89fad2d6d62405b7c364",
+      "changed_fields": [],
+      "id": "W13"
+    },
+    {
+      "after_sha256": "12a46d794088a75bba57327d21aa9b6b0328dda3b9a154d899355e0e18aaebb4",
+      "before_sha256": "c2bea229e3e64a99603c9d573559f4029045cd3bd8ee4c108366bda7bf370df9",
+      "changed_fields": [
+        "source_refs",
+        "text"
+      ],
+      "id": "W14"
+    },
+    {
+      "after_sha256": "18228b4549c4769f9f7a48c50b59a41bb18f54dca8138e6d5d309f935cc57045",
+      "before_sha256": "7dc5c3049a000b099108e4834f9083d9e588845bfd49d4df3d88c91ab99b0e5c",
+      "changed_fields": [
+        "source_refs"
+      ],
+      "id": "W15"
+    },
+    {
+      "after_sha256": "d5f126e8b4672e20d5ae0005e34d2b6cb3ed624fceef39ce821eb74d3ab9ff18",
+      "before_sha256": "ffe5d8b4873461c9f159f764e143253f901c271a042fe5bb02bdc92fec3f31aa",
+      "changed_fields": [
+        "source_refs"
+      ],
+      "id": "W16"
+    },
+    {
+      "after_sha256": "b0b58ec1c8ed78c1afc509a4d61a3b9ad2ce2fedcc1921270efc9bedfc158a61",
+      "before_sha256": "5c2bb1c1f4667410a2b69135f7191175ccf8dcd6267f443090563fed83361c4c",
+      "changed_fields": [
+        "source_refs"
+      ],
+      "id": "W17"
+    },
+    {
+      "after_sha256": "519b6f588b6d3f33f3e159fd32d26470d13e62b68b21ac3100a169cdacdfcaf1",
+      "before_sha256": "9de31e82d681676e7a588c12c504a7059d5314f64f40353f4da585d319261bce",
+      "changed_fields": [
+        "source_refs"
+      ],
+      "id": "W18"
+    },
+    {
+      "after_sha256": "e1c2ab21308e1708440f777e8a27dd96508f1f68c40acd6b4acc0f6a2761083f",
+      "before_sha256": "ae100cc8c4c09279ef3ca51dd6a7888b054d1f23ad7d841c778864bd1a0d4a9f",
+      "changed_fields": [
+        "source_refs"
+      ],
+      "id": "W19"
+    },
+    {
+      "after_sha256": "a1f1656a70eb84ceda0356481d7e985f1745bebd9b56b8b3a4cd9b04ac5fd9fe",
+      "before_sha256": "a1f1656a70eb84ceda0356481d7e985f1745bebd9b56b8b3a4cd9b04ac5fd9fe",
+      "changed_fields": [],
+      "id": "W20"
+    },
+    {
+      "after_sha256": "39c8dc5da3e94b3de1d5136f9d2e87d2fdff3537b4c25fbf470bc0be9f94739b",
+      "before_sha256": "39c8dc5da3e94b3de1d5136f9d2e87d2fdff3537b4c25fbf470bc0be9f94739b",
+      "changed_fields": [],
+      "id": "W21"
+    },
+    {
+      "after_sha256": "2cb59b27bfdb86bc4b6db781de4a151600874373fd31ca4e6e74ba919a3de248",
+      "before_sha256": "2cb59b27bfdb86bc4b6db781de4a151600874373fd31ca4e6e74ba919a3de248",
+      "changed_fields": [],
+      "id": "W22"
+    },
+    {
+      "after_sha256": "35615144512e74cebb6ee03df3fc7d355f3b037ae24491688ab11d5ce5f52059",
+      "before_sha256": "35615144512e74cebb6ee03df3fc7d355f3b037ae24491688ab11d5ce5f52059",
+      "changed_fields": [],
+      "id": "W23"
+    },
+    {
+      "after_sha256": "5803065b5cebcf97d2c4f626bbc1a84679b118346530b28b5a6489798ba1b1c7",
+      "before_sha256": "3755a09fe16109fa67b6d7d57971d46fabe1df443933aba93b211cdf8a9fc988",
+      "changed_fields": [
+        "source_refs"
+      ],
+      "id": "W24"
+    },
+    {
+      "after_sha256": "0349b23b6bff0bf9fe4c1e69425a0f81f0cddcaf92c4e9b324fb9ea4e91e282e",
+      "before_sha256": "50963dea4cda3c08a92f71f042cd3485b136b9fd21850e678726e8dd2617d2e1",
+      "changed_fields": [
+        "source_refs"
+      ],
+      "id": "W25"
+    },
+    {
+      "after_sha256": "82eff8bc13a3e9c5901249aad79ea2e4541d7ed36414534d8230e714238aac35",
+      "before_sha256": "82eff8bc13a3e9c5901249aad79ea2e4541d7ed36414534d8230e714238aac35",
+      "changed_fields": [],
+      "id": "W26"
+    },
+    {
+      "after_sha256": "f966da455896592577c96e0c9ab4b6c9369ebd22a018fd39931b2238de24e6bc",
+      "before_sha256": "f966da455896592577c96e0c9ab4b6c9369ebd22a018fd39931b2238de24e6bc",
+      "changed_fields": [],
+      "id": "W27"
+    },
+    {
+      "after_sha256": "68bfda8d62374ffee23f36bf470cee35ab661ba738e636d64efa06f23d2a1b40",
+      "before_sha256": "68bfda8d62374ffee23f36bf470cee35ab661ba738e636d64efa06f23d2a1b40",
+      "changed_fields": [],
+      "id": "W28"
+    },
+    {
+      "after_sha256": "324474f41185cf692882c5aa0b6195d7fc384aab972cf072cbbb297302efa4fc",
+      "before_sha256": "82ab59257054a85a0cc55db405d96d584b678f848d0211640b3ced57c5ee22ff",
+      "changed_fields": [
+        "source_refs"
+      ],
+      "id": "W29"
+    },
+    {
+      "after_sha256": "65dfe2ddce02b742b8ccdea6fdb10d151c9c2d0579fb7af026fe181b84bcf362",
+      "before_sha256": "40b22ed3afd99b1cbad045996c9f02988fa191d6aacb814b5d137f61a76471a7",
+      "changed_fields": [
+        "source_refs"
+      ],
+      "id": "W30"
+    },
+    {
+      "after_sha256": "6293190cf0b2e9d415bf948700f695973a0a1344d9fca76fbd8c60c83953b4b8",
+      "before_sha256": "6293190cf0b2e9d415bf948700f695973a0a1344d9fca76fbd8c60c83953b4b8",
+      "changed_fields": [],
+      "id": "W31"
+    },
+    {
+      "after_sha256": "241defbee955f252be6b27a90c63471a577d09513af4b9309e9cd9b6a6d88418",
+      "before_sha256": "241defbee955f252be6b27a90c63471a577d09513af4b9309e9cd9b6a6d88418",
+      "changed_fields": [],
+      "id": "W32"
+    },
+    {
+      "after_sha256": "9afe82b6592cff01a87b0831bedefcf141991fac86a0ce94a637359ab2ad95cf",
+      "before_sha256": "20352b8c27c1afbb012b4ebc86c9e2e20ca6fcf752476fbc7c0b39bfbec89df0",
+      "changed_fields": [
+        "source_refs"
+      ],
+      "id": "W33"
+    },
+    {
+      "after_sha256": "bf595383600bc8cf7f63d9937074f308aa14819c3cfe06ad23688ddf92426aee",
+      "before_sha256": "bf595383600bc8cf7f63d9937074f308aa14819c3cfe06ad23688ddf92426aee",
+      "changed_fields": [],
+      "id": "W34"
+    },
+    {
+      "after_sha256": "ae59a6e7826d12b78c55b31bb80eed09201ad279ca7a78373ea14977a63ae7e3",
+      "before_sha256": "ae59a6e7826d12b78c55b31bb80eed09201ad279ca7a78373ea14977a63ae7e3",
+      "changed_fields": [],
+      "id": "W35"
+    },
+    {
+      "after_sha256": "1171689ad8dd56c7af4515a872d0f53d41c81025a900cdcb8ca230c7786e73dc",
+      "before_sha256": "1171689ad8dd56c7af4515a872d0f53d41c81025a900cdcb8ca230c7786e73dc",
+      "changed_fields": [],
+      "id": "W36"
+    },
+    {
+      "after_sha256": "286cae55c9562976a3a1d02ceaa95ae8607d5ef3143a037f2e770cb807c573fd",
+      "before_sha256": "6937785e81c66304afd9e0911fc405c78efc61338d38f679c4c6266be973a3de",
+      "changed_fields": [
+        "source_refs",
+        "text"
+      ],
+      "id": "W37"
+    },
+    {
+      "after_sha256": "dd4e279d8905177516674d3c7ba33ea090bdff6f65fd017503e6fd33f8f1f198",
+      "before_sha256": "a51dea8ceb64c07b5c0d8f2ca8a5f612a264300f53b26d3912151828d98e2c22",
+      "changed_fields": [
+        "source_refs",
+        "text"
+      ],
+      "id": "W38"
+    },
+    {
+      "after_sha256": "d4063fc815b347f1630757c39cf2c8f5ecf489b41aeb9b936ffd2f477c9d7bcf",
+      "before_sha256": "f48d4f5fcbaf626cea57a19b044a867c7a0317bf6275b676ffcfd8ca92afdaf5",
+      "changed_fields": [
+        "source_refs",
+        "text"
+      ],
+      "id": "W39"
+    },
+    {
+      "after_sha256": "53b39f2fd72c80f73c4b629480be36ad9c59864baf58ce4c04f015d32d5b485b",
+      "before_sha256": "0048009bd1efc8a6c3f2b305308915f79d35f24c218ef810ba4d170cc7a8fd10",
+      "changed_fields": [
+        "source_refs"
+      ],
+      "id": "W40"
+    }
+  ],
+  "source_coverage_after": [
+    {
+      "reason": "Adopted guidance from the selected native cut projects the workflow; its cited owning clauses decide.",
+      "rule_ids": [
+        "W01",
+        "W07",
+        "W10",
+        "W11",
+        "W12",
+        "W14",
+        "W33",
+        "W34"
+      ],
+      "source_id": "SDLC_DEFAULTS",
+      "status": "represented"
+    },
+    {
+      "reason": "Universal intake, change classes and lawful first changed layer for this workflow.",
+      "rule_ids": [
+        "W09",
+        "W11"
+      ],
+      "source_id": "SPEC_METHOD",
+      "status": "represented"
+    },
+    {
+      "reason": "Authority, core results/conjunction and impact-based evidence applicability used by every workflow decision.",
+      "rule_ids": [
+        "W02",
+        "W05",
+        "W06",
+        "W27",
+        "W28"
+      ],
+      "source_id": "FOUNDATIONS",
+      "status": "represented"
+    },
+    {
+      "reason": "Product-owned frame selection and single complete constitution boundary; technical specialist law remains separately selected.",
+      "rule_ids": [
+        "W01",
+        "W30",
+        "W34"
+      ],
+      "source_id": "PRODUCT_DEFINITION",
+      "status": "represented"
+    },
+    {
+      "reason": "Authority identity and bounded proxy/grant conservation.",
+      "rule_ids": [
+        "W02"
+      ],
+      "source_id": "IDENTITY",
+      "status": "represented"
+    },
+    {
+      "reason": "Exact activation, causal diagnostic order and material frame-revision invalidation.",
+      "rule_ids": [
+        "W12",
+        "W31",
+        "W34"
+      ],
+      "source_id": "REFERENCE_FRAME",
+      "status": "represented"
+    },
+    {
+      "reason": "Admission, bounded context and qualified references, declared capacity, recorded results, current work state/restart, uncertain effects, construction/diagnosis, stopping, staleness and closed-result reuse.",
+      "rule_ids": [
+        "W03",
+        "W04",
+        "W10",
+        "W12",
+        "W18",
+        "W29",
+        "W30",
+        "W33",
+        "W37",
+        "W38",
+        "W39",
+        "W40"
+      ],
+      "source_id": "ACTIVATION",
+      "status": "represented"
+    },
+    {
+      "reason": "Claim-relative verification layers, owner-issued subject observation and supported counterexample localisation.",
+      "rule_ids": [
+        "W07",
+        "W08",
+        "W13"
+      ],
+      "source_id": "ASSURANCE",
+      "status": "represented"
+    },
+    {
+      "reason": "Separation, exact independent review, findings/triage, acceptance and claim-relative blocking.",
+      "rule_ids": [
+        "W07",
+        "W14",
+        "W15",
+        "W16",
+        "W17",
+        "W18",
+        "W19",
+        "W24",
+        "W25"
+      ],
+      "source_id": "EVALUATION",
+      "status": "represented"
+    },
+    {
+      "reason": "Conditional adopted configuration, technical triage, drift locks and bounded repair/recheck cadence.",
+      "rule_ids": [
+        "W17",
+        "W20",
+        "W21",
+        "W32"
+      ],
+      "source_id": "EXECUTIVE_BASELINE",
+      "status": "represented"
+    },
+    {
+      "reason": "Durable work-record authority, smallest lawful carrier, carrier-to-context/continuation application, retained judgment/owner rulings, findings/bug-item state and condition-based closure.",
+      "rule_ids": [
+        "W03",
+        "W19",
+        "W22",
+        "W23",
+        "W36",
+        "W39",
+        "W40"
+      ],
+      "source_id": "TICKETS",
+      "status": "represented"
+    },
+    {
+      "reason": "Conditional named release acceptance and successor conservation; no publication duty for ordinary local work.",
+      "rule_ids": [
+        "W26",
+        "W35"
+      ],
+      "source_id": "RELEASE",
+      "status": "represented"
+    }
+  ],
+  "source_coverage_before": [
+    {
+      "reason": "Adopted guidance from the selected native cut projects the workflow; its cited owning clauses decide.",
+      "rule_ids": [
+        "W01",
+        "W07",
+        "W10",
+        "W11",
+        "W12",
+        "W14",
+        "W33",
+        "W34"
+      ],
+      "source_id": "SDLC_DEFAULTS",
+      "status": "represented"
+    },
+    {
+      "reason": "Universal intake, change classes and lawful first changed layer for this workflow.",
+      "rule_ids": [
+        "W09",
+        "W11"
+      ],
+      "source_id": "SPEC_METHOD",
+      "status": "represented"
+    },
+    {
+      "reason": "Authority, core results/conjunction and impact-based evidence applicability used by every workflow decision.",
+      "rule_ids": [
+        "W02",
+        "W05",
+        "W06",
+        "W27",
+        "W28"
+      ],
+      "source_id": "FOUNDATIONS",
+      "status": "represented"
+    },
+    {
+      "reason": "Product-owned frame selection and single complete constitution boundary; technical specialist law remains separately selected.",
+      "rule_ids": [
+        "W01",
+        "W30",
+        "W34"
+      ],
+      "source_id": "PRODUCT_DEFINITION",
+      "status": "represented"
+    },
+    {
+      "reason": "Authority identity and bounded proxy/grant conservation.",
+      "rule_ids": [
+        "W02"
+      ],
+      "source_id": "IDENTITY",
+      "status": "represented"
+    },
+    {
+      "reason": "Exact activation, causal diagnostic order and material frame-revision invalidation.",
+      "rule_ids": [
+        "W12",
+        "W31",
+        "W34"
+      ],
+      "source_id": "REFERENCE_FRAME",
+      "status": "represented"
+    },
+    {
+      "reason": "Admission, bounded context and qualified references, declared capacity, recorded results, current work state/restart, uncertain effects, construction/diagnosis, stopping, staleness and closed-result reuse.",
+      "rule_ids": [
+        "W03",
+        "W04",
+        "W10",
+        "W12",
+        "W18",
+        "W29",
+        "W30",
+        "W33",
+        "W37",
+        "W38",
+        "W39",
+        "W40"
+      ],
+      "source_id": "ACTIVATION",
+      "status": "represented"
+    },
+    {
+      "reason": "Claim-relative verification layers, owner-issued subject observation and supported counterexample localisation.",
+      "rule_ids": [
+        "W07",
+        "W08",
+        "W13"
+      ],
+      "source_id": "ASSURANCE",
+      "status": "represented"
+    },
+    {
+      "reason": "Separation, exact independent review, findings/triage, acceptance and claim-relative blocking.",
+      "rule_ids": [
+        "W07",
+        "W14",
+        "W15",
+        "W16",
+        "W17",
+        "W18",
+        "W19",
+        "W24",
+        "W25"
+      ],
+      "source_id": "EVALUATION",
+      "status": "represented"
+    },
+    {
+      "reason": "Conditional adopted configuration, technical triage, drift locks and bounded repair/recheck cadence.",
+      "rule_ids": [
+        "W17",
+        "W20",
+        "W21",
+        "W32"
+      ],
+      "source_id": "EXECUTIVE_BASELINE",
+      "status": "represented"
+    },
+    {
+      "reason": "Durable work-record authority, smallest lawful carrier, carrier-to-context/continuation application, retained judgment/owner rulings, findings/bug-item state and condition-based closure.",
+      "rule_ids": [
+        "W03",
+        "W19",
+        "W22",
+        "W23",
+        "W36",
+        "W39",
+        "W40"
+      ],
+      "source_id": "TICKETS",
+      "status": "represented"
+    },
+    {
+      "reason": "Conditional named release acceptance and successor conservation; no publication duty for ordinary local work.",
+      "rule_ids": [
+        "W26",
+        "W35"
+      ],
+      "source_id": "RELEASE",
+      "status": "represented"
+    }
+  ],
+  "source_members": [
+    {
+      "after_sha256": "42b05bcc37199e9d7feddb3cc07686565ec9e93a45ddc407eb4f27f7e8c858bd",
+      "before_sha256": "42b05bcc37199e9d7feddb3cc07686565ec9e93a45ddc407eb4f27f7e8c858bd",
+      "equal": true,
+      "id": "SDLC_DEFAULTS"
+    },
+    {
+      "after_sha256": "3aefe8942bd2a5501367a85f019c8e1d5b8f38e94ddb62fa3a1f5a52036a05c5",
+      "before_sha256": "3aefe8942bd2a5501367a85f019c8e1d5b8f38e94ddb62fa3a1f5a52036a05c5",
+      "equal": true,
+      "id": "SPEC_METHOD"
+    },
+    {
+      "after_sha256": "062f69e68eb6075618c56dcae0d3a4089ce025285da0db274bbc4ef44e6665d6",
+      "before_sha256": "062f69e68eb6075618c56dcae0d3a4089ce025285da0db274bbc4ef44e6665d6",
+      "equal": true,
+      "id": "FOUNDATIONS"
+    },
+    {
+      "after_sha256": "00000a15b10a44b351a199d0b015533c9d0dc26ed4090d002b4e91a052237dbb",
+      "before_sha256": "00000a15b10a44b351a199d0b015533c9d0dc26ed4090d002b4e91a052237dbb",
+      "equal": true,
+      "id": "PRODUCT_DEFINITION"
+    },
+    {
+      "after_sha256": "c70399311010a8835b00d2a887a2451f11f66f631d6217d8df4be41751a59c08",
+      "before_sha256": "c70399311010a8835b00d2a887a2451f11f66f631d6217d8df4be41751a59c08",
+      "equal": true,
+      "id": "IDENTITY"
+    },
+    {
+      "after_sha256": "a23ff395f08919ef609141c789ef52970497f91777405325bdcae07de24bfc3f",
+      "before_sha256": "a23ff395f08919ef609141c789ef52970497f91777405325bdcae07de24bfc3f",
+      "equal": true,
+      "id": "REFERENCE_FRAME"
+    },
+    {
+      "after_sha256": "5a739ba6aac3e8e199323762721e68e6a82229e2e3a0938f9951edbb1e805200",
+      "before_sha256": "a02c7ea4f1cc8da6ebab232b82e8e00a4dfc21be05247955508f333a11e334e8",
+      "equal": false,
+      "id": "ACTIVATION"
+    },
+    {
+      "after_sha256": "5f6740a39355314ea2a9227a8795ea68cdafb2c4c3e9b25e1d9e626eb43f27ca",
+      "before_sha256": "5f6740a39355314ea2a9227a8795ea68cdafb2c4c3e9b25e1d9e626eb43f27ca",
+      "equal": true,
+      "id": "ASSURANCE"
+    },
+    {
+      "after_sha256": "a313f9f41f5079d4a8eef4262c8ba50a60f5459047d953658bc50274ded833eb",
+      "before_sha256": "b856cf04e2cf6ea0ba8b5f9de8b455a3a5f95cdb05fe7337f077f1b7547c7485",
+      "equal": false,
+      "id": "EVALUATION"
+    },
+    {
+      "after_sha256": "ba089c92bee43891a509788e34b92044b0c8b0c0bb0217271724930a846e24ff",
+      "before_sha256": "ba089c92bee43891a509788e34b92044b0c8b0c0bb0217271724930a846e24ff",
+      "equal": true,
+      "id": "EXECUTIVE_BASELINE"
+    },
+    {
+      "after_sha256": "d101dd6a6197cd65394e8b96f6dd4f77d649a9806dcf39dd4c4c9b29f4eb5709",
+      "before_sha256": "d101dd6a6197cd65394e8b96f6dd4f77d649a9806dcf39dd4c4c9b29f4eb5709",
+      "equal": true,
+      "id": "TICKETS"
+    },
+    {
+      "after_sha256": "6692e3282f40efa889a3e1e082eb7047ce1fa758ad36a23338949df4614d5130",
+      "before_sha256": "6692e3282f40efa889a3e1e082eb7047ce1fa758ad36a23338949df4614d5130",
+      "equal": true,
+      "id": "RELEASE"
+    }
+  ],
+  "standing": "Source role and exact-binding successor; no predecessor assessment transferred.",
+  "unresolved_equal": true
+}

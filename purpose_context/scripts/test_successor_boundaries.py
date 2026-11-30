@@ -107,11 +107,63 @@ class SuccessorBoundaries(unittest.TestCase):
         self.assertEqual(self.compile("release")["payload"]["selection_status"], "ready")
         self.assertEqual(self.rule(self.compile("release")["payload"], "W26")["applicability"], "true")
 
-    def test_only_w35_guard_changes_from_rc1(self):
+    def test_w35_guard_is_the_declared_repair_of_rc1(self):
+        """The 3.1.0-rc.1 guard lacked successor product_acceptance; the 3.1.0-rc.2 declaration repaired it."""
         self.assertEqual(len(self.index["rules"]), 40)
-        changes = {old["id"]: [field for field in old if old[field] != new[field]]
-                   for old, new in zip(self.predecessor["rules"], self.index["rules"], strict=True)}
-        self.assertEqual({ident: fields for ident, fields in changes.items() if fields}, {"W35": ["when"]})
+        repair = next(a for a in core.read_json(PRODUCT / "authoring/release-targets/3.1.0-rc.2.json")
+                      ["sdlc_rule_amendments"] if a["rule_id"] == "W35")["fields"]["when"]
+        old = next(r for r in self.predecessor["rules"] if r["id"] == "W35")
+        new = next(r for r in self.index["rules"] if r["id"] == "W35")
+        self.assertEqual(old["when"], repair["expected"])
+        self.assertEqual(new["when"], repair["replacement"])
+
+    def test_every_change_from_the_declared_predecessor_is_declared(self):
+        """PC-R05: a separately named successor accounts individually for each changed rule field.
+
+        Against the predecessor its release target names, a rule field may differ only where that target
+        declares it: text and grounds through a source amendment (or the source-role text amendment), other
+        fields through a rule amendment. An undeclared rule may only move: each ground is a recipe heading
+        whose section bytes equal the recipe pin. Each declared ground's span has its declared SHA-256 here.
+        """
+        version = args.index_id.removeprefix("stdo-").removesuffix("-sdlc-workflow-v1")
+        target = core.read_json(PRODUCT / "authoring/release-targets" / (version + ".json"))
+        previous = core.read_json(PRODUCT / release.INDEXES / target["sdlc_predecessor_index"] / "INDEX.json")
+        recipe = {r["id"]: r for r in core.read_json(PRODUCT / "authoring/sdlc-workflow/RULES.json")["rules"]}
+        sources = {f["id"]: f["path"] for f in core.read_json(
+            PRODUCT / release.INDEXES / args.index_id / "SOURCES.json")["files"]}
+        amended = target.get("sdlc_source_amendments", {})
+        role = target["sdlc_source_role_amendment"]
+        fields = {a["rule_id"]: set(a["fields"]) for a in target.get("sdlc_rule_amendments", [])}
+        for old, new in zip(previous["rules"], self.index["rules"], strict=True):
+            with self.subTest(rule=new["id"]):
+                self.assertEqual(old["id"], new["id"])
+                changed = {k for k in old if old[k] != new[k]} | (set(new) - set(old))
+                declared = set(fields.get(new["id"], set()))
+                if new["id"] in amended:
+                    declared |= {"text", "source_refs"}
+                    a = amended[new["id"]]
+                    if new["id"] != role["rule_id"]:
+                        self.assertEqual(new["text"], a["replacement_text"])
+                    self.assertEqual(new["source_refs"], [{k: g[k] for k in ("source_id", "start_line", "end_line")}
+                                                          for g in a["grounds"]])
+                    for g in a["grounds"]:
+                        self.assertEqual(g["path"], sources[g["source_id"]])
+                        span = release.source_text(args.method_root, {**g, "source_id": g["path"]})
+                        self.assertEqual(core.raw_digest(span), g["sha256"])
+                else:
+                    declared.add("source_refs")
+                    grounds = recipe[new["id"]]["grounds"]
+                    self.assertEqual(len(new["source_refs"]), len(grounds))
+                    for ref, g in zip(new["source_refs"], grounds, strict=True):
+                        start, end, body = release.section(catalog.local_file(
+                            args.method_root, sources[g["source_id"]]).read_bytes(), g["heading"])
+                        self.assertEqual((ref["source_id"], ref["start_line"], ref["end_line"]),
+                                         (g["source_id"], start, end))
+                        self.assertEqual(core.raw_digest(body), g["section_sha256"])
+                if new["id"] == role["rule_id"]:
+                    declared.add("text")
+                    self.assertEqual(new["text"], role["replacement_text"])
+                self.assertLessEqual(changed, declared, "undeclared change to " + new["id"])
 
     def test_delivery_does_not_manufacture_semantic_support_or_acceptance(self):
         payload = self.compile()["payload"]

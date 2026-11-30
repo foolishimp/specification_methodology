@@ -58,7 +58,7 @@ arbitrary replacement does not select it.
 
 1. Run `python3 -B <cli> indexes --public-manifest-sha256 <public-sha>`. Match the
    actual source/method, ordered members, purpose and family guard. An older
-   consumer uses its exact matching entry. The 3.1 release-target entries bind
+   consumer uses its exact matching entry. The release-target entries bind
    the caller's actual native cut. The retained SDLC development projection is
    separately selected alongside the complete operative constitution.
 2. Follow the selected recipe to bind actual source bytes and write `QUERY.json`

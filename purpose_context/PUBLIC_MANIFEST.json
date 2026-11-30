@@ -7,9 +7,9 @@
   "entrypoint": "skills/stdo-context/scripts/context.py",
   "files": [
     {
-      "bytes": 4291,
+      "bytes": 4293,
       "path": "AGENTS.md",
-      "sha256": "69213b57b9cb123b115ad5c0d412e3f588ef333cec65e4fe72eee4efc8b3609f"
+      "sha256": "55e18b7e0e645001d9d68a6c93b8d1a85edd95ad1fe957627063df7ddd8b32e5"
     },
     {
       "bytes": 209,
@@ -17,19 +17,19 @@
       "sha256": "5654a1debcc3657a6b91893231934d81c4620cd91c6922dd94cb738a6fc44aa2"
     },
     {
-      "bytes": 4951,
+      "bytes": 5111,
       "path": "README.md",
-      "sha256": "8aa8715eead1e0f75623173781e5b0f2deac6f9f4e317be48356920fa318edd7"
+      "sha256": "288a73578b476185905ac3070bcef14108802f92a128a98ff11b04fee78d508a"
     },
     {
-      "bytes": 3074,
+      "bytes": 3466,
       "path": "RELEASE.md",
-      "sha256": "866e3558d475eb88e3505952a32648488212a776b44ebfa6da3b64382db6d84c"
+      "sha256": "71f863720a78cb7516921a98e5396859158f303e53e08278de02e6ece8794d20"
     },
     {
-      "bytes": 1016,
+      "bytes": 1103,
       "path": "authoring/README.md",
-      "sha256": "8c51e1acf689670f9f0b60a0e4c03ad8c26a8da06a92dad52543542e408f187c"
+      "sha256": "a1d87dfeba15b4bc899c5446ed7c7db2fc2aab6e749727bef46081e8229cd163"
     },
     {
       "bytes": 3139,
@@ -55,6 +55,11 @@
       "bytes": 34073,
       "path": "authoring/release-targets/3.3.0-rc.6.json",
       "sha256": "2e0434bf912eef76641397872542aaced172bfceba2f513960815e83d79fedca"
+    },
+    {
+      "bytes": 48771,
+      "path": "authoring/release-targets/3.3.0-rc.7.json",
+      "sha256": "836bf339fa7ee901dd3559c80878f53f1ac51b94b98bb48c14f39e7a381d23ce"
     },
     {
       "bytes": 3492,
@@ -112,9 +117,9 @@
       "sha256": "c4a4db7fb6b57044682418517fb1f3c11c22a73c3e96fca5d48538348b3f3149"
     },
     {
-      "bytes": 11564,
+      "bytes": 11568,
       "path": "design/DESIGN.md",
-      "sha256": "ff7b377ebd87b6fd61db583d7fa0aa28283979d7d378c39b23669efcf1f2d6ca"
+      "sha256": "949fb5ee75ddd3d365ec6f578795af9dea56272f8013c4be533d55bce84444a9"
     },
     {
       "bytes": 5234,
@@ -142,19 +147,19 @@
       "sha256": "49a528114c5a10ee745da738f2e6ddb6e75efee72d72167582ae7c5965a48b3d"
     },
     {
-      "bytes": 6916,
+      "bytes": 10653,
       "path": "scripts/test_successor_boundaries.py",
-      "sha256": "9b27c73ffdadb93b911e53deff1aac8a4927ed6a1d7679a55a0411eda0840c32"
+      "sha256": "a4534d0a94a877a8bf40c5255488a1b6662394229c614833df9759a44e870602"
     },
     {
-      "bytes": 9412,
+      "bytes": 9408,
       "path": "skills/stdo-context/SKILL.md",
-      "sha256": "b82c32ee123abfc4277923f1834576a4d928611e4631cfe0036491d57adeca05"
+      "sha256": "99c4da090f39bb0d46576fa21587cbfad6dc4874434c54db5bd30c49e6ae0010"
     },
     {
-      "bytes": 80959,
+      "bytes": 93127,
       "path": "skills/stdo-context/indexes/CATALOG.json",
-      "sha256": "abee5e2505f76e150220fcfb0a3cdfe6ffea352d01b2c3e1254c66ee4b6e8514"
+      "sha256": "cb9b08ef474e1a84c060c98636e461b8a909500f69e66d888db4d86d0cde2cf8"
     },
     {
       "bytes": 93824,
@@ -497,6 +502,56 @@
       "sha256": "cbf10e325544265a05662d70be8788a3f015e67f7cd49e41444bdb60481512ac"
     },
     {
+      "bytes": 164279,
+      "path": "skills/stdo-context/indexes/stdo-3.3.0-rc.7-python-pure-refactor-v2/INDEX.json",
+      "sha256": "1f1a519901fcb29bf49ed09610ec04c5a7689f33413274084d77ee10a216fed1"
+    },
+    {
+      "bytes": 8984,
+      "path": "skills/stdo-context/indexes/stdo-3.3.0-rc.7-python-pure-refactor-v2/PROVENANCE.json",
+      "sha256": "5c9ebac070e63b5a9a0374c0ddfe1c51dd1efd0b079a9ed67a3efc0361b32c4e"
+    },
+    {
+      "bytes": 6506,
+      "path": "skills/stdo-context/indexes/stdo-3.3.0-rc.7-python-pure-refactor-v2/PURPOSE.json",
+      "sha256": "d0f9e07ab6d95c9ab58535b7018b198a16fd23ed5ecb5ce820c528a7c8e770aa"
+    },
+    {
+      "bytes": 39214,
+      "path": "skills/stdo-context/indexes/stdo-3.3.0-rc.7-python-pure-refactor-v2/SOURCE-DELTA.json",
+      "sha256": "77011c4179503e7c2aa4513e5b1527981a3ef3590933d3dc0a3839da4346a1e7"
+    },
+    {
+      "bytes": 3228,
+      "path": "skills/stdo-context/indexes/stdo-3.3.0-rc.7-python-pure-refactor-v2/SOURCES.json",
+      "sha256": "e3d0a0e0ec8cf7e7ca3435e01d8aa059e0f63371453ab6121ed056d602b7f059"
+    },
+    {
+      "bytes": 54335,
+      "path": "skills/stdo-context/indexes/stdo-3.3.0-rc.7-sdlc-workflow-v1/INDEX.json",
+      "sha256": "31fa6a7ae1c2b72f365cfe07042fb5230ebb6468a038f64e44c77e4c582e8293"
+    },
+    {
+      "bytes": 7366,
+      "path": "skills/stdo-context/indexes/stdo-3.3.0-rc.7-sdlc-workflow-v1/PROVENANCE.json",
+      "sha256": "c6e6f4b412cc878a76d4a7d6c2bd132db78afbbccaa749f6060cb5591bb89760"
+    },
+    {
+      "bytes": 3536,
+      "path": "skills/stdo-context/indexes/stdo-3.3.0-rc.7-sdlc-workflow-v1/PURPOSE.json",
+      "sha256": "cd95c8cec6dccd87da2a0af6db7304d38b8a9c81acb3e3fe15eef548e7acfafd"
+    },
+    {
+      "bytes": 22957,
+      "path": "skills/stdo-context/indexes/stdo-3.3.0-rc.7-sdlc-workflow-v1/SOURCE-DELTA.json",
+      "sha256": "905655e8387df6dbf3d3eba38fb723de5ea71eaaeb8a60e7f25c4b20e4f63a4f"
+    },
+    {
+      "bytes": 2373,
+      "path": "skills/stdo-context/indexes/stdo-3.3.0-rc.7-sdlc-workflow-v1/SOURCES.json",
+      "sha256": "66cd4fe4dbf686e56ce87b18048e67d72d9ff11d77822593f4d850f9a886feb2"
+    },
+    {
       "bytes": 51500,
       "path": "skills/stdo-context/indexes/stdo-development-sdlc-workflow-v1/INDEX.json",
       "sha256": "a20b77a6ae31cd1e5f0a33cda83e64fc3e447f22b0591c9eb03f45e943e7c723"
@@ -592,19 +647,19 @@
       "sha256": "537784a980f5d8267bbeae271eebd04757ff9f2f241d30166d7f2d4c1f4c5ec6"
     },
     {
-      "bytes": 3515,
+      "bytes": 3498,
       "path": "skills/stdo-context/references/method-targets.md",
-      "sha256": "7d2e628c44227ee7b97ff3f0957027702b60f42c57aa8b939fae4d107772b162"
+      "sha256": "e84fe409a17fcb1d09c87969a75e747ae6fbc1eca5ac9b967b55600ff1f95d9c"
     },
     {
-      "bytes": 9987,
+      "bytes": 9981,
       "path": "skills/stdo-context/references/python-pure-refactor.md",
-      "sha256": "a89f8cb66c7e71b9cba1895610af13484b5d8875626bd148a0b17a697fd29aeb"
+      "sha256": "81944c405bbe611125cc31369c39f8a60feaadceb4e078252442017db859c2c7"
     },
     {
-      "bytes": 12758,
+      "bytes": 12883,
       "path": "skills/stdo-context/references/sdlc-workflow.md",
-      "sha256": "b276105d8ded3a80e6e9517050fa880d9e743c692e80c7a51e99ce1a003978c7"
+      "sha256": "16761b7a655fb67f14841c0cdc3068deb0c04428a0a5d7a4f97f232d76dade59"
     },
     {
       "bytes": 15436,
@@ -624,7 +679,7 @@
     {
       "bytes": 3746,
       "path": "specification/GOALS.md",
-      "sha256": "84970e286252dff77c5d302bea27c38e602f1be6ef682fa6e0f29939e1f7726c"
+      "sha256": "b256ac3055ae7ff26f2c3156ca4c267f70f9dce9de25d699982f0eb4fc014e83"
     },
     {
       "bytes": 1764,
@@ -632,9 +687,9 @@
       "sha256": "f940e0e7e034f99c49eac41783308f0d2b855ace0634ad4b1741fc0d6a895e4b"
     },
     {
-      "bytes": 9029,
+      "bytes": 9012,
       "path": "specification/PRODUCT.md",
-      "sha256": "4a965ca0b8b366af8e52b17287792953b076d6659ad13654221923436a5db407"
+      "sha256": "7dcad35394b2254f9d6575cd33cf28b80b81405051f8719b9b1f9523123d0bad"
     },
     {
       "bytes": 5422,
@@ -663,11 +718,11 @@
   "profile": "purpose-context.public-manifest/1",
   "release": {
     "native_method": {
-      "manifest_sha256": "2d6c9aa040b6f18d6467dd71f700d50f7d56d049cf57e42442da9a2a5b4cf756",
-      "uri": "stdo://releases/v3.3.0-rc.6/"
+      "manifest_sha256": "dd07f9fc03c3ad5cd512df51040cd2fcb0b0f4adb645db1ac1fbce5fab86a1d9",
+      "uri": "stdo://releases/v3.3.0-rc.7/"
     },
     "standing": "Release candidate; publication and qualification are externally recorded.",
-    "version": "3.3.0-rc.6"
+    "version": "3.3.0-rc.7"
   },
   "skill": "skills/stdo-context/SKILL.md"
 }

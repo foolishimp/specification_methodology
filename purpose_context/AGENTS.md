@@ -29,7 +29,7 @@ an ID or inventing missing facts. Constraint coverage does not establish
 concrete task admission or future candidate success. Keep mechanical validity,
 semantic assessment, actual receipt and observed task value distinct.
 
-The selected 3.1 release work follows [the release contract](RELEASE.md).
+The selected 3.3 release work follows [the release contract](RELEASE.md).
 Construction, release qualification and publication retain separate evidence.
 Existing global installations are outside that work. Separately scoped native assessments supply external
 evidence; they are never runtime dependencies or calls made by this engine. Required review and acceptance
@@ -40,7 +40,7 @@ binds the supported external judgment and preserved failed predecessor.
 
 For release-target index authoring, follow the [method-target policy](skills/stdo-context/references/method-targets.md).
 Select the latest releasable semantic source explicitly; the constructor's
-3.0.4 pin does not select the index target. The 3.1.0-rc.3 entries are separate from preserved 3.0.4, 3.0.5 and development assets. Consumption still binds the caller's actual
+3.0.4 pin does not select the index target. The 3.3.0-rc.7 entries are separate from the preserved historical and development assets. Consumption still binds the caller's actual
 complete basis, and final packaging must refresh bindings to its actual cut.
 Never fabricate a 3.0.6 identity or migrate an older consumer by index selection.
 
