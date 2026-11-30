@@ -3,9 +3,9 @@
  * provider of the context (ticket 261126-142522-5e02; D261), run by the full
  * check on a clean copy of the source (D262). Its inputs come from
  * `scripts/context_inputs.mjs`, each pinned and verified before it is used: the
- * provider named by `STDO_CONTEXT_PROVIDER`, or else the canonical 3.3.0-rc.6
- * Purpose Context provider of the Products ZIP, kept in the cache or fetched
- * from its public release (D265); the query and its independent assessment in the folder named
+ * provider named by `STDO_CONTEXT_PROVIDER`, or else the canonical 3.3.0-rc.7
+ * Purpose Context provider of the Purpose Context archive, kept in the cache or
+ * fetched from its public release (D265, D266); the query and its independent assessment in the folder named
  * by `STDO_CONTEXT_TRIAL`, or else `tests/fixtures/context`; and the method
  * release, as its manager resolves and verifies it. Where an input cannot be
  * provided, every case here fails: none is skipped, and `run.sh` counts them.
@@ -69,9 +69,9 @@ function provided(): Inputs {
 }
 
 let inputs: Inputs
-const INDEX = "stdo-3.3.0-rc.6-sdlc-workflow-v1"
-const RELEASE = "stdo://releases/v3.3.0-rc.6/"
-const MANIFEST = "2d6c9aa040b6f18d6467dd71f700d50f7d56d049cf57e42442da9a2a5b4cf756"
+const INDEX = "stdo-3.3.0-rc.7-sdlc-workflow-v1"
+const RELEASE = "stdo://releases/v3.3.0-rc.7/"
+const MANIFEST = "dd07f9fc03c3ad5cd512df51040cd2fcb0b0f4adb645db1ac1fbce5fab86a1d9"
 /** Another method release, for the product whose definition file selects it. */
 const OTHER = { uri: "stdo://releases/v3.1.0-rc.2/", manifest: "b691b0249c82ff39033ae636c4eaa0ab44bafee3732c79a227eb9409d53776c4" }
 const NAME_TICKET = "Add an option --name to the existing hello command. Preserve its no-argument output and cover both invocations in the existing tests."

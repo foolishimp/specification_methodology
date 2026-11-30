@@ -4,8 +4,8 @@
  * `scripts/context_inputs.mjs` as `run.sh` and the cases themselves do.
  *
  * The defaults are first shown to be there and valid on this machine: the
- * canonical 3.3.0-rc.6 provider of the Products ZIP, kept in the cache or
- * fetched (D265),
+ * canonical 3.3.0-rc.7 provider of the Purpose Context archive, kept in the
+ * cache or fetched (D265, D266),
  * and the trial in `tests/fixtures/context`. So a stop with an input named is
  * not for want of a default, and the default does not stand in for it. With
  * an empty cache, nothing is fetched or kept when a named input stops.
@@ -25,7 +25,7 @@ import { clean, temporary, tenant } from "./scenario_driver.js"
 
 const SCRIPT = join(tenant, "scripts", "context_inputs.mjs")
 const FIXTURE = join(tenant, "tests", "fixtures", "context")
-const CANONICAL = "b5d71c0098677b30ac490f0a2ee23ade48ca43766b3d7ba44b5987030607ffa0"
+const CANONICAL = "71027508d6603b14e354c8d26ee123671315a61976a04cbdf23011020314a1b0"
 
 interface Ran {
   readonly code: number | null
@@ -57,7 +57,7 @@ describe("an input named for the real-provider cases (REQ-ALG-007 acceptance 15)
 
   afterAll(clean)
 
-  it("REQ-ALG-007 acceptance 15: with nothing named, the defaults are there: the canonical 3.3.0-rc.6 provider, verified by its pin, and the tests' own trial", () => {
+  it("REQ-ALG-007 acceptance 15: with nothing named, the defaults are there: the canonical 3.3.0-rc.7 provider, verified by its pin, and the tests' own trial", () => {
     expect(defaults.pin).toBe(CANONICAL)
     expect(defaults.trial).toBe(FIXTURE)
     expect(existsSync(defaults.provider)).toBe(true)
@@ -113,7 +113,7 @@ describe("an input named for the real-provider cases (REQ-ALG-007 acceptance 15)
     const other = inputs({ STDO_CONTEXT_TRIAL: changed }, [temporary("stdo-builder-inputs-")])
     expect(other.code).toBe(2)
     expect(other.out).toBe("")
-    expect(other.err).toContain("not the 9c24742488ccff3472655fb56bb44a82a2898f5b947326e6aa34b67a4e6e7450 of the query and the assessment the check accepts")
+    expect(other.err).toContain("not the e9cc6ade942caa94215a3613b68db1fb146599c4085f1274b92fbe9b51e9843f of the query and the assessment the check accepts")
     const judged = temporary("stdo-builder-trial-")
     cpSync(FIXTURE, judged, { recursive: true })
     const assessment = JSON.parse(readFileSync(join(judged, "hello", "assessment.json"), "utf8")) as Record<string, unknown>
@@ -125,7 +125,7 @@ describe("an input named for the real-provider cases (REQ-ALG-007 acceptance 15)
   })
 
   it("REQ-ALG-007 acceptance 15: STDO_CONTEXT_PRODUCTS naming no file stops the check; with an empty cache, nothing is fetched", () => {
-    const missing = join(temporary("stdo-builder-zip-"), "stdo-products-v3.3.0-rc.6.zip")
+    const missing = join(temporary("stdo-builder-zip-"), "stdo-purpose-context-v3.3.0-rc.7.zip")
     const cache = temporary("stdo-builder-cache-")
     const ran = inputs({ STDO_CONTEXT_PRODUCTS: missing, STDO_CONTEXT_CACHE: cache }, [temporary("stdo-builder-inputs-")])
     expect(ran.code).toBe(2)
@@ -147,8 +147,8 @@ describe("an input named for the real-provider cases (REQ-ALG-007 acceptance 15)
     expect(got.trial).toBe(trial)
   })
 
-  it("REQ-ALG-007 acceptance 15: a valid provider and a valid Products ZIP named together: the provider named is used, and the ZIP is kept in the cache", () => {
-    const zip = join(temporary("stdo-builder-zip-"), "stdo-products-v3.3.0-rc.6.zip")
+  it("REQ-ALG-007 acceptance 15: a valid provider and a valid Purpose Context archive named together: the provider named is used, and the archive is kept in the cache", () => {
+    const zip = join(temporary("stdo-builder-zip-"), "stdo-purpose-context-v3.3.0-rc.7.zip")
     cpSync(defaults.zip, zip)
     const cache = temporary("stdo-builder-cache-")
     const program = join(tree, "skills", "stdo-context", "scripts", "context.py")
@@ -158,7 +158,7 @@ describe("an input named for the real-provider cases (REQ-ALG-007 acceptance 15)
     const got = JSON.parse(ran.out) as { provider: string; provided: string }
     expect(got.provider).toBe(program)
     expect(got.provided).toContain("named by STDO_CONTEXT_PROVIDER")
-    expect(readdirSync(cache)).toEqual(["stdo-products-v3.3.0-rc.6.zip"])
+    expect(readdirSync(cache)).toEqual(["stdo-purpose-context-v3.3.0-rc.7.zip"])
     expect(empty(out)).toBe(true)
   })
 })

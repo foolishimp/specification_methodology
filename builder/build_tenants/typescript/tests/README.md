@@ -9,17 +9,18 @@ provided, the check stops; where a group of those cases is skipped or not found,
 
 - Node.js 24 or later, and pnpm;
 - git 2.38 or later, and `ps`;
-- python3, which runs the provider and reads the Products ZIP;
-- the method's release manager, `stdo`, on the PATH, with the method release `v3.3.0-rc.6` installed. If
+- python3, which runs the provider and reads the Purpose Context archive;
+- the method's release manager, `stdo`, on the PATH, with the method release `v3.3.0-rc.7` installed. If
   it is not, install it with
-  `stdo install --manifest-sha256 2d6c9aa040b6f18d6467dd71f700d50f7d56d049cf57e42442da9a2a5b4cf756 v3.3.0-rc.6`.
+  `stdo install --manifest-sha256 dd07f9fc03c3ad5cd512df51040cd2fcb0b0f4adb645db1ac1fbce5fab86a1d9 v3.3.0-rc.7`.
   One case sets up a product under `v3.1.0-rc.2`, which set-up installs through `stdo`.
 
 It needs nothing beside the product's folder: no other checkout, no notes and no store at a fixed place.
 
-While 3.3 is a candidate, neither `v3.3.0-rc.6` nor its Products ZIP is published: the release is installed
-from a private copy of the method's repository, and the ZIP is named or put in the cache as under Offline
-below. The independent assessment of the query is pending, so the check stops until it is supplied (D265).
+Until 3.3.0 is published, neither `v3.3.0-rc.7` nor its Purpose Context archive can be fetched: the release
+is installed from a private copy of the method's repository, and the archive is named or put in the cache as
+under Offline below. The independent assessment of the query is pending, so the check stops until it is
+supplied (D265, D266).
 
 ## A clean set-up
 
@@ -32,15 +33,16 @@ The first run installs the tenant's packages by its lockfile and fetches one fil
 
 ## Offline
 
-Fetch the Products ZIP once on a machine with a network, and give it to the check on the machine without:
+Fetch the Purpose Context archive once on a machine with a network, and give it to the check on the machine
+without:
 
 ```
-STDO_CONTEXT_PRODUCTS=<path>/stdo-products-v3.3.0-rc.6.zip sh build_tenants/typescript/tests/run.sh
+STDO_CONTEXT_PRODUCTS=<path>/stdo-purpose-context-v3.3.0-rc.7.zip sh build_tenants/typescript/tests/run.sh
 ```
 
 The check verifies its sha256 and keeps a copy in the cache, so later runs need nothing named. Putting the
-ZIP at `build_tenants/typescript/.cache/context/stdo-products-v3.3.0-rc.6.zip` does the same. The tenant's
-packages must be installed, or in pnpm's store, beforehand.
+archive at `build_tenants/typescript/.cache/context/stdo-purpose-context-v3.3.0-rc.7.zip` does the same. The
+tenant's packages must be installed, or in pnpm's store, beforehand.
 
 ## What is fetched, and from where
 
@@ -48,11 +50,11 @@ One file, only where it is not named and not in the cache:
 
 | What | From | sha256 |
 | --- | --- | --- |
-| The Products ZIP of STDO 3.3.0-rc.6 | `https://github.com/foolishimp/specification_methodology/releases/download/specification_methodology/v3.3.0-rc.6/stdo-products-v3.3.0-rc.6.zip`, where a published release would hold it; not published while 3.3 is a candidate | `0cb76474b4eca6d22aa4a118138c8ff4dc04868054eb5efce96d4ea6d405fe6b` |
+| The Purpose Context archive of STDO 3.3.0 | `https://github.com/foolishimp/specification_methodology/releases/download/specification_methodology%2Fv3.3.0-rc.7/stdo-purpose-context-v3.3.0-rc.7.zip`, where the release publishes it | `57e0b261d338604efc6b763342499c3ac066fd0dab3ba09b96d56c7e01063062` |
 
-Its `purpose_context/` is the canonical 3.3.0-rc.6 Purpose Context provider, whose `PUBLIC_MANIFEST.json`
-has sha256 `b5d71c0098677b30ac490f0a2ee23ade48ca43766b3d7ba44b5987030607ffa0`; every file that manifest lists
-is verified before the provider is run. The method's public source is
+Its single root, `purpose_context/`, is the canonical 3.3.0-rc.7 Purpose Context provider, whose
+`PUBLIC_MANIFEST.json` has sha256 `71027508d6603b14e354c8d26ee123671315a61976a04cbdf23011020314a1b0`; every
+file that manifest lists is verified before the provider is run. The method's public source is
 `https://github.com/foolishimp/specification_methodology`, and its releases are at
 `https://github.com/foolishimp/specification_methodology/releases`. The cache is
 `build_tenants/typescript/.cache/context`, or `STDO_CONTEXT_CACHE`; git ignores it.
@@ -62,14 +64,14 @@ provenance.
 
 ## Naming other inputs
 
-- `STDO_CONTEXT_PROVIDER`: the path of a provider's `context.py`. Accepted are the canonical 3.3.0-rc.6
-  provider and the 3.3.0-rc.6 source provider, `purpose_context/` of the method's source at the commit that
-  built its index, whose `PUBLIC_MANIFEST.json` has sha256
-  `a3636e763712810aeb0774598074897713c401ff5ce63218f9d9264a48803b6b`.
+- `STDO_CONTEXT_PROVIDER`: the path of a provider's `context.py`. Accepted are the canonical 3.3.0-rc.7
+  provider and the 3.3.0-rc.7 source provider, `purpose_context/` of the method's source at the commit that
+  built its index and archive, whose `PUBLIC_MANIFEST.json` has sha256
+  `31867d22c0ba2ecb130651cbe82336b06fa6aa17a4be7f0e7d4ed5cb60637e76`.
 - `STDO_CONTEXT_TRIAL`: a folder holding `hello/query.json` and `hello/assessment.json` with the sha256 of
   those in `fixtures/context`.
-- `STDO_CONTEXT_PRODUCTS`: a copy of the Products ZIP, as above. Named with `STDO_CONTEXT_PROVIDER`, the
-  provider named is used, and the ZIP is still verified and kept in the cache.
+- `STDO_CONTEXT_PRODUCTS`: a copy of the Purpose Context archive, as above. Named with
+  `STDO_CONTEXT_PROVIDER`, the provider named is used, and the archive is still verified and kept in the cache.
 
 An input named that is missing or not valid stops the check before any test, with a line beginning
 `context inputs:` that names it and how to supply it. No default stands in for it, and nothing is fetched.
@@ -79,7 +81,7 @@ An input named that is missing or not valid stops the check before any test, wit
 The check prints, before the tests:
 
 ```
-run.sh: the real-provider cases use the canonical 3.3.0-rc.6 provider the Products ZIP ships, from …; the trial the tests' own, …; the method release stdo://releases/v3.3.0-rc.6/, verified by stdo
+run.sh: the real-provider cases use the canonical 3.3.0-rc.7 provider the Purpose Context archive ships, from …; the trial the tests' own, …; the method release stdo://releases/v3.3.0-rc.7/, verified by stdo
 ```
 
 and, after the cuts' tests, their count apart, by group:

@@ -10,12 +10,12 @@
 //
 // The inputs, each pinned by its identity and verified before it is used:
 //   the provider   STDO_CONTEXT_PROVIDER, the path of a provider's context.py, where it is named; else the canonical
-//                  3.3.0-rc.6 provider, purpose_context/ of the Products ZIP, which is STDO_CONTEXT_PRODUCTS where it is
-//                  named, else the ZIP kept in the cache, else the ZIP fetched from its public release and kept
-//                  there. The cache is STDO_CONTEXT_CACHE, by default .cache/context of this tenant, which git
-//                  ignores. A ZIP named is kept in the cache too, where a provider is also named. A provider is
-//                  taken only where the sha256 of its PUBLIC_MANIFEST.json is a pin below and every file that
-//                  manifest lists has the sha256 it gives.
+//                  3.3.0-rc.7 provider, purpose_context/ of the Purpose Context archive, which is STDO_CONTEXT_PRODUCTS
+//                  where it is named, else the archive kept in the cache, else the archive fetched from its public
+//                  release and kept there. The cache is STDO_CONTEXT_CACHE, by default .cache/context of this tenant,
+//                  which git ignores. An archive named is kept in the cache too, where a provider is also named.
+//                  A provider is taken only where the sha256 of its PUBLIC_MANIFEST.json is a pin below and every
+//                  file that manifest lists has the sha256 it gives.
 //   the trial      STDO_CONTEXT_TRIAL, a folder whose hello/query.json and hello/assessment.json are the query and its
 //                  independent assessment, where it is named; else tests/fixtures/context. Each file is taken only
 //                  with the sha256 below. While no assessment of the query is accepted, no sha256 is given for it,
@@ -35,19 +35,19 @@ import { fileURLToPath } from "node:url"
 
 const tenant = resolve(dirname(fileURLToPath(import.meta.url)), "..")
 
-/** The Products ZIP of 3.3.0-rc.6. While 3.3 is a candidate it is made privately and published nowhere, so it is found only where it is named or kept in the cache; the place given is where a published release would hold it (D265). */
+/** The Purpose Context archive of 3.3.0-rc.7, one Product under its single root purpose_context/. Until 3.3.0 is published it is found only where it is named or kept in the cache; the place given is where the release publishes it (D266). */
 const PRODUCTS = {
-  name: "stdo-products-v3.3.0-rc.6.zip",
-  url: "https://github.com/foolishimp/specification_methodology/releases/download/specification_methodology/v3.3.0-rc.6/stdo-products-v3.3.0-rc.6.zip",
-  sha256: "0cb76474b4eca6d22aa4a118138c8ff4dc04868054eb5efce96d4ea6d405fe6b"
+  name: "stdo-purpose-context-v3.3.0-rc.7.zip",
+  url: "https://github.com/foolishimp/specification_methodology/releases/download/specification_methodology%2Fv3.3.0-rc.7/stdo-purpose-context-v3.3.0-rc.7.zip",
+  sha256: "57e0b261d338604efc6b763342499c3ac066fd0dab3ba09b96d56c7e01063062"
 }
 /** The sha256 of each provider's PUBLIC_MANIFEST.json the check accepts, and what it is. */
 const PINS = {
-  b5d71c0098677b30ac490f0a2ee23ade48ca43766b3d7ba44b5987030607ffa0: "the canonical 3.3.0-rc.6 provider the Products ZIP ships",
-  a3636e763712810aeb0774598074897713c401ff5ce63218f9d9264a48803b6b: "the 3.3.0-rc.6 source provider"
+  "71027508d6603b14e354c8d26ee123671315a61976a04cbdf23011020314a1b0": "the canonical 3.3.0-rc.7 provider the Purpose Context archive ships",
+  "31867d22c0ba2ecb130651cbe82336b06fa6aa17a4be7f0e7d4ed5cb60637e76": "the 3.3.0-rc.7 source provider"
 }
 /** The sha256 of each file of the trial the check accepts; the assessment's is pending until the owner accepts an independent assessor's file (D265). */
-const TRIAL = { "hello/query.json": "9c24742488ccff3472655fb56bb44a82a2898f5b947326e6aa34b67a4e6e7450", "hello/assessment.json": "pending: no independent assessment of the query is accepted yet (D265)" }
+const TRIAL = { "hello/query.json": "e9cc6ade942caa94215a3613b68db1fb146599c4085f1274b92fbe9b51e9843f", "hello/assessment.json": "pending: no independent assessment of the query is accepted yet (D265)" }
 const ENTRY = join("skills", "stdo-context", "scripts", "context.py")
 const FILE = "tests/context_provider.scenario.test.ts"
 /** The groups of that file, each by its title under the file's own. */
@@ -101,12 +101,12 @@ function verifyTrial(folder) {
 
 const cacheOf = () => resolve(process.env["STDO_CONTEXT_CACHE"] || join(tenant, ".cache", "context"))
 
-/** The Products ZIP named by STDO_CONTEXT_PRODUCTS, verified; it writes nothing. */
+/** The Purpose Context archive named by STDO_CONTEXT_PRODUCTS, verified; it writes nothing. */
 function namedZip(given) {
-  const how = `Name the Products ZIP of STDO 3.3.0-rc.6, ${PRODUCTS.url}, of sha256 ${PRODUCTS.sha256}, or leave STDO_CONTEXT_PRODUCTS unset to use the cache at ${cacheOf()} or fetch it.`
+  const how = `Name the Purpose Context archive of STDO 3.3.0-rc.7, ${PRODUCTS.url}, of sha256 ${PRODUCTS.sha256}, or leave STDO_CONTEXT_PRODUCTS unset to use the cache at ${cacheOf()} or fetch it.`
   if (!isFile(given)) throw named("STDO_CONTEXT_PRODUCTS", `no file at ${given}`, how)
-  if (sha256(given) !== PRODUCTS.sha256) throw named("STDO_CONTEXT_PRODUCTS", `a file of sha256 ${sha256(given)} at ${given}, not the Products ZIP`, how)
-  return { zip: given, provided: `the Products ZIP named by STDO_CONTEXT_PRODUCTS, ${given}` }
+  if (sha256(given) !== PRODUCTS.sha256) throw named("STDO_CONTEXT_PRODUCTS", `a file of sha256 ${sha256(given)} at ${given}, not the Purpose Context archive`, how)
+  return { zip: given, provided: `the Purpose Context archive named by STDO_CONTEXT_PRODUCTS, ${given}` }
 }
 
 /** A verified ZIP kept in the cache, where it holds none, so a later check with nothing named finds it offline. */
@@ -119,13 +119,13 @@ function keep(zip) {
   renameSync(partial, cached)
 }
 
-/** The Products ZIP: the one in the cache, or the one fetched into it; each verified. */
+/** The Purpose Context archive: the one in the cache, or the one fetched into it; each verified. */
 async function productsZip() {
   const cache = cacheOf()
   const cached = join(cache, PRODUCTS.name)
   if (isFile(cached)) {
-    if (sha256(cached) !== PRODUCTS.sha256) throw new Stop(1, `the cache holds ${cached} of sha256 ${sha256(cached)}, not the Products ZIP's ${PRODUCTS.sha256}; remove it, and the check fetches it again`)
-    return { zip: cached, provided: `the Products ZIP kept in the cache, ${cached}` }
+    if (sha256(cached) !== PRODUCTS.sha256) throw new Stop(1, `the cache holds ${cached} of sha256 ${sha256(cached)}, not the Purpose Context archive's ${PRODUCTS.sha256}; remove it, and the check fetches it again`)
+    return { zip: cached, provided: `the Purpose Context archive kept in the cache, ${cached}` }
   }
   let bytes
   try {
@@ -133,15 +133,15 @@ async function productsZip() {
     if (!got.ok) throw new Error(`the answer was ${got.status}`)
     bytes = Buffer.from(await got.arrayBuffer())
   } catch (e) {
-    throw new Stop(1, `the Products ZIP is not in the cache at ${cached} and could not be fetched from ${PRODUCTS.url}: ${e.message}. Offline, name a copy of it, of sha256 ${PRODUCTS.sha256}, by STDO_CONTEXT_PRODUCTS, or put it at ${cached}.`)
+    throw new Stop(1, `the Purpose Context archive is not in the cache at ${cached} and could not be fetched from ${PRODUCTS.url}: ${e.message}. Offline, name a copy of it, of sha256 ${PRODUCTS.sha256}, by STDO_CONTEXT_PRODUCTS, or put it at ${cached}.`)
   }
   const got = createHash("sha256").update(bytes).digest("hex")
-  if (got !== PRODUCTS.sha256) throw new Stop(1, `what ${PRODUCTS.url} gave has sha256 ${got}, not the Products ZIP's ${PRODUCTS.sha256}; nothing is kept`)
+  if (got !== PRODUCTS.sha256) throw new Stop(1, `what ${PRODUCTS.url} gave has sha256 ${got}, not the Purpose Context archive's ${PRODUCTS.sha256}; nothing is kept`)
   mkdirSync(cache, { recursive: true })
   const partial = `${cached}.${process.pid}.partial`
   writeFileSync(partial, bytes)
   renameSync(partial, cached)
-  return { zip: cached, provided: `the Products ZIP fetched from ${PRODUCTS.url} into the cache, ${cached}` }
+  return { zip: cached, provided: `the Purpose Context archive fetched from ${PRODUCTS.url} into the cache, ${cached}` }
 }
 
 /** purpose_context/ of the verified ZIP, written under `out`. python3 reads the ZIP, since Node holds no reader of one. */
@@ -156,7 +156,7 @@ function unpack(zip, out) {
     "    open(p, 'wb').write(z.read(n))"
   ].join("\n")
   const said = spawnSync("python3", ["-I", "-B", "-c", code, zip, out], { encoding: "utf8" })
-  if (said.error !== undefined || said.status !== 0) throw new Stop(1, `python3 could not read the Products ZIP at ${zip}: ${said.error?.message ?? said.stderr.trim()}`)
+  if (said.error !== undefined || said.status !== 0) throw new Stop(1, `python3 could not read the Purpose Context archive at ${zip}: ${said.error?.message ?? said.stderr.trim()}`)
   return join(out, "purpose_context", ENTRY)
 }
 
@@ -189,7 +189,7 @@ async function provide(out) {
   const program = process.env["STDO_CONTEXT_PROVIDER"]
   const trial = process.env["STDO_CONTEXT_TRIAL"]
   const products = process.env["STDO_CONTEXT_PRODUCTS"]
-  const howProvider = `Name the context.py of a provider whose PUBLIC_MANIFEST.json, three folders above it, has one of the sha256 ${Object.keys(PINS).join(" or ")}, or leave STDO_CONTEXT_PROVIDER unset to use the canonical 3.3.0-rc.6 provider of the Products ZIP.`
+  const howProvider = `Name the context.py of a provider whose PUBLIC_MANIFEST.json, three folders above it, has one of the sha256 ${Object.keys(PINS).join(" or ")}, or leave STDO_CONTEXT_PROVIDER unset to use the canonical 3.3.0-rc.7 provider of the Purpose Context archive.`
   const howTrial = `Name a folder whose hello/query.json and hello/assessment.json have the sha256 ${Object.values(TRIAL).join(" and ")}, or leave STDO_CONTEXT_TRIAL unset to use tests/fixtures/context.`
   const zipNamed = products !== undefined && products !== "" ? namedZip(resolve(products)) : undefined
   let given
@@ -210,7 +210,7 @@ async function provide(out) {
     mkdirSync(out, { recursive: true })
     const at = unpack(zip, out)
     const v = verifyProvider(at)
-    if (v.pin === undefined) throw new Stop(1, `the provider the Products ZIP holds is ${v.fails}`)
+    if (v.pin === undefined) throw new Stop(1, `the provider the Purpose Context archive holds is ${v.fails}`)
     provider = { provider: at, pin: v.pin, native: v.native, zip, provided: `${PINS[v.pin]}, from ${provided}` }
   }
   const t = trial !== undefined && trial !== "" ? resolve(trial) : join(tenant, "tests", "fixtures", "context")
