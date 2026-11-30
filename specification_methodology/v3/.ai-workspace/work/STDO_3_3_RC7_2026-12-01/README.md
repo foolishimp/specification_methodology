@@ -28,22 +28,55 @@ nothing about another Product's index.
   routed standards section are byte-equal to rc.6.
 - Release tools: `releases/3.3.0-rc.7/RELEASE.md`, Tools.
 
+## B7b repairs and the second pre-build
+
+Package B7b repaired the method seams that the B7 assessment
+(`rc.7-pre/qualification/assessment/ASSESSMENT.md`) found, at `ca9faa1c6`
+(manager) and `6c30fa35b` (method), and built the source privately again
+in `rc.7-pre2/`, which is not rc.7 either. The first pre-build and its
+qualification directory are unchanged.
+
+- ACTIVATION §2 step 3 names the recording surface of the fit measurement,
+  counts lookup output toward the measured boundary, and requires a fit
+  claim to carry the step's fit judgment. Acquisition states the extent of
+  an owning section with fenced code blocks, names the plugin's reader,
+  and limits reading a failed basis to wording the refusal. Transition
+  evidence names the candidate's authors, adopted contributions included.
+  EVALUATION §3 names where the assessor records its expectations.
+- `FRAME_INPUTS.json`: the bootstrap task and result ask whether entry is
+  activated; candidate-evaluate's expected answer is recorded on the
+  durable surface the packet names. The frames, the frame index and the
+  common route sizes are regenerated; all 15 pages change through common
+  route 3. No stated byte limit moves; ticket-build adopts alone at 42,995
+  bytes of 43,000.
+- `stdo verify` accepts the release URI that `stdo resolve` takes; Getting
+  Started and the coordinated handoff give `stdo status` with
+  `--definition`.
+- The release note, its Size table (298,122 words in 79 files;
+  `standards/` 277,850 in 67; frames 9,000 in 15) and the dispositions
+  follow. The 88 claims are now 92: the new leaves are D04
+  (COORDINATED_HANDOFF, Compact Source Acquisition), D08 (GETTING_STARTED,
+  Use The Selected Native Skills), D24 (ACTIVATION, Transition evidence)
+  and D25 (EVALUATION §3); D22 (ACTIVATION §2) is now superseded, and D06,
+  D20, D79 and D83 are amended. Every later claim number moves; the
+  numbers below are those derived on `rc.7-pre2`.
+
 ## Contents
 
 - `derive_dispositions.py`: rc.6's, with the version in its first line.
 - `dispositions/JUDGMENTS.json`: rc.6's judgments with the version moved,
-  and these corrected. D64 (the 3.1.0 Product archive), D65 (Purpose
-  Context), D66 (STDO Skills) and D70 (dependency edges) are superseded by
+  and these corrected. D68 (the 3.1.0 Product archive), D69 (Purpose
+  Context), D70 (STDO Skills) and D74 (dependency edges) are superseded by
   the shipped companions, where rc.6 proposed them removed for false
-  reasons. D04, D06 to D09, D18 and D32 to D34 describe the successor text
-  as it now stands. D75 no longer names an unpublished manager.
-- `dispositions/MANAGER_SOURCE.json`: the manager source at `ca5d72647`
-  and the pre-build's manager assets and records.
-- `PREDECESSOR_DISPOSITIONS.json`: derived on the pre-build (88 claims: 64
-  superseded, 8 conserved, 16 intentionally removed; SHA-256
-  `6438781a904534e90b14b96373f79379c900ba94299fe09f62e636917137f18a`). The
-  refusal without one judgment wrote nothing. The claim list is the same 88
-  as rc.6's.
+  reasons. D05, D07, D09 to D11, D20 and D36 to D38 describe the successor
+  text as it now stands. D79 no longer names an unpublished manager.
+- `dispositions/MANAGER_SOURCE.json`: the manager source at `6c30fa35b`
+  and the second pre-build's manager assets and records.
+- `PREDECESSOR_DISPOSITIONS.json`: derived on the second pre-build (92
+  claims: 67 superseded, 9 conserved, 16 intentionally removed; SHA-256
+  `a65778fa34fc37f1bb1463cde645bde61c48e5091118a305ec3b6ef1bd408f66`). The
+  refusal without one judgment (D92) wrote nothing. The claim list is
+  rc.6's 88 with the four B7b leaves.
 - `REF_PLAN.json`: the draft of the 13 refs, with the carrier, two-commit
   and release-branch questions answered from RELEASE §2, §7 and the
   3.1.0-rc.3 transaction.
@@ -55,11 +88,20 @@ nothing about another Product's index.
 Unlike rc.6's directory, this one holds no `ASSETS.json`, `INSTALLS.json`,
 qualification, cohort draft or command records of the build. Those belong
 to the cut and are written here from its own frozen source. The pre-build's
-equivalents are in `rc.7-pre/`.
+equivalents are in `rc.7-pre/` and `rc.7-pre2/`.
 
 ## Pre-build checks
 
-Records are under `rc.7-pre/records/`, one `COMMANDS.json` per group.
+Records are under `rc.7-pre/records/`, one `COMMANDS.json` per group. The
+second pre-build ran the same groups into `rc.7-pre2/records/`, with the
+same results except: 47 tests in test_toolchain and 221 in the whole suite
+(the same 2 failures); 92 dispositions in the cohort draft; and a
+`repairs` group (verify by cut and by URI give the same report, a wrong
+digest exits 1, a member URI is refused, Getting Started's `status`
+command runs as written, and the plugin reader returns the three
+REFERENCE_FRAME sections that contain fenced headings whole).
+`rc.7-pre2/README.md` lists its identities and its payload difference
+from `rc.7-pre`.
 
 - `method`: freeze (97 members), package check (valid, 7 advisory
   signals, as rc.6), 127 frame tests, frame check, link check, cohort tool
@@ -106,7 +148,7 @@ Not run:
    Record the whole manager suite in its own group, `manager-suite`, as
    rc.6 did. `write_qualification.py` admits no failure inside
    `manager-tests`, and the pre-build recorded the suite there.
-4. Re-derive the dispositions. Rewrite the judgments of D35 and of the
+4. Re-derive the dispositions. Rewrite the judgments of D39 and of the
    three B7 frames' prior-qualification claims, because those judgments
    cite "not qualified in this form".
 5. Package B8 derives the companions' release indexes on the installed

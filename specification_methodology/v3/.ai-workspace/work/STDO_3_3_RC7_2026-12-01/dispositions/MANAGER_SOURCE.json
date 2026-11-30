@@ -6,40 +6,56 @@
     "sha256_scope": "SHA-256 of `git ls-tree -r <commit>:specification_methodology/v2`, which lists every blob id"
   },
   "successor": {
-    "commit": "ca5d726478a21d6edfd260b608415f51f66cc8be",
-    "tree": "030d0a0f26cb6bf04901bb7572ed15a4226f5b33",
-    "sha256": "45c45d95324fa9b6b0056ff1c2cd122ea84bf763c7f86c8c40a976d3539427d5",
+    "commit": "6c30fa35b3a77f1169cc435ebfeceec4910c4147",
+    "tree": "2eebf05da86af5330d1db6fa54aabda35fbfebcf",
+    "sha256": "54163eb957508e502692a0aa8cacb1c1f4f6ab0e64d77e84f79dd2afbabc634d",
     "sha256_scope": "SHA-256 of `git ls-tree -r <commit>:specification_methodology/v2`, which lists every blob id"
   },
-  "successor_standing": "the pre-build of the rc.7 repair source; re-derived on the cut",
+  "successor_standing": "the second pre-build of the rc.7 repair source (B7b); re-derived on the cut",
   "successor_assets": [
     {
-      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/assets/stdo_toolchain-3.3.0rc7-py3-none-any.whl",
-      "sha256": "55ba8369621428c7b0767a1f079b2380d601e2b506975e49ca6b626129e2cc8f"
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre2/assets/stdo_toolchain-3.3.0rc7-py3-none-any.whl",
+      "sha256": "9d9c63b933caa46b138b238eaad5403c743d8a079fe80f9be2d62ebbc7023b0b"
     },
     {
-      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/assets/stdo-manager-constraints-v3.3.0-rc.7-python313.txt",
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre2/assets/stdo-manager-constraints-v3.3.0-rc.7-python313.txt",
       "sha256": "2051b5374e86548a1e85d3cee1c58d43c1c223c7071551ea3e65fa068cd49255"
     },
     {
-      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/assets/stdo-manager-runtime-v3.3.0-rc.7-macos-arm64-cp313.zip",
-      "sha256": "4e8295da97a8cbacd7931b3425ead8a6677277924ba3e514f715fda4c46e2f8c"
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre2/assets/stdo-manager-runtime-v3.3.0-rc.7-macos-arm64-cp313.zip",
+      "sha256": "32bf34f08c1f3ec5303a2f21b428bda23748ce6307e7d851458129b1190a3dea"
     }
   ],
   "difference": {
     "files": [
+      "specification_methodology/v2/design/TOOLCHAIN_MANAGER.md",
       "specification_methodology/v2/pyproject.toml",
       "specification_methodology/v2/src/stdo_toolchain/__init__.py",
+      "specification_methodology/v2/src/stdo_toolchain/cli.py",
       "specification_methodology/v2/src/stdo_toolchain/constants.py",
       "specification_methodology/v2/src/stdo_toolchain/product_definition.py",
       "specification_methodology/v2/tests/test_repository_dogfood.py",
       "specification_methodology/v2/tests/test_toolchain.py"
     ],
     "changed_lines": [
+      "+- `verify` names a cut, or the release URI `stdo://releases/<cut>/` that",
+      "+  `resolve` takes, and reports the same result for both; a URI that names a",
+      "+  member, a query or a fragment is refused.",
       "-version = \"3.1.0rc3\"",
       "+version = \"3.3.0rc7\"",
       "-__version__ = \"3.1.0rc3\"",
       "+__version__ = \"3.3.0rc7\"",
+      "+    basis_cut,",
+      "-    verify.add_argument(\"cut\")",
+      "+    verify.add_argument(",
+      "+        \"cut\",",
+      "+        help=\"the cut, such as v3.3.0, or its release URI stdo://releases/<cut>/\",",
+      "+    )",
+      "+        cut = arguments.cut",
+      "+        if cut.startswith(\"stdo:\"):",
+      "+            cut = basis_cut(cut)",
+      "-            arguments.cut,",
+      "+            cut,",
       "-BOOTSTRAP_TEXT = \"\"\"## STDO Bootstrap",
       "+# `stdo bootstrap` writes the marked block that the Product's own verified",
       "+# basis ships in these setup templates, members of its installed standards.",
@@ -57,6 +73,13 @@
       "+    BOOTSTRAP_TEMPLATES,",
       "+    FALLBACK_BOOTSTRAP_TEXT,",
       "+    ensure_relative_member,",
+      "-def _basis_cut(uri: str) -> str:",
+      "+def basis_cut(uri: str) -> str:",
+      "+    \"\"\"The immutable cut named by a release-root URI, stdo://releases/<cut>/.\"\"\"",
+      "+    if parsed.query or parsed.fragment:",
+      "+        raise StdoError(f\"STDO basis URI cannot contain query or fragment: {uri!r}\")",
+      "-    cut = _basis_cut(basis_uri)",
+      "+    cut = basis_cut(basis_uri)",
       "-def _bootstrap_section() -> str:",
       "-    return f\"{BOOTSTRAP_START}\\n{BOOTSTRAP_TEXT}\\n{BOOTSTRAP_END}\"",
       "+def _marked_span(data: bytes, start: bytes, end: bytes) -> bytes | None:",
@@ -487,6 +510,59 @@
       "+            self.assertFalse((project / \"AGENTS.md\").exists())",
       "+",
       "+",
+      "+    def test_verify_accepts_the_release_uri_as_resolve_does(self) -> None:",
+      "+        with tempfile.TemporaryDirectory() as temporary:",
+      "+            root = Path(temporary)",
+      "+            fixture = ReleaseFixture(root)",
+      "+            store = Store(root / \"store\")",
+      "+            installed = store.install(str(fixture.repository), \"v1.0.0-rc.1\")",
+      "+            parser = _parser()",
+      "+            by_cut, cut_exit = run(",
+      "+                parser.parse_args([\"--store\", str(store.root), \"verify\", installed.cut])",
+      "+            )",
+      "+            by_uri, uri_exit = run(",
+      "+                parser.parse_args(",
+      "+                    [",
+      "+                        \"--store\",",
+      "+                        str(store.root),",
+      "+                        \"verify\",",
+      "+                        installed.uri,",
+      "+                        \"--manifest-sha256\",",
+      "+                        installed.manifest_sha256,",
+      "+                    ]",
+      "+                )",
+      "+            )",
+      "+            self.assertEqual((cut_exit, uri_exit), (0, 0))",
+      "+            self.assertEqual(installed.uri, \"stdo://releases/v1.0.0-rc.1/\")",
+      "+            self.assertEqual(by_uri, by_cut)",
+      "+            wrong, wrong_exit = run(",
+      "+                parser.parse_args(",
+      "+                    [",
+      "+                        \"--store\",",
+      "+                        str(store.root),",
+      "+                        \"verify\",",
+      "+                        installed.uri,",
+      "+                        \"--manifest-sha256\",",
+      "+                        \"0\" * 64,",
+      "+                    ]",
+      "+                )",
+      "+            )",
+      "+            self.assertEqual(wrong_exit, 1)",
+      "+            self.assertFalse(wrong[\"valid\"])",
+      "+            for refused in (",
+      "+                installed.uri + \"standards/SPEC_METHOD.md\",",
+      "+                installed.uri + \"?x=1\",",
+      "+                installed.uri + \"#top\",",
+      "+                \"stdo://channels/1.0/\",",
+      "+            ):",
+      "+                with self.subTest(refused=refused):",
+      "+                    with self.assertRaises(StdoError):",
+      "+                        run(",
+      "+                            parser.parse_args(",
+      "+                                [\"--store\", str(store.root), \"verify\", refused]",
+      "+                            )",
+      "+                        )",
+      "+",
       "-    def test_agent_templates_match_the_manager_bootstrap_exactly(self) -> None:",
       "-        repository = Path(__file__).resolve().parents[1]",
       "-        expected = f\"{BOOTSTRAP_START}\\n{BOOTSTRAP_TEXT}\\n{BOOTSTRAP_END}\\n\"",
@@ -498,21 +574,25 @@
       "-"
     ],
     "wheel_content_check": {
-      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/records/manager/wheel-content-check.stdout",
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre2/records/manager/wheel-content-check.stdout",
       "sha256": "c810dbab208a5eb632d30394201ccd7aff12b72b94921a72ce2a0fd6934b9aba"
     },
     "runtime": {
-      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/records/manager/runtime.stdout",
-      "sha256": "de21c08ee6bb7aab27ea0114393fb0eaa6a99aac19ee95f126d5610b4c488829",
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre2/records/manager/runtime.stdout",
+      "sha256": "151930d43d803889aa15fa779c81dfa85fbbf8539a5310a290a22e72ff9c90cd",
       "third_party_wheels_conserved": 20
     },
     "manager_tests": {
-      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/records/manager-tests/COMMANDS.json",
-      "sha256": "74e9ac33badd739d997159788b99b629852e6a7b31765dbfd722e88a313930f3"
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre2/records/manager-tests/COMMANDS.json",
+      "sha256": "28acf152b9a60925250a1abe248797c69a156293ab029af6dd168e65927bbf1e"
     },
     "bootstrap_demonstration": {
-      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre/records/bootstrap/COMMANDS.json",
-      "sha256": "7b2b9029263d8c62b853dbbf7ca6edbc0b7144609b87cb86efca36a783987cc4"
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre2/records/bootstrap/COMMANDS.json",
+      "sha256": "1e14dd4941d3625c3100a19a5b145ed76d4415736a7ea8debca33627a4509f3f"
+    },
+    "verify_by_uri_demonstration": {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7-pre2/records/repairs/COMMANDS.json",
+      "sha256": "cda22e38630fa8b4ec6c0a8b6b4859a8d2aab7270290206ff7f1b8aaee2e0c4c"
     }
   }
 }

@@ -8,9 +8,10 @@ are to `standards/` in the cut.
   successor dispositions that the cut derives into
   `PREDECESSOR_DISPOSITIONS.json`. The publication decision records that
   digest, and the final mode of the cohort tool refuses any other. The
-  draft on the pre-build holds 88 claims: 64 superseded, 8 conserved and
-  16 intentionally removed. D64 to D66 and D70 are superseded by the two
-  shipped companions; D67 to D69 remove the three visual and formal
+  draft on the second pre-build holds 92 claims: 67 superseded, 9
+  conserved and 16 intentionally removed. D68 to D70 and D74 are
+  superseded by the two shipped companions; D71 to D73 remove the three
+  visual and formal
   Products from the cohort. Rule: RELEASE §9 and EVALUATION §5 ("An
   intentionally removed disposition is a decision of the current Product
   authority").
