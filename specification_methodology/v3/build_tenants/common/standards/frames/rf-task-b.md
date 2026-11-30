@@ -43,7 +43,7 @@ Routes, in bytes:
 17. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970.
 18. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
 
-Read first: routes 10, 11 and 14; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15353 bytes). Acquire the rest when material.
+Read first: routes 10, 11 and 14; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15687 bytes). Acquire the rest when material.
 
 [Common lines](../README.md#material-manifold).
 
@@ -71,7 +71,7 @@ Coverage is evaluated against Coverage(W, G, B, E, S, T), and a change to any ma
 
 ## Capability Envelope
 
-Bytes: routes 194545; read first 16440; bound outside the routes 41695.
+Bytes: routes 195058; read first 16440; bound outside the routes 41695.
 
 [Common lines](../README.md#capability-envelope).
 

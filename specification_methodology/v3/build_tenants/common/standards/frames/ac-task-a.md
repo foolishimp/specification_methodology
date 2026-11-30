@@ -45,7 +45,7 @@ Routes, in bytes:
 19. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5208.
 20. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
 
-Read first: routes 3, 11, 12 and 15; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15353 bytes). Acquire the rest when material.
+Read first: routes 3, 11, 12 and 15; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15687 bytes). Acquire the rest when material.
 
 [Common lines](../README.md#material-manifold).
 
@@ -74,7 +74,7 @@ An identity resolves one member under one type, context, owner, scope and basis,
 
 ## Capability Envelope
 
-Bytes: routes 161111; read first 13955; bound outside the routes 41695.
+Bytes: routes 161624; read first 13955; bound outside the routes 41695.
 
 [Common lines](../README.md#capability-envelope).
 

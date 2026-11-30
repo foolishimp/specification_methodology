@@ -812,7 +812,7 @@ class TenantFrames(unittest.TestCase):
 
     def test_adoption_limit(self):
         most = gf.adopt_limit(self.manifest['limits'])
-        self.assertEqual(most, 43000)
+        self.assertEqual(most, 44000)
         for entry in self.manifest['frames']:
             with self.subTest(frame=entry['id']):
                 page = self.outputs[TENANT / entry['path']]
@@ -836,7 +836,7 @@ class TenantFrames(unittest.TestCase):
 
     def test_route_labels_name_the_enclosing_section(self):
         eb = self.outputs[TENANT / 'standards/frames/eb-task-d.md'].decode()
-        self.assertIn('[EXECUTIVE_BASELINE §12, Executive evaluates the work result]'
+        self.assertIn('[EXECUTIVE_BASELINE §12 step 4, Executive evaluates the work result]'
                       '(../EXECUTIVE_BASELINE.md#4-executive-evaluates-the-work-result)', eb)
         self.assertNotIn('EXECUTIVE_BASELINE §4 ', eb)
 
@@ -1530,7 +1530,7 @@ class CheckCommon(unittest.TestCase):
         m['limits'] = [limit.format(alone)]
         self.tree.inputs.write_text(json.dumps(m, indent=2) + '\n')
         self.assertFalse(any('above the limit' in f for f in self.tree.check()))
-        self.assertEqual(gf.adopt_limit(['x', limit.format(43000)]), 43000)
+        self.assertEqual(gf.adopt_limit(['x', limit.format(44000)]), 44000)
         self.assertIsNone(gf.adopt_limit(['x']))
         with self.assertRaises(gf.Refusal):
             gf.adopt_limit([limit.format(1)] * 2)
@@ -1741,7 +1741,7 @@ class Labels(unittest.TestCase):
         m = member('# E\n\n## 12. Engagement\n\nx\n\n### 4. Evaluates the result\n\ny\n\n## 13. Next\n\n'
                    '### Plain\n\nz\n', 'standards/EXECUTIVE_BASELINE.md')
         self.assertEqual(gf.link_text(m, '12-engagement'), 'EXECUTIVE_BASELINE §12 Engagement')
-        self.assertEqual(gf.link_text(m, '4-evaluates-the-result'), 'EXECUTIVE_BASELINE §12, Evaluates the result')
+        self.assertEqual(gf.link_text(m, '4-evaluates-the-result'), 'EXECUTIVE_BASELINE §12 step 4, Evaluates the result')
         self.assertEqual(gf.link_text(m, 'plain'), 'EXECUTIVE_BASELINE, Plain')
 
     def test_tenant_labels_have_no_bare_step_number(self):
@@ -1754,7 +1754,8 @@ class Labels(unittest.TestCase):
                 enclosing = [h for h in m.headings if h[0] < index and h[1] < level]
                 if gf.NUMBERED.match(title) and enclosing and gf.NUMBERED.match(enclosing[-1][2]):
                     with self.subTest(frame=entry['id'], anchor=r['anchor']):
-                        self.assertIn(f'§{gf.NUMBERED.match(enclosing[-1][2])[1]}, ', gf.link_text(m, r['anchor']))
+                        self.assertIn(f'§{gf.NUMBERED.match(enclosing[-1][2])[1]} step {gf.NUMBERED.match(title)[1]}, ',
+                                      gf.link_text(m, r['anchor']))
 
 
 class CheckParts(unittest.TestCase):

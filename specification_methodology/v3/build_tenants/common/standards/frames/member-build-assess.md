@@ -40,7 +40,7 @@ Routes, in bytes:
 14. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5208.
 15. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
 
-Read first: routes 2, 3 and 5; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15353 bytes). Acquire the rest when material.
+Read first: routes 2, 3 and 5; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15687 bytes). Acquire the rest when material.
 
 [Common lines](../README.md#material-manifold).
 
@@ -66,7 +66,7 @@ Read first: routes 2, 3 and 5; once, on first adopting any shipped frame, the [c
 
 ## Capability Envelope
 
-Bytes: routes 237633; read first 17071; bound outside the routes 42851.
+Bytes: routes 238146; read first 17071; bound outside the routes 42851.
 
 Independence: where the member's assessment must be independent, its author's self-review is construction output and cannot stand in for it ([EVALUATION §3](../EVALUATION.md#3-independent-assessment)).
 

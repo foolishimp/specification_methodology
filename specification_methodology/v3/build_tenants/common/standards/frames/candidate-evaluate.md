@@ -43,7 +43,7 @@ Routes, in bytes, each with what it decides:
 14. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3569; which authority each decision needs, and what creates none.
 15. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657; who may choose a remedy when the context does not fit.
 
-Read first: routes 1, 2, 3, 4, 5, 6 and 13; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15353 bytes). Acquire the rest when material.
+Read first: routes 1, 2, 3, 4, 5, 6 and 13; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15687 bytes). Acquire the rest when material.
 
 [Common lines](../README.md#material-manifold).
 
@@ -75,7 +75,7 @@ Read first: routes 1, 2, 3, 4, 5, 6 and 13; once, on first adopting any shipped 
 
 ## Capability Envelope
 
-Bytes: routes 113989; read first 18039; bound outside the routes 38414.
+Bytes: routes 114502; read first 18039; bound outside the routes 38414.
 
 Independence: the assessor is not the candidate's author; a fresh context establishes none, and two activations of one model family are not independent for a semantic judgment unless the governing basis says so ([EVALUATION §3](../EVALUATION.md#3-independent-assessment)).
 

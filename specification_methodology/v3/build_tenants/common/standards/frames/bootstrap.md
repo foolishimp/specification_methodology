@@ -8,7 +8,7 @@ The method defines the process constitution of a product, and the product's inte
 
 First resolve the product definition: product definitions are the `stdo_*.json` files found recursively within the workspace boundary; for the requested product scope exactly one applicable definition is selected, zero or several unresolved definitions fail closed, and a symlinked definition is refused ([PRODUCT_DEFINITION §9 Recursive discovery and explicit composition](../PRODUCT_DEFINITION.md#9-recursive-discovery-and-explicit-composition)). Its `constitution.stdo` names the exact installed release basis with its manifest digest, beside a mutable version-line selector that serves discovery and is not an exact basis ([PRODUCT_DEFINITION §2 Required definition relations](../PRODUCT_DEFINITION.md#2-required-definition-relations); [FOUNDATIONS, Product lineage objects](../FOUNDATIONS.md#product-lineage-objects)). Only that released basis governs: mutable method source may author a future cut and never silently governs a consumer, and a derived surface whose source digests no longer match is stale until it is regenerated or re-accepted ([PRODUCT_DEFINITION §11 One constitutional surface and version boundary](../PRODUCT_DEFINITION.md#11-one-constitutional-surface-and-version-boundary)). The definition's `what` binds the product's current Intent, Product and specification, and its `reference_frame_bases` locate the accepted frame bases for the governed scope ([PRODUCT_DEFINITION §2 Required definition relations](../PRODUCT_DEFINITION.md#2-required-definition-relations)).
 
-An actor adopts the frames its capacity fits ([REFERENCE_FRAME, RF-002 Finite attention](../REFERENCE_FRAME.md#rf-002-finite-attention)): it reads first the routes each declaration marks and acquires the other routes when the task makes them material, in the senses that the standards' [README, Common parts of every shipped declaration](../README.md#common-parts-of-every-shipped-declaration) gives these terms; the actor or its assigning authority, such as an Executive activating a Worker ([EXECUTIVE_BASELINE §12, Executive activates Worker](../EXECUTIVE_BASELINE.md#2-executive-activates-worker)), selects one frame or a declared configuration of several ([ACTIVATION, Configuration](../ACTIVATION.md#configuration); [ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope), Activation).
+An actor adopts the frames its capacity fits ([REFERENCE_FRAME, RF-002 Finite attention](../REFERENCE_FRAME.md#rf-002-finite-attention)): it reads first the routes each declaration marks and acquires the other routes when the task makes them material, in the senses that the standards' [README, Common parts of every shipped declaration](../README.md#common-parts-of-every-shipped-declaration) gives these terms; the actor or its assigning authority, such as an Executive activating a Worker ([EXECUTIVE_BASELINE §12 step 2, Executive activates Worker](../EXECUTIVE_BASELINE.md#2-executive-activates-worker)), selects one frame or a declared configuration of several ([ACTIVATION, Configuration](../ACTIVATION.md#configuration); [ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope), Activation).
 
 Choose the next frame from the accepted frame basis that the product definition locates ([PRODUCT_DEFINITION §7 Collective reference-frame basis](../PRODUCT_DEFINITION.md#7-collective-reference-frame-basis)). The frames shipped with the method are listed with their tasks, sizes and qualification standing in the standards' [README, Frame index](../README.md#frame-index). Where no available frame declares what the evaluation needs, activation returns `out_of_frame` ([ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope), Activation). Acquisition is read-only observation within the inputs the intake permits, and grants no operation ([ACTIVATION §2 Context construction under an envelope](../ACTIVATION.md#2-context-construction-under-an-envelope), Acquisition).
 
@@ -46,7 +46,7 @@ Routes, in bytes:
 8. [TICKETS, Ticket records](../TICKETS.md#ticket-records): 383.
 9. [TICKETS, Carrier selection](../TICKETS.md#carrier-selection): 5201.
 10. [ACTIVATION, Configuration](../ACTIVATION.md#configuration): 7208, within route 7.
-11. [EXECUTIVE_BASELINE §12, Executive activates Worker](../EXECUTIVE_BASELINE.md#2-executive-activates-worker): 1381.
+11. [EXECUTIVE_BASELINE §12 step 2, Executive activates Worker](../EXECUTIVE_BASELINE.md#2-executive-activates-worker): 1381.
 12. [ACTIVATION, Frame activation](../ACTIVATION.md#frame-activation): 837, within common route 3.
 13. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39786.
 14. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3419, within route 13.
@@ -59,7 +59,7 @@ Routes, in bytes:
 21. [REFERENCE_FRAME, RF-002 Finite attention](../REFERENCE_FRAME.md#rf-002-finite-attention): 686.
 22. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
 
-Read first: the orientation above and the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15353 bytes), and no route. Acquire each route when material.
+Read first: the orientation above and the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15687 bytes), and no route. Acquire each route when material.
 
 [Common lines](../README.md#material-manifold).
 
@@ -86,7 +86,7 @@ Read first: the orientation above and the [common parts](../README.md#common-par
 
 ## Capability Envelope
 
-Bytes: routes 268656; read first 0; bound outside the routes 30013.
+Bytes: routes 269169; read first 0; bound outside the routes 30013.
 
 [Common lines](../README.md#capability-envelope).
 

@@ -832,8 +832,21 @@ selector or another basis is no substitute for it
 An owning section runs from its heading to the next heading at its own
 level or shallower, or to the end of its member; a line inside a fenced
 code block is never a heading, so a `#` line in an example does not end
-the section. The `spec` plugin's `scripts/read_basis.py read --heading`
-returns one section of a verified basis by this rule.
+the section. The `spec` plugin's reader returns one section of a verified
+basis by this rule and refuses a basis that fails verification. Its call,
+from the installed release root, which is the `path` that
+`stdo status --definition <exact-definition> --verify` reports, is:
+
+```sh
+python3 -B plugins/spec/scripts/read_basis.py read \
+  --stdo <existing-manager> --store <selected-store> \
+  --definition <exact-definition> \
+  --member standards/<MEMBER>.md --heading '<heading text>'
+```
+
+The heading text is the heading as the member writes it, its number
+included; `--list-headings` in place of `--heading` lists the member's
+headings.
 The actor reads the selected material and the actual subject, and follows
 the material source and coupled-obligation references the task needs
 (step 2; [RF-003](REFERENCE_FRAME.md#rf-003-material-sufficiency));

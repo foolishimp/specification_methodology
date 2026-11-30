@@ -109,8 +109,8 @@ README must name a section that lies inside a route or a bind of the frame.
 
 Labels. A route or bind link is labelled with its member and heading. A
 numbered heading whose enclosing heading is numbered too, such as a step
-of a section, is labelled with the enclosing number and the step's title:
-`EXECUTIVE_BASELINE §12, Executive activates Worker`.
+of a section, is labelled with the enclosing number, the step's number and
+the step's title: `EXECUTIVE_BASELINE §12 step 2, Executive activates Worker`.
 
 Routes with rows. A rows route whose family table has no row that cites a
 section of the frame renders as a plain route to its section; the manifest
@@ -441,7 +441,7 @@ NUMBERED = re.compile(r'^(\d+[A-Z]?)\. (.+)$')
 
 
 def link_text(member: Member, anchor: str) -> str:
-    """`NAME §N Title` for a numbered section, `NAME §N, Title` for a numbered step of a
+    """`NAME §N Title` for a numbered section, `NAME §N step M, Title` for a numbered step M of a
     numbered section, and `NAME, Title` otherwise."""
     index, level, title, _ = next(h for h in member.headings if h[3] == anchor)
     numbered = NUMBERED.match(title)
@@ -450,7 +450,7 @@ def link_text(member: Member, anchor: str) -> str:
         enclosing = [h for h in member.headings if h[0] < index and h[1] < level]
         parent = NUMBERED.match(enclosing[-1][2]) if enclosing else None
         if parent:
-            return f'{name} §{parent[1]}, {numbered[2]}'
+            return f'{name} §{parent[1]} step {numbered[1]}, {numbered[2]}'
         return f'{name} §{numbered[1]} {numbered[2]}'
     return f'{name}, {title}'
 

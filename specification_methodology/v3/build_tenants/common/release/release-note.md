@@ -55,7 +55,7 @@ states each declaration's qualification standing.
   reads the README common parts once, then the frame's page and the routes
   it marks to read first, and acquires each other route only when the task
   makes it material. The manifest bounds each read-first set at 20,000
-  bytes and the bytes to adopt a frame alone at 43,000; the frame index
+  bytes and the bytes to adopt a frame alone at 44,000; the frame index
   gives each frame's figures.
 - Item 4 of the bootstrap block in the setup templates
   [`AGENTS_TEMPLATE.md`](../standards/templates/AGENTS_TEMPLATE.md) and
@@ -119,9 +119,10 @@ carry over to its declaration.
 - [ACTIVATION, Acquisition](../standards/ACTIVATION.md#acquisition) states
   the extent of an owning section: from its heading to the next heading at
   its own level or shallower, where a line inside a fenced code block is
-  never a heading. It names the plugin's
-  `scripts/read_basis.py read --heading` as a reader that applies the rule.
-  Where the named basis fails
+  never a heading. It gives the call, from the installed release root, of
+  the plugin's reader `plugins/spec/scripts/read_basis.py read --heading`,
+  which returns one section of a verified basis by that rule and refuses a
+  basis that fails verification. Where the named basis fails
   verification, the actor may read the members installed under its URI
   only to word the refusal.
 - [ACTIVATION, Transition evidence](../standards/ACTIVATION.md#transition-evidence)
@@ -243,9 +244,9 @@ Markdown words of the cut's payload, counted with
 
 | Tree | 3.1.0, `b2e21ad0a` | 3.3.0-rc.7 |
 |---|---|---|
-| whole payload | 456,324 words, 77 files | 298,130 words, 79 files |
-| `standards/` | 438,528 words, 65 files | 277,858 words, 67 files |
-| `standards/frames/` | 173,168 words, 13 frames | 9,008 words, 15 frames |
+| whole payload | 456,324 words, 77 files | 298,314 words, 79 files |
+| `standards/` | 438,528 words, 65 files | 277,981 words, 67 files |
+| `standards/frames/` | 173,168 words, 13 frames | 9,014 words, 15 frames |
 
 ## Distribution
 
@@ -274,8 +275,12 @@ for the installation.
 
 Package identity, the frame and link checks and a private installation test
 that the candidate operates. They are not a qualification of the method or
-of any frame. Indexes and summaries built on an earlier cut transfer no
-coverage to this one. Human exact-cut acceptance and existing consumer
+of any frame. The entry frame and two other frames were each used once by
+cold actors on their own tasks under
+[EVALUATION, Frame qualification](../standards/EVALUATION.md#frame-qualification);
+none of the three earned qualification, so the frame index states every
+frame as not qualified in this form. Indexes and summaries built on an
+earlier cut transfer no coverage to this one. Human exact-cut acceptance and existing consumer
 adoption remain separate. Installing the candidate changes no global
 installation or existing consumer selection.
 The [licence](../LICENSE) and third-party notices apply.
