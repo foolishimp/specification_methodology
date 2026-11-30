@@ -1,0 +1,60 @@
+[
+  {
+    "name": "01-store1-verify",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/bin/stdo-private",
+      "verify",
+      "v3.3.0-rc.7",
+      "--manifest-sha256",
+      "dd07f9fc03c3ad5cd512df51040cd2fcb0b0f4adb645db1ac1fbce5fab86a1d9"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7",
+    "exit": 0
+  },
+  {
+    "name": "02-store2-verify",
+    "argv": [
+      "/usr/bin/env",
+      "-i",
+      "HOME=/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/home/v",
+      "PATH=/opt/homebrew/bin:/usr/bin:/bin",
+      "TMPDIR=/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/b8/t/v/",
+      "STDO_STORE=/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/store2",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/install-2/manager/bin/stdo",
+      "--store",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/store2",
+      "verify",
+      "v3.3.0-rc.7",
+      "--manifest-sha256",
+      "dd07f9fc03c3ad5cd512df51040cd2fcb0b0f4adb645db1ac1fbce5fab86a1d9"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7",
+    "exit": 0
+  },
+  {
+    "name": "03-manifest-digests",
+    "argv": [
+      "/usr/bin/shasum",
+      "-a",
+      "256",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/assets/stdo-v3.3.0-rc.7-manifest.json",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/store1/releases/v3.3.0-rc.7/manifest.json",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/store2/releases/v3.3.0-rc.7/manifest.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7",
+    "exit": 0
+  },
+  {
+    "name": "04-native-tree",
+    "argv": [
+      "/usr/bin/git",
+      "-C",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/repo.git",
+      "rev-parse",
+      "6a81893c4b271b90d4242634ea38a77f6d0823f7^{tree}",
+      "refs/tags/specification_methodology/v3.3.0-rc.7"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7",
+    "exit": 0
+  }
+]
