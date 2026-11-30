@@ -1,0 +1,63 @@
+# STDO 3.3.0 RC7 local candidate
+
+Ticket T-008, package B6, selects candidate cut `3.3.0-rc.7` on public line
+`3.3.0`. It repairs candidate 3.3.0-rc.6 after the independent review B5
+(verdict No). First, Getting Started, the documentation README and page and
+the release note stated that no index binds the cut and that neither
+companion ships; under decision P4, as the Executive ruled it from the
+owner's words of 30 November 2026 ("everything on 3.3 released"), Purpose
+Context and STDO Skills ship on 3.3, each separately packaged, and the
+payload now says so and asserts nothing about a companion's index. Second,
+the release note had a section "Since 3.3.0-rc.5" that described an
+unpublished candidate; it is removed. The owner gave the authority to start
+3.3 on 29 November 2026, as the ticket's "Start" records. This candidate is
+built locally from the branch `release-prep/stdo-3.3`; nothing is pushed or
+published. The Product owner decides the cut and its publication.
+
+The [release note](../../specification_methodology/v3/build_tenants/common/release/release-note.md)
+states what 3.3 changes for a consumer and how an actor reads the method
+since 3.1.0.
+
+The exact predecessor is the immutable cut
+`specification_methodology/v3.1.0-rc.3`: tag object
+`61344ea9035ecdce5dbd544b212eebc487c1edff`, native commit
+`b2e21ad0a2bab04e59afd5246b990da992417047`, source carrier
+`be3d42211130b960d325b0415529405dcc76a375` (frozen source
+`d52f6df8fae0028cda213e5dfb7104a6a81d2970`), native manifest
+`2b3a7391dfb731219e64240199fe2e1b2736b9d5a44d030602fe7f07dd6c7a9a`. The
+version-line selector `specification_methodology/v3.1.0` (tag object
+`8ff41e9a04d2deb200fa9e2dc5f3bbb192fe9fb1`) names that cut; it is
+discovery, not the predecessor's identity. The editing branch starts at
+`225284646a5f975c2c4a3aec6e8ef70a97000d3d`. The local candidates
+3.3.0-rc.1 to 3.3.0-rc.6 were never published and are no predecessor.
+
+The [descriptor](COHORT_INPUTS.json) selects three Products: the native
+method (commit role `native-A`) with the manager wheel, its constraints and
+offline runtime and the native manifest; and Purpose Context and STDO
+Skills (commit role `source-B`), each in its own archive,
+`stdo-purpose-context-v3.3.0-rc.7.zip` and `stdo-skills-v3.3.0-rc.7.zip`,
+whose archive root is the Product's own directory; and the cohort record.
+It declares the three dependency edges of the cohort. Freeze the native
+source, check the package, run the frame tests, the frame check, the link
+check and the manager tests, construct the annotated native cut in an
+isolated clone, build the manager from committed source with committed
+build wheels, assemble the runtime from the committed predecessor wheels,
+then install the manager offline and install and verify the cut in two
+private stores. Each companion is then packaged on that exact installed cut
+by its own packaging procedure. [Migration](MIGRATION.md) explains the
+change.
+
+## Construction of the cohort
+
+RELEASE §7, Two-commit construction and one publication transaction,
+applies to this cohort, as it did to 3.1.0: its derived assets lie outside
+the native package, and Purpose Context's release indexes are
+semantic-index bytes derived from the exact installed cut (step 4). Commit
+A is the native freeze; the annotated cut tag is created locally over the
+native commit; the companions' release indexes, distributions and the
+cohort record are derived on that installed cut and frozen in commit B;
+prepublication qualification evaluates commit B against the local tag;
+then the child tags, selectors, RC and release branches are prepared and
+checked, and one atomic transaction publishes them with the carrier. The
+3.1.0 transaction carried `refs/heads/main` as the carrier at commit B and
+the optional release branches; this cohort follows it.
