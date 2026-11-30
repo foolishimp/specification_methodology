@@ -83,6 +83,51 @@ earlier pre-builds and their qualification directories are unchanged.
 - The frame qualification cases are regenerated in
   `rc.7-pre3/qualification/` and committed there before any run.
 
+## Frame qualification: done-when 1.8 item 9 not met
+
+Two rounds of cold actors used the entry frame, `ticket-build` and
+`candidate-evaluate` under EVALUATION §7: B7 on the first pre-build and the
+rerun B7c on the third. None of the three frames is qualified. The owner
+allowed one rerun and no further round (1 December 2026). Done-when 1.8
+item 9 is **not met**, and 3.3.0-rc.7 ships stated as such: all 15 frames
+keep "not qualified in this form", and the release note's Evidence
+boundaries say that none of the three frames run cold earned
+qualification. The evidence of both rounds, with the per-test values and
+the conditions, is in `qualification/` (see its `README.md`).
+
+## B9 repairs and the fourth pre-build
+
+Package B9 repaired what the rerun found in the payload, at `a0e797295`,
+and built the source privately again in `rc.7-pre4/`, which is not rc.7
+either. It is meant to become rc.7 unchanged if a review passes it. The
+earlier pre-builds and their qualification directories are unchanged. The
+repairs were made after the runs, and no cold actor has used them.
+
+- F2: the read-first Fit line of the README common parts now records the
+  comparison before the read on the durable result and evidence surface
+  the admitted contract names, counts lookup output toward the measured
+  boundary, and has a fit claim state the fit judgment beside it, in
+  ACTIVATION §2 step 3's words. The Terms Sizes line drops a clause that
+  the subsection's first sentence already states.
+- (a): ACTIVATION, Acquisition gives the reader's call from the installed
+  release root, and common route 5 names
+  `plugins/spec/scripts/read_basis.py`. The `repairs` group runs that call
+  as written on the valid basis and on a basis that fails verification.
+- (b): a numbered step of a numbered section is labelled "§N step M,
+  Title". This changes the generator, bootstrap's orientation and route 11,
+  and eb-task-d's route 9.
+- (f): bootstrap's `qualification_task` says "name the owner sections to
+  acquire".
+- The adoption limit moves from 43,000 to 44,000 bytes. ticket-build now
+  adopts alone at 43,331 bytes, candidate-evaluate at 40,936, and the
+  common parts are 15,687 bytes. The 43,000 figure was the Executive's,
+  not the owner's.
+- The release note follows: the limit, the Acquisition bullet, the
+  qualification sentences and the Size table (298,314 words in 79 files;
+  `standards/` 277,981 in 67; frames 9,014 in 15). D21, D22, D30, D39 and
+  D83 describe the new text. The claims and their values are unchanged;
+  the numbers below are those derived on `rc.7-pre4`.
+
 ## Contents
 
 - `derive_dispositions.py`: rc.6's, with the version in its first line.
@@ -92,12 +137,12 @@ earlier pre-builds and their qualification directories are unchanged.
   the shipped companions, where rc.6 proposed them removed for false
   reasons. D05, D07, D09 to D11, D20 and D36 to D38 describe the successor
   text as it now stands. D79 no longer names an unpublished manager.
-- `dispositions/MANAGER_SOURCE.json`: the manager source at `70c47fa4d`
-  (its v2 tree is the same as at `6c30fa35b`) and the third pre-build's
+- `dispositions/MANAGER_SOURCE.json`: the manager source at `b79e3f3b8`
+  (its v2 tree is the same as at `6c30fa35b`) and the fourth pre-build's
   manager assets and records.
-- `PREDECESSOR_DISPOSITIONS.json`: derived on the third pre-build (92
+- `PREDECESSOR_DISPOSITIONS.json`: derived on the fourth pre-build (92
   claims: 67 superseded, 9 conserved, 16 intentionally removed; SHA-256
-  `487c1083a06bc6f05c5bb1a74d189420d37924c3ba4d027d119feeef9ff6c64f`). The
+  `3a41baeac93d01a665e58a97547620ee8e2c39ce6a595ce4d8c4e55309e0a9ef`). The
   refusal without one judgment (D92) wrote nothing. The claim list is
   rc.6's 88 with the four B7b leaves.
 - `REF_PLAN.json`: the draft of the 13 refs, with the carrier, two-commit
@@ -106,12 +151,14 @@ earlier pre-builds and their qualification directories are unchanged.
 - `write_qualification.py`: rc.6's, with the limits stated under P4 and no
   `COMPANIONS.json`.
 - `run.py`: rc.6's command runner.
+- `qualification/`: the evidence of the two frame qualification rounds.
 - `OPEN_FOR_OWNER.md`.
 
 Unlike rc.6's directory, this one holds no `ASSETS.json`, `INSTALLS.json`,
-qualification, cohort draft or command records of the build. Those belong
+prepublication qualification record, cohort draft or command records of
+the build. Those belong
 to the cut and are written here from its own frozen source. The pre-build's
-equivalents are in `rc.7-pre/`, `rc.7-pre2/` and `rc.7-pre3/`.
+equivalents are in `rc.7-pre/` to `rc.7-pre4/`.
 
 ## Pre-build checks
 
@@ -127,7 +174,10 @@ REFERENCE_FRAME sections that contain fenced headings whole).
 from `rc.7-pre`. The third pre-build ran the same groups into
 `rc.7-pre3/records/` with the same results as the second;
 `rc.7-pre3/README.md` lists its identities and its five-member payload
-difference from `rc.7-pre2`.
+difference from `rc.7-pre2`. The fourth pre-build ran the same groups into
+`rc.7-pre4/records/` with the same exits, and its `repairs` group adds the
+reader's call as Acquisition writes it; `rc.7-pre4/README.md` lists its
+identities and its 19-member payload difference from `rc.7-pre3`.
 
 - `method`: freeze (97 members), package check (valid, 7 advisory
   signals, as rc.6), 127 frame tests, frame check, link check, cohort tool
@@ -164,9 +214,9 @@ Not run:
 
 ## Steps left for the cut
 
-1. Package B7 edits the qualification of three frames in
-   `FRAME_INPUTS.json` and runs `generate_frames.py`, the frame check and
-   the frame tests.
+1. Review B10 checks every change since review B5 on the fourth
+   pre-build. No frame qualification is written: all 15 frames keep "not
+   qualified in this form".
 2. Merge `main` into the branch. The carrier must descend from the remote
    `main`.
 3. Freeze and check the source, then construct the native cut, the manager
@@ -174,9 +224,9 @@ Not run:
    Record the whole manager suite in its own group, `manager-suite`, as
    rc.6 did. `write_qualification.py` admits no failure inside
    `manager-tests`, and the pre-build recorded the suite there.
-4. Re-derive the dispositions. Rewrite the judgments of D39 and of the
-   three B7 frames' prior-qualification claims, because those judgments
-   cite "not qualified in this form".
+4. Re-derive the dispositions. The judgments of the frames'
+   prior-qualification claims, which cite "not qualified in this form",
+   stay true.
 5. Package B8 derives the companions' release indexes on the installed
    cut, commits them as commit B, and packages the two archives.
 6. Run `expected_assets.py draft` and `write_qualification.py`. The
