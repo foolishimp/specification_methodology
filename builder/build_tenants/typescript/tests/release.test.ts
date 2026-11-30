@@ -235,9 +235,13 @@ describe("REQ-INTERFACE-003 the product is installed from a release, with instru
     expect(said).toContain("With no binding, or none for a frame, a run goes on by the method's own sections")
     const example = readFileSync(join(made.release, "CONTEXT_BINDING.example.json"), "utf8")
     expect(example).toBe(readFileSync(join(tenant, "packaging", "CONTEXT_BINDING.example.json"), "utf8"))
-    const binding = JSON.parse(example) as { profile: string; provider: { name: string; command: string[] }; contexts: { bundle: string; query: string; context: string; markdown: string }[] }
+    const binding = JSON.parse(example) as { profile: string; provider: { name: string; command: string[]; public_manifest_sha256: string }; contexts: { bundle: string; query: string; context: string; markdown: string }[] }
     expect(binding.profile).toBe("stdo-builder.context-binding/1")
     expect(binding.provider.name).toBe("Purpose Context")
+    // The pin is the canonical provider's, which the Purpose Context archive a release user holds ships, as the full check names it (D268).
+    const canonical = /"([0-9a-f]{64})": "the canonical [^"]* provider the Purpose Context archive ships"/.exec(readFileSync(join(tenant, "scripts", "context_inputs.mjs"), "utf8"))?.[1]
+    expect(canonical).toMatch(/^[0-9a-f]{64}$/)
+    expect(binding.provider.public_manifest_sha256).toBe(canonical)
     const places = [...binding.provider.command, ...binding.contexts.flatMap((c) => [c.bundle, c.query, c.context, c.markdown])]
     expect(places.filter((p) => p.startsWith("/") || p.startsWith("~") || p.includes(".."))).toEqual([])
     // The example's query is about one ticket, so its task is bound to the ticket the assessment admits, and its grant is left to each session.
