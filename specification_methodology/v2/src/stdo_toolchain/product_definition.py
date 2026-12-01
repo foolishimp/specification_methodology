@@ -38,6 +38,9 @@ from .util import (
 
 _DEFINITION_NAME_RE = re.compile(r"^stdo_[a-z0-9][a-z0-9_-]*\.json$")
 _SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+# The definition schema's place in every release. A `$schema` that is the
+# schema's identity, its `$id`, resolves here within the definition's basis.
+DEFINITION_SCHEMA_MEMBER = "standards/schemas/product-definition.schema.json"
 _SKIP_DIRECTORIES = {
     ".bzr",
     ".cache",
@@ -213,6 +216,30 @@ def load_binding(path: Path | str) -> ProductDefinitionBinding:
     )
 
 
+def schema_locator(document: dict[str, Any]) -> str:
+    """The reference that locates a definition's schema.
+
+    A `urn:` `$schema` is the schema's identity, its `$id`, and names no
+    release: the schema is the one at `DEFINITION_SCHEMA_MEMBER` in the
+    release `constitution.stdo.basis` binds, so the definition holds its
+    release once. Any other `$schema` is itself the locator; a `stdo:` one
+    names the basis's cut a second time and must equal it (`load_binding`).
+    """
+    reference = document.get("$schema")
+    if not isinstance(reference, str) or not reference:
+        raise StdoError("Product Definition has no schema locator")
+    if urlparse(reference).scheme != "urn":
+        return reference
+    stdo = (document.get("constitution") or {}).get("stdo")
+    basis = stdo.get("basis") if isinstance(stdo, dict) else None
+    uri = basis.get("uri") if isinstance(basis, dict) else None
+    if not isinstance(uri, str) or not uri:
+        raise StdoError(
+            f"Product Definition names its schema {reference!r} but binds no basis to resolve it in"
+        )
+    return Store.release_uri(basis_cut(uri)) + DEFINITION_SCHEMA_MEMBER
+
+
 def _schema_path(
     document: dict[str, Any],
     definition_path: Path,
@@ -222,6 +249,17 @@ def _schema_path(
     if not isinstance(reference, str) or not reference:
         raise StdoError(f"Product Definition has no schema locator: {definition_path}")
     parsed = urlparse(reference)
+    if parsed.scheme == "urn":
+        locator = schema_locator(document)
+        path = store.resolve(locator)
+        schema = load_json(path)
+        identity = schema.get("$id") if isinstance(schema, dict) else None
+        if identity != reference:
+            raise StdoError(
+                f"Product Definition names schema {reference!r}, but its basis ships "
+                f"{locator} with identity {identity!r}: {definition_path}"
+            )
+        return path
     if parsed.scheme == "stdo":
         return store.resolve(reference)
     if parsed.scheme not in {"", "file"} or parsed.netloc not in {"", "localhost"}:
@@ -567,7 +605,9 @@ def adopt_definition(
         "uri": new_uri,
         "manifest_sha256": digest,
     }
-    updated["$schema"] = f"{new_uri}standards/schemas/product-definition.schema.json"
+    if urlparse(str(updated.get("$schema", ""))).scheme != "urn":
+        # A locator that is not the schema's identity follows the basis it names.
+        updated["$schema"] = f"{new_uri}{DEFINITION_SCHEMA_MEMBER}"
     validate_definition_document(updated, binding.path, store)
     mode = binding.path.stat().st_mode & 0o777
     atomic_write(

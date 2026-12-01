@@ -74,7 +74,7 @@ An identity resolves one member under one type, context, owner, scope and basis,
 
 ## Capability Envelope
 
-Bytes: routes 169239; read first 14177; bound outside the routes 44897.
+Bytes: routes 169295; read first 14177; bound outside the routes 44897.
 
 [Common lines](../README.md#capability-envelope).
 

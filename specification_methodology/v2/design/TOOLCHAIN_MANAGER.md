@@ -190,7 +190,8 @@ Basic install, manifest, verify, resolve, sync, adopt, and bootstrap operations
 have no a_c or Representation prerequisite. The separately selected
 `cohort-update` operation retains its existing contract. A V2-to-V3 consumer
 migration must explicitly review entrypoints and other selected routes;
-adoption still changes only the exact basis and `$schema`. Schema validation
+adoption still changes only the exact basis, and a `$schema` locator that names
+the cut again. Schema validation
 does not establish that every declared locator resolves. The
 [V3 installation guide](../V3_INSTALLATION.md) identifies the changed built-in
 entrypoints without introducing automatic route rewriting.
@@ -237,7 +238,11 @@ special entries without following them; every undeclared entry is damage.
   manifest; a lagging selector or same-line downgrade fails closed.
 - mutating `adopt` requires that externally accepted digest, re-derives it,
   installs only the bound target, rechecks the definition bytes, then atomically
-  changes only `constitution.stdo.basis` and a basis-relative `$schema` URI.
+  changes only `constitution.stdo.basis`, and a `$schema` that is a locator
+  rather than the schema's identity. A `$schema` that is the schema's `$id`
+  (`urn:stdo:schema:product-definition:3`) names no release: the manager reads
+  the schema at `standards/schemas/product-definition.schema.json` in the basis
+  and refuses it when its `$id` differs, so a definition names its release once.
 - `bootstrap` owns only one delimited block in each declared agent file and
   preserves all other project bytes exactly. Targets are relative to the
   resolved `product.source_project`; every target is preflighted before writes.

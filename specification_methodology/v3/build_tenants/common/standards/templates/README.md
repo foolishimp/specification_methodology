@@ -66,11 +66,12 @@ references from the copied JSON file. Fill its bindings over the project's
 existing files and systems; do not restructure an existing project merely to
 match the default paths in the template.
 
-The template's `$schema` value is relative to the same exact logical release
-basis selected in `constitution.stdo.basis`; it contains no machine-local store
-path. Install the cut once through the STDO toolchain manager and resolve the
-`stdo:` URI through that manager. No project-local copy of the installed
-method is required.
+The template's `$schema` value is the schema identity above and names no
+release: the manager reads the schema from the exact release selected in
+`constitution.stdo.basis`, so the definition names its release once. It
+contains no machine-local store path. Install the cut once through the STDO
+toolchain manager and resolve `stdo:` URIs through that manager. No
+project-local copy of the installed method is required.
 
 One definition represents one distinct product `WHAT`. Put multiple
 independent realizations of that same `WHAT` in `how.build_tenants`, not in
@@ -104,7 +105,6 @@ meaning.
 
 Replace at least:
 
-- `$schema` with the exact immutable release URI selected below;
 - `product.definition_id`, name, source-project locator, and bounded-context
   declaration, keeping definition identity distinct from immutable Product and
   release identities;

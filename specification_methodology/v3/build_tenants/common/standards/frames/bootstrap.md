@@ -87,7 +87,7 @@ Read first: the orientation above and the [common parts](../README.md#common-par
 
 ## Capability Envelope
 
-Bytes: routes 292949; read first 0; bound outside the routes 31871.
+Bytes: routes 293005; read first 0; bound outside the routes 31871.
 
 [Common lines](../README.md#capability-envelope).
 

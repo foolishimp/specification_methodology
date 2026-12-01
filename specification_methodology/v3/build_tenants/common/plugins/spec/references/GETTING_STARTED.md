@@ -617,7 +617,8 @@ PY
 Use the installed cut's `templates/README.md` to fill the definition over the
 existing layout. Bind a real Product-owned reference-frame basis, `WHAT`,
 `HOW`, work carriers, and every known Product composition edge. Replace every
-placeholder. A delegated agent may draft a complete provisional basis, but it
+placeholder. The release is written once, in `constitution.stdo.basis`;
+`$schema` is the schema's identity and stays as copied. A delegated agent may draft a complete provisional basis, but it
 must return that exact draft and stop for Product-owner ratification. The
 Product owner records and admits acceptance; the drafting agent cannot record,
 admit, or infer that acceptance itself. A copied or completed template is not

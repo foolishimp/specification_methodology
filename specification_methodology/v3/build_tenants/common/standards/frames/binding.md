@@ -69,7 +69,7 @@ Read first: routes 1, 4 and 10; once, on first adopting any shipped frame, the [
 
 ## Capability Envelope
 
-Bytes: routes 277823; read first 19294; bound outside the routes 44897.
+Bytes: routes 277879; read first 19294; bound outside the routes 44897.
 
 [Common lines](../README.md#capability-envelope).
 

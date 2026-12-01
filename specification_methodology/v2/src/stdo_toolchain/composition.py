@@ -17,7 +17,7 @@ from typing import Any, Iterable
 from urllib.parse import unquote, urlsplit, urlunsplit
 
 from .errors import StdoError
-from .product_definition import definition_status, discover_definitions, load_binding
+from .product_definition import definition_status, discover_definitions, load_binding, schema_locator
 from .references import heading_slugs
 from .store import Store
 from .util import sha256_bytes
@@ -322,7 +322,10 @@ class _Resolver:
             return {"reference": reference, "status": "unsupported" if exc.unsupported else "failed", "code": exc.code, "message": str(exc)}
 
     def guard_schema(self, document: dict[str, Any], base: Path) -> None:
-        reference = document.get("$schema")
+        try:
+            reference = schema_locator(document)
+        except StdoError as exc:
+            raise ResolutionError("invalid_reference", str(exc)) from exc
         resolved = self.resolve(reference, base, definition=True)
         try:
             schema = json.loads(self.read(Path(resolved["path"])))

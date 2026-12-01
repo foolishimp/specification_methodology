@@ -169,8 +169,8 @@ Each definition contains (P3, P6):
 - `ticketing`: the Goals, ticket, comment and optional sprint carrier
   bindings;
 - `composition`: explicit relations to other product definitions; and
-- `$schema` and `kind`: the schema locator and the
-  `stdo.product-definition` discriminator.
+- `$schema` and `kind`: the schema's identity, its `$id`, which the manager
+  resolves in the basis, and the `stdo.product-definition` discriminator.
 
 The overlay owns this locator and relation map; the referenced documents
 own their content. Repeating source truth inside the JSON creates a rival
@@ -306,8 +306,8 @@ The manager observes these command boundaries (P6, P5):
 - mutating `adopt` requires that exact prior plan digest as explicit
   acceptance, re-derives it before installation, installs only the bound
   target, rechecks the Product Definition bytes, and atomically changes
-  only its basis and its basis-relative schema locator; any drift refuses
-  mutation;
+  only its basis, and a schema locator that names the cut again; any drift
+  refuses mutation;
 - `status`, `verify`, `list`, `manifest` and `resolve` are read-only with
   respect to Product Definitions; and
 - fleet adoption emits, and requires explicit acceptance of, one aggregate
@@ -322,7 +322,8 @@ physical store redirection, undeclared filesystem entry types and malformed
 bootstrap markers fail closed (P5). Every `stdo:` schema locator is parsed
 before schema loading under URI scheme case-insensitivity and names the
 same immutable cut as `constitution.stdo.basis`; spelling variation cannot
-cross that basis. No cache, registry entry, source checkout, version alias,
+cross that basis. A schema identity names no cut: the manager reads the
+schema from the basis and refuses it when its `$id` differs. No cache, registry entry, source checkout, version alias,
 schema or agent file may silently replace the basis selected in the
 Product Definition (P6, P3).
 

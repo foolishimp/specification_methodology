@@ -85,6 +85,10 @@ def new_project(
     written to their pages; `stdo bootstrap` writes the agent files.
     """
     fixture = ReleaseFixture(root)
+    # The cut ships the definition schema whose identity the template names.
+    write(fixture.project_root / "specification/standards/schemas/product-definition.schema.json", "").write_bytes(
+        (SOURCE / "standards/schemas/product-definition.schema.json").read_bytes()
+    )
     directory = fixture.project_root / "specification" / "standards" / "templates"
     for name, data in templates.items():
         write(directory / name, "").write_bytes(data)
@@ -119,7 +123,6 @@ def new_project(
 
     definition = project / "stdo_default.json"
     document = json.loads(definition.read_text(encoding="utf-8"))
-    document["$schema"] = installed.uri + "standards/schemas/product-definition.schema.json"
     document["product"]["definition_id"] = "urn:stdo:product-definition:new-product"
     document["product"]["name"] = "New Product"
     document["product"]["bounded_context"] = None
@@ -213,6 +216,125 @@ class NewProjectSteelThread(unittest.TestCase):
                 {path for path, *_ in lines_of(report)} - set(NEW_PROJECT_PAGES.values()),
                 set(),
             )
+
+    def test_a_new_project_names_its_release_in_one_authored_place(self) -> None:
+        """The release, its cut and its manifest digest, is written once: the basis.
+
+        A Product made the New Project way from the shipped definition template
+        holds the cut and the digest only in `constitution.stdo.basis`; its
+        `$schema` is the schema's identity and names no release, and the
+        bootstrap block `stdo bootstrap` generates is not authored. `stdo status
+        --verify` and `stdo check-references` pass. Adopting the next release of
+        the selected line changes that one value: the basis object, and no
+        other byte of the Product.
+        """
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            templates = lawful_templates()
+            templates["PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md"] = (
+                SHIPPED_TEMPLATES / "PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md"
+            ).read_bytes()
+            project, definition, store = new_project(root, templates)
+            document = json.loads(definition.read_text(encoding="utf-8"))
+            self.assertEqual(
+                document["$schema"],
+                json.loads((SHIPPED_TEMPLATES / "PRODUCT_DEFINITION_TEMPLATE.json").read_text())["$schema"],
+            )
+            stdo = document["constitution"]["stdo"]
+
+            def authored(value: str) -> list[tuple[str, str]]:
+                """Each authored line of the Product that holds `value`."""
+                found = []
+                for path in sorted(project.rglob("*")):
+                    if not path.is_file():
+                        continue
+                    generated = False
+                    for line in path.read_text(encoding="utf-8").splitlines():
+                        generated = generated or line.strip() == BOOTSTRAP_START
+                        if not generated and value in line:
+                            found.append((str(path.relative_to(project)), line.strip()))
+                        generated = generated and line.strip() != BOOTSTRAP_END
+                return found
+
+            self.assertEqual(
+                authored("1.0.0-rc.2"),
+                [("stdo_default.json", '"uri": "stdo://releases/v1.0.0-rc.2/",')],
+            )
+            self.assertEqual(
+                authored(stdo["basis"]["manifest_sha256"]),
+                [("stdo_default.json", f'"manifest_sha256": "{stdo["basis"]["manifest_sha256"]}"')],
+            )
+            code, text = run_main("--store", str(store.root), "sync", "--definition", str(definition))
+            self.assertEqual(code, 0, text)
+            code, text = run_main("--store", str(store.root), "status", "--definition", str(definition), "--verify")
+            self.assertEqual(code, 0, text)
+            self.assertEqual(json.loads(text)["failures"], [])
+            code, text = run_main("check-references", "--definition", str(definition))
+            self.assertEqual(code, 0, text)
+
+            # The next release of the selected line.
+            repository = Path(stdo["source"]["repository"])
+            write(repository / "specification/standards/SPEC_METHOD.md", "# Spec three\n")
+            run_git(repository, "add", ".")
+            run_git(repository, "commit", "-qm", "release three")
+            run_git(repository, "tag", "-a", "v1.0.0-rc.3", "-m", "RC3")
+            run_git(repository, "tag", "-fa", "v1.0.0", "-m", "line three")
+            before = {
+                str(path.relative_to(project)): path.read_bytes()
+                for path in project.rglob("*")
+                if path.is_file()
+            }
+            code, text = run_main("--store", str(store.root), "adopt", "--definition", str(definition), "--dry-run")
+            self.assertEqual(code, 0, text)
+            plan = json.loads(text)
+            self.assertEqual(plan["to"]["cut"], "v1.0.0-rc.3")
+            code, text = run_main(
+                "--store", str(store.root), "adopt", "--definition", str(definition),
+                "--accept-plan-sha256", plan["plan_sha256"],
+            )
+            self.assertEqual(code, 0, text)
+            after = {
+                str(path.relative_to(project)): path.read_bytes()
+                for path in project.rglob("*")
+                if path.is_file()
+            }
+            self.assertEqual(
+                {name for name in before.keys() | after.keys() if before.get(name) != after.get(name)},
+                {"stdo_default.json"},
+            )
+            adopted = json.loads(after["stdo_default.json"])
+            self.assertEqual(
+                adopted["constitution"]["stdo"]["basis"],
+                {"uri": "stdo://releases/v1.0.0-rc.3/", "manifest_sha256": plan["to"]["manifest_sha256"]},
+            )
+            adopted["constitution"]["stdo"]["basis"] = stdo["basis"]
+            self.assertEqual(adopted, document)
+            self.assertEqual(authored("1.0.0-rc.2"), [])
+            code, text = run_main("--store", str(store.root), "status", "--definition", str(definition), "--verify")
+            self.assertEqual(code, 0, text)
+
+    def test_a_schema_identity_the_basis_does_not_ship_fails_closed(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            project, definition, store = new_project(Path(temporary), lawful_templates())
+            document = json.loads(definition.read_text(encoding="utf-8"))
+            document["$schema"] = "urn:stdo:schema:product-definition:4"
+            write(definition, json.dumps(document, indent=2) + "\n")
+            code, text = run_main("--store", str(store.root), "status", "--definition", str(definition))
+            self.assertEqual(code, 1, text)
+            self.assertIn(
+                "names schema 'urn:stdo:schema:product-definition:4', but its basis ships",
+                " ".join(json.loads(text)["failures"]),
+            )
+
+
+def run_main(*arguments: str) -> tuple[int, str]:
+    output = io.StringIO()
+    with contextlib.redirect_stdout(output):
+        try:
+            main(list(arguments))
+        except SystemExit as stop:
+            return stop.code, output.getvalue()
+    raise AssertionError("the command did not exit")
 
 
 def product(root: Path, **overrides: object) -> Path:
