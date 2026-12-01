@@ -1,4 +1,4 @@
-# STDO 3.0.4 builder and tools
+# Builder and tools
 
 This versioned binding implements the owner's [adoption instruction](../.ai-workspace/work/STDO304_BUILDER_ADOPTION/INTAKE.json)
 for `urn:stdo:product-definition:stdo-3`. [stdo_3.json](../stdo_3.json) remains
@@ -6,21 +6,21 @@ the sole current method selection. This guide binds launch paths and source
 provenance; it adds no method law or work grant.
 
 For current source tools use [the independent Product navigation](TOOLS.md).
-The native method binding below remains current. The immutable 3.0.4 source
+The native method binding below remains current. The basis's immutable source
 archive is historical material and does not supply today's Purpose Context or
 Skills development implementation.
 
 ## Exact binding
 
-- Basis: `stdo://releases/v3.0.4/`.
-- Manifest: `stdo://releases/v3.0.4/manifest.json`, SHA-256
-  `102817a3f4bea4dca1d6fa0fc634b94404dd2ba82ba6d8c38b273402dda9f95b`.
-- Native commit: `16bc30d215915a4b7b3ed2f13e52e14510ae1c9d`;
-  tag: `specification_methodology/v3.0.4`.
-- Native plugin: `stdo://releases/v3.0.4/plugins/spec/`, exactly the
+- Basis: the one [stdo_3.json](../stdo_3.json) binds at `constitution.stdo.basis`.
+- Manifest: the basis's `manifest.json`, with the SHA-256 bound beside the basis
+  in the definition.
+- Native commit and tag: those the basis's
+  [release record](../.ai-workspace/work/STDO304_DELIVERY/RELEASED.md) binds.
+- Native plugin: the basis's `plugins/spec/`, exactly the
   **21 members** inventoried by that manifest's `auxiliary.plugin` object.
-- Tool archive: **191 sources** from original snapshot
-  `9c9626ffd20ea88a75ac8143802c13f4f828ec1c`, as inventoried by `TOOLING.json`.
+- Tool archive: **191 sources** from the original snapshot commit that
+  `TOOLING.json` records, as inventoried by it.
 - Writable source destination, relative to this Product root:
   `.stdo/tools/3.0.4/`; ignored by the repository's existing `.stdo/` rule.
 
@@ -51,7 +51,8 @@ with `installed: true`, `valid: true` and no failures:
 set -eu
 STDO_MANAGER="$(command -v stdo)"
 "$STDO_MANAGER" status --definition stdo_3.json --verify
-STDO_RELEASE="$("$STDO_MANAGER" resolve stdo://releases/v3.0.4/manifest.json |
+STDO_BASIS="$(python3 -I -c 'import json; print(json.load(open("stdo_3.json"))["constitution"]["stdo"]["basis"]["uri"])')"
+STDO_RELEASE="$("$STDO_MANAGER" resolve "${STDO_BASIS}manifest.json" |
   python3 -c 'import json,pathlib,sys; print(pathlib.Path(json.load(sys.stdin)["path"]).parent)')"
 python3 -I -B "$STDO_RELEASE/plugins/spec/scripts/read_basis.py" check \
   --stdo "$STDO_MANAGER" --definition stdo_3.json
@@ -62,7 +63,7 @@ python3 -I -B "$STDO_RELEASE/plugins/spec/scripts/read_basis.py" read \
 ```
 
 The definition's declared bootstrap is
-`stdo://releases/v3.0.4/standards/frames/bootstrap.md`. Verify it and its deciding
+the basis's `standards/frames/bootstrap.md`. Verify it and its deciding
 source digests through the release's `FRAME_INPUTS.json` before relying on its
 projection; enter exact owning sections when a question needs them. The compact
 reader verifies the selected definition and named source member and emits only
@@ -81,7 +82,7 @@ The installed skill and its relative package are the workflow authority route.
 
 ## Historical released source materialization
 
-The following recipe preserves the original immutable 3.0.4 archive for historical
+The following recipe preserves the basis's original immutable archive for historical
 inspection/reproduction only. Its old support/Lean/Skills routes are not current
 Product entrypoints. Current tools use [TOOLS.md](TOOLS.md).
 
@@ -127,9 +128,9 @@ Graphify, Python and Lean/Mathlib dependencies require their documented,
 explicit setup when a selected task needs them. This adoption installs none.
 
 The archive's independent `stdo_skills` packages retain their original static
-3.0.1 construction provenance; a_c retains its own contracts and basis. They
-are source material, not the adopted native 3.0.4 workflow. Existing C3
-concrete-operation evidence remains on 2.5.1-rc.2; reuse needs the relevant
+construction provenance, on the basis the adoption record below names; a_c retains its own contracts and basis. They
+are source material, not the basis's adopted native workflow. Existing C3
+concrete-operation evidence remains on the reconstruction predecessor; reuse needs the relevant
 successor classification and applicability. No blanket FD compatibility is
 claimed. Keep generated work and toolchain caches outside the pristine source
 tree when exact `verify-tree` reproducibility is needed; later additions or
