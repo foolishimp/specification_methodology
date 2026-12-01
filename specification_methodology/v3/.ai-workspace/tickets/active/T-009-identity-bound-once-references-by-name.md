@@ -6,7 +6,7 @@
 | title | An identity is bound once; every other page refers by a stable name |
 | type | defect (structural) |
 | ticket_category | implementation_migration |
-| status | proposed; not started; scope and release target are the owner's |
+| status | active: Part A (guidance for new projects, in 3.3.0); Part B (the method's own pages) deferred to 3.4 |
 | priority | set by the owner |
 | owner | Jim |
 | assigned | none |
@@ -14,7 +14,8 @@
 | change_class | `requirement_reprice` (proposed; the owner may rule it `product_reprice`) |
 | re_entry_point | this source project's requirements, then the standards |
 | intake_source | Owner, 1 Dec 2026: "when i have them build specifications and world models, a significant effort is spent refactoring versions numbers or identities witin documents, any time anything changes every refernce is broken and everthing needs to be repaired with cascading complexity"; then "this is a monumental waste of tokens when we should be applying every best of breed process for low coupling, inversion of control patterns, binding strategies, modularity etc." |
-| dependencies | The release target (3.3.0 held and repaired, or the next line) is undecided |
+| owner ruling | 1 Dec 2026: "STDO internally violates this, but its stable and so not worth refactoring, thats probably a 3.4 rework, but for 3.3.0 new projects would adopt its guidance" |
+| dependencies | Part A changes the payload, so 3.3.0 is a new cut (rc.8) and rc.7's index, archives, Builder pins and assessor handoff are redone once |
 | created_at | 2026-12-01 |
 
 ## The defect, with the evidence in hand
@@ -52,7 +53,11 @@ Authored pages carry identities that change for reasons unrelated to the page's 
 4. Editing a section voids only the evidence that rests on that section.
 5. Measured on Builder: the rc.6 to rc.7 move, replayed, touches one file.
 
+## Parts
+
+- **Part A, in 3.3.0.** The method states the rule as guidance for a governed project's authored pages, where a new project meets it, and says that its own pages predate the rule and are not the pattern to copy. No rewrite of the method's pages. Done-when items 1 to 5 above belong to Part B, except that a new project following the guidance meets 1 and 2 by construction.
+- **Part B, 3.4.** The method's own pages, the lock, scoped evidence and the manager's check.
+
 ## Not decided
 
-- Release target: hold 3.3.0 and include this, or publish 3.3.0 as cut and make this the next line.
-- Whether a product specification the method governs must pass the check, or is only advised to.
+- Whether Builder's own pages follow the guidance before its release, or with Part B.
