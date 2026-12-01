@@ -201,8 +201,8 @@ python3 -B <plugin-root>/scripts/read_basis.py check \
 ```
 
 `<plugin-root>` is the root of the `spec` plugin that holds this guide.
-Require `"status": "checked"`, as [Product Basis Selection](PRODUCT_BASIS.md#procedure),
-step 5, states; the [compact source reader](COORDINATED_HANDOFF.md#compact-source-acquisition)
+Require `"status": "checked"`, as the verification step of
+[Product Basis Selection](PRODUCT_BASIS.md#procedure) states; the [compact source reader](COORDINATED_HANDOFF.md#compact-source-acquisition)
 prints the verified identities and not the basis's member inventory.
 
 If the selected cut is absent and installation is authorized, synchronize that
@@ -234,7 +234,7 @@ Before acting, resolve:
 6. the admitted ticket, sprint entry, or equivalent work carrier; and
 7. only the exact owning standard needed for the action.
 
-Acquire item 7 under the basis's `ACTIVATION.md`, Acquisition: a
+Acquire the exact owning standard under the basis's `ACTIVATION.md`, Acquisition: a
 derived surface whose sources are current where one serves the task,
 otherwise the owning sections that decide it. Do not bulk-load the
 standards corpus. A new LLM should be able to state this
@@ -924,15 +924,15 @@ Resolve these from the exact installed basis selected by the Product
 Definition:
 
 - `SPEC_METHOD.md`: constitutional chain, triage, requirements,
-  construction, and proportional delivery (section 8);
+  construction, and proportional delivery (`SPEC_METHOD.md`, Bounded execution in this method);
 - `ACTIVATION.md`: the bounded construction step and proportionality;
 - `ASSURANCE.md`: testing;
 - `TICKETS.md`: work carriers, fields, states, execution contract, test
   authority, and projection;
 - `RELEASE.md`: immutable cuts, qualified transport refs, publication,
   successor identity, and release evidence;
-- `REFERENCE_FRAME.md`, `FOUNDATIONS.md` sections 2 and 4 (Results) and
-  `ACTIVATION.md` sections 2 and 3: bounded evaluation, acquisition and
+- `REFERENCE_FRAME.md`, `FOUNDATIONS.md`, Ontology and `FOUNDATIONS.md`, Algebra (Results) and
+  `ACTIVATION.md`, Context construction under an envelope and `ACTIVATION.md`, Step results and disposition: bounded evaluation, acquisition and
   result law;
 - `frames/` in the standards tree: frame declarations, each routing to the
   owning sections one task needs and copying none, among them the bootstrap

@@ -31,7 +31,8 @@ If the active frame coordinates this work across a material boundary, use
 unit from its existing carrier, bind the Worker additions of
 `EXECUTIVE_BASELINE`, Baseline-specific basis and activation additions and dispatch a recipient of this same skill. The
 issuer consumes [the return](../../references/COORDINATED_HANDOFF.md#evaluate-the-return)
-under §12 steps 3–4 and determines required review; it does not fall through
+under `EXECUTIVE_BASELINE`, Complete engagement transition, Worker returns to
+Executive and Executive evaluates the work result, and determines required review; it does not fall through
 into construction in its Executive frame. If the grant requires another
 actor, a same-actor role change is insufficient.
 
@@ -84,7 +85,7 @@ that section names.
 ## Classify From The Available Evidence
 
 Apply the selected basis's intake and agentic-construction rules
-(`SPEC_METHOD.md` sections 4 and 8, `ACTIVATION.md`, The step). Use declared source/workspace/proof tools to compute the affected owner
+(`SPEC_METHOD.md`, Change management, `SPEC_METHOD.md`, Bounded execution in this method and `ACTIVATION.md`, The step). Use declared source/workspace/proof tools to compute the affected owner
 and authority-layer routes, the complete relevant Public serialized membership
 and value delta, and accepted-design trace coverage. Bind their exact inputs,
 producer, output and freshness. A file diff alone is not a Public comparison;

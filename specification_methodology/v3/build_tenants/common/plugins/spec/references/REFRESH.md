@@ -28,10 +28,10 @@ to the next heading at its own level or shallower.
 
 | Name | Members |
 |---|---|
-| `frame` | `REFERENCE_FRAME.md`; `FOUNDATIONS.md`, Ontology and `FOUNDATIONS.md`, Algebra; `ACTIVATION.md` §1 to §4 and §7; `EVALUATION.md`, Qualification of frames and of the method |
-| `frame-baseline` | `EXECUTIVE_BASELINE.md`; `ASSURANCE.md` §7 to §13; `EVALUATION.md`, Review results |
+| `frame` | `REFERENCE_FRAME.md`; `FOUNDATIONS.md`, Ontology and `FOUNDATIONS.md`, Algebra; `ACTIVATION.md`, The step, `ACTIVATION.md`, Context construction under an envelope, `ACTIVATION.md`, Step results and disposition, `ACTIVATION.md`, Totality and refinement and `ACTIVATION.md`, Closed result and reuse; `EVALUATION.md`, Qualification of frames and of the method |
+| `frame-baseline` | `EXECUTIVE_BASELINE.md`; `ASSURANCE.md`, Product testing frame set, `ASSURANCE.md`, Combinatorial coverage and testing value, `ASSURANCE.md`, Legitimate path and technical-debt erasure, `ASSURANCE.md`, Testing evidence composition, `ASSURANCE.md`, Assurance subject acquisition and evaluation, `ASSURANCE.md`, Counterexample localisation and `ASSURANCE.md`, End-to-end interface integration frame; `EVALUATION.md`, Review results |
 | `spec` | `SPEC_METHOD.md`; `ACTIVATION.md`; `PRODUCT_DEFINITION.md`; `ASSURANCE.md`; `EVALUATION.md`; `TICKETS.md`; `FOUNDATIONS.md`, Ontology and `FOUNDATIONS.md`, Commitments; `PROFILES.md`, Graph execution and `PROFILES.md`, Software design |
-| `design` | `DESIGN_MODULE.md`; `ASSURANCE.md` §14 to §16; `ACTIVATION.md`, The step, `ACTIVATION.md`, Totality and refinement and `ACTIVATION.md`, Cost and proportionality; `SPEC_METHOD.md`, The chain; `FOUNDATIONS.md`, Algebra |
+| `design` | `DESIGN_MODULE.md`; `ASSURANCE.md`, Design-to-module evidence route, `ASSURANCE.md`, Module-derived unit tests and `ASSURANCE.md`, Module lifecycle confirmation; `ACTIVATION.md`, The step, `ACTIVATION.md`, Totality and refinement and `ACTIVATION.md`, Cost and proportionality; `SPEC_METHOD.md`, The chain; `FOUNDATIONS.md`, Algebra |
 | `odd` | `ODD.md` |
 | `ux` | `UX.md`; `TICKETS.md`, Sprint rules; `PROFILES.md`, Graph execution |
 | `writing` | `WRITING_GUIDE.md` |

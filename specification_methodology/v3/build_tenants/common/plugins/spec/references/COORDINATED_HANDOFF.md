@@ -8,8 +8,8 @@ writing “Executive”, “Worker” or “receive” in a prompt grants nothin
 Start with your own [Control Intake](#control-intake), then resolve only the
 needed owner sections through [Product Basis Selection](PRODUCT_BASIS.md)
 on the Product's exact basis. `REFERENCE_FRAME`, The activation packet owns the packet;
-`ACTIVATION` §1–3, §5 and §7 own admission, acquisition, effects and reuse;
-`EXECUTIVE_BASELINE`, Executive attention, evaluation and action, §12–13 and §19 apply where that profile is adopted.
+`ACTIVATION`, The step, Context construction under an envelope, Step results and disposition, Work state and restart, and Closed result and reuse own admission, acquisition, effects and reuse;
+`EXECUTIVE_BASELINE`, Executive attention, evaluation and action, Complete engagement transition, Handoff projection, and Baseline-specific basis and activation additions apply where that profile is adopted.
 This reference supplies their interaction route, not replacement authority.
 A missing owner route is unresolved; do not substitute a neighbouring cut.
 
@@ -214,7 +214,7 @@ Apply the governing result/disposition relation and determine whether the
 exact candidate requires independent review. Issue `stdo-review` separately
 where required. Reviewer severity remains its technical assessment; the
 decision owner assigns priority and boundary effect within its grant
-(`EXECUTIVE_BASELINE`, Complete engagement transition steps 4–7). Do not turn a closed result into implicit
+(`EXECUTIVE_BASELINE`, Complete engagement transition: Executive evaluates the work result, Candidate does not require independent review, Candidate requires independent review, Reviewer returns to Executive, and Executive disposes and checkpoints). Do not turn a closed result into implicit
 authority to repair, accept, publish or start the next stage.
 
 A proposed next action is not an executable activation. Before calling it
@@ -227,7 +227,7 @@ For an admitted sequence, each continuation uses the previous closed result
 and current bindings. Retain the boundaries the contract actually declares:
 neither a new human check-in at every pass nor review only at the end is a
 universal rule. Refresh affected bindings on material change, not every
-unchanged status observation (`ACTIVATION`, Roles and delegation; §7).
+unchanged status observation (`ACTIVATION`, Roles and delegation; `ACTIVATION`, Closed result and reuse).
 
 ## Review Flow From The Selected Basis
 
@@ -379,8 +379,8 @@ structures and unfinished comments/fences refuse the entire projection. This
 closed selector domain is not a general Markdown parser. Refusal supplies no
 partial section; an alternative exact verified route still needs its own grant.
 
-For a handoff, begin with the packet section above. Acquire `EXECUTIVE_BASELINE`
-§12's particular activation/return subsection only when its decision is needed.
+For a handoff, begin with the packet section above. Acquire the particular activation/return subsection of `EXECUTIVE_BASELINE`,
+Complete engagement transition, only when its decision is needed.
 For recovery, select `ACTIVATION`'s applicable Effects or work-state subsection.
 Do not load whole owners or whole frames merely because their names appear in
 this reference. An already-verified applicable fact need not be rederived for

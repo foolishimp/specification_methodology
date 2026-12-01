@@ -78,8 +78,8 @@ cannot replace the governing source, ticket's admitted claim or current evidence
 2. Reacquire live authority, implementation, tests, fixtures, installed or
    runtime evidence, and material history. Do not use the Worker summary as
    evidence. Acquire owning sections under the selected basis's
-   `ACTIVATION.md`, Acquisition; review law is `EVALUATION.md`
-   sections 3 and 4.
+   `ACTIVATION.md`, Acquisition; review law is `EVALUATION.md`,
+   Independent assessment and `EVALUATION.md`, Review results.
    Reuse exact applicable computed facts and traceable prior judgments after
    checking their support and invalidation. This does not replace your own
    assessment where the claim requires independence. Determine required
@@ -133,8 +133,8 @@ cannot replace the governing source, ticket's admitted claim or current evidence
   and return later or unrelated findings for a new bounded disposition instead
   of extending the current review indefinitely.
 
-Keep the result projection total over the core values of `FOUNDATIONS.md`
-section 4, Results:
+Keep the result projection total over the core values of `FOUNDATIONS.md`,
+Results:
 
 - `satisfied`: no finding; triage is `not_applicable`;
 - `falsified`: findings carry complete triage or explicit field-level

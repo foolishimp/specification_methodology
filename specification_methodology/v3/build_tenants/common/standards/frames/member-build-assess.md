@@ -31,11 +31,11 @@ Routes, in bytes:
 5. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3509, within route 4.
 6. [EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment): 4657.
 7. [EVALUATION, Review results](../EVALUATION.md#review-results): 5239.
-8. [RELEASE, Successor baseline conservation (STDO-UP-015)](../RELEASE.md#successor-baseline-conservation-stdo-up-015): 7729.
+8. [RELEASE, Successor baseline conservation (STDO-UP-015)](../RELEASE.md#successor-baseline-conservation-stdo-up-015): 7733.
 9. [CONFORMANCE, Discriminator coverage](../CONFORMANCE.md#discriminator-coverage): 50041.
 10. [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 33592; family-table rows F6-R5, F6-R6, F6-R7, F6-R8, F6-R9, F6-R10, F6-R11, F6-R15 and F6-R17 of 17.
 11. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 22256; family-table rows F7-R5, F7-R6, F7-R11 and F7-R13 of 13.
-12. [RELEASE, Foundation to law: release and successor conservation](../RELEASE.md#foundation-to-law-release-and-successor-conservation): 24038; family-table rows F15-R11 and F15-R12 of 12.
+12. [RELEASE, Foundation to law: release and successor conservation](../RELEASE.md#foundation-to-law-release-and-successor-conservation): 24479; family-table rows F15-R11 and F15-R12 of 12.
 13. [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
 14. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5614.
 15. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 790.
@@ -66,7 +66,7 @@ Read first: routes 2, 3 and 5; once, on first adopting any shipped frame, the [c
 
 ## Capability Envelope
 
-Bytes: routes 262050; read first 20347; bound outside the routes 46052.
+Bytes: routes 262495; read first 20347; bound outside the routes 46052.
 
 Independence: where the member's assessment must be independent, its author's self-review is construction output and cannot stand in for it ([EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment)).
 

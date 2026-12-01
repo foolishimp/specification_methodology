@@ -56,7 +56,7 @@ read-only.
    accepted design, proof, and exact review results. Comments and dashboards
    are projections. Acquire owning sections under the selected basis's
    `ACTIVATION.md`, Acquisition; work state and resumption are its
-   section 5.
+   Work state and restart.
    Resolve each reported ticket to its unique current authoritative carrier,
    including a referenced peer ticket. A historical link, predecessor section
    or another ticket's summary cannot establish its current lane or admission.

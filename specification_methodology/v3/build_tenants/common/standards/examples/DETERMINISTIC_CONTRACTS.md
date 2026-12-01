@@ -190,7 +190,7 @@ tables do not replace those obligations or discharge unresolved H1.
 The five declared traversals `v_double`, `v_sorted_full`, `v_put_A`,
 `v_copy` and `v_sorted` have explicit closed dependencies, bounded operation
 arguments and declared outcomes. Their finite proofs establish the eligibility
-conditions of RELEASE's first row within their exact domains and profiles;
+conditions of DM-1 of [RELEASE, Deterministic-kind migration](../RELEASE.md#deterministic-kind-migration) within their exact domains and profiles;
 this is author evidence, not independent acceptance. The transition and
 reference-acquisition functions are finite mathematical fixtures, not additional
 adopted a_c operations. An old evaluator with an undeclared clock dependency or missing
