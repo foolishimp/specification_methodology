@@ -1,8 +1,9 @@
 # SDLC workflow purpose and rebuilding
 
 These requirements are admitted by the 2026-11-14 cross-Product activation.
-They extend the Product's reusable context capability; they do not change its
-installed 3.0.4 construction constitution or migrate an existing consumer.
+They extend the Product's reusable context capability; they do not change the
+installed construction constitution its Product Definition binds or migrate an
+existing consumer.
 
 | ID | Observable obligation | Deciding negative case |
 |---|---|---|
@@ -14,7 +15,7 @@ installed 3.0.4 construction constitution or migrate an existing consumer.
 | PC-S06 | Make source-to-index rebuilding reproducible: bind requirements, selected source membership/order/bytes, purpose/facts, authoring recipe and generator, then validate through the existing deterministic core. | A changed source/recipe/purpose cannot retain old generated bindings by updating a label or digest alone. |
 | PC-S07 | Fail closed on changed selected source, source manifest, closure, authoring recipe, purpose, query or public bundle before dependent reliance. | Stale default projection, imported owner or candidate manifest cannot pass an old catalog binding. |
 | PC-S08 | Bind an unreleased method candidate as development source with exact predecessor identity and explicit caller selection. | No fabricated release URI/cut, release qualification claim, automatic latest selection or silent consumer migration is allowed. |
-| PC-S09 | Preserve all earlier Python 3.0.4/3.0.5 index and evidence bytes; identify impacted claims and reuse only demonstrably applicable evidence. | Unchanged owner meaning is not enough to replay an assessment whose exact index/corpus/query binding changed. |
+| PC-S09 | Preserve the index and evidence bytes of `stdo-3.0.4-python-pure-refactor-p1`, `stdo-3.0.4-python-pure-refactor-v2` and `stdo-3.0.5-rc.1-python-pure-refactor-v2`; identify impacted claims and reuse only demonstrably applicable evidence. | Unchanged owner meaning is not enough to replay an assessment whose exact index/corpus/query binding changed. |
 | PC-S10 | Provide finite positive/negative controls for all binding boundaries, unknown applicability, conditional selection, full-body budgets and retained old paths, plus realistic source-first external assessment subjects. | Checksums, source ledgers and author self-review cannot establish semantic adequacy or actual native task behaviour. |
 | PC-S11 | Retain ticket/carrier-based work continuity within the workflow purpose: bind the selected durable work record and current workspace, construct bounded context from qualified governing references, record step-produced facts/results and continuation state before return, and reconstruct after context loss while checking invalidators and reconciling uncertain effects before dependent work. | A chat summary cannot overrule the ticket or current evidence; missing private context cannot reset work, justify blind repetition or conceal an unrecorded result. The requirement creates no extra carrier, universal capacity gate, new approval or independent review beyond the selected law and work grant. |
 | PC-S12 | Establish the continuity capability through finite actual-use observations from the current ticket and linked workspace without the prior conversation, with separately derived source-first assessment expectations. | A successful index build, rendered-body check, count of rules, or author-written expected response cannot establish that a fresh actor continued correctly, handled stale evidence or preserved an uncertain effect. |
