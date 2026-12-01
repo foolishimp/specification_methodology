@@ -669,15 +669,21 @@ a phase marked answered or not applicable cannot stand in for a
 
 An authored page is a page that a person or agent writes and keeps by
 hand on a surface the Product Definition binds as goals, WHAT, HOW or a
-reference-frame basis, or in the record of a release the Product
-publishes. Tickets, sprints, comments, evidence records and records a tool
-generates are records, not authored pages (P6, P3).
+reference-frame basis, in an agent instruction file it names as a
+bootstrap target, outside the generated bootstrap block, or in the record
+of a release the Product publishes. Tickets, sprints, comments, evidence
+records and records a tool generates are records, not authored pages, and
+text kept verbatim from a third party, such as a licence, is not an
+authored page (P6, P3).
 
 A page depends on a stable name, never on a release version, a content
 digest or a position. It cites a member or page by its name, a section by
 its heading, and a requirement, decision, scenario or other element by
-its id. It cites nothing by section number, ordinal position or line
-range; a reader computes a position when it reads (P3, P0).
+its id. An id is one token assigned to one element, such as a requirement
+or decision id; a part cited by its number in a list or table, such as a
+step or row number, is an ordinal position. It cites nothing by section
+number, ordinal position or line range, and a heading names its section
+without a number; a reader computes a position when it reads (P3, P0).
 
 The release a Product stands on is bound once, at the Product
 Definition's `constitution.stdo.basis`. Every other authored page refers
@@ -709,6 +715,10 @@ from the binding place, marks it as generated and rewrites it when the
 binding changes; no one edits it by hand. A marker-bounded agent
 bootstrap block that the toolchain manager installs and refreshes is such
 a repetition, as is a generated manifest of section digests (P4b, P3).
+
+The toolchain manager's
+[Reference check](PRODUCT_DEFINITION.md#reference-check) reports each
+breach of this rule in a Product's authored pages (P5).
 
 For a Product that keeps this rule, it refines the version-label clause
 of the [Specification surface rule](#specification-surface-rule): the

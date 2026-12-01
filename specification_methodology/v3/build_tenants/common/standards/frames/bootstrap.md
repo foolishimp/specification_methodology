@@ -58,7 +58,7 @@ Routes, in bytes:
 20. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970.
 21. [REFERENCE_FRAME, RF-002 Finite attention](../REFERENCE_FRAME.md#rf-002-finite-attention): 686.
 22. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
-23. [SPEC_METHOD, Reference binding](../SPEC_METHOD.md#reference-binding): 3284.
+23. [SPEC_METHOD, Reference binding](../SPEC_METHOD.md#reference-binding): 3855.
 
 Read first: the orientation above and the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15687 bytes), and no route. Acquire each route when material.
 
@@ -87,7 +87,7 @@ Read first: the orientation above and the [common parts](../README.md#common-par
 
 ## Capability Envelope
 
-Bytes: routes 273603; read first 0; bound outside the routes 30013.
+Bytes: routes 274174; read first 0; bound outside the routes 30013.
 
 [Common lines](../README.md#capability-envelope).
 

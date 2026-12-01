@@ -265,7 +265,9 @@ P3):
 - emits an exact digest-bound adoption plan from a release-profile discovery
   route and performs adoption only when that plan is explicitly
   accepted;
-- manages the stable marker-bounded bootstrap in declared agent files; and
+- manages the stable marker-bounded bootstrap in declared agent files;
+- checks a Product's authored pages under Reference binding, as the
+  [Reference check](#reference-check) states; and
 - applies those operations to an explicitly discovered fleet of Product
   Definitions.
 
@@ -475,6 +477,52 @@ completed, an operation whose value is `completion_unknown` as either
 completed or not effected, a caught failure whose restoration is not
 verified as undecided when the update is known to have fallen short, or
 a refusal for missing acceptance as one for a defective basis (P5, P6).
+
+### Reference check
+
+`check-references --definition <definition> [--json] [<path> ...]` checks
+the authored pages of one Product against
+[SPEC_METHOD, Reference binding](SPEC_METHOD.md#reference-binding). It
+reports each breach as `<path>:<line>: <kind>: <text found>: <what the
+rule asks instead>`, then a summary by kind; `--json` gives the same report
+as data. It exits 0 when it finds no breach, 1 when it finds one, and 2
+when the definition cannot be read. It reads files only: it writes
+nothing, needs no store and resolves no `stdo:` URI (P5, P3).
+
+The command learns what to read from the Product Definition and from
+properties of the files, and keeps no list of waived files (P6, P3):
+
+- the authored surfaces are the definition's goals, WHAT, HOW (the common
+  entries and each build tenant's design and implementation; a tenant's
+  root is its territory, not a surface), reference-frame bases and agent
+  bootstrap targets, with any URI fragment dropped; a `<path>` narrows the
+  check to the surfaces under it;
+- the ticket, comment and sprint roots the definition declares are records
+  and are not read, nor are the directories that discovery prunes, nor a
+  symlink;
+- a binding place, which is a Product Definition or a package manifest, and
+  a release's record, which is the release note the installed-release
+  manifest designates or a changelog, may hold versions, digests and
+  versioned names; their positional references still count;
+- a generated record (an installed-release manifest or a lockfile), a page
+  a frame manifest records as generated, the frame generator's marked
+  regions and the bootstrap block in a declared target are not checked; the
+  same block anywhere else, such as the setup template it is generated
+  from, is authored, as are the frame manifest's text fields, whose digest
+  fields are generated;
+- text kept from a third party, a file named as a licence or notice, is not
+  an authored page.
+
+The kinds of breach are a release or version name, a content digest, a
+version inside a file, index, artifact or identifier name, a section
+number, a link to a numbered heading's anchor, a heading that carries a
+number, an ordinal position (a numbered step, row, item, condition or
+other part, or an ordinal word that names one) and a line or line range.
+An id is one token of letters and digits assigned to one element, such as
+a requirement or decision id, and is lawful by its form; a UUID is an id,
+not a digest. For a Product governed on a basis earlier than the rule, the
+report is a measurement until that Product's adoption work item closes
+(P5, P6).
 
 ## 5. Bounded-context semantic resolution
 

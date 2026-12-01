@@ -622,6 +622,9 @@ accepted merely because it exists.
 The Product Definition binds the basis. Write every other page of the Product,
 from its first, under
 [SPEC_METHOD, Reference binding](../../../standards/SPEC_METHOD.md#reference-binding).
+`stdo check-references --definition stdo_default.json` reports each breach
+under the
+[Reference check](../../../standards/PRODUCT_DEFINITION.md#reference-check).
 
 Then preview and install only the marker-owned agent bootstrap:
 
