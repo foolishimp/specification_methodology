@@ -21,7 +21,7 @@ may reuse the same authored index when the governing inputs actually match.
 
 The owner selected this Product and the extraction in the
 [alignment activation](../.ai-workspace/work/ALIGNMENT_2026-11-12/ACTIVATION.json).
-The Product Definition pins installed STDO 3.0.4 and the
+The Product Definition pins the installed STDO basis and the
 [reference-frame basis](REFERENCE_FRAME_BASIS.md). This constructor basis is
 separate from each caller's source/method selection. No all-3.* compatibility
 is implied by the initial catalog entry.
@@ -89,17 +89,17 @@ The separate `stdo-3.0.5-rc.1-python-pure-refactor-v2` entry binds the latest
 selected published native cut and the same sixteen-owner closure. Its 113
 rule meanings and family are conserved, with two RELEASE source coordinates
 adjusted against exact matching cited text. This is an authored conservation
-claim pending independent review; the 3.0.4 assessment is not transferred.
+claim pending independent review; the coverage successor's assessment is not transferred.
 
 The [method-target policy](../skills/stdo-context/references/method-targets.md)
 requires reconciling distributed indexes to the final cut at packaging while
 preserving evidence whose actual source/consumer applicability is established.
 Older consumers continue to use their selected exact basis and matching index.
-The retained 3.0.4 P1/v2 assets and evidence stay unchanged. This source work
-declares no 3.0.6 cut or implicit consumer migration.
+The retained P1 and coverage-successor assets and evidence stay unchanged. This source work
+declares no successor cut or implicit consumer migration.
 
-The [historical 3.0.5 coverage record](../skills/stdo-context/indexes/stdo-3.0.5-rc.1-python-pure-refactor-v2/COVERAGE-STANDING.json) binds the admitted external
-assessment for the exact 3.0.5-rc.1 index/corpus/new Q0 and retains its
+The [historical coverage record of the latest-method entry](../skills/stdo-context/indexes/stdo-3.0.5-rc.1-python-pure-refactor-v2/COVERAGE-STANDING.json) binds the admitted external
+assessment for that entry's exact index/corpus/new Q0 and retains its
 prior-evidence reuse limits and residuals. Author-stage candidate or pending
 wording above and in frozen provenance is historical; this separate record
 supplies current standing. New queries inherit no verdict, and task success
@@ -119,12 +119,11 @@ requirements and the full applicable governing source closure; the generated
 index is a derived view, never the requirement or method authority.
 
 A frozen development-source manifest identifies the selected changed defaults
-and their unchanged source owners. Its exact published predecessor is native
-`v3.0.5-rc.1`, manifest
-`64c026667abba933d289317793dbe80b5f9ab822a9870307795584402e460e1c`.
+and their unchanged source owners. Its exact published predecessor is the native
+cut, with its manifest digest, that the development index's provenance records.
 The candidate is explicitly unversioned development source. The constructor
-remains installed 3.0.4, older indexes remain exact, and callers must explicitly
-select/adopt the development projection before reuse. No 3.0.6, publication,
+remains the installed basis, older indexes remain exact, and callers must explicitly
+select/adopt the development projection before reuse. No successor cut, publication,
 whole-method qualification or migration is implied.
 
 The Product owns the rebuild and invalidation contract. It retains source and
@@ -134,10 +133,10 @@ An external semantic judgment remains separately supplied for its exact
 index/corpus/query. Public manifest regeneration follows all final public
 files; it never upgrades the standing of an authored candidate.
 
-## Selected 3.3 release target
+## Selected release target
 
-The STDO 3.3 release selects two separate native 3.3.0-rc.7
-entries for `python-pure-refactor/2` and `sdlc-workflow/1`. Both bind the actual
+The STDO release that the [release contract](../RELEASE.md) targets selects two
+separate native entries on its cut for `python-pure-refactor/2` and `sdlc-workflow/1`. Both bind the actual
 annotated native cut's installed manifest and complete selected owner bytes.
 The old Python and development SDLC entries, their frozen inputs and judgments
 remain exact. The released SDLC entry preserves its purpose, family, conditional
@@ -145,7 +144,7 @@ duties and uncertainty; source-role wording distinguishes it from development.
 The Python carrier rule explicitly applies the TICKETS continuation clarification.
 Neither entry adopts the native method for another Product.
 
-Construction basis remains installed 3.0.4. The [release contract](../RELEASE.md)
+Construction basis remains the installed basis. The [release contract](../RELEASE.md)
 locates the exact package, external assessment and migration boundaries. Runtime
 coverage still requires an applicable independent exact-query judgment and no
 material unknowns. Qualification and public publication are external decisions,
