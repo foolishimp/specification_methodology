@@ -1,0 +1,4370 @@
+{
+ "kind": "stdo.t009-step7d-proposals",
+ "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+ "derivation": "step7b/derive_dispositions.py with --proof-before, --proof-after and --list-ids (conserved by rule)",
+ "predecessor": "specification_methodology/v3.1.0-rc.3 export (export-b2e21ad0a)",
+ "successor": "build_tenants/common of release-prep/stdo-3.3 at a31688cb3 (tree 0eeeb9879)",
+ "witness": "the rc.7 cut export (export-cut), for the reread of the claims judged in step 7b",
+ "claims": {
+  "plugins/spec/references/COORDINATED_HANDOFF.md, Coordinated Skill Handoff": {
+   "class": "position to name or id",
+   "disposition": "conserved",
+   "reason": "A position (step, item, row, condition, column or an ordinal word) is now cited by the id rows.py or lists.py assigned (LISTS*.json, ROWS.json and their applied records) or by the element's name; the cited elements and their text are unchanged.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite an element by its id or name; IDENTITY, Stability",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "–3,",
+     ", Context construction under an envelope, Step results"
+    ],
+    [
+     "",
+     "disposition, Work state and restart, and Closed result and reuse"
+    ],
+    [
+     "–13",
+     "Complete engagement transition, Handoff projection,"
+    ],
+    [
+     "",
+     "Baseline-specific basis and activation additions"
+    ]
+   ]
+  },
+  "plugins/spec/references/COORDINATED_HANDOFF.md, Evaluate The Return": {
+   "class": "position to name or id",
+   "disposition": "conserved",
+   "reason": "A position (step, item, row, condition, column or an ordinal word) is now cited by the id rows.py or lists.py assigned (LISTS*.json, ROWS.json and their applied records) or by the element's name; the cited elements and their text are unchanged.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite an element by its id or name; IDENTITY, Stability",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "steps 4–7).",
+     ": Executive evaluates the work result, Candidate does not require independent review, Candidate requires independent review, Reviewer returns to Executive, and Executive disposes and checkpoints)."
+    ]
+   ]
+  },
+  "plugins/spec/references/HOST_BINDING.md, Claude: Explicit Session Tool Policy": {
+   "class": "exact value to its binding place",
+   "disposition": "conserved",
+   "reason": "An exact version, digest or versioned name is replaced by the binding place that holds it or by a name without the version; what is bound is unchanged. In a template the placeholder now asks for the binding, not a copied value.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): the basis is bound once; exact values only in binding places",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "",
+     "the"
+    ],
+    [
+     "2.1.306;",
+     "version that the release note's evidence boundaries name;"
+    ]
+   ]
+  },
+  "plugins/spec/references/HOST_BINDING.md, Codex: Declare The Remaining Boundary": {
+   "class": "exact value to its binding place",
+   "disposition": "conserved",
+   "reason": "An exact version, digest or versioned name is replaced by the binding place that holds it or by a name without the version; what is bound is unchanged. In a template the placeholder now asks for the binding, not a copied value.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): the basis is bound once; exact values only in binding places",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "Codex 0.164.0",
+     "Codex, at the version that the release note's evidence boundaries name,"
+    ]
+   ]
+  },
+  "plugins/spec/references/REFRESH.md, Registry": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "to",
+     ", , ,"
+    ],
+    [
+     "to",
+     ", , , , , and"
+    ],
+    [
+     "to",
+     ", and"
+    ]
+   ]
+  },
+  "plugins/spec/skills/stdo-review/SKILL.md, Activate The Review": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     ", Acquisition;",
+     ";"
+    ],
+    [
+     "",
+     "`EVALUATION.md`, Independent assessment and"
+    ]
+   ]
+  },
+  "plugins/spec/skills/stdo-review/SKILL.md, Evaluate": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "`FOUNDATIONS.md` ,",
+     "`FOUNDATIONS.md`,"
+    ]
+   ]
+  },
+  "plugins/spec/skills/stdo-status/SKILL.md, Procedure": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     ", Acquisition;",
+     ";"
+    ],
+    [
+     ".",
+     "Work state and restart."
+    ]
+   ]
+  },
+  "plugins/spec/skills/stdo-ticket/SKILL.md, Procedure": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     ", Acquisition;",
+     ";"
+    ]
+   ]
+  },
+  "plugins/spec/skills/stdo-work/SKILL.md, Choose The Entry": {
+   "class": "position to name or id",
+   "disposition": "conserved",
+   "reason": "A position (step, item, row, condition, column or an ordinal word) is now cited by the id rows.py or lists.py assigned (LISTS*.json, ROWS.json and their applied records) or by the element's name; the cited elements and their text are unchanged.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite an element by its id or name; IDENTITY, Stability",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "steps 3–4",
+     ", Worker returns to Executive and Executive evaluates the work result,"
+    ]
+   ]
+  },
+  "plugins/spec/skills/stdo-work/SKILL.md, Classify From The Available Evidence": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "",
+     "and"
+    ]
+   ]
+  },
+  "standards/ACTIVATION.md, ACTIVATION": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "( ).",
+     "."
+    ]
+   ]
+  },
+  "standards/ACTIVATION.md, The step": {
+   "class": "position to name or id",
+   "disposition": "conserved",
+   "reason": "A position (step, item, row, condition, column or an ordinal word) is now cited by the id rows.py or lists.py assigned (LISTS*.json, ROWS.json and their applied records) or by the element's name; the cited elements and their text are unchanged.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite an element by its id or name; IDENTITY, Stability",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "the second",
+     "F2-R2"
+    ],
+    [
+     "fourth rows;",
+     "F2-R4;"
+    ],
+    [
+     "the first",
+     "F2-R1"
+    ],
+    [
+     "sixth rows;",
+     "F2-R6;"
+    ],
+    [
+     "the fourth row;",
+     "F2-R4;"
+    ],
+    [
+     "the tenth to fourteenth rows.",
+     "F2-R10, F2-R11, F2-R12, F2-R13 and F2-R14."
+    ],
+    [
+     "first",
+     ""
+    ],
+    [
+     "diagnoses",
+     "for an implementation that produces"
+    ],
+    [
+     "Product;",
+     "Product diagnoses it;"
+    ]
+   ]
+  },
+  "standards/ACTIVATION.md, Construction relation": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "to",
+     ", , , , ,"
+    ]
+   ]
+  },
+  "standards/ACTIVATION.md, Intake": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": []
+  },
+  "standards/ACTIVATION.md, Configuration": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "Reconfiguration",
+     ""
+    ]
+   ]
+  },
+  "standards/ACTIVATION.md, Roles and delegation": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "Disposition).",
+     ")."
+    ]
+   ]
+  },
+  "standards/ACTIVATION.md, Admission and activation": {
+   "class": "position to name or id",
+   "disposition": "conserved",
+   "reason": "A position (step, item, row, condition, column or an ordinal word) is now cited by the id rows.py or lists.py assigned (LISTS*.json, ROWS.json and their applied records) or by the element's name; the cited elements and their text are unchanged.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite an element by its id or name; IDENTITY, Stability",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "step 1),",
+     "Closure),"
+    ],
+    [
+     "step 2),",
+     "Projection),"
+    ],
+    [
+     "step 1;",
+     "Closure;"
+    ],
+    [
+     "step 2;",
+     "Projection;"
+    ],
+    [
+     "",
+     "the Fit step ( )"
+    ]
+   ]
+  },
+  "standards/ACTIVATION.md, Construction availability": {
+   "class": "position to name or id",
+   "disposition": "conserved",
+   "reason": "A position (step, item, row, condition, column or an ordinal word) is now cited by the id rows.py or lists.py assigned (LISTS*.json, ROWS.json and their applied records) or by the element's name; the cited elements and their text are unchanged.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite an element by its id or name; IDENTITY, Stability",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "( )",
+     "(Work state and restart)"
+    ],
+    [
+     "the third",
+     "Out of frame or indeterminate, its"
+    ],
+    [
+     "the boundary).",
+     "a declared capability not exercised)."
+    ]
+   ]
+  },
+  "standards/ACTIVATION.md, Refinement": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": []
+  },
+  "standards/ACTIVATION.md, Work state and restart": {
+   "class": "position to name or id",
+   "disposition": "conserved",
+   "reason": "A position (step, item, row, condition, column or an ordinal word) is now cited by the id rows.py or lists.py assigned (LISTS*.json, ROWS.json and their applied records) or by the element's name; the cited elements and their text are unchanged.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite an element by its id or name; IDENTITY, Stability",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "first",
+     "its"
+    ],
+    [
+     "",
+     "defining work state"
+    ],
+    [
+     "38",
+     "J38"
+    ],
+    [
+     "39.",
+     "J39."
+    ],
+    [
+     "38",
+     "J38"
+    ],
+    [
+     "39.",
+     "J39."
+    ],
+    [
+     "item 4;",
+     "OB-4;"
+    ],
+    [
+     "21",
+     "J21"
+    ],
+    [
+     "36.",
+     "J36."
+    ]
+   ]
+  },
+  "standards/ACTIVATION.md, The workspace and an actor's account": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "Construction availability).",
+     ")."
+    ]
+   ]
+  },
+  "standards/ACTIVATION.md, Cost and proportionality": {
+   "class": "position to name or id",
+   "disposition": "conserved",
+   "reason": "A position (step, item, row, condition, column or an ordinal word) is now cited by the id rows.py or lists.py assigned (LISTS*.json, ROWS.json and their applied records) or by the element's name; the cited elements and their text are unchanged.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite an element by its id or name; IDENTITY, Stability",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "",
+     "the Fit step of"
+    ],
+    [
+     "41.",
+     "J41."
+    ],
+    [
+     "11.",
+     "J11."
+    ],
+    [
+     "step 3,",
+     "Fit,"
+    ]
+   ]
+  },
+  "standards/ACTIVATION.md, Resource limits": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "",
+     "the Fit step of"
+    ]
+   ]
+  },
+  "standards/ACTIVATION.md, Closed result and reuse": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "'s",
+     ", Observation sufficiency's"
+    ]
+   ]
+  },
+  "standards/ASSURANCE.md, ASSURANCE": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "",
+     ":"
+    ],
+    [
+     "( applicability",
+     "(applicability"
+    ],
+    [
+     "",
+     ";"
+    ],
+    [
+     "reuse);",
+     "; reuse, );"
+    ],
+    [
+     "to",
+     ", , , , , and"
+    ]
+   ]
+  },
+  "standards/ASSURANCE.md, Verification layers": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "",
+     ", Feedback and diagnosis"
+    ]
+   ]
+  },
+  "standards/ASSURANCE.md, Foundation to law: assurance and testing": {
+   "class": "position to name or id",
+   "disposition": "conserved",
+   "reason": "A position (step, item, row, condition, column or an ordinal word) is now cited by the id rows.py or lists.py assigned (LISTS*.json, ROWS.json and their applied records) or by the element's name; the cited elements and their text are unchanged.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite an element by its id or name; IDENTITY, Stability",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "",
+     ", Feedback and diagnosis"
+    ],
+    [
+     "last",
+     "its"
+    ],
+    [
+     "",
+     "on live sandbox UAT"
+    ],
+    [
+     "to .",
+     "every section of this member."
+    ],
+    [
+     "to",
+     ", , , and"
+    ],
+    [
+     "to",
+     "and , , , and"
+    ],
+    [
+     "obligations 12 to 15;",
+     "PQ-12, PQ-13, PQ-14 and PQ-15;"
+    ],
+    [
+     "unit frame of",
+     ""
+    ],
+    [
+     "obligation 13,",
+     "PQ-13,"
+    ],
+    [
+     "obligation 14,",
+     "PQ-14,"
+    ],
+    [
+     "items 25",
+     "AP-25"
+    ],
+    [
+     "27;",
+     "AP-27;"
+    ],
+    [
+     "item 26;",
+     "AP-26;"
+    ],
+    [
+     "obligation 6,",
+     "OB-6,"
+    ],
+    [
+     "obligation 15,",
+     "PQ-15,"
+    ]
+   ]
+  },
+  "standards/ASSURANCE.md, The set": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "to",
+     ", , , , and"
+    ]
+   ]
+  },
+  "standards/ASSURANCE.md, User-acceptance frame": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": []
+  },
+  "standards/ASSURANCE.md, Testing evidence composition": {
+   "class": "position to name or id",
+   "disposition": "conserved",
+   "reason": "A position (step, item, row, condition, column or an ordinal word) is now cited by the id rows.py or lists.py assigned (LISTS*.json, ROWS.json and their applied records) or by the element's name; the cited elements and their text are unchanged.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite an element by its id or name; IDENTITY, Stability",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "operational full coverage item 6).",
+     "whose condition that no unresolved frame-result conflict is hidden by aggregation applies)."
+    ]
+   ]
+  },
+  "standards/ASSURANCE.md, Obligations": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "ACTIVATION",
+     ""
+    ]
+   ]
+  },
+  "standards/ASSURANCE.md, Module-derived unit tests": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": []
+  },
+  "standards/AXIOMATIC_CALCULUS.md, AXIOMATIC_CALCULUS": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": []
+  },
+  "standards/AXIOMATIC_CALCULUS.md, Foundation to law": {
+   "class": "position to name or id",
+   "disposition": "conserved",
+   "reason": "A position (step, item, row, condition, column or an ordinal word) is now cited by the id rows.py or lists.py assigned (LISTS*.json, ROWS.json and their applied records) or by the element's name; the cited elements and their text are unchanged.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite an element by its id or name; IDENTITY, Stability",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "rule 6,",
+     "Representation,"
+    ],
+    [
+     "row 17.",
+     "F9-R17."
+    ],
+    [
+     "clause 2.",
+     "VM-2."
+    ],
+    [
+     "22.",
+     "J22."
+    ],
+    [
+     "clause 2;",
+     "VM-2;"
+    ],
+    [
+     "condition 2.",
+     "Unresolved blocks."
+    ],
+    [
+     "condition 1;",
+     "Standing kept;"
+    ],
+    [
+     "17",
+     "J17"
+    ],
+    [
+     "18.",
+     "J18."
+    ],
+    [
+     "condition 2;",
+     "Unresolved blocks;"
+    ],
+    [
+     "16.",
+     "J16."
+    ],
+    [
+     "steps 1",
+     "Closure"
+    ],
+    [
+     "2,",
+     "Projection,"
+    ],
+    [
+     "clause 3.",
+     "VM-3."
+    ],
+    [
+     "rule 7;",
+     "Three accounts;"
+    ],
+    [
+     "22",
+     "J22"
+    ],
+    [
+     "51;",
+     "J51;"
+    ],
+    [
+     "clause 3,",
+     "VM-3,"
+    ],
+    [
+     "rule 6;",
+     "Representation;"
+    ],
+    [
+     "13, 14, 20, 40",
+     "J13, J14, J20, J40"
+    ],
+    [
+     "45;",
+     "J45;"
+    ],
+    [
+     "conditions 5",
+     "A derived view"
+    ],
+    [
+     "6.",
+     "Separate claims."
+    ],
+    [
+     "15 to 18.",
+     "J15, J16, J17 and J18."
+    ]
+   ]
+  },
+  "standards/AXIOMATIC_CALCULUS.md, AC-011 Projection": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "",
+     "Observation sufficiency,"
+    ]
+   ]
+  },
+  "standards/AXIOMATIC_CALCULUS.md, AC-019 Valid model": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "contract;",
+     "contract under ;"
+    ]
+   ]
+  },
+  "standards/CONFORMANCE.md, Cases for method discriminators": {
+   "class": "position to name or id",
+   "disposition": "conserved",
+   "reason": "A position (step, item, row, condition, column or an ordinal word) is now cited by the id rows.py or lists.py assigned (LISTS*.json, ROWS.json and their applied records) or by the element's name; the cited elements and their text are unchanged.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite an element by its id or name; IDENTITY, Stability",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "32, 33, 38, 42",
+     "J32, J33, J38, J42"
+    ],
+    [
+     "43",
+     "J43"
+    ],
+    [
+     "rules 1, 2",
+     ", Realisations of one WHAT, Selection"
+    ],
+    [
+     "4;",
+     "Conformance evidence;"
+    ]
+   ]
+  },
+  "standards/CONFORMANCE.md, Discriminator coverage": {
+   "class": "reference-binding rule text",
+   "disposition": "superseded",
+   "reason": "The section states T-009's new law or its realisation: Reference binding, the Reference check, ids for rows, lists and discriminators, the schema identity, `fixtures` and `what.dependencies`. The meaning changes by design.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name); PRODUCT_DEFINITION, Reference check",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "",
+     "Jn identifies a discriminator, here and in the integrated assessment below; an id is never renumbered or reused, and other text cites a discriminator by it."
+    ],
+    [
+     "1",
+     "J1"
+    ],
+    [
+     "2",
+     "J2"
+    ],
+    [
+     "3",
+     "J3"
+    ],
+    [
+     "to",
+     ", , , , , ,"
+    ],
+    [
+     "4",
+     "J4"
+    ],
+    [
+     "item 3",
+     "J3"
+    ],
+    [
+     "5",
+     "J5"
+    ],
+    [
+     "6",
+     "J6"
+    ],
+    [
+     "7",
+     "J7"
+    ],
+    [
+     "8",
+     "J8"
+    ],
+    [
+     "9",
+     "J9"
+    ],
+    [
+     "10",
+     "J10"
+    ],
+    [
+     "11",
+     "J11"
+    ],
+    [
+     "12",
+     "J12"
+    ],
+    [
+     "13",
+     "J13"
+    ],
+    [
+     "14",
+     "J14"
+    ],
+    [
+     "15",
+     "J15"
+    ],
+    [
+     "Acquisition",
+     ""
+    ],
+    [
+     "16",
+     "J16"
+    ],
+    [
+     "17",
+     "J17"
+    ],
+    [
+     "18",
+     "J18"
+    ],
+    [
+     "19",
+     "J19"
+    ],
+    [
+     "20",
+     "J20"
+    ],
+    [
+     "21",
+     "J21"
+    ],
+    [
+     "22",
+     "J22"
+    ],
+    [
+     "23",
+     "J23"
+    ],
+    [
+     "24",
+     "J24"
+    ],
+    [
+     "25",
+     "J25"
+    ],
+    [
+     "Refinement;",
+     "Fit; ;"
+    ],
+    [
+     "26",
+     "J26"
+    ],
+    [
+     "steps 2",
+     ", Projection"
+    ],
+    [
+     "3;",
+     "Fit;"
+    ],
+    [
+     "27",
+     "J27"
+    ],
+    [
+     "",
+     ","
+    ],
+    [
+     "28",
+     "J28"
+    ],
+    [
+     "29",
+     "J29"
+    ],
+    [
+     "30",
+     "J30"
+    ],
+    [
+     "31",
+     "J31"
+    ],
+    [
+     "32",
+     "J32"
+    ],
+    [
+     "33",
+     "J33"
+    ],
+    [
+     "Effects,",
+     ","
+    ],
+    [
+     "34",
+     "J34"
+    ],
+    [
+     "35",
+     "J35"
+    ],
+    [
+     "36",
+     "J36"
+    ],
+    [
+     "37",
+     "J37"
+    ],
+    [
+     "38",
+     "J38"
+    ],
+    [
+     "39",
+     "J39"
+    ],
+    [
+     "40",
+     "J40"
+    ],
+    [
+     "41",
+     "J41"
+    ],
+    [
+     "42",
+     "J42"
+    ],
+    [
+     "rules 1, 2",
+     ", Realisations of one WHAT, Selection"
+    ],
+    [
+     "4",
+     "Conformance evidence"
+    ],
+    [
+     "43",
+     "J43"
+    ],
+    [
+     "rules 2",
+     ", Selection"
+    ],
+    [
+     "4;",
+     "Conformance evidence;"
+    ],
+    [
+     "44",
+     "J44"
+    ],
+    [
+     "rules 2",
+     ", Selection"
+    ],
+    [
+     "5",
+     "Reuse"
+    ],
+    [
+     "45",
+     "J45"
+    ],
+    [
+     "rule 6;",
+     ", Representation;"
+    ],
+    [
+     "46",
+     "J46"
+    ],
+    [
+     "47",
+     "J47"
+    ],
+    [
+     "48",
+     "J48"
+    ],
+    [
+     "49",
+     "J49"
+    ],
+    [
+     "50",
+     "J50"
+    ],
+    [
+     "51",
+     "J51"
+    ],
+    [
+     "52",
+     "J52"
+    ]
+   ]
+  },
+  "standards/CONFORMANCE.md, Deterministic kind and continuation discriminators": {
+   "class": "position to name or id",
+   "disposition": "conserved",
+   "reason": "A position (step, item, row, condition, column or an ordinal word) is now cited by the id rows.py or lists.py assigned (LISTS*.json, ROWS.json and their applied records) or by the element's name; the cited elements and their text are unchanged.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite an element by its id or name; IDENTITY, Stability",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "51",
+     "J51"
+    ],
+    [
+     "22",
+     "J22"
+    ]
+   ]
+  },
+  "standards/CONFORMANCE.md, Universal-construction and assurance discriminators": {
+   "class": "position to name or id",
+   "disposition": "conserved",
+   "reason": "A position (step, item, row, condition, column or an ordinal word) is now cited by the id rows.py or lists.py assigned (LISTS*.json, ROWS.json and their applied records) or by the element's name; the cited elements and their text are unchanged.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite an element by its id or name; IDENTITY, Stability",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "condition 1",
+     "Standing kept"
+    ]
+   ]
+  },
+  "standards/DESIGN_MODULE.md, DESIGN_MODULE": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "to",
+     ", and"
+    ],
+    [
+     "Invariant reconstruction sufficiency",
+     ""
+    ],
+    [
+     "Cross-view axiom evaluation.",
+     "."
+    ],
+    [
+     "Gate and retrospective work",
+     ""
+    ],
+    [
+     "FOUNDATIONS",
+     ""
+    ]
+   ]
+  },
+  "standards/DESIGN_MODULE.md, Foundation to law": {
+   "class": "position to name or id",
+   "disposition": "conserved",
+   "reason": "A position (step, item, row, condition, column or an ordinal word) is now cited by the id rows.py or lists.py assigned (LISTS*.json, ROWS.json and their applied records) or by the element's name; the cited elements and their text are unchanged.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite an element by its id or name; IDENTITY, Stability",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "its first row",
+     "F17-R1"
+    ],
+    [
+     "",
+     ", and"
+    ],
+    [
+     ";",
+     ", Feedback and diagnosis;"
+    ],
+    [
+     "",
+     ", and"
+    ],
+    [
+     "",
+     "rows for"
+    ],
+    [
+     "rows",
+     ""
+    ],
+    [
+     "4, 5, 7, 9",
+     ", DQ-4, DQ-5, DQ-7, DQ-9"
+    ],
+    [
+     "17",
+     "DQ-17"
+    ],
+    [
+     "",
+     "of"
+    ],
+    [
+     "11; 12",
+     "J11; , DQ-12"
+    ],
+    [
+     "18.",
+     "DQ-18."
+    ],
+    [
+     "21",
+     ", DQ-21"
+    ],
+    [
+     "41",
+     "DQ-41"
+    ],
+    [
+     "40.",
+     ", DQ-40."
+    ],
+    [
+     "49",
+     ", DQ-49"
+    ],
+    [
+     "42, 44",
+     ", DQ-42, DQ-44"
+    ],
+    [
+     "46.",
+     "DQ-46."
+    ],
+    [
+     "43.",
+     ", DQ-43."
+    ],
+    [
+     "10",
+     ", DQ-10"
+    ],
+    [
+     "45.",
+     "DQ-45."
+    ],
+    [
+     "step 3,",
+     "UA-3,"
+    ],
+    [
+     "question 13;",
+     "RQ-13;"
+    ],
+    [
+     "13",
+     ", DQ-13"
+    ],
+    [
+     "step 3,",
+     "UA-3,"
+    ],
+    [
+     "question 13,",
+     "RQ-13,"
+    ],
+    [
+     "35",
+     ", DQ-35"
+    ],
+    [
+     "23.",
+     ", DQ-23."
+    ],
+    [
+     "6;",
+     ", DQ-6;"
+    ],
+    [
+     "1",
+     ", DQ-1"
+    ],
+    [
+     "20;",
+     ", DQ-20;"
+    ],
+    [
+     "24",
+     ", DQ-24"
+    ],
+    [
+     "25;",
+     "DQ-25;"
+    ],
+    [
+     "26",
+     ", DQ-26"
+    ],
+    [
+     "27.",
+     "DQ-27."
+    ],
+    [
+     "28;",
+     ", DQ-28;"
+    ],
+    [
+     "8",
+     ", DQ-8"
+    ],
+    [
+     "11;",
+     "DQ-11;"
+    ],
+    [
+     "to",
+     "every section"
+    ]
+   ]
+  },
+  "standards/DESIGN_MODULE.md, Proportional design sequencing": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "",
+     "Feedback and diagnosis,"
+    ]
+   ]
+  },
+  "standards/DESIGN_MODULE.md, IACS revision": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": []
+  },
+  "standards/DESIGN_MODULE.md, Computational realisation projection (UP-019)": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": []
+  },
+  "standards/DESIGN_MODULE.md, Post-ticket design review": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": []
+  },
+  "standards/DESIGN_MODULE.md, Design review questions": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     ".",
+     ", Feedback and diagnosis."
+    ]
+   ]
+  },
+  "standards/EVALUATION.md, Foundation to law: claims, evidence, assessment and acceptance": {
+   "class": "position to name or id",
+   "disposition": "conserved",
+   "reason": "A position (step, item, row, condition, column or an ordinal word) is now cited by the id rows.py or lists.py assigned (LISTS*.json, ROWS.json and their applied records) or by the element's name; the cited elements and their text are unchanged.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite an element by its id or name; IDENTITY, Stability",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "to",
+     ", , , and"
+    ],
+    [
+     "first",
+     "its"
+    ],
+    [
+     "",
+     "on what a load-bearing claim names"
+    ],
+    [
+     "second",
+     "its"
+    ],
+    [
+     "",
+     "on the three bases"
+    ],
+    [
+     "first",
+     "its"
+    ],
+    [
+     "",
+     "on self-review"
+    ],
+    [
+     "first",
+     "its"
+    ],
+    [
+     "",
+     "on what a review returns"
+    ],
+    [
+     "first",
+     "its"
+    ],
+    [
+     "",
+     "on the decision owner's disposition"
+    ],
+    [
+     "second",
+     "its"
+    ],
+    [
+     "",
+     "on a successor's acceptance evidence"
+    ],
+    [
+     "1.",
+     "J1."
+    ],
+    [
+     "36.",
+     "J36."
+    ],
+    [
+     "13, 14, 20, 24",
+     "J13, J14, J20, J24"
+    ],
+    [
+     "40,",
+     "J40,"
+    ],
+    [
+     "step 3,",
+     "Fit,"
+    ],
+    [
+     "43,",
+     "J43,"
+    ],
+    [
+     "27.",
+     "J27."
+    ],
+    [
+     "28.",
+     "J28."
+    ],
+    [
+     "28,",
+     "J28,"
+    ]
+   ]
+  },
+  "standards/EVALUATION.md, Conformance of realisations": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     ".",
+     ", Formal fragment."
+    ]
+   ]
+  },
+  "standards/EVALUATION.md, Foundation to law: conformance, equivalence and qualification": {
+   "class": "position to name or id",
+   "disposition": "conserved",
+   "reason": "A position (step, item, row, condition, column or an ordinal word) is now cited by the id rows.py or lists.py assigned (LISTS*.json, ROWS.json and their applied records) or by the element's name; the cited elements and their text are unchanged.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite an element by its id or name; IDENTITY, Stability",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "the third column.",
+     "its column \"Rule in this member that states it\"."
+    ],
+    [
+     "first",
+     "its"
+    ],
+    [
+     "",
+     "on when a realisation conforms"
+    ],
+    [
+     "step 3",
+     ", Fit"
+    ],
+    [
+     "first",
+     "its"
+    ],
+    [
+     "",
+     "on qualifying the method as anything else is qualified,"
+    ],
+    [
+     "",
+     ", , , and"
+    ],
+    [
+     "to",
+     ", , and"
+    ],
+    [
+     "rule 4,",
+     "Conformance evidence,"
+    ],
+    [
+     "20",
+     "J20"
+    ],
+    [
+     "51.",
+     "J51."
+    ],
+    [
+     "26.",
+     "J26."
+    ],
+    [
+     "step 3,",
+     "Fit,"
+    ],
+    [
+     "26",
+     "J26"
+    ],
+    [
+     "27.",
+     "J27."
+    ],
+    [
+     "18",
+     "J18"
+    ],
+    [
+     "40.",
+     "J40."
+    ]
+   ]
+  },
+  "standards/EVALUATION.md, Frame qualification": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "",
+     "the Fit step of"
+    ]
+   ]
+  },
+  "standards/EVALUATION.md, Method self-qualification": {
+   "class": "position to name or id",
+   "disposition": "conserved",
+   "reason": "A position (step, item, row, condition, column or an ordinal word) is now cited by the id rows.py or lists.py assigned (LISTS*.json, ROWS.json and their applied records) or by the element's name; the cited elements and their text are unchanged.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite an element by its id or name; IDENTITY, Stability",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "step 3",
+     ", Fit"
+    ]
+   ]
+  },
+  "standards/EXECUTIVE_BASELINE.md, EXECUTIVE_BASELINE": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "to",
+     ", , , , and"
+    ],
+    [
+     "to",
+     ", , and"
+    ],
+    [
+     "to",
+     ", , , , , and"
+    ],
+    [
+     "to",
+     ", , , , , and"
+    ]
+   ]
+  },
+  "standards/EXECUTIVE_BASELINE.md, Canonical compression": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": []
+  },
+  "standards/EXECUTIVE_BASELINE.md, Status and authority boundary": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "PRODUCT_DEFINITION",
+     ""
+    ],
+    [
+     "to",
+     ", ,"
+    ],
+    [
+     "(PRODUCT_DEFINITION",
+     "("
+    ]
+   ]
+  },
+  "standards/EXECUTIVE_BASELINE.md, Foundation to law": {
+   "class": "position to name or id",
+   "disposition": "conserved",
+   "reason": "A position (step, item, row, condition, column or an ordinal word) is now cited by the id rows.py or lists.py assigned (LISTS*.json, ROWS.json and their applied records) or by the element's name; the cited elements and their text are unchanged.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite an element by its id or name; IDENTITY, Stability",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "steps 2",
+     ""
+    ],
+    [
+     "3",
+     ""
+    ],
+    [
+     "step 4;",
+     ";"
+    ],
+    [
+     "steps 4 to 6;",
+     ", , and ;"
+    ],
+    [
+     "step 7",
+     ""
+    ],
+    [
+     "question 3;",
+     "DO-3;"
+    ],
+    [
+     "question 5):",
+     "DO-5):"
+    ],
+    [
+     "step 1;",
+     ";"
+    ],
+    [
+     "items 1",
+     "AP-1"
+    ],
+    [
+     "14;",
+     "AP-14;"
+    ],
+    [
+     "conditions 3",
+     "CL-3"
+    ],
+    [
+     "11.",
+     "CL-11."
+    ],
+    [
+     "obligation 6;",
+     "PQ-6;"
+    ],
+    [
+     "condition 5.",
+     "CL-5."
+    ],
+    [
+     "obligation 23;",
+     "PQ-23;"
+    ],
+    [
+     "item 16;",
+     "AP-16;"
+    ],
+    [
+     "condition 24.",
+     "CL-24."
+    ],
+    [
+     "obligations 1, 2",
+     "PQ-1, PQ-2"
+    ],
+    [
+     "10;",
+     "PQ-10;"
+    ],
+    [
+     "conditions 3",
+     "CL-3"
+    ],
+    [
+     "4.",
+     "CL-4."
+    ],
+    [
+     "obligations 4",
+     "PQ-4"
+    ],
+    [
+     "10;",
+     "PQ-10;"
+    ],
+    [
+     "item 3;",
+     "AP-3;"
+    ],
+    [
+     "conditions 7",
+     "CL-7"
+    ],
+    [
+     "10.",
+     "CL-10."
+    ],
+    [
+     "condition 7.",
+     "CL-7."
+    ],
+    [
+     "obligation 9;",
+     "PQ-9;"
+    ],
+    [
+     "item 11.",
+     "AP-11."
+    ],
+    [
+     "item 2;",
+     "AP-2;"
+    ],
+    [
+     "condition 3.",
+     "CL-3."
+    ],
+    [
+     "obligations 2",
+     "PQ-2"
+    ],
+    [
+     "5;",
+     "PQ-5;"
+    ],
+    [
+     "items 5 to 7;",
+     "AP-5, AP-6 and AP-7;"
+    ],
+    [
+     "condition 4.",
+     "CL-4."
+    ],
+    [
+     "question 3;",
+     "DO-3;"
+    ],
+    [
+     "obligations 7, 8",
+     "PQ-7, PQ-8"
+    ],
+    [
+     "24;",
+     "PQ-24;"
+    ],
+    [
+     "items 8 to 10",
+     "AP-8, AP-9, AP-10"
+    ],
+    [
+     "31;",
+     "AP-31;"
+    ],
+    [
+     "conditions 5",
+     "CL-5"
+    ],
+    [
+     "6.",
+     "CL-6."
+    ],
+    [
+     "obligations 8",
+     "PQ-8"
+    ],
+    [
+     "9;",
+     "PQ-9;"
+    ],
+    [
+     "condition 6.",
+     "CL-6."
+    ],
+    [
+     "obligations 25",
+     "PQ-25"
+    ],
+    [
+     "26;",
+     "PQ-26;"
+    ],
+    [
+     "item 32;",
+     "AP-32;"
+    ],
+    [
+     "condition 7.",
+     "CL-7."
+    ],
+    [
+     "question 5;",
+     "DO-5;"
+    ],
+    [
+     "obligations 21",
+     "PQ-21"
+    ],
+    [
+     "22;",
+     "PQ-22;"
+    ],
+    [
+     "items 29",
+     "AP-29"
+    ],
+    [
+     "30;",
+     "AP-30;"
+    ],
+    [
+     "conditions 8, 22",
+     "CL-8, CL-22"
+    ],
+    [
+     "23.",
+     "CL-23."
+    ],
+    [
+     "obligations 5",
+     "PQ-5"
+    ],
+    [
+     "7;",
+     "PQ-7;"
+    ],
+    [
+     "items 4, 6",
+     "AP-4, AP-6"
+    ],
+    [
+     "12;",
+     "AP-12;"
+    ],
+    [
+     "condition 4.",
+     "CL-4."
+    ],
+    [
+     "obligation 11;",
+     "PQ-11;"
+    ],
+    [
+     "condition 9.",
+     "CL-9."
+    ],
+    [
+     "32,",
+     "J32,"
+    ],
+    [
+     "obligations 1",
+     "PQ-1"
+    ],
+    [
+     "20;",
+     "PQ-20;"
+    ],
+    [
+     "items 13",
+     "AP-13"
+    ],
+    [
+     "15;",
+     "AP-15;"
+    ],
+    [
+     "conditions 1, 2",
+     "CL-1, CL-2"
+    ],
+    [
+     "11",
+     "CL-11"
+    ],
+    [
+     "to ,",
+     "every section,"
+    ],
+    [
+     "pillars 1 to 9.",
+     "1–9."
+    ],
+    [
+     "pillar",
+     ""
+    ]
+   ]
+  },
+  "standards/EXECUTIVE_BASELINE.md, Work result": {
+   "class": "position to name or id",
+   "disposition": "conserved",
+   "reason": "A position (step, item, row, condition, column or an ordinal word) is now cited by the id rows.py or lists.py assigned (LISTS*.json, ROWS.json and their applied records) or by the element's name; the cited elements and their text are unchanged.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite an element by its id or name; IDENTITY, Stability",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "",
+     "Step results and disposition"
+    ],
+    [
+     "'s",
+     "the one Step results and disposition gives"
+    ],
+    [
+     "( );",
+     "(Executive evaluates the work result);"
+    ],
+    [
+     "( );",
+     "(Executive evaluates the work result);"
+    ],
+    [
+     "",
+     "Step results and disposition"
+    ],
+    [
+     "( );",
+     "(Executive evaluates the work result);"
+    ],
+    [
+     "( )",
+     "(Drift locks)"
+    ],
+    [
+     "",
+     "Step results and disposition"
+    ]
+   ]
+  },
+  "standards/EXECUTIVE_BASELINE.md, No mutation while Executive": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": []
+  },
+  "standards/EXECUTIVE_BASELINE.md, Product-chain basis": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "FOUNDATIONS",
+     ""
+    ]
+   ]
+  },
+  "standards/EXECUTIVE_BASELINE.md, The executive configuration": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "to",
+     ", and"
+    ],
+    [
+     "Work result);",
+     ");"
+    ]
+   ]
+  },
+  "standards/EXECUTIVE_BASELINE.md, Derived Executive frame": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "(REFERENCE_FRAME",
+     "("
+    ]
+   ]
+  },
+  "standards/EXECUTIVE_BASELINE.md, Steel-thread delivery": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "):",
+     ", Strategy):"
+    ]
+   ]
+  },
+  "standards/EXECUTIVE_BASELINE.md, Derived Worker frame": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "Work result);",
+     ");"
+    ]
+   ]
+  },
+  "standards/EXECUTIVE_BASELINE.md, Family dispositions": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "(REFERENCE_FRAME",
+     "("
+    ]
+   ]
+  },
+  "standards/EXECUTIVE_BASELINE.md, Refinement and conjunction": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "ACTIVATION",
+     ""
+    ]
+   ]
+  },
+  "standards/EXECUTIVE_BASELINE.md, Executive activates Worker": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "(REFERENCE_FRAME",
+     "("
+    ],
+    [
+     "to",
+     ", and"
+    ]
+   ]
+  },
+  "standards/EXECUTIVE_BASELINE.md, Worker returns to Executive": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "Work result;",
+     ";"
+    ]
+   ]
+  },
+  "standards/EXECUTIVE_BASELINE.md, Promotion constraint projection": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": []
+  },
+  "standards/EXECUTIVE_BASELINE.md, Missing-frame and re-entry application": {
+   "class": "position to name or id",
+   "disposition": "conserved",
+   "reason": "A position (step, item, row, condition, column or an ordinal word) is now cited by the id rows.py or lists.py assigned (LISTS*.json, ROWS.json and their applied records) or by the element's name; the cited elements and their text are unchanged.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite an element by its id or name; IDENTITY, Stability",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "1.",
+     "DO-1,"
+    ],
+    [
+     "2.",
+     "DO-2,"
+    ],
+    [
+     "3.",
+     "DO-3,"
+    ],
+    [
+     "4.",
+     "DO-4,"
+    ],
+    [
+     "5.",
+     "DO-5,"
+    ],
+    [
+     "6.",
+     "DO-6,"
+    ],
+    [
+     "7.",
+     "DO-7,"
+    ],
+    [
+     "8.",
+     "DO-8,"
+    ],
+    [
+     "",
+     "the"
+    ],
+    [
+     "1 to 7",
+     "before it"
+    ]
+   ]
+  },
+  "standards/EXECUTIVE_BASELINE.md, Adopt this baseline": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "to",
+     ", and"
+    ]
+   ]
+  },
+  "standards/EXECUTIVE_BASELINE.md, Failure classification": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "",
+     ", Feedback and diagnosis,"
+    ]
+   ]
+  },
+  "standards/FOUNDATIONS.md, Vocabulary of standing": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     ");",
+     ", Composition boundaries);"
+    ],
+    [
+     "Conjunction of results);",
+     ");"
+    ]
+   ]
+  },
+  "standards/FOUNDATIONS.md, Foundation to law": {
+   "class": "reference-binding rule text",
+   "disposition": "superseded",
+   "reason": "The section states T-009's new law or its realisation: Reference binding, the Reference check, ids for rows, lists and discriminators, the schema identity, `fixtures` and `what.dependencies`. The meaning changes by design.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name); PRODUCT_DEFINITION, Reference check",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "five",
+     "six"
+    ],
+    [
+     "",
+     "- Id: the row's stable id, the family's ID in the index below, `-R` and a number, such as F2-R5. A row keeps its id when other rows are added, moved or removed; a new row takes the next number its family has not used, and a removed row's id is not reused. Other text cites a row by its id, never by its position in the table."
+    ],
+    [
+     "number.",
+     "id."
+    ],
+    [
+     "are, in order:",
+     "are"
+    ],
+    [
+     "",
+     "and"
+    ],
+    [
+     "",
+     "A contribution keeps its id, and an id is not reused."
+    ],
+    [
+     "row,",
+     "row by its id,"
+    ],
+    [
+     "to",
+     "EVALUATION: Claims, , , Review results and"
+    ],
+    [
+     "to",
+     "SPEC_METHOD: , The chain,"
+    ],
+    [
+     "to",
+     ", and"
+    ],
+    [
+     "",
+     "Imports between members"
+    ],
+    [
+     "Work boundary",
+     ""
+    ],
+    [
+     "Accounts of a construction",
+     ""
+    ],
+    [
+     "",
+     "The boundary"
+    ],
+    [
+     ",",
+     "Imports between members,"
+    ],
+    [
+     "to",
+     "its other sections"
+    ]
+   ]
+  },
+  "standards/FOUNDATIONS.md, Assurance relations": {
+   "class": "position to name or id",
+   "disposition": "conserved",
+   "reason": "A position (step, item, row, condition, column or an ordinal word) is now cited by the id rows.py or lists.py assigned (LISTS*.json, ROWS.json and their applied records) or by the element's name; the cited elements and their text are unchanged.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite an element by its id or name; IDENTITY, Stability",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     ";",
+     ", Composition boundaries;"
+    ],
+    [
+     "",
+     ", Composition boundaries"
+    ],
+    [
+     "row 1.",
+     "F22-R1."
+    ],
+    [
+     "first",
+     ""
+    ],
+    [
+     "of use",
+     "Standing kept"
+    ]
+   ]
+  },
+  "standards/FOUNDATIONS.md, Parallel derivation and mutual assurance": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     ")",
+     ", Feedback and diagnosis)"
+    ]
+   ]
+  },
+  "standards/FOUNDATIONS.md, Change impact and evidence reuse": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     ");",
+     ", Feedback and diagnosis);"
+    ]
+   ]
+  },
+  "standards/GLOSSARY.md, Method identity": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": []
+  },
+  "standards/GLOSSARY.md, Axiomatic calculus": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": []
+  },
+  "standards/GLOSSARY.md, Semantic resolution": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": []
+  },
+  "standards/GLOSSARY.md, Product-definition routing": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": []
+  },
+  "standards/GLOSSARY.md, Release publication": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": []
+  },
+  "standards/GLOSSARY.md, Reference-frame evaluation": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "to",
+     ", ,"
+    ]
+   ]
+  },
+  "standards/GLOSSARY.md, Build tenancy": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "",
+     "That section"
+    ],
+    [
+     "SPEC_METHOD",
+     ""
+    ]
+   ]
+  },
+  "standards/GLOSSARY.md, Recursive product": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": []
+  },
+  "standards/GLOSSARY.md, Product assurance": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": []
+  },
+  "standards/GLOSSARY.md, Ambiguity governance": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": []
+  },
+  "standards/GLOSSARY.md, World model": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": []
+  },
+  "standards/GLOSSARY.md, Graph-native ODD": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": []
+  },
+  "standards/GLOSSARY.md, Concepts of members without a declared context": {
+   "class": "position to name or id",
+   "disposition": "conserved",
+   "reason": "A position (step, item, row, condition, column or an ordinal word) is now cited by the id rows.py or lists.py assigned (LISTS*.json, ROWS.json and their applied records) or by the element's name; the cited elements and their text are unchanged.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite an element by its id or name; IDENTITY, Stability",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "second",
+     "Source context"
+    ]
+   ]
+  },
+  "standards/IDENTITY.md, IDENTITY": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": []
+  },
+  "standards/IDENTITY.md, Foundation to law": {
+   "class": "reference-binding rule text",
+   "disposition": "superseded",
+   "reason": "The section states T-009's new law or its realisation: Reference binding, the Reference check, ids for rows, lists and discriminators, the schema identity, `fixtures` and `what.dependencies`. The meaning changes by design.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name); PRODUCT_DEFINITION, Reference check",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "questions 1 to 3.",
+     "MQ-1, MQ-2 and MQ-3."
+    ],
+    [
+     "question 4;",
+     "MQ-4;"
+    ],
+    [
+     "21.",
+     "J21; , where an authored page cites an element by an id that is never renumbered or reused."
+    ],
+    [
+     "10",
+     "J10"
+    ],
+    [
+     "12.",
+     "J12."
+    ],
+    [
+     "question 5,",
+     "MQ-5,"
+    ],
+    [
+     "question 6;",
+     "MQ-6;"
+    ],
+    [
+     "question 7;",
+     "MQ-7;"
+    ],
+    [
+     "question 6;",
+     "MQ-6;"
+    ],
+    [
+     "question 7,",
+     "MQ-7,"
+    ]
+   ]
+  },
+  "standards/IDENTITY.md, Boundaries and sufficiency claims": {
+   "class": "position to name or id",
+   "disposition": "conserved",
+   "reason": "A position (step, item, row, condition, column or an ordinal word) is now cited by the id rows.py or lists.py assigned (LISTS*.json, ROWS.json and their applied records) or by the element's name; the cited elements and their text are unchanged.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite an element by its id or name; IDENTITY, Stability",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "requirement, item 8,",
+     "requirement"
+    ]
+   ]
+  },
+  "standards/IDENTITY.md, Identity hierarchy": {
+   "class": "exact value to its binding place",
+   "disposition": "conserved",
+   "reason": "An exact version, digest or versioned name is replaced by the binding place that holds it or by a name without the version; what is bound is unchanged. In a template the placeholder now asks for the binding, not a copied value.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): the basis is bound once; exact values only in binding places",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "1.0.0-rc.1)`",
+     "<version>-rc.<n>)`"
+    ]
+   ]
+  },
+  "standards/IDENTITY.md, Release version boundary": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "",
+     "and"
+    ]
+   ]
+  },
+  "standards/ODD.md, Graph functions": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "",
+     "of"
+    ]
+   ]
+  },
+  "standards/POSTING_GUIDE.md, POSTING_GUIDE": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": []
+  },
+  "standards/PRODUCT_DEFINITION.md, PRODUCT_DEFINITION": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "to",
+     ", , ,"
+    ]
+   ]
+  },
+  "standards/PRODUCT_DEFINITION.md, Foundation to law: binding a project to the method": {
+   "class": "position to name or id",
+   "disposition": "conserved",
+   "reason": "A position (step, item, row, condition, column or an ordinal word) is now cited by the id rows.py or lists.py assigned (LISTS*.json, ROWS.json and their applied records) or by the element's name; the cited elements and their text are unchanged.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite an element by its id or name; IDENTITY, Stability",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "its sixth row,",
+     "F12-R6,"
+    ],
+    [
+     "to",
+     "every section of this member"
+    ],
+    [
+     "step 3,",
+     "BS-3,"
+    ],
+    [
+     "steps 4",
+     "BS-4"
+    ],
+    [
+     "13",
+     "BS-13"
+    ],
+    [
+     "step 5,",
+     "BS-5,"
+    ],
+    [
+     "steps 1, 2",
+     "BS-1, BS-2"
+    ],
+    [
+     "14.",
+     "BS-14; , where the definition's basis binding is the one place that binds the basis of a Product's authored pages."
+    ],
+    [
+     "step 7.",
+     "BS-7."
+    ],
+    [
+     "3, 5, 9",
+     "J3, J5, J9"
+    ],
+    [
+     "46.",
+     "J46."
+    ],
+    [
+     "step 8.",
+     "BS-8."
+    ],
+    [
+     "steps 11",
+     "BS-11"
+    ],
+    [
+     "12.",
+     "BS-12."
+    ],
+    [
+     "19",
+     "J19"
+    ],
+    [
+     "46;",
+     "J46;"
+    ],
+    [
+     "declares.",
+     "declares; , where the marker-bounded discovery block the manager installs and refreshes is a generated repetition."
+    ]
+   ]
+  },
+  "standards/PRODUCT_DEFINITION.md, Required definition relations": {
+   "class": "reference-binding rule text",
+   "disposition": "superseded",
+   "reason": "The section states T-009's new law or its realisation: Reference binding, the Reference check, ids for rows, lists and discriminators, the schema identity, `fixtures` and `what.dependencies`. The meaning changes by design.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name); PRODUCT_DEFINITION, Reference check",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "schema locator",
+     "schema's identity, its `$id`, which the manager resolves in the basis,"
+    ]
+   ]
+  },
+  "standards/PRODUCT_DEFINITION.md, Shared installed release basis and toolchain manager": {
+   "class": "reference-binding rule text",
+   "disposition": "superseded",
+   "reason": "The section states T-009's new law or its realisation: Reference binding, the Reference check, ids for rows, lists and discriminators, the schema identity, `fixtures` and `what.dependencies`. The meaning changes by design.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name); PRODUCT_DEFINITION, Reference check",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "",
+     "- checks a Product's authored pages under Reference binding, as the states;"
+    ],
+    [
+     "basis",
+     "basis,"
+    ],
+    [
+     "its basis-relative",
+     "a"
+    ],
+    [
+     "locator;",
+     "locator that names the cut again;"
+    ],
+    [
+     "",
+     "A schema identity names no cut: the manager reads the schema from the basis and refuses it when its `$id` differs."
+    ]
+   ]
+  },
+  "standards/PRODUCT_DEFINITION.md, Bounded-context semantic resolution": {
+   "class": "reference-binding rule text",
+   "disposition": "superseded",
+   "reason": "The section states T-009's new law or its realisation: Reference binding, the Reference check, ids for rows, lists and discriminators, the schema identity, `fixtures` and `what.dependencies`. The meaning changes by design.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name); PRODUCT_DEFINITION, Reference check",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "",
+     "H3:Reference check `check-references --definition <definition> [--json] [--adopted] [<path> ...]` checks the authored pages of one Product against . It reports each breach as `<path>:<line>: <kind>: <text found>: <what the rule asks instead>`, then a summary by kind; `--json` gives the same report as data. It exits 0 when it finds no breach or its report is a measure, 1 when it finds a breach the rule binds, and 2 when the definition cannot be read. It reads files only: it writes nothing, needs no store and resolves no `stdo:` URI (P5, P3). The command learns what to read from the Product Definition and from properties of the files, and keeps no list of waived files (P6, P3): - the authored surfaces are the definition's goals, WHAT, HOW (the common entries and each build tenant's design and implementation; a tenant's root is its territory, not a surface), reference-frame bases and agent bootstrap targets, with any URI fragment dropped; a `<path>` narrows the check to the surfaces under it; - a build tenant's `fixtures` locate its check fixtures, the test inputs that hold a breach on purpose, each inside the tenant's root and not the root itself, or the check refuses; the report lists them and does not check them, and a breach in a test input anywhere else counts; - the ticket, comment and sprint roots the definition declares are records and are not read, nor are the directories that discovery prunes, nor a symlink; - a binding place, which is a Product Definition or a package manifest, a release's record, which is the release note the installed-release manifest designates or a changelog, and an evidence record, a file the Product's attribute files mark `stdo-evidence`, such as a recorded assessment or disposition, may hold versions, digests and versioned names; their positional references still count; - a page the Product Definition locates by a field as the binding place of an exact identity the Product depends on, a composition's contract, a reference-frame basis or a third-party dependency's page under `what.dependencies` (with a fragment, only that section), may hold the exact versions, release URIs and digests of what it binds, never the basis's version or digest, and a dependency's page also a two-part version, such as a tool's least version, other than the basis's line; its line names, versioned names and positional references still count; - a generated record (an installed-release manifest, a lock file by its name, or a file the Product's attribute files, `.gitattributes`, mark `linguist-generated`), a page a frame manifest records as generated, the frame generator's marked regions and the bootstrap block in a declared target are not checked; the same block anywhere else, such as the setup template it is generated from, is authored, as are the frame manifest's text fields, whose digest fields are generated; - text kept from a third party, a file named as a licence or notice, is not an authored page. The kinds of breach are a release or version name, a content digest, a version inside a file, index, artifact or identifier name, a section number, a link to a numbered heading's anchor, a heading that carries a number, an ordinal position (a numbered step, row, item, acceptance, law, condition or other part, or an ordinal word that names one) and a line or line range. The check knows an id by its form, a token of letters and digits, such as a requirement's acceptance id, and a UUID as an id, not a digest. It reads a two-part number as a version only where a word places it as one: a leading `v`, a series, a release word, \"or later\" or \"or earlier\", a release it came or went with, or a code name whose words say version, needed or required and whose value it is, both in backticks, such as a constant `GIT_NEEDED`; a bare one is a decimal. It reads a versioned identifier, such as the release profile `stable-v1`, as a schema-fixed id of the rule where a JSON Schema among the Product's authored surfaces fixes it with `const` or `enum` in a subschema, and reports a release version wherever it stands. A third party's version that the Product depends on, such as the version of a tool it runs, is an exact identity like any other: its binding place is a package manifest or the page `what.dependencies` locates, and a copy elsewhere counts. A version, digest or versioned name that \"such as\", \"for example\", \"for instance\" or \"e.g.\" introduces is an example of a form and binds nothing; the check reports it only where it equals the basis or a value a binding place holds, which makes it a copy. Positional references count wherever they stand. A test input that holds a breach on purpose, such as a simulated tool's output, is a check fixture (P3, P6). The check reads the basis from `constitution.stdo.basis`. For a Product governed on a basis earlier than the first release that carries the rule, the report is a measure until that Product's adoption work item closes: it lists every breach, states that it is a measure, in its text and as `standing` in its data, and exits 0 for those breaches. `--adopted` states that the adoption work item has closed, and the report is then a predicate that fails on a breach (P5, P6)."
+    ]
+   ]
+  },
+  "standards/PRODUCT_DEFINITION.md, Collective reference-frame basis": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "its",
+     ""
+    ]
+   ]
+  },
+  "standards/PRODUCT_DEFINITION.md, WHAT, HOW and work carriers": {
+   "class": "reference-binding rule text",
+   "disposition": "superseded",
+   "reason": "The section states T-009's new law or its realisation: Reference binding, the Reference check, ids for rows, lists and discriminators, the schema identity, `fixtures` and `what.dependencies`. The meaning changes by design.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name); PRODUCT_DEFINITION, Reference check",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "",
+     "its"
+    ],
+    [
+     "1;",
+     "Realisations of one WHAT;"
+    ],
+    [
+     "",
+     "optional `what.dependencies` locates the pages, or sections by fragment, that bind the exact versions of the third-party tools and libraries the Product depends on ( ). The"
+    ],
+    [
+     "surfaces;",
+     "surfaces, and may locate its check fixtures ( );"
+    ]
+   ]
+  },
+  "standards/PROFILES.md, PROFILES": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "to",
+     ", , , and"
+    ]
+   ]
+  },
+  "standards/PROFILES.md, Graph execution": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": []
+  },
+  "standards/PROFILES.md, Software design": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "to",
+     ", and"
+    ]
+   ]
+  },
+  "standards/REFERENCE_FRAME.md, Foundation to law": {
+   "class": "position to name or id",
+   "disposition": "conserved",
+   "reason": "A position (step, item, row, condition, column or an ordinal word) is now cited by the id rows.py or lists.py assigned (LISTS*.json, ROWS.json and their applied records) or by the element's name; the cited elements and their text are unchanged.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite an element by its id or name; IDENTITY, Stability",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "the third column;",
+     "its column \"Rule in this member that states it\";"
+    ],
+    [
+     "claim 1; item 1",
+     ", CC-1; , V-1"
+    ],
+    [
+     "question 1; item 2",
+     "DO-1; , V-2"
+    ],
+    [
+     "step 3,",
+     ", Fit,"
+    ],
+    [
+     "item 10",
+     ", V-10"
+    ],
+    [
+     "step 1,",
+     ", Closure,"
+    ],
+    [
+     "step 2",
+     ", Projection,"
+    ],
+    [
+     "Acquisition,",
+     ","
+    ],
+    [
+     "",
+     "Projection,"
+    ],
+    [
+     "item 7",
+     ", V-7"
+    ],
+    [
+     "claim 8; item 6",
+     ", CC-8; , V-6"
+    ],
+    [
+     "item 7",
+     ", V-7"
+    ],
+    [
+     "item 3",
+     ", V-3"
+    ],
+    [
+     "items 4",
+     ", V-4"
+    ],
+    [
+     "5",
+     "V-5"
+    ],
+    [
+     "item 11",
+     ", V-11"
+    ],
+    [
+     "step 3,",
+     ", Fit,"
+    ],
+    [
+     "item 10",
+     ", V-10"
+    ],
+    [
+     "",
+     ", Fit"
+    ],
+    [
+     "step 3,",
+     ", Fit,"
+    ],
+    [
+     "item 13",
+     ", V-13"
+    ],
+    [
+     "item 14",
+     ", V-14"
+    ],
+    [
+     "claim 4",
+     ", CC-4"
+    ],
+    [
+     "claim 7; item 9",
+     ", CC-7; , V-9"
+    ],
+    [
+     "claim 10; item 12",
+     ", CC-10; , V-12"
+    ],
+    [
+     "step 4",
+     ", Declared inputs,"
+    ],
+    [
+     "Acquisition,",
+     ","
+    ],
+    [
+     "Acquisition;",
+     ";"
+    ],
+    [
+     "Claim 9",
+     "CC-9"
+    ],
+    [
+     "item 8",
+     "V-8"
+    ],
+    [
+     "item 8,",
+     "V-8,"
+    ],
+    [
+     "question 1",
+     "DO-1"
+    ],
+    [
+     "26.",
+     "J26."
+    ],
+    [
+     "26;",
+     "J26;"
+    ],
+    [
+     "21",
+     "J21"
+    ],
+    [
+     "24.",
+     "J24."
+    ],
+    [
+     "36.",
+     "J36."
+    ],
+    [
+     "37",
+     "J37"
+    ],
+    [
+     "50.",
+     "J50."
+    ],
+    [
+     "25.",
+     "J25."
+    ],
+    [
+     "29.",
+     "J29."
+    ],
+    [
+     "item 6.",
+     "which applies OC-6."
+    ],
+    [
+     "37.",
+     "J37."
+    ],
+    [
+     "50.",
+     "J50."
+    ]
+   ]
+  },
+  "standards/REFERENCE_FRAME.md, RF-014 Capability fit": {
+   "class": "position to name or id",
+   "disposition": "conserved",
+   "reason": "A position (step, item, row, condition, column or an ordinal word) is now cited by the id rows.py or lists.py assigned (LISTS*.json, ROWS.json and their applied records) or by the element's name; the cited elements and their text are unchanged.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite an element by its id or name; IDENTITY, Stability",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "step 3,",
+     ", its Fit step,"
+    ]
+   ]
+  },
+  "standards/REFERENCE_FRAME.md, Method functions": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": []
+  },
+  "standards/REFERENCE_FRAME.md, Coverage ledger": {
+   "class": "position to name or id",
+   "disposition": "conserved",
+   "reason": "A position (step, item, row, condition, column or an ordinal word) is now cited by the id rows.py or lists.py assigned (LISTS*.json, ROWS.json and their applied records) or by the element's name; the cited elements and their text are unchanged.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite an element by its id or name; IDENTITY, Stability",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "(Operational full coverage, item 7)",
+     "( , OC-7)"
+    ],
+    [
+     "(Operational full coverage, item 6)",
+     "( , OC-6)"
+    ]
+   ]
+  },
+  "standards/REFERENCE_FRAME.md, Diagnostic order": {
+   "class": "position to name or id",
+   "disposition": "conserved",
+   "reason": "A position (step, item, row, condition, column or an ordinal word) is now cited by the id rows.py or lists.py assigned (LISTS*.json, ROWS.json and their applied records) or by the element's name; the cited elements and their text are unchanged.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite an element by its id or name; IDENTITY, Stability",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "Question 1",
+     "DO-1"
+    ],
+    [
+     "question 1",
+     "DO-1"
+    ]
+   ]
+  },
+  "standards/REFERENCE_FRAME.md, Revision actions": {
+   "class": "position to name or id",
+   "disposition": "conserved",
+   "reason": "A position (step, item, row, condition, column or an ordinal word) is now cited by the id rows.py or lists.py assigned (LISTS*.json, ROWS.json and their applied records) or by the element's name; the cited elements and their text are unchanged.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite an element by its id or name; IDENTITY, Stability",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "question 1),",
+     ", DO-1),"
+    ]
+   ]
+  },
+  "standards/RELEASE.md, RELEASE": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "",
+     ":"
+    ],
+    [
+     "claims, acceptance),",
+     ", ),"
+    ]
+   ]
+  },
+  "standards/RELEASE.md, Foundation to law: release and successor conservation": {
+   "class": "position to name or id",
+   "disposition": "conserved",
+   "reason": "A position (step, item, row, condition, column or an ordinal word) is now cited by the id rows.py or lists.py assigned (LISTS*.json, ROWS.json and their applied records) or by the element's name; the cited elements and their text are unchanged.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite an element by its id or name; IDENTITY, Stability",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "to",
+     "every section of this member except ,"
+    ],
+    [
+     "step 1,",
+     "IP-1,"
+    ],
+    [
+     "steps 6",
+     "IP-6"
+    ],
+    [
+     "7,",
+     "IP-7,"
+    ],
+    [
+     "to",
+     ", , , , , and"
+    ],
+    [
+     "7, 8",
+     "J7, J8"
+    ],
+    [
+     "49;",
+     "J49;"
+    ]
+   ]
+  },
+  "standards/RELEASE.md, Naming": {
+   "class": "exact value to its binding place",
+   "disposition": "conserved",
+   "reason": "An exact version, digest or versioned name is replaced by the binding place that holds it or by a name without the version; what is bound is unchanged. In a template the placeholder now asks for the binding, not a copied value.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): the basis is bound once; exact values only in binding places",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "`rc/example/3.0.0`;",
+     "`rc/example/<version>`;"
+    ],
+    [
+     "`example/v3.0.0-rc.1`;",
+     "`example/v<version>-rc.1`;"
+    ],
+    [
+     "`example/v3.0.0-rc.2`;",
+     "`example/v<version>-rc.2`;"
+    ],
+    [
+     "`release/example/3.0.0`;",
+     "`release/example/<version>`;"
+    ],
+    [
+     "`example/v3.0.0`.",
+     "`example/v<version>`."
+    ],
+    [
+     "`example/v3.0.2`,",
+     "`example/v<major>.<minor>.<patch>`,"
+    ]
+   ]
+  },
+  "standards/RELEASE.md, Deterministic-kind migration": {
+   "class": "position to name or id",
+   "disposition": "conserved",
+   "reason": "A position (step, item, row, condition, column or an ordinal word) is now cited by the id rows.py or lists.py assigned (LISTS*.json, ROWS.json and their applied records) or by the element's name; the cited elements and their text are unchanged.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite an element by its id or name; IDENTITY, Stability",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "",
+     "Id |"
+    ],
+    [
+     "|---|---|",
+     "|---|---|---| | DM-1"
+    ],
+    [
+     "",
+     "| DM-2"
+    ],
+    [
+     "",
+     "DM-3 |"
+    ],
+    [
+     "the second",
+     "DM-2"
+    ],
+    [
+     "third row,",
+     "DM-3,"
+    ],
+    [
+     "the second row",
+     "DM-2"
+    ],
+    [
+     "the third",
+     "DM-3"
+    ],
+    [
+     "",
+     "the authority boundary of"
+    ]
+   ]
+  },
+  "standards/SPEC_METHOD.md, SPEC_METHOD": {
+   "class": "reference-binding rule text",
+   "disposition": "superseded",
+   "reason": "The section states T-009's new law or its realisation: Reference binding, the Reference check, ids for rows, lists and discriminators, the schema identity, `fixtures` and `what.dependencies`. The meaning changes by design.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name); PRODUCT_DEFINITION, Reference check",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "",
+     "reference binding,"
+    ]
+   ]
+  },
+  "standards/SPEC_METHOD.md, Foundation to law: chain, outcome and build-tenant binding": {
+   "class": "reference-binding rule text",
+   "disposition": "superseded",
+   "reason": "The section states T-009's new law or its realisation: Reference binding, the Reference check, ids for rows, lists and discriminators, the schema identity, `fixtures` and `what.dependencies`. The meaning changes by design.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name); PRODUCT_DEFINITION, Reference check",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "items 6 to 8;",
+     ", SL-6, SL-7 and SL-8;"
+    ],
+    [
+     "items 1 to 5;",
+     ", SL-1, SL-2, SL-3, SL-4 and SL-5;"
+    ],
+    [
+     "",
+     "P0 recovered; P4b derived;"
+    ],
+    [
+     "",
+     "By P3 one identity has one binding, so an authored page depends on a stable name and refers to the release it stands on as the basis, and an element's id is never renumbered or reused. By P0 and P4b a value that can be re-acquired from its binding is not copied, since every copy must be repaired when the binding changes, so exact values live in generated records and evidence, and a repetition a reader needs is generated."
+    ],
+    [
+     "item 9",
+     ", SL-9;"
+    ],
+    [
+     "",
+     "; the Product Definition's `constitution.stdo.basis` as the one binding place of the basis, and the adoption clause: choices of this member"
+    ],
+    [
+     "",
+     "2,"
+    ],
+    [
+     "items 11",
+     ", SL-11"
+    ],
+    [
+     "13",
+     "SL-13"
+    ],
+    [
+     "item 10",
+     ", SL-10"
+    ],
+    [
+     "to",
+     ", ,"
+    ],
+    [
+     "rules 1, 2, 4",
+     "Realisations of one WHAT, Selection, Conformance evidence"
+    ],
+    [
+     "6,",
+     "Representation,"
+    ],
+    [
+     "rules 3",
+     "Material content"
+    ],
+    [
+     "5,",
+     "Reuse,"
+    ],
+    [
+     "rule 7",
+     "Three accounts"
+    ],
+    [
+     "to",
+     ", , , ,"
+    ],
+    [
+     "to",
+     ""
+    ],
+    [
+     "48,",
+     "J48,"
+    ],
+    [
+     "rule 1,",
+     "Realisations of one WHAT,"
+    ],
+    [
+     "rule 1",
+     "Realisations of one WHAT"
+    ],
+    [
+     "its",
+     ""
+    ],
+    [
+     "immutability and",
+     "immutability,"
+    ],
+    [
+     "boundary:",
+     "boundary and reference binding:"
+    ],
+    [
+     "tense and",
+     "tense,"
+    ],
+    [
+     "live;",
+     "live and sends a page's references to Reference binding;"
+    ],
+    [
+     "mutation.",
+     "mutation; , where bootstrapping a project writes every surface under Reference binding."
+    ],
+    [
+     "question 32,",
+     "DQ-32,"
+    ],
+    [
+     "42 to 45.",
+     "J42, J43, J44 and J45."
+    ],
+    [
+     "44.",
+     "J44."
+    ]
+   ]
+  },
+  "standards/SPEC_METHOD.md, Constitutional chain": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "FOUNDATIONS",
+     ""
+    ]
+   ]
+  },
+  "standards/SPEC_METHOD.md, Reconstruction litmus": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     ";",
+     ", Layered sufficiency;"
+    ]
+   ]
+  },
+  "standards/SPEC_METHOD.md, Specification surface rule": {
+   "class": "reference-binding rule text",
+   "disposition": "superseded",
+   "reason": "The section states T-009's new law or its realisation: Reference binding, the Reference check, ids for rows, lists and discriminators, the schema identity, `fixtures` and `what.dependencies`. The meaning changes by design.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name); PRODUCT_DEFINITION, Reference check",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     ").",
+     "); states where a Product that keeps it places each."
+    ]
+   ]
+  },
+  "standards/SPEC_METHOD.md, Realisation shape": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "(FOUNDATIONS",
+     "( ,"
+    ]
+   ]
+  },
+  "standards/SPEC_METHOD.md, Outcome conservation": {
+   "class": "reference-binding rule text",
+   "disposition": "superseded",
+   "reason": "The section states T-009's new law or its realisation: Reference binding, the Reference check, ids for rows, lists and discriminators, the schema identity, `fixtures` and `what.dependencies`. The meaning changes by design.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name); PRODUCT_DEFINITION, Reference check",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "",
+     "H3:Reference binding An authored page is a page that a person or agent writes and keeps by hand on a surface the Product Definition binds as goals, WHAT, HOW or a reference-frame basis, in an agent instruction file it names as a bootstrap target, outside the generated bootstrap block, or in the record of a release the Product publishes. Tickets, sprints, comments, evidence records and records a tool generates are records, not authored pages, and text kept verbatim from a third party, such as a licence, is not an authored page (P6, P3). A page depends on a stable name, never on a release version, a content digest or a position. It cites a member or page by its name, a section by its heading, and a requirement, decision, scenario or other element by its id. An id is one token assigned to one element, such as a requirement or decision id; a part cited by its number in a list or table, such as a step or row number, is an ordinal position. A protocol or scheme identifier that a schema fixes, as a field's only value or one of its closed set of values, is an id, and the schema is its binding place. It cites nothing by section number, ordinal position or line range, and a heading names its section without a number; a reader computes a position when it reads (P3, P0). The release a Product stands on is bound once, at the Product Definition's `constitution.stdo.basis`. Every other authored page refers to it as the basis and names neither its version nor its digest. Each other exact identity the Product depends on, such as a dependency or a composed Product, has one binding place that the Product Definition holds or locates, such as a package manifest's version field. Where a rule or a template asks a page for an exact identity, the page names the binding that holds it, and the reference is exact because the binding is (P3, P4b). Exact values, such as digests, resolved versions, commit identities and line ranges, appear only in a binding place, in records a tool generates, in evidence, and in a release's record for the releases it relates. Evidence binds exactly and names the subject and basis it rests on. The other rules of this section hold in those places too (P6, P4b). A cited element keeps its id or heading while it is live. An id is never renumbered or reused for another element: a new element is appended or takes a new id, and a withdrawn one leaves its id retired, under (P3). A file, index, artifact or identifier names its purpose. A version or digest that would identify it lives in its binding place or in a generated record (P3, P1). Where a reader needs an identity repeated, a tool writes the repetition from the binding place, marks it as generated and rewrites it when the binding changes; no one edits it by hand. A marker-bounded agent bootstrap block that the toolchain manager installs and refreshes is such a repetition, as is a generated manifest of section digests (P4b, P3). The toolchain manager's reports each breach of this rule in a Product's authored pages (P5). For a Product that keeps this rule, it refines the version-label clause of the : the selector binding is the Product Definition, and an immutable release fact is stated in a release or evidence record (P3). Adoption. A Product that enters on a basis carrying this rule keeps it from its first page. A Product governed on an earlier basis adopts it by its own admitted work item; until that item closes, this rule is not a predicate over that Product's existing pages (P6, P2). Purpose and material relation: a copied identity is a second binding of one fact. Each change of release, file or order then breaks every copy, and repairing the copies spends an actor's finite context on no change of meaning; one binding place and stable names confine a change to the binding and the records generated from it (P0, P2, P3)."
+    ],
+    [
+     "in the last paragraph",
+     ""
+    ],
+    [
+     "section.",
+     "section's paragraph on regressions and unresolved gaps."
+    ]
+   ]
+  },
+  "standards/SPEC_METHOD.md, Foundation to law: change management and ambiguity": {
+   "class": "position to name or id",
+   "disposition": "conserved",
+   "reason": "A position (step, item, row, condition, column or an ordinal word) is now cited by the id rows.py or lists.py assigned (LISTS*.json, ROWS.json and their applied records) or by the element's name; the cited elements and their text are unchanged.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite an element by its id or name; IDENTITY, Stability",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "last paragraphs",
+     "paragraph on unknown treatment"
+    ],
+    [
+     "item 12",
+     ", SL-12"
+    ],
+    [
+     "item 11,",
+     "SL-11,"
+    ],
+    [
+     "41.",
+     "J41."
+    ],
+    [
+     "rule 2,",
+     "Selection,"
+    ]
+   ]
+  },
+  "standards/SPEC_METHOD.md, Universal intake triage": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "",
+     "Feedback and diagnosis,"
+    ]
+   ]
+  },
+  "standards/SPEC_METHOD.md, Sprint execution boundary": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": []
+  },
+  "standards/SPEC_METHOD.md, Procedures": {
+   "class": "reference-binding rule text",
+   "disposition": "superseded",
+   "reason": "The section states T-009's new law or its realisation: Reference binding, the Reference check, ids for rows, lists and discriminators, the schema identity, `fixtures` and `what.dependencies`. The meaning changes by design.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name); PRODUCT_DEFINITION, Reference check",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "",
+     "write every surface under ;"
+    ]
+   ]
+  },
+  "standards/SPEC_METHOD.md, Lineage and release": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "",
+     ", , , , , and"
+    ]
+   ]
+  },
+  "standards/SPEC_METHOD.md, Bounded execution in this method": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": []
+  },
+  "standards/SPEC_METHOD.md, Evidence of claims": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "to",
+     ", , , , and"
+    ]
+   ]
+  },
+  "standards/SPEC_METHOD.md, Build-tenant binding": {
+   "class": "position to name or id",
+   "disposition": "conserved",
+   "reason": "A position (step, item, row, condition, column or an ordinal word) is now cited by the id rows.py or lists.py assigned (LISTS*.json, ROWS.json and their applied records) or by the element's name; the cited elements and their text are unchanged.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite an element by its id or name; IDENTITY, Stability",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "Rule 2",
+     "the Selection rule"
+    ],
+    [
+     "",
+     "the Fit"
+    ],
+    [
+     "3",
+     "of"
+    ],
+    [
+     "",
+     "the Conformance evidence"
+    ],
+    [
+     "4",
+     ""
+    ],
+    [
+     "(rule 1). Rule 4",
+     "(Realisations of one WHAT). The Conformance evidence rule"
+    ]
+   ]
+  },
+  "standards/TICKETS.md, Upward propagation check": {
+   "class": "position to name or id",
+   "disposition": "conserved",
+   "reason": "A position (step, item, row, condition, column or an ordinal word) is now cited by the id rows.py or lists.py assigned (LISTS*.json, ROWS.json and their applied records) or by the element's name; the cited elements and their text are unchanged.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite an element by its id or name; IDENTITY, Stability",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "",
+     "the Rule-determined treatment"
+    ],
+    [
+     "4",
+     ""
+    ]
+   ]
+  },
+  "standards/TICKETS.md, Status": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "",
+     "Sprint rules"
+    ],
+    [
+     "",
+     "Implementation migration"
+    ],
+    [
+     "",
+     "Sprint rules"
+    ]
+   ]
+  },
+  "standards/TICKETS.md, Foundation to law: work carriers": {
+   "class": "position to name or id",
+   "disposition": "conserved",
+   "reason": "A position (step, item, row, condition, column or an ordinal word) is now cited by the id rows.py or lists.py assigned (LISTS*.json, ROWS.json and their applied records) or by the element's name; the cited elements and their text are unchanged.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite an element by its id or name; IDENTITY, Stability",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "Acquisition",
+     ""
+    ],
+    [
+     "to ,",
+     "every section of this member,"
+    ],
+    [
+     "41,",
+     "J41,"
+    ],
+    [
+     "48,",
+     "J48,"
+    ],
+    [
+     "",
+     ","
+    ],
+    [
+     "Acquisition,",
+     ","
+    ],
+    [
+     "/",
+     "and"
+    ]
+   ]
+  },
+  "standards/TICKETS.md, Execution contract admission": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "(ACTIVATION",
+     "("
+    ]
+   ]
+  },
+  "standards/TICKETS.md, Declaration and checklist": {
+   "class": "position to name or id",
+   "disposition": "conserved",
+   "reason": "A position (step, item, row, condition, column or an ordinal word) is now cited by the id rows.py or lists.py assigned (LISTS*.json, ROWS.json and their applied records) or by the element's name; the cited elements and their text are unchanged.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite an element by its id or name; IDENTITY, Stability",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "second",
+     ""
+    ],
+    [
+     "",
+     "on excluded or disjoint scopes"
+    ]
+   ]
+  },
+  "standards/TICKETS.md, Closure of a migration ticket": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     ", Milestones).",
+     ")."
+    ]
+   ]
+  },
+  "standards/TICKETS.md, Test case authority": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "( )",
+     "(Ticket rules)"
+    ]
+   ]
+  },
+  "standards/TRAVERSAL_OCCURRENCE.md, Foundation to law": {
+   "class": "position to name or id",
+   "disposition": "conserved",
+   "reason": "A position (step, item, row, condition, column or an ordinal word) is now cited by the id rows.py or lists.py assigned (LISTS*.json, ROWS.json and their applied records) or by the element's name; the cited elements and their text are unchanged.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite an element by its id or name; IDENTITY, Stability",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "items 1, 2, 9",
+     "CO-1, CO-2, CO-9"
+    ],
+    [
+     "21.",
+     "CO-21."
+    ],
+    [
+     "items 3, 14",
+     "CO-3, CO-14"
+    ],
+    [
+     "15,",
+     "CO-15,"
+    ],
+    [
+     "item 18",
+     "CO-18"
+    ],
+    [
+     "item 13;",
+     "CO-13;"
+    ],
+    [
+     "items 10, 11",
+     "CO-10, CO-11"
+    ],
+    [
+     "16.",
+     "CO-16."
+    ],
+    [
+     "items 4, 5",
+     "CO-4, CO-5"
+    ],
+    [
+     "6.",
+     "CO-6."
+    ],
+    [
+     "items 3, 7, 8",
+     "CO-3, CO-7, CO-8"
+    ],
+    [
+     "19.",
+     "CO-19."
+    ],
+    [
+     "items 9, 17",
+     "CO-9, CO-17"
+    ],
+    [
+     "18.",
+     "CO-18."
+    ],
+    [
+     "item 12;",
+     "CO-12;"
+    ],
+    [
+     "item 20,",
+     "CO-20,"
+    ]
+   ]
+  },
+  "standards/TRAVERSAL_OCCURRENCE.md, Mutable-subject effect relation": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "",
+     "the recovery contract of"
+    ]
+   ]
+  },
+  "standards/UX.md, UX": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "FOUNDATIONS",
+     ""
+    ]
+   ]
+  },
+  "standards/UX.md, Authority": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": []
+  },
+  "standards/UX.md, Foundation to law": {
+   "class": "position to name or id",
+   "disposition": "conserved",
+   "reason": "A position (step, item, row, condition, column or an ordinal word) is now cited by the id rows.py or lists.py assigned (LISTS*.json, ROWS.json and their applied records) or by the element's name; the cited elements and their text are unchanged.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite an element by its id or name; IDENTITY, Stability",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "step 7)",
+     "UA-7)"
+    ],
+    [
+     "to",
+     ", , , , , and"
+    ],
+    [
+     "to",
+     ", , , and"
+    ],
+    [
+     "step 5;",
+     "UA-5;"
+    ],
+    [
+     "patterns 7",
+     "FP-7"
+    ],
+    [
+     "13;",
+     "FP-13;"
+    ],
+    [
+     "questions 3",
+     "RQ-3"
+    ],
+    [
+     "4;",
+     "RQ-4;"
+    ],
+    [
+     "to",
+     ", , , and"
+    ],
+    [
+     "to",
+     ", , , , , and"
+    ],
+    [
+     "steps 4",
+     "UA-4"
+    ],
+    [
+     "9;",
+     "UA-9;"
+    ],
+    [
+     "patterns 1, 2, 8",
+     "FP-1, FP-2, FP-8"
+    ],
+    [
+     "10;",
+     "FP-10;"
+    ],
+    [
+     "questions 1, 2, 6, 10",
+     "RQ-1, RQ-2, RQ-6, RQ-10"
+    ],
+    [
+     "11;",
+     "RQ-11;"
+    ],
+    [
+     "steps 6",
+     "UA-6"
+    ],
+    [
+     "9;",
+     "UA-9;"
+    ],
+    [
+     "patterns 3, 5",
+     "FP-3, FP-5"
+    ],
+    [
+     "11;",
+     "FP-11;"
+    ],
+    [
+     "questions 5",
+     "RQ-5"
+    ],
+    [
+     "10;",
+     "RQ-10;"
+    ],
+    [
+     "step 7;",
+     "UA-7;"
+    ],
+    [
+     "patterns 4",
+     "FP-4"
+    ],
+    [
+     "12;",
+     "FP-12;"
+    ],
+    [
+     "questions 7",
+     "RQ-7"
+    ],
+    [
+     "12;",
+     "RQ-12;"
+    ],
+    [
+     "patterns 6",
+     "FP-6"
+    ],
+    [
+     "14;",
+     "FP-14;"
+    ],
+    [
+     "questions 8",
+     "RQ-8"
+    ],
+    [
+     "9;",
+     "RQ-9;"
+    ],
+    [
+     "step 8;",
+     "UA-8;"
+    ],
+    [
+     "pattern 9;",
+     "FP-9;"
+    ],
+    [
+     "question 10;",
+     "RQ-10;"
+    ],
+    [
+     "step 2;",
+     "UA-2;"
+    ],
+    [
+     "question 11;",
+     "RQ-11;"
+    ],
+    [
+     "pattern 16;",
+     "FP-16;"
+    ],
+    [
+     "patterns 15",
+     "FP-15"
+    ],
+    [
+     "17;",
+     "FP-17;"
+    ],
+    [
+     "questions 10",
+     "RQ-10"
+    ],
+    [
+     "14;",
+     "RQ-14;"
+    ]
+   ]
+  },
+  "standards/UX.md, Relationship to other members": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": []
+  },
+  "standards/UX.md, Process model without stack mandate": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "to",
+     ", , , and"
+    ],
+    [
+     "to",
+     ", , , and"
+    ]
+   ]
+  },
+  "standards/UX.md, Realisation discretion": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "to",
+     ", , , , , and"
+    ]
+   ]
+  },
+  "standards/UX.md, Effect membrane": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "",
+     "the recovery contract of"
+    ]
+   ]
+  },
+  "standards/UX.md, Continuation and replay": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "(PROFILES",
+     "("
+    ]
+   ]
+  },
+  "standards/UX.md, Review questions": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": []
+  },
+  "standards/UX.md, Results of this profile": {
+   "class": "position to name or id",
+   "disposition": "conserved",
+   "reason": "A position (step, item, row, condition, column or an ordinal word) is now cited by the id rows.py or lists.py assigned (LISTS*.json, ROWS.json and their applied records) or by the element's name; the cited elements and their text are unchanged.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite an element by its id or name; IDENTITY, Stability",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "to",
+     ", , , , , and"
+    ],
+    [
+     "first part",
+     "test over those sections with no failure pattern"
+    ],
+    [
+     "to",
+     ", , , and"
+    ],
+    [
+     "last part,",
+     "review-question condition,"
+    ],
+    [
+     "to",
+     ", , , , , and"
+    ],
+    [
+     "pattern 13);",
+     ", FP-13);"
+    ],
+    [
+     "first",
+     "its `out_of_frame`"
+    ]
+   ]
+  },
+  "standards/WORLD_MODEL.md, WORLD_MODEL": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "FOUNDATIONS Object",
+     ", Object,"
+    ],
+    [
+     "FOUNDATIONS",
+     ""
+    ]
+   ]
+  },
+  "standards/WORLD_MODEL.md, Foundation to law": {
+   "class": "position to name or id",
+   "disposition": "conserved",
+   "reason": "A position (step, item, row, condition, column or an ordinal word) is now cited by the id rows.py or lists.py assigned (LISTS*.json, ROWS.json and their applied records) or by the element's name; the cited elements and their text are unchanged.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite an element by its id or name; IDENTITY, Stability",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "stages 11",
+     "Align (optional)"
+    ],
+    [
+     "13;",
+     "Compile (optional);"
+    ],
+    [
+     "stage 1,",
+     "Observe,"
+    ],
+    [
+     "stage 7,",
+     "Materialise,"
+    ],
+    [
+     "stage 8,",
+     "Relate,"
+    ],
+    [
+     "stage 12,",
+     "Project,"
+    ],
+    [
+     "12;",
+     "J12;"
+    ],
+    [
+     "",
+     ","
+    ],
+    [
+     "stage 7,",
+     "Materialise,"
+    ],
+    [
+     "stage 10,",
+     "Compose,"
+    ]
+   ]
+  },
+  "standards/WORLD_MODEL.md, Relation to the design profile": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "DESIGN_MODULE, whose Theoretical framing",
+     ", which"
+    ]
+   ]
+  },
+  "standards/WORLD_MODEL.md, Results of this profile": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "FOUNDATIONS 's",
+     "the"
+    ],
+    [
+     "standing,",
+     "standing of ,"
+    ]
+   ]
+  },
+  "standards/WRITING_GUIDE.md, WRITING_GUIDE": {
+   "class": "reference-binding rule text",
+   "disposition": "superseded",
+   "reason": "The section states T-009's new law or its realisation: Reference binding, the Reference check, ids for rows, lists and discriminators, the schema identity, `fixtures` and `what.dependencies`. The meaning changes by design.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name); PRODUCT_DEFINITION, Reference check",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "layers and",
+     "layers,"
+    ],
+    [
+     "rule)",
+     "rule and reference binding)"
+    ]
+   ]
+  },
+  "standards/WRITING_GUIDE.md, Current-surface writing": {
+   "class": "reference-binding rule text",
+   "disposition": "superseded",
+   "reason": "The section states T-009's new law or its realisation: Reference binding, the Reference check, ids for rows, lists and discriminators, the schema identity, `fixtures` and `what.dependencies`. The meaning changes by design.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name); PRODUCT_DEFINITION, Reference check",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "",
+     "How a page names a release, a digest, a section or a requirement is (P3)."
+    ]
+   ]
+  },
+  "standards/documentation/README.md, Historical material": {
+   "class": "exact value to its binding place",
+   "disposition": "conserved",
+   "reason": "An exact version, digest or versioned name is replaced by the binding place that holds it or by a name without the version; what is bound is unchanged. In a template the placeholder now asks for the binding, not a copied value.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): the basis is bound once; exact values only in binding places",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "[3.0.5-rc.1 release](https://github.com/foolishimp/specification_methodology/releases/tag/specification_methodology%2Fv3.0.5-rc.1)",
+     "historical release that the names"
+    ]
+   ]
+  },
+  "standards/examples/DETERMINISTIC_CONTRACTS.md, Qualified references": {
+   "class": "exact value to its binding place",
+   "disposition": "conserved",
+   "reason": "An exact version, digest or versioned name is replaced by the binding place that holds it or by a name without the version; what is bound is unchanged. In a template the placeholder now asks for the binding, not a copied value.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): the basis is bound once; exact values only in binding places",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "`candidate-v1`",
+     "`candidate`"
+    ]
+   ]
+  },
+  "standards/examples/DETERMINISTIC_CONTRACTS.md, Migration and comparison": {
+   "class": "position to name or id",
+   "disposition": "conserved",
+   "reason": "A position (step, item, row, condition, column or an ordinal word) is now cited by the id rows.py or lists.py assigned (LISTS*.json, ROWS.json and their applied records) or by the element's name; the cited elements and their text are unchanged.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite an element by its id or name; IDENTITY, Stability",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "RELEASE's first row",
+     "DM-1 of"
+    ]
+   ]
+  },
+  "standards/examples/deterministic_contracts.py": {
+   "class": "changed member",
+   "disposition": "conserved",
+   "reason": "The example's identifiers lose their version suffix (`finite-sorted-v1` is `finite-sorted`, `candidate-v1` is `candidate`); the example's behaviour and its test outcomes are unchanged.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): a file, index, artifact or identifier names its purpose",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": null
+  },
+  "standards/schemas/product-definition.schema.json": {
+   "class": "changed member",
+   "disposition": "superseded",
+   "reason": "Two optional fields are added: a build tenant's `fixtures` and `what.dependencies`, each read by the Reference check; every predecessor definition stays valid.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name); PRODUCT_DEFINITION, Reference check",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": null
+  },
+  "standards/templates/PRODUCT_COMPOSITION_CONTRACT_TEMPLATE.md, Identity and capability": {
+   "class": "exact value to its binding place",
+   "disposition": "conserved",
+   "reason": "An exact version, digest or versioned name is replaced by the binding place that holds it or by a name without the version; what is bound is unchanged. In a template the placeholder now asks for the binding, not a copied value.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): the basis is bound once; exact values only in binding places",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "[actual bytes/version",
+     "[the binding that holds it, such as the target definition's basis,"
+    ]
+   ]
+  },
+  "standards/templates/PRODUCT_DEFINITION_TEMPLATE.json": {
+   "class": "changed member",
+   "disposition": "superseded",
+   "reason": "`$schema` is the schema's identity (`urn:stdo:schema:product-definition:3`), which the manager resolves in the basis, instead of a release URI to replace; the template names no release.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name); PRODUCT_DEFINITION, Required definition relations",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": null
+  },
+  "standards/templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md, Project Reference-Frame Basis": {
+   "class": "exact value to its binding place",
+   "disposition": "conserved",
+   "reason": "An exact version, digest or versioned name is replaced by the binding place that holds it or by a name without the version; what is bound is unchanged. In a template the placeholder now asks for the binding, not a copied value.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): the basis is bound once; exact values only in binding places",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "`PRODUCT_DEFINITION.md#7-collective-reference-frame-basis`.",
+     "."
+    ]
+   ]
+  },
+  "standards/templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md, Exact Method And Optional Profile Basis": {
+   "class": "exact value to its binding place",
+   "disposition": "conserved",
+   "reason": "An exact version, digest or versioned name is replaced by the binding place that holds it or by a name without the version; what is bound is unchanged. In a template the placeholder now asks for the binding, not a copied value.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): the basis is bound once; exact values only in binding places",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "`<immutable identity>`",
+     "the basis the Product Definition binds, and the installed release's manifest"
+    ],
+    [
+     "`<exact member identity>`",
+     "its entry in that manifest"
+    ]
+   ]
+  },
+  "standards/templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md, SDLC Default Selection": {
+   "class": "exact value to its binding place",
+   "disposition": "conserved",
+   "reason": "An exact version, digest or versioned name is replaced by the binding place that holds it or by a name without the version; what is bound is unchanged. In a template the placeholder now asks for the binding, not a copied value.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): the basis is bound once; exact values only in binding places",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "`<exact separately",
+     "`<separately"
+    ],
+    [
+     "projection and digest>`;",
+     "projection, by name; its digest in the admitting record>`;"
+    ]
+   ]
+  },
+  "standards/templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md, Work Reference And Continuation": {
+   "class": "exact value to its binding place",
+   "disposition": "conserved",
+   "reason": "An exact version, digest or versioned name is replaced by the binding place that holds it or by a name without the version; what is bound is unchanged. In a template the placeholder now asks for the binding, not a copied value.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): the basis is bound once; exact values only in binding places",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     ">`;",
+     "TICKETS, From carrier to execution>`;"
+    ]
+   ]
+  },
+  "standards/templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md, Current Inputs And Bounded Attention": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "",
+     "( )"
+    ]
+   ]
+  },
+  "standards/templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md, Technical Triage And Promotion Policy": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "Hard stops,",
+     ""
+    ]
+   ]
+  },
+  "standards/templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md, Drift Locks, Invalidation, And Revision": {
+   "class": "exact value to its binding place",
+   "disposition": "conserved",
+   "reason": "An exact version, digest or versioned name is replaced by the binding place that holds it or by a name without the version; what is bound is unchanged. In a template the placeholder now asks for the binding, not a copied value.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): the basis is bound once; exact values only in binding places",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "(`ACTIVATION.md`",
+     "("
+    ]
+   ]
+  },
+  "standards/templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md, Source Re-Entry": {
+   "class": "citation form",
+   "disposition": "conserved",
+   "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link; the cited sections are the same. Where proof.py could not resolve the predecessor citation (a range, a member named earlier in the sentence, a possessive), T-009 step 4 read each one.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     ", Acquisition",
+     ""
+    ]
+   ]
+  },
+  "standards/templates/README.md, Product Definition Overlay": {
+   "class": "reference-binding rule text",
+   "disposition": "superseded",
+   "reason": "The section states T-009's new law or its realisation: Reference binding, the Reference check, ids for rows, lists and discriminators, the schema identity, `fixtures` and `what.dependencies`. The meaning changes by design.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name); PRODUCT_DEFINITION, Reference check",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "differing_words": [
+    [
+     "relative to",
+     ""
+    ],
+    [
+     "same",
+     "schema identity above and names no release: the manager reads the schema from the"
+    ],
+    [
+     "logical",
+     ""
+    ],
+    [
+     "basis",
+     ""
+    ],
+    [
+     "`constitution.stdo.basis`; it",
+     "`constitution.stdo.basis`, so the definition names its release once. It"
+    ],
+    [
+     "the",
+     ""
+    ],
+    [
+     "URI",
+     "URIs"
+    ],
+    [
+     "- `$schema` with the exact immutable release URI selected below;",
+     ""
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,1357 @@
+{
+ "kind": "stdo.t009-step7d-proposals",
+ "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+ "derivation": "step7b/derive_dispositions.py with --proof-before, --proof-after and --list-ids (conserved by rule)",
+ "predecessor": "specification_methodology/v3.1.0-rc.3 export (export-b2e21ad0a)",
+ "successor": "build_tenants/common of release-prep/stdo-3.3 at a31688cb3 (tree 0eeeb9879)",
+ "witness": "the rc.7 cut export (export-cut), for the reread of the claims judged in step 7b",
+ "claims": {
+  "byte-equal members under plugins": {
+   "rc7_disposition": "conserved",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "The members still in the group are byte-equal to the predecessor; the members T-009 changed left the group and are changed sections now, each conserved by rule or a claim of its own.",
+   "differing_words": null
+  },
+  "byte-equal members under standards": {
+   "rc7_disposition": "conserved",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "The members still in the group are byte-equal to the predecessor; the members T-009 changed left the group and are changed sections now, each conserved by rule or a claim of its own.",
+   "differing_words": null
+  },
+  "byte-equal members under standards/templates": {
+   "rc7_disposition": "conserved",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "The members still in the group are byte-equal to the predecessor; the members T-009 changed left the group and are changed sections now, each conserved by rule or a claim of its own.",
+   "differing_words": null
+  },
+  "frame ac-task-a: copied section text": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "Every copied section is still carried by a route or bind (the same count, the same sections not carried); only the manifest's digest moved with T-009 edits.",
+   "differing_words": null
+  },
+  "frame ac-task-a: prior qualification": {
+   "rc7_disposition": "intentionally_removed",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "The successor locus is the Frame index; only the README's digest moved.",
+   "differing_words": null
+  },
+  "frame ac-task-a: task": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "The successor task text and whether it keeps the predecessor sentence as qualification_task are unchanged.",
+   "differing_words": null
+  },
+  "frame acceptance-release: copied section text": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "Every copied section is still carried by a route or bind (the same count, the same sections not carried); only the manifest's digest moved with T-009 edits.",
+   "differing_words": null
+  },
+  "frame acceptance-release: prior qualification": {
+   "rc7_disposition": "intentionally_removed",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "The successor locus is the Frame index; only the README's digest moved.",
+   "differing_words": null
+  },
+  "frame acceptance-release: task": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "The successor task text and whether it keeps the predecessor sentence as qualification_task are unchanged.",
+   "differing_words": null
+  },
+  "frame binding: copied section text": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "Every copied section is still carried by a route or bind (the same count, the same sections not carried); only the manifest's digest moved with T-009 edits.",
+   "differing_words": null
+  },
+  "frame binding: prior qualification": {
+   "rc7_disposition": "intentionally_removed",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "The successor locus is the Frame index; only the README's digest moved.",
+   "differing_words": null
+  },
+  "frame binding: task": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "The successor task text and whether it keeps the predecessor sentence as qualification_task are unchanged.",
+   "differing_words": null
+  },
+  "frame bootstrap: copied section text": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "Every copied section is still carried by a route or bind (the same count, the same sections not carried); only the manifest's digest moved with T-009 edits.",
+   "differing_words": null
+  },
+  "frame bootstrap: prior qualification": {
+   "rc7_disposition": "intentionally_removed",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "The successor locus is the Frame index; only the README's digest moved.",
+   "differing_words": null
+  },
+  "frame bootstrap: task": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "The successor task text and whether it keeps the predecessor sentence as qualification_task are unchanged.",
+   "differing_words": null
+  },
+  "frame configuration: copied section text": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "Every copied section is still carried by a route or bind (the same count, the same sections not carried); only the manifest's digest moved with T-009 edits.",
+   "differing_words": null
+  },
+  "frame configuration: prior qualification": {
+   "rc7_disposition": "intentionally_removed",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "The successor locus is the Frame index; only the README's digest moved.",
+   "differing_words": null
+  },
+  "frame configuration: task": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "The successor task text and whether it keeps the predecessor sentence as qualification_task are unchanged.",
+   "differing_words": null
+  },
+  "frame dm-task-d: copied section text": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "Every copied section is still carried by a route or bind (the same count, the same sections not carried); only the manifest's digest moved with T-009 edits.",
+   "differing_words": null
+  },
+  "frame dm-task-d: prior qualification": {
+   "rc7_disposition": "intentionally_removed",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "The successor locus is the Frame index; only the README's digest moved.",
+   "differing_words": null
+  },
+  "frame dm-task-d: task": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "The successor task text and whether it keeps the predecessor sentence as qualification_task are unchanged.",
+   "differing_words": null
+  },
+  "frame eb-task-d: copied section text": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "Every copied section is still carried by a route or bind (the same count, the same sections not carried); only the manifest's digest moved with T-009 edits.",
+   "differing_words": null
+  },
+  "frame eb-task-d: prior qualification": {
+   "rc7_disposition": "intentionally_removed",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "The successor locus is the Frame index; only the README's digest moved.",
+   "differing_words": null
+  },
+  "frame eb-task-d: task": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "The successor task text and whether it keeps the predecessor sentence as qualification_task are unchanged.",
+   "differing_words": null
+  },
+  "frame member-build-assess: copied section text": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "Every copied section is still carried by a route or bind (the same count, the same sections not carried); only the manifest's digest moved with T-009 edits.",
+   "differing_words": null
+  },
+  "frame member-build-assess: prior qualification": {
+   "rc7_disposition": "intentionally_removed",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "The successor locus is the Frame index; only the README's digest moved.",
+   "differing_words": null
+  },
+  "frame member-build-assess: task": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "The successor task text and whether it keeps the predecessor sentence as qualification_task are unchanged.",
+   "differing_words": null
+  },
+  "frame product-composition: copied section text": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "Every copied section is still carried by a route or bind (the same count, the same sections not carried); only the manifest's digest moved with T-009 edits.",
+   "differing_words": null
+  },
+  "frame product-composition: prior qualification": {
+   "rc7_disposition": "intentionally_removed",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "The successor locus is the Frame index; only the README's digest moved.",
+   "differing_words": null
+  },
+  "frame product-composition: task": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "The successor task text and whether it keeps the predecessor sentence as qualification_task are unchanged.",
+   "differing_words": null
+  },
+  "frame rf-task-a: copied section text": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "Every copied section is still carried by a route or bind (the same count, the same sections not carried); only the manifest's digest moved with T-009 edits.",
+   "differing_words": null
+  },
+  "frame rf-task-a: prior qualification": {
+   "rc7_disposition": "intentionally_removed",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "The successor locus is the Frame index; only the README's digest moved.",
+   "differing_words": null
+  },
+  "frame rf-task-a: task": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "The successor task text and whether it keeps the predecessor sentence as qualification_task are unchanged.",
+   "differing_words": null
+  },
+  "frame rf-task-b: copied section text": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "Every copied section is still carried by a route or bind (the same count, the same sections not carried); only the manifest's digest moved with T-009 edits.",
+   "differing_words": null
+  },
+  "frame rf-task-b: prior qualification": {
+   "rc7_disposition": "intentionally_removed",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "The successor locus is the Frame index; only the README's digest moved.",
+   "differing_words": null
+  },
+  "frame rf-task-b: task": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "The successor task text and whether it keeps the predecessor sentence as qualification_task are unchanged.",
+   "differing_words": null
+  },
+  "frame stale-summary: copied section text": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "Every copied section is still carried by a route or bind (the same count, the same sections not carried); only the manifest's digest moved with T-009 edits.",
+   "differing_words": null
+  },
+  "frame stale-summary: prior qualification": {
+   "rc7_disposition": "intentionally_removed",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "The successor locus is the Frame index; only the README's digest moved.",
+   "differing_words": null
+  },
+  "frame stale-summary: task": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "The successor task text and whether it keeps the predecessor sentence as qualification_task are unchanged.",
+   "differing_words": null
+  },
+  "frame traversal-task-f: copied section text": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "Every copied section is still carried by a route or bind (the same count, the same sections not carried); only the manifest's digest moved with T-009 edits.",
+   "differing_words": null
+  },
+  "frame traversal-task-f: prior qualification": {
+   "rc7_disposition": "intentionally_removed",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "The successor locus is the Frame index; only the README's digest moved.",
+   "differing_words": null
+  },
+  "frame traversal-task-f: task": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "The successor task text and whether it keeps the predecessor sentence as qualification_task are unchanged.",
+   "differing_words": null
+  },
+  "plugins/spec/references/COORDINATED_HANDOFF.md, Compact Source Acquisition": {
+   "rc7_disposition": "conserved",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "The words that differ are citations by name, ids for positions, or the section range the hunks touch; the rc.7 comparison still describes the text.",
+   "differing_words": [
+    [
+     "'11. The",
+     "'The"
+    ],
+    [
+     "`EXECUTIVE_BASELINE` ⟦?§12⟧'s",
+     "the"
+    ],
+    [
+     "",
+     "of `EXECUTIVE_BASELINE`, Complete engagement transition,"
+    ]
+   ]
+  },
+  "plugins/spec/references/COORDINATED_HANDOFF.md, Review Flow From The Selected Basis": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "The rc.7 and current successor sections are equal once citations are masked by target, heading numbers dropped and added ids undone; the rc.7 comparison still describes the text.",
+   "differing_words": []
+  },
+  "plugins/spec/references/GETTING_STARTED.md, Existing STDO-Governed Project": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "The words that differ are citations by name, ids for positions, or the section range the hunks touch; the rc.7 comparison still describes the text.",
+   "differing_words": [
+    [
+     "",
+     "the verification step of"
+    ],
+    [
+     "Selection⟧, step 5,",
+     "Selection⟧"
+    ],
+    [
+     "item 7",
+     "the exact owning standard"
+    ]
+   ]
+  },
+  "plugins/spec/references/GETTING_STARTED.md, Install Current Host Bindings": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "restate",
+   "reason": "The successor text changed in meaning-bearing words under T-009; the rc.7 disposition stands.",
+   "restatement": "The historical host binding is named as the release note names it, not by its version.",
+   "differing_words": [
+    [
+     "3.0.5-rc.1",
+     "historical"
+    ],
+    [
+     "",
+     "that the release note names"
+    ]
+   ]
+  },
+  "plugins/spec/references/GETTING_STARTED.md, New Project": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "restate",
+   "reason": "The successor text changed in meaning-bearing words under T-009; the rc.7 disposition stands.",
+   "restatement": "The recipe takes STDO_VERSION from the release note's title and derives every name from it; no cut is copied.",
+   "differing_words": [
+    [
+     "3.3.0-rc.7",
+     ""
+    ],
+    [
+     "normal",
+     "⟦release/release-note.md|release note⟧ names the"
+    ],
+    [
+     "titled STDO 3.3.0 selects",
+     "and the"
+    ],
+    [
+     "3.3.0-rc.7. Its",
+     "it selects. Set `STDO_VERSION` to that cut's version as the note's title writes it, `<version>-rc.<n>` or `<version>`; the recipe derives every name from it. The"
+    ],
+    [
+     "use",
+     "carry"
+    ],
+    [
+     "suffix;",
+     "version, and"
+    ],
+    [
+     "uses",
+     "spells an RC in"
+    ],
+    [
+     "spelling 3.3.0rc7.",
+     "form, `<version>rc<n>`."
+    ],
+    [
+     "STDO_CUT='v3.3.0-rc.7' STDO_ASSETS='https://github.com/foolishimp/specification_methodology/releases/download/specification_methodology%2Fv3.3.0-rc.7' STDO_MANAGER_ENV=\"$HOME/.local/share/stdo-toolchain-3.3.0-rc.7\" STDO_STORE_ROOT=\"$HOME/.local/share/stdo-store-3.3.0-rc.7\" STDO_PRODUCTS_ROOT=\"$HOME/.local/share/stdo-products-3.3.0-rc.7\"",
+     ": \"${STDO_VERSION:?set STDO_VERSION to the cut version that the release note names}\" STDO_CUT=\"v$STDO_VERSION\" STDO_WHEEL_VERSION=\"$(printf '%s\\n' \"$STDO_VERSION\" | sed 's/-rc\\./rc/')\" STDO_ASSETS=\"https://github.com/foolishimp/specification_methodology/releases/download/specification_methodology%2F$STDO_CUT\" STDO_MANAGER_ENV=\"$HOME/.local/share/stdo-toolchain-$STDO_VERSION\" STDO_STORE_ROOT=\"$HOME/.local/share/stdo-store-$STDO_VERSION\" STDO_PRODUCTS_ROOT=\"$HOME/.local/share/stdo-products-$STDO_VERSION\""
+    ],
+    [
+     "'https://api.github.com/repos/foolishimp/specification_methodology/releases/tags/specification_methodology%2Fv3.3.0-rc.7'",
+     "\"https://api.github.com/repos/foolishimp/specification_methodology/releases/tags/specification_methodology%2F$STDO_CUT\" set -- \"stdo_toolchain-$STDO_WHEEL_VERSION-py3-none-any.whl\" \"stdo-$STDO_CUT-manifest.json\" \\ \"stdo-manager-runtime-$STDO_CUT-macos-arm64-cp313.zip\" \"stdo-manager-constraints-$STDO_CUT-python313.txt\" \\ \"stdo-purpose-context-$STDO_CUT.zip\" \"stdo-skills-$STDO_CUT.zip\" \"cohort-release-$STDO_CUT.json\""
+    ],
+    [
+     "stdo_toolchain-3.3.0rc7-py3-none-any.whl stdo-v3.3.0-rc.7-manifest.json stdo-manager-runtime-v3.3.0-rc.7-macos-arm64-cp313.zip stdo-manager-constraints-v3.3.0-rc.7-python313.txt stdo-purpose-context-v3.3.0-rc.7.zip stdo-skills-v3.3.0-rc.7.zip cohort-release-v3.3.0-rc.7.json;",
+     "\"$@\";"
+    ],
+    [
+     "",
+     "\"specification_methodology/$STDO_CUT\" \"$@\""
+    ],
+    [
+     "root",
+     "root, tag, names"
+    ],
+    [
+     "Path(sys.argv[1])",
+     "Path(sys.argv[1]), sys.argv[2], set(sys.argv[3:])"
+    ],
+    [
+     "'specification_methodology/v3.3.0-rc.7'",
+     "tag"
+    ],
+    [
+     "names = {'stdo_toolchain-3.3.0rc7-py3-none-any.whl', 'stdo-v3.3.0-rc.7-manifest.json', 'stdo-manager-runtime-v3.3.0-rc.7-macos-arm64-cp313.zip', 'stdo-manager-constraints-v3.3.0-rc.7-python313.txt', 'stdo-purpose-context-v3.3.0-rc.7.zip', 'stdo-skills-v3.3.0-rc.7.zip', 'cohort-release-v3.3.0-rc.7.json'}",
+     ""
+    ],
+    [
+     "\"$STDO_DOWNLOAD_DIR/stdo-manager-runtime-v3.3.0-rc.7-macos-arm64-cp313.zip\"",
+     "\"$STDO_DOWNLOAD_DIR/stdo-manager-runtime-$STDO_CUT-macos-arm64-cp313.zip\""
+    ],
+    [
+     "\"$STDO_DOWNLOAD_DIR/stdo-v3.3.0-rc.7-manifest.json\")\"",
+     "\"$STDO_DOWNLOAD_DIR/stdo-$STDO_CUT-manifest.json\")\""
+    ],
+    [
+     "\"$STDO_DOWNLOAD_DIR/stdo-purpose-context-v3.3.0-rc.7.zip\"",
+     "\"$STDO_DOWNLOAD_DIR/stdo-purpose-context-$STDO_CUT.zip\""
+    ],
+    [
+     "\"$STDO_DOWNLOAD_DIR/stdo-skills-v3.3.0-rc.7.zip\"",
+     "\"$STDO_DOWNLOAD_DIR/stdo-skills-$STDO_CUT.zip\""
+    ],
+    [
+     "",
+     "The release is written once, in `constitution.stdo.basis`; `$schema` is the schema's identity and stays as copied."
+    ],
+    [
+     "",
+     "The Product Definition binds the basis. Write every other page of the Product, from its first, under ⟦standards/SPEC_METHOD.md#Reference binding|⟧. `stdo check-references --definition stdo_default.json` reports each breach under the ⟦standards/PRODUCT_DEFINITION.md#Reference check|⟧."
+    ]
+   ]
+  },
+  "plugins/spec/references/GETTING_STARTED.md, Owning References": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "The words that differ are citations by name, ids for positions, or the section range the hunks touch; the rc.7 comparison still describes the text.",
+   "differing_words": [
+    [
+     "(⟦?section 8⟧);",
+     "(⟦standards/SPEC_METHOD.md#Bounded execution in this method|⟧);"
+    ],
+    [
+     "`FOUNDATIONS.md` sections 2",
+     "⟦standards/FOUNDATIONS.md#Ontology|⟧"
+    ],
+    [
+     "4",
+     "⟦standards/FOUNDATIONS.md#Algebra|⟧"
+    ],
+    [
+     "`ACTIVATION.md` sections 2",
+     "⟦standards/ACTIVATION.md#Context construction under an envelope|⟧"
+    ],
+    [
+     "3:",
+     "⟦standards/ACTIVATION.md#Step results and disposition|⟧:"
+    ]
+   ]
+  },
+  "plugins/spec/references/GETTING_STARTED.md, Read The Installed Documentation": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "restate",
+   "reason": "The successor text changed in meaning-bearing words under T-009; the rc.7 disposition stands.",
+   "restatement": "The documentation URI is built from STDO_VERSION; the historical documentation is the one the release note names.",
+   "differing_words": [
+    [
+     "page:",
+     "page, with `STDO_VERSION` set as for ⟦plugins/spec/references/GETTING_STARTED.md#New Project|⟧:"
+    ],
+    [
+     "stdo://releases/v3.3.0-rc.7/standards/documentation/index.html",
+     "\"stdo://releases/v$STDO_VERSION/standards/documentation/index.html\""
+    ],
+    [
+     "3.0.5-rc.1",
+     "historical"
+    ],
+    [
+     "",
+     "that the ⟦release/release-note.md#Distribution|release note⟧ names"
+    ]
+   ]
+  },
+  "plugins/spec/references/GETTING_STARTED.md, Using STDO": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "restate",
+   "reason": "The successor text changed in meaning-bearing words under T-009; the rc.7 disposition stands.",
+   "restatement": "The cut is the one the release note names, not a copied version.",
+   "differing_words": [
+    [
+     "3.3.0-rc.7 cut.",
+     "cut that ships it, which the ⟦release/release-note.md|release note⟧ names."
+    ]
+   ]
+  },
+  "plugins/spec/references/PRODUCT_BASIS.md, Procedure": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "The words that differ are citations by name, ids for positions, or the section range the hunks touch; the rc.7 comparison still describes the text.",
+   "differing_words": [
+    [
+     "step 2):",
+     "CI-2):"
+    ]
+   ]
+  },
+  "plugins/spec/references/REFRESH.md, Owner And Task Entries": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "The rc.7 and current successor sections are equal once citations are masked by target, heading numbers dropped and added ids undone; the rc.7 comparison still describes the text.",
+   "differing_words": []
+  },
+  "plugins/spec/skills/stdo-help/SKILL.md, Establish The Basis": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "The rc.7 and current successor sections are equal once citations are masked by target, heading numbers dropped and added ids undone; the rc.7 comparison still describes the text.",
+   "differing_words": []
+  },
+  "plugins/spec/skills/stdo-work/SKILL.md, Acquire The Deciding Owners": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "The rc.7 and current successor sections are equal once citations are masked by target, heading numbers dropped and added ids undone; the rc.7 comparison still describes the text.",
+   "differing_words": []
+  },
+  "release/release-note.md, Corrected method": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "restate",
+   "reason": "The successor text changed in meaning-bearing words under T-009; the rc.7 disposition stands.",
+   "restatement": "Adds that frame records pin no digest of a whole member, so an edit outside a named section leaves every declaration current; steps and items are cited by name.",
+   "differing_words": [
+    [
+     "",
+     "no digest of a whole member, so an edit outside"
+    ],
+    [
+     "",
+     "named section leaves every declaration current. Every"
+    ],
+    [
+     "cut",
+     "release"
+    ],
+    [
+     "⟦standards/ACTIVATION.md#Context construction under an envelope|⟧, Construction steps, step 3,",
+     "⟦standards/ACTIVATION.md#Construction steps|⟧, Fit,"
+    ],
+    [
+     "The index states each declaration's qualification standing.",
+     ""
+    ],
+    [
+     "cut",
+     "release"
+    ],
+    [
+     "Item 4 of",
+     "The bootstrap block's item that loads"
+    ],
+    [
+     "block",
+     "entrypoint,"
+    ],
+    [
+     "cut,",
+     "release,"
+    ],
+    [
+     "⟦?EVALUATION §2⟧ to ⟦?§4⟧,",
+     "⟦standards/EVALUATION.md#Separation|⟧, ⟦standards/EVALUATION.md#Independent assessment|⟧ and ⟦standards/EVALUATION.md#Review results|⟧,"
+    ],
+    [
+     "",
+     "- A page cites a section by its member and heading, such as ⟦standards/SPEC_METHOD.md#Procedures|⟧, and an element by its id. Headings carry no numbers, and no page of the release cites a section by number, a part by its position or a line by its number. H2:Pages bind by name ⟦standards/SPEC_METHOD.md#Reference binding|⟧ is new law for every authored page of a governed Product. A page depends on a stable name, never on a release version, a content digest or a position: it cites a member or page by its name, a section by its heading and an element by its id. The Product Definition binds the basis once, at `constitution.stdo.basis`, and every other page calls it the basis. Each other exact identity the Product depends on has one binding place that the definition holds or locates, such as a package manifest. Exact values appear otherwise only in records a tool generates, in evidence and in a release's record. An id is never renumbered or reused, and a repetition a reader needs is generated from its binding place. Adoption: a Product that enters on this release keeps the rule from its first page. A Product governed on an earlier basis adopts it by its own admitted work item; until that item closes, the rule is not a predicate over that Product's existing pages. The bootstrapping procedure, the routes for writing a specification artifact, the `bootstrap` and `ticket-build` frames and Getting Started's New Project route to the rule. The method keeps the rule in its own payload: - Headings lose their numbers, and every section reference of the standards, the plugin and the templates names the member and the heading. SPEC_METHOD's section Evidence is retitled Evidence of claims. - Each row of a family table carries an id in a first Id column, and its consumers cite the row by that id. CONFORMANCE's discriminators are cited by their ids, J1 to J52, and the ten pillar contributions take the ids 1–10. - The templates ask for the binding, not a copied value: the frame-basis template names the basis the Product Definition binds and the member's entry in the installed release's manifest, and the composition contract template names the binding that holds the selected basis. - Getting Started's New Project recipe takes the release from one variable, `STDO_VERSION`, set to the version this note's title names, and derives the tag, the asset names and the directories from it. The documentation pages, HOST_BINDING, IDENTITY and RELEASE name no exact release; IDENTITY's and RELEASE's examples use placeholders."
+    ],
+    [
+     "change",
+     "changes -"
+    ],
+    [
+     "",
+     "- A heading's anchor no longer starts with its number. A link or tool that named a section of 3.1.0 by a numbered anchor must name it by the anchor of its heading, and one that cited a family-table row, discriminator or list item by its position must cite its id."
+    ],
+    [
+     "",
+     "⟦standards/PRODUCT_DEFINITION.md#Reference check|⟧ is new: it states the manager's check of Reference binding, below. -"
+    ],
+    [
+     "work|⟧. No sentence of FOUNDATIONS or SDLC_DEFAULTS changes, and ACTIVATION changes only as the next three items say;",
+     "work|⟧;"
+    ],
+    [
+     "step 3,",
+     "Fit,"
+    ],
+    [
+     "",
+     "⟦standards/SPEC_METHOD.md#Reference binding|⟧ is new, as above. -"
+    ],
+    [
+     "item 4 of",
+     ""
+    ],
+    [
+     "block,",
+     "block's entrypoint item,"
+    ],
+    [
+     "",
+     "The Product Definition template names its schema by identity, as below."
+    ],
+    [
+     "step 5",
+     ""
+    ],
+    [
+     "Two",
+     "Three"
+    ],
+    [
+     "",
+     "The new Reference Binding Requirement asks the method to state at one owning section how an authored page refers to what it depends on, and to keep that rule in its own payload."
+    ],
+    [
+     "",
+     "`stdo check-references --definition <definition> [--json] [--adopted] [<path> ...]` is new. It reports each breach of Reference binding in the authored pages of one Product, one line each with what the rule asks instead, then a summary by kind; `--json` gives the same report as data. It reads files only and needs no store. It learns what to read from the Product Definition and from properties of the files, and keeps no list of waived files: a build tenant's `fixtures` locate the test inputs that hold a breach on purpose; an installed-release manifest, a lock file and a file the Product's `.gitattributes` mark `linguist-generated` are generated records; and a value that \"such as\" or \"for example\" introduces is an example of a form unless it equals a value the basis or a binding place holds. On a basis earlier than this release, the report is a measure until the Product's adoption work item closes: it lists every breach, says it is a measure, and exits 0 for them; `--adopted` states that the item has closed. The template's `$schema` is now `urn:stdo:schema:product-definition:3`, the schema's own identity, which names no release. The manager resolves it to the definition schema of the basis the definition binds and refuses the definition when that schema's `$id` differs, in validation, composition and cohort update. Existing definitions keep verifying: a `stdo://releases/<cut>/standards/schemas/product-definition.schema.json` locator must still name the basis's cut, and `stdo adopt` and cohort update still rewrite a locator and leave an identity alone, so adoption changes only the basis. `stdo adopt --dry-run` refuses a target whose definition schema has another identity than the one a definition names, as `stdo adopt` does, before anything is installed. The schema gains one optional field, a build tenant's `fixtures`."
+    ],
+    [
+     "cut",
+     "release"
+    ],
+    [
+     "this cut's",
+     "its"
+    ],
+    [
+     "item 4:",
+     "entrypoint item:"
+    ],
+    [
+     "cut's",
+     "release's"
+    ],
+    [
+     "cut.",
+     "release."
+    ],
+    [
+     "such as `stdo://releases/v3.3.0-rc.7/`,",
+     "`stdo://releases/<cut>/`,"
+    ],
+    [
+     "",
+     "H2:Purpose Context indexes ground by heading Purpose Context's indexes of this release name each rule's grounds by source member and heading words, and hold a rule's standing in a generated review lock: an edit outside a rule's grounds changes no standing, and an edit inside one marks exactly the rules resting on it for review. Their index ids state purpose and no release: `stdo-sdlc-workflow`, for the purpose `sdlc-workflow/1`, and `stdo-python-pure-refactor`, for `python-pure-refactor/2`. The method release binds them through the method source the build selects and appears only in their generated records. Earlier indexes keep their ids and recipes."
+    ],
+    [
+     "STDO 3.3\",",
+     "STDO\","
+    ],
+    [
+     "`read-and-use-stdo-33`.",
+     "`read-and-use-stdo`."
+    ],
+    [
+     "links",
+     "routes to"
+    ],
+    [
+     "release",
+     "release, named under Distribution,"
+    ],
+    [
+     "cut's",
+     ""
+    ],
+    [
+     "3.3.0-rc.7",
+     "This release"
+    ],
+    [
+     "298,401",
+     "307,386"
+    ],
+    [
+     "278,006",
+     "285,622"
+    ],
+    [
+     "9,018",
+     "8,962"
+    ]
+   ]
+  },
+  "release/release-note.md, Distribution": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "restate",
+   "reason": "The successor text changed in meaning-bearing words under T-009; the rc.7 disposition stands.",
+   "restatement": "Assets are named by the pattern of the note's title version; the release record lists each with its digest.",
+   "differing_words": [
+    [
+     "cut",
+     "release"
+    ],
+    [
+     "The release",
+     "It"
+    ],
+    [
+     "assets:",
+     "assets, each named with the version of this note's title, `<version>`, and listed with its digest in the release record:"
+    ],
+    [
+     "`stdo-v3.3.0-rc.7-manifest.json`,",
+     "`stdo-v<version>-manifest.json`;"
+    ],
+    [
+     "`stdo_toolchain-3.3.0rc7-py3-none-any.whl`,",
+     "`stdo_toolchain-<wheel version>-py3-none-any.whl`, where `<wheel version>` spells a candidate's `-rc.<n>` as `rc<n>`;"
+    ],
+    [
+     "`stdo-manager-constraints-v3.3.0-rc.7-python313.txt`,",
+     "`stdo-manager-constraints-v<version>-python313.txt`;"
+    ],
+    [
+     "`stdo-manager-runtime-v3.3.0-rc.7-macos-arm64-cp313.zip`,",
+     "`stdo-manager-runtime-v<version>-macos-arm64-cp313.zip`;"
+    ],
+    [
+     "`stdo-purpose-context-v3.3.0-rc.7.zip`,",
+     "`stdo-purpose-context-v<version>.zip`;"
+    ],
+    [
+     "`stdo-skills-v3.3.0-rc.7.zip`,",
+     "`stdo-skills-v<version>.zip`;"
+    ],
+    [
+     "`cohort-release-v3.3.0-rc.7.json`.",
+     "`cohort-release-v<version>.json`."
+    ],
+    [
+     "3.3.0rc7,",
+     "the wheel version,"
+    ],
+    [
+     "that `stdo bootstrap` writes",
+     "as Changes to"
+    ],
+    [
+     "block of the verified basis the Product pins and `stdo verify` accepts the release URI;",
+     "manager says;"
+    ],
+    [
+     "cut,",
+     "release,"
+    ],
+    [
+     "",
+     "Combined tooling, generated explorers, the ABI example, Lean sources, the proof reader, results and original receipts remain on the historical cut `specification_methodology/v3.0.5-rc.1`."
+    ]
+   ]
+  },
+  "release/release-note.md, Evidence boundaries": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "restate",
+   "reason": "The successor text changed in meaning-bearing words under T-009; the rc.7 disposition stands.",
+   "restatement": "The private installation test is the one the release record names; the host versions inspected are stated here, the release's record.",
+   "differing_words": [
+    [
+     "identity,",
+     "identity and"
+    ],
+    [
+     "frame",
+     "frame, link"
+    ],
+    [
+     "link",
+     "reference"
+    ],
+    [
+     "and a private installation test",
+     "that the release record names"
+    ],
+    [
+     "Before the cut, two rounds of cold actors used earlier private builds of the entry frame and two other frames, each on its own task, under ⟦standards/EVALUATION.md#Frame qualification|⟧; none earned qualification. Those frames were repaired after the runs, and no cold actor has used the repaired text.",
+     ""
+    ],
+    [
+     "",
+     "The session controls that `plugins/spec/references/HOST_BINDING.md` describes were inspected on Claude Code 2.1.306 and Codex 0.164.0."
+    ],
+    [
+     "candidate",
+     "release"
+    ]
+   ]
+  },
+  "release/release-note.md, STDO 3.1.0-rc.3": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "restate",
+   "reason": "The successor text changed in meaning-bearing words under T-009; the rc.7 disposition stands.",
+   "restatement": "The title names the release version; the release record names tag, commit, manifest digest and assets.",
+   "differing_words": [
+    [
+     "3.3.0-rc.7",
+     "3.3.0"
+    ],
+    [
+     "candidate cut",
+     "release"
+    ],
+    [
+     "3.3.0**. Its",
+     "3.3.0**; the title names the version of its"
+    ],
+    [
+     "tag is `specification_methodology/v3.3.0-rc.7`;",
+     "cut. The release record of"
+    ],
+    [
+     "logical",
+     ""
+    ],
+    [
+     "is `stdo://releases/v3.3.0-rc.7/`.",
+     "names its tag, commit and manifest digest and each asset with its digest."
+    ]
+   ]
+  },
+  "standards/ACTIVATION.md, Context construction under an envelope": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "restate",
+   "reason": "The successor text changed in meaning-bearing words under T-009; the rc.7 disposition stands.",
+   "restatement": "The construction steps carry names (Closure, Projection, Fit, Declared inputs) and are cited by name.",
+   "differing_words": [
+    [
+     "",
+     "H2:Context construction under an envelope"
+    ],
+    [
+     "",
+     "Closure."
+    ],
+    [
+     "",
+     "Projection."
+    ],
+    [
+     "",
+     "Fit."
+    ],
+    [
+     "(EVALUATION ⟦?§1⟧):",
+     "(⟦standards/EVALUATION.md#Claims|⟧):"
+    ],
+    [
+     "",
+     "Declared inputs."
+    ],
+    [
+     "(step 2;",
+     "(the Projection step;"
+    ],
+    [
+     "(step 2;",
+     "(the Projection step;"
+    ],
+    [
+     "",
+     "the Fit"
+    ],
+    [
+     "3",
+     ""
+    ],
+    [
+     "⟦?§3⟧ Admission",
+     "⟦standards/ACTIVATION.md#Admission"
+    ],
+    [
+     "activation.",
+     "activation|⟧."
+    ],
+    [
+     "",
+     "the Fit"
+    ],
+    [
+     "3",
+     ""
+    ]
+   ]
+  },
+  "standards/ACTIVATION.md, Totality and refinement": {
+   "rc7_disposition": "conserved",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "The words that differ are citations by name, ids for positions, or the section range the hunks touch; the rc.7 comparison still describes the text.",
+   "differing_words": [
+    [
+     "",
+     "H2:Totality and refinement Next moves after any non-satisfied result are named in advance: continue within the current contract when supported; refine; recover; yield; re-enter the owning relation; terminate. Each admitted condition class has a declared next move, including an explicit unknown class. Total handling does not claim that every external condition is recognised, that an invoked provider terminates, or that every request can be completed. A hanging external call, an unsatisfiable demand and a lost post-effect response are three different cases and none is solved by adding a value to the algebra. Claiming the common deterministic kind adds the total-domain and termination contract of ⟦standards/AXIOMATIC_CALCULUS.md#Traversals and functor kinds|⟧. This section's total handling does not establish that qualification. Fuel exhaustion retains the evaluated predicate; candidate absence, an available indeterminate assessment report and an unperformed assessment take the different results of ⟦standards/ACTIVATION.md#Construction availability|⟧, as the ⟦standards/examples/DETERMINISTIC_CONTRACTS.md#Exhaustion|finite cases⟧ demonstrate. Which outcome of ⟦standards/ACTIVATION.md#Ambiguity outcome|⟧ a declared ambiguity takes is decided by the applicable ambiguity policy and its risk appetite, an added choice; for this method the owner of the default policy is ⟦standards/SPEC_METHOD.md#Ambiguity governance and lifecycle|⟧, and this section states none. The outcome is recorded either way."
+    ]
+   ]
+  },
+  "standards/ACTIVATION.md, Transition evidence": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "The words that differ are citations by name, ids for positions, or the section range the hunks touch; the rc.7 comparison still describes the text.",
+   "differing_words": [
+    [
+     "(⟦?§3⟧).",
+     "(Step results and disposition)."
+    ],
+    [
+     "(⟦standards/ACTIVATION.md#Cost",
+     "(Cost"
+    ],
+    [
+     "proportionality|⟧).",
+     "proportionality)."
+    ]
+   ]
+  },
+  "standards/EVALUATION.md, Independent assessment": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "The rc.7 and current successor sections are equal once citations are masked by target, heading numbers dropped and added ids undone; the rc.7 comparison still describes the text.",
+   "differing_words": []
+  },
+  "standards/FOUNDATIONS.md, Results": {
+   "rc7_disposition": "conserved",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "The words that differ are citations by name, ids for positions, or the section range the hunks touch; the rc.7 comparison still describes the text.",
+   "differing_words": [
+    [
+     "",
+     "H3:Results"
+    ],
+    [
+     "(⟦standards/FOUNDATIONS.md#Conjunction",
+     "(Conjunction"
+    ],
+    [
+     "results|⟧).",
+     "results)."
+    ],
+    [
+     "(⟦standards/FOUNDATIONS.md#Vocabulary",
+     "(Vocabulary"
+    ],
+    [
+     "standing|⟧).",
+     "standing)."
+    ],
+    [
+     "third item of the",
+     ""
+    ],
+    [
+     "standing",
+     "standing, in its item on an evaluation that was not performed"
+    ],
+    [
+     "the first row's",
+     "F3-R1's"
+    ],
+    [
+     "the fifth row;",
+     "F3-R5;"
+    ],
+    [
+     "the fifth row",
+     "F3-R5"
+    ],
+    [
+     "the seventh.",
+     "F3-R7."
+    ],
+    [
+     "results|RF-012⟧;",
+     "results|⟧;"
+    ],
+    [
+     "refusal|AC-007⟧",
+     "refusal|⟧"
+    ],
+    [
+     "50.",
+     "J50."
+    ],
+    [
+     "47;",
+     "J47;"
+    ],
+    [
+     "row 11.",
+     "F3-R11."
+    ],
+    [
+     "47",
+     "J47"
+    ],
+    [
+     "48.",
+     "J48."
+    ],
+    [
+     "39;",
+     "J39;"
+    ],
+    [
+     "refusal|AC-007⟧,",
+     "refusal|⟧,"
+    ],
+    [
+     "5, 47",
+     "J5, J47"
+    ],
+    [
+     "48.",
+     "J48."
+    ],
+    [
+     "sixth row",
+     "F12-R6"
+    ],
+    [
+     "refusal|AC-007⟧,",
+     "refusal|⟧,"
+    ],
+    [
+     "23",
+     "J23"
+    ],
+    [
+     "24,",
+     "J24,"
+    ],
+    [
+     "24.",
+     "J24."
+    ],
+    [
+     "23",
+     "J23"
+    ],
+    [
+     "22,",
+     "J22,"
+    ],
+    [
+     "Transformation|AC-013⟧'s,",
+     "Transformation|⟧'s,"
+    ],
+    [
+     "Projection|AC-011⟧,",
+     "Projection|⟧,"
+    ],
+    [
+     "rule 4,",
+     "Conformance evidence,"
+    ],
+    [
+     "51.",
+     "J51."
+    ]
+   ]
+  },
+  "standards/GLOSSARY.md, Labels with several senses": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "The rc.7 and current successor sections are equal once citations are masked by target, heading numbers dropped and added ids undone; the rc.7 comparison still describes the text.",
+   "differing_words": []
+  },
+  "standards/PRODUCT_DEFINITION.md, One constitutional surface and version boundary": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "The words that differ are citations by name, ids for positions, or the section range the hunks touch; the rc.7 comparison still describes the text.",
+   "differing_words": [
+    [
+     "ACTIVATION ⟦?§2⟧",
+     "⟦standards/ACTIVATION.md#Context construction under an envelope|⟧"
+    ]
+   ]
+  },
+  "standards/README.md, Documents": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "restate",
+   "reason": "The successor text changed in meaning-bearing words under T-009; the rc.7 disposition stands.",
+   "restatement": "SPEC_METHOD's list adds reference binding; citations are by name.",
+   "differing_words": [
+    [
+     "sufficiency;",
+     "sufficiency, reference binding;"
+    ],
+    [
+     "(⟦?§1⟧ to ⟦?§4⟧)",
+     "(⟦standards/CONFORMANCE.md#Counterexample cases|⟧, ⟦standards/CONFORMANCE.md#Construction trials|⟧, ⟦standards/CONFORMANCE.md#Recoverability|⟧ and ⟦standards/CONFORMANCE.md#Cases for method discriminators|⟧)"
+    ],
+    [
+     "(⟦?§5⟧)",
+     "(⟦standards/CONFORMANCE.md#Discriminator coverage|⟧)"
+    ],
+    [
+     "(⟦?§1⟧),",
+     "(⟦standards/PROFILES.md#The boundary|⟧),"
+    ],
+    [
+     "(⟦?§2⟧ to ⟦?§6⟧)",
+     "(⟦standards/PROFILES.md#Graph execution|⟧, ⟦standards/PROFILES.md#Software design|⟧, ⟦standards/PROFILES.md#UX|⟧, ⟦standards/PROFILES.md#World model|⟧ and ⟦standards/PROFILES.md#Engagement baseline|⟧)"
+    ],
+    [
+     "11.1 to 11.9",
+     ""
+    ],
+    [
+     "⟦?§3⟧.",
+     "⟦standards/FOUNDATIONS.md#Commitments|⟧."
+    ],
+    [
+     "step 3,",
+     "Fit,"
+    ],
+    [
+     "⟦?ACTIVATION §2 step 3⟧",
+     "⟦standards/ACTIVATION.md#Construction steps|⟧, Fit,"
+    ]
+   ]
+  },
+  "standards/README.md, Library and installed basis": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "The rc.7 and current successor sections are equal once citations are masked by target, heading numbers dropped and added ids undone; the rc.7 comparison still describes the text.",
+   "differing_words": []
+  },
+  "standards/README.md, Routes": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "The words that differ are citations by name, ids for positions, or the section range the hunks touch; the rc.7 comparison still describes the text.",
+   "differing_words": [
+    [
+     "⟦standards/SPEC_METHOD.md|SPEC_METHOD §1⟧",
+     "⟦standards/SPEC_METHOD.md#Position and identity|⟧"
+    ],
+    [
+     "⟦standards/SPEC_METHOD.md|SPEC_METHOD §4⟧",
+     "⟦standards/SPEC_METHOD.md#Change management|⟧"
+    ],
+    [
+     "⟦standards/SPEC_METHOD.md|SPEC_METHOD §5⟧",
+     "⟦standards/SPEC_METHOD.md#Ambiguity governance and lifecycle|⟧"
+    ],
+    [
+     "⟦standards/SPEC_METHOD.md|SPEC_METHOD §7⟧,",
+     "⟦standards/SPEC_METHOD.md#Migration|⟧,"
+    ],
+    [
+     "⟦standards/EVALUATION.md|EVALUATION §1–2⟧",
+     "⟦standards/EVALUATION.md#Claims|⟧ and ⟦standards/EVALUATION.md#Separation|⟧"
+    ],
+    [
+     "⟦standards/AXIOMATIC_CALCULUS.md|AXIOMATIC_CALCULUS §2–4⟧",
+     "⟦standards/AXIOMATIC_CALCULUS.md#Signature|⟧, ⟦standards/AXIOMATIC_CALCULUS.md#Typed records|⟧ and ⟦standards/AXIOMATIC_CALCULUS.md#Fundamental laws|⟧"
+    ],
+    [
+     "models|–8⟧",
+     "models|⟧, ⟦standards/AXIOMATIC_CALCULUS.md#Layers|⟧ and ⟦standards/AXIOMATIC_CALCULUS.md#Calculus identity|⟧"
+    ],
+    [
+     "⟦standards/EVALUATION.md|EVALUATION §2⟧",
+     "⟦standards/EVALUATION.md#Separation|⟧"
+    ],
+    [
+     "⟦standards/REFERENCE_FRAME.md|REFERENCE_FRAME §4, §8",
+     "⟦standards/REFERENCE_FRAME.md#Frame-set declaration|⟧, ⟦standards/REFERENCE_FRAME.md#Workspace coverage|⟧"
+    ],
+    [
+     "§10⟧,",
+     "⟦standards/REFERENCE_FRAME.md#Discovery and revision|⟧,"
+    ],
+    [
+     "⟦standards/EVALUATION.md|EVALUATION §7⟧",
+     "⟦standards/EVALUATION.md#Qualification of frames and of the method|⟧"
+    ],
+    [
+     "⟦standards/EVALUATION.md|EVALUATION §5⟧, ⟦standards/SPEC_METHOD.md|SPEC_METHOD §6⟧,",
+     "⟦standards/EVALUATION.md#Acceptance|⟧, ⟦standards/SPEC_METHOD.md#Lineage and release|⟧,"
+    ],
+    [
+     "⟦standards/RELEASE.md|RELEASE §1 to §3⟧",
+     "⟦standards/RELEASE.md#Context and position|⟧, ⟦standards/RELEASE.md#Release identities|⟧ and ⟦standards/RELEASE.md#Phases|⟧"
+    ],
+    [
+     "⟦standards/IDENTITY.md|IDENTITY §2 to §4⟧",
+     "⟦standards/IDENTITY.md#Core law|⟧, ⟦standards/IDENTITY.md#Readable and opaque identity|⟧ and ⟦standards/IDENTITY.md#Identity hierarchy|⟧"
+    ],
+    [
+     "route|to⟧",
+     "route|⟧, ⟦standards/ASSURANCE.md#Module-derived unit tests|⟧ and ⟦standards/ASSURANCE.md#Module lifecycle confirmation|⟧"
+    ],
+    [
+     "⟦standards/PROFILES.md|PROFILES §2 to §6⟧",
+     "⟦standards/PROFILES.md#Graph execution|⟧, ⟦standards/PROFILES.md#Software design|⟧, ⟦standards/PROFILES.md#UX|⟧, ⟦standards/PROFILES.md#World model|⟧ and ⟦standards/PROFILES.md#Engagement baseline|⟧"
+    ],
+    [
+     "to",
+     "to, and ⟦standards/SPEC_METHOD.md#Reference binding|⟧ for how a page names a release, a section or a requirement"
+    ]
+   ]
+  },
+  "standards/SDLC_DEFAULTS.md, Work reference, context and continuation": {
+   "rc7_disposition": "conserved",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "The words that differ are citations by name, ids for positions, or the section range the hunks touch; the rc.7 comparison still describes the text.",
+   "differing_words": [
+    [
+     "",
+     "H2:Work reference, context and continuation The selected ticket is the enduring reference for its unit of work, under ⟦standards/TICKETS.md#Ticket records|records⟧ and ⟦standards/TICKETS.md#One-truth state projection and drift refusal (UP-009)|one-truth state⟧. Retain a sufficient sprint or run carrier where ⟦standards/TICKETS.md#Carrier selection|⟧ permits it. Work-state authority, governing meaning and current material evidence remain distinct; a context summary or index supplies none of them by itself. Acquire the deciding owners and current material subject needed by the next bounded decision. An accessible qualified reference must preserve the consumer's subject/basis, assessment standing, provenance, active obligations and invalidators. If a derived surface is stale or insufficient, re-enter the exact owning sections. Where the selected envelope declares context capacity, record the required measurement, capacity and comparison before reading. Without complete active inputs or a supported upper bound, complete-fit judgment remains unresolved unless a measured excess falsifies it. Where no capacity is declared, no measurement gate is added. Source: ⟦standards/ACTIVATION.md#Context construction under an envelope|⟧."
+    ]
+   ]
+  },
+  "standards/TICKETS.md, Recommended shapes": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "The rc.7 and current successor sections are equal once citations are masked by target, heading numbers dropped and added ids undone; the rc.7 comparison still describes the text.",
+   "differing_words": []
+  },
+  "standards/documentation/README.md, Optional visual documentation": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "restate",
+   "reason": "The successor text changed in meaning-bearing words under T-009; the rc.7 disposition stands.",
+   "restatement": "The earlier release is the one the release note names.",
+   "differing_words": [
+    [
+     "STDO 3.1.0 release.",
+     "earlier release that the ⟦release/release-note.md#Distribution|release note⟧ names."
+    ]
+   ]
+  },
+  "standards/documentation/README.md, Read and use STDO 3.1": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "restate",
+   "reason": "The successor text changed in meaning-bearing words under T-009; the rc.7 disposition stands.",
+   "restatement": "The method is that of the exact installed cut, which the release note names.",
+   "differing_words": [
+    [
+     "**3.3.0-rc.7** method.",
+     "method of the exact installed cut, which the ⟦release/release-note.md|release note⟧ names."
+    ]
+   ]
+  },
+  "standards/documentation/README.md, Work and context": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "restate",
+   "reason": "The successor text changed in meaning-bearing words under T-009; the rc.7 disposition stands.",
+   "restatement": "Companion archives and the cohort record are the release's assets the release note names; the New Project recipe acquires them.",
+   "differing_words": [
+    [
+     "archive, [Purpose Context](https://github.com/foolishimp/specification_methodology/releases/download/specification_methodology%2Fv3.3.0-rc.7/stdo-purpose-context-v3.3.0-rc.7.zip) and [STDO Skills](https://github.com/foolishimp/specification_methodology/releases/download/specification_methodology%2Fv3.3.0-rc.7/stdo-skills-v3.3.0-rc.7.zip),",
+     "archive among the release's assets, which the ⟦release/release-note.md#Distribution|release note⟧ names,"
+    ],
+    [
+     "[the release](https://github.com/foolishimp/specification_methodology/releases/tag/specification_methodology%2Fv3.3.0-rc.7)",
+     "the release"
+    ],
+    [
+     "[cohort record](https://github.com/foolishimp/specification_methodology/releases/download/specification_methodology%2Fv3.3.0-rc.7/cohort-release-v3.3.0-rc.7.json).",
+     "cohort record; the ⟦plugins/spec/references/GETTING_STARTED.md#New Project|⟧ recipe acquires and verifies them."
+    ]
+   ]
+  },
+  "standards/documentation/index.html": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "restate",
+   "reason": "The member changed again since rc.7 (frame records route by heading and pin no whole-member digest; the documentation is regenerated from the changed members); the rc.7 disposition stands and its comparison is restated by T-009.",
+   "differing_words": null
+  },
+  "standards/frames/FRAME_INPUTS.json": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "restate",
+   "reason": "The member changed again since rc.7 (frame records route by heading and pin no whole-member digest; the documentation is regenerated from the changed members); the rc.7 disposition stands and its comparison is restated by T-009.",
+   "differing_words": null
+  },
+  "standards/templates/AGENTS_TEMPLATE.md, STDO Bootstrap": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "The rc.7 and current successor sections are equal once citations are masked by target, heading numbers dropped and added ids undone; the rc.7 comparison still describes the text.",
+   "differing_words": []
+  },
+  "standards/templates/CLAUDE_TEMPLATE.md, STDO Bootstrap": {
+   "rc7_disposition": "superseded",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "action": "keep",
+   "reason": "The rc.7 and current successor sections are equal once citations are masked by target, heading numbers dropped and added ids undone; the rc.7 comparison still describes the text.",
+   "differing_words": []
+  }
+ }
+}

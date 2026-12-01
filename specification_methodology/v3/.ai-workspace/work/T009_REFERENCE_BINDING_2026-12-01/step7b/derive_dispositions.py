@@ -5,6 +5,8 @@ disposition of each claim.
 
 usage: derive_dispositions.py --predecessor DIR --successor DIR --predecessor-cohort FILE
                               --predecessor-assets DIR --selection FILE [--retitles FILE]
+                              [--proof-before FILE --proof-after FILE [--list-ids FILE ...]
+                               [--conserved-out FILE]]
                               (--list [--keys-out FILE] |
                                --native FILE --manager FILE --judgments FILE --out FILE)
 
@@ -37,8 +39,22 @@ DIR is an exported native subtree (specification_methodology/v3). The claims are
 A frame's copied sections count as carried where a route or bind of the successor names the same
 section; both sides are compared by heading, without numbers.
 
+Conserved by rule. With --proof-before and --proof-after, the records `proof.py record` writes of
+the two trees, a changed section carries no claim where its only differences are of three forms:
+a citation whose form changed while it resolves to the same section (proof.py masks each reference
+as the member and heading it resolves to; here the heading is named by its title without a number,
+so the two trees' heading lists need not pair), a heading that lost its number (or took the new
+words RETITLES gives it), and an added id: a family-table row id or Pillar id that rows.py or
+pillars.py added (undone on the successor side, as proof.py compare does, a Pillar id wherever it
+stands), or a list item's id that lists.py added (each --list-ids FILE is a lists.py spec; on the
+successor side `- PREFIX-k: ` reads `k. ` and `k. PREFIX-k: ` reads `k. ` again). The test: the section's masked words in
+the predecessor equal the masked words of the successor sections its hunks touch, whitespace and
+line breaks aside. An unresolved citation keeps its raw text, so it differs. Such a section is
+listed apart, with both records' digests (--conserved-out); it needs no judgment.
+
 --list prints the derived claims without judgments; --keys-out writes them, with each claim's
-successor fingerprint (its successor sources without positions), as JSON. Otherwise every derived
+successor fingerprint (its successor sources without positions), as JSON; --claims-out writes the
+claims whole. Otherwise every derived
 claim needs a judgment in --judgments, keyed by claim key, and every judgment a derived claim: a
 missing or extra judgment refuses. A judgment is a proposal of the build; no Product-owner
 acceptance is recorded.
@@ -46,6 +62,7 @@ acceptance is recorded.
 import argparse
 import difflib
 import hashlib
+import importlib.util
 import json
 from pathlib import Path
 import re
@@ -163,18 +180,84 @@ def markdown_claims(rel, before, after):
     return claims
 
 
+TOKEN = re.compile(r'⟦([^#⟧|?]+)#(\d+)\|')
+
+
+def _proof_module():
+    spec = importlib.util.spec_from_file_location('proof', Path(__file__).resolve().parents[1] / 'proof.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+class Conservation:
+    """The masked words of a section in each tree, its references named by member and heading title."""
+
+    def __init__(self, before, after, list_prefixes=()):
+        self.proof = _proof_module()
+        alternatives = '|'.join(sorted(map(re.escape, list_prefixes))) or '(?!)'
+        self.list_id = re.compile(r'^(\s*)- (?:' + alternatives + r')-(\d+): ')
+        self.ordered_id = re.compile(r'^(\s*)(\d+)\. (?:' + alternatives + r')-\2: ')
+        self.records = {'before': before, 'after': after}
+        self.titles = {
+            side: {rel: [RETITLES.get(rel, {}).get(raw, title) if side == 'before' else title
+                         for _, raw, title in heads]
+                   for rel, heads in record['headings'].items()}
+            for side, record in self.records.items()}
+        self.files = {}
+
+    def lines(self, side, rel):
+        if (side, rel) not in self.files:
+            lines = [tuple(x) for x in self.records[side]['files'].get(rel) or []]
+            if side == 'after':
+                lines = self.proof.undo_pillar_ids(self.proof.undo_row_ids(lines))
+                lines = [(n, self.ordered_id.sub(r'\1\2. ', self.list_id.sub(r'\1\2. ', re.sub(
+                    r'\bPL-(\d+)', r'\1', re.sub(r'\bPL-(\d+) to PL-(\d+)', r'\1–\2', x))))) for n, x in lines]
+            else:
+                for raw, title in RETITLES.get(rel, {}).items():
+                    pattern = re.compile(r'^(H\d):' + re.escape(self.proof.strip_number(raw)[1]) + '$')
+                    lines = [(n, pattern.sub(lambda m: f'{m[1]}:{title}', x)) for n, x in lines]
+            titles = self.titles[side]
+
+            def name(m):
+                heads = titles.get(m[1])
+                k = int(m[2])
+                return f'⟦{m[1]}#{heads[k]}|' if heads and k < len(heads) else m[0]
+            self.files[(side, rel)] = {n: TOKEN.sub(name, x) for n, x in lines}
+        return self.files[(side, rel)]
+
+    def words(self, side, rel, start, end):
+        by = self.lines(side, rel)
+        return ' '.join(by.get(n, '') for n in range(start, end + 1)).split()
+
+    def conserved(self, claim):
+        if claim['kind'] != 'changed section':
+            return False
+        rel = claim['predecessor_sources'][0]['path']
+        if rel not in self.records['before']['files'] or rel not in self.records['after']['files']:
+            return False
+        a = claim['predecessor_sources'][0]
+        before = self.words('before', rel, a['start_line'], a['end_line'])
+        after = [w for s in claim['successor_sources'] for w in self.words('after', rel, s['start_line'], s['end_line'])]
+        return before == after
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     for name in ['predecessor', 'successor', 'predecessor-cohort', 'predecessor-assets', 'selection']:
         p.add_argument('--' + name, type=Path, required=True)
-    for name in ['native', 'manager', 'out', 'judgments', 'retitles', 'keys-out']:
+    for name in ['native', 'manager', 'out', 'judgments', 'retitles', 'keys-out', 'proof-before', 'proof-after',
+                 'conserved-out', 'claims-out']:
         p.add_argument('--' + name, type=Path)
+    p.add_argument('--list-ids', type=Path, action='append', default=[])
     p.add_argument('--list', action='store_true')
     args = p.parse_args()
     if not args.list and not (args.native and args.manager and args.out and args.judgments):
         p.error('without --list, --native, --manager, --judgments and --out are required')
     if args.retitles:
         RETITLES.update(json.loads(args.retitles.read_text()))
+    if bool(args.proof_before) != bool(args.proof_after):
+        p.error('--proof-before and --proof-after go together')
     pred, succ = args.predecessor, args.successor
     pa = {x.relative_to(pred).as_posix() for x in pred.rglob('*') if x.is_file()}
     sa = {x.relative_to(succ).as_posix() for x in succ.rglob('*') if x.is_file()}
@@ -306,6 +389,30 @@ def main():
         return 2
     for c in claims:
         c['claim'] = c['key']
+    conserved = []
+    if args.proof_before:
+        prefixes = [e['prefix'] for f in args.list_ids for e in json.loads(f.read_text()) if e.get('prefix')]
+        rule = Conservation(json.loads(args.proof_before.read_text()), json.loads(args.proof_after.read_text()),
+                            prefixes)
+        proof = {'tool': 'proof.py record', 'before': str(args.proof_before),
+                 'before_sha256': sha(args.proof_before.read_bytes()), 'after': str(args.proof_after),
+                 'after_sha256': sha(args.proof_after.read_bytes()),
+                 'list_ids': {str(f): sha(f.read_bytes()) for f in args.list_ids}}
+        kept = []
+        for c in claims:
+            if rule.conserved(c):
+                conserved.append({'key': c['key'], 'kind': c['kind'], 'disposition': 'conserved',
+                                  'rule': 'conserved by rule: only the citation form, a heading number or an '
+                                          'added row or Pillar id differs; the masked words are equal',
+                                  'proof': proof, 'predecessor_sources': c['predecessor_sources'],
+                                  'successor_sources': c['successor_sources']})
+            else:
+                kept.append(c)
+        claims = kept
+        keys = [c['key'] for c in claims]
+        if args.conserved_out:
+            args.conserved_out.write_text(json.dumps(conserved, indent=1, ensure_ascii=False) + '\n')
+        print(f'conserved by rule: {len(conserved)}; claims: {len(claims)}', file=sys.stderr)
     if args.list:
         for c in claims:
             extra = ' headings-only' if c.get('only_headings_inserted') else ''
@@ -318,6 +425,8 @@ def main():
                          + [c.get('predecessor_task_kept_as_qualification_task')], sort_keys=True).encode())}
                     for c in claims]
             args.keys_out.write_text(json.dumps(rows, indent=1, ensure_ascii=False) + '\n')
+        if args.claims_out:
+            args.claims_out.write_text(json.dumps(claims, indent=1, ensure_ascii=False) + '\n')
         return 0
     judgments = json.loads(args.judgments.read_text())
     ids = set(keys)
@@ -357,6 +466,7 @@ def main():
                             'judgments': str(args.judgments), 'judgments_sha256': sha(args.judgments.read_bytes()),
                             'rule': __doc__.split('DIR is an exported')[1].strip()},
              'claims': out,
+             'conserved_by_rule': conserved,
              'byte_unchanged_members': unchanged,
              'byte_unchanged_standing': 'Identity evidence only. No package-wide semantic conservation claim '
                                         'beyond the claims above.'}
