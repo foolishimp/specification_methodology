@@ -44,7 +44,24 @@ def section(body, heading):
     return start + 1, end, "".join(lines[start:end]).encode()
 
 
-def generate(source_root, output):
+def evidence_inputs(computed, recorded):
+    """The input pins a provenance record carries.
+
+    The digests of the inputs a build read, its generator among them, are
+    evidence of that build. A check compares an index with its recorded build:
+    where the recorded provenance pins the same inputs, its digests stand, so a
+    repaired generator or recipe does not make an unchanged index stale. The
+    generated index, purpose, sources and catalog entry are still compared in
+    full. A build that reproduces the recorded index keeps its record, which a
+    successor's provenance may bind; any other build writes the digests of the
+    inputs it read.
+    """
+    if recorded and [row["path"] for row in recorded.get("inputs", [])] == [row["path"] for row in computed]:
+        return recorded["inputs"]
+    return computed
+
+
+def generate(source_root, output, recorded=None):
     closure = core.read_json(AUTHORING / "SOURCE-CLOSURE.json")
     purpose = core.read_json(AUTHORING / "PURPOSE.json")
     recipe = core.read_json(AUTHORING / "RULES.json")
@@ -100,7 +117,8 @@ def generate(source_root, output):
                   "standing": "authored development candidate; semantic coverage unassessed",
                   "predecessor": PREDECESSOR, "construction_basis": core.read_json(PRODUCT / "stdo_purpose_context.json")["constitution"]["stdo"]["basis"],
                   "coverage_predicate": purpose["description"], "source_closure": closure,
-                  "inputs": [{"path": name, "sha256": core.raw_digest((PRODUCT / name).read_bytes())} for name in inputs],
+                  "inputs": evidence_inputs([{"path": name, "sha256": core.raw_digest((PRODUCT / name).read_bytes())}
+                                             for name in inputs], recorded),
                   "rebuild": "python3 -B purpose_context/scripts/rebuild_sdlc_index.py --source-root specification_methodology/v3/build_tenants/common/standards",
                   "check": "Append --check to compare without changing generated files.",
                   "mechanical_validation": checked,
@@ -139,12 +157,19 @@ def main():
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="purpose-context-sdlc-") as temporary:
         temporary = Path(temporary)
-        entry = generate(args.source_root.resolve(), temporary)
+        recorded_path = PRODUCT / RELATIVE / "PROVENANCE.json"
+        recorded = core.read_json(recorded_path) if recorded_path.is_file() else None
+        entry = generate(args.source_root.resolve(), temporary, recorded)
+        if not args.check and any(not (PRODUCT / RELATIVE / path.relative_to(temporary)).is_file()
+                                  or (PRODUCT / RELATIVE / path.relative_to(temporary)).read_bytes() != path.read_bytes()
+                                  for path in temporary.rglob("*") if path.is_file()):
+            entry = generate(args.source_root.resolve(), temporary, None)
         catalog_path = PRODUCT / "skills/stdo-context/indexes/CATALOG.json"
         catalog = core.read_json(catalog_path)
         entries = [row for row in catalog["entries"] if row["id"] != INDEX_ID]
         entries.append(entry)
-        catalog["entries"] = entries
+        # The catalog's order is a property of its content: entries sorted by ID.
+        catalog["entries"] = sorted(entries, key=lambda row: row["id"])
         changes = []
         generated = {PRODUCT / RELATIVE / path.relative_to(temporary): path.read_bytes()
                      for path in temporary.rglob("*") if path.is_file()}

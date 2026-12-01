@@ -444,134 +444,6 @@
     {
       "artifacts": {
         "index": {
-          "path": "skills/stdo-context/indexes/stdo-development-sdlc-workflow-v1/INDEX.json",
-          "sha256": "a20b77a6ae31cd1e5f0a33cda83e64fc3e447f22b0591c9eb03f45e943e7c723"
-        },
-        "provenance": {
-          "path": "skills/stdo-context/indexes/stdo-development-sdlc-workflow-v1/PROVENANCE.json",
-          "sha256": "7be6c8443b4b44f68b53a57cfd987113f92e57ead2e52429049780418711ba9d"
-        },
-        "purpose": {
-          "path": "skills/stdo-context/indexes/stdo-development-sdlc-workflow-v1/PURPOSE.json",
-          "sha256": "8ecba436caa12381da0c4b29f479358bc71e0e45fdae449ea1939bbcacdd1795"
-        },
-        "sources": {
-          "path": "skills/stdo-context/indexes/stdo-development-sdlc-workflow-v1/SOURCES.json",
-          "sha256": "d07f0943f3dbd07f07b374e56bc7460ca19956b475d868a2d63a230ffe1b6ecd"
-        }
-      },
-      "corpus_sha256": "f11cc5d22c0bcbe96355a3459586aa94904066b11d6a17b2e2a584a42e8fc908",
-      "description": "Explicit development SDLC workflow defaults; ordinary QA, diagnosis, bounded repair, boundary and reuse constraints.",
-      "family_guard": {
-        "all": [
-          {
-            "fact": "sdlc_workflow",
-            "op": "eq",
-            "value": true
-          },
-          {
-            "fact": "adopted_defaults",
-            "op": "eq",
-            "value": true
-          }
-        ],
-        "any": [
-          {
-            "fact": "boundary_kind",
-            "op": "eq",
-            "value": "none"
-          },
-          {
-            "fact": "boundary_kind",
-            "op": "eq",
-            "value": "landing"
-          },
-          {
-            "fact": "boundary_kind",
-            "op": "eq",
-            "value": "work_closure"
-          },
-          {
-            "fact": "boundary_kind",
-            "op": "eq",
-            "value": "product_acceptance"
-          },
-          {
-            "fact": "boundary_kind",
-            "op": "eq",
-            "value": "qualification"
-          },
-          {
-            "fact": "boundary_kind",
-            "op": "eq",
-            "value": "release"
-          }
-        ]
-      },
-      "id": "stdo-development-sdlc-workflow-v1",
-      "method": {
-        "manifest_sha256": "3ab245bef1447bcddf50ab42ff1c6adf681cfeae6dec93920f7dd94f0f6e5249",
-        "uri": "urn:stdo:development-source:sdlc-defaults-2026-11-14"
-      },
-      "purpose_id": "sdlc-workflow/1",
-      "purpose_sha256": "ce6e0df57f18020165891e50c809e61dddbc4e5c5ecb0ddb2f2c4baa9d3a10af",
-      "source_members": [
-        {
-          "id": "SDLC_DEFAULTS",
-          "sha256": "a04335fe75f38c665055c8272f6707fe9e244b7fece5bed936332d0c82e1aac8"
-        },
-        {
-          "id": "SPEC_METHOD",
-          "sha256": "06d5e8cbbda67952cd5671a4b01752a1eaaf30be84a790ee7e31b1551a5a787e"
-        },
-        {
-          "id": "FOUNDATIONS",
-          "sha256": "7fe9ecf257ad9aa725e7ae87ba23e406f6993dbd143c429d53df06284023127e"
-        },
-        {
-          "id": "PRODUCT_DEFINITION",
-          "sha256": "7ee46438de5e4cb33cd8920814ecc90cfef95fb5eaee269f6f1a4fa389f4e523"
-        },
-        {
-          "id": "IDENTITY",
-          "sha256": "c70399311010a8835b00d2a887a2451f11f66f631d6217d8df4be41751a59c08"
-        },
-        {
-          "id": "REFERENCE_FRAME",
-          "sha256": "4bf3bb18f8590b8096f5ff2de6554787d29a164224be697c76640289d2096d64"
-        },
-        {
-          "id": "ACTIVATION",
-          "sha256": "56109ffa2e8ec6f158e6dbd0b387fededa685abc100a288ea88525854a78441d"
-        },
-        {
-          "id": "ASSURANCE",
-          "sha256": "5f6740a39355314ea2a9227a8795ea68cdafb2c4c3e9b25e1d9e626eb43f27ca"
-        },
-        {
-          "id": "EVALUATION",
-          "sha256": "b856cf04e2cf6ea0ba8b5f9de8b455a3a5f95cdb05fe7337f077f1b7547c7485"
-        },
-        {
-          "id": "EXECUTIVE_BASELINE",
-          "sha256": "ba089c92bee43891a509788e34b92044b0c8b0c0bb0217271724930a846e24ff"
-        },
-        {
-          "id": "TICKETS",
-          "sha256": "2e601f701170a7eece65153ba707cc7d857bfb7c3b9ce28c283dad199e919748"
-        },
-        {
-          "id": "RELEASE",
-          "sha256": "eea362e1fa60fee0ed07d0fd5790f2bb8437cdcee968985c445e59e151eab628"
-        }
-      ],
-      "standing": "development candidate; explicit trial/adoption only; external exact-query assessment required for covered standing",
-      "subject_id": "urn:stdo:source-corpus:sdlc-defaults-development-2026-11-14",
-      "view_sha256": "9f7d8c317ef7d51c0bffe884caaded7af0f6a1207ce22c70122dd04328a4ada4"
-    },
-    {
-      "artifacts": {
-        "index": {
           "path": "skills/stdo-context/indexes/stdo-3.1.0-rc.1-python-pure-refactor-v2/INDEX.json",
           "sha256": "4c9ebc086689dac83f39c20b4d3bda144241cb963387b268973766f09fbad1b5"
         },
@@ -2314,6 +2186,134 @@
       "standing": "Exact native-cut constraint index; external exact-query assessment required for covered standing.",
       "subject_id": "urn:purpose-context:corpus:stdo-3.3.0-rc.7:sdlc-workflow-v1",
       "view_sha256": "4a7b706a2a9ade92d5f48c92757384279915708f837c817c98a5756ed15b3a2b"
+    },
+    {
+      "artifacts": {
+        "index": {
+          "path": "skills/stdo-context/indexes/stdo-development-sdlc-workflow-v1/INDEX.json",
+          "sha256": "a20b77a6ae31cd1e5f0a33cda83e64fc3e447f22b0591c9eb03f45e943e7c723"
+        },
+        "provenance": {
+          "path": "skills/stdo-context/indexes/stdo-development-sdlc-workflow-v1/PROVENANCE.json",
+          "sha256": "7be6c8443b4b44f68b53a57cfd987113f92e57ead2e52429049780418711ba9d"
+        },
+        "purpose": {
+          "path": "skills/stdo-context/indexes/stdo-development-sdlc-workflow-v1/PURPOSE.json",
+          "sha256": "8ecba436caa12381da0c4b29f479358bc71e0e45fdae449ea1939bbcacdd1795"
+        },
+        "sources": {
+          "path": "skills/stdo-context/indexes/stdo-development-sdlc-workflow-v1/SOURCES.json",
+          "sha256": "d07f0943f3dbd07f07b374e56bc7460ca19956b475d868a2d63a230ffe1b6ecd"
+        }
+      },
+      "corpus_sha256": "f11cc5d22c0bcbe96355a3459586aa94904066b11d6a17b2e2a584a42e8fc908",
+      "description": "Explicit development SDLC workflow defaults; ordinary QA, diagnosis, bounded repair, boundary and reuse constraints.",
+      "family_guard": {
+        "all": [
+          {
+            "fact": "sdlc_workflow",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "adopted_defaults",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "any": [
+          {
+            "fact": "boundary_kind",
+            "op": "eq",
+            "value": "none"
+          },
+          {
+            "fact": "boundary_kind",
+            "op": "eq",
+            "value": "landing"
+          },
+          {
+            "fact": "boundary_kind",
+            "op": "eq",
+            "value": "work_closure"
+          },
+          {
+            "fact": "boundary_kind",
+            "op": "eq",
+            "value": "product_acceptance"
+          },
+          {
+            "fact": "boundary_kind",
+            "op": "eq",
+            "value": "qualification"
+          },
+          {
+            "fact": "boundary_kind",
+            "op": "eq",
+            "value": "release"
+          }
+        ]
+      },
+      "id": "stdo-development-sdlc-workflow-v1",
+      "method": {
+        "manifest_sha256": "3ab245bef1447bcddf50ab42ff1c6adf681cfeae6dec93920f7dd94f0f6e5249",
+        "uri": "urn:stdo:development-source:sdlc-defaults-2026-11-14"
+      },
+      "purpose_id": "sdlc-workflow/1",
+      "purpose_sha256": "ce6e0df57f18020165891e50c809e61dddbc4e5c5ecb0ddb2f2c4baa9d3a10af",
+      "source_members": [
+        {
+          "id": "SDLC_DEFAULTS",
+          "sha256": "a04335fe75f38c665055c8272f6707fe9e244b7fece5bed936332d0c82e1aac8"
+        },
+        {
+          "id": "SPEC_METHOD",
+          "sha256": "06d5e8cbbda67952cd5671a4b01752a1eaaf30be84a790ee7e31b1551a5a787e"
+        },
+        {
+          "id": "FOUNDATIONS",
+          "sha256": "7fe9ecf257ad9aa725e7ae87ba23e406f6993dbd143c429d53df06284023127e"
+        },
+        {
+          "id": "PRODUCT_DEFINITION",
+          "sha256": "7ee46438de5e4cb33cd8920814ecc90cfef95fb5eaee269f6f1a4fa389f4e523"
+        },
+        {
+          "id": "IDENTITY",
+          "sha256": "c70399311010a8835b00d2a887a2451f11f66f631d6217d8df4be41751a59c08"
+        },
+        {
+          "id": "REFERENCE_FRAME",
+          "sha256": "4bf3bb18f8590b8096f5ff2de6554787d29a164224be697c76640289d2096d64"
+        },
+        {
+          "id": "ACTIVATION",
+          "sha256": "56109ffa2e8ec6f158e6dbd0b387fededa685abc100a288ea88525854a78441d"
+        },
+        {
+          "id": "ASSURANCE",
+          "sha256": "5f6740a39355314ea2a9227a8795ea68cdafb2c4c3e9b25e1d9e626eb43f27ca"
+        },
+        {
+          "id": "EVALUATION",
+          "sha256": "b856cf04e2cf6ea0ba8b5f9de8b455a3a5f95cdb05fe7337f077f1b7547c7485"
+        },
+        {
+          "id": "EXECUTIVE_BASELINE",
+          "sha256": "ba089c92bee43891a509788e34b92044b0c8b0c0bb0217271724930a846e24ff"
+        },
+        {
+          "id": "TICKETS",
+          "sha256": "2e601f701170a7eece65153ba707cc7d857bfb7c3b9ce28c283dad199e919748"
+        },
+        {
+          "id": "RELEASE",
+          "sha256": "eea362e1fa60fee0ed07d0fd5790f2bb8437cdcee968985c445e59e151eab628"
+        }
+      ],
+      "standing": "development candidate; explicit trial/adoption only; external exact-query assessment required for covered standing",
+      "subject_id": "urn:stdo:source-corpus:sdlc-defaults-development-2026-11-14",
+      "view_sha256": "9f7d8c317ef7d51c0bffe884caaded7af0f6a1207ce22c70122dd04328a4ada4"
     }
   ],
   "profile": "purpose-context.index-catalog/1"

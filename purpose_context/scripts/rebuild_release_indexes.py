@@ -85,7 +85,7 @@ def native_sources(root: Path, method: dict, subject: str, rows: list[dict]) -> 
 
 
 def python_index(root: Path, predecessor_root: Path, method: dict, authoring: dict,
-                 previous: dict, version: str) -> tuple[dict, dict]:
+                 previous: dict, version: str, check: bool = False) -> tuple[dict, dict]:
     old_dir = PRODUCT / INDEXES / previous["id"]
     old_sources = core.read_json(old_dir / "SOURCES.json")
     old_index = core.read_json(old_dir / "INDEX.json")
@@ -143,10 +143,11 @@ def python_index(root: Path, predecessor_root: Path, method: dict, authoring: di
              "unresolved_equal": index["unresolved"] == old_index["unresolved"],
              "standing": "Author source-impact record; no independent semantic judgment or transferred assessment."}
     checked = core.validate_index(index, manifest, purpose, view)
-    return artifacts(ident, previous, sources, purpose, index, view, delta, checked, authoring, version)
+    return artifacts(ident, previous, sources, purpose, index, view, delta, checked, authoring, version, check)
 
 
-def sdlc_index(root: Path, method: dict, authoring: dict, previous: dict, version: str) -> tuple[dict, dict]:
+def sdlc_index(root: Path, method: dict, authoring: dict, previous: dict, version: str,
+               check: bool = False) -> tuple[dict, dict]:
     closure = core.read_json(PRODUCT / "authoring/sdlc-workflow/SOURCE-CLOSURE.json")
     recipe = core.read_json(PRODUCT / "authoring/sdlc-workflow/RULES.json")
     for row in recipe["requirements"]:
@@ -210,19 +211,22 @@ def sdlc_index(root: Path, method: dict, authoring: dict, previous: dict, versio
              "unresolved_equal": index["unresolved"] == old_index["unresolved"],
              "standing": "Source role and exact-binding successor; no predecessor assessment transferred."}
     checked = core.validate_index(index, manifest, purpose, view)
-    return artifacts(ident, previous, sources, purpose, index, view, delta, checked, authoring, version)
+    return artifacts(ident, previous, sources, purpose, index, view, delta, checked, authoring, version, check)
 
 
 def artifacts(ident: str, previous: dict, sources: dict, purpose: dict, index: dict, view: dict,
-              delta: dict, checked: dict, authoring: dict, version: str) -> tuple[dict, dict]:
+              delta: dict, checked: dict, authoring: dict, version: str, check: bool = False) -> tuple[dict, dict]:
     relative = INDEXES / ident
+    recorded_path = PRODUCT / relative / "PROVENANCE.json"
+    recorded = core.read_json(recorded_path) if recorded_path.is_file() else None
     names = ["scripts/rebuild_release_indexes.py", "scripts/rebuild_sdlc_index.py",
              "authoring/release-targets/" + version + ".json",
              "authoring/sdlc-workflow/SOURCE-CLOSURE.json", "authoring/sdlc-workflow/PURPOSE.json",
              "authoring/sdlc-workflow/RULES.json"]
     provenance = {"profile": "purpose-context.release-provenance/1", "index_id": ident,
                   "method": sources["method"], "construction_basis": core.read_json(PRODUCT / "stdo_purpose_context.json")["constitution"]["stdo"]["basis"],
-                  "predecessor": previous, "inputs": inputs_pin(names), "source_delta_sha256": core.raw_digest(encoded(delta)),
+                  "predecessor": previous, "inputs": development.evidence_inputs(inputs_pin(names), recorded),
+                  "source_delta_sha256": core.raw_digest(encoded(delta)),
                   "mechanical_validation": checked, "semantic_coverage": "unassessed", "covered": False,
                   "standing": "Exact native-cut index candidate; publication and applicable independent assessment are external records.",
                   "limits": ["Constraint coverage does not prove task admission, implementation correctness or acceptance.",
@@ -231,6 +235,11 @@ def artifacts(ident: str, previous: dict, sources: dict, purpose: dict, index: d
     values = {"INDEX.json": index, "PURPOSE.json": purpose, "SOURCES.json": sources,
               "PROVENANCE.json": provenance, "SOURCE-DELTA.json": delta}
     generated = {relative / name: encoded(value) for name, value in values.items()}
+    if not check and any(not (PRODUCT / path).is_file() or (PRODUCT / path).read_bytes() != body
+                         for path, body in generated.items()):
+        # a build that changes the index pins the inputs it read (development.evidence_inputs)
+        provenance["inputs"] = inputs_pin(names)
+        generated[relative / "PROVENANCE.json"] = encoded(provenance)
     entry = {**copy.deepcopy(previous), "id": ident, "description": purpose["description"],
              "subject_id": sources["subject_id"], "method": sources["method"], "purpose_id": purpose["id"],
              "purpose_sha256": core.digest(purpose), "corpus_sha256": view["corpus_sha256"], "view_sha256": view["view_sha256"],
@@ -255,10 +264,13 @@ def build(args: argparse.Namespace) -> dict:
     collection = core.read_json(PRODUCT / INDEXES / "CATALOG.json")
     by_id = {entry["id"]: entry for entry in collection["entries"]}
     py_entry, py_files = python_index(root, args.predecessor_source_root.absolute(), method, authoring,
-                                      by_id[authoring["python_predecessor_index"]], args.version)
-    sd_entry, sd_files = sdlc_index(root, method, authoring, by_id[authoring["sdlc_predecessor_index"]], args.version)
+                                      by_id[authoring["python_predecessor_index"]], args.version, args.check)
+    sd_entry, sd_files = sdlc_index(root, method, authoring, by_id[authoring["sdlc_predecessor_index"]], args.version,
+                                    args.check)
     selected = {py_entry["id"], sd_entry["id"]}
-    collection["entries"] = [e for e in collection["entries"] if e["id"] not in selected] + [py_entry, sd_entry]
+    # The catalog's order is a property of its content: entries sorted by ID.
+    collection["entries"] = sorted([e for e in collection["entries"] if e["id"] not in selected] + [py_entry, sd_entry],
+                                   key=lambda entry: entry["id"])
     generated = {**py_files, **sd_files, INDEXES / "CATALOG.json": encoded(collection)}
     public = core.read_json(PRODUCT / "PUBLIC_MANIFEST.json")
     public["release"] = {"version": args.version, "native_method": method,

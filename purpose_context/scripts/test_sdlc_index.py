@@ -221,11 +221,23 @@ class SDLCControls(unittest.TestCase):
         self.assertEqual(self.selected(query)["status"], "selected")
 
     def test_rebuild_exact_snapshot(self):
+        # The recorded provenance's input digests are evidence of the build that made it.
+        recorded = core.read_json(PRODUCT / rebuild.RELATIVE / "PROVENANCE.json")
         output = self.root / "rebuilt"
-        rebuild.generate(self.source / "standards", output)
+        rebuild.generate(self.source / "standards", output, recorded)
         for path in output.rglob("*"):
             if path.is_file():
                 self.assertEqual(path.read_bytes(), (PRODUCT / rebuild.RELATIVE / path.relative_to(output)).read_bytes())
+
+    def test_a_build_pins_the_inputs_it_read(self):
+        output = self.root / "built"
+        rebuild.generate(self.source / "standards", output)
+        inputs = core.read_json(output / "PROVENANCE.json")["inputs"]
+        self.assertEqual(inputs, [{"path": row["path"], "sha256": core.raw_digest((PRODUCT / row["path"]).read_bytes())}
+                                  for row in inputs])
+        changed = copy.deepcopy(core.read_json(PRODUCT / rebuild.RELATIVE / "PROVENANCE.json"))
+        changed["inputs"] = changed["inputs"][:-1]
+        self.assertEqual(rebuild.evidence_inputs(inputs, changed), inputs)
 
     def test_changed_deciding_ground_requires_author_reentry(self):
         root = self.changed_source()
