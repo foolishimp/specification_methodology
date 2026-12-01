@@ -119,7 +119,8 @@ _NUMBERED_TITLE = re.compile(r"^(?:\d+(?:\.\d+)+[A-Z]?[.)]?|\d+[A-Z]?[.)]|\d+)\s
 
 # Release or version name: x.y.z with an optional candidate suffix, or a
 # version-line name such as "release 3.3". A date written with dots is not one.
-_VERSION = re.compile(r"(?<![\w.§])v?\d+\.\d+\.\d+(?:-rc\.\d+|rc\d+)?(?!\w)(?!\.\d)")
+# A version after a URL-encoded slash, as in a release tag `name%2Fv3.3.0`, is one.
+_VERSION = re.compile(r"(?:(?<=%2F)|(?<![\w.§]))v?\d+\.\d+\.\d+(?:-rc\.\d+|rc\d+)?(?!\w)(?!\.\d)")
 _DOTTED_DATE = re.compile(r"^(?:\d{1,2}\.\d{1,2}\.\d{4}|\d{4}\.\d{1,2}\.\d{1,2})$")
 _LINE_NAME = re.compile(
     r"\b(?:STDO|[Ll]ine|[Rr]elease|[Vv]ersion|[Bb]asis)\s+v?\d+\.\d+(?![.\d])"
@@ -161,7 +162,7 @@ _BARE_ANCHOR = re.compile(r"(?<![\w/.-])([\w./-]*\.md)#(\d[\w-]*)")
 _NUMBERED_PART = re.compile(
     r"\b(?:[Ss]teps?|[Ii]tems?|[Rr]ows?|[Rr]outes?|[Rr]ules?|[Pp]aragraphs?|[Cc]lauses?|[Qq]uestions?|"
     r"[Cc]riteri(?:on|a)|[Pp]arts?|[Dd]iscriminators?|[Ss]tages?|[Pp]hases?|[Oo]bligations?|"
-    r"[Cc]onditions?|[Pp]atterns?|[Cc]olumns?|[Bb]ullets?|[Ss]entences?)\s+\d+\b"
+    r"[Cc]onditions?|[Pp]atterns?|[Cc]olumns?|[Bb]ullets?|[Ss]entences?|[Cc]laims?|[Cc]ases?)\s+\d+\b"
 )
 # An ordinal word names a position only with a part of a page or table. With
 # a step, route or line it describes an order of work ("once its first step
@@ -169,7 +170,7 @@ _NUMBERED_PART = re.compile(
 _ORDINAL = re.compile(
     r"(?<![-\w])(?<!\ba )(?<!\bA )(?<!\ban )(?<!\bAn )(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|last)\s+"
     r"(?:rows?|items?|sections?|paragraphs?|bullets?|clauses?|sentences?|columns?|"
-    r"parts?|headings?|subsections?)\b"
+    r"parts?|headings?|subsections?|cases?|claims?)\b"
 )
 _LINES = re.compile(r"\blines?\s+\d+(?:\s*(?:-|–|to)\s*\d+)?\b(?!\.\d)")
 _LINE_ANCHOR = re.compile(r"#L\d+(?:-L?\d+)?\b")

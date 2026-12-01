@@ -254,6 +254,8 @@ BREACHES = [
     ("The value is in row 4.", [("ordinal", "row 4")]),
     ("Read the third row first.", [("ordinal", "third row")]),
     ("It meets obligation 23 and conditions 1 and 2.", [("ordinal", "obligation 23"), ("ordinal", "conditions 1")]),
+    ("It states claim 9 and the third case.", [("ordinal", "claim 9"), ("ordinal", "third case")]),
+    ("Its tag page is releases/tag/stdo%2Fv3.3.0-rc.7 today.", [("release-version", "v3.3.0-rc.7")]),
     ("The claim rests on lines 10-20.", [("line-range", "lines 10-20")]),
     ("Its warning is at GETTING_STARTED.md:864.", [("line-range", "GETTING_STARTED.md:864")]),
 ]
@@ -283,6 +285,7 @@ LAWFUL = [
     "The host is 127.0.0.1 and the hex word deadbeef has no digit.",
     "An actor reads the read-first routes, then the first time it acts.",
     "Let a second step run on every output; an eighth item is appended.",
+    "Whether it ended is a second question; claim CC-9 and the case `out_of_frame` hold.",
     "Once its first step is done, say so in your first line and take the second route.",
     "The `stateDiagram-v2` model is text-native.",
     "Its URI is stdo://releases/<cut>/ and its digest `<sha256>`.",
