@@ -10,7 +10,7 @@ aligns Product intended end state with Goals current epics. R31-01 through R31-0
 apply with RC2 as predecessor and RC3 as current cut. The
 [RC3 contract](../../../../releases/3.1.0-rc.3/RELEASE.md) binds changed-meaning
 assessment and actual-cut dependencies. All six suffixes advance together;
-manager version is `3.1.0rc3`. Construction remains installed STDO 3.0.4.
+manager version is `3.1.0rc3`. Construction remains on the installed basis.
 
 ## Preserved initial RC1 relation
 
@@ -18,9 +18,8 @@ The owner's [2026-11-15 release activation](../../../../.ai-workspace/work/STDO_
 selects public version line **3.1.0**, initially the immutable **3.1.0-rc.1**
 cut, as a normal GitHub release. Its moving version selectors retain RC
 semantics. No new stable cut, consumer adoption or global installation follows.
-Construction continues under the exact installed STDO 3.0.4 basis selected by
-[stdo_3.json](../../stdo_3.json), manifest
-`102817a3f4bea4dca1d6fa0fc634b94404dd2ba82ba6d8c38b273402dda9f95b`.
+Construction continues under the exact installed basis selected, with its manifest, by
+[stdo_3.json](../../stdo_3.json).
 
 ## Product relation and native subject
 

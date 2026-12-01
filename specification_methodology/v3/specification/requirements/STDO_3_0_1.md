@@ -11,8 +11,8 @@ The native predecessor is published `3.0.0-rc.1`, commit
 `0a04feb788c080183b58cf4a162e88372be1d87e`, manifest
 `069285ad5a79d59ca2dd835e34a54b3e537b0eeef99c29994b18c339dbe62232`.
 This is a prerelease, with no inferred final 3.0.0 acceptance. The first
-successor target is `3.0.1-rc.1`. The selected builder remains installed
-2.5.1 RC2 with the Definition's unchanged exact manifest.
+successor target is `3.0.1-rc.1`. The selected builder remains the installed
+reconstruction predecessor with the Definition's unchanged exact manifest.
 
 ## Deterministic processing and operation authority
 
