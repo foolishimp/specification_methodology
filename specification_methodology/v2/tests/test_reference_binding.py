@@ -1,0 +1,528 @@
+"""The manager's reference-binding check, steel thread first.
+
+A new Product made by the Getting Started New Project path is checked first;
+then one breach of each kind, the lawful neighbour of each, the generated
+block and pages, and the places exempt by kind.
+"""
+
+from __future__ import annotations
+
+import contextlib
+import io
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+from stdo_toolchain.cli import main
+from stdo_toolchain.constants import BOOTSTRAP_END, BOOTSTRAP_START
+from stdo_toolchain.errors import StdoError
+from stdo_toolchain.product_definition import install_bootstrap
+from stdo_toolchain.reference_binding import (
+    KINDS,
+    check_references,
+    render_text,
+    scan_page,
+)
+from stdo_toolchain.store import Store
+from test_toolchain import ReleaseFixture, definition_document, run_git
+
+SOURCE = Path(__file__).resolve().parents[2] / "v3/build_tenants/common"
+SHIPPED_TEMPLATES = SOURCE / "standards/templates"
+GUIDE = SOURCE / "plugins/spec/references/GETTING_STARTED.md"
+
+# Shipped template -> the page a new Product writes from it.
+NEW_PROJECT_PAGES = {
+    "PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md": "specification/REFERENCE_FRAME_BASIS.md",
+    "INTENT_TEMPLATE.md": "specification/INTENT.md",
+    "PRODUCT_TEMPLATE.md": "specification/PRODUCT.md",
+    "GOALS_TEMPLATE.md": "specification/GOALS.md",
+    "requirements/README_TEMPLATE.md": "specification/requirements/README.md",
+}
+SETUP_TEMPLATES = (
+    "AGENTS_TEMPLATE.md",
+    "CLAUDE_TEMPLATE.md",
+    "PRODUCT_DEFINITION_TEMPLATE.json",
+    *NEW_PROJECT_PAGES,
+)
+
+
+def setup_script() -> str:
+    """The New Project setup transaction exactly as Getting Started gives it."""
+    guide = GUIDE.read_text(encoding="utf-8")
+    marker = (
+        '"$STDO_FRAME_TEMPLATE_PATH" '
+        "./specification/REFERENCE_FRAME_BASIS.md <<'PY'\n"
+    )
+    start = guide.index(marker) + len(marker)
+    end = guide.index("\nPY\n```", start)
+    return guide[start:end]
+
+
+def lines_of(report: dict) -> list[tuple[str, int, str, str]]:
+    return [
+        (item["path"], item["line"], item["kind"], item["text"])
+        for item in report["breaches"]
+    ]
+
+
+def write(path: Path, text: str) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+    return path
+
+
+def new_project(
+    root: Path, templates: dict[str, bytes]
+) -> tuple[Path, Path, Store]:
+    """Install a cut that ships `templates`, then make a Product the New Project way.
+
+    The cut is installed into a private store; the definition and frame-basis
+    templates are resolved from it and copied by Getting Started's own setup
+    transaction; the placeholders are filled; the other page templates are
+    written to their pages; `stdo bootstrap` writes the agent files.
+    """
+    fixture = ReleaseFixture(root)
+    directory = fixture.project_root / "specification" / "standards" / "templates"
+    for name, data in templates.items():
+        write(directory / name, "").write_bytes(data)
+    run_git(fixture.repository, "add", ".")
+    run_git(fixture.repository, "commit", "-qm", "setup templates")
+    run_git(fixture.repository, "tag", "-a", "v1.0.0-rc.2", "-m", "RC2")
+    store = Store(root / "store")
+    installed = store.install(str(fixture.repository), "v1.0.0-rc.2")
+
+    project = root / "product"
+    resolved = {
+        name: store.resolve(f"{installed.uri}standards/templates/{name}")
+        for name in templates
+    }
+    completed = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            setup_script(),
+            str(resolved["PRODUCT_DEFINITION_TEMPLATE.json"]),
+            str(project / "stdo_default.json"),
+            str(resolved["PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md"]),
+            str(project / "specification/REFERENCE_FRAME_BASIS.md"),
+        ],
+        cwd=root,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if completed.returncode:
+        raise AssertionError(completed.stderr)
+
+    definition = project / "stdo_default.json"
+    document = json.loads(definition.read_text(encoding="utf-8"))
+    document["$schema"] = installed.uri + "standards/schemas/product-definition.schema.json"
+    document["product"]["definition_id"] = "urn:stdo:product-definition:new-product"
+    document["product"]["name"] = "New Product"
+    document["product"]["bounded_context"] = None
+    document["constitution"]["stdo"] = {
+        "source": {"repository": str(fixture.repository)},
+        "selector": "stdo://channels/1.0.0",
+        "basis": {"uri": installed.uri, "manifest_sha256": installed.manifest_sha256},
+    }
+    document["local_constitution"]["disambiguations"] = []
+    document["reference_frame_bases"][0]["authority"] = ["./specification/PRODUCT.md"]
+    document["reference_frame_bases"][0]["applies_to"] = [
+        "urn:stdo:product-definition:new-product"
+    ]
+    write(definition, json.dumps(document, indent=2) + "\n")
+    for name, page in NEW_PROJECT_PAGES.items():
+        if name in resolved and not (project / page).exists():
+            write(project / page, "").write_bytes(resolved[name].read_bytes())
+    install_bootstrap(definition, store)
+    return project, definition, store
+
+
+def lawful_templates() -> dict[str, bytes]:
+    shipped = {
+        name: (SHIPPED_TEMPLATES / name).read_bytes()
+        for name in ("AGENTS_TEMPLATE.md", "CLAUDE_TEMPLATE.md", "PRODUCT_DEFINITION_TEMPLATE.json")
+    }
+    shipped["PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md"] = (
+        b"# Project Reference-Frame Basis\n\n"
+        b"Each frame is adopted from the basis named by the Product Definition. See\n"
+        b"[SPEC_METHOD, Reference binding](../standards/SPEC_METHOD.md#reference-binding).\n"
+    )
+    shipped["INTENT_TEMPLATE.md"] = b"# Intent\n\nWhat this Product is for.\n"
+    shipped["PRODUCT_TEMPLATE.md"] = b"# Product\n\n## Product Terms\n\nThe terms.\n"
+    shipped["GOALS_TEMPLATE.md"] = b"# Goals\n\nThe current wave.\n"
+    shipped["requirements/README_TEMPLATE.md"] = (
+        b"# Requirements\n\n## REQ-NEW-001 First requirement\n\nIt holds.\n"
+    )
+    return shipped
+
+
+class NewProjectSteelThread(unittest.TestCase):
+    def test_a_new_project_from_lawful_templates_passes(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            project, definition, _ = new_project(Path(temporary), lawful_templates())
+            self.assertIn(BOOTSTRAP_START, (project / "AGENTS.md").read_text())
+            report = check_references(definition)
+            self.assertEqual(report["breaches"], [])
+            self.assertTrue(report["valid"])
+            checked = {
+                "AGENTS.md",
+                "CLAUDE.md",
+                "specification/GOALS.md",
+                "specification/INTENT.md",
+                "specification/PRODUCT.md",
+                "specification/REFERENCE_FRAME_BASIS.md",
+                "specification/requirements/README.md",
+            }
+            self.assertEqual(set(report["places"]["authored"]), checked)
+            self.assertEqual(report["files_checked"], len(checked))
+            self.assertIn("0 breaches in 0 of 7 checked files", render_text(report))
+
+    def test_a_new_project_from_the_shipped_templates_inherits_only_their_breaches(
+        self,
+    ) -> None:
+        """Everything a new Product breaches comes from the page templates it copied.
+
+        The definition, the generated bootstrap block (which the shipped
+        templates carry) and the manager's own writes add none. While a
+        shipped page template carries a breach, a new Product carries it at the
+        same line; when the templates keep the rule, a new Product passes.
+        """
+        templates = {name: (SHIPPED_TEMPLATES / name).read_bytes() for name in SETUP_TEMPLATES}
+        with tempfile.TemporaryDirectory() as temporary:
+            project, definition, _ = new_project(Path(temporary), templates)
+            report = check_references(definition)
+            expected = []
+            for name, page in NEW_PROJECT_PAGES.items():
+                expected.extend(
+                    (item.path, item.line, item.kind, item.text)
+                    for item in scan_page(
+                        templates[name].decode("utf-8"),
+                        page=project / page,
+                        shown=page,
+                    )
+                )
+            self.assertEqual(sorted(lines_of(report)), sorted(expected))
+            self.assertEqual(report["valid"], not expected)
+            self.assertEqual(
+                {path for path, *_ in lines_of(report)} - set(NEW_PROJECT_PAGES.values()),
+                set(),
+            )
+
+
+def product(root: Path, **overrides: object) -> Path:
+    """A minimal Product tree with one clean page on each surface."""
+    document = definition_document(root / "repository", "stdo://releases/v1.0.0/", "0" * 64)
+    document["how"]["build_tenants"][0]["root"] = "./build_tenants/main/"
+    document["how"]["build_tenants"][0]["design"] = ["./build_tenants/main/design/#design"]
+    document["how"]["build_tenants"][0]["implementation"] = [
+        "./build_tenants/main/src/#code",
+        "./build_tenants/main/release/",
+    ]
+    document["ticketing"]["goals"] = "./specification/GOALS.md"
+    document["ticketing"]["sprints"] = {"root": "./.ai-workspace/sprints/"}
+    document.update(overrides)
+    write(root / "stdo_default.json", json.dumps(document, indent=2) + "\n")
+    write(root / "specification/INTENT.md", "# Intent\n\nWhy.\n")
+    write(root / "specification/PRODUCT.md", "# Product\n\n## Frames\n\nThe frames.\n")
+    write(root / "specification/GOALS.md", "# Goals\n\nThe wave.\n")
+    write(root / "specification/requirements/README.md", "# Requirements\n\nNone yet.\n")
+    write(root / "build_tenants/main/design/README.md", "# Design\n\nThe design.\n")
+    write(root / "build_tenants/main/src/main.py", "print('hello')\n")
+    return root / "stdo_default.json"
+
+
+# One breach of each kind, line by line, with the text the check reports.
+BREACHES = [
+    ("Stands on release 3.3.0-rc.7 today.", [("release-version", "3.3.0-rc.7")]),
+    ("Built on STDO 3.3 for now.", [("release-version", "STDO 3.3")]),
+    ("Its manifest digest is " + "ab12" * 16 + ".", [("content-digest", "ab12" * 16)]),
+    ("Made at commit 6a81893c4.", [("content-digest", "6a81893c4")]),
+    ("Download stdo-v3.3.0-rc.7-manifest.json first.", [("version-in-name", "stdo-v3.3.0-rc.7-manifest.json")]),
+    ("The pointer is `policy-v1`.", [("version-in-name", "policy-v1")]),
+    ("As SPEC_METHOD §4 Procedures requires.", [("section-number", "§4")]),
+    ("Under section 10 of the guide.", [("section-number", "section 10")]),
+    ("See [Procedures](../SPEC_METHOD.md#4-procedures).", [("numbered-anchor", "../SPEC_METHOD.md#4-procedures")]),
+    ("## 4. Procedures", [("numbered-heading", "## 4. Procedures")]),
+    ("### 11.5D Evidence and bounded decisions", [("numbered-heading", "### 11.5D Evidence and bounded decisions")]),
+    ("Then step 3 runs.", [("ordinal", "step 3")]),
+    ("The value is in row 4.", [("ordinal", "row 4")]),
+    ("Read the third row first.", [("ordinal", "third row")]),
+    ("The claim rests on lines 10-20.", [("line-range", "lines 10-20")]),
+    ("Its warning is at GETTING_STARTED.md:864.", [("line-range", "GETTING_STARTED.md:864")]),
+]
+
+# The nearest lawful text to each breach; none is a breach.
+LAWFUL = [
+    "Stands on the basis today.",
+    "The release record names the version; the binding place holds it.",
+    "Its manifest digest is in the binding place.",
+    "Made at the commit the evidence names.",
+    "Download the native manifest first.",
+    "The pointer is `policy`.",
+    "As [SPEC_METHOD, Procedures](../SPEC_METHOD.md#procedures) requires.",
+    "Under the section Procedures of the guide.",
+    "See [Procedures](../SPEC_METHOD.md#procedures).",
+    "## Procedures",
+    "### RF-002 Finite attention",
+    "### 2026-12-01 owner ruling",
+    "Then the step Admission runs.",
+    "The value is in the row `D267`.",
+    "Read the row for REQ-ALG-007 first, then T-009 and STDO-UP-012.",
+    "The claim rests on the section Scope.",
+    "The version of a record is not its identity; versioning is a word.",
+    "It makes 3 retries over 10 lines, 2 steps and 4 rows in 1.5 seconds.",
+    "Ruled on 2026-12-01 at 23:41, also written 1.12.2026.",
+    "The run id is 550e8400-e29b-41d4-a716-446655440000.",
+    "The host is 127.0.0.1 and the hex word deadbeef has no digit.",
+    "An actor reads the read-first routes, then the first time it acts.",
+    "The `stateDiagram-v2` model is text-native.",
+    "Its URI is stdo://releases/<cut>/ and its digest `<sha256>`.",
+    "Python 3 and ES2022 targets, a line of work, a first-class step.",
+    "See [the ruling](#2026-12-01-owner-ruling) and [the frame](#rf-002-finite-attention).",
+]
+
+
+class EachKind(unittest.TestCase):
+    def test_every_kind_has_a_case(self) -> None:
+        self.assertEqual({kind for _, found in BREACHES for kind, _ in found}, set(KINDS))
+
+    def test_one_breach_of_each_kind_fails_with_exactly_those_lines(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            definition = product(Path(temporary))
+            self.assertTrue(check_references(definition)["valid"])
+            page = Path(temporary) / "specification/requirements/README.md"
+            base = len(page.read_text().splitlines())
+            page.write_text(
+                page.read_text() + "".join(line + "\n" for line, _ in BREACHES)
+            )
+            report = check_references(definition)
+            expected = [
+                ("specification/requirements/README.md", base + index, kind, text)
+                for index, (_, found) in enumerate(BREACHES, 1)
+                for kind, text in found
+            ]
+            self.assertEqual(lines_of(report), expected)
+            self.assertFalse(report["valid"])
+            self.assertEqual(sum(report["totals"].values()), len(expected))
+            first = report["breaches"][0]
+            self.assertEqual(
+                render_text(report).splitlines()[0],
+                f"specification/requirements/README.md:{base + 1}: release-version: "
+                f"3.3.0-rc.7: {first['instead']}",
+            )
+
+    def test_the_nearest_lawful_text_passes(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            definition = product(Path(temporary))
+            page = Path(temporary) / "specification/requirements/README.md"
+            page.write_text(page.read_text() + "".join(line + "\n" for line in LAWFUL))
+            report = check_references(definition)
+            self.assertEqual(report["breaches"], [])
+
+    def test_a_numbered_anchor_is_judged_by_the_heading_it_names(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            definition = product(Path(temporary))
+            root = Path(temporary)
+            write(
+                root / "specification/PRODUCT.md",
+                "# Product\n\n## 2026-12-01 ruling\n\n## 3. Scope\n\n"
+                "[a](#2026-12-01-ruling) [b](#3-scope) [c](INTENT.md#7-missing)\n",
+            )
+            report = check_references(definition)
+            self.assertEqual(
+                [(item[2], item[3]) for item in lines_of(report)],
+                [
+                    ("numbered-heading", "## 3. Scope"),
+                    ("numbered-anchor", "#3-scope"),
+                    ("numbered-anchor", "INTENT.md#7-missing"),
+                ],
+            )
+
+
+SECTION_SIGN_BLOCK = (
+    f"{BOOTSTRAP_START}\n## STDO Bootstrap\n\nAs SPEC_METHOD §4 Procedures requires.\n{BOOTSTRAP_END}\n"
+)
+
+
+class GeneratedPlaces(unittest.TestCase):
+    def test_the_bootstrap_block_passes_in_a_declared_target_only(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            write(root / "AGENTS.md", "# Agents\n\nOwned text.\n\n" + SECTION_SIGN_BLOCK)
+            write(root / "CLAUDE.md", SECTION_SIGN_BLOCK + "\nOwned text on step 2.\n")
+            write(root / "build_tenants/main/design/AGENTS_TEMPLATE.md", SECTION_SIGN_BLOCK)
+            report = check_references(definition)
+            self.assertEqual(
+                lines_of(report),
+                [
+                    ("CLAUDE.md", 7, "ordinal", "step 2"),
+                    ("build_tenants/main/design/AGENTS_TEMPLATE.md", 4, "section-number", "§4"),
+                ],
+            )
+
+    def test_a_page_a_frame_manifest_lists_passes_and_its_authored_strings_do_not(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            frames = root / "build_tenants/main/src/standards/frames"
+            write(frames / "bootstrap.md", "# Frame: bootstrap\n\nRoutes to §4 and row 2.\n")
+            write(frames / "hand.md", "# Frame: hand\n\nRoutes to §4.\n")
+            manifest = {
+                "kind": "reference_frame_declarations",
+                "preamble": "Form: the minimal declaration, §13.",
+                "frames": [
+                    {
+                        "id": "bootstrap",
+                        "path": "standards/frames/bootstrap.md",
+                        "sha256": "ab" * 32,
+                        "routes": [{"anchor": "scope", "owner_sha256": "cd" * 32}],
+                    }
+                ],
+            }
+            write(frames / "FRAME_INPUTS.json", json.dumps(manifest, indent=2) + "\n")
+            write(
+                root / "build_tenants/main/src/standards/README.md",
+                "# Standards\n\n<!-- frame-common:start -->\nSee §4.\n<!-- frame-common:end -->\n"
+                "Outside, see §5.\n",
+            )
+            report = check_references(definition)
+            self.assertEqual(
+                lines_of(report),
+                [
+                    ("build_tenants/main/src/standards/README.md", 6, "section-number", "§5"),
+                    ("build_tenants/main/src/standards/frames/FRAME_INPUTS.json", 3, "section-number", "§13"),
+                    ("build_tenants/main/src/standards/frames/hand.md", 3, "section-number", "§4"),
+                ],
+            )
+            self.assertEqual(
+                report["places"]["generated-page"],
+                ["build_tenants/main/src/standards/frames/bootstrap.md"],
+            )
+
+
+class PlacesByKind(unittest.TestCase):
+    def test_binding_places_and_release_records_hold_exact_values_not_positions(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            src = root / "build_tenants/main/src"
+            write(src / "package.json", '{"name": "main", "version": "1.2.3", "description": "see §4"}\n')
+            write(src / ".claude-plugin/plugin.json", '{"name": "spec", "version": "3.3.0-rc.7"}\n')
+            write(src / "pnpm-lock.yaml", "lockfileVersion: '9.0'\npackages:\n  a@1.2.3: {}\n")
+            write(src / "stdo_copy.json", (root / "stdo_default.json").read_text())
+            write(
+                root / "build_tenants/main/release/release-note.md",
+                "# Release 3.3.0\n\nCut v3.3.0-rc.7 at b2e21ad0a; see §4.\n",
+            )
+            write(src / "LICENSE", "Apache License\nVersion 2.0, January 2004\nSections 1 through 9.\n")
+            report = check_references(definition)
+            self.assertEqual(
+                lines_of(report),
+                [
+                    ("build_tenants/main/release/release-note.md", 3, "section-number", "§4"),
+                    ("build_tenants/main/src/package.json", 1, "section-number", "§4"),
+                ],
+            )
+            self.assertEqual(report["places"]["third-party-text"], ["build_tenants/main/src/LICENSE"])
+            self.assertEqual(report["places"]["generated-record"], ["build_tenants/main/src/pnpm-lock.yaml"])
+            self.assertEqual(
+                report["places"]["binding-place"],
+                [
+                    "build_tenants/main/src/.claude-plugin/plugin.json",
+                    "build_tenants/main/src/package.json",
+                    "build_tenants/main/src/stdo_copy.json",
+                ],
+            )
+
+    def test_records_tenant_roots_and_undeclared_trees_are_not_walked(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            for page in (
+                ".ai-workspace/tickets/active/T-001.md",
+                ".ai-workspace/comments/claude/post.md",
+                ".ai-workspace/sprints/S-1.md",
+                "build_tenants/main/NOTES.md",
+                "build_tenants/main/src/node_modules/x/README.md",
+                "build_tenants/main/src/dist/out.md",
+                "README.md",
+            ):
+                write(root / page, "Stands on 3.3.0 under §4, lines 1-2.\n")
+            report = check_references(definition)
+            self.assertEqual(report["breaches"], [])
+            self.assertEqual(
+                [(entry["surface"], entry["path"]) for entry in report["surfaces"]],
+                [
+                    ("goals", "specification/GOALS.md"),
+                    ("intent", "specification/INTENT.md"),
+                    ("product", "specification/PRODUCT.md"),
+                    ("specification", "specification/requirements"),
+                    ("design", "build_tenants/main/design"),
+                    ("implementation", "build_tenants/main/src"),
+                    ("implementation", "build_tenants/main/release"),
+                    ("reference-frame-basis", "specification/PRODUCT.md"),
+                    ("agent-bootstrap", "AGENTS.md"),
+                    ("agent-bootstrap", "CLAUDE.md"),
+                ],
+            )
+            self.assertNotIn("README.md", report["places"].get("authored", []))
+
+    def test_paths_narrow_the_check_and_must_lie_in_the_product(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            write(root / "specification/INTENT.md", "# Intent\n\nOn 3.3.0.\n")
+            write(root / "build_tenants/main/design/README.md", "# Design\n\nUnder §4.\n")
+            narrowed = check_references(definition, [root / "build_tenants/main/design"])
+            self.assertEqual(
+                lines_of(narrowed),
+                [("build_tenants/main/design/README.md", 3, "section-number", "§4")],
+            )
+            with self.assertRaises(StdoError):
+                check_references(definition, [root.parent])
+            with self.assertRaises(StdoError):
+                check_references(definition, [root / ".ai-workspace"])
+
+
+class CommandLine(unittest.TestCase):
+    def run_main(self, *arguments: str) -> tuple[int, str]:
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output), self.assertRaises(SystemExit) as stop:
+            main(list(arguments))
+        return stop.exception.code, output.getvalue()
+
+    def test_text_by_default_json_by_flag_and_the_exit_states_the_verdict(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            code, text = self.run_main("check-references", "--definition", str(definition))
+            self.assertEqual(code, 0)
+            self.assertTrue(text.startswith("0 breaches in 0 of "))
+            write(root / "specification/GOALS.md", "# Goals\n\nFinish step 3.\n")
+            code, text = self.run_main("check-references", "--definition", str(definition))
+            self.assertEqual(code, 1)
+            self.assertEqual(
+                text.splitlines()[0],
+                "specification/GOALS.md:3: ordinal: step 3: " + KINDS["ordinal"],
+            )
+            self.assertIn("by kind: ", text)
+            code, text = self.run_main(
+                "check-references", "--definition", str(definition), "--json"
+            )
+            self.assertEqual(code, 1)
+            report = json.loads(text)
+            self.assertEqual(report["kind"], "stdo.reference-binding-check")
+            self.assertEqual(report["totals"]["ordinal"], 1)
+            code, text = self.run_main(
+                "check-references", "--definition", str(root / "missing.json")
+            )
+            self.assertEqual(code, 2)
+
+
+if __name__ == "__main__":
+    unittest.main()

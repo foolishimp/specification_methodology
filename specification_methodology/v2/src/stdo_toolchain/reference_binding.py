@@ -141,6 +141,10 @@ _SHORT_HEX = re.compile(r"(?<![0-9A-Za-z_-])[0-9a-f]{7,12}(?:…[0-9a-f]{4,12})?
 _SECTION_SIGN = re.compile(r"§\s*\d+(?:\.\d+)*")
 _SECTION_WORD = re.compile(r"\b[Ss]ections?\s+\d+(?:\.\d+)*\b")
 _LINK_FRAGMENT = re.compile(r"\]\(([^)\s#]*)#(\d[^)\s]*)\)")
+# A whole Markdown link, its text included.
+_LINK_WHOLE = re.compile(r"\[(?:[^\[\]]|\[[^\]]*\])*\]\([^)\s]*\)")
+# A member's numbered anchor named outside a link, such as `PAGE.md#7-scope`.
+_BARE_ANCHOR = re.compile(r"(?<![\w/.-])([\w./-]*\.md)#(\d[\w-]*)")
 _NUMBERED_PART = re.compile(
     r"\b(?:[Ss]teps?|[Ii]tems?|[Rr]ows?|[Rr]outes?|[Rr]ules?|[Pp]aragraphs?|[Cc]lauses?|[Qq]uestions?|"
     r"[Cc]riteri(?:on|a)|[Pp]arts?|[Dd]iscriminators?|[Ss]tages?|[Pp]hases?)\s+\d+\b"
@@ -521,9 +525,15 @@ def scan_page(
                 heading = _HEADING.match(line)
                 if heading and _NUMBERED_TITLE.match(heading[2]):
                     found.append(("numbered-heading", line.strip()))
+        links = [link.span() for link in _LINK_WHOLE.finditer(line)]
         for link in _LINK_FRAGMENT.finditer(line):
             if page is None or anchors.numbered(page, link.group(1), link.group(2)):
                 found.append(("numbered-anchor", link.group(0)[2:-1]))
+        for bare in _BARE_ANCHOR.finditer(line):
+            if any(start <= bare.start() < end for start, end in links):
+                continue
+            if page is None or anchors.numbered(page, bare.group(1), bare.group(2)):
+                found.append(("numbered-anchor", bare.group(0)))
         for kind, value in found:
             if kind not in exempt:
                 breaches.append(Breach(shown, number, kind, value, in_code))
