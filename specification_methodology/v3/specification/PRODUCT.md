@@ -6,16 +6,17 @@ The product is a specification methodology. It consists of the documents stating
 
 The method's earlier releases are named STDO, short for Specification, Ticketing, Design and Outcome-Driven Development. The prefix remains in identifiers: a `stdo://` address names a file inside an installed release, which the installed toolchain resolves to the read-only copy on this machine, and rule IDs such as STDO-UP-015 name rules of that release.
 
-The original v3 reconstruction succeeded the method's 2.5.1-rc.2 release. That immutable predecessor, `stdo://releases/v2.5.1-rc.2/` (manifest SHA-256 `3d860ff4c1746f06ac25295a9e205cffb8e7725869615ac77cf2304b70ff2782`), governed that construction. Its C3 contracts and evidence retain that historical basis. Current development uses the builder selected below.
+The original v3 reconstruction succeeded an earlier release of the method, its reconstruction predecessor. That immutable predecessor, whose release URI and manifest SHA-256 [PREDECESSOR_CLAIMS](requirements/PREDECESSOR_CLAIMS.md) records, governed that construction. Its C3 contracts and evidence retain that historical basis. Current development uses the builder selected below.
 
-A predecessor claim is a rule or statement in the previous release that could affect the new one. Every predecessor claim is listed in [requirements/PREDECESSOR_CLAIMS.md](requirements/PREDECESSOR_CLAIMS.md). Each receives exactly one disposition: `conserved`, `superseded`, `intentionally removed` or `not applicable`. The previous release's own rule [STDO-UP-015](stdo://releases/v2.5.1-rc.2/standards/RELEASE_METHOD.md#successor-baseline-conservation-stdo-up-015) requires this before a successor is accepted.
+A predecessor claim is a rule or statement in the previous release that could affect the new one. Every predecessor claim is listed in [requirements/PREDECESSOR_CLAIMS.md](requirements/PREDECESSOR_CLAIMS.md). Each receives exactly one disposition: `conserved`, `superseded`, `intentionally removed` or `not applicable`. The previous release's own rule STDO-UP-015, RELEASE_METHOD, Successor Baseline Conservation, requires this before a successor is accepted.
 
 Under the [standalone successor requirement](requirements/README.md#standalone-successor-requirement), the product establishes its foundational commitments and reconstructs the method on them. Restatement requires foundation-to-law, ownership-and-use, standalone conservation and demonstrated reduction. Unchanged text is permitted when those relationships hold. The new release is complete without the previous release in force. Its size follows the obligations it must express; retaining an old member's layout or adding an explanatory layer does not establish reduction.
 
 Each rule has one owning section, under [Method Structure](#method-structure) and the [single ownership requirement](requirements/README.md#single-ownership-requirement).
 
-The complete five-Product [3.0.5-rc.1 cohort](requirements/COMPLETE_RELEASE.md)
-is a historical distribution subject on public version line STDO 3.0.5.
+The complete five-Product [release cohort](requirements/COMPLETE_RELEASE.md)
+is a historical distribution subject; its [release record](../.ai-workspace/work/STDO305_RC_RESET/RELEASED.md)
+names its exact cut and public version line.
 Its owner reset grant and custody remain in
 [the reset activation](../.ai-workspace/work/STDO305_RC_RESET/release-tools/ACTIVATION.json),
 and its publication status is recorded in the original release evidence.
@@ -28,21 +29,21 @@ the [bounded RC2 correction](../../../.ai-workspace/work/STDO_3_1_RC2_2026-11-15
 and the [approved RC3 correction](../../../.ai-workspace/work/STDO_3_1_RC3_2026-11-18/ACTIVATION.md).
 Native source, context and visual dependencies retain separate identities;
 qualification follows the current frozen subjects and actual evidence. The
-adopted construction builder remains exact STDO 3.0.4.
+adopted construction builder remains the exact basis.
 
-The preceding distribution increment, STDO 3.0.4, is published under the owner's
+The preceding distribution increment is published under the owner's
 [release selection](../.ai-workspace/work/STDO304_DELIVERY/SELECTION.md); the
 [release record](../.ai-workspace/work/STDO304_DELIVERY/RELEASED.md) binds its
 exact publication, public installation and closed independent review.
 It adds the reviewed [coordinated skills](requirements/COORDINATED_SKILLS.md),
 [review-flow amendment](requirements/REVIEW_FLOW.md) and bounded reader repairs
-to the published 3.0.3 payload. Release integrity is checked separately from the
+to the published payload of its predecessor, which that record names. Release integrity is checked separately from the
 retained, limited native workflow qualification. Consumer selections and the
 independently owned a_c/Skills source bundle remain unchanged.
 
-The preceding 3.0.3 distribution introduced
+The distribution before it introduced
 [installed interactive documentation](requirements/INSTALLED_DOCUMENTATION.md)
-under [T-006](../.ai-workspace/tickets/active/T-006-STDO-3.0.3-documentation.md).
+under T-006.
 The constraint explorer is a required documentation asset. Packaging preserves
 its exact represented source and explanatory standing; it does not turn a
 historical graph into the current methodology or a proof of its prose.
@@ -53,11 +54,11 @@ Product ownership, execution contracts and bases remain unchanged.
 
 The preceding source increment is
 [recursive Product composition](requirements/PRODUCT_COMPOSITION.md), constructed
-over the published 3.0.1 baseline. The owner now selects its standalone native
-3.0.2 stable release under the [release selection](../.ai-workspace/work/STDO302_DELIVERY/SELECTION.md).
+over the published baseline before it. The owner now selects its standalone native
+stable release under the [release selection](../.ai-workspace/work/STDO302_DELIVERY/SELECTION.md), which names both.
 It changes no installed consumer basis. The preceding bounded common successor work is the
-[selected 3.0.1 amendment](requirements/STDO_3_0_1.md) under T-004, targeting
-`3.0.1-rc.1` from the exact native `3.0.0-rc.1` predecessor it names. That
+[selected amendment](requirements/STDO_3_0_1.md) under T-004, targeting
+the release candidate T-004 names from the exact native predecessor it names. That
 amendment owns the changed deterministic-kind obligation and compatibility
 scope. The historical v3 reconstruction and inherited acceptance duties
 below retain their original subjects and standing; their historical builder is unchanged.
@@ -97,9 +98,8 @@ policy ownership. The [admitted cross-Product work](../../../.ai-workspace/work/
 owns that source change. The later [release requirement](requirements/RELEASE_3_1.md)
 selects publication without adopting the successor for any consumer.
 
-The owner now selects `stdo://releases/v3.0.4/`, manifest SHA-256
-`102817a3f4bea4dca1d6fa0fc634b94404dd2ba82ba6d8c38b273402dda9f95b`,
-as the builder for future work in this source project. The exact instruction,
+The owner now selects the basis, which the Product Definition binds with its
+manifest SHA-256, as the builder for future work in this source project. The exact instruction,
 manager adoption plan and bounded evidence are retained in
 [STDO304_BUILDER_ADOPTION](../.ai-workspace/work/STDO304_BUILDER_ADOPTION/README.md).
 The [Product Definition](../stdo_3.json), [current frame configuration](REFERENCE_FRAME_BASIS.md#activations-and-owners)
@@ -108,10 +108,10 @@ and [versioned tool binding](../development/STDO_3_0_4.md) route that use.
 This is post-release consumer adoption. It changes no method source law,
 peer Product basis, published release or past acceptance. The reconstruction
 requirements, C3 dispositions, isolation details and qualification below keep
-the subjects and 2.5.1-rc.2 basis under which they were admitted. Future work
-enters through the selected 3.0.4 owners and an exact current grant. Reusing a
+the subjects and the reconstruction predecessor's basis under which they were admitted. Future work
+enters through the basis's owners and an exact current grant. Reusing a
 legacy concrete operation requires its own applicability and, where relevant,
-3.0.4 deterministic-operation classification; the adoption makes no blanket
+the basis's deterministic-operation classification; the adoption makes no blanket
 compatibility or renewed qualification claim.
 
 ## Foundational Reduction
@@ -184,7 +184,7 @@ Each refinement preserves the obligations above it. A material constituent repea
 
 Profiles include outcome-driven development of typed graph programs, user-interface construction from typed state and messages, and world modelling over authoritative source systems. Operational profiles specialise the reference-frame contract through task catalogues and justified coordination arrangements. Guides own writing, posting and glossary conventions; packaging carries the method's members and entry points.
 
-The a_c interpretation represents the method's laws, results and declared maps as a recoverable logic compression, retaining premises, dependencies, consequences, policy choices and unresolved conditions. Reference-frame projections select the governing constraint surface and material for a task from their owners. Interpretation and projection apply across the tiers; neither creates a second rule owner or an execution grant. Their fidelity follows the constraint-surface requirement; task sufficiency is evaluated through criterion 4 of the [C3 contract](#c3-construction-contract).
+The a_c interpretation represents the method's laws, results and declared maps as a recoverable logic compression, retaining premises, dependencies, consequences, policy choices and unresolved conditions. Reference-frame projections select the governing constraint surface and material for a task from their owners. Interpretation and projection apply across the tiers; neither creates a second rule owner or an execution grant. Their fidelity follows the constraint-surface requirement; task sufficiency is evaluated through the frame-use criterion of the [C3 contract](#c3-construction-contract).
 
 ## Build-Tenant Binding
 
@@ -199,8 +199,8 @@ The common specification bounds the permitted realisations. Each tenant selects 
 | Coordinate | Binding |
 |---|---|
 | Product line | the Specification Methodology, whose 2.* source project is `specification_methodology/v2/` (`urn:stdo:product-definition:specification-methodology`) and whose release namespace is `specification_methodology` |
-| Release | successor releases on that line, in the same namespace; current release work follows [RELEASE](stdo://releases/v3.0.4/standards/RELEASE.md), while historical cuts retain their original release basis |
-| Reconstruction predecessor | `stdo://releases/v2.5.1-rc.2/`, immutable; current development basis is declared above |
+| Release | successor releases on that line, in the same namespace; current release work follows the basis's RELEASE, while historical cuts retain their original release basis |
+| Reconstruction predecessor | the immutable release whose URI and manifest SHA-256 [PREDECESSOR_CLAIMS](requirements/PREDECESSOR_CLAIMS.md) records; current development basis is declared above |
 | Source project | `specification_methodology/v3/`, beside the 2.* source project, which it does not overwrite |
 | Identifiers | `urn:stdo:product-definition:stdo-3`, `urn:stdo-3:bounded-context:method` and the `urn:stdo-3:` tenant identities are identifiers, not names. They do not change with the directory or the display name. |
 
@@ -217,13 +217,13 @@ The Foundations own the method's single result algebra: one set of outcome value
 - work steps;
 - effects (changes made to files or systems).
 
-No member, profile or frame defines its own parallel set of evaluation or decision outcomes. A refinement gives finer outcomes for one domain. Its owner binds the predicate and the conditions that determine each value's meaning, keeps the original domain outcome alongside the core value, and never raises the result's standing. Recorded states remain distinct from judgments about those states. The precise obligation is the [single result algebra requirement](requirements/README.md#single-result-algebra-requirement). The [conformance discriminators](conformance/README.md), the common test cases every member is checked against, check it in every member under acceptance criterion 5 of the [C3 Construction Contract](#c3-construction-contract).
+No member, profile or frame defines its own parallel set of evaluation or decision outcomes. A refinement gives finer outcomes for one domain. Its owner binds the predicate and the conditions that determine each value's meaning, keeps the original domain outcome alongside the core value, and never raises the result's standing. Recorded states remain distinct from judgments about those states. The precise obligation is the [single result algebra requirement](requirements/README.md#single-result-algebra-requirement). The [conformance discriminators](conformance/README.md), the common test cases every member is checked against, check it in every member under the discriminator acceptance criterion of the [C3 Construction Contract](#c3-construction-contract).
 
 ## Categorical Construction
 
 Categorical construction is a general capability of the method. The method defines categories of its own constructs and categorical joins, which are maps from one category to another. These maps are distinct from the composition boundaries between successive construction steps. It permits a construction step only where declared laws allow it. Specification documents are the objects. Derivations and refinements are the arrows, and each states what it must preserve. A join of an algorithm category with a computation category is the acceptance instance for the capability. The [categorical demonstration standard](requirements/README.md#categorical-demonstration-standard) states what each categorical claim must show; a claim without it is a hypothesis.
 
-[CAPABILITIES](requirements/CAPABILITIES.md) owns the acceptance contract required for every selected capability. This capability's contract is derived from the steel thread's evidence at step 3 below. It has not been selected yet: the product owner has not chosen it for current work.
+[CAPABILITIES](requirements/CAPABILITIES.md) owns the acceptance contract required for every selected capability. This capability's contract is derived from the steel thread's evidence in the step below that corrects the method from it. It has not been selected yet: the product owner has not chosen it for current work.
 
 The following sequence is this source project's strategy for establishing the categorical capability. Consumers select their own strategy under the universal construction model; activation of this project's steel thread remains a separate owner decision.
 
@@ -250,7 +250,7 @@ Steel thread. Its subject is the sum-and-histogram example. A list of numbers is
    - a comparison of returned meaning, required effects and diagnostics;
    - a refused-input case and an interrupted or uncertain-effect case, run beside normal completion.
 5. Measured latency, bytes moved and memory over a declared workload, with the measurement boundaries stated. The context, time and spend limits of the run that executes it are recorded. Only the cost and generality claims those measurements support are made.
-6. The steel thread's own chain from Intent through Product and Specification to Realisation. Each derivation step is an arrow whose preservation obligation is stated and discharged. A failed derivation is attributed under step 3 and counts against the method only when triangulation places the cause in the method.
+6. The steel thread's own chain from Intent through Product and Specification to Realisation. Each derivation step is an arrow whose preservation obligation is stated and discharged. A failed derivation is attributed as the sequence's correction step states and counts against the method only when triangulation places the cause in the method.
 
 Reference design. The [category-of-algorithms design](../.ai-workspace/comments/claude/assets/20261001T133903Z_STRATEGY_a-category-of-algorithms-with-computation.compressed.md) is a reference design and the steel thread's subject matter. It is read with the [corrections](../.ai-workspace/comments/claude/20261013T012745Z_STRATEGY_categorical_groundwork.md#corrections-to-the-attached-design) in the categorical groundwork strategy. Its five layers are not method rules. They are: the domain calculus (algorithms and their laws); the computational algebra (distributed operations and the cost grade on each arrow); the computational calculus (lawful plans and rewrites); the workload (volumes, arrival rates and service levels); and the binding to a technology stack and operational model.
 
@@ -278,7 +278,7 @@ Their organisation, wording and a_c encodings may differ. Their accepted outputs
 
 ### Construction Authority
 
-The common construction pen edits the common specification and records. Common changes receive review independent of their author before the product owner accepts them. Checkpoint commits on main provide review visibility; they do not supply acceptance. A review result informs the product owner's decision. The [frame basis](REFERENCE_FRAME_BASIS.md) binds current actors and activations under the adopted 3.0.4 release, with the historical C3 configuration separately preserved.
+The common construction pen edits the common specification and records. Common changes receive review independent of their author before the product owner accepts them. Checkpoint commits on main provide review visibility; they do not supply acceptance. A review result informs the product owner's decision. The [frame basis](REFERENCE_FRAME_BASIS.md) binds current actors and activations under the adopted basis, with the historical C3 configuration separately preserved.
 
 Work is done in activations. An activation binds a capable actor to a selected reference frame, its subject and admitted authority. This source project's task-based construction separates two attention needs: carrying out a bounded change and managing delivery across successive tasks. The Executive retains the longer-term outcome and uses a sufficient bounded view of worker results to decide what follows. It requests further bounded evaluation when a decision needs more information. Independent assessment provides the checking required by this construction contract. These needs explain the selected responsibilities below; their named arrangement is one configuration under the installed builder:
 
@@ -290,7 +290,7 @@ These frames organise context and attention for their respective tasks. Their na
 
 #### Historical C3 Disposition Grant
 
-The following grant and six-criterion conjunction remain scoped to original C3 reconstruction under 2.5.1-rc.2. They do not supply current 3.0.4 workflow authority or renew old acceptance. The installed rule for agent-performed construction, [STDO-UP-020](stdo://releases/v2.5.1-rc.2/standards/SPEC_METHOD.md#agentic-construction-execution-stdo-up-020), defines the outcomes a coordinator can give each delegated result. This grant states which of those outcomes the Executive may give in C3.
+The following grant and six-criterion conjunction remain scoped to original C3 reconstruction under the reconstruction predecessor. They do not supply current workflow authority under the basis or renew old acceptance. The installed rule for agent-performed construction, STDO-UP-020, SPEC_METHOD, Agentic Construction Execution, defines the outcomes a coordinator can give each delegated result. This grant states which of those outcomes the Executive may give in C3.
 
 A member restatement supplies successor-owned determinations and the relationships required by the [standalone successor requirement](requirements/README.md#standalone-successor-requirement). Its frontier cone is the rows of PREDECESSOR_CLAIMS it covers, with their supported dispositions. One shared successor owner may cover claims from several predecessor members; a predecessor member may also map to several justified successor owners. The requirement permits unchanged text; neither relocation nor rewriting alone establishes its relationships.
 
@@ -301,9 +301,9 @@ The Executive activation named in the [historical frame basis](REFERENCE_FRAME_B
 - `reject`;
 - `accept` into the tenant's candidate, only on the satisfied conjunction below, when every row of the member's frontier cone is disposed, and under the [acceptance-review assignment](#open-owner-decisions).
 
-All six member acceptance criteria are mandatory, evaluated over the member's declared cone. The Executive binds that scope and the applicability of conditional obligations before assessment; the Reviewer verifies the cited conditions against the actual subject under the installed [Applicability And Required Results](stdo://releases/v2.5.1-rc.2/standards/REFERENCE_FRAME_METHOD.md#applicability-and-required-results) rule. A false applicability condition excludes only that obligation, with its reason and source recorded. It introduces no new result value and does not waive a criterion. Unknown applicability remains unresolved. A criterion with no applicable conditional obligation can be satisfied only after that absence is established; omitted selected tasks or unchecked scope do not establish it.
+All six member acceptance criteria are mandatory, evaluated over the member's declared cone. The Executive binds that scope and the applicability of conditional obligations before assessment; the Reviewer verifies the cited conditions against the actual subject under the installed rule REFERENCE_FRAME_METHOD, Applicability And Required Results. A false applicability condition excludes only that obligation, with its reason and source recorded. It introduces no new result value and does not waive a criterion. Unknown applicability remains unresolved. A criterion with no applicable conditional obligation can be satisfied only after that absence is established; omitted selected tasks or unchecked scope do not establish it.
 
-The Reviewer returns one closed evaluation of the member's conformance, with one overall result and supporting judgments for all six criteria. Overall and criterion results use the installed Reference Frame Method family: `satisfied`, `falsified`, `indeterminate`, `out_of_frame` or `invalid_basis`. The overall result is the conjunction of those judgments under the installed [Result Conjunction](stdo://releases/v2.5.1-rc.2/standards/REFERENCE_FRAME_METHOD.md#result-conjunction). The Executive applies that same owner when combining required evaluations for the disposition. Member acceptance requires all six criteria satisfied on the same exact candidate and governing basis. Missing evaluation, unknown applicability, stale or wrong-subject evidence, authorship conflict or another non-satisfied required result withholds acceptance. Component findings remain available: a known failure is not erased because another obligation is unresolved.
+The Reviewer returns one closed evaluation of the member's conformance, with one overall result and supporting judgments for all six criteria. Overall and criterion results use the installed Reference Frame Method family: `satisfied`, `falsified`, `indeterminate`, `out_of_frame` or `invalid_basis`. The overall result is the conjunction of those judgments under the installed REFERENCE_FRAME_METHOD, Result Conjunction. The Executive applies that same owner when combining required evaluations for the disposition. Member acceptance requires all six criteria satisfied on the same exact candidate and governing basis. Missing evaluation, unknown applicability, stale or wrong-subject evidence, authorship conflict or another non-satisfied required result withholds acceptance. Component findings remain available: a known failure is not erased because another obligation is unresolved.
 
 The product owner accepts any replacement that changes predecessor meaning, including a predecessor requirement. A change to this common specification likewise requires its owning common decision. The common pen records each decision and its exact replacement relations in the affected tenant ticket, citing any shared owner decision. Each dependent `superseded` row cites that record before member acceptance. One owner decision may accept a named set of relations; it need not be repeated per row. A construction grant, accepted general direction or a Reviewer's conformance finding does not by itself accept particular changed meanings. Relocation that preserves meaning remains conservation. The Executive's member acceptance evaluates conformance to the selected contract and grants no additional authority to change that contract.
 
@@ -331,9 +331,9 @@ These local development rules preserve the original tenant reconstruction isolat
   A needed common change is requested from the pen and reaches the tenant by
   merging `main` inward. A tenant does not edit tickets, common files or the
   peer tenant.
-- Current work carrier. Use [TICKETS §5](stdo://releases/v3.0.4/standards/TICKETS.md#5-from-carrier-to-execution) and the exact current grant to select and admit a run-scoped execution contract.
+- Current work carrier. Use the basis's TICKETS, From carrier to execution, and the exact current grant to select and admit a run-scoped execution contract.
 - Historical C3 work carrier. The then-installed
-  [Work-Carrier-To-Execution Rule](stdo://releases/v2.5.1-rc.2/standards/TICKET_METHOD.md#work-carrier-to-execution-rule)
+  TICKET_METHOD, Work-Carrier-To-Execution Rule,
   requires every run to execute under one run-scoped execution contract,
   derived from an existing ticket.
   - C3 work is carried by one upstream authority ticket and one tenant copy
@@ -378,7 +378,7 @@ These local development rules preserve the original tenant reconstruction isolat
   peer tenant's candidate at the donor commit named in its admitted contract
   under [Cross-Synthesis](#cross-synthesis), for porting and comparison. Ported
   text is written only in the porting tenant's own territory.
-- Release cuts. `rc/*` and `release/*` branches are not tenant branches. Historical cuts retain their selected RELEASE_METHOD basis; current release work uses the adopted [RELEASE](stdo://releases/v3.0.4/standards/RELEASE.md) owner.
+- Release cuts. `rc/*` and `release/*` branches are not tenant branches. Historical cuts retain their selected RELEASE_METHOD basis; current release work uses the adopted basis's RELEASE owner.
 
 ### Cross-Synthesis
 
@@ -400,7 +400,7 @@ Both candidates bind the same ratified common input. Each is assessed against th
 
 Before the comparison, a nonauthor specifies the tasks, supplied facts, grants, expected distinctions, ordinary entry routes, tools and resource envelopes; the common pen records them in one shared protocol in common territory, named by the common work carrier and pinned to the same immutable version by both candidates. Expected answers are withheld from task actors. Candidate-specific routing and implementation remain available within those conditions. Curated-frame use and ordinary discovery are reported separately; one cannot stand in for the other. Reuse of an earlier trial requires demonstrated applicability to the shared protocol and current candidate. Changed tasks, additional hints and different acquisition limits remain separate evidence.
 
-Each return accounts for all six member criteria and the [construction and integrated-closure checks](conformance/README.md#construction-and-integrated-closure), distinguishing satisfied, falsified and unresolved obligations. Coverage of a local claim does not establish the whole candidate. Missing assessment withholds the dependent acceptance; it does not invent a failed evaluation of the text. Criterion 4 requires actual use under its declared conditions, including supported context fit. Neither a desk trace nor an unmeasured successful response completes that criterion.
+Each return accounts for all six member criteria and the [construction and integrated-closure checks](conformance/README.md#construction-and-integrated-closure), distinguishing satisfied, falsified and unresolved obligations. Coverage of a local claim does not establish the whole candidate. Missing assessment withholds the dependent acceptance; it does not invent a failed evaluation of the text. The frame-use criterion requires actual use under its declared conditions, including supported context fit. Neither a desk trace nor an unmeasured successful response completes that criterion.
 
 Comparable coverage means the same obligations and material cases are assessed on both candidates under the same criteria, discriminators and, for actual use, the shared protocol; unmatched or unassessed scope is reported separately. Selection on conformance requires the six criteria and integrated obligations to be satisfied on the exact candidate. The owner compares remaining non-blocking findings only over comparable coverage, with their impact and any readability or maintainability tradeoff stated. If neither candidate qualifies, the return is no qualified choice; further construction or a changed selection boundary requires the owner's decision. Choosing a basis does not itself accept unresolved predecessor replacements, publish a release, merge a tenant branch or authorise adoption. Those acts retain their existing owners and conditions.
 
@@ -419,14 +419,14 @@ In C3, members are restated under Executive coordination and evaluated independe
 
 ### C3 Construction Contract
 
-This section retains the original C3 construction contract under installed 2.5.1-rc.2, including its original acceptance obligations and evidence scope. It does not govern new post-adoption activations. For that historical reconstruction the governing process is:
+This section retains the original C3 construction contract under the installed reconstruction predecessor, including its original acceptance obligations and evidence scope. It does not govern new post-adoption activations. For that historical reconstruction the governing process is:
 
-- the [Complete Engagement Transition](stdo://releases/v2.5.1-rc.2/standards/STDO_REFERENCE_FRAME_BASELINE.md#complete-engagement-transition), the step sequence from selecting the basis (the exact sources, versions and decisions the work is done against) to closing a result;
-- [Executive attention and drift locks](stdo://releases/v2.5.1-rc.2/standards/STDO_REFERENCE_FRAME_BASELINE.md#executive-attention-evaluation-and-action), which keep the outcome and basis fixed;
-- [STDO-UP-020](stdo://releases/v2.5.1-rc.2/standards/SPEC_METHOD.md#agentic-construction-execution-stdo-up-020) dispositions;
+- STDO_REFERENCE_FRAME_BASELINE, Complete Engagement Transition, the step sequence from selecting the basis (the exact sources, versions and decisions the work is done against) to closing a result;
+- Executive attention and drift locks, in STDO_REFERENCE_FRAME_BASELINE, Executive Attention, Evaluation, And Action, which keep the outcome and basis fixed;
+- STDO-UP-020 dispositions;
 - admission of execution contracts under TICKET_METHOD, the previous release's rules for tickets and execution contracts.
 
-Within that original C3 scope, the 2.5.1-rc.2 baseline (STDO_REFERENCE_FRAME_BASELINE) governs any difference with this section. That historical precedence does not replace the current 3.0.4 basis. Work authority: [T-002](../.ai-workspace/tickets/active/T-002-c3-successor-construction.md).
+Within that original C3 scope, the predecessor's baseline (STDO_REFERENCE_FRAME_BASELINE) governs any difference with this section. That historical precedence does not replace the current basis. Work authority: [T-002](../.ai-workspace/tickets/active/T-002-c3-successor-construction.md).
 
 Outcome. Each tenant produces a candidate of the product with:
 
@@ -453,7 +453,7 @@ The coverage inputs identify predecessor material to account for, not exclusive 
 
 The previous-release members named in the table: DESIGN_MODULE_METHOD is the discipline for designing implementation modules; ODD_METHOD is the outcome-driven development profile; TRAVERSAL_OCCURRENCE_PROFILE is an optional a_c profile for recording histories of an application over a subject that changes outside it.
 
-Activation unit. Each tenant publishes reference frames assembled from its restated members for each selected task, under the [bounded-transition and frame requirement](requirements/README.md#bounded-transitions-and-reference-frames). They contain the contract and material sufficient for that task and exclude irrelevant material, retaining material dependencies and declared acquisition routes. They are generated from the a_c form of the members (a_c projections) or by an equivalent the tenant declares. Exact copies match their owners; derived views meet the constraint-surface fidelity requirement. A frame whose task returns a result carries the core algebra or its refinement mapping. Coverage is by selected task and its material conditions, not by a count of frame files. A reusable frame or assembly procedure may serve several tasks when its binding and actual-use evidence support each. Every actor starts on a frame and its subject. Supplied context is measured in bytes before acquisition; further material acquired through declared routes is recorded with its measurement boundary. Criterion 4 evaluates whether the actor uses the resulting context adequately.
+Activation unit. Each tenant publishes reference frames assembled from its restated members for each selected task, under the [bounded-transition and frame requirement](requirements/README.md#bounded-transitions-and-reference-frames). They contain the contract and material sufficient for that task and exclude irrelevant material, retaining material dependencies and declared acquisition routes. They are generated from the a_c form of the members (a_c projections) or by an equivalent the tenant declares. Exact copies match their owners; derived views meet the constraint-surface fidelity requirement. A frame whose task returns a result carries the core algebra or its refinement mapping. Coverage is by selected task and its material conditions, not by a count of frame files. A reusable frame or assembly procedure may serve several tasks when its binding and actual-use evidence support each. Every actor starts on a frame and its subject. Supplied context is measured in bytes before acquisition; further material acquired through declared routes is recorded with its measurement boundary. The frame-use criterion evaluates whether the actor uses the resulting context adequately.
 
 Audiences and tasks.
 
@@ -461,7 +461,7 @@ Audiences and tasks.
   - a fresh model actor started on one frame against a declared subject;
   - a human method owner reading by following links;
   - the Writer, Reviewer and Executive actors building or assessing the new release itself.
-- Assumed knowledge: none beyond the frame, its subject and material acquired through its declared routes and permitted tools. Criterion 4 qualifies standalone successor task use: predecessor rules cannot supply missing successor content during the trial. The installed builder governs preparation and assessment outside that actor's task context. A trial using predecessor rules to perform construction supplies separate builder-process evidence. Freshness excludes unselected private context and automatically loaded repository instructions regardless of working directory; supplied instructions and all acquired material are disclosed.
+- Assumed knowledge: none beyond the frame, its subject and material acquired through its declared routes and permitted tools. The frame-use criterion qualifies standalone successor task use: predecessor rules cannot supply missing successor content during the trial. The installed builder governs preparation and assessment outside that actor's task context. A trial using predecessor rules to perform construction supplies separate builder-process evidence. Freshness excludes unselected private context and automatically loaded repository instructions regardless of working directory; supplied instructions and all acquired material are disclosed.
 - Tasks:
   - do a bounded piece of work;
   - resume work another actor left;
@@ -506,7 +506,7 @@ Acceptance criteria for one member restatement:
 
 Independence. The Reviewer does not assess its own authorship, including a material contribution to the subject or the repair under review. Reporting a defect, supplying a counterexample or identifying behavior already required by an owning rule does not itself author the repair; that Reviewer may recheck the defect. Authoring material wording, policy or design that is adopted in the repair is a contribution to the subject. Its author discloses that contribution and cannot supply independent acceptance evidence for it; another nonauthor covers the affected claim. Unaffected judgments retain their scope. Independently specified expectations do not come from the author of the behavior being assessed. Actor identity, model family, source contributions, supplied context and prior participation are disclosed where material to independence. A fresh context or another model name alone does not establish it. A different model family from the Writer is the default; a same-family nonauthor Reviewer is a declared exception, with its reason and limits in the activation record. The ported-contribution review assignment is specified in [Cross-Synthesis](#cross-synthesis).
 
-Limits. Every activation declares its limits and measurement boundaries: context in bytes, wall time and spend. The context limit bounds the material concurrently retained in active actor context, including instructions, frame, subject and subsequently acquired material. Report supplied bytes, cumulative acquired bytes including repeated reads, and the measured or supported upper bound on active retained context separately. A 30 KB supplied frame plus 200 KB retained acquisition exceeds a 40 KB context limit; sequential acquisition fits only if each active context fits and the declared continuation preserves the material obligations. Fit can be established from recorded complete active inputs or a supported upper bound that includes any host-supplied context. No particular interface or host is required. Unmeasured platform context or unsupported truncation cannot establish fit: the fit judgment remains `indeterminate` unless other evidence establishes a counterexample, such as exceeding the limit. A correct task result retains its bounded standing without satisfying the missing fit judgment. Report wall time and spend after the activation. Attention is addressed through sufficient relevant frames and the actual-use evidence in criterion 4; it is not inferred from a byte or token count. This contract sets no universal budget. The Executive selects the limits for each activation; the Writer records them, identifying unknown or uninstrumented portions.
+Limits. Every activation declares its limits and measurement boundaries: context in bytes, wall time and spend. The context limit bounds the material concurrently retained in active actor context, including instructions, frame, subject and subsequently acquired material. Report supplied bytes, cumulative acquired bytes including repeated reads, and the measured or supported upper bound on active retained context separately. A 30 KB supplied frame plus 200 KB retained acquisition exceeds a 40 KB context limit; sequential acquisition fits only if each active context fits and the declared continuation preserves the material obligations. Fit can be established from recorded complete active inputs or a supported upper bound that includes any host-supplied context. No particular interface or host is required. Unmeasured platform context or unsupported truncation cannot establish fit: the fit judgment remains `indeterminate` unless other evidence establishes a counterexample, such as exceeding the limit. A correct task result retains its bounded standing without satisfying the missing fit judgment. Report wall time and spend after the activation. Attention is addressed through sufficient relevant frames and the actual-use evidence in the frame-use criterion; it is not inferred from a byte or token count. This contract sets no universal budget. The Executive selects the limits for each activation; the Writer records them, identifying unknown or uninstrumented portions.
 
 Closure. C3 closes for a tenant when every frontier row is disposed, every member is accepted under the grant, and independent assessment establishes the integrated candidate's reduction, complete required interpretation coverage and fidelity, and required frame-use evidence. The reduction conclusion covers material shared owners and their consumers across member boundaries under the reduction requirement. Member results contribute only their supported scope; they cannot establish the whole by omission. Reuse preserves its applicability, and changed dependencies reopen affected conclusions. Any required obligation whose assessment remains unresolved prevents closure. The product owner accepts the checkpoint.
 
@@ -517,7 +517,7 @@ The reconstruction decisions below retain their recorded C3 subjects and standin
 - Acceptance-review activations for each tenant in C3 remain owner decisions under the review allocation in [Cross-Synthesis](#cross-synthesis). Each ticket records its exact assignment; construction and defect-review authority alone supply no per-member `accept` disposition.
 - Actual-use resources for the two-line comparison: the selected actor mechanism, time and spend envelopes. Missing resources leave the affected criterion unresolved; they do not waive it or qualify the other candidate.
 - The UX profile's conflicting predecessor compliance tests: which successor determination replaces them and which claims it supersedes. The existing ambiguity rule governs affected construction until that replacement is accepted; a temporary stricter reading is not acceptance of a replacement.
-- The steel thread: its selection, its work carrier, and its spend and time limits. The steel thread is step 2 of [Categorical Construction](#categorical-construction).
+- The steel thread: its selection, its work carrier, and its spend and time limits. The steel thread is the step of that name in the sequence of [Categorical Construction](#categorical-construction).
 - Identity and packaging of the new release. The decisions cover whether the compressions are kept, superseded or removed; how identifiers for a_c concepts and for the Traversal Occurrence Profile are issued and accepted into use; and the released interpretation's encoding basis and its standalone acquisition. The successor does not depend on the previous release remaining in force. The relevant decision precedes any dependent member or C3 acceptance and, in all cases, a release-candidate cut.
 - Candidate number and release-candidate cut, in the `specification_methodology` release namespace under RELEASE_METHOD. Decided before a release-candidate cut.
-- Cohort relation: which versions of the companion products are released together with this one. Decided before a release-candidate cut. Existing Product identifiers and the current cohort are unchanged. The original reconstruction used installed 2.5.1-rc.2; future work uses the adopted 3.0.4 builder.
+- Cohort relation: which versions of the companion products are released together with this one. Decided before a release-candidate cut. Existing Product identifiers and the current cohort are unchanged. The original reconstruction used the installed reconstruction predecessor; future work uses the adopted basis as its builder.
