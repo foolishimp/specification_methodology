@@ -66,6 +66,14 @@ Authored pages carry identities that change for reasons unrelated to the page's 
 5. **Evidence scoped to what it rests on**: sized first, because it changes Purpose Context's verdict contract.
 6. One review of the whole change, then the cut (rc.8), then the index, archives, Builder and the assessor handoff once.
 
-## Not decided
+## Builder (owner, 1 Dec 2026: "how is builder impacted, it should comply")
 
-- Whether Builder's own pages are brought to the rule before its release (the Executive's recommendation: yes, by the same reason as ruling 4).
+Builder is brought to the rule before its release, by its own ticket in its own lanes:
+
+1. One binding for the method release Builder gives to products; the context inputs, fixtures, example binding, test pages and decision text derive from it or are generated.
+2. Builder's authored pages pass the manager's check.
+3. Its graph's method terms follow the method's headings as they stand after the rewrite.
+4. A session that writes a product's specification or design meets the rule, and the framework runs the check on what the session wrote.
+5. Measured: the next release move touches one file.
+
+Not the Executive's to edit: `INTENT.md` and `PRODUCT.md`; breaches there are listed for the owner.
