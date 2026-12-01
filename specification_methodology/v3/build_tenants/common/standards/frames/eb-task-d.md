@@ -41,7 +41,7 @@ Routes, in bytes:
 14. [EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment): 4657.
 15. [EVALUATION, Review results](../EVALUATION.md#review-results): 5239.
 16. [ASSURANCE, Testing evidence composition](../ASSURANCE.md#testing-evidence-composition): 1926.
-17. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42047; family-table rows F3-R2, F3-R7, F3-R9, F3-R10, F3-R11, F3-R12 and F3-R13 of 18.
+17. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42053; family-table rows F3-R2, F3-R7, F3-R9, F3-R10, F3-R11, F3-R12 and F3-R13 of 18.
 18. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3401, within route 17.
 19. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6991.
 20. [ASSURANCE, Foundation to law: assurance and testing](../ASSURANCE.md#foundation-to-law-assurance-and-testing): 23869; family-table row F14-R7 of 14.
@@ -81,7 +81,7 @@ Read first: routes 3, 4, 6, 9 and 12; once, on first adopting any shipped frame,
 
 ## Capability Envelope
 
-Bytes: routes 294125; read first 18909; bound outside the routes 44897.
+Bytes: routes 294131; read first 18909; bound outside the routes 44897.
 
 [Common lines](../README.md#capability-envelope).
 

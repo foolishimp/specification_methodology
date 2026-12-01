@@ -27,7 +27,7 @@ Routes, in bytes:
 1. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
 2. [FOUNDATIONS, Imports between members](../FOUNDATIONS.md#imports-between-members): 3101.
 3. [FOUNDATIONS, Foundation to law](../FOUNDATIONS.md#foundation-to-law): 13385.
-4. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42047; family-table row F3-R8 of 18.
+4. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42053; family-table row F3-R8 of 18.
 5. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3401, within route 4.
 6. [EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment): 4657.
 7. [EVALUATION, Review results](../EVALUATION.md#review-results): 5239.
@@ -66,7 +66,7 @@ Read first: routes 2, 3 and 5; once, on first adopting any shipped frame, the [c
 
 ## Capability Envelope
 
-Bytes: routes 262374; read first 19887; bound outside the routes 46108.
+Bytes: routes 262380; read first 19887; bound outside the routes 46108.
 
 Independence: where the member's assessment must be independent, its author's self-review is construction output and cannot stand in for it ([EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment)).
 

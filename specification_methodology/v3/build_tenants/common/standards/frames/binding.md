@@ -33,10 +33,10 @@ Routes, in bytes:
 6. [AXIOMATIC_CALCULUS, AC-018 Structural and semantic separation](../AXIOMATIC_CALCULUS.md#ac-018-structural-and-semantic-separation): 562.
 7. [AXIOMATIC_CALCULUS, AC-019 Valid model](../AXIOMATIC_CALCULUS.md#ac-019-valid-model): 993.
 8. [ACTIVATION, Effects](../ACTIVATION.md#effects): 3679.
-9. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42047; family-table rows F3-R2, F3-R9, F3-R10, F3-R11, F3-R12 and F3-R13 of 18.
+9. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42053; family-table rows F3-R2, F3-R9, F3-R10, F3-R11, F3-R12 and F3-R13 of 18.
 10. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3401, within route 9.
 11. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6991.
-12. [AXIOMATIC_CALCULUS, Foundation to law](../AXIOMATIC_CALCULUS.md#foundation-to-law): 27157; family-table rows F9-R9, F9-R14 and F9-R18 of 19.
+12. [AXIOMATIC_CALCULUS, Foundation to law](../AXIOMATIC_CALCULUS.md#foundation-to-law): 27162; family-table rows F9-R9, F9-R14 and F9-R18 of 19.
 13. [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 33682; family-table rows F6-R5, F6-R6, F6-R7, F6-R8, F6-R9, F6-R10 and F6-R15 of 17.
 14. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 22352; family-table rows F7-R5 and F7-R6 of 13.
 15. [SPEC_METHOD, Foundation to law: chain, outcome and build-tenant binding](../SPEC_METHOD.md#foundation-to-law-chain-outcome-and-build-tenant-binding): 23552; family-table rows F10-R7, F10-R11, F10-R12 and F10-R13 of 13.
@@ -69,7 +69,7 @@ Read first: routes 1, 4 and 10; once, on first adopting any shipped frame, the [
 
 ## Capability Envelope
 
-Bytes: routes 277879; read first 19294; bound outside the routes 44897.
+Bytes: routes 277890; read first 19294; bound outside the routes 44897.
 
 [Common lines](../README.md#capability-envelope).
 
