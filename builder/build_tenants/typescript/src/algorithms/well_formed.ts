@@ -24,7 +24,7 @@
  */
 import { needed, ordered, type Dependencies } from "../kit/dependency_order.js"
 import type { Registry } from "../graph/registry.js"
-import { nests, pathsOf, restsOn, type Check, type Node, type Term, type Vector, type Workflow } from "../graph/terms.js"
+import { nests, pathsOf, restsOn, type Check, type Node, type Run, type Term, type Vector, type Workflow } from "../graph/terms.js"
 import { carries, denoted, inPlace, nodesOf, resolution, stretched, workflows, type TermEntry } from "../graph/walk.js"
 import { readGraph, readRegistry, type Fault } from "../graph/written.js"
 
@@ -77,6 +77,8 @@ export interface WellFormed {
   readonly orders: ReadonlyMap<Workflow, readonly string[]>
   /** Each node, inner workflows' included, in the order of the edges, with every node it depends on, through any others (C7's `needed`). */
   readonly below: ReadonlyMap<string, ReadonlySet<string>>
+  /** The kinds of check this framework cannot run where it is, which it leaves out wherever they are declared (`without`, D272). */
+  readonly unrun?: ReadonlySet<Run["kind"]>
 }
 
 export type Verdict = { readonly yes: WellFormed } | { readonly no: readonly Reason[] }
@@ -93,7 +95,18 @@ export const below = (graph: WellFormed, node: string): ReadonlySet<string> => g
 
 /** The checks the graph declares of `at`: of a node, or, under the first vector's name, of the ticket, which that vector declares (REQ-GRAPH-003). */
 export const declaredAt = (graph: WellFormed, at: string): readonly Check[] =>
-  graph.graph.vectors.find((v) => v.first === true && v.name === at)?.checks ?? nodesOf(graph.graph, graph.registry).find((n) => n.name === at)?.checks ?? []
+  (graph.graph.vectors.find((v) => v.first === true && v.name === at)?.checks ?? nodesOf(graph.graph, graph.registry).find((n) => n.name === at)?.checks ?? [])
+    .filter((c) => graph.unrun?.has(c.run.kind) !== true)
+
+/**
+ * The graph as a run sees it where the framework cannot run checks of `kind`: each is left out wherever it is declared, so no step runs
+ * it and no packet names it. What a node declares of itself, and so its identity, is unchanged (D168, D272).
+ */
+export const without = (graph: WellFormed, kind: Run["kind"]): WellFormed => ({ ...graph, unrun: new Set([...(graph.unrun ?? []), kind]) })
+
+/** Whether the graph declares, anywhere, a check of `kind`. */
+export const declares = (graph: WellFormed, kind: Run["kind"]): boolean =>
+  [...graph.graph.vectors, ...nodesOf(graph.graph, graph.registry)].some((x) => (x.checks ?? []).some((c) => c.run.kind === kind))
 
 /** A vector's checks, which it does not declare: those of the nodes it writes; for the first vector, the ticket's (REQ-GRAPH-002). */
 export const checksOf = (graph: WellFormed, v: Vector): readonly Check[] => (v.first === true ? [v.name] : placedOf(graph, v).writes).flatMap((at) => declaredAt(graph, at))

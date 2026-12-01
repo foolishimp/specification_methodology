@@ -7,7 +7,7 @@
  * `induction.scenario.test.ts`.
  *
  * @uses C5 C6 C14
- * @is REQ-METHOD-001 REQ-METHOD-002 REQ-METHOD-003 REQ-METHOD-004 REQ-METHOD-005 REQ-METHOD-006 REQ-GRAPH-001 REQ-GRAPH-002 REQ-GRAPH-003
+ * @is REQ-METHOD-001 REQ-METHOD-002 REQ-METHOD-003 REQ-METHOD-004 REQ-METHOD-005 REQ-METHOD-006 REQ-METHOD-007 REQ-GRAPH-001 REQ-GRAPH-002 REQ-GRAPH-003
  */
 import { execFileSync } from "node:child_process"
 import { readFileSync } from "node:fs"
@@ -311,10 +311,14 @@ describe("REQ-METHOD-006 induction chooses the graph functions", () => {
     }
   })
 
-  it("the specification ends in the user's one decision and has no evaluation and no check", () => {
+  it("the specification ends in the user's one decision and has no evaluation; its checks are the reference checks of the intent, the product definition and the requirements (REQ-METHOD-007)", () => {
     expect(vector("write-specification").decision).toEqual({})
     expect(vector("write-specification").evaluation).toBeUndefined()
-    expect(checksOf(method, vector("write-specification"))).toEqual([])
+    expect(checksOf(method, vector("write-specification")).map((c) => [c.name, c.run.kind])).toEqual([
+      ["the intent names what it cites by a stable name", "references"],
+      ["the product definition names what it cites by a stable name", "references"],
+      ["the requirements name what they cite by a stable name", "references"]
+    ])
   })
 
   it("the build rests on the requirements, runs the checks of the design, the tests and the code, as the vectors that write each alone do, and has one evaluation and the user's decision", () => {

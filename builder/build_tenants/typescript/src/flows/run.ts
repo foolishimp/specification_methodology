@@ -63,7 +63,7 @@
  * id.
  *
  * @uses C3 C4 C5 C6 C8 C9 C11 C13 C14 C16 C17 H5
- * @is REQ-FLOW-001 REQ-FLOW-003 REQ-FLOW-004 REQ-FLOW-005 REQ-FLOW-008 REQ-FLOW-010
+ * @is REQ-FLOW-001 REQ-FLOW-003 REQ-FLOW-004 REQ-FLOW-005 REQ-FLOW-008 REQ-FLOW-010 REQ-METHOD-007
  */
 import type { Release } from "../algorithms/brief.js"
 import { done } from "../algorithms/done.js"
@@ -76,6 +76,8 @@ import { AS_IT_WAS } from "../algorithms/stands.js"
 import type { Changed } from "../algorithms/trespass.js"
 import { decide, each, end, fault, held, outcome, repeat, sequence, using, type Round } from "../kit/calculus.js"
 import { now } from "../kit/clock.js"
+import { declares, without } from "../algorithms/well_formed.js"
+import { Checks } from "../services/checks.js"
 import { Files } from "../services/files.js"
 import { Git, GitRefused } from "../services/git.js"
 import { Hold, type Sought } from "../services/hold.js"
@@ -290,13 +292,30 @@ const releaseRefused = (root: string, manifest: string): Flow<Ending | undefined
 const runOn = (root: string, on: string | undefined, within: string, named: string | undefined, run: string, manifest: string): Flow<Built, Fault> =>
   decide(releaseRefused(root, manifest), (refused): Flow<Built, Fault> => refused !== undefined ? end(built(refused)) : runOnMain(root, on, within, named, run))
 
+/** The run's words where its graph declares a reference check and the method's manager has none (REQ-METHOD-007, D272). */
+const NO_REFERENCES = `The method's manager has no reference check, so this run checked no page for how it cites what it names. ${MANAGER}`
+
+/**
+ * The workspace as the run sees it: where its graph declares a reference check, the method's manager is asked once, before any check of the
+ * run, whether it has one, and where it has none the checks of that kind are left out, with the run's words on it (REQ-METHOD-007, D272).
+ */
+const checkable = (ws: Workspace): Flow<{ readonly ws: Workspace; readonly said: readonly string[] }> =>
+  !declares(ws.graph, "references")
+    ? end({ ws, said: [] })
+    : using(Checks, (checks) => decide(checks.runs("references", ws.root), (has) =>
+      end(has ? { ws, said: [] } : { ws: { ...ws, graph: without(ws.graph, "references") }, said: [NO_REFERENCES] })))
+
 /** `run'` past the release check. */
 const runOnMain = (root: string, on: string | undefined, within: string, named: string | undefined, run: string): Flow<Built, Fault> =>
   decide(openWorkspace(root, on ?? "", within, on), (opened): Flow<Built, Fault> => {
     if ("refused" in opened) {
       return end(built({ ending: "refused", why: opened.refused.some((r) => r.where === ".stdo-builder") ? "not set up" : "not well formed", reasons: opened.refused }))
     }
-    const found = opened
+    return decide(checkable(opened), (c) => withSaid(c.said, runOpened(root, on, within, named, run, c.ws)))
+  })
+
+/** `run'` on the workspace opened, as the run sees it. */
+const runOpened = (root: string, on: string | undefined, within: string, named: string | undefined, run: string, found: Workspace): Flow<Built, Fault> => {
     // The hold's file lies among the workspace's notes, under git's own directory, and is named by its path (D245).
     const notes = found.notes
     return using(Hold, (hold) => {
@@ -385,7 +404,7 @@ const runOnMain = (root: string, on: string | undefined, within: string, named: 
             }))))
         }))))
     })
-  })
+}
 
 /**
  * In the one folder, what a session left told from what the user left, by the

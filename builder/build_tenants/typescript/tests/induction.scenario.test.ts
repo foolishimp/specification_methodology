@@ -29,7 +29,7 @@
 import { appendFileSync, existsSync, readFileSync, rmSync } from "node:fs"
 import { join } from "node:path"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
-import { build, clean, fixturesLike, inducted, inForceAt, methodGraph, ONE_BY_ONE, onMain, placesIn, S1_FIXTURES, S1_TICKET, s1ToRequirements, s1Whole, temporary, testsPass, ticketFields, until, Workspace, write, wroteAll, type LogEntry, type Said, resolvedOnMain } from "./scenario_driver.js"
+import { build, clean, fixturesLike, inducted, inForceAt, methodGraph, ONE_BY_ONE, seenGraph, onMain, placesIn, S1_FIXTURES, S1_TICKET, s1ToRequirements, s1Whole, temporary, testsPass, ticketFields, until, Workspace, write, wroteAll, type LogEntry, type Said, resolvedOnMain } from "./scenario_driver.js"
 import { checksOf } from "../src/algorithms/well_formed.js"
 import { reference, sequence, type Term } from "../src/graph/terms.js"
 import { writeTerm } from "../src/graph/written.js"
@@ -100,10 +100,12 @@ describe("REQ-METHOD-006 S1, inducted with the specification and then the build:
   })
 
   it("acceptance 1: every check of the design, the tests and the code passes, and a run started after the merge is refused, with nothing to build", () => {
-    const build = methodGraph().graph.vectors.find((v) => v.name === "write-build")
+    // The graph as the run saw it: with the design's reference check where the manager has one (D272).
+    const graph = seenGraph(ws)
+    const build = graph.graph.vectors.find((v) => v.name === "write-build")
     const passed = new Set(log.filter((e) => (e.event === "check run" && e.result === "yes") && e.vector === "write-build").map((e) => e.check))
-    expect(build === undefined ? [] : checksOf(methodGraph(), build)).toHaveLength(4)
-    for (const c of build === undefined ? [] : checksOf(methodGraph(), build)) expect(passed.has(c.name), c.name).toBe(true)
+    expect((build === undefined ? [] : checksOf(graph, build)).filter((c) => c.run.kind !== "references")).toHaveLength(4)
+    for (const c of build === undefined ? [] : checksOf(graph, build)) expect(passed.has(c.name), c.name).toBe(true)
     expect(testsPass(ws)).toBe(true)
     expect(last.code).toBe(2)
     expect(last.out).toContain("there is nothing to build")
@@ -121,10 +123,10 @@ describe("REQ-METHOD-006 S1, inducted with the specification and then the build:
 
   it("acceptance 10: both packets of the build name the design, the tests and the code and every check of them; the working one lets its session write all three", () => {
     const places = new Map([...placesIn(ws)].map(([name, paths]) => [name, paths.join(", ")]))
-    const graph = methodGraph()
+    const graph = seenGraph(ws)
     const build = graph.graph.vectors.find((v) => v.name === "write-build")
     const checks = build === undefined ? [] : checksOf(graph, build)
-    expect(checks).toHaveLength(4)
+    expect(checks.filter((c) => c.run.kind !== "references")).toHaveLength(4)
     const work = briefOf("write-build.work.md")
     const judge = briefOf("write-build.evaluation.md")
     for (const b of [work, judge]) {

@@ -18,7 +18,7 @@ import { homedir, tmpdir } from "node:os"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { fieldsOf } from "../src/kit/field_lines.js"
-import { well_formed, type WellFormed } from "../src/algorithms/well_formed.js"
+import { well_formed, without, type WellFormed } from "../src/algorithms/well_formed.js"
 import { inForce } from "../src/algorithms/next.js"
 import { recordsOf, termOf } from "../src/algorithms/passes.js"
 import { placesNamedIn } from "../src/flows/workspace.js"
@@ -437,6 +437,15 @@ export function methodGraph(definition?: string): WellFormed {
   const v = well_formed(readFileSync(join(tenant, "src", "method", "graph.json"), "utf8"), readFileSync(join(tenant, "src", "method", "registry.json"), "utf8"), definition === undefined ? undefined : placesNamedIn(definition))
   if (!("yes" in v)) throw new Error("the method's graph is not well formed")
   return v.yes
+}
+
+/**
+ * The method's graph as a run in this workspace sees it: without its reference checks where the manager first on the workspace's path
+ * has none, as the run asks it (REQ-METHOD-007, D272).
+ */
+export function seenGraph(ws: Workspace, definition?: string): WellFormed {
+  const has = spawnSync("stdo", ["check-references", "--help"], { env: ws.env, stdio: "ignore" }).status === 0
+  return has ? methodGraph(definition) : without(methodGraph(definition), "references")
 }
 
 /** What the method's own verification says of the workspace's definition file (REQ-FLOW-002 acceptance 1). */

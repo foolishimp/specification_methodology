@@ -7,6 +7,14 @@
       "result": [
         "The intent states what is to be built and why, in the user's terms."
       ],
+      "checks": [
+        {
+          "name": "the intent names what it cites by a stable name",
+          "run": {
+            "kind": "references"
+          }
+        }
+      ],
       "accepted": [
         "decision"
       ]
@@ -16,6 +24,14 @@
       "place": "specification/PRODUCT.md",
       "result": [
         "The product definition states the product's boundary, its terms and what it does, within the intent."
+      ],
+      "checks": [
+        {
+          "name": "the product definition names what it cites by a stable name",
+          "run": {
+            "kind": "references"
+          }
+        }
       ],
       "depends": [
         "intent"
@@ -30,6 +46,14 @@
       "result": [
         "Each requirement has a name of the form REQ-<FAMILY>-<NUMBER> and says what the product must do.",
         "A requirement that is put off says Deferred in its own section."
+      ],
+      "checks": [
+        {
+          "name": "the requirements name what they cite by a stable name",
+          "run": {
+            "kind": "references"
+          }
+        }
       ],
       "depends": [
         "intent",
@@ -54,6 +78,12 @@
             "from": "requirements",
             "into": "design",
             "deferred": "Deferred"
+          }
+        },
+        {
+          "name": "the design names what it cites by a stable name",
+          "run": {
+            "kind": "references"
           }
         }
       ],

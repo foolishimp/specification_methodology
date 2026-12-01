@@ -362,7 +362,9 @@ export const gather = (ws: Workspace, here: Here, stepping?: string, opening?: t
                 ...(here.onMain === undefined ? {} : { ticketOnMain: here.onMain }),
                 places,
                 apart: asideOf(ws, here),
-                minutes: Math.max(0, ...vectors(ws).filter((v) => v.name === place || placedOf(ws.graph, v).writes.includes(place)).map((v) => v.minutes ?? MINUTES)) || MINUTES
+                minutes: Math.max(0, ...vectors(ws).filter((v) => v.name === place || placedOf(ws.graph, v).writes.includes(place)).map((v) => v.minutes ?? MINUTES)) || MINUTES,
+                at: place,
+                definition: ws.settings.definition
               })
               const top = new Set(ws.graph.graph.vectors)
               const taking = vectors(ws).filter((v) => takesPart(ws.graph, v, bare, top.has(v)))

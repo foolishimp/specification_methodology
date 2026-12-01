@@ -14,8 +14,13 @@
  * A check is not run again on content it has already judged, which keeps
  * the framework's own time for a step within REQ-PARAM-002.
  *
- * @uses C1 C2 C3 C4 C5 C12 C16 H1 H4 H5 H6
- * @is REQ-FLOW-001 REQ-FLOW-005 REQ-ALG-004 REQ-METHOD-005
+ * A `references` check is the method's own reference check, run by the
+ * method's manager over the asset's pages against the definition file, and
+ * read through C14; whether the manager has it is asked of the manager once,
+ * and no version is read (REQ-METHOD-007, D272).
+ *
+ * @uses C1 C2 C3 C4 C5 C12 C14 C16 H1 H4 H5 H6
+ * @is REQ-FLOW-001 REQ-FLOW-005 REQ-ALG-004 REQ-METHOD-005 REQ-METHOD-007
  */
 import { now } from "../kit/clock.js"
 import * as Context from "effect/Context"
@@ -24,6 +29,7 @@ import * as Layer from "effect/Layer"
 import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner"
 import type { Identities } from "../kit/content_addressing.js"
 import { fieldsOf } from "../kit/field_lines.js"
+import { anything, read } from "../kit/lossless_encoding.js"
 import { difference } from "../kit/map_difference.js"
 import { memo } from "../kit/memo.js"
 import { formOf, namesIn, type Form } from "../kit/pattern_search.js"
@@ -31,7 +37,7 @@ import { withPaths } from "../kit/path_in_command.js"
 import { covers } from "../kit/place_containment.js"
 import { supervise } from "../kit/supervised_child.js"
 import type { Tri } from "../kit/three_valued.js"
-import { covered, type Check } from "../graph/terms.js"
+import { covered, type Check, type Run } from "../graph/terms.js"
 import { Files } from "./files.js"
 
 /** Where a check is run: the workspace's folder as it is now. */
@@ -52,6 +58,10 @@ export interface Site {
   readonly apart: readonly string[]
   /** How long a command may run. */
   readonly minutes: number
+  /** The node whose checks are run, by its name: the asset a `references` check reads (D272). */
+  readonly at: string
+  /** The definition file, by its path from the folder, which a `references` check is run against (D272). */
+  readonly definition: string
 }
 
 export interface Ran {
@@ -66,7 +76,22 @@ export interface Ran {
 
 export class Checks extends Context.Service<Checks, {
   readonly run: (check: Check, site: Site) => Effect.Effect<Ran>
+  /** Whether the framework can run checks of this kind here: for `references`, whether the method's manager has its reference check, asked of it once (D272). */
+  readonly runs: (kind: Run["kind"], folder: string) => Effect.Effect<boolean>
 }>()("stdo-builder/Checks") {}
+
+/** The method's manager, the program the framework runs for the method (D270), and its reference check (D272). */
+const MANAGER = "stdo"
+const REFERENCES = "check-references"
+
+/** A line of the reference check's report, as the framework names it: where, and of what kind, with the method's advice; the text found is the page's, and is not copied (D272). */
+const breachOf = (b: unknown): string | undefined => {
+  if (typeof b !== "object" || b === null) return undefined
+  const r = b as Record<string, unknown>
+  return typeof r["path"] === "string" && typeof r["line"] === "number" && typeof r["kind"] === "string"
+    ? `${r["path"]}:${r["line"]}: ${r["kind"]}${typeof r["instead"] === "string" ? `: ${r["instead"]}` : ""}`
+    : undefined
+}
 
 const tail = (text: string): string => text.split("\n").slice(-40).join("\n")
 
@@ -181,6 +206,28 @@ export const checksLive: Layer.Layer<Checks, never, Files | ChildProcessSpawner.
             ]
             return { result: "no", found: says.join("; ") } satisfies Ran
           })
+        case "references":
+          return Effect.gen(function*() {
+            // The places of the asset that hold a page now; where none does, there is no page to check.
+            const there = (site.places.get(site.at) ?? []).filter((p) => covered([p], site.tree.files).length > 0)
+            if (there.length === 0) return { result: "yes", found: `no page of ${site.at} is there to check` } satisfies Ran
+            const args = [REFERENCES, "--definition", site.definition, "--json", ...there]
+            const said = [MANAGER, ...args].join(" ")
+            const o = yield* supervise({ command: MANAGER, args, cwd: site.folder, deadline: site.minutes * 60_000 }).pipe(Effect.provideContext(context))
+            if (o.outcome !== "returned") return { result: "cannot", found: `${said} ${o.outcome}${o.outcome === "ran over" ? "" : `: ${o.why}`}` } satisfies Ran
+            const got = read(anything, o.output)
+            const report = "value" in got && typeof got.value === "object" && got.value !== null && !Array.isArray(got.value) ? (got.value as Record<string, unknown>) : undefined
+            const listed = report?.["breaches"]
+            const lines = Array.isArray(listed) ? listed.map(breachOf) : undefined
+            if (o.code === 0 && report?.["valid"] === true && lines?.length === 0) {
+              return { result: "yes", found: `the method's reference check finds no page under ${there.join(", ")} that cites by a copied value or a position` } satisfies Ran
+            }
+            if (o.code === 1 && report?.["valid"] === false && lines !== undefined && lines.length > 0 && lines.every((l) => l !== undefined)) {
+              return { result: "no", found: `the method's reference check finds ${lines.length} ${lines.length === 1 ? "line" : "lines"} under ${there.join(", ")} that cite by a copied value or a position`, detail: tail(lines.join("\n")) } satisfies Ran
+            }
+            const error = report?.["error"]
+            return { result: "cannot", found: `${said} exited with ${o.code}${typeof error === "string" ? `: ${error}` : ""}` } satisfies Ran
+          })
       }
     }
 
@@ -190,6 +237,8 @@ export const checksLive: Layer.Layer<Checks, never, Files | ChildProcessSpawner.
       const read = (paths: readonly string[]) => paths.flatMap((p) => [p, site.tree.identities.get(p) ?? ""])
       if (run.kind === "ticket_field") return [run.kind, run.field, run.is ?? "", run.is_not ?? "", ...read(site.ticket === undefined ? [] : [site.ticket])]
       if (run.kind === "traced") return [run.kind, run.pattern, run.deferred, ...(run.others ?? []), ...read(site.places.get(run.from) ?? []), "", ...read(site.places.get(run.into) ?? [])]
+      // The reference check reads the definition file and every schema under the product's surfaces beside the asset: all of the folder but what lies apart (D272).
+      if (run.kind === "references") return [run.kind, site.at, site.definition, "", site.tree.beside ?? site.tree.root]
       // A command may read any file of the folder: all of it but what lies apart, or all of it where it names a place apart.
       const argv = run.kind === "command" ? withPaths(run.argv, site.places) : []
       return [run.kind, ...argv, "", site.apart.some((p) => argv.some((a) => covers(a, p) || covers(p, a))) ? site.tree.root : site.tree.beside ?? site.tree.root]
@@ -209,7 +258,15 @@ export const checksLive: Layer.Layer<Checks, never, Files | ChildProcessSpawner.
         const got = kept.lookup(key)
         if (got !== undefined) return Effect.succeed(got)
         return timed().pipe(Effect.tap((ran) => Effect.sync(() => kept.keep(key, ran))))
-      }
+      },
+      // The manager is asked whether it has the reference check by asking it for that check's help: no version is read (D272).
+      runs: (kind, folder) =>
+        kind !== "references"
+          ? Effect.succeed(true)
+          : supervise({ command: MANAGER, args: [REFERENCES, "--help"], cwd: folder, deadline: 60_000 }).pipe(
+            Effect.provideContext(context),
+            Effect.map((o) => o.outcome === "returned" && o.code === 0)
+          )
     })
   })
 )

@@ -30,7 +30,7 @@ import { listed as listedNames, PROPORTION } from "../src/algorithms/brief.js"
 import { listing } from "../src/graph/registry.js"
 import { TERM } from "../src/algorithms/passes.js"
 import { RELEASE } from "../src/library/library.js"
-import { answersOf, resolvedOnMain, build, clean, gated, installed, methodGraph, methodVerifies, onMain, placesIn, RELEASE_VERSION, S1_ASKED, S1_ASSETS, S1_TICKET, s1ToRequirements, temporary, testsPass, until, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
+import { answersOf, resolvedOnMain, build, clean, gated, installed, methodGraph, methodVerifies, seenGraph, onMain, placesIn, RELEASE_VERSION, S1_ASKED, S1_ASSETS, S1_TICKET, s1ToRequirements, temporary, testsPass, until, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
 import { checksOf, placedOf } from "../src/algorithms/well_formed.js"
 
 afterAll(clean)
@@ -213,13 +213,15 @@ describe(`S1 Set up and build the smallest product, on ${on}`, () => {
         }
         expect(starts("- write: ")[0], b).toContain(" and .gitignore.")
         expect(starts("- commits: ")[0], b).toContain(".gitignore")
-        for (const c of checksOf(methodGraph(), v)) {
+        // The checks of the graph as the run saw it: with the reference checks where the manager has them (D272).
+        for (const c of checksOf(seenGraph(ws), v)) {
           const line = starts(`- check "${c.name}": yes where `)
           expect(line, `${b}: ${c.name}`).toHaveLength(1)
           const form = line[0] ?? ""
           if (c.run.kind === "command") expect(form).toContain(`\`${c.run.argv.map((w) => w.replace(/\{(\w+)\}/, (_m, n: string) => places.get(n) ?? "")).join(" ")}\` exits with 0, run in this folder`)
           if (c.run.kind === "traced") expect(form).toContain(`\`${c.run.pattern}\` that ${places.get(c.run.from) ?? ""} states is named in ${places.get(c.run.into) ?? ""}, unless the section that states it says \`${c.run.deferred}\``)
           if (c.run.kind === "ticket_field") expect(form).toContain(`read from a line "- ${c.run.field}: value"`)
+          if (c.run.kind === "references") expect(form).toContain("names what it cites by a stable name")
         }
         if (v.first === true) {
           expect(starts(`- check "${TERM}": yes where `), b).toHaveLength(1)

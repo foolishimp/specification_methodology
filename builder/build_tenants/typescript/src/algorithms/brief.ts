@@ -217,8 +217,8 @@ export type Brief = WorkBrief | EvaluationBrief
 /** A word of a command as a user would type it: quoted where it holds white space. */
 const shown = (word: string): string => (holdsWhiteSpace(word) ? `"${word}"` : word)
 
-/** When a check says yes, in words, from what the graph declares of it and the paths of the assets. */
-function yesWhen(run: Run, places: ReadonlyMap<string, readonly string[]>): string {
+/** When a check says yes, in words, from what the graph declares of it, the paths of the assets and the node it is declared of. */
+function yesWhen(run: Run, places: ReadonlyMap<string, readonly string[]>, node: string): string {
   const at = (name: string): string => (places.get(name) ?? [name]).join(", ")
   switch (run.kind) {
     case "command":
@@ -235,6 +235,9 @@ function yesWhen(run: Run, places: ReadonlyMap<string, readonly string[]>): stri
         : `; the names of the families ${run.others.join(", ")} in ${at(run.into)} are another product's, and are left out`
       return `every name matching \`${run.pattern}\` that ${at(run.from)} states is named in ${at(run.into)}, unless the section that states it says \`${run.deferred}\`; and ${at(run.into)} names none that ${at(run.from)} does not state${others}`
     }
+    case "references":
+      // The packet's one clause of the rule: in Builder's words, never the method's (REQ-METHOD-007, D272).
+      return `each page in ${at(node)} names what it cites by a stable name, a file and its heading, an id or a role, never by a copied release version, content digest or position such as a section number, an ordinal or a line, and the framework checks it with the method's manager`
   }
 }
 
@@ -248,6 +251,9 @@ function reads(run: Run, asset: string): boolean {
     case "ticket_field":
     case "ticket_kept":
       return asset === TICKET
+    // It reads the asset it is declared of, which is the brief's already.
+    case "references":
+      return false
   }
 }
 
@@ -303,7 +309,7 @@ export function brief(graph: WellFormed, vector: Vector, kind: "work" | "evaluat
   const first = graph.graph.vectors.find((v) => v.first === true)
   // The checks the graph declares of an asset, those `keep` keeps, each in its form with the asset's place (REQ-GRAPH-002).
   const formsOf = (name: string, keep: (c: Check) => boolean = () => true): readonly CheckForm[] =>
-    declaredAt(graph, name === TICKET ? (first?.name ?? "") : name).filter(keep).map((c) => ({ name: c.name, yes: yesWhen(c.run, paths) }))
+    declaredAt(graph, name === TICKET ? (first?.name ?? "") : name).filter(keep).map((c) => ({ name: c.name, yes: yesWhen(c.run, paths, name) }))
   const checks = produced.flatMap((name) => formsOf(name))
   // The context the settings bind for this session's frame, with its standing against this session's inputs (D261).
   const sessionFrame = kind === "evaluation" ? vector.frames?.evaluation : vector.frames?.work

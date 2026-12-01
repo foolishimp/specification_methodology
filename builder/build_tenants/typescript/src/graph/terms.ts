@@ -107,6 +107,12 @@ export type Run =
     readonly deferred: string
     readonly others?: readonly string[]
   }
+  /**
+   * The method's own reference check, run by the method's manager over the pages of the asset the check is declared of, against the
+   * definition file: yes where no page cites by a copied release version, content digest or position the method's rule does not admit
+   * (REQ-METHOD-007, D272).
+   */
+  | { readonly kind: "references" }
 
 export interface Check {
   readonly name: string

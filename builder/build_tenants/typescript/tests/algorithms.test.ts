@@ -24,7 +24,7 @@ import { progress } from "../src/algorithms/progress.js"
 import { logStep, startOfLog, stands, type TicketView } from "../src/algorithms/stands.js"
 import { take_up } from "../src/algorithms/take_up.js"
 import { trespass, type FrameworkPlaces } from "../src/algorithms/trespass.js"
-import { checksOf, placedOf, well_formed, type WellFormed } from "../src/algorithms/well_formed.js"
+import { checksOf, placedOf, well_formed, without, type WellFormed } from "../src/algorithms/well_formed.js"
 import type { Node, Vector, Workflow } from "../src/graph/terms.js"
 import { inPlace, vectorsOf } from "../src/graph/walk.js"
 import { declarationsOf } from "../src/flows/workspace.js"
@@ -42,14 +42,18 @@ export const NEW_PRODUCT: ReadonlyMap<string, readonly string[]> = new Map([
   ["tests", ["build_tenants/main/tests"]]
 ])
 
-/** A fixture's graph; with `named`, its places that are names take the paths given (REQ-GRAPH-003). */
+/**
+ * A fixture's graph; with `named`, its places that are names take the paths given (REQ-GRAPH-003). The method's graph is the one a run
+ * sees where the method's manager has no reference check: the cases give the results of the other checks, and the reference check's
+ * own cases are in `references.scenario.test.ts` (REQ-METHOD-007, D272).
+ */
 function fixture(name: string, named?: Record<string, readonly string[]>): WellFormed {
   const [g, r] = name === "method"
     ? [text("src", "method", "graph.json"), text("src", "method", "registry.json")]
     : [text("tests", "graphs", `${name}.graph.json`), text("tests", "graphs", `${name}.registry.json`)]
   const v = well_formed(g, r, named !== undefined ? new Map(Object.entries(named)) : name === "method" ? NEW_PRODUCT : undefined)
   if (!("yes" in v)) throw new Error(`fixture ${name} is not well formed: ${JSON.stringify(v.no)}`)
-  return v.yes
+  return name === "method" ? without(v.yes, "references") : v.yes
 }
 
 function vectorOf(graph: WellFormed, name: string): Vector {
