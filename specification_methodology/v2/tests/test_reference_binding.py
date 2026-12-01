@@ -177,10 +177,12 @@ class NewProjectSteelThread(unittest.TestCase):
                 "specification/GOALS.md",
                 "specification/INTENT.md",
                 "specification/PRODUCT.md",
-                "specification/REFERENCE_FRAME_BASIS.md",
                 "specification/requirements/README.md",
             }
             self.assertEqual(set(report["places"]["authored"]), checked)
+            # the frame basis the definition locates is checked as a binding place
+            self.assertEqual(report["places"]["located-binding-place"], ["specification/REFERENCE_FRAME_BASIS.md"])
+            checked.add("specification/REFERENCE_FRAME_BASIS.md")
             self.assertEqual(report["files_checked"], len(checked))
             self.assertIn("0 breaches in 0 of 7 checked files", render_text(report))
 
@@ -365,6 +367,9 @@ BREACHES = [
     ("Built on STDO 3.3 for now.", [("release-version", "STDO 3.3")]),
     ("Its manifest digest is " + "ab12" * 16 + ".", [("content-digest", "ab12" * 16)]),
     ("Made at commit 6a81893c4.", [("content-digest", "6a81893c4")]),
+    ("Its source input is `9c9626ffd20ea88`.", [("content-digest", "9c9626ffd20ea88")]),
+    ("The 3.1 corrective cut follows.", [("release-version", "3.1")]),
+    ("Pin v3.3 of the 3.3.x series.", [("release-version", "v3.3"), ("release-version", "3.3.x")]),
     ("Download stdo-v3.3.0-rc.7-manifest.json first.", [("version-in-name", "stdo-v3.3.0-rc.7-manifest.json")]),
     ("The pointer is `policy-v1`.", [("version-in-name", "policy-v1")]),
     ("As SPEC_METHOD §4 Procedures requires.", [("section-number", "§4")]),
@@ -412,6 +417,8 @@ LAWFUL = [
     "The `stateDiagram-v2` model is text-native.",
     "Its URI is stdo://releases/<cut>/ and its digest `<sha256>`.",
     "Python 3 and ES2022 targets, a line of work, a first-class step.",
+    "It took 3.5 times as long, 0.75 of a run at 2.25 per call, by 14:05; Python 3.12 runs it.",
+    "The word deadbeefcafebabe has no digit; the cut the release record names follows.",
     "See [the ruling](#2026-12-01-owner-ruling) and [the frame](#rf-002-finite-attention).",
 ]
 
@@ -569,6 +576,61 @@ class PlacesByKind(unittest.TestCase):
                     "build_tenants/main/src/package.json",
                     "build_tenants/main/src/stdo_copy.json",
                 ],
+            )
+
+    def test_a_page_the_definition_locates_by_a_field_holds_exact_values_not_the_basis(self) -> None:
+        """A composition's contract and a frame basis hold the exact versions, release
+        URIs and digests of what they bind; never the basis's own, a line name, a
+        versioned name or a position. A frame basis named with a fragment is only
+        that section. The same text on a page nothing locates is all breaches."""
+        pins = (
+            "Pinned `stdo://releases/v2.5.1-rc.2/`, release v2.5.1-rc.2, manifest " + "ab" * 32 + ".\n"
+            "Commit 9bff233c3f0e7d80f63307fa3b12800dd3db681c, short 9bff233c3.\n"
+            "Not STDO 2.5, nor `dep-v1`, nor §4.\n"
+            "Nor the basis 1.0.0, `stdo://releases/v1.0.0/` or " + "0" * 64 + ".\n"
+        )
+        kept = [
+            ("release-version", "STDO 2.5"), ("version-in-name", "dep-v1"), ("section-number", "§4"),
+            ("version-in-name", "stdo://releases/v1.0.0/"), ("release-version", "1.0.0"),
+            ("content-digest", "0" * 64),
+        ]
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(
+                root,
+                composition=[{
+                    "product_definition": "../dep/stdo_default.json",
+                    "target_definition_id": "urn:test:product-definition:dep",
+                    "relation": "./specification/requirements/DEP.md#relation",
+                    "contracts": ["./specification/requirements/DEP.md"],
+                }],
+            )
+            write(root / "specification/requirements/DEP.md", "# Dependency\n\n" + pins)
+            write(root / "specification/requirements/OTHER.md", "# Other\n\n" + pins)
+            write(
+                root / "specification/PRODUCT.md",
+                "# Product\n\n## Frames\n\nAdopts the projection, SHA-256 " + "cd" * 32 + ".\n\n"
+                "## Scope\n\nOutside the basis section, " + "cd" * 32 + ".\n",
+            )
+            report = check_references(definition)
+            found = {path: sorted((kind, text) for p, _, kind, text in lines_of(report) if p == path)
+                     for path in {item[0] for item in lines_of(report)}}
+            self.assertEqual(found["specification/requirements/DEP.md"], sorted(kept))
+            self.assertEqual(
+                found["specification/requirements/OTHER.md"],
+                sorted(kept + [
+                    ("version-in-name", "stdo://releases/v2.5.1-rc.2/"), ("release-version", "v2.5.1-rc.2"),
+                    ("content-digest", "ab" * 32), ("content-digest", "9bff233c3f0e7d80f63307fa3b12800dd3db681c"),
+                    ("content-digest", "9bff233c3"),
+                ]),
+            )
+            self.assertEqual(found["specification/PRODUCT.md"], [("content-digest", "cd" * 32)])
+            self.assertEqual(
+                [line for p, line, _, _ in lines_of(report) if p == "specification/PRODUCT.md"], [9]
+            )
+            self.assertEqual(
+                report["places"]["located-binding-place"],
+                ["specification/PRODUCT.md", "specification/requirements/DEP.md"],
             )
 
     def test_a_value_a_schema_fixes_is_a_protocol_id_and_other_versioned_names_are_not(self) -> None:

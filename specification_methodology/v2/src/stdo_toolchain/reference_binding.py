@@ -19,6 +19,11 @@ the files, never from a list of files:
   - a binding place (a Product Definition, a package manifest) and a release's
     record (the release note the manager's manifest designates) hold versions,
     digests and versioned names; their positional references still count;
+  - a page the definition locates by a field as the binding place of an exact
+    identity it depends on (a composition's contract, a reference-frame basis;
+    with a fragment, only that section) holds the exact versions, release URIs
+    and digests of what it binds, never the basis's own; its line names,
+    versioned names and positional references still count;
   - a generated record (the installed-release manifest, a lockfile), a page a
     generator record lists as its output (a frame manifest's frames), and a
     marker-bounded generated region (the bootstrap block in a declared target,
@@ -77,6 +82,7 @@ EXACT_VALUE_KINDS = frozenset({"release-version", "content-digest", "version-in-
 PLACE_EXEMPTIONS: dict[str, frozenset[str]] = {
     "authored": frozenset(),
     "binding-place": EXACT_VALUE_KINDS,
+    "located-binding-place": EXACT_VALUE_KINDS,
     "release-record": EXACT_VALUE_KINDS,
     "generator-record": frozenset(),
 }
@@ -127,6 +133,17 @@ _DOTTED_DATE = re.compile(r"^(?:\d{1,2}\.\d{1,2}\.\d{4}|\d{4}\.\d{1,2}\.\d{1,2})
 _LINE_NAME = re.compile(
     r"\b(?:STDO|[Ll]ine|[Rr]elease|[Vv]ersion|[Bb]asis)\s+v?\d+\.\d+(?![.\d])"
 )
+# A two-part version names a release only as one: with a `v` ("v3.3"), as a
+# series ("3.3.x"), or before a release word ("the 3.1 corrective cut", "3.3
+# candidates"). A decimal ("1.5 seconds", "3.5 times"), a time and a dotted
+# date are not versions; nor is a language version ("Python 3.12").
+_TWO_PART = re.compile(
+    r"(?<![\w.§%/-])(?:v\d+\.\d+(?![.\d\w])|\d+\.\d+\.x\b|\d+\.\d+(?![.\d\w])(?="
+    r"(?:\s+(?:corrective|stable|native|public|final|successor|minor|major|patch|development))*"
+    r"\s+(?:cuts?|candidates?|releases?|lines?|series|bas(?:is|es)|constitutions?|distributions?|tags?|installs?)\b))"
+)
+# A release's URI, which names an exact version.
+_RELEASE_URI = re.compile(r"(?:^|[/:])releases/(v?\d+\.\d+\.\d+(?:-rc\.\d+|rc\d+)?)/$")
 # A version inside a file, index, artifact or identifier name, or a release URI.
 _NAME_WITH_VERSION = re.compile(
     r"[A-Za-z0-9_%/.:-]*?(?:"
@@ -157,7 +174,7 @@ _SUBSCHEMA_LISTS = frozenset({"allOf", "anyOf", "oneOf", "prefixItems"})
 _SUBSCHEMA_MAPS = frozenset(
     {"$defs", "definitions", "dependentSchemas", "patternProperties", "properties"}
 )
-# Content digests: 64-hex, 40-hex, and an abbreviated identity of 7 to 12
+# Content digests: 64-hex, 40-hex, and an abbreviated identity of 7 to 39
 # lowercase hex characters holding a digit and a letter. A UUID is an
 # identifier, not a digest.
 _UUID = re.compile(
@@ -165,7 +182,7 @@ _UUID = re.compile(
 )
 _DIGEST64 = re.compile(r"(?<![0-9a-fA-F])[0-9a-f]{64}(?![0-9a-fA-F])")
 _COMMIT40 = re.compile(r"(?<![0-9a-fA-F])[0-9a-f]{40}(?![0-9a-fA-F])")
-_SHORT_HEX = re.compile(r"(?<![0-9A-Za-z_-])[0-9a-f]{7,12}(?:…[0-9a-f]{4,12})?(?![0-9A-Za-z_])")
+_SHORT_HEX = re.compile(r"(?<![0-9A-Za-z_-])[0-9a-f]{7,39}(?:…[0-9a-f]{4,12})?(?![0-9A-Za-z_])")
 # Positions.
 _SECTION_SIGN = re.compile(r"§\s*\d+(?:\.\d+)*")
 _SECTION_WORD = re.compile(r"\b[Ss]ections?\s+\d+(?:\.\d+)*\b")
@@ -206,6 +223,8 @@ class Surfaces:
     surfaces: tuple[tuple[str, Path], ...]
     records: tuple[Path, ...]
     bootstrap_targets: frozenset[Path]
+    located: tuple[tuple[Path, str], ...] = ()
+    basis_values: frozenset[str] = frozenset()
 
 
 def _local_reference(reference: Any, root: Path, where: str) -> Path | None:
@@ -288,6 +307,34 @@ def definition_surfaces(path: Path | str) -> Surfaces:
             targets.add(resolved)
             add("agent-bootstrap", reference)
 
+    # Pages the definition locates by a field as an exact identity's binding
+    # place, each with its fragment ("" for the whole page): each composition's
+    # contracts and each reference-frame basis.
+    located: set[tuple[Path, str]] = set()
+    references = [
+        (reference, "composition contract")
+        for relation in document.get("composition") or []
+        if isinstance(relation, dict)
+        for reference in relation.get("contracts") or []
+    ] + [
+        (basis.get("uri"), "reference-frame basis")
+        for basis in document.get("reference_frame_bases") or []
+        if isinstance(basis, dict)
+    ]
+    for reference, where in references:
+        resolved = _local_reference(reference, root, where)
+        if resolved is not None:
+            located.add((resolved, unquote(urlparse(reference).fragment)))
+    # The basis is bound once, at the definition: its version and digest are
+    # exempt nowhere else.
+    stdo_basis = ((document.get("constitution") or {}).get("stdo") or {}).get("basis") or {}
+    basis_values: set[str] = set()
+    match = _RELEASE_URI.search(str(stdo_basis.get("uri", "")))
+    if match:
+        basis_values |= {match[1].removeprefix("v"), "v" + match[1].removeprefix("v")}
+    if isinstance(stdo_basis.get("manifest_sha256"), str):
+        basis_values.add(stdo_basis["manifest_sha256"])
+
     records: list[Path] = []
     tickets = ticketing.get("tickets") or {}
     for reference in [tickets.get("root"), *((tickets.get("lanes") or {}).values())]:
@@ -300,7 +347,10 @@ def definition_surfaces(path: Path | str) -> Surfaces:
             resolved = _local_reference(value.get("root"), root, f"{carrier} root")
             if resolved is not None:
                 records.append(resolved)
-    return Surfaces(definition, root, tuple(surfaces), tuple(records), frozenset(targets))
+    return Surfaces(
+        definition, root, tuple(surfaces), tuple(records), frozenset(targets),
+        tuple(sorted(located)), frozenset(basis_values),
+    )
 
 
 # --- Walking -------------------------------------------------------------
@@ -486,6 +536,9 @@ def _scan_segment(text: str, protocol_ids: frozenset[str] = frozenset()) -> list
     line_names = [match.span() for match in _LINE_NAME.finditer(text)]
     for match in _LINE_NAME.finditer(text):
         found.append(("release-version", match.group(0)))
+    for match in _TWO_PART.finditer(text):
+        if not any(start <= match.start() < end for start, end in taken + line_names):
+            found.append(("release-version", match.group(0)))
     masked = _UUID.sub(lambda match: "-" * len(match.group(0)), text)
     long_digests = [match.span() for match in _DIGEST64.finditer(masked)]
     for match in _DIGEST64.finditer(masked):
@@ -525,6 +578,8 @@ def scan_page(
     generated_json_fields: bool = False,
     anchors: _Anchors | None = None,
     protocol_ids: frozenset[str] = frozenset(),
+    basis_values: frozenset[str] = frozenset(),
+    binding_lines: set[int] | None = None,
 ) -> list[Breach]:
     """Every breach in one page's text, after its place's exemptions."""
     exempt = PLACE_EXEMPTIONS[place]
@@ -572,9 +627,51 @@ def scan_page(
             if page is None or anchors.numbered(page, bare.group(1), bare.group(2)):
                 found.append(("numbered-anchor", bare.group(0)))
         for kind, value in found:
-            if kind not in exempt:
+            allowed = kind in exempt and (
+                place != "located-binding-place"
+                or (
+                    (binding_lines is None or number in binding_lines)
+                    and _exact_identity(kind, value, basis_values)
+                )
+            )
+            if not allowed:
                 breaches.append(Breach(shown, number, kind, value, in_code))
     return breaches
+
+
+def _section_lines(lines: list[str], fragments: set[str]) -> set[int]:
+    """The lines of the sections whose heading anchors are `fragments`."""
+    heads: list[tuple[int, int, str]] = []
+    seen: dict[str, int] = {}
+    for number, title in _headings(lines):
+        level = len(_HEADING.match(lines[number - 1])[1])
+        base = _slug(title)
+        count = seen.get(base, 0)
+        seen[base] = count + 1
+        heads.append((number, level, base if count == 0 else f"{base}-{count}"))
+    inside: set[int] = set()
+    for index, (number, level, slug) in enumerate(heads):
+        if slug in fragments:
+            end = next((n for n, deeper, _ in heads[index + 1 :] if deeper <= level), len(lines) + 1)
+            inside.update(range(number, end))
+    return inside
+
+
+def _exact_identity(kind: str, value: str, basis_values: frozenset[str]) -> bool:
+    """An exact version, release URI or digest other than the basis's own."""
+    if kind == "content-digest":
+        head = value.split("…")[0]
+        return not any(known.startswith(head) for known in basis_values if len(known) == 64)
+    if kind == "release-version":
+        version = value
+    elif kind == "version-in-name":
+        match = _RELEASE_URI.search(value)
+        if not match:
+            return False
+        version = match[1]
+    else:
+        return False
+    return bool(_VERSION.fullmatch(version)) and version.removeprefix("v") not in basis_values
 
 
 # --- The check -----------------------------------------------------------
@@ -609,7 +706,9 @@ def _schema_protocol_ids(document: Any) -> set[str]:
     return {value for value in values if _KEBAB_WITH_VERSION.fullmatch(value)}
 
 
-def _place(path: Path, text: str, document: Any, frame_pages: set[Path]) -> str:
+def _place(
+    path: Path, text: str, document: Any, frame_pages: set[Path], located: tuple[tuple[Path, str], ...] = ()
+) -> str:
     if _THIRD_PARTY_NAME.match(path.name):
         return "third-party-text"
     if path.name in _LOCKFILES:
@@ -624,6 +723,8 @@ def _place(path: Path, text: str, document: Any, frame_pages: set[Path]) -> str:
         path.name == "plugin.json" and path.parent.name in _PLUGIN_DIRECTORIES
     ):
         return "binding-place"
+    if any(path.resolve() == page for page, _ in located):
+        return "located-binding-place"
     if _RELEASE_NOTE.search(path.as_posix()):
         return "release-record"
     if isinstance(document, dict) and document.get("kind") == FRAME_MANIFEST_KIND:
@@ -675,7 +776,7 @@ def check_references(
     places: dict[str, list[str]] = {}
     for path, text in texts.items():
         shown = path.relative_to(bound.root).as_posix()
-        place = _place(path, text, documents[path], frame_pages)
+        place = _place(path, text, documents[path], frame_pages, bound.located)
         places.setdefault(place, []).append(shown)
         if place in SKIPPED_PLACES:
             continue
@@ -683,6 +784,10 @@ def check_references(
         skip = _region_lines(lines, GENERATED_REGION_MARKERS)
         if path in bound.bootstrap_targets:
             skip |= _region_lines(lines, [(BOOTSTRAP_START, BOOTSTRAP_END)])
+        binding_lines = None
+        if place == "located-binding-place":
+            fragments = {fragment for page, fragment in bound.located if page == path}
+            binding_lines = None if "" in fragments else _section_lines(lines, fragments)
         breaches.extend(
             scan_page(
                 text,
@@ -693,6 +798,8 @@ def check_references(
                 generated_json_fields=place == "generator-record",
                 anchors=anchors,
                 protocol_ids=frozenset(protocol_ids),
+                basis_values=bound.basis_values,
+                binding_lines=binding_lines,
             )
         )
 

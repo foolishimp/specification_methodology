@@ -57,3 +57,42 @@ all 74 and 255 grounds. Builds are byte-reproducible (two builds, `diff -r`).
 retrospective work": the rewrite duplicated words ("as [Gate and retrospective
 work](#gate-and-retrospective-work) and retrospective work states"). Not
 fixed here.
+
+## Part 3: the manager's reference check
+
+Changes: `v2/src/stdo_toolchain/reference_binding.py`, its tests, the design
+line in `v2/design/TOOLCHAIN_MANAGER.md`, and one bullet of
+PRODUCT_DEFINITION, Reference check (the method's text of the check), with the
+frame records regenerated for the owner digest only.
+
+- Abbreviated hex identities of 7 to 39 characters (was 7 to 12).
+- A two-part version is reported with a `v` (`v3.3`), as a series (`3.3.x`),
+  or before a release word (cut, candidate, release, line, series, basis,
+  constitution, distribution, tag, install, after optional qualifiers such as
+  corrective or stable). A decimal, a time and "Python 3.12" are not.
+- A page the definition locates by a field, a composition's contract or a
+  reference-frame basis (with a fragment, only that section), holds exact
+  versions, release URIs and digests of what it binds; never the basis's
+  version or digest, a line name, a versioned name or a position.
+
+False breaches, before and after (old check, new check):
+
+| Corpus | New reports | True | False |
+|---|---|---|---|
+| Payload, `build_tenants/common` | 0 | 0 | 0 (0 breaches before and after) |
+| Source project, whole definition | 4 two-part versions | 4 | 0 |
+| Source pages before step 5's edits (commit `6017dab04`) | 3 two-part, 1 fifteen-character id | 4 | 0 |
+| Installed rc.7 tree, 79 pages | 0 | 0 | 0 |
+| Purpose Context | 2 two-part versions | 2 | 0 |
+
+Located binding places on the source project: A_C_DEPENDENCY 13 breaches to 0
+(release URI, release, 2 manifest digests, 4 commits, 4 member digests); the
+frame basis 4 to 3 (the adopted projection's digest is exempt; the basis
+version 3.0.4, `STDO_3_0_4.md` and `bootstrap-v1` stay). Purpose Context's frame
+basis: the adopted projection's digest is exempt.
+
+The edit to PRODUCT_DEFINITION, Reference check, moved every later line of the
+member; both indexes' `--check` stayed current (C11 and C15 rest on the lead of
+the enclosing heading, which ends before Reference check). The frame records
+pin whole-owner digests: the same edit failed 17 frame checks as owner drift
+with no routed section changed, until the generator rewrote 16 owner digests.

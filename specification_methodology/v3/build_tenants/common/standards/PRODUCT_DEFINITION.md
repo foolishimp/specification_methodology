@@ -505,6 +505,12 @@ properties of the files, and keeps no list of waived files (P6, P3):
   a release's record, which is the release note the installed-release
   manifest designates or a changelog, may hold versions, digests and
   versioned names; their positional references still count;
+- a page the Product Definition locates by a field as the binding place of
+  an exact identity the Product depends on, a composition's contract or a
+  reference-frame basis (with a fragment, only that section), may hold the
+  exact versions, release URIs and digests of what it binds, never the
+  basis's version or digest; its line names, versioned names and positional
+  references still count;
 - a generated record (an installed-release manifest or a lockfile), a page
   a frame manifest records as generated, the frame generator's marked
   regions and the bootstrap block in a declared target are not checked; the

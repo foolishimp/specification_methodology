@@ -161,9 +161,12 @@ exact basis.
   view and the verified STDO inventory to the same checks.
 - `reference_binding.py` reads the authored surfaces one Product Definition
   declares, prunes its record roots and the discovery prune list, classifies
-  each file's place by kind (binding place, release record, generated record,
-  generated page or region, third-party text, authored) and reports each
-  copied release, digest or position by kind. It reads files only.
+  each file's place by kind (binding place, a page the definition locates by
+  a field as a binding place, release record, generated record, generated
+  page or region, third-party text, authored) and reports each copied
+  release, digest or position by kind. A located page holds the exact
+  versions, release URIs and digests of what it binds, not the basis's. It
+  reads files only.
 - `cli.py` exposes singular and fleet operations without creating another
   authority surface.
 
