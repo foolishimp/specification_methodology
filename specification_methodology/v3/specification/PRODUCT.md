@@ -270,7 +270,7 @@ The [conformance discriminators](conformance/README.md#member-conformance) suppl
 
 This source project is where the next release is written. It owns one common WHAT: the specification in `specification/`, which states what the product must be.
 
-Two build tenants supply the HOW, authored respectively by Codex and Claude. Each supplies its own candidate of the product as documents under `build_tenants/<tenant>/`, applying the [build-tenant binding requirement](requirements/README.md#build-tenant-binding-requirement). Author identity alone selects no execution environment for the method the candidate expresses.
+The common build tenant supplies the HOW: the release payload under `build_tenants/common/`, built from the design under `build_tenants/common-design/` and applying the [build-tenant binding requirement](requirements/README.md#build-tenant-binding-requirement). The trees `build_tenants/codex/` and `build_tenants/claude/`, authored respectively by Codex and Claude, are the records of two candidate builds of the product as documents; they are not current HOW. Author identity alone selects no execution environment for the method a candidate expresses.
 
 For this document construction, each tenant applies the [build-tenant binding requirement](requirements/README.md#build-tenant-binding-requirement) to its own method-authoring process in its existing design and work records, under the installed builder. Its candidate also states the binding rule that future consumers must apply. The candidate's rule does not replace the builder governing its own construction.
 
