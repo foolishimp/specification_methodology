@@ -25,7 +25,7 @@ Result: the composition binding with its constituent outcome, edge authority and
 Routes, in bytes:
 
 1. [PRODUCT_DEFINITION, Recursive discovery and explicit composition](../PRODUCT_DEFINITION.md#recursive-discovery-and-explicit-composition): 12811.
-2. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 41949.
+2. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 41963.
 3. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3509, within route 2.
 4. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
 5. [FOUNDATIONS, Assertions and observation](../FOUNDATIONS.md#assertions-and-observation): 5995.
@@ -60,7 +60,7 @@ Read first: routes 1 and 3; once, on first adopting any shipped frame, the [comm
 
 ## Capability Envelope
 
-Bytes: routes 119296; read first 16320; bound outside the routes 29902.
+Bytes: routes 119310; read first 16320; bound outside the routes 29902.
 
 [Common lines](../README.md#capability-envelope).
 

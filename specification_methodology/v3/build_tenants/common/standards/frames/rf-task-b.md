@@ -36,10 +36,10 @@ Routes, in bytes:
 10. [REFERENCE_FRAME, Workspace coverage](../REFERENCE_FRAME.md#workspace-coverage): 8305.
 11. [REFERENCE_FRAME, Discovery and revision](../REFERENCE_FRAME.md#discovery-and-revision): 5032.
 12. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5531.
-13. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 41949; family-table rows F3-R2, F3-R9, F3-R10, F3-R11, F3-R12 and F3-R13 of 18.
+13. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 41963; family-table rows F3-R2, F3-R9, F3-R10, F3-R11, F3-R12 and F3-R13 of 18.
 14. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3509, within route 13.
 15. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6991.
-16. [REFERENCE_FRAME, Foundation to law](../REFERENCE_FRAME.md#foundation-to-law): 54170; family-table rows F1-R6, F1-R7, F1-R8, F1-R9, F1-R10, F1-R12, F1-R13, F1-R16, F1-R17, F1-R18, F1-R20, F1-R21, F1-R22, F1-R23, F1-R24, F1-R26, F1-R33, F1-R34, F1-R35 and F1-R36 of 36.
+16. [REFERENCE_FRAME, Foundation to law](../REFERENCE_FRAME.md#foundation-to-law): 54181; family-table rows F1-R6, F1-R7, F1-R8, F1-R9, F1-R10, F1-R12, F1-R13, F1-R16, F1-R17, F1-R18, F1-R20, F1-R21, F1-R22, F1-R23, F1-R24, F1-R26, F1-R33, F1-R34, F1-R35 and F1-R36 of 36.
 17. [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
 18. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 783.
 
@@ -71,7 +71,7 @@ Coverage is evaluated against Coverage(W, G, B, E, S, T), and a change to any ma
 
 ## Capability Envelope
 
-Bytes: routes 205112; read first 16846; bound outside the routes 44377.
+Bytes: routes 205137; read first 16846; bound outside the routes 44377.
 
 [Common lines](../README.md#capability-envelope).
 

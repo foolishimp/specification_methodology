@@ -27,15 +27,15 @@ Routes, in bytes:
 1. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
 2. [FOUNDATIONS, Imports between members](../FOUNDATIONS.md#imports-between-members): 3101.
 3. [FOUNDATIONS, Foundation to law](../FOUNDATIONS.md#foundation-to-law): 12568.
-4. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 41949; family-table row F3-R8 of 18.
+4. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 41963; family-table row F3-R8 of 18.
 5. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3509, within route 4.
 6. [EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment): 4657.
 7. [EVALUATION, Review results](../EVALUATION.md#review-results): 5239.
 8. [RELEASE, Successor baseline conservation (STDO-UP-015)](../RELEASE.md#successor-baseline-conservation-stdo-up-015): 7698.
-9. [CONFORMANCE, Discriminator coverage](../CONFORMANCE.md#discriminator-coverage): 48533.
-10. [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 33041; family-table rows F6-R5, F6-R6, F6-R7, F6-R8, F6-R9, F6-R10, F6-R11, F6-R15 and F6-R17 of 17.
-11. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 21513; family-table rows F7-R5, F7-R6 and F7-R13 of 13.
-12. [RELEASE, Foundation to law: release and successor conservation](../RELEASE.md#foundation-to-law-release-and-successor-conservation): 24037; family-table rows F15-R11 and F15-R12 of 12.
+9. [CONFORMANCE, Discriminator coverage](../CONFORMANCE.md#discriminator-coverage): 48744.
+10. [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 33052; family-table rows F6-R5, F6-R6, F6-R7, F6-R8, F6-R9, F6-R10, F6-R11, F6-R15 and F6-R17 of 17.
+11. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 21520; family-table rows F7-R5, F7-R6 and F7-R13 of 13.
+12. [RELEASE, Foundation to law: release and successor conservation](../RELEASE.md#foundation-to-law-release-and-successor-conservation): 24040; family-table rows F15-R11 and F15-R12 of 12.
 13. [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
 14. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5531.
 15. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 783.
@@ -66,7 +66,7 @@ Read first: routes 2, 3 and 5; once, on first adopting any shipped frame, the [c
 
 ## Capability Envelope
 
-Bytes: routes 257522; read first 19178; bound outside the routes 45588.
+Bytes: routes 257768; read first 19178; bound outside the routes 45588.
 
 Independence: where the member's assessment must be independent, its author's self-review is construction output and cannot stand in for it ([EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment)).
 

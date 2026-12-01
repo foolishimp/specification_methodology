@@ -48,11 +48,11 @@ Routes, in bytes:
 10. [ACTIVATION, Configuration](../ACTIVATION.md#configuration): 7568, within route 7.
 11. [EXECUTIVE_BASELINE, Executive activates Worker](../EXECUTIVE_BASELINE.md#executive-activates-worker): 1525.
 12. [ACTIVATION, Frame activation](../ACTIVATION.md#frame-activation): 911, within common route 3.
-13. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 41949.
+13. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 41963.
 14. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3509, within route 13.
-15. [PRODUCT_DEFINITION, Foundation to law: binding a project to the method](../PRODUCT_DEFINITION.md#foundation-to-law-binding-a-project-to-the-method): 21938; family-table rows F12-R1, F12-R2, F12-R4, F12-R7 and F12-R9 of 10.
-16. [REFERENCE_FRAME, Foundation to law](../REFERENCE_FRAME.md#foundation-to-law): 54170; family-table rows F1-R5, F1-R7, F1-R8, F1-R9, F1-R10, F1-R11, F1-R12, F1-R18, F1-R19, F1-R20, F1-R21, F1-R24, F1-R33, F1-R34, F1-R35 and F1-R36 of 36.
-17. [SPEC_METHOD, Foundation to law: chain, outcome and build-tenant binding](../SPEC_METHOD.md#foundation-to-law-chain-outcome-and-build-tenant-binding): 22570; family-table rows F10-R4 and F10-R8 of 13.
+15. [PRODUCT_DEFINITION, Foundation to law: binding a project to the method](../PRODUCT_DEFINITION.md#foundation-to-law-binding-a-project-to-the-method): 21944; family-table rows F12-R1, F12-R2, F12-R4, F12-R7 and F12-R9 of 10.
+16. [REFERENCE_FRAME, Foundation to law](../REFERENCE_FRAME.md#foundation-to-law): 54181; family-table rows F1-R5, F1-R7, F1-R8, F1-R9, F1-R10, F1-R11, F1-R12, F1-R18, F1-R19, F1-R20, F1-R21, F1-R24, F1-R33, F1-R34, F1-R35 and F1-R36 of 36.
+17. [SPEC_METHOD, Foundation to law: chain, outcome and build-tenant binding](../SPEC_METHOD.md#foundation-to-law-chain-outcome-and-build-tenant-binding): 22585; family-table rows F10-R4 and F10-R8 of 13.
 18. [FOUNDATIONS, Assertions and observation](../FOUNDATIONS.md#assertions-and-observation): 5995.
 19. [FOUNDATIONS, Parallel derivation and mutual assurance](../FOUNDATIONS.md#parallel-derivation-and-mutual-assurance): 3355.
 20. [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
@@ -71,7 +71,7 @@ Read first: the orientation above and the [common parts](../README.md#common-par
 ## Invariants
 
 - Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 10353 bytes).
-- When entry resumes work, acquire current material state and reconcile uncertain effects before a repetition or dependent action; the disposable actor account cannot override current evidence ([ACTIVATION, Work state and restart](../ACTIVATION.md#work-state-and-restart); 20321 bytes).
+- When entry resumes work, acquire current material state and reconcile uncertain effects before a repetition or dependent action; the disposable actor account cannot override current evidence ([ACTIVATION, Work state and restart](../ACTIVATION.md#work-state-and-restart); 20327 bytes).
 - Before relying on a retained result, check its exact applicability and invalidators; a new session alone invalidates nothing and reuse does not supply a required independent judgment ([ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse); 5531 bytes).
 - Preserve reusable judgments and original owner rulings with their owning work through the existing named result and evidence surface under the applicable effect grant ([TICKETS, Recorded judgment and owner-ruling continuity](../TICKETS.md#recorded-judgment-and-owner-ruling-continuity); 5923 bytes).
 
@@ -87,7 +87,7 @@ Read first: the orientation above and the [common parts](../README.md#common-par
 
 ## Capability Envelope
 
-Bytes: routes 289835; read first 0; bound outside the routes 31775.
+Bytes: routes 289881; read first 0; bound outside the routes 31781.
 
 [Common lines](../README.md#capability-envelope).
 
