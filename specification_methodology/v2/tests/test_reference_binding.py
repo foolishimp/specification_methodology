@@ -251,6 +251,7 @@ BREACHES = [
     ("Then step 3 runs.", [("ordinal", "step 3")]),
     ("The value is in row 4.", [("ordinal", "row 4")]),
     ("Read the third row first.", [("ordinal", "third row")]),
+    ("It meets obligation 23 and conditions 1 and 2.", [("ordinal", "obligation 23"), ("ordinal", "conditions 1")]),
     ("The claim rests on lines 10-20.", [("line-range", "lines 10-20")]),
     ("Its warning is at GETTING_STARTED.md:864.", [("line-range", "GETTING_STARTED.md:864")]),
 ]
@@ -279,6 +280,7 @@ LAWFUL = [
     "The run id is 550e8400-e29b-41d4-a716-446655440000.",
     "The host is 127.0.0.1 and the hex word deadbeef has no digit.",
     "An actor reads the read-first routes, then the first time it acts.",
+    "Let a second step run on every output; an eighth item is appended.",
     "The `stateDiagram-v2` model is text-native.",
     "Its URI is stdo://releases/<cut>/ and its digest `<sha256>`.",
     "Python 3 and ES2022 targets, a line of work, a first-class step.",

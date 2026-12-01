@@ -147,10 +147,13 @@ _LINK_WHOLE = re.compile(r"\[(?:[^\[\]]|\[[^\]]*\])*\]\([^)\s]*\)")
 _BARE_ANCHOR = re.compile(r"(?<![\w/.-])([\w./-]*\.md)#(\d[\w-]*)")
 _NUMBERED_PART = re.compile(
     r"\b(?:[Ss]teps?|[Ii]tems?|[Rr]ows?|[Rr]outes?|[Rr]ules?|[Pp]aragraphs?|[Cc]lauses?|[Qq]uestions?|"
-    r"[Cc]riteri(?:on|a)|[Pp]arts?|[Dd]iscriminators?|[Ss]tages?|[Pp]hases?)\s+\d+\b"
+    r"[Cc]riteri(?:on|a)|[Pp]arts?|[Dd]iscriminators?|[Ss]tages?|[Pp]hases?|[Oo]bligations?|"
+    r"[Cc]onditions?|[Pp]atterns?|[Cc]olumns?|[Bb]ullets?|[Ss]entences?)\s+\d+\b"
 )
+# An ordinal after "a" or "an" ("a second step") counts, not points; it is
+# no position.
 _ORDINAL = re.compile(
-    r"(?<![-\w])(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|last)\s+"
+    r"(?<![-\w])(?<!\ba )(?<!\bA )(?<!\ban )(?<!\bAn )(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|last)\s+"
     r"(?:rows?|items?|steps?|sections?|paragraphs?|bullets?|routes?|clauses?|sentences?|columns?|lines?|"
     r"parts?|headings?|subsections?)\b"
 )
