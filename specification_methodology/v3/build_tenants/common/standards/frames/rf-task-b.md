@@ -36,10 +36,10 @@ Routes, in bytes:
 10. [REFERENCE_FRAME, Workspace coverage](../REFERENCE_FRAME.md#workspace-coverage): 8305.
 11. [REFERENCE_FRAME, Discovery and revision](../REFERENCE_FRAME.md#discovery-and-revision): 5032.
 12. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5531.
-13. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 41787; family-table rows 2, 9, 10, 11, 12 and 13 of 18.
+13. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 41949; family-table rows 2, 9, 10, 11, 12 and 13 of 18.
 14. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3509, within route 13.
 15. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6991.
-16. [REFERENCE_FRAME, Foundation to law](../REFERENCE_FRAME.md#foundation-to-law): 53846; family-table rows 6, 7, 8, 9, 10, 12, 13, 16, 17, 18, 20, 21, 22, 23, 24, 26, 33, 34, 35 and 36 of 36.
+16. [REFERENCE_FRAME, Foundation to law](../REFERENCE_FRAME.md#foundation-to-law): 54170; family-table rows 6, 7, 8, 9, 10, 12, 13, 16, 17, 18, 20, 21, 22, 23, 24, 26, 33, 34, 35 and 36 of 36.
 17. [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
 18. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 783.
 
@@ -56,7 +56,7 @@ Coverage is evaluated against Coverage(W, G, B, E, S, T), and a change to any ma
 ## Invariants
 
 - Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 10353 bytes).
-- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 33935 bytes).
+- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34024 bytes).
 - Evidence reuse ([FOUNDATIONS, Change impact and evidence reuse](../FOUNDATIONS.md#change-impact-and-evidence-reuse); 4734 bytes).
 
 [Common lines](../README.md#invariants).
@@ -71,7 +71,7 @@ Coverage is evaluated against Coverage(W, G, B, E, S, T), and a change to any ma
 
 ## Capability Envelope
 
-Bytes: routes 204626; read first 16846; bound outside the routes 44288.
+Bytes: routes 205112; read first 16846; bound outside the routes 44377.
 
 [Common lines](../README.md#capability-envelope).
 

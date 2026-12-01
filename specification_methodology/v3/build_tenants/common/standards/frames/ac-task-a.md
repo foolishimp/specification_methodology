@@ -37,10 +37,10 @@ Routes, in bytes:
 11. [AXIOMATIC_CALCULUS, AC-013 Transformation](../AXIOMATIC_CALCULUS.md#ac-013-transformation): 6882.
 12. [AXIOMATIC_CALCULUS, AC-014 Judgment separation](../AXIOMATIC_CALCULUS.md#ac-014-judgment-separation): 560.
 13. [AXIOMATIC_CALCULUS, Traversals and functor kinds](../AXIOMATIC_CALCULUS.md#traversals-and-functor-kinds): 10689.
-14. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 41787; family-table rows 2, 9, 10, 11, 12, 13 and 14 of 18.
+14. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 41949; family-table rows 2, 9, 10, 11, 12, 13 and 14 of 18.
 15. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3509, within route 14.
 16. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6991.
-17. [AXIOMATIC_CALCULUS, Foundation to law](../AXIOMATIC_CALCULUS.md#foundation-to-law): 26558; family-table rows 3, 4, 5, 6, 7, 8, 9, 11, 12, 13 and 18 of 19.
+17. [AXIOMATIC_CALCULUS, Foundation to law](../AXIOMATIC_CALCULUS.md#foundation-to-law): 26729; family-table rows 3, 4, 5, 6, 7, 8, 9, 11, 12, 13 and 18 of 19.
 18. [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
 19. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5531.
 20. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 783.
@@ -58,7 +58,7 @@ An identity resolves one member under one type, context, owner, scope and basis,
 ## Invariants
 
 - Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 10353 bytes).
-- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 33935 bytes).
+- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34024 bytes).
 
 [Common lines](../README.md#invariants).
 
@@ -74,7 +74,7 @@ An identity resolves one member under one type, context, owner, scope and basis,
 
 ## Capability Envelope
 
-Bytes: routes 168039; read first 14285; bound outside the routes 44288.
+Bytes: routes 168372; read first 14285; bound outside the routes 44377.
 
 [Common lines](../README.md#capability-envelope).
 

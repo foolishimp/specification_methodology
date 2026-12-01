@@ -33,14 +33,14 @@ Routes, in bytes:
 6. [AXIOMATIC_CALCULUS, AC-018 Structural and semantic separation](../AXIOMATIC_CALCULUS.md#ac-018-structural-and-semantic-separation): 562.
 7. [AXIOMATIC_CALCULUS, AC-019 Valid model](../AXIOMATIC_CALCULUS.md#ac-019-valid-model): 904.
 8. [ACTIVATION, Effects](../ACTIVATION.md#effects): 3679.
-9. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 41787; family-table rows 2, 9, 10, 11, 12 and 13 of 18.
+9. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 41949; family-table rows 2, 9, 10, 11, 12 and 13 of 18.
 10. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3509, within route 9.
 11. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6991.
-12. [AXIOMATIC_CALCULUS, Foundation to law](../AXIOMATIC_CALCULUS.md#foundation-to-law): 26558; family-table rows 9, 14 and 18 of 19.
-13. [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 32888; family-table rows 5, 6, 7, 8, 9, 10 and 15 of 17.
-14. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 21396; family-table rows 5 and 6 of 13.
-15. [SPEC_METHOD, Foundation to law: chain, outcome and build-tenant binding](../SPEC_METHOD.md#foundation-to-law-chain-outcome-and-build-tenant-binding): 22427; family-table rows 11, 12 and 13 of 13.
-16. [SPEC_METHOD, Foundation to law: change management and ambiguity](../SPEC_METHOD.md#foundation-to-law-change-management-and-ambiguity): 19643; family-table rows 3, 5 and 7 of 10.
+12. [AXIOMATIC_CALCULUS, Foundation to law](../AXIOMATIC_CALCULUS.md#foundation-to-law): 26729; family-table rows 9, 14 and 18 of 19.
+13. [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 33041; family-table rows 5, 6, 7, 8, 9, 10 and 15 of 17.
+14. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 21513; family-table rows 5 and 6 of 13.
+15. [SPEC_METHOD, Foundation to law: chain, outcome and build-tenant binding](../SPEC_METHOD.md#foundation-to-law-chain-outcome-and-build-tenant-binding): 22570; family-table rows 11, 12 and 13 of 13.
+16. [SPEC_METHOD, Foundation to law: change management and ambiguity](../SPEC_METHOD.md#foundation-to-law-change-management-and-ambiguity): 19753; family-table rows 3, 5 and 7 of 10.
 17. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5531.
 18. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 783.
 
@@ -55,7 +55,7 @@ Read first: routes 1, 4 and 10; once, on first adopting any shipped frame, the [
 ## Invariants
 
 - Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 10353 bytes).
-- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 33935 bytes).
+- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34024 bytes).
 
 [Common lines](../README.md#invariants).
 
@@ -69,7 +69,7 @@ Read first: routes 1, 4 and 10; once, on first adopting any shipped frame, the [
 
 ## Capability Envelope
 
-Bytes: routes 273346; read first 19357; bound outside the routes 44288.
+Bytes: routes 274202; read first 19357; bound outside the routes 44377.
 
 [Common lines](../README.md#capability-envelope).
 

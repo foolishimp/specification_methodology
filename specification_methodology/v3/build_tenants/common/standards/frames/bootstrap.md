@@ -42,17 +42,17 @@ Routes, in bytes:
 4. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
 5. [FOUNDATIONS, The frame tuple](../FOUNDATIONS.md#the-frame-tuple): 1316.
 6. [REFERENCE_FRAME, The activation packet](../REFERENCE_FRAME.md#the-activation-packet): 3235.
-7. [ACTIVATION, The step](../ACTIVATION.md#the-step): 57831.
+7. [ACTIVATION, The step](../ACTIVATION.md#the-step): 57957.
 8. [TICKETS, Ticket records](../TICKETS.md#ticket-records): 383.
 9. [TICKETS, Carrier selection](../TICKETS.md#carrier-selection): 5348.
 10. [ACTIVATION, Configuration](../ACTIVATION.md#configuration): 7568, within route 7.
 11. [EXECUTIVE_BASELINE, Executive activates Worker](../EXECUTIVE_BASELINE.md#executive-activates-worker): 1525.
 12. [ACTIVATION, Frame activation](../ACTIVATION.md#frame-activation): 911, within common route 3.
-13. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 41787.
+13. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 41949.
 14. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3509, within route 13.
-15. [PRODUCT_DEFINITION, Foundation to law: binding a project to the method](../PRODUCT_DEFINITION.md#foundation-to-law-binding-a-project-to-the-method): 21828; family-table rows 1, 2, 4, 7 and 9 of 10.
-16. [REFERENCE_FRAME, Foundation to law](../REFERENCE_FRAME.md#foundation-to-law): 53846; family-table rows 5, 7, 8, 9, 10, 11, 12, 18, 19, 20, 21, 24, 33, 34, 35 and 36 of 36.
-17. [SPEC_METHOD, Foundation to law: chain, outcome and build-tenant binding](../SPEC_METHOD.md#foundation-to-law-chain-outcome-and-build-tenant-binding): 22427; family-table rows 4 and 8 of 13.
+15. [PRODUCT_DEFINITION, Foundation to law: binding a project to the method](../PRODUCT_DEFINITION.md#foundation-to-law-binding-a-project-to-the-method): 21938; family-table rows 1, 2, 4, 7 and 9 of 10.
+16. [REFERENCE_FRAME, Foundation to law](../REFERENCE_FRAME.md#foundation-to-law): 54170; family-table rows 5, 7, 8, 9, 10, 11, 12, 18, 19, 20, 21, 24, 33, 34, 35 and 36 of 36.
+17. [SPEC_METHOD, Foundation to law: chain, outcome and build-tenant binding](../SPEC_METHOD.md#foundation-to-law-chain-outcome-and-build-tenant-binding): 22570; family-table rows 4 and 8 of 13.
 18. [FOUNDATIONS, Assertions and observation](../FOUNDATIONS.md#assertions-and-observation): 5995.
 19. [FOUNDATIONS, Parallel derivation and mutual assurance](../FOUNDATIONS.md#parallel-derivation-and-mutual-assurance): 3355.
 20. [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
@@ -71,7 +71,7 @@ Read first: the orientation above and the [common parts](../README.md#common-par
 ## Invariants
 
 - Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 10353 bytes).
-- When entry resumes work, acquire current material state and reconcile uncertain effects before a repetition or dependent action; the disposable actor account cannot override current evidence ([ACTIVATION, Work state and restart](../ACTIVATION.md#work-state-and-restart); 20264 bytes).
+- When entry resumes work, acquire current material state and reconcile uncertain effects before a repetition or dependent action; the disposable actor account cannot override current evidence ([ACTIVATION, Work state and restart](../ACTIVATION.md#work-state-and-restart); 20321 bytes).
 - Before relying on a retained result, check its exact applicability and invalidators; a new session alone invalidates nothing and reuse does not supply a required independent judgment ([ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse); 5531 bytes).
 - Preserve reusable judgments and original owner rulings with their owning work through the existing named result and evidence surface under the applicable effect grant ([TICKETS, Recorded judgment and owner-ruling continuity](../TICKETS.md#recorded-judgment-and-owner-ruling-continuity); 5923 bytes).
 
@@ -87,7 +87,7 @@ Read first: the orientation above and the [common parts](../README.md#common-par
 
 ## Capability Envelope
 
-Bytes: routes 288970; read first 0; bound outside the routes 31718.
+Bytes: routes 289835; read first 0; bound outside the routes 31775.
 
 [Common lines](../README.md#capability-envelope).
 

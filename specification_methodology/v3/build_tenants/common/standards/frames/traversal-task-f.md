@@ -37,11 +37,11 @@ Routes, in bytes:
 11. [TRAVERSAL_OCCURRENCE, Event frontier and projection](../TRAVERSAL_OCCURRENCE.md#event-frontier-and-projection): 1324.
 12. [TRAVERSAL_OCCURRENCE, Authority and adoption](../TRAVERSAL_OCCURRENCE.md#authority-and-adoption): 1225.
 13. [ACTIVATION, Effects](../ACTIVATION.md#effects): 3679.
-14. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 41787; family-table rows 2, 9, 10, 11, 12 and 13 of 18.
+14. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 41949; family-table rows 2, 9, 10, 11, 12 and 13 of 18.
 15. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3509, within route 14.
 16. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6991.
-17. [AXIOMATIC_CALCULUS, Foundation to law](../AXIOMATIC_CALCULUS.md#foundation-to-law): 26558; family-table rows 3, 4, 6, 9 and 18 of 19.
-18. [TRAVERSAL_OCCURRENCE, Foundation to law](../TRAVERSAL_OCCURRENCE.md#foundation-to-law): 13539; family-table rows 1, 2, 4, 5, 6, 7, 8 and 9 of 9.
+17. [AXIOMATIC_CALCULUS, Foundation to law](../AXIOMATIC_CALCULUS.md#foundation-to-law): 26729; family-table rows 3, 4, 6, 9 and 18 of 19.
+18. [TRAVERSAL_OCCURRENCE, Foundation to law](../TRAVERSAL_OCCURRENCE.md#foundation-to-law): 13638; family-table rows 1, 2, 4, 5, 6, 7, 8 and 9 of 9.
 19. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
 20. [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
 21. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5531.
@@ -60,7 +60,7 @@ Occurrence identity binds only facts available before the occurrence is admitted
 ## Invariants
 
 - Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 10353 bytes).
-- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 33935 bytes).
+- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34024 bytes).
 
 [Common lines](../README.md#invariants).
 
@@ -74,7 +74,7 @@ Occurrence identity binds only facts available before the occurrence is admitted
 
 ## Capability Envelope
 
-Bytes: routes 211440; read first 9362; bound outside the routes 44288.
+Bytes: routes 211872; read first 9362; bound outside the routes 44377.
 
 [Common lines](../README.md#capability-envelope).
 

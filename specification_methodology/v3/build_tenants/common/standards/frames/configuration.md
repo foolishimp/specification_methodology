@@ -40,13 +40,13 @@ Routes, in bytes:
 13. [EXECUTIVE_BASELINE, The executive configuration](../EXECUTIVE_BASELINE.md#the-executive-configuration): 5706.
 14. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
 15. [FOUNDATIONS, Disjointness and independence](../FOUNDATIONS.md#disjointness-and-independence): 969.
-16. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 41787; family-table rows 2, 7, 9, 10, 11, 12 and 13 of 18.
+16. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 41949; family-table rows 2, 7, 9, 10, 11, 12 and 13 of 18.
 17. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3509, within route 16.
 18. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6991.
-19. [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 32888; family-table rows 5, 6, 7, 8, 9, 10 and 15 of 17.
-20. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 21396; family-table rows 5 and 6 of 13.
-21. [EXECUTIVE_BASELINE, Foundation to law](../EXECUTIVE_BASELINE.md#foundation-to-law): 42775; family-table rows 1, 2, 4, 5, 6, 7, 8, 10, 11, 12 and 18 of 19.
-22. [REFERENCE_FRAME, Foundation to law](../REFERENCE_FRAME.md#foundation-to-law): 53846; family-table rows 7, 8, 9, 10, 11, 12, 14, 15, 16, 18, 19, 20, 21, 24, 33, 34, 35 and 36 of 36.
+19. [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 33041; family-table rows 5, 6, 7, 8, 9, 10 and 15 of 17.
+20. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 21513; family-table rows 5 and 6 of 13.
+21. [EXECUTIVE_BASELINE, Foundation to law](../EXECUTIVE_BASELINE.md#foundation-to-law): 42984; family-table rows 1, 2, 4, 5, 6, 7, 8, 10, 11, 12 and 18 of 19.
+22. [REFERENCE_FRAME, Foundation to law](../REFERENCE_FRAME.md#foundation-to-law): 54170; family-table rows 7, 8, 9, 10, 11, 12, 14, 15, 16, 18, 19, 20, 21, 24, 33, 34, 35 and 36 of 36.
 23. [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
 
 Read first: routes 2, 7, 10, 11 and 17; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15787 bytes). Acquire the rest when material.
@@ -60,7 +60,7 @@ Read first: routes 2, 7, 10, 11 and 17; once, on first adopting any shipped fram
 ## Invariants
 
 - Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 10353 bytes).
-- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 33935 bytes).
+- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34024 bytes).
 
 [Common lines](../README.md#invariants).
 
@@ -76,7 +76,7 @@ Read first: routes 2, 7, 10, 11 and 17; once, on first adopting any shipped fram
 
 ## Capability Envelope
 
-Bytes: routes 296048; read first 15832; bound outside the routes 44288.
+Bytes: routes 297013; read first 15832; bound outside the routes 44377.
 
 [Common lines](../README.md#capability-envelope).
 

@@ -39,11 +39,11 @@ Routes, in bytes:
 10. [DESIGN_MODULE, Gate and retrospective work](../DESIGN_MODULE.md#gate-and-retrospective-work): 4485, within route 8.
 11. [ACTIVATION, Disposition](../ACTIVATION.md#disposition): 2415.
 12. [SPEC_METHOD, Change classes](../SPEC_METHOD.md#change-classes): 2448.
-13. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 41787; family-table rows 2, 9, 10, 11, 12, 13 and 17 of 18.
+13. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 41949; family-table rows 2, 9, 10, 11, 12, 13 and 17 of 18.
 14. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3509, within route 13.
 15. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6991.
-16. [DESIGN_MODULE, Foundation to law](../DESIGN_MODULE.md#foundation-to-law): 43388; family-table rows 5, 6, 7, 8, 10, 11, 13, 14, 22, 24 and 25 of 26.
-17. [SPEC_METHOD, Foundation to law: change management and ambiguity](../SPEC_METHOD.md#foundation-to-law-change-management-and-ambiguity): 19643; family-table rows 1, 3 and 5 of 10.
+16. [DESIGN_MODULE, Foundation to law](../DESIGN_MODULE.md#foundation-to-law): 43674; family-table rows 5, 6, 7, 8, 10, 11, 13, 14, 22, 24 and 25 of 26.
+17. [SPEC_METHOD, Foundation to law: change management and ambiguity](../SPEC_METHOD.md#foundation-to-law-change-management-and-ambiguity): 19753; family-table rows 1, 3 and 5 of 10.
 18. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
 19. [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
 20. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5531.
@@ -61,7 +61,7 @@ Read first: routes 2, 3, 9, 10 and 14; once, on first adopting any shipped frame
 ## Invariants
 
 - Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 10353 bytes).
-- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 33935 bytes).
+- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34024 bytes).
 - Evidence reuse ([FOUNDATIONS, Change impact and evidence reuse](../FOUNDATIONS.md#change-impact-and-evidence-reuse); 4734 bytes).
 
 [Common lines](../README.md#invariants).
@@ -78,7 +78,7 @@ Read first: routes 2, 3, 9, 10 and 14; once, on first adopting any shipped frame
 
 ## Capability Envelope
 
-Bytes: routes 238973; read first 15167; bound outside the routes 44288.
+Bytes: routes 239531; read first 15167; bound outside the routes 44377.
 
 [Common lines](../README.md#capability-envelope).
 

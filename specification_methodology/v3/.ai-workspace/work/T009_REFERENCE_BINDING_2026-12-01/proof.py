@@ -2,7 +2,7 @@
 """Proof that rewriting the payload's references keeps every target; decides nothing.
 
 usage: proof.py record --root DIR --out FILE
-       proof.py compare BEFORE AFTER [--retitles FILE] [--out FILE] [--summary FILE]
+       proof.py compare BEFORE AFTER [--retitles FILE] [--row-ids] [--out FILE] [--summary FILE]
 
 `record` reads one payload tree (`build_tenants/common`) and writes, for each
 member, its headings and its lines with every reference masked by the target it
@@ -36,7 +36,9 @@ differ only by its number or as a retitle the given file lists), aligns each
 member's masked lines and reports every line whose mask differs: a changed
 target, a changed word, or a reference the after tree cannot resolve. For each
 target some reference names, it compares the digest of the target section's
-masked lines. Generated pages (the frames a frame manifest lists, the README
+masked lines. With `--row-ids`, the after side's family-table ids (rows.py) are undone first,
+a declared transform, so that change shows no difference and every other
+change still does. Generated pages (the frames a frame manifest lists, the README
 regions between the generator's markers) and the manifest's generated fields
 are left out: the generator rewrites them and check_frames proves them.
 """
@@ -542,7 +544,54 @@ def record_manifest(resolver, rel, text):
     return out
 
 
-def compare(before, after, retitles):
+ROW_HEADER = re.compile(r'^\| Id (\| Premises, with standing \|.*)$')
+ROW_CELL = re.compile(r'^\| F\d+-R\d+ (\|.*)$')
+ROW_ITEM = re.compile(r'^- F\d+-R(\d+),')
+ROW_ENTRY = re.compile(r'^- F\d+-R(\d+): ')
+
+
+def undo_row_ids(lines):
+    """The inverse of rows.py on one file's masked lines: a declared transform, not a resolution.
+
+    A family table's `Id` header cell, its separator's extra cell and each row's
+    `F<n>-R<k>` cell are removed; a consumers item `- F<n>-R<k>,` reads `- Row k,`
+    again, and an entry `- F<n>-R<k>: ` of an ordered consumers list reads `k. `,
+    its continuation lines indented by three spaces again."""
+    out, header, entry = [], False, False
+    for n, t in lines:
+        m = ROW_HEADER.match(t)
+        if m:
+            out.append((n, m[1]))
+            header = True
+            continue
+        if header and t.startswith('|---|'):
+            out.append((n, t[4:]))
+            header = False
+            continue
+        header = False
+        m = ROW_CELL.match(t)
+        if m:
+            out.append((n, m[1]))
+            continue
+        m = ROW_ITEM.match(t)
+        if m:
+            out.append((n, f'- Row {m[1]},' + t[m.end():]))
+            entry = False
+            continue
+        m = ROW_ENTRY.match(t)
+        if m:
+            out.append((n, f'{m[1]}. ' + t[m.end():]))
+            entry = True
+            continue
+        if entry and t.startswith('  ') and not t.startswith('   '):
+            out.append((n, ' ' + t))
+            continue
+        entry = entry and not t.strip()
+        out.append((n, t))
+    return out
+
+
+def compare(before, after, retitles, row_ids=False):
     report = {'headings': [], 'lines': [], 'sections': [], 'files': []}
     for rel, old in before['headings'].items():
         new = after['headings'].get(rel)
@@ -564,6 +613,8 @@ def compare(before, after, retitles):
         for raw, title in retitles.get(rel, {}).items():
             pattern = re.compile(r'^(H\d):' + re.escape(strip_number(raw)[1]) + '$')
             old = [(n, pattern.sub(lambda m: f'{m[1]}:{title}', t)) for n, t in old]
+        if row_ids:
+            new = undo_row_ids(new)
         old_text = [t for _, t in old]
         new_text = [t for _, t in new]
         if old_text == new_text:
@@ -581,13 +632,26 @@ def compare(before, after, retitles):
         other = after['targets'].get(target)
         if other is None:
             continue
+        if row_ids and info['digest'] != other['digest']:
+            rel, k = target.rsplit('#', 1)
+            o = dict(before['files'].get(rel, []))
+            a = dict(undo_row_ids(after['files'].get(rel, [])))
+            s, e = section_lines(before, rel, int(k))
+            s2, e2 = section_lines(after, rel, int(k))
+            if [o.get(n, '') for n in range(s, e)] == [a.get(n, '') for n in range(s2, e2)]:
+                continue
         if info['digest'] != other['digest']:
             report['sections'].append({'target': target, 'title': info['title']})
     return report
 
 
-def heading_retitle(report, retitles):
-    return report
+def section_lines(record, rel, k):
+    """The 1-based line numbers of heading k's body, from a record's masked heading lines."""
+    heads = [(n, t) for n, t in record['files'][rel] if re.match(r'^H\d:', t)]
+    level = int(heads[k][1][1])
+    start = heads[k][0] + 1
+    end = next((n for n, t in heads[k + 1:] if int(t[1]) <= level), max(n for n, _ in record['files'][rel]) + 1)
+    return start, end
 
 
 def main(argv=None):
@@ -600,6 +664,8 @@ def main(argv=None):
     cmp_.add_argument('before', type=Path)
     cmp_.add_argument('after', type=Path)
     cmp_.add_argument('--retitles', type=Path)
+    cmp_.add_argument('--row-ids', action='store_true',
+                      help="undo rows.py's family-table ids on the after side before comparing")
     cmp_.add_argument('--out', type=Path)
     cmp_.add_argument('--summary', type=Path, help='a compact record: counts, differences, unresolved after')
     args = ap.parse_args(argv)
@@ -616,7 +682,7 @@ def main(argv=None):
     before = json.loads(args.before.read_text(encoding='utf-8'))
     after = json.loads(args.after.read_text(encoding='utf-8'))
     retitles = json.loads(args.retitles.read_text(encoding='utf-8')) if args.retitles else {}
-    report = compare(before, after, retitles)
+    report = compare(before, after, retitles, args.row_ids)
     if args.summary:
         summary = {
             'kind': 'stdo.t009-reference-proof',
