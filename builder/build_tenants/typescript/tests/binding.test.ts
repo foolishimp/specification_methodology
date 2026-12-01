@@ -4,11 +4,12 @@
  * place in the product"; D271). `RELEASE` reads it there, and so do the
  * scripts and the tests. No other file of the product states a value the
  * binding gives for the method release or the context, but two that bind or
- * are the subject of something else: the definition file, which binds the
- * release the product stands on, the same release by the owner's outcome
- * (D265); and the trial's query, the subject of the outside assessment
- * (D266). So a move of the release, or of the context's pins, changes one
- * authored file of the tenant. Records (the ticket lanes, the comments),
+ * are the subject of something else, which may state the release too: the
+ * definition file, which binds the release the product stands on, the same
+ * release by the owner's outcome (D265); and the trial's query, the subject
+ * of the outside assessment (D266). So a move of the release the product
+ * gives, or of the context's pins, changes one authored file; a move of the
+ * method release the product also stands on changes the definition file too. Records (the ticket lanes, the comments),
  * dependencies and what a build or a cut writes are not read.
  *
  * @uses C14
@@ -52,11 +53,13 @@ describe("REQ-INTERFACE-004 each identity the product gives or tests on is bound
     expect(RELEASE).toEqual(bound.method_release)
   })
 
-  it("the method release, by its URI, its manifest and its version, is stated only in the package manifest, the definition file and the trial's query", () => {
+  it("the method release, by its URI, its manifest and its version, is stated in the package manifest, and elsewhere only in the definition file and the trial's query", () => {
     const version = /releases\/v?([^/]+)\/$/.exec(bound.method_release.uri)?.[1] ?? ""
     expect(version).not.toBe("")
     for (const value of [bound.method_release.uri, bound.method_release.manifest, version]) {
-      expect(stating(value, files), value).toEqual([MANIFEST, QUERY, DEFINITION].sort())
+      const at = stating(value, files)
+      expect(at, value).toContain(MANIFEST)
+      expect(at.filter((f) => f !== MANIFEST && f !== DEFINITION && f !== QUERY), value).toEqual([])
     }
   })
 

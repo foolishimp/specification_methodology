@@ -76,6 +76,20 @@ verified, put this right and set up again: set-up leaves what it wrote as it
 is and installs the release. Where a run says the release was not verified,
 put it right before the next run.
 
+Each run also has that manager check the pages its sessions write of the
+intent, the product definition, the requirements and the design: that each
+names what it cites by a stable name, such as a file and its heading or an
+id, and copies no release version, content digest or position such as a
+section number. This is the method's reference check, `stdo check-references`;
+a page that breaks it leaves the step open, and what the check found names
+the line. A run asks the manager once whether it has the check. A manager
+that has none, such as one released before the check, is still used for all
+else, and the run says once:
+
+```
+The method's manager has no reference check, so this run checked no page for how it cites what it names.
+```
+
 ## Set up a product
 
 ```
