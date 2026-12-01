@@ -3,7 +3,7 @@
  * on the ticket's branch.
  *
  * Each reading the step decides on is `snapshot(v)`, and the one a verdict's
- * identities are taken from runs no check (CALCULUS L3, section 5).
+ * identities are taken from runs no check (CALCULUS L3, "The flows as effect terms").
  *
  * One rule decides what the step does first (`gapAt`, D263): where a gap is
  * known, a working session; otherwise judgement, the checks, then the
@@ -636,7 +636,7 @@ const afterStep = (on: On, workflow: Workflow, v: Vector, stepped: Stepped): Rou
 }
 
 /**
- * `rounds(w)`, the bound of the steps on `w` (design, CALCULUS.md section 5,
+ * `rounds(w)`, the bound of the steps on `w` (design, CALCULUS.md, "The flows as effect terms",
  * D210): over the vectors of `w`, for each of its attempts and one more, two
  * rounds for each count of failing outcomes its working sessions can pass
  * through, since the count must fall from one to the next and no two sessions

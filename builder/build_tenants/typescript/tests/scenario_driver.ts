@@ -7,7 +7,7 @@
  * against that temporary workspace. Before it removes a workspace's folder,
  * it checks the event log there against the flow terms, and each session
  * against the term the ticket held, so a scenario whose log they refuse fails
- * (design, CALCULUS.md section 8).
+ * (design, CALCULUS.md, "The check of the event log").
  *
  * @uses C14 C5 C6 H5
  * @is REQ-VERIFY-002 REQ-FLOW-007

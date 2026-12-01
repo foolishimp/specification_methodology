@@ -1,8 +1,9 @@
 /**
  * The services a flow may use, one for each kind of effect the requirements
  * allow (REQ-FLOW-001), and the type every flow has. A flow whose effect needs
- * anything else does not compile: this is the check of design section 6, "a
- * flow's type names only the services of section 4".
+ * anything else does not compile: this is the check of the design's "How the set
+ * is enforced" that a flow's type names only the services the design lists
+ * in "The parts of Effect that are used".
  *
  * @uses C1 C10 C11 C12 C13 C14 C15
  * @is REQ-FLOW-001

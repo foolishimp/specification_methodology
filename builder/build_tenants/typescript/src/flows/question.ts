@@ -16,7 +16,7 @@
  * given, the answer writes nothing and leaves them kept, so the next run
  * commits the step's result (D260).
  *
- * The command is the term `answer` of the calculus page (section 5): `open`,
+ * The command is the term `answer` of the calculus page ("The flows as effect terms"): `open`,
  * main judged `well_formed`, a no with no reason refused, the ticket active
  * and the folder on its branch, and the answer written while the ticket is
  * held.

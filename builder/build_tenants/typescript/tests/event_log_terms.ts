@@ -1,5 +1,5 @@
 /**
- * The check of the event log (design, CALCULUS.md section 8): it reads the log
+ * The check of the event log (design, CALCULUS.md, "The check of the event log"): it reads the log
  * a workspace leaves and refuses one that the flow terms do not allow. It
  * reads the log in three parts. The entries that name no run form a word of
  * `{ set-up | answer }`. The entries of one run that are not a step's form a
@@ -21,8 +21,8 @@
  *
  * Beside the grammar, `strays` refuses a session the term in force does not
  * denote: the sessions of a ticket are on the first vector for a ticket or on
- * the vectors its term names, and within a run in the term's order (CALCULUS.md
- * section 8; REQ-METHOD-006).
+ * the vectors its term names, and within a run in the term's order (CALCULUS.md,
+ * "The check of the event log"; REQ-METHOD-006).
  *
  * @uses C14
  * @is REQ-FLOW-007 REQ-VERIFY-003 REQ-METHOD-006
@@ -80,7 +80,7 @@ export const begins = (t: Term, events: readonly string[]): boolean => !none(eve
 /** Whether the events are a whole word of `t`. */
 export const isWord = (t: Term, events: readonly string[]): boolean => nullable(events.reduce(after, t))
 
-// The grammar of section 8, as the page writes it.
+// The grammar of "The check of the event log", as the page writes it.
 const COMMIT = "commit made"
 
 // set-up  = "set-up" [ "commit made" ] | "ticket written" | "release recorded"

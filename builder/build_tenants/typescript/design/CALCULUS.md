@@ -2,20 +2,21 @@
 
 **Status**: The rule is the product owner's, 20 November 2026: "all lawful
 flows must go through the calculus", and "we will discover and update". Every
-flow is built from the combinators of section 2, which one module of the kit
-carries (C17 of the computational algorithms page). The build's checks refuse
-a flow built any other way (section 6). A check reads the event log each
-scenario leaves and refuses one the flow terms do not allow (section 8).
-Section 9 lists where the code and the terms differed, and which side was
-corrected. Section 10 writes the terms a ticket carries and their laws.
-Section 11 states the gap in these terms.
+flow is built from the combinators of "The combinators", which one module of
+the kit carries (C17 of the computational algorithms page). The build's checks
+refuse a flow built any other way ("What this adds to the checks"). A check
+reads the event log each scenario leaves and refuses one the flow terms do not
+allow ("The check of the event log"). "Where the code and the terms differed"
+lists where the code and the terms differed, and which side was corrected.
+"The terms a ticket carries" writes the terms a ticket carries and their laws.
+"The gap" states the gap in these terms.
 
 The page of computational algorithms lists what the build may use. This page
 says how the entries may be combined, what each combination keeps, and writes
 each flow of the requirements as one combination. A flow that cannot be
 written this way is not allowed.
 
-## 1. Two kinds of term
+## Two kinds of term
 
 A **pure term** computes a value and does nothing else. An **effect term**
 reads or changes the world outside the program. Every entry of the prescribed
@@ -27,7 +28,7 @@ them.
 | Pure | C2 map difference, C3 conjunction, C5 recursion over terms, C6 name resolution, C8 rule list, the measure of C9, C14 encoding, and the six helpers |
 | Effect | C1 content addressing (it reads files), C10 the log, C11 the hold, C12 the child process, C13 the merge, C15 create if absent, C16 the clock |
 | Wrapper | C4 the memo, over a pure term or a check |
-| Combinator | C17, which carries K5 to K8 of section 2 |
+| Combinator | C17, which carries K5 to K8 of "The combinators" |
 
 The clock is the one effect read by a plain call. A flow calls C16's `now()`
 wherever it needs the time, as in the function `decide` gives, in a
@@ -35,7 +36,7 @@ wherever it needs the time, as in the function `decide` gives, in a
 reads the clock and is not pure, so L1 does not hold for it. The value goes
 only where L9 lets it.
 
-## 2. The combinators
+## The combinators
 
 There are eight ways to combine terms, and no others. `p` is a pure term and
 `e` an effect term.
@@ -62,16 +63,16 @@ flow reaches Effect. It gives:
 |---|---|
 | `sequence(e…)` | K5 over the terms written |
 | `each(values, x → e)` | K5 over a finite list, in its order |
-| `decide(read, x → e)` | K6. `read` is an effect term, and the function from what it gave to the term to do is pure, but for the clock (section 1) |
+| `decide(read, x → e)` | K6. `read` is an effect term, and the function from what it gave to the term to do is pure, but for the clock ("Two kinds of term") |
 | `outcome(e)` | The read of K6 that gives `e`'s value or its fault |
 | `repeat(state, body, bound, measure?)` | K7. The body gives the state for the next round, or leaves with a value. The state is the only value carried from one round to the next |
 | `held(hold, name, e)` | K8. `hold` is the hold service, which C17 knows only by its shape: a thing that does a term while holding a name, or says another holds it. C17 imports nothing of the services |
 | `end(value)`, `fault(f)` | The two terms that do nothing |
-| `using(service, s → e)` | The term `e` over one of the services of REQ-FLOW-001. It reads nothing but the clock (section 1), and decides nothing |
+| `using(service, s → e)` | The term `e` over one of the services of REQ-FLOW-001. It reads nothing but the clock ("Two kinds of term"), and decides nothing |
 
 K1 to K4 are plain functions and are not part of C17.
 
-## 3. The laws
+## The laws
 
 | | Law | Guard rail or requirement it carries |
 |---|---|---|
@@ -80,22 +81,22 @@ K1 to K4 are plain functions and are not part of C17.
 | L3 | `all` gives the same value in any order, and says yes only where each of its terms does: where its pure terms already say other than yes, no effect term beside them can make it yes. So a reading does a check (L10) only where its value can change `passes` for the node it is declared of or for the step being decided (`counts`): a node's where the node is there, its records stand or the step's vector writes it, and each node it depends on is accepted or written by that vector; the ticket's where the user's confirmation stands or the step is on the first vector. One not done gives cannot and says it was not done (D18); it stops no step, is not logged as run and fails in no measure (`isDone`). `first` does not give the same value in any order: its order is part of its definition | REQ-ALG-004, REQ-ALG-010; the product definition, "The framework's own work for a step is small and does not grow with the history of the work" |
 | L4 | In K6, the inputs of `p` are only what the user's command gave, what was read in that term or in a term enclosing it, and what the enclosing `repeat` carries. A `repeat` carries only the counts and measures for its bounds, and, for the ending's words, where the run is and where what failed sessions printed is kept (D75, D81). Nothing else passes from one step to the next, and nothing is read from the log | Guard rails 3 and 5; REQ-FLOW-003, "reads the workspace and not the event log" |
 | L5 | Removing every `note` from a term changes no decision it takes and no file it writes outside the log | REQ-FLOW-007 |
-| L6 | Every `repeat` ends within its bound. The round of `build` is bounded by the run's limit of minutes; where the settings set none, REQ-PARAM-003 sets none, and the round goes again only while main has moved. The `steps` of a workflow are bounded by `rounds(w)` (section 5). A round closes a vector, spends one of its attempts, leaves fewer outcomes failing than the working session before it, follows a session that did not fail with one that failed, or ends the steps, so they reach that bound only where a vector that closed in them opens again (D210). The `steps` of an inner workflow follow the graph's terms (C5), and C6 refuses a name that leads back to itself, so they end | REQ-PARAM-003 |
+| L6 | Every `repeat` ends within its bound. The round of `build` is bounded by the run's limit of minutes; where the settings set none, REQ-PARAM-003 sets none, and the round goes again only while main has moved. The `steps` of a workflow are bounded by `rounds(w)` ("The flows as effect terms"). A round closes a vector, spends one of its attempts, leaves fewer outcomes failing than the working session before it, follows a session that did not fail with one that failed, or ends the steps, so they reach that bound only where a vector that closed in them opens again (D210). The `steps` of an inner workflow follow the graph's terms (C5), and C6 refuses a name that leads back to itself, so they end | REQ-PARAM-003 |
 | L7 | Two terms held under one name never overlap, and a hold ends when its process ends | REQ-FLOW-003 |
 | L8 | Create if absent, done twice, changes nothing the second time | REQ-FLOW-002 |
-| L9 | A value of the clock enters only a bound, a `note`, a run's id, a ticket's name, the simplest ticket's `written` field and the time a `delivered` line of the ticket's checklist holds, which `show` gives (D35, D59, D204). The identities a record stands for are of the ticket without the framework's part, so that time reaches none of them. So it decides the order in which `take_up` takes tickets by name (H2), and reaches one content identity: that of the simplest ticket's text, which its name takes. It enters no other decision and no other identity. It is read by a plain call (section 1), in a flow or a service, and in no pure module | REQ-ALG-001 |
+| L9 | A value of the clock enters only a bound, a `note`, a run's id, a ticket's name, the simplest ticket's `written` field and the time a `delivered` line of the ticket's checklist holds, which `show` gives (D35, D59, D204). The identities a record stands for are of the ticket without the framework's part, so that time reaches none of them. So it decides the order in which `take_up` takes tickets by name (H2), and reaches one content identity: that of the simplest ticket's text, which its name takes. It enters no other decision and no other identity. It is read by a plain call ("Two kinds of term"), in a flow or a service, and in no pure module | REQ-ALG-001 |
 | L10 | A session and a check command are effect terms. Beside the workspace after it, a session gives its outcome (C12) and what it printed, and a check gives its result. These enter only the step they are in: its decisions on that session or check, the log, and the files of what was printed and found. No value passes from one session to the next | REQ-FLOW-005, "nothing passes from one session to the next except the workspace" |
 | L11 | An effect term may be cut off after any effect. A run started on the workspace it left reaches the end the uncut term would have reached | REQ-FLOW-005, "the next attempt and the next run judge them as they stand"; scenarios S2 and S3 |
-| L12 | `trespass` returns each file git does not ignore whose identity differs between a session's start and when it is over, in the workspace's folder, but what the step writes (`writes`); where the identities of a commit stood in for missing ones, the commit the session started from or, where a later run does not know it, the commit the folder is on, nothing counts as what it writes, and it says that the identities were missing (D241, D246, D255): for a working session the nodes its vector writes, the top `.gitignore` and, for the first vector's, the triage and the term of its ticket; for an evaluating session its findings and its verdict. Of the branch's ticket each part is compared apart. What the framework wrote in that time is not returned, nor a file the user said yes to, at the identity it had at the yes. It also returns, apart, each file of the folder that differs between the commit main, the branch the ticket left, was on at the session's start and the commit main is on now, none of them counted as what the step writes; where a commit's identities stood in, or the record names no commit of main, the commit where the ticket's branch and main last met stands in for main's (D257). Where anything is returned, the step ends asking the user to rule (`session`, section 5): no verdict is read, no check is run, nothing is committed, and nothing is put back. So a step that goes on has changed nothing but what its step writes, or what the user said yes to (D226) | REQ-ALG-008; guard rail 2 |
+| L12 | `trespass` returns each file git does not ignore whose identity differs between a session's start and when it is over, in the workspace's folder, but what the step writes (`writes`); where the identities of a commit stood in for missing ones, the commit the session started from or, where a later run does not know it, the commit the folder is on, nothing counts as what it writes, and it says that the identities were missing (D241, D246, D255): for a working session the nodes its vector writes, the top `.gitignore` and, for the first vector's, the triage and the term of its ticket; for an evaluating session its findings and its verdict. Of the branch's ticket each part is compared apart. What the framework wrote in that time is not returned, nor a file the user said yes to, at the identity it had at the yes. It also returns, apart, each file of the folder that differs between the commit main, the branch the ticket left, was on at the session's start and the commit main is on now, none of them counted as what the step writes; where a commit's identities stood in, or the record names no commit of main, the commit where the ticket's branch and main last met stands in for main's (D257). Where anything is returned, the step ends asking the user to rule (`session`, "The flows as effect terms"): no verdict is read, no check is run, nothing is committed, and nothing is put back. So a step that goes on has changed nothing but what its step writes, or what the user said yes to (D226) | REQ-ALG-008; guard rail 2 |
 
-## 4. The business algorithms as pure terms
+## The business algorithms as pure terms
 
 | Algorithm | Term |
 |---|---|
-| `well_formed` | `decode ; resolve names ; place each vector: the nodes it writes and the nodes it rests on` (C14 ; C6, over C5; section 10) |
-| `passes` | `all(the checks of the nodes it writes, verdict, answer, nodes)`, each check done as L3 lets. The verdict and the answer are each read at the nodes the vector records them at, and stand exactly where nothing they were given on differs now: `since`, C2 over the identities at their standing keys as given and as now (`identitiesAt`). A key with no content has no identity and is in neither map, so it differs only where it is in one. Each node it writes is there, and each node it rests on is accepted (section 10, T6) |
+| `well_formed` | `decode ; resolve names ; place each vector: the nodes it writes and the nodes it rests on` (C14 ; C6, over C5; "The terms a ticket carries") |
+| `passes` | `all(the checks of the nodes it writes, verdict, answer, nodes)`, each check done as L3 lets. The verdict and the answer are each read at the nodes the vector records them at, and stand exactly where nothing they were given on differs now: `since`, C2 over the identities at their standing keys as given and as now (`identitiesAt`). A key with no content has no identity and is in neither map, so it differs only where it is in one. Each node it writes is there, and each node it rests on is accepted ("The terms a ticket carries", T6) |
 | `open` | `not passes` |
-| `next` | `first of ⟦t⟧ open` (section 10, T4) |
+| `next` | `first of ⟦t⟧ open` ("The terms a ticket carries", T4) |
 | `brief` | C5 over the vector, with C2 for what changed since a resolution was given; its sixth parameter, after the basis (D88), what the step read of the start and of the context the settings bind for the frame (REQ-ALG-007's fifth input, the context), gives `startLines` and `standing`, each a pure term over it (D261) |
 | `trespass` | `difference(identities at the start, identities now)` (C2), less what the step writes, what the framework wrote and what the user said yes to |
 | `progress` | the measure of C9 over two sets of check results |
@@ -103,7 +104,7 @@ K1 to K4 are plain functions and are not part of C17.
 | `done` | `all(passes of every vector that takes part)` |
 | `stands` | `first(rule…)` over one fold of the log and one reading of the board |
 
-## 5. The flows as effect terms
+## The flows as effect terms
 
 `snapshot` is the reading of the workspace's folder: identities (C1) and check results,
 each `memo(check)` in the check runner (C4, L2), and the identity of what
@@ -253,7 +254,7 @@ them passes (T4). So `steps` leaves only where `done` holds.
 steps(w) = repeat(vector(w), bound = rounds(w))
 
 ⟦t⟧ is the governing graph cut to the first vector and the vectors the
-ticket's term denotes, in its order (section 10). A round steps on those and
+ticket's term denotes, in its order ("The terms a ticket carries"). A round steps on those and
 no other. An induction entry of t is the first vector bound to its stretch.
 Where the round reaches it, the step on the first vector is the same
 `step(v)`: its brief binds the session to the stretch, and its check holds
@@ -405,7 +406,7 @@ again. A limit reached ends the run as stopped, naming the limit, and the
 last vector of the state where it names one. The round starts no session, so a limit of sessions does
 not bound it: a run at its last session whose work is done is merged.
 
-## 6. What this adds to the checks
+## What this adds to the checks
 
 The checks of the computational algorithms page establish that each module
 names entries of the set. These establish the calculus:
@@ -414,7 +415,7 @@ names entries of the set. These establish the calculus:
 |---|---|---|
 | A pure module imports no effect entry | L1 | As the algorithms' imports are checked |
 | The log service has no reader in any flow but `show` | L4, L5 | Not by this ticket |
-| A flow is written in the terms of C17 alone, and keeps no value in a variable or an object that changes | L4 | The check of the computational algorithms page, section 6, on how a flow is written |
+| A flow is written in the terms of C17 alone, and keeps no value in a variable or an object that changes | L4 | The check of the computational algorithms page, "How the set is enforced", on how a flow is written |
 | The clock is read only by the flows and the services, and by no pure module | L9 | As D59 confines it |
 
 A flow, here, is every module of `src/flows/`. It imports nothing of Effect,
@@ -449,10 +450,11 @@ What this does not catch, and is left to the evaluation of the code:
 - A decision in the library. The library imports Effect to run a term, so the
   check of a flow cannot be put on it.
 
-## 7. The scenarios traced through the terms
+## The scenarios traced through the terms
 
-Each scenario was read against section 5, by hand. Section 8's check now runs
-the log of each scenario against the terms.
+Each scenario was read against "The flows as effect terms", by hand. The check
+"The check of the event log" writes now runs the log of each scenario against
+the terms.
 
 | Scenario | The term and law that carry it | In the first draft |
 |---|---|---|
@@ -470,9 +472,9 @@ the log of each scenario against the terms.
 | S11 two tickets at once | Not covered. It is deferred with its requirement, and `collides` is not written as a term | Not covered |
 | S12 the life of one ticket | `run` and `answer` again; `show` reads git for a withdrawn ticket's branch | `show` did not read git |
 
-## 8. The check of the event log
+## The check of the event log
 
-The terms of section 5 allow some orders of `note` and refuse the rest. A
+The terms of "The flows as effect terms" allow some orders of `note` and refuse the rest. A
 check in the tests reads the log each scenario leaves and refuses one they do
 not allow. The scenario driver applies it to the log of every workspace it
 makes, before it removes the workspace's folder, so a scenario whose log is
@@ -549,38 +551,38 @@ met a fault before its `run started` was written leaves no entry. The last
 step of each vector in a run may likewise be cut short, and so may the last
 answer.
 
-## 9. Where the code and the terms differed
+## Where the code and the terms differed
 
 1. Repaired by D80, then by D204. `answer` read a snapshot, which ran every
    check. It now reads the ticket and the identities, now and under the
-   commit of the delivery it answers, and runs no check, as section 5 writes
+   commit of the delivery it answers, and runs no check, as "The flows as effect terms" writes
    it. `show` reads the ticket and the log, and no record of a reading.
 2. The memo is the check runner's. One map, held by the check service, keeps
    each check's result under the identities of what the check reads
    (`services/checks.ts`). The check that reads main's copy of the ticket
    reads past them and is not kept. A verdict or an answer is no memo: it
-   stands by `since` (section 4). The page put C4 over a pure term alone,
+   stands by `since` ("The business algorithms as pure terms"). The page put C4 over a pure term alone,
    where REQ-ALG-004 lets a check's result be used again on the same content.
    The page is corrected: K2, L2, the reading of `snapshot` and the row of C4
    cover a check.
-3. The terms of section 5 have been read line by line against the flows of
+3. The terms of "The flows as effect terms" have been read line by line against the flows of
    `src/flows/`. Where they differed, this table says which side is
    corrected.
 
 | Flow | Where they differed | Corrected |
 |---|---|---|
-| Every flow | The code sequences, decides and loops with Effect's generators, `while` and `if`, and keeps the run's state in variables it changes | The code: it is written in C17's terms alone (section 6) |
+| Every flow | The code sequences, decides and loops with Effect's generators, `while` and `if`, and keeps the run's state in variables it changes | The code: it is written in C17's terms alone ("What this adds to the checks") |
 | Every flow | A session's outcome and what it printed are decided on and kept, where L10 said a session's only result is the workspace | The page: L10 says where they go |
 | Every flow | A run's state carries where it is and where failed sessions' output is kept, beside its counts (D75, D81) | The page: L4 says what a `repeat` carries |
 | `ticket`, `run` | A ticket's name and a run's id are made from the clock (D35). The simplest ticket's text holds the clock's `written` value, and its name takes the identity of that text (D59). So the clock orders tickets by name and reaches one content identity, where L9 and C16 said it entered no identity and no decision but a deadline | The page: L9 and C16 name both |
-| Every command | The library finds the workspace, and refuses where there is none, where it is not set up in a repository, or where it is on no line. It refuses an answer where the graph is not `well_formed` and a ticket with no words, and reads the method set-up installs. These are decisions on what was read, made outside C17, and no term had them | Both. The page writes them as `open` and as branches of `answer`, `ticket` and `set-up`. The code moves them into `src/flows/`, and the library keeps only what section 5 gives it |
+| Every command | The library finds the workspace, and refuses where there is none, where it is not set up in a repository, or where it is on no line. It refuses an answer where the graph is not `well_formed` and a ticket with no words, and reads the method set-up installs. These are decisions on what was read, made outside C17, and no term had them | Both. The page writes them as `open` and as branches of `answer`, `ticket` and `set-up`. The code moves them into `src/flows/`, and the library keeps only what "The flows as effect terms" gives it |
 | `set-up` | The nearest folder there is is found first; a folder on no line is a fault; the first ticket is written after the framework files; an agent file is added to, not only created. The term noted the commit before `note(set-up)`; the code notes set-up first | The page |
 | `run` | Main is not committed while another run holds a ticket (D57), and a merge left unresolved there refuses the run where no ticket is active (D47) | The page |
 | `run'` | The term refused the run wherever a merge was left unresolved. The code stops it where a ticket is active, as D47 and REQ-FLOW-003's endings say, and refuses it only where none is | The page: `run'` decides on whether a ticket is active |
 | `run'` | While main was taken in, git could leave a file unmerged outside the workspace's folder, and C13's commit looked for unmerged and marked files under the folder alone: the next run met git's refusal of `write-tree` as a fault, naming the file from the repository's top with no word saying so, and would have committed a file outside the folder staged with the lines that mark a conflict (D47) | The code: while the take-in's merge is in progress C13 looks in the whole repository and gives each file from the repository's top, and the run names it as `take-in` does (D240). The page: `run'`'s `unresolved` says so |
 | `run'` | Below the top, the run's commit of what the user left uncommitted completed any merge in progress, a merge of the user's own among them, with both its parents, so it took in files outside the folder; and with no ticket active, a file outside the folder that the user's merge left unmerged refused the run | The code: below the top, C13 completes only the take-in's merge, whose second parent main holds; any other merge is left under way, the commit is of the folder's files alone with one parent, and its files are looked for under the folder (D201, D240). The page: `run'` says so |
 | `run` | `take_up` reads main's snapshot only where nothing else gives a ticket (D38); the simplest ticket is committed | The page |
-| `run` | A fault ends the run as refused, or stopped where a step has started (D75); no combinator expressed it. The term written for it left `open`, `run started` and the `run ended` of an ending that met no fault outside every `outcome`; the code followed it, and a fault there gave exit 4 | The page and D75. K6 reads an effect term's outcome, and `run` decides on the outcome of each (section 5). For a fault in writing `run ended`, D75 is corrected: the run keeps the ending it reached, as L5 asks, and its words say that the log could not be written. D75 gave the fault ending there, stopped at the last vector or refused, as the code did before the calculus build. Everywhere else the term is corrected towards D75. The code is corrected to follow the term |
+| `run` | A fault ends the run as refused, or stopped where a step has started (D75); no combinator expressed it. The term written for it left `open`, `run started` and the `run ended` of an ending that met no fault outside every `outcome`; the code followed it, and a fault there gave exit 4 | The page and D75. K6 reads an effect term's outcome, and `run` decides on the outcome of each ("The flows as effect terms"). For a fault in writing `run ended`, D75 is corrected: the run keeps the ending it reached, as L5 asks, and its words say that the log could not be written. D75 gave the fault ending there, stopped at the last vector or refused, as the code did before the calculus build. Everywhere else the term is corrected towards D75. The code is corrected to follow the term |
 | `build` | It pulls the ticket onto a branch of its own in the workspace's folder (D239), takes main in again where main moved by the time `done` says yes, and stops where the ticket left the active lane (D47, D48; REQ-FLOW-008) | The page |
 | `build` | A run held by another is refused | The page |
 | `take-in`, `round` | The term merged main in whatever main had changed. The code first asks whether the branch holds all of main, and where it does, notes `already held` and merges nothing; where it does not, main is taken in wherever in the repository it moved (REQ-FLOW-008-S1, D240, which replaces D201's take-in of the folder alone) | The page |
@@ -588,17 +590,17 @@ answer.
 | `round` | The term moved the ticket to the done lane before it looked at the other working trees. The code looks first, and where main is checked out in another, moves nothing and merges nothing, so main and both working trees are as they were (REQ-FLOW-008, D240) | The page |
 | `take-in` | A file git could not merge outside the workspace's folder was named by its path from the repository's top with no word saying so, where every other path the run gives is from the folder (D49) | Both. The code: C13 gives each file from the repository's top, and the run names one outside the folder from there and says so, as for a refusal (D240). The page: `take-in`'s conflict says how each file is named |
 | `session` | The term did not show the note the run holds before and after each session, of the branches, tags and stash and of what lies outside the folder, which the code takes (D228) | The page: `session` reads it before and after, and names what differs and what was committed outside the folder (D256) |
-| `build` | The round that takes main in again reads no limit of the run. A run whose round goes again with no session passes the minutes the settings set (REQ-PARAM-003) | The code: the round is bounded by the run's limit of minutes, read before it goes again (section 5). L6 holds for it |
+| `build` | The round that takes main in again reads no limit of the run. A run whose round goes again with no session passes the minutes the settings set (REQ-PARAM-003) | The code: the round is bounded by the run's limit of minutes, read before it goes again ("The flows as effect terms"). L6 holds for it |
 | `steps` | Its `repeat` carried neither the bound nor the measure the term named. It ended only through `vector`'s decisions and the limits `session` reads, and a round that closes a vector spends no attempt | Both. The term leaves the measure out (K7) and names the bound `rounds(w)`. The code gives the `repeat` of `steps` that bound, so L6 holds for it |
 | `vector` | Inner terms run inside a step, as parts of its work, not in its place (D65); a failed session is tried again by the bound alone (D51) | The page; K7's measure may be left out |
 | `step` | An outcome that cannot be run stops the step before any session, and again after the last reading (D38); a limit of the run stops it before a session (D67); a verdict not written is noted (D45) | The page |
 | `answer` | It is refused before the hold where a no has no reason, the ticket is not active, the folder is not on its branch (D239), and where a run holds the ticket | The page |
 | `show`, `registry` | Each is refused where the graph is not `well_formed`; printing is the program's | The page |
-| Every run | Only the entries `run` adds itself name the run | The code (section 8) |
-| Every flow | The check of how a flow is written passed `x .pipe (1)`, `x["pipe"](1)` and `Array.prototype.push.call(xs, 1)`, where section 6 said each refused form is refused from one line | Both. The code: the check refuses the three, and its self-test plants them. The page: section 6 says which spellings a line refuses, and names those it cannot |
-| Every flow | A flow reads the clock by a plain call to C16's `now()`, as for a run's id, a ticket's name, the bound of `build`'s round, the limits `session` reads and the stamp `note` gives each entry. Section 1 put C16 among the effect terms, and the page did not say a plain call reads it | The page: section 1, `decide`, `using`, L9 and section 6 say so. The code's header of C16, which still said the clock enters no decision but a deadline, is corrected to L9 |
+| Every run | Only the entries `run` adds itself name the run | The code ("The check of the event log") |
+| Every flow | The check of how a flow is written passed `x .pipe (1)`, `x["pipe"](1)` and `Array.prototype.push.call(xs, 1)`, where "What this adds to the checks" said each refused form is refused from one line | Both. The code: the check refuses the three, and its self-test plants them. The page: "What this adds to the checks" says which spellings a line refuses, and names those it cannot |
+| Every flow | A flow reads the clock by a plain call to C16's `now()`, as for a run's id, a ticket's name, the bound of `build`'s round, the limits `session` reads and the stamp `note` gives each entry. "Two kinds of term" put C16 among the effect terms, and the page did not say a plain call reads it | The page: "Two kinds of term", `decide`, `using`, L9 and "What this adds to the checks" say so. The code's header of C16, which still said the clock enters no decision but a deadline, is corrected to L9 |
 
-## 10. The terms a ticket carries
+## The terms a ticket carries
 
 The induction writes on the ticket one term of the graph language
 (REQ-GRAPH-001, REQ-METHOD-006): a reference to an entry of the registry, or
@@ -693,8 +695,8 @@ Laws:
   `tests/graph.test.ts`, of which the two that respect the edges compose.
 - T4. Denotation and order. A run carries out the term in force and nothing
   else: the confirmed term, or the registry's default where the ticket
-  carries none (D134). `round(t)` steps on ⟦t⟧ in its order (section 5), and
-  the log's sessions are on vectors of ⟦t⟧, in its order (section 8). `next`
+  carries none (D134). `round(t)` steps on ⟦t⟧ in its order ("The flows as effect terms"), and
+  the log's sessions are on vectors of ⟦t⟧, in its order ("The check of the event log"). `next`
   is the first vector of ⟦t⟧ that is open, so every vector of
   ⟦t⟧ before it is closed; where no term gives an order, as in an inner
   workflow, the edges give one (C7, D162). A vector of ⟦t⟧ whose nodes
@@ -775,27 +777,28 @@ place, the user's edit of the term while the run waits at an entry (D151),
 and the binding of a stretch whose session fails or whose run is killed,
 and its end by the user's edit on main (D165, D202); `tests/s12.scenario.test.ts` the life of one ticket.
 
-## 11. The gap
+## The gap
 
 The product owner's model of the work is a gap between what the
 specification requires and the workspace, closed one step at a time
 (`builder/.ai-workspace/comments/claude/20261122T020012Z_INSIGHT_homeostasis_and_the_gap.md`,
-commentary, sections 3 to 6). In the terms of this page:
+commentary, "The gap, acceptance and rest", "A step", "Records, and A2 → X2 over A → X" and
+"Intent, solutioning, action"). In the terms of this page:
 
 - **The gap** is what `done` says no for: the vectors that take part and do
   not pass, on the workspace as it is (REQ-ALG-011). `Γ`, the nodes not
-  accepted (section 10, `unaccepted`), is the gap at the nodes; at the
+  accepted ("The terms a ticket carries", `unaccepted`), is the gap at the nodes; at the
   ticket, it is what the first vector does not pass. Every reading reads
   both again, and nothing carries them (L4).
 - **A step** is K6: it reads the workspace, decides on `passes` and what of
   it says no, and does the session, evaluation or question that selects
-  (`step(v)`, section 5). On a closed gap it does nothing: `next` gives only
+  (`step(v)`, "The flows as effect terms"). On a closed gap it does nothing: `next` gives only
   an open vector, and a vector whose nodes stand has no session (T4). It
   writes only the nodes of its vector (L12), and its work is the gap of each
   of them, one form for an empty node, a node after a no and an accepted node
   under a change (D177).
 - **A judgement stands** while nothing it was given on differs now (`since`,
-  C2, section 4). So a gap at an accepted node opens only where an identity
+  C2, "The business algorithms as pure terms"). So a gap at an accepted node opens only where an identity
   it was given on differs now.
 - **Changes compose.** A step reads a change as the difference from the
   record to the workspace now (L2, L4), never a state between, so two changes

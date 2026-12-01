@@ -1,6 +1,6 @@
 /**
- * The kit modules that act on the world, each tested by its law, as section 1
- * of the design states it: content addressing (C1), the supervised child
+ * The kit modules that act on the world, each tested by its law, as the design's
+ * "The prescribed set" states it: content addressing (C1), the supervised child
  * (C12), the three-way merge (C13), the append-only log (C10), the exclusive
  * hold (C11) and create if absent (C15). Every git repository here is a new
  * one in a temporary folder outside this repository.

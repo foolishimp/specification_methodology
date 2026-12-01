@@ -1,5 +1,5 @@
 /**
- * The combinators of the calculus (design, CALCULUS.md section 2): K5 to K8,
+ * The combinators of the calculus (design, CALCULUS.md, "The combinators"): K5 to K8,
  * a sequence, a decision on what was read, a repeat under C9 and a hold
  * through the hold service, with the two terms that do nothing. It is the one
  * place a flow reaches Effect. A flow built from these and the services alone

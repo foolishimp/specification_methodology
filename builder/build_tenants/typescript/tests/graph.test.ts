@@ -3,7 +3,7 @@
  * and unchangeable; every declaration of a vector read and written back
  * without loss; the files a node covers; the registry; traversal code
  * that names nothing of the method's graph; and the laws of the terms a
- * ticket carries (design, CALCULUS.md section 10).
+ * ticket carries (design, CALCULUS.md, "The terms a ticket carries").
  *
  * @uses C5 C6 C14
  * @is REQ-GRAPH-001 REQ-GRAPH-002 REQ-GRAPH-003 REQ-GRAPH-004 REQ-GRAPH-005 REQ-GRAPH-006 REQ-METHOD-006
@@ -301,7 +301,7 @@ describe("REQ-GRAPH-006 what is run in a vector's place", () => {
   })
 })
 
-describe("the laws of the terms a ticket carries (REQ-METHOD-006; CALCULUS.md section 10)", () => {
+describe("the laws of the terms a ticket carries (REQ-METHOD-006; CALCULUS.md, "The terms a ticket carries")", () => {
   const graphText = text("src", "method", "graph.json")
   const registryText = text("src", "method", "registry.json")
   // The method's registry with one entry more: a name for the specification and then the build, which no vector carries out.

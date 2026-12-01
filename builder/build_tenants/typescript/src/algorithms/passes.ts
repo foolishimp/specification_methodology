@@ -10,7 +10,7 @@
  * A check is done where `counts` says, and one not done gives cannot and says
  * so (CALCULUS L3; D18).
  *
- * Acceptance is the node's, as REQ-ALG-004 and CALCULUS section 10 state it
+ * Acceptance is the node's, as REQ-ALG-004 and CALCULUS, "The terms a ticket carries" state it
  * (`unaccepted`); a record stands for a node while it, what it declares and
  * the nodes it depends on are as they were. A vector's verdict and answer are recorded at each
  * node it writes that declares them, so the acceptance of a node is read alike
@@ -151,7 +151,7 @@ export function counts(graph: WellFormed, at: string, snapshot: Snapshot, steppi
  * Why a node is not accepted on the workspace as it is, and the node where
  * that begins, `at`: of the node and every node it depends on, through any
  * others, the first in the order of the edges (C7) whose own declaration does
- * not hold. None where the node is accepted (CALCULUS section 10). A term's
+ * not hold. None where the node is accepted (CALCULUS, "The terms a ticket carries"). A term's
  * law looks first past the nodes the term writes (`written`), so the reason it
  * gives is one the term does not already mend.
  */
@@ -191,7 +191,7 @@ function enterAt(graph: WellFormed, node: string, enters: string | undefined, en
 
 /**
  * The law of a term over the work it fills, from `enters` to `ends`, and every
- * finding where it does not hold (REQ-METHOD-006; CALCULUS.md section 10, T3):
+ * finding where it does not hold (REQ-METHOD-006; CALCULUS.md, "The terms a ticket carries", T3):
  * the ticket's term over the triage's work, or a term in an induction entry's
  * place over that entry's stretch. Each entry is carried out by one vector of
  * the graph and writes its nodes; one of the first vector's is an induction
@@ -343,7 +343,7 @@ export function overturned(graph: WellFormed, snapshot: Snapshot): string | unde
 
 /**
  * Whether the term a ticket carries is well formed, and every reason it is
- * not (REQ-METHOD-006; CALCULUS.md section 10, T3 and T5). `confirmed` is
+ * not (REQ-METHOD-006; CALCULUS.md, "The terms a ticket carries", T3 and T5). `confirmed` is
  * the ticket as the user last confirmed its induction, where the session
  * bound to a stretch has changed it since (REQ-FLOW-004).
  *
@@ -441,7 +441,7 @@ export function against(graph: WellFormed, v: Vector): readonly string[] {
 /**
  * The identities at the standing keys of a record kept under `at`, by key: as
  * `identityOf` gives them, by default as they are now. A key with no content
- * has no identity, and so no entry; "" is none (CALCULUS section 4).
+ * has no identity, and so no entry; "" is none (CALCULUS, "The business algorithms as pure terms").
  */
 export function identitiesAt(graph: WellFormed, at: string, snapshot: Snapshot, identityOf = (key: string): string | undefined => identityNow(key, snapshot)): ReadonlyMap<string, string> {
   return new Map(standingKeys(graph, at, snapshot).flatMap((key) => {
@@ -450,7 +450,7 @@ export function identitiesAt(graph: WellFormed, at: string, snapshot: Snapshot, 
   }))
 }
 
-/** What a record kept under `at`, given on `on`, stands on whose identity now differs (C2), in the order of its standing keys: empty exactly where it stands (CALCULUS section 4). */
+/** What a record kept under `at`, given on `on`, stands on whose identity now differs (C2), in the order of its standing keys: empty exactly where it stands (CALCULUS, "The business algorithms as pure terms"). */
 export function since(graph: WellFormed, at: string, on: ReadonlyMap<string, string>, snapshot: Snapshot): readonly string[] {
   const differs = new Set(paths(difference(identitiesAt(graph, at, snapshot, (key) => on.get(key)), identitiesAt(graph, at, snapshot))))
   return standingKeys(graph, at, snapshot).filter((key) => differs.has(key))

@@ -11,7 +11,7 @@
  * counter and sort by when the ticket was written.
  *
  * The command `ticket` is `open`, then a decision on whether words are given,
- * then the ticket file created (design, CALCULUS.md section 5).
+ * then the ticket file created (design, CALCULUS.md, "The flows as effect terms").
  *
  * @uses C1 C15 C14 C16 C17 H5
  * @is REQ-FLOW-004 REQ-FLOW-007

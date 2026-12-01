@@ -11,7 +11,7 @@
  * form (C14), each field as it was and in its place; a record not there is put
  * after the definition file's name, where set-up puts it (D197).
  *
- * It is the term `record` of the calculus page (section 5).
+ * It is the term `record` of the calculus page ("The flows as effect terms").
  *
  * @uses C14 C17
  * @is REQ-FLOW-010 REQ-FLOW-001 REQ-FLOW-007

@@ -1,5 +1,5 @@
 /**
- * Each kit module tested by its law, as section 1 of the design states it.
+ * Each kit module tested by its law, as the design's "The prescribed set" states it.
  *
  * @uses C2 C3 C4 C5 C6 C8 C9 C14 H5
  * @is REQ-VERIFY-004

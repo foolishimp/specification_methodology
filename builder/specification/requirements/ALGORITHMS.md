@@ -225,7 +225,7 @@ the agent can be in the work and where it can go next."
 
 What a session is given for a step: the activation packet of the reference
 frame the vector declares for that kind of session (REQ-GRAPH-002). It holds
-the minimum that section 11 of the method's REFERENCE_FRAME standard sets. The
+the minimum that "The activation packet" of the method's REFERENCE_FRAME standard sets. The
 method release is given by the exact identity the definition file selects,
 and, where the frame names terms of the method, by the path where the method
 keeps it installed. The brief is sufficient: a session needs to read nothing
@@ -594,7 +594,7 @@ Acceptance:
   indeterminate.
 
 From: product definition, "Change" and the term "Ticket"; intent, guard rails
-1, 4, 5 and 7; the method's REFERENCE_FRAME standard, section 11, and its
+1, 4, 5 and 7; the method's REFERENCE_FRAME standard, "The activation packet", and its
 FOUNDATIONS standard, "Core values"; the user, in
 tickets 261123-100659-a0d5, 261124-001024-40f8, 261124-091541-a64b,
 261124-220448-c7ab, 261125-043021-2fed, 261126-142522-5e02,

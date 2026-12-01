@@ -14,7 +14,7 @@
  * The library turns the workspace the user names into a folder, gives the
  * command's term its services, runs it and puts its ending in words. It reads
  * and decides nothing itself: every refusal is the term's (design,
- * CALCULUS.md section 5).
+ * CALCULUS.md, "The flows as effect terms").
  *
  * @uses C1 C3 C4 C10 C11 C12 C13 C14 C15
  * The library says where the manifest of the release that is running would

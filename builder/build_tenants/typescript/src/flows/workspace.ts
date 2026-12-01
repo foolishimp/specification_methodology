@@ -26,8 +26,8 @@
  * older than the product needs (D248); the folder the user named is
  * there, lies in a repository, at its top or below it (D201), and is set up;
  * it gives the branch the folder is on, where it is on one. Which branch is
- * main, and whether a command may write, `branch.ts` says (design, CALCULUS.md
- * section 5, D239).
+ * main, and whether a command may write, `branch.ts` says (design, CALCULUS.md,
+ * "The flows as effect terms", D239).
  *
  * @uses C14 C5 C6 C3 C4 C13 C16 C17 H5 H1
  * @is REQ-FLOW-001 REQ-FLOW-002 REQ-FLOW-004 REQ-FLOW-007 REQ-FLOW-010 REQ-INTERFACE-001 REQ-INTERFACE-002 REQ-ALG-012 REQ-PARAM-001
@@ -426,7 +426,7 @@ export type Opened =
 const refusedAt = (refused: "absent" | "not set up" | "inside a session", folder: string): Opened => ({ refused, folder })
 
 /**
- * `open` (design, CALCULUS.md section 5): reads git's version first, and is
+ * `open` (design, CALCULUS.md, "The flows as effect terms"): reads git's version first, and is
  * refused where it reads as older than the product needs (D248); then reads
  * the folder the user named and
  * decides whether it is there, lies in a repository and is set up. It gives

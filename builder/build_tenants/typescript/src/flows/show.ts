@@ -20,7 +20,7 @@
  * graph's declarations and of the ticket's text, is git's of a text with
  * nothing stored (`hash-object` without `-w`). Its git calls read lines,
  * commits and trees alone. Each command begins with `open` and refuses a
- * graph that is not `well_formed` (design, CALCULUS.md section 5).
+ * graph that is not `well_formed` (design, CALCULUS.md, "The flows as effect terms").
  *
  * @uses C3 C4 C8 C10 C13 C14 C17 H5
  * @is REQ-FLOW-001 REQ-ALG-012 REQ-GRAPH-005

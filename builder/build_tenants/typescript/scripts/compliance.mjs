@@ -1,4 +1,4 @@
-// The mechanical checks of section 6 of the design (COMPUTATIONAL_ALGORITHMS.md)
+// The mechanical checks of "How the set is enforced" of the design (COMPUTATIONAL_ALGORITHMS.md)
 // that apply to the code as it now stands. No language model; the same files
 // give the same result. Prints one line "file:line, rule" for each break and
 // exits non-zero when there is one.
@@ -32,14 +32,15 @@ const root = resolve(process.argv[2] ?? tenant)
 // Entries of the set not yet built. Each is removed from this list when its kit module is written.
 const NOT_YET_BUILT = new Set([])
 
-// Layers of section 3, top down. A module imports only from its own layer or one above it.
+// Layers of the design's "One implementation of each, and the rest composed from it", top down. A module imports only from its own layer or one above it.
 // The graph language, the services and the library are layers this build adds (DECISIONS.md).
 const LAYERS = ["kit", "graph", "algorithms", "services", "flows", "library", "programs"]
 
-// The parts of Effect of section 4, by import path. Each path was checked against
-// the exports of the pinned release (effect and @effect/platform-node 4.1.4).
+// The parts of Effect the design lists ("The parts of Effect that are used"), by import path.
+// Each path was checked against the exports of the release the package manifest pins (effect and
+// @effect/platform-node).
 // The bare paths "effect" and "@effect/platform-node" re-export every part, so
-// they are refused. A part is added here only after it is added to section 4.
+// they are refused. A part is added here only after it is added to the design's list.
 const SCHEMA = ["effect/Schema", "effect/SchemaIssue"]
 const EFFECT_PARTS = [
   ...SCHEMA, // the schema module
@@ -57,7 +58,7 @@ const EFFECT_PARTS = [
   "@effect/platform-node/NodeServices",
   "@effect/platform-node/NodeRuntime" // the Node runtime
 ]
-// Parts of Effect section 4 allows in one entry of the kit alone.
+// Parts of Effect the design allows in one entry of the kit alone.
 const CONFINED_PARTS = new Map([["effect/Stream", "C12"], ["effect/crypto", "C1"]])
 const partOfEffect = (spec) => EFFECT_PARTS.some((p) => spec === p || spec.startsWith(`${p}/`))
 
@@ -78,7 +79,7 @@ const kitUsers = Object.keys(KIT_EFFECT).join(", ")
 // The parts of Effect each layer above the kit may use.
 const LAYER_EFFECT = {
   services: ["effect/Effect", "effect/Context", "effect/Layer", "effect/FileSystem", "effect/process/ChildProcessSpawner"],
-  flows: [], // a flow reaches Effect through C17 alone (CALCULUS.md section 6)
+  flows: [], // a flow reaches Effect through C17 alone (CALCULUS.md, "What this adds to the checks")
   library: ["effect/Effect", "effect/Layer", "effect/Path", "@effect/platform-node/NodeServices"],
   programs: ["effect/Effect", "effect/cli", "@effect/platform-node/NodeServices", "@effect/platform-node/NodeRuntime"]
 }
@@ -87,7 +88,7 @@ const LAYER_EFFECT = {
 // kit by its name, a layer, or a module by its path below src/. A global not
 // listed may be used anywhere; one listed with no owner is used nowhere.
 const GLOBALS = new Map([
-  ["process", ["C11", "C12", "programs"]], // the holder's process, a session's signals and processes (D212), the exit code (section 4)
+  ["process", ["C11", "C12", "programs"]], // the holder's process, a session's signals and processes (D212), the exit code ("The parts of Effect that are used")
   ["console", ["programs"]], // the words the program prints
   ["TextEncoder", ["C12"]], // a child's input as bytes
   ["URL", ["library"]], // a workspace given by its file: URI
@@ -97,7 +98,7 @@ const GLOBALS = new Map([
 ])
 
 // The entries of the kit with effects, and the modules that may run their code
-// (section 2), by entry, module or layer: each is wrapped by one service; C12 is
+// ("The bind"), by entry, module or layer: each is wrapped by one service; C12 is
 // also run by the entries that start git, C15 by the hold, and C1 by the files
 // service for the sha256 of a release's manifest (D197). The clock, C16,
 // is read by a plain call, and only by the flows and the services: no pure
@@ -128,10 +129,10 @@ const HELPER_WORK = [
 const PROGRAM_NAMESPACES = new Set(["Library", "Command", "Argument", "Flag", "Effect", "NodeRuntime", "NodeServices", "console"])
 const PROGRAM_CALLS = new Set(["given", "say"])
 
-// The services of section 4, one for each kind of effect of REQ-FLOW-001.
+// The services the design lists, one for each kind of effect of REQ-FLOW-001.
 const SERVICES = ["Sessions", "Checks", "Files", "Git", "EventLog", "Hold"]
 
-// How a flow is written (CALCULUS.md section 6): in C17's terms alone. Each rule
+// How a flow is written (CALCULUS.md, "What this adds to the checks"): in C17's terms alone. Each rule
 // is read from one line of a flow's code, its comments and strings blanked. A
 // method is named on that line with or without spaces around its `.` and before
 // its `(`, as `x .pipe (1)`, or reached through `.call`, `.apply` or `.bind`, as
@@ -176,7 +177,7 @@ const ENCODING_CALL = /\bJSON\.(parse|stringify)\b|\bSchema\.(decode|encode)\w*/
 const breaks = []
 const fail = (file, line, rule) => breaks.push(`${relative(root, file)}:${line}, ${rule}`)
 
-// The set: the rows of the tables in section 1, the entries C<n> and the named helpers H<n>.
+// The set: the rows of the tables in "The prescribed set", the entries C<n> and the named helpers H<n>.
 // A helper is held to the rules as an entry is: one module of the kit carries it, and every
 // module that uses it names it.
 const designPage = readFileSync(join(tenant, "design", "COMPUTATIONAL_ALGORITHMS.md"), "utf8")
@@ -444,16 +445,16 @@ for (const [file, m] of modules) {
       continue
     }
     if (!isEffect(spec)) {
-      fail(file, line, `imports "${spec}": only the product's own modules and the parts of Effect in section 4 are allowed`)
+      fail(file, line, `imports "${spec}": only the product's own modules and the parts of Effect the design lists are allowed`)
       continue
     }
     const confined = CONFINED_PARTS.get(spec)
     if (confined !== undefined) {
-      if (h?.carries?.[0] !== confined) fail(file, line, `imports "${spec}", which section 4 allows in ${confined} alone`)
+      if (h?.carries?.[0] !== confined) fail(file, line, `imports "${spec}", which the design allows in ${confined} alone`)
       continue
     }
     if (!partOfEffect(spec)) {
-      fail(file, line, `imports "${spec}", which is not a part of Effect in section 4`)
+      fail(file, line, `imports "${spec}", which is not a part of Effect the design lists`)
       continue
     }
     if (m.layer === "algorithms") fail(file, line, `an algorithm imports "${spec}": the algorithms import nothing of Effect`)
@@ -533,14 +534,14 @@ for (const [file, m] of modules) {
     })
   }
 
-  // A flow's type names only the services of section 4: every flow is typed as a Flow.
+  // A flow's type names only the services the design lists: every flow is typed as a Flow.
   if (m.layer === "flows") {
     const parts = m.text.split(/^(?=export )/m)
     let at = 0
     for (const part of parts) {
       const head = /^export const (\w+)\b([\s\S]*?)=>\s*(\S+)/.exec(part)
       if (head !== null && (head[3].startsWith("Effect.") || C17_TERMS.test(head[3])) && !/:\s*Flow</.test(head[2])) {
-        fail(file, lineOf(m.text, at), `the flow ${head[1]} is not typed as a Flow, whose type names only the services of section 4`)
+        fail(file, lineOf(m.text, at), `the flow ${head[1]} is not typed as a Flow, whose type names only the services the design lists`)
       }
       at += part.length
     }
@@ -602,14 +603,14 @@ for (const a of ALGORITHMS) {
   else if (!(m.header?.is ?? []).includes(a.id)) fail(file, 1, `the module of ${a.name} does not name ${a.id} in @is`)
 }
 
-// The services a flow may use are the services of section 4, and no other.
+// The services a flow may use are the services the design lists, and no other.
 const servicesFile = join(srcDir, "services", "services.ts")
 if (modules.has(servicesFile)) {
   const text = modules.get(servicesFile).text
   const union = /^export type Services =([^\n]*)$/m.exec(text)
   const named = union === null ? [] : union[1].split("|").map((w) => w.trim()).filter((w) => w !== "")
   if (named.slice().sort().join(" ") !== SERVICES.slice().sort().join(" ")) {
-    fail(servicesFile, 1, `the services a flow may use are ${named.join(", ") || "not named"}, not those of section 4: ${SERVICES.join(", ")}`)
+    fail(servicesFile, 1, `the services a flow may use are ${named.join(", ") || "not named"}, not those the design lists: ${SERVICES.join(", ")}`)
   }
   if (!/^export type Flow<A, E = never> = Effect\.Effect<A, E, Services>$/m.test(text)) fail(servicesFile, 1, "the type of a flow does not name the services and nothing else")
 }

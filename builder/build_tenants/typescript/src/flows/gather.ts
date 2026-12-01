@@ -309,7 +309,7 @@ const boundNow = (ws: Workspace, here: Here, lines: readonly TicketLine[], whole
 const asideOf = (ws: Workspace, here: Here): readonly string[] => [...apart(ws.graph, frameworkPlaces(ws)), ...(here.ticket === undefined ? [] : [here.ticket])]
 
 /**
- * The reading of the folder, `snapshot` of CALCULUS section 5; with `stepping`, `snapshot(v)` for a step on that vector. Its checks are done where `counts` says (L3).
+ * The reading of the folder, `snapshot` of CALCULUS, "The flows as effect terms"; with `stepping`, `snapshot(v)` for a step on that vector. Its checks are done where `counts` says (L3).
  * With `opening`, it is the step's first reading: for a vector of the ticket's confirmed term it holds main's content where the ticket's branch and main last
  * met (`base`), which the rule of what the step does first reads (REQ-FLOW-005-S1, D263).
  */

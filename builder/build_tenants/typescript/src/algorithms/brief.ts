@@ -2,7 +2,7 @@
  * `brief`: what a session is given for a step, by name and by path only: the
  * activation packet of the reference frame the vector declares for that kind
  * of session (D88). It holds the minimum of the method's REFERENCE_FRAME
- * standard, section 11: the frame and its closed result, the subject and the
+ * standard, "The activation packet": the frame and its closed result, the subject and the
  * basis, the attention surface, the actor's authority and territory, the
  * evidence and relations, and the conditions to stop. Nothing in it is a line
  * of an asset; what it takes from the graph, such as a check's form, is the

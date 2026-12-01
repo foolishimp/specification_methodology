@@ -31,7 +31,7 @@
  * Then, in the workspace's folder, the steps are made on the governing graph
  * (`steps`, under C9). When no vector may run, `done` holds, for `next` and
  * `done` read one snapshot over the vectors that take part, and the ticket is
- * merged (CALCULUS section 5, round). The run
+ * merged (CALCULUS, "The flows as effect terms", round). The run
  * reads the workspace and never the event log; where the log is missing it
  * says so and starts one, and so it does, once, where the log it was adding
  * to is gone when it next adds to it (D247).
@@ -55,7 +55,7 @@
  * further, cut off by a signal or with its session not over, those words are
  * the first it says, before why (D259).
  *
- * The run is the terms `run` and `closing` of the calculus page (section 5):
+ * The run is the terms `run` and `closing` of the calculus page ("The flows as effect terms"):
  * `open`, the log read and `run started`, decided on by their outcome; then
  * `run'`, decided on by its outcome; then `run ended`, decided on by its
  * outcome. The round of `build` is a `repeat` bounded by the run's limit of
@@ -173,7 +173,7 @@ interface Building {
 const unverified = (release: Release): string =>
   `The method release ${release.uri} was not verified in this run, so each session's packet says so and names none of its sections. ${MANAGER}`
 
-/** Where the method keeps its reader of one section of a verified basis, in a release as it is installed (ACTIVATION section 2, "Acquisition"; D269). */
+/** Where the method keeps its reader of one section of a verified basis, in a release as it is installed (ACTIVATION, "Acquisition"; D269). */
 const READER = "plugins/spec/scripts/read_basis.py"
 
 /**
@@ -467,7 +467,7 @@ const told = (ws: Workspace, ticket: string | undefined, cut: readonly string[],
         const k = first.kept
         if (first.changed.length === 0) return result(k, [])
         return sequence(
-          // Asked at the start of the run, before any step, the entry names no vector (CALCULUS section 8, D227).
+          // Asked at the start of the run, before any step, the entry names no vector (CALCULUS, "The check of the event log", D227).
           note(ws.root, { event: "user asked", run, ticket, why: `what changed while the session on ${k.vector} worked`, named: first.changed.length }),
           end({ ending: { ending: "waiting", ticket, vector: k.vector, question: changedQuestion(k.vector, first.changed, k.stood, ws.main, ticket), ruling: first.changed.length } satisfies Ending, said: [] })
         )

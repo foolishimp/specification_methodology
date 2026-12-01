@@ -21,7 +21,7 @@
  * instruction files only gain the product's block. Run again, set-up changes
  * nothing but the event log, so the record of the release is not changed.
  *
- * It is the term `set-up` of the calculus page (section 5): the method read at
+ * It is the term `set-up` of the calculus page ("The flows as effect terms"): the method read at
  * the place the library gives, the nearest folder there is found by a
  * `repeat` over the path's parents, the repository it lies in read and
  * decided on, and then `set-up'`.

@@ -7,7 +7,7 @@ their parameters apart. This page is the next two layers: the computational
 algorithms the build may use, and the three-way bind of business algorithm,
 computational algorithm and stack.
 
-## 1. The prescribed set
+## The prescribed set
 
 The build uses these computational algorithms and no others. A design or a
 piece of code that needs one that is not listed stops, and the product owner
@@ -31,7 +31,7 @@ adds it to the set or does not. This section names no stack.
 | C14 | Lossless encoding | A value written as text and read back is equal to the value. One value has one written form | Reading refuses anything it does not know | One pass |
 | C15 | Create if absent | Write a file only where there is none. Otherwise report it | Done twice, it changes nothing the second time | Constant for each file |
 | C16 | The clock | The present time, read in one place | It enters no decision but a bound and the order of tickets by name, and no content identity but the simplest ticket's; `show` gives the time the line of the ticket or the entry of the log it read was written with (L9 of [the calculus page](CALCULUS.md), D204) | Constant |
-| C17 | The combinators of the calculus | K5 to K8 of [the calculus page](CALCULUS.md), section 2: a sequence, a decision on what was read, a repeat under C9 and a hold through the hold service, with the terms that do nothing | A flow built from them and the services alone is one term of the calculus page, and keeps its laws | Nothing beyond the terms it combines |
+| C17 | The combinators of the calculus | K5 to K8 of [the calculus page](CALCULUS.md), "The combinators": a sequence, a decision on what was read, a repeat under C9 and a hold through the hold service, with the terms that do nothing | A flow built from them and the services alone is one term of the calculus page, and keeps its laws | Nothing beyond the terms it combines |
 
 C17 is the product owner's addition to the set, made by the induction of the
 ticket `261120-e8b1-every-flow-goes-through-the-calculus`, which the product
@@ -44,7 +44,8 @@ each node with every node it depends on, through any others (`needed`): its
 law puts exactly those before the node in every order.
 
 Six named helpers are allowed beside the set. Each has one implementation, in
-the kit, and the rules of sections 3 and 6 hold for it as for an entry.
+the kit, and the rules of "One implementation of each, and the rest composed from it" and
+"How the set is enforced" hold for it as for an entry.
 
 | | Helper | What it computes |
 |---|---|---|
@@ -55,7 +56,7 @@ the kit, and the rules of sections 3 and 6 hold for it as for an entry.
 | H5 | Field lines | A ticket's fields, read from lines of the form `- field: value`, and a ticket without one field's lines |
 | H6 | Placing a path in a command | The brief's path put where the agent's command marks it, or added at its end |
 
-## 2. The bind
+## The bind
 
 | Business algorithm or flow | Computational algorithms | Stack |
 |---|---|---|
@@ -84,19 +85,19 @@ The algorithms of the requirements are plain functions: they use nothing of
 Effect. Only the flows are effect terms, and each is built from C17 and the
 services alone.
 
-## 3. One implementation of each, and the rest composed from it
+## One implementation of each, and the rest composed from it
 
 The code has four layers. Each imports only from the layers above it in this
 table.
 
 | Layer | Holds | Rule |
 |---|---|---|
-| The kit | One module for each entry of section 1 | Exactly one implementation of each entry. Where git or Effect already supplies it, the module is the one place that wraps it. A kit module knows nothing of tickets, vectors or graphs |
-| The algorithms | One module for each algorithm of the requirements | Composed from the kit. It implements no entry of section 1 itself |
+| The kit | One module for each entry of "The prescribed set" | Exactly one implementation of each entry. Where git or Effect already supplies it, the module is the one place that wraps it. A kit module knows nothing of tickets, vectors or graphs |
+| The algorithms | One module for each algorithm of the requirements | Composed from the kit. It implements no entry of "The prescribed set" itself |
 | The flows | One module for each flow of the requirements | Composed from the algorithms, the kit and the services. Their effects are combined by C17 alone |
 | The programs | The command-line program, and later the others | Pass commands to the library's public surface, and nothing else |
 
-## 4. The parts of Effect that are used
+## The parts of Effect that are used
 
 Effect is pinned to one exact release of version 4.
 
@@ -123,7 +124,7 @@ rest. A part is added here before it is used.
 The library's public surface is plain functions that return promises. An
 application that embeds the library does not need Effect.
 
-## 5. How the parameters are met
+## How the parameters are met
 
 | Parameter | Met by |
 |---|---|
@@ -134,31 +135,31 @@ application that embeds the library does not need Effect.
 | A brief of up to 100 lines | It holds references only (C2 gives which changed) |
 | Git 2.38 or later, for every product | C13 reads `git --version` before anything else of a command (`versionOf`); `open` and `set-up` refuse an older one, changing nothing (D248) |
 
-## 6. How the set is enforced
+## How the set is enforced
 
 A rule on a page stops no agent. Each of these is a check the build runs,
 with no language model, and a failing one leaves the code step open.
 
 | Check | What it refuses |
 |---|---|
-| Each entry of section 1 is carried out by exactly one module, in the kit | A second implementation of an entry, anywhere |
+| Each entry of "The prescribed set" is carried out by exactly one module, in the kit | A second implementation of an entry, anywhere |
 | Every other module names the entries it uses and the algorithm or flow of the requirements it is | A module that names none, or names one that is not in the set |
-| Each layer imports only from the layers above it in section 3 | An algorithm that reaches past the kit, and a program that holds logic of its own |
-| Imports are limited to the product's own modules and the parts of Effect in section 4 | Any other library, and any part of Effect that is not listed |
+| Each layer imports only from the layers above it in "One implementation of each, and the rest composed from it" | An algorithm that reaches past the kit, and a program that holds logic of its own |
+| Imports are limited to the product's own modules and the parts of Effect "The parts of Effect that are used" lists | Any other library, and any part of Effect that is not listed |
 | The algorithms of the requirements import nothing of Effect | An effect inside an algorithm |
-| A flow's type names only the services of section 4, and a built-in of Node or a global is used only in the kit module listed for it | A flow that does anything the requirements' table of effects does not allow. The compiler refuses a service that is not named. The check refuses the rest |
-| A flow imports nothing of Effect and no kit module whose value changes, and is written in C17's terms alone, as section 6 of the calculus page lists | A flow that sequences, decides or holds by anything but C17, repeats by a loop statement, or keeps a value in a variable or an object that changes |
+| A flow's type names only the services "The parts of Effect that are used" lists, and a built-in of Node or a global is used only in the kit module listed for it | A flow that does anything the requirements' table of effects does not allow. The compiler refuses a service that is not named. The check refuses the rest |
+| A flow imports nothing of Effect and no kit module whose value changes, and is written in C17's terms alone, as "What this adds to the checks" of the calculus page lists | A flow that sequences, decides or holds by anything but C17, repeats by a loop statement, or keeps a value in a variable or an object that changes |
 | Each algorithm is tested by its value, worked out by hand (REQ-VERIFY-004) | A module that carries the right name and computes something else |
 
 The self-test of the compliance script plants, one for one, a flow built with
 Effect's generator, a flow with a loop statement, a flow that changes a value
 after its declaration, a flow that imports C4, and a flow with each of the
-three spellings of section 6 of the calculus page: `x .pipe (1)`,
+three spellings of "What this adds to the checks" of the calculus page: `x .pipe (1)`,
 `x["pipe"](1)` and `Array.prototype.push.call(xs, 1)`. Each is refused.
 
 What these do not catch: a module that names the right entry, passes its
-tests and still does more than the entry says, and what section 6 of the
-calculus page leaves to the evaluation of the code. These are left to the
+tests and still does more than the entry says, and what "What this adds to the
+checks" of the calculus page leaves to the evaluation of the code. These are left to the
 evaluation of the code, by a session that did not write it.
 
 ## Not on this page
