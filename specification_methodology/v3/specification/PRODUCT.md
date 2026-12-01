@@ -22,9 +22,9 @@ Its owner reset grant and custody remain in
 and its publication status is recorded in the original release evidence.
 Current source development follows the separately owned
 [Product tool packages](../development/TOOLS.md), including the independent
-Purpose Context Product and Skills consumption. The owner now selects the
-[six-Product 3.1 release relation](../.ai-workspace/work/RELEASE_RECORDS/SIX_PRODUCT_RELEASE.md) under its exact
-[initial activation](../../../.ai-workspace/work/STDO_3_1_RELEASE_2026-11-15/ACTIVATION.md)
+Purpose Context Product and Skills consumption. The published
+[six-Product release relation](../.ai-workspace/work/RELEASE_RECORDS/SIX_PRODUCT_RELEASE.md) stands under its exact
+[initial activation](../../../.ai-workspace/work/STDO_3_1_RELEASE_2026-11-15/ACTIVATION.md),
 the [bounded RC2 correction](../../../.ai-workspace/work/STDO_3_1_RC2_2026-11-15/ACTIVATION.md),
 and the [approved RC3 correction](../../../.ai-workspace/work/STDO_3_1_RC3_2026-11-18/ACTIVATION.md).
 Native source, context and visual dependencies retain separate identities;
@@ -79,7 +79,7 @@ Example applications, such as Hello World and Data Mapper, are test subjects out
 
 The 2.* standards and historical release lines retain their own identities.
 The shared manager source is physically under `specification_methodology/v2`;
-its current packaging version follows the explicit 3.1 release relation without
+its packaging version follows the release that carries it without
 changing those historical standards or releases. The native plugin carries
 method skills, while the separately owned context and visual Products retain
 the responsibilities and exact dependencies declared by the current cohort.
