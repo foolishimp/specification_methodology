@@ -1,6 +1,6 @@
 {
   "kind": "stdo.reference-binding-census",
-  "root": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/build_tenants/common",
+  "root": "build_tenants/common",
   "standing": "heuristic pattern counts; candidates for reading, not findings",
   "members": {
     "LICENSE": {
@@ -17,7 +17,7 @@
       }
     },
     "plugins/spec/.claude-plugin/plugin.json": {
-      "member_kind": "authored",
+      "member_kind": "package-manifest",
       "by_kind": {
         "a": 1,
         "b": 0,
@@ -29,7 +29,7 @@
       }
     },
     "plugins/spec/.codex-plugin/plugin.json": {
-      "member_kind": "authored",
+      "member_kind": "package-manifest",
       "by_kind": {
         "a": 1,
         "b": 0,
@@ -1259,10 +1259,16 @@
   },
   "totals_by_member_kind": {
     "authored": {
-      "a": 34,
+      "a": 32,
       "b": 1,
       "c": 6689,
       "d": 45
+    },
+    "package-manifest": {
+      "a": 2,
+      "b": 0,
+      "c": 0,
+      "d": 0
     },
     "release-record": {
       "a": 30,
@@ -1304,6 +1310,65 @@
       "d": 0
     }
   },
+  "breaches_by_member_kind": {
+    "authored": {
+      "a": 32,
+      "b": 1,
+      "c": 6689,
+      "d": 45
+    },
+    "package-manifest": {
+      "a": 0,
+      "b": 0,
+      "c": 0,
+      "d": 0
+    },
+    "release-record": {
+      "a": 0,
+      "b": 0,
+      "c": 28,
+      "d": 0
+    },
+    "generated-region": {
+      "c": 0
+    },
+    "manifest": {
+      "a": 0,
+      "b": 0,
+      "c": 73,
+      "d": 0
+    },
+    "generated": {
+      "a": 0,
+      "b": 0,
+      "c": 0,
+      "d": 0
+    },
+    "schema": {
+      "a": 0,
+      "b": 0,
+      "c": 0,
+      "d": 4
+    },
+    "template": {
+      "a": 0,
+      "b": 0,
+      "c": 50,
+      "d": 0
+    },
+    "binding-template": {
+      "a": 0,
+      "b": 0,
+      "c": 0,
+      "d": 0
+    }
+  },
+  "breaches_total": {
+    "a": 32,
+    "b": 1,
+    "c": 6840,
+    "d": 49
+  },
   "totals_by_member_kind_and_pattern": {
     "authored:line_name": 6,
     "authored:name_with_version": 45,
@@ -1316,7 +1381,7 @@
     "authored:section_sign@generated-region": 11,
     "authored:section_word": 25,
     "authored:short_hex": 1,
-    "authored:version": 28,
+    "authored:version": 26,
     "generated:numbered_anchor_link": 117,
     "generated:numbered_part": 123,
     "generated:section_sign": 117,
@@ -1325,6 +1390,7 @@
     "manifest:numbered_part": 5,
     "manifest:section_sign": 33,
     "manifest:section_word": 2,
+    "package-manifest:version": 2,
     "release-record:commit40": 1,
     "release-record:line_name": 1,
     "release-record:name_with_version": 9,

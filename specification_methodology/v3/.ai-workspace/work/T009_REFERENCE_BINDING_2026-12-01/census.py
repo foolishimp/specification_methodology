@@ -15,13 +15,27 @@ work directory). Every file under it is a member. The kinds follow SPEC_METHOD, 
      line number or range;
   d  version inside a file, index, directory or artifact name.
 
-Each member has a kind, so a check can exempt owners of exact identity by kind, not by file list:
-generated (frame pages, written by generate_frames.py from FRAME_INPUTS.json), manifest (the frame
-manifest: generated fields are exempt, authored text fields are counted), generated-region (the
-README regions between the generator's markers), release-record (the release note), binding-template
-(the Product Definition template), template (copied into a project), schema, authored. Counts in
-fenced code blocks are reported apart. Patterns are heuristics: a count is a candidate for reading,
-not a finding; --detail lists every match with its line.
+Each member has a kind, so a check can exempt owners of exact identity by kind, not by file list.
+The kind is read from a property of the member where the payload carries one, and approximated by
+path where it does not:
+  binding-template  a JSON record whose "kind" is stdo.product-definition (the binding place);
+  package-manifest  a JSON record with a "version" field under a .claude-plugin or .codex-plugin
+                    directory (the plugin's binding place for its own version);
+  manifest          a JSON record whose "kind" is reference_frame_declarations: its generated
+                    fields (digests, sizes, row numbers) are skipped, its authored text is counted;
+  generated         a page the frame manifest lists under frames[].path (written by the generator);
+  generated-region  README lines between the generator's frame-common and frame-index markers;
+  release-record    by path, release/release-note.md: the installed release manifest designates
+                    its release note from a recorded source path, which this payload does not carry;
+  template          by path, standards/templates/: copied into a project by hand;
+  schema            by path, standards/schemas/;
+  authored          every other member.
+Exemption is per kind of breach: an owner of exact identity (binding-template, package-manifest,
+release-record) is exempt for versions and digests (a, b, d) only, and its positional references
+(c) still count; a generated page or region is exempt for every kind, since its source is repaired
+instead. The totals give raw counts by member kind and breaches after exemption. Counts in fenced
+code blocks are reported apart. Patterns are heuristics: a count is a candidate for reading, not a
+finding; --detail lists every match with its line.
 
 The headings census reports, per Markdown member, how many headings carry a number, how many carry
 an id (such as RF-001, AC-002, UP-012, PC-01) and, for each section-sign reference, whether a
@@ -79,20 +93,32 @@ MANIFEST_GENERATED_KEYS = {'owner_sha256', 'section_sha256', 'sha256', 'bytes', 
                            'second_alone', 'second_after_first', 'first_after_second'}
 
 
-def member_kind(rel):
-    if rel.startswith('standards/frames/') and rel.endswith('.md'):
+def member_kind(rel, data, frame_pages):
+    if rel.endswith('.json'):
+        try:
+            doc = json.loads(data)
+        except ValueError:
+            doc = None
+        if isinstance(doc, dict):
+            if doc.get('kind') == 'stdo.product-definition':
+                return 'binding-template'
+            if doc.get('kind') == 'reference_frame_declarations':
+                return 'manifest'
+            if 'version' in doc and Path(rel).parent.name in ('.claude-plugin', '.codex-plugin'):
+                return 'package-manifest'
+    if rel in frame_pages:
         return 'generated'
-    if rel == 'standards/frames/FRAME_INPUTS.json':
-        return 'manifest'
     if rel == 'release/release-note.md':
         return 'release-record'
-    if rel == 'standards/templates/PRODUCT_DEFINITION_TEMPLATE.json':
-        return 'binding-template'
     if rel.startswith('standards/templates/'):
         return 'template'
     if rel.startswith('standards/schemas/'):
         return 'schema'
     return 'authored'
+
+
+EXEMPT = {'binding-template': 'abd', 'package-manifest': 'abd', 'release-record': 'abd',
+          'generated': 'abcd', 'generated-region': 'abcd'}
 
 
 def scan_text(lines, base_line=1):
@@ -223,7 +249,16 @@ def main(argv=None):
     root = args.root.resolve()
     members = sorted(p.relative_to(root).as_posix() for p in root.rglob('*')
                      if p.is_file() and '__pycache__' not in p.parts)
-    report = {'kind': 'stdo.reference-binding-census', 'root': str(root), 'standing':
+    frame_manifest = root / 'standards' / 'frames' / 'FRAME_INPUTS.json'
+    frame_pages = set()
+    if frame_manifest.is_file():
+        frame_pages = {'standards/frames/' + Path(f['path']).name
+                       for f in json.loads(frame_manifest.read_text(encoding='utf-8'))['frames']}
+    try:
+        shown_root = root.relative_to(HERE.parents[2]).as_posix()
+    except ValueError:
+        shown_root = root.name
+    report = {'kind': 'stdo.reference-binding-census', 'root': shown_root, 'standing':
               'heuristic pattern counts; candidates for reading, not findings', 'members': {}}
     totals = {}
     for rel in members:
@@ -232,7 +267,7 @@ def main(argv=None):
             text = raw.decode('utf-8')
         except UnicodeDecodeError:
             continue
-        kind = member_kind(rel)
+        kind = member_kind(rel, text, frame_pages)
         matches = []
         if kind == 'manifest':
             for path, s in manifest_texts(json.loads(text)):
@@ -262,6 +297,10 @@ def main(argv=None):
             entry['matches'] = [{'pattern': c, 'at': n, 'text': m, 'in_code': code} for c, n, m, code in matches]
         report['members'][rel] = entry
     report['totals_by_member_kind'] = totals
+    report['breaches_by_member_kind'] = {kind: {k: (0 if k in EXEMPT.get(kind, '') else n) for k, n in v.items()}
+                                         for kind, v in totals.items()}
+    report['breaches_total'] = {k: sum(v.get(k, 0) for v in report['breaches_by_member_kind'].values())
+                                for k in KINDS}
     patterns = {}
     for e in report['members'].values():
         for key, v in e['by_pattern'].items():

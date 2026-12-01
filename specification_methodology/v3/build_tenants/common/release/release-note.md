@@ -136,7 +136,8 @@ carry over to its declaration.
   is new law for every authored page of a governed Product. A page depends
   on a stable name, never on a release version, a content digest or a
   position; the Product Definition is the one place that binds the basis;
-  exact values live only in generated records and evidence; ids are never
+  exact values live only in binding places, generated records, evidence
+  and a release's record; ids are never
   renumbered or reused; and a repetition a reader needs is generated. A
   Product entering on this release keeps the rule from its first page, and
   a Product governed on an earlier basis adopts it by its own admitted work

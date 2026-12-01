@@ -238,15 +238,15 @@ Source: the Product owner's rulings of 1 December 2026 under ticket T-009, withi
 
 The method states, at one owning section, how an authored page of a governed Product refers to what it depends on, so that a change to a release, a file or the order inside a page repairs one binding or one generated record and no authored page.
 
-1. An authored page depends on a stable name: a member or page by its name, a section by its heading, an element by its id. It names no release version, content digest, section number, ordinal position or line range.
+1. An authored page, on the goals, WHAT, HOW and reference-frame surfaces or in a release's record, depends on a stable name: a member or page by its name, a section by its heading, an element by its id. It names no release version, content digest, section number, ordinal position or line range.
 2. Each exact identity a Product depends on, the method release among them, has one binding place, which the Product Definition holds or locates. Every other authored page refers to it by name, such as "the basis".
-3. Exact values appear only in records a tool generates and in evidence. Evidence binds exactly and names what it rests on.
+3. Exact values appear only in binding places, in records a tool generates, in evidence and in a release's record for the releases it relates. Evidence binds exactly and names what it rests on. The other items hold in those places too.
 4. A cited element keeps its id or heading; an id is never renumbered or reused. A new element is appended or takes a new id.
 5. The name of a file, index or artifact states its purpose; its version lives in the binding place or a generated record.
 6. A repetition a reader needs is generated from the binding place, marked as generated and never edited by hand.
 7. The rule is method law with an adoption clause: a Product that enters on a basis carrying it follows it from its first page; a Product governed on an earlier basis adopts it by its own admitted work item. The method keeps the rule in its own payload.
 8. The entry frame, the frame for building a ticket, the procedure for bootstrapping a project and the new-project guide route to the owning section; none copies it.
 
-Acceptance: before the cut, a census of the payload that can be rerun counts, by member, each release or version name, content digest, positional reference and version inside a name and finds none outside the owners of exact identity: the release manifest, the release record, the Product Definition and generated records.
+Acceptance: before the cut, a census of the payload that can be rerun counts, by member, each release or version name, content digest, positional reference and version inside a name and finds none outside the owners of exact identity: the Product Definition and the other binding places it holds or locates, such as a package manifest, the release manifest, the release record and generated records. An owner is exempt only for the versions and digests it binds or records.
 
 Purpose and material relation: a copied identity is a second binding of one fact. Every change of release, file or order breaks each copy, and repairing the copies spends an actor's finite context on no change of meaning. The method's own pages are the example a model copies.

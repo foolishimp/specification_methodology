@@ -668,10 +668,10 @@ a phase marked answered or not applicable cannot stand in for a
 ### Reference binding
 
 An authored page is a page that a person or agent writes and keeps by
-hand on a surface the Product Definition binds as WHAT, as HOW or as a
-reference-frame basis. The Product Definition is the binding place, and
-records a tool generates and evidence records are not authored pages
-(P6, P3).
+hand on a surface the Product Definition binds as goals, WHAT, HOW or a
+reference-frame basis, or in the record of a release the Product
+publishes. Tickets, sprints, comments, evidence records and records a tool
+generates are records, not authored pages (P6, P3).
 
 A page depends on a stable name, never on a release version, a content
 digest or a position. It cites a member or page by its name, a section by
@@ -684,14 +684,16 @@ Definition's `constitution.stdo.basis`. Every other authored page refers
 to it as the basis and names neither its version nor its digest. Each
 other exact identity the Product depends on, such as a dependency or a
 composed Product, has one binding place that the Product Definition holds
-or locates. Where a rule or a template asks a page for an exact identity,
+or locates, such as a package manifest's version field. Where a rule or a
+template asks a page for an exact identity,
 the page names the binding that holds it, and the reference is exact
 because the binding is (P3, P4b).
 
 Exact values, such as digests, resolved versions, commit identities and
-line ranges, appear only in records a tool generates and in evidence.
-Evidence binds exactly and names the subject and basis it rests on (P6,
-P4b).
+line ranges, appear only in a binding place, in records a tool generates,
+in evidence, and in a release's record for the releases it relates.
+Evidence binds exactly and names the subject and basis it rests on. The
+other rules of this section hold in those places too (P6, P4b).
 
 A cited element keeps its id or heading while it is live. An id is never
 renumbered or reused for another element: a new element is appended or

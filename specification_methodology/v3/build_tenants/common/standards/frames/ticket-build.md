@@ -53,7 +53,7 @@ Routes, in bytes, each with what it decides:
 24. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3569; which authority each decision needs, and what creates none.
 25. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970; what counts as evidence.
 26. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657; who may choose a remedy when the context does not fit.
-27. [SPEC_METHOD, Reference binding](../SPEC_METHOD.md#reference-binding): 3068; how a page names a release, a digest, a section or a requirement.
+27. [SPEC_METHOD, Reference binding](../SPEC_METHOD.md#reference-binding): 3284; how a page names a release, a digest, a section or a requirement.
 
 Read first: routes 1, 2, 3, 4, 5, 6, 7, 8, 9 and 10; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15687 bytes). Acquire the rest when material.
 
@@ -86,7 +86,7 @@ Read first: routes 1, 2, 3, 4, 5, 6, 7, 8, 9 and 10; once, on first adopting any
 
 ## Capability Envelope
 
-Bytes: routes 163279; read first 19246; bound outside the routes 31963.
+Bytes: routes 163495; read first 19246; bound outside the routes 31963.
 
 Independence: none claimed; where the boundary requires it, the work result goes to an evaluation independent of its author ([TICKETS UP-007](../TICKETS.md#execution-and-verification-authority-separation-up-007)).
 
