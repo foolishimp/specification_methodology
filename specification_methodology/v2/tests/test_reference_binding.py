@@ -281,6 +281,7 @@ LAWFUL = [
     "The host is 127.0.0.1 and the hex word deadbeef has no digit.",
     "An actor reads the read-first routes, then the first time it acts.",
     "Let a second step run on every output; an eighth item is appended.",
+    "Once its first step is done, say so in your first line and take the second route.",
     "The `stateDiagram-v2` model is text-native.",
     "Its URI is stdo://releases/<cut>/ and its digest `<sha256>`.",
     "Python 3 and ES2022 targets, a line of work, a first-class step.",

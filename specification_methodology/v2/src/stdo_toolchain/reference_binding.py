@@ -154,11 +154,12 @@ _NUMBERED_PART = re.compile(
     r"[Cc]riteri(?:on|a)|[Pp]arts?|[Dd]iscriminators?|[Ss]tages?|[Pp]hases?|[Oo]bligations?|"
     r"[Cc]onditions?|[Pp]atterns?|[Cc]olumns?|[Bb]ullets?|[Ss]entences?)\s+\d+\b"
 )
-# An ordinal after "a" or "an" ("a second step") counts, not points; it is
-# no position.
+# An ordinal word names a position only with a part of a page or table. With
+# a step, route or line it describes an order of work ("once its first step
+# is done", "say so in your first line"), and after "a" or "an" it counts.
 _ORDINAL = re.compile(
     r"(?<![-\w])(?<!\ba )(?<!\bA )(?<!\ban )(?<!\bAn )(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|last)\s+"
-    r"(?:rows?|items?|steps?|sections?|paragraphs?|bullets?|routes?|clauses?|sentences?|columns?|lines?|"
+    r"(?:rows?|items?|sections?|paragraphs?|bullets?|clauses?|sentences?|columns?|"
     r"parts?|headings?|subsections?)\b"
 )
 _LINES = re.compile(r"\blines?\s+\d+(?:\s*(?:-|–|to)\s*\d+)?\b(?!\.\d)")
