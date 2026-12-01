@@ -118,13 +118,13 @@ its own locus:
 - F14-R4, fixture and proof portability: no separate consumer applies. A lane's external dependencies are declared by the project's assurance design under this paragraph; a missing fixture is reported as an evaluation not performed, in the core value of [FOUNDATIONS, Results](FOUNDATIONS.md#results) that this paragraph applies; no section of another member names it.
 - F14-R5, test authority, scenario bundles and significant paths: [TICKETS, Test case authority](TICKETS.md#test-case-authority), the ticket-local rule of the general test authority law; [SPEC_METHOD, Consistency gate](SPEC_METHOD.md#consistency-gate), where implementation behaviour is evidence and not authority and the test authority rule is this member's.
 - F14-R6, installed dev proof: [ODD, Installed-dev rule](ODD.md#installed-dev-rule), which binds the rule for its profile; the install and development-product roles are [FOUNDATIONS, Product lineage objects](FOUNDATIONS.md#product-lineage-objects)', as the choice column states; which installed form a claim binds is the claim's own.
-- F14-R7, the testing frames and evidence composition: [EXECUTIVE_BASELINE, Canonical compression](EXECUTIVE_BASELINE.md#canonical-compression), where the four frames are activated inside the engagement relation and no narrower green frame establishes an unevaluated composition; [EXECUTIVE_BASELINE, Terms owned by ASSURANCE](EXECUTIVE_BASELINE.md#terms-owned-by-assurance); [EXECUTIVE_BASELINE, Steel-thread delivery](EXECUTIVE_BASELINE.md#steel-thread-delivery), where unit evidence covers module-owned laws under the frames and the frames keep their distinct claims; [EXECUTIVE_BASELINE, Relation to the testing and interface frames](EXECUTIVE_BASELINE.md#relation-to-the-testing-and-interface-frames); [EXECUTIVE_BASELINE, Executive activates Worker](EXECUTIVE_BASELINE.md#executive-activates-worker), whose activation names the testing claims, subjects, topology and populations, and [step 4](EXECUTIVE_BASELINE.md#executive-evaluates-the-work-result), where a missing or contradicted frame result is read under §10; [EXECUTIVE_BASELINE, Coverage application](EXECUTIVE_BASELINE.md#coverage-application), whose rows for the user outcome, the installed path, material interfaces and module-owned laws name the frames; [EXECUTIVE_BASELINE, Adopt this baseline](EXECUTIVE_BASELINE.md#adopt-this-baseline), whose inventory the adoption declares; [EXECUTIVE_BASELINE, Profile qualification](EXECUTIVE_BASELINE.md#profile-qualification), obligations 12 to 15; this member's [End-to-end interface integration frame](#end-to-end-interface-integration-frame), which relates its families to the frames of §7, and [Module-derived unit tests](#module-derived-unit-tests), whose lane claims, and leaves unclosed, what the unit frame of §7 states.
-- F14-R8, path claims: [EXECUTIVE_BASELINE, Terms owned by ASSURANCE](EXECUTIVE_BASELINE.md#terms-owned-by-assurance), for the authoritative Product path; [EXECUTIVE_BASELINE, Executive activates Worker](EXECUTIVE_BASELINE.md#executive-activates-worker) and [EXECUTIVE_BASELINE, Adopt this baseline](EXECUTIVE_BASELINE.md#adopt-this-baseline), whose activation and inventory carry the forbidden-path exclusions; [EXECUTIVE_BASELINE, Coverage application](EXECUTIVE_BASELINE.md#coverage-application), whose row for obsolete and rival paths names the production-closure and assurance-closure graphs; [EXECUTIVE_BASELINE, Profile qualification](EXECUTIVE_BASELINE.md#profile-qualification), obligation 13, where an end-to-end frame falsifies an equal output obtained through a forbidden path.
-- F14-R9, testing value and combinatorial coverage: [EXECUTIVE_BASELINE, Terms owned by ASSURANCE](EXECUTIVE_BASELINE.md#terms-owned-by-assurance), for material combinatorial complexity; [EXECUTIVE_BASELINE, Executive activates Worker](EXECUTIVE_BASELINE.md#executive-activates-worker) and [EXECUTIVE_BASELINE, Adopt this baseline](EXECUTIVE_BASELINE.md#adopt-this-baseline), whose activation and inventory carry the material combination populations; [EXECUTIVE_BASELINE, Profile qualification](EXECUTIVE_BASELINE.md#profile-qualification), obligation 14, where omitted higher-order combinations stay residuals; [EXECUTIVE_BASELINE, Failure classification](EXECUTIVE_BASELINE.md#failure-classification), where one sunny path reported as combinatorial coverage is an undeclared interaction population.
-- F14-R10, the assurance subject: [EXECUTIVE_BASELINE, Failure classification](EXECUTIVE_BASELINE.md#failure-classification), where a harness that derives owner state from raw events beside an installed owner projection is an invalid assurance subject, and [EXECUTIVE_BASELINE, Anti-patterns](EXECUTIVE_BASELINE.md#anti-patterns), items 25 and 27; this member's [Obligations](#obligations), whose evidence acquisition follows §11.
-- F14-R11, counterexample localisation: [SPEC_METHOD, Universal intake triage](SPEC_METHOD.md#universal-intake-triage), where localisation applies to a supported diagnosis where required; [EXECUTIVE_BASELINE, Failure classification](EXECUTIVE_BASELINE.md#failure-classification), where a symptom assigned to one owner without causal-frontier evidence is unsupported localisation, and [EXECUTIVE_BASELINE, Anti-patterns](EXECUTIVE_BASELINE.md#anti-patterns), item 26; this member's [Verification layers](#verification-layers), where the cause of a failing scenario is located, and [Obligations](#obligations), obligation 6, which applies §12 to preserve diagnostic cause.
+- F14-R7, the testing frames and evidence composition: [EXECUTIVE_BASELINE, Canonical compression](EXECUTIVE_BASELINE.md#canonical-compression), where the four frames are activated inside the engagement relation and no narrower green frame establishes an unevaluated composition; [EXECUTIVE_BASELINE, Terms owned by ASSURANCE](EXECUTIVE_BASELINE.md#terms-owned-by-assurance); [EXECUTIVE_BASELINE, Steel-thread delivery](EXECUTIVE_BASELINE.md#steel-thread-delivery), where unit evidence covers module-owned laws under the frames and the frames keep their distinct claims; [EXECUTIVE_BASELINE, Relation to the testing and interface frames](EXECUTIVE_BASELINE.md#relation-to-the-testing-and-interface-frames); [EXECUTIVE_BASELINE, Executive activates Worker](EXECUTIVE_BASELINE.md#executive-activates-worker), whose activation names the testing claims, subjects, topology and populations, and [step 4](EXECUTIVE_BASELINE.md#executive-evaluates-the-work-result), where a missing or contradicted frame result is read under §10; [EXECUTIVE_BASELINE, Coverage application](EXECUTIVE_BASELINE.md#coverage-application), whose rows for the user outcome, the installed path, material interfaces and module-owned laws name the frames; [EXECUTIVE_BASELINE, Adopt this baseline](EXECUTIVE_BASELINE.md#adopt-this-baseline), whose inventory the adoption declares; [EXECUTIVE_BASELINE, Profile qualification](EXECUTIVE_BASELINE.md#profile-qualification), PQ-12, PQ-13, PQ-14 and PQ-15; this member's [End-to-end interface integration frame](#end-to-end-interface-integration-frame), which relates its families to the frames of §7, and [Module-derived unit tests](#module-derived-unit-tests), whose lane claims, and leaves unclosed, what the unit frame of §7 states.
+- F14-R8, path claims: [EXECUTIVE_BASELINE, Terms owned by ASSURANCE](EXECUTIVE_BASELINE.md#terms-owned-by-assurance), for the authoritative Product path; [EXECUTIVE_BASELINE, Executive activates Worker](EXECUTIVE_BASELINE.md#executive-activates-worker) and [EXECUTIVE_BASELINE, Adopt this baseline](EXECUTIVE_BASELINE.md#adopt-this-baseline), whose activation and inventory carry the forbidden-path exclusions; [EXECUTIVE_BASELINE, Coverage application](EXECUTIVE_BASELINE.md#coverage-application), whose row for obsolete and rival paths names the production-closure and assurance-closure graphs; [EXECUTIVE_BASELINE, Profile qualification](EXECUTIVE_BASELINE.md#profile-qualification), PQ-13, where an end-to-end frame falsifies an equal output obtained through a forbidden path.
+- F14-R9, testing value and combinatorial coverage: [EXECUTIVE_BASELINE, Terms owned by ASSURANCE](EXECUTIVE_BASELINE.md#terms-owned-by-assurance), for material combinatorial complexity; [EXECUTIVE_BASELINE, Executive activates Worker](EXECUTIVE_BASELINE.md#executive-activates-worker) and [EXECUTIVE_BASELINE, Adopt this baseline](EXECUTIVE_BASELINE.md#adopt-this-baseline), whose activation and inventory carry the material combination populations; [EXECUTIVE_BASELINE, Profile qualification](EXECUTIVE_BASELINE.md#profile-qualification), PQ-14, where omitted higher-order combinations stay residuals; [EXECUTIVE_BASELINE, Failure classification](EXECUTIVE_BASELINE.md#failure-classification), where one sunny path reported as combinatorial coverage is an undeclared interaction population.
+- F14-R10, the assurance subject: [EXECUTIVE_BASELINE, Failure classification](EXECUTIVE_BASELINE.md#failure-classification), where a harness that derives owner state from raw events beside an installed owner projection is an invalid assurance subject, and [EXECUTIVE_BASELINE, Anti-patterns](EXECUTIVE_BASELINE.md#anti-patterns), AP-25 and AP-27; this member's [Obligations](#obligations), whose evidence acquisition follows §11.
+- F14-R11, counterexample localisation: [SPEC_METHOD, Universal intake triage](SPEC_METHOD.md#universal-intake-triage), where localisation applies to a supported diagnosis where required; [EXECUTIVE_BASELINE, Failure classification](EXECUTIVE_BASELINE.md#failure-classification), where a symptom assigned to one owner without causal-frontier evidence is unsupported localisation, and [EXECUTIVE_BASELINE, Anti-patterns](EXECUTIVE_BASELINE.md#anti-patterns), AP-26; this member's [Verification layers](#verification-layers), where the cause of a failing scenario is located, and [Obligations](#obligations), OB-6, which applies §12 to preserve diagnostic cause.
 - F14-R12, the interface integration frame: [DESIGN_MODULE, Computational realisation projection (UP-019)](DESIGN_MODULE.md#computational-realisation-projection-up-019), where component-local success establishes no complete-path claim; [EXECUTIVE_BASELINE, Relation to the testing and interface frames](EXECUTIVE_BASELINE.md#relation-to-the-testing-and-interface-frames), which relates the frame's families to the Executive's generic specialist frames.
-- F14-R13, the design-to-module route and module-derived unit tests: [DESIGN_MODULE, Module taxonomy](DESIGN_MODULE.md#module-taxonomy), where a boundary's modules are proved under this assurance law; [DESIGN_MODULE, Irreducible architectural carrier set](DESIGN_MODULE.md#irreducible-architectural-carrier-set), the inventory to which unit proof binds; [DESIGN_MODULE, Adoption](DESIGN_MODULE.md#adoption), where a module-derived unit test lane is published before closure is claimed; [EXECUTIVE_BASELINE, Profile qualification](EXECUTIVE_BASELINE.md#profile-qualification), obligation 15, where every coded module has a module-derived unit lane; [FOUNDATIONS, Parallel derivation and mutual assurance](FOUNDATIONS.md#parallel-derivation-and-mutual-assurance), whose example instantiates the route's paths in acceptance and build-level tests.
+- F14-R13, the design-to-module route and module-derived unit tests: [DESIGN_MODULE, Module taxonomy](DESIGN_MODULE.md#module-taxonomy), where a boundary's modules are proved under this assurance law; [DESIGN_MODULE, Irreducible architectural carrier set](DESIGN_MODULE.md#irreducible-architectural-carrier-set), the inventory to which unit proof binds; [DESIGN_MODULE, Adoption](DESIGN_MODULE.md#adoption), where a module-derived unit test lane is published before closure is claimed; [EXECUTIVE_BASELINE, Profile qualification](EXECUTIVE_BASELINE.md#profile-qualification), PQ-15, where every coded module has a module-derived unit lane; [FOUNDATIONS, Parallel derivation and mutual assurance](FOUNDATIONS.md#parallel-derivation-and-mutual-assurance), whose example instantiates the route's paths in acceptance and build-level tests.
 - F14-R14, module lifecycle confirmation: [DESIGN_MODULE, Entity and lifecycle completeness](DESIGN_MODULE.md#entity-and-lifecycle-completeness), which keeps the entity lifecycle apart from the operational lifecycle this section confirms; [DESIGN_MODULE, Module taxonomy](DESIGN_MODULE.md#module-taxonomy); [DESIGN_MODULE, Relationship to other members](DESIGN_MODULE.md#relationship-to-other-members), where the rule detects lifecycle signal and decides no release eligibility or acceptance.
 
 Each consumer applies the rule and decides nothing the owning section does
@@ -798,55 +798,55 @@ Existing truth surfaces are reused. The working record adds only missing
 cross-interface relations; schemas, prompts, adapters, indexes and tests do
 not become another contract owner (P6, P2). For each material seam:
 
-1. Bind the functional input domain, producer success postconditions,
-   consumer preconditions, permitted effects, refusals and observable exit.
-   Direct successful handoff requires the producer's guarantees to meet the
-   consumer's preconditions. An interface may instead emit candidates:
-   candidate output, later admission and semantic assessment stay distinct
-   declared stages. A normal model refusal or an inadmissible candidate does
-   not by itself falsify an adequately declared candidate interface; the
-   exact promised outcome and refusal behaviour are evaluated (P4a, P5).
-2. Make material actor obligations and domains available through the
-   actual interface or context, or through an exact locator the actor can
-   lawfully resolve. Bind the LLM role, instructions, supplied context,
-   tools and model or transport configuration where material. Generic
-   governance access does not replace the Product-specific contract or
-   authorise inference of hidden validator rules. Existing deterministic
-   owners compute the available facts and expose their owned relation to
-   context and validation by reuse or a proven equivalent projection.
-   Semantic actors judge meaning within that domain; reserved owner
-   rulings, eligibility, authority and admission are not inferred from an
-   actor response or a frame label (P0, P6, P1).
-3. Preserve domain and temporal meaning through serialisation, parsing,
-   normalisation and adaptation. A lawful translation binds source and
-   target coordinates, preserved meaning, accepted loss, provenance,
-   governing owner and refusal conditions. Distinguish proposed, admitted,
-   assessed and completed states; active input from historical context;
-   current validity from mere byte availability. Equal wire shape is no
-   translation proof (P1, P3; [REFERENCE_FRAME, Frames in conjunction](REFERENCE_FRAME.md#frames-in-conjunction)).
-4. Observe the relevant current mutable workspace for each later
-   operation, and bind that observation separately from immutable
-   authority, artifacts, history and prior candidates. Changed support
-   invalidates dependent conclusions; unaffected accepted work stays
-   reusable. A snapshot does not replace the current subject, and a change
-   of actor alone is no reason to repeat still-valid work (P3, P4b;
-   [ACTIVATION, Closed result and reuse](ACTIVATION.md#closed-result-and-reuse)).
-5. Follow the actual callable path and the existing effect owners through
-   the selected exit and any required fresh observation. A hidden fallback,
-   state injection, manually repaired output, private entry or undeclared
-   retry cannot support an ordinary real-path claim. A pure function
-   acquires no new event lifecycle because this frame evaluates it (P6,
-   P3).
-6. Preserve diagnostic cause through wrappers and projections. Apply [Counterexample localisation](#counterexample-localisation):
-   report the supported causal frontier, not merely the first log or clock
-   occurrence. Keep the originating seam, bounded field or path, expected
-   domain or basis, observed mismatch and evidence locator where available,
-   with downstream symptoms, successful work and the declared continuation
-   or block. Preserve joint causes, alternative frontiers and
-   indeterminacy; do not invent a unique cause. Product redaction rules
-   still govern sensitive content. Missing required diagnostic evidence
-   stays a named gap. Return the smallest supported owner or re-entry;
-   diagnosis grants no repair or retry (P5, P4b, P6).
+- OB-1: Bind the functional input domain, producer success postconditions,
+  consumer preconditions, permitted effects, refusals and observable exit.
+  Direct successful handoff requires the producer's guarantees to meet the
+  consumer's preconditions. An interface may instead emit candidates:
+  candidate output, later admission and semantic assessment stay distinct
+  declared stages. A normal model refusal or an inadmissible candidate does
+  not by itself falsify an adequately declared candidate interface; the
+  exact promised outcome and refusal behaviour are evaluated (P4a, P5).
+- OB-2: Make material actor obligations and domains available through the
+  actual interface or context, or through an exact locator the actor can
+  lawfully resolve. Bind the LLM role, instructions, supplied context,
+  tools and model or transport configuration where material. Generic
+  governance access does not replace the Product-specific contract or
+  authorise inference of hidden validator rules. Existing deterministic
+  owners compute the available facts and expose their owned relation to
+  context and validation by reuse or a proven equivalent projection.
+  Semantic actors judge meaning within that domain; reserved owner
+  rulings, eligibility, authority and admission are not inferred from an
+  actor response or a frame label (P0, P6, P1).
+- OB-3: Preserve domain and temporal meaning through serialisation, parsing,
+  normalisation and adaptation. A lawful translation binds source and
+  target coordinates, preserved meaning, accepted loss, provenance,
+  governing owner and refusal conditions. Distinguish proposed, admitted,
+  assessed and completed states; active input from historical context;
+  current validity from mere byte availability. Equal wire shape is no
+  translation proof (P1, P3; [REFERENCE_FRAME, Frames in conjunction](REFERENCE_FRAME.md#frames-in-conjunction)).
+- OB-4: Observe the relevant current mutable workspace for each later
+  operation, and bind that observation separately from immutable
+  authority, artifacts, history and prior candidates. Changed support
+  invalidates dependent conclusions; unaffected accepted work stays
+  reusable. A snapshot does not replace the current subject, and a change
+  of actor alone is no reason to repeat still-valid work (P3, P4b;
+  [ACTIVATION, Closed result and reuse](ACTIVATION.md#closed-result-and-reuse)).
+- OB-5: Follow the actual callable path and the existing effect owners through
+  the selected exit and any required fresh observation. A hidden fallback,
+  state injection, manually repaired output, private entry or undeclared
+  retry cannot support an ordinary real-path claim. A pure function
+  acquires no new event lifecycle because this frame evaluates it (P6,
+  P3).
+- OB-6: Preserve diagnostic cause through wrappers and projections. Apply [Counterexample localisation](#counterexample-localisation):
+  report the supported causal frontier, not merely the first log or clock
+  occurrence. Keep the originating seam, bounded field or path, expected
+  domain or basis, observed mismatch and evidence locator where available,
+  with downstream symptoms, successful work and the declared continuation
+  or block. Preserve joint causes, alternative frontiers and
+  indeterminacy; do not invent a unique cause. Product redaction rules
+  still govern sensitive content. Missing required diagnostic evidence
+  stays a named gap. Return the smallest supported owner or re-entry;
+  diagnosis grants no repair or retry (P5, P4b, P6).
 
 Evidence acquisition follows [Assurance subject acquisition and evaluation](#assurance-subject-acquisition-and-evaluation): owner facts are acquired through existing
 surfaces and evaluated with an independent contract-derived oracle.

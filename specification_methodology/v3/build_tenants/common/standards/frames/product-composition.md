@@ -25,7 +25,7 @@ Result: the composition binding with its constituent outcome, edge authority and
 Routes, in bytes:
 
 1. [PRODUCT_DEFINITION, Recursive discovery and explicit composition](../PRODUCT_DEFINITION.md#recursive-discovery-and-explicit-composition): 12811.
-2. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 41963.
+2. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 41977.
 3. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3509, within route 2.
 4. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
 5. [FOUNDATIONS, Assertions and observation](../FOUNDATIONS.md#assertions-and-observation): 5995.
@@ -34,7 +34,7 @@ Routes, in bytes:
 8. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5531.
 9. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 783.
 
-Read first: routes 1 and 3; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15787 bytes). Acquire the rest when material.
+Read first: routes 1 and 3; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15790 bytes). Acquire the rest when material.
 
 [Common lines](../README.md#material-manifold).
 
@@ -60,7 +60,7 @@ Read first: routes 1 and 3; once, on first adopting any shipped frame, the [comm
 
 ## Capability Envelope
 
-Bytes: routes 119310; read first 16320; bound outside the routes 29902.
+Bytes: routes 119362; read first 16320; bound outside the routes 29902.
 
 [Common lines](../README.md#capability-envelope).
 

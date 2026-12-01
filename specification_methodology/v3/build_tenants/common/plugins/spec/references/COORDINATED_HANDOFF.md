@@ -19,7 +19,7 @@ This is the first path for **issuer, recipient and direct work**. The issuer's
 access is its own grant, not the Worker's. A coordinator cannot inspect the
 subject merely because its Worker may do so.
 
-1. Read the exact own contract/intake named in the request first. Bind its
+1. CI-1: Read the exact own contract/intake named in the request first. Bind its
    role, allowed control inputs, excluded information, operations and return
    route. Do not begin with directory listings, recursive discovery, memory
    search or neighbouring files. If the request supplies only a packet, its
@@ -27,13 +27,13 @@ subject merely because its Worker may do so.
    authoritative grant before dependent acquisition. If no exact control
    route is supplied, use only the request's authorized discovery boundary;
    an unresolved boundary returns for clarification rather than being guessed.
-2. Read the named Product Definition, accepted frame basis and applicable
+2. CI-2: Read the named Product Definition, accepted frame basis and applicable
    grant/admission through those control routes. An exact definition path
    removes the need to inventory surrounding directories. Verify it with the
    [compact source reader](#compact-source-acquisition) or the already-declared
    equivalent tool; do not print the manager's complete member inventory into
    the actor context. Retain the actual verification identity/result.
-3. Check the active host binding before relying on an acquisition exclusion:
+3. CI-3: Check the active host binding before relying on an acquisition exclusion:
    what context is already supplied, which tools and scopes are actually
    enabled, how new reads are confined or supervised, and how results return.
    Use exposed capabilities and the admitted run binding, not exploration of
@@ -41,7 +41,7 @@ subject merely because its Worker may do so.
    required capability is absent, unknown or already violated, stop the
    dependent activation with its cause; do not claim a clean frame and
    continue. The [host binding](#host-binding) states the specific limits.
-4. Enter only the branch required by that bound role. Issuer follows Issue;
+4. CI-4: Enter only the branch required by that bound role. Issuer follows Issue;
    recipient follows Receive; a sufficient direct task uses the ordinary
    skill. Read additional sources only for a material question and through
    the admitted routes. The skill's general workflow never widens this intake.

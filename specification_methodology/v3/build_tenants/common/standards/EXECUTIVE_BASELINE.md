@@ -252,24 +252,24 @@ Consumers of these rows, where an actor enters them ([FOUNDATIONS, Commitments](
 Foundation to law, Consumers), one list per row, each consumer linked to
 its own locus:
 
-- F16-R1, status, bindings and frame names: [ODD](ODD.md#odd), its lead, where the Executive, Worker and Reviewer are roles whose names confer no operation; [PROFILES, Engagement baseline](PROFILES.md#engagement-baseline), which indexes the profile as optional and its frame names as bindings of allocated responsibilities; [Existing authority selects the configuration](#existing-authority-selects-the-configuration), where inclusion in a cut makes the profile available and only Product authority adopts it; [Extension versus replacement](#extension-versus-replacement), where neither choice amends the method's execution law; [Profile qualification](#profile-qualification), whose trial reproduces neither the profile nor its basis as a peer authority; [Anti-patterns](#anti-patterns), items 1 and 14; [Closure](#closure), conditions 3 and 11.
-- F16-R2, direct entry: [The executive configuration](#the-executive-configuration), fit, where one sufficient frame means direct entry; [Complete engagement transition](#complete-engagement-transition), its lead, where direct engagement keeps the same intake, algebra, closure conditions and owner boundaries without an Executive appointment or an unrequired review; [Handoff projection](#handoff-projection), its closing paragraph; [Profile qualification](#profile-qualification), obligation 6; [Closure](#closure), condition 5.
-- F16-R3, the empirical revision boundary: [Refinement and conjunction](#refinement-and-conjunction), its closing paragraph, where the set imports no consumer-specific frame, role or topology; [Profile qualification](#profile-qualification), obligation 23; [Failure classification](#failure-classification), "one actor receives every specialist concern as one global context and repeatedly misses known violations" and "long effort resets after local success", which read the signals of [Empirical revision boundary](#empirical-revision-boundary) as diagnosis and not as verdict; [Anti-patterns](#anti-patterns), item 16; [Closure](#closure), condition 24.
-- F16-R4, the executive configuration and its frames: [ACTIVATION, Configuration](ACTIVATION.md#configuration), Example, which names the executive configuration as one configuration for work in which a bounded change and delivery across tasks need separate attention and leaves its frames, prohibitions and explanation to this profile; [SPEC_METHOD, Bounded execution in this method](SPEC_METHOD.md#bounded-execution-in-this-method), where the configuration governs where it is selected; [PROFILES, Engagement baseline](PROFILES.md#engagement-baseline); [Canonical compression](#canonical-compression), where the configuration is selected where it fits and is not the method's default; [Engagement applicability](#engagement-applicability), which names the entering and the coordinating frame where it is selected; [No mutation while Executive](#no-mutation-while-executive), which holds wherever it is selected; [Derived Executive frame](#derived-executive-frame), [Derived Worker frame](#derived-worker-frame) and [Derived Reviewer frame](#derived-reviewer-frame), the declarations of the three frames; [Executive activates Worker](#executive-activates-worker), where a refused activation returns to the Executive with its cause and no Worker result; [Profile qualification](#profile-qualification), obligations 1, 2 and 10; [Closure](#closure), conditions 3 and 4.
-- F16-R5, Executive authority and the prohibition on mutation: [Canonical compression](#canonical-compression), where the Executive applies only decision authority already granted and no frame acquires operation authority from its label; [The executive configuration](#the-executive-configuration), where the prohibition is in force wherever the configuration is selected and no operation grant lifts it; [Coverage application](#coverage-application), its closing paragraph, where visibility is not coverage and every mutation needs its existing owner's grant; [Actor binding and independence](#actor-binding-and-independence), its closing paragraph, where an Executive's inspection becomes no Reviewer result; [Profile qualification](#profile-qualification), obligations 4 and 10; [Failure classification](#failure-classification), "the Executive rewrites semantics to close a local problem"; [Anti-patterns](#anti-patterns), item 3; [Closure](#closure), conditions 7 and 10.
-- F16-R6, the attention cycle and the drift locks: [Work result](#work-result), `re_entry_requested(basis)`, where the Executive revalidates the basis lock before any further activation; [Derived Executive frame](#derived-executive-frame), whose evaluation family asks whether a returned result is exact and current and whose invalidation row names the changes that reopen it; [Executive disposes and checkpoints](#executive-disposes-and-checkpoints), where every consumed result is verified against the current subject and basis before disposition; [Activation additions](#activation-additions), the Executive row; [Closure](#closure), condition 7.
-- F16-R7, the Product-chain basis: [Drift locks](#drift-locks), the Product-role lock; [Derived generic specialist frame set](#derived-generic-specialist-frame-set), the Product Composition family and its falsifier; [Executive disposes and checkpoints](#executive-disposes-and-checkpoints), where a repair creates a new candidate and affected results are invalidated before verification or a required recheck; [Profile qualification](#profile-qualification), obligation 9; [Failure classification](#failure-classification), "a Development Product's structure becomes the authored Product's meaning" and "an authorised mutable Source Project is treated as one immutable review subject throughout construction"; [Anti-patterns](#anti-patterns), item 11.
-- F16-R8, the non-hierarchical configuration: [Canonical compression](#canonical-compression), where the three frames are overlapping evaluation contexts and neither a hierarchy nor an actor topology; [Derived generic specialist frame set](#derived-generic-specialist-frame-set), its closing paragraph, and [Refinement and conjunction](#refinement-and-conjunction), where refinement is a frame dependency and no hierarchy; [Coverage application](#coverage-application), which organises finite evaluations over specialist frames; [Actor binding and independence](#actor-binding-and-independence), where frames and actors are separate identities; [Anti-patterns](#anti-patterns), item 2; [Closure](#closure), condition 3.
+- F16-R1, status, bindings and frame names: [ODD](ODD.md#odd), its lead, where the Executive, Worker and Reviewer are roles whose names confer no operation; [PROFILES, Engagement baseline](PROFILES.md#engagement-baseline), which indexes the profile as optional and its frame names as bindings of allocated responsibilities; [Existing authority selects the configuration](#existing-authority-selects-the-configuration), where inclusion in a cut makes the profile available and only Product authority adopts it; [Extension versus replacement](#extension-versus-replacement), where neither choice amends the method's execution law; [Profile qualification](#profile-qualification), whose trial reproduces neither the profile nor its basis as a peer authority; [Anti-patterns](#anti-patterns), AP-1 and AP-14; [Closure](#closure), CL-3 and CL-11.
+- F16-R2, direct entry: [The executive configuration](#the-executive-configuration), fit, where one sufficient frame means direct entry; [Complete engagement transition](#complete-engagement-transition), its lead, where direct engagement keeps the same intake, algebra, closure conditions and owner boundaries without an Executive appointment or an unrequired review; [Handoff projection](#handoff-projection), its closing paragraph; [Profile qualification](#profile-qualification), PQ-6; [Closure](#closure), CL-5.
+- F16-R3, the empirical revision boundary: [Refinement and conjunction](#refinement-and-conjunction), its closing paragraph, where the set imports no consumer-specific frame, role or topology; [Profile qualification](#profile-qualification), PQ-23; [Failure classification](#failure-classification), "one actor receives every specialist concern as one global context and repeatedly misses known violations" and "long effort resets after local success", which read the signals of [Empirical revision boundary](#empirical-revision-boundary) as diagnosis and not as verdict; [Anti-patterns](#anti-patterns), AP-16; [Closure](#closure), CL-24.
+- F16-R4, the executive configuration and its frames: [ACTIVATION, Configuration](ACTIVATION.md#configuration), Example, which names the executive configuration as one configuration for work in which a bounded change and delivery across tasks need separate attention and leaves its frames, prohibitions and explanation to this profile; [SPEC_METHOD, Bounded execution in this method](SPEC_METHOD.md#bounded-execution-in-this-method), where the configuration governs where it is selected; [PROFILES, Engagement baseline](PROFILES.md#engagement-baseline); [Canonical compression](#canonical-compression), where the configuration is selected where it fits and is not the method's default; [Engagement applicability](#engagement-applicability), which names the entering and the coordinating frame where it is selected; [No mutation while Executive](#no-mutation-while-executive), which holds wherever it is selected; [Derived Executive frame](#derived-executive-frame), [Derived Worker frame](#derived-worker-frame) and [Derived Reviewer frame](#derived-reviewer-frame), the declarations of the three frames; [Executive activates Worker](#executive-activates-worker), where a refused activation returns to the Executive with its cause and no Worker result; [Profile qualification](#profile-qualification), PQ-1, PQ-2 and PQ-10; [Closure](#closure), CL-3 and CL-4.
+- F16-R5, Executive authority and the prohibition on mutation: [Canonical compression](#canonical-compression), where the Executive applies only decision authority already granted and no frame acquires operation authority from its label; [The executive configuration](#the-executive-configuration), where the prohibition is in force wherever the configuration is selected and no operation grant lifts it; [Coverage application](#coverage-application), its closing paragraph, where visibility is not coverage and every mutation needs its existing owner's grant; [Actor binding and independence](#actor-binding-and-independence), its closing paragraph, where an Executive's inspection becomes no Reviewer result; [Profile qualification](#profile-qualification), PQ-4 and PQ-10; [Failure classification](#failure-classification), "the Executive rewrites semantics to close a local problem"; [Anti-patterns](#anti-patterns), AP-3; [Closure](#closure), CL-7 and CL-10.
+- F16-R6, the attention cycle and the drift locks: [Work result](#work-result), `re_entry_requested(basis)`, where the Executive revalidates the basis lock before any further activation; [Derived Executive frame](#derived-executive-frame), whose evaluation family asks whether a returned result is exact and current and whose invalidation row names the changes that reopen it; [Executive disposes and checkpoints](#executive-disposes-and-checkpoints), where every consumed result is verified against the current subject and basis before disposition; [Activation additions](#activation-additions), the Executive row; [Closure](#closure), CL-7.
+- F16-R7, the Product-chain basis: [Drift locks](#drift-locks), the Product-role lock; [Derived generic specialist frame set](#derived-generic-specialist-frame-set), the Product Composition family and its falsifier; [Executive disposes and checkpoints](#executive-disposes-and-checkpoints), where a repair creates a new candidate and affected results are invalidated before verification or a required recheck; [Profile qualification](#profile-qualification), PQ-9; [Failure classification](#failure-classification), "a Development Product's structure becomes the authored Product's meaning" and "an authorised mutable Source Project is treated as one immutable review subject throughout construction"; [Anti-patterns](#anti-patterns), AP-11.
+- F16-R8, the non-hierarchical configuration: [Canonical compression](#canonical-compression), where the three frames are overlapping evaluation contexts and neither a hierarchy nor an actor topology; [Derived generic specialist frame set](#derived-generic-specialist-frame-set), its closing paragraph, and [Refinement and conjunction](#refinement-and-conjunction), where refinement is a frame dependency and no hierarchy; [Coverage application](#coverage-application), which organises finite evaluations over specialist frames; [Actor binding and independence](#actor-binding-and-independence), where frames and actors are separate identities; [Anti-patterns](#anti-patterns), AP-2; [Closure](#closure), CL-3.
 - F16-R9, steel-thread delivery: no separate consumer applies. The sequence is the Executive's selected strategy under [ACTIVATION, The step](ACTIVATION.md#the-step) Strategy, as the section states; the generic sequencing heuristic is [SPEC_METHOD, Bounded execution in this method](SPEC_METHOD.md#bounded-execution-in-this-method)'s own rule and the testing frames it schedules are [ASSURANCE, Product testing frame set](ASSURANCE.md#product-testing-frame-set)'s; none of them applies this section, and [SPEC_METHOD, Bounded execution in this method](SPEC_METHOD.md#bounded-execution-in-this-method) names it only to defer to it.
-- F16-R10, the work result: [Executive evaluates the work result](#executive-evaluates-the-work-result), where no variant is accepted progress because work occurred, and [step 7](#executive-disposes-and-checkpoints), where `candidate_ready` is not acceptance; [Handoff projection](#handoff-projection), the activation-refusal and work-result projections; [Profile qualification](#profile-qualification), obligations 2 and 5; [Project-basis additions](#project-basis-additions), the work-result to core-result mapping; [Anti-patterns](#anti-patterns), items 5 to 7; [Closure](#closure), condition 4.
+- F16-R10, the work result: [Executive evaluates the work result](#executive-evaluates-the-work-result), where no variant is accepted progress because work occurred, and [step 7](#executive-disposes-and-checkpoints), where `candidate_ready` is not acceptance; [Handoff projection](#handoff-projection), the activation-refusal and work-result projections; [Profile qualification](#profile-qualification), PQ-2 and PQ-5; [Project-basis additions](#project-basis-additions), the work-result to core-result mapping; [Anti-patterns](#anti-patterns), AP-5, AP-6 and AP-7; [Closure](#closure), CL-4.
 - F16-R11, intended effects and their reconciliation: no separate consumer applies. The effect values are [ACTIVATION, Effects](ACTIVATION.md#effects)' and the reconciliation rule is [ACTIVATION, Work state and restart](ACTIVATION.md#work-state-and-restart)'s, which other members apply directly; this profile's effect field binds the coordinated branch's work result and is read only at §12 step 4, which the row names.
-- F16-R12, the Reviewer and independence: [Candidate does not require independent review](#candidate-does-not-require-independent-review), where self-review stays Worker evidence and the disposition does not relabel it; [Handoff projection](#handoff-projection), the Reviewer-activation and review-result projections, which carry no priority and no disposition; [Coverage application](#coverage-application), the independent-assessment row; [Missing-frame and re-entry application](#missing-frame-and-re-entry-application), the reading of question 3; [Profile qualification](#profile-qualification), obligations 7, 8 and 24; [Failure classification](#failure-classification), "the Reviewer implements the fix while keeping its verdict" and "the Reviewer assigns priority, blocks promotion, directs repair or activates another frame"; [Anti-patterns](#anti-patterns), items 8 to 10 and 31; [Closure](#closure), conditions 5 and 6.
-- F16-R13, the exact candidate: [Product-chain basis](#product-chain-basis), where a Reviewer evaluates an exact candidate checkpoint and a repair creates a new candidate; [Derived Worker frame](#derived-worker-frame), where `candidate_ready` binds the exact candidate and its transition evidence; [Derived Reviewer frame](#derived-reviewer-frame), its subject and invalidation rows; [Handoff projection](#handoff-projection), the Reviewer-activation projection; [Profile qualification](#profile-qualification), obligations 8 and 9; [Failure classification](#failure-classification), "review evaluates a moving tree or a rebuilt artifact"; [Closure](#closure), condition 6.
-- F16-R14, technical triage, severity, priority and boundary effect: [Attention cycle](#attention-cycle), where severity is evaluation evidence and priority, current-boundary effect, disposition and the next action are distinct Executive decisions; [Derived Executive frame](#derived-executive-frame), its result row and the sentence that priority and current-boundary effect are decision projections; [Handoff projection](#handoff-projection), the disposition-and-checkpoint projection; [Profile qualification](#profile-qualification), obligations 25 and 26; [Project-basis additions](#project-basis-additions), the scales, cutoff, hard stops and triage relation; [Failure classification](#failure-classification), "the Executive treats severity, priority, frame verdict and release blocking as one value"; [Anti-patterns](#anti-patterns), item 32; [Closure](#closure), condition 7.
-- F16-R15, specialist frames, the generic families and coverage: [Handoff projection](#handoff-projection), the specialist-activation and specialist-result projections; [Missing-frame and re-entry application](#missing-frame-and-re-entry-application), the reading of question 5; [Adopt this baseline](#adopt-this-baseline), where each of the twelve families has a declaration, an acquisition path or an authority-bound disposition; [Profile qualification](#profile-qualification), obligations 21 and 22; [Project-basis additions](#project-basis-additions), the twelve family declarations; [Anti-patterns](#anti-patterns), items 29 and 30; [Closure](#closure), conditions 8, 22 and 23.
-- F16-R16, handoff and return relations: [The executive configuration](#the-executive-configuration), Coordination, where the coordinator's view is the closed-result ledger with the projections of [Handoff projection](#handoff-projection); [Worker returns to Executive](#worker-returns-to-executive) and [step 6](#reviewer-returns-to-executive), where the Worker and the Reviewer return to the Executive and neither activates a frame or authorises continuation; [Profile qualification](#profile-qualification), obligations 5 and 7; [Failure classification](#failure-classification), "a child result directly starts repair, review, publication or continuation" and "several episodes or stores are flattened into one apparent path"; [Anti-patterns](#anti-patterns), items 4, 6 and 12; [Closure](#closure), condition 4.
-- F16-R17, missing-frame diagnosis and re-entry: [Work result](#work-result), `re_entry_requested(authority)`, where the Executive returns the question to the decision owner the value names; [Drift locks](#drift-locks), whose closing sentence has the Executive repair no failed lock by making its own frame larger; [Coverage application](#coverage-application), the missing-frame and topology-change row; [Profile qualification](#profile-qualification), obligation 11; [Closure](#closure), condition 9.
-- F16-R18, adoption and project-defined configuration: [CONFORMANCE, Cases for method discriminators](CONFORMANCE.md#cases-for-method-discriminators), case CD-01, and [CONFORMANCE, Discriminator coverage](CONFORMANCE.md#discriminator-coverage), discriminator J32, where a configuration with other names or no central Executive is evaluated against its task; [Canonical compression](#canonical-compression), its closing paragraph, where adoption is the Product authority's act and a local axioms file carrying the decision becomes no constitutional owner; [Status and authority boundary](#status-and-authority-boundary), where inclusion in a cut makes the profile available and adoption requires a separately accepted Product-owned basis; [The executive configuration](#the-executive-configuration), where existing authority selects it or another configuration under §16; [Profile qualification](#profile-qualification), obligations 1 and 20; [Anti-patterns](#anti-patterns), items 13 and 15; [Closure](#closure), conditions 1, 2 and 11 and its closing paragraph.
+- F16-R12, the Reviewer and independence: [Candidate does not require independent review](#candidate-does-not-require-independent-review), where self-review stays Worker evidence and the disposition does not relabel it; [Handoff projection](#handoff-projection), the Reviewer-activation and review-result projections, which carry no priority and no disposition; [Coverage application](#coverage-application), the independent-assessment row; [Missing-frame and re-entry application](#missing-frame-and-re-entry-application), the reading of question 3; [Profile qualification](#profile-qualification), PQ-7, PQ-8 and PQ-24; [Failure classification](#failure-classification), "the Reviewer implements the fix while keeping its verdict" and "the Reviewer assigns priority, blocks promotion, directs repair or activates another frame"; [Anti-patterns](#anti-patterns), AP-8, AP-9, AP-10 and AP-31; [Closure](#closure), CL-5 and CL-6.
+- F16-R13, the exact candidate: [Product-chain basis](#product-chain-basis), where a Reviewer evaluates an exact candidate checkpoint and a repair creates a new candidate; [Derived Worker frame](#derived-worker-frame), where `candidate_ready` binds the exact candidate and its transition evidence; [Derived Reviewer frame](#derived-reviewer-frame), its subject and invalidation rows; [Handoff projection](#handoff-projection), the Reviewer-activation projection; [Profile qualification](#profile-qualification), PQ-8 and PQ-9; [Failure classification](#failure-classification), "review evaluates a moving tree or a rebuilt artifact"; [Closure](#closure), CL-6.
+- F16-R14, technical triage, severity, priority and boundary effect: [Attention cycle](#attention-cycle), where severity is evaluation evidence and priority, current-boundary effect, disposition and the next action are distinct Executive decisions; [Derived Executive frame](#derived-executive-frame), its result row and the sentence that priority and current-boundary effect are decision projections; [Handoff projection](#handoff-projection), the disposition-and-checkpoint projection; [Profile qualification](#profile-qualification), PQ-25 and PQ-26; [Project-basis additions](#project-basis-additions), the scales, cutoff, hard stops and triage relation; [Failure classification](#failure-classification), "the Executive treats severity, priority, frame verdict and release blocking as one value"; [Anti-patterns](#anti-patterns), AP-32; [Closure](#closure), CL-7.
+- F16-R15, specialist frames, the generic families and coverage: [Handoff projection](#handoff-projection), the specialist-activation and specialist-result projections; [Missing-frame and re-entry application](#missing-frame-and-re-entry-application), the reading of question 5; [Adopt this baseline](#adopt-this-baseline), where each of the twelve families has a declaration, an acquisition path or an authority-bound disposition; [Profile qualification](#profile-qualification), PQ-21 and PQ-22; [Project-basis additions](#project-basis-additions), the twelve family declarations; [Anti-patterns](#anti-patterns), AP-29 and AP-30; [Closure](#closure), CL-8, CL-22 and CL-23.
+- F16-R16, handoff and return relations: [The executive configuration](#the-executive-configuration), Coordination, where the coordinator's view is the closed-result ledger with the projections of [Handoff projection](#handoff-projection); [Worker returns to Executive](#worker-returns-to-executive) and [step 6](#reviewer-returns-to-executive), where the Worker and the Reviewer return to the Executive and neither activates a frame or authorises continuation; [Profile qualification](#profile-qualification), PQ-5 and PQ-7; [Failure classification](#failure-classification), "a child result directly starts repair, review, publication or continuation" and "several episodes or stores are flattened into one apparent path"; [Anti-patterns](#anti-patterns), AP-4, AP-6 and AP-12; [Closure](#closure), CL-4.
+- F16-R17, missing-frame diagnosis and re-entry: [Work result](#work-result), `re_entry_requested(authority)`, where the Executive returns the question to the decision owner the value names; [Drift locks](#drift-locks), whose closing sentence has the Executive repair no failed lock by making its own frame larger; [Coverage application](#coverage-application), the missing-frame and topology-change row; [Profile qualification](#profile-qualification), PQ-11; [Closure](#closure), CL-9.
+- F16-R18, adoption and project-defined configuration: [CONFORMANCE, Cases for method discriminators](CONFORMANCE.md#cases-for-method-discriminators), case CD-01, and [CONFORMANCE, Discriminator coverage](CONFORMANCE.md#discriminator-coverage), discriminator J32, where a configuration with other names or no central Executive is evaluated against its task; [Canonical compression](#canonical-compression), its closing paragraph, where adoption is the Product authority's act and a local axioms file carrying the decision becomes no constitutional owner; [Status and authority boundary](#status-and-authority-boundary), where inclusion in a cut makes the profile available and adoption requires a separately accepted Product-owned basis; [The executive configuration](#the-executive-configuration), where existing authority selects it or another configuration under §16; [Profile qualification](#profile-qualification), PQ-1 and PQ-20; [Anti-patterns](#anti-patterns), AP-13 and AP-15; [Closure](#closure), CL-1, CL-2 and CL-11 and its closing paragraph.
 - F16-R19, qualification and closure: [Status and authority boundary](#status-and-authority-boundary), which reads every requirement of this profile as an exact application of an owning relation or a condition for claiming adoption; [Engagement applicability](#engagement-applicability), where a sufficient direct outcome records its satisfied conditions in its carrier; [Project-basis additions](#project-basis-additions), the profile-specific qualification evidence and residuals. No section of another member applies them: frame and method qualification is [EVALUATION, Qualification of frames and of the method](EVALUATION.md#qualification-of-frames-and-of-the-method)'s and the closure condition is [TICKETS, Authority, judgment, closure and state](TICKETS.md#authority-judgment-closure-and-state)'s, each applied here and applying nothing of this profile.
 
 Each consumer applies the rule and decides nothing the owning section does
@@ -1690,79 +1690,79 @@ without claiming one as the other (P6, P1; [EVALUATION, Separation](EVALUATION.m
 
 A representative profile trial establishes at least that (P6, P5):
 
-1. existing project authority selects and projects the frame
-   configuration;
-2. a known incapable or unauthorised actor produces an activation refusal
-   and no Worker result;
-3. a fresh capable Worker reconstructs its intake without hidden
-   conversation history;
-4. every effectful Worker activation carries its exact inherited operation
-   grant, subject and write territory; an in-territory mutation succeeds
-   only under that grant and an out-of-territory mutation refuses, without
-   granting operation authority to another frame;
-5. every work-result value is selected by its cause, maps to exactly one
-   core value as [ACTIVATION, Step results and disposition](ACTIVATION.md#step-results-and-disposition) states, and returns to its declared
-   consumer, the Executive in the coordinated branch;
-6. a sufficient direct local case starts and finishes as Writer in its
-   existing carrier without Executive appointment or independent review,
-   and a coordinated `candidate_ready` also reaches disposition without a
-   Reviewer activation when independent review is not required;
-7. a review-required `candidate_ready` causes the Executive, not the Worker,
-   to activate the Reviewer;
-8. the Reviewer reacquires the exact subject and the live production and
-   assurance surfaces material to its claim;
-9. a changed candidate or basis preserves the historical review result
-   while withdrawing affected reliance until applicability is established
-   under [ACTIVATION, Closed result and reuse](ACTIVATION.md#closed-result-and-reuse);
-10. Worker self-review, Reviewer evaluation, Executive decision authority
-    and the disposition stay distinguishable;
-11. missing-frame pressure triggers bounded diagnosis or lawful re-entry;
-12. a supported-surface user scenario binds one exact user, one deployed,
-    installed or otherwise runnable Product form, its configuration, the
-    ordinary path and the Product outcome, without hidden capability or a
-    test-only entry;
-13. the corresponding end-to-end frame observes the authoritative runnable
-    causal path and falsifies an equal output obtained through a forbidden
-    path;
-14. integration trials vary the material participant interaction
-    dimensions and keep omitted higher-order combinations as residuals;
-15. every coded module has a module-derived unit lane, and unit trials use
-    evidence size and strategy proportional to the internal combinatorial
-    complexity of the module-owned law while staying unable to establish an
-    integration, runnable-Product, user or Product claim;
-16. disabling the selected path or forcing a rival path produces the
-    declared failure or refusal without undetectably mutating the assurance
-    subject;
-17. aggregate green status cannot hide a missing, conflicted, stale-subject
-    or wrong-path testing-frame result;
-18. owner-issued runtime truth is acquired through the exact owner surface
-    and evaluated with a separately derived oracle, while generic assurance
-    mechanics stay authority-neutral;
-19. a counterexample returns a causally minimal supported frontier
-    represented as one unique locus, a jointly established incomparable
-    set, unresolved alternative frontiers, or `indeterminate`;
-20. a project-defined configuration can replace the profile without
-    changing the selected method law or inventing another authority layer;
-21. every generic family is instantiated where material, evidenced as
-    non-material by capable authority, or kept as an explicit residual,
-    never omitted because an artifact or component is absent;
-22. a representative multi-frame claim refuses, or returns
-    non-satisfaction, when an identity, coordinate, value or evidence,
-    lifecycle, authority or provenance seam is missing, stale, foreign or
-    non-commuting;
-23. the generic set can be instantiated without importing a
-    consumer-specific architecture, runtime object or renamed local
-    topology into the baseline;
-24. the Reviewer returns evidence-bound severity and technical implications
-    while staying unable to assign priority, block promotion, direct repair
-    or activate another frame;
-25. the Executive consumes the exact technical triage with the complete
-    Product view and the current MVP or release mandate, keeps severity,
-    priority, frame result and promotion-boundary effect distinct, and
-    selects only an authorised disposition and action; and
-26. a finding outside the exact claim boundary stays repricing input rather
-    than creating a release block or another review round by its severity
-    label.
+- PQ-1: existing project authority selects and projects the frame
+  configuration;
+- PQ-2: a known incapable or unauthorised actor produces an activation refusal
+  and no Worker result;
+- PQ-3: a fresh capable Worker reconstructs its intake without hidden
+  conversation history;
+- PQ-4: every effectful Worker activation carries its exact inherited operation
+  grant, subject and write territory; an in-territory mutation succeeds
+  only under that grant and an out-of-territory mutation refuses, without
+  granting operation authority to another frame;
+- PQ-5: every work-result value is selected by its cause, maps to exactly one
+  core value as [ACTIVATION, Step results and disposition](ACTIVATION.md#step-results-and-disposition) states, and returns to its declared
+  consumer, the Executive in the coordinated branch;
+- PQ-6: a sufficient direct local case starts and finishes as Writer in its
+  existing carrier without Executive appointment or independent review,
+  and a coordinated `candidate_ready` also reaches disposition without a
+  Reviewer activation when independent review is not required;
+- PQ-7: a review-required `candidate_ready` causes the Executive, not the Worker,
+  to activate the Reviewer;
+- PQ-8: the Reviewer reacquires the exact subject and the live production and
+  assurance surfaces material to its claim;
+- PQ-9: a changed candidate or basis preserves the historical review result
+  while withdrawing affected reliance until applicability is established
+  under [ACTIVATION, Closed result and reuse](ACTIVATION.md#closed-result-and-reuse);
+- PQ-10: Worker self-review, Reviewer evaluation, Executive decision authority
+   and the disposition stay distinguishable;
+- PQ-11: missing-frame pressure triggers bounded diagnosis or lawful re-entry;
+- PQ-12: a supported-surface user scenario binds one exact user, one deployed,
+   installed or otherwise runnable Product form, its configuration, the
+   ordinary path and the Product outcome, without hidden capability or a
+   test-only entry;
+- PQ-13: the corresponding end-to-end frame observes the authoritative runnable
+   causal path and falsifies an equal output obtained through a forbidden
+   path;
+- PQ-14: integration trials vary the material participant interaction
+   dimensions and keep omitted higher-order combinations as residuals;
+- PQ-15: every coded module has a module-derived unit lane, and unit trials use
+   evidence size and strategy proportional to the internal combinatorial
+   complexity of the module-owned law while staying unable to establish an
+   integration, runnable-Product, user or Product claim;
+- PQ-16: disabling the selected path or forcing a rival path produces the
+   declared failure or refusal without undetectably mutating the assurance
+   subject;
+- PQ-17: aggregate green status cannot hide a missing, conflicted, stale-subject
+   or wrong-path testing-frame result;
+- PQ-18: owner-issued runtime truth is acquired through the exact owner surface
+   and evaluated with a separately derived oracle, while generic assurance
+   mechanics stay authority-neutral;
+- PQ-19: a counterexample returns a causally minimal supported frontier
+   represented as one unique locus, a jointly established incomparable
+   set, unresolved alternative frontiers, or `indeterminate`;
+- PQ-20: a project-defined configuration can replace the profile without
+   changing the selected method law or inventing another authority layer;
+- PQ-21: every generic family is instantiated where material, evidenced as
+   non-material by capable authority, or kept as an explicit residual,
+   never omitted because an artifact or component is absent;
+- PQ-22: a representative multi-frame claim refuses, or returns
+   non-satisfaction, when an identity, coordinate, value or evidence,
+   lifecycle, authority or provenance seam is missing, stale, foreign or
+   non-commuting;
+- PQ-23: the generic set can be instantiated without importing a
+   consumer-specific architecture, runtime object or renamed local
+   topology into the baseline;
+- PQ-24: the Reviewer returns evidence-bound severity and technical implications
+   while staying unable to assign priority, block promotion, direct repair
+   or activate another frame;
+- PQ-25: the Executive consumes the exact technical triage with the complete
+   Product view and the current MVP or release mandate, keeps severity,
+   priority, frame result and promotion-boundary effect distinct, and
+   selects only an authorised disposition and action; and
+- PQ-26: a finding outside the exact claim boundary stays repricing input rather
+   than creating a release block or another review round by its severity
+   label.
 
 The claim is limited to the frame revisions, actor envelopes, result
 branches and evidence populations actually evaluated (P6; [EVALUATION, Claims](EVALUATION.md#claims)).
@@ -1859,76 +1859,76 @@ The table routes evaluation; it does not predetermine a verdict (P5, P2; [REFERE
 
 The profile is misapplied when (P6, P2):
 
-1. Executive, Worker or Reviewer is treated as a persona without a declared
-   evaluation and authority relation;
-2. the frames are treated as an organisational hierarchy;
-3. the Executive is made a universal context, semantic interpreter or
-   implementation controller;
-4. the Worker sends a candidate directly into an implied Reviewer
-   activation;
-5. an activation refusal is relabelled as a Worker result, or a work-result
-   variant is selected without its required core result;
-6. refused, incomplete or re-entry work results have no route to the
-   Executive;
-7. the Worker accepts its own result, infers continuation, or treats its
-   role label or broad workspace access as mutation authority;
-8. the Reviewer relies on the Worker's narrative instead of acquiring the
-   material live subject;
-9. the Reviewer trusts tests without reviewing their semantics where they
-   can change the proof;
-10. the Reviewer authors adopted repair content or directs a particular
-    repair while keeping independent-review status for that contribution;
-    reporting a defect or already-required behaviour is distinguished from
-    repair authorship by [EVALUATION, Independent assessment](EVALUATION.md#independent-assessment);
-11. a changed candidate or basis inherits reliance on a prior verdict
-    without the applicability relation required by
-    [ACTIVATION, Closed result and reuse](ACTIVATION.md#closed-result-and-reuse);
-12. results from different coordinates are flattened into one relation;
-13. a local axioms file is treated as authority without an owning Goals,
-    Product, requirement or design decision;
-14. this profile restates the execution relation ([ACTIVATION, The step](ACTIVATION.md#the-step) and [ACTIVATION, Step results and disposition](ACTIVATION.md#step-results-and-disposition)),
-    independent assessment ([EVALUATION, Independent assessment](EVALUATION.md#independent-assessment)) or the assurance-boundary law
-    ([EVALUATION, Claims](EVALUATION.md#claims) and [EVALUATION, Qualification of frames and of the method](EVALUATION.md#qualification-of-frames-and-of-the-method)) as peer constitutional law;
-15. a project-defined configuration silently changes selected method law;
-16. consumer-specific realisation machinery, or a renamed architectural
-    equivalent, is presented as a universal requirement;
-17. test labels or runner choice stand in for declaring the exact testing
-    frame, subject, claim, population, oracle, path and falsification
-    condition;
-18. unit-test, assertion, snapshot, line, branch or function count is used
-    as a Product-confidence or closure measure;
-19. implementation-shaped unit tests are treated as independent design,
-    architecture, integration, installed or user-outcome assurance;
-20. interface, persistence, orchestration, authority, configuration or user
-    complexity is mocked away and then counted as unit coverage;
-21. helper-level tests become the canonical proof surface for a
-    module-owned algebra or for a broader Product composition;
-22. an expected output is accepted without proving the required
-    authoritative path, or while a material rival path stays reachable;
-23. one sunny end-to-end path stands in for a declared combinatorial
-    population, an interaction-strength justification, failure coverage and
-    a residual set;
-24. UAT gains capabilities, information, setup paths or interfaces
-    unavailable to the declared user;
-25. a harness, fixture, proof script or expected-value builder
-    reconstructs owner-issued runtime meaning and treats the reconstruction
-    as the assurance subject;
-26. a downstream symptom is assigned to one owner when the evidence
-    establishes a joint causal frontier, unresolved alternatives or no
-    bounded frontier, or localisation is used to authorise a wider repair;
-27. a mutation, sabotage, fixture or proof capture changes the exact
-    assurance subject without isolation, restoration and revalidation;
-28. aggregate green status hides a missing or conflicting user-acceptance,
-    end-to-end, integration, unit or negative-path result;
-29. a generic family is treated as a required component, actor, service,
-    file, runtime type, stage or new semantic owner;
-30. a material generic family is omitted because no artifact shares its
-    name, or several families are flattened into one broad frame without
-    preserving their distinct evaluation and result relations;
-31. the Reviewer assigns priority, decides promotion blocking, directs
-    repair or starts another activation; or
-32. the Executive collapses severity, priority, frame result,
-    promotion-boundary effect and disposition into one status value.
+- AP-1: Executive, Worker or Reviewer is treated as a persona without a declared
+  evaluation and authority relation;
+- AP-2: the frames are treated as an organisational hierarchy;
+- AP-3: the Executive is made a universal context, semantic interpreter or
+  implementation controller;
+- AP-4: the Worker sends a candidate directly into an implied Reviewer
+  activation;
+- AP-5: an activation refusal is relabelled as a Worker result, or a work-result
+  variant is selected without its required core result;
+- AP-6: refused, incomplete or re-entry work results have no route to the
+  Executive;
+- AP-7: the Worker accepts its own result, infers continuation, or treats its
+  role label or broad workspace access as mutation authority;
+- AP-8: the Reviewer relies on the Worker's narrative instead of acquiring the
+  material live subject;
+- AP-9: the Reviewer trusts tests without reviewing their semantics where they
+  can change the proof;
+- AP-10: the Reviewer authors adopted repair content or directs a particular
+   repair while keeping independent-review status for that contribution;
+   reporting a defect or already-required behaviour is distinguished from
+   repair authorship by [EVALUATION, Independent assessment](EVALUATION.md#independent-assessment);
+- AP-11: a changed candidate or basis inherits reliance on a prior verdict
+   without the applicability relation required by
+   [ACTIVATION, Closed result and reuse](ACTIVATION.md#closed-result-and-reuse);
+- AP-12: results from different coordinates are flattened into one relation;
+- AP-13: a local axioms file is treated as authority without an owning Goals,
+   Product, requirement or design decision;
+- AP-14: this profile restates the execution relation ([ACTIVATION, The step](ACTIVATION.md#the-step) and [ACTIVATION, Step results and disposition](ACTIVATION.md#step-results-and-disposition)),
+   independent assessment ([EVALUATION, Independent assessment](EVALUATION.md#independent-assessment)) or the assurance-boundary law
+   ([EVALUATION, Claims](EVALUATION.md#claims) and [EVALUATION, Qualification of frames and of the method](EVALUATION.md#qualification-of-frames-and-of-the-method)) as peer constitutional law;
+- AP-15: a project-defined configuration silently changes selected method law;
+- AP-16: consumer-specific realisation machinery, or a renamed architectural
+   equivalent, is presented as a universal requirement;
+- AP-17: test labels or runner choice stand in for declaring the exact testing
+   frame, subject, claim, population, oracle, path and falsification
+   condition;
+- AP-18: unit-test, assertion, snapshot, line, branch or function count is used
+   as a Product-confidence or closure measure;
+- AP-19: implementation-shaped unit tests are treated as independent design,
+   architecture, integration, installed or user-outcome assurance;
+- AP-20: interface, persistence, orchestration, authority, configuration or user
+   complexity is mocked away and then counted as unit coverage;
+- AP-21: helper-level tests become the canonical proof surface for a
+   module-owned algebra or for a broader Product composition;
+- AP-22: an expected output is accepted without proving the required
+   authoritative path, or while a material rival path stays reachable;
+- AP-23: one sunny end-to-end path stands in for a declared combinatorial
+   population, an interaction-strength justification, failure coverage and
+   a residual set;
+- AP-24: UAT gains capabilities, information, setup paths or interfaces
+   unavailable to the declared user;
+- AP-25: a harness, fixture, proof script or expected-value builder
+   reconstructs owner-issued runtime meaning and treats the reconstruction
+   as the assurance subject;
+- AP-26: a downstream symptom is assigned to one owner when the evidence
+   establishes a joint causal frontier, unresolved alternatives or no
+   bounded frontier, or localisation is used to authorise a wider repair;
+- AP-27: a mutation, sabotage, fixture or proof capture changes the exact
+   assurance subject without isolation, restoration and revalidation;
+- AP-28: aggregate green status hides a missing or conflicting user-acceptance,
+   end-to-end, integration, unit or negative-path result;
+- AP-29: a generic family is treated as a required component, actor, service,
+   file, runtime type, stage or new semantic owner;
+- AP-30: a material generic family is omitted because no artifact shares its
+   name, or several families are flattened into one broad frame without
+   preserving their distinct evaluation and result relations;
+- AP-31: the Reviewer assigns priority, decides promotion blocking, directs
+   repair or starts another activation; or
+- AP-32: the Executive collapses severity, priority, frame result,
+   promotion-boundary effect and disposition into one status value.
 
 ## Closure
 
@@ -1947,74 +1947,74 @@ occurrence is not the closing event (P5, P6).
 
 A project has applied this baseline to one outcome when (P6, P2):
 
-1. existing project authority admits and projects the exact frame basis;
-2. the complete selected method, REFERENCE_FRAME included, stays the
-   governing source;
-3. Executive, Worker and Reviewer are available finite evaluation frames,
-   activated only where applicable, not a hierarchy or actor identities;
-4. activation refusal stays distinct from Worker results, and every Worker
-   result is one work-result value selected by its cause, maps to exactly
-   one core value as [ACTIVATION, Step results and disposition](ACTIVATION.md#step-results-and-disposition) states, and returns to its declared
-   consumer, first to the Executive in the coordinated branch;
-5. existing work authority decides whether an exact candidate requires
-   independent review; the coordinated Executive activates the Reviewer
-   where required, and the sufficient direct branch adds no such
-   activation;
-6. required Reviewer assessment binds the exact subject, evidence
-   population, verdict, evidence-bound technical triage and independence
-   conditions;
-7. an activated Executive consumes closed results and technical triage
-   against the complete Product view and the current MVP or release
-   mandate, keeps severity, priority, frame result and boundary effect
-   distinct, and applies only the existing disposition and continuation
-   relation;
-8. specialist frames and result relations cover every known material
-   evaluation and interaction or keep an explicit residual;
-9. frame, basis, capability, evidence and topology change can invalidate
-   and rechart the configuration;
-10. every material operation carries its existing owner's exact grant;
-11. no new execution authority, local constitutional layer, actor topology,
-    runtime or universal completeness claim is inferred from the profile;
-12. every material Product testing claim is assigned to an exact
-    user-acceptance, end-to-end, integration, unit or explicitly declared
-    alternative frame rather than inferred from a suite label;
-13. a user-outcome claim binds the declared user capability, the exact
-    Product subject, the supported ordinary surface, the environment and
-    the observable outcome;
-14. an end-to-end claim binds the exact deployed, installed or otherwise
-    runnable Product form and records the required authoritative causal
-    path, rather than accepting equal output through an unknown or
-    forbidden path;
-15. material interface and Product factors have a declared combinatorial
-    population, adequate interaction strength, an exercised scenario matrix
-    and explicit residual combinations;
-16. unit evidence proves module-owned laws, public module contracts
-    included, with volume and strategy proportional to useful
-    discrimination of the module-bounded population rather than to
-    implementation size;
-17. required paths have positive runnable-Product witnesses; the
-    production closure excludes obsolete, rival, fallback and bypass paths;
-    the assurance/source closure cannot falsely supply evidence or
-    reintroduce a removed production path; and declared isolated test-only
-    seams stay outside ordinary-path claims;
-18. source or code coverage, test count and aggregate green status do not
-    stand in for Product, installed, path, composition or user-frame proof;
-19. test fixtures, mutations, sabotage, proof capture and assurance tooling
-    preserve or revalidate the exact subject they claim to evaluate;
-20. owner-issued Product and runtime truth is acquired through the exact
-    owner surface and evaluated by a separately derived oracle, without a
-    rival assurance-owned semantic interpreter;
-21. counterexamples return a causally minimal supported frontier
-    represented as one unique locus, a jointly established incomparable
-    set, unresolved alternative frontiers, or `indeterminate`;
-22. every one of the twelve families material to the outcome has an exact
-    declaration or acquisition path, and every non-material or uncovered
-    family has an authority-bound disposition;
-23. every material cross-frame seam preserves or lawfully translates
-    identity, coordinate and basis, carried value or evidence, lifecycle
-    scope, authority and provenance; and
-24. no consumer-specific architecture, renamed local topology, runtime
-    object or component roster is inferred from the generic set.
+- CL-1: existing project authority admits and projects the exact frame basis;
+- CL-2: the complete selected method, REFERENCE_FRAME included, stays the
+  governing source;
+- CL-3: Executive, Worker and Reviewer are available finite evaluation frames,
+  activated only where applicable, not a hierarchy or actor identities;
+- CL-4: activation refusal stays distinct from Worker results, and every Worker
+  result is one work-result value selected by its cause, maps to exactly
+  one core value as [ACTIVATION, Step results and disposition](ACTIVATION.md#step-results-and-disposition) states, and returns to its declared
+  consumer, first to the Executive in the coordinated branch;
+- CL-5: existing work authority decides whether an exact candidate requires
+  independent review; the coordinated Executive activates the Reviewer
+  where required, and the sufficient direct branch adds no such
+  activation;
+- CL-6: required Reviewer assessment binds the exact subject, evidence
+  population, verdict, evidence-bound technical triage and independence
+  conditions;
+- CL-7: an activated Executive consumes closed results and technical triage
+  against the complete Product view and the current MVP or release
+  mandate, keeps severity, priority, frame result and boundary effect
+  distinct, and applies only the existing disposition and continuation
+  relation;
+- CL-8: specialist frames and result relations cover every known material
+  evaluation and interaction or keep an explicit residual;
+- CL-9: frame, basis, capability, evidence and topology change can invalidate
+  and rechart the configuration;
+- CL-10: every material operation carries its existing owner's exact grant;
+- CL-11: no new execution authority, local constitutional layer, actor topology,
+   runtime or universal completeness claim is inferred from the profile;
+- CL-12: every material Product testing claim is assigned to an exact
+   user-acceptance, end-to-end, integration, unit or explicitly declared
+   alternative frame rather than inferred from a suite label;
+- CL-13: a user-outcome claim binds the declared user capability, the exact
+   Product subject, the supported ordinary surface, the environment and
+   the observable outcome;
+- CL-14: an end-to-end claim binds the exact deployed, installed or otherwise
+   runnable Product form and records the required authoritative causal
+   path, rather than accepting equal output through an unknown or
+   forbidden path;
+- CL-15: material interface and Product factors have a declared combinatorial
+   population, adequate interaction strength, an exercised scenario matrix
+   and explicit residual combinations;
+- CL-16: unit evidence proves module-owned laws, public module contracts
+   included, with volume and strategy proportional to useful
+   discrimination of the module-bounded population rather than to
+   implementation size;
+- CL-17: required paths have positive runnable-Product witnesses; the
+   production closure excludes obsolete, rival, fallback and bypass paths;
+   the assurance/source closure cannot falsely supply evidence or
+   reintroduce a removed production path; and declared isolated test-only
+   seams stay outside ordinary-path claims;
+- CL-18: source or code coverage, test count and aggregate green status do not
+   stand in for Product, installed, path, composition or user-frame proof;
+- CL-19: test fixtures, mutations, sabotage, proof capture and assurance tooling
+   preserve or revalidate the exact subject they claim to evaluate;
+- CL-20: owner-issued Product and runtime truth is acquired through the exact
+   owner surface and evaluated by a separately derived oracle, without a
+   rival assurance-owned semantic interpreter;
+- CL-21: counterexamples return a causally minimal supported frontier
+   represented as one unique locus, a jointly established incomparable
+   set, unresolved alternative frontiers, or `indeterminate`;
+- CL-22: every one of the twelve families material to the outcome has an exact
+   declaration or acquisition path, and every non-material or uncovered
+   family has an authority-bound disposition;
+- CL-23: every material cross-frame seam preserves or lawfully translates
+   identity, coordinate and basis, carried value or evidence, lifecycle
+   scope, authority and provenance; and
+- CL-24: no consumer-specific architecture, renamed local topology, runtime
+   object or component roster is inferred from the generic set.
 
 A project-defined frame configuration closes against REFERENCE_FRAME, the
 selected complete method cut and its cited existing project authorities. It

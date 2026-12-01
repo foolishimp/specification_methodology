@@ -94,15 +94,15 @@ Consumers of these rows, where an actor enters them ([FOUNDATIONS, Commitments](
 Foundation to law, Consumers), one list per row, each consumer linked to
 its own locus:
 
-- F19-R1, the imported calculus boundary and the closed populations: [Closed constraint, judgment, residual and stop kinds](#closed-constraint-judgment-residual-and-stop-kinds), where a defect against any of the five closed populations refuses as a falsified structural constraint and a basis mismatch at model validation or structural admission carries `refuse_invalid_basis`; [Exclusions](#exclusions), under which the profile is no change to pure `a_c`; [Conformance obligations](#conformance-obligations), items 1, 2, 9 and 21.
-- F19-R2, occurrence identity, correction without erasure and immutable iteration history: [Closed relation families](#closed-relation-families), whose `application_of` target equals the exact application seed and whose `corrects_event` does not erase its target; [Closed constraint, judgment, residual and stop kinds](#closed-constraint-judgment-residual-and-stop-kinds), constraint `occurrence_seed_complete` and judgment `occurrence_admission`, where a missing seed retains `hold`; [Conformance obligations](#conformance-obligations), items 3, 14 and 15, and item 18 for correction selection.
-- F19-R3, mutable reality conservation: [Scope](#scope), whose closing paragraph defines no state store or rollback mechanism; [Conformance obligations](#conformance-obligations), item 13; otherwise no separate consumer applies, because whether snapshot or rollback exists is a separately authorised application of the adopting Product, as the choice column states.
-- F19-R4, the effect relation and its grant: [Closed relation families](#closed-relation-families), whose `invokes_effect` requires an exact operation grant and whose `authorized_by` checks the grant against operation kind, target and territory; [Closed constraint, judgment, residual and stop kinds](#closed-constraint-judgment-residual-and-stop-kinds), constraints `pre_effect_current` and `operation_grant_contains_effect` and judgment `effect_readiness`, whose `unauthorized` or `stale` value never dispatches an effect; [Conformance obligations](#conformance-obligations), items 10, 11 and 16.
-- F19-R5, candidate, judgment, event and relation separation, and precedence: [Closed constraint, judgment, residual and stop kinds](#closed-constraint-judgment-residual-and-stop-kinds), judgments `claim_admission`, `event_admission` and `semantic_cut_admission` with constraint `relation_claim_admissible`, and the refusal cause of a cross-basis required edge; [Exclusions](#exclusions), under which the profile is no admission, evaluation or decision authority; [Conformance obligations](#conformance-obligations), items 4, 5 and 6.
-- F19-R6, causality, typed lineage and seed acyclicity: [Closed relation families](#closed-relation-families), whose `identity_depends_on`, `causally_precedes_occurrence` and `causally_precedes_event` are acyclic and carry only admitted material cause; [Closed constraint, judgment, residual and stop kinds](#closed-constraint-judgment-residual-and-stop-kinds), constraints `identity_dependency_acyclic`, `occurrence_causation_acyclic` and `event_causation_acyclic` and residual `unresolved_cause`; [Exclusions](#exclusions), under which the profile claims no acyclicity for every typed lineage graph; [Conformance obligations](#conformance-obligations), items 3, 7, 8 and 19.
-- F19-R7, event frontier, projection, atomic semantic admission and scope conservation: [Closed relation families](#closed-relation-families), whose `event_for` is permitted only by the event's declared scope law, whose `frontier_contains` is complete membership under one exact frontier basis and whose `projects_frontier` binds exactly one unchanged frontier; [Closed constraint, judgment, residual and stop kinds](#closed-constraint-judgment-residual-and-stop-kinds), constraints `semantic_cut_complete`, `event_scope_compatible` and `frontier_complete`, judgment `frontier_projection` and residuals `unresolved_scope`, `competing_lineage` and `stale_frontier`; [Exclusions](#exclusions), under which the profile is no event store or projection implementation and no guarantee that every framework event belongs to an occurrence; [Conformance obligations](#conformance-obligations), items 9, 17 and 18.
-- F19-R8, the closed kinds and the effect dispositions in the core: [Conformance obligations](#conformance-obligations), item 12; otherwise no separate consumer applies. The mapped values are returned by the judgments, stops and dispositions that this row's sections close, and the core they map to is [FOUNDATIONS, Results](FOUNDATIONS.md#results), which owns it and applies no rule of this row.
-- F19-R9, authority and adoption: [Conformance obligations](#conformance-obligations), item 20, and its closing paragraph, under which a representative example or checker becomes no occurrence engine or semantic authority; [Exclusions](#exclusions), under which the profile is no mandatory profile and no mutation, admission, evaluation or decision authority. No section of another member applies a rule of this profile; an adopting Product does, under the declarations this section lists, and its adoption is Product authority's under [PRODUCT_DEFINITION, Collective reference-frame basis](PRODUCT_DEFINITION.md#collective-reference-frame-basis), as the choice column states, which names every available profile and applies no rule of this section.
+- F19-R1, the imported calculus boundary and the closed populations: [Closed constraint, judgment, residual and stop kinds](#closed-constraint-judgment-residual-and-stop-kinds), where a defect against any of the five closed populations refuses as a falsified structural constraint and a basis mismatch at model validation or structural admission carries `refuse_invalid_basis`; [Exclusions](#exclusions), under which the profile is no change to pure `a_c`; [Conformance obligations](#conformance-obligations), CO-1, CO-2, CO-9 and CO-21.
+- F19-R2, occurrence identity, correction without erasure and immutable iteration history: [Closed relation families](#closed-relation-families), whose `application_of` target equals the exact application seed and whose `corrects_event` does not erase its target; [Closed constraint, judgment, residual and stop kinds](#closed-constraint-judgment-residual-and-stop-kinds), constraint `occurrence_seed_complete` and judgment `occurrence_admission`, where a missing seed retains `hold`; [Conformance obligations](#conformance-obligations), CO-3, CO-14 and CO-15, and item 18 for correction selection.
+- F19-R3, mutable reality conservation: [Scope](#scope), whose closing paragraph defines no state store or rollback mechanism; [Conformance obligations](#conformance-obligations), CO-13; otherwise no separate consumer applies, because whether snapshot or rollback exists is a separately authorised application of the adopting Product, as the choice column states.
+- F19-R4, the effect relation and its grant: [Closed relation families](#closed-relation-families), whose `invokes_effect` requires an exact operation grant and whose `authorized_by` checks the grant against operation kind, target and territory; [Closed constraint, judgment, residual and stop kinds](#closed-constraint-judgment-residual-and-stop-kinds), constraints `pre_effect_current` and `operation_grant_contains_effect` and judgment `effect_readiness`, whose `unauthorized` or `stale` value never dispatches an effect; [Conformance obligations](#conformance-obligations), CO-10, CO-11 and CO-16.
+- F19-R5, candidate, judgment, event and relation separation, and precedence: [Closed constraint, judgment, residual and stop kinds](#closed-constraint-judgment-residual-and-stop-kinds), judgments `claim_admission`, `event_admission` and `semantic_cut_admission` with constraint `relation_claim_admissible`, and the refusal cause of a cross-basis required edge; [Exclusions](#exclusions), under which the profile is no admission, evaluation or decision authority; [Conformance obligations](#conformance-obligations), CO-4, CO-5 and CO-6.
+- F19-R6, causality, typed lineage and seed acyclicity: [Closed relation families](#closed-relation-families), whose `identity_depends_on`, `causally_precedes_occurrence` and `causally_precedes_event` are acyclic and carry only admitted material cause; [Closed constraint, judgment, residual and stop kinds](#closed-constraint-judgment-residual-and-stop-kinds), constraints `identity_dependency_acyclic`, `occurrence_causation_acyclic` and `event_causation_acyclic` and residual `unresolved_cause`; [Exclusions](#exclusions), under which the profile claims no acyclicity for every typed lineage graph; [Conformance obligations](#conformance-obligations), CO-3, CO-7, CO-8 and CO-19.
+- F19-R7, event frontier, projection, atomic semantic admission and scope conservation: [Closed relation families](#closed-relation-families), whose `event_for` is permitted only by the event's declared scope law, whose `frontier_contains` is complete membership under one exact frontier basis and whose `projects_frontier` binds exactly one unchanged frontier; [Closed constraint, judgment, residual and stop kinds](#closed-constraint-judgment-residual-and-stop-kinds), constraints `semantic_cut_complete`, `event_scope_compatible` and `frontier_complete`, judgment `frontier_projection` and residuals `unresolved_scope`, `competing_lineage` and `stale_frontier`; [Exclusions](#exclusions), under which the profile is no event store or projection implementation and no guarantee that every framework event belongs to an occurrence; [Conformance obligations](#conformance-obligations), CO-9, CO-17 and CO-18.
+- F19-R8, the closed kinds and the effect dispositions in the core: [Conformance obligations](#conformance-obligations), CO-12; otherwise no separate consumer applies. The mapped values are returned by the judgments, stops and dispositions that this row's sections close, and the core they map to is [FOUNDATIONS, Results](FOUNDATIONS.md#results), which owns it and applies no rule of this row.
+- F19-R9, authority and adoption: [Conformance obligations](#conformance-obligations), CO-20, and its closing paragraph, under which a representative example or checker becomes no occurrence engine or semantic authority; [Exclusions](#exclusions), under which the profile is no mandatory profile and no mutation, admission, evaluation or decision authority. No section of another member applies a rule of this profile; an adopting Product does, under the declarations this section lists, and its adoption is Product authority's under [PRODUCT_DEFINITION, Collective reference-frame basis](PRODUCT_DEFINITION.md#collective-reference-frame-basis), as the choice column states, which names every available profile and applies no rule of this section.
 
 Each consumer applies the rule and decides nothing the owning section does
 not (P2, P6).
@@ -1639,41 +1639,41 @@ This profile is not (P2, P6):
 
 Review and qualification cover at least (P6, P5):
 
-1. instantiation under one exact `a_c` basis, the exact eight-member
-   `RecordKind_ac` population function, and closed reference domains
-   without shadowing an inherited field;
-2. exact inherited record families, direct coordinates, and disjoint
-   local and external identity populations;
-3. complete occurrence seeds, exact congruence with every mirroring
-   relation, and refusal of future results and future events;
-4. first-event admission without a fictional predecessor;
-5. distinct candidate, judgment, event, materialised relation, cut and
-   cut-judgment identities with the unchanged subject's digest bound;
-6. idempotent or refused duplicate admission;
-7. cycles in each identity or causal subgraph;
-8. lawful opposing support and correction edges in wider typed lineage;
-9. the exact closed event-kind population, payload, digest, scope and
-   binding law, including scope-independent events with no fabricated
-   `event_for` relation;
-10. separation of functor kind, traversal, operation kind, operation
-    instance, executor, actor, grant, invocation, target and territory;
-11. missing, stale, mismatched and out-of-territory operation grants;
-12. no-effect, complete-effect, partial-effect and refused-effect cases;
-13. preservation of the external mutable subject as the reality carrier;
-14. fresh occurrence identity on traversal reapplication;
-15. component and aggregate occurrence identities for retained composite
-    applications;
-16. refusal on a stale pre-effect observation and on grant currentness;
-17. refusal of an incomplete semantic-admission batch, including a
-    missing or non-admitted cut judgment and unequal claim, event and cut
-    source frontiers;
-18. frontier completeness, staleness and correction selection;
-19. non-causation by timestamp, ordinal, adjacency, containment and
-    correlation;
-20. absent Product adoption and refusal of an incomplete mapping; and
-21. profile-basis reconstruction from exact JCS, kinds, schemas,
-    immutable URIs, digests, the calculus address and unique publication
-    membership.
+- CO-1: instantiation under one exact `a_c` basis, the exact eight-member
+  `RecordKind_ac` population function, and closed reference domains
+  without shadowing an inherited field;
+- CO-2: exact inherited record families, direct coordinates, and disjoint
+  local and external identity populations;
+- CO-3: complete occurrence seeds, exact congruence with every mirroring
+  relation, and refusal of future results and future events;
+- CO-4: first-event admission without a fictional predecessor;
+- CO-5: distinct candidate, judgment, event, materialised relation, cut and
+  cut-judgment identities with the unchanged subject's digest bound;
+- CO-6: idempotent or refused duplicate admission;
+- CO-7: cycles in each identity or causal subgraph;
+- CO-8: lawful opposing support and correction edges in wider typed lineage;
+- CO-9: the exact closed event-kind population, payload, digest, scope and
+  binding law, including scope-independent events with no fabricated
+  `event_for` relation;
+- CO-10: separation of functor kind, traversal, operation kind, operation
+   instance, executor, actor, grant, invocation, target and territory;
+- CO-11: missing, stale, mismatched and out-of-territory operation grants;
+- CO-12: no-effect, complete-effect, partial-effect and refused-effect cases;
+- CO-13: preservation of the external mutable subject as the reality carrier;
+- CO-14: fresh occurrence identity on traversal reapplication;
+- CO-15: component and aggregate occurrence identities for retained composite
+   applications;
+- CO-16: refusal on a stale pre-effect observation and on grant currentness;
+- CO-17: refusal of an incomplete semantic-admission batch, including a
+   missing or non-admitted cut judgment and unequal claim, event and cut
+   source frontiers;
+- CO-18: frontier completeness, staleness and correction selection;
+- CO-19: non-causation by timestamp, ordinal, adjacency, containment and
+   correlation;
+- CO-20: absent Product adoption and refusal of an incomplete mapping; and
+- CO-21: profile-basis reconstruction from exact JCS, kinds, schemas,
+   immutable URIs, digests, the calculus address and unique publication
+   membership.
 
 Representative examples or checkers establish only the claims they
 actually evaluate. They do not become an occurrence engine or a semantic

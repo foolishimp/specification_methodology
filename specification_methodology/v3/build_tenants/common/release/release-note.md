@@ -32,8 +32,8 @@ The standards' `README.md` has a new section,
 [Reference frames](../standards/README.md#reference-frames). It opens with
 the rule for a frame whose selected context does not fit the actor's
 capacity: silent omission to fit is never a remedy, and the remedies are
-those of the common Over capacity line, which [ACTIVATION, Context construction under an envelope](../standards/ACTIVATION.md#context-construction-under-an-envelope), Construction
-steps, step 3, owns. It says what it is to adopt a frame: an actor's
+those of the common Over capacity line, which [ACTIVATION, Construction steps](../standards/ACTIVATION.md#construction-steps),
+Fit, owns. It says what it is to adopt a frame: an actor's
 selection of a frame for one piece of work, which grants no authority and
 is not Product adoption. Its subsection
 [Common parts of every shipped declaration](../standards/README.md#common-parts-of-every-shipped-declaration)
@@ -110,7 +110,7 @@ carry over to its declaration.
   sentence of FOUNDATIONS or SDLC_DEFAULTS changes, and ACTIVATION changes
   only as the next three items say; a declaration routes to these parts.
 - [ACTIVATION, Construction steps](../standards/ACTIVATION.md#construction-steps),
-  step 3, records the fit measurement, the capacity and the comparison
+  Fit, records the fit measurement, the capacity and the comparison
   before the read on the durable result and evidence surface the admitted
   contract names. Output read to locate material, such as a heading listing
   or a search result, counts toward the measured boundary at the bytes

@@ -37,17 +37,17 @@ Routes, in bytes:
 11. [TRAVERSAL_OCCURRENCE, Event frontier and projection](../TRAVERSAL_OCCURRENCE.md#event-frontier-and-projection): 1324.
 12. [TRAVERSAL_OCCURRENCE, Authority and adoption](../TRAVERSAL_OCCURRENCE.md#authority-and-adoption): 1225.
 13. [ACTIVATION, Effects](../ACTIVATION.md#effects): 3679.
-14. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 41963; family-table rows F3-R2, F3-R9, F3-R10, F3-R11, F3-R12 and F3-R13 of 18.
+14. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 41977; family-table rows F3-R2, F3-R9, F3-R10, F3-R11, F3-R12 and F3-R13 of 18.
 15. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3509, within route 14.
 16. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6991.
-17. [AXIOMATIC_CALCULUS, Foundation to law](../AXIOMATIC_CALCULUS.md#foundation-to-law): 26753; family-table rows F9-R3, F9-R4, F9-R6, F9-R9 and F9-R18 of 19.
-18. [TRAVERSAL_OCCURRENCE, Foundation to law](../TRAVERSAL_OCCURRENCE.md#foundation-to-law): 13638; family-table rows F19-R1, F19-R2, F19-R4, F19-R5, F19-R6, F19-R7, F19-R8 and F19-R9 of 9.
+17. [AXIOMATIC_CALCULUS, Foundation to law](../AXIOMATIC_CALCULUS.md#foundation-to-law): 26730; family-table rows F9-R3, F9-R4, F9-R6, F9-R9 and F9-R18 of 19.
+18. [TRAVERSAL_OCCURRENCE, Foundation to law](../TRAVERSAL_OCCURRENCE.md#foundation-to-law): 13656; family-table rows F19-R1, F19-R2, F19-R4, F19-R5, F19-R6, F19-R7, F19-R8 and F19-R9 of 9.
 19. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
 20. [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
 21. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5531.
 22. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 783.
 
-Read first: routes 8, 9 and 15; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15787 bytes). Acquire the rest when material.
+Read first: routes 8, 9 and 15; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15790 bytes). Acquire the rest when material.
 
 [Common lines](../README.md#material-manifold).
 
@@ -74,7 +74,7 @@ Occurrence identity binds only facts available before the occurrence is admitted
 
 ## Capability Envelope
 
-Bytes: routes 211910; read first 9362; bound outside the routes 44377.
+Bytes: routes 211957; read first 9362; bound outside the routes 44377.
 
 [Common lines](../README.md#capability-envelope).
 

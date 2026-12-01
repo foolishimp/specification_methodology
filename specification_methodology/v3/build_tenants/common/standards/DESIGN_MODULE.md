@@ -241,8 +241,8 @@ its own locus:
 - F17-R9, entity, lifecycle and function completeness: [ASSURANCE, Module-derived unit tests](ASSURANCE.md#module-derived-unit-tests), whose unit tests trace to the entity, lifecycle and function law of the accepted Ontology through the binding at the head; [Ontology evidence](#ontology-evidence), which carries the two matrices and the composition and effect algebra; [Design review questions](#design-review-questions) 42, 44 and 46.
 - F17-R10, authority model and transformation admission: [ACTIVATION, Intake](ACTIVATION.md#intake), which consumes the accepted admission relations; [ODD, Execution authority audit](ODD.md#execution-authority-audit), where consequential transformations apply ACTIVATION's admission law and runtime control retains its separately bound authority; [Ontology evidence](#ontology-evidence), authority matrix; [Design review questions](#design-review-questions) 43.
 - F17-R11, Prime law: [SPEC_METHOD, Outcome conservation](SPEC_METHOD.md#outcome-conservation), where a prerequisite or experiment cannot waive the prime law of a design profile; [Essential carrier consolidation](#essential-carrier-consolidation), which declares the IACS first; [Ontology evidence](#ontology-evidence) and [Adoption](#adoption), which require whole-family Prime contraction and each atom's admitted domain before a completion claim; [Design review questions](#design-review-questions) 10 and 45.
-- F17-R12, the irreducible architectural carrier set: [ASSURANCE, Testing strategy taxonomy](ASSURANCE.md#testing-strategy-taxonomy), [ASSURANCE, Unit frame](ASSURANCE.md#unit-frame), [ASSURANCE, Design-to-module evidence route](ASSURANCE.md#design-to-module-evidence-route) and [ASSURANCE, Module-derived unit tests](ASSURANCE.md#module-derived-unit-tests), where the carrier inventory the design declares is the IACS through the binding at the head; [UX, Adoption](UX.md#adoption), step 3, and [UX, Review questions](UX.md#review-questions), question 13; [WORLD_MODEL, Relation to the design profile](WORLD_MODEL.md#relation-to-the-design-profile), for a Markov object read as a candidate cut; [Design review questions](#design-review-questions) 13 to 16 and 22.
-- F17-R13, the three-view design gate: [ASSURANCE, Unit frame](ASSURANCE.md#unit-frame), [ASSURANCE, Design-to-module evidence route](ASSURANCE.md#design-to-module-evidence-route) and [ASSURANCE, Module-derived unit tests](ASSURANCE.md#module-derived-unit-tests), where the design's domain, sequence and state projections with axiom evaluation are the three-view asset through the binding at the head; [UX, Adoption](UX.md#adoption), step 3, and [UX, Review questions](UX.md#review-questions), question 13, for the structural carrier diagram; [Design review questions](#design-review-questions) 35 to 39.
+- F17-R12, the irreducible architectural carrier set: [ASSURANCE, Testing strategy taxonomy](ASSURANCE.md#testing-strategy-taxonomy), [ASSURANCE, Unit frame](ASSURANCE.md#unit-frame), [ASSURANCE, Design-to-module evidence route](ASSURANCE.md#design-to-module-evidence-route) and [ASSURANCE, Module-derived unit tests](ASSURANCE.md#module-derived-unit-tests), where the carrier inventory the design declares is the IACS through the binding at the head; [UX, Adoption](UX.md#adoption), UA-3, and [UX, Review questions](UX.md#review-questions), RQ-13; [WORLD_MODEL, Relation to the design profile](WORLD_MODEL.md#relation-to-the-design-profile), for a Markov object read as a candidate cut; [Design review questions](#design-review-questions) 13 to 16 and 22.
+- F17-R13, the three-view design gate: [ASSURANCE, Unit frame](ASSURANCE.md#unit-frame), [ASSURANCE, Design-to-module evidence route](ASSURANCE.md#design-to-module-evidence-route) and [ASSURANCE, Module-derived unit tests](ASSURANCE.md#module-derived-unit-tests), where the design's domain, sequence and state projections with axiom evaluation are the three-view asset through the binding at the head; [UX, Adoption](UX.md#adoption), UA-3, and [UX, Review questions](UX.md#review-questions), RQ-13, for the structural carrier diagram; [Design review questions](#design-review-questions) 35 to 39.
 - F17-R14, gate and retrospective work: [SPEC_METHOD, Reconstruction litmus](SPEC_METHOD.md#reconstruction-litmus), which neither waives the gate nor recreates unchanged accepted views; [ASSURANCE, Design-to-module evidence route](ASSURANCE.md#design-to-module-evidence-route), where retained implementation follows design acceptance; [Ontology-first design](#ontology-first-design) and [Decision-complete symbolic design](#decision-complete-symbolic-design), which reach the gate; [Post-ticket design review](#post-ticket-design-review), for unchanged-boundary reuse; the [Functional realisation checklist](#functional-realisation-checklist), hard gate and unchanged-boundary paragraph.
 - F17-R15, computational realisation projection: [ACTIVATION, Intake](ACTIVATION.md#intake), which consumes the computational dispositions; [ASSURANCE, Computational whole-path evaluation](ASSURANCE.md#computational-whole-path-evaluation), which evaluates one complete producer-to-consumer path under this law.
 - F17-R16, module taxonomy and the binding: [ASSURANCE, Testing strategy taxonomy](ASSURANCE.md#testing-strategy-taxonomy), [ASSURANCE, Unit frame](ASSURANCE.md#unit-frame), [ASSURANCE, Design-to-module evidence route](ASSURANCE.md#design-to-module-evidence-route), [ASSURANCE, Module-derived unit tests](ASSURANCE.md#module-derived-unit-tests) and [ASSURANCE, Module lifecycle confirmation](ASSURANCE.md#module-lifecycle-confirmation), which apply the module-ownership and unit-proof law through the binding at the head; [Adoption](#adoption), which classifies implementation modules by §9; [Design review questions](#design-review-questions) 23.
@@ -2064,149 +2064,149 @@ intended behaviour (P6, P1).
 
 When reviewing code under this profile, ask (P6):
 
-1. Does semantic law live in typed carriers or in orchestration code?
-2. Are the main steps readable as transforms over admitted truth?
-3. Are effects isolated to explicit edge modules?
-4. Can projections or reports invent closure independently?
-5. Does each projection or query module derive from an admitted source
-   carrier, or can it reconstruct a same-name but structurally different
-   truth surface?
-6. Is mutation justified, bounded and local?
-7. Can consumers pattern-match the source carrier directly?
-8. Is any proxy or compatibility surface still silently authoritative?
-9. Would removing the authoritative carrier make the system fail closed
-   rather than silently rebuilding truth?
-10. Does each new function project accepted Prime atoms without
-    convenience aggregation or rival semantic authority?
-11. Does any interface bleed semantic authority into another interface
-    family?
-12. For Python, does any governed semantic surface still rely on `Any`,
-    open dictionary payloads or untyped definitions?
-13. Has the boundary declared its IACS?
-14. Which shapes are Subordinate Payloads, and why are they not staying
-    subordinate?
-15. Does every promoted top-level type pass the Promotion Test?
-16. Has typed closure caused Boundary Inflation by multiplying peer types
-    or parallel schema migrations?
-17. Does this change avoid increasing truth surfaces, and reduce duplicate
-    truth where duplicate truth exists?
-18. Is any foreign or open payload still trusted past ingress?
-19. Did enforcement follow proof, or is the typing or schema work
-    cosmetic?
-20. If this boundary governs another actor, is it publishing state and
-    admissible routes, or imperatively prescribing strategy?
-21. If a reference realisation exists, has the target boundary been
-    derived explicitly from reference design to target design to target
-    module assets rather than from code drift?
-22. Does a module-bounded domain projection exist and accurately show IACS
-    carriers, their Prime-atom projection mappings, subordinate payloads,
-    visibility, ownership and deferred families from the accepted
-    Ontology?
-23. Do the unit tests derive from module ownership and module assets
-    rather than from helper layout or incidental code shape?
-24. If the change claims clean-up or optimisation, does it stay
-    boundary-local, behaviour-preserving and authority-neutral rather than
-    becoming silent redesign?
-25. If a cross-boundary opportunity was discovered, was it kept out of the
-    current change unless the owning authority admitted it at the lawful
-    re-entry point?
-26. If the same realisation pattern has already appeared elsewhere, did
-    review make an explicit library or commonisation decision rather than
-    allowing another silent local rebuild?
-27. If this would be the third local rebuild of the same realisation
-    pattern, is the change design-method conformant because it consumes or
-    extends the governing library or records an explicit do-not-commonise
-    decision?
-28. If the ticket is making a design-method closure claim, did the bounded
-    design check cover the exact claim and applicable hard stops without
-    automatically absorbing optional discovery?
-29. If the project is governed by the graph-execution profile, is this
-    module realising a declared outcome traversal rather than substituting
-    for the graph function?
-30. Has review checked whether a deterministic module boundary is actually
-    an operative edge traversal that should be declared under the
-    graph-execution profile?
-31. Do `F_D` uses establish the common total-domain contract and retain their
-    operation profiles, and do evaluators, deterministic transforms and effect shells remain
-    subordinate to the declared graph carrier and runtime rather than becoming
-    the hidden program?
-32. Does the boundary have a lifecycle confirmation against the canonical
-    operational lifecycle chain of [SPEC_METHOD, The chain](SPEC_METHOD.md#the-chain), or named `Gap:` or
-    `Unanswered:` items for unresolved phases?
-33. Are release, deployment, live usage, observed telemetry and retirement
-    questions answered by the proper authority surface rather than invented
-    by implementation, prompt prose, local convention or fixtures?
-34. If a lifecycle phase is declared not applicable, is the reason explicit
-    and compatible with the product and requirement authority?
-35. Does the boundary have distinct Mermaid domain, sequence and
-    state-machine views rather than one carrier inventory or broad
-    flowchart?
-36. Does every sequence participant exist in the domain model, and does
-    every message bind to a declared transform, graph or computation
-    constructor, interpreter act or effect boundary?
-37. Does every state transition derive from admitted carrier, event or
-    projection truth rather than controller-local memory?
-38. Does the axiom matrix evaluate every applicable product, graph,
-    language, runtime, handler and module law with `pass`, `fail` or
-    reasoned `not_applicable`?
-39. Is any relied-on graph, batch, retry, recursion or workflow
-    constructor still `semantic_not_realized`, and if so are promotion and
-    closure blocked rather than bypassed with imperative glue?
-40. Is the proportional sequencing relation justified, and is the design
-    verdict explicitly `accepted` before promotion or closure and, where
-    design-gated, before retained implementation establishes an unresolved
-    or contradictory relation or chooses a materially non-equivalent
-    network?
-41. Does one accepted Ontology exist before IACS, public operation, schema,
-    module or implementation promotion?
-42. Does the Ontology enumerate entities, identities, relationships,
-    invariants and logical lifecycle completeness without treating mutable
-    CRUD as the default?
-43. Does every Ontology function or transition declare proposer,
-    evaluator, verifier, admitter, executor, projector and retirement
-    authority as applicable, with actor and capability kept distinct from
-    authority?
-44. Has every discovered functionality item been derived through an atomic
-    function or higher-order composition, explicitly deferred or excluded,
-    or assigned to a named gap?
-45. Was Prime contraction applied to the complete candidate semantic-atom
-    family and all proposed realisation projections, with every accepted
-    atom's admitted domain recorded, rather than only to functions,
-    carriers or isolated units?
-46. Does the boundary declare its composition and effect algebra and prove
-    identity, closure, cardinality, effect and authority conservation where
-    applicable?
-47. Are the class, sequence, state, IACS, public contract, adapter, code
-    and test surfaces traceable projections of the Ontology with any
-    accepted loss declared?
-48. Would removing the Ontology reveal ungrounded meaning in a downstream
-    view, operation register, controller or implementation branch?
-49. Before constructing a material generic capability or common mechanic,
-    was it stated without Product, domain, module, vendor, file or
-    incumbent labels, with declared semantic or authority-bearing
-    relations distinguished from generic mechanics?
-50. Does bounded discovery record every searched source or category,
-    cutoff time and version basis, applicability criteria, exclusions,
-    predecessor or incumbent status, and residual unknown, with later
-    material candidates invalidating affected selection evidence?
-51. Did foundation selection compare credible candidate compositions
-    across the decision-relevant lifecycle dimensions without incumbent,
-    source-order, local-code or dependency-count preference?
-52. Are hard authority, Product-contract, safety, security, licensing and
-    constructability failures eliminative, while unknown evidence remains
-    explicit rather than becoming a favourable score?
-53. Does every reused foundation hold only explicitly assigned roles,
-    preserving each declared relation's owner, role kind, subject, scope,
-    basis, lifecycle and refusal invariants without authority widening?
-54. Is the selected composition undominated under the evidence, and did
-    the existing trade-off owner apply declared priorities and risk
-    tolerances rather than asserting an undefined total ordering?
-55. Does every rejected material candidate carry decisive evidence or a
-    falsifier, while an unresolved frontier remains a gap rather than an
-    unsupported preference?
-56. Did any newly exposed material generic subproblem recursively re-enter
-    the foundation-selection relation before its implementation was
-    retained?
+- DQ-1: Does semantic law live in typed carriers or in orchestration code?
+- DQ-2: Are the main steps readable as transforms over admitted truth?
+- DQ-3: Are effects isolated to explicit edge modules?
+- DQ-4: Can projections or reports invent closure independently?
+- DQ-5: Does each projection or query module derive from an admitted source
+  carrier, or can it reconstruct a same-name but structurally different
+  truth surface?
+- DQ-6: Is mutation justified, bounded and local?
+- DQ-7: Can consumers pattern-match the source carrier directly?
+- DQ-8: Is any proxy or compatibility surface still silently authoritative?
+- DQ-9: Would removing the authoritative carrier make the system fail closed
+  rather than silently rebuilding truth?
+- DQ-10: Does each new function project accepted Prime atoms without
+   convenience aggregation or rival semantic authority?
+- DQ-11: Does any interface bleed semantic authority into another interface
+   family?
+- DQ-12: For Python, does any governed semantic surface still rely on `Any`,
+   open dictionary payloads or untyped definitions?
+- DQ-13: Has the boundary declared its IACS?
+- DQ-14: Which shapes are Subordinate Payloads, and why are they not staying
+   subordinate?
+- DQ-15: Does every promoted top-level type pass the Promotion Test?
+- DQ-16: Has typed closure caused Boundary Inflation by multiplying peer types
+   or parallel schema migrations?
+- DQ-17: Does this change avoid increasing truth surfaces, and reduce duplicate
+   truth where duplicate truth exists?
+- DQ-18: Is any foreign or open payload still trusted past ingress?
+- DQ-19: Did enforcement follow proof, or is the typing or schema work
+   cosmetic?
+- DQ-20: If this boundary governs another actor, is it publishing state and
+   admissible routes, or imperatively prescribing strategy?
+- DQ-21: If a reference realisation exists, has the target boundary been
+   derived explicitly from reference design to target design to target
+   module assets rather than from code drift?
+- DQ-22: Does a module-bounded domain projection exist and accurately show IACS
+   carriers, their Prime-atom projection mappings, subordinate payloads,
+   visibility, ownership and deferred families from the accepted
+   Ontology?
+- DQ-23: Do the unit tests derive from module ownership and module assets
+   rather than from helper layout or incidental code shape?
+- DQ-24: If the change claims clean-up or optimisation, does it stay
+   boundary-local, behaviour-preserving and authority-neutral rather than
+   becoming silent redesign?
+- DQ-25: If a cross-boundary opportunity was discovered, was it kept out of the
+   current change unless the owning authority admitted it at the lawful
+   re-entry point?
+- DQ-26: If the same realisation pattern has already appeared elsewhere, did
+   review make an explicit library or commonisation decision rather than
+   allowing another silent local rebuild?
+- DQ-27: If this would be the third local rebuild of the same realisation
+   pattern, is the change design-method conformant because it consumes or
+   extends the governing library or records an explicit do-not-commonise
+   decision?
+- DQ-28: If the ticket is making a design-method closure claim, did the bounded
+   design check cover the exact claim and applicable hard stops without
+   automatically absorbing optional discovery?
+- DQ-29: If the project is governed by the graph-execution profile, is this
+   module realising a declared outcome traversal rather than substituting
+   for the graph function?
+- DQ-30: Has review checked whether a deterministic module boundary is actually
+   an operative edge traversal that should be declared under the
+   graph-execution profile?
+- DQ-31: Do `F_D` uses establish the common total-domain contract and retain their
+   operation profiles, and do evaluators, deterministic transforms and effect shells remain
+   subordinate to the declared graph carrier and runtime rather than becoming
+   the hidden program?
+- DQ-32: Does the boundary have a lifecycle confirmation against the canonical
+   operational lifecycle chain of [SPEC_METHOD, The chain](SPEC_METHOD.md#the-chain), or named `Gap:` or
+   `Unanswered:` items for unresolved phases?
+- DQ-33: Are release, deployment, live usage, observed telemetry and retirement
+   questions answered by the proper authority surface rather than invented
+   by implementation, prompt prose, local convention or fixtures?
+- DQ-34: If a lifecycle phase is declared not applicable, is the reason explicit
+   and compatible with the product and requirement authority?
+- DQ-35: Does the boundary have distinct Mermaid domain, sequence and
+   state-machine views rather than one carrier inventory or broad
+   flowchart?
+- DQ-36: Does every sequence participant exist in the domain model, and does
+   every message bind to a declared transform, graph or computation
+   constructor, interpreter act or effect boundary?
+- DQ-37: Does every state transition derive from admitted carrier, event or
+   projection truth rather than controller-local memory?
+- DQ-38: Does the axiom matrix evaluate every applicable product, graph,
+   language, runtime, handler and module law with `pass`, `fail` or
+   reasoned `not_applicable`?
+- DQ-39: Is any relied-on graph, batch, retry, recursion or workflow
+   constructor still `semantic_not_realized`, and if so are promotion and
+   closure blocked rather than bypassed with imperative glue?
+- DQ-40: Is the proportional sequencing relation justified, and is the design
+   verdict explicitly `accepted` before promotion or closure and, where
+   design-gated, before retained implementation establishes an unresolved
+   or contradictory relation or chooses a materially non-equivalent
+   network?
+- DQ-41: Does one accepted Ontology exist before IACS, public operation, schema,
+   module or implementation promotion?
+- DQ-42: Does the Ontology enumerate entities, identities, relationships,
+   invariants and logical lifecycle completeness without treating mutable
+   CRUD as the default?
+- DQ-43: Does every Ontology function or transition declare proposer,
+   evaluator, verifier, admitter, executor, projector and retirement
+   authority as applicable, with actor and capability kept distinct from
+   authority?
+- DQ-44: Has every discovered functionality item been derived through an atomic
+   function or higher-order composition, explicitly deferred or excluded,
+   or assigned to a named gap?
+- DQ-45: Was Prime contraction applied to the complete candidate semantic-atom
+   family and all proposed realisation projections, with every accepted
+   atom's admitted domain recorded, rather than only to functions,
+   carriers or isolated units?
+- DQ-46: Does the boundary declare its composition and effect algebra and prove
+   identity, closure, cardinality, effect and authority conservation where
+   applicable?
+- DQ-47: Are the class, sequence, state, IACS, public contract, adapter, code
+   and test surfaces traceable projections of the Ontology with any
+   accepted loss declared?
+- DQ-48: Would removing the Ontology reveal ungrounded meaning in a downstream
+   view, operation register, controller or implementation branch?
+- DQ-49: Before constructing a material generic capability or common mechanic,
+   was it stated without Product, domain, module, vendor, file or
+   incumbent labels, with declared semantic or authority-bearing
+   relations distinguished from generic mechanics?
+- DQ-50: Does bounded discovery record every searched source or category,
+   cutoff time and version basis, applicability criteria, exclusions,
+   predecessor or incumbent status, and residual unknown, with later
+   material candidates invalidating affected selection evidence?
+- DQ-51: Did foundation selection compare credible candidate compositions
+   across the decision-relevant lifecycle dimensions without incumbent,
+   source-order, local-code or dependency-count preference?
+- DQ-52: Are hard authority, Product-contract, safety, security, licensing and
+   constructability failures eliminative, while unknown evidence remains
+   explicit rather than becoming a favourable score?
+- DQ-53: Does every reused foundation hold only explicitly assigned roles,
+   preserving each declared relation's owner, role kind, subject, scope,
+   basis, lifecycle and refusal invariants without authority widening?
+- DQ-54: Is the selected composition undominated under the evidence, and did
+   the existing trade-off owner apply declared priorities and risk
+   tolerances rather than asserting an undefined total ordering?
+- DQ-55: Does every rejected material candidate carry decisive evidence or a
+   falsifier, while an unresolved frontier remains a gap rather than an
+   unsupported preference?
+- DQ-56: Did any newly exposed material generic subproblem recursively re-enter
+   the foundation-selection relation before its implementation was
+   retained?
 
 An unanswered required relation withholds the conformance claim that
 depends on it. Record the unanswered relation and the evidence needed to

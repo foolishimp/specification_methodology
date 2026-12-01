@@ -24,7 +24,7 @@ disposition, installation, or continuation authority.
 5. Verify the selected definition read-only with the
    [compact source reader](COORDINATED_HANDOFF.md#compact-source-acquisition),
    which does not print the basis's member inventory into the actor context
-   ([Control Intake](COORDINATED_HANDOFF.md#control-intake), step 2):
+   ([Control Intake](COORDINATED_HANDOFF.md#control-intake), CI-2):
 
    ```sh
    python3 -B <plugin-root>/scripts/read_basis.py check \

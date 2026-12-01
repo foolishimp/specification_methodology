@@ -1,0 +1,22 @@
+[
+ {"member": "standards/EXECUTIVE_BASELINE.md", "anchor": "anti-patterns", "mode": "ids", "prefix": "AP", "nouns": ["items", "item"]},
+ {"member": "standards/EXECUTIVE_BASELINE.md", "anchor": "closure", "mode": "ids", "prefix": "CL", "nouns": ["conditions", "condition"]},
+ {"member": "standards/EXECUTIVE_BASELINE.md", "anchor": "profile-qualification", "mode": "ids", "prefix": "PQ", "nouns": ["obligations", "obligation"]},
+ {"member": "standards/IDENTITY.md", "anchor": "minimum-questions", "mode": "ids", "prefix": "MQ", "nouns": ["questions", "question"]},
+ {"member": "standards/PRODUCT_DEFINITION.md", "anchor": "bootstrap", "mode": "ordered-ids", "prefix": "BS", "nouns": ["steps", "step"]},
+ {"member": "standards/REFERENCE_FRAME.md", "anchor": "violations", "mode": "ids", "prefix": "V", "nouns": ["items", "item"]},
+ {"member": "standards/REFERENCE_FRAME.md", "anchor": "diagnostic-order", "mode": "ordered-ids", "prefix": "DO", "nouns": ["questions", "question"]},
+ {"member": "standards/SPEC_METHOD.md", "anchor": "build-tenant-binding", "mode": "names", "nouns": ["rules", "rule"]},
+ {"member": "standards/SPEC_METHOD.md", "anchor": "spec-drivenness-litmus", "mode": "ids", "prefix": "SL", "nouns": ["items", "item"]},
+ {"member": "standards/TRAVERSAL_OCCURRENCE.md", "anchor": "conformance-obligations", "mode": "ids", "prefix": "CO", "nouns": ["items", "item"]},
+ {"member": "standards/UX.md", "anchor": "adoption", "mode": "ordered-ids", "prefix": "UA", "nouns": ["steps", "step"]},
+ {"member": "standards/UX.md", "anchor": "failure-patterns", "mode": "ids", "prefix": "FP", "nouns": ["patterns", "pattern"]},
+ {"member": "standards/UX.md", "anchor": "review-questions", "mode": "ids", "prefix": "RQ", "nouns": ["questions", "question"]},
+ {"member": "standards/WORLD_MODEL.md", "anchor": "flow", "mode": "names", "nouns": ["stages", "stage"]},
+ {"member": "standards/DESIGN_MODULE.md", "anchor": "design-review-questions", "mode": "ids", "prefix": "DQ", "nouns": ["questions", "question"]},
+ {"member": "standards/AXIOMATIC_CALCULUS.md", "anchor": "ac-019-valid-model", "mode": "ids", "prefix": "VM", "nouns": ["clauses", "clause"]},
+ {"member": "standards/AXIOMATIC_CALCULUS.md", "anchor": "constraint-surfaces", "mode": "names", "nouns": ["conditions", "condition"]},
+ {"member": "standards/ASSURANCE.md", "anchor": "obligations", "mode": "ids", "prefix": "OB", "nouns": ["obligations", "obligation", "items", "item"]},
+ {"member": "standards/RELEASE.md", "anchor": "immutable-rc-publication", "mode": "ordered-ids", "prefix": "IP", "nouns": ["steps", "step"]},
+ {"member": "plugins/spec/references/COORDINATED_HANDOFF.md", "anchor": "control-intake", "mode": "ordered-ids", "prefix": "CI", "nouns": ["steps", "step"]}
+]
