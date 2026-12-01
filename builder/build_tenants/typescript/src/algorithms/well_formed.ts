@@ -122,8 +122,8 @@ export interface Arrow {
 export const arrowOf = (graph: WellFormed, v: Vector): Arrow => ({ name: carries(v) ?? v.name, writes: placedOf(graph, v).writes, rests: placedOf(graph, v).rests })
 
 /**
- * Every place where a list of entries does not compose (CALCULUS.md section
- * 10, T3): an entry rests on a node that no entry before it writes and that
+ * Every place where a list of entries does not compose (CALCULUS.md, "The
+ * terms a ticket carries", T3): an entry rests on a node that no entry before it writes and that
  * the state it starts from does not hold, an entry of the list writing it at
  * or after that one included, said once for each node, at the first entry
  * that rests on it; or it writes a node an entry before it writes.

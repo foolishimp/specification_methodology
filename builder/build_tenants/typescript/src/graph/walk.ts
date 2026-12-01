@@ -68,8 +68,8 @@ export function vectorsOf(graph: Term, r: Registry): readonly Vector[] {
 }
 
 /**
- * What is run in a vector's place, in the order written (REQ-FLOW-005 step
- * 2): each session and each workflow its graph function holds, sequences
+ * What is run in a vector's place, in the order written (REQ-FLOW-005-S2):
+ * each session and each workflow its graph function holds, sequences
  * flattened and each reference carried out by its definition (C6). A
  * workflow's own vectors are run by `next`, each by its own graph function,
  * so nothing inside a workflow is listed. Only for a graph whose resolution

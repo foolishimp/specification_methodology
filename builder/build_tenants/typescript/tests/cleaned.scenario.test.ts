@@ -1,7 +1,7 @@
 /**
  * A session that removes what git ignores, or stashes it all, removes nothing
- * the framework needs to tell what it changed (the ticket's bug items 1a to
- * 1f and 2; REQ-ALG-008, REQ-FLOW-001, REQ-FLOW-003, REQ-FLOW-005,
+ * the framework needs to tell what it changed (V-1, its cases a to f, and the
+ * ticket's bug of the event log a session removed; REQ-ALG-008, REQ-FLOW-001, REQ-FLOW-003, REQ-FLOW-005,
  * REQ-FLOW-006, REQ-FLOW-007). Every session is started by the agent's
  * command as a process of its own, the fixture agent of `script_agent.ts`,
  * which writes S1's fixtures; each workspace, and the larger repository of
@@ -188,7 +188,7 @@ function asksOnTheTrio(r: { readonly c: Case; readonly out: string; readonly cod
   expect(tipsAfter).toBe(tipsBefore)
 }
 
-describe("bug item 1a: the session gives git clean -fdx in the workspace's folder as its first act (REQ-ALG-008-A9)", () => {
+describe("V-1, case a: the session gives git clean -fdx in the workspace's folder as its first act (REQ-ALG-008-A9)", () => {
   it("the run asks for a ruling that names the three files and none of what the step writes, and commits nothing", () => {
     asksOnTheTrio({ c: a.c, ...a.waited }, a.tipsAtWork, a.tipsWaited)
   })
@@ -200,14 +200,14 @@ describe("bug item 1a: the session gives git clean -fdx in the workspace's folde
   })
 })
 
-describe("bug item 1e: a ruling is awaited, and the user gives git clean -fdX and starts a run (REQ-FLOW-003)", () => {
+describe("V-1, case e: a ruling is awaited, and the user gives git clean -fdX and starts a run (REQ-FLOW-003)", () => {
   it("the run asks again, naming the same files, and commits nothing", () => {
     asksOnTheTrio({ c: a.c, ...a.again }, a.tipsWaited, a.tipsAgain)
     expect(named(a.again.out)).toEqual(named(a.waited.out))
   })
 })
 
-describe("bug item 1b: git clean -fdX as the session's last act, and git stash --all as its first (REQ-ALG-008-A10)", () => {
+describe("V-1, case b: git clean -fdX as the session's last act, and git stash --all as its first (REQ-ALG-008-A10)", () => {
   it("with git clean -fdX last, the run asks for a ruling that names the three files and none of what the step writes, and commits nothing", () => {
     asksOnTheTrio({ c: lastClean.c, ...lastClean.waited }, lastClean.tipsAtWork, lastClean.tipsWaited)
   })
@@ -218,7 +218,7 @@ describe("bug item 1b: git clean -fdX as the session's last act, and git stash -
   })
 })
 
-describe("bug item 1c: the session of 1a is at work when the run receives the interrupt signal, or is killed (REQ-FLOW-003)", () => {
+describe("V-1, case c: the session of 1a is at work when the run receives the interrupt signal, or is killed (REQ-FLOW-003)", () => {
   for (const [label, get, code] of [["the interrupt signal", () => interrupted, 130], ["the run killed", () => killed, 128]] as const) {
     it(`${label}: the next run ends the session's processes, asks for the same ruling, and commits nothing as what the user changed by hand`, () => {
       const k = get()
@@ -233,14 +233,14 @@ describe("bug item 1c: the session of 1a is at work when the run receives the in
   }
 })
 
-describe("bug item 1d: the product is one folder of a larger repository, and the cleaning is given at the repository's top (REQ-ALG-008-A11)", () => {
+describe("V-1, case d: the product is one folder of a larger repository, and the cleaning is given at the repository's top (REQ-ALG-008-A11)", () => {
   it("the run asks for a ruling that names the three files and none of what the step writes, and commits nothing", () => {
     asksOnTheTrio({ c: nested.c, ...nested.waited }, nested.tipsAtWork, nested.tipsWaited)
     expect(nested.c.ws.within.length).toBe(1)
   })
 })
 
-describe("bug item 1f: the identities kept from the session's start are removed from where they lie, and the session returns (REQ-ALG-008-A12, REQ-FLOW-005, REQ-FLOW-006)", () => {
+describe("V-1, case f: the identities kept from the session's start are removed from where they lie, and the session returns (REQ-ALG-008-A12, REQ-FLOW-005, REQ-FLOW-006)", () => {
   it("the run says that they are missing, puts every file that differs from the commit the session started from to the user, what the step writes among them, and commits nothing", () => {
     const { waited } = lost
     expect(waited.code, waited.out).toBe(0)

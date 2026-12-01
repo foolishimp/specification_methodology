@@ -4,9 +4,9 @@
  * agent is `fixtureAgent`, which writes S1's fixtures and then does what each
  * case names. Each case is a workspace of its own, run side by side.
  *
- * - C-3, C-18 on an evaluating session's changes, and G-4: during the build's evaluating session, a line is
+ * - C-3, C-18 on `trespass` after an evaluating session, and G-4: during the build's evaluating session, a line is
  *   added to the agent instruction file and a comment to the code it judges.
- * - G-3, R-13, C-2, C-18 on the next run going on, and REQ-FLOW-006: during the specification's
+ * - G-3, R-13, C-2, C-18 on the trespass test of the next run going on, and REQ-FLOW-006: during the specification's
  *   working session, a ticket is written into the backlog of the workspace's
  *   own folder and a scratch file into the workspace's folder, and the user, at a gate,
  *   adds a file of their own; the user says no, puts the scratch file back,
@@ -200,7 +200,7 @@ beforeAll(async () => {
 
 afterAll(clean)
 
-describe("an evaluating session changes a file outside every asset and the asset it judges (C-3, C-18 on an evaluating session's changes, G-4)", () => {
+describe("an evaluating session changes a file outside every asset and the asset it judges (C-3, C-18 on `trespass` after an evaluating session, G-4)", () => {
   it("its packet names as its evidence the assets, and as not to be read what a working session printed, the working packets and what the checks found (REQ-ALG-007, G-4)", () => {
     const brief = evaluated.c.agent.brief("write-build.evaluation") ?? ""
     const evidence = brief.split("\n").find((l) => l.startsWith("- evidence:")) ?? ""
@@ -234,7 +234,7 @@ describe("an evaluating session changes a file outside every asset and the asset
   })
 })
 
-describe("a working session writes a ticket into the backlog and a scratch file, and the user adds a file while it works (G-3, R-13, C-2, C-18 on the next run going on, REQ-FLOW-006)", () => {
+describe("a working session writes a ticket into the backlog and a scratch file, and the user adds a file while it works (G-3, R-13, C-2, C-18 on the trespass test of the next run going on, REQ-FLOW-006)", () => {
   it("the run names all three, in words that do not say the session changed them, and waits for the user's ruling (R-13)", () => {
     const { waited, c } = edited
     expect(waited.code, waited.out).toBe(0)
@@ -272,7 +272,7 @@ describe("a working session writes a ticket into the backlog and a scratch file,
     expect(before.some((e) => e.event === "commit made" && e.why === "what the user left uncommitted")).toBe(false)
   })
 
-  it("after the yes, the next run commits on the ticket's branch, with the step, each file named, as it was at the yes, and goes on to ask on the specification (C-18 on the next run going on)", () => {
+  it("after the yes, the next run commits on the ticket's branch, with the step, each file named, as it was at the yes, and goes on to ask on the specification (C-18 on the trespass test of the next run going on)", () => {
     const { yes, next, c } = edited
     expect(yes.code, yes.out).toBe(0)
     expect(next.out).toContain("waits for your answer on write-specification")

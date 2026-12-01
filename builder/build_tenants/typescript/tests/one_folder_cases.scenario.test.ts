@@ -20,8 +20,8 @@
  *   result; with that session's identities removed, it asks on both, and
  *   commits neither as the user's change by hand (REQ-FLOW-003-S1).
  * - The user says yes to a file a session wrote, and then takes the ruling's
- *   line out of the ticket: the next run names the file again (the bug of a yes taken
- *   out of the ticket);
+ *   line out of the ticket: the next run names the file again (the bug of a yes counted
+ *   from the framework's record alone);
  *   and `show` writes nothing (the bug of `show`'s own index).
  * - S1 inside a larger repository is merged while the user has a file outside
  *   the folder uncommitted, one staged and one untracked: each is as it was,
@@ -397,7 +397,7 @@ describe("REQ-FLOW-003-S1: a run killed while the build's session works, after i
   })
 })
 
-describe("the bugs of a yes taken out of the ticket and of `show`'s own index (REQ-ALG-008, REQ-ALG-012)", () => {
+describe("the bugs of a yes counted from the framework's record alone and of `show`'s own index (REQ-ALG-008, REQ-ALG-012)", () => {
   it("REQ-ALG-008-A8: the user says yes to a file a session wrote, then takes the ruling's line out of the ticket: the next run names the file again", () => {
     expect(unruled.first.out, unruled.first.out).toContain("stray.txt (added)")
     expect(unruled.again.code, unruled.again.out).toBe(0)

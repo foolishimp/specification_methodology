@@ -30,7 +30,8 @@
  *   working session writes the file back as it was at the yes, and the user is
  *   asked on the code again, with the ticket not merged.
  * - The user's yes taken out of the ticket, and `show` writing nothing (the bugs
- *   of a yes taken out of the ticket and of `show`'s own index): `one_folder_cases.scenario.test.ts`.
+ *   of a yes counted from the framework's record alone and of `show`'s own
+ *   index): `one_folder_cases.scenario.test.ts`.
  *
  * @uses C13 C14
  * @is REQ-FLOW-001 REQ-FLOW-003 REQ-FLOW-004 REQ-FLOW-007 REQ-FLOW-008 REQ-ALG-004 REQ-ALG-008 REQ-ALG-012 REQ-VERIFY-002

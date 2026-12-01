@@ -65,8 +65,8 @@
  * or of minutes (C9, C16); the run then ends as stopped.
  *
  * The state of a run passes into a step and into the `steps` of an inner
- * workflow, and comes back out with their ending (design, CALCULUS.md section
- * 5). Each repeat decides on the outcome of its body: a fault met inside it
+ * workflow, and comes back out with their ending (design, CALCULUS.md, "The
+ * flows as effect terms"). Each repeat decides on the outcome of its body: a fault met inside it
  * ends the run as stopped, naming the vector of the state it carries, or
  * refused where that state names none. Every entry names the run.
  *
