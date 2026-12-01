@@ -159,6 +159,11 @@ exact basis.
   both this operation and the existing root stack-release checker. The root
   checker imports the extracted functions; the manager supplies an exact Git
   view and the verified STDO inventory to the same checks.
+- `reference_binding.py` reads the authored surfaces one Product Definition
+  declares, prunes its record roots and the discovery prune list, classifies
+  each file's place by kind (binding place, release record, generated record,
+  generated page or region, third-party text, authored) and reports each
+  copied release, digest or position by kind. It reads files only.
 - `cli.py` exposes singular and fleet operations without creating another
   authority surface.
 
@@ -236,6 +241,9 @@ special entries without following them; every undeclared entry is damage.
 - `bootstrap` owns only one delimited block in each declared agent file and
   preserves all other project bytes exactly. Targets are relative to the
   resolved `product.source_project`; every target is preflighted before writes.
+- `check-references` reports each breach of Reference binding in the authored
+  pages of one definition, as text or with `--json` as data, and exits 1 on
+  any breach; optional paths narrow it. It needs no store.
 - `fleet` discovers `stdo_<label>.json` files recursively while excluding VCS,
   dependency, generated, and managed-store directories. Every fleet write
   requires `--all`; adoption also requires its aggregate accepted plan digest,

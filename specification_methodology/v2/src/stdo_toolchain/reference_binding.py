@@ -97,8 +97,12 @@ _LOCKFILES = frozenset(
 )
 _PACKAGE_MANIFESTS = frozenset({"package.json", "pyproject.toml", "Cargo.toml"})
 _PLUGIN_DIRECTORIES = frozenset({".claude-plugin", ".codex-plugin"})
+# A release's record: the release note the manager's installed-release
+# manifest designates (its installed and source paths), or a changelog.
 _RELEASE_NOTE = re.compile(
-    r"(?:^|/)(?:release/release-note\.md|releases/v?\d+\.\d+\.\d+(?:-rc\.\d+)?\.md)$"
+    r"(?:^|/)(?:release/release-note\.md|releases/v?\d+\.\d+\.\d+(?:-rc\.\d+)?\.md"
+    r"|(?:CHANGELOG|CHANGES|RELEASE[-_]NOTES?)(?:\.[A-Za-z]+)?)$",
+    re.IGNORECASE,
 )
 
 # --- Patterns -------------------------------------------------------------

@@ -422,6 +422,7 @@ class PlacesByKind(unittest.TestCase):
                 "# Release 3.3.0\n\nCut v3.3.0-rc.7 at b2e21ad0a; see §4.\n",
             )
             write(src / "LICENSE", "Apache License\nVersion 2.0, January 2004\nSections 1 through 9.\n")
+            write(src / "CHANGELOG.md", "# Changes\n\n## 1.2.3\n\nMoved off 1.2.2.\n")
             report = check_references(definition)
             self.assertEqual(
                 lines_of(report),
