@@ -1,8 +1,8 @@
 # Installed proof reading
 
-The owner selects an offline Lean proof reader as STDO 3.0.3 documentation.
+The owner selects an offline Lean proof reader as documentation of the release T-006 names.
 This refines DOC-01–DOC-06; it introduces neither methodology law nor a new
-verification operation. The exact installed builder remains v2.5.1-rc.2.
+verification operation. The exact installed builder remains the reconstruction predecessor.
 
 | ID | Required outcome |
 |---|---|

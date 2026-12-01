@@ -2,8 +2,8 @@
 
 The owner's [2026-11-14 admitted work](../../../../.ai-workspace/work/SDLC_DEFAULTS_2026-11-14/ACTIVATION.md)
 selects this bounded requirements/default-guidance increment. Construction
-remains on exact STDO 3.0.4; the preserved latest native source predecessor is
-3.0.5-rc.1. The changed development subject gains no release identity.
+remains on the exact basis; the preserved latest native source predecessor is
+the cut that the five-Product cohort's [release record](../../.ai-workspace/work/STDO305_RC_RESET/RELEASED.md) names. The changed development subject gains no release identity.
 
 The [ticket/context continuation](../../../../.ai-workspace/work/TICKET_CONTEXT_CONSTITUTION_2026-11-14/ACTIVATION.md)
 extends this grant through constitutional placement, default frames, Skills and
@@ -11,7 +11,7 @@ documentation, in that order. The source-first
 [placement review](../../../../.ai-workspace/work/TICKET_CONTEXT_CONSTITUTION_2026-11-14/review/PLACEMENT_EXPECTATIONS.md)
 locates durable work authority in TICKETS and generic context/state/reuse law
 in ACTIVATION. Only their carrier-to-execution connection is clarified in
-TICKETS §5; ACTIVATION remains its unchanged single owner.
+TICKETS, From carrier to execution; ACTIVATION remains its unchanged single owner.
 
 ## Required behavior
 

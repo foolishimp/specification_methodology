@@ -36,7 +36,7 @@ version, dependency and provenance checks, required independent assessment,
 installed qualification, atomic complete-ref publication, public readback and
 fresh acquisition pass. Missing or failed required evidence withholds the
 dependent claim. No new consumer adoption is implied. The source project
-continues to use its selected released 3.0.4 builder during this construction.
+continues to use the released builder that [the builder adoption](../../.ai-workspace/work/STDO304_BUILDER_ADOPTION/README.md) selects during this construction.
 
 The owner explicitly authorized resetting the unadopted former stable 3.0.5
 line to immutable RC cuts plus moving version selectors. The exact grant,

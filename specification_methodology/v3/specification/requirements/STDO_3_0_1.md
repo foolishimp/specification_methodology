@@ -1,7 +1,7 @@
 # Selected 3.0.1 amendment
 
 This is the bounded common WHAT delta selected for construction by
-[T-004](../../.ai-workspace/tickets/active/T-004-STDO-3.0.1-delivery.md).
+T-004.
 The repaired P301-01–06 proposal has SHA256
 `fd412ace60d56b942f9ddb4b14c5c0fda42fc04f26ae12760182a26ce0532554`.
 Selection authorizes construction and review; exact-subject meaning

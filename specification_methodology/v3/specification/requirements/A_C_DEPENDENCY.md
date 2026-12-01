@@ -11,7 +11,7 @@ Four concerns are kept distinct:
 
 This product uses the separately owned Axiom Indexer, a program that checks a_c, for later evaluation. Each candidate owns its required method interpretation. Its documents, interpretation and encoded carrier have distinct content identities and proof boundaries; that separation does not exclude the interpretation from the candidate.
 
-The Product Definition's composition field names `../../axiom_indexer/stdo_default.json`, resolved relative to the v3 source root containing `stdo_3.json`. It locates the neighbouring Axiom Indexer Product Definition. Its source path can change, and the definition found there does not replace the fixed dependency pin below. No installed copy of the Axiom Indexer 2.5.1-rc.2 release is selected or verified for this source project. A fixed, tagged version is available. Nothing is acquired or run until an evaluation is separately selected.
+The Product Definition's composition field names `../../axiom_indexer/stdo_default.json`, resolved relative to the v3 source root containing `stdo_3.json`. It locates the neighbouring Axiom Indexer Product Definition. Its source path can change, and the definition found there does not replace the fixed dependency pin below. No installed copy of the pinned Axiom Indexer release is selected or verified for this source project. A fixed, tagged version is available. Nothing is acquired or run until an evaluation is separately selected.
 
 ## Directed Mechanical Dependency Relation
 
@@ -72,7 +72,7 @@ For the required interpretation and the frozen outputs offered as its evidence, 
 - a fidelity judgement made independently of the author, reading the source first;
 - evidence from actual use.
 
-The installed a_c rules [AC-017 and AC-018](stdo://releases/v2.5.1-rc.2/standards/AXIOMATIC_CALCULUS.md#ac-017-interpretation-fidelity) separate two properties:
+The installed a_c rules AC-017 and AC-018 of the fixed theory separate two properties:
 
 - fidelity: whether the model preserves the source's meaning, including its premises, consequences and declared choices;
 - structure: whether the model is well-formed under the selected checking contract.
@@ -92,4 +92,4 @@ When results disagree, [causal diagnosis](README.md#universal-construction-requi
 
 The cause may be uncertain or plural. A tool's inability to handle something does not by itself prove a defect in the calculus. Any repair goes to the actual owner through an explicit successor, and the checker used for comparison stays fixed.
 
-Tenant a_c outputs do not become the released STDO Representation, the separate product that publishes the method's canonical a_c map. [The existing Representation](../../../../stdo_representation/specification/PRODUCT.md) stays bound to its exact 2.5.1-rc.2 subject, with its own acceptance and release conditions.
+Tenant a_c outputs do not become the released STDO Representation, the separate product that publishes the method's canonical a_c map. [The existing Representation](../../../../stdo_representation/specification/PRODUCT.md) stays bound to its exact subject, the reconstruction predecessor, with its own acceptance and release conditions.

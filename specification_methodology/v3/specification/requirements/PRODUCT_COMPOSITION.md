@@ -2,9 +2,10 @@
 
 Status: selected for construction by the owner's “ok implement it” instruction,
 under [T-005](../../.ai-workspace/tickets/active/T-005-product-composition-implementation.md).
-This source increment extends published native STDO 3.0.1 RC1; its successor
+This source increment extends the published native release candidate that the
+[release selection](../../.ai-workspace/work/STDO302_DELIVERY/SELECTION.md) names; its successor
 version is unselected and its installed basis remains immutable. The builder
-continues to be the exact 2.5.1 RC2 selected in `stdo_3.json`.
+continues to be the exact reconstruction predecessor selected in `stdo_3.json`.
 
 Implement the reviewed [composition proposal](../../.ai-workspace/comments/codex/20261025T114149Z_STRATEGY_recursive_product_composition.md)
 through PRODUCT_DEFINITION's single owning PC-01–PC-07 clauses: recursive Product

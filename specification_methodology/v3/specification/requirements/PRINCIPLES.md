@@ -12,7 +12,7 @@ These six commitments organise the independent deep attempts. The current [pilla
 
 **Premises/dependencies.** A selected subject, context, interpretation contract and adequacy relation. Any proposed derivation from finite capacity must expose how these are supplied and which premises it uses.
 
-**Recovery.** [Interpretation and models](stdo://releases/v2.5.1-rc.2/standards/AXIOMATIC_CALCULUS.md#interpretation-and-models), [AC-017 fidelity](stdo://releases/v2.5.1-rc.2/standards/AXIOMATIC_CALCULUS.md#ac-017-interpretation-fidelity) and [AC-018 separation](stdo://releases/v2.5.1-rc.2/standards/AXIOMATIC_CALCULUS.md#ac-018-structural-and-semantic-separation).
+**Recovery.** In the reconstruction predecessor: AXIOMATIC_CALCULUS, Interpretation And Models; AXIOMATIC_CALCULUS, AC-017 Interpretation Fidelity; and AXIOMATIC_CALCULUS, AC-018 Structural And Semantic Separation.
 
 **Review question/falsifier.** Can structurally identical representations have materially different interpretations? A proposed universal algorithmic claim fails or narrows when its domain or fidelity criterion cannot be defined or an admissible meaning is unrepresented.
 
@@ -24,7 +24,7 @@ These six commitments organise the independent deep attempts. The current [pilla
 
 **Premises/dependencies.** A selected purpose, observable completion condition and governing constraints; interpretation explains what an observation means.
 
-**Recovery.** [Product outcome conservation](stdo://releases/v2.5.1-rc.2/standards/SPEC_METHOD.md#product-outcome-conservation-stdo-up-013) and [reconstruction sufficiency](stdo://releases/v2.5.1-rc.2/standards/SPEC_METHOD.md#reconstruction-litmus).
+**Recovery.** In the reconstruction predecessor: SPEC_METHOD, Product Outcome Conservation (STDO-UP-013) and SPEC_METHOD, Reconstruction Litmus.
 
 **Review question/falsifier.** Does a proposed interface add an obligation without a material outcome or authority relation? Can local green checks substitute for the selected outcome?
 
@@ -36,7 +36,7 @@ These six commitments organise the independent deep attempts. The current [pilla
 
 **Premises/dependencies.** Declared type/context, scope, owner, basis and admissible change relation. A proposed derivation of identity from attention limits must expose its premises; any independence claim must be argued.
 
-**Recovery.** [AC-002 scoped identity](stdo://releases/v2.5.1-rc.2/standards/AXIOMATIC_CALCULUS.md#ac-002-scoped-identity), [recursive Product taxonomy](stdo://releases/v2.5.1-rc.2/standards/SPEC_METHOD.md#recursive-product-taxonomy) and [Markov object](stdo://releases/v2.5.1-rc.2/standards/WORLD_MODEL_METHOD.md#markov-object).
+**Recovery.** In the reconstruction predecessor: AXIOMATIC_CALCULUS, AC-002 Scoped Identity; SPEC_METHOD, Recursive Product Taxonomy; and WORLD_MODEL_METHOD, Markov Object.
 
 **Review question/falsifier.** Does equal content establish identity, or does an unchanged identity falsely establish current content? State sufficiency, conditional independence, temporal Markov properties and mathematical Markov-category structure are separate claims with separate assumptions.
 
@@ -48,7 +48,7 @@ These six commitments organise the independent deep attempts. The current [pilla
 
 **Premises/dependencies.** A sufficient outer contract, selected source/destination types and explicit permitted loss or variation. Compatibility and materiality are assumptions requiring support.
 
-**Recovery.** [AC-016 typed composition](stdo://releases/v2.5.1-rc.2/standards/AXIOMATIC_CALCULUS.md#ac-016-typed-composition) and [bounded frame conservation](stdo://releases/v2.5.1-rc.2/standards/DESIGN_MODULE_METHOD.md#bounded-frame-conservation-stdo-up-017).
+**Recovery.** In the reconstruction predecessor: AXIOMATIC_CALCULUS, AC-016 Typed Composition and DESIGN_MODULE_METHOD, Bounded Frame Conservation (STDO-UP-017).
 
 **Review question/falsifier.** Can a locally valid join erase failure A or uncovered obligation B? Can a reference become inaccessible? Conserving the required relation does not require copying immutable bodies or rebuilding history at each handoff.
 
@@ -60,7 +60,7 @@ These six commitments organise the independent deep attempts. The current [pilla
 
 **Premises/dependencies.** A selected actor/capability envelope, sufficient material relations, permitted actions and observable outcome distinctions. Complete world knowledge and guaranteed termination of every problem are not assumptions.
 
-**Recovery.** [RF-002 finite attention](stdo://releases/v2.5.1-rc.2/standards/REFERENCE_FRAME_METHOD.md#rf-002-finite-attention), [RF-003 material sufficiency](stdo://releases/v2.5.1-rc.2/standards/REFERENCE_FRAME_METHOD.md#rf-003-material-sufficiency), [RF-004 irrelevance exclusion](stdo://releases/v2.5.1-rc.2/standards/REFERENCE_FRAME_METHOD.md#rf-004-irrelevance-exclusion), [RF-012 closed results](stdo://releases/v2.5.1-rc.2/standards/REFERENCE_FRAME_METHOD.md#rf-012-closed-results), [RF-014 capability fit](stdo://releases/v2.5.1-rc.2/standards/REFERENCE_FRAME_METHOD.md#rf-014-capability-fit) and [Totality Rule](stdo://releases/v2.5.1-rc.2/standards/DESIGN_MODULE_METHOD.md#8-totality-rule).
+**Recovery.** In the reconstruction predecessor: REFERENCE_FRAME_METHOD, RF-002 Finite Attention; REFERENCE_FRAME_METHOD, RF-003 Material Sufficiency; REFERENCE_FRAME_METHOD, RF-004 Irrelevance Exclusion; REFERENCE_FRAME_METHOD, RF-012 Closed Results; REFERENCE_FRAME_METHOD, RF-014 Capability Fit; and DESIGN_MODULE_METHOD, Totality Rule.
 
 **Review question/falsifier.** Can insufficient context cause silent omission or an unhandled state? Restart is another iteration over current persistent work state: recover applicable progress and observe changed dependencies. Logs supply audit/observability and may support recovery evidence; no universal obligation requires every history body at every step.
 
@@ -72,7 +72,7 @@ These six commitments organise the independent deep attempts. The current [pilla
 
 **Premises/dependencies.** Exact subject, claim, evidence, evaluator, applicable independence and actual owner authority. Capability, evidence shape or a reviewer result cannot mint an operation or acceptance grant.
 
-**Recovery.** [Proof target identity and adequacy](stdo://releases/v2.5.1-rc.2/standards/SPEC_METHOD.md#proof-target-identity-and-adequacy-stdo-up-001), [semantic/evidence/projection separation](stdo://releases/v2.5.1-rc.2/standards/SPEC_METHOD.md#semantic-evidence-and-projection-separation-stdo-up-008), [RF-006 authority](stdo://releases/v2.5.1-rc.2/standards/REFERENCE_FRAME_METHOD.md#rf-006-authority-conservation), [RF-007 separation](stdo://releases/v2.5.1-rc.2/standards/REFERENCE_FRAME_METHOD.md#rf-007-semantic-evidence-and-verdict-separation) and [AC-014 judgment](stdo://releases/v2.5.1-rc.2/standards/AXIOMATIC_CALCULUS.md#ac-014-judgment-separation).
+**Recovery.** In the reconstruction predecessor: SPEC_METHOD, Proof Target Identity And Adequacy (STDO-UP-001); SPEC_METHOD, Semantic, Evidence, And Projection Separation (STDO-UP-008); REFERENCE_FRAME_METHOD, RF-006 Authority Conservation; REFERENCE_FRAME_METHOD, RF-007 Semantic, Evidence, And Verdict Separation; and AXIOMATIC_CALCULUS, AC-014 Judgment Separation.
 
 **Review question/falsifier.** Does a successful parse, valid map or historical judgment acquire unsupported semantic acceptance or authority? Can an unchanged judgment rename its subject?
 
@@ -101,20 +101,19 @@ Proposed maps are S:𝒜→ℐ and R_H:𝒜→𝒞_H. A tenant realisation a_j c
 
 To claim categories, define objects, arrows, domains/codomains, identities and associative composition. To claim functors, demonstrate preserved identity and composition. Information transformation and computational traversal are distinct proposed descriptions whose binding and claimed independence require explicit arguments.
 
-Categorical equivalence, universal algorithmic meaning, stronger Markov properties and HoG monad laws remain distinct research claims. Related [a_c functor classifications](stdo://releases/v2.5.1-rc.2/standards/AXIOMATIC_CALCULUS.md#traversals-and-functor-kinds) provide recovery input, not proof of those claims.
+Categorical equivalence, universal algorithmic meaning, stronger Markov properties and HoG monad laws remain distinct research claims. Related a_c functor classifications, in the reconstruction predecessor's AXIOMATIC_CALCULUS, Traversals And Functor Kinds, provide recovery input, not proof of those claims.
 
 ## C1 Disposition
 
 C1 closed 2026-10-11 by the product owner's decision. Tenant C1 realisations may differ while
 answering these questions; each is reviewed and accepted on its own. Accepted
-at closure, both at input commit `80b46944f1c1c7fac220fe2f23f0b1674ed8aaa1`:
+at closure, both at the input commit, with the SHA-256 of each, that
+[T-001](../../.ai-workspace/tickets/active/T-001-common-definition-and-checkpoints.md) records:
 
-- Claude tenant: `build_tenants/claude/design/PRINCIPLES.md`, SHA-256
-  `28c9b1275ca23c53d80cf64afa45acf0d25ce8aa7daddd62b5c7aaf490b2b7ec`, after
+- Claude tenant: `build_tenants/claude/design/PRINCIPLES.md`, after
   Codex's source-first review of the initial candidate and two repair
   successors.
-- Codex tenant: `build_tenants/codex/design/PRINCIPLES.md`, SHA-256
-  `2a148a0ce3460533446c678a06aee809c3dabf8e99a95ad1eeb5d08169e68d89`, after
+- Codex tenant: `build_tenants/codex/design/PRINCIPLES.md`, after
   Claude's source-first review of the initial candidate and one repair
   successor.
 

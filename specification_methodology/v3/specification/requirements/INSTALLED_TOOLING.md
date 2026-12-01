@@ -1,7 +1,7 @@
 # Installed representation tooling
 
-This is the distribution extension selected by the owner for STDO 3.0.3 under
-[T-006](../../.ai-workspace/tickets/active/T-006-STDO-3.0.3-documentation.md).
+This is the distribution extension selected by the owner under T-006, for the
+release T-006 names.
 a_c owns its representation/formal contracts and STDO Skills owns its two host
 packages. Distribution neither migrates their bases nor grants execution or
 admission authority.

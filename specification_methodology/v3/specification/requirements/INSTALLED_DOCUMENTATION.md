@@ -1,7 +1,7 @@
 # Installed interactive documentation
 
-Owner selection: [T-006](../../.ai-workspace/tickets/active/T-006-STDO-3.0.3-documentation.md).
-These are distribution requirements for STDO 3.0.3 and successors carrying
+Owner selection: T-006.
+These are distribution requirements for the release T-006 names and successors carrying
 the constraint explorer. They add no methodology rule or proof authority.
 
 | ID | Required outcome |
@@ -19,7 +19,7 @@ source-matched whole-method representation obligation. The installed current
 standards remain available through their own entry and are the source to use
 for present method decisions.
 
-## Selected 3.0.3 documentation extension
+## Selected documentation extension
 
 DOC-01 through DOC-06 also cover the reviewed ABI code example and the offline
 Lean proof reader, with their own explicit subjects and evidence. The shared

@@ -81,7 +81,7 @@ annotated tag `03fd654d28c72dca2c53588c6b243c50807526dc`, native commit
 evidence remain historical and immutable. They are not renamed as 3.1 proof.
 
 These are successor disposition claims requiring assessment under installed
-RELEASE section 9; the table itself is not an assessment result. The retained
+RELEASE, Successor baseline conservation (STDO-UP-015); the table itself is not an assessment result. The retained
 exact source delta inventories every affected native member and removed
 distribution member so unchanged-source reuse and changed consumer bindings can
 be checked separately.

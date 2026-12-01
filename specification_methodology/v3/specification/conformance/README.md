@@ -1,6 +1,6 @@
 # Common Conformance Questions
 
-A discriminator is a case that separates a correct candidate from a defective one. The [member-conformance](#member-conformance), [universal-construction](#universal-construction-discriminators) and [assurance](#assurance-discriminators) tables supply acceptance criterion 5 of the [C3 Construction Contract](../PRODUCT.md#c3-construction-contract), within the member's applicable scope. Construction and integrated-closure checks have their own section and are evaluated at those decisions.
+A discriminator is a case that separates a correct candidate from a defective one. The [member-conformance](#member-conformance), [universal-construction](#universal-construction-discriminators) and [assurance](#assurance-discriminators) tables supply the discriminator acceptance criterion of the [C3 Construction Contract](../PRODUCT.md#c3-construction-contract), within the member's applicable scope. Construction and integrated-closure checks have their own section and are evaluated at those decisions.
 
 Both tenants are evaluated against the same independently specified expectations. The reviewer takes in these expectations and the actual source before inspecting the candidate, states applicable obligations and reports uncovered scope. No passing result is recorded here. Evidence binding follows the [frame requirement](../requirements/README.md#bounded-transitions-and-reference-frames); reduction and interpretation coverage follow their common requirement owners.
 
@@ -8,7 +8,7 @@ The candidate's admitted common input fixes its discriminator set under [Candida
 
 ## Member Conformance
 
-Apply each case to the member's owned determinations and affected consumer bindings. Record applicability under [Construction Authority](../PRODUCT.md#construction-authority). A local review accounts for its scope; integrated assessment covers cross-member coverage and comparisons. An absent integrated assessment does not by itself fail a member's local criterion 5.
+Apply each case to the member's owned determinations and affected consumer bindings. Record applicability under [Construction Authority](../PRODUCT.md#construction-authority). A local review accounts for its scope; integrated assessment covers cross-member coverage and comparisons. An absent integrated assessment does not by itself fail a member's local discriminator criterion.
 
 | Discriminator | Expected distinction |
 |---|---|
@@ -67,7 +67,7 @@ Apply each case to the member's owned determinations and affected consumer bindi
 
 ## Universal Construction Discriminators
 
-These cases test the candidate's deciding rules under the [construction requirement](../requirements/README.md#universal-construction-requirement). They apply to member criterion 5 within the member's declared responsibility; the integrated checks below evaluate their composition and actual use.
+These cases test the candidate's deciding rules under the [construction requirement](../requirements/README.md#universal-construction-requirement). They apply to the member discriminator criterion within the member's declared responsibility; the integrated checks below evaluate their composition and actual use.
 
 | Discriminator | Expected distinction |
 |---|---|
@@ -83,7 +83,7 @@ These cases test the candidate's deciding rules under the [construction requirem
 
 ## Assurance Discriminators
 
-These cases assess the member text under criterion 5 and the [assurance requirement](../requirements/ASSURANCE.md). Actual operation of the affected paths is assessed at the integrated boundary below. One bounded demonstration may cover several cases; table rows impose no separate-run quota.
+These cases assess the member text under the discriminator criterion and the [assurance requirement](../requirements/ASSURANCE.md). Actual operation of the affected paths is assessed at the integrated boundary below. One bounded demonstration may cover several cases; table rows impose no separate-run quota.
 
 | Counterexample or adequate case | Required distinction |
 |---|---|
@@ -104,15 +104,15 @@ These cases assess the member text under criterion 5 and the [assurance requirem
 
 Applicable integrated evidence follows [Assurance of Construction](../requirements/ASSURANCE.md): the expected conclusions have assertion provenance, the runs have execution provenance, and retained evidence has supported applicability. These conditions use the existing criteria and carriers.
 
-These checks evaluate the recorded construction decisions and integrated candidate under the installed builder. They do not add candidate-text predicates to member criterion 5. The Executive applies the acceptance checks; the integrated Reviewer evaluates the whole-candidate obligations before C3 closure. Head-to-head evaluation follows [Candidate Comparison](../PRODUCT.md#candidate-comparison), with the same tasks, independently specified expectations and acquisition conditions. An unassessed candidate is not evidence that its peer qualifies.
+These checks evaluate the recorded construction decisions and integrated candidate under the installed builder. They do not add candidate-text predicates to the member discriminator criterion. The Executive applies the acceptance checks; the integrated Reviewer evaluates the whole-candidate obligations before C3 closure. Head-to-head evaluation follows [Candidate Comparison](../PRODUCT.md#candidate-comparison), with the same tasks, independently specified expectations and acquisition conditions. An unassessed candidate is not evidence that its peer qualifies.
 
 | Discriminator | Expected distinction |
 |---|---|
 | Each member passes its local checks while two members still decide the same shared question differently | C3 closure requires the integrated reduction assessment. Separate satisfied member results cannot erase the cross-member contradiction. |
 | A member reviewer agrees that a proposed replacement is clear, but no owner decision accepts its changed meaning | Review may support the proposal; dependent member acceptance waits for the exact replacement decision recorded in the ticket. A construction grant does not supply that acceptance. |
 | Five member criteria are satisfied and the sixth is missing, stale or falsified | The installed conjunction withholds member acceptance and preserves all component results. A general favourable verdict cannot replace missing or adverse evidence. Supported inapplicability of a conditional obligation is recorded separately; it does not waive any of the six criteria. |
-| A control actor answers correctly while the candidate's frame causes an incorrect answer | Preserve the applicable required task judgment under criterion 4. Control success neither proves that the fixture supplied the answer nor removes the frame-use failure. Attribution of benefit is a separate claim; an applicability correction needs its own governing reason. |
-| Separate members explain construction, triage and recovery but their consumers cannot carry one feature through the composition | Integrated assessment checks the shared owners and actual deciding path from the selected outcome through bounded work, observation, diagnosis and lawful continuation or closure. Criterion 4 evidence exercises the applicable path under independently specified expectations; prose alone does not establish use. Existing applicable evidence can support several cases; no separate run per table row is imposed. |
+| A control actor answers correctly while the candidate's frame causes an incorrect answer | Preserve the applicable required task judgment under the frame-use criterion. Control success neither proves that the fixture supplied the answer nor removes the frame-use failure. Attribution of benefit is a separate claim; an applicability correction needs its own governing reason. |
+| Separate members explain construction, triage and recovery but their consumers cannot carry one feature through the composition | Integrated assessment checks the shared owners and actual deciding path from the selected outcome through bounded work, observation, diagnosis and lawful continuation or closure. Frame-use criterion evidence exercises the applicable path under independently specified expectations; prose alone does not establish use. Existing applicable evidence can support several cases; no separate run per table row is imposed. |
 | Assertion provenance, formal interpretation and execution records exist separately but do not join on the claimed obligation | The affected demonstration follows the source obligation through its interpreted predicate and observed subject to the supported conclusion. It exposes a weak assertion, an insufficient observation and a shared-error case, retaining each claim's bounded standing. |
 | A repair invalidates some claims while other evidence remains applicable | The affected actual-use demonstration selects reassessment from supported impact, preserves known failures and unknown coverage, and combines new results with justified reuse. It exercises both valid retention and a missed-dependency or changed-oracle case; complete fresh execution is not required where the governing assurance is already established. |
 
