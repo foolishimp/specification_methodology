@@ -15,6 +15,7 @@
 | re_entry_point | this source project's requirements, then the standards |
 | intake_source | Owner, 1 Dec 2026: "when i have them build specifications and world models, a significant effort is spent refactoring versions numbers or identities witin documents, any time anything changes every refernce is broken and everthing needs to be repaired with cascading complexity"; then "this is a monumental waste of tokens when we should be applying every best of breed process for low coupling, inversion of control patterns, binding strategies, modularity etc." |
 | owner ruling | 1 Dec 2026: "STDO internally violates this, but its stable and so not worth refactoring, thats probably a 3.4 rework, but for 3.3.0 new projects would adopt its guidance" |
+| owner ruling 2 | 1 Dec 2026: "so we need to make this a constitutional process that we can late self adopt, and change for the installer etc." Executive's reading: 3.3.0 states it as a binding rule of the method with an adoption clause (a new project follows it from the start; a governed product and the method itself adopt it by their own work item); the method's self-adoption and the installer and manager changes come later, in Part B. If he meant installer changes in 3.3.0, Part A grows |
 | dependencies | Part A changes the payload, so 3.3.0 is a new cut (rc.8) and rc.7's index, archives, Builder pins and assessor handoff are redone once |
 | created_at | 2026-12-01 |
 
@@ -55,8 +56,8 @@ Authored pages carry identities that change for reasons unrelated to the page's 
 
 ## Parts
 
-- **Part A, in 3.3.0.** The method states the rule as guidance for a governed project's authored pages, where a new project meets it, and says that its own pages predate the rule and are not the pattern to copy. No rewrite of the method's pages. Done-when items 1 to 5 above belong to Part B, except that a new project following the guidance meets 1 and 2 by construction.
-- **Part B, 3.4.** The method's own pages, the lock, scoped evidence and the manager's check.
+- **Part A, in 3.3.0.** The method states the rule as a binding rule for a governed product's authored pages, with an adoption clause, where a new project meets it, and says that its own pages have not yet adopted it and are not the pattern to copy. No rewrite of the method's pages and no tool change; what the installer and manager write into a new project is tested against the rule and listed for Part B. Done-when items 1 to 5 above belong to Part B, except that a new project following the guidance meets 1 and 2 by construction.
+- **Part B, 3.4.** The method adopts its own rule: its pages, the installer and manager (one binding place, a generated record of exact values, the check), and scoped evidence.
 
 ## Not decided
 
