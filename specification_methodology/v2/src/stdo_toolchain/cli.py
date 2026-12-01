@@ -14,6 +14,7 @@ from .composition import verify_fleet_composition
 from .errors import StdoError
 from .git_source import GitSnapshot
 from .manifest import build_manifest, manifest_sha256
+from .reference_binding import check_references, render_text
 from .product_definition import (
     adopt_definition,
     basis_cut,
@@ -114,6 +115,21 @@ def _parser() -> argparse.ArgumentParser:
     )
     bootstrap.add_argument("--definition", type=Path, required=True)
     bootstrap.add_argument("--dry-run", action="store_true")
+
+    check = subparsers.add_parser(
+        "check-references",
+        help="Report each copied release, digest or position in a Product's authored pages",
+    )
+    check.add_argument("--definition", type=Path, required=True)
+    check.add_argument(
+        "--json", action="store_true", help="Print the machine-readable report"
+    )
+    check.add_argument(
+        "paths",
+        nargs="*",
+        type=Path,
+        help="Check only the authored pages under these paths",
+    )
 
     fleet = subparsers.add_parser(
         "fleet", help="Operate on discovered Product Definitions"
@@ -275,6 +291,9 @@ def _run_fleet(arguments: argparse.Namespace, store: Store) -> tuple[Any, int]:
 
 
 def run(arguments: argparse.Namespace) -> tuple[Any, int]:
+    if arguments.command == "check-references":
+        report = check_references(arguments.definition, arguments.paths)
+        return report, 0 if report["valid"] else 1
     store = Store(arguments.store)
     if arguments.command == "install":
         installed = store.install(
@@ -364,7 +383,10 @@ def main(argv: list[str] | None = None) -> None:
     arguments = parser.parse_args(argv)
     try:
         result, exit_code = run(arguments)
-        _print(result)
+        if arguments.command == "check-references" and not arguments.json:
+            print(render_text(result))
+        else:
+            _print(result)
     except StdoError as exc:
         _print({"error": str(exc)})
         exit_code = 2

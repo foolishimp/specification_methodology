@@ -1,0 +1,662 @@
+"""The reference-binding check: refuse a copied identity in a Product's authored pages.
+
+The rule is the Spec Method's Reference binding. An authored page depends on a
+stable name, never on a release version, a content digest or a position; exact
+values live only in a binding place, in records a tool generates, in evidence
+and in a release's record.
+
+The check learns what to read from the Product Definition and from properties of
+the files, never from a list of files:
+
+- Authored surfaces are the definition's goals, WHAT (intent, product,
+  specification), HOW (common, and each build tenant's design and
+  implementation), reference-frame bases and agent bootstrap targets. A
+  tenant's root is its territory, not a surface. URI fragments are dropped.
+- Record roots the definition declares (tickets, their lanes, comments,
+  sprints) are records, not pages, and are never walked; nor are the
+  directories the manager's discovery skips, nor symlinks.
+- Places are exempt by kind:
+  - a binding place (a Product Definition, a package manifest) and a release's
+    record (the release note the manager's manifest designates) hold versions,
+    digests and versioned names; their positional references still count;
+  - a generated record (the installed-release manifest, a lockfile), a page a
+    generator record lists as its output (a frame manifest's frames), and a
+    marker-bounded generated region (the bootstrap block in a declared target,
+    the frame generator's README regions) are exempt for every kind;
+  - the generator-written digest fields of a frame manifest are generated; its
+    other strings are authored;
+  - text kept verbatim from a third party, such as a licence, is not an
+    authored page.
+  The bootstrap block in any file that is not a declared target, such as the
+  setup template it is generated from, is authored and checked.
+
+The check reads files only; it needs no store and resolves no `stdo:` URI.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, Iterable
+from urllib.parse import unquote, urlparse
+
+from .constants import (
+    BOOTSTRAP_END,
+    BOOTSTRAP_START,
+    MANIFEST_KIND,
+    PRODUCT_DEFINITION_KIND,
+)
+from .errors import StdoError
+from .product_definition import _SKIP_DIRECTORIES
+
+REPORT_KIND = "stdo.reference-binding-check"
+
+# The kinds of breach, in report order, each with what the rule asks instead.
+KINDS: dict[str, str] = {
+    "release-version": "refer to the release as the basis, or name the binding place that holds the version",
+    "content-digest": "keep the digest in the binding place, a generated record or evidence; cite the member by name",
+    "version-in-name": "name the file, index, artifact or identifier by its purpose; the version lives in its binding place or a generated record",
+    "section-number": "cite the section by its heading",
+    "numbered-anchor": "link to the section's heading anchor, which carries no number",
+    "numbered-heading": "name the section by its heading alone, without a number",
+    "ordinal": "cite the element by its id or name, not by its position",
+    "line-range": "cite the section by its heading or the element by its id; a reader computes lines",
+}
+EXACT_VALUE_KINDS = frozenset({"release-version", "content-digest", "version-in-name"})
+
+# Places by kind: what each is exempt from.
+PLACE_EXEMPTIONS: dict[str, frozenset[str]] = {
+    "authored": frozenset(),
+    "binding-place": EXACT_VALUE_KINDS,
+    "release-record": EXACT_VALUE_KINDS,
+    "generator-record": frozenset(),
+}
+SKIPPED_PLACES = ("generated-record", "generated-page", "third-party-text")
+
+FRAME_MANIFEST_KIND = "reference_frame_declarations"
+GENERATED_REGION_MARKERS = (
+    ("<!-- frame-common:start -->", "<!-- frame-common:end -->"),
+    ("<!-- frame-index:start -->", "<!-- frame-index:end -->"),
+)
+_THIRD_PARTY_NAME = re.compile(r"^(?:LICEN[CS]E|COPYING|NOTICE)(?:[.-][A-Za-z0-9.]+)?$")
+_LOCKFILES = frozenset(
+    {
+        "package-lock.json",
+        "npm-shrinkwrap.json",
+        "pnpm-lock.yaml",
+        "yarn.lock",
+        "poetry.lock",
+        "uv.lock",
+        "Cargo.lock",
+        "Gemfile.lock",
+        "go.sum",
+    }
+)
+_PACKAGE_MANIFESTS = frozenset({"package.json", "pyproject.toml", "Cargo.toml"})
+_PLUGIN_DIRECTORIES = frozenset({".claude-plugin", ".codex-plugin"})
+_RELEASE_NOTE = re.compile(
+    r"(?:^|/)(?:release/release-note\.md|releases/v?\d+\.\d+\.\d+(?:-rc\.\d+)?\.md)$"
+)
+
+# --- Patterns -------------------------------------------------------------
+
+_FENCE = re.compile(r"^[ ]{0,3}(`{3,}|~{3,})")
+_HEADING = re.compile(r"^(#{1,6})[ \t]+(.+?)[ \t]*#*[ \t]*$")
+# A heading that carries a section number: "4. Name", "4 Name", "11.2 Name",
+# "11.5D Name" or "5B. Name"; "3D model" and "2026-12-01 ruling" do not.
+_NUMBERED_TITLE = re.compile(r"^(?:\d+(?:\.\d+)+[A-Z]?[.)]?|\d+[A-Z]?[.)]|\d+)\s")
+
+# Release or version name: x.y.z with an optional candidate suffix, or a
+# version-line name such as "release 3.3". A date written with dots is not one.
+_VERSION = re.compile(r"(?<![\w.§])v?\d+\.\d+\.\d+(?:-rc\.\d+|rc\d+)?(?!\w)(?!\.\d)")
+_DOTTED_DATE = re.compile(r"^(?:\d{1,2}\.\d{1,2}\.\d{4}|\d{4}\.\d{1,2}\.\d{1,2})$")
+_LINE_NAME = re.compile(
+    r"\b(?:STDO|[Ll]ine|[Rr]elease|[Vv]ersion|[Bb]asis)\s+v?\d+\.\d+(?![.\d])"
+)
+# A version inside a file, index, artifact or identifier name, or a release URI.
+_NAME_WITH_VERSION = re.compile(
+    r"[A-Za-z0-9_%/.:-]*?(?:"
+    r"[-_/]v?\d+[._]\d+[._]\d+(?:-?rc\.?\d+)?[A-Za-z0-9_%.-]*\.(?:json|zip|whl|txt|md|py|tar\.gz|html)"
+    r"|[A-Za-z][A-Za-z0-9]*_\d+_\d+(?:_\d+)?\.md"
+    r"|(?:releases|stdo-[a-z-]+)[-/]v?\d+\.\d+\.\d+(?:-rc\.\d+|rc\d+)?/"
+    r")"
+)
+# A kebab-case identifier ending in a version, such as `policy-v1`. A
+# camelCase keyword of another language, such as `stateDiagram-v2`, is not
+# the Product's identifier.
+_KEBAB_WITH_VERSION = re.compile(r"(?<![A-Za-z0-9_])[a-z0-9]+(?:-[a-z0-9]+)*-v\d+(?![\w.])")
+# Content digests: 64-hex, 40-hex, and an abbreviated identity of 7 to 12
+# lowercase hex characters holding a digit and a letter. A UUID is an
+# identifier, not a digest.
+_UUID = re.compile(
+    r"(?<![0-9A-Fa-f])[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}(?![0-9A-Fa-f])"
+)
+_DIGEST64 = re.compile(r"(?<![0-9a-fA-F])[0-9a-f]{64}(?![0-9a-fA-F])")
+_COMMIT40 = re.compile(r"(?<![0-9a-fA-F])[0-9a-f]{40}(?![0-9a-fA-F])")
+_SHORT_HEX = re.compile(r"(?<![0-9A-Za-z_-])[0-9a-f]{7,12}(?:…[0-9a-f]{4,12})?(?![0-9A-Za-z_])")
+# Positions.
+_SECTION_SIGN = re.compile(r"§\s*\d+(?:\.\d+)*")
+_SECTION_WORD = re.compile(r"\b[Ss]ections?\s+\d+(?:\.\d+)*\b")
+_LINK_FRAGMENT = re.compile(r"\]\(([^)\s#]*)#(\d[^)\s]*)\)")
+_NUMBERED_PART = re.compile(
+    r"\b(?:[Ss]teps?|[Ii]tems?|[Rr]ows?|[Rr]outes?|[Rr]ules?|[Pp]aragraphs?|[Cc]lauses?|[Qq]uestions?|"
+    r"[Cc]riteri(?:on|a)|[Pp]arts?|[Dd]iscriminators?|[Ss]tages?|[Pp]hases?)\s+\d+\b"
+)
+_ORDINAL = re.compile(
+    r"(?<![-\w])(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|last)\s+"
+    r"(?:rows?|items?|steps?|sections?|paragraphs?|bullets?|routes?|clauses?|sentences?|columns?|lines?|"
+    r"parts?|headings?|subsections?)\b"
+)
+_LINES = re.compile(r"\blines?\s+\d+(?:\s*(?:-|–|to)\s*\d+)?\b(?!\.\d)")
+_LINE_ANCHOR = re.compile(r"#L\d+(?:-L?\d+)?\b")
+_PATH_LINE = re.compile(
+    r"\b[\w./-]+\.(?:md|py|ts|tsx|js|jsx|json|ya?ml|toml|txt|html|sh|rs|go):\d+(?:[-:]\d+)?\b"
+)
+_JSON_STRING = re.compile(r'"((?:[^"\\]|\\.)*)"')
+_JSON_KEY = re.compile(r'^\s*"((?:[^"\\]|\\.)*)"\s*:')
+
+
+# --- Definition ----------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class Surfaces:
+    definition: Path
+    root: Path
+    surfaces: tuple[tuple[str, Path], ...]
+    records: tuple[Path, ...]
+    bootstrap_targets: frozenset[Path]
+
+
+def _local_reference(reference: Any, root: Path, where: str) -> Path | None:
+    if not isinstance(reference, str) or not reference:
+        return None
+    parsed = urlparse(reference)
+    if parsed.scheme or parsed.netloc:
+        return None
+    value = unquote(parsed.path)
+    if not value:
+        return None
+    candidate = Path(value)
+    if candidate.is_absolute():
+        raise StdoError(f"Product Definition {where} must be relative: {reference!r}")
+    resolved = (root / candidate).resolve()
+    try:
+        resolved.relative_to(root)
+    except ValueError as exc:
+        raise StdoError(
+            f"Product Definition {where} escapes product.source_project: {reference!r}"
+        ) from exc
+    return resolved
+
+
+def definition_surfaces(path: Path | str) -> Surfaces:
+    """The authored surfaces and record roots one Product Definition declares."""
+    definition = Path(path).resolve()
+    try:
+        document = json.loads(definition.read_bytes())
+    except FileNotFoundError as exc:
+        raise StdoError(f"Product Definition does not exist: {definition}") from exc
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise StdoError(f"Invalid Product Definition JSON at {definition}: {exc}") from exc
+    if not isinstance(document, dict) or document.get("kind") != PRODUCT_DEFINITION_KIND:
+        raise StdoError(f"Not an STDO Product Definition: {definition}")
+    product = document.get("product") or {}
+    source = product.get("source_project") if isinstance(product, dict) else None
+    parsed = urlparse(source) if isinstance(source, str) else None
+    if parsed is None or parsed.scheme not in {"", "file"} or parsed.netloc not in {"", "localhost"}:
+        raise StdoError(f"Product Definition has no local product.source_project: {definition}")
+    root = Path(unquote(parsed.path))
+    if not root.is_absolute():
+        root = definition.parent / root
+    root = root.resolve()
+    if not root.is_dir():
+        raise StdoError(f"product.source_project is not an existing directory: {root}")
+
+    surfaces: list[tuple[str, Path]] = []
+
+    def add(label: str, reference: Any) -> None:
+        resolved = _local_reference(reference, root, label)
+        if resolved is not None and (label, resolved) not in surfaces:
+            surfaces.append((label, resolved))
+
+    ticketing = document.get("ticketing") or {}
+    what = document.get("what") or {}
+    how = document.get("how") or {}
+    add("goals", ticketing.get("goals"))
+    add("intent", what.get("intent"))
+    add("product", what.get("product"))
+    for reference in what.get("specification") or []:
+        add("specification", reference)
+    for reference in how.get("common") or []:
+        add("how-common", reference)
+    for tenant in how.get("build_tenants") or []:
+        if not isinstance(tenant, dict):
+            continue
+        for reference in tenant.get("design") or []:
+            add("design", reference)
+        for reference in tenant.get("implementation") or []:
+            add("implementation", reference)
+    for basis in document.get("reference_frame_bases") or []:
+        if isinstance(basis, dict):
+            add("reference-frame-basis", basis.get("uri"))
+    bootstrap = (document.get("constitution") or {}).get("agent_bootstrap") or {}
+    targets: set[Path] = set()
+    for reference in bootstrap.get("targets") or []:
+        resolved = _local_reference(reference, root, "agent bootstrap target")
+        if resolved is not None:
+            targets.add(resolved)
+            add("agent-bootstrap", reference)
+
+    records: list[Path] = []
+    tickets = ticketing.get("tickets") or {}
+    for reference in [tickets.get("root"), *((tickets.get("lanes") or {}).values())]:
+        resolved = _local_reference(reference, root, "ticket root")
+        if resolved is not None:
+            records.append(resolved)
+    for carrier in ("comments", "sprints"):
+        value = ticketing.get(carrier)
+        if isinstance(value, dict):
+            resolved = _local_reference(value.get("root"), root, f"{carrier} root")
+            if resolved is not None:
+                records.append(resolved)
+    return Surfaces(definition, root, tuple(surfaces), tuple(records), frozenset(targets))
+
+
+# --- Walking -------------------------------------------------------------
+
+
+def _within(path: Path, ancestor: Path) -> bool:
+    try:
+        path.relative_to(ancestor)
+    except ValueError:
+        return False
+    return True
+
+
+def _walk(surface: Path, records: tuple[Path, ...]) -> Iterable[Path]:
+    if any(_within(surface, record) for record in records):
+        return
+    if surface.is_symlink():
+        return
+    if surface.is_file():
+        yield surface
+        return
+    if not surface.is_dir():
+        return
+    for directory, directories, files in os.walk(surface):
+        here = Path(directory)
+        directories[:] = sorted(
+            name
+            for name in directories
+            if name not in _SKIP_DIRECTORIES
+            and not (here / name).is_symlink()
+            and not any(_within(here / name, record) for record in records)
+        )
+        for name in sorted(files):
+            candidate = here / name
+            if not candidate.is_symlink() and candidate.is_file():
+                yield candidate
+
+
+def _read_text(path: Path) -> str | None:
+    data = path.read_bytes()
+    if b"\x00" in data:
+        return None
+    try:
+        return data.decode("utf-8")
+    except UnicodeDecodeError:
+        return None
+
+
+def _json_document(path: Path, text: str) -> Any:
+    if path.suffix != ".json":
+        return None
+    try:
+        return json.loads(text)
+    except ValueError:
+        return None
+
+
+def _frame_pages(manifest: Path, document: dict[str, Any], root: Path) -> set[Path]:
+    """The pages a frame manifest records as written by its generator."""
+    pages: set[Path] = set()
+    for frame in document.get("frames") or []:
+        if not isinstance(frame, dict) or not isinstance(frame.get("path"), str):
+            continue
+        relative = Path(frame["path"])
+        if relative.is_absolute() or ".." in relative.parts:
+            continue
+        for ancestor in manifest.parents:
+            candidate = ancestor / relative
+            if candidate.is_file():
+                pages.add(candidate.resolve())
+                break
+            if ancestor == root:
+                break
+    return pages
+
+
+# --- Scanning ------------------------------------------------------------
+
+
+@dataclass
+class Breach:
+    path: str
+    line: int
+    kind: str
+    text: str
+    in_code: bool
+
+    def as_dict(self) -> dict[str, Any]:
+        return {
+            "path": self.path,
+            "line": self.line,
+            "kind": self.kind,
+            "text": self.text,
+            "in_code": self.in_code,
+            "instead": KINDS[self.kind],
+        }
+
+    def as_line(self) -> str:
+        return f"{self.path}:{self.line}: {self.kind}: {self.text}: {KINDS[self.kind]}"
+
+
+def _slug(title: str) -> str:
+    """The heading-slug rule of the frame generator, which GitHub also uses."""
+    value = re.sub(r"<[^>]*>", "", title).replace("`", "").lower()
+    return re.sub(r"\s", "-", re.sub(r"[^\w\-\s]", "", value))
+
+
+@dataclass
+class _Anchors:
+    cache: dict[Path, dict[str, str] | None] = field(default_factory=dict)
+
+    def titles(self, path: Path) -> dict[str, str] | None:
+        if path not in self.cache:
+            titles: dict[str, str] | None = None
+            if path.is_file() and path.suffix == ".md":
+                text = _read_text(path)
+                if text is not None:
+                    titles = {}
+                    seen: dict[str, int] = {}
+                    for _, title in _headings(text.splitlines()):
+                        base = _slug(title)
+                        count = seen.get(base, 0)
+                        seen[base] = count + 1
+                        titles.setdefault(base if count == 0 else f"{base}-{count}", title)
+            self.cache[path] = titles
+        return self.cache[path]
+
+    def numbered(self, page: Path, target: str, fragment: str) -> bool:
+        """Whether a link's fragment names a numbered heading."""
+        destination = page if not target else (page.parent / unquote(target)).resolve()
+        titles = self.titles(destination)
+        if titles is not None and fragment in titles:
+            return bool(_NUMBERED_TITLE.match(titles[fragment]))
+        return bool(re.match(r"^\d{1,3}-", fragment))
+
+
+def _headings(lines: list[str]) -> Iterable[tuple[int, str]]:
+    fence = None
+    for number, line in enumerate(lines, 1):
+        match = _FENCE.match(line)
+        if match:
+            mark = match[1][:1]
+            fence = mark if fence is None else (None if fence == mark else fence)
+            continue
+        if fence is None:
+            heading = _HEADING.match(line)
+            if heading:
+                yield number, heading[2]
+
+
+def _region_lines(lines: list[str], markers: Iterable[tuple[str, str]]) -> set[int]:
+    inside: set[int] = set()
+    for start, end in markers:
+        open_at = None
+        for number, line in enumerate(lines, 1):
+            stripped = line.strip()
+            if open_at is None and stripped == start:
+                open_at = number
+            elif open_at is not None and stripped == end:
+                inside.update(range(open_at, number + 1))
+                open_at = None
+    return inside
+
+
+def _scan_segment(text: str) -> list[tuple[str, str]]:
+    """(kind, text) for each breach in one line or one JSON string."""
+    found: list[tuple[str, str]] = []
+    taken: list[tuple[int, int]] = []
+    for pattern in (_NAME_WITH_VERSION, _KEBAB_WITH_VERSION):
+        for match in pattern.finditer(text):
+            if not any(start <= match.start() < end for start, end in taken):
+                found.append(("version-in-name", match.group(0)))
+                taken.append(match.span())
+    for match in _VERSION.finditer(text):
+        if any(start <= match.start() < end for start, end in taken):
+            continue
+        if _DOTTED_DATE.match(match.group(0)):
+            continue
+        found.append(("release-version", match.group(0)))
+    line_names = [match.span() for match in _LINE_NAME.finditer(text)]
+    for match in _LINE_NAME.finditer(text):
+        found.append(("release-version", match.group(0)))
+    masked = _UUID.sub(lambda match: "-" * len(match.group(0)), text)
+    long_digests = [match.span() for match in _DIGEST64.finditer(masked)]
+    for match in _DIGEST64.finditer(masked):
+        found.append(("content-digest", match.group(0)))
+    for match in _COMMIT40.finditer(masked):
+        found.append(("content-digest", match.group(0)))
+    for match in _SHORT_HEX.finditer(masked):
+        value = match.group(0)
+        if (
+            re.search(r"\d", value)
+            and re.search(r"[a-f]", value)
+            and not any(start <= match.start() < end for start, end in long_digests)
+        ):
+            found.append(("content-digest", value))
+    for pattern in (_SECTION_SIGN, _SECTION_WORD):
+        for match in pattern.finditer(text):
+            found.append(("section-number", match.group(0)))
+    for pattern in (_NUMBERED_PART, _ORDINAL):
+        for match in pattern.finditer(text):
+            found.append(("ordinal", match.group(0)))
+    for match in _LINES.finditer(text):
+        if not any(start <= match.start() < end for start, end in line_names):
+            found.append(("line-range", match.group(0)))
+    for pattern in (_LINE_ANCHOR, _PATH_LINE):
+        for match in pattern.finditer(text):
+            found.append(("line-range", match.group(0)))
+    return found
+
+
+def scan_page(
+    text: str,
+    *,
+    page: Path | None = None,
+    shown: str = "",
+    place: str = "authored",
+    skip_lines: set[int] | None = None,
+    generated_json_fields: bool = False,
+    anchors: _Anchors | None = None,
+) -> list[Breach]:
+    """Every breach in one page's text, after its place's exemptions."""
+    exempt = PLACE_EXEMPTIONS[place]
+    skip = skip_lines or set()
+    anchors = anchors or _Anchors()
+    lines = text.splitlines()
+    is_json = page is not None and page.suffix == ".json"
+    is_markdown = page is None or page.suffix in {".md", ".markdown"}
+    breaches: list[Breach] = []
+    fence = None
+    for number, line in enumerate(lines, 1):
+        match = _FENCE.match(line)
+        if match:
+            mark = match[1][:1]
+            fence = mark if fence is None else (None if fence == mark else fence)
+            in_code = True
+        else:
+            in_code = fence is not None
+        if number in skip:
+            continue
+        found: list[tuple[str, str]] = []
+        if is_json:
+            key = _JSON_KEY.match(line)
+            if generated_json_fields and key and key.group(1).endswith("sha256"):
+                continue
+            for token in _JSON_STRING.finditer(line):
+                try:
+                    value = json.loads('"' + token.group(1) + '"')
+                except ValueError:
+                    value = token.group(1)
+                found.extend(_scan_segment(value))
+        else:
+            found.extend(_scan_segment(line))
+            if is_markdown and not in_code:
+                heading = _HEADING.match(line)
+                if heading and _NUMBERED_TITLE.match(heading[2]):
+                    found.append(("numbered-heading", line.strip()))
+        for link in _LINK_FRAGMENT.finditer(line):
+            if page is None or anchors.numbered(page, link.group(1), link.group(2)):
+                found.append(("numbered-anchor", link.group(0)[2:-1]))
+        for kind, value in found:
+            if kind not in exempt:
+                breaches.append(Breach(shown, number, kind, value, in_code))
+    return breaches
+
+
+# --- The check -----------------------------------------------------------
+
+
+def _place(path: Path, text: str, document: Any, frame_pages: set[Path]) -> str:
+    if _THIRD_PARTY_NAME.match(path.name):
+        return "third-party-text"
+    if path.name in _LOCKFILES:
+        return "generated-record"
+    if isinstance(document, dict) and document.get("kind") == MANIFEST_KIND:
+        return "generated-record"
+    if path.resolve() in frame_pages:
+        return "generated-page"
+    if isinstance(document, dict) and document.get("kind") == PRODUCT_DEFINITION_KIND:
+        return "binding-place"
+    if path.name in _PACKAGE_MANIFESTS or (
+        path.name == "plugin.json" and path.parent.name in _PLUGIN_DIRECTORIES
+    ):
+        return "binding-place"
+    if _RELEASE_NOTE.search(path.as_posix()):
+        return "release-record"
+    if isinstance(document, dict) and document.get("kind") == FRAME_MANIFEST_KIND:
+        return "generator-record"
+    return "authored"
+
+
+def check_references(
+    definition: Path | str, paths: Iterable[Path | str] = ()
+) -> dict[str, Any]:
+    """The reference-binding report for one Product Definition's authored pages."""
+    bound = definition_surfaces(definition)
+    selected = [Path(value).resolve() for value in paths]
+    for value in selected:
+        if not _within(value, bound.root):
+            raise StdoError(f"Checked path is outside product.source_project: {value}")
+
+    files: dict[Path, str] = {}
+    for label, surface in bound.surfaces:
+        for path in _walk(surface, bound.records):
+            resolved = path.resolve()
+            if selected and not any(_within(resolved, value) for value in selected):
+                continue
+            files.setdefault(resolved, label)
+    if selected and not files:
+        raise StdoError("No authored surface of the Product Definition lies under the checked paths")
+
+    texts: dict[Path, str] = {}
+    documents: dict[Path, Any] = {}
+    frame_pages: set[Path] = set()
+    for path in sorted(files):
+        text = _read_text(path)
+        if text is None:
+            continue
+        texts[path] = text
+        documents[path] = _json_document(path, text)
+        document = documents[path]
+        if isinstance(document, dict) and document.get("kind") == FRAME_MANIFEST_KIND:
+            frame_pages |= _frame_pages(path, document, bound.root)
+
+    anchors = _Anchors()
+    breaches: list[Breach] = []
+    places: dict[str, list[str]] = {}
+    for path, text in texts.items():
+        shown = path.relative_to(bound.root).as_posix()
+        place = _place(path, text, documents[path], frame_pages)
+        places.setdefault(place, []).append(shown)
+        if place in SKIPPED_PLACES:
+            continue
+        lines = text.splitlines()
+        skip = _region_lines(lines, GENERATED_REGION_MARKERS)
+        if path in bound.bootstrap_targets:
+            skip |= _region_lines(lines, [(BOOTSTRAP_START, BOOTSTRAP_END)])
+        breaches.extend(
+            scan_page(
+                text,
+                page=path,
+                shown=shown,
+                place=place,
+                skip_lines=skip,
+                generated_json_fields=place == "generator-record",
+                anchors=anchors,
+            )
+        )
+
+    totals = {kind: 0 for kind in KINDS}
+    by_file: dict[str, dict[str, int]] = {}
+    for breach in breaches:
+        totals[breach.kind] += 1
+        by_file.setdefault(breach.path, {kind: 0 for kind in KINDS})[breach.kind] += 1
+    return {
+        "kind": REPORT_KIND,
+        "definition": str(bound.definition),
+        "root": str(bound.root),
+        "paths": [str(value) for value in selected],
+        "surfaces": [
+            {"surface": label, "path": path.relative_to(bound.root).as_posix() or "."}
+            for label, path in bound.surfaces
+        ],
+        "valid": not breaches,
+        "files_checked": sum(
+            len(value) for key, value in places.items() if key not in SKIPPED_PLACES
+        ),
+        "files_with_breaches": len(by_file),
+        "places": {key: sorted(value) for key, value in sorted(places.items())},
+        "totals": totals,
+        "breach_count": len(breaches),
+        "by_file": dict(sorted(by_file.items())),
+        "breaches": [breach.as_dict() for breach in breaches],
+    }
+
+
+def render_text(report: dict[str, Any]) -> str:
+    """One line per breach, then the summary by kind."""
+    lines = [
+        f"{item['path']}:{item['line']}: {item['kind']}: {item['text']}: {item['instead']}"
+        for item in report["breaches"]
+    ]
+    exempt = ", ".join(
+        f"{key} {len(value)}"
+        for key, value in report["places"].items()
+        if key != "authored"
+    )
+    lines.append(
+        f"{report['breach_count']} breaches in {report['files_with_breaches']} of "
+        f"{report['files_checked']} checked files"
+        + (f" (by place: {exempt})" if exempt else "")
+    )
+    lines.append(
+        "by kind: " + ", ".join(f"{kind} {count}" for kind, count in report["totals"].items())
+    )
+    return "\n".join(lines)
