@@ -20,12 +20,12 @@ Current assessment standing and the preserved negative subject are bound by
 
 PC-06: Keep release-target indexes aligned with the selected latest releasable
 semantic source while preserving older exact consumers and applicable evidence.
-The separate 3.0.5-rc.1 candidate, full source/rule delta and finite identity
+The separate latest-method candidate, full source/rule delta and finite identity
 controls are retained under `.ai-workspace/work/LATEST_METHOD_INDEX_2026-11-13/`.
 Independent assessment and final-cut packaging reconciliation remain separate.
 
-The [historical 3.0.5 coverage record](../skills/stdo-context/indexes/stdo-3.0.5-rc.1-python-pure-refactor-v2/COVERAGE-STANDING.json) binds the admitted external
-assessment for the exact 3.0.5-rc.1 index/corpus/new Q0 and retains its
+The [historical coverage record of the latest-method entry](../skills/stdo-context/indexes/stdo-3.0.5-rc.1-python-pure-refactor-v2/COVERAGE-STANDING.json) binds the admitted external
+assessment for that entry's exact index/corpus/new Q0 and retains its
 prior-evidence reuse limits and residuals. Author-stage candidate or pending
 wording above and in frozen provenance is historical; this separate record
 supplies current standing. New queries inherit no verdict, and task success
@@ -45,8 +45,8 @@ previous conversation, with finite stale-summary, changed-evidence,
 uncertain-effect and declared-capacity observations under PC-S11/PC-S12.
 The author supplies no external semantic verdict or native-use result.
 
-The selected 3.3.0-rc.7 successor realizes PC-06/PC-07 through separate entries
-bound to the actual native cut. The release constructor preserves all prior
+The selected release-target successor realizes PC-06/PC-07 through separate entries
+bound to the actual native cut that [the release contract](../RELEASE.md) names. The release constructor preserves all prior
 index assets and the original development recipe. Exact source deltas, new
 assessment subjects and final installed/public-path evidence decide its release
 claims; historical query verdicts remain on their original subjects.

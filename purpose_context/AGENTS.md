@@ -28,7 +28,7 @@ an ID or inventing missing facts. Constraint coverage does not establish
 concrete task admission or future candidate success. Keep mechanical validity,
 semantic assessment, actual receipt and observed task value distinct.
 
-The selected 3.3 release work follows [the release contract](RELEASE.md).
+The selected release work follows [the release contract](RELEASE.md).
 Construction, release qualification and publication retain separate evidence.
 Existing global installations are outside that work. Separately scoped native assessments supply external
 evidence; they are never runtime dependencies or calls made by this engine. Required review and acceptance
@@ -39,12 +39,12 @@ binds the supported external judgment and preserved failed predecessor.
 
 For release-target index authoring, follow the [method-target policy](skills/stdo-context/references/method-targets.md).
 Select the latest releasable semantic source explicitly; the constructor's
-3.0.4 pin does not select the index target. The 3.3.0-rc.7 entries are separate from the preserved historical and development assets. Consumption still binds the caller's actual
+basis pin does not select the index target. The release-target entries are separate from the preserved historical and development assets. Consumption still binds the caller's actual
 complete basis, and final packaging must refresh bindings to its actual cut.
-Never fabricate a 3.0.6 identity or migrate an older consumer by index selection.
+Never fabricate a successor cut's identity or migrate an older consumer by index selection.
 
-The [historical 3.0.5 coverage record](skills/stdo-context/indexes/stdo-3.0.5-rc.1-python-pure-refactor-v2/COVERAGE-STANDING.json) binds the admitted external
-assessment for the exact 3.0.5-rc.1 index/corpus/new Q0 and retains its
+The [historical coverage record of the latest-method entry](skills/stdo-context/indexes/stdo-3.0.5-rc.1-python-pure-refactor-v2/COVERAGE-STANDING.json) binds the admitted external
+assessment for that entry's exact index/corpus/new Q0 and retains its
 prior-evidence reuse limits and residuals. Author-stage candidate or pending
 wording above and in frozen provenance is historical; this separate record
 supplies current standing. New queries inherit no verdict, and task success

@@ -1,8 +1,8 @@
 # Selected method target and construction basis
 
-Purpose Context's Product Definition continues to select installed STDO 3.0.4
-as its construction basis. The release target is exact native
-3.3.0-rc.7. The actual annotated cut and installed manifest are required before
+Purpose Context's Product Definition binds an installed STDO release as its
+construction basis. The release target is the exact native cut that the
+[release contract](../../../RELEASE.md) names. The actual annotated cut and installed manifest are required before
 its release-target indexes are generated. A version label cannot select bytes.
 
 The release contains separate `stdo-3.3.0-rc.7-python-pure-refactor-v2` and
@@ -13,8 +13,8 @@ membership/order, purpose and family from the pinned catalog. The native
 method is installed and verified by its manager; the catalog independently
 checks the actual manifest and selected source bytes at binding and reuse.
 
-The caller's actual complete method selection decides eligibility. Older 3.0.4
-and 3.0.5 consumers keep their matching historical entries. The retained
+The caller's actual complete method selection decides eligibility. Consumers on
+older bases keep their matching historical entries. The retained
 `stdo-development-sdlc-workflow-v1` entry remains an explicitly selected
 development projection alongside a complete operative constitution. No entry,
 installation or matching purpose ID adopts a method or migrates a consumer.
@@ -46,9 +46,10 @@ assessment's canonical index, corpus and complete query identities, including
 query ID. A changed identity refuses predecessor support. New supported
 judgments are separately supplied under the governing assessment contract.
 
-The historical 3.0.4 and 3.0.5 coverage records retain their original judgments.
+The historical coverage records of `stdo-3.0.4-python-pure-refactor-v2` and
+`stdo-3.0.5-rc.1-python-pure-refactor-v2` retain their original judgments.
 The corrected development SDLC delivery retained unknown semantic standing.
-Neither establishes the standing of a 3.3 query. New assessment and actual-use
+Neither establishes the standing of a query on a release-target entry. New assessment and actual-use
 records stay outside the public manifest to avoid circular identity. Independent
 review derives expectations from source before candidate exposure.
 

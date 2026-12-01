@@ -14,8 +14,8 @@ admission, repair, independent assessment, acceptance or release. The entry is
 unassessed: a delivery reports `covered: false` until an applicable external
 assessment binds its exact index, corpus and query.
 
-This release-target entry binds exact native `stdo://releases/v3.3.0-rc.7/`
-and the actual manifest digest returned by its pinned catalog entry. Verify that
+This release-target entry binds the exact native release URI and the actual
+manifest digest returned by its pinned catalog entry. Verify that
 complete native installation through its selected manager, then bind its actual
 source root. The caller still selects the default through its Product authority;
 installation and discovery do not adopt it. The historical development entry,
@@ -31,7 +31,7 @@ insufficient, and an optional Executive profile is not inferred.
 ## Bind, supply facts and consume
 
 Obtain the public manifest pin from the owning dependency selection. Let
-`<selected-native-root>` be the actual complete installed 3.3.0-rc.7 directory
+`<selected-native-root>` be the actual complete installed directory of that release,
 verified by the manager. It contains `manifest.json` and `standards/`. Obtain
 `<selected-method-uri>` and `<selected-manifest-sha256>` from that exact selected
 catalog entry's method binding; a guessed version or independently hashed replacement selects nothing.
