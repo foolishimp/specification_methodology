@@ -193,7 +193,7 @@ model should be available (P3). Examples:
 - `(<product-authority>, requirement, REQ-F-CAPABILITY-001)`
 - `(<product-authority>, requirement_family, REQ-F-CAPABILITY)`
 - `(<runtime-authority>, run, 550e8400-e29b-41d4-a716-446655440000)`
-- `(<release-authority>, release, 1.0.0-rc.1)`
+- `(<release-authority>, release, <version>-rc.<n>)`
 
 The important point is that `REQ-F-CAPABILITY` and `REQ-F-CAPABILITY-001`
 are not the same kind of identity, and that a runtime `run_id` and a

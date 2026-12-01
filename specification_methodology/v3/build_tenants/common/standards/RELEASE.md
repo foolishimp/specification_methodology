@@ -492,13 +492,13 @@ The shared-source RC-profile naming shape is (P3):
 
 For example, on an RC line:
 
-- candidate branch: `rc/example/3.0.0`;
-- first immutable cut: `example/v3.0.0-rc.1`;
-- second immutable cut: `example/v3.0.0-rc.2`;
-- latest-release branch: `release/example/3.0.0`; and
-- latest-published selector: `example/v3.0.0`.
+- candidate branch: `rc/example/<version>`;
+- first immutable cut: `example/v<version>-rc.1`;
+- second immutable cut: `example/v<version>-rc.2`;
+- latest-release branch: `release/example/<version>`; and
+- latest-published selector: `example/v<version>`.
 
-A stable example is `example/v3.0.2`, with the stable-v1 marker and no
+A stable example is `example/v<major>.<minor>.<patch>`, with the stable-v1 marker and no
 separate selector. The published tag is immutable.
 
 The unqualified RC profile remains lawful only under the single-project and

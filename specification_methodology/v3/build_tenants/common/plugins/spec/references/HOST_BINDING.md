@@ -92,11 +92,13 @@ or denied attempt is not a successful acquisition or completed work result.
 Documented interface: [Claude hook reference](https://code.claude.com/docs/en/hooks),
 [CLI reference](https://code.claude.com/docs/en/cli-reference) and
 [memory controls](https://code.claude.com/docs/en/memory). Session controls were
-inspected on Claude Code 2.1.306; actual qualification binds its exact retained run.
+inspected on the Claude Code version that the release note's evidence boundaries name;
+actual qualification binds its exact retained run.
 
 ## Codex: Declare The Remaining Boundary
 
-Codex 0.164.0 exposes the session override `--disable memories`; its effective
+Codex, at the version that the release note's evidence boundaries name, exposes
+the session override `--disable memories`; its effective
 feature state was locally checked. It removes that enabled feature for the
 invocation without editing global configuration. It does not establish that
 all ambient instructions are absent or that shell reads match the contract.

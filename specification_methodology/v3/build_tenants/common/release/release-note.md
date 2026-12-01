@@ -240,10 +240,10 @@ Definition whose basis URI carries a query or fragment is refused too.
 
 ## Changes to the documentation
 
-- `standards/documentation/README.md` is retitled "Read and use STDO 3.3",
+- `standards/documentation/README.md` is retitled "Read and use STDO",
   so its heading anchor changes from `read-and-use-stdo-31` to
-  `read-and-use-stdo-33`. It links the Purpose Context and STDO Skills
-  archives of this release where 3.1.0 linked one Product archive, and it
+  `read-and-use-stdo`. It routes to the Purpose Context and STDO Skills
+  archives of this release, named under Distribution, where 3.1.0 linked one Product archive, and it
   says that Representation Tools, STDO Representation and Axiom Indexer stay
   separately available from the 3.1.0 release. Its visual route carries the
   same qualification as the guide's.
@@ -282,7 +282,10 @@ release URI; its third-party wheels and constraints are those of 3.1.0.
 Purpose Context and STDO Skills ship with this cut, each in its own archive,
 where 3.1.0 shipped one archive of five Products; the cohort record binds
 each to this cut. Representation Tools, STDO Representation and Axiom
-Indexer stay separately available from the 3.1.0 release. The method's construction basis remains STDO 3.0.4. Follow
+Indexer stay separately available from the 3.1.0 release. Combined tooling,
+generated explorers, the ABI example, Lean sources, the proof reader, results
+and original receipts remain on the historical cut
+`specification_methodology/v3.0.5-rc.1`. The method's construction basis remains STDO 3.0.4. Follow
 [Getting Started](../plugins/spec/references/GETTING_STARTED.md#new-project)
 for the installation.
 
@@ -297,6 +300,8 @@ none earned qualification. Those frames were repaired after the runs, and no
 cold actor has used the repaired text. No frame is qualified; the frame index
 states each as not qualified in this form. Indexes and summaries built on an
 earlier cut transfer no coverage to this one. Human exact-cut acceptance
-and existing consumer adoption remain separate. Installing the candidate
+and existing consumer adoption remain separate. The session controls that
+`plugins/spec/references/HOST_BINDING.md` describes were inspected on Claude
+Code 2.1.306 and Codex 0.164.0. Installing the candidate
 changes no global installation or existing consumer selection.
 The [licence](../LICENSE) and third-party notices apply.
