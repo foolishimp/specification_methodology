@@ -6,7 +6,9 @@ result must equal the committed page, and every edit carries a proof that the
 new reference reaches the same target (a heading in the basis or the
 reconstruction predecessor, a record that holds the value, the basis bound at
 the definition, an id in a ticket). [Every edit](STEP5_EDITS.md) and
-[the proof run](STEP5_PROOF.txt): 228 edits in 29 files, no failure. The tools
+[the proof run](STEP5_PROOF.txt): 237 edits in 30 files, no failure. Every
+link target an edit adds (22) resolves from its page's directory, anchors
+included (`step5/linkcheck.py`). The tools
 are in `step5/` (`step5.py prove <group>...`; they read exports kept in the
 Worker's scratch).
 
@@ -22,6 +24,8 @@ Worker's scratch).
 | `42a5eacd6` | release-relation pages: builder mentions only |
 | `4bcc69596` | GOALS, historical sections and Revision Record |
 | `f0f763ef0` | README |
+| `89fd432e1` | this record (first form) |
+| `52eb425a6` | builder guide, `development/STDO_3_0_4.md` |
 
 ## Classification and counts
 
@@ -41,21 +45,22 @@ The check on `stdo_3.json`, before (`6017dab04`) and after.
 | tenant trees `claude/`, `codex/` | outside current surfaces in practice; declared by `how.build_tenants` | 33,007 | 33,007 | left (Executive's ruling at step 2); proposal below |
 | release payload `build_tenants/common/` | authored, release payload | 0 | 0 | unchanged |
 | README.md (not declared) | authored | 21 | 3 | edited, scanned with the check's page scanner; left: version-named links |
-| development/STDO_3_0_4.md (not declared) | binding page duplicating the manifest's pins | 27 | 27 | left; proposal below |
+| development/STDO_3_0_4.md (not declared) | authored (current builder guide) | 27 | 12 | edited, scanned with the page scanner; the resolve command reads the basis URI from `stdo_3.json` and yields the same argument; left: the ten-row member SHA-256 table, which duplicates the manifest's pins, and the writable tree's path `.stdo/tools/<release>/`, bound only here (two lines) |
 
-Version-named links in all: 17, to `development/STDO_3_0_4.md`,
-`requirements/STDO_3_0_1.md`, `requirements/RELEASE_3_1.md` and one release
-directory. Renaming the pages clears them; a rename removes a path, which this
-step's grant does not allow.
+Version-named links: 16 on declared pages to `development/STDO_3_0_4.md`,
+`requirements/STDO_3_0_1.md` and `requirements/RELEASE_3_1.md`, one link into a
+release directory from RELEASE_3_1, and three in the README. Renaming the
+pages clears them; a rename removes a path, which this step's grant does not
+allow.
 
 ## Proposals, not made
 
 1. Rename `development/STDO_3_0_4.md` to `development/BUILDER.md`,
    `requirements/STDO_3_0_1.md` to a name stating its purpose, and
    `requirements/RELEASE_3_1.md` to a name stating the release relation, with
-   their links. The builder guide then binds the basis by reference to
-   `stdo_3.json` and drops the member SHA-256 table the manifest already holds,
-   or becomes a generated record.
+   their links. The builder guide then drops the member SHA-256 table the
+   manifest already holds, or becomes a generated record, and its writable
+   tree takes a name without the release.
 2. PREDECESSOR_CLAIMS and the three release-relation pages are records placed
    under `what.specification`'s `./specification/requirements/`. Listing the
    other requirement files one by one would be a waiver by another name. The
@@ -64,7 +69,36 @@ step's grant does not allow.
 3. Remove the `urn:stdo-3:build-tenant:codex` and `urn:stdo-3:build-tenant:claude`
    objects from `how.build_tenants` in `stdo_3.json`; PRODUCT.md's Source
    Project Construction still says in the present tense that two tenants
-   supply HOW, so this is the owner's ruling first.
+   supply HOW, so this is the owner's ruling first. Untested against the
+   manager's definition validation. Exact change:
+
+   ```diff
+        "build_tenants": [
+   -      {
+   -        "id": "urn:stdo-3:build-tenant:codex",
+   -        "root": "./build_tenants/codex/",
+   -        "design": [
+   -          "./build_tenants/codex/design/"
+   -        ],
+   -        "implementation": [
+   -          "./build_tenants/codex/successor/",
+   -          "./build_tenants/codex/a_c/"
+   -        ]
+   -      },
+   -      {
+   -        "id": "urn:stdo-3:build-tenant:claude",
+   -        "root": "./build_tenants/claude/",
+   -        "design": [
+   -          "./build_tenants/claude/design/"
+   -        ],
+   -        "implementation": [
+   -          "./build_tenants/claude/standards/",
+   -          "./build_tenants/claude/a_c/"
+   -        ]
+   -      },
+          {
+            "id": "urn:stdo-3:build-tenant:common",
+   ```
 4. The check learns the binding places a definition locates
    (`composition[].contracts`, a frame basis's adopted projection), or those pins
    move into the definition.
@@ -90,6 +124,12 @@ step's grant does not allow.
 
 A 15-character commit prefix and a two-part version ("3.1") are not reported;
 both were edited by the rule.
+
+## Precision limit, for the review
+
+Where T-001 records many commits, "the commit T-001 records" names the record,
+not one entry; the sentence's date and event identify the entry. A link to the
+T-001 section would pin it.
 
 ## Close
 

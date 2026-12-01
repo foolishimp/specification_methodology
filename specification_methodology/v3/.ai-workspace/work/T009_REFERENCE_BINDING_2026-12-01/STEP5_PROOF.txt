@@ -1,4 +1,4 @@
-228 edits in 29 files; failures 0; notes 25
+237 edits in 30 files; failures 0; notes 27
   note specification/PRODUCT.md: the C3 acceptance criterion on frames in actual use (the fourth in the list, which opens "Each selected task of the member has a frame") is cited as the frame-use criterion
   note specification/PRODUCT.md: the C3 acceptance criterion that requires the discriminators to hold (the fifth) is cited as the discriminator criterion
   note specification/PRODUCT.md: Sequence step "The method is corrected from the steel thread's evidence" (the third) is cited by what it does
@@ -24,3 +24,5 @@
   note specification/REFERENCE_FRAME_BASIS.md: "§12 QA cadence" is the QA cadence subsection of EXECUTIVE_BASELINE §12, Complete engagement transition, in the basis
   note specification/REFERENCE_FRAME_BASIS.md: the C3 acceptance criterion on frames in actual use (the fourth) is cited as the frame-use criterion
   note specification/REFERENCE_FRAME_BASIS.md: the C3 acceptance criterion on frames in actual use (the fourth) is cited as the frame-use criterion
+  note development/STDO_3_0_4.md: the basis's standards/tooling/TOOLING.json holds 9c9626ffd20ea88a75ac8143802c13f4f828ec1c (read in the 3.0.4 export)
+  note development/STDO_3_0_4.md: run from the source project root, the added line prints stdo://releases/v3.0.4/, so the resolve argument is stdo://releases/v3.0.4/manifest.json as before
