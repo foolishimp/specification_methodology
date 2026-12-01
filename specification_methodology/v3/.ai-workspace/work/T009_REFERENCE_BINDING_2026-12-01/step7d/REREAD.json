@@ -10,294 +10,447 @@
    "rc7_disposition": "conserved",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
    "action": "keep",
-   "reason": "The members still in the group are byte-equal to the predecessor; the members T-009 changed left the group and are changed sections now, each conserved by rule or a claim of its own.",
+   "reason": "Compared with every digest field removed, only the member lists differ: the members T-009 changed left the group, which keeps only byte-equal members; each of those is a changed section now, conserved by rule or a claim of its own.",
+   "compared_fields": [
+    [
+     ".predecessor_sources",
+     "<list 13>",
+     "<list 9>"
+    ],
+    [
+     ".successor_sources",
+     "<list 13>",
+     "<list 9>"
+    ]
+   ],
    "differing_words": null
   },
   "byte-equal members under standards": {
    "rc7_disposition": "conserved",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
    "action": "keep",
-   "reason": "The members still in the group are byte-equal to the predecessor; the members T-009 changed left the group and are changed sections now, each conserved by rule or a claim of its own.",
+   "reason": "Compared with every digest field removed, only the member lists differ: the members T-009 changed left the group, which keeps only byte-equal members; each of those is a changed section now, conserved by rule or a claim of its own.",
+   "compared_fields": [
+    [
+     ".predecessor_sources",
+     "<list 22>",
+     "<list 2>"
+    ],
+    [
+     ".successor_sources",
+     "<list 22>",
+     "<list 2>"
+    ]
+   ],
    "differing_words": null
   },
   "byte-equal members under standards/templates": {
    "rc7_disposition": "conserved",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
    "action": "keep",
-   "reason": "The members still in the group are byte-equal to the predecessor; the members T-009 changed left the group and are changed sections now, each conserved by rule or a claim of its own.",
+   "reason": "Compared with every digest field removed, only the member lists differ: the members T-009 changed left the group, which keeps only byte-equal members; each of those is a changed section now, conserved by rule or a claim of its own.",
+   "compared_fields": [
+    [
+     ".predecessor_sources",
+     "<list 23>",
+     "<list 15>"
+    ],
+    [
+     ".successor_sources",
+     "<list 23>",
+     "<list 15>"
+    ]
+   ],
    "differing_words": null
   },
   "frame ac-task-a: copied section text": {
    "rc7_disposition": "superseded",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
    "action": "keep",
-   "reason": "Every copied section is still carried by a route or bind (the same count, the same sections not carried); only the manifest's digest moved with T-009 edits.",
+   "reason": "Compared with every digest field removed, only the declaration page's byte count differs; the copied sections carried and not carried are the same.",
+   "compared_fields": [
+    [
+     ".successor_sources[0].bytes",
+     5378,
+     5426
+    ]
+   ],
    "differing_words": null
   },
   "frame ac-task-a: prior qualification": {
    "rc7_disposition": "intentionally_removed",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
    "action": "keep",
-   "reason": "The successor locus is the Frame index; only the README's digest moved.",
+   "reason": "Compared with every digest field removed, the rc.7 and current claims are equal.",
+   "compared_fields": [],
    "differing_words": null
   },
   "frame ac-task-a: task": {
    "rc7_disposition": "superseded",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
    "action": "keep",
-   "reason": "The successor task text and whether it keeps the predecessor sentence as qualification_task are unchanged.",
+   "reason": "Compared with every digest field removed, the rc.7 and current claims are equal.",
+   "compared_fields": [],
    "differing_words": null
   },
   "frame acceptance-release: copied section text": {
    "rc7_disposition": "superseded",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
    "action": "keep",
-   "reason": "Every copied section is still carried by a route or bind (the same count, the same sections not carried); only the manifest's digest moved with T-009 edits.",
+   "reason": "Compared with every digest field removed, only the declaration page's byte count differs; the copied sections carried and not carried are the same.",
+   "compared_fields": [
+    [
+     ".successor_sources[0].bytes",
+     5016,
+     5098
+    ]
+   ],
    "differing_words": null
   },
   "frame acceptance-release: prior qualification": {
    "rc7_disposition": "intentionally_removed",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
    "action": "keep",
-   "reason": "The successor locus is the Frame index; only the README's digest moved.",
+   "reason": "Compared with every digest field removed, the rc.7 and current claims are equal.",
+   "compared_fields": [],
    "differing_words": null
   },
   "frame acceptance-release: task": {
    "rc7_disposition": "superseded",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
    "action": "keep",
-   "reason": "The successor task text and whether it keeps the predecessor sentence as qualification_task are unchanged.",
+   "reason": "Compared with every digest field removed, the rc.7 and current claims are equal.",
+   "compared_fields": [],
    "differing_words": null
   },
   "frame binding: copied section text": {
    "rc7_disposition": "superseded",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
    "action": "keep",
-   "reason": "Every copied section is still carried by a route or bind (the same count, the same sections not carried); only the manifest's digest moved with T-009 edits.",
+   "reason": "Compared with every digest field removed, only the declaration page's byte count differs; the copied sections carried and not carried are the same.",
+   "compared_fields": [
+    [
+     ".successor_sources[0].bytes",
+     5168,
+     5244
+    ]
+   ],
    "differing_words": null
   },
   "frame binding: prior qualification": {
    "rc7_disposition": "intentionally_removed",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
    "action": "keep",
-   "reason": "The successor locus is the Frame index; only the README's digest moved.",
+   "reason": "Compared with every digest field removed, the rc.7 and current claims are equal.",
+   "compared_fields": [],
    "differing_words": null
   },
   "frame binding: task": {
    "rc7_disposition": "superseded",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
    "action": "keep",
-   "reason": "The successor task text and whether it keeps the predecessor sentence as qualification_task are unchanged.",
+   "reason": "Compared with every digest field removed, the rc.7 and current claims are equal.",
+   "compared_fields": [],
    "differing_words": null
   },
   "frame bootstrap: copied section text": {
    "rc7_disposition": "superseded",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
    "action": "keep",
-   "reason": "Every copied section is still carried by a route or bind (the same count, the same sections not carried); only the manifest's digest moved with T-009 edits.",
+   "reason": "Compared with every digest field removed, only the declaration page's byte count differs; the copied sections carried and not carried are the same.",
+   "compared_fields": [
+    [
+     ".successor_sources[0].bytes",
+     11688,
+     11759
+    ]
+   ],
    "differing_words": null
   },
   "frame bootstrap: prior qualification": {
    "rc7_disposition": "intentionally_removed",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
    "action": "keep",
-   "reason": "The successor locus is the Frame index; only the README's digest moved.",
+   "reason": "Compared with every digest field removed, the rc.7 and current claims are equal.",
+   "compared_fields": [],
    "differing_words": null
   },
   "frame bootstrap: task": {
    "rc7_disposition": "superseded",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
    "action": "keep",
-   "reason": "The successor task text and whether it keeps the predecessor sentence as qualification_task are unchanged.",
+   "reason": "Compared with every digest field removed, the rc.7 and current claims are equal.",
+   "compared_fields": [],
    "differing_words": null
   },
   "frame configuration: copied section text": {
    "rc7_disposition": "superseded",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
    "action": "keep",
-   "reason": "Every copied section is still carried by a route or bind (the same count, the same sections not carried); only the manifest's digest moved with T-009 edits.",
+   "reason": "Compared with every digest field removed, only the declaration page's byte count differs; the copied sections carried and not carried are the same.",
+   "compared_fields": [
+    [
+     ".successor_sources[0].bytes",
+     6004,
+     6169
+    ]
+   ],
    "differing_words": null
   },
   "frame configuration: prior qualification": {
    "rc7_disposition": "intentionally_removed",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
    "action": "keep",
-   "reason": "The successor locus is the Frame index; only the README's digest moved.",
+   "reason": "Compared with every digest field removed, the rc.7 and current claims are equal.",
+   "compared_fields": [],
    "differing_words": null
   },
   "frame configuration: task": {
    "rc7_disposition": "superseded",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
    "action": "keep",
-   "reason": "The successor task text and whether it keeps the predecessor sentence as qualification_task are unchanged.",
+   "reason": "Compared with every digest field removed, the rc.7 and current claims are equal.",
+   "compared_fields": [],
    "differing_words": null
   },
   "frame dm-task-d: copied section text": {
    "rc7_disposition": "superseded",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
    "action": "keep",
-   "reason": "Every copied section is still carried by a route or bind (the same count, the same sections not carried); only the manifest's digest moved with T-009 edits.",
+   "reason": "Compared with every digest field removed, only the declaration page's byte count differs; the copied sections carried and not carried are the same.",
+   "compared_fields": [
+    [
+     ".successor_sources[0].bytes",
+     6153,
+     6232
+    ]
+   ],
    "differing_words": null
   },
   "frame dm-task-d: prior qualification": {
    "rc7_disposition": "intentionally_removed",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
    "action": "keep",
-   "reason": "The successor locus is the Frame index; only the README's digest moved.",
+   "reason": "Compared with every digest field removed, the rc.7 and current claims are equal.",
+   "compared_fields": [],
    "differing_words": null
   },
   "frame dm-task-d: task": {
    "rc7_disposition": "superseded",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
    "action": "keep",
-   "reason": "The successor task text and whether it keeps the predecessor sentence as qualification_task are unchanged.",
+   "reason": "Compared with every digest field removed, the rc.7 and current claims are equal.",
+   "compared_fields": [],
    "differing_words": null
   },
   "frame eb-task-d: copied section text": {
    "rc7_disposition": "superseded",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
    "action": "keep",
-   "reason": "Every copied section is still carried by a route or bind (the same count, the same sections not carried); only the manifest's digest moved with T-009 edits.",
+   "reason": "Compared with every digest field removed, only the declaration page's byte count differs; the copied sections carried and not carried are the same.",
+   "compared_fields": [
+    [
+     ".successor_sources[0].bytes",
+     6550,
+     6633
+    ]
+   ],
    "differing_words": null
   },
   "frame eb-task-d: prior qualification": {
    "rc7_disposition": "intentionally_removed",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
    "action": "keep",
-   "reason": "The successor locus is the Frame index; only the README's digest moved.",
+   "reason": "Compared with every digest field removed, the rc.7 and current claims are equal.",
+   "compared_fields": [],
    "differing_words": null
   },
   "frame eb-task-d: task": {
    "rc7_disposition": "superseded",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
    "action": "keep",
-   "reason": "The successor task text and whether it keeps the predecessor sentence as qualification_task are unchanged.",
+   "reason": "Compared with every digest field removed, the rc.7 and current claims are equal.",
+   "compared_fields": [],
    "differing_words": null
   },
   "frame member-build-assess: copied section text": {
    "rc7_disposition": "superseded",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
    "action": "keep",
-   "reason": "Every copied section is still carried by a route or bind (the same count, the same sections not carried); only the manifest's digest moved with T-009 edits.",
+   "reason": "Compared with every digest field removed, only the declaration page's byte count differs; the copied sections carried and not carried are the same.",
+   "compared_fields": [
+    [
+     ".successor_sources[0].bytes",
+     4988,
+     5042
+    ]
+   ],
    "differing_words": null
   },
   "frame member-build-assess: prior qualification": {
    "rc7_disposition": "intentionally_removed",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
    "action": "keep",
-   "reason": "The successor locus is the Frame index; only the README's digest moved.",
+   "reason": "Compared with every digest field removed, the rc.7 and current claims are equal.",
+   "compared_fields": [],
    "differing_words": null
   },
   "frame member-build-assess: task": {
    "rc7_disposition": "superseded",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
    "action": "keep",
-   "reason": "The successor task text and whether it keeps the predecessor sentence as qualification_task are unchanged.",
+   "reason": "Compared with every digest field removed, the rc.7 and current claims are equal.",
+   "compared_fields": [],
    "differing_words": null
   },
   "frame product-composition: copied section text": {
    "rc7_disposition": "superseded",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
    "action": "keep",
-   "reason": "Every copied section is still carried by a route or bind (the same count, the same sections not carried); only the manifest's digest moved with T-009 edits.",
+   "reason": "Compared with every digest field removed, only the declaration page's byte count differs; the copied sections carried and not carried are the same.",
+   "compared_fields": [
+    [
+     ".successor_sources[0].bytes",
+     3884,
+     3973
+    ]
+   ],
    "differing_words": null
   },
   "frame product-composition: prior qualification": {
    "rc7_disposition": "intentionally_removed",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
    "action": "keep",
-   "reason": "The successor locus is the Frame index; only the README's digest moved.",
+   "reason": "Compared with every digest field removed, the rc.7 and current claims are equal.",
+   "compared_fields": [],
    "differing_words": null
   },
   "frame product-composition: task": {
    "rc7_disposition": "superseded",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
    "action": "keep",
-   "reason": "The successor task text and whether it keeps the predecessor sentence as qualification_task are unchanged.",
+   "reason": "Compared with every digest field removed, the rc.7 and current claims are equal.",
+   "compared_fields": [],
    "differing_words": null
   },
   "frame rf-task-a: copied section text": {
    "rc7_disposition": "superseded",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
    "action": "keep",
-   "reason": "Every copied section is still carried by a route or bind (the same count, the same sections not carried); only the manifest's digest moved with T-009 edits.",
+   "reason": "Compared with every digest field removed, only the declaration page's byte count differs; the copied sections carried and not carried are the same.",
+   "compared_fields": [
+    [
+     ".successor_sources[0].bytes",
+     5851,
+     5984
+    ]
+   ],
    "differing_words": null
   },
   "frame rf-task-a: prior qualification": {
    "rc7_disposition": "intentionally_removed",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
    "action": "keep",
-   "reason": "The successor locus is the Frame index; only the README's digest moved.",
+   "reason": "Compared with every digest field removed, the rc.7 and current claims are equal.",
+   "compared_fields": [],
    "differing_words": null
   },
   "frame rf-task-a: task": {
    "rc7_disposition": "superseded",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
    "action": "keep",
-   "reason": "The successor task text and whether it keeps the predecessor sentence as qualification_task are unchanged.",
+   "reason": "Compared with every digest field removed, the rc.7 and current claims are equal.",
+   "compared_fields": [],
    "differing_words": null
   },
   "frame rf-task-b: copied section text": {
    "rc7_disposition": "superseded",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
    "action": "keep",
-   "reason": "Every copied section is still carried by a route or bind (the same count, the same sections not carried); only the manifest's digest moved with T-009 edits.",
+   "reason": "Compared with every digest field removed, only the declaration page's byte count differs; the copied sections carried and not carried are the same.",
+   "compared_fields": [
+    [
+     ".successor_sources[0].bytes",
+     5049,
+     5114
+    ]
+   ],
    "differing_words": null
   },
   "frame rf-task-b: prior qualification": {
    "rc7_disposition": "intentionally_removed",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
    "action": "keep",
-   "reason": "The successor locus is the Frame index; only the README's digest moved.",
+   "reason": "Compared with every digest field removed, the rc.7 and current claims are equal.",
+   "compared_fields": [],
    "differing_words": null
   },
   "frame rf-task-b: task": {
    "rc7_disposition": "superseded",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
    "action": "keep",
-   "reason": "The successor task text and whether it keeps the predecessor sentence as qualification_task are unchanged.",
+   "reason": "Compared with every digest field removed, the rc.7 and current claims are equal.",
+   "compared_fields": [],
    "differing_words": null
   },
   "frame stale-summary: copied section text": {
    "rc7_disposition": "superseded",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
    "action": "keep",
-   "reason": "Every copied section is still carried by a route or bind (the same count, the same sections not carried); only the manifest's digest moved with T-009 edits.",
+   "reason": "Compared with every digest field removed, only the declaration page's byte count differs; the copied sections carried and not carried are the same.",
+   "compared_fields": [
+    [
+     ".successor_sources[0].bytes",
+     5287,
+     5330
+    ]
+   ],
    "differing_words": null
   },
   "frame stale-summary: prior qualification": {
    "rc7_disposition": "intentionally_removed",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
    "action": "keep",
-   "reason": "The successor locus is the Frame index; only the README's digest moved.",
+   "reason": "Compared with every digest field removed, the rc.7 and current claims are equal.",
+   "compared_fields": [],
    "differing_words": null
   },
   "frame stale-summary: task": {
    "rc7_disposition": "superseded",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
    "action": "keep",
-   "reason": "The successor task text and whether it keeps the predecessor sentence as qualification_task are unchanged.",
+   "reason": "Compared with every digest field removed, the rc.7 and current claims are equal.",
+   "compared_fields": [],
    "differing_words": null
   },
   "frame traversal-task-f: copied section text": {
    "rc7_disposition": "superseded",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
    "action": "keep",
-   "reason": "Every copied section is still carried by a route or bind (the same count, the same sections not carried); only the manifest's digest moved with T-009 edits.",
+   "reason": "Compared with every digest field removed, only the declaration page's byte count differs; the copied sections carried and not carried are the same.",
+   "compared_fields": [
+    [
+     ".successor_sources[0].bytes",
+     5840,
+     5915
+    ]
+   ],
    "differing_words": null
   },
   "frame traversal-task-f: prior qualification": {
    "rc7_disposition": "intentionally_removed",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
    "action": "keep",
-   "reason": "The successor locus is the Frame index; only the README's digest moved.",
+   "reason": "Compared with every digest field removed, the rc.7 and current claims are equal.",
+   "compared_fields": [],
    "differing_words": null
   },
   "frame traversal-task-f: task": {
    "rc7_disposition": "superseded",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
    "action": "keep",
-   "reason": "The successor task text and whether it keeps the predecessor sentence as qualification_task are unchanged.",
+   "reason": "Compared with every digest field removed, the rc.7 and current claims are equal.",
+   "compared_fields": [],
    "differing_words": null
   },
   "plugins/spec/references/COORDINATED_HANDOFF.md, Compact Source Acquisition": {
@@ -565,7 +718,7 @@
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
    "action": "restate",
    "reason": "The successor text changed in meaning-bearing words under T-009; the rc.7 disposition stands.",
-   "restatement": "Adds that frame records pin no digest of a whole member, so an edit outside a named section leaves every declaration current; steps and items are cited by name.",
+   "restatement": "Adds that frame records pin no digest of a whole member, so an edit outside a named section leaves every declaration current; drops the sentence \"The index states each declaration's qualification standing.\" (each declaration's standing is still stated with what adopting it alone reads); steps and items are cited by name.",
    "differing_words": [
     [
      "",
@@ -803,7 +956,7 @@
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
    "action": "restate",
    "reason": "The successor text changed in meaning-bearing words under T-009; the rc.7 disposition stands.",
-   "restatement": "The private installation test is the one the release record names; the host versions inspected are stated here, the release's record.",
+   "restatement": "The checks that show the cut operates are package identity and the frame, link and reference checks the release record names; the private installation test is no longer named. The sentence that two rounds of cold actors used earlier private builds of the entry frame and two others, none earned qualification, and the frames were repaired after the runs, is dropped; no frame is qualified still stands. Adds the host versions on which the session controls were inspected.",
    "differing_words": [
     [
      "identity,",
@@ -1329,14 +1482,30 @@
    "rc7_disposition": "superseded",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
    "action": "restate",
-   "reason": "The member changed again since rc.7 (frame records route by heading and pin no whole-member digest; the documentation is regenerated from the changed members); the rc.7 disposition stands and its comparison is restated by T-009.",
+   "restatement": "The rc.7 comparison stands except the title and version: the title names no version, and the page names the exact native cut, the fixed release and the earlier release as the ones the release note names, by link, instead of copying them.",
+   "reason": "The member changed again under T-009; the rc.7 disposition stands.",
+   "compared_fields": [
+    [
+     ".successor_sources[0].bytes",
+     4135,
+     4183
+    ]
+   ],
    "differing_words": null
   },
   "standards/frames/FRAME_INPUTS.json": {
    "rc7_disposition": "superseded",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
    "action": "restate",
-   "reason": "The member changed again since rc.7 (frame records route by heading and pin no whole-member digest; the documentation is regenerated from the changed members); the rc.7 disposition stands and its comparison is restated by T-009.",
+   "restatement": "The rc.7 comparison stands; in addition no route or bind records a digest of its whole owning member (each keeps its section's digest and size), and one limit cites the context-construction section by name.",
+   "reason": "The member changed again under T-009; the rc.7 disposition stands.",
+   "compared_fields": [
+    [
+     ".successor_sources[0].bytes",
+     291042,
+     233260
+    ]
+   ],
    "differing_words": null
   },
   "standards/templates/AGENTS_TEMPLATE.md, STDO Bootstrap": {
