@@ -3,29 +3,29 @@
 ## Current corrective release
 
 The owner approves the self-contained method correction and authorizes
-[3.1.0-rc.3](../../../releases/3.1.0-rc.3/RELEASE.md) under the
-[release activation](../../../.ai-workspace/work/STDO_3_1_RC3_2026-11-18/ACTIVATION.md).
+the corrective release candidate that the
+[release activation](../../../.ai-workspace/work/STDO_3_1_RC3_2026-11-18/ACTIVATION.md) names.
 The current epic is publication and public verification of that exact six-Product
-cut. Construction remains on 3.0.4; earlier release records retain their subjects.
+cut. Construction remains on the basis; earlier release records retain their subjects.
 
 This file states the current work wave of this source project: what is being worked on now, and the state of each checkpoint. SELECTED means the product owner has chosen the item for current work. A checkpoint is one stage of the construction of the new release; [Checkpoints](PRODUCT.md#checkpoints) lists them.
 
 ## Current source distribution selection
 
-The owner selects build and publication of **3.1.0-rc.1 on public line 3.1.0**
-under the [release activation](../../../.ai-workspace/work/STDO_3_1_RELEASE_2026-11-15/ACTIVATION.md)
+The owner selects build and publication of **the initial release candidate on the public line**
+that the [release activation](../../../.ai-workspace/work/STDO_3_1_RELEASE_2026-11-15/ACTIVATION.md) names, under that activation
 and [current release relation](requirements/RELEASE_3_1.md). Six separately
 owned Products form the explicit cohort. Native A precedes exact-cut dependent
 assets and B; publication is atomic with public acquisition/readback. Construction
-uses the selected installed 3.0.4 basis, while the exact native predecessor
-remains 3.0.5-rc.1. The release work records its own bounded evidence and
+uses the selected installed basis, while the exact native predecessor
+remains the five-Product cut that its [release record](../.ai-workspace/work/STDO305_RC_RESET/RELEASED.md) names. The release work records its own bounded evidence and
 residuals; historical acceptance/results do not silently transfer.
 
 The owner selects the [SDLC defaults requirements](requirements/SDLC_DEFAULTS.md)
 under the [2026-11-14 admission](../../../.ai-workspace/work/SDLC_DEFAULTS_2026-11-14/ACTIVATION.md):
 an adopted default QA → causal triage → owner/carrier re-entry → verification
 route with drift control and bounded review termination. The work retains
-the exact 3.0.4 builder and preserved 3.0.5-rc.1 source predecessor. Independent
+the basis as its exact builder and the preserved source predecessor that record names. Independent
 assessment and actual-use evidence determine the changed development subject's
 bounded standing. The later release grant above selects the successor; it
 does not relabel those observations as new exact-cut evidence.
@@ -35,23 +35,23 @@ visual documentation. [Current development tools](../development/TOOLS.md) route
 to independently inventoried Products. The former common-tools distribution and
 proof constructors are archived intact. The current six-Product constructor
 and its qualification follow the separate release grant above. This routing change does not edit method law, common
-native payloads, released archives or installed components. STDO 3.0.4 remains the
+native payloads, released archives or installed components. The Product Definition's basis remains the
 selected construction basis.
 
 ## Historical release selection
 
-The owner selects the **complete 3.0.5-rc.1 release cohort on public version line 3.0.5**, including all
+The owner selects the **complete five-Product release cohort on its public version line**, including all
 five Products and required current tools, representation and host skills.
 [The current owner reset grant](../.ai-workspace/work/STDO305_RC_RESET/release-tools/ACTIVATION.json)
 records scope, roles, dependency frontier and closure conditions;
 [COMPLETE_RELEASE](requirements/COMPLETE_RELEASE.md) binds the requirements.
 The selected cohort is now released as normal GitHub Latest at the exact
-`v3.0.5-rc.1` cut. [The release record](../.ai-workspace/work/STDO305_RC_RESET/RELEASED.md)
+cut its release record names. [The release record](../.ai-workspace/work/STDO305_RC_RESET/RELEASED.md)
 binds the completed local/public qualification, checked atomic publication,
 actual Latest readback and retained limits.
-The 3.0.4 adoption below remains the current builder selection.
+The builder adoption below remains the current builder selection.
 
-The owner selects **3.0.4 as this source project's builder and released tooling**
+The owner selects **the release the adoption intake records as this source project's builder and released tooling**
 for the next pieces of work. [The adoption intake](../.ai-workspace/work/STDO304_BUILDER_ADOPTION/INTAKE.json)
 records the exact instruction; [the versioned binding](../development/STDO_3_0_4.md)
 locates the native skills, compact reader and 191-source tool bundle.
