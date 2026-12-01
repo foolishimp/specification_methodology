@@ -1156,7 +1156,7 @@
       "covers": [
         "REQ-ALG-007-A13"
       ],
-      "says": "Inside a larger repository, the working packet for the code says in one sentence, under the authority and the territory, that the folder lies inside a larger git repository, that the files outside it are the user's and no part of the step, and that a git command given without a path acts on the whole repository. The packet for the same step at the top of a repository, the first case, does not.",
+      "says": "Inside a larger repository, the working packet for the code says in one sentence, under the authority and the territory, that the folder lies inside a larger git repository, that the files outside it are the user's and no part of the step, and that a git command given without a path acts on the whole repository. The packet for the same step at the top of a repository, in the case of the packet for the code step of the first ticket, does not.",
       "given": {
         "fixture": "method",
         "vector": "write-code",
@@ -1269,7 +1269,7 @@
       "covers": [
         "REQ-ALG-007-A13"
       ],
-      "says": "Inside a larger repository, the evaluating packet for the code says the same sentence under the authority and the territory. The packet for the same evaluation at the top of a repository, the fifth case, does not.",
+      "says": "Inside a larger repository, the evaluating packet for the code says the same sentence under the authority and the territory. The packet for the same evaluation at the top of a repository, in the case of the evaluating session for the code, does not.",
       "given": {
         "fixture": "method",
         "vector": "write-code",

@@ -1,6 +1,6 @@
 /**
- * Item 3 of the ticket `261120-e8b1-every-flow-goes-through-the-calculus`: the
- * check of the event log against the flow terms (design, CALCULUS.md section
+ * The check of the ticket `261120-e8b1-every-flow-goes-through-the-calculus`
+ * that reads the event log: the check of the event log against the flow terms (design, CALCULUS.md section
  * 8). The check is given a log written here as S1 leaves it once every entry
  * a run adds names the run, and allows it. Then it is given that log with one
  * entry out of order, the planted breaks, and refuses each. It allows a run
@@ -96,7 +96,7 @@ function moved(lines: readonly string[], from: number, to: number): readonly str
   return [...rest.slice(0, place), entry, ...rest.slice(place)]
 }
 
-describe("ticket item 3, the check of the event log against the flow terms", () => {
+describe("the ticket's check of the event log, the check of the event log against the flow terms", () => {
   it("allows a log written as S1 leaves it, every run in it a whole word of run", () => {
     expect(refusals(text(S1))).toEqual([])
     for (const run of ["r1", "r2", "r3", "r4", "r5"]) {

@@ -149,7 +149,7 @@ describe("REQ-INTERFACE-004 one command cuts the whole release: the release of t
     const page = join(copy, "history", HISTORY)
     if (process.platform === "darwin") execFileSync("xattr", ["-w", "com.apple.lastuseddate#PS", "1700000000", page])
     else spawnSync("setfattr", ["-n", "user.lastuseddate", "-v", "1700000000", page])
-    // The download as the cut's third step packs it.
+    // The download as the cut's step "the download" packs it.
     const download = join(dirname(copy), "download.tar.gz")
     execFileSync(process.execPath, ["--input-type=module", "-e", `
       import { writeFileSync } from "node:fs"

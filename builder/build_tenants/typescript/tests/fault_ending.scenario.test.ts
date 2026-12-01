@@ -1,5 +1,5 @@
 /**
- * The ticket's second item (QA-13): a run that meets a fault ends as one of
+ * The ticket's finding QA-13: a run that meets a fault ends as one of
  * the four endings, with what the user does next, and the event log holds its
  * ending. Each fault is git's lock left on an index, as another git at work
  * there leaves it.

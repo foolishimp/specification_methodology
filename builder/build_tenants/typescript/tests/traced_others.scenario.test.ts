@@ -1,6 +1,6 @@
 /**
- * Item 5 of the ticket `261120-9636-findings-of-the-first-use-on-itself`: a
- * `traced` check leaves out the names of another product's requirements. The
+ * The finding of the ticket `261120-9636-findings-of-the-first-use-on-itself`
+ * on another product's names: a `traced` check leaves out the names of another product's requirements. The
  * stand-in's tests of S1 hold, beside S1's own, the requirements of a sample
  * product that a test builds, under a family S1's requirements do not have.
  * In three workspaces the user sets up, puts the method's graph back in place
@@ -93,7 +93,7 @@ beforeAll(async () => {
 
 afterAll(clean)
 
-describe("a traced check leaves out another product's names (the ticket's item 5)", () => {
+describe("a traced check leaves out another product's names (the ticket's finding on them)", () => {
   it("the graph has the tests' traced check, and every command before the last run did as S1's", () => {
     for (const c of [declared, undeclared, own]) {
       expect(c.check).not.toBe("")

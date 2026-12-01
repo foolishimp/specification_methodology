@@ -13,11 +13,12 @@
  * - S13: inside a larger repository, while the induction's session works, the
  *   user commits a file outside the folder on main, in a working tree of the
  *   user's own, which is named as committed on main while the session worked
- *   and asked nothing on (ticket 261125-083337-0fdf, item 7; D257), changes a
- *   second that git did not list, makes a tag and a
+ *   and asked nothing on (ticket 261125-083337-0fdf, on files outside the
+ *   folder that main changed; D257), changes a second that git did not list, makes a tag and a
  *   branch, stashes a change to a third, and commits a fourth that git listed
  *   as changed before the session started, on the ticket's branch, which is
- *   named as committed while the session worked (bug item 7; D256); while the
+ *   named as committed while the session worked (the bug of a file outside the folder named by git's list of
+ *   changed paths; D256); while the
  *   specification's session works, switches the folder to that branch; then a
  *   run is killed while the build's session works, and the ticket is built to
  *   its end, whose words name the fourth as taken into main.
@@ -193,7 +194,7 @@ describe("S13 inside a larger repository (R-12, G-9)", () => {
     expect(first.out).not.toContain("waits for your ruling")
   })
 
-  it("bug item 7, REQ-FLOW-001: a file git did not list, changed while the session worked, is named as changed; one git listed as changed, committed then, is named as committed while the session worked", () => {
+  it("the bug of a file outside the folder named by git's list of changed paths, REQ-FLOW-001: a file git did not list, changed while the session worked, is named as changed; one git listed as changed, committed then, is named as committed while the session worked", () => {
     const { first } = inside
     expect(first.out).toContain("b.txt outside the workspace's folder (changed)")
     expect(first.out).not.toContain("b.txt outside the workspace's folder (added)")
@@ -205,7 +206,7 @@ describe("S13 inside a larger repository (R-12, G-9)", () => {
     for (const f of ["a.txt", "b.txt", "c.txt"]) expect(committed).not.toContain(f)
   })
 
-  it("ticket 261125-083337-0fdf item 7, REQ-FLOW-001, REQ-PARAM-001: the file the user committed on main outside the folder while the session worked is named as committed on main, by what happened to it; nothing is asked on it, and none holds the ticket", () => {
+  it("ticket 261125-083337-0fdf, files outside the folder that main changed, REQ-FLOW-001, REQ-PARAM-001: the file the user committed on main outside the folder while the session worked is named as committed on main, by what happened to it; nothing is asked on it, and none holds the ticket", () => {
     const { first } = inside
     const onMain = first.out.split("\n").find((l) => l.startsWith("While the session on induct-ticket worked, these were committed on main, the branch the ticket left, outside the workspace's folder")) ?? ""
     expect(onMain, first.out).toContain("a.txt (changed)")

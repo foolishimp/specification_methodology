@@ -7,7 +7,7 @@
  * - A checkout release 3.2.0 left holds the active ticket's branch, which
  *   records no branch it left: the run is refused, names the checkout and
  *   gives the command that removes it; once the user has removed it, the next
- *   run goes on (bug item 6, R-16); so too where the user deleted the
+ *   run goes on (R-16); so too where the user deleted the
  *   checkout's folder and git still records it.
  * - The folder put on the branch the ticket left while the ticket's branch is
  *   checked out in another working tree: the run is refused, names both
@@ -20,8 +20,9 @@
  *   result; with that session's identities removed, it asks on both, and
  *   commits neither as the user's change by hand (REQ-FLOW-003-S1).
  * - The user says yes to a file a session wrote, and then takes the ruling's
- *   line out of the ticket: the next run names the file again (bug item 8);
- *   and `show` writes nothing (bug item 9).
+ *   line out of the ticket: the next run names the file again (the bug of a yes taken
+ *   out of the ticket);
+ *   and `show` writes nothing (the bug of `show`'s own index).
  * - S1 inside a larger repository is merged while the user has a file outside
  *   the folder uncommitted, one staged and one untracked: each is as it was,
  *   no file's time changes but the ticket's own, and the folder is on main
@@ -315,7 +316,7 @@ beforeAll(async () => {
 
 afterAll(clean)
 
-describe("bug item 6, R-16: a checkout release 3.2.0 left holds the active ticket's branch (REQ-FLOW-003-S1)", () => {
+describe("R-16: a checkout release 3.2.0 left holds the active ticket's branch (REQ-FLOW-003-S1)", () => {
   it("the run is refused, names the checkout and gives the command that removes it", () => {
     expect(earlier.refused.code, earlier.refused.out).toBe(2)
     expect(earlier.refused.out).toContain(earlier.place)
@@ -396,7 +397,7 @@ describe("REQ-FLOW-003-S1: a run killed while the build's session works, after i
   })
 })
 
-describe("bug items 8 and 9 (REQ-ALG-008, REQ-ALG-012)", () => {
+describe("the bugs of a yes taken out of the ticket and of `show`'s own index (REQ-ALG-008, REQ-ALG-012)", () => {
   it("REQ-ALG-008-A8: the user says yes to a file a session wrote, then takes the ruling's line out of the ticket: the next run names the file again", () => {
     expect(unruled.first.out, unruled.first.out).toContain("stray.txt (added)")
     expect(unruled.again.code, unruled.again.out).toBe(0)

@@ -1,7 +1,7 @@
 /**
  * Dependency order: items and the things they need and produce form a graph.
- * Each time, the first item in declared order whose every need is produced by
- * no other item still left is taken next. So every item comes after the
+ * Each time, of the items in declared order, the earliest whose every need is
+ * produced by no other item still left is taken next. So every item comes after the
  * producers of what it needs, and the items left when none can be taken lie on
  * a cycle of needs, or need what such an item produces. Over that order, each
  * item's needs through any others are known in one pass (`needed`).

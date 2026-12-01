@@ -301,7 +301,7 @@ describe("REQ-GRAPH-006 what is run in a vector's place", () => {
   })
 })
 
-describe("the laws of the terms a ticket carries (REQ-METHOD-006; CALCULUS.md, "The terms a ticket carries")", () => {
+describe('the laws of the terms a ticket carries (REQ-METHOD-006; CALCULUS.md, "The terms a ticket carries")', () => {
   const graphText = text("src", "method", "graph.json")
   const registryText = text("src", "method", "registry.json")
   // The method's registry with one entry more: a name for the specification and then the build, which no vector carries out.

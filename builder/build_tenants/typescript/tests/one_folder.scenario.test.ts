@@ -8,28 +8,29 @@
  *   working tree is added; the ticket records `dev` as the branch it left, and
  *   is merged into `dev` and no other, by a commit of the branch's whole tree
  *   with both parents, with no file written; while `dev` is checked out in
- *   another working tree, the merge is refused, naming it (bug items 1 and 2).
+ *   another working tree, the merge is refused, naming it (R-1 and R-2).
  *   A working tree of the user's own, whose folder is away while the ticket is
- *   built and merged, is still known to git when the folder is back (bug item
- *   5, R-11).
+ *   built and merged, is still known to git when the folder is back
+ *   (R-11).
  * - The folder put on main while a ticket is active: the run, the answer and
  *   a ticket are refused, naming both branches, and `show` answers and says
  *   so; the folder on no branch with no ticket active: the run is refused.
  * - Inside a larger repository, main changes a file outside the folder in
  *   which the user has work not committed: main is not taken in, and the run
- *   names the file (item 4 of what follows from one folder).
+ *   names the file (what follows from one folder, of uncommitted work in a file
+ *   main changed).
  * - A clone that has the ticket's branch only as a remote branch: the run
  *   makes the local branch at the remote branch's commit, asks the question
  *   the workspace cloned waits on and starts no session; a clone with no such
- *   branch is refused (bug item 4, G-5).
+ *   branch is refused (G-5).
  * - An answer of the user's no longer stands where main, taken in after it,
  *   changed a file of its node, though the file holds what it held (R-9).
  *   On the code: main holds the code's file as the branch does before the
  *   user's yes; after it main changes the file, the next run takes it in, a
  *   working session writes the file back as it was at the yes, and the user is
  *   asked on the code again, with the ticket not merged.
- * - The user's yes taken out of the ticket, and `show` writing nothing (bug
- *   items 8 and 9): `one_folder_cases.scenario.test.ts`.
+ * - The user's yes taken out of the ticket, and `show` writing nothing (the bugs
+ *   of a yes taken out of the ticket and of `show`'s own index): `one_folder_cases.scenario.test.ts`.
  *
  * @uses C13 C14
  * @is REQ-FLOW-001 REQ-FLOW-003 REQ-FLOW-004 REQ-FLOW-007 REQ-FLOW-008 REQ-ALG-004 REQ-ALG-008 REQ-ALG-012 REQ-VERIFY-002
@@ -208,7 +209,7 @@ beforeAll(async () => {
 
 afterAll(clean)
 
-describe("bug items 1 and 2: S1 built from the user's branch dev", () => {
+describe("R-1 and R-2: S1 built from the user's branch dev", () => {
   it("makes no checkout and adds no working tree (REQ-FLOW-001)", () => {
     expect(existsSync(dev.ws.path(".stdo-builder", "local", "checkouts"))).toBe(false)
     expect(dev.worktreesAfter).toBe(dev.worktreesBefore)
@@ -228,7 +229,7 @@ describe("bug items 1 and 2: S1 built from the user's branch dev", () => {
     expect(dev.elsewhere.code).toBe(2)
     expect(dev.heldAsItWas).toEqual(["true", "true", "true", "true"])
   })
-  it("bug item 5, R-11: a working tree of the user's own, whose folder was away while the ticket was built and merged, is still known to git when the folder is back (REQ-FLOW-001)", () => {
+  it("R-11: a working tree of the user's own, whose folder was away while the ticket was built and merged, is still known to git when the folder is back (REQ-FLOW-001)", () => {
     expect(dev.done.code, dev.done.out).toBe(0)
     expect(dev.knownAfter).toContain(`worktree ${dev.mine}\n`)
     expect(dev.knownAfter).toContain("branch refs/heads/mine")
@@ -287,7 +288,7 @@ describe("the folder not on the active ticket's branch (REQ-FLOW-001, REQ-FLOW-0
   })
 })
 
-describe("item 4 of what follows from one folder: main changed a file outside the folder in which the user has work not committed (REQ-FLOW-008)", () => {
+describe("what follows from one folder, of uncommitted work in a file main changed: main changed a file outside the folder in which the user has work not committed (REQ-FLOW-008)", () => {
   it("takes nothing in and names the file", () => {
     // No session of the run started: the run is refused (REQ-FLOW-008).
     expect(outside.run.code, outside.run.out).toBe(2)
@@ -297,7 +298,7 @@ describe("item 4 of what follows from one folder: main changed a file outside th
   })
 })
 
-describe("bug item 4, G-5: a clone of a workspace whose active ticket waits for the user's answer (REQ-FLOW-003)", () => {
+describe("G-5: a clone of a workspace whose active ticket waits for the user's answer (REQ-FLOW-003)", () => {
   const question = (said: Said): string => said.out.split("\n").find((l) => l.startsWith("Is the ticket inducted as you want it?")) ?? ""
   it("with the ticket's branch only as a remote branch: the run makes the local branch at the remote branch's commit and puts the folder on it", () => {
     expect(clone.run.code, clone.run.out).toBe(0)

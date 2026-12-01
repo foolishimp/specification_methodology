@@ -1,8 +1,8 @@
 /**
  * Where the identities taken at a session's start cannot serve, the commit the
  * session started from stands in for them, so what a session committed of its
- * own is asked about (ticket 261125-014851-46cb; REQ-ALG-008, its last four
- * acceptance lines; REQ-FLOW-003-S1, REQ-FLOW-005-S3, REQ-FLOW-006-S1). Every session is started by the agent's command as a process of
+ * own is asked about (ticket 261125-014851-46cb; REQ-ALG-008-A13, REQ-ALG-008-A14,
+ * REQ-ALG-008-A15 and REQ-ALG-008-A16; REQ-FLOW-003-S1, REQ-FLOW-005-S3, REQ-FLOW-006-S1). Every session is started by the agent's command as a process of
  * its own, the fixture agent of `script_agent.ts`, which writes S1's fixtures;
  * each workspace is a repository of its own under the system's temporary
  * folder, and every commit, `git gc` and `git prune` a session gives is given
@@ -23,7 +23,7 @@
  *   --prune=now`, so git no longer holds the commit the session started from.
  *   The run that started it knows that commit and no other stands in: the
  *   stand-in cannot be compared, and the flow fails (REQ-ALG-008, its law
- *   that the framework never goes on without the user's ruling; ticket item 3).
+ *   that the framework never goes on without the user's ruling; the ticket's item that the rest of ticket 261124-190535-753f stands).
  *
  * @uses C14 C5 C6
  * @is REQ-ALG-008 REQ-FLOW-003 REQ-FLOW-005 REQ-FLOW-006

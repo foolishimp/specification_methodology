@@ -109,7 +109,7 @@ const familyOf = (name: string): string | undefined => {
 /**
  * The names `pattern` finds in the texts, each with the part that states it:
  * the section, from one heading to the next, whose heading names it, or else
- * the first section that names it.
+ * the earliest section, in the page's order, that names it.
  */
 function stated(texts: readonly string[], form: Form): Map<string, string> {
   const byHeading = new Map<string, string>()

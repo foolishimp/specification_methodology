@@ -1,5 +1,5 @@
 /**
- * The ticket's third item: `show` asked while a run is at work. S1 is run to
+ * The ticket's finding on `show` asked while a run is at work. S1 is run to
  * the code step, whose working session, once it has written its files, waits
  * at a gate. While it waits, `show` writes none of git's indexes: the ticket's
  * folder's index of identities, the folder's own index, and main's. Asked

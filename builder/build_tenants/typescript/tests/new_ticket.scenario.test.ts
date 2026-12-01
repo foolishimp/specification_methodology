@@ -1,6 +1,5 @@
 /**
- * A new ticket after an earlier one was confirmed and merged (REQ-FLOW-004,
- * its last acceptance line), driven through the command-line program with the
+ * A new ticket after an earlier one was confirmed and merged (REQ-FLOW-004-A5), driven through the command-line program with the
  * stand-in agent, as scenario S1 is. S1's ticket is confirmed and merged; the
  * user then writes a new ticket, a fault in the code, and starts a run. The
  * user has confirmed nothing on the new ticket: its first question does not

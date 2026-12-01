@@ -1,6 +1,6 @@
 /**
- * Item 2 of the ticket `261120-9636-findings-of-the-first-use-on-itself`: the
- * answer runs no check. S1 is run to where it waits for the user's answer on
+ * The finding of the ticket `261120-9636-findings-of-the-first-use-on-itself`
+ * that `answer` runs every check: the answer runs no check. S1 is run to where it waits for the user's answer on
  * the code. The tests' run.sh, which the code's check "the tests pass" runs,
  * adds a line to a file outside the workspace each time it is run.
  *
@@ -83,7 +83,7 @@ beforeAll(async () => {
 
 afterAll(clean)
 
-describe("the answer runs no check (the ticket's item 2)", () => {
+describe("the answer runs no check (the ticket's finding on `answer`)", () => {
   it("the run waits for the answer on the code, and ran the tests' run.sh", () => {
     expect(asked.code, asked.out).toBe(0)
     expect(asked.out).toContain("waits for your answer on write-build")

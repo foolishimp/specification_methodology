@@ -261,7 +261,7 @@ describe("bug item 1f: the identities kept from the session's start are removed 
   })
 })
 
-describe("bug item 2: a session removes the event log while the run works (REQ-FLOW-003, REQ-FLOW-007)", () => {
+describe("the ticket's bug of the event log a session removed: a session removes the event log while the run works (REQ-FLOW-003, REQ-FLOW-007)", () => {
   it("the new log's first entry says that a new log was started, with the release in force, and the run says so once", () => {
     const { waited, c, logBefore } = logGone
     expect(waited.code, waited.out).toBe(0)

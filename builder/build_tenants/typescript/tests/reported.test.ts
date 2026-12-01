@@ -1,6 +1,6 @@
 /**
- * Item 4 of the ticket `261121-005043-reference-frames-and-the-activation-packet`
- * (D91): what a session's agent reports of its cost and its calls is read from
+ * The added item of the ticket `261121-005043-reference-frames-and-the-activation-packet`
+ * on each session's cost and calls (D91): what a session's agent reports of its cost and its calls is read from
  * what it printed, by the fields the settings name for that agent. An agent
  * that reports nothing is read as before.
  *

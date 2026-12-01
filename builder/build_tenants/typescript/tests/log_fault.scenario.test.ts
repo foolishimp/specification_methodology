@@ -1,6 +1,6 @@
 /**
- * The first item of the ticket `261120-c4a1-findings-of-the-calculus-build`
- * (F9): a run that cannot write its first or its last entry of the event log
+ * The finding of the ticket `261120-c4a1-findings-of-the-calculus-build` on a
+ * fault in writing a run's first or last log entry (F9): a run that cannot write its first or its last entry of the event log
  * ends as one of the four endings, and not with the exit code of a fault. The
  * fault is the log left read-only, as the user or another program may leave
  * it.

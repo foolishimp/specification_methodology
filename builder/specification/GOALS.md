@@ -42,6 +42,6 @@ H (commit exactly what was compared), I (keep session-start identities beyond an
 | T | Bound surviving test processes, remove network prerequisites from test execution, address temporary directories and isolate the timing test. |
 | X2 | Address library process termination, merge comparison errors, ignored-file check reuse, stand-in history and remaining G-12 packet issues. |
 
-Four later riders were taken out of E and deferred separately: count changes from last accepted content (C-7), make the evaluation's file-list command return paths (G-12, first item), name unchanged assets in the induction question (G-15), and correct how the parameter table counts a user's no (C-16).
+Four later riders were taken out of E and deferred separately: count changes from last accepted content (C-7), make the evaluation's file-list command return paths (G-12, on a reference to earlier content that shows file names only), name unchanged assets in the induction question (G-15), and correct how the parameter table counts a user's no (C-16).
 
 Other recorded follow-ups are the rewritten-title process mark (outside N), wording about a put-back branch subsequently merged, and the costly silent command check on induction. Further owner rulings remain open for graph-declared tickets (G-2), event-log tracking (G-5), user instruction files (G-10), C-17, C-22, R-25 and history (R-19). R-17 remains deferred as tampering; no acceptance depends on G-17.

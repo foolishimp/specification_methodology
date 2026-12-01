@@ -1,6 +1,6 @@
 /**
- * Item 3 of the ticket `261120-9636-findings-of-the-first-use-on-itself`: what
- * a failed session printed is kept. The user sets up, writes S1's ticket and
+ * The finding of the ticket `261120-9636-findings-of-the-first-use-on-itself`
+ * on what a failed session printed: what a failed session printed is kept. The user sets up, writes S1's ticket and
  * starts a run. The stand-in's working session on the induction prints a line
  * and fails, at every attempt, so the run ends. The run names where what that
  * session printed is kept. The line is there, in the workspace, and is neither
@@ -53,7 +53,7 @@ beforeAll(async () => {
 
 afterAll(clean)
 
-describe("what a failed session printed is kept (the ticket's item 3)", () => {
+describe("what a failed session printed is kept (the ticket's finding on it)", () => {
   it("the session on the induction failed, and the run ended", () => {
     expect(ticket).not.toBe("")
     expect(log.filter((e) => e.event === "session failed").map((e) => e.vector)).toContain("induct-ticket")

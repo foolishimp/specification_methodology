@@ -1,5 +1,5 @@
 /**
- * The ticket's first item (QA-08): `show` runs no check. S1 is run to where it
+ * The ticket's finding QA-08: `show` runs no check. S1 is run to where it
  * waits for the user's answer on the code. The tests' run.sh, which the code's
  * check "the tests pass" runs, adds a line to a file outside the workspace each
  * time it is run. `show`, asked twice, leaves that file as the run left it,

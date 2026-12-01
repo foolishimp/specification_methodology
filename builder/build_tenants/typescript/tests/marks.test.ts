@@ -113,7 +113,7 @@ describe("C12 the processes of a session (D212, D222, D223)", () => {
     const stale = row(900003, 900001, first, "earlier reading")
     writeFileSync(join(dir, "first"), root + ordinary + stale)
     writeFileSync(join(dir, "later"), root + ordinary + row(900004, 900001, first, "different start"))
-    // The unmatched fifth row requests another reading. All inputs are synthetic.
+    // The unmatched row of process 900005, the orphan, requests another reading. All inputs are synthetic.
     writeFileSync(join(dir, "enriched"), row(900001, 1, first, "agent FIXTURE_MARK=controlled") + ordinary +
       row(900003, 900001, first, "earlier reading SECRET=fixture") + row(900004, 900001, later, "SECRET=fixture") +
       row(900005, 1, later, "orphan FIXTURE_MARK=controlled"))
