@@ -178,7 +178,9 @@ function cutRelease() {
     // The library is the release's entry, so an application imports it by the product's name (REQ-INTERFACE-001, D190).
     exports: { ".": "./src/library/library.js" },
     bin: { [pkg.name]: "src/programs/cli.js" },
-    dependencies: pkg.dependencies
+    dependencies: pkg.dependencies,
+    // The method release the library gives, from the one place the product binds it; the library reads it here (D271).
+    binding: { method_release: pkg.binding.method_release }
   }
   writeFileSync(join(lib, "package.json"), `${JSON.stringify(libPackage, null, 2)}\n`)
 
@@ -212,7 +214,9 @@ function cutRelease() {
 
   cpSync(join(tenant, "packaging", "install.sh"), join(stage, "install.sh"))
   chmodSync(join(stage, "install.sh"), 0o755)
-  for (const f of ["INSTALL.md", "INSTRUCTIONS.md", "LICENSE", "CONTEXT_BINDING.example.json"]) cpSync(join(tenant, "packaging", f), join(stage, f))
+  for (const f of ["INSTALL.md", "INSTRUCTIONS.md", "LICENSE"]) cpSync(join(tenant, "packaging", f), join(stage, f))
+  // The example binding names the canonical provider's pin and its index as the product binds them, written in at the cut (D268, D271).
+  writeFileSync(join(stage, "CONTEXT_BINDING.example.json"), exampleBinding(readFileSync(join(tenant, "packaging", "CONTEXT_BINDING.example.json"), "utf8"), pkg.binding.context))
   // The guide names the release it ships in wherever it names a version (REQ-INTERFACE-003).
   writeFileSync(join(stage, "GETTING_STARTED.md"), readFileSync(join(tenant, "packaging", "GETTING_STARTED.md"), "utf8").replaceAll("<version>", version))
   facts.licence = licenceOf(join(stage, "LICENSE"))
@@ -376,6 +380,17 @@ function ship(folder, dep, stage) {
 }
 
 /** The library of the release just cut, as an application imports it: the product states its facts there once. */
+/** The example binding from its page in packaging/, each place it names a value of the product's binding given that value; one it names twice, or not at all, is refused (D271). */
+function exampleBinding(page, context) {
+  const values = { "<the canonical provider's pin>": context.providers.canonical, "<the index>": context.index_id }
+  let text = page
+  for (const [place, value] of Object.entries(values)) {
+    if (text.split(place).length !== 2) throw new Error(`the example binding does not name ${place} once`)
+    text = text.replace(place, value)
+  }
+  return text
+}
+
 function importLibrary() {
   const file = join(release, "lib", "src", "library", "library.js")
   const said = spawnSync(process.execPath, ["--input-type=module", "-e", `import(${JSON.stringify(pathToFileURL(file).href)}).then((l) => console.log(JSON.stringify({ RELEASE: l.RELEASE })))`], { encoding: "utf8" })

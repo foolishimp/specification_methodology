@@ -21,7 +21,7 @@ import { createHash } from "node:crypto"
 import { cpSync, existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, readlinkSync, realpathSync, rmSync, statSync, writeFileSync } from "node:fs"
 import { basename, dirname, isAbsolute, join, relative, resolve } from "node:path"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
-import { clean, installCommand, installed, RELEASE_VERSION, temporary, tenant, type Installed } from "./scenario_driver.js"
+import { clean, installCommand, installed, productBinding, RELEASE_VERSION, temporary, tenant, type Installed } from "./scenario_driver.js"
 
 interface Manifest {
   readonly profile: string
@@ -234,14 +234,16 @@ describe("REQ-INTERFACE-003 the product is installed from a release, with instru
     expect(said).toContain("The release holds an example, `CONTEXT_BINDING.example.json`")
     expect(said).toContain("With no binding, or none for a frame, a run goes on by the method's own sections")
     const example = readFileSync(join(made.release, "CONTEXT_BINDING.example.json"), "utf8")
-    expect(example).toBe(readFileSync(join(tenant, "packaging", "CONTEXT_BINDING.example.json"), "utf8"))
-    const binding = JSON.parse(example) as { profile: string; provider: { name: string; command: string[]; public_manifest_sha256: string }; contexts: { bundle: string; query: string; context: string; markdown: string }[] }
+    // The page in packaging/ with the canonical provider's pin and the index the product binds written in, and nothing else changed (D271).
+    const bound = productBinding().context
+    expect(example).toBe(readFileSync(join(tenant, "packaging", "CONTEXT_BINDING.example.json"), "utf8").replace("<the canonical provider's pin>", bound.providers.canonical).replace("<the index>", bound.index_id))
+    const binding = JSON.parse(example) as { profile: string; provider: { name: string; command: string[]; public_manifest_sha256: string; index_id: string }; contexts: { bundle: string; query: string; context: string; markdown: string }[] }
     expect(binding.profile).toBe("stdo-builder.context-binding/1")
     expect(binding.provider.name).toBe("Purpose Context")
-    // The pin is the canonical provider's, which the Purpose Context archive a release user holds ships, as the full check names it (D268).
-    const canonical = /"([0-9a-f]{64})": "the canonical [^"]* provider the Purpose Context archive ships"/.exec(readFileSync(join(tenant, "scripts", "context_inputs.mjs"), "utf8"))?.[1]
-    expect(canonical).toMatch(/^[0-9a-f]{64}$/)
-    expect(binding.provider.public_manifest_sha256).toBe(canonical)
+    // The pin is the canonical provider's, which the Purpose Context archive a release user holds ships, as the full check takes it (D268).
+    expect(binding.provider.public_manifest_sha256).toMatch(/^[0-9a-f]{64}$/)
+    expect(binding.provider.public_manifest_sha256).toBe(bound.providers.canonical)
+    expect(binding.provider.index_id).toBe(bound.index_id)
     const places = [...binding.provider.command, ...binding.contexts.flatMap((c) => [c.bundle, c.query, c.context, c.markdown])]
     expect(places.filter((p) => p.startsWith("/") || p.startsWith("~") || p.includes(".."))).toEqual([])
     // The example's query is about one ticket, so its task is bound to the ticket the assessment admits, and its grant is left to each session.

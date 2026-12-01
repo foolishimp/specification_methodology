@@ -47,6 +47,8 @@ import { PROFILE } from "../flows/context.js"
 import { registryOf, show as showFlow } from "../flows/show.js"
 import { ticket as ticketFlow, type TicketWritten, type Written } from "../flows/ticket.js"
 import { GIT_NEEDED, lineOf, MANAGER, PLACES, UNRELEASED, type Builder, type BuilderRecord, type Fault, type Opened } from "../flows/workspace.js"
+// The product's package manifest, the one binding place of the release it gives (D271); the release carries it beside its code.
+import manifest from "../../package.json" with { type: "json" }
 
 /** What every command gives back: its result, the same in plain words, and the exit code a program gives. */
 export interface Said<A> {
@@ -58,11 +60,8 @@ export interface Said<A> {
 /** The exit code of a command the program does not know, or one not given what it needs, once the usage is printed: 2, the code of a command refused (REQ-INTERFACE-001, D251). */
 export const NOT_GIVEN = 2
 
-/** The method release set-up names where the user names none: the release this build was tested on. */
-export const RELEASE: Release = {
-  uri: "stdo://releases/v3.3.0-rc.7/",
-  manifest: "dd07f9fc03c3ad5cd512df51040cd2fcb0b0f4adb645db1ac1fbce5fab86a1d9"
-}
+/** The method release set-up names where the user names none: the release this build was tested on, as the package manifest binds it, its one place (D271). */
+export const RELEASE: Release = { uri: manifest.binding.method_release.uri, manifest: manifest.binding.method_release.manifest }
 
 export interface Options {
   /** A folder of the stand-in agent's fixtures; sessions are then started by the stand-in. */

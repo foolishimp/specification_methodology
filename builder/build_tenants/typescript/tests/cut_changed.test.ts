@@ -2,11 +2,8 @@
  * What the cut writes of the release of the standards and of what is put off
  * is read, not typed into the release command (REQ-INTERFACE-004). The release
  * of the standards set-up installs where the user names none is stated once in
- * the product, in `RELEASE`: as the owner ruled on 30 November 2026 in ticket
- * T-008 of the method's repository, package B3 ("everything on 3.3
- * released"), it is 3.3.0-rc.7, the cut of 3.3 (D265, D266); before that, as
- * the user ruled in ticket 261124-055459-1851, it was 3.1.0-rc.3, where
- * release 3.2.0 pinned 3.1.0-rc.2 (R-6). A copy of the
+ * the product, in its binding in the package manifest, which `RELEASE` reads
+ * (D271); which release that is, the owner rules (D265, D266). A copy of the
  * source project with that one statement changed, and with the put-off marks
  * of two requirements changed, is cut by the same release command: its note
  * and its bundle follow, and the release it cut sets a product up on the
@@ -24,10 +21,10 @@ import { homedir } from "node:os"
 import { join } from "node:path"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import { RELEASE } from "../src/library/library.js"
-import { clean, cut, temporary, tenant, tenantCopy } from "./scenario_driver.js"
+import { clean, cut, productBinding, temporary, tenant, tenantCopy } from "./scenario_driver.js"
 
-/** The release of the standards the copy states: the one set-up named before ticket 261124-055459-1851. */
-const OTHER = { uri: "stdo://releases/v3.1.0-rc.2/", manifest: "b691b0249c82ff39033ae636c4eaa0ab44bafee3732c79a227eb9409d53776c4" }
+/** The release of the standards the copy states: the tests' other basis, which the method's release manager installs into the test's own store. */
+const OTHER = productBinding().tests.other_release
 const VERSION = "9.8.7-changed.1"
 const PATH = `${join(homedir(), ".local", "bin")}:${process.env.PATH ?? ""}`
 
@@ -42,8 +39,9 @@ beforeAll(() => {
   const cutName = /releases\/([^/]+)\/$/.exec(OTHER.uri)?.[1] ?? ""
   execFileSync("stdo", ["install", "--manifest-sha256", OTHER.manifest, cutName], { stdio: "pipe", env: { ...process.env, PATH, STDO_STORE: store } })
   copy = tenantCopy((c) => {
-    const library = join(c, "src", "library", "library.ts")
-    writeFileSync(library, readFileSync(library, "utf8").replace(RELEASE.uri, OTHER.uri).replace(RELEASE.manifest, OTHER.manifest))
+    // The one statement: the method release in the binding of the package manifest (D271).
+    const manifest = join(c, "package.json")
+    writeFileSync(manifest, readFileSync(manifest, "utf8").replace(RELEASE.uri, OTHER.uri).replace(RELEASE.manifest, OTHER.manifest))
     const requirements = join(c, "..", "..", "specification", "requirements")
     // REQ-INTERFACE-005 put off, and REQ-VERIFY-003 no longer.
     const iface = join(requirements, "INTERFACE.md")
@@ -63,7 +61,7 @@ const note = (): string => readFileSync(join(out, `stdo-${VERSION}`, "RELEASE_NO
 
 describe("REQ-INTERFACE-004 the release of the standards is stated once, and what the note says of it and of what is put off is read by the cut", () => {
   it("the release of the standards set-up installs where the user names none is the one the user ruled, stated in one place in the product", () => {
-    expect(RELEASE).toEqual({ uri: "stdo://releases/v3.3.0-rc.7/", manifest: "dd07f9fc03c3ad5cd512df51040cd2fcb0b0f4adb645db1ac1fbce5fab86a1d9" })
+    expect(RELEASE).toEqual(productBinding().method_release)
     const stating: string[] = []
     for (const top of ["src", "scripts", "packaging"]) {
       for (const f of readdirSync(join(tenant, top), { recursive: true }).map(String)) {
@@ -76,7 +74,7 @@ describe("REQ-INTERFACE-004 the release of the standards is stated once, and wha
         if (text.includes(RELEASE.manifest) || /stdo:\/\/releases\/v\d/.test(text)) stating.push(`${top}/${f}`)
       }
     }
-    expect(stating).toEqual(["src/library/library.ts"])
+    expect(stating).toEqual([])
   })
 
   it("changed there and nowhere else, it is the release the next cut's bundle holds and its note names, with no change to the release command", () => {

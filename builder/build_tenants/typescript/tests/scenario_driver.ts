@@ -28,6 +28,25 @@ import { writeTerm } from "../src/graph/written.js"
 import { refusals, strays, type InForce } from "./event_log_terms.js"
 
 export const tenant = join(dirname(fileURLToPath(import.meta.url)), "..")
+
+/** What the product binds, in its one place, the package manifest (D271): the method release the library gives, and the full check's context inputs. */
+export interface ProductBinding {
+  readonly method_release: { readonly uri: string; readonly manifest: string }
+  readonly context: {
+    readonly archive: { readonly name: string; readonly url: string; readonly sha256: string }
+    readonly providers: { readonly canonical: string; readonly source: string }
+    readonly index_id: string
+    readonly trial: Readonly<Record<string, string | null>>
+    readonly baseline: { readonly release: string; readonly manifest: string }
+  }
+  /** A second method release the tests set a product up on, installed by the method's release manager. */
+  readonly tests: { readonly other_release: { readonly uri: string; readonly manifest: string } }
+}
+
+/** The binding of the tenant at `at`, this one where none is given, read from its package manifest (D271). */
+export const productBinding = (at: string = tenant): ProductBinding =>
+  (JSON.parse(readFileSync(join(at, "package.json"), "utf8")) as { readonly binding: ProductBinding }).binding
+
 export const S1_FIXTURES = join(tenant, "tests", "fixtures", "stand-in", "s1")
 
 /** The ticket of S1: one paragraph saying what the product is to do. */

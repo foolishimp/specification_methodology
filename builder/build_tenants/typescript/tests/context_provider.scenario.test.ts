@@ -3,8 +3,8 @@
  * provider of the context (ticket 261126-142522-5e02; D261), run by the full
  * check on a clean copy of the source (D262). Its inputs come from
  * `scripts/context_inputs.mjs`, each pinned and verified before it is used: the
- * provider named by `STDO_CONTEXT_PROVIDER`, or else the canonical 3.3.0-rc.7
- * Purpose Context provider of the Purpose Context archive, kept in the cache or
+ * provider named by `STDO_CONTEXT_PROVIDER`, or else the canonical Purpose
+ * Context provider of the Purpose Context archive the product binds, kept in the cache or
  * fetched from its public release (D265, D266); the query and its independent assessment in the folder named
  * by `STDO_CONTEXT_TRIAL`, or else `tests/fixtures/context`; and the method
  * release, as its manager resolves and verifies it. Where an input cannot be
@@ -50,7 +50,7 @@ import { homedir } from "node:os"
 import { join } from "node:path"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import { fixtureAgent, type Fixed } from "./script_agent.js"
-import { clean, installed, S1_FIXTURES, S1_TICKET, temporary, tenant, Workspace, type Said } from "./scenario_driver.js"
+import { clean, installed, productBinding, S1_FIXTURES, S1_TICKET, temporary, tenant, Workspace, type Said } from "./scenario_driver.js"
 
 /** The provider's program, the pin of its public manifest, the folder of the query and its assessment, and the method release's folder, as `scripts/context_inputs.mjs` provides and verifies them (D262). */
 interface Inputs {
@@ -69,11 +69,11 @@ function provided(): Inputs {
 }
 
 let inputs: Inputs
-const INDEX = "stdo-3.3.0-rc.7-sdlc-workflow-v1"
-const RELEASE = "stdo://releases/v3.3.0-rc.7/"
-const MANIFEST = "dd07f9fc03c3ad5cd512df51040cd2fcb0b0f4adb645db1ac1fbce5fab86a1d9"
+/** The index, and the method release it is bound to, which the library gives, as the product binds them (D271). */
+const INDEX = productBinding().context.index_id
+const { uri: RELEASE, manifest: MANIFEST } = productBinding().method_release
 /** Another method release, for the product whose definition file selects it. */
-const OTHER = { uri: "stdo://releases/v3.1.0-rc.2/", manifest: "b691b0249c82ff39033ae636c4eaa0ab44bafee3732c79a227eb9409d53776c4" }
+const OTHER = productBinding().tests.other_release
 const NAME_TICKET = "Add an option --name to the existing hello command. Preserve its no-argument output and cover both invocations in the existing tests."
 
 /** How the binding names each fact of the trial's query: the task by the ticket the assessment admits. */

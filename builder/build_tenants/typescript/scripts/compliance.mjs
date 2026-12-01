@@ -429,6 +429,8 @@ for (const [file, m] of modules) {
       if (!allowed) fail(file, line, `a test imports "${spec}", which is neither the product's own nor its test runner`)
       continue
     }
+    // The library reads the release it gives from the package manifest, its one binding place, and nothing else of it (D271).
+    if (m.layer === "library" && resolveImport(file, spec) === join(root, "package.json")) continue
     if (spec.startsWith(".")) {
       const target = resolveImport(file, spec)
       const to = target === undefined ? undefined : layerOf(target)

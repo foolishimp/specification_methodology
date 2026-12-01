@@ -4,7 +4,7 @@
  * `scripts/context_inputs.mjs` as `run.sh` and the cases themselves do.
  *
  * The defaults are first shown to be there and valid on this machine: the
- * canonical 3.3.0-rc.7 provider of the Purpose Context archive, kept in the
+ * canonical provider of the Purpose Context archive the product binds, kept in the
  * cache or fetched (D265, D266),
  * and the trial in `tests/fixtures/context`. So a stop with an input named is
  * not for want of a default, and the default does not stand in for it. With
@@ -21,11 +21,13 @@ import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync
 import { homedir } from "node:os"
 import { join } from "node:path"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
-import { clean, temporary, tenant } from "./scenario_driver.js"
+import { clean, productBinding, temporary, tenant } from "./scenario_driver.js"
 
 const SCRIPT = join(tenant, "scripts", "context_inputs.mjs")
 const FIXTURE = join(tenant, "tests", "fixtures", "context")
-const CANONICAL = "71027508d6603b14e354c8d26ee123671315a61976a04cbdf23011020314a1b0"
+/** The canonical provider's pin and the archive's name, as the product binds them (D271). */
+const CANONICAL = productBinding().context.providers.canonical
+const ARCHIVE = productBinding().context.archive.name
 
 interface Ran {
   readonly code: number | null
@@ -57,7 +59,7 @@ describe("an input named for the real-provider cases (REQ-ALG-007 acceptance 15)
 
   afterAll(clean)
 
-  it("REQ-ALG-007 acceptance 15: with nothing named, the defaults are there: the canonical 3.3.0-rc.7 provider, verified by its pin, and the tests' own trial", () => {
+  it("REQ-ALG-007 acceptance 15: with nothing named, the defaults are there: the canonical provider, verified by its pin, and the tests' own trial", () => {
     expect(defaults.pin).toBe(CANONICAL)
     expect(defaults.trial).toBe(FIXTURE)
     expect(existsSync(defaults.provider)).toBe(true)
@@ -113,7 +115,7 @@ describe("an input named for the real-provider cases (REQ-ALG-007 acceptance 15)
     const other = inputs({ STDO_CONTEXT_TRIAL: changed }, [temporary("stdo-builder-inputs-")])
     expect(other.code).toBe(2)
     expect(other.out).toBe("")
-    expect(other.err).toContain("not the e9cc6ade942caa94215a3613b68db1fb146599c4085f1274b92fbe9b51e9843f of the query and the assessment the check accepts")
+    expect(other.err).toContain(`not the ${productBinding().context.trial["hello/query.json"] ?? ""} of the query and the assessment the check accepts`)
     const judged = temporary("stdo-builder-trial-")
     cpSync(FIXTURE, judged, { recursive: true })
     const assessment = JSON.parse(readFileSync(join(judged, "hello", "assessment.json"), "utf8")) as Record<string, unknown>
@@ -121,11 +123,11 @@ describe("an input named for the real-provider cases (REQ-ALG-007 acceptance 15)
     const reassessed = inputs({ STDO_CONTEXT_TRIAL: judged }, [temporary("stdo-builder-inputs-")])
     expect(reassessed.code).toBe(2)
     expect(reassessed.out).toBe("")
-    expect(reassessed.err).toContain("not the pending: no independent assessment of the query is accepted yet (D265) of the query and the assessment the check accepts")
+    expect(reassessed.err).toContain(`not the ${productBinding().context.trial["hello/assessment.json"] ?? "pending: no independent assessment of the query is accepted yet (D265)"} of the query and the assessment the check accepts`)
   })
 
   it("REQ-ALG-007 acceptance 15: STDO_CONTEXT_PRODUCTS naming no file stops the check; with an empty cache, nothing is fetched", () => {
-    const missing = join(temporary("stdo-builder-zip-"), "stdo-purpose-context-v3.3.0-rc.7.zip")
+    const missing = join(temporary("stdo-builder-zip-"), ARCHIVE)
     const cache = temporary("stdo-builder-cache-")
     const ran = inputs({ STDO_CONTEXT_PRODUCTS: missing, STDO_CONTEXT_CACHE: cache }, [temporary("stdo-builder-inputs-")])
     expect(ran.code).toBe(2)
@@ -148,7 +150,7 @@ describe("an input named for the real-provider cases (REQ-ALG-007 acceptance 15)
   })
 
   it("REQ-ALG-007 acceptance 15: a valid provider and a valid Purpose Context archive named together: the provider named is used, and the archive is kept in the cache", () => {
-    const zip = join(temporary("stdo-builder-zip-"), "stdo-purpose-context-v3.3.0-rc.7.zip")
+    const zip = join(temporary("stdo-builder-zip-"), ARCHIVE)
     cpSync(defaults.zip, zip)
     const cache = temporary("stdo-builder-cache-")
     const program = join(tree, "skills", "stdo-context", "scripts", "context.py")
@@ -158,7 +160,7 @@ describe("an input named for the real-provider cases (REQ-ALG-007 acceptance 15)
     const got = JSON.parse(ran.out) as { provider: string; provided: string }
     expect(got.provider).toBe(program)
     expect(got.provided).toContain("named by STDO_CONTEXT_PROVIDER")
-    expect(readdirSync(cache)).toEqual(["stdo-purpose-context-v3.3.0-rc.7.zip"])
+    expect(readdirSync(cache)).toEqual([ARCHIVE])
     expect(empty(out)).toBe(true)
   })
 })

@@ -10,7 +10,7 @@
 //
 // The inputs, each pinned by its identity and verified before it is used:
 //   the provider   STDO_CONTEXT_PROVIDER, the path of a provider's context.py, where it is named; else the canonical
-//                  3.3.0-rc.7 provider, purpose_context/ of the Purpose Context archive, which is STDO_CONTEXT_PRODUCTS
+//                  provider, purpose_context/ of the Purpose Context archive, which is STDO_CONTEXT_PRODUCTS
 //                  where it is named, else the archive kept in the cache, else the archive fetched from its public
 //                  release and kept there. The cache is STDO_CONTEXT_CACHE, by default .cache/context of this tenant,
 //                  which git ignores. An archive named is kept in the cache too, where a provider is also named.
@@ -26,6 +26,8 @@
 // script stops, exit 2, with a diagnostic that names it and how to supply it, and no default stands in for it: it is
 // checked before any default is looked at, and nothing is fetched or written. A default that cannot be provided
 // stops the script, exit 1.
+// The archive, the pins, the index and the trial's sha256 are read from the product's binding, in its package manifest,
+// their one place (D271).
 
 import { spawnSync } from "node:child_process"
 import { createHash } from "node:crypto"
@@ -35,19 +37,17 @@ import { fileURLToPath } from "node:url"
 
 const tenant = resolve(dirname(fileURLToPath(import.meta.url)), "..")
 
-/** The Purpose Context archive of 3.3.0-rc.7, one Product under its single root purpose_context/. Until 3.3.0 is published it is found only where it is named or kept in the cache; the place given is where the release publishes it (D266). */
-const PRODUCTS = {
-  name: "stdo-purpose-context-v3.3.0-rc.7.zip",
-  url: "https://github.com/foolishimp/specification_methodology/releases/download/specification_methodology%2Fv3.3.0-rc.7/stdo-purpose-context-v3.3.0-rc.7.zip",
-  sha256: "57e0b261d338604efc6b763342499c3ac066fd0dab3ba09b96d56c7e01063062"
-}
+/** What the product binds for the full check's context (D271). */
+const BOUND = JSON.parse(readFileSync(join(tenant, "package.json"), "utf8")).binding.context
+/** The Purpose Context archive the method release ships, one Product under its single root purpose_context/: its name, the place the release publishes it and its sha256. Until the release is published it is found only where it is named or kept in the cache (D266). */
+const PRODUCTS = BOUND.archive
 /** The sha256 of each provider's PUBLIC_MANIFEST.json the check accepts, and what it is. */
 const PINS = {
-  "71027508d6603b14e354c8d26ee123671315a61976a04cbdf23011020314a1b0": "the canonical 3.3.0-rc.7 provider the Purpose Context archive ships",
-  "31867d22c0ba2ecb130651cbe82336b06fa6aa17a4be7f0e7d4ed5cb60637e76": "the 3.3.0-rc.7 source provider"
+  [BOUND.providers.canonical]: "the canonical provider the Purpose Context archive ships",
+  [BOUND.providers.source]: "the source provider, purpose_context/ of the method's source at the commit that built the archive"
 }
 /** The sha256 of each file of the trial the check accepts; the assessment's is pending until the owner accepts an independent assessor's file (D265). */
-const TRIAL = { "hello/query.json": "e9cc6ade942caa94215a3613b68db1fb146599c4085f1274b92fbe9b51e9843f", "hello/assessment.json": "pending: no independent assessment of the query is accepted yet (D265)" }
+const TRIAL = Object.fromEntries(Object.entries(BOUND.trial).map(([path, sha]) => [path, sha ?? "pending: no independent assessment of the query is accepted yet (D265)"]))
 const ENTRY = join("skills", "stdo-context", "scripts", "context.py")
 const FILE = "tests/context_provider.scenario.test.ts"
 /** The groups of that file, each by its title under the file's own. */
@@ -103,7 +103,7 @@ const cacheOf = () => resolve(process.env["STDO_CONTEXT_CACHE"] || join(tenant, 
 
 /** The Purpose Context archive named by STDO_CONTEXT_PRODUCTS, verified; it writes nothing. */
 function namedZip(given) {
-  const how = `Name the Purpose Context archive of STDO 3.3.0-rc.7, ${PRODUCTS.url}, of sha256 ${PRODUCTS.sha256}, or leave STDO_CONTEXT_PRODUCTS unset to use the cache at ${cacheOf()} or fetch it.`
+  const how = `Name the Purpose Context archive ${PRODUCTS.name}, ${PRODUCTS.url}, of sha256 ${PRODUCTS.sha256}, or leave STDO_CONTEXT_PRODUCTS unset to use the cache at ${cacheOf()} or fetch it.`
   if (!isFile(given)) throw named("STDO_CONTEXT_PRODUCTS", `no file at ${given}`, how)
   if (sha256(given) !== PRODUCTS.sha256) throw named("STDO_CONTEXT_PRODUCTS", `a file of sha256 ${sha256(given)} at ${given}, not the Purpose Context archive`, how)
   return { zip: given, provided: `the Purpose Context archive named by STDO_CONTEXT_PRODUCTS, ${given}` }
@@ -189,7 +189,7 @@ async function provide(out) {
   const program = process.env["STDO_CONTEXT_PROVIDER"]
   const trial = process.env["STDO_CONTEXT_TRIAL"]
   const products = process.env["STDO_CONTEXT_PRODUCTS"]
-  const howProvider = `Name the context.py of a provider whose PUBLIC_MANIFEST.json, three folders above it, has one of the sha256 ${Object.keys(PINS).join(" or ")}, or leave STDO_CONTEXT_PROVIDER unset to use the canonical 3.3.0-rc.7 provider of the Purpose Context archive.`
+  const howProvider = `Name the context.py of a provider whose PUBLIC_MANIFEST.json, three folders above it, has one of the sha256 ${Object.keys(PINS).join(" or ")}, or leave STDO_CONTEXT_PROVIDER unset to use the canonical provider of the Purpose Context archive.`
   const howTrial = `Name a folder whose hello/query.json and hello/assessment.json have the sha256 ${Object.values(TRIAL).join(" and ")}, or leave STDO_CONTEXT_TRIAL unset to use tests/fixtures/context.`
   const zipNamed = products !== undefined && products !== "" ? namedZip(resolve(products)) : undefined
   let given
