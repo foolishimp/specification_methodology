@@ -50,14 +50,15 @@ Routes, in bytes:
 12. [ACTIVATION, Frame activation](../ACTIVATION.md#frame-activation): 837, within common route 3.
 13. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39786.
 14. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3419, within route 13.
-15. [PRODUCT_DEFINITION, Foundation to law: binding a project to the method](../PRODUCT_DEFINITION.md#foundation-to-law-binding-a-project-to-the-method): 19759; family-table rows 1, 2, 7 and 9 of 10.
+15. [PRODUCT_DEFINITION, Foundation to law: binding a project to the method](../PRODUCT_DEFINITION.md#foundation-to-law-binding-a-project-to-the-method): 20104; family-table rows 1, 2, 7 and 9 of 10.
 16. [REFERENCE_FRAME, Foundation to law](../REFERENCE_FRAME.md#foundation-to-law): 50429; family-table rows 5, 7, 8, 9, 10, 11, 12, 18, 19, 20, 21, 33, 34, 35 and 36 of 36.
-17. [SPEC_METHOD, Foundation to law: chain, outcome and build-tenant binding](../SPEC_METHOD.md#foundation-to-law-chain-outcome-and-build-tenant-binding): 20531; family-table row 8 of 13.
+17. [SPEC_METHOD, Foundation to law: chain, outcome and build-tenant binding](../SPEC_METHOD.md#foundation-to-law-chain-outcome-and-build-tenant-binding): 21336; family-table rows 4 and 8 of 13.
 18. [FOUNDATIONS, Assertions and observation](../FOUNDATIONS.md#assertions-and-observation): 5942.
 19. [FOUNDATIONS, Parallel derivation and mutual assurance](../FOUNDATIONS.md#parallel-derivation-and-mutual-assurance): 3281.
 20. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970.
 21. [REFERENCE_FRAME, RF-002 Finite attention](../REFERENCE_FRAME.md#rf-002-finite-attention): 686.
 22. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
+23. [SPEC_METHOD, Reference binding](../SPEC_METHOD.md#reference-binding): 3068.
 
 Read first: the orientation above and the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15687 bytes), and no route. Acquire each route when material.
 
@@ -86,7 +87,7 @@ Read first: the orientation above and the [common parts](../README.md#common-par
 
 ## Capability Envelope
 
-Bytes: routes 269169; read first 0; bound outside the routes 30013.
+Bytes: routes 273387; read first 0; bound outside the routes 30013.
 
 [Common lines](../README.md#capability-envelope).
 

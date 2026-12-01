@@ -2,7 +2,7 @@
 
 Tier 2. Owns the particular method: the position and identity of the
 method, the constitutional chain and its surfaces, the manifesto and the
-litmus tests, requirement and design law, trace closure, live-surface law,
+litmus tests, requirement and design law, trace closure, live-surface law, reference binding,
 outcome conservation, change management with intake triage and computed
 classification, the consistency gate, the sprint boundary, ambiguity
 governance, lifecycle sufficiency, lineage and the release version boundary,
@@ -162,7 +162,7 @@ derived from P0 and P6, with P0's open-world premise.
 | P6 independent; P1 independent; instance: owned layers, several realisations | By P6 authority exists only where it is declared and admitted, and by P1 a realisation's form carries no meaning of its own, so the declared specification governs: a build tenant, a design, code, a definition overlay or a derived view realises, locates or projects it and never becomes co-equal authority. | [Process constitution](#process-constitution); [Manifesto](#manifesto); [Constitutional chain](#constitutional-chain) | the declarative bias and the neutral constitutional examples of [Position](#position): policy choices of this member | 1, 9 |
 | P2 independent; P6 independent; instance: owned layers, layered surfaces | By P2 every obligation serves the selected outcome, so each live requirement has an owning design decision and downstream closure or explicit deferment. By P6 behaviour has authority only through what authorises it, so it traces back to the requirement and design that authorise it, and a break in that trace is drift. | [Trace closure and anti-drift](#trace-closure-and-anti-drift); [Spec-drivenness litmus](#spec-drivenness-litmus) items 6 to 8; [Requirement categories and classification](#requirement-categories-and-classification), the status axis; [§10](#10-design-records), `Implements:` | the four categories, the four statuses, the legacy classifications and the `Status` and `Category` fields; the ADR fields, ADRs per decision boundary, their storage defaults, their append-only lifecycle and the move of a narrowed shared ADR: domain choices of this member (§2, §10) | 1, 4, 9 |
 | P1 independent; P2 independent; instance: layered surfaces, several realisations | By P2 a layer exists so that the next can be derived from it, so a layer is sufficient when a competent actor can derive a conformant next layer from it, and a failure to derive is a defect of the upper layer. By P1 one meaning admits several representations, so several conformant realisations may satisfy one layer; the generic law is [EVALUATION §6](EVALUATION.md#6-conformance-of-realisations), Layered sufficiency. A realisation choice that no upper layer constrains belongs to design. | [Reconstruction litmus](#reconstruction-litmus); [Spec-drivenness litmus](#spec-drivenness-litmus) items 1 to 5; [Specification surface rule](#specification-surface-rule); [Design rule](#design-rule); [Requirement categories and classification](#requirement-categories-and-classification), the category axis | the layers of the chain and their order, and the conventional surface names: domain choices of this member ([Constitutional chain](#constitutional-chain), [Process constitution](#process-constitution)); where each surface lives: the product definition ([PRODUCT_DEFINITION §1](PRODUCT_DEFINITION.md#1-overlay-and-layout-independence)) | 1, 4, 6 |
-| P3 independent; instance: layered surfaces, immutable releases | By P3 a result binds the exact surface it read, so a live constitutional surface that changed in place would silently change what earlier results bound; it therefore changes by supersession or withdrawal, never in place, and is versioned history. For the same reason a version label binds an identity: an explicit one is reserved for an immutable release fact, a selector binding, or clearly historical or superseded material, never recency, and current truth is stated in the present tense. | [Live surface immutability](#live-surface-immutability); [Specification surface rule](#specification-surface-rule); [§6](#6-lineage-and-release), the release version boundary; [Spec-drivenness litmus](#spec-drivenness-litmus) item 9 | the exact tag `v<version>-rc.<n>` and the selector tag `v<version>`: a domain choice of this member, with release mechanics at [RELEASE](RELEASE.md#2-release-identities) | 1, 9 |
+| P3 independent; P0 recovered; P4b derived; instance: layered surfaces, immutable releases | By P3 a result binds the exact surface it read, so a live constitutional surface that changed in place would silently change what earlier results bound; it therefore changes by supersession or withdrawal, never in place, and is versioned history. For the same reason a version label binds an identity: an explicit one is reserved for an immutable release fact, a selector binding, or clearly historical or superseded material, never recency, and current truth is stated in the present tense. By P3 one identity has one binding, so an authored page depends on a stable name and refers to the release it stands on as the basis, and an element's id is never renumbered or reused. By P0 and P4b a value that can be re-acquired from its binding is not copied, since every copy must be repaired when the binding changes, so exact values live in generated records and evidence, and a repetition a reader needs is generated. | [Live surface immutability](#live-surface-immutability); [Specification surface rule](#specification-surface-rule); [§6](#6-lineage-and-release), the release version boundary; [Spec-drivenness litmus](#spec-drivenness-litmus) item 9; [Reference binding](#reference-binding) | the exact tag `v<version>-rc.<n>` and the selector tag `v<version>`: a domain choice of this member, with release mechanics at [RELEASE](RELEASE.md#2-release-identities); the Product Definition's `constitution.stdo.basis` as the one binding place of the basis, and the adoption clause: choices of this member | 1, 2, 9 |
 | P2 independent; P5 derived; instance: layered surfaces | By P2 the specification serves an outcome that use keeps testing, so use exposes conditions the current specification cannot express. By P5 an unexpressed condition is an open gap, not a satisfied one, so a constitutional gap reprices the surface that cannot express it, or is carried as recorded, governed debt, and an unanswered lifecycle phase is a recorded gap, never a silent absence. | [Renewal path](#renewal-path); [Operational lifecycle sufficiency](#operational-lifecycle-sufficiency); [Spec-drivenness litmus](#spec-drivenness-litmus) items 11 and 13 | the phases of the operational lifecycle and the `Gap:` and `Unanswered:` markers: domain choices of this member | 1, 5 |
 | P2 independent; P6 independent; instance: owned layers | By P2 progress is movement toward one selected outcome, so product progress is judged against it. By P6 evidence evaluates and does not decide, so it never selects, enlarges or replaces the outcome, and growth authority comes from an admitted basis and ends with it. A regression or unresolved gap falsifies the claim of the path it affects, so it blocks further promotion only on that path. | [§3](#3-outcome-conservation) | one selected, directly verifiable outcome per work wave; the four kinds of evidence, refining the progress categories of [ACTIVATION §5](ACTIVATION.md#5-work-state-and-restart), with the promotion block added to regression; admission recorded in the existing goals or ticket authority: policy choices of this member, with the carriers at [TICKETS](TICKETS.md); deletion, archival, quarantine and salvage mechanics: consumers | 5, 9 |
 | P6 independent; P4b derived; P5 derived; instance: owned layers | By P6 closure needs evidence, and by P4b and P5 what remains open stays recorded, so the evidence for closing a realisation claim includes its authority trace, its realisation proof, negative proof where drift is plausible and the open pressure that remains. | [§9](#9-evidence); [Spec-drivenness litmus](#spec-drivenness-litmus) item 10 | none here: the closure condition is [TICKETS §7](TICKETS.md#condition-based-closure-and-reuse), and the rules of evidence are EVALUATION §1 to §3, §6 and §7, and ASSURANCE | 9 |
@@ -190,7 +190,7 @@ its own locus:
 - Row 1, the declared specification governs: [ASSURANCE §1](ASSURANCE.md#1-verification-layers), where each layer of the chain preserves a distinct kind of truth; [DESIGN_MODULE §5](DESIGN_MODULE.md#5-ontology-first-design), where implementation and tests substitute for no layer, and the [DESIGN_MODULE family table](DESIGN_MODULE.md#foundation-to-law), whose row for purpose, position and the core rule imports F10; the [ODD family table](ODD.md#foundation-to-law), whose row for method role and composition imports F10 for the chain that domain-correct work needs.
 - Row 2, trace closure, requirement status and design records: [DESIGN_MODULE §5 Ontology projection](DESIGN_MODULE.md#ontology-projection), where every implementation branch and test expectation traces to requirements plus accepted design; [TICKETS §7 Recorded judgment and owner-ruling continuity](TICKETS.md#recorded-judgment-and-owner-ruling-continuity), whose repricing dispositions record standing as the lifecycle statuses record a requirement's; [CONFORMANCE §5](CONFORMANCE.md#5-discriminator-coverage), discriminator 48, where a lifecycle label or classification decides no admission, compliance or closure; [Fundamental migration](#fundamental-migration), where an adopted inherited requirement takes a lifecycle status of the live surface; [§11](#11-build-tenant-binding), rule 1, where a tenant's bindings are recorded as design decisions under §10.
 - Row 3, layer sufficiency and several realisations: [§11](#11-build-tenant-binding), rule 1 and Application in this method, where the execution binding is chosen under the Design rule; [WRITING_GUIDE §7](WRITING_GUIDE.md#7-specification-artifact-practice), whose discipline, with the layer checks of its §8, keeps each sentence in its layer and asks whether the next layer can derive from the artifact.
-- Row 4, live surface immutability and the version boundary: [RELEASE §6 Release-scoped assets](RELEASE.md#release-scoped-assets), where a live constitutional surface's use of version labels follows the surface rule; [WRITING_GUIDE §9](WRITING_GUIDE.md#9-current-surface-writing), which writes the current surface in the present tense and removes what is no longer live; [IDENTITY §9](IDENTITY.md#9-release-version-boundary), where an immutable release cut is the only exact operative release identifier and release version is not object identity; [Fundamental migration](#fundamental-migration), a supersession by a new constitutional surface and no in-place mutation.
+- Row 4, live surface immutability, the version boundary and reference binding: [RELEASE §6 Release-scoped assets](RELEASE.md#release-scoped-assets), where a live constitutional surface's use of version labels follows the surface rule; [WRITING_GUIDE §9](WRITING_GUIDE.md#9-current-surface-writing), which writes the current surface in the present tense, removes what is no longer live and sends a page's references to Reference binding; [IDENTITY §9](IDENTITY.md#9-release-version-boundary), where an immutable release cut is the only exact operative release identifier and release version is not object identity; [Fundamental migration](#fundamental-migration), a supersession by a new constitutional surface and no in-place mutation; [Procedures](#procedures), where bootstrapping a project writes every surface under Reference binding.
 - Row 5, the renewal path and lifecycle sufficiency: [ASSURANCE §16](ASSURANCE.md#16-module-lifecycle-confirmation), which applies the three answers to the design evidence of a governed boundary; [DESIGN_MODULE §11 Design review questions](DESIGN_MODULE.md#design-review-questions), question 32, and [Functional realisation checklist](DESIGN_MODULE.md#functional-realisation-checklist), whose lifecycle items are confirmed against the canonical chain.
 - Row 6, outcome conservation: [TICKETS §5 Execution contract admission](TICKETS.md#execution-contract-admission), where a ticket's status, lane or contract is never the admission of a growth basis, and [§6 Closure of a migration ticket](TICKETS.md#closure-of-a-migration-ticket), where growth after an accepted slice needs another admitted basis; [ODD §11.5D](ODD.md#115d-evidence-and-bounded-decisions), where the selected outcome is external authority for traversal, and the [ODD family table](ODD.md#foundation-to-law), whose row for the selected outcome imports F10; [CONFORMANCE §1](CONFORMANCE.md#1-counterexample-cases), case C-08; [§8](#8-bounded-execution-in-this-method), which binds a step's selected outcome to the product outcome, prerequisite or experiment of this section; [Constitutional migration options](#constitutional-migration-options), where ticket activity alone is no basis for further growth.
 - Row 7, the evidence for closing a realisation claim: no separate consumer applies. The closure condition the evidence serves is [TICKETS §7 Condition-based closure and reuse](TICKETS.md#condition-based-closure-and-reuse)'s, which names this section nowhere, and the rules of evidence it points to are EVALUATION's and ASSURANCE's own, as the choice column states; the kinds of evidence are assembled where a claim closes, under that condition.
@@ -434,7 +434,7 @@ the live constitutional surface is written in terms of the current truth
 and the declared affected boundary; version-line branding such as `2.0` or
 `3.0` is not used merely to indicate recency, and explicit version labels
 are reserved for immutable release facts, selector bindings, or clearly
-historical or superseded material (§6).
+historical or superseded material (§6); [Reference binding](#reference-binding) states where a Product that keeps it places each.
 
 Before a downstream specification artifact is treated as complete, the
 whole affected span is checked: is the change class clear; is the re-entry
@@ -664,6 +664,65 @@ reads them returns its own core value with its predicate under
 relation: a declared state is never combined as an evaluation result, so
 a phase marked answered or not applicable cannot stand in for a
 `satisfied` result (P5, P1).
+
+### Reference binding
+
+An authored page is a page that a person or agent writes and keeps by
+hand on a surface the Product Definition binds as WHAT, as HOW or as a
+reference-frame basis. The Product Definition is the binding place, and
+records a tool generates and evidence records are not authored pages
+(P6, P3).
+
+A page depends on a stable name, never on a release version, a content
+digest or a position. It cites a member or page by its name, a section by
+its heading, and a requirement, decision, scenario or other element by
+its id. It cites nothing by section number, ordinal position or line
+range; a reader computes a position when it reads (P3, P0).
+
+The release a Product stands on is bound once, at the Product
+Definition's `constitution.stdo.basis`. Every other authored page refers
+to it as the basis and names neither its version nor its digest. Each
+other exact identity the Product depends on, such as a dependency or a
+composed Product, has one binding place that the Product Definition holds
+or locates. Where a rule or a template asks a page for an exact identity,
+the page names the binding that holds it, and the reference is exact
+because the binding is (P3, P4b).
+
+Exact values, such as digests, resolved versions, commit identities and
+line ranges, appear only in records a tool generates and in evidence.
+Evidence binds exactly and names the subject and basis it rests on (P6,
+P4b).
+
+A cited element keeps its id or heading while it is live. An id is never
+renumbered or reused for another element: a new element is appended or
+takes a new id, and a withdrawn one leaves its id retired, under
+[IDENTITY, Stability](IDENTITY.md#stability) (P3).
+
+A file, index, artifact or identifier names its purpose. A version or
+digest that would identify it lives in its binding place or in a
+generated record (P3, P1).
+
+Where a reader needs an identity repeated, a tool writes the repetition
+from the binding place, marks it as generated and rewrites it when the
+binding changes; no one edits it by hand. A marker-bounded agent
+bootstrap block that the toolchain manager installs and refreshes is such
+a repetition, as is a generated manifest of section digests (P4b, P3).
+
+For a Product that keeps this rule, it refines the version-label clause
+of the [Specification surface rule](#specification-surface-rule): the
+selector binding is the Product Definition, and an immutable release fact
+is stated in a release or evidence record (P3).
+
+Adoption. A Product that enters on a basis carrying this rule keeps it
+from its first page. A Product governed on an earlier basis adopts it by
+its own admitted work item; until that item closes, this rule is not a
+predicate over that Product's existing pages (P6, P2).
+
+Purpose and material relation: a copied identity is a second binding of
+one fact. Each change of release, file or order then breaks every copy,
+and repairing the copies spends an actor's finite context on no change of
+meaning; one binding place and stable names confine a change to the
+binding and the records generated from it (P0, P2, P3).
 
 ## 3. Outcome conservation
 
@@ -1142,7 +1201,7 @@ requirements.
 When bootstrapping a project or repricing a requirement surface: resolve
 the applicable product definition, verify its exact installed basis, load
 its declared bootstrap entrypoint (PRODUCT_DEFINITION §12), then load the
-goals surface or the bound equivalent current work-wave carrier; perform
+goals surface or the bound equivalent current work-wave carrier; write every surface under [Reference binding](#reference-binding); perform
 the goals-to-intent step and write or confirm the intent surface; perform
 the intent-to-product step and write or confirm the product definition as
 the current bridge; gather requirement source material from the relevant

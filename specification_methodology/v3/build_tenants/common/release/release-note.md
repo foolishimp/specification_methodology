@@ -132,6 +132,17 @@ carry over to its declaration.
 - [EVALUATION §3](../standards/EVALUATION.md#3-independent-assessment) has
   the assessor record its expectations on the durable result and evidence
   surface of its admitted contract before it opens the candidate.
+- [SPEC_METHOD, Reference binding](../standards/SPEC_METHOD.md#reference-binding)
+  is new law for every authored page of a governed Product. A page depends
+  on a stable name, never on a release version, a content digest or a
+  position; the Product Definition is the one place that binds the basis;
+  exact values live only in generated records and evidence; ids are never
+  renumbered or reused; and a repetition a reader needs is generated. A
+  Product entering on this release keeps the rule from its first page, and
+  a Product governed on an earlier basis adopts it by its own admitted work
+  item. The bootstrapping procedure, the routes for writing a specification
+  artifact, the `bootstrap` and `ticket-build` frames and Getting Started's
+  New Project route to it.
 - [RELEASE §7](../standards/RELEASE.md#7-coordinated-release-matched-asset-cohorts)
   says that generated frame declarations route to their exact owners and
   are not independent semantic authorities.

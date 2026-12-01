@@ -619,6 +619,10 @@ Product owner records and admits acceptance; the drafting agent cannot record,
 admit, or infer that acceptance itself. A copied or completed template is not
 accepted merely because it exists.
 
+The Product Definition binds the basis. Write every other page of the Product,
+from its first, under
+[SPEC_METHOD, Reference binding](../../../standards/SPEC_METHOD.md#reference-binding).
+
 Then preview and install only the marker-owned agent bootstrap:
 
 ```sh

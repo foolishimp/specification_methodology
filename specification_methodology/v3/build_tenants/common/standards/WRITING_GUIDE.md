@@ -5,7 +5,7 @@ the core rule, style rules, habits to remove, the marks of good and bad
 prose, alignment of tone with the authority layer, practice for
 specification artifacts, the layer checks and present-tense writing of the
 current surface. Consumes [SPEC_METHOD §2](SPEC_METHOD.md#2-the-chain)
-(the chain, its layers and the specification surface rule) and
+(the chain, its layers, the specification surface rule and reference binding) and
 [§6](SPEC_METHOD.md#6-lineage-and-release) (the release version boundary),
 and [POSTING_GUIDE](POSTING_GUIDE.md) (the commentary layer); defines none
 of them. Every clause names the principle that requires it (P0 to P6,
@@ -111,3 +111,5 @@ an explicit version label is reserved for an immutable release fact, a
 selector binding, or clearly historical or superseded material (P3). This guide adds the writing practice:
 during a change wave prefer terms such as active, current, base, live,
 shared and tenant-local (P3).
+How a page names a release, a digest, a section or a requirement is
+[SPEC_METHOD, Reference binding](SPEC_METHOD.md#reference-binding) (P3).
