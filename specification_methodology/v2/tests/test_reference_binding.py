@@ -187,9 +187,10 @@ class NewProjectSteelThread(unittest.TestCase):
         """Everything a new Product breaches comes from the page templates it copied.
 
         The definition, the generated bootstrap block (which the shipped
-        templates carry) and the manager's own writes add none. While a
-        shipped page template carries a breach, a new Product carries it at the
-        same line; when the templates keep the rule, a new Product passes.
+        templates carry) and the manager's own writes add none. A shipped
+        page template that carries a breach puts it in a new Product at the
+        same line, so the shipped templates keep the rule and a new Product
+        made from them passes.
         """
         templates = {name: (SHIPPED_TEMPLATES / name).read_bytes() for name in SETUP_TEMPLATES}
         with tempfile.TemporaryDirectory() as temporary:
@@ -206,7 +207,8 @@ class NewProjectSteelThread(unittest.TestCase):
                     )
                 )
             self.assertEqual(sorted(lines_of(report)), sorted(expected))
-            self.assertEqual(report["valid"], not expected)
+            self.assertEqual(expected, [])
+            self.assertTrue(report["valid"])
             self.assertEqual(
                 {path for path, *_ in lines_of(report)} - set(NEW_PROJECT_PAGES.values()),
                 set(),

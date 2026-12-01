@@ -79,7 +79,7 @@ HISTORICAL_ANCHOR_DIFFERENCES = {
 }
 
 # The member that the fixed fit sentence of every page links; every tree carries it.
-FIT_MEMBER = '# ACTIVATION\n\n## 2. Context construction under an envelope\n\nFit.\n'
+FIT_MEMBER = '# ACTIVATION\n\n## Context construction under an envelope\n\nFit.\n'
 
 
 def sha256(data: bytes) -> str:
@@ -159,7 +159,7 @@ def linked_parts(target):
 
 DOC = """# DOC
 
-## 1. Alpha
+## Alpha
 
 Alpha text.
 
@@ -182,7 +182,7 @@ Sub text.
 
 Tail of alpha sub.
 
-## 2. Beta
+## Beta
 
 Beta text.
 """
@@ -221,26 +221,26 @@ class FencedCode(unittest.TestCase):
     def test_headings_inside_fences_are_neither_anchors_nor_ends(self):
         m = member(DOC)
         anchors = [h[3] for h in m.headings]
-        self.assertEqual(anchors, ['doc', '1-alpha', 'alpha-sub', '2-beta'])
+        self.assertEqual(anchors, ['doc', 'alpha', 'alpha-sub', 'beta'])
         self.assertEqual({h[3] for h in m.fenced_headings},
                          {'template', 'inside-heading', 'tilde-inside', 'still-inside-the-tilde-block'})
 
     def test_section_runs_to_next_outside_heading_of_equal_or_higher_level(self):
         m = member(DOC)
-        _, _, extent = m.section('1-alpha')
+        _, _, extent = m.section('alpha')
         text = extent.decode()
-        self.assertTrue(text.startswith('## 1. Alpha\n'))
+        self.assertTrue(text.startswith('## Alpha\n'))
         self.assertIn('## Inside heading\n', text)
         self.assertIn('## Still inside the tilde block\n', text)
         self.assertTrue(text.endswith('Tail of alpha sub.\n\n'))
-        self.assertNotIn('## 2. Beta', text)
+        self.assertNotIn('## Beta', text)
         _, _, sub = m.section('alpha-sub')
         self.assertTrue(sub.decode().startswith('### Alpha sub\n'))
         self.assertTrue(sub.decode().endswith('Tail of alpha sub.\n\n'))
 
     def test_last_section_runs_to_end_of_member(self):
-        _, _, extent = member(DOC).section('2-beta')
-        self.assertEqual(extent.decode(), '## 2. Beta\n\nBeta text.\n')
+        _, _, extent = member(DOC).section('beta')
+        self.assertEqual(extent.decode(), '## Beta\n\nBeta text.\n')
 
     def test_close_needs_same_character_at_least_as_long(self):
         text = '## A\n\n````\n```\n## not a heading\n~~~~\n````\n\n## B\n'
@@ -259,7 +259,7 @@ class FencedCode(unittest.TestCase):
         self.assertEqual(extent, b'## A\n\nx\n\n')
 
     def test_codex_rule_would_cut_the_section_short(self):
-        self.assertTrue(len(codex_extent(DOC, '1-alpha')) < len(member(DOC).section('1-alpha')[2].decode()))
+        self.assertTrue(len(codex_extent(DOC, 'alpha')) < len(member(DOC).section('alpha')[2].decode()))
 
 
 class Refusals(unittest.TestCase):
@@ -336,20 +336,20 @@ class Refusals(unittest.TestCase):
             tree.close()
 
     def test_repeated_route_is_refused(self):
-        tree = TempTree({'M.md': DOC}, [frame('o', ('M.md', '1-alpha'), ('M.md', '1-alpha'))])
+        tree = TempTree({'M.md': DOC}, [frame('o', ('M.md', 'alpha'), ('M.md', 'alpha'))])
         try:
             self.assertEqual(tree.run(), 2)
         finally:
             tree.close()
 
     def test_nested_route_is_counted_once(self):
-        tree = TempTree({'M.md': DOC}, [frame('o', ('M.md', '1-alpha'), ('M.md', '2-beta'), ('M.md', 'alpha-sub'),
+        tree = TempTree({'M.md': DOC}, [frame('o', ('M.md', 'alpha'), ('M.md', 'beta'), ('M.md', 'alpha-sub'),
                                               first=('alpha-sub',))])
         try:
             self.assertEqual(tree.run(), 0)
             entry = json.loads(tree.inputs.read_text())['frames'][0]
             m = member(DOC, 'standards/M.md')
-            alpha, beta, sub = (len(m.section(a)[2]) for a in ('1-alpha', '2-beta', 'alpha-sub'))
+            alpha, beta, sub = (len(m.section(a)[2]) for a in ('alpha', 'beta', 'alpha-sub'))
             self.assertEqual(entry['size']['routes_bytes'], alpha + beta)
             self.assertEqual(entry['size']['read_first_bytes'], sub)
             page = (tree.root / 'standards/frames/o.md').read_text()
@@ -452,8 +452,8 @@ class Declarations(unittest.TestCase):
     """The declaration form: links only, digests and sizes in the manifest, nothing copied."""
 
     def setUp(self):
-        fr = frame('f', ('DOC.md', '1-alpha'), ('M.md', 'a'), ('DOC.md', '2-beta'), first=('a',))
-        fr['binds'] = [{'text': 'binds beta.', 'owner': 'standards/DOC.md', 'anchor': '2-beta'},
+        fr = frame('f', ('DOC.md', 'alpha'), ('M.md', 'a'), ('DOC.md', 'beta'), first=('a',))
+        fr['binds'] = [{'text': 'binds beta.', 'owner': 'standards/DOC.md', 'anchor': 'beta'},
                        {'text': 'binds b', 'owner': 'standards/M.md', 'anchor': 'b'}]
         self.tree = TempTree({'DOC.md': DOC, 'M.md': '## A\n\nalpha body\n\n## B\n\nbeta body\n'}, [fr])
 
@@ -500,17 +500,17 @@ class Declarations(unittest.TestCase):
                                          '\n## Qualification\n\nNone declared.\n')]
         self.assertEqual(order, sorted(order))
         self.assertNotIn('[Common lines]', text)
-        self.assertIn('[DOC §1 Alpha](../DOC.md#1-alpha)', text)
-        self.assertIn(f'- binds beta ([DOC §2 Beta](../DOC.md#2-beta); {len(member(DOC).section("2-beta")[2])} bytes).', text)
+        self.assertIn('[DOC, Alpha](../DOC.md#alpha)', text)
+        self.assertIn(f'- binds beta ([DOC, Beta](../DOC.md#beta); {len(member(DOC).section("beta")[2])} bytes).', text)
         self.assertIn('## Authorities\n\nNone declared.\n', text)
 
     def test_sizes(self):
         self.assertEqual(self.tree.run(), 0)
         entry = json.loads(self.tree.inputs.read_text())['frames'][0]
         doc, m = member(DOC, 'standards/DOC.md'), member('## A\n\nalpha body\n\n## B\n\nbeta body\n', 'standards/M.md')
-        alpha, beta, a, b = (len(doc.section('1-alpha')[2]), len(doc.section('2-beta')[2]),
+        alpha, beta, a, b = (len(doc.section('alpha')[2]), len(doc.section('beta')[2]),
                              len(m.section('a')[2]), len(m.section('b')[2]))
-        # the bind on DOC §2 lies inside a route; only the bind on M.md#b is outside the routes
+        # the bind on DOC's Beta lies inside a route; only the bind on M.md#b is outside the routes
         page = (self.tree.root / 'standards/frames/f.md').read_bytes()
         # with no common parts, adopting the frame alone reads its page and its read-first lines
         self.assertEqual(entry['size'], {'routes_bytes': alpha + a + beta, 'read_first_bytes': a,
@@ -590,7 +590,7 @@ class Regeneration(unittest.TestCase):
     """Regeneration is byte-identical; a changed member is detected as drift."""
 
     def test_byte_identical_and_drift(self):
-        tree = TempTree({'DOC.md': DOC}, [frame('f', ('DOC.md', '1-alpha'), ('DOC.md', '2-beta'))])
+        tree = TempTree({'DOC.md': DOC}, [frame('f', ('DOC.md', 'alpha'), ('DOC.md', 'beta'))])
         try:
             self.assertEqual(tree.run(), 0)
             first = tree.files()
@@ -642,15 +642,15 @@ class Regeneration(unittest.TestCase):
 # RW1 finding F14: sections that end early under the Codex rule at a heading
 # inside a fenced block. Anchors are those of the current members.
 F14_SECTIONS = [
-    ('REFERENCE_FRAME.md', '11-the-activation-packet'),
+    ('REFERENCE_FRAME.md', 'the-activation-packet'),
     ('REFERENCE_FRAME.md', 'minimal-activation-binding'),
-    ('REFERENCE_FRAME.md', '13-minimal-declarations'),
+    ('REFERENCE_FRAME.md', 'minimal-declarations'),
     ('REFERENCE_FRAME.md', 'minimal-frame-declaration'),
     ('REFERENCE_FRAME.md', 'minimal-frame-set-declaration'),
-    ('POSTING_GUIDE.md', '6-structure'),
-    ('TICKETS.md', '6-implementation-migration'),
+    ('POSTING_GUIDE.md', 'structure'),
+    ('TICKETS.md', 'implementation-migration'),
     ('TICKETS.md', 'declaration-and-checklist'),
-    ('TICKETS.md', '8-recommended-shapes'),
+    ('TICKETS.md', 'recommended-shapes'),
 ]
 
 
@@ -715,7 +715,7 @@ class TenantFrames(unittest.TestCase):
                 if entry['id'] == 'product-composition':
                     # Its declared scope is the composition owner, read first with the core values.
                     self.assertEqual([(r['owner'], r['anchor']) for r in entry['routes'] if r['acquire'] == 'read_first'],
-                                     [('standards/PRODUCT_DEFINITION.md', '9-recursive-discovery-and-explicit-composition'),
+                                     [('standards/PRODUCT_DEFINITION.md', 'recursive-discovery-and-explicit-composition'),
                                       ('standards/FOUNDATIONS.md', 'core-values')])
 
     def test_every_page_has_the_twelve_parts(self):
@@ -767,13 +767,13 @@ class TenantFrames(unittest.TestCase):
         self.assertEqual(boot['size']['read_first_bytes'], 0)
         anchors = {(x['owner'], x['anchor']) for x in boot['orientation_links']}
         for needed in (('standards/REFERENCE_FRAME.md', 'rf-002-finite-attention'),
-                       ('standards/ACTIVATION.md', '1-the-step'),
+                       ('standards/ACTIVATION.md', 'the-step'),
                        ('standards/ACTIVATION.md', 'configuration'),
                        ('standards/ACTIVATION.md', 'admission'),
-                       ('standards/ACTIVATION.md', '2-context-construction-under-an-envelope'),
+                       ('standards/ACTIVATION.md', 'context-construction-under-an-envelope'),
                        ('standards/README.md', 'common-parts-of-every-shipped-declaration'),
                        ('standards/README.md', 'frame-index'),
-                       ('standards/EXECUTIVE_BASELINE.md', '2-executive-activates-worker')):
+                       ('standards/EXECUTIVE_BASELINE.md', 'executive-activates-worker')):
             self.assertIn(needed, anchors)
         # every orientation link other than the README is a route or bind of the frame
         carried = {(r['owner'], r['anchor']) for r in gf.resolved_routes(boot, self.manifest['common_routes'])}
@@ -784,13 +784,13 @@ class TenantFrames(unittest.TestCase):
         text = ' '.join(boot['orientation'])
         self.assertIn('`admission_refused`', text)
         self.assertIn('only an admitted contract activates it', text)
-        self.assertIn(('standards/PRODUCT_DEFINITION.md', '9-recursive-discovery-and-explicit-composition'), anchors)
+        self.assertIn(('standards/PRODUCT_DEFINITION.md', 'recursive-discovery-and-explicit-composition'), anchors)
         page = self.outputs[TENANT / boot['path']].decode()
         self.assertIn('Read first: the orientation above and the [common parts](../README.md#common-parts-of-every-'
                       f'shipped-declaration) ({self.manifest["common_bytes"]} bytes), and no route.', page)
         # the result answers each question of the family: basis and definition, carrier, admission, sections
         self.assertEqual([x['anchor'] for x in boot['result']['links']],
-                         ['2-required-definition-relations', '9-recursive-discovery-and-explicit-composition',
+                         ['required-definition-relations', 'recursive-discovery-and-explicit-composition',
                           'carrier-selection', 'admission', 'acquisition'])
         self.assertNotIn('what the step may do before one does', boot['task'])
         readme = self.outputs[TENANT / gf.README_RELATIVE].decode()
@@ -834,11 +834,11 @@ class TenantFrames(unittest.TestCase):
                 self.assertIn('the orientation above and the [common parts]' if entry.get('orientation')
                               else 'once, on first adopting any shipped frame, the [common parts]', data.decode())
 
-    def test_route_labels_name_the_enclosing_section(self):
+    def test_route_labels_name_member_and_heading(self):
         eb = self.outputs[TENANT / 'standards/frames/eb-task-d.md'].decode()
-        self.assertIn('[EXECUTIVE_BASELINE §12 step 4, Executive evaluates the work result]'
-                      '(../EXECUTIVE_BASELINE.md#4-executive-evaluates-the-work-result)', eb)
-        self.assertNotIn('EXECUTIVE_BASELINE §4 ', eb)
+        self.assertIn('[EXECUTIVE_BASELINE, Executive evaluates the work result]'
+                      '(../EXECUTIVE_BASELINE.md#executive-evaluates-the-work-result)', eb)
+        self.assertNotIn('§', eb)
 
     def test_candidate_and_ticket_inputs_name_author_and_owner(self):
         fr = {f['id']: f for f in self.manifest['frames']}
@@ -894,9 +894,9 @@ class RowSelection(unittest.TestCase):
         '| Instance premise | Standing |\n|---|---|\n| I1 | adopted |\n\n'
         '| Premises, with standing | Consequence that follows | Rule in this member that states it | Added choice | Pillar |\n'
         '|---|---|---|---|---|\n'
-        '| P1 | by P1 so a | [§1](#entry) | none | 1 |\n'
-        '| P2 | by P2 so b | [§9](#other) | none | 2 |\n'
-        '| P3 | by P3 so c | [Y §2](Y.md#yy); [§1](#entry) | none | 3 |\n'
+        '| P1 | by P1 so a | [Entry](#entry) | none | 1 |\n'
+        '| P2 | by P2 so b | [Other](#other) | none | 2 |\n'
+        '| P3 | by P3 so c | [Y, Yy](Y.md#yy); [Entry](#entry) | none | 3 |\n'
         '| P4 | by P4 so d | (#entry) in code `[x](#entry)` | none | 4 |\n\n'
         'after the table\n\n## Other\n\nz\n')
 
@@ -1140,11 +1140,11 @@ class FrameIndex(unittest.TestCase):
     MEMBERS = {'README.md': README, 'DOC.md': DOC}
 
     def frames(self):
-        f = indexed('f', ('DOC.md', '1-alpha'), ('DOC.md', '2-beta'), first=('2-beta',), qualification='fresh, 1 Dec')
-        g = indexed('g', ('DOC.md', '2-beta'))
+        f = indexed('f', ('DOC.md', 'alpha'), ('DOC.md', 'beta'), first=('beta',), qualification='fresh, 1 Dec')
+        g = indexed('g', ('DOC.md', 'beta'))
         f['orientation'] = ['See [the index](../README.md#frames).']
-        f['parts'] = linked_parts('../DOC.md#2-beta')
-        g['parts'] = linked_parts('../DOC.md#2-beta')
+        f['parts'] = linked_parts('../DOC.md#beta')
+        g['parts'] = linked_parts('../DOC.md#beta')
         return [f, g]
 
     def test_index_written_in_manifest_order_and_a_fixed_point(self):
@@ -1735,27 +1735,25 @@ class CommonRoutes(unittest.TestCase):
 
 
 class Labels(unittest.TestCase):
-    """A numbered step inside a numbered section is labelled with the enclosing number."""
+    """A link is labelled with its member and the heading, whatever the heading's level."""
 
     def test_step_label(self):
-        m = member('# E\n\n## 12. Engagement\n\nx\n\n### 4. Evaluates the result\n\ny\n\n## 13. Next\n\n'
+        m = member('# E\n\n## Engagement\n\nx\n\n### Evaluates the result\n\ny\n\n## Next\n\n'
                    '### Plain\n\nz\n', 'standards/EXECUTIVE_BASELINE.md')
-        self.assertEqual(gf.link_text(m, '12-engagement'), 'EXECUTIVE_BASELINE §12 Engagement')
-        self.assertEqual(gf.link_text(m, '4-evaluates-the-result'), 'EXECUTIVE_BASELINE §12 step 4, Evaluates the result')
+        self.assertEqual(gf.link_text(m, 'engagement'), 'EXECUTIVE_BASELINE, Engagement')
+        self.assertEqual(gf.link_text(m, 'evaluates-the-result'), 'EXECUTIVE_BASELINE, Evaluates the result')
         self.assertEqual(gf.link_text(m, 'plain'), 'EXECUTIVE_BASELINE, Plain')
 
-    def test_tenant_labels_have_no_bare_step_number(self):
+    def test_tenant_labels_name_member_and_heading(self):
         outputs = gf.build(TENANT, TENANT / gf.INPUTS_RELATIVE)
         manifest = json.loads(outputs[TENANT / gf.INPUTS_RELATIVE])
         for entry in manifest['frames']:
             for r in entry['routes']:
                 m = gf.load_member(TENANT, r['owner'])
-                index, level, title, _ = next(h for h in m.headings if h[3] == r['anchor'])
-                enclosing = [h for h in m.headings if h[0] < index and h[1] < level]
-                if gf.NUMBERED.match(title) and enclosing and gf.NUMBERED.match(enclosing[-1][2]):
-                    with self.subTest(frame=entry['id'], anchor=r['anchor']):
-                        self.assertIn(f'§{gf.NUMBERED.match(enclosing[-1][2])[1]} step {gf.NUMBERED.match(title)[1]}, ',
-                                      gf.link_text(m, r['anchor']))
+                title = m.title(r['anchor'])
+                with self.subTest(frame=entry['id'], anchor=r['anchor']):
+                    self.assertEqual(gf.link_text(m, r['anchor']), f'{Path(r["owner"]).stem}, {title}')
+                    self.assertNotIn('§', title)
 
 
 class CheckParts(unittest.TestCase):

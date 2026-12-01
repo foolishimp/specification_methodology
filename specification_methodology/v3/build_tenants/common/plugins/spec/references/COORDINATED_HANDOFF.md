@@ -355,7 +355,7 @@ python3 -B <plugin-root>/scripts/read_basis.py read \
 python3 -B <plugin-root>/scripts/read_basis.py read \
   --stdo <existing-manager> --store <selected-store> \
   --definition <exact-definition> \
-  --member standards/REFERENCE_FRAME.md --heading '11. The activation packet'
+  --member standards/REFERENCE_FRAME.md --heading 'The activation packet'
 ```
 
 Replace the placeholders with the named routes; do not discover a different

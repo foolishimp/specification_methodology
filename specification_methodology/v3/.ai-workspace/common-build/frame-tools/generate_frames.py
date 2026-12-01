@@ -4,8 +4,8 @@
 Reads the frame declarations in standards/frames/FRAME_INPUTS.json and writes
 standards/frames/<id>.md for each. A declaration page has the title
 `# Frame: <id>`, the manifest's preamble, for a frame that carries one its
-hand-written orientation, and then the twelve parts of REFERENCE_FRAME
-§13, Minimal frame declaration, as `##` headings in its order (PARTS
+hand-written orientation, and then the twelve parts of REFERENCE_FRAME,
+Minimal frame declaration, as `##` headings in its order (PARTS
 below). The lines common to every declaration are written once, into
 standards/README.md, and each part points there (Common parts below).
 Every route, bind, result and part link names an owning section of a
@@ -107,10 +107,9 @@ name a member under standards/ and an anchor; each is recorded under
 any other. Like a part link, an orientation link to a member other than the
 README must name a section that lies inside a route or a bind of the frame.
 
-Labels. A route or bind link is labelled with its member and heading. A
-numbered heading whose enclosing heading is numbered too, such as a step
-of a section, is labelled with the enclosing number, the step's number and
-the step's title: `EXECUTIVE_BASELINE §12 step 2, Executive activates Worker`.
+Labels. A route or bind link is labelled with its member and heading, as
+SPEC_METHOD, Reference binding cites a section:
+`EXECUTIVE_BASELINE, Executive activates Worker`.
 
 Routes with rows. A rows route whose family table has no row that cites a
 section of the frame renders as a plain route to its section; the manifest
@@ -198,7 +197,7 @@ COMMON_END = b'<!-- frame-common:end -->'
 COMMON_ANCHOR = 'common-parts-of-every-shipped-declaration'
 FRAME_ID = re.compile(r'^[a-z0-9][a-z0-9-]*$')
 ACQUIRE = ('read_first', 'when_material')
-# The twelve parts of REFERENCE_FRAME §13, Minimal frame declaration, in its order: (key, heading).
+# The twelve parts of REFERENCE_FRAME, Minimal frame declaration, in its order: (key, heading).
 PARTS = (
     ('evaluation_family', 'Evaluation Family'),
     ('subject_and_basis', 'Subject And Basis'),
@@ -437,22 +436,9 @@ def link_path(owner: str) -> str:
     return posixpath.relpath(posixpath.normpath(owner), FRAMES_RELATIVE.as_posix())
 
 
-NUMBERED = re.compile(r'^(\d+[A-Z]?)\. (.+)$')
-
-
 def link_text(member: Member, anchor: str) -> str:
-    """`NAME §N Title` for a numbered section, `NAME §N step M, Title` for a numbered step M of a
-    numbered section, and `NAME, Title` otherwise."""
-    index, level, title, _ = next(h for h in member.headings if h[3] == anchor)
-    numbered = NUMBERED.match(title)
-    name = Path(member.name).stem
-    if numbered:
-        enclosing = [h for h in member.headings if h[0] < index and h[1] < level]
-        parent = NUMBERED.match(enclosing[-1][2]) if enclosing else None
-        if parent:
-            return f'{name} §{parent[1]} step {numbered[1]}, {numbered[2]}'
-        return f'{name} §{numbered[1]} {numbered[2]}'
-    return f'{name}, {title}'
+    """`NAME, Title`: the member and the heading, as Reference binding cites a section."""
+    return f'{Path(member.name).stem}, {member.title(anchor)}'
 
 
 def link(member: Member, anchor: str) -> str:

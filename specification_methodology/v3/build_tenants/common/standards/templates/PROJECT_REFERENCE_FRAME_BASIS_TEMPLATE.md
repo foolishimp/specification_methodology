@@ -1,7 +1,7 @@
 # Project Reference-Frame Basis
 
 This starter projects
-`PRODUCT_DEFINITION.md#7-collective-reference-frame-basis`. It is not
+[PRODUCT_DEFINITION, Collective reference-frame basis](../PRODUCT_DEFINITION.md#collective-reference-frame-basis). It is not
 authority. Replace every placeholder and admit the completed declaration
 through the existing Product, requirement, Goals, accepted-design, identity,
 work, or release authorities that own its decisions.
@@ -73,7 +73,7 @@ do not merge these roles or create a composition edge.
 ## Work Reference And Continuation
 
 - selected ticket, sprint entry or run contract, its exact identity, lifetime
-  and authoritative binding: `<existing carrier under TICKETS §5>`;
+  and authoritative binding: `<existing carrier under TICKETS, From carrier to execution>`;
 - current admitted work and original owner instruction, subject/basis, grant
   and surviving obligations: `<exact references>`;
 - durable result and evidence surface, retained closed results and their
@@ -86,7 +86,7 @@ do not merge these roles or create a composition edge.
   `<current material subject and evidence references>`.
 
 These bindings apply [TICKETS, Carrier selection](../TICKETS.md#carrier-selection) and
-[§7 continuity](../TICKETS.md#recorded-judgment-and-owner-ruling-continuity),
+[TICKETS, Recorded judgment and owner-ruling continuity](../TICKETS.md#recorded-judgment-and-owner-ruling-continuity),
 and [ACTIVATION, Context construction under an envelope](../ACTIVATION.md#context-construction-under-an-envelope),
 [ACTIVATION, Work state and restart](../ACTIVATION.md#work-state-and-restart) and
 [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse). The selected ticket retains
@@ -107,9 +107,9 @@ per-tool record, effect grant or mandatory coordination.
 - capability envelope, measured acquisition boundary and unresolved fit:
 
 Acquire the current subject before relying on a retained account, under
-[ACTIVATION, Work state and restart](../ACTIVATION.md#work-state-and-restart) and [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse). Select sufficient attention under §2; excluded
+[ACTIVATION, Work state and restart](../ACTIVATION.md#work-state-and-restart) and [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse). Select sufficient attention under [ACTIVATION, Context construction under an envelope](../ACTIVATION.md#context-construction-under-an-envelope); excluded
 work remains recorded with its standing. Where the Executive profile is
-adopted, its §6 attention cycle governs the selected Product view. Under
+adopted, its attention cycle ([EXECUTIVE_BASELINE, Attention cycle](../EXECUTIVE_BASELINE.md#attention-cycle)) governs the selected Product view. Under
 another configuration, bind its own admitted coordination and decision owner.
 
 ## Evaluation Inventory
@@ -296,8 +296,8 @@ List every method, Product, outcome, subject, checkpoint, candidate,
 dependency, composition contract, actor, capability, evidence, authority,
 workspace, or topology change that invalidates this basis or its derived
 activations, results, conjunctions, and coverage claims, each as a named
-instance of a material input change or a changed basis (`ACTIVATION.md`
-section 7).
+instance of a material input change or a changed basis
+([ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse)).
 
 Exact review checkpoints and released Products remain immutable under their
 own lifecycle law. Their immutability does not make the Source Project building
