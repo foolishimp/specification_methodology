@@ -1016,6 +1016,44 @@ class GeneratedByDeclaration(unittest.TestCase):
             )
 
 
+class EvidenceByDeclaration(unittest.TestCase):
+    def test_a_file_the_product_marks_as_evidence_keeps_exact_values_and_not_positions(self) -> None:
+        """An evidence or disposition record that the Product's attribute files mark
+        `stdo-evidence` holds the exact values it binds; a position in it still counts,
+        an unmarked file counts in full, and the nearest attribute file and the last
+        matching line decide, as for `linguist-generated`."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            src = root / "build_tenants/main/src"
+            text = "Judged on 3.3.0-rc.7 at " + "ab" * 32 + " under section 4.\n"
+            for name in ("evidence/REVIEW.json", "evidence/IMPACT.md", "evidence/draft.md", "notes.md"):
+                write(src / name, json.dumps({"note": text}) + "\n" if name.endswith(".json") else text)
+            write(root / ".gitattributes", "build_tenants/main/src/evidence/** stdo-evidence\n")
+            write(src / "evidence/.gitattributes", "draft.md -stdo-evidence\n")
+            report = check_references(definition)
+            found = {}
+            for path, _, kind, _ in lines_of(report):
+                found.setdefault(path, []).append(kind)
+            self.assertEqual(
+                found,
+                {
+                    "build_tenants/main/src/evidence/IMPACT.md": ["section-number"],
+                    "build_tenants/main/src/evidence/REVIEW.json": ["section-number"],
+                    "build_tenants/main/src/evidence/draft.md": ["release-version", "content-digest", "section-number"],
+                    "build_tenants/main/src/notes.md": ["release-version", "content-digest", "section-number"],
+                },
+            )
+            self.assertEqual(
+                report["places"]["evidence-record"],
+                [
+                    "build_tenants/main/src/evidence/.gitattributes",
+                    "build_tenants/main/src/evidence/IMPACT.md",
+                    "build_tenants/main/src/evidence/REVIEW.json",
+                ],
+            )
+
+
 class Adoption(unittest.TestCase):
     def test_a_basis_earlier_than_the_rule_is_measured_and_its_breaches_do_not_fail(self) -> None:
         """SPEC_METHOD, Reference binding, Adoption: on a basis earlier than the rule, the

@@ -506,10 +506,12 @@ properties of the files, and keeps no list of waived files (P6, P3):
 - the ticket, comment and sprint roots the definition declares are records
   and are not read, nor are the directories that discovery prunes, nor a
   symlink;
-- a binding place, which is a Product Definition or a package manifest, and
-  a release's record, which is the release note the installed-release
-  manifest designates or a changelog, may hold versions, digests and
-  versioned names; their positional references still count;
+- a binding place, which is a Product Definition or a package manifest, a
+  release's record, which is the release note the installed-release
+  manifest designates or a changelog, and an evidence record, a file the
+  Product's attribute files mark `stdo-evidence`, such as a recorded
+  assessment or disposition, may hold versions, digests and versioned
+  names; their positional references still count;
 - a page the Product Definition locates by a field as the binding place of
   an exact identity the Product depends on, a composition's contract, a
   reference-frame basis or a third-party dependency's page under

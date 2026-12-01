@@ -20,9 +20,11 @@ the files, never from a list of files:
   Each lies inside the tenant's root and is not the root itself, or the
   check refuses.
 - Places are exempt by kind:
-  - a binding place (a Product Definition, a package manifest) and a release's
-    record (the release note the manager's manifest designates) hold versions,
-    digests and versioned names; their positional references still count;
+  - a binding place (a Product Definition, a package manifest), a release's
+    record (the release note the manager's manifest designates) and an
+    evidence record (a file the Product's attribute files mark
+    `stdo-evidence`) hold versions, digests and versioned names; their
+    positional references still count;
   - a page the definition locates by a field as the binding place of an exact
     identity it depends on (a composition's contract, a reference-frame basis,
     a third-party dependency's page under `what.dependencies`; with a
@@ -100,6 +102,7 @@ PLACE_EXEMPTIONS: dict[str, frozenset[str]] = {
     "binding-place": EXACT_VALUE_KINDS,
     "located-binding-place": EXACT_VALUE_KINDS,
     "release-record": EXACT_VALUE_KINDS,
+    "evidence-record": EXACT_VALUE_KINDS,
     "generator-record": frozenset(),
 }
 SKIPPED_PLACES = ("generated-record", "generated-page", "third-party-text", "check-fixture")
@@ -134,6 +137,7 @@ _LOCK_NAME = re.compile(r"^[^.].*?(?:\.lock|[.-]lock\.[A-Za-z]+)$")
 # A file the Product's attribute files mark generated (`.gitattributes`).
 _ATTRIBUTES_FILE = ".gitattributes"
 _GENERATED_ATTRIBUTE = "linguist-generated"
+_EVIDENCE_ATTRIBUTE = "stdo-evidence"
 _PACKAGE_MANIFESTS = frozenset({"package.json", "pyproject.toml", "Cargo.toml"})
 _PLUGIN_DIRECTORIES = frozenset({".claude-plugin", ".codex-plugin"})
 # A release's record: the release note the manager's installed-release
@@ -485,7 +489,8 @@ def _walk(surface: Path, records: tuple[Path, ...]) -> Iterable[Path]:
 
 
 class _Attributes:
-    """The `linguist-generated` attribute the Product's attribute files give a file.
+    """The `linguist-generated` and `stdo-evidence` attributes the Product's
+    attribute files give a file.
 
     Attribute files (`.gitattributes`) under product.source_project are read as
     git reads them: a pattern without a slash matches a file's name at any
@@ -495,7 +500,7 @@ class _Attributes:
 
     def __init__(self, root: Path) -> None:
         self.root = root
-        self.rules: dict[Path, list[tuple[re.Pattern[str], bool, bool | None]]] = {}
+        self.rules: dict[Path, list[tuple[re.Pattern[str], bool, str, bool | None]]] = {}
 
     @staticmethod
     def _pattern(glob: str) -> tuple[re.Pattern[str], bool]:
@@ -520,9 +525,9 @@ class _Attributes:
                 out, index = out + re.escape(glob[index]), index + 1
         return re.compile(out + r"\Z"), anchored
 
-    def _load(self, directory: Path) -> list[tuple[re.Pattern[str], bool, bool | None]]:
+    def _load(self, directory: Path) -> list[tuple[re.Pattern[str], bool, str, bool | None]]:
         if directory not in self.rules:
-            rules: list[tuple[re.Pattern[str], bool, bool | None]] = []
+            rules: list[tuple[re.Pattern[str], bool, str, bool | None]] = []
             path = directory / _ATTRIBUTES_FILE
             text = _read_text(path) if path.is_file() and not path.is_symlink() else None
             for line in (text or "").splitlines():
@@ -531,28 +536,36 @@ class _Attributes:
                     continue
                 for attribute in fields[1:]:
                     name, _, value = attribute.partition("=")
+                    bare = name.lstrip("-!")
+                    if bare not in (_GENERATED_ATTRIBUTE, _EVIDENCE_ATTRIBUTE) or len(name) - len(bare) > 1:
+                        continue
                     state: bool | None
-                    if name in (_GENERATED_ATTRIBUTE, "-" + _GENERATED_ATTRIBUTE):
-                        state = not name.startswith("-") and value.lower() not in {"false", "0", "no"}
-                    elif name == "!" + _GENERATED_ATTRIBUTE:
+                    if name.startswith("!"):
                         state = None
                     else:
-                        continue
+                        state = not name.startswith("-") and value.lower() not in {"false", "0", "no"}
                     regex, anchored = self._pattern(fields[0])
-                    rules.append((regex, anchored, state))
+                    rules.append((regex, anchored, bare, state))
             self.rules[directory] = rules
         return self.rules[directory]
 
-    def generated(self, path: Path) -> bool:
+    def _state(self, path: Path, attribute: str) -> bool:
         directories = [self.root, *(self.root / Path(*path.relative_to(self.root).parts[:depth])
                                     for depth in range(1, len(path.relative_to(self.root).parts)))]
         state: bool | None = None
         for directory in directories:
             relative = path.relative_to(directory).as_posix()
-            for regex, anchored, value in self._load(directory):
-                if regex.match(relative if anchored else path.name):
+            for regex, anchored, name, value in self._load(directory):
+                if name == attribute and regex.match(relative if anchored else path.name):
                     state = value
         return bool(state)
+
+    def generated(self, path: Path) -> bool:
+        return self._state(path, _GENERATED_ATTRIBUTE)
+
+    def evidence(self, path: Path) -> bool:
+        """An evidence or disposition record, which keeps the exact values it binds."""
+        return self._state(path, _EVIDENCE_ATTRIBUTE)
 
 
 def _read_text(path: Path) -> str | None:
@@ -950,6 +963,8 @@ def _place(
         return "binding-place"
     if any(path.resolve() == page for page, _ in located):
         return "located-binding-place"
+    if attributes is not None and attributes.evidence(path.resolve()):
+        return "evidence-record"
     if _RELEASE_NOTE.search(path.as_posix()):
         return "release-record"
     if isinstance(document, dict) and document.get("kind") == FRAME_MANIFEST_KIND:

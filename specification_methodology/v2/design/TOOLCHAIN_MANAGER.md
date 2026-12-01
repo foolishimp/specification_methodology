@@ -163,14 +163,17 @@ exact basis.
   declares, prunes its record roots and the discovery prune list, classifies
   each file's place by kind (check fixture, binding place, a page the
   definition locates by a field as a binding place, release record,
-  generated record, generated page or region, third-party text, authored)
+  evidence record, generated record, generated page or region, third-party
+  text, authored)
   and reports each copied release, digest or position by kind. A located
   page holds the exact versions, release URIs and digests of what it binds,
   not the basis's; a third-party dependency's page, which `what.dependencies`
   locates, also holds a two-part version. A two-part number in backticks is
-  a version where the code name beside it says version, needed or required. A generated record is known by the installed-release
+  a version where the code name beside it says version, needed or
+  required. A generated record is known by the installed-release
   manifest's kind, a lock file's name or the `linguist-generated` attribute
-  of the Product's `.gitattributes` files. An example of a form ("such as",
+  of the Product's `.gitattributes` files; an evidence record by their
+  `stdo-evidence` attribute. An example of a form ("such as",
   "for example") is no copy unless it equals a value the basis or a binding
   place holds. The basis the definition binds decides the standing: earlier
   than the first cut carrying the rule, the report is a measure until the
