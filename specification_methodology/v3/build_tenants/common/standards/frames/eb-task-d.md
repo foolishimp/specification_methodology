@@ -37,16 +37,16 @@ Routes, in bytes:
 10. [EXECUTIVE_BASELINE, Actor binding and independence](../EXECUTIVE_BASELINE.md#actor-binding-and-independence): 1449.
 11. [ACTIVATION, Construction availability](../ACTIVATION.md#construction-availability): 3042.
 12. [ACTIVATION, Disposition](../ACTIVATION.md#disposition): 2415.
-13. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5531.
+13. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5556.
 14. [EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment): 4657.
 15. [EVALUATION, Review results](../EVALUATION.md#review-results): 5239.
 16. [ASSURANCE, Testing evidence composition](../ASSURANCE.md#testing-evidence-composition): 1926.
-17. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 41977; family-table rows F3-R2, F3-R7, F3-R9, F3-R10, F3-R11, F3-R12 and F3-R13 of 18.
+17. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42071; family-table rows F3-R2, F3-R7, F3-R9, F3-R10, F3-R11, F3-R12 and F3-R13 of 18.
 18. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3509, within route 17.
 19. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6991.
-20. [ASSURANCE, Foundation to law: assurance and testing](../ASSURANCE.md#foundation-to-law-assurance-and-testing): 23725; family-table row F14-R7 of 14.
-21. [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 33009; family-table rows F6-R5, F6-R6, F6-R7, F6-R8, F6-R9, F6-R10, F6-R11, F6-R12 and F6-R15 of 17.
-22. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 21449; family-table rows F7-R5 and F7-R6 of 13.
+20. [ASSURANCE, Foundation to law: assurance and testing](../ASSURANCE.md#foundation-to-law-assurance-and-testing): 23773; family-table row F14-R7 of 14.
+21. [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 33077; family-table rows F6-R5, F6-R6, F6-R7, F6-R8, F6-R9, F6-R10, F6-R11, F6-R12 and F6-R15 of 17.
+22. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 21786; family-table rows F7-R5 and F7-R6 of 13.
 23. [EXECUTIVE_BASELINE, Foundation to law](../EXECUTIVE_BASELINE.md#foundation-to-law): 43295; family-table rows F16-R1, F16-R4, F16-R5, F16-R6, F16-R7, F16-R10, F16-R11, F16-R12, F16-R13, F16-R14, F16-R16 and F16-R18 of 19.
 24. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
 25. [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
@@ -63,8 +63,8 @@ Read first: routes 3, 4, 6, 9 and 12; once, on first adopting any shipped frame,
 ## Invariants
 
 - Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 10353 bytes).
-- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34024 bytes).
-- Evidence reuse ([FOUNDATIONS, Change impact and evidence reuse](../FOUNDATIONS.md#change-impact-and-evidence-reuse); 4734 bytes).
+- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34105 bytes).
+- Evidence reuse ([FOUNDATIONS, Change impact and evidence reuse](../FOUNDATIONS.md#change-impact-and-evidence-reuse); 4754 bytes).
 
 [Common lines](../README.md#invariants).
 
@@ -81,7 +81,7 @@ Read first: routes 3, 4, 6, 9 and 12; once, on first adopting any shipped frame,
 
 ## Capability Envelope
 
-Bytes: routes 292246; read first 19265; bound outside the routes 44377.
+Bytes: routes 292818; read first 19265; bound outside the routes 44458.
 
 [Common lines](../README.md#capability-envelope).
 

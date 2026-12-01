@@ -689,7 +689,7 @@ applies the projection to a step's context, and every projected frame of
 this corpus is one.
 
 Sufficiency for later decisions consumes
-[FOUNDATIONS §4 Observation sufficiency](FOUNDATIONS.md#assertions-and-observation),
+[FOUNDATIONS, Assertions and observation](FOUNDATIONS.md#assertions-and-observation), Observation sufficiency,
 including the distinctions required by the bound consumer and continuation.
 A projection by itself establishes neither a Markov property nor a
 categorical-functor claim (P1, P6).

@@ -826,7 +826,7 @@ operations with an implementation to qualify; their use still binds the
 kind and operation contracts when instantiated.
 
 ODD admission and closure retain their named operation owners under
-[AXIOMATIC_CALCULUS §5's authority boundary](AXIOMATIC_CALCULUS.md#traversals-and-functor-kinds).
+the authority boundary of [AXIOMATIC_CALCULUS, Traversals and functor kinds](AXIOMATIC_CALCULUS.md#traversals-and-functor-kinds).
 Exhaustion
 retains the evaluated predicate and its signature/traversal stop mapping,
 as [the conformance examples](examples/DETERMINISTIC_CONTRACTS.md) distinguish.

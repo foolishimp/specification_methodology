@@ -42,12 +42,12 @@ Routes, in bytes:
 15. [REFERENCE_FRAME, Minimal frame declaration](../REFERENCE_FRAME.md#minimal-frame-declaration): 1083.
 16. [REFERENCE_FRAME, Minimal evaluation result](../REFERENCE_FRAME.md#minimal-evaluation-result): 683.
 17. [ACTIVATION, Disposition](../ACTIVATION.md#disposition): 2415.
-18. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5531.
-19. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 41977; family-table rows F3-R2, F3-R9, F3-R10, F3-R11, F3-R12 and F3-R13 of 18.
+18. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5556.
+19. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42071; family-table rows F3-R2, F3-R9, F3-R10, F3-R11, F3-R12 and F3-R13 of 18.
 20. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3509, within route 19.
 21. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6991.
-22. [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 33009; family-table rows F6-R5, F6-R6 and F6-R15 of 17.
-23. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 21449; family-table rows F7-R5, F7-R6 and F7-R8 of 13.
+22. [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 33077; family-table rows F6-R5, F6-R6 and F6-R15 of 17.
+23. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 21786; family-table rows F7-R5, F7-R6 and F7-R8 of 13.
 24. [REFERENCE_FRAME, Foundation to law](../REFERENCE_FRAME.md#foundation-to-law): 54110; family-table rows F1-R6, F1-R7, F1-R8, F1-R9, F1-R10, F1-R11, F1-R12, F1-R14, F1-R16, F1-R17, F1-R18, F1-R19, F1-R20, F1-R21, F1-R22, F1-R23, F1-R26, F1-R33, F1-R34, F1-R35 and F1-R36 of 36.
 25. [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
 
@@ -62,7 +62,7 @@ Read first: routes 7, 14, 15, 16, 17 and 20; once, on first adopting any shipped
 ## Invariants
 
 - Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 10353 bytes).
-- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34024 bytes).
+- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34105 bytes).
 
 [Common lines](../README.md#invariants).
 
@@ -78,7 +78,7 @@ Read first: routes 7, 14, 15, 16, 17 and 20; once, on first adopting any shipped
 
 ## Capability Envelope
 
-Bytes: routes 251609; read first 11445; bound outside the routes 44377.
+Bytes: routes 252133; read first 11445; bound outside the routes 44458.
 
 [Common lines](../README.md#capability-envelope).
 

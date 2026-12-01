@@ -1360,7 +1360,7 @@ occurred or remains possible within the material effect boundary, retain
 the actual invocation, observations and uncertainty. Such a case does not
 satisfy the evidence condition for `refused_effect`; its effect result
 and recovery follow [ACTIVATION, Effects](ACTIVATION.md#effects) and
-[ACTIVATION §5 Recovery](ACTIVATION.md#work-state-and-restart). `not_effected` means that
+the recovery contract of [ACTIVATION, Work state and restart](ACTIVATION.md#work-state-and-restart). `not_effected` means that
 the intended outcome was not attained, not that no effects occurred
 (P5, P6).
 
