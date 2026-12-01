@@ -46,7 +46,7 @@ Routes, in bytes:
 8. [TICKETS, Ticket records](../TICKETS.md#ticket-records): 383.
 9. [TICKETS, Carrier selection](../TICKETS.md#carrier-selection): 5348.
 10. [ACTIVATION, Configuration](../ACTIVATION.md#configuration): 7568, within route 7.
-11. [EXECUTIVE_BASELINE, Executive activates Worker](../EXECUTIVE_BASELINE.md#executive-activates-worker): 1525.
+11. [EXECUTIVE_BASELINE, Executive activates Worker](../EXECUTIVE_BASELINE.md#executive-activates-worker): 1863.
 12. [ACTIVATION, Frame activation](../ACTIVATION.md#frame-activation): 911, within common route 3.
 13. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 41977.
 14. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3509, within route 13.
@@ -87,7 +87,7 @@ Read first: the orientation above and the [common parts](../README.md#common-par
 
 ## Capability Envelope
 
-Bytes: routes 289992; read first 0; bound outside the routes 31779.
+Bytes: routes 290330; read first 0; bound outside the routes 31779.
 
 [Common lines](../README.md#capability-envelope).
 

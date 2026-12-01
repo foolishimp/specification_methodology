@@ -37,7 +37,7 @@ Routes, in bytes:
 10. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 783.
 11. [REFERENCE_FRAME, The activation packet](../REFERENCE_FRAME.md#the-activation-packet): 3235.
 12. [EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment): 4657.
-13. [EXECUTIVE_BASELINE, The executive configuration](../EXECUTIVE_BASELINE.md#the-executive-configuration): 5706.
+13. [EXECUTIVE_BASELINE, The executive configuration](../EXECUTIVE_BASELINE.md#the-executive-configuration): 6130.
 14. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
 15. [FOUNDATIONS, Disjointness and independence](../FOUNDATIONS.md#disjointness-and-independence): 969.
 16. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 41977; family-table rows F3-R2, F3-R7, F3-R9, F3-R10, F3-R11, F3-R12 and F3-R13 of 18.
@@ -45,7 +45,7 @@ Routes, in bytes:
 18. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6991.
 19. [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 33009; family-table rows F6-R5, F6-R6, F6-R7, F6-R8, F6-R9, F6-R10 and F6-R15 of 17.
 20. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 21449; family-table rows F7-R5 and F7-R6 of 13.
-21. [EXECUTIVE_BASELINE, Foundation to law](../EXECUTIVE_BASELINE.md#foundation-to-law): 42825; family-table rows F16-R1, F16-R2, F16-R4, F16-R5, F16-R6, F16-R7, F16-R8, F16-R10, F16-R11, F16-R12 and F16-R18 of 19.
+21. [EXECUTIVE_BASELINE, Foundation to law](../EXECUTIVE_BASELINE.md#foundation-to-law): 43295; family-table rows F16-R1, F16-R2, F16-R4, F16-R5, F16-R6, F16-R7, F16-R8, F16-R10, F16-R11, F16-R12 and F16-R18 of 19.
 22. [REFERENCE_FRAME, Foundation to law](../REFERENCE_FRAME.md#foundation-to-law): 54110; family-table rows F1-R7, F1-R8, F1-R9, F1-R10, F1-R11, F1-R12, F1-R14, F1-R15, F1-R16, F1-R18, F1-R19, F1-R20, F1-R21, F1-R24, F1-R33, F1-R34, F1-R35 and F1-R36 of 36.
 23. [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
 
@@ -76,7 +76,7 @@ Read first: routes 2, 7, 10, 11 and 17; once, on first adopting any shipped fram
 
 ## Capability Envelope
 
-Bytes: routes 296764; read first 15832; bound outside the routes 44377.
+Bytes: routes 297658; read first 15832; bound outside the routes 44377.
 
 [Common lines](../README.md#capability-envelope).
 

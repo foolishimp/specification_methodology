@@ -34,7 +34,7 @@ Routes, in bytes, each with what it decides:
 5. [ACTIVATION, Construction availability](../ACTIVATION.md#construction-availability): 3042; which availability value the work result returns.
 6. [ACTIVATION, Transition evidence](../ACTIVATION.md#transition-evidence): 1261, within route 21; what the transition evidence must identify.
 7. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3509, within route 23; which core value each criterion takes, and how it is recorded.
-8. [EXECUTIVE_BASELINE, Work result](../EXECUTIVE_BASELINE.md#work-result): 3894; what the work result reports for each value.
+8. [EXECUTIVE_BASELINE, Work result](../EXECUTIVE_BASELINE.md#work-result): 3958; what the work result reports for each value.
 9. [TICKETS, Status](../TICKETS.md#status): 1105; what a ticket status proves.
 10. [TICKETS, Lanes](../TICKETS.md#lanes): 710; which lane holds the ticket, and what each lane means.
 11. [SDLC_DEFAULTS, Work reference, context and continuation](../SDLC_DEFAULTS.md#work-reference-context-and-continuation): 2579; which reference and context the work rests on.
@@ -86,7 +86,7 @@ Read first: routes 1, 2, 3, 4, 5, 6, 7, 8, 9 and 10; once, on first adopting any
 
 ## Capability Envelope
 
-Bytes: routes 172566; read first 20505; bound outside the routes 34024.
+Bytes: routes 172630; read first 20569; bound outside the routes 34024.
 
 Independence: none claimed; where the boundary requires it, the work result goes to an evaluation independent of its author ([TICKETS UP-007](../TICKETS.md#execution-and-verification-authority-separation-up-007)).
 
