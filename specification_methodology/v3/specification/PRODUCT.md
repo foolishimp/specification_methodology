@@ -6,15 +6,15 @@ The product is a specification methodology. It consists of the documents stating
 
 The method's earlier releases are named STDO, short for Specification, Ticketing, Design and Outcome-Driven Development. The prefix remains in identifiers: a `stdo://` address names a file inside an installed release, which the installed toolchain resolves to the read-only copy on this machine, and rule IDs such as STDO-UP-015 name rules of that release.
 
-The original v3 reconstruction succeeded an earlier release of the method, its reconstruction predecessor. That immutable predecessor, whose release URI and manifest SHA-256 [PREDECESSOR_CLAIMS](requirements/PREDECESSOR_CLAIMS.md) records, governed that construction. Its C3 contracts and evidence retain that historical basis. Current development uses the builder selected below.
+The original v3 reconstruction succeeded an earlier release of the method, its reconstruction predecessor. That immutable predecessor, whose release URI and manifest SHA-256 [PREDECESSOR_CLAIMS](../.ai-workspace/work/RELEASE_RECORDS/PREDECESSOR_CLAIMS.md) records, governed that construction. Its C3 contracts and evidence retain that historical basis. Current development uses the builder selected below.
 
-A predecessor claim is a rule or statement in the previous release that could affect the new one. Every predecessor claim is listed in [requirements/PREDECESSOR_CLAIMS.md](requirements/PREDECESSOR_CLAIMS.md). Each receives exactly one disposition: `conserved`, `superseded`, `intentionally removed` or `not applicable`. The previous release's own rule STDO-UP-015, RELEASE_METHOD, Successor Baseline Conservation, requires this before a successor is accepted.
+A predecessor claim is a rule or statement in the previous release that could affect the new one. Every predecessor claim is listed in [PREDECESSOR_CLAIMS](../.ai-workspace/work/RELEASE_RECORDS/PREDECESSOR_CLAIMS.md). Each receives exactly one disposition: `conserved`, `superseded`, `intentionally removed` or `not applicable`. The previous release's own rule STDO-UP-015, RELEASE_METHOD, Successor Baseline Conservation, requires this before a successor is accepted.
 
 Under the [standalone successor requirement](requirements/README.md#standalone-successor-requirement), the product establishes its foundational commitments and reconstructs the method on them. Restatement requires foundation-to-law, ownership-and-use, standalone conservation and demonstrated reduction. Unchanged text is permitted when those relationships hold. The new release is complete without the previous release in force. Its size follows the obligations it must express; retaining an old member's layout or adding an explanatory layer does not establish reduction.
 
 Each rule has one owning section, under [Method Structure](#method-structure) and the [single ownership requirement](requirements/README.md#single-ownership-requirement).
 
-The complete five-Product [release cohort](requirements/COMPLETE_RELEASE.md)
+The complete five-Product [release cohort](../.ai-workspace/work/RELEASE_RECORDS/COMPLETE_RELEASE.md)
 is a historical distribution subject; its [release record](../.ai-workspace/work/STDO305_RC_RESET/RELEASED.md)
 names its exact cut and public version line.
 Its owner reset grant and custody remain in
@@ -23,7 +23,7 @@ and its publication status is recorded in the original release evidence.
 Current source development follows the separately owned
 [Product tool packages](../development/TOOLS.md), including the independent
 Purpose Context Product and Skills consumption. The owner now selects the
-[six-Product 3.1 release relation](requirements/RELEASE_3_1.md) under its exact
+[six-Product 3.1 release relation](../.ai-workspace/work/RELEASE_RECORDS/SIX_PRODUCT_RELEASE.md) under its exact
 [initial activation](../../../.ai-workspace/work/STDO_3_1_RELEASE_2026-11-15/ACTIVATION.md)
 the [bounded RC2 correction](../../../.ai-workspace/work/STDO_3_1_RC2_2026-11-15/ACTIVATION.md),
 and the [approved RC3 correction](../../../.ai-workspace/work/STDO_3_1_RC3_2026-11-18/ACTIVATION.md).
@@ -57,7 +57,7 @@ The preceding source increment is
 over the published baseline before it. The owner now selects its standalone native
 stable release under the [release selection](../.ai-workspace/work/STDO302_DELIVERY/SELECTION.md), which names both.
 It changes no installed consumer basis. The preceding bounded common successor work is the
-[selected amendment](requirements/STDO_3_0_1.md) under T-004, targeting
+[selected amendment](../.ai-workspace/work/RELEASE_RECORDS/OPERATION_PROFILE_AMENDMENT.md) under T-004, targeting
 the release candidate T-004 names from the exact native predecessor it names. That
 amendment owns the changed deterministic-kind obligation and compatibility
 scope. The historical v3 reconstruction and inherited acceptance duties
@@ -95,7 +95,7 @@ selects that projection for current source work. Incremental QA, causal
 diagnosis and bounded repair verification preserve named acceptance/release
 conditions, optional profiles, sufficient direct Writer entry and Product
 policy ownership. The [admitted cross-Product work](../../../.ai-workspace/work/SDLC_DEFAULTS_2026-11-14/ACTIVATION.md)
-owns that source change. The later [release requirement](requirements/RELEASE_3_1.md)
+owns that source change. The later [release relation](../.ai-workspace/work/RELEASE_RECORDS/SIX_PRODUCT_RELEASE.md)
 selects publication without adopting the successor for any consumer.
 
 The owner now selects the basis, which the Product Definition binds with its
@@ -103,7 +103,7 @@ manifest SHA-256, as the builder for future work in this source project. The exa
 manager adoption plan and bounded evidence are retained in
 [STDO304_BUILDER_ADOPTION](../.ai-workspace/work/STDO304_BUILDER_ADOPTION/README.md).
 The [Product Definition](../stdo_3.json), [current frame configuration](REFERENCE_FRAME_BASIS.md#activations-and-owners)
-and [versioned tool binding](../development/STDO_3_0_4.md) route that use.
+and [versioned tool binding](../development/BUILDER.md) route that use.
 
 This is post-release consumer adoption. It changes no method source law,
 peer Product basis, published release or past acceptance. The reconstruction
@@ -200,7 +200,7 @@ The common specification bounds the permitted realisations. Each tenant selects 
 |---|---|
 | Product line | the Specification Methodology, whose 2.* source project is `specification_methodology/v2/` (`urn:stdo:product-definition:specification-methodology`) and whose release namespace is `specification_methodology` |
 | Release | successor releases on that line, in the same namespace; current release work follows the basis's RELEASE, while historical cuts retain their original release basis |
-| Reconstruction predecessor | the immutable release whose URI and manifest SHA-256 [PREDECESSOR_CLAIMS](requirements/PREDECESSOR_CLAIMS.md) records; current development basis is declared above |
+| Reconstruction predecessor | the immutable release whose URI and manifest SHA-256 [PREDECESSOR_CLAIMS](../.ai-workspace/work/RELEASE_RECORDS/PREDECESSOR_CLAIMS.md) records; current development basis is declared above |
 | Source project | `specification_methodology/v3/`, beside the 2.* source project, which it does not overwrite |
 | Identifiers | `urn:stdo:product-definition:stdo-3`, `urn:stdo-3:bounded-context:method` and the `urn:stdo-3:` tenant identities are identifiers, not names. They do not change with the directory or the display name. |
 
@@ -431,7 +431,7 @@ Within that original C3 scope, the predecessor's baseline (STDO_REFERENCE_FRAME_
 Outcome. Each tenant produces a candidate of the product with:
 
 - its foundational commitments and a standalone method reconstructed on them, accounting for every material predecessor claim under the [standalone successor](requirements/README.md#standalone-successor-requirement) and [reduction](requirements/README.md#foundational-reduction-requirement) requirements;
-- for every row of [PREDECESSOR_CLAIMS.md](requirements/PREDECESSOR_CLAIMS.md), one UP-015 disposition, with the successor locus or loci needed to recover each conserved or superseded claim in the candidate's own text, the accepted successor relation for each superseded claim, the owner's decision and reason for each intentionally removed claim, and a bounded reason for each not-applicable claim;
+- for every row of [PREDECESSOR_CLAIMS.md](../.ai-workspace/work/RELEASE_RECORDS/PREDECESSOR_CLAIMS.md), one UP-015 disposition, with the successor locus or loci needed to recover each conserved or superseded claim in the candidate's own text, the accepted successor relation for each superseded claim, the owner's decision and reason for each intentionally removed claim, and a bounded reason for each not-applicable claim;
 - a current a_c interpretation with complete required coverage and independently assessed fidelity under the [constraint-surface requirement](requirements/README.md#constraint-surfaces-and-logic-compression);
 - reference frames assembled from the candidate, as the unit every actor is started on, with their task-use evidence.
 
