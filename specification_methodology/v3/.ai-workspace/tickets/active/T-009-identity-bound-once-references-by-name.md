@@ -78,3 +78,10 @@ Builder is brought to the rule before its release, by its own ticket in its own 
 5. Measured: the next release move touches one file.
 
 Not the Executive's to edit: `INTENT.md` and `PRODUCT.md`; breaches there are listed for the owner.
+
+## Work record
+
+| Step | Result |
+|---|---|
+| 1. The rule and the census | done 1 Dec: work branch `release-prep/stdo-3.3` head `f9edcd4b6`. The rule is the subsection "Reference binding" of the Spec Method, with its requirement first and an adoption clause; pointers from the bootstrapping procedure, the writing guide, Getting Started and two frames; source checks pass (127 frame tests, 4,732 links, package check on 97 members). Census by a rerunnable script (`census.py`, `CENSUS.json`): in 51 authored members, 6,689 positional references (4,380 by section number, 1,685 links to numbered-heading anchors, 560 numbered steps, items, rows or routes, 39 ordinal words, 25 "section N"), 32 version names, 45 versions inside names, 1 digest; 262 of 1,152 headings carry numbers and dropping them causes no title collision. By script from a number-to-heading map: 4,187 section references and the 1,685 links; needing reading: 295 section references, the 560 numbered parts and the 39 ordinals. A new project can keep the rule with the tools as they are. Tool changes the rule implies: the definition's schema address derived from the basis, a generated record of exact values, the check, the frame generator's labels and the section reader's heading without numbers, index grounds by heading |
+| 2. The check, in the manager | started 1 Dec |
