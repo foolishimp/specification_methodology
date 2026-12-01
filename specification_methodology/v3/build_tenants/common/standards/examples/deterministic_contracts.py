@@ -14,11 +14,11 @@ def sorted_report(xs, fuel):
         pair = {"index": i, "left": xs[i], "right": xs[i + 1]}
         inspected.append(pair)
         if pair["left"] > pair["right"]:
-            return {"subject": tuple(xs), "basis": "finite-sorted-v1",
+            return {"subject": tuple(xs), "basis": "finite-sorted",
                     "result": "falsified", "witness": pair,
                     "inspected": inspected, "residual": [], "stop": None}
     exhausted = len(inspected) < max(0, len(xs) - 1)
-    return {"subject": tuple(xs), "basis": "finite-sorted-v1",
+    return {"subject": tuple(xs), "basis": "finite-sorted",
             "result": "indeterminate" if exhausted else "satisfied",
             "witness": None, "inspected": inspected,
             "residual": list(range(len(inspected), max(0, len(xs) - 1))),
@@ -47,7 +47,7 @@ def transition(state, action):
 
 
 def alpha(state):
-    return "subject-v1", "one-assessment-v1", None if state == "U" else state
+    return "subject", "one-assessment", None if state == "U" else state
 
 
 def abstract_transition(record, action):
@@ -170,8 +170,8 @@ def run():
     counts["continuation_cells"] = len(states) * len(actions)
     counts["length_four_sequences"] = len(states) * len(actions) ** 4
 
-    records = {"report:" + s: {"subject": "candidate-v1", "basis": "policy-v1",
-               "standing": s, "producer": "assessor-v1", "obligation": "review-v1",
+    records = {"report:" + s: {"subject": "candidate", "basis": "policy-current",
+               "standing": s, "producer": "assessor", "obligation": "review",
                "authority": "assessment-only", "invalidators": ["subject", "policy", "evidence"]}
                for s in ("S", "F", "I")}
     access_oracle = {
@@ -183,10 +183,10 @@ def run():
     }
     for key, record in records.items():
         for (accessible, present, current), expected in access_oracle.items():
-            target = dict(record, basis="policy-v1" if current else "policy-v0")
+            target = dict(record, basis="policy-current" if current else "policy-superseded")
             store = {key: target} if present else {}
             before = json.dumps(store, sort_keys=True)
-            status, resolved = resolve_reference(key, store, accessible, "policy-v1")
+            status, resolved = resolve_reference(key, store, accessible, "policy-current")
             assert status == expected and json.dumps(store, sort_keys=True) == before
             if expected == "resolved":
                 assert resolved == record
@@ -203,7 +203,7 @@ def run():
               for i in range(4) for j in range(i, 4)}
     view, j, h = arrows[1, 2], arrows[1, 3], arrows[2, 3]
     assert j == compose(h, view)
-    constant = {x: "candidate-v1" for x in objects[1]}
+    constant = {x: "candidate" for x in objects[1]}
     assert constant["hS"] == constant["hI"] and j["hS"] != j["hI"]
     for (a, b), f in arrows.items():
         assert compose(arrows[b, b], f) == f == compose(f, arrows[a, a])

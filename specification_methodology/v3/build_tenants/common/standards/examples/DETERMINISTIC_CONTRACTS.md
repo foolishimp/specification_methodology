@@ -125,7 +125,7 @@ For this fixture a complete assessed record carries subject, basis,
 standing, producer, obligation/version, authority and invalidators. Exact
 local keys `report:S`, `report:F`, `report:I` resolve those records. An
 independent copy preserves all required fields and the preceding policy
-readout. The pointer `candidate-v1` alone maps every report to the same
+readout. The pointer `candidate` alone maps every report to the same
 bytes/identity; S and I then require different continuations, falsifying
 its sufficiency for that consumer. Adding a type name alone cannot repair
 missing standing.
