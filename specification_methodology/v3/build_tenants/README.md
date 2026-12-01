@@ -8,7 +8,7 @@ The product owner owns the common specification (the WHAT) and its decisions. Co
 
 ## Current Entry
 
-Future v3 work uses the [adopted builder and released tools](../development/STDO_3_0_4.md),
+Future v3 work uses the [adopted builder and released tools](../development/BUILDER.md),
 [current frame configuration](../specification/REFERENCE_FRAME_BASIS.md#activations-and-owners)
 and exact current grant in [Goals](../specification/GOALS.md). The historical
 tenant admissions below keep their subjects and original construction basis.
@@ -19,7 +19,7 @@ builder law. Common routing maintenance is carried by the common pen on
 ## Historical Common Task
 
 The preceding common-tenant task was T-004:
-the bounded [amendment](../specification/requirements/STDO_3_0_1.md),
+the bounded [amendment](../.ai-workspace/work/RELEASE_RECORDS/OPERATION_PROFILE_AMENDMENT.md),
 targeting the release candidate T-004 names from the exact native predecessor it names, in the isolated
 worktree it records. Its design route is
 [common-design](common-design/README.md), outside the installed `common/`

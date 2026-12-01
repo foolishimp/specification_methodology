@@ -13,11 +13,11 @@ host skills and visual documentation. See the repository
 - [Representation Tools](../../../a_c/README.md) owns the separately inventoried
   visual runtime. STDO Representation and Axiom Indexer provide their declared
   visual documentation/conversion capabilities.
-- The [builder binding](STDO_3_0_4.md) still selects the exact installed native method
+- The [builder binding](BUILDER.md) still selects the exact installed native method
   and workflow. Current source adds the [SDLC default](../build_tenants/common/standards/SDLC_DEFAULTS.md),
   [examples](../build_tenants/common/standards/examples/SDLC_DEFAULTS.md), a
   [frame-template selection](../build_tenants/common/standards/templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md#sdlc-default-selection)
-  and native work/review guidance. The [3.1 release relation](../specification/requirements/RELEASE_3_1.md)
+  and native work/review guidance. The [3.1 release relation](../.ai-workspace/work/RELEASE_RECORDS/SIX_PRODUCT_RELEASE.md)
   selects their successor publication; the installed construction payload and
   existing consumer bases remain unchanged.
 

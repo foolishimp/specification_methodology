@@ -3,9 +3,9 @@
 Historical subject: the original five-Product 3.0.5 release contract below remains
 preserved for that exact released cohort. It does not select current development
 scope or require retired support/Lean components in successor source. Current
-source packaging follows [the separate Product navigation](../../development/TOOLS.md).
+source packaging follows [the separate Product navigation](../../../development/TOOLS.md).
 The old coordinated procedure is retained in the repository's
-[exact archived guide](../../../../.ai-workspace/work/PURPOSE_CONTEXT_ALIGNMENT_2026-11-12/skills-writer/preimages/STACK_RELEASE.md).
+[exact archived guide](../../../../../.ai-workspace/work/PURPOSE_CONTEXT_ALIGNMENT_2026-11-12/skills-writer/preimages/STACK_RELEASE.md).
 No original release criterion is retrospectively declared satisfied or removed.
 
 
@@ -36,7 +36,7 @@ version, dependency and provenance checks, required independent assessment,
 installed qualification, atomic complete-ref publication, public readback and
 fresh acquisition pass. Missing or failed required evidence withholds the
 dependent claim. No new consumer adoption is implied. The source project
-continues to use the released builder that [the builder adoption](../../.ai-workspace/work/STDO304_BUILDER_ADOPTION/README.md) selects during this construction.
+continues to use the released builder that [the builder adoption](../STDO304_BUILDER_ADOPTION/README.md) selects during this construction.
 
 The owner explicitly authorized resetting the unadopted former stable 3.0.5
 line to immutable RC cuts plus moving version selectors. The exact grant,

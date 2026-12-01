@@ -20,9 +20,9 @@ Preserve all sibling source roots, current cohort, prior posts and unrelated wor
 
 ## Current Builder And Tools
 
-Use [the versioned binding and guide](development/STDO_3_0_4.md) for the basis's exact native plugin, compact `read_basis.py` helper and bundled tool sources. Verify `stdo_3.json`, enter `standards/frames/bootstrap.md`, then explicitly load the applicable installed `plugins/spec/skills/stdo-*/SKILL.md` with its relative references intact. This is exact file loading, not host registration. The ignored tree that guide names as the writable source destination is the verified writable source materialization. Mutable sibling source and the archive's independent older Skills packages do not supply the current native workflow.
+Use [the versioned binding and guide](development/BUILDER.md) for the basis's exact native plugin, compact `read_basis.py` helper and bundled tool sources. Verify `stdo_3.json`, enter `standards/frames/bootstrap.md`, then explicitly load the applicable installed `plugins/spec/skills/stdo-*/SKILL.md` with its relative references intact. This is exact file loading, not host registration. The ignored tree that guide names as the writable source destination is the verified writable source materialization. Mutable sibling source and the archive's independent older Skills packages do not supply the current native workflow.
 
-The [current frame configuration](specification/REFERENCE_FRAME_BASIS.md#activations-and-owners) applies to future work. C3 contracts, predecessor claims and qualification remain historical on their original basis, the reconstruction predecessor that [PREDECESSOR_CLAIMS](specification/requirements/PREDECESSOR_CLAIMS.md) records; adopting the current basis does not classify or qualify legacy operations under its deterministic-operation rules.
+The [current frame configuration](specification/REFERENCE_FRAME_BASIS.md#activations-and-owners) applies to future work. C3 contracts, predecessor claims and qualification remain historical on their original basis, the reconstruction predecessor that [PREDECESSOR_CLAIMS](.ai-workspace/work/RELEASE_RECORDS/PREDECESSOR_CLAIMS.md) records; adopting the current basis does not classify or qualify legacy operations under its deterministic-operation rules.
 
 <!-- STDO_BOOTSTRAP_START -->
 ## STDO Bootstrap

@@ -2,24 +2,24 @@
 
 ## Current corrective cut
 
-The owner's [RC3 approval](../../../../.ai-workspace/work/STDO_3_1_RC3_2026-11-18/ACTIVATION.md)
+The owner's [RC3 approval](../../../../../.ai-workspace/work/STDO_3_1_RC3_2026-11-18/ACTIVATION.md)
 selects `3.1.0-rc.3` after the exact six-Product RC2 cohort. The approved change
 makes the method self-contained, retains required tracking/reconciliation with
 an optional register example, removes fixed runtime ledger/replay design, and
 aligns Product intended end state with Goals current epics. R31-01 through R31-07
 apply with RC2 as predecessor and RC3 as current cut. The
-[RC3 contract](../../../../releases/3.1.0-rc.3/RELEASE.md) binds changed-meaning
+[RC3 contract](../../../../../releases/3.1.0-rc.3/RELEASE.md) binds changed-meaning
 assessment and actual-cut dependencies. All six suffixes advance together;
 manager version is `3.1.0rc3`. Construction remains on the installed basis.
 
 ## Preserved initial RC1 relation
 
-The owner's [2026-11-15 release activation](../../../../.ai-workspace/work/STDO_3_1_RELEASE_2026-11-15/ACTIVATION.md)
+The owner's [2026-11-15 release activation](../../../../../.ai-workspace/work/STDO_3_1_RELEASE_2026-11-15/ACTIVATION.md)
 selects public version line **3.1.0**, initially the immutable **3.1.0-rc.1**
 cut, as a normal GitHub release. Its moving version selectors retain RC
 semantics. No new stable cut, consumer adoption or global installation follows.
 Construction continues under the exact installed basis selected, with its manifest, by
-[stdo_3.json](../../stdo_3.json).
+[stdo_3.json](../../../stdo_3.json).
 
 ## Product relation and native subject
 

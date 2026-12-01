@@ -19,7 +19,7 @@ verification command live in `../../.ai-workspace/work/PURPOSE_CONTEXT_ALIGNMENT
 is part of the normal native payload and installed manifest.
 
 This design route is outside the installed payload in `../common/`. It binds
-the common native realisation of the selected [amendment](../../specification/requirements/STDO_3_0_1.md)
+the common native realisation of the selected [amendment](../../.ai-workspace/work/RELEASE_RECORDS/OPERATION_PROFILE_AMENDMENT.md)
 under T-004.
 The installed reconstruction predecessor remains the builder. The native predecessor is
 the release candidate T-004 names, at the commit and with the manifest T-004 records.

@@ -7,18 +7,21 @@ installed construction basis or historical acceptance record.
 
 The common requirements bind both build tenants' candidates. This file holds the requirements that come from this Product. The other files hold the rest:
 
-- [COMPLETE_RELEASE](COMPLETE_RELEASE.md): selected stable five-Product cohort, source-current derived assets, installable tools and complete publication gates.
-
 - [PRINCIPLES](PRINCIPLES.md): the working foundations, the candidate first principles both tenants built from at C1, and their review questions.
 - [CAPABILITIES](CAPABILITIES.md): the capabilities required by the reconstruction and the questions that test their adequacy. Each trial binds its own subject and acceptance scope.
 - [ASSURANCE](ASSURANCE.md): preservation, assertion and observation obligations, mutual assurance, provenance, risk and targeted reassessment through construction and change.
 - [A_C_DEPENDENCY](A_C_DEPENDENCY.md): the exact a_c theory and checker used for construction and checking, and the limits of what the checker proves. The released encoding basis follows its separate owner decision.
-- [PREDECESSOR_CLAIMS](PREDECESSOR_CLAIMS.md): the common claim inventory under STDO-UP-015. Each tenant's frontier names its proposed dispositions and required carrying loci; its ticket supplies acceptance standing.
 - [PRODUCT_COMPOSITION](PRODUCT_COMPOSITION.md): selected recursive composition source increment, its authority/context rules, concrete consumers and bounded representation.
-- [STDO_3_0_1](STDO_3_0_1.md): the selected bounded amendment for the common successor, its exact native predecessor, operation-profile migration and preserved acceptance obligations.
 - [INSTALLED_DOCUMENTATION](INSTALLED_DOCUMENTATION.md): mandatory offline documentation in the distribution T-006 names, source identity, installed access and qualification.
 - [COORDINATED_SKILLS](COORDINATED_SKILLS.md): selected native skill handoff increment, preserving direct work, exact authority, bounded context and closed returns.
 - [REVIEW_FLOW](REVIEW_FLOW.md): selected candidate amendment for bounded QA, separate landing/closure/release, linked findings and explicit Product gates.
+
+The records of releases this Product relates are kept in the [release records](../../.ai-workspace/work/RELEASE_RECORDS/) lane, not among the requirements:
+
+- [PREDECESSOR_CLAIMS](../../.ai-workspace/work/RELEASE_RECORDS/PREDECESSOR_CLAIMS.md): the common claim inventory under STDO-UP-015. Each tenant's frontier names its proposed dispositions and required carrying loci; its ticket supplies acceptance standing.
+- [COMPLETE_RELEASE](../../.ai-workspace/work/RELEASE_RECORDS/COMPLETE_RELEASE.md): selected stable five-Product cohort, source-current derived assets, installable tools and complete publication gates.
+- [OPERATION_PROFILE_AMENDMENT](../../.ai-workspace/work/RELEASE_RECORDS/OPERATION_PROFILE_AMENDMENT.md): the selected bounded amendment for the common successor, its exact native predecessor, operation-profile migration and preserved acceptance obligations.
+- [SIX_PRODUCT_RELEASE](../../.ai-workspace/work/RELEASE_RECORDS/SIX_PRODUCT_RELEASE.md): the six-Product release relation, its corrective cuts and their predecessor conservation.
 
 The working foundation statements in PRINCIPLES are content under evaluation, not installed law. Current work uses the adopted [development basis](../PRODUCT.md#current-development-basis). The original reconstruction requirements and their reconstruction-predecessor citations below retain that historical subject and basis; they are not current workflow entrypoints. The adoption leaves their acceptance obligations and evidence unchanged, and does not classify legacy concrete operations under the basis.
 

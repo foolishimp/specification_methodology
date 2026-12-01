@@ -14,7 +14,7 @@ This file states the current work wave of this source project: what is being wor
 
 The owner selects build and publication of **the initial release candidate on the public line**
 that the [release activation](../../../.ai-workspace/work/STDO_3_1_RELEASE_2026-11-15/ACTIVATION.md) names, under that activation
-and [current release relation](requirements/RELEASE_3_1.md). Six separately
+and [current release relation](../.ai-workspace/work/RELEASE_RECORDS/SIX_PRODUCT_RELEASE.md). Six separately
 owned Products form the explicit cohort. Native A precedes exact-cut dependent
 assets and B; publication is atomic with public acquisition/readback. Construction
 uses the selected installed basis, while the exact native predecessor
@@ -44,7 +44,7 @@ The owner selects the **complete five-Product release cohort on its public versi
 five Products and required current tools, representation and host skills.
 [The current owner reset grant](../.ai-workspace/work/STDO305_RC_RESET/release-tools/ACTIVATION.json)
 records scope, roles, dependency frontier and closure conditions;
-[COMPLETE_RELEASE](requirements/COMPLETE_RELEASE.md) binds the requirements.
+[COMPLETE_RELEASE](../.ai-workspace/work/RELEASE_RECORDS/COMPLETE_RELEASE.md) binds the requirements.
 The selected cohort is now released as normal GitHub Latest at the exact
 cut its release record names. [The release record](../.ai-workspace/work/STDO305_RC_RESET/RELEASED.md)
 binds the completed local/public qualification, checked atomic publication,
@@ -53,7 +53,7 @@ The builder adoption below remains the current builder selection.
 
 The owner selects **the release the adoption intake records as this source project's builder and released tooling**
 for the next pieces of work. [The adoption intake](../.ai-workspace/work/STDO304_BUILDER_ADOPTION/INTAKE.json)
-records the exact instruction; [the versioned binding](../development/STDO_3_0_4.md)
+records the exact instruction; [the versioned binding](../development/BUILDER.md)
 locates the native skills, compact reader and 191-source tool bundle.
 [The adoption evidence](../.ai-workspace/work/STDO304_BUILDER_ADOPTION/README.md)
 records the manager plan and checks. This selection changes the current
@@ -184,7 +184,7 @@ for either Product.
 
 The owner selects the amendment's delivery under
 T-004 and the
-[bounded common amendment](requirements/STDO_3_0_1.md). The first target is
+[bounded common amendment](../.ai-workspace/work/RELEASE_RECORDS/OPERATION_PROFILE_AMENDMENT.md). The first target is
 the release candidate T-004 names, constructed from the exact published native predecessor it names, in the
 isolated common tenant on the branch it records. Source amendment,
 coherent native frames and metadata, source-matched supplemental

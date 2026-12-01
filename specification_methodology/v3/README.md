@@ -1,13 +1,13 @@
 # Specification Methodology
 
-This source project develops Specification Methodology. Its current builder is the exact installed **basis** selected by [stdo_3.json](stdo_3.json), under the owner's [adoption instruction](.ai-workspace/work/STDO304_BUILDER_ADOPTION/INTAKE.json). [The builder binding and guide](development/STDO_3_0_4.md) pins the released native workflow, compact source reader and bundled tools. The original two-tenant C3 reconstruction and its evidence retain their basis, the reconstruction predecessor that [PREDECESSOR_CLAIMS](specification/requirements/PREDECESSOR_CLAIMS.md) records; the 2.* source and peer Products remain separate.
+This source project develops Specification Methodology. Its current builder is the exact installed **basis** selected by [stdo_3.json](stdo_3.json), under the owner's [adoption instruction](.ai-workspace/work/STDO304_BUILDER_ADOPTION/INTAKE.json). [The builder binding and guide](development/BUILDER.md) pins the released native workflow, compact source reader and bundled tools. The original two-tenant C3 reconstruction and its evidence retain their basis, the reconstruction predecessor that [PREDECESSOR_CLAIMS](.ai-workspace/work/RELEASE_RECORDS/PREDECESSOR_CLAIMS.md) records; the 2.* source and peer Products remain separate.
 
 Current source packages follow the separate [development tool owners](development/TOOLS.md).
 The previous five-Product distribution constructors are archived; they do not
 construct or qualify the current six-Product source arrangement. The publication
 records below describe their original released subjects, not current source bytes.
 The owner now selects **the corrective release candidate on its public line** that the
-[release relation](specification/requirements/RELEASE_3_1.md) and
+[release relation](.ai-workspace/work/RELEASE_RECORDS/SIX_PRODUCT_RELEASE.md) and
 [activation](../../.ai-workspace/work/STDO_3_1_RC3_2026-11-18/ACTIVATION.md) name.
 The exact installed basis remains this source Product's construction
 basis. The native package carries compact current reading routes; independently
@@ -16,7 +16,7 @@ inventoried Products carry context, host binding and optional visual capabilitie
 ## Start with the outcome
 
 1. Resolve [stdo_3.json](stdo_3.json), verify its exact installed basis and enter
-   the [native workflow of the basis](development/STDO_3_0_4.md). Read current
+   the [native workflow of the basis](development/BUILDER.md). Read current
    [Goals](specification/GOALS.md), [Intent](specification/INTENT.md) and
    [Product](specification/PRODUCT.md) for the requested outcome and existing grant.
 2. Use the [selected SDLC default](specification/REFERENCE_FRAME_BASIS.md#selected-sdlc-default):

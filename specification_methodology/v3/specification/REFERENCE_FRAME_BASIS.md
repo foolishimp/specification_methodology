@@ -12,7 +12,7 @@
 
 The basis's adopted REFERENCE_FRAME, ACTIVATION, EVALUATION and
 EXECUTIVE_BASELINE now supply the governing frame, activation, evaluation and coordination law.
-The [versioned guide](../development/STDO_3_0_4.md) routes verified native skills
+The [versioned guide](../development/BUILDER.md) routes verified native skills
 and tools. No mutable source or historical frame replaces these owners.
 
 ## Activations And Owners
@@ -108,7 +108,7 @@ acceptance standing are unchanged.
 |---|---|
 | Declaration | urn:stdo-3:reference-frame-basis:bootstrap-v1 |
 | Product | urn:stdo:product-definition:stdo-3 |
-| Governing method | the reconstruction predecessor, whose URI and manifest SHA-256 [PREDECESSOR_CLAIMS](requirements/PREDECESSOR_CLAIMS.md) records |
+| Governing method | the reconstruction predecessor, whose URI and manifest SHA-256 [PREDECESSOR_CLAIMS](../.ai-workspace/work/RELEASE_RECORDS/PREDECESSOR_CLAIMS.md) records |
 | Construction authority | [Product](PRODUCT.md#construction-authority) |
 | Subject | This source project, and only tenant territory, or the territory of a test case, that is explicitly selected |
 
