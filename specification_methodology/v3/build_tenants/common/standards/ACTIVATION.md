@@ -1071,7 +1071,7 @@ evaluation it performed returns its core value, `indeterminate` where the
 admissible evidence could not decide; each evaluation it planned and did
 not perform has no result, and its work state ([Work state and restart](#work-state-and-restart)) carries it as a
 residual with the capability or the execution left unfinished
-([FOUNDATIONS, Results](FOUNDATIONS.md#results), the third case of the boundary). An evaluation
+([FOUNDATIONS, Results](FOUNDATIONS.md#results), Out of frame or indeterminate, its case of a declared capability not exercised). An evaluation
 not performed thus stays distinct from one whose evidence cannot decide
 (P5, P6).
 

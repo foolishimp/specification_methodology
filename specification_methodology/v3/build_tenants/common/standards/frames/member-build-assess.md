@@ -26,7 +26,7 @@ Routes, in bytes:
 
 1. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
 2. [FOUNDATIONS, Imports between members](../FOUNDATIONS.md#imports-between-members): 3101.
-3. [FOUNDATIONS, Foundation to law](../FOUNDATIONS.md#foundation-to-law): 13737.
+3. [FOUNDATIONS, Foundation to law](../FOUNDATIONS.md#foundation-to-law): 13364.
 4. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42071; family-table row F3-R8 of 18.
 5. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3509, within route 4.
 6. [EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment): 4657.
@@ -51,7 +51,7 @@ Read first: routes 2, 3 and 5; once, on first adopting any shipped frame, the [c
 ## Invariants
 
 - Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 10736 bytes).
-- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34105 bytes).
+- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34107 bytes).
 - As the reconstruction task, its return distinguishes semantic conservation, demonstrated reduction and mere relocation ([EVALUATION, Return of a reconstruction](../EVALUATION.md#return-of-a-reconstruction); 1211 bytes).
 
 [Common lines](../README.md#invariants).
@@ -66,7 +66,7 @@ Read first: routes 2, 3 and 5; once, on first adopting any shipped frame, the [c
 
 ## Capability Envelope
 
-Bytes: routes 262495; read first 20347; bound outside the routes 46052.
+Bytes: routes 262122; read first 19974; bound outside the routes 46054.
 
 Independence: where the member's assessment must be independent, its author's self-review is construction output and cannot stand in for it ([EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment)).
 

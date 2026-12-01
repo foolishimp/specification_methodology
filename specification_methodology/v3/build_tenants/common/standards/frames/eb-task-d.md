@@ -35,7 +35,7 @@ Routes, in bytes:
 8. [EXECUTIVE_BASELINE, Complete engagement transition](../EXECUTIVE_BASELINE.md#complete-engagement-transition): 14741.
 9. [EXECUTIVE_BASELINE, Executive evaluates the work result](../EXECUTIVE_BASELINE.md#executive-evaluates-the-work-result): 1935, within route 8.
 10. [EXECUTIVE_BASELINE, Actor binding and independence](../EXECUTIVE_BASELINE.md#actor-binding-and-independence): 1449.
-11. [ACTIVATION, Construction availability](../ACTIVATION.md#construction-availability): 3042.
+11. [ACTIVATION, Construction availability](../ACTIVATION.md#construction-availability): 3090.
 12. [ACTIVATION, Disposition](../ACTIVATION.md#disposition): 2415.
 13. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5614.
 14. [EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment): 4657.
@@ -63,7 +63,7 @@ Read first: routes 3, 4, 6, 9 and 12; once, on first adopting any shipped frame,
 ## Invariants
 
 - Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 10736 bytes).
-- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34105 bytes).
+- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34107 bytes).
 - Evidence reuse ([FOUNDATIONS, Change impact and evidence reuse](../FOUNDATIONS.md#change-impact-and-evidence-reuse); 4754 bytes).
 
 [Common lines](../README.md#invariants).
@@ -81,7 +81,7 @@ Read first: routes 3, 4, 6, 9 and 12; once, on first adopting any shipped frame,
 
 ## Capability Envelope
 
-Bytes: routes 294143; read first 19265; bound outside the routes 44841.
+Bytes: routes 294191; read first 19265; bound outside the routes 44843.
 
 [Common lines](../README.md#capability-envelope).
 

@@ -803,7 +803,7 @@ ambiguity leaves a term the review depends on undefined, so that no
 stricter interpretation is fixed, the review returns
 `out_of_frame` and names the term and its owner
 ([FOUNDATIONS, Results](FOUNDATIONS.md#results), Out of frame or
-indeterminate, first case). A reprice or a scoped exemption, the other
+indeterminate, its `out_of_frame` case). A reprice or a scoped exemption, the other
 two exits of [Authority](#authority), is a re-entry or a scope recorded in the
 design module, not a value of this section (P5, P6).
 

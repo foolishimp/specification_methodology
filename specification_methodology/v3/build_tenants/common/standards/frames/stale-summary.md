@@ -29,7 +29,7 @@ Routes, in bytes:
 1. [TICKETS, Ticket records](../TICKETS.md#ticket-records): 383.
 2. [TICKETS, Carrier selection](../TICKETS.md#carrier-selection): 5348.
 3. [ACTIVATION, Transitions](../ACTIVATION.md#transitions): 5068.
-4. [ACTIVATION, Construction availability](../ACTIVATION.md#construction-availability): 3042.
+4. [ACTIVATION, Construction availability](../ACTIVATION.md#construction-availability): 3090.
 5. [ACTIVATION, Effects](../ACTIVATION.md#effects): 3679.
 6. [ACTIVATION, Work state and restart](../ACTIVATION.md#work-state-and-restart): 20366.
 7. [ACTIVATION, The workspace and an actor's account](../ACTIVATION.md#the-workspace-and-an-actors-account): 3858, within route 6.
@@ -57,7 +57,7 @@ Read first: routes 7, 8 and 14; once, on first adopting any shipped frame, the [
 ## Invariants
 
 - Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 10736 bytes).
-- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34105 bytes).
+- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34107 bytes).
 - Evidence reuse ([FOUNDATIONS, Change impact and evidence reuse](../FOUNDATIONS.md#change-impact-and-evidence-reuse); 4754 bytes).
 
 [Common lines](../README.md#invariants).
@@ -74,7 +74,7 @@ Read first: routes 7, 8 and 14; once, on first adopting any shipped frame, the [
 
 ## Capability Envelope
 
-Bytes: routes 179084; read first 12981; bound outside the routes 44841.
+Bytes: routes 179132; read first 12981; bound outside the routes 44843.
 
 [Common lines](../README.md#capability-envelope).
 

@@ -31,7 +31,7 @@ Routes, in bytes, each with what it decides:
 2. [SDLC_DEFAULTS, Recording before return](../SDLC_DEFAULTS.md#recording-before-return): 716, within route 11; what to record before return, and where.
 3. [TICKETS, Evaluation criteria and non-closure conditions](../TICKETS.md#evaluation-criteria-and-non-closure-conditions): 1215; which criteria count, and what still counts as failure.
 4. [TICKETS, Test case authority](../TICKETS.md#test-case-authority): 2437; what a test may expect.
-5. [ACTIVATION, Construction availability](../ACTIVATION.md#construction-availability): 3042; which availability value the work result returns.
+5. [ACTIVATION, Construction availability](../ACTIVATION.md#construction-availability): 3090; which availability value the work result returns.
 6. [ACTIVATION, Transition evidence](../ACTIVATION.md#transition-evidence): 1319, within route 21; what the transition evidence must identify.
 7. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3509, within route 23; which core value each criterion takes, and how it is recorded.
 8. [EXECUTIVE_BASELINE, Work result](../EXECUTIVE_BASELINE.md#work-result): 3958; what the work result reports for each value.
@@ -66,7 +66,7 @@ Read first: routes 1, 2, 3, 4, 5, 6, 7, 8, 9 and 10; once, on first adopting any
 ## Invariants
 
 - Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 10736 bytes).
-- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34105 bytes).
+- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34107 bytes).
 
 [Common lines](../README.md#invariants).
 
@@ -86,7 +86,7 @@ Read first: routes 1, 2, 3, 4, 5, 6, 7, 8, 9 and 10; once, on first adopting any
 
 ## Capability Envelope
 
-Bytes: routes 173557; read first 20627; bound outside the routes 34105.
+Bytes: routes 173605; read first 20675; bound outside the routes 34107.
 
 Independence: none claimed; where the boundary requires it, the work result goes to an evaluation independent of its author ([TICKETS UP-007](../TICKETS.md#execution-and-verification-authority-separation-up-007)).
 

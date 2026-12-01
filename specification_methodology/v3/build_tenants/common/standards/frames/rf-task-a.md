@@ -48,7 +48,7 @@ Routes, in bytes:
 21. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6991.
 22. [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 33592; family-table rows F6-R5, F6-R6 and F6-R15 of 17.
 23. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 22256; family-table rows F7-R5, F7-R6 and F7-R8 of 13.
-24. [REFERENCE_FRAME, Foundation to law](../REFERENCE_FRAME.md#foundation-to-law): 54141; family-table rows F1-R6, F1-R7, F1-R8, F1-R9, F1-R10, F1-R11, F1-R12, F1-R14, F1-R16, F1-R17, F1-R18, F1-R19, F1-R20, F1-R21, F1-R22, F1-R23, F1-R26, F1-R33, F1-R34, F1-R35 and F1-R36 of 36.
+24. [REFERENCE_FRAME, Foundation to law](../REFERENCE_FRAME.md#foundation-to-law): 54128; family-table rows F1-R6, F1-R7, F1-R8, F1-R9, F1-R10, F1-R11, F1-R12, F1-R14, F1-R16, F1-R17, F1-R18, F1-R19, F1-R20, F1-R21, F1-R22, F1-R23, F1-R26, F1-R33, F1-R34, F1-R35 and F1-R36 of 36.
 25. [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
 
 Read first: routes 7, 14, 15, 16, 17 and 20; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15790 bytes). Acquire the rest when material.
@@ -62,7 +62,7 @@ Read first: routes 7, 14, 15, 16, 17 and 20; once, on first adopting any shipped
 ## Invariants
 
 - Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 10736 bytes).
-- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34105 bytes).
+- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34107 bytes).
 
 [Common lines](../README.md#invariants).
 
@@ -78,7 +78,7 @@ Read first: routes 7, 14, 15, 16, 17 and 20; once, on first adopting any shipped
 
 ## Capability Envelope
 
-Bytes: routes 253616; read first 11445; bound outside the routes 44841.
+Bytes: routes 253603; read first 11445; bound outside the routes 44843.
 
 [Common lines](../README.md#capability-envelope).
 
