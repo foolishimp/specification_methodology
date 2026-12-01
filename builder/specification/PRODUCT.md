@@ -20,7 +20,8 @@ Workspace, agent, framework and event log have the meanings the Intent's model
 gives them.
 
 Graph, node, vector, graph function and traversal have the meanings the
-method's outcome-driven development standard gives them in its section 5. In
+method's outcome-driven development standard gives them in its section
+"Graph model". In
 plain words: a node names an asset and the state it must be in; a vector is an
 allowed transition between nodes; a graph function is a named, declared way of
 carrying out a vector.
@@ -111,7 +112,8 @@ The library is published with the product.
 ## How this product reads the method
 
 This product uses the graph terms of the method's outcome-driven development
-standard, from its section 5, and nothing else from that standard. The rest of
+standard, from its section "Graph model", and nothing else from that standard.
+The rest of
 it describes a runtime by name and makes a ledger the judge of the work.
 Neither binds this product. The intent's guard rails govern, and in
 particular:
