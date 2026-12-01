@@ -35,16 +35,16 @@ product's design publishes or admits ([Product truth and admitted carriers](#pro
 names them. Binding declared under [PROFILES, The boundary](PROFILES.md#the-boundary): where [TICKETS, Compliance escrow](TICKETS.md#compliance-escrow) names
 "replay proof for product-meaningful user-interface interactions" and
 "changed public published-function or public carrier contracts", a UX
-surface governed by this profile binds them to the Msg-replay proof of §8
+surface governed by this profile binds them to the Msg-replay proof of [Continuation and replay](#continuation-and-replay)
 and to the AssetSurface contract or equivalent typed product contract of
-§7. Direction: profile to tier 2; preserved meaning: the tier-2 escrow law
+[Carrier binding](#carrier-binding). Direction: profile to tier 2; preserved meaning: the tier-2 escrow law
 applies unchanged to the bound objects; narrowed scope: UX surfaces this
 profile governs; invalidation: a change of this profile's definition of
 the replay proof or of the bound contract re-evaluates the binding (P1,
 P6).
 
-Each clause names the principle that requires it (P0 to P6, FOUNDATIONS
-§3), as [FOUNDATIONS, Vocabulary of standing](FOUNDATIONS.md#vocabulary-of-standing)
+Each clause names the principle that requires it (P0 to P6,
+[FOUNDATIONS, Commitments](FOUNDATIONS.md#commitments)), as [FOUNDATIONS, Vocabulary of standing](FOUNDATIONS.md#vocabulary-of-standing)
 requires.
 
 ## Position
@@ -75,7 +75,7 @@ and do not override this profile (P6). If this profile appears ambiguous
 in a concrete case, the surface fails closed under [SPEC_METHOD, Ambiguity governance and lifecycle](SPEC_METHOD.md#ambiguity-governance-and-lifecycle): the
 work either satisfies the stricter interpretation, reprices through the
 governing constitutional method, or records a scoped exemption in the
-design module before implementation proceeds (P5, P6; §15 states the
+design module before implementation proceeds (P5, P6; [Results of this profile](#results-of-this-profile) states the
 result). Each exit is an outcome of
 [ACTIVATION, Ambiguity outcome](ACTIVATION.md#ambiguity-outcome):
 satisfying the stricter interpretation is `resolved`, under this
@@ -101,7 +101,7 @@ management and ambiguity
 carriers ([TICKETS, From carrier to execution](TICKETS.md#from-carrier-to-execution)). It
 refines the software-design profile, family F17
 ([DESIGN_MODULE, Purpose and position](DESIGN_MODULE.md#purpose-and-position)), for
-modules that realise a UX surface (§2); where a row's rule refines a
+modules that realise a UX surface ([Role and composition](#role-and-composition)); where a row's rule refines a
 DESIGN_MODULE rule, its choice column names that rule. Its instance
 premises hold where a UX surface is realised under this profile; they are
 adopted with it and do not follow from the foundations (P1, P6):
@@ -125,7 +125,7 @@ adopted with it and do not follow from the foundations (P1, P6):
 | F20-R4 | P4b (derived from P0 and P2, with P0's premise that step-produced facts are not re-acquirable), P6 (independent); F4 imported ([ACTIVATION, Work state and restart](ACTIVATION.md#work-state-and-restart)) | By P4b the record of a step is not re-acquirable from memory, so a surface's behaviour must be reproducible from its recorded inputs; continuation therefore never leaks into the view, and by P6 a closure claim needs its evidence, so a product surface claims closure only with an executable replay proof for each product-meaningful interaction family | [Continuation and replay](#continuation-and-replay); [Msg-replay proof](#msg-replay-proof) | the Msg-replay test, which replays messages against an empty state, and the six contents of a replay proof: this profile; the proof surface: the project's design module ([Adoption](#adoption), UA-7) | 6, 8, 9 |
 | F20-R5 | P3 (independent), P1 (independent), P6 (independent); I4 | By P3 a value binds one exact basis, and by I4 data crosses seams the surface does not control, so UX-consumed types come from the contract shared by front end and back end, and by P6 data crossing an untrusted or out-of-process seam is validated at runtime before it enters state | [Type sharing](#type-sharing) | the six seams, at which this profile makes the preference of [DESIGN_MODULE, Functional bias and typing](DESIGN_MODULE.md#functional-bias-and-typing) for parsing foreign data once at ingress an obligation, and one typed schema yielding both compile-time types and runtime validators: this profile; the schema mechanism: the project | 2, 3, 4 |
 | F20-R6 | P2 (independent), P6 (independent); I1 | By P2 obligations follow the outcome, and by I1 a public surface is how people reach the product's capability, so a surface that is the public face of a product capability declares the accessibility minimum; by P6 an exemption needs an authority, so an internal debug surface is exempt only with its exemption recorded | [Accessibility minimum](#accessibility-minimum) | the five declarations, with WCAG AA as the recommended default for web: this profile; a stricter accessibility refinement: the project | 1, 9 |
-| F20-R7 | P2 (independent), P1 (independent); I3 | By P2 the method fixes only what the outcome needs, and by P1 a stack's name carries no meaning, so the stack is free while the process model is preserved, and realisations are tested against the model, never ranked | [Process model without stack mandate](#process-model-without-stack-mandate); [Realisation discretion](#realisation-discretion) | the process model without stack mandate, mirroring [DESIGN_MODULE, Functional bias without language mandate](DESIGN_MODULE.md#functional-bias-without-language-mandate): this profile; the two compliance tests, the test over §4 to §10 with no §13 failure pattern and the test over §4 to §8, differ in scope; §15 applies the stricter under the fail-closed rule of [Authority](#authority), with the ambiguity retained for the governing authority; the language, framework, state container, effect interpreter, runtime validator and toolchain: the project, in its design module | 4, 8 |
+| F20-R7 | P2 (independent), P1 (independent); I3 | By P2 the method fixes only what the outcome needs, and by P1 a stack's name carries no meaning, so the stack is free while the process model is preserved, and realisations are tested against the model, never ranked | [Process model without stack mandate](#process-model-without-stack-mandate); [Realisation discretion](#realisation-discretion) | the process model without stack mandate, mirroring [DESIGN_MODULE, Functional bias without language mandate](DESIGN_MODULE.md#functional-bias-without-language-mandate): this profile; the two compliance tests, the test over [Process model](#process-model), [State transitions](#state-transitions), [Effect membrane](#effect-membrane), [Carrier binding](#carrier-binding), [Continuation and replay](#continuation-and-replay), [View shape](#view-shape) and [Type sharing](#type-sharing) with no [Failure patterns](#failure-patterns) failure pattern and the test over [Process model](#process-model), [State transitions](#state-transitions), [Effect membrane](#effect-membrane), [Carrier binding](#carrier-binding) and [Continuation and replay](#continuation-and-replay), differ in scope; [Results of this profile](#results-of-this-profile) applies the stricter under the fail-closed rule of [Authority](#authority), with the ambiguity retained for the governing authority; the language, framework, state container, effect interpreter, runtime validator and toolchain: the project, in its design module | 4, 8 |
 | F20-R8 | P6 (independent); F11 imported ([SPEC_METHOD, Change management](SPEC_METHOD.md#change-management)); I3 | By P6 authority exists only through an admitted grant, so an adopting surface has one UX realisation authority, and existing code, conventions and artifacts are evidence only; by F11 an ambiguity is resolved, carried, escalated or blocked, so an ambiguity fails closed through those outcomes instead of weakening the process model | [Authority](#authority); [Role and composition](#role-and-composition) | who adopts: Product authority, under [PRODUCT_DEFINITION, Collective reference-frame basis](PRODUCT_DEFINITION.md#collective-reference-frame-basis); the adopted surfaces and scope, recorded in the adopting project's design modules ([Adoption](#adoption)); the stack: the project's ADRs, which may not weaken the process model; the map of the three exits to the ambiguity outcomes: this profile, under [ACTIVATION, Ambiguity outcome](ACTIVATION.md#ambiguity-outcome) | 1, 7, 9 |
 | F20-R9 | P6 (independent), P4b (derived from P0 and P2, with P0's premise that step-produced facts are not re-acquirable); F4 imported ([ACTIVATION, Work state and restart](ACTIVATION.md#work-state-and-restart)), F11 imported ([SPEC_METHOD, Change management](SPEC_METHOD.md#change-management)), F13 imported ([TICKETS, From carrier to execution](TICKETS.md#from-carrier-to-execution)); I5 | By P6 an exemption needs an authority and by P4b a deferred obligation persists until paid, so a scaffold is exempt only with a recorded scope and retirement condition and never becomes production by accumulation; I5 makes per-change proof costly, so a UX sprint defers proof only as visible escrow that closure still pays, and closes only with every finding classified | [Scaffold and exemption](#scaffold-and-exemption); [UX sprint compliance escrow](#ux-sprint-compliance-escrow) | the five default-governance conditions, the escrowable and non-escrowable items and the close triggers: this profile; the generic escrow law and the six close classifications: [TICKETS, Sprint rules](TICKETS.md#sprint-rules); the sprint boundary: [SPEC_METHOD, Sprint execution boundary](SPEC_METHOD.md#sprint-execution-boundary) | 1, 9 |
 | F20-R10 | P5 (derived from P0 and P6, with P0's open-world premise), P6 (independent); F3 imported ([FOUNDATIONS, Results](FOUNDATIONS.md#results)) | By P5 a value decides only what its evidence establishes, and F3 gives one core, so each verdict of this profile is a refined value mapped to exactly one core value for a named predicate, and a review, a replay proof, a closure claim and a carrier check combine with other results without one being read as another or coerced to success | [Results of this profile](#results-of-this-profile) | the four refinements and their values: this profile | 3, 9 |
@@ -144,8 +144,8 @@ Consumers of these rows, where an actor enters them ([FOUNDATIONS, Commitments](
 Foundation to law, Consumers), one list per row, each consumer linked to
 its own locus:
 
-- F20-R1, product truth and carrier binding: [ACTIVATION, Context construction under an envelope](ACTIVATION.md#context-construction-under-an-envelope), which routes prompt construction for UX work to §7; [Relationship to other members](#relationship-to-other-members), where a UX surface over world-model state still binds under §7; [Process model without stack mandate](#process-model-without-stack-mandate) and [Realisation discretion](#realisation-discretion), whose compliance tests require §7 to hold; [Adoption](#adoption), UA-5; [UX sprint compliance escrow](#ux-sprint-compliance-escrow), which escrows no product-truth-changing Msg variant that lacks an admitted carrier and keeps the UX layer from becoming the hidden constructive carrier under §3; [Failure patterns](#failure-patterns), FP-7 and FP-13; [Review questions](#review-questions), RQ-3 and RQ-4; [Results of this profile](#results-of-this-profile), carrier admission and Blocked for want of a carrier.
-- F20-R2, the process model, state transitions and view shape: [Process model without stack mandate](#process-model-without-stack-mandate) and [Realisation discretion](#realisation-discretion), which test a realisation against the [Process model](#process-model), the first requiring §4 to §8 and the second §4 to §10 to hold; [Adoption](#adoption), UA-4 and UA-9; [Failure patterns](#failure-patterns), FP-1, FP-2, FP-8 and FP-10; [Review questions](#review-questions), RQ-1, RQ-2, RQ-6, RQ-10 and RQ-11; [Results of this profile](#results-of-this-profile), surface review.
+- F20-R1, product truth and carrier binding: [ACTIVATION, Context construction under an envelope](ACTIVATION.md#context-construction-under-an-envelope), which routes prompt construction for UX work to [Carrier binding](#carrier-binding); [Relationship to other members](#relationship-to-other-members), where a UX surface over world-model state still binds under [Carrier binding](#carrier-binding); [Process model without stack mandate](#process-model-without-stack-mandate) and [Realisation discretion](#realisation-discretion), whose compliance tests require [Carrier binding](#carrier-binding) to hold; [Adoption](#adoption), UA-5; [UX sprint compliance escrow](#ux-sprint-compliance-escrow), which escrows no product-truth-changing Msg variant that lacks an admitted carrier and keeps the UX layer from becoming the hidden constructive carrier under [Product truth and admitted carriers](#product-truth-and-admitted-carriers); [Failure patterns](#failure-patterns), FP-7 and FP-13; [Review questions](#review-questions), RQ-3 and RQ-4; [Results of this profile](#results-of-this-profile), carrier admission and Blocked for want of a carrier.
+- F20-R2, the process model, state transitions and view shape: [Process model without stack mandate](#process-model-without-stack-mandate) and [Realisation discretion](#realisation-discretion), which test a realisation against the [Process model](#process-model), the first requiring [Process model](#process-model), [State transitions](#state-transitions), [Effect membrane](#effect-membrane), [Carrier binding](#carrier-binding) and [Continuation and replay](#continuation-and-replay) and the second [Process model](#process-model), [State transitions](#state-transitions), [Effect membrane](#effect-membrane), [Carrier binding](#carrier-binding), [Continuation and replay](#continuation-and-replay), [View shape](#view-shape) and [Type sharing](#type-sharing) to hold; [Adoption](#adoption), UA-4 and UA-9; [Failure patterns](#failure-patterns), FP-1, FP-2, FP-8 and FP-10; [Review questions](#review-questions), RQ-1, RQ-2, RQ-6, RQ-10 and RQ-11; [Results of this profile](#results-of-this-profile), surface review.
 - F20-R3, the effect membrane: [Realisation discretion](#realisation-discretion), whose choices are justified against the [Effect membrane](#effect-membrane) effect-membrane rule; [State transitions](#state-transitions), which places effects at the effect membrane of [Effect membrane](#effect-membrane); [View shape](#view-shape), where an out-of-render mutation violates [Effect membrane](#effect-membrane) unless it is part of the declared effect membrane; [Adoption](#adoption), UA-6 and UA-9; [Failure patterns](#failure-patterns), FP-3, FP-5 and FP-11; [Review questions](#review-questions), RQ-5 and RQ-10; [Results of this profile](#results-of-this-profile), surface review.
 - F20-R4, continuation and the replay proof: [Adoption](#adoption), UA-7; [UX sprint compliance escrow](#ux-sprint-compliance-escrow), which may defer and cannot erase the [Msg-replay proof](#msg-replay-proof) that closure requires; [Failure patterns](#failure-patterns), FP-4 and FP-12; [Review questions](#review-questions), RQ-7 and RQ-12; [Results of this profile](#results-of-this-profile), replay proof and closure obligations.
 - F20-R5, type sharing: [Realisation discretion](#realisation-discretion), whose compliance test requires [Type sharing](#type-sharing) to hold; [Failure patterns](#failure-patterns), FP-6 and FP-14; [Review questions](#review-questions), RQ-8 and RQ-9; [Results of this profile](#results-of-this-profile), surface review.
@@ -195,11 +195,11 @@ constructive carrier law, and UX surfaces are projection and query
 surfaces under it. DESIGN_MODULE governs deterministic realisation
 discipline at module level, and this profile refines it for UX modules.
 TICKETS governs ticket and sprint lifecycle; UX work may use sprint
-compliance escrow under §12 when the sprint boundary makes deferred proof
+compliance escrow under [Adoption](#adoption) when the sprint boundary makes deferred proof
 visible, bounded and payable. The world-model profile
 ([WORLD_MODEL](WORLD_MODEL.md)) governs world-model semantic law for
 products that have a world-model dimension; UX surfaces over world-model
-state still bind through AssetSurface, or its equivalent, under §7 (P6).
+state still bind through AssetSurface, or its equivalent, under [Carrier binding](#carrier-binding) (P6).
 
 ### Non-goals
 
@@ -267,7 +267,7 @@ the project's choice, recorded in its design module. This mirrors
 [DESIGN_MODULE, Functional bias without language mandate](DESIGN_MODULE.md#functional-bias-without-language-mandate): the process
 model is constitutional and not negotiable; the stack is project-local
 and free, provided it preserves the model (P1, P6). Any
-realisation that preserves §4 to §8 is compliant with this profile. This
+realisation that preserves [Process model](#process-model), [State transitions](#state-transitions), [Effect membrane](#effect-membrane), [Carrier binding](#carrier-binding) and [Continuation and replay](#continuation-and-replay) is compliant with this profile. This
 test differs from the test of [Realisation discretion](#realisation-discretion); [Results of this profile](#results-of-this-profile) states which
 test applies under [Authority](#authority)'s fail-closed rule, with the ambiguity
 retained for the governing authority.
@@ -293,7 +293,7 @@ manipulation in render code, and effect handlers used as controllers are
 violations regardless of stack (P6). A project that selects a framework
 records the choice in its design module with a short justification of how
 the framework preserves the [Process model](#process-model). The profile does not rank
-frameworks; it tests realisations against §4 to §8 (P1).
+frameworks; it tests realisations against [Process model](#process-model), [State transitions](#state-transitions), [Effect membrane](#effect-membrane), [Carrier binding](#carrier-binding) and [Continuation and replay](#continuation-and-replay) (P1).
 
 ### Realisation discretion
 
@@ -311,7 +311,7 @@ chooses:
 The project records its choices in the design module with a short
 justification of how each choice preserves the [Process model](#process-model) Elm process model and
 the [Effect membrane](#effect-membrane) effect-membrane rule. The profile does not rank stacks; it tests
-realisations. A realisation is compliant with this profile when §4 to §10
+realisations. A realisation is compliant with this profile when [Process model](#process-model), [State transitions](#state-transitions), [Effect membrane](#effect-membrane), [Carrier binding](#carrier-binding), [Continuation and replay](#continuation-and-replay), [View shape](#view-shape) and [Type sharing](#type-sharing)
 hold under inspection and the [Failure patterns](#failure-patterns) are absent (P6, P1).
 This test differs from the test of [Process model](#process-model) without stack
 mandate; [Results of this profile](#results-of-this-profile) states which test applies under [Authority](#authority)'s fail-closed
@@ -385,7 +385,7 @@ single declared Cmd per effect (P6). An unresolved outcome returns through
 the typed outcome Msg family; it is not converted into ordinary failure
 or success merely to keep the UI moving. Before a repeat or dependent
 effect whose safety depends on the outcome, the product observes the
-owning state and follows [ACTIVATION §5 Recovery](ACTIVATION.md#work-state-and-restart),
+owning state and follows the recovery contract of [ACTIVATION, Work state and restart](ACTIVATION.md#work-state-and-restart),
 with the current authority and effect territory retained. Recovery is an
 explicit Cmd/Msg interaction, not hidden membrane continuation (P5, P6).
 A platform-specific effect handler,
@@ -436,8 +436,8 @@ local UI invention (P6, P5; prompt construction is
 
 ## Continuation and replay
 
-In the graph-execution profile the runtime owns continuation (PROFILES
-§2) and the product is a cooperative bounded-step subsystem. The UX
+In the graph-execution profile the runtime owns continuation
+([PROFILES, Graph execution](PROFILES.md#graph-execution)) and the product is a cooperative bounded-step subsystem. The UX
 twin: the view does not own state continuation (P0, P6). State
 transitions flow through declared Msg actions interpreted by the reducer.
 A view does not:
@@ -747,7 +747,7 @@ A UX surface review under this profile should answer (P6, P2):
    continuation under user replay?
 - RQ-13: Does the design module include the design profile's carrier set and
    structural carrier diagram required for closure ([DESIGN_MODULE, Prime law](DESIGN_MODULE.md#prime-law) and
-   §7)?
+   [DESIGN_MODULE, Ontology and three-view design gate](DESIGN_MODULE.md#ontology-and-three-view-design-gate))?
 - RQ-14: If the work used a UX sprint, did close review classify every deferred
    proof, accessibility, carrier, scaffold and authority finding?
 
@@ -773,13 +773,13 @@ check are each read for their own predicate and none is read as another
 |---|---|---|
 | surface review | does the surface comply with this profile ([Realisation discretion](#realisation-discretion), [Failure patterns](#failure-patterns), [Review questions](#review-questions)) | the UX surface complies with this profile on the exact basis |
 | replay proof | does a Msg-replay proof hold ([Msg-replay proof](#msg-replay-proof)) | the Msg-replay proof reproduces its expected final State and ordered Cmd values, and its correctness depends on nothing that [Msg-replay proof](#msg-replay-proof) lists |
-| closure obligations | where closure of a product UX surface is claimed, are the obligations met that closure requires ([UX sprint compliance escrow](#ux-sprint-compliance-escrow)) | each product-meaningful interaction family of the surface carries its Msg-replay proof and the surface carries its §11 declarations, unless a recorded exemption covers the obligation |
+| closure obligations | where closure of a product UX surface is claimed, are the obligations met that closure requires ([UX sprint compliance escrow](#ux-sprint-compliance-escrow)) | each product-meaningful interaction family of the surface carries its Msg-replay proof and the surface carries its [Accessibility minimum](#accessibility-minimum) declarations, unless a recorded exemption covers the obligation |
 | carrier admission | does each product-truth-changing message have an admitted carrier ([Product truth and admitted carriers](#product-truth-and-admitted-carriers), [Carrier binding](#carrier-binding)) | every product-truth-changing message or action of the surface maps to an admitted product carrier or typed product contract |
 
 | Refinement | Value | Core value | Ground |
 |---|---|---|---|
-| surface review | `compliant` | satisfied | §4 to §10 hold under inspection and no [Failure patterns](#failure-patterns) failure pattern is present ([Realisation discretion](#realisation-discretion)), and every [Review questions](#review-questions) review question is answered from the design module. The first part is the stricter of the two compliance tests of [Process model](#process-model), which disagree: [Process model without stack mandate](#process-model-without-stack-mandate) counts a realisation that preserves §4 to §8 as compliant. The tests differ in scope; this mapping applies the stricter under the fail-closed rule of [Authority](#authority) and retains the ambiguity for the governing authority. The last part, every [Review questions](#review-questions) review question answered from the design module, is in neither test: it is the basis condition that separates `compliant` from `design_module_incomplete` |
-| surface review | `violation` | falsified | the test of `compliant` fails: a [Failure patterns](#failure-patterns) failure pattern is present, a realisation that [Process model without stack mandate](#process-model-without-stack-mandate) rejects is used, or a rule of §4 to §10 does not hold under inspection; the pattern, realisation or rule is the counterexample |
+| surface review | `compliant` | satisfied | [Process model](#process-model), [State transitions](#state-transitions), [Effect membrane](#effect-membrane), [Carrier binding](#carrier-binding), [Continuation and replay](#continuation-and-replay), [View shape](#view-shape) and [Type sharing](#type-sharing) hold under inspection and no [Failure patterns](#failure-patterns) failure pattern is present ([Realisation discretion](#realisation-discretion)), and every [Review questions](#review-questions) review question is answered from the design module. The test over those sections with no failure pattern is the stricter of the two compliance tests of [Process model](#process-model), which disagree: [Process model without stack mandate](#process-model-without-stack-mandate) counts a realisation that preserves [Process model](#process-model), [State transitions](#state-transitions), [Effect membrane](#effect-membrane), [Carrier binding](#carrier-binding) and [Continuation and replay](#continuation-and-replay) as compliant. The tests differ in scope; this mapping applies the stricter under the fail-closed rule of [Authority](#authority) and retains the ambiguity for the governing authority. The review-question condition, every [Review questions](#review-questions) review question answered from the design module, is in neither test: it is the basis condition that separates `compliant` from `design_module_incomplete` |
+| surface review | `violation` | falsified | the test of `compliant` fails: a [Failure patterns](#failure-patterns) failure pattern is present, a realisation that [Process model without stack mandate](#process-model-without-stack-mandate) rejects is used, or a rule of [Process model](#process-model), [State transitions](#state-transitions), [Effect membrane](#effect-membrane), [Carrier binding](#carrier-binding), [Continuation and replay](#continuation-and-replay), [View shape](#view-shape) and [Type sharing](#type-sharing) does not hold under inspection; the pattern, realisation or rule is the counterexample |
 | surface review | `design_module_incomplete` | invalid_basis | no counterexample of `violation` is found, and a [Review questions](#review-questions) review question cannot be answered from the design module, so the design module, on which the review rests, cannot support the evaluation; the value names the unanswered question |
 | replay proof | `replay_passes` | satisfied | the proof reproduces its expected final State and ordered Cmd values on its injected deterministic values, and no dependency that [Continuation and replay](#continuation-and-replay) lists decides its correctness; reproducing an unresolved outcome proves replay only and does not establish external completion |
 | replay proof | `replay_fails` | falsified | the proof diverges from its expected final State or Cmd values, or its correctness depends on something [Continuation and replay](#continuation-and-replay) lists; the divergence or the dependency is the counterexample |
