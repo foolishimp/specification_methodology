@@ -1,6 +1,6 @@
 # Purpose Context reference-frame basis
 
-This Product uses the exact installed STDO 3.0.4 constitution selected in
+This Product uses the exact installed STDO constitution selected as the basis in
 `stdo_purpose_context.json`, including its bootstrap, SPEC_METHOD,
 REFERENCE_FRAME and EXECUTIVE_BASELINE entrypoints as applicable.
 The owner selected Product repricing and extraction on 2026-11-12. Root binds
@@ -26,11 +26,12 @@ for Purpose Context work, SHA-256
 `a04335fe75f38c665055c8272f6707fe9e244b7fece5bed936332d0c82e1aac8`.
 Its original source is the Method Product's
 `build_tenants/common/standards/SDLC_DEFAULTS.md`. The complete governing
-constitution remains installed 3.0.4 at the pin above; the projection creates
+constitution remains the installed basis the definition binds; the projection creates
 no partial constitution. Nine selected non-release owning members match
 that install byte-for-byte. TICKETS adds the narrow carrier-to-context and
 continuation application of its existing authority/continuity law and installed
-ACTIVATION §2/5/7; it does not replace those owners or create a new carrier.
+ACTIVATION, Context construction under an envelope, Work state and restart and
+Closed result and reuse; it does not replace those owners or create a new carrier.
 The selected RELEASE acceptance/successor sections
 also match byte-for-byte although their whole owner changed in the later cut.
 The development index retains the later target identity separately.

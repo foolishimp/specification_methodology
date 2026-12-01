@@ -1,0 +1,6995 @@
+{
+ "profile": "t009-step6-conversion/1",
+ "method": "rc.7 install tree line ranges -> HEAD heading names (convert.py); per-ground token diff after link normalisation (prove.py); residual hunks read (residuals.py)",
+ "indexes": {
+  "stdo-3.3.0-rc.7-sdlc-workflow-v1": {
+   "counts": {
+    "renamings-only": 42,
+    "residual": 7,
+    "byte-equal": 3
+   },
+   "hunks": {
+    "renaming": 721,
+    "id-added": 124,
+    "residual": 34
+   },
+   "rules": [
+    {
+     "id": "W01",
+     "ranges": [
+      {
+       "source": "SDLC_DEFAULTS",
+       "rc7_lines": [
+        9,
+        27
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "SDLC_DEFAULTS",
+         "heading": "Selection and binding"
+        }
+       ]
+      },
+      {
+       "source": "PRODUCT_DEFINITION",
+       "rc7_lines": [
+        637,
+        731
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "PRODUCT_DEFINITION",
+         "heading": "Collective reference-frame basis"
+        }
+       ]
+      },
+      {
+       "source": "PRODUCT_DEFINITION",
+       "rc7_lines": [
+        1019,
+        1080
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "PRODUCT_DEFINITION",
+         "heading": "One constitutional surface and version boundary"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Selection and binding\", \"source\": \"SDLC_DEFAULTS\"}": "renamings-only",
+      "{\"heading\": \"Collective reference-frame basis\", \"source\": \"PRODUCT_DEFINITION\"}": "renamings-only",
+      "{\"heading\": \"One constitutional surface and version boundary\", \"source\": \"PRODUCT_DEFINITION\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "W02",
+     "ranges": [
+      {
+       "source": "FOUNDATIONS",
+       "rc7_lines": [
+        96,
+        159
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "FOUNDATIONS",
+         "heading": "Authority kinds"
+        }
+       ]
+      },
+      {
+       "source": "IDENTITY",
+       "rc7_lines": [
+        224,
+        257
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "IDENTITY",
+         "heading": "Authority identity and conservation (STDO-UP-004)"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Authority kinds\", \"source\": \"FOUNDATIONS\"}": "renamings-only",
+      "{\"heading\": \"Authority identity and conservation (STDO-UP-004)\", \"source\": \"IDENTITY\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "W03",
+     "ranges": [
+      {
+       "source": "ACTIVATION",
+       "rc7_lines": [
+        402,
+        438
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "ACTIVATION",
+         "heading": "Admission"
+        }
+       ]
+      },
+      {
+       "source": "TICKETS",
+       "rc7_lines": [
+        672,
+        745
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "TICKETS",
+         "heading": "Carrier selection"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Admission\", \"source\": \"ACTIVATION\"}": "renamings-only",
+      "{\"heading\": \"Carrier selection\", \"source\": \"TICKETS\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "W04",
+     "ranges": [
+      {
+       "source": "ACTIVATION",
+       "rc7_lines": [
+        199,
+        352
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "ACTIVATION",
+         "heading": "Construction relation"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Construction relation\", \"source\": \"ACTIVATION\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "W05",
+     "ranges": [
+      {
+       "source": "FOUNDATIONS",
+       "rc7_lines": [
+        732,
+        948
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "FOUNDATIONS",
+         "heading": "Results"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Results\", \"source\": \"FOUNDATIONS\"}": "residual"
+     }
+    },
+    {
+     "id": "W06",
+     "ranges": [
+      {
+       "source": "FOUNDATIONS",
+       "rc7_lines": [
+        949,
+        1067
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "FOUNDATIONS",
+         "heading": "Conjunction of results"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Conjunction of results\", \"source\": \"FOUNDATIONS\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "W07",
+     "ranges": [
+      {
+       "source": "SDLC_DEFAULTS",
+       "rc7_lines": [
+        28,
+        65
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "SDLC_DEFAULTS",
+         "heading": "Selected default flow"
+        }
+       ]
+      },
+      {
+       "source": "ASSURANCE",
+       "rc7_lines": [
+        31,
+        132
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "ASSURANCE",
+         "heading": "Verification layers"
+        }
+       ]
+      },
+      {
+       "source": "EVALUATION",
+       "rc7_lines": [
+        141,
+        189
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "EVALUATION",
+         "heading": "Separation"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Selected default flow\", \"source\": \"SDLC_DEFAULTS\"}": "renamings-only",
+      "{\"heading\": \"Verification layers\", \"source\": \"ASSURANCE\"}": "residual",
+      "{\"heading\": \"Separation\", \"source\": \"EVALUATION\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "W08",
+     "ranges": [
+      {
+       "source": "ASSURANCE",
+       "rc7_lines": [
+        664,
+        698
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "ASSURANCE",
+         "heading": "Assurance subject acquisition and evaluation"
+        }
+       ]
+      },
+      {
+       "source": "ASSURANCE",
+       "rc7_lines": [
+        632,
+        663
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "ASSURANCE",
+         "heading": "Testing evidence composition"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Assurance subject acquisition and evaluation\", \"source\": \"ASSURANCE\"}": "renamings-only",
+      "{\"heading\": \"Testing evidence composition\", \"source\": \"ASSURANCE\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "W09",
+     "ranges": [
+      {
+       "source": "SPEC_METHOD",
+       "rc7_lines": [
+        822,
+        871
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "SPEC_METHOD",
+         "heading": "Universal intake triage"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Universal intake triage\", \"source\": \"SPEC_METHOD\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "W10",
+     "ranges": [
+      {
+       "source": "ACTIVATION",
+       "rc7_lines": [
+        199,
+        352
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "ACTIVATION",
+         "heading": "Construction relation"
+        }
+       ]
+      },
+      {
+       "source": "SDLC_DEFAULTS",
+       "rc7_lines": [
+        111,
+        142
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "SDLC_DEFAULTS",
+         "heading": "Causal triage"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Construction relation\", \"source\": \"ACTIVATION\"}": "renamings-only",
+      "{\"heading\": \"Causal triage\", \"source\": \"SDLC_DEFAULTS\"}": "byte-equal"
+     }
+    },
+    {
+     "id": "W11",
+     "ranges": [
+      {
+       "source": "SPEC_METHOD",
+       "rc7_lines": [
+        872,
+        905
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "SPEC_METHOD",
+         "heading": "Change classes"
+        }
+       ]
+      },
+      {
+       "source": "SDLC_DEFAULTS",
+       "rc7_lines": [
+        28,
+        65
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "SDLC_DEFAULTS",
+         "heading": "Selected default flow"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Change classes\", \"source\": \"SPEC_METHOD\"}": "renamings-only",
+      "{\"heading\": \"Selected default flow\", \"source\": \"SDLC_DEFAULTS\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "W12",
+     "ranges": [
+      {
+       "source": "REFERENCE_FRAME",
+       "rc7_lines": [
+        858,
+        883
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "REFERENCE_FRAME",
+         "heading": "Diagnostic order"
+        }
+       ]
+      },
+      {
+       "source": "ACTIVATION",
+       "rc7_lines": [
+        1207,
+        1416
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "ACTIVATION",
+         "heading": "Totality and refinement"
+        }
+       ]
+      },
+      {
+       "source": "SDLC_DEFAULTS",
+       "rc7_lines": [
+        111,
+        142
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "SDLC_DEFAULTS",
+         "heading": "Causal triage"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Diagnostic order\", \"source\": \"REFERENCE_FRAME\"}": "renamings-only",
+      "{\"heading\": \"Totality and refinement\", \"source\": \"ACTIVATION\"}": "residual",
+      "{\"heading\": \"Causal triage\", \"source\": \"SDLC_DEFAULTS\"}": "byte-equal"
+     }
+    },
+    {
+     "id": "W13",
+     "ranges": [
+      {
+       "source": "ASSURANCE",
+       "rc7_lines": [
+        699,
+        740
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "ASSURANCE",
+         "heading": "Counterexample localisation"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Counterexample localisation\", \"source\": \"ASSURANCE\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "W14",
+     "ranges": [
+      {
+       "source": "EVALUATION",
+       "rc7_lines": [
+        190,
+        263
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "EVALUATION",
+         "heading": "Independent assessment"
+        }
+       ]
+      },
+      {
+       "source": "SDLC_DEFAULTS",
+       "rc7_lines": [
+        143,
+        185
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "SDLC_DEFAULTS",
+         "heading": "Verification and stopping"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Independent assessment\", \"source\": \"EVALUATION\"}": "residual",
+      "{\"heading\": \"Verification and stopping\", \"source\": \"SDLC_DEFAULTS\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "W15",
+     "ranges": [
+      {
+       "source": "EVALUATION",
+       "rc7_lines": [
+        264,
+        338
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "EVALUATION",
+         "heading": "Review results"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Review results\", \"source\": \"EVALUATION\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "W16",
+     "ranges": [
+      {
+       "source": "EVALUATION",
+       "rc7_lines": [
+        283,
+        338
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "EVALUATION",
+         "heading": "Result and triage projection"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Result and triage projection\", \"source\": \"EVALUATION\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "W17",
+     "ranges": [
+      {
+       "source": "EVALUATION",
+       "rc7_lines": [
+        283,
+        338
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "EVALUATION",
+         "heading": "Result and triage projection"
+        }
+       ]
+      },
+      {
+       "source": "EXECUTIVE_BASELINE",
+       "rc7_lines": [
+        407,
+        533
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "EXECUTIVE_BASELINE",
+         "heading": "Technical triage, severity, priority and boundary effect"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Result and triage projection\", \"source\": \"EVALUATION\"}": "renamings-only",
+      "{\"heading\": \"Technical triage, severity, priority and boundary effect\", \"source\": \"EXECUTIVE_BASELINE\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "W18",
+     "ranges": [
+      {
+       "source": "EVALUATION",
+       "rc7_lines": [
+        408,
+        446
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "EVALUATION",
+         "heading": "When a finding blocks promotion"
+        }
+       ]
+      },
+      {
+       "source": "ACTIVATION",
+       "rc7_lines": [
+        1207,
+        1416
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "ACTIVATION",
+         "heading": "Totality and refinement"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"When a finding blocks promotion\", \"source\": \"EVALUATION\"}": "renamings-only",
+      "{\"heading\": \"Totality and refinement\", \"source\": \"ACTIVATION\"}": "residual"
+     }
+    },
+    {
+     "id": "W19",
+     "ranges": [
+      {
+       "source": "EVALUATION",
+       "rc7_lines": [
+        283,
+        338
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "EVALUATION",
+         "heading": "Result and triage projection"
+        }
+       ]
+      },
+      {
+       "source": "EVALUATION",
+       "rc7_lines": [
+        408,
+        446
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "EVALUATION",
+         "heading": "When a finding blocks promotion"
+        }
+       ]
+      },
+      {
+       "source": "TICKETS",
+       "rc7_lines": [
+        1249,
+        1291
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "TICKETS",
+         "heading": "Condition-based closure and reuse"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Result and triage projection\", \"source\": \"EVALUATION\"}": "renamings-only",
+      "{\"heading\": \"When a finding blocks promotion\", \"source\": \"EVALUATION\"}": "renamings-only",
+      "{\"heading\": \"Condition-based closure and reuse\", \"source\": \"TICKETS\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "W20",
+     "ranges": [
+      {
+       "source": "EXECUTIVE_BASELINE",
+       "rc7_lines": [
+        1384,
+        1432
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "EXECUTIVE_BASELINE",
+         "heading": "QA cadence and repair rechecks"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"QA cadence and repair rechecks\", \"source\": \"EXECUTIVE_BASELINE\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "W21",
+     "ranges": [
+      {
+       "source": "EXECUTIVE_BASELINE",
+       "rc7_lines": [
+        1384,
+        1432
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "EXECUTIVE_BASELINE",
+         "heading": "QA cadence and repair rechecks"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"QA cadence and repair rechecks\", \"source\": \"EXECUTIVE_BASELINE\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "W22",
+     "ranges": [
+      {
+       "source": "TICKETS",
+       "rc7_lines": [
+        536,
+        578
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "TICKETS",
+         "heading": "Review findings and bug items"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Review findings and bug items\", \"source\": \"TICKETS\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "W23",
+     "ranges": [
+      {
+       "source": "TICKETS",
+       "rc7_lines": [
+        1249,
+        1291
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "TICKETS",
+         "heading": "Condition-based closure and reuse"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Condition-based closure and reuse\", \"source\": \"TICKETS\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "W24",
+     "ranges": [
+      {
+       "source": "EVALUATION",
+       "rc7_lines": [
+        365,
+        390
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "EVALUATION",
+         "heading": "Landing, closure and release"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Landing, closure and release\", \"source\": \"EVALUATION\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "W25",
+     "ranges": [
+      {
+       "source": "EVALUATION",
+       "rc7_lines": [
+        391,
+        407
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "EVALUATION",
+         "heading": "Declared Product acceptance gates"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Declared Product acceptance gates\", \"source\": \"EVALUATION\"}": "byte-equal"
+     }
+    },
+    {
+     "id": "W26",
+     "ranges": [
+      {
+       "source": "RELEASE",
+       "rc7_lines": [
+        694,
+        735
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "RELEASE",
+         "heading": "Acceptance"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Acceptance\", \"source\": \"RELEASE\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "W27",
+     "ranges": [
+      {
+       "source": "FOUNDATIONS",
+       "rc7_lines": [
+        1388,
+        1472
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "FOUNDATIONS",
+         "heading": "Change impact and evidence reuse"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Change impact and evidence reuse\", \"source\": \"FOUNDATIONS\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "W28",
+     "ranges": [
+      {
+       "source": "FOUNDATIONS",
+       "rc7_lines": [
+        1388,
+        1472
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "FOUNDATIONS",
+         "heading": "Change impact and evidence reuse"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Change impact and evidence reuse\", \"source\": \"FOUNDATIONS\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "W29",
+     "ranges": [
+      {
+       "source": "ACTIVATION",
+       "rc7_lines": [
+        1728,
+        1816
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "ACTIVATION",
+         "heading": "Closed result and reuse"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Closed result and reuse\", \"source\": \"ACTIVATION\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "W30",
+     "ranges": [
+      {
+       "source": "ACTIVATION",
+       "rc7_lines": [
+        945,
+        980
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "ACTIVATION",
+         "heading": "Staleness of derived surfaces"
+        }
+       ]
+      },
+      {
+       "source": "PRODUCT_DEFINITION",
+       "rc7_lines": [
+        1019,
+        1080
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "PRODUCT_DEFINITION",
+         "heading": "One constitutional surface and version boundary"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Staleness of derived surfaces\", \"source\": \"ACTIVATION\"}": "renamings-only",
+      "{\"heading\": \"One constitutional surface and version boundary\", \"source\": \"PRODUCT_DEFINITION\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "W31",
+     "ranges": [
+      {
+       "source": "REFERENCE_FRAME",
+       "rc7_lines": [
+        884,
+        932
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "REFERENCE_FRAME",
+         "heading": "Revision actions"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Revision actions\", \"source\": \"REFERENCE_FRAME\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "W32",
+     "ranges": [
+      {
+       "source": "EXECUTIVE_BASELINE",
+       "rc7_lines": [
+        753,
+        781
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "EXECUTIVE_BASELINE",
+         "heading": "Drift locks"
+        }
+       ]
+      },
+      {
+       "source": "EXECUTIVE_BASELINE",
+       "rc7_lines": [
+        782,
+        817
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "EXECUTIVE_BASELINE",
+         "heading": "Product-chain basis"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Drift locks\", \"source\": \"EXECUTIVE_BASELINE\"}": "renamings-only",
+      "{\"heading\": \"Product-chain basis\", \"source\": \"EXECUTIVE_BASELINE\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "W33",
+     "ranges": [
+      {
+       "source": "ACTIVATION",
+       "rc7_lines": [
+        199,
+        352
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "ACTIVATION",
+         "heading": "Construction relation"
+        }
+       ]
+      },
+      {
+       "source": "ACTIVATION",
+       "rc7_lines": [
+        1207,
+        1416
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "ACTIVATION",
+         "heading": "Totality and refinement"
+        }
+       ]
+      },
+      {
+       "source": "SDLC_DEFAULTS",
+       "rc7_lines": [
+        143,
+        185
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "SDLC_DEFAULTS",
+         "heading": "Verification and stopping"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Construction relation\", \"source\": \"ACTIVATION\"}": "renamings-only",
+      "{\"heading\": \"Totality and refinement\", \"source\": \"ACTIVATION\"}": "residual",
+      "{\"heading\": \"Verification and stopping\", \"source\": \"SDLC_DEFAULTS\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "W34",
+     "ranges": [
+      {
+       "source": "REFERENCE_FRAME",
+       "rc7_lines": [
+        933,
+        967
+       ],
+       "exact": false,
+       "widened_bytes": [
+        0,
+        1744
+       ],
+       "grounds": [
+        {
+         "source": "REFERENCE_FRAME",
+         "heading": "The activation packet"
+        }
+       ]
+      },
+      {
+       "source": "PRODUCT_DEFINITION",
+       "rc7_lines": [
+        637,
+        731
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "PRODUCT_DEFINITION",
+         "heading": "Collective reference-frame basis"
+        }
+       ]
+      },
+      {
+       "source": "SDLC_DEFAULTS",
+       "rc7_lines": [
+        9,
+        27
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "SDLC_DEFAULTS",
+         "heading": "Selection and binding"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"The activation packet\", \"source\": \"REFERENCE_FRAME\"}": "renamings-only",
+      "{\"heading\": \"Collective reference-frame basis\", \"source\": \"PRODUCT_DEFINITION\"}": "renamings-only",
+      "{\"heading\": \"Selection and binding\", \"source\": \"SDLC_DEFAULTS\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "W35",
+     "ranges": [
+      {
+       "source": "RELEASE",
+       "rc7_lines": [
+        736,
+        850
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "RELEASE",
+         "heading": "Successor baseline conservation (STDO-UP-015)"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Successor baseline conservation (STDO-UP-015)\", \"source\": \"RELEASE\"}": "residual"
+     }
+    },
+    {
+     "id": "W36",
+     "ranges": [
+      {
+       "source": "TICKETS",
+       "rc7_lines": [
+        37,
+        44
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "TICKETS",
+         "heading": "Ticket records"
+        }
+       ]
+      },
+      {
+       "source": "TICKETS",
+       "rc7_lines": [
+        148,
+        164
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "TICKETS",
+         "heading": "Bindings and projections"
+        }
+       ]
+      },
+      {
+       "source": "TICKETS",
+       "rc7_lines": [
+        672,
+        745
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "TICKETS",
+         "heading": "Carrier selection"
+        }
+       ]
+      },
+      {
+       "source": "TICKETS",
+       "rc7_lines": [
+        1338,
+        1351
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "TICKETS",
+         "heading": "One-truth state projection and drift refusal (UP-009)"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Ticket records\", \"source\": \"TICKETS\"}": "byte-equal",
+      "{\"heading\": \"Bindings and projections\", \"source\": \"TICKETS\"}": "renamings-only",
+      "{\"heading\": \"Carrier selection\", \"source\": \"TICKETS\"}": "renamings-only",
+      "{\"heading\": \"One-truth state projection and drift refusal (UP-009)\", \"source\": \"TICKETS\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "W37",
+     "ranges": [
+      {
+       "source": "ACTIVATION",
+       "rc7_lines": [
+        693,
+        980
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "ACTIVATION",
+         "heading": "Context construction under an envelope"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Context construction under an envelope\", \"source\": \"ACTIVATION\"}": "residual"
+     }
+    },
+    {
+     "id": "W38",
+     "ranges": [
+      {
+       "source": "ACTIVATION",
+       "rc7_lines": [
+        693,
+        980
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "ACTIVATION",
+         "heading": "Context construction under an envelope"
+        }
+       ]
+      },
+      {
+       "source": "ACTIVATION",
+       "rc7_lines": [
+        1674,
+        1727
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "ACTIVATION",
+         "heading": "Resource limits"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Context construction under an envelope\", \"source\": \"ACTIVATION\"}": "residual",
+      "{\"heading\": \"Resource limits\", \"source\": \"ACTIVATION\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "W39",
+     "ranges": [
+      {
+       "source": "ACTIVATION",
+       "rc7_lines": [
+        402,
+        438
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "ACTIVATION",
+         "heading": "Admission"
+        }
+       ]
+      },
+      {
+       "source": "ACTIVATION",
+       "rc7_lines": [
+        1045,
+        1091
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "ACTIVATION",
+         "heading": "Construction availability"
+        }
+       ]
+      },
+      {
+       "source": "ACTIVATION",
+       "rc7_lines": [
+        1505,
+        1565
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "ACTIVATION",
+         "heading": "The workspace and an actor's account"
+        }
+       ]
+      },
+      {
+       "source": "ACTIVATION",
+       "rc7_lines": [
+        1797,
+        1816
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "ACTIVATION",
+         "heading": "Transition evidence"
+        }
+       ]
+      },
+      {
+       "source": "TICKETS",
+       "rc7_lines": [
+        672,
+        745
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "TICKETS",
+         "heading": "Carrier selection"
+        }
+       ]
+      },
+      {
+       "source": "TICKETS",
+       "rc7_lines": [
+        1161,
+        1248
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "TICKETS",
+         "heading": "Recorded judgment and owner-ruling continuity"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Admission\", \"source\": \"ACTIVATION\"}": "renamings-only",
+      "{\"heading\": \"Construction availability\", \"source\": \"ACTIVATION\"}": "renamings-only",
+      "{\"heading\": \"The workspace and an actor's account\", \"source\": \"ACTIVATION\"}": "renamings-only",
+      "{\"heading\": \"Transition evidence\", \"source\": \"ACTIVATION\"}": "renamings-only",
+      "{\"heading\": \"Carrier selection\", \"source\": \"TICKETS\"}": "renamings-only",
+      "{\"heading\": \"Recorded judgment and owner-ruling continuity\", \"source\": \"TICKETS\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "W40",
+     "ranges": [
+      {
+       "source": "ACTIVATION",
+       "rc7_lines": [
+        1417,
+        1565
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "ACTIVATION",
+         "heading": "Work state and restart"
+        }
+       ]
+      },
+      {
+       "source": "ACTIVATION",
+       "rc7_lines": [
+        1157,
+        1206
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "ACTIVATION",
+         "heading": "Effects"
+        }
+       ]
+      },
+      {
+       "source": "ACTIVATION",
+       "rc7_lines": [
+        1728,
+        1816
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "ACTIVATION",
+         "heading": "Closed result and reuse"
+        }
+       ]
+      },
+      {
+       "source": "TICKETS",
+       "rc7_lines": [
+        672,
+        745
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "TICKETS",
+         "heading": "Carrier selection"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Work state and restart\", \"source\": \"ACTIVATION\"}": "residual",
+      "{\"heading\": \"Effects\", \"source\": \"ACTIVATION\"}": "renamings-only",
+      "{\"heading\": \"Closed result and reuse\", \"source\": \"ACTIVATION\"}": "renamings-only",
+      "{\"heading\": \"Carrier selection\", \"source\": \"TICKETS\"}": "renamings-only"
+     }
+    }
+   ]
+  },
+  "stdo-3.3.0-rc.7-python-pure-refactor-v2": {
+   "counts": {
+    "renamings-only": 165,
+    "byte-equal": 23,
+    "residual": 10
+   },
+   "hunks": {
+    "renaming": 986,
+    "residual": 19,
+    "id-added": 118
+   },
+   "rules": [
+    {
+     "id": "S01",
+     "ranges": [
+      {
+       "source": "standards/SPEC_METHOD.md",
+       "rc7_lines": [
+        207,
+        272
+       ],
+       "exact": false,
+       "widened_bytes": [
+        0,
+        111
+       ],
+       "grounds": [
+        {
+         "source": "standards/SPEC_METHOD.md",
+         "heading": "Constitutional chain"
+        }
+       ]
+      },
+      {
+       "source": "standards/SPEC_METHOD.md",
+       "rc7_lines": [
+        446,
+        462
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/SPEC_METHOD.md",
+         "heading": "Design rule"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Constitutional chain\", \"source\": \"standards/SPEC_METHOD.md\"}": "renamings-only",
+      "{\"heading\": \"Design rule\", \"source\": \"standards/SPEC_METHOD.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "S02",
+     "ranges": [
+      {
+       "source": "standards/SPEC_METHOD.md",
+       "rc7_lines": [
+        822,
+        892
+       ],
+       "exact": false,
+       "widened_bytes": [
+        0,
+        787
+       ],
+       "grounds": [
+        {
+         "source": "standards/SPEC_METHOD.md",
+         "heading": "Universal intake triage"
+        },
+        {
+         "source": "standards/SPEC_METHOD.md",
+         "heading": "Change classes"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Universal intake triage\", \"source\": \"standards/SPEC_METHOD.md\"}": "renamings-only",
+      "{\"heading\": \"Change classes\", \"source\": \"standards/SPEC_METHOD.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "S03",
+     "ranges": [
+      {
+       "source": "standards/SPEC_METHOD.md",
+       "rc7_lines": [
+        872,
+        904
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/SPEC_METHOD.md",
+         "heading": "Change classes"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Change classes\", \"source\": \"standards/SPEC_METHOD.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "S04",
+     "ranges": [
+      {
+       "source": "standards/SPEC_METHOD.md",
+       "rc7_lines": [
+        906,
+        969
+       ],
+       "exact": false,
+       "widened_bytes": [
+        0,
+        2572
+       ],
+       "grounds": [
+        {
+         "source": "standards/SPEC_METHOD.md",
+         "heading": "Computed classification and treatment"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Computed classification and treatment\", \"source\": \"standards/SPEC_METHOD.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "S05",
+     "ranges": [
+      {
+       "source": "standards/SPEC_METHOD.md",
+       "rc7_lines": [
+        971,
+        1011
+       ],
+       "exact": false,
+       "widened_bytes": [
+        3976,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/SPEC_METHOD.md",
+         "heading": "Computed classification and treatment"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Computed classification and treatment\", \"source\": \"standards/SPEC_METHOD.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "S06",
+     "ranges": [
+      {
+       "source": "standards/SPEC_METHOD.md",
+       "rc7_lines": [
+        565,
+        604
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/SPEC_METHOD.md",
+         "heading": "Trace closure and anti-drift"
+        }
+       ]
+      },
+      {
+       "source": "standards/SPEC_METHOD.md",
+       "rc7_lines": [
+        1013,
+        1042
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/SPEC_METHOD.md",
+         "heading": "Consistency gate"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Trace closure and anti-drift\", \"source\": \"standards/SPEC_METHOD.md\"}": "byte-equal",
+      "{\"heading\": \"Consistency gate\", \"source\": \"standards/SPEC_METHOD.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "S07",
+     "ranges": [
+      {
+       "source": "standards/SPEC_METHOD.md",
+       "rc7_lines": [
+        606,
+        621
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/SPEC_METHOD.md",
+         "heading": "Live surface immutability"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Live surface immutability\", \"source\": \"standards/SPEC_METHOD.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "S08",
+     "ranges": [
+      {
+       "source": "standards/SPEC_METHOD.md",
+       "rc7_lines": [
+        623,
+        666
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/SPEC_METHOD.md",
+         "heading": "Operational lifecycle sufficiency"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Operational lifecycle sufficiency\", \"source\": \"standards/SPEC_METHOD.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "S09",
+     "ranges": [
+      {
+       "source": "standards/SPEC_METHOD.md",
+       "rc7_lines": [
+        1183,
+        1241
+       ],
+       "exact": false,
+       "widened_bytes": [
+        348,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/SPEC_METHOD.md",
+         "heading": "Ambiguity governance and lifecycle"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Ambiguity governance and lifecycle\", \"source\": \"standards/SPEC_METHOD.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "S10",
+     "ranges": [
+      {
+       "source": "standards/SPEC_METHOD.md",
+       "rc7_lines": [
+        464,
+        482
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/SPEC_METHOD.md",
+         "heading": "Realisation shape"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Realisation shape\", \"source\": \"standards/SPEC_METHOD.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "D01",
+     "ranges": [
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        28,
+        42
+       ],
+       "exact": false,
+       "widened_bytes": [
+        1625,
+        2093
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "DESIGN_MODULE",
+         "part": "lead"
+        }
+       ]
+      },
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        2379,
+        2437
+       ],
+       "exact": false,
+       "widened_bytes": [
+        0,
+        908
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Adoption"
+        },
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Relationship to other members"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"DESIGN_MODULE\", \"part\": \"lead\", \"source\": \"standards/DESIGN_MODULE.md\"}": "residual",
+      "{\"heading\": \"Adoption\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only",
+      "{\"heading\": \"Relationship to other members\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "D02",
+     "ranges": [
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        309,
+        362
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Boundary closure evaluators",
+         "part": "lead"
+        },
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Authority seam closure"
+        },
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Essential carrier consolidation"
+        },
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Enforcement after proof"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Boundary closure evaluators\", \"part\": \"lead\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only",
+      "{\"heading\": \"Authority seam closure\", \"source\": \"standards/DESIGN_MODULE.md\"}": "byte-equal",
+      "{\"heading\": \"Essential carrier consolidation\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only",
+      "{\"heading\": \"Enforcement after proof\", \"source\": \"standards/DESIGN_MODULE.md\"}": "byte-equal"
+     }
+    },
+    {
+     "id": "D03",
+     "ranges": [
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        329,
+        336
+       ],
+       "exact": false,
+       "widened_bytes": [
+        659,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Authority seam closure"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Authority seam closure\", \"source\": \"standards/DESIGN_MODULE.md\"}": "byte-equal"
+     }
+    },
+    {
+     "id": "D04",
+     "ranges": [
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        350,
+        374
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Enforcement after proof"
+        },
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Ingress collapse"
+        }
+       ]
+      },
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        2279,
+        2283
+       ],
+       "exact": false,
+       "widened_bytes": [
+        3362,
+        5300
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Functional realisation checklist"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Enforcement after proof\", \"source\": \"standards/DESIGN_MODULE.md\"}": "byte-equal",
+      "{\"heading\": \"Ingress collapse\", \"source\": \"standards/DESIGN_MODULE.md\"}": "byte-equal",
+      "{\"heading\": \"Functional realisation checklist\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "D05",
+     "ranges": [
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        378,
+        404
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Functional bias without language mandate"
+        }
+       ]
+      },
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        1089,
+        1111
+       ],
+       "exact": false,
+       "widened_bytes": [
+        0,
+        1719
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Prime law",
+         "part": "lead"
+        }
+       ]
+      },
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        1155,
+        1187
+       ],
+       "exact": false,
+       "widened_bytes": [
+        0,
+        819
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Irreducible architectural carrier set"
+        }
+       ]
+      },
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        1773,
+        1783
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Immutable carriers"
+        }
+       ]
+      },
+      {
+       "source": "standards/SPEC_METHOD.md",
+       "rc7_lines": [
+        464,
+        482
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/SPEC_METHOD.md",
+         "heading": "Realisation shape"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Functional bias without language mandate\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only",
+      "{\"heading\": \"Prime law\", \"part\": \"lead\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only",
+      "{\"heading\": \"Irreducible architectural carrier set\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only",
+      "{\"heading\": \"Immutable carriers\", \"source\": \"standards/DESIGN_MODULE.md\"}": "byte-equal",
+      "{\"heading\": \"Realisation shape\", \"source\": \"standards/SPEC_METHOD.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "D06",
+     "ranges": [
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        1773,
+        1783
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Immutable carriers"
+        }
+       ]
+      },
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        378,
+        404
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Functional bias without language mandate"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Immutable carriers\", \"source\": \"standards/DESIGN_MODULE.md\"}": "byte-equal",
+      "{\"heading\": \"Functional bias without language mandate\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "D07",
+     "ranges": [
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        1785,
+        1802
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Totality"
+        }
+       ]
+      },
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        2284,
+        2285
+       ],
+       "exact": false,
+       "widened_bytes": [
+        3651,
+        5212
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Functional realisation checklist"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Totality\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only",
+      "{\"heading\": \"Functional realisation checklist\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "D08",
+     "ranges": [
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        406,
+        430
+       ],
+       "exact": false,
+       "widened_bytes": [
+        0,
+        292
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Python typing"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Python typing\", \"source\": \"standards/DESIGN_MODULE.md\"}": "byte-equal"
+     }
+    },
+    {
+     "id": "D09",
+     "ranges": [
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        432,
+        436
+       ],
+       "exact": false,
+       "widened_bytes": [
+        1395,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Python typing"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Python typing\", \"source\": \"standards/DESIGN_MODULE.md\"}": "byte-equal"
+     }
+    },
+    {
+     "id": "D10",
+     "ranges": [
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        986,
+        1012
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Prime semantic atoms and admitted domain"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Prime semantic atoms and admitted domain\", \"source\": \"standards/DESIGN_MODULE.md\"}": "byte-equal"
+     }
+    },
+    {
+     "id": "D11",
+     "ranges": [
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        1014,
+        1061
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Whole-family Prime contraction"
+        },
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Recursive Prime and root conservation (UP-003)"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Whole-family Prime contraction\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only",
+      "{\"heading\": \"Recursive Prime and root conservation (UP-003)\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "D12",
+     "ranges": [
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        1089,
+        1153
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Prime law",
+         "part": "lead"
+        },
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Boundary and governance cost (UP-005)"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Prime law\", \"part\": \"lead\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only",
+      "{\"heading\": \"Boundary and governance cost (UP-005)\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "D13",
+     "ranges": [
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        1155,
+        1223
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Irreducible architectural carrier set"
+        },
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "IACS revision"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Irreducible architectural carrier set\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only",
+      "{\"heading\": \"IACS revision\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "D14",
+     "ranges": [
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        1225,
+        1266
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Promotion test"
+        },
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Boundary inflation prohibition"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Promotion test\", \"source\": \"standards/DESIGN_MODULE.md\"}": "byte-equal",
+      "{\"heading\": \"Boundary inflation prohibition\", \"source\": \"standards/DESIGN_MODULE.md\"}": "byte-equal"
+     }
+    },
+    {
+     "id": "D15",
+     "ranges": [
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        1804,
+        1840
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Effect edge"
+        },
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "No semantic centre"
+        },
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Coupling"
+        }
+       ]
+      },
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        2268,
+        2283
+       ],
+       "exact": false,
+       "widened_bytes": [
+        2755,
+        5300
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Functional realisation checklist"
+        }
+       ]
+      },
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        2286,
+        2298
+       ],
+       "exact": false,
+       "widened_bytes": [
+        3739,
+        4435
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Functional realisation checklist"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Effect edge\", \"source\": \"standards/DESIGN_MODULE.md\"}": "byte-equal",
+      "{\"heading\": \"No semantic centre\", \"source\": \"standards/DESIGN_MODULE.md\"}": "byte-equal",
+      "{\"heading\": \"Coupling\", \"source\": \"standards/DESIGN_MODULE.md\"}": "byte-equal",
+      "{\"heading\": \"Functional realisation checklist\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "D16",
+     "ranges": [
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        2029,
+        2039
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Interface bleed prohibition"
+        }
+       ]
+      },
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        1842,
+        1861
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Governance and strategy separation"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Interface bleed prohibition\", \"source\": \"standards/DESIGN_MODULE.md\"}": "byte-equal",
+      "{\"heading\": \"Governance and strategy separation\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "D17",
+     "ranges": [
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        2041,
+        2052
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Proxy interface prohibition"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Proxy interface prohibition\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "D18",
+     "ranges": [
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        1863,
+        1901
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Opportunistic optimisation"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Opportunistic optimisation\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "D19",
+     "ranges": [
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        1903,
+        1941
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Recurrence extraction"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Recurrence extraction\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "D20",
+     "ranges": [
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        438,
+        482
+       ],
+       "exact": false,
+       "widened_bytes": [
+        0,
+        309
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Ontology-first design",
+         "part": "lead"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Ontology-first design\", \"part\": \"lead\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "D21",
+     "ranges": [
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        496,
+        610
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Proportional design sequencing"
+        },
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Decision-complete symbolic design"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Proportional design sequencing\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only",
+      "{\"heading\": \"Decision-complete symbolic design\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "D22",
+     "ranges": [
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        515,
+        565
+       ],
+       "exact": false,
+       "widened_bytes": [
+        625,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Proportional design sequencing"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Proportional design sequencing\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "D23",
+     "ranges": [
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        612,
+        648
+       ],
+       "exact": false,
+       "widened_bytes": [
+        0,
+        708
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Bounded frame conservation (UP-017)"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Bounded frame conservation (UP-017)\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "D24",
+     "ranges": [
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        1338,
+        1408
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Invariant reconstruction sufficiency (UP-018)"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Invariant reconstruction sufficiency (UP-018)\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "D25",
+     "ranges": [
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        1566,
+        1571
+       ],
+       "exact": false,
+       "widened_bytes": [
+        2374,
+        1606
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Gate and retrospective work"
+        }
+       ]
+      },
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        1974,
+        1997
+       ],
+       "exact": false,
+       "widened_bytes": [
+        1816,
+        2113
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Post-ticket design review"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Gate and retrospective work\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only",
+      "{\"heading\": \"Post-ticket design review\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "D26",
+     "ranges": [
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        1296,
+        1319
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Ontology and three-view design gate",
+         "part": "lead"
+        }
+       ]
+      },
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        1542,
+        1598
+       ],
+       "exact": false,
+       "widened_bytes": [
+        727,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Gate and retrospective work"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Ontology and three-view design gate\", \"part\": \"lead\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only",
+      "{\"heading\": \"Gate and retrospective work\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "D27",
+     "ranges": [
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        1063,
+        1087
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Ontology projection"
+        }
+       ]
+      },
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        1268,
+        1294
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Reference-derived module design"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Ontology projection\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only",
+      "{\"heading\": \"Reference-derived module design\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "D28",
+     "ranges": [
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        681,
+        722
+       ],
+       "exact": false,
+       "widened_bytes": [
+        0,
+        4778
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Capability and foundation selection (UP-023)"
+        }
+       ]
+      },
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        789,
+        799
+       ],
+       "exact": false,
+       "widened_bytes": [
+        6517,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Capability and foundation selection (UP-023)"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Capability and foundation selection (UP-023)\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "D29",
+     "ranges": [
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        724,
+        787
+       ],
+       "exact": false,
+       "widened_bytes": [
+        2474,
+        735
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Capability and foundation selection (UP-023)"
+        }
+       ]
+      },
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        766,
+        799
+       ],
+       "exact": false,
+       "widened_bytes": [
+        5075,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Capability and foundation selection (UP-023)"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Capability and foundation selection (UP-023)\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "D30",
+     "ranges": [
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        668,
+        679
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Native constructability (UP-002)"
+        }
+       ]
+      },
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        801,
+        831
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Entity and lifecycle completeness"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Native constructability (UP-002)\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only",
+      "{\"heading\": \"Entity and lifecycle completeness\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "D31",
+     "ranges": [
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        1600,
+        1673
+       ],
+       "exact": false,
+       "widened_bytes": [
+        0,
+        1100
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Computational realisation projection (UP-019)"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Computational realisation projection (UP-019)\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "D32",
+     "ranges": [
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        1654,
+        1692
+       ],
+       "exact": false,
+       "widened_bytes": [
+        3167,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Computational realisation projection (UP-019)"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Computational realisation projection (UP-019)\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "D33",
+     "ranges": [
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        1641,
+        1652
+       ],
+       "exact": false,
+       "widened_bytes": [
+        2375,
+        2111
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Computational realisation projection (UP-019)"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Computational realisation projection (UP-019)\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "D34",
+     "ranges": [
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        833,
+        869
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Authority model"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Authority model\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "D35",
+     "ranges": [
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        871,
+        947
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Transformation admission completeness (UP-016)"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Transformation admission completeness (UP-016)\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "D36",
+     "ranges": [
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        949,
+        984
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Atomic functions and higher-order composition"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Atomic functions and higher-order composition\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "D37",
+     "ranges": [
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        1943,
+        2027
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Post-ticket design review"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Post-ticket design review\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "A01",
+     "ranges": [
+      {
+       "source": "standards/ASSURANCE.md",
+       "rc7_lines": [
+        922,
+        1012
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/ASSURANCE.md",
+         "heading": "Design-to-module evidence route"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Design-to-module evidence route\", \"source\": \"standards/ASSURANCE.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "A02",
+     "ranges": [
+      {
+       "source": "standards/ASSURANCE.md",
+       "rc7_lines": [
+        1014,
+        1050
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/ASSURANCE.md",
+         "heading": "Module-derived unit tests"
+        }
+       ]
+      },
+      {
+       "source": "standards/ASSURANCE.md",
+       "rc7_lines": [
+        492,
+        513
+       ],
+       "exact": false,
+       "widened_bytes": [
+        2452,
+        307
+       ],
+       "grounds": [
+        {
+         "source": "standards/ASSURANCE.md",
+         "heading": "Unit frame"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Module-derived unit tests\", \"source\": \"standards/ASSURANCE.md\"}": "renamings-only",
+      "{\"heading\": \"Unit frame\", \"source\": \"standards/ASSURANCE.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "A03",
+     "ranges": [
+      {
+       "source": "standards/ASSURANCE.md",
+       "rc7_lines": [
+        474,
+        519
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/ASSURANCE.md",
+         "heading": "Unit frame"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Unit frame\", \"source\": \"standards/ASSURANCE.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "A04",
+     "ranges": [
+      {
+       "source": "standards/ASSURANCE.md",
+       "rc7_lines": [
+        133,
+        234
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/ASSURANCE.md",
+         "heading": "Testing strategy taxonomy"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Testing strategy taxonomy\", \"source\": \"standards/ASSURANCE.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "A05",
+     "ranges": [
+      {
+       "source": "standards/ASSURANCE.md",
+       "rc7_lines": [
+        236,
+        304
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/ASSURANCE.md",
+         "heading": "Test authority"
+        },
+        {
+         "source": "standards/ASSURANCE.md",
+         "heading": "Scenario bundle"
+        },
+        {
+         "source": "standards/ASSURANCE.md",
+         "heading": "Installed dev proof"
+        },
+        {
+         "source": "standards/ASSURANCE.md",
+         "heading": "Significant path coverage"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Test authority\", \"source\": \"standards/ASSURANCE.md\"}": "renamings-only",
+      "{\"heading\": \"Scenario bundle\", \"source\": \"standards/ASSURANCE.md\"}": "renamings-only",
+      "{\"heading\": \"Installed dev proof\", \"source\": \"standards/ASSURANCE.md\"}": "renamings-only",
+      "{\"heading\": \"Significant path coverage\", \"source\": \"standards/ASSURANCE.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "A06",
+     "ranges": [
+      {
+       "source": "standards/ASSURANCE.md",
+       "rc7_lines": [
+        521,
+        580
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/ASSURANCE.md",
+         "heading": "Combinatorial coverage and testing value"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Combinatorial coverage and testing value\", \"source\": \"standards/ASSURANCE.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "A07",
+     "ranges": [
+      {
+       "source": "standards/ASSURANCE.md",
+       "rc7_lines": [
+        582,
+        630
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/ASSURANCE.md",
+         "heading": "Legitimate path and technical-debt erasure"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Legitimate path and technical-debt erasure\", \"source\": \"standards/ASSURANCE.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "A08",
+     "ranges": [
+      {
+       "source": "standards/ASSURANCE.md",
+       "rc7_lines": [
+        664,
+        697
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/ASSURANCE.md",
+         "heading": "Assurance subject acquisition and evaluation"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Assurance subject acquisition and evaluation\", \"source\": \"standards/ASSURANCE.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "A09",
+     "ranges": [
+      {
+       "source": "standards/ASSURANCE.md",
+       "rc7_lines": [
+        879,
+        900
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/ASSURANCE.md",
+         "heading": "Computational whole-path evaluation"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Computational whole-path evaluation\", \"source\": \"standards/ASSURANCE.md\"}": "byte-equal"
+     }
+    },
+    {
+     "id": "A10",
+     "ranges": [
+      {
+       "source": "standards/ASSURANCE.md",
+       "rc7_lines": [
+        1052,
+        1099
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/ASSURANCE.md",
+         "heading": "Module lifecycle confirmation"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Module lifecycle confirmation\", \"source\": \"standards/ASSURANCE.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "A11",
+     "ranges": [
+      {
+       "source": "standards/ASSURANCE.md",
+       "rc7_lines": [
+        699,
+        739
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/ASSURANCE.md",
+         "heading": "Counterexample localisation"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Counterexample localisation\", \"source\": \"standards/ASSURANCE.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "E01",
+     "ranges": [
+      {
+       "source": "standards/EVALUATION.md",
+       "rc7_lines": [
+        11,
+        57
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/EVALUATION.md",
+         "heading": "Claims",
+         "part": "lead"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Claims\", \"part\": \"lead\", \"source\": \"standards/EVALUATION.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "E02",
+     "ranges": [
+      {
+       "source": "standards/EVALUATION.md",
+       "rc7_lines": [
+        141,
+        188
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/EVALUATION.md",
+         "heading": "Separation"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Separation\", \"source\": \"standards/EVALUATION.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "E03",
+     "ranges": [
+      {
+       "source": "standards/EVALUATION.md",
+       "rc7_lines": [
+        190,
+        262
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/EVALUATION.md",
+         "heading": "Independent assessment"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Independent assessment\", \"source\": \"standards/EVALUATION.md\"}": "residual"
+     }
+    },
+    {
+     "id": "E04",
+     "ranges": [
+      {
+       "source": "standards/EVALUATION.md",
+       "rc7_lines": [
+        264,
+        281
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/EVALUATION.md",
+         "heading": "Review results",
+         "part": "lead"
+        }
+       ]
+      },
+      {
+       "source": "standards/EVALUATION.md",
+       "rc7_lines": [
+        339,
+        389
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/EVALUATION.md",
+         "heading": "Acceptance",
+         "part": "lead"
+        },
+        {
+         "source": "standards/EVALUATION.md",
+         "heading": "Landing, closure and release"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Review results\", \"part\": \"lead\", \"source\": \"standards/EVALUATION.md\"}": "renamings-only",
+      "{\"heading\": \"Acceptance\", \"part\": \"lead\", \"source\": \"standards/EVALUATION.md\"}": "renamings-only",
+      "{\"heading\": \"Landing, closure and release\", \"source\": \"standards/EVALUATION.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "E05",
+     "ranges": [
+      {
+       "source": "standards/EVALUATION.md",
+       "rc7_lines": [
+        408,
+        445
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/EVALUATION.md",
+         "heading": "When a finding blocks promotion"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"When a finding blocks promotion\", \"source\": \"standards/EVALUATION.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "E06",
+     "ranges": [
+      {
+       "source": "standards/EVALUATION.md",
+       "rc7_lines": [
+        447,
+        487
+       ],
+       "exact": false,
+       "widened_bytes": [
+        0,
+        3196
+       ],
+       "grounds": [
+        {
+         "source": "standards/EVALUATION.md",
+         "heading": "Conformance of realisations",
+         "part": "lead"
+        }
+       ]
+      },
+      {
+       "source": "standards/EVALUATION.md",
+       "rc7_lines": [
+        508,
+        518
+       ],
+       "exact": false,
+       "widened_bytes": [
+        3921,
+        1099
+       ],
+       "grounds": [
+        {
+         "source": "standards/EVALUATION.md",
+         "heading": "Conformance of realisations",
+         "part": "lead"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Conformance of realisations\", \"part\": \"lead\", \"source\": \"standards/EVALUATION.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "E07",
+     "ranges": [
+      {
+       "source": "standards/EVALUATION.md",
+       "rc7_lines": [
+        489,
+        506
+       ],
+       "exact": false,
+       "widened_bytes": [
+        2617,
+        1892
+       ],
+       "grounds": [
+        {
+         "source": "standards/EVALUATION.md",
+         "heading": "Conformance of realisations",
+         "part": "lead"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Conformance of realisations\", \"part\": \"lead\", \"source\": \"standards/EVALUATION.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "S14",
+     "ranges": [
+      {
+       "source": "standards/SPEC_METHOD.md",
+       "rc7_lines": [
+        1599,
+        1622
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/SPEC_METHOD.md",
+         "heading": "Transformation wave"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Transformation wave\", \"source\": \"standards/SPEC_METHOD.md\"}": "byte-equal"
+     }
+    },
+    {
+     "id": "S15",
+     "ranges": [
+      {
+       "source": "standards/SPEC_METHOD.md",
+       "rc7_lines": [
+        1500,
+        1525
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/SPEC_METHOD.md",
+         "heading": "Closure criterion"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Closure criterion\", \"source\": \"standards/SPEC_METHOD.md\"}": "byte-equal"
+     }
+    },
+    {
+     "id": "S16",
+     "ranges": [
+      {
+       "source": "standards/SPEC_METHOD.md",
+       "rc7_lines": [
+        1624,
+        1684
+       ],
+       "exact": false,
+       "widened_bytes": [
+        0,
+        411
+       ],
+       "grounds": [
+        {
+         "source": "standards/SPEC_METHOD.md",
+         "heading": "Bounded execution in this method"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Bounded execution in this method\", \"source\": \"standards/SPEC_METHOD.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "C01",
+     "ranges": [
+      {
+       "source": "standards/EVALUATION.md",
+       "rc7_lines": [
+        11,
+        57
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/EVALUATION.md",
+         "heading": "Claims",
+         "part": "lead"
+        }
+       ]
+      },
+      {
+       "source": "standards/EVALUATION.md",
+       "rc7_lines": [
+        175,
+        188
+       ],
+       "exact": false,
+       "widened_bytes": [
+        2056,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/EVALUATION.md",
+         "heading": "Separation"
+        }
+       ]
+      },
+      {
+       "source": "standards/FOUNDATIONS.md",
+       "rc7_lines": [
+        732,
+        791
+       ],
+       "exact": false,
+       "widened_bytes": [
+        0,
+        272
+       ],
+       "grounds": [
+        {
+         "source": "standards/FOUNDATIONS.md",
+         "heading": "Results",
+         "part": "lead"
+        },
+        {
+         "source": "standards/FOUNDATIONS.md",
+         "heading": "Core values"
+        }
+       ]
+      },
+      {
+       "source": "standards/ACTIVATION.md",
+       "rc7_lines": [
+        353,
+        488
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/ACTIVATION.md",
+         "heading": "Intake"
+        },
+        {
+         "source": "standards/ACTIVATION.md",
+         "heading": "Execution unit"
+        },
+        {
+         "source": "standards/ACTIVATION.md",
+         "heading": "Admission"
+        },
+        {
+         "source": "standards/ACTIVATION.md",
+         "heading": "Applicability"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Claims\", \"part\": \"lead\", \"source\": \"standards/EVALUATION.md\"}": "renamings-only",
+      "{\"heading\": \"Separation\", \"source\": \"standards/EVALUATION.md\"}": "renamings-only",
+      "{\"heading\": \"Results\", \"part\": \"lead\", \"source\": \"standards/FOUNDATIONS.md\"}": "byte-equal",
+      "{\"heading\": \"Core values\", \"source\": \"standards/FOUNDATIONS.md\"}": "renamings-only",
+      "{\"heading\": \"Intake\", \"source\": \"standards/ACTIVATION.md\"}": "renamings-only",
+      "{\"heading\": \"Execution unit\", \"source\": \"standards/ACTIVATION.md\"}": "renamings-only",
+      "{\"heading\": \"Admission\", \"source\": \"standards/ACTIVATION.md\"}": "renamings-only",
+      "{\"heading\": \"Applicability\", \"source\": \"standards/ACTIVATION.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "C02",
+     "ranges": [
+      {
+       "source": "standards/ACTIVATION.md",
+       "rc7_lines": [
+        353,
+        409
+       ],
+       "exact": false,
+       "widened_bytes": [
+        0,
+        1920
+       ],
+       "grounds": [
+        {
+         "source": "standards/ACTIVATION.md",
+         "heading": "Intake"
+        },
+        {
+         "source": "standards/ACTIVATION.md",
+         "heading": "Execution unit"
+        },
+        {
+         "source": "standards/ACTIVATION.md",
+         "heading": "Admission"
+        }
+       ]
+      },
+      {
+       "source": "standards/ACTIVATION.md",
+       "rc7_lines": [
+        619,
+        691
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/ACTIVATION.md",
+         "heading": "Roles and delegation"
+        }
+       ]
+      },
+      {
+       "source": "standards/FOUNDATIONS.md",
+       "rc7_lines": [
+        96,
+        159
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/FOUNDATIONS.md",
+         "heading": "Authority kinds"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Intake\", \"source\": \"standards/ACTIVATION.md\"}": "renamings-only",
+      "{\"heading\": \"Execution unit\", \"source\": \"standards/ACTIVATION.md\"}": "renamings-only",
+      "{\"heading\": \"Admission\", \"source\": \"standards/ACTIVATION.md\"}": "renamings-only",
+      "{\"heading\": \"Roles and delegation\", \"source\": \"standards/ACTIVATION.md\"}": "renamings-only",
+      "{\"heading\": \"Authority kinds\", \"source\": \"standards/FOUNDATIONS.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "C03",
+     "ranges": [
+      {
+       "source": "standards/ACTIVATION.md",
+       "rc7_lines": [
+        410,
+        488
+       ],
+       "exact": false,
+       "widened_bytes": [
+        433,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/ACTIVATION.md",
+         "heading": "Admission"
+        },
+        {
+         "source": "standards/ACTIVATION.md",
+         "heading": "Applicability"
+        }
+       ]
+      },
+      {
+       "source": "standards/TICKETS.md",
+       "rc7_lines": [
+        672,
+        730
+       ],
+       "exact": false,
+       "widened_bytes": [
+        0,
+        1036
+       ],
+       "grounds": [
+        {
+         "source": "standards/TICKETS.md",
+         "heading": "Carrier selection"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Admission\", \"source\": \"standards/ACTIVATION.md\"}": "renamings-only",
+      "{\"heading\": \"Applicability\", \"source\": \"standards/ACTIVATION.md\"}": "renamings-only",
+      "{\"heading\": \"Carrier selection\", \"source\": \"standards/TICKETS.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "C04",
+     "ranges": [
+      {
+       "source": "standards/TICKETS.md",
+       "rc7_lines": [
+        672,
+        745
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/TICKETS.md",
+         "heading": "Carrier selection"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Carrier selection\", \"source\": \"standards/TICKETS.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "C05",
+     "ranges": [
+      {
+       "source": "standards/FOUNDATIONS.md",
+       "rc7_lines": [
+        96,
+        159
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/FOUNDATIONS.md",
+         "heading": "Authority kinds"
+        }
+       ]
+      },
+      {
+       "source": "standards/IDENTITY.md",
+       "rc7_lines": [
+        224,
+        257
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/IDENTITY.md",
+         "heading": "Authority identity and conservation (STDO-UP-004)"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Authority kinds\", \"source\": \"standards/FOUNDATIONS.md\"}": "renamings-only",
+      "{\"heading\": \"Authority identity and conservation (STDO-UP-004)\", \"source\": \"standards/IDENTITY.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "C06",
+     "ranges": [
+      {
+       "source": "standards/FOUNDATIONS.md",
+       "rc7_lines": [
+        732,
+        791
+       ],
+       "exact": false,
+       "widened_bytes": [
+        0,
+        272
+       ],
+       "grounds": [
+        {
+         "source": "standards/FOUNDATIONS.md",
+         "heading": "Results",
+         "part": "lead"
+        },
+        {
+         "source": "standards/FOUNDATIONS.md",
+         "heading": "Core values"
+        }
+       ]
+      },
+      {
+       "source": "standards/FOUNDATIONS.md",
+       "rc7_lines": [
+        949,
+        1009
+       ],
+       "exact": false,
+       "widened_bytes": [
+        0,
+        3490
+       ],
+       "grounds": [
+        {
+         "source": "standards/FOUNDATIONS.md",
+         "heading": "Conjunction of results"
+        }
+       ]
+      },
+      {
+       "source": "standards/EVALUATION.md",
+       "rc7_lines": [
+        11,
+        57
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/EVALUATION.md",
+         "heading": "Claims",
+         "part": "lead"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Results\", \"part\": \"lead\", \"source\": \"standards/FOUNDATIONS.md\"}": "byte-equal",
+      "{\"heading\": \"Core values\", \"source\": \"standards/FOUNDATIONS.md\"}": "renamings-only",
+      "{\"heading\": \"Conjunction of results\", \"source\": \"standards/FOUNDATIONS.md\"}": "renamings-only",
+      "{\"heading\": \"Claims\", \"part\": \"lead\", \"source\": \"standards/EVALUATION.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "C07",
+     "ranges": [
+      {
+       "source": "standards/ACTIVATION.md",
+       "rc7_lines": [
+        1728,
+        1795
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/ACTIVATION.md",
+         "heading": "Closed result and reuse",
+         "part": "lead"
+        }
+       ]
+      },
+      {
+       "source": "standards/FOUNDATIONS.md",
+       "rc7_lines": [
+        1388,
+        1468
+       ],
+       "exact": false,
+       "widened_bytes": [
+        0,
+        174
+       ],
+       "grounds": [
+        {
+         "source": "standards/FOUNDATIONS.md",
+         "heading": "Change impact and evidence reuse"
+        }
+       ]
+      },
+      {
+       "source": "standards/FOUNDATIONS.md",
+       "rc7_lines": [
+        1407,
+        1422
+       ],
+       "exact": false,
+       "widened_bytes": [
+        852,
+        2831
+       ],
+       "grounds": [
+        {
+         "source": "standards/FOUNDATIONS.md",
+         "heading": "Change impact and evidence reuse"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Closed result and reuse\", \"part\": \"lead\", \"source\": \"standards/ACTIVATION.md\"}": "renamings-only",
+      "{\"heading\": \"Change impact and evidence reuse\", \"source\": \"standards/FOUNDATIONS.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "C08",
+     "ranges": [
+      {
+       "source": "standards/ACTIVATION.md",
+       "rc7_lines": [
+        1157,
+        1206
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/ACTIVATION.md",
+         "heading": "Effects"
+        }
+       ]
+      },
+      {
+       "source": "standards/ACTIVATION.md",
+       "rc7_lines": [
+        1417,
+        1469
+       ],
+       "exact": false,
+       "widened_bytes": [
+        0,
+        12118
+       ],
+       "grounds": [
+        {
+         "source": "standards/ACTIVATION.md",
+         "heading": "Work state and restart",
+         "part": "lead"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Effects\", \"source\": \"standards/ACTIVATION.md\"}": "renamings-only",
+      "{\"heading\": \"Work state and restart\", \"part\": \"lead\", \"source\": \"standards/ACTIVATION.md\"}": "residual"
+     }
+    },
+    {
+     "id": "C09",
+     "ranges": [
+      {
+       "source": "standards/ACTIVATION.md",
+       "rc7_lines": [
+        1207,
+        1255
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/ACTIVATION.md",
+         "heading": "Totality and refinement",
+         "part": "lead"
+        },
+        {
+         "source": "standards/ACTIVATION.md",
+         "heading": "Hard stops"
+        },
+        {
+         "source": "standards/ACTIVATION.md",
+         "heading": "Reconfiguration"
+        }
+       ]
+      },
+      {
+       "source": "standards/SPEC_METHOD.md",
+       "rc7_lines": [
+        822,
+        892
+       ],
+       "exact": false,
+       "widened_bytes": [
+        0,
+        787
+       ],
+       "grounds": [
+        {
+         "source": "standards/SPEC_METHOD.md",
+         "heading": "Universal intake triage"
+        },
+        {
+         "source": "standards/SPEC_METHOD.md",
+         "heading": "Change classes"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Totality and refinement\", \"part\": \"lead\", \"source\": \"standards/ACTIVATION.md\"}": "renamings-only",
+      "{\"heading\": \"Hard stops\", \"source\": \"standards/ACTIVATION.md\"}": "renamings-only",
+      "{\"heading\": \"Reconfiguration\", \"source\": \"standards/ACTIVATION.md\"}": "renamings-only",
+      "{\"heading\": \"Universal intake triage\", \"source\": \"standards/SPEC_METHOD.md\"}": "renamings-only",
+      "{\"heading\": \"Change classes\", \"source\": \"standards/SPEC_METHOD.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "C10",
+     "ranges": [
+      {
+       "source": "standards/ACTIVATION.md",
+       "rc7_lines": [
+        693,
+        786
+       ],
+       "exact": false,
+       "widened_bytes": [
+        0,
+        1271
+       ],
+       "grounds": [
+        {
+         "source": "standards/ACTIVATION.md",
+         "heading": "Context construction under an envelope",
+         "part": "lead"
+        },
+        {
+         "source": "standards/ACTIVATION.md",
+         "heading": "Qualified-reference guidance"
+        },
+        {
+         "source": "standards/ACTIVATION.md",
+         "heading": "Construction steps"
+        }
+       ]
+      },
+      {
+       "source": "standards/REFERENCE_FRAME.md",
+       "rc7_lines": [
+        273,
+        327
+       ],
+       "exact": false,
+       "widened_bytes": [
+        0,
+        407
+       ],
+       "grounds": [
+        {
+         "source": "standards/REFERENCE_FRAME.md",
+         "heading": "Laws",
+         "part": "lead"
+        },
+        {
+         "source": "standards/REFERENCE_FRAME.md",
+         "heading": "RF-001 Evaluation relativity"
+        },
+        {
+         "source": "standards/REFERENCE_FRAME.md",
+         "heading": "RF-002 Finite attention"
+        },
+        {
+         "source": "standards/REFERENCE_FRAME.md",
+         "heading": "RF-003 Material sufficiency"
+        },
+        {
+         "source": "standards/REFERENCE_FRAME.md",
+         "heading": "RF-004 Irrelevance exclusion"
+        },
+        {
+         "source": "standards/REFERENCE_FRAME.md",
+         "heading": "RF-005 Exact basis and coordinates"
+        },
+        {
+         "source": "standards/REFERENCE_FRAME.md",
+         "heading": "RF-006 Authority conservation"
+        }
+       ]
+      },
+      {
+       "source": "standards/REFERENCE_FRAME.md",
+       "rc7_lines": [
+        820,
+        838
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/REFERENCE_FRAME.md",
+         "heading": "Completeness boundary"
+        }
+       ]
+      },
+      {
+       "source": "standards/AXIOMATIC_CALCULUS.md",
+       "rc7_lines": [
+        644,
+        697
+       ],
+       "exact": false,
+       "widened_bytes": [
+        0,
+        343
+       ],
+       "grounds": [
+        {
+         "source": "standards/AXIOMATIC_CALCULUS.md",
+         "heading": "AC-009 Residual conservation"
+        },
+        {
+         "source": "standards/AXIOMATIC_CALCULUS.md",
+         "heading": "AC-010 Material closure"
+        },
+        {
+         "source": "standards/AXIOMATIC_CALCULUS.md",
+         "heading": "AC-011 Projection"
+        },
+        {
+         "source": "standards/AXIOMATIC_CALCULUS.md",
+         "heading": "AC-012 Overlay"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Context construction under an envelope\", \"part\": \"lead\", \"source\": \"standards/ACTIVATION.md\"}": "renamings-only",
+      "{\"heading\": \"Qualified-reference guidance\", \"source\": \"standards/ACTIVATION.md\"}": "renamings-only",
+      "{\"heading\": \"Construction steps\", \"source\": \"standards/ACTIVATION.md\"}": "residual",
+      "{\"heading\": \"Laws\", \"part\": \"lead\", \"source\": \"standards/REFERENCE_FRAME.md\"}": "renamings-only",
+      "{\"heading\": \"RF-001 Evaluation relativity\", \"source\": \"standards/REFERENCE_FRAME.md\"}": "byte-equal",
+      "{\"heading\": \"RF-002 Finite attention\", \"source\": \"standards/REFERENCE_FRAME.md\"}": "renamings-only",
+      "{\"heading\": \"RF-003 Material sufficiency\", \"source\": \"standards/REFERENCE_FRAME.md\"}": "byte-equal",
+      "{\"heading\": \"RF-004 Irrelevance exclusion\", \"source\": \"standards/REFERENCE_FRAME.md\"}": "byte-equal",
+      "{\"heading\": \"RF-005 Exact basis and coordinates\", \"source\": \"standards/REFERENCE_FRAME.md\"}": "renamings-only",
+      "{\"heading\": \"RF-006 Authority conservation\", \"source\": \"standards/REFERENCE_FRAME.md\"}": "renamings-only",
+      "{\"heading\": \"Completeness boundary\", \"source\": \"standards/REFERENCE_FRAME.md\"}": "renamings-only",
+      "{\"heading\": \"AC-009 Residual conservation\", \"source\": \"standards/AXIOMATIC_CALCULUS.md\"}": "byte-equal",
+      "{\"heading\": \"AC-010 Material closure\", \"source\": \"standards/AXIOMATIC_CALCULUS.md\"}": "renamings-only",
+      "{\"heading\": \"AC-011 Projection\", \"source\": \"standards/AXIOMATIC_CALCULUS.md\"}": "renamings-only",
+      "{\"heading\": \"AC-012 Overlay\", \"source\": \"standards/AXIOMATIC_CALCULUS.md\"}": "byte-equal"
+     }
+    },
+    {
+     "id": "C11",
+     "ranges": [
+      {
+       "source": "standards/PRODUCT_DEFINITION.md",
+       "rc7_lines": [
+        225,
+        283
+       ],
+       "exact": false,
+       "widened_bytes": [
+        0,
+        4057
+       ],
+       "grounds": [
+        {
+         "source": "standards/PRODUCT_DEFINITION.md",
+         "heading": "Shared installed release basis and toolchain manager",
+         "part": "lead"
+        }
+       ]
+      },
+      {
+       "source": "standards/PRODUCT_DEFINITION.md",
+       "rc7_lines": [
+        479,
+        545
+       ],
+       "exact": false,
+       "widened_bytes": [
+        0,
+        3761
+       ],
+       "grounds": [
+        {
+         "source": "standards/PRODUCT_DEFINITION.md",
+         "heading": "Bounded-context semantic resolution"
+        }
+       ]
+      },
+      {
+       "source": "standards/PRODUCT_DEFINITION.md",
+       "rc7_lines": [
+        637,
+        688
+       ],
+       "exact": false,
+       "widened_bytes": [
+        0,
+        2583
+       ],
+       "grounds": [
+        {
+         "source": "standards/PRODUCT_DEFINITION.md",
+         "heading": "Collective reference-frame basis"
+        }
+       ]
+      },
+      {
+       "source": "standards/PROFILES.md",
+       "rc7_lines": [
+        1,
+        59
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/PROFILES.md",
+         "heading": "PROFILES",
+         "part": "lead"
+        },
+        {
+         "source": "standards/PROFILES.md",
+         "heading": "The boundary"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Shared installed release basis and toolchain manager\", \"part\": \"lead\", \"source\": \"standards/PRODUCT_DEFINITION.md\"}": "residual",
+      "{\"heading\": \"Bounded-context semantic resolution\", \"source\": \"standards/PRODUCT_DEFINITION.md\"}": "renamings-only",
+      "{\"heading\": \"Collective reference-frame basis\", \"source\": \"standards/PRODUCT_DEFINITION.md\"}": "renamings-only",
+      "{\"heading\": \"PROFILES\", \"part\": \"lead\", \"source\": \"standards/PROFILES.md\"}": "renamings-only",
+      "{\"heading\": \"The boundary\", \"source\": \"standards/PROFILES.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "C12",
+     "ranges": [
+      {
+       "source": "standards/FOUNDATIONS.md",
+       "rc7_lines": [
+        1120,
+        1173
+       ],
+       "exact": false,
+       "widened_bytes": [
+        0,
+        5910
+       ],
+       "grounds": [
+        {
+         "source": "standards/FOUNDATIONS.md",
+         "heading": "Preservation through construction"
+        },
+        {
+         "source": "standards/FOUNDATIONS.md",
+         "heading": "Assertions and observation"
+        }
+       ]
+      },
+      {
+       "source": "standards/AXIOMATIC_CALCULUS.md",
+       "rc7_lines": [
+        1095,
+        1115
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/AXIOMATIC_CALCULUS.md",
+         "heading": "AC-016 Typed composition"
+        }
+       ]
+      },
+      {
+       "source": "standards/ACTIVATION.md",
+       "rc7_lines": [
+        1256,
+        1331
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/ACTIVATION.md",
+         "heading": "Refinement"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Preservation through construction\", \"source\": \"standards/FOUNDATIONS.md\"}": "renamings-only",
+      "{\"heading\": \"Assertions and observation\", \"source\": \"standards/FOUNDATIONS.md\"}": "renamings-only",
+      "{\"heading\": \"AC-016 Typed composition\", \"source\": \"standards/AXIOMATIC_CALCULUS.md\"}": "renamings-only",
+      "{\"heading\": \"Refinement\", \"source\": \"standards/ACTIVATION.md\"}": "residual"
+     }
+    },
+    {
+     "id": "C13",
+     "ranges": [
+      {
+       "source": "standards/AXIOMATIC_CALCULUS.md",
+       "rc7_lines": [
+        934,
+        1063
+       ],
+       "exact": false,
+       "widened_bytes": [
+        195,
+        1860
+       ],
+       "grounds": [
+        {
+         "source": "standards/AXIOMATIC_CALCULUS.md",
+         "heading": "Traversals and functor kinds",
+         "part": "lead"
+        },
+        {
+         "source": "standards/AXIOMATIC_CALCULUS.md",
+         "heading": "AC-015 Functor classification"
+        }
+       ]
+      },
+      {
+       "source": "standards/RELEASE.md",
+       "rc7_lines": [
+        796,
+        826
+       ],
+       "exact": false,
+       "widened_bytes": [
+        3476,
+        1382
+       ],
+       "grounds": [
+        {
+         "source": "standards/RELEASE.md",
+         "heading": "Successor baseline conservation (STDO-UP-015)"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Traversals and functor kinds\", \"part\": \"lead\", \"source\": \"standards/AXIOMATIC_CALCULUS.md\"}": "renamings-only",
+      "{\"heading\": \"AC-015 Functor classification\", \"source\": \"standards/AXIOMATIC_CALCULUS.md\"}": "renamings-only",
+      "{\"heading\": \"Successor baseline conservation (STDO-UP-015)\", \"source\": \"standards/RELEASE.md\"}": "residual"
+     }
+    },
+    {
+     "id": "C14",
+     "ranges": [
+      {
+       "source": "standards/ACTIVATION.md",
+       "rc7_lines": [
+        619,
+        691
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/ACTIVATION.md",
+         "heading": "Roles and delegation"
+        }
+       ]
+      },
+      {
+       "source": "standards/TICKETS.md",
+       "rc7_lines": [
+        1103,
+        1160
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/TICKETS.md",
+         "heading": "Execution and verification authority separation (UP-007)"
+        }
+       ]
+      },
+      {
+       "source": "standards/TICKETS.md",
+       "rc7_lines": [
+        1249,
+        1291
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/TICKETS.md",
+         "heading": "Condition-based closure and reuse"
+        }
+       ]
+      },
+      {
+       "source": "standards/EVALUATION.md",
+       "rc7_lines": [
+        229,
+        262
+       ],
+       "exact": false,
+       "widened_bytes": [
+        2537,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/EVALUATION.md",
+         "heading": "Independent assessment"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Roles and delegation\", \"source\": \"standards/ACTIVATION.md\"}": "renamings-only",
+      "{\"heading\": \"Execution and verification authority separation (UP-007)\", \"source\": \"standards/TICKETS.md\"}": "renamings-only",
+      "{\"heading\": \"Condition-based closure and reuse\", \"source\": \"standards/TICKETS.md\"}": "renamings-only",
+      "{\"heading\": \"Independent assessment\", \"source\": \"standards/EVALUATION.md\"}": "residual"
+     }
+    },
+    {
+     "id": "C15",
+     "ranges": [
+      {
+       "source": "standards/RELEASE.md",
+       "rc7_lines": [
+        736,
+        784
+       ],
+       "exact": false,
+       "widened_bytes": [
+        0,
+        679
+       ],
+       "grounds": [
+        {
+         "source": "standards/RELEASE.md",
+         "heading": "Successor baseline conservation (STDO-UP-015)",
+         "part": "lead"
+        }
+       ]
+      },
+      {
+       "source": "standards/PRODUCT_DEFINITION.md",
+       "rc7_lines": [
+        225,
+        283
+       ],
+       "exact": false,
+       "widened_bytes": [
+        0,
+        4057
+       ],
+       "grounds": [
+        {
+         "source": "standards/PRODUCT_DEFINITION.md",
+         "heading": "Shared installed release basis and toolchain manager",
+         "part": "lead"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Successor baseline conservation (STDO-UP-015)\", \"part\": \"lead\", \"source\": \"standards/RELEASE.md\"}": "renamings-only",
+      "{\"heading\": \"Shared installed release basis and toolchain manager\", \"part\": \"lead\", \"source\": \"standards/PRODUCT_DEFINITION.md\"}": "residual"
+     }
+    },
+    {
+     "id": "C16",
+     "ranges": [
+      {
+       "source": "standards/ACTIVATION.md",
+       "rc7_lines": [
+        1566,
+        1638
+       ],
+       "exact": false,
+       "widened_bytes": [
+        0,
+        9288
+       ],
+       "grounds": [
+        {
+         "source": "standards/ACTIVATION.md",
+         "heading": "Cost and proportionality",
+         "part": "lead"
+        }
+       ]
+      },
+      {
+       "source": "standards/ACTIVATION.md",
+       "rc7_lines": [
+        1439,
+        1469
+       ],
+       "exact": false,
+       "widened_bytes": [
+        1265,
+        12118
+       ],
+       "grounds": [
+        {
+         "source": "standards/ACTIVATION.md",
+         "heading": "Work state and restart",
+         "part": "lead"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Cost and proportionality\", \"part\": \"lead\", \"source\": \"standards/ACTIVATION.md\"}": "renamings-only",
+      "{\"heading\": \"Work state and restart\", \"part\": \"lead\", \"source\": \"standards/ACTIVATION.md\"}": "residual"
+     }
+    },
+    {
+     "id": "C17",
+     "ranges": [
+      {
+       "source": "standards/TICKETS.md",
+       "rc7_lines": [
+        918,
+        948
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/TICKETS.md",
+         "heading": "Recurring realisation and library declaration"
+        }
+       ]
+      },
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        1903,
+        1941
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Recurrence extraction"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Recurring realisation and library declaration\", \"source\": \"standards/TICKETS.md\"}": "renamings-only",
+      "{\"heading\": \"Recurrence extraction\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "C18",
+     "ranges": [
+      {
+       "source": "standards/EXECUTIVE_BASELINE.md",
+       "rc7_lines": [
+        147,
+        185
+       ],
+       "exact": false,
+       "widened_bytes": [
+        0,
+        29
+       ],
+       "grounds": [
+        {
+         "source": "standards/EXECUTIVE_BASELINE.md",
+         "heading": "Engagement applicability",
+         "part": "lead"
+        }
+       ]
+      },
+      {
+       "source": "standards/EXECUTIVE_BASELINE.md",
+       "rc7_lines": [
+        1006,
+        1041
+       ],
+       "exact": false,
+       "widened_bytes": [
+        0,
+        4602
+       ],
+       "grounds": [
+        {
+         "source": "standards/EXECUTIVE_BASELINE.md",
+         "heading": "Derived Worker frame"
+        },
+        {
+         "source": "standards/EXECUTIVE_BASELINE.md",
+         "heading": "Derived Reviewer frame"
+        }
+       ]
+      },
+      {
+       "source": "standards/EXECUTIVE_BASELINE.md",
+       "rc7_lines": [
+        1549,
+        1603
+       ],
+       "exact": false,
+       "widened_bytes": [
+        0,
+        1552
+       ],
+       "grounds": [
+        {
+         "source": "standards/EXECUTIVE_BASELINE.md",
+         "heading": "Adoption or project-defined configuration",
+         "part": "lead"
+        },
+        {
+         "source": "standards/EXECUTIVE_BASELINE.md",
+         "heading": "Existing authority selects the configuration"
+        },
+        {
+         "source": "standards/EXECUTIVE_BASELINE.md",
+         "heading": "Adopt this baseline"
+        },
+        {
+         "source": "standards/EXECUTIVE_BASELINE.md",
+         "heading": "Define a project configuration"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Engagement applicability\", \"part\": \"lead\", \"source\": \"standards/EXECUTIVE_BASELINE.md\"}": "renamings-only",
+      "{\"heading\": \"Derived Worker frame\", \"source\": \"standards/EXECUTIVE_BASELINE.md\"}": "renamings-only",
+      "{\"heading\": \"Derived Reviewer frame\", \"source\": \"standards/EXECUTIVE_BASELINE.md\"}": "renamings-only",
+      "{\"heading\": \"Adoption or project-defined configuration\", \"part\": \"lead\", \"source\": \"standards/EXECUTIVE_BASELINE.md\"}": "renamings-only",
+      "{\"heading\": \"Existing authority selects the configuration\", \"source\": \"standards/EXECUTIVE_BASELINE.md\"}": "renamings-only",
+      "{\"heading\": \"Adopt this baseline\", \"source\": \"standards/EXECUTIVE_BASELINE.md\"}": "renamings-only",
+      "{\"heading\": \"Define a project configuration\", \"source\": \"standards/EXECUTIVE_BASELINE.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "C19",
+     "ranges": [
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        1694,
+        1723
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Theoretical framing"
+        }
+       ]
+      },
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        2421,
+        2453
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Relationship to other members"
+        }
+       ]
+      },
+      {
+       "source": "standards/PROFILES.md",
+       "rc7_lines": [
+        61,
+        139
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/PROFILES.md",
+         "heading": "Graph execution"
+        },
+        {
+         "source": "standards/PROFILES.md",
+         "heading": "Software design"
+        },
+        {
+         "source": "standards/PROFILES.md",
+         "heading": "UX"
+        },
+        {
+         "source": "standards/PROFILES.md",
+         "heading": "World model"
+        },
+        {
+         "source": "standards/PROFILES.md",
+         "heading": "Engagement baseline"
+        }
+       ]
+      },
+      {
+       "source": "standards/PRODUCT_DEFINITION.md",
+       "rc7_lines": [
+        637,
+        688
+       ],
+       "exact": false,
+       "widened_bytes": [
+        0,
+        2583
+       ],
+       "grounds": [
+        {
+         "source": "standards/PRODUCT_DEFINITION.md",
+         "heading": "Collective reference-frame basis"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Theoretical framing\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only",
+      "{\"heading\": \"Relationship to other members\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only",
+      "{\"heading\": \"Graph execution\", \"source\": \"standards/PROFILES.md\"}": "renamings-only",
+      "{\"heading\": \"Software design\", \"source\": \"standards/PROFILES.md\"}": "renamings-only",
+      "{\"heading\": \"UX\", \"source\": \"standards/PROFILES.md\"}": "renamings-only",
+      "{\"heading\": \"World model\", \"source\": \"standards/PROFILES.md\"}": "renamings-only",
+      "{\"heading\": \"Engagement baseline\", \"source\": \"standards/PROFILES.md\"}": "renamings-only",
+      "{\"heading\": \"Collective reference-frame basis\", \"source\": \"standards/PRODUCT_DEFINITION.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "C20",
+     "ranges": [
+      {
+       "source": "standards/ACTIVATION.md",
+       "rc7_lines": [
+        1333,
+        1415
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/ACTIVATION.md",
+         "heading": "Complete enclosing-relation admission"
+        },
+        {
+         "source": "standards/ACTIVATION.md",
+         "heading": "Standing structural qualification"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Complete enclosing-relation admission\", \"source\": \"standards/ACTIVATION.md\"}": "renamings-only",
+      "{\"heading\": \"Standing structural qualification\", \"source\": \"standards/ACTIVATION.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "C21",
+     "ranges": [
+      {
+       "source": "standards/TICKETS.md",
+       "rc7_lines": [
+        179,
+        324
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/TICKETS.md",
+         "heading": "Sprint rules"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Sprint rules\", \"source\": \"standards/TICKETS.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "O01",
+     "ranges": [
+      {
+       "source": "standards/ODD.md",
+       "rc7_lines": [
+        587,
+        594
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/ODD.md",
+         "heading": "Typed assets and nodes are explicit"
+        }
+       ]
+      },
+      {
+       "source": "standards/ODD.md",
+       "rc7_lines": [
+        595,
+        602
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/ODD.md",
+         "heading": "Graph functions are the primary constructive carrier"
+        }
+       ]
+      },
+      {
+       "source": "standards/ODD.md",
+       "rc7_lines": [
+        603,
+        629
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/ODD.md",
+         "heading": "Outcome-first realisation order"
+        }
+       ]
+      },
+      {
+       "source": "standards/ODD.md",
+       "rc7_lines": [
+        630,
+        636
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/ODD.md",
+         "heading": "The function catalogue is published"
+        }
+       ]
+      },
+      {
+       "source": "standards/ODD.md",
+       "rc7_lines": [
+        637,
+        649
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/ODD.md",
+         "heading": "The graph module is the operative publication surface"
+        }
+       ]
+      },
+      {
+       "source": "standards/ODD.md",
+       "rc7_lines": [
+        703,
+        715
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/ODD.md",
+         "heading": "Projection-source coherence"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Typed assets and nodes are explicit\", \"source\": \"standards/ODD.md\"}": "renamings-only",
+      "{\"heading\": \"Graph functions are the primary constructive carrier\", \"source\": \"standards/ODD.md\"}": "renamings-only",
+      "{\"heading\": \"Outcome-first realisation order\", \"source\": \"standards/ODD.md\"}": "renamings-only",
+      "{\"heading\": \"The function catalogue is published\", \"source\": \"standards/ODD.md\"}": "renamings-only",
+      "{\"heading\": \"The graph module is the operative publication surface\", \"source\": \"standards/ODD.md\"}": "renamings-only",
+      "{\"heading\": \"Projection-source coherence\", \"source\": \"standards/ODD.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "O02",
+     "ranges": [
+      {
+       "source": "standards/ODD.md",
+       "rc7_lines": [
+        669,
+        680
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/ODD.md",
+         "heading": "The runtime owns continuation and re-entry"
+        }
+       ]
+      },
+      {
+       "source": "standards/ODD.md",
+       "rc7_lines": [
+        681,
+        702
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/ODD.md",
+         "heading": "Execution authority audit"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"The runtime owns continuation and re-entry\", \"source\": \"standards/ODD.md\"}": "renamings-only",
+      "{\"heading\": \"Execution authority audit\", \"source\": \"standards/ODD.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "O03",
+     "ranges": [
+      {
+       "source": "standards/ODD.md",
+       "rc7_lines": [
+        552,
+        568
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/ODD.md",
+         "heading": "Runtime"
+        }
+       ]
+      },
+      {
+       "source": "standards/ODD.md",
+       "rc7_lines": [
+        681,
+        702
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/ODD.md",
+         "heading": "Execution authority audit"
+        }
+       ]
+      },
+      {
+       "source": "standards/ODD.md",
+       "rc7_lines": [
+        716,
+        782
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/ODD.md",
+         "heading": "Evidence and bounded decisions"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Runtime\", \"source\": \"standards/ODD.md\"}": "renamings-only",
+      "{\"heading\": \"Execution authority audit\", \"source\": \"standards/ODD.md\"}": "renamings-only",
+      "{\"heading\": \"Evidence and bounded decisions\", \"source\": \"standards/ODD.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "O04",
+     "ranges": [
+      {
+       "source": "standards/ODD.md",
+       "rc7_lines": [
+        716,
+        782
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/ODD.md",
+         "heading": "Evidence and bounded decisions"
+        }
+       ]
+      },
+      {
+       "source": "standards/SPEC_METHOD.md",
+       "rc7_lines": [
+        668,
+        756
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/SPEC_METHOD.md",
+         "heading": "Outcome conservation"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Evidence and bounded decisions\", \"source\": \"standards/ODD.md\"}": "renamings-only",
+      "{\"heading\": \"Outcome conservation\", \"source\": \"standards/SPEC_METHOD.md\"}": "residual"
+     }
+    },
+    {
+     "id": "O05",
+     "ranges": [
+      {
+       "source": "standards/ODD.md",
+       "rc7_lines": [
+        650,
+        668
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/ODD.md",
+         "heading": "Workspace truth and runtime projections"
+        }
+       ]
+      },
+      {
+       "source": "standards/ODD.md",
+       "rc7_lines": [
+        716,
+        782
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/ODD.md",
+         "heading": "Evidence and bounded decisions"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Workspace truth and runtime projections\", \"source\": \"standards/ODD.md\"}": "renamings-only",
+      "{\"heading\": \"Evidence and bounded decisions\", \"source\": \"standards/ODD.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "O06",
+     "ranges": [
+      {
+       "source": "standards/ODD.md",
+       "rc7_lines": [
+        716,
+        782
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/ODD.md",
+         "heading": "Evidence and bounded decisions"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Evidence and bounded decisions\", \"source\": \"standards/ODD.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "O07",
+     "ranges": [
+      {
+       "source": "standards/ODD.md",
+       "rc7_lines": [
+        669,
+        680
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/ODD.md",
+         "heading": "The runtime owns continuation and re-entry"
+        }
+       ]
+      },
+      {
+       "source": "standards/ODD.md",
+       "rc7_lines": [
+        716,
+        782
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/ODD.md",
+         "heading": "Evidence and bounded decisions"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"The runtime owns continuation and re-entry\", \"source\": \"standards/ODD.md\"}": "renamings-only",
+      "{\"heading\": \"Evidence and bounded decisions\", \"source\": \"standards/ODD.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "O08",
+     "ranges": [
+      {
+       "source": "standards/ODD.md",
+       "rc7_lines": [
+        637,
+        649
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/ODD.md",
+         "heading": "The graph module is the operative publication surface"
+        }
+       ]
+      },
+      {
+       "source": "standards/ODD.md",
+       "rc7_lines": [
+        703,
+        715
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/ODD.md",
+         "heading": "Projection-source coherence"
+        }
+       ]
+      },
+      {
+       "source": "standards/ODD.md",
+       "rc7_lines": [
+        716,
+        782
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/ODD.md",
+         "heading": "Evidence and bounded decisions"
+        }
+       ]
+      },
+      {
+       "source": "standards/ODD.md",
+       "rc7_lines": [
+        955,
+        970
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/ODD.md",
+         "heading": "Global convergence must be stable under zoom"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"The graph module is the operative publication surface\", \"source\": \"standards/ODD.md\"}": "renamings-only",
+      "{\"heading\": \"Projection-source coherence\", \"source\": \"standards/ODD.md\"}": "renamings-only",
+      "{\"heading\": \"Evidence and bounded decisions\", \"source\": \"standards/ODD.md\"}": "renamings-only",
+      "{\"heading\": \"Global convergence must be stable under zoom\", \"source\": \"standards/ODD.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "O09",
+     "ranges": [
+      {
+       "source": "standards/ODD.md",
+       "rc7_lines": [
+        336,
+        380
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/ODD.md",
+         "heading": "Graph functions"
+        },
+        {
+         "source": "standards/ODD.md",
+         "heading": "Traversal"
+        }
+       ]
+      },
+      {
+       "source": "standards/ODD.md",
+       "rc7_lines": [
+        783,
+        799
+       ],
+       "exact": false,
+       "widened_bytes": [
+        0,
+        1094
+       ],
+       "grounds": [
+        {
+         "source": "standards/ODD.md",
+         "heading": "Product-specific semantics sit above the shared carrier"
+        },
+        {
+         "source": "standards/ODD.md",
+         "heading": "Manual walkthrough must still be lawful"
+        }
+       ]
+      },
+      {
+       "source": "standards/ODD.md",
+       "rc7_lines": [
+        931,
+        1015
+       ],
+       "exact": false,
+       "widened_bytes": [
+        933,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/ODD.md",
+         "heading": "Real authority-path negative proof (STDO-UP-010)"
+        },
+        {
+         "source": "standards/ODD.md",
+         "heading": "Cumulative environment law is mandatory"
+        },
+        {
+         "source": "standards/ODD.md",
+         "heading": "Global convergence must be stable under zoom"
+        },
+        {
+         "source": "standards/ODD.md",
+         "heading": "Scenario rule"
+        },
+        {
+         "source": "standards/ODD.md",
+         "heading": "Installed-dev rule"
+        },
+        {
+         "source": "standards/ODD.md",
+         "heading": "Dogfooding rule"
+        },
+        {
+         "source": "standards/ODD.md",
+         "heading": "Release boundary"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Graph functions\", \"source\": \"standards/ODD.md\"}": "residual",
+      "{\"heading\": \"Traversal\", \"source\": \"standards/ODD.md\"}": "renamings-only",
+      "{\"heading\": \"Product-specific semantics sit above the shared carrier\", \"source\": \"standards/ODD.md\"}": "renamings-only",
+      "{\"heading\": \"Manual walkthrough must still be lawful\", \"source\": \"standards/ODD.md\"}": "renamings-only",
+      "{\"heading\": \"Real authority-path negative proof (STDO-UP-010)\", \"source\": \"standards/ODD.md\"}": "renamings-only",
+      "{\"heading\": \"Cumulative environment law is mandatory\", \"source\": \"standards/ODD.md\"}": "renamings-only",
+      "{\"heading\": \"Global convergence must be stable under zoom\", \"source\": \"standards/ODD.md\"}": "renamings-only",
+      "{\"heading\": \"Scenario rule\", \"source\": \"standards/ODD.md\"}": "renamings-only",
+      "{\"heading\": \"Installed-dev rule\", \"source\": \"standards/ODD.md\"}": "renamings-only",
+      "{\"heading\": \"Dogfooding rule\", \"source\": \"standards/ODD.md\"}": "renamings-only",
+      "{\"heading\": \"Release boundary\", \"source\": \"standards/ODD.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "O10",
+     "ranges": [
+      {
+       "source": "standards/ODD.md",
+       "rc7_lines": [
+        800,
+        932
+       ],
+       "exact": false,
+       "widened_bytes": [
+        477,
+        280
+       ],
+       "grounds": [
+        {
+         "source": "standards/ODD.md",
+         "heading": "Manual walkthrough must still be lawful"
+        },
+        {
+         "source": "standards/ODD.md",
+         "heading": "Conforming agentic development"
+        },
+        {
+         "source": "standards/ODD.md",
+         "heading": "Real authority-path negative proof (STDO-UP-010)"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Manual walkthrough must still be lawful\", \"source\": \"standards/ODD.md\"}": "renamings-only",
+      "{\"heading\": \"Conforming agentic development\", \"source\": \"standards/ODD.md\"}": "renamings-only",
+      "{\"heading\": \"Real authority-path negative proof (STDO-UP-010)\", \"source\": \"standards/ODD.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "U01",
+     "ranges": [
+      {
+       "source": "standards/UX.md",
+       "rc7_lines": [
+        65,
+        85
+       ],
+       "exact": false,
+       "widened_bytes": [
+        15,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/UX.md",
+         "heading": "Authority"
+        }
+       ]
+      },
+      {
+       "source": "standards/UX.md",
+       "rc7_lines": [
+        568,
+        619
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/UX.md",
+         "heading": "Adoption",
+         "part": "lead"
+        },
+        {
+         "source": "standards/UX.md",
+         "heading": "Scaffold and exemption"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Authority\", \"source\": \"standards/UX.md\"}": "renamings-only",
+      "{\"heading\": \"Adoption\", \"part\": \"lead\", \"source\": \"standards/UX.md\"}": "renamings-only",
+      "{\"heading\": \"Scaffold and exemption\", \"source\": \"standards/UX.md\"}": "byte-equal"
+     }
+    },
+    {
+     "id": "U02",
+     "ranges": [
+      {
+       "source": "standards/UX.md",
+       "rc7_lines": [
+        241,
+        369
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/UX.md",
+         "heading": "Process model"
+        },
+        {
+         "source": "standards/UX.md",
+         "heading": "State transitions"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Process model\", \"source\": \"standards/UX.md\"}": "renamings-only",
+      "{\"heading\": \"State transitions\", \"source\": \"standards/UX.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "U03",
+     "ranges": [
+      {
+       "source": "standards/UX.md",
+       "rc7_lines": [
+        320,
+        397
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/UX.md",
+         "heading": "State transitions"
+        },
+        {
+         "source": "standards/UX.md",
+         "heading": "Effect membrane"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"State transitions\", \"source\": \"standards/UX.md\"}": "renamings-only",
+      "{\"heading\": \"Effect membrane\", \"source\": \"standards/UX.md\"}": "residual"
+     }
+    },
+    {
+     "id": "U04",
+     "ranges": [
+      {
+       "source": "standards/UX.md",
+       "rc7_lines": [
+        212,
+        240
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/UX.md",
+         "heading": "Product truth and admitted carriers"
+        }
+       ]
+      },
+      {
+       "source": "standards/UX.md",
+       "rc7_lines": [
+        398,
+        436
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/UX.md",
+         "heading": "Carrier binding"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Product truth and admitted carriers\", \"source\": \"standards/UX.md\"}": "renamings-only",
+      "{\"heading\": \"Carrier binding\", \"source\": \"standards/UX.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "U05",
+     "ranges": [
+      {
+       "source": "standards/UX.md",
+       "rc7_lines": [
+        437,
+        499
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/UX.md",
+         "heading": "Continuation and replay"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Continuation and replay\", \"source\": \"standards/UX.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "U06",
+     "ranges": [
+      {
+       "source": "standards/UX.md",
+       "rc7_lines": [
+        500,
+        545
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/UX.md",
+         "heading": "View shape"
+        },
+        {
+         "source": "standards/UX.md",
+         "heading": "Type sharing"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"View shape\", \"source\": \"standards/UX.md\"}": "renamings-only",
+      "{\"heading\": \"Type sharing\", \"source\": \"standards/UX.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "U07",
+     "ranges": [
+      {
+       "source": "standards/UX.md",
+       "rc7_lines": [
+        546,
+        591
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/UX.md",
+         "heading": "Accessibility minimum"
+        },
+        {
+         "source": "standards/UX.md",
+         "heading": "Adoption",
+         "part": "lead"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Accessibility minimum\", \"source\": \"standards/UX.md\"}": "renamings-only",
+      "{\"heading\": \"Adoption\", \"part\": \"lead\", \"source\": \"standards/UX.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "U08",
+     "ranges": [
+      {
+       "source": "standards/UX.md",
+       "rc7_lines": [
+        620,
+        684
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/UX.md",
+         "heading": "UX sprint compliance escrow"
+        }
+       ]
+      },
+      {
+       "source": "standards/TICKETS.md",
+       "rc7_lines": [
+        234,
+        324
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/TICKETS.md",
+         "heading": "Compliance escrow"
+        },
+        {
+         "source": "standards/TICKETS.md",
+         "heading": "Close review"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"UX sprint compliance escrow\", \"source\": \"standards/UX.md\"}": "renamings-only",
+      "{\"heading\": \"Compliance escrow\", \"source\": \"standards/TICKETS.md\"}": "renamings-only",
+      "{\"heading\": \"Close review\", \"source\": \"standards/TICKETS.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "U09",
+     "ranges": [
+      {
+       "source": "standards/UX.md",
+       "rc7_lines": [
+        727,
+        826
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/UX.md",
+         "heading": "Review questions"
+        },
+        {
+         "source": "standards/UX.md",
+         "heading": "Results of this profile"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Review questions\", \"source\": \"standards/UX.md\"}": "renamings-only",
+      "{\"heading\": \"Results of this profile\", \"source\": \"standards/UX.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "C22",
+     "ranges": [
+      {
+       "source": "standards/ACTIVATION.md",
+       "rc7_lines": [
+        116,
+        172
+       ],
+       "exact": false,
+       "widened_bytes": [
+        0,
+        1437
+       ],
+       "grounds": [
+        {
+         "source": "standards/ACTIVATION.md",
+         "heading": "Transitions"
+        }
+       ]
+      },
+      {
+       "source": "standards/ACTIVATION.md",
+       "rc7_lines": [
+        1048,
+        1090
+       ],
+       "exact": false,
+       "widened_bytes": [
+        105,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/ACTIVATION.md",
+         "heading": "Construction availability"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Transitions\", \"source\": \"standards/ACTIVATION.md\"}": "renamings-only",
+      "{\"heading\": \"Construction availability\", \"source\": \"standards/ACTIVATION.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "C23",
+     "ranges": [
+      {
+       "source": "standards/TICKETS.md",
+       "rc7_lines": [
+        1161,
+        1247
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/TICKETS.md",
+         "heading": "Recorded judgment and owner-ruling continuity"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Recorded judgment and owner-ruling continuity\", \"source\": \"standards/TICKETS.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "C24",
+     "ranges": [
+      {
+       "source": "standards/ACTIVATION.md",
+       "rc7_lines": [
+        1011,
+        1090
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/ACTIVATION.md",
+         "heading": "Admission and activation"
+        },
+        {
+         "source": "standards/ACTIVATION.md",
+         "heading": "Construction availability"
+        }
+       ]
+      },
+      {
+       "source": "standards/REFERENCE_FRAME.md",
+       "rc7_lines": [
+        513,
+        577
+       ],
+       "exact": false,
+       "widened_bytes": [
+        0,
+        1136
+       ],
+       "grounds": [
+        {
+         "source": "standards/REFERENCE_FRAME.md",
+         "heading": "Method functions"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Admission and activation\", \"source\": \"standards/ACTIVATION.md\"}": "renamings-only",
+      "{\"heading\": \"Construction availability\", \"source\": \"standards/ACTIVATION.md\"}": "renamings-only",
+      "{\"heading\": \"Method functions\", \"source\": \"standards/REFERENCE_FRAME.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "D38",
+     "ranges": [
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        1725,
+        1764
+       ],
+       "exact": true,
+       "widened_bytes": [
+        0,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Module taxonomy"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Module taxonomy\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only"
+     }
+    },
+    {
+     "id": "D39",
+     "ranges": [
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        302,
+        308
+       ],
+       "exact": false,
+       "widened_bytes": [
+        1821,
+        0
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Graph-execution alignment and escalation"
+        }
+       ]
+      },
+      {
+       "source": "standards/DESIGN_MODULE.md",
+       "rc7_lines": [
+        2063,
+        2339
+       ],
+       "exact": false,
+       "widened_bytes": [
+        0,
+        1902
+       ],
+       "grounds": [
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Design review questions"
+        },
+        {
+         "source": "standards/DESIGN_MODULE.md",
+         "heading": "Functional realisation checklist"
+        }
+       ]
+      }
+     ],
+     "ground_proof": {
+      "{\"heading\": \"Graph-execution alignment and escalation\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only",
+      "{\"heading\": \"Design review questions\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only",
+      "{\"heading\": \"Functional realisation checklist\", \"source\": \"standards/DESIGN_MODULE.md\"}": "renamings-only"
+     }
+    }
+   ]
+  }
+ },
+ "residual_hunks": [
+  {
+   "index": "sdlc",
+   "ground": "FOUNDATIONS, Results",
+   "rules": [
+    "W05"
+   ],
+   "old": "lt and is never read as undecided | Results, Not performed, and the third item of the rule that nothing raises standing | recording non-performance as the absence of a closed resul",
+   "new": "has no closed result and is never read as undecided | Results, Not performed, and the rule that nothing raises standing, in its item on an evaluation that was not performed | recording non-performance as the absence of a closed resu"
+  },
+  {
+   "index": "sdlc",
+   "ground": "FOUNDATIONS, Results",
+   "rules": [
+    "W05"
+   ],
+   "old": "d evaluation's core value, and §1 Applicability, whose applicability decision is a core value; REFERENCE_FRAME §3 RF-012; AXIOMATIC_CALCULUS §4 AC-007 and §9 Constraint surfaces, r",
+   "new": "tion's core value, and ACTIVATION, Applicability, whose applicability decision is a core value; REFERENCE_FRAME, RF-012 Closed results; AXIOMATIC_CALCULUS, AC-007 Constraint and refusal and AXIO"
+  },
+  {
+   "index": "sdlc",
+   "ground": "FOUNDATIONS, Results",
+   "rules": [
+    "W05"
+   ],
+   "old": "§1 Applicability, whose applicability decision is a core value; REFERENCE_FRAME §3 RF-012; AXIOMATIC_CALCULUS §4 AC-007 and §9 Constraint surfaces, required results; EVALUATION §4",
+   "new": "ility, whose applicability decision is a core value; REFERENCE_FRAME, RF-012 Closed results; AXIOMATIC_CALCULUS, AC-007 Constraint and refusal and AXIOMATIC_CALCULUS, Constraint surfaces, re"
+  },
+  {
+   "index": "sdlc",
+   "ground": "FOUNDATIONS, Results",
+   "rules": [
+    "W05"
+   ],
+   "old": "ng; CONFORMANCE §5, discriminator 47; for the choice, the consumers of row 11. - Row 3, recording: TRAVERSAL_OCCURRENCE Closed constraint, judgment, residual and stop kinds, where",
+   "new": "riminator coverage, discriminator J47; for the choice, the consumers of F3-R11. - F3-R3, recording: TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds, where"
+  },
+  {
+   "index": "sdlc",
+   "ground": "FOUNDATIONS, Results",
+   "rules": [
+    "W05"
+   ],
+   "old": "he outcomes of `activate`, `conjoin` and `translate`, and §8 Coverage ledger, the statuses; AXIOMATIC_CALCULUS §4 AC-007, a refinement the owning signature declares, and §5, the st",
+   "new": "f `activate`, `conjoin` and `translate`, and REFERENCE_FRAME, Coverage ledger, the statuses; AXIOMATIC_CALCULUS, AC-007 Constraint and refusal, a refinement the owning signature declares, and AXIOMATIC_"
+  },
+  {
+   "index": "sdlc",
+   "ground": "FOUNDATIONS, Results",
+   "rules": [
+    "W05"
+   ],
+   "old": "the stop algebra; ASSURANCE §12, the four forms; DESIGN_MODULE, its lead, with §7 Invariant reconstruction sufficiency and Cross-view axiom evaluation; TRAVERSAL_OCCURRENCE Closed",
+   "new": "example localisation, the four forms; DESIGN_MODULE, its lead, with DESIGN_MODULE, Invariant reconstruction sufficiency (UP-018) and Cross-view axiom evaluation; TRAVERSAL_OCCURRENCE, Clos"
+  },
+  {
+   "index": "sdlc",
+   "ground": "FOUNDATIONS, Results",
+   "rules": [
+    "W05"
+   ],
+   "old": "GN_MODULE, its lead, with §7 Invariant reconstruction sufficiency and Cross-view axiom evaluation; TRAVERSAL_OCCURRENCE Closed constraint, judgment, residual and stop kinds and Mut",
+   "new": "with DESIGN_MODULE, Invariant reconstruction sufficiency (UP-018) and Cross-view axiom evaluation; TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds and Mu"
+  },
+  {
+   "index": "sdlc",
+   "ground": "FOUNDATIONS, Results",
+   "rules": [
+    "W05"
+   ],
+   "old": "; UX §15 and WORLD_MODEL §14, where a review returns `out_of_frame` naming the term and its owner; TRAVERSAL_OCCURRENCE Closed constraint, judgment, residual and stop kinds, where",
+   "new": "ODEL, Results of this profile, where a review returns `out_of_frame` naming the term and its owner; TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds, where"
+  },
+  {
+   "index": "sdlc",
+   "ground": "FOUNDATIONS, Results",
+   "rules": [
+    "W05"
+   ],
+   "old": "p `hold` is `indeterminate` naming the evidence that would decide; DESIGN_MODULE §7 Invariant reconstruction sufficiency, where an undecided reconstruction names what would decide;",
+   "new": "op `hold` is `indeterminate` naming the evidence that would decide; DESIGN_MODULE, Invariant reconstruction sufficiency (UP-018), where an undecided reconstruction names what would decide;"
+  },
+  {
+   "index": "sdlc",
+   "ground": "FOUNDATIONS, Results",
+   "rules": [
+    "W05"
+   ],
+   "old": "te green status, and §13 Claim boundaries, where an unselected claim is uncovered coverage; AXIOMATIC_CALCULUS §4 AC-007, where a refusal keeps its predicate and `refusal(basis)` i",
+   "new": "en status, and ASSURANCE, Claim boundaries, where an unselected claim is uncovered coverage; AXIOMATIC_CALCULUS, AC-007 Constraint and refusal, where a refusal keeps its predicate and `refusal(basis)` i"
+  },
+  {
+   "index": "sdlc",
+   "ground": "FOUNDATIONS, Results",
+   "rules": [
+    "W05"
+   ],
+   "old": "S §4 AC-007, where a refusal keeps its predicate and `refusal(basis)` is a closed result, not a gap; EXECUTIVE_BASELINE Drift locks, coverage-and-return lock, and §11 Refinement an",
+   "new": "and refusal, where a refusal keeps its predicate and `refusal(basis)` is a closed result, not a gap; EXECUTIVE_BASELINE, Drift locks, coverage-and-return lock, and EXECUTIVE_BASELI"
+  },
+  {
+   "index": "sdlc",
+   "ground": "FOUNDATIONS, Results",
+   "rules": [
+    "W05"
+   ],
+   "old": "ng condition is the conjunction with the declared obligations as required coverage; ODD §11.5D and TRAVERSAL_OCCURRENCE Closed constraint, judgment, residual and stop kinds, where",
+   "new": "unction with the declared obligations as required coverage; ODD, Evidence and bounded decisions and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds, where"
+  },
+  {
+   "index": "sdlc",
+   "ground": "FOUNDATIONS, Results",
+   "rules": [
+    "W05"
+   ],
+   "old": "edicate only; CONFORMANCE §5, discriminators 23 and 24, and §2, trial T-04. - Row 10, stale results: EXECUTIVE_BASELINE Drift locks, where a stale held result before disposition is",
+   "new": "iscriminators J23 and J24, and CONFORMANCE, Construction trials, trial T-04. - F3-R10, stale results: EXECUTIVE_BASELINE, Drift locks, where a stale held result before disposition i"
+  },
+  {
+   "index": "sdlc",
+   "ground": "FOUNDATIONS, Results",
+   "rules": [
+    "W05"
+   ],
+   "old": "Composition of results states. - Row 14, conservation accounting: DESIGN_MODULE §5 Recursive Prime and root conservation, where a contraction records the total mapping from every p",
+   "new": "Composition of results states. - F3-R14, conservation accounting: DESIGN_MODULE, Recursive Prime and root conservation (UP-003), where a contraction records the total mapping from every p"
+  },
+  {
+   "index": "sdlc",
+   "ground": "FOUNDATIONS, Results",
+   "rules": [
+    "W05"
+   ],
+   "old": "tion to its accepted atoms; otherwise no separate consumer applies: the record's fields are AXIOMATIC_CALCULUS §4 AC-013's, as the choice column states, and the sections that recor",
+   "new": "ction to its accepted atoms; otherwise no separate consumer applies: the record's fields are AXIOMATIC_CALCULUS, AC-013 Transformation's, as the choice column states, and the sections that recor"
+  },
+  {
+   "index": "sdlc",
+   "ground": "FOUNDATIONS, Results",
+   "rules": [
+    "W05"
+   ],
+   "old": "ctions that record a transformation apply AC-013 directly. - Row 15, reference versus body: AXIOMATIC_CALCULUS §4 AC-011, where a projection is a reference that trims no required m",
+   "new": "ections that record a transformation apply AC-013 directly. - F3-R15, reference versus body: AXIOMATIC_CALCULUS, AC-011 Projection, where a projection is a reference that trims no required m"
+  },
+  {
+   "index": "sdlc",
+   "ground": "FOUNDATIONS, Results",
+   "rules": [
+    "W05"
+   ],
+   "old": "t, whose owner the choice column names. - Row 17, shared machinery: DESIGN_MODULE §5 Capability and foundation selection, its selection procedure, and §7 Computational realisation",
+   "new": "it, whose owner the choice column names. - F3-R17, shared machinery: DESIGN_MODULE, Capability and foundation selection (UP-023), its selection procedure, and DESIGN_MODULE, Computational"
+  },
+  {
+   "index": "sdlc",
+   "ground": "FOUNDATIONS, Results",
+   "rules": [
+    "W05"
+   ],
+   "old": "SIGN_MODULE §5 Capability and foundation selection, its selection procedure, and §7 Computational realisation projection, where a projection reveals repeated structure and decides",
+   "new": "ity and foundation selection (UP-023), its selection procedure, and DESIGN_MODULE, Computational realisation projection (UP-019), where a projection reveals repeated structure and decides"
+  },
+  {
+   "index": "sdlc",
+   "ground": "ASSURANCE, Verification layers",
+   "rules": [
+    "W07"
+   ],
+   "old": "n lanes are necessary and not sufficient for it. | §2, the sandbox paragraphs; §7 User-acceptance frame, last paragraph | the sandbox lane and its harnessed and live modes: domain",
+   "new": "ry and not sufficient for it. | Testing strategy taxonomy, the sandbox paragraphs; User-acceptance frame, its paragraph on live sandbox UAT | the sandbox lane and its harnessed and live modes: domain"
+  },
+  {
+   "index": "sdlc",
+   "ground": "ASSURANCE, Verification layers",
+   "rules": [
+    "W07"
+   ],
+   "old": "member's §13, which relates its families to the frames of §7, and §15, whose lane claims, and leaves unclosed, what the unit frame of §7 states. - Row 8, path claims: EXECUTIVE_BASELIN",
+   "new": "he frames of Product testing frame set, and Module-derived unit tests, whose lane claims, and leaves unclosed, what the Unit frame states. - F14-R8, path claims: EXECUTIVE_BASELINE, Te"
+  },
+  {
+   "index": "sdlc",
+   "ground": "ASSURANCE, Verification layers",
+   "rules": [
+    "W07"
+   ],
+   "old": "serve diagnostic cause. - Row 12, the interface integration frame: DESIGN_MODULE §7 Computational realisation projection, where component-local success establishes no complete-path",
+   "new": "serve diagnostic cause. - F14-R12, the interface integration frame: DESIGN_MODULE, Computational realisation projection (UP-019), where component-local success establishes no complete-path"
+  },
+  {
+   "index": "sdlc",
+   "ground": "ACTIVATION, Totality and refinement",
+   "rules": [
+    "W12",
+    "W18",
+    "W33"
+   ],
+   "old": "fies the next step's declared domain and preconditions, as typed composition requires (P4a; AXIOMATIC_CALCULUS §5 AC-016). The step and end-to-end preservation obligations this ref",
+   "new": "sfies the next step's declared domain and preconditions, as typed composition requires (P4a; AXIOMATIC_CALCULUS, AC-016 Typed composition). The step and end-to-end preservation obligations this ref"
+  },
+  {
+   "index": "sdlc",
+   "ground": "EVALUATION, Independent assessment",
+   "rules": [
+    "W14"
+   ],
+   "old": "es require it is a policy choice of the Spec Method, owned by TICKETS §7 Execution and verification authority separation; a governing basis may add boundaries. Protocol: where met",
+   "new": "ies require it is a policy choice of the Spec Method, owned by TICKETS, Execution and verification authority separation (UP-007); a governing basis may add boundaries. Protocol: where met"
+  },
+  {
+   "index": "sdlc",
+   "ground": "RELEASE, Successor baseline conservation (STDO-UP-015)",
+   "rules": [
+    "W35"
+   ],
+   "old": "ntiated. ODD admission and closure retain their named operation owners under AXIOMATIC_CALCULUS §5's authority boundary. Exhaustion retains the evaluated predicate and its signatu",
+   "new": "ontracts when instantiated. ODD admission and closure retain their named operation owners under the authority boundary of AXIOMATIC_CALCULUS, Traversals and functor kinds. Exhaustion retains the evaluated predicate and its signatu"
+  },
+  {
+   "index": "sdlc",
+   "ground": "ACTIVATION, Context construction under an envelope",
+   "rules": [
+    "W37",
+    "W38"
+   ],
+   "old": "whose change can alter the result, basis validity, evidence sufficiency or authority), and the actor's envelope B: 1. Compute the material closure of Z under R (AC-010, AXIOMA",
+   "new": "whose change can alter the result, basis validity, evidence sufficiency or authority), and the actor's envelope B: 1. Closure. Compute the material closure of Z under R (AC-010, AXIOM"
+  },
+  {
+   "index": "sdlc",
+   "ground": "ACTIVATION, Context construction under an envelope",
+   "rules": [
+    "W37",
+    "W38"
+   ],
+   "old": "activation returns `closure_unresolved` (§3, Admission and activation) and no step proceeds; it does not guess. 2. Project the closure to the selected context, recording its",
+   "new": "sis, activation returns `closure_unresolved` (Admission and activation) and no step proceeds; it does not guess. 2. Projection. Project the closure to the selected context, recording its"
+  },
+  {
+   "index": "sdlc",
+   "ground": "ACTIVATION, Context construction under an envelope",
+   "rules": [
+    "W37",
+    "W38"
+   ],
+   "old": "proceeds. Material not in the closure stays out; adjacent material does not enter because it exists (RF-004). 3. Test fit against B. This step owns the size measurement an",
+   "new": "proceeds. Material not in the closure stays out; adjacent material does not enter because it exists (RF-004). 3. Fit. Test fit against B. This step owns the size measurement an"
+  },
+  {
+   "index": "sdlc",
+   "ground": "ACTIVATION, Context construction under an envelope",
+   "rules": [
+    "W37",
+    "W38"
+   ],
+   "old": "he claim is assessed independently only where the promotion it serves needs independent assessment (EVALUATION §3). 4. Acquire declared inputs by their exact identity. A declare",
+   "new": "independently only where the promotion it serves needs independent assessment (EVALUATION, Independent assessment). 4. Declared inputs. Acquire declared inputs by their exact identity. A declare"
+  },
+  {
+   "index": "sdlc",
+   "ground": "ACTIVATION, Context construction under an envelope",
+   "rules": [
+    "W37",
+    "W38"
+   ],
+   "old": "cted material and the actual subject, and follows the material source and coupled-obligation references the task needs (step 2; RF-003); presence of the corpus is no reason to read",
+   "new": "cted material and the actual subject, and follows the material source and coupled-obligation references the task needs (the Projection step; RF-003); presence of the corpus is no reason to read"
+  },
+  {
+   "index": "sdlc",
+   "ground": "ACTIVATION, Context construction under an envelope",
+   "rules": [
+    "W37",
+    "W38"
+   ],
+   "old": "urce and coupled-obligation references the task needs (step 2; RF-003); presence of the corpus is no reason to read it (step 2; RF-004). No frame, derived surface or acquisition ca",
+   "new": "led-obligation references the task needs (the Projection step; RF-003); presence of the corpus is no reason to read it (the Projection step; RF-004). No frame, derived surface or acquisition car"
+  },
+  {
+   "index": "sdlc",
+   "ground": "ACTIVATION, Context construction under an envelope",
+   "rules": [
+    "W37",
+    "W38"
+   ],
+   "old": "that refusal; they do not become the basis and decide nothing else. Coupled material that does not fit is handled under step 3 (P0, P6, P3). ### Frame activation Activation. The",
+   "new": "that refusal; they do not become the basis and decide nothing else. Coupled material that does not fit is handled under the Fit step (P0, P6, P3). ### Frame activation Activation. The a"
+  },
+  {
+   "index": "sdlc",
+   "ground": "ACTIVATION, Context construction under an envelope",
+   "rules": [
+    "W37",
+    "W38"
+   ],
+   "old": "§3. The method does not require proving that no undiscovered material relation exists (RF-003). The size measurement of step 3 applies under its stated condition. Purpose and mater",
+   "new": "ws. The method does not require proving that no undiscovered material relation exists (RF-003). The size measurement of the Fit step applies under its stated condition. Purpose and materi"
+  },
+  {
+   "index": "sdlc",
+   "ground": "ACTIVATION, Work state and restart",
+   "rules": [
+    "W40"
+   ],
+   "old": "applicable closed results and judgments, the residuals and the uncertainty over external effects | §5, first paragraph | its carrier (files, an event stream, another admitted owne",
+   "new": "results and judgments, the residuals and the uncertainty over external effects | Work state and restart, its paragraph defining work state | its carrier (files, an event stream, another admitted own"
+  },
+  {
+   "index": "sdlc",
+   "ground": "ACTIVATION, Work state and restart",
+   "rules": [
+    "W40"
+   ],
+   "old": "SPEC_METHOD §4 Computed classification and treatment, where a retry waits on that reconciliation; TRAVERSAL_OCCURRENCE Closed constraint, judgment, residual and stop kinds and Mut",
+   "new": "on; SPEC_METHOD, Computed classification and treatment, where a retry waits on that reconciliation; TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds and Mu"
+  },
+  {
+   "index": "python",
+   "ground": "DESIGN_MODULE.md, DESIGN_MODULE, lead",
+   "rules": [
+    "D01"
+   ],
+   "old": "o refinements, each mapped where it is defined: the reconstruction decisions of §7 Invariant reconstruction sufficiency and the axiom verdicts of §7 Cross-view axiom evaluation. Th",
+   "new": "two refinements, each mapped where it is defined: the reconstruction decisions of Invariant reconstruction sufficiency (UP-018) and the axiom verdicts of Cross-view axiom evaluation. The"
+  },
+  {
+   "index": "python",
+   "ground": "DESIGN_MODULE.md, DESIGN_MODULE, lead",
+   "rules": [
+    "D01"
+   ],
+   "old": "om evaluation. The Ontology verdict and the design verdict are dispositions under ACTIVATION §3 Disposition, as §7 Gate and retrospective work states. The profile's other closed vo",
+   "new": "w axiom evaluation. The Ontology verdict and the design verdict are dispositions under ACTIVATION, Disposition, as Gate and retrospective work and retrospective work states. The profile's other closed v"
+  },
+  {
+   "index": "python",
+   "ground": "EVALUATION.md, Independent assessment",
+   "rules": [
+    "E03",
+    "C14"
+   ],
+   "old": "es require it is a policy choice of the Spec Method, owned by TICKETS §7 Execution and verification authority separation; a governing basis may add boundaries. Protocol: where met",
+   "new": "ies require it is a policy choice of the Spec Method, owned by TICKETS, Execution and verification authority separation (UP-007); a governing basis may add boundaries. Protocol: where met"
+  },
+  {
+   "index": "python",
+   "ground": "ACTIVATION.md, Work state and restart, lead",
+   "rules": [
+    "C08",
+    "C16"
+   ],
+   "old": "applicable closed results and judgments, the residuals and the uncertainty over external effects | §5, first paragraph | its carrier (files, an event stream, another admitted owne",
+   "new": "results and judgments, the residuals and the uncertainty over external effects | Work state and restart, its paragraph defining work state | its carrier (files, an event stream, another admitted own"
+  },
+  {
+   "index": "python",
+   "ground": "ACTIVATION.md, Work state and restart, lead",
+   "rules": [
+    "C08",
+    "C16"
+   ],
+   "old": "SPEC_METHOD §4 Computed classification and treatment, where a retry waits on that reconciliation; TRAVERSAL_OCCURRENCE Closed constraint, judgment, residual and stop kinds and Mut",
+   "new": "on; SPEC_METHOD, Computed classification and treatment, where a retry waits on that reconciliation; TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds and Mu"
+  },
+  {
+   "index": "python",
+   "ground": "ACTIVATION.md, Construction steps",
+   "rules": [
+    "C10"
+   ],
+   "old": "whose change can alter the result, basis validity, evidence sufficiency or authority), and the actor's envelope B: 1. Compute the material closure of Z under R (AC-010, AXIOMA",
+   "new": "whose change can alter the result, basis validity, evidence sufficiency or authority), and the actor's envelope B: 1. Closure. Compute the material closure of Z under R (AC-010, AXIOM"
+  },
+  {
+   "index": "python",
+   "ground": "ACTIVATION.md, Construction steps",
+   "rules": [
+    "C10"
+   ],
+   "old": "activation returns `closure_unresolved` (§3, Admission and activation) and no step proceeds; it does not guess. 2. Project the closure to the selected context, recording its",
+   "new": "sis, activation returns `closure_unresolved` (Admission and activation) and no step proceeds; it does not guess. 2. Projection. Project the closure to the selected context, recording its"
+  },
+  {
+   "index": "python",
+   "ground": "ACTIVATION.md, Construction steps",
+   "rules": [
+    "C10"
+   ],
+   "old": "proceeds. Material not in the closure stays out; adjacent material does not enter because it exists (RF-004). 3. Test fit against B. This step owns the size measurement an",
+   "new": "proceeds. Material not in the closure stays out; adjacent material does not enter because it exists (RF-004). 3. Fit. Test fit against B. This step owns the size measurement an"
+  },
+  {
+   "index": "python",
+   "ground": "ACTIVATION.md, Construction steps",
+   "rules": [
+    "C10"
+   ],
+   "old": "he claim is assessed independently only where the promotion it serves needs independent assessment (EVALUATION §3). 4. Acquire declared inputs by their exact identity. A declare",
+   "new": "independently only where the promotion it serves needs independent assessment (EVALUATION, Independent assessment). 4. Declared inputs. Acquire declared inputs by their exact identity. A declare"
+  },
+  {
+   "index": "python",
+   "ground": "PRODUCT_DEFINITION.md, Shared installed release basis and toolchain manager, lead",
+   "rules": [
+    "C11",
+    "C15"
+   ],
+   "old": "on only when that plan is explicitly accepted; - manages the stable marker-bounded bootstrap in declared agent files; and - applies those operations to an explicitly discovered f",
+   "new": "on only when that plan is explicitly accepted; - manages the stable marker-bounded bootstrap in declared agent files; - checks a Product's authored pages under Reference binding, as the Reference check states; and - applies those operations to an explicitly discovered"
+  },
+  {
+   "index": "python",
+   "ground": "PRODUCT_DEFINITION.md, Shared installed release basis and toolchain manager, lead",
+   "rules": [
+    "C11",
+    "C15"
+   ],
+   "old": "ation, installs only the bound target, rechecks the Product Definition bytes, and atomically changes only its basis and its basis-relative schema locator; any drift refuses m",
+   "new": "lation, installs only the bound target, rechecks the Product Definition bytes, and atomically changes only its basis, and a schema locator that names the cut again; any drift"
+  },
+  {
+   "index": "python",
+   "ground": "PRODUCT_DEFINITION.md, Shared installed release basis and toolchain manager, lead",
+   "rules": [
+    "C11",
+    "C15"
+   ],
+   "old": "n, installs only the bound target, rechecks the Product Definition bytes, and atomically changes only its basis and its basis-relative schema locator; any drift refuses mutation; - `status`, `",
+   "new": ", installs only the bound target, rechecks the Product Definition bytes, and atomically changes only its basis, and a schema locator that names the cut again; any drift refuse"
+  },
+  {
+   "index": "python",
+   "ground": "PRODUCT_DEFINITION.md, Shared installed release basis and toolchain manager, lead",
+   "rules": [
+    "C11",
+    "C15"
+   ],
+   "old": "et, rechecks the Product Definition bytes, and atomically changes only its basis and its basis-relative schema locator; any drift refuses mutation; - `status`, `verify`, `list`",
+   "new": "he bound target, rechecks the Product Definition bytes, and atomically changes only its basis, and a schema locator that names the cut again; any drift refuses mutation; - `status`, `verify`, `list`"
+  },
+  {
+   "index": "python",
+   "ground": "PRODUCT_DEFINITION.md, Shared installed release basis and toolchain manager, lead",
+   "rules": [
+    "C11",
+    "C15"
+   ],
+   "old": "-insensitivity and names the same immutable cut as `constitution.stdo.basis`; spelling variation cannot cross that basis. No cache, registry entry, source checkout, version alias,",
+   "new": "-insensitivity and names the same immutable cut as `constitution.stdo.basis`; spelling variation cannot cross that basis. A schema identity names no cut: the manager reads the schema from the basis and refuses it when its `$id` differs. No cache, registry entry, source checkout, version alias,"
+  },
+  {
+   "index": "python",
+   "ground": "ACTIVATION.md, Refinement",
+   "rules": [
+    "C12"
+   ],
+   "old": "fies the next step's declared domain and preconditions, as typed composition requires (P4a; AXIOMATIC_CALCULUS §5 AC-016). The step and end-to-end preservation obligations this ref",
+   "new": "sfies the next step's declared domain and preconditions, as typed composition requires (P4a; AXIOMATIC_CALCULUS, AC-016 Typed composition). The step and end-to-end preservation obligations this ref"
+  },
+  {
+   "index": "python",
+   "ground": "RELEASE.md, Successor baseline conservation (STDO-UP-015)",
+   "rules": [
+    "C13"
+   ],
+   "old": "ntiated. ODD admission and closure retain their named operation owners under AXIOMATIC_CALCULUS §5's authority boundary. Exhaustion retains the evaluated predicate and its signatu",
+   "new": "ontracts when instantiated. ODD admission and closure retain their named operation owners under the authority boundary of AXIOMATIC_CALCULUS, Traversals and functor kinds. Exhaustion retains the evaluated predicate and its signatu"
+  },
+  {
+   "index": "python",
+   "ground": "SPEC_METHOD.md, Outcome conservation",
+   "rules": [
+    "O04"
+   ],
+   "old": "that is not new progress, and this member adds one need to it: the promotion block in the last paragraph of this section. Churn and the revision of the forecast are ACTIVATION §5's",
+   "new": "sion maps to evidence that is not new progress, and this member adds one need to it: the promotion block of this section's paragraph on regressions and unresolved gaps. Churn and the revision of the forecast are ACTIVATION, Wor"
+  },
+  {
+   "index": "python",
+   "ground": "ODD.md, Graph functions",
+   "rules": [
+    "O09"
+   ],
+   "old": "rom the typed refinement of ACTIVATION §4 to a graph function that refines one outer vector, with the §11.8 environment as its specialised contract. Preserved meaning: the outer ve",
+   "new": "finement of ACTIVATION, Totality and refinement to a graph function that refines one outer vector, with the environment of Cumulative environment law is mandatory as its specialised contract. Preserved meaning: the outer v"
+  },
+  {
+   "index": "python",
+   "ground": "UX.md, Effect membrane",
+   "rules": [
+    "U03"
+   ],
+   "old": "ore a repeat or dependent effect whose safety depends on the outcome, the product observes the owning state and follows ACTIVATION §5 Recovery, with the current authority and effec",
+   "new": "ore a repeat or dependent effect whose safety depends on the outcome, the product observes the owning state and follows the recovery contract of ACTIVATION, Work state and restart, with the current author"
+  }
+ ]
+}

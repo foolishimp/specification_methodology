@@ -33,15 +33,15 @@ insufficient, and an optional Executive profile is not inferred.
 Obtain the public manifest pin from the owning dependency selection. Let
 `<selected-native-root>` be the actual complete installed 3.3.0-rc.7 directory
 verified by the manager. It contains `manifest.json` and `standards/`. Obtain
-`dd07f9fc03c3ad5cd512df51040cd2fcb0b0f4adb645db1ac1fbce5fab86a1d9` from that exact selected catalog/method
-binding; a guessed version or independently hashed replacement selects nothing.
+`<selected-method-uri>` and `<selected-manifest-sha256>` from that exact selected
+catalog entry's method binding; a guessed version or independently hashed replacement selects nothing.
 Use the physical `scripts/context.py` as `<cli>`. Through installed Skills,
 replace `python3 -B <cli>` with the selected interpreter and
 `<installed-adapter>/scripts/provider.py context --`; the arguments are identical.
 Use fresh `context-work` and `delivery` output directories.
 
 ```sh
-python3 -B <cli> bind --index-id stdo-3.3.0-rc.7-sdlc-workflow-v1 --source-root <selected-native-root> --method-uri stdo://releases/v3.3.0-rc.7/ --method-manifest-sha256 dd07f9fc03c3ad5cd512df51040cd2fcb0b0f4adb645db1ac1fbce5fab86a1d9 --public-manifest-sha256 <selected-public-pin> --out context-work
+python3 -B <cli> bind --index-id stdo-3.3.0-rc.7-sdlc-workflow-v1 --source-root <selected-native-root> --method-uri <selected-method-uri> --method-manifest-sha256 <selected-manifest-sha256> --public-manifest-sha256 <selected-public-pin> --out context-work
 ```
 
 Before selection, write the actual `QUERY.json` using
@@ -178,19 +178,31 @@ a claim-specific applicability argument; do not copy old index/corpus/query
 assessment bindings. Before release, rebind to the actual final immutable cut
 and its selected source closure. No future release identity is implied here.
 
-For a release-target rebuild, use the separate constructor after the actual
-native cut exists. The predecessor source root contains the retained Python
-index's exact `standards/` members; their hashes must match its historical pins.
-The [current authoring entry point](../../../authoring/README.md) selects the
-explicit 3.3.0-rc.7 declaration, which carries the W35 correction. The preserved development recipe and 3.1.0-rc.1 index retain
+The entries already installed were built by the separate per-release
+constructor after their native cut existed. Its predecessor source root contains
+the retained Python index's exact `standards/` members; their hashes must match
+its historical pins. Its latest declaration under `authoring/release-targets/`
+carries the W35 correction, which the [authored rules](../../../authoring/README.md)
+keep. The preserved development recipe and the first release-target index retain
 the original missing acceptance selector for reproducibility; they are not the
 corrected current release inputs on their own.
 
 ```sh
-python3 -B purpose_context/scripts/rebuild_release_indexes.py --version 3.3.0-rc.7 --method-root <selected-native-root> --method-manifest-sha256 dd07f9fc03c3ad5cd512df51040cd2fcb0b0f4adb645db1ac1fbce5fab86a1d9 --predecessor-source-root <exact-predecessor-source-root>
+python3 -B purpose_context/scripts/rebuild_release_indexes.py --version <selected-target-version> --method-root <selected-native-root> --method-manifest-sha256 <selected-manifest-sha256> --predecessor-source-root <exact-predecessor-source-root>
 ```
 
-Append `--check` for an exact comparison without writes. This release constructor
+The next release-target build uses the [authored rules by name](../../../authoring/stdo-sdlc-workflow/RULES.json)
+and `scripts/build_indexes.py`: a ground is a member and heading, resolved at build;
+a rule is marked for re-entry only when the text of one of its own grounds changed,
+and the build refuses until the author accepts it with `--accept`.
+
+```sh
+python3 -B purpose_context/scripts/build_indexes.py --method-root <selected-native-root> --method-manifest-sha256 <selected-manifest-sha256> --check
+python3 -B purpose_context/scripts/build_indexes.py --method-root <selected-native-root> --method-manifest-sha256 <selected-manifest-sha256> --output <new-directory>
+python3 -B purpose_context/scripts/test_grounds.py --development-root <method-source-tree>
+```
+
+Append `--check` to the preserved constructor for an exact comparison without writes. That release constructor
 retains the original generator and development index; it uses the same core and
 catalog. Source-role wording in W01 and the purpose is explicitly reconciled to
 the released target. The declaration re-enters each rule whose source ground changed and

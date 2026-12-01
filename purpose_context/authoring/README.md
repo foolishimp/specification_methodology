@@ -1,17 +1,24 @@
 # Current release authoring
 
-The selected target is [3.3.0-rc.7](release-targets/3.3.0-rc.7.json), with the
-exact predecessor indexes it names. It preserves the existing purpose families,
-fact meanings, 113 Python-rule lineages and 40 SDLC-rule lineages. Each rule
-whose source ground changed is declared individually: the declaration binds its
-expected text, replacement text and exact source spans and hashes, and its
-disposition states what changed in the source and whether the rule text changed.
-ODD rules preserve graph authority, evidence, tracking and workspace reconciliation
-while removing fixed runtime APIs, ledgers, replay and downstream names. W11
-states Product intended end state versus current Goals epics.
+Both purposes are authored by name: [the SDLC workflow rules](stdo-sdlc-workflow/RULES.json)
+and [the Python refactoring rules](stdo-python-pure-refactor/RULES.json), each with
+its purpose and its generated `GROUNDS.lock.json`. A rule names each ground by
+source member and heading words, never by line or digest, and keeps the meaning
+of its lineage: 40 SDLC and 113 Python rule lineages. W11 states Product
+intended end state versus current Goals epics; the W35 acceptance selector and
+the TICKETS carrier application are carried in the rules themselves.
 
-The shared release generator refuses changed preimages or source grounds. It
-retains the original development recipe and the W35 acceptance correction. Old
-index assets and judgments remain exact; no semantic verdict is generated.
-Final native identity precedes regeneration. Independent exact-query assessment
-and actual installed/public use decide the bounded release claims.
+`scripts/build_indexes.py` resolves every ground in the selected method source,
+checks each declared quotation, and compares each ground's text digest with the
+lock. A rule whose grounds are unchanged stands however far its lines moved; a
+rule whose ground text changed is marked, and the build refuses until the author
+re-enters it and accepts it with `--accept`. A missing or ambiguous heading
+refuses. No semantic verdict is generated. The release is named only by the
+method source the build selects; final native identity precedes the build that
+installs the entries.
+
+The per-release targets under `release-targets/`, the development recipe under
+`sdlc-workflow/` and `scripts/rebuild_release_indexes.py` remain the exact record
+of the entries they built, the frozen candidate's included. Independent
+exact-query assessment and actual installed/public use decide the bounded
+release claims.

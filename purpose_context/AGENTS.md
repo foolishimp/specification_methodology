@@ -7,9 +7,8 @@ and [design](design/DESIGN.md). Purpose Context owns purpose context indexes,
 their deterministic runtime and the canonical `stdo-context` instructions.
 STDO Skills owns host discovery and consumption bindings; it is a consumer.
 
-The exact construction basis is installed `stdo://releases/v3.0.4/`, manifest
-`102817a3f4bea4dca1d6fa0fc634b94404dd2ba82ba6d8c38b273402dda9f95b`.
-Resolve and verify that basis through the existing STDO manager, then load the
+The exact construction basis is the installed release the Product Definition
+binds as its basis. Resolve and verify that basis through the existing STDO manager, then load the
 Product Definition's bootstrap and applicable owning standards. A selector,
 mutable sibling, index or summary does not replace source authority.
 

@@ -1,0 +1,457 @@
+{
+  "index_id": "stdo-sdlc-workflow",
+  "profile": "purpose-context.grounds-lock/1",
+  "rules": {
+    "W01": [
+      {
+        "heading": "Selection and binding",
+        "sha256": "9e5ed2222ae9357e74ed8d6460dfd298f88bfdb52e30ca212d26063811d31360",
+        "source": "SDLC_DEFAULTS"
+      },
+      {
+        "heading": "Collective reference-frame basis",
+        "sha256": "b6c988d5544b3d151469ba91c03dbace6f4828aadb528933e58bd9f61a73eba7",
+        "source": "PRODUCT_DEFINITION"
+      },
+      {
+        "heading": "One constitutional surface and version boundary",
+        "sha256": "4889028c3158d009962692c7e3d1a97c5322db752ad91bbafd0a963bfa79a226",
+        "source": "PRODUCT_DEFINITION"
+      }
+    ],
+    "W02": [
+      {
+        "heading": "Authority kinds",
+        "sha256": "b0c497567680bf209464b27086084fe9831084fc51622b834ac36a61fac4d2bc",
+        "source": "FOUNDATIONS"
+      },
+      {
+        "heading": "Authority identity and conservation (STDO-UP-004)",
+        "sha256": "461663ed70b2346e44f34a264b04c9551069864ccd7c271d2d942680def71586",
+        "source": "IDENTITY"
+      }
+    ],
+    "W03": [
+      {
+        "heading": "Admission",
+        "sha256": "c3063ac0bd3bd372475c10e1d26f930bba8059da3c27f4430527037e23777dac",
+        "source": "ACTIVATION"
+      },
+      {
+        "heading": "Carrier selection",
+        "sha256": "c1c91a34c52797854c8687994d844b9eb295d1075e13023725d5045ee198c324",
+        "source": "TICKETS"
+      }
+    ],
+    "W04": [
+      {
+        "heading": "Construction relation",
+        "sha256": "cd8dd8434b2b909b49db5b44051179d610193ddad860b86b4bbf0d11440f5b02",
+        "source": "ACTIVATION"
+      }
+    ],
+    "W05": [
+      {
+        "heading": "Results",
+        "sha256": "2c292d8c78cd120b93ba353523407015649510d574a319f83404f468815c697f",
+        "source": "FOUNDATIONS"
+      }
+    ],
+    "W06": [
+      {
+        "heading": "Conjunction of results",
+        "sha256": "ed56b4b60c9290c23e05eaf8d6d345acb8d15949da7fc80734b8cc67a7de643e",
+        "source": "FOUNDATIONS"
+      }
+    ],
+    "W07": [
+      {
+        "heading": "Selected default flow",
+        "sha256": "5bfdea8255136b5fa57fedafd19f61f2ef13d0f981cbf679d913a3d8a2e1af3b",
+        "source": "SDLC_DEFAULTS"
+      },
+      {
+        "heading": "Verification layers",
+        "sha256": "aa561f9fcf970da2ab8779e38b24610acea18f918ac188fe98386c16d62f9868",
+        "source": "ASSURANCE"
+      },
+      {
+        "heading": "Separation",
+        "sha256": "255644a7836208a9226c10f04b51b4b7d9253c141c9e112fa2fee75fe3eac12c",
+        "source": "EVALUATION"
+      }
+    ],
+    "W08": [
+      {
+        "heading": "Assurance subject acquisition and evaluation",
+        "sha256": "fab37d928b5a61a0c9f4b8c2d8c04bd6aa4dc21b77710ef68ad79be2c18cc67f",
+        "source": "ASSURANCE"
+      },
+      {
+        "heading": "Testing evidence composition",
+        "sha256": "70fff24dafe643466206a47c544b85b64bfed00788e5c8bd9109e45fa792ad9b",
+        "source": "ASSURANCE"
+      }
+    ],
+    "W09": [
+      {
+        "heading": "Universal intake triage",
+        "sha256": "8a15844c7fed8773ecd159027d851af6ed91eef26a5a54f4ad47cd3205c391f2",
+        "source": "SPEC_METHOD"
+      }
+    ],
+    "W10": [
+      {
+        "heading": "Construction relation",
+        "sha256": "cd8dd8434b2b909b49db5b44051179d610193ddad860b86b4bbf0d11440f5b02",
+        "source": "ACTIVATION"
+      },
+      {
+        "heading": "Causal triage",
+        "sha256": "38136d89b44cbd449bcb9a614f5a087aa1f3060d703b4a5a06278cb64eaf46b5",
+        "source": "SDLC_DEFAULTS"
+      }
+    ],
+    "W11": [
+      {
+        "heading": "Change classes",
+        "sha256": "256cc8a17e59652d2fed08a8da511e1c650523306f8a876ef3ceb614947b52f2",
+        "source": "SPEC_METHOD"
+      },
+      {
+        "heading": "Selected default flow",
+        "sha256": "5bfdea8255136b5fa57fedafd19f61f2ef13d0f981cbf679d913a3d8a2e1af3b",
+        "source": "SDLC_DEFAULTS"
+      }
+    ],
+    "W12": [
+      {
+        "heading": "Diagnostic order",
+        "sha256": "5c27532bb2dafce9420be96c3ff6ce4ca2669332a24f87e84e4b2f5f8559660a",
+        "source": "REFERENCE_FRAME"
+      },
+      {
+        "heading": "Totality and refinement",
+        "sha256": "c52bc59ce8e0bca7542375970588293d5556f852054ee95f8ef78ddea855b7c7",
+        "source": "ACTIVATION"
+      },
+      {
+        "heading": "Causal triage",
+        "sha256": "38136d89b44cbd449bcb9a614f5a087aa1f3060d703b4a5a06278cb64eaf46b5",
+        "source": "SDLC_DEFAULTS"
+      }
+    ],
+    "W13": [
+      {
+        "heading": "Counterexample localisation",
+        "sha256": "91919f39d9bb2df04fbcd68f39345a53f679638ef6e88d760cbbbc90ae615c5d",
+        "source": "ASSURANCE"
+      }
+    ],
+    "W14": [
+      {
+        "heading": "Independent assessment",
+        "sha256": "068fec526539fecd8f51332598db95623dbbf12da54dd55702063cfbfe80f50d",
+        "source": "EVALUATION"
+      },
+      {
+        "heading": "Verification and stopping",
+        "sha256": "cef749cdf1bec0b6ec807bf17da3c8413a4e61cf4243df020788471b1328a2b0",
+        "source": "SDLC_DEFAULTS"
+      }
+    ],
+    "W15": [
+      {
+        "heading": "Review results",
+        "sha256": "664aaba20167659bc1114315ad44093bcd98d6d471158b3f02d5443f0d4fab23",
+        "source": "EVALUATION"
+      }
+    ],
+    "W16": [
+      {
+        "heading": "Result and triage projection",
+        "sha256": "8069ec789da1b35b7f0397724ab7c9a18ef758f6e688262db955bb835cc2a204",
+        "source": "EVALUATION"
+      }
+    ],
+    "W17": [
+      {
+        "heading": "Result and triage projection",
+        "sha256": "8069ec789da1b35b7f0397724ab7c9a18ef758f6e688262db955bb835cc2a204",
+        "source": "EVALUATION"
+      },
+      {
+        "heading": "Technical triage, severity, priority and boundary effect",
+        "sha256": "35b7a241e248d499a93b86c85e8b0e2d49d7b0a3ea50d202ccee914b86824882",
+        "source": "EXECUTIVE_BASELINE"
+      }
+    ],
+    "W18": [
+      {
+        "heading": "When a finding blocks promotion",
+        "sha256": "fc3281433d37c29384a39ba8ca541bf2060d8a973c3d41dba1b55ae4acd2b67a",
+        "source": "EVALUATION"
+      },
+      {
+        "heading": "Totality and refinement",
+        "sha256": "c52bc59ce8e0bca7542375970588293d5556f852054ee95f8ef78ddea855b7c7",
+        "source": "ACTIVATION"
+      }
+    ],
+    "W19": [
+      {
+        "heading": "Result and triage projection",
+        "sha256": "8069ec789da1b35b7f0397724ab7c9a18ef758f6e688262db955bb835cc2a204",
+        "source": "EVALUATION"
+      },
+      {
+        "heading": "When a finding blocks promotion",
+        "sha256": "fc3281433d37c29384a39ba8ca541bf2060d8a973c3d41dba1b55ae4acd2b67a",
+        "source": "EVALUATION"
+      },
+      {
+        "heading": "Condition-based closure and reuse",
+        "sha256": "3f1e5336225c54f9b3817624ce60c8c2a409fd5b9773df2979192f6b5802accf",
+        "source": "TICKETS"
+      }
+    ],
+    "W20": [
+      {
+        "heading": "QA cadence and repair rechecks",
+        "sha256": "ab66947b9f3133f1df1a60431d0879a2f9e2766d3adddd3f2bae17dd197a3ba6",
+        "source": "EXECUTIVE_BASELINE"
+      }
+    ],
+    "W21": [
+      {
+        "heading": "QA cadence and repair rechecks",
+        "sha256": "ab66947b9f3133f1df1a60431d0879a2f9e2766d3adddd3f2bae17dd197a3ba6",
+        "source": "EXECUTIVE_BASELINE"
+      }
+    ],
+    "W22": [
+      {
+        "heading": "Review findings and bug items",
+        "sha256": "abe1360e10356c525ed8397322fc38934a465118ee9072767fb56d63ce974e46",
+        "source": "TICKETS"
+      }
+    ],
+    "W23": [
+      {
+        "heading": "Condition-based closure and reuse",
+        "sha256": "3f1e5336225c54f9b3817624ce60c8c2a409fd5b9773df2979192f6b5802accf",
+        "source": "TICKETS"
+      }
+    ],
+    "W24": [
+      {
+        "heading": "Landing, closure and release",
+        "sha256": "4e2944afe0dbc4483a6b86d3d8d7997bf726abb8597a3886068c6535efa1fe22",
+        "source": "EVALUATION"
+      }
+    ],
+    "W25": [
+      {
+        "heading": "Declared Product acceptance gates",
+        "sha256": "0f4f0635eec5298da0d6e2e861f94b7d8115a4e25199e52d7ab7d7ac3ac96a46",
+        "source": "EVALUATION"
+      }
+    ],
+    "W26": [
+      {
+        "heading": "Acceptance",
+        "sha256": "b957a251cba811c183b5e5146298b25722150130363c8af97e48d6cf8d914451",
+        "source": "RELEASE"
+      }
+    ],
+    "W27": [
+      {
+        "heading": "Change impact and evidence reuse",
+        "sha256": "b9e6a8d7f0c489836ca4c1c776eb5d84ddc4a430007221fae30c50b583d6f227",
+        "source": "FOUNDATIONS"
+      }
+    ],
+    "W28": [
+      {
+        "heading": "Change impact and evidence reuse",
+        "sha256": "b9e6a8d7f0c489836ca4c1c776eb5d84ddc4a430007221fae30c50b583d6f227",
+        "source": "FOUNDATIONS"
+      }
+    ],
+    "W29": [
+      {
+        "heading": "Closed result and reuse",
+        "sha256": "07848a127af5f4bc4eeec662d56f3b45d80b3b0595dc2171d392fa2197ee185c",
+        "source": "ACTIVATION"
+      }
+    ],
+    "W30": [
+      {
+        "heading": "Staleness of derived surfaces",
+        "sha256": "11b7d23286d633ac0d56a0c50a0c2153dd91fa35663bb360a64426011c4ec16c",
+        "source": "ACTIVATION"
+      },
+      {
+        "heading": "One constitutional surface and version boundary",
+        "sha256": "4889028c3158d009962692c7e3d1a97c5322db752ad91bbafd0a963bfa79a226",
+        "source": "PRODUCT_DEFINITION"
+      }
+    ],
+    "W31": [
+      {
+        "heading": "Revision actions",
+        "sha256": "6168e44c0a96683bcd3244bdf0265893f0d08ad0422880a6e9ec27f62085fd00",
+        "source": "REFERENCE_FRAME"
+      }
+    ],
+    "W32": [
+      {
+        "heading": "Drift locks",
+        "sha256": "dab6d2da4afcb0e5d38a6bef1302541ca51774008ea6348fe8a1ba2519df1192",
+        "source": "EXECUTIVE_BASELINE"
+      },
+      {
+        "heading": "Product-chain basis",
+        "sha256": "ed0c9c8fd186a67bdbe1172cefb6ebab794f1c8f2b555be6ac9fe36d9bb5f99d",
+        "source": "EXECUTIVE_BASELINE"
+      }
+    ],
+    "W33": [
+      {
+        "heading": "Construction relation",
+        "sha256": "cd8dd8434b2b909b49db5b44051179d610193ddad860b86b4bbf0d11440f5b02",
+        "source": "ACTIVATION"
+      },
+      {
+        "heading": "Totality and refinement",
+        "sha256": "c52bc59ce8e0bca7542375970588293d5556f852054ee95f8ef78ddea855b7c7",
+        "source": "ACTIVATION"
+      },
+      {
+        "heading": "Verification and stopping",
+        "sha256": "cef749cdf1bec0b6ec807bf17da3c8413a4e61cf4243df020788471b1328a2b0",
+        "source": "SDLC_DEFAULTS"
+      }
+    ],
+    "W34": [
+      {
+        "heading": "The activation packet",
+        "sha256": "7cc12128cafc5503ad03947c5a8926ba525f3b2bea13eea976cec06dbfb0d550",
+        "source": "REFERENCE_FRAME"
+      },
+      {
+        "heading": "Collective reference-frame basis",
+        "sha256": "b6c988d5544b3d151469ba91c03dbace6f4828aadb528933e58bd9f61a73eba7",
+        "source": "PRODUCT_DEFINITION"
+      },
+      {
+        "heading": "Selection and binding",
+        "sha256": "9e5ed2222ae9357e74ed8d6460dfd298f88bfdb52e30ca212d26063811d31360",
+        "source": "SDLC_DEFAULTS"
+      }
+    ],
+    "W35": [
+      {
+        "heading": "Successor baseline conservation (STDO-UP-015)",
+        "sha256": "5b2d95de89b389e9ab1849036158b74e50b28c5984762d038d227e3e0a10e0ed",
+        "source": "RELEASE"
+      }
+    ],
+    "W36": [
+      {
+        "heading": "Ticket records",
+        "sha256": "c94e4dbdbc4696bf4afb1ce33b7acacdc5f97f6a69faf9c0d2e88669e3206f85",
+        "source": "TICKETS"
+      },
+      {
+        "heading": "Bindings and projections",
+        "sha256": "d7161d66bfe7bed537d60f8230d81bbb734be7134186b2d501b3d86e3f8f93d1",
+        "source": "TICKETS"
+      },
+      {
+        "heading": "Carrier selection",
+        "sha256": "c1c91a34c52797854c8687994d844b9eb295d1075e13023725d5045ee198c324",
+        "source": "TICKETS"
+      },
+      {
+        "heading": "One-truth state projection and drift refusal (UP-009)",
+        "sha256": "5e954d80c4a6f043de30e18825aea9de2d4a8b2f460ba6e385a85d37f4e73717",
+        "source": "TICKETS"
+      }
+    ],
+    "W37": [
+      {
+        "heading": "Context construction under an envelope",
+        "sha256": "478ddd2a12275b1bf353f8aabadeeb4fbe1e017f2a352aee727076085197839a",
+        "source": "ACTIVATION"
+      }
+    ],
+    "W38": [
+      {
+        "heading": "Context construction under an envelope",
+        "sha256": "478ddd2a12275b1bf353f8aabadeeb4fbe1e017f2a352aee727076085197839a",
+        "source": "ACTIVATION"
+      },
+      {
+        "heading": "Resource limits",
+        "sha256": "01720214433175820228bfcd267dc5ecc7100e9efb74fcefd000b7bff1532472",
+        "source": "ACTIVATION"
+      }
+    ],
+    "W39": [
+      {
+        "heading": "Admission",
+        "sha256": "c3063ac0bd3bd372475c10e1d26f930bba8059da3c27f4430527037e23777dac",
+        "source": "ACTIVATION"
+      },
+      {
+        "heading": "Construction availability",
+        "sha256": "a59d753d7f0750451029e7f140138fb7f4faaa70908da4622f314a85a5561e0d",
+        "source": "ACTIVATION"
+      },
+      {
+        "heading": "The workspace and an actor's account",
+        "sha256": "bb0fbb24c1902ef44f0df7e193a9601f37654aef697fed555d422877b1c0c8b3",
+        "source": "ACTIVATION"
+      },
+      {
+        "heading": "Transition evidence",
+        "sha256": "096f19476a2364612d4c6488fc3730cba29b5bbf7c38db2be94aa2ea5f4ab4b2",
+        "source": "ACTIVATION"
+      },
+      {
+        "heading": "Carrier selection",
+        "sha256": "c1c91a34c52797854c8687994d844b9eb295d1075e13023725d5045ee198c324",
+        "source": "TICKETS"
+      },
+      {
+        "heading": "Recorded judgment and owner-ruling continuity",
+        "sha256": "33ff1f2094c23a50b34a2eb0193060ecdfd6f88d52a8cd399d56ebd481808171",
+        "source": "TICKETS"
+      }
+    ],
+    "W40": [
+      {
+        "heading": "Work state and restart",
+        "sha256": "5085da258dcf51400cfd9cc8cc6ef24b8606cf6c76c1c9c9628071f3e18c999d",
+        "source": "ACTIVATION"
+      },
+      {
+        "heading": "Effects",
+        "sha256": "98db1e3e5c86fad312aa94306e69e0796932c0454610c4f3a1eaa9fb09e4c02d",
+        "source": "ACTIVATION"
+      },
+      {
+        "heading": "Closed result and reuse",
+        "sha256": "07848a127af5f4bc4eeec662d56f3b45d80b3b0595dc2171d392fa2197ee185c",
+        "source": "ACTIVATION"
+      },
+      {
+        "heading": "Carrier selection",
+        "sha256": "c1c91a34c52797854c8687994d844b9eb295d1075e13023725d5045ee198c324",
+        "source": "TICKETS"
+      }
+    ]
+  },
+  "standing": "Generated: the ground text digests at each rule's last review. Written only by an accepted re-entry."
+}
