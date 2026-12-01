@@ -78,7 +78,7 @@ Context declared by
 | Indexed term | Bounded-context identity | Owning concept clause | Relation clause |
 |---|---|---|---|
 | `STDO` | `urn:stdo:bounded-context:method-identity` | [`SPEC_METHOD.md#method-identity`](SPEC_METHOD.md#method-identity) | none |
-| `O` pillar symbol | `urn:stdo:bounded-context:method-identity` | [`SPEC_METHOD.md#method-identity`](SPEC_METHOD.md#method-identity) | [`ODD.md#1-position`](ODD.md#position) |
+| `O` pillar symbol | `urn:stdo:bounded-context:method-identity` | [`SPEC_METHOD.md#method-identity`](SPEC_METHOD.md#method-identity) | [`ODD.md#position`](ODD.md#position) |
 
 ## Axiomatic calculus
 
@@ -87,21 +87,21 @@ Context declared by
 
 | Indexed term | Bounded-context identity | Owning concept clause | Relation clause |
 |---|---|---|---|
-| `a_c`; `Axiomatic Calculus`; `STDO Axiomatic Calculus for Governed Symbolic Systems` | `urn:stdo:bounded-context:axiomatic-calculus` | [`AXIOMATIC_CALCULUS.md#1-position`](AXIOMATIC_CALCULUS.md#position) | none |
-| `a_c Signature` | `urn:stdo:bounded-context:axiomatic-calculus` | [`AXIOMATIC_CALCULUS.md#2-signature`](AXIOMATIC_CALCULUS.md#signature) | none |
-| `a_c Model` | `urn:stdo:bounded-context:axiomatic-calculus` | [`AXIOMATIC_CALCULUS.md#2-signature`](AXIOMATIC_CALCULUS.md#signature) | [`AXIOMATIC_CALCULUS.md#6-interpretation-and-models`](AXIOMATIC_CALCULUS.md#interpretation-and-models) |
+| `a_c`; `Axiomatic Calculus`; `STDO Axiomatic Calculus for Governed Symbolic Systems` | `urn:stdo:bounded-context:axiomatic-calculus` | [`AXIOMATIC_CALCULUS.md#position`](AXIOMATIC_CALCULUS.md#position) | none |
+| `a_c Signature` | `urn:stdo:bounded-context:axiomatic-calculus` | [`AXIOMATIC_CALCULUS.md#signature`](AXIOMATIC_CALCULUS.md#signature) | none |
+| `a_c Model` | `urn:stdo:bounded-context:axiomatic-calculus` | [`AXIOMATIC_CALCULUS.md#signature`](AXIOMATIC_CALCULUS.md#signature) | [`AXIOMATIC_CALCULUS.md#interpretation-and-models`](AXIOMATIC_CALCULUS.md#interpretation-and-models) |
 | `Semantic Object` | `urn:stdo:bounded-context:axiomatic-calculus` | [`AXIOMATIC_CALCULUS.md#semantic-object`](AXIOMATIC_CALCULUS.md#semantic-object) | none |
 | `Typed Relation` | `urn:stdo:bounded-context:axiomatic-calculus` | [`AXIOMATIC_CALCULUS.md#typed-relation`](AXIOMATIC_CALCULUS.md#typed-relation) | none |
 | `Constraint` | `urn:stdo:bounded-context:axiomatic-calculus` | [`AXIOMATIC_CALCULUS.md#constraint`](AXIOMATIC_CALCULUS.md#constraint) | none |
 | `Latitude` | `urn:stdo:bounded-context:axiomatic-calculus` | [`AXIOMATIC_CALCULUS.md#latitude`](AXIOMATIC_CALCULUS.md#latitude) | none |
 | `Residual` | `urn:stdo:bounded-context:axiomatic-calculus` | [`AXIOMATIC_CALCULUS.md#residual`](AXIOMATIC_CALCULUS.md#residual) | none |
 | `Judgment` | `urn:stdo:bounded-context:axiomatic-calculus` | [`AXIOMATIC_CALCULUS.md#ac-014-judgment-separation`](AXIOMATIC_CALCULUS.md#ac-014-judgment-separation) | none |
-| `Functor Kind`; `F_D`; `F_P`; `F_H` | `urn:stdo:bounded-context:axiomatic-calculus` | [`AXIOMATIC_CALCULUS.md#5-traversals-and-functor-kinds`](AXIOMATIC_CALCULUS.md#traversals-and-functor-kinds) | none |
+| `Functor Kind`; `F_D`; `F_P`; `F_H` | `urn:stdo:bounded-context:axiomatic-calculus` | [`AXIOMATIC_CALCULUS.md#traversals-and-functor-kinds`](AXIOMATIC_CALCULUS.md#traversals-and-functor-kinds) | none |
 | `Material Closure` | `urn:stdo:bounded-context:axiomatic-calculus` | [`AXIOMATIC_CALCULUS.md#ac-010-material-closure`](AXIOMATIC_CALCULUS.md#ac-010-material-closure) | none |
 | `Projection` | `urn:stdo:bounded-context:axiomatic-calculus` | [`AXIOMATIC_CALCULUS.md#ac-011-projection`](AXIOMATIC_CALCULUS.md#ac-011-projection) | none |
-| `Interpretation` | `urn:stdo:bounded-context:axiomatic-calculus` | [`AXIOMATIC_CALCULUS.md#6-interpretation-and-models`](AXIOMATIC_CALCULUS.md#interpretation-and-models) | none |
-| `Axiomatic Calculus Basis` | `urn:stdo:bounded-context:axiomatic-calculus` | [`AXIOMATIC_CALCULUS.md#8-calculus-identity`](AXIOMATIC_CALCULUS.md#calculus-identity) | none |
-| operation outcome: declared result; `hold`; `gap`; `refusal(constraint)`; `refusal(basis)` | `urn:stdo:bounded-context:axiomatic-calculus` | [`AXIOMATIC_CALCULUS.md#ac-007-constraint-and-refusal`](AXIOMATIC_CALCULUS.md#ac-007-constraint-and-refusal) | [`AXIOMATIC_CALCULUS.md#5-traversals-and-functor-kinds`](AXIOMATIC_CALCULUS.md#traversals-and-functor-kinds); [`FOUNDATIONS.md#results`](FOUNDATIONS.md#results) |
+| `Interpretation` | `urn:stdo:bounded-context:axiomatic-calculus` | [`AXIOMATIC_CALCULUS.md#interpretation-and-models`](AXIOMATIC_CALCULUS.md#interpretation-and-models) | none |
+| `Axiomatic Calculus Basis` | `urn:stdo:bounded-context:axiomatic-calculus` | [`AXIOMATIC_CALCULUS.md#calculus-identity`](AXIOMATIC_CALCULUS.md#calculus-identity) | none |
+| operation outcome: declared result; `hold`; `gap`; `refusal(constraint)`; `refusal(basis)` | `urn:stdo:bounded-context:axiomatic-calculus` | [`AXIOMATIC_CALCULUS.md#ac-007-constraint-and-refusal`](AXIOMATIC_CALCULUS.md#ac-007-constraint-and-refusal) | [`AXIOMATIC_CALCULUS.md#traversals-and-functor-kinds`](AXIOMATIC_CALCULUS.md#traversals-and-functor-kinds); [`FOUNDATIONS.md#results`](FOUNDATIONS.md#results) |
 
 ## Semantic resolution
 
@@ -111,14 +111,14 @@ Context declared by
 
 | Indexed term | Bounded-context identity | Owning concept clause | Relation clause |
 |---|---|---|---|
-| `Term` | `urn:stdo:bounded-context:semantic-resolution` | [`PRODUCT_DEFINITION.md#5-bounded-context-semantic-resolution`](PRODUCT_DEFINITION.md#bounded-context-semantic-resolution) | none |
-| `Concept Reference` | `urn:stdo:bounded-context:semantic-resolution` | [`PRODUCT_DEFINITION.md#5-bounded-context-semantic-resolution`](PRODUCT_DEFINITION.md#bounded-context-semantic-resolution) | none |
-| `Bounded Context` | `urn:stdo:bounded-context:semantic-resolution` | [`PRODUCT_DEFINITION.md#5-bounded-context-semantic-resolution`](PRODUCT_DEFINITION.md#bounded-context-semantic-resolution) | none |
-| `Semantic Address` | `urn:stdo:bounded-context:semantic-resolution` | [`PRODUCT_DEFINITION.md#5-bounded-context-semantic-resolution`](PRODUCT_DEFINITION.md#bounded-context-semantic-resolution) | none |
-| `Semantic Import` | `urn:stdo:bounded-context:semantic-resolution` | [`FOUNDATIONS.md#imports-between-members`](FOUNDATIONS.md#imports-between-members) | [`PRODUCT_DEFINITION.md#5-bounded-context-semantic-resolution`](PRODUCT_DEFINITION.md#bounded-context-semantic-resolution), which applies the import between bounded contexts |
-| `Semantic Translation` | `urn:stdo:bounded-context:semantic-resolution` | [`PRODUCT_DEFINITION.md#5-bounded-context-semantic-resolution`](PRODUCT_DEFINITION.md#bounded-context-semantic-resolution) | none |
-| `Semantic Equivalence` | `urn:stdo:bounded-context:semantic-resolution` | [`PRODUCT_DEFINITION.md#5-bounded-context-semantic-resolution`](PRODUCT_DEFINITION.md#bounded-context-semantic-resolution) | none |
-| `Semantic Disambiguation` | `urn:stdo:bounded-context:semantic-resolution` | [`PRODUCT_DEFINITION.md#5-bounded-context-semantic-resolution`](PRODUCT_DEFINITION.md#bounded-context-semantic-resolution) | none |
+| `Term` | `urn:stdo:bounded-context:semantic-resolution` | [`PRODUCT_DEFINITION.md#bounded-context-semantic-resolution`](PRODUCT_DEFINITION.md#bounded-context-semantic-resolution) | none |
+| `Concept Reference` | `urn:stdo:bounded-context:semantic-resolution` | [`PRODUCT_DEFINITION.md#bounded-context-semantic-resolution`](PRODUCT_DEFINITION.md#bounded-context-semantic-resolution) | none |
+| `Bounded Context` | `urn:stdo:bounded-context:semantic-resolution` | [`PRODUCT_DEFINITION.md#bounded-context-semantic-resolution`](PRODUCT_DEFINITION.md#bounded-context-semantic-resolution) | none |
+| `Semantic Address` | `urn:stdo:bounded-context:semantic-resolution` | [`PRODUCT_DEFINITION.md#bounded-context-semantic-resolution`](PRODUCT_DEFINITION.md#bounded-context-semantic-resolution) | none |
+| `Semantic Import` | `urn:stdo:bounded-context:semantic-resolution` | [`FOUNDATIONS.md#imports-between-members`](FOUNDATIONS.md#imports-between-members) | [`PRODUCT_DEFINITION.md#bounded-context-semantic-resolution`](PRODUCT_DEFINITION.md#bounded-context-semantic-resolution), which applies the import between bounded contexts |
+| `Semantic Translation` | `urn:stdo:bounded-context:semantic-resolution` | [`PRODUCT_DEFINITION.md#bounded-context-semantic-resolution`](PRODUCT_DEFINITION.md#bounded-context-semantic-resolution) | none |
+| `Semantic Equivalence` | `urn:stdo:bounded-context:semantic-resolution` | [`PRODUCT_DEFINITION.md#bounded-context-semantic-resolution`](PRODUCT_DEFINITION.md#bounded-context-semantic-resolution) | none |
+| `Semantic Disambiguation` | `urn:stdo:bounded-context:semantic-resolution` | [`PRODUCT_DEFINITION.md#bounded-context-semantic-resolution`](PRODUCT_DEFINITION.md#bounded-context-semantic-resolution) | none |
 
 ## Product-definition routing
 
@@ -128,20 +128,20 @@ Context declared by
 
 | Indexed term | Bounded-context identity | Owning concept clause | Relation clause |
 |---|---|---|---|
-| `STDO Product Definition Overlay` | `urn:stdo:bounded-context:product-definition-routing` | [`PRODUCT_DEFINITION.md#1-overlay-and-layout-independence`](PRODUCT_DEFINITION.md#overlay-and-layout-independence) | none |
+| `STDO Product Definition Overlay` | `urn:stdo:bounded-context:product-definition-routing` | [`PRODUCT_DEFINITION.md#overlay-and-layout-independence`](PRODUCT_DEFINITION.md#overlay-and-layout-independence) | none |
 | `Product composition` | `urn:stdo:bounded-context:product-definition-routing` | [`PRODUCT_DEFINITION.md#product-composition-contract`](PRODUCT_DEFINITION.md#product-composition-contract) | none |
 | `Leaf Product`, `Composite Product` | `urn:stdo:bounded-context:product-definition-routing` | [`PRODUCT_DEFINITION.md#pc-01--recursive-product-boundaries`](PRODUCT_DEFINITION.md#pc-01--recursive-product-boundaries) | none |
 | `Standalone Product entry` | `urn:stdo:bounded-context:product-definition-routing` | [`PRODUCT_DEFINITION.md#pc-02--independent-entry-and-the-integrated-outcome`](PRODUCT_DEFINITION.md#pc-02--independent-entry-and-the-integrated-outcome) | none |
-| `Definition Root` | `urn:stdo:bounded-context:product-definition-routing` | [`PRODUCT_DEFINITION.md#1-overlay-and-layout-independence`](PRODUCT_DEFINITION.md#overlay-and-layout-independence) | none |
-| `Definition Label` | `urn:stdo:bounded-context:product-definition-routing` | [`PRODUCT_DEFINITION.md#1-overlay-and-layout-independence`](PRODUCT_DEFINITION.md#overlay-and-layout-independence) | none |
-| `Product-Definition Identity` | `urn:stdo:bounded-context:product-definition-routing` | [`PRODUCT_DEFINITION.md#1-overlay-and-layout-independence`](PRODUCT_DEFINITION.md#overlay-and-layout-independence) | none |
-| `Constitutional Set` | `urn:stdo:bounded-context:product-definition-routing` | [`PRODUCT_DEFINITION.md#3-constitutional-set-sufficiency`](PRODUCT_DEFINITION.md#constitutional-set-sufficiency) | none |
-| `Project Reference-Frame Basis` | `urn:stdo:bounded-context:product-definition-routing` | [`PRODUCT_DEFINITION.md#7-collective-reference-frame-basis`](PRODUCT_DEFINITION.md#collective-reference-frame-basis) | [`REFERENCE_FRAME.md#4-frame-set-declaration`](REFERENCE_FRAME.md#frame-set-declaration) |
-| `Agent Frame Activation` | `urn:stdo:bounded-context:product-definition-routing` | [`PRODUCT_DEFINITION.md#7-collective-reference-frame-basis`](PRODUCT_DEFINITION.md#collective-reference-frame-basis) | [`REFERENCE_FRAME.md#11-the-activation-packet`](REFERENCE_FRAME.md#the-activation-packet) |
-| `Installed Release Basis` | `urn:stdo:bounded-context:product-definition-routing` | [`PRODUCT_DEFINITION.md#4-shared-installed-release-basis-and-toolchain-manager`](PRODUCT_DEFINITION.md#shared-installed-release-basis-and-toolchain-manager) | none |
-| `Adoption Plan` | `urn:stdo:bounded-context:product-definition-routing` | [`PRODUCT_DEFINITION.md#4-shared-installed-release-basis-and-toolchain-manager`](PRODUCT_DEFINITION.md#shared-installed-release-basis-and-toolchain-manager) | [`RELEASE.md#4-selector-and-consumer-adoption`](RELEASE.md#selector-and-consumer-adoption) |
-| `Fleet Adoption Plan` | `urn:stdo:bounded-context:product-definition-routing` | [`PRODUCT_DEFINITION.md#4-shared-installed-release-basis-and-toolchain-manager`](PRODUCT_DEFINITION.md#shared-installed-release-basis-and-toolchain-manager) | none |
-| `STDO Toolchain Manager` | `urn:stdo:bounded-context:product-definition-routing` | [`PRODUCT_DEFINITION.md#4-shared-installed-release-basis-and-toolchain-manager`](PRODUCT_DEFINITION.md#shared-installed-release-basis-and-toolchain-manager) | none |
+| `Definition Root` | `urn:stdo:bounded-context:product-definition-routing` | [`PRODUCT_DEFINITION.md#overlay-and-layout-independence`](PRODUCT_DEFINITION.md#overlay-and-layout-independence) | none |
+| `Definition Label` | `urn:stdo:bounded-context:product-definition-routing` | [`PRODUCT_DEFINITION.md#overlay-and-layout-independence`](PRODUCT_DEFINITION.md#overlay-and-layout-independence) | none |
+| `Product-Definition Identity` | `urn:stdo:bounded-context:product-definition-routing` | [`PRODUCT_DEFINITION.md#overlay-and-layout-independence`](PRODUCT_DEFINITION.md#overlay-and-layout-independence) | none |
+| `Constitutional Set` | `urn:stdo:bounded-context:product-definition-routing` | [`PRODUCT_DEFINITION.md#constitutional-set-sufficiency`](PRODUCT_DEFINITION.md#constitutional-set-sufficiency) | none |
+| `Project Reference-Frame Basis` | `urn:stdo:bounded-context:product-definition-routing` | [`PRODUCT_DEFINITION.md#collective-reference-frame-basis`](PRODUCT_DEFINITION.md#collective-reference-frame-basis) | [`REFERENCE_FRAME.md#frame-set-declaration`](REFERENCE_FRAME.md#frame-set-declaration) |
+| `Agent Frame Activation` | `urn:stdo:bounded-context:product-definition-routing` | [`PRODUCT_DEFINITION.md#collective-reference-frame-basis`](PRODUCT_DEFINITION.md#collective-reference-frame-basis) | [`REFERENCE_FRAME.md#the-activation-packet`](REFERENCE_FRAME.md#the-activation-packet) |
+| `Installed Release Basis` | `urn:stdo:bounded-context:product-definition-routing` | [`PRODUCT_DEFINITION.md#shared-installed-release-basis-and-toolchain-manager`](PRODUCT_DEFINITION.md#shared-installed-release-basis-and-toolchain-manager) | none |
+| `Adoption Plan` | `urn:stdo:bounded-context:product-definition-routing` | [`PRODUCT_DEFINITION.md#shared-installed-release-basis-and-toolchain-manager`](PRODUCT_DEFINITION.md#shared-installed-release-basis-and-toolchain-manager) | [`RELEASE.md#selector-and-consumer-adoption`](RELEASE.md#selector-and-consumer-adoption) |
+| `Fleet Adoption Plan` | `urn:stdo:bounded-context:product-definition-routing` | [`PRODUCT_DEFINITION.md#shared-installed-release-basis-and-toolchain-manager`](PRODUCT_DEFINITION.md#shared-installed-release-basis-and-toolchain-manager) | none |
+| `STDO Toolchain Manager` | `urn:stdo:bounded-context:product-definition-routing` | [`PRODUCT_DEFINITION.md#shared-installed-release-basis-and-toolchain-manager`](PRODUCT_DEFINITION.md#shared-installed-release-basis-and-toolchain-manager) | none |
 
 ## Release publication
 
@@ -150,13 +150,13 @@ Context declared by
 
 | Indexed term | Bounded-context identity | Owning concept clause | Relation clause |
 |---|---|---|---|
-| `Project Release Namespace` | `urn:stdo:bounded-context:release-publication` | [`RELEASE.md#2-release-identities`](RELEASE.md#release-identities) | none |
-| `Project Subtree` | `urn:stdo:bounded-context:release-publication` | [`RELEASE.md#2-release-identities`](RELEASE.md#release-identities) | [`RELEASE.md#project-subtree-release-identity`](RELEASE.md#project-subtree-release-identity) |
-| `Candidate Source` | `urn:stdo:bounded-context:release-publication` | [`RELEASE.md#2-release-identities`](RELEASE.md#release-identities) | [`FOUNDATIONS.md#product-lineage-objects`](FOUNDATIONS.md#product-lineage-objects) |
-| `RC Branch` | `urn:stdo:bounded-context:release-publication` | [`RELEASE.md#2-release-identities`](RELEASE.md#release-identities) | none |
-| `Immutable RC Cut` | `urn:stdo:bounded-context:release-publication` | [`RELEASE.md#2-release-identities`](RELEASE.md#release-identities) | [`FOUNDATIONS.md#product-lineage-objects`](FOUNDATIONS.md#product-lineage-objects) |
-| `Version-Line Selector` | `urn:stdo:bounded-context:release-publication` | [`RELEASE.md#2-release-identities`](RELEASE.md#release-identities) | [`FOUNDATIONS.md#product-lineage-objects`](FOUNDATIONS.md#product-lineage-objects) |
-| `Release Branch` | `urn:stdo:bounded-context:release-publication` | [`RELEASE.md#2-release-identities`](RELEASE.md#release-identities) | none |
+| `Project Release Namespace` | `urn:stdo:bounded-context:release-publication` | [`RELEASE.md#release-identities`](RELEASE.md#release-identities) | none |
+| `Project Subtree` | `urn:stdo:bounded-context:release-publication` | [`RELEASE.md#release-identities`](RELEASE.md#release-identities) | [`RELEASE.md#project-subtree-release-identity`](RELEASE.md#project-subtree-release-identity) |
+| `Candidate Source` | `urn:stdo:bounded-context:release-publication` | [`RELEASE.md#release-identities`](RELEASE.md#release-identities) | [`FOUNDATIONS.md#product-lineage-objects`](FOUNDATIONS.md#product-lineage-objects) |
+| `RC Branch` | `urn:stdo:bounded-context:release-publication` | [`RELEASE.md#release-identities`](RELEASE.md#release-identities) | none |
+| `Immutable RC Cut` | `urn:stdo:bounded-context:release-publication` | [`RELEASE.md#release-identities`](RELEASE.md#release-identities) | [`FOUNDATIONS.md#product-lineage-objects`](FOUNDATIONS.md#product-lineage-objects) |
+| `Version-Line Selector` | `urn:stdo:bounded-context:release-publication` | [`RELEASE.md#release-identities`](RELEASE.md#release-identities) | [`FOUNDATIONS.md#product-lineage-objects`](FOUNDATIONS.md#product-lineage-objects) |
+| `Release Branch` | `urn:stdo:bounded-context:release-publication` | [`RELEASE.md#release-identities`](RELEASE.md#release-identities) | none |
 
 ## Reference-frame evaluation
 
@@ -167,27 +167,27 @@ Context declared by
 holds in the context the frame objects, ontology objects, authority kinds,
 disjointness and frame tuple of [FOUNDATIONS, Ontology](FOUNDATIONS.md#ontology), the core results and their
 conjunction of [FOUNDATIONS, Algebra](FOUNDATIONS.md#algebra), the step with its result refinements and
-the closed result of ACTIVATION §1 to §3 and §7, and the qualification of
+the closed result of [ACTIVATION, The step](ACTIVATION.md#the-step), [ACTIVATION, Context construction under an envelope](ACTIVATION.md#context-construction-under-an-envelope), [ACTIVATION, Step results and disposition](ACTIVATION.md#step-results-and-disposition) and [ACTIVATION, Closed result and reuse](ACTIVATION.md#closed-result-and-reuse), and the qualification of
 [EVALUATION, Qualification of frames and of the method](EVALUATION.md#qualification-of-frames-and-of-the-method), each kept by its owner. A row for an imported concept cites
 its owning section as owning concept clause and the import declaration as
 relation clause ([Locator law](#locator-law); P1, P6).
 
 | Indexed term | Bounded-context identity | Owning concept clause | Relation clause |
 |---|---|---|---|
-| `Reference Frame`; `Frame` | `urn:stdo:bounded-context:reference-frame-evaluation` | [`FOUNDATIONS.md#frame-objects`](FOUNDATIONS.md#frame-objects) | [`REFERENCE_FRAME.md#imports-into-this-context`](REFERENCE_FRAME.md#imports-into-this-context); [`REFERENCE_FRAME.md#1-the-frame-as-the-engagement-unit`](REFERENCE_FRAME.md#the-frame-as-the-engagement-unit) |
+| `Reference Frame`; `Frame` | `urn:stdo:bounded-context:reference-frame-evaluation` | [`FOUNDATIONS.md#frame-objects`](FOUNDATIONS.md#frame-objects) | [`REFERENCE_FRAME.md#imports-into-this-context`](REFERENCE_FRAME.md#imports-into-this-context); [`REFERENCE_FRAME.md#the-frame-as-the-engagement-unit`](REFERENCE_FRAME.md#the-frame-as-the-engagement-unit) |
 | `Frame Tuple` | `urn:stdo:bounded-context:reference-frame-evaluation` | [`FOUNDATIONS.md#the-frame-tuple`](FOUNDATIONS.md#the-frame-tuple) | [`REFERENCE_FRAME.md#imports-into-this-context`](REFERENCE_FRAME.md#imports-into-this-context); [`REFERENCE_FRAME.md#minimal-frame-declaration`](REFERENCE_FRAME.md#minimal-frame-declaration) |
 | `Frame Declaration` | `urn:stdo:bounded-context:reference-frame-evaluation` | [`REFERENCE_FRAME.md#minimal-frame-declaration`](REFERENCE_FRAME.md#minimal-frame-declaration) | none |
-| `Frame-Set Declaration` | `urn:stdo:bounded-context:reference-frame-evaluation` | [`REFERENCE_FRAME.md#4-frame-set-declaration`](REFERENCE_FRAME.md#frame-set-declaration) | [`PRODUCT_DEFINITION.md#7-collective-reference-frame-basis`](PRODUCT_DEFINITION.md#collective-reference-frame-basis) |
-| `Activated Frame` | `urn:stdo:bounded-context:reference-frame-evaluation` | [`FOUNDATIONS.md#frame-objects`](FOUNDATIONS.md#frame-objects) | [`REFERENCE_FRAME.md#imports-into-this-context`](REFERENCE_FRAME.md#imports-into-this-context); [`REFERENCE_FRAME.md#11-the-activation-packet`](REFERENCE_FRAME.md#the-activation-packet) |
-| `Activation Packet` | `urn:stdo:bounded-context:reference-frame-evaluation` | [`REFERENCE_FRAME.md#11-the-activation-packet`](REFERENCE_FRAME.md#the-activation-packet) | [`ACTIVATION.md#1-the-step`](ACTIVATION.md#the-step) |
+| `Frame-Set Declaration` | `urn:stdo:bounded-context:reference-frame-evaluation` | [`REFERENCE_FRAME.md#frame-set-declaration`](REFERENCE_FRAME.md#frame-set-declaration) | [`PRODUCT_DEFINITION.md#collective-reference-frame-basis`](PRODUCT_DEFINITION.md#collective-reference-frame-basis) |
+| `Activated Frame` | `urn:stdo:bounded-context:reference-frame-evaluation` | [`FOUNDATIONS.md#frame-objects`](FOUNDATIONS.md#frame-objects) | [`REFERENCE_FRAME.md#imports-into-this-context`](REFERENCE_FRAME.md#imports-into-this-context); [`REFERENCE_FRAME.md#the-activation-packet`](REFERENCE_FRAME.md#the-activation-packet) |
+| `Activation Packet` | `urn:stdo:bounded-context:reference-frame-evaluation` | [`REFERENCE_FRAME.md#the-activation-packet`](REFERENCE_FRAME.md#the-activation-packet) | [`ACTIVATION.md#the-step`](ACTIVATION.md#the-step) |
 | `Evaluation` | `urn:stdo:bounded-context:reference-frame-evaluation` | [`FOUNDATIONS.md#frame-objects`](FOUNDATIONS.md#frame-objects) | [`REFERENCE_FRAME.md#imports-into-this-context`](REFERENCE_FRAME.md#imports-into-this-context) |
 | `Evaluation Family`; `Workspace`; `Material-Relation Manifold`; `Coordinate`; `Topology`; `Capability Envelope`; `Frame Set`; `Active Frame Configuration`; `Lens`; `Role`, `Persona`, `Abstraction`, `Component` | `urn:stdo:bounded-context:reference-frame-evaluation` | [`FOUNDATIONS.md#frame-objects`](FOUNDATIONS.md#frame-objects) | [`REFERENCE_FRAME.md#imports-into-this-context`](REFERENCE_FRAME.md#imports-into-this-context) |
-| `Actor Identity` | `urn:stdo:bounded-context:reference-frame-evaluation` | [`FOUNDATIONS.md#authority-kinds`](FOUNDATIONS.md#authority-kinds) | [`REFERENCE_FRAME.md#imports-into-this-context`](REFERENCE_FRAME.md#imports-into-this-context); [`SPEC_METHOD.md#11-build-tenant-binding`](SPEC_METHOD.md#build-tenant-binding) |
+| `Actor Identity` | `urn:stdo:bounded-context:reference-frame-evaluation` | [`FOUNDATIONS.md#authority-kinds`](FOUNDATIONS.md#authority-kinds) | [`REFERENCE_FRAME.md#imports-into-this-context`](REFERENCE_FRAME.md#imports-into-this-context); [`SPEC_METHOD.md#build-tenant-binding`](SPEC_METHOD.md#build-tenant-binding) |
 | `Engagement Atom`; `Semantic Atom` | `urn:stdo:bounded-context:reference-frame-evaluation` | [`REFERENCE_FRAME.md#engagement-atom-and-semantic-atom`](REFERENCE_FRAME.md#engagement-atom-and-semantic-atom) | none |
 | `Communication` | `urn:stdo:bounded-context:reference-frame-evaluation` | [`REFERENCE_FRAME.md#rf-009-no-assumed-hierarchy`](REFERENCE_FRAME.md#rf-009-no-assumed-hierarchy) | [`ACTIVATION.md#configuration`](ACTIVATION.md#configuration) |
-| `activate` outcome: `activated_frame`; `activation_refusal(capability)`; `activation_refusal(authority)`; `activation_refusal(basis)` | `urn:stdo:bounded-context:reference-frame-evaluation` | [`REFERENCE_FRAME.md#5-method-functions`](REFERENCE_FRAME.md#method-functions) | [`FOUNDATIONS.md#results`](FOUNDATIONS.md#results) |
-| `conjoin` outcome: `decision(holds)`; `decision(fails)`; `conflict`; `indeterminate` | `urn:stdo:bounded-context:reference-frame-evaluation` | [`REFERENCE_FRAME.md#5-method-functions`](REFERENCE_FRAME.md#method-functions) | [`FOUNDATIONS.md#conjunction-of-results`](FOUNDATIONS.md#conjunction-of-results) |
-| `translate` outcome: `translated_value`; `declared_loss`; `refusal(condition)`; `refusal(authority)`; `refusal(basis)` | `urn:stdo:bounded-context:reference-frame-evaluation` | [`REFERENCE_FRAME.md#5-method-functions`](REFERENCE_FRAME.md#method-functions) | [`REFERENCE_FRAME.md#evidence-or-coordinate-translation`](REFERENCE_FRAME.md#evidence-or-coordinate-translation) |
+| `activate` outcome: `activated_frame`; `activation_refusal(capability)`; `activation_refusal(authority)`; `activation_refusal(basis)` | `urn:stdo:bounded-context:reference-frame-evaluation` | [`REFERENCE_FRAME.md#method-functions`](REFERENCE_FRAME.md#method-functions) | [`FOUNDATIONS.md#results`](FOUNDATIONS.md#results) |
+| `conjoin` outcome: `decision(holds)`; `decision(fails)`; `conflict`; `indeterminate` | `urn:stdo:bounded-context:reference-frame-evaluation` | [`REFERENCE_FRAME.md#method-functions`](REFERENCE_FRAME.md#method-functions) | [`FOUNDATIONS.md#conjunction-of-results`](FOUNDATIONS.md#conjunction-of-results) |
+| `translate` outcome: `translated_value`; `declared_loss`; `refusal(condition)`; `refusal(authority)`; `refusal(basis)` | `urn:stdo:bounded-context:reference-frame-evaluation` | [`REFERENCE_FRAME.md#method-functions`](REFERENCE_FRAME.md#method-functions) | [`REFERENCE_FRAME.md#evidence-or-coordinate-translation`](REFERENCE_FRAME.md#evidence-or-coordinate-translation) |
 | `Coverage Ledger` | `urn:stdo:bounded-context:reference-frame-evaluation` | [`REFERENCE_FRAME.md#coverage-ledger`](REFERENCE_FRAME.md#coverage-ledger) | none |
 | coverage status: `covered`; `separately_covered`; `excluded_by_authority`; `conditionally_covered`; `conflicted`; `uncovered`; `unknown` | `urn:stdo:bounded-context:reference-frame-evaluation` | [`REFERENCE_FRAME.md#coverage-ledger`](REFERENCE_FRAME.md#coverage-ledger) | [`FOUNDATIONS.md#results`](FOUNDATIONS.md#results) |
 | `Result Algebra`; core result algebra | `urn:stdo:bounded-context:reference-frame-evaluation` | [`FOUNDATIONS.md#results`](FOUNDATIONS.md#results) | [`REFERENCE_FRAME.md#imports-into-this-context`](REFERENCE_FRAME.md#imports-into-this-context); [`REFERENCE_FRAME.md#rf-012-closed-results`](REFERENCE_FRAME.md#rf-012-closed-results); [`AXIOMATIC_CALCULUS.md#ac-007-constraint-and-refusal`](AXIOMATIC_CALCULUS.md#ac-007-constraint-and-refusal) |
@@ -195,35 +195,36 @@ relation clause ([Locator law](#locator-law); P1, P6).
 | not performed, an evaluation with no closed result; refinement of the core | `urn:stdo:bounded-context:reference-frame-evaluation` | [`FOUNDATIONS.md#results`](FOUNDATIONS.md#results) | [`REFERENCE_FRAME.md#imports-into-this-context`](REFERENCE_FRAME.md#imports-into-this-context) |
 | further refinement; parent value; child value; parent-value rule | `urn:stdo:bounded-context:reference-frame-evaluation` | [`FOUNDATIONS.md#results`](FOUNDATIONS.md#results) | [`REFERENCE_FRAME.md#imports-into-this-context`](REFERENCE_FRAME.md#imports-into-this-context) |
 | conjunction of results; declared decision rule; composition of results | `urn:stdo:bounded-context:reference-frame-evaluation` | [`FOUNDATIONS.md#conjunction-of-results`](FOUNDATIONS.md#conjunction-of-results) | [`REFERENCE_FRAME.md#imports-into-this-context`](REFERENCE_FRAME.md#imports-into-this-context); [`REFERENCE_FRAME.md#result-conjunction`](REFERENCE_FRAME.md#result-conjunction) |
-| size measurement | `urn:stdo:bounded-context:reference-frame-evaluation` | [`ACTIVATION.md#2-context-construction-under-an-envelope`](ACTIVATION.md#context-construction-under-an-envelope) | [`REFERENCE_FRAME.md#imports-into-this-context`](REFERENCE_FRAME.md#imports-into-this-context); [`REFERENCE_FRAME.md#rf-002-finite-attention`](REFERENCE_FRAME.md#rf-002-finite-attention) |
-| admission and activation: `activated`; `admission_refused(authority)`; `admission_refused(basis)`; `closure_unresolved` | `urn:stdo:bounded-context:reference-frame-evaluation` | [`ACTIVATION.md#admission-and-activation`](ACTIVATION.md#admission-and-activation) | [`REFERENCE_FRAME.md#imports-into-this-context`](REFERENCE_FRAME.md#imports-into-this-context); [`REFERENCE_FRAME.md#5-method-functions`](REFERENCE_FRAME.md#method-functions) |
+| size measurement | `urn:stdo:bounded-context:reference-frame-evaluation` | [`ACTIVATION.md#context-construction-under-an-envelope`](ACTIVATION.md#context-construction-under-an-envelope) | [`REFERENCE_FRAME.md#imports-into-this-context`](REFERENCE_FRAME.md#imports-into-this-context); [`REFERENCE_FRAME.md#rf-002-finite-attention`](REFERENCE_FRAME.md#rf-002-finite-attention) |
+| admission and activation: `activated`; `admission_refused(authority)`; `admission_refused(basis)`; `closure_unresolved` | `urn:stdo:bounded-context:reference-frame-evaluation` | [`ACTIVATION.md#admission-and-activation`](ACTIVATION.md#admission-and-activation) | [`REFERENCE_FRAME.md#imports-into-this-context`](REFERENCE_FRAME.md#imports-into-this-context); [`REFERENCE_FRAME.md#method-functions`](REFERENCE_FRAME.md#method-functions) |
 | construction availability: `candidate_ready`; `refused`; `incomplete`; `re_entry_requested(authority)`; `re_entry_requested(basis)` | `urn:stdo:bounded-context:reference-frame-evaluation` | [`ACTIVATION.md#construction-availability`](ACTIVATION.md#construction-availability) | [`REFERENCE_FRAME.md#imports-into-this-context`](REFERENCE_FRAME.md#imports-into-this-context) |
 | disposition: `accept`; `local_repair`; `re_enter`; `reject` | `urn:stdo:bounded-context:reference-frame-evaluation` | [`ACTIVATION.md#disposition`](ACTIVATION.md#disposition) | [`REFERENCE_FRAME.md#imports-into-this-context`](REFERENCE_FRAME.md#imports-into-this-context) |
-| ambiguity outcome: `resolved`; `carried`; `escalated`; `blocked` | `urn:stdo:bounded-context:reference-frame-evaluation` | [`ACTIVATION.md#ambiguity-outcome`](ACTIVATION.md#ambiguity-outcome) | [`REFERENCE_FRAME.md#imports-into-this-context`](REFERENCE_FRAME.md#imports-into-this-context); [`SPEC_METHOD.md#5-ambiguity-governance-and-lifecycle`](SPEC_METHOD.md#ambiguity-governance-and-lifecycle) |
+| ambiguity outcome: `resolved`; `carried`; `escalated`; `blocked` | `urn:stdo:bounded-context:reference-frame-evaluation` | [`ACTIVATION.md#ambiguity-outcome`](ACTIVATION.md#ambiguity-outcome) | [`REFERENCE_FRAME.md#imports-into-this-context`](REFERENCE_FRAME.md#imports-into-this-context); [`SPEC_METHOD.md#ambiguity-governance-and-lifecycle`](SPEC_METHOD.md#ambiguity-governance-and-lifecycle) |
 | effects: `completed`; `not_effected`; `completion_unknown` | `urn:stdo:bounded-context:reference-frame-evaluation` | [`ACTIVATION.md#effects`](ACTIVATION.md#effects) | [`REFERENCE_FRAME.md#imports-into-this-context`](REFERENCE_FRAME.md#imports-into-this-context) |
-| `Closed Result` | `urn:stdo:bounded-context:reference-frame-evaluation` | [`ACTIVATION.md#7-closed-result-and-reuse`](ACTIVATION.md#closed-result-and-reuse) | [`REFERENCE_FRAME.md#imports-into-this-context`](REFERENCE_FRAME.md#imports-into-this-context); [`REFERENCE_FRAME.md#rf-012-closed-results`](REFERENCE_FRAME.md#rf-012-closed-results) |
-| `Product` specialist frame family | `urn:stdo:bounded-context:reference-frame-evaluation` | [`EXECUTIVE_BASELINE.md#11-derived-generic-specialist-frame-set`](EXECUTIVE_BASELINE.md#derived-generic-specialist-frame-set) | none |
-| `Owner` specialist frame family | `urn:stdo:bounded-context:reference-frame-evaluation` | [`EXECUTIVE_BASELINE.md#11-derived-generic-specialist-frame-set`](EXECUTIVE_BASELINE.md#derived-generic-specialist-frame-set) | none |
+| `Closed Result` | `urn:stdo:bounded-context:reference-frame-evaluation` | [`ACTIVATION.md#closed-result-and-reuse`](ACTIVATION.md#closed-result-and-reuse) | [`REFERENCE_FRAME.md#imports-into-this-context`](REFERENCE_FRAME.md#imports-into-this-context); [`REFERENCE_FRAME.md#rf-012-closed-results`](REFERENCE_FRAME.md#rf-012-closed-results) |
+| `Product` specialist frame family | `urn:stdo:bounded-context:reference-frame-evaluation` | [`EXECUTIVE_BASELINE.md#derived-generic-specialist-frame-set`](EXECUTIVE_BASELINE.md#derived-generic-specialist-frame-set) | none |
+| `Owner` specialist frame family | `urn:stdo:bounded-context:reference-frame-evaluation` | [`EXECUTIVE_BASELINE.md#derived-generic-specialist-frame-set`](EXECUTIVE_BASELINE.md#derived-generic-specialist-frame-set) | none |
 
 ## Build tenancy
 
 Context declared by
 [PRODUCT_DEFINITION, WHAT, HOW and work carriers](PRODUCT_DEFINITION.md#what-how-and-work-carriers)
-(P3). §8 names the build tenant, the realisation relation and the terms of
-the build-tenant binding as concepts of the context owned in SPEC_METHOD
-§11, and the multi-build-tenant work item as owned in [TICKETS, Ticket rules](TICKETS.md#ticket-rules); their rows
-cite those owners and name §8 as relation clause (§2; P1, P3).
+(P3). That section names the build tenant, the realisation relation and the terms of
+the build-tenant binding as concepts of the context owned in
+[SPEC_METHOD, Build-tenant binding](SPEC_METHOD.md#build-tenant-binding), and the multi-build-tenant work item as owned in [TICKETS, Ticket rules](TICKETS.md#ticket-rules); their rows
+cite those owners and name
+[PRODUCT_DEFINITION, WHAT, HOW and work carriers](PRODUCT_DEFINITION.md#what-how-and-work-carriers) as relation clause ([Locator law](#locator-law); P1, P3).
 
 | Indexed term | Bounded-context identity | Owning concept clause | Relation clause |
 |---|---|---|---|
-| `Build Tenant` | `urn:stdo:bounded-context:build-tenancy` | [`SPEC_METHOD.md#11-build-tenant-binding`](SPEC_METHOD.md#build-tenant-binding) | [`PRODUCT_DEFINITION.md#8-what-how-and-work-carriers`](PRODUCT_DEFINITION.md#what-how-and-work-carriers) |
-| `Build-Tenant Binding`; `Calculus Binding`; `Execution Binding` | `urn:stdo:bounded-context:build-tenancy` | [`SPEC_METHOD.md#11-build-tenant-binding`](SPEC_METHOD.md#build-tenant-binding) | [`PRODUCT_DEFINITION.md#8-what-how-and-work-carriers`](PRODUCT_DEFINITION.md#what-how-and-work-carriers) |
-| `Requirements Calculus`; `Computational Calculus`; `Execution Environment` | `urn:stdo:bounded-context:build-tenancy` | [`SPEC_METHOD.md#11-build-tenant-binding`](SPEC_METHOD.md#build-tenant-binding) | [`PRODUCT_DEFINITION.md#8-what-how-and-work-carriers`](PRODUCT_DEFINITION.md#what-how-and-work-carriers) |
-| `Author Identity`; `Operation Kind` | `urn:stdo:bounded-context:build-tenancy` | [`SPEC_METHOD.md#11-build-tenant-binding`](SPEC_METHOD.md#build-tenant-binding) | [`PRODUCT_DEFINITION.md#8-what-how-and-work-carriers`](PRODUCT_DEFINITION.md#what-how-and-work-carriers); [`FOUNDATIONS.md#authority-kinds`](FOUNDATIONS.md#authority-kinds) |
-| `Build Tenancy`; `Multi-Build-Tenancy` | `urn:stdo:bounded-context:build-tenancy` | [`PRODUCT_DEFINITION.md#8-what-how-and-work-carriers`](PRODUCT_DEFINITION.md#what-how-and-work-carriers) | none |
-| `Tenant Registry` | `urn:stdo:bounded-context:build-tenancy` | [`PRODUCT_DEFINITION.md#8-what-how-and-work-carriers`](PRODUCT_DEFINITION.md#what-how-and-work-carriers) | none |
-| `Common Build-Tenant Surface` | `urn:stdo:bounded-context:build-tenancy` | [`PRODUCT_DEFINITION.md#8-what-how-and-work-carriers`](PRODUCT_DEFINITION.md#what-how-and-work-carriers) | none |
-| `Multi-Build-Tenant Work Item` | `urn:stdo:bounded-context:build-tenancy` | [`TICKETS.md#multi-build-tenant-independence`](TICKETS.md#multi-build-tenant-independence) | [`PRODUCT_DEFINITION.md#8-what-how-and-work-carriers`](PRODUCT_DEFINITION.md#what-how-and-work-carriers) |
+| `Build Tenant` | `urn:stdo:bounded-context:build-tenancy` | [`SPEC_METHOD.md#build-tenant-binding`](SPEC_METHOD.md#build-tenant-binding) | [`PRODUCT_DEFINITION.md#what-how-and-work-carriers`](PRODUCT_DEFINITION.md#what-how-and-work-carriers) |
+| `Build-Tenant Binding`; `Calculus Binding`; `Execution Binding` | `urn:stdo:bounded-context:build-tenancy` | [`SPEC_METHOD.md#build-tenant-binding`](SPEC_METHOD.md#build-tenant-binding) | [`PRODUCT_DEFINITION.md#what-how-and-work-carriers`](PRODUCT_DEFINITION.md#what-how-and-work-carriers) |
+| `Requirements Calculus`; `Computational Calculus`; `Execution Environment` | `urn:stdo:bounded-context:build-tenancy` | [`SPEC_METHOD.md#build-tenant-binding`](SPEC_METHOD.md#build-tenant-binding) | [`PRODUCT_DEFINITION.md#what-how-and-work-carriers`](PRODUCT_DEFINITION.md#what-how-and-work-carriers) |
+| `Author Identity`; `Operation Kind` | `urn:stdo:bounded-context:build-tenancy` | [`SPEC_METHOD.md#build-tenant-binding`](SPEC_METHOD.md#build-tenant-binding) | [`PRODUCT_DEFINITION.md#what-how-and-work-carriers`](PRODUCT_DEFINITION.md#what-how-and-work-carriers); [`FOUNDATIONS.md#authority-kinds`](FOUNDATIONS.md#authority-kinds) |
+| `Build Tenancy`; `Multi-Build-Tenancy` | `urn:stdo:bounded-context:build-tenancy` | [`PRODUCT_DEFINITION.md#what-how-and-work-carriers`](PRODUCT_DEFINITION.md#what-how-and-work-carriers) | none |
+| `Tenant Registry` | `urn:stdo:bounded-context:build-tenancy` | [`PRODUCT_DEFINITION.md#what-how-and-work-carriers`](PRODUCT_DEFINITION.md#what-how-and-work-carriers) | none |
+| `Common Build-Tenant Surface` | `urn:stdo:bounded-context:build-tenancy` | [`PRODUCT_DEFINITION.md#what-how-and-work-carriers`](PRODUCT_DEFINITION.md#what-how-and-work-carriers) | none |
+| `Multi-Build-Tenant Work Item` | `urn:stdo:bounded-context:build-tenancy` | [`TICKETS.md#multi-build-tenant-independence`](TICKETS.md#multi-build-tenant-independence) | [`PRODUCT_DEFINITION.md#what-how-and-work-carriers`](PRODUCT_DEFINITION.md#what-how-and-work-carriers) |
 
 ## Recursive product
 
@@ -236,11 +237,11 @@ Context declared by
 | `Substrate` | `urn:stdo:bounded-context:recursive-product-taxonomy` | [`FOUNDATIONS.md#product-lineage-objects`](FOUNDATIONS.md#product-lineage-objects) | none |
 | `Development Product` | `urn:stdo:bounded-context:recursive-product-taxonomy` | [`FOUNDATIONS.md#product-lineage-objects`](FOUNDATIONS.md#product-lineage-objects) | none |
 | `Source Project` | `urn:stdo:bounded-context:recursive-product-taxonomy` | [`FOUNDATIONS.md#product-lineage-objects`](FOUNDATIONS.md#product-lineage-objects) | [`WORLD_MODEL.md#builder-project-specialisation`](WORLD_MODEL.md#builder-project-specialisation) |
-| `Release Cut` | `urn:stdo:bounded-context:recursive-product-taxonomy` | [`FOUNDATIONS.md#product-lineage-objects`](FOUNDATIONS.md#product-lineage-objects) | [`RELEASE.md#2-release-identities`](RELEASE.md#release-identities) |
+| `Release Cut` | `urn:stdo:bounded-context:recursive-product-taxonomy` | [`FOUNDATIONS.md#product-lineage-objects`](FOUNDATIONS.md#product-lineage-objects) | [`RELEASE.md#release-identities`](RELEASE.md#release-identities) |
 | `Product` | `urn:stdo:bounded-context:recursive-product-taxonomy` | [`FOUNDATIONS.md#product-lineage-objects`](FOUNDATIONS.md#product-lineage-objects) | none |
 | `Install` | `urn:stdo:bounded-context:recursive-product-taxonomy` | [`FOUNDATIONS.md#product-lineage-objects`](FOUNDATIONS.md#product-lineage-objects) | none |
 | `Artifact` | `urn:stdo:bounded-context:recursive-product-taxonomy` | [`FOUNDATIONS.md#product-lineage-objects`](FOUNDATIONS.md#product-lineage-objects) | none |
-| `Product Definition` | `urn:stdo:bounded-context:recursive-product-taxonomy` | [`FOUNDATIONS.md#product-lineage-objects`](FOUNDATIONS.md#product-lineage-objects) | [`PRODUCT_DEFINITION.md#1-overlay-and-layout-independence`](PRODUCT_DEFINITION.md#overlay-and-layout-independence) |
+| `Product Definition` | `urn:stdo:bounded-context:recursive-product-taxonomy` | [`FOUNDATIONS.md#product-lineage-objects`](FOUNDATIONS.md#product-lineage-objects) | [`PRODUCT_DEFINITION.md#overlay-and-layout-independence`](PRODUCT_DEFINITION.md#overlay-and-layout-independence) |
 
 ## Product assurance
 
@@ -249,12 +250,12 @@ Context declared by
 
 | Indexed term | Bounded-context identity | Owning concept clause | Relation clause |
 |---|---|---|---|
-| `Design/Module Conformance Test` | `urn:stdo:bounded-context:product-assurance` | [`ASSURANCE.md#2-testing-strategy-taxonomy`](ASSURANCE.md#testing-strategy-taxonomy) | none |
-| `Unit Test` | `urn:stdo:bounded-context:product-assurance` | [`ASSURANCE.md#15-module-derived-unit-tests`](ASSURANCE.md#module-derived-unit-tests) | [`DESIGN_MODULE.md#9-module-taxonomy`](DESIGN_MODULE.md#module-taxonomy) |
-| `UAT`; `Acceptance Test` | `urn:stdo:bounded-context:product-assurance` | [`ASSURANCE.md#2-testing-strategy-taxonomy`](ASSURANCE.md#testing-strategy-taxonomy) | none |
-| `Sandbox Test` | `urn:stdo:bounded-context:product-assurance` | [`ASSURANCE.md#2-testing-strategy-taxonomy`](ASSURANCE.md#testing-strategy-taxonomy) | none |
-| `Harnessed Sandbox UAT` | `urn:stdo:bounded-context:product-assurance` | [`ASSURANCE.md#2-testing-strategy-taxonomy`](ASSURANCE.md#testing-strategy-taxonomy) | none |
-| `Live Sandbox UAT` | `urn:stdo:bounded-context:product-assurance` | [`ASSURANCE.md#2-testing-strategy-taxonomy`](ASSURANCE.md#testing-strategy-taxonomy) | none |
+| `Design/Module Conformance Test` | `urn:stdo:bounded-context:product-assurance` | [`ASSURANCE.md#testing-strategy-taxonomy`](ASSURANCE.md#testing-strategy-taxonomy) | none |
+| `Unit Test` | `urn:stdo:bounded-context:product-assurance` | [`ASSURANCE.md#module-derived-unit-tests`](ASSURANCE.md#module-derived-unit-tests) | [`DESIGN_MODULE.md#module-taxonomy`](DESIGN_MODULE.md#module-taxonomy) |
+| `UAT`; `Acceptance Test` | `urn:stdo:bounded-context:product-assurance` | [`ASSURANCE.md#testing-strategy-taxonomy`](ASSURANCE.md#testing-strategy-taxonomy) | none |
+| `Sandbox Test` | `urn:stdo:bounded-context:product-assurance` | [`ASSURANCE.md#testing-strategy-taxonomy`](ASSURANCE.md#testing-strategy-taxonomy) | none |
+| `Harnessed Sandbox UAT` | `urn:stdo:bounded-context:product-assurance` | [`ASSURANCE.md#testing-strategy-taxonomy`](ASSURANCE.md#testing-strategy-taxonomy) | none |
+| `Live Sandbox UAT` | `urn:stdo:bounded-context:product-assurance` | [`ASSURANCE.md#testing-strategy-taxonomy`](ASSURANCE.md#testing-strategy-taxonomy) | none |
 
 ## Ambiguity governance
 
@@ -264,8 +265,8 @@ Context declared by
 
 | Indexed term | Bounded-context identity | Owning concept clause | Relation clause |
 |---|---|---|---|
-| `Lawful Probabilistic Processing` | `urn:stdo:bounded-context:ambiguity-governance` | [`SPEC_METHOD.md#5-ambiguity-governance-and-lifecycle`](SPEC_METHOD.md#ambiguity-governance-and-lifecycle) | none |
-| `Human Adjudication` | `urn:stdo:bounded-context:ambiguity-governance` | [`SPEC_METHOD.md#5-ambiguity-governance-and-lifecycle`](SPEC_METHOD.md#ambiguity-governance-and-lifecycle) | none |
+| `Lawful Probabilistic Processing` | `urn:stdo:bounded-context:ambiguity-governance` | [`SPEC_METHOD.md#ambiguity-governance-and-lifecycle`](SPEC_METHOD.md#ambiguity-governance-and-lifecycle) | none |
+| `Human Adjudication` | `urn:stdo:bounded-context:ambiguity-governance` | [`SPEC_METHOD.md#ambiguity-governance-and-lifecycle`](SPEC_METHOD.md#ambiguity-governance-and-lifecycle) | none |
 
 ## World model
 
@@ -274,22 +275,22 @@ Context declared by
 
 | Indexed term | Bounded-context identity | Owning concept clause | Relation clause |
 |---|---|---|---|
-| `Builder Project` | `urn:stdo:bounded-context:world-model` | [`WORLD_MODEL.md#6-units`](WORLD_MODEL.md#units) | [`WORLD_MODEL.md#builder-project-specialisation`](WORLD_MODEL.md#builder-project-specialisation) |
-| `Published Domain Artifact` | `urn:stdo:bounded-context:world-model` | [`WORLD_MODEL.md#6-units`](WORLD_MODEL.md#units) | none |
-| `World Model Object` | `urn:stdo:bounded-context:world-model` | [`WORLD_MODEL.md#6-units`](WORLD_MODEL.md#units) | none |
-| `Markov Object` | `urn:stdo:bounded-context:world-model` | [`WORLD_MODEL.md#6-units`](WORLD_MODEL.md#units) | [`WORLD_MODEL.md#4-the-markov-object-construct`](WORLD_MODEL.md#the-markov-object-construct) |
-| `Treatment Surface` | `urn:stdo:bounded-context:world-model` | [`WORLD_MODEL.md#6-units`](WORLD_MODEL.md#units) | none |
-| `Covariance Edge` | `urn:stdo:bounded-context:world-model` | [`WORLD_MODEL.md#6-units`](WORLD_MODEL.md#units) | none |
-| `Adjoint Mapping` | `urn:stdo:bounded-context:world-model` | [`WORLD_MODEL.md#6-units`](WORLD_MODEL.md#units) | none |
-| `Composed World Model` | `urn:stdo:bounded-context:world-model` | [`WORLD_MODEL.md#6-units`](WORLD_MODEL.md#units) | none |
-| `Query Plane` | `urn:stdo:bounded-context:world-model` | [`WORLD_MODEL.md#6-units`](WORLD_MODEL.md#units) | none |
-| cut admissibility: `cut_admissible`; `cut_inadmissible`; `discrimination_undecided` | `urn:stdo:bounded-context:world-model` | [`WORLD_MODEL.md#14-results-of-this-profile`](WORLD_MODEL.md#results-of-this-profile) | [`FOUNDATIONS.md#results`](FOUNDATIONS.md#results) |
-| direction acceptance: `direction_verified`; `extraction_inadmissible`; `verification_failed`; `verification_inconclusive`; `representation_space_invalid` | `urn:stdo:bounded-context:world-model` | [`WORLD_MODEL.md#14-results-of-this-profile`](WORLD_MODEL.md#results-of-this-profile) | [`FOUNDATIONS.md#results`](FOUNDATIONS.md#results) |
-| overlay publication: `published_verified`; `published_unverified` | `urn:stdo:bounded-context:world-model` | [`WORLD_MODEL.md#14-results-of-this-profile`](WORLD_MODEL.md#results-of-this-profile) | [`FOUNDATIONS.md#results`](FOUNDATIONS.md#results) |
-| overlay storage: `storage_retained`; `storage_lossy` | `urn:stdo:bounded-context:world-model` | [`WORLD_MODEL.md#14-results-of-this-profile`](WORLD_MODEL.md#results-of-this-profile) | [`FOUNDATIONS.md#results`](FOUNDATIONS.md#results) |
-| null-peer discrimination: `null_peer_discriminated`; `not_yet_lawful` | `urn:stdo:bounded-context:world-model` | [`WORLD_MODEL.md#14-results-of-this-profile`](WORLD_MODEL.md#results-of-this-profile) | [`FOUNDATIONS.md#results`](FOUNDATIONS.md#results) |
-| promotion gate: `gate_met`; `gate_not_met` | `urn:stdo:bounded-context:world-model` | [`WORLD_MODEL.md#14-results-of-this-profile`](WORLD_MODEL.md#results-of-this-profile) | [`FOUNDATIONS.md#results`](FOUNDATIONS.md#results) |
-| saturation: `saturated`; `not_saturated` | `urn:stdo:bounded-context:world-model` | [`WORLD_MODEL.md#14-results-of-this-profile`](WORLD_MODEL.md#results-of-this-profile) | [`FOUNDATIONS.md#results`](FOUNDATIONS.md#results) |
+| `Builder Project` | `urn:stdo:bounded-context:world-model` | [`WORLD_MODEL.md#units`](WORLD_MODEL.md#units) | [`WORLD_MODEL.md#builder-project-specialisation`](WORLD_MODEL.md#builder-project-specialisation) |
+| `Published Domain Artifact` | `urn:stdo:bounded-context:world-model` | [`WORLD_MODEL.md#units`](WORLD_MODEL.md#units) | none |
+| `World Model Object` | `urn:stdo:bounded-context:world-model` | [`WORLD_MODEL.md#units`](WORLD_MODEL.md#units) | none |
+| `Markov Object` | `urn:stdo:bounded-context:world-model` | [`WORLD_MODEL.md#units`](WORLD_MODEL.md#units) | [`WORLD_MODEL.md#the-markov-object-construct`](WORLD_MODEL.md#the-markov-object-construct) |
+| `Treatment Surface` | `urn:stdo:bounded-context:world-model` | [`WORLD_MODEL.md#units`](WORLD_MODEL.md#units) | none |
+| `Covariance Edge` | `urn:stdo:bounded-context:world-model` | [`WORLD_MODEL.md#units`](WORLD_MODEL.md#units) | none |
+| `Adjoint Mapping` | `urn:stdo:bounded-context:world-model` | [`WORLD_MODEL.md#units`](WORLD_MODEL.md#units) | none |
+| `Composed World Model` | `urn:stdo:bounded-context:world-model` | [`WORLD_MODEL.md#units`](WORLD_MODEL.md#units) | none |
+| `Query Plane` | `urn:stdo:bounded-context:world-model` | [`WORLD_MODEL.md#units`](WORLD_MODEL.md#units) | none |
+| cut admissibility: `cut_admissible`; `cut_inadmissible`; `discrimination_undecided` | `urn:stdo:bounded-context:world-model` | [`WORLD_MODEL.md#results-of-this-profile`](WORLD_MODEL.md#results-of-this-profile) | [`FOUNDATIONS.md#results`](FOUNDATIONS.md#results) |
+| direction acceptance: `direction_verified`; `extraction_inadmissible`; `verification_failed`; `verification_inconclusive`; `representation_space_invalid` | `urn:stdo:bounded-context:world-model` | [`WORLD_MODEL.md#results-of-this-profile`](WORLD_MODEL.md#results-of-this-profile) | [`FOUNDATIONS.md#results`](FOUNDATIONS.md#results) |
+| overlay publication: `published_verified`; `published_unverified` | `urn:stdo:bounded-context:world-model` | [`WORLD_MODEL.md#results-of-this-profile`](WORLD_MODEL.md#results-of-this-profile) | [`FOUNDATIONS.md#results`](FOUNDATIONS.md#results) |
+| overlay storage: `storage_retained`; `storage_lossy` | `urn:stdo:bounded-context:world-model` | [`WORLD_MODEL.md#results-of-this-profile`](WORLD_MODEL.md#results-of-this-profile) | [`FOUNDATIONS.md#results`](FOUNDATIONS.md#results) |
+| null-peer discrimination: `null_peer_discriminated`; `not_yet_lawful` | `urn:stdo:bounded-context:world-model` | [`WORLD_MODEL.md#results-of-this-profile`](WORLD_MODEL.md#results-of-this-profile) | [`FOUNDATIONS.md#results`](FOUNDATIONS.md#results) |
+| promotion gate: `gate_met`; `gate_not_met` | `urn:stdo:bounded-context:world-model` | [`WORLD_MODEL.md#results-of-this-profile`](WORLD_MODEL.md#results-of-this-profile) | [`FOUNDATIONS.md#results`](FOUNDATIONS.md#results) |
+| saturation: `saturated`; `not_saturated` | `urn:stdo:bounded-context:world-model` | [`WORLD_MODEL.md#results-of-this-profile`](WORLD_MODEL.md#results-of-this-profile) | [`FOUNDATIONS.md#results`](FOUNDATIONS.md#results) |
 
 ## Graph-native ODD
 
@@ -301,15 +302,15 @@ keeps its legacy basis and requires an explicit migration (P1, P3).
 
 | Indexed term | Bounded-context identity | Owning concept clause | Relation clause |
 |---|---|---|---|
-| `ODD`; `Outcome-Driven Development` | `urn:stdo:bounded-context:graph-native-odd` | [`ODD.md#1-position`](ODD.md#position) | none |
-| `graph language`; `graph module` | `urn:stdo:bounded-context:graph-native-odd` | [`ODD.md#1-position`](ODD.md#position) | none |
-| `runtime` | `urn:stdo:bounded-context:graph-native-odd` | [`ODD.md#1-position`](ODD.md#position) | [`ODD.md#runtime`](ODD.md#runtime) |
+| `ODD`; `Outcome-Driven Development` | `urn:stdo:bounded-context:graph-native-odd` | [`ODD.md#position`](ODD.md#position) | none |
+| `graph language`; `graph module` | `urn:stdo:bounded-context:graph-native-odd` | [`ODD.md#position`](ODD.md#position) | none |
+| `runtime` | `urn:stdo:bounded-context:graph-native-odd` | [`ODD.md#position`](ODD.md#position) | [`ODD.md#runtime`](ODD.md#runtime) |
 | `Edge Traversal`; `Traversal` | `urn:stdo:bounded-context:graph-native-odd` | [`ODD.md#traversal`](ODD.md#traversal) | none |
 | `Probabilistic Compute` | `urn:stdo:bounded-context:graph-native-odd` | [`ODD.md#probabilistic-compute`](ODD.md#probabilistic-compute) | none |
-| `F_D` (imported use) | `urn:stdo:bounded-context:axiomatic-calculus` | [`AXIOMATIC_CALCULUS.md#5-traversals-and-functor-kinds`](AXIOMATIC_CALCULUS.md#traversals-and-functor-kinds) | [`ODD.md#probabilistic-compute`](ODD.md#probabilistic-compute) |
-| `F_P` | `urn:stdo:bounded-context:graph-native-odd` | [`ODD.md#probabilistic-compute`](ODD.md#probabilistic-compute) | [`SPEC_METHOD.md#5-ambiguity-governance-and-lifecycle`](SPEC_METHOD.md#ambiguity-governance-and-lifecycle) |
-| `F_H` | `urn:stdo:bounded-context:graph-native-odd` | [`ODD.md#probabilistic-compute`](ODD.md#probabilistic-compute) | [`SPEC_METHOD.md#5-ambiguity-governance-and-lifecycle`](SPEC_METHOD.md#ambiguity-governance-and-lifecycle) |
-| audit outcome: compliant; non-compliant; valid and worth incorporating | `urn:stdo:bounded-context:graph-native-odd` | [`ODD.md#9-method-governance-and-audit`](ODD.md#method-governance-and-audit) | [`FOUNDATIONS.md#results`](FOUNDATIONS.md#results) |
+| `F_D` (imported use) | `urn:stdo:bounded-context:axiomatic-calculus` | [`AXIOMATIC_CALCULUS.md#traversals-and-functor-kinds`](AXIOMATIC_CALCULUS.md#traversals-and-functor-kinds) | [`ODD.md#probabilistic-compute`](ODD.md#probabilistic-compute) |
+| `F_P` | `urn:stdo:bounded-context:graph-native-odd` | [`ODD.md#probabilistic-compute`](ODD.md#probabilistic-compute) | [`SPEC_METHOD.md#ambiguity-governance-and-lifecycle`](SPEC_METHOD.md#ambiguity-governance-and-lifecycle) |
+| `F_H` | `urn:stdo:bounded-context:graph-native-odd` | [`ODD.md#probabilistic-compute`](ODD.md#probabilistic-compute) | [`SPEC_METHOD.md#ambiguity-governance-and-lifecycle`](SPEC_METHOD.md#ambiguity-governance-and-lifecycle) |
+| audit outcome: compliant; non-compliant; valid and worth incorporating | `urn:stdo:bounded-context:graph-native-odd` | [`ODD.md#method-governance-and-audit`](ODD.md#method-governance-and-audit) | [`FOUNDATIONS.md#results`](FOUNDATIONS.md#results) |
 
 ## Traversal occurrence
 
@@ -333,38 +334,38 @@ This section indexes the concepts that a member defines outside every
 bounded context it declares. The source context of each is its owning
 member
 ([FOUNDATIONS, Imports between members](FOUNDATIONS.md#imports-between-members)),
-which the second column names in place of a bounded-context identity. A
+which the Source context column names in place of a bounded-context identity. A
 row here declares no context; a context holds one of these concepts only
 by its own import, as [Reference-frame evaluation](#reference-frame-evaluation) records for the concepts that [REFERENCE_FRAME, The frame as the engagement unit](REFERENCE_FRAME.md#the-frame-as-the-engagement-unit)
-imports (§2; P1, P3).
+imports ([Locator law](#locator-law); P1, P3).
 
 | Indexed term | Source context | Owning concept clause | Relation clause |
 |---|---|---|---|
-| `recovered`; `independent`; `derived`; `hypothesis` | FOUNDATIONS | [`FOUNDATIONS.md#1-vocabulary-of-standing`](FOUNDATIONS.md#vocabulary-of-standing) | [`FOUNDATIONS.md#3-commitments`](FOUNDATIONS.md#commitments) |
-| accounts of a construction: algorithmic description; informational interpretation; computational realisation | FOUNDATIONS | [`FOUNDATIONS.md#accounts-of-a-construction`](FOUNDATIONS.md#accounts-of-a-construction) | [`SPEC_METHOD.md#11-build-tenant-binding`](SPEC_METHOD.md#build-tenant-binding) |
-| `Import`; `Import Declaration`; `Adoption`; `Adoption Premise` | FOUNDATIONS | [`FOUNDATIONS.md#imports-between-members`](FOUNDATIONS.md#imports-between-members) | [`PRODUCT_DEFINITION.md#5-bounded-context-semantic-resolution`](PRODUCT_DEFINITION.md#bounded-context-semantic-resolution); [`PROFILES.md#1-the-boundary`](PROFILES.md#the-boundary); [`REFERENCE_FRAME.md#imports-into-this-context`](REFERENCE_FRAME.md#imports-into-this-context) |
+| `recovered`; `independent`; `derived`; `hypothesis` | FOUNDATIONS | [`FOUNDATIONS.md#vocabulary-of-standing`](FOUNDATIONS.md#vocabulary-of-standing) | [`FOUNDATIONS.md#commitments`](FOUNDATIONS.md#commitments) |
+| accounts of a construction: algorithmic description; informational interpretation; computational realisation | FOUNDATIONS | [`FOUNDATIONS.md#accounts-of-a-construction`](FOUNDATIONS.md#accounts-of-a-construction) | [`SPEC_METHOD.md#build-tenant-binding`](SPEC_METHOD.md#build-tenant-binding) |
+| `Import`; `Import Declaration`; `Adoption`; `Adoption Premise` | FOUNDATIONS | [`FOUNDATIONS.md#imports-between-members`](FOUNDATIONS.md#imports-between-members) | [`PRODUCT_DEFINITION.md#bounded-context-semantic-resolution`](PRODUCT_DEFINITION.md#bounded-context-semantic-resolution); [`PROFILES.md#the-boundary`](PROFILES.md#the-boundary); [`REFERENCE_FRAME.md#imports-into-this-context`](REFERENCE_FRAME.md#imports-into-this-context) |
 | `Material Family`; `Family Table`; `Instance Premise`; `Added Choice` | FOUNDATIONS | [`FOUNDATIONS.md#foundation-to-law`](FOUNDATIONS.md#foundation-to-law) | none |
 | `Adopting Product` | FOUNDATIONS | [`FOUNDATIONS.md#foundation-to-law`](FOUNDATIONS.md#foundation-to-law) | [`FOUNDATIONS.md#results`](FOUNDATIONS.md#results) |
-| `Supporting Evidence` (of a categorical claim) | FOUNDATIONS | [`FOUNDATIONS.md#4-algebra`](FOUNDATIONS.md#algebra), Formal fragment | [`EVALUATION.md#6-conformance-of-realisations`](EVALUATION.md#conformance-of-realisations) |
-| `Join` (four senses: categorical join; composition boundary; join of results; relation join) | FOUNDATIONS | [`FOUNDATIONS.md#1-vocabulary-of-standing`](FOUNDATIONS.md#vocabulary-of-standing) | [`CONFORMANCE.md#1-counterexample-cases`](CONFORMANCE.md#counterexample-cases) |
-| `Assurance Relations`; `Assertion Provenance`; `Execution Provenance`; `Observation Sufficiency`; `Impact Cover`; `Validity Dependency`; `Mandatory Gate` | FOUNDATIONS | [`FOUNDATIONS.md#assurance-relations`](FOUNDATIONS.md#assurance-relations) | [`ACTIVATION.md#7-closed-result-and-reuse`](ACTIVATION.md#closed-result-and-reuse); [`EVALUATION.md#1-claims`](EVALUATION.md#claims); [`ASSURANCE.md#3-test-authority`](ASSURANCE.md#test-authority); [`RELEASE.md#8-acceptance`](RELEASE.md#acceptance) |
-| `Current State`; `Destination`; `Transition` | ACTIVATION | [`ACTIVATION.md#transitions`](ACTIVATION.md#transitions) | [`ACTIVATION.md#5-work-state-and-restart`](ACTIVATION.md#work-state-and-restart) |
-| `Construction Relation`; `Strategy`; `Composition Boundary`; `Feedback and Diagnosis`; the four causes | ACTIVATION | [`ACTIVATION.md#construction-relation`](ACTIVATION.md#construction-relation) | [`SPEC_METHOD.md#universal-intake-triage`](SPEC_METHOD.md#universal-intake-triage); [`EVALUATION.md#1-claims`](EVALUATION.md#claims); [`FOUNDATIONS.md#construction-synthesis`](FOUNDATIONS.md#construction-synthesis) |
+| `Supporting Evidence` (of a categorical claim) | FOUNDATIONS | [`FOUNDATIONS.md#algebra`](FOUNDATIONS.md#algebra), Formal fragment | [`EVALUATION.md#conformance-of-realisations`](EVALUATION.md#conformance-of-realisations) |
+| `Join` (four senses: categorical join; composition boundary; join of results; relation join) | FOUNDATIONS | [`FOUNDATIONS.md#vocabulary-of-standing`](FOUNDATIONS.md#vocabulary-of-standing) | [`CONFORMANCE.md#counterexample-cases`](CONFORMANCE.md#counterexample-cases) |
+| `Assurance Relations`; `Assertion Provenance`; `Execution Provenance`; `Observation Sufficiency`; `Impact Cover`; `Validity Dependency`; `Mandatory Gate` | FOUNDATIONS | [`FOUNDATIONS.md#assurance-relations`](FOUNDATIONS.md#assurance-relations) | [`ACTIVATION.md#closed-result-and-reuse`](ACTIVATION.md#closed-result-and-reuse); [`EVALUATION.md#claims`](EVALUATION.md#claims); [`ASSURANCE.md#test-authority`](ASSURANCE.md#test-authority); [`RELEASE.md#acceptance`](RELEASE.md#acceptance) |
+| `Current State`; `Destination`; `Transition` | ACTIVATION | [`ACTIVATION.md#transitions`](ACTIVATION.md#transitions) | [`ACTIVATION.md#work-state-and-restart`](ACTIVATION.md#work-state-and-restart) |
+| `Construction Relation`; `Strategy`; `Composition Boundary`; `Feedback and Diagnosis`; the four causes | ACTIVATION | [`ACTIVATION.md#construction-relation`](ACTIVATION.md#construction-relation) | [`SPEC_METHOD.md#universal-intake-triage`](SPEC_METHOD.md#universal-intake-triage); [`EVALUATION.md#claims`](EVALUATION.md#claims); [`FOUNDATIONS.md#construction-synthesis`](FOUNDATIONS.md#construction-synthesis) |
 | `Configuration` | ACTIVATION | [`ACTIVATION.md#configuration`](ACTIVATION.md#configuration) | [`FOUNDATIONS.md#frame-objects`](FOUNDATIONS.md#frame-objects); [`REFERENCE_FRAME.md#rf-009-no-assumed-hierarchy`](REFERENCE_FRAME.md#rf-009-no-assumed-hierarchy) |
-| `Acquisition`; `Derived Surface`; deciding owner section | ACTIVATION | [`ACTIVATION.md#2-context-construction-under-an-envelope`](ACTIVATION.md#context-construction-under-an-envelope) | none |
+| `Acquisition`; `Derived Surface`; deciding owner section | ACTIVATION | [`ACTIVATION.md#context-construction-under-an-envelope`](ACTIVATION.md#context-construction-under-an-envelope) | none |
 | `Rewrite Step`; `Licensing Law`; `Exact Step`; `Approximate Step`; `Adequacy Relation`; `End-to-End Bound` | ACTIVATION | [`ACTIVATION.md#refinement`](ACTIVATION.md#refinement) | none |
 | `Truth Surface`; actor's account | ACTIVATION | [`ACTIVATION.md#the-workspace-and-an-actors-account`](ACTIVATION.md#the-workspace-and-an-actors-account) | [`ACTIVATION.md#transitions`](ACTIVATION.md#transitions) |
-| `Equivalence Ladder`; semantic equivalence of realisations; `Computational Equivalence`; `Categorical Equivalence` | EVALUATION | [`EVALUATION.md#6-conformance-of-realisations`](EVALUATION.md#conformance-of-realisations) | [`FOUNDATIONS.md#4-algebra`](FOUNDATIONS.md#algebra); `Semantic Equivalence` of concepts in §5 is another concept |
-| `Adequate Attention`; `Actual-Use Evidence` | EVALUATION | [`EVALUATION.md#frame-qualification`](EVALUATION.md#frame-qualification) | [`ACTIVATION.md#2-context-construction-under-an-envelope`](ACTIVATION.md#context-construction-under-an-envelope) |
-| `Discriminator`; `Common Discriminators` | CONFORMANCE | [`CONFORMANCE.md#conformance`](CONFORMANCE.md#conformance) | [`CONFORMANCE.md#5-discriminator-coverage`](CONFORMANCE.md#discriminator-coverage) |
-| `Logical-Review Check` | CONFORMANCE | [`CONFORMANCE.md#5-discriminator-coverage`](CONFORMANCE.md#discriminator-coverage) | [`EVALUATION.md#4-review-results`](EVALUATION.md#review-results) |
-| profile import rule | PROFILES | [`PROFILES.md#1-the-boundary`](PROFILES.md#the-boundary) | [`FOUNDATIONS.md#imports-between-members`](FOUNDATIONS.md#imports-between-members) |
+| `Equivalence Ladder`; semantic equivalence of realisations; `Computational Equivalence`; `Categorical Equivalence` | EVALUATION | [`EVALUATION.md#conformance-of-realisations`](EVALUATION.md#conformance-of-realisations) | [`FOUNDATIONS.md#algebra`](FOUNDATIONS.md#algebra); `Semantic Equivalence` of concepts in [Semantic resolution](#semantic-resolution) is another concept |
+| `Adequate Attention`; `Actual-Use Evidence` | EVALUATION | [`EVALUATION.md#frame-qualification`](EVALUATION.md#frame-qualification) | [`ACTIVATION.md#context-construction-under-an-envelope`](ACTIVATION.md#context-construction-under-an-envelope) |
+| `Discriminator`; `Common Discriminators` | CONFORMANCE | [`CONFORMANCE.md#conformance`](CONFORMANCE.md#conformance) | [`CONFORMANCE.md#discriminator-coverage`](CONFORMANCE.md#discriminator-coverage) |
+| `Logical-Review Check` | CONFORMANCE | [`CONFORMANCE.md#discriminator-coverage`](CONFORMANCE.md#discriminator-coverage) | [`EVALUATION.md#review-results`](EVALUATION.md#review-results) |
+| profile import rule | PROFILES | [`PROFILES.md#the-boundary`](PROFILES.md#the-boundary) | [`FOUNDATIONS.md#imports-between-members`](FOUNDATIONS.md#imports-between-members) |
 | axiom verdict: `pass`; `fail`; `not_applicable` | DESIGN_MODULE | [`DESIGN_MODULE.md#cross-view-axiom-evaluation`](DESIGN_MODULE.md#cross-view-axiom-evaluation) | [`FOUNDATIONS.md#results`](FOUNDATIONS.md#results) |
 | Ontology verdict and design verdict: `accepted` | DESIGN_MODULE | [`DESIGN_MODULE.md#gate-and-retrospective-work`](DESIGN_MODULE.md#gate-and-retrospective-work) | [`ACTIVATION.md#disposition`](ACTIVATION.md#disposition) |
-| surface review: `compliant`; `violation`; `design_module_incomplete` | UX | [`UX.md#15-results-of-this-profile`](UX.md#results-of-this-profile) | [`FOUNDATIONS.md#results`](FOUNDATIONS.md#results) |
-| replay proof: `replay_passes`; `replay_fails` | UX | [`UX.md#15-results-of-this-profile`](UX.md#results-of-this-profile) | [`FOUNDATIONS.md#results`](FOUNDATIONS.md#results) |
-| closure obligations: `closure_obligations_met`; `closure_unproven` | UX | [`UX.md#15-results-of-this-profile`](UX.md#results-of-this-profile) | [`FOUNDATIONS.md#results`](FOUNDATIONS.md#results) |
-| carrier admission: `carrier_admitted`; `carrier_missing` | UX | [`UX.md#15-results-of-this-profile`](UX.md#results-of-this-profile) | [`FOUNDATIONS.md#results`](FOUNDATIONS.md#results) |
+| surface review: `compliant`; `violation`; `design_module_incomplete` | UX | [`UX.md#results-of-this-profile`](UX.md#results-of-this-profile) | [`FOUNDATIONS.md#results`](FOUNDATIONS.md#results) |
+| replay proof: `replay_passes`; `replay_fails` | UX | [`UX.md#results-of-this-profile`](UX.md#results-of-this-profile) | [`FOUNDATIONS.md#results`](FOUNDATIONS.md#results) |
+| closure obligations: `closure_obligations_met`; `closure_unproven` | UX | [`UX.md#results-of-this-profile`](UX.md#results-of-this-profile) | [`FOUNDATIONS.md#results`](FOUNDATIONS.md#results) |
+| carrier admission: `carrier_admitted`; `carrier_missing` | UX | [`UX.md#results-of-this-profile`](UX.md#results-of-this-profile) | [`FOUNDATIONS.md#results`](FOUNDATIONS.md#results) |
 
 ## Labels with several senses
 

@@ -15,7 +15,7 @@ the closed result, its invalidators and reuse. It uses
 the objects of [FOUNDATIONS, Ontology](FOUNDATIONS.md#ontology), the core result
 algebra of [FOUNDATIONS, Results](FOUNDATIONS.md#results), and the frame
 object and the outcomes of `activate` of
-[REFERENCE_FRAME](REFERENCE_FRAME.md) (§5). It defines the step-level
+[REFERENCE_FRAME, Method functions](REFERENCE_FRAME.md#method-functions). It defines the step-level
 concepts it introduces, among them the current state, the destination,
 the transition, the configuration, the execution unit, acquisition, the
 rewrite step, the licensing law, the adequacy relation, the work state,
@@ -77,15 +77,15 @@ standing of the consequences below is stated in
 
 [SPEC_METHOD, Bounded execution in this method](SPEC_METHOD.md#bounded-execution-in-this-method),
 outside this member, binds the step to that member's terms and applies
-these rows, except its delivery priority, which family F5 traces at §6.
-Its execution relation applies the second and fourth rows; its binding of
+these rows, except its delivery priority, which family F5 traces at [Cost and proportionality](#cost-and-proportionality).
+Its execution relation applies F2-R2 and F2-R4; its binding of
 the selected outcome to the product outcome, and of the owning relations
 and re-entry conditions to the chain's layers and change classes, applies
-the first and sixth rows; and its rule that the configuration sets the
+F2-R1 and F2-R6; and its rule that the configuration sets the
 frames for construction, assessment and disposition, the consumer of a
-step's return and any coordinator applies the fourth row; and its binding
-of the step to the construction relation applies the tenth to fourteenth
-rows. Two of its
+step's return and any coordinator applies F2-R4; and its binding
+of the step to the construction relation applies F2-R10, F2-R11, F2-R12,
+F2-R13 and F2-R14. Two of its
 statements apply other sections: the step's results in the core apply
 [Step results and disposition](#step-results-and-disposition), which family F3 traces, and the computational relations, actors and
 resource limits of the tenant's binding apply [SPEC_METHOD, Build-tenant binding](SPEC_METHOD.md#build-tenant-binding), which
@@ -107,7 +107,7 @@ its own locus:
 - F2-R10, binding A and Z and the three accounts: [SPEC_METHOD, Bounded execution in this method](SPEC_METHOD.md#bounded-execution-in-this-method); [FOUNDATIONS, Construction synthesis](FOUNDATIONS.md#construction-synthesis); [FOUNDATIONS, Preservation through construction](FOUNDATIONS.md#preservation-through-construction).
 - F2-R11, strategy: [EXECUTIVE_BASELINE Steel-thread delivery](EXECUTIVE_BASELINE.md#steel-thread-delivery); [SPEC_METHOD, Bounded execution in this method](SPEC_METHOD.md#bounded-execution-in-this-method).
 - F2-R12, composition boundaries: [FOUNDATIONS, Preservation through construction](FOUNDATIONS.md#preservation-through-construction); [Refinement](#refinement).
-- F2-R13, feedback and diagnosis: [SPEC_METHOD, Universal intake triage](SPEC_METHOD.md#universal-intake-triage); [ODD, Evidence and bounded decisions](ODD.md#evidence-and-bounded-decisions); [FOUNDATIONS, Parallel derivation and mutual assurance](FOUNDATIONS.md#parallel-derivation-and-mutual-assurance) and [Change impact and evidence reuse](FOUNDATIONS.md#change-impact-and-evidence-reuse); [DESIGN_MODULE, Proportional design sequencing](DESIGN_MODULE.md#proportional-design-sequencing), where repeated material surprises are evidence for diagnosis; [EXECUTIVE_BASELINE, Failure classification](EXECUTIVE_BASELINE.md#failure-classification), whose first row diagnoses a coherent capability that is not the selected Product; [ASSURANCE, Verification layers](ASSURANCE.md#verification-layers), where no scenario for a capability can be written.
+- F2-R13, feedback and diagnosis: [SPEC_METHOD, Universal intake triage](SPEC_METHOD.md#universal-intake-triage); [ODD, Evidence and bounded decisions](ODD.md#evidence-and-bounded-decisions); [FOUNDATIONS, Parallel derivation and mutual assurance](FOUNDATIONS.md#parallel-derivation-and-mutual-assurance) and [Change impact and evidence reuse](FOUNDATIONS.md#change-impact-and-evidence-reuse); [DESIGN_MODULE, Proportional design sequencing](DESIGN_MODULE.md#proportional-design-sequencing), where repeated material surprises are evidence for diagnosis; [EXECUTIVE_BASELINE, Failure classification](EXECUTIVE_BASELINE.md#failure-classification), whose row for an implementation that produces a coherent capability that is not the selected Product diagnoses it; [ASSURANCE, Verification layers](ASSURANCE.md#verification-layers), where no scenario for a capability can be written.
 - F2-R14, preservation, progress and completion, and evaluation and completion: [EVALUATION, Claims](EVALUATION.md#claims); [Step results and disposition](#step-results-and-disposition); [Cost and proportionality](#cost-and-proportionality); [FOUNDATIONS, Assertions and observation](FOUNDATIONS.md#assertions-and-observation).
 
 Each consumer applies the rule and decides nothing the owning section does
@@ -201,7 +201,7 @@ further carrier is required.
 This subsection states the construction relation for this corpus: how a
 selected construction binds its current state and destination, chooses
 its work, composes its steps, corrects itself and claims completion. This
-section owns that relation. ACTIVATION §2 to §7, [EVALUATION, Claims](EVALUATION.md#claims),
+section owns that relation. [Context construction under an envelope](#context-construction-under-an-envelope), [Step results and disposition](#step-results-and-disposition), [Totality and refinement](#totality-and-refinement), [Work state and restart](#work-state-and-restart), [Cost and proportionality](#cost-and-proportionality), [Closed result and reuse](#closed-result-and-reuse), [EVALUATION, Claims](EVALUATION.md#claims),
 [SPEC_METHOD, Change management](SPEC_METHOD.md#change-management) and [SPEC_METHOD, Bounded execution in this method](SPEC_METHOD.md#bounded-execution-in-this-method), EXECUTIVE_BASELINE and ODD apply it through their
 local bindings; none creates a competing determination (P6).
 
@@ -340,7 +340,7 @@ mechanisms and additional assurance policies retain their owners:
 EXECUTIVE_BASELINE for this corpus's Executive, PROFILES for the
 profiles, [SPEC_METHOD, Build-tenant binding](SPEC_METHOD.md#build-tenant-binding) for the tenant's binding. The existing work and
 evidence carriers hold the necessary state ([TICKETS](TICKETS.md); the
-closed results of §7); the relation adds no independent ledger, required
+closed results of [Closed result and reuse](#closed-result-and-reuse)); the relation adds no independent ledger, required
 role sequence or orchestration runtime. It establishes no general solver,
 no fixed organisational structure, no guaranteed convergence and no
 theorem of categorical universality (P6, P2). Purpose and material
@@ -362,7 +362,7 @@ relations without conversation history, commentary or a prior actor's memory
   each by identity and hash or by an input commit;
 - the evaluation or evaluation family the step performs and its result
   algebra: the core of [FOUNDATIONS, Results](FOUNDATIONS.md#results) or
-  a refinement mapped into it (§3);
+  a refinement mapped into it ([Step results and disposition](#step-results-and-disposition));
 - the bounded affected relation set and the applicable governing
   invariants;
 - the accepted transformation-admission relations the step relies on ([Totality and refinement](#totality-and-refinement));
@@ -540,7 +540,7 @@ frame grants no authority
 ([FOUNDATIONS, Authority kinds](FOUNDATIONS.md#authority-kinds), What
 creates no authority): each activation binds its subject, result algebra,
 actor capability and admitted authority through its intake (Intake above)
-and its activation (§2).
+and its activation ([Context construction under an envelope](#context-construction-under-an-envelope)).
 
 Admission of a configuration. A configuration is admitted by the smallest
 existing authority that owns the material decision the configuration
@@ -669,7 +669,7 @@ conditions that were evaluated, as an actor cannot report an evaluation it
 did not perform
 ([FOUNDATIONS, Results](FOUNDATIONS.md#results), Not performed), and is
 no disposition at a boundary owned elsewhere
-(§3 Disposition). Where an assessment or a reserved acceptance does apply,
+([Disposition](#disposition)). Where an assessment or a reserved acceptance does apply,
 it stays required, and an insufficiency found during the work withholds
 the dependent effect and returns the question to its owner. Carriers and
 profiles refer to this paragraph and add only their own carrier binding
@@ -796,8 +796,7 @@ the actor's envelope B:
    owner of the grant or envelope, who may delegate that choice in the grant
    (RF-014 vests the selection in human authority; a grant is that authority
    exercised in advance). Whether a compression preserved what the
-   evaluation needs is a claim with the standing of any other (EVALUATION
-   §1): the compressing step records the compression and its preservation
+   evaluation needs is a claim with the standing of any other ([EVALUATION, Claims](EVALUATION.md#claims)): the compressing step records the compression and its preservation
    argument, and the claim is assessed independently only where the
    promotion it serves needs independent assessment ([EVALUATION, Independent assessment](EVALUATION.md#independent-assessment)).
 4. Declared inputs. Acquire declared inputs by their exact identity. A declared input absent
@@ -879,7 +878,7 @@ perform the evaluation, activation returns `out_of_frame` where no such
 pairing declares a material relation or capability the evaluation needs,
 and otherwise the `activation_refusal` whose cause holds
 ([REFERENCE_FRAME, Method functions](REFERENCE_FRAME.md#method-functions)); both are
-outcomes of §3 Admission and activation. Work does not proceed through
+outcomes of [Admission and activation](#admission-and-activation). Work does not proceed through
 implied context (P0, P5).
 
 ### Evaluation
@@ -1481,7 +1480,7 @@ the consequences below is stated in
 
 | Id | Premises, with standing | Consequence that follows | Rule in this member that states it | Added domain or policy choice, and its owner | Pillar |
 |---|---|---|---|---|---|
-| F4-R1 | P3 (independent), P0 (recovered); instance premises a, b | By P3 work state binds an exact basis, and by P0 an actor holds only part of it at a time, so work state is an object: the workspace, the governing basis, the applicable closed results and judgments, the residuals and the uncertainty over external effects | [Work state and restart](#work-state-and-restart), first paragraph | its carrier (files, an event stream, another admitted owner): the profile or realisation | 2, 5 |
+| F4-R1 | P3 (independent), P0 (recovered); instance premises a, b | By P3 work state binds an exact basis, and by P0 an actor holds only part of it at a time, so work state is an object: the workspace, the governing basis, the applicable closed results and judgments, the residuals and the uncertainty over external effects | [Work state and restart](#work-state-and-restart), its paragraph defining work state | its carrier (files, an event stream, another admitted owner): the profile or realisation | 2, 5 |
 | F4-R2 | P0 (recovered), P3 (independent), P4b (derived from P0 and P2, with P0's premise that step-produced facts are not re-acquirable), P6 (independent); instance premises a, c | By P0 an actor's context is bounded and disposable, by P3 the workspace binds the exact state, and by P4b recorded facts persist where the context does not, so the workspace is the truth surface and an actor's context a disposable account of it; current evidence corrects the account; discarding the account resets nothing | [The workspace and an actor's account](#the-workspace-and-an-actors-account) | the observations and reconciliations a resumption needs: the recovery contract, which is the resuming step's intake with the work state | 6, 9 |
 | F4-R3 | P5 (derived from P0 and P6, with P0's open-world premise), P6 (independent); instance premise d | By P5 an effect of uncertain completion is undecided, and by P6 repeating an effect needs evidence that it is safe, so an effect of uncertain completion is reconciled before any repetition or dependent action; resumption does not imply idempotence | [Work state and restart](#work-state-and-restart) Resumption; [Effects](#effects) | none | 4, 5 |
 | F4-R4 | P2 (independent), P6 (independent); instance premise b | By P2 progress is movement toward the selected outcome, and by P6 acceptance binds what was evaluated, so acceptance binds one exact checkpoint; a restart states why repair of retained work is insufficient; progress is accepted movement towards the selected outcome, not a count; finer progress categories refine these with a map | [Work state and restart](#work-state-and-restart) Checkpoint and Progress | progress and churn projections: their consumer | 5 |
@@ -1542,8 +1541,8 @@ Work that an interruption left partly written is part of the current
 material state from which resumption (above) starts, and is assessed as
 it stands; an assessment that was not performed has no result and is
 never recorded as performed
-([FOUNDATIONS, Results](FOUNDATIONS.md#results); §3 Construction
-availability). The method imposes no universal reset and no obligation to
+([FOUNDATIONS, Results](FOUNDATIONS.md#results);
+[Construction availability](#construction-availability)). The method imposes no universal reset and no obligation to
 replay the complete history. The recovery contract that applies, which is
 the resuming step's intake with the work state, determines which
 observations and which effect reconciliations the next dependent action
@@ -1801,7 +1800,7 @@ adopted contributions included ([EVALUATION, Independent assessment](EVALUATION.
 the changed realisation paths, the authority paths added or removed, the
 retained and open seams, the focused proof, any required integration
 proof, the explicit non-changes, and any assessor's recommended
-disposition, with the decision owner's beside it once one is made (§3).
+disposition, with the decision owner's beside it once one is made ([Step results and disposition](#step-results-and-disposition)).
 Consumers choose the representation. Transition evidence is a read
 model; it does not become specification, design or admission authority
 (P6, P4b).

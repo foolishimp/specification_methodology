@@ -31,8 +31,8 @@ Routes, in bytes:
 5. [FOUNDATIONS, Assertions and observation](../FOUNDATIONS.md#assertions-and-observation): 5995.
 6. [FOUNDATIONS, Parallel derivation and mutual assurance](../FOUNDATIONS.md#parallel-derivation-and-mutual-assurance): 3375.
 7. [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
-8. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5556.
-9. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 783.
+8. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5614.
+9. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 790.
 
 Read first: routes 1 and 3; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15790 bytes). Acquire the rest when material.
 
@@ -60,7 +60,7 @@ Read first: routes 1 and 3; once, on first adopting any shipped frame, the [comm
 
 ## Capability Envelope
 
-Bytes: routes 119501; read first 16320; bound outside the routes 29978.
+Bytes: routes 119674; read first 16320; bound outside the routes 29978.
 
 [Common lines](../README.md#capability-envelope).
 

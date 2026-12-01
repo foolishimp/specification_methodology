@@ -40,10 +40,10 @@ Routes, in bytes:
 14. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42071; family-table rows F3-R2, F3-R9, F3-R10, F3-R11, F3-R12, F3-R13 and F3-R14 of 18.
 15. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3509, within route 14.
 16. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6991.
-17. [AXIOMATIC_CALCULUS, Foundation to law](../AXIOMATIC_CALCULUS.md#foundation-to-law): 26730; family-table rows F9-R3, F9-R4, F9-R5, F9-R6, F9-R7, F9-R8, F9-R9, F9-R11, F9-R12, F9-R13 and F9-R18 of 19.
+17. [AXIOMATIC_CALCULUS, Foundation to law](../AXIOMATIC_CALCULUS.md#foundation-to-law): 27034; family-table rows F9-R3, F9-R4, F9-R5, F9-R6, F9-R7, F9-R8, F9-R9, F9-R11, F9-R12, F9-R13 and F9-R18 of 19.
 18. [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
-19. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5556.
-20. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 783.
+19. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5614.
+20. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 790.
 
 Read first: routes 3, 11, 12 and 15; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15790 bytes). Acquire the rest when material.
 
@@ -57,7 +57,7 @@ An identity resolves one member under one type, context, owner, scope and basis,
 
 ## Invariants
 
-- Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 10353 bytes).
+- Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 10736 bytes).
 - Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34105 bytes).
 
 [Common lines](../README.md#invariants).
@@ -74,7 +74,7 @@ An identity resolves one member under one type, context, owner, scope and basis,
 
 ## Capability Envelope
 
-Bytes: routes 168558; read first 14285; bound outside the routes 44458.
+Bytes: routes 169035; read first 14285; bound outside the routes 44841.
 
 [Common lines](../README.md#capability-envelope).
 

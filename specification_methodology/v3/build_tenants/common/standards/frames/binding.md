@@ -31,18 +31,18 @@ Routes, in bytes:
 4. [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
 5. [EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment): 4657.
 6. [AXIOMATIC_CALCULUS, AC-018 Structural and semantic separation](../AXIOMATIC_CALCULUS.md#ac-018-structural-and-semantic-separation): 562.
-7. [AXIOMATIC_CALCULUS, AC-019 Valid model](../AXIOMATIC_CALCULUS.md#ac-019-valid-model): 929.
+7. [AXIOMATIC_CALCULUS, AC-019 Valid model](../AXIOMATIC_CALCULUS.md#ac-019-valid-model): 993.
 8. [ACTIVATION, Effects](../ACTIVATION.md#effects): 3679.
 9. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42071; family-table rows F3-R2, F3-R9, F3-R10, F3-R11, F3-R12 and F3-R13 of 18.
 10. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3509, within route 9.
 11. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6991.
-12. [AXIOMATIC_CALCULUS, Foundation to law](../AXIOMATIC_CALCULUS.md#foundation-to-law): 26730; family-table rows F9-R9, F9-R14 and F9-R18 of 19.
-13. [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 33077; family-table rows F6-R5, F6-R6, F6-R7, F6-R8, F6-R9, F6-R10 and F6-R15 of 17.
-14. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 21786; family-table rows F7-R5 and F7-R6 of 13.
+12. [AXIOMATIC_CALCULUS, Foundation to law](../AXIOMATIC_CALCULUS.md#foundation-to-law): 27034; family-table rows F9-R9, F9-R14 and F9-R18 of 19.
+13. [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 33592; family-table rows F6-R5, F6-R6, F6-R7, F6-R8, F6-R9, F6-R10 and F6-R15 of 17.
+14. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 22256; family-table rows F7-R5 and F7-R6 of 13.
 15. [SPEC_METHOD, Foundation to law: chain, outcome and build-tenant binding](../SPEC_METHOD.md#foundation-to-law-chain-outcome-and-build-tenant-binding): 23468; family-table rows F10-R7, F10-R11, F10-R12 and F10-R13 of 13.
 16. [SPEC_METHOD, Foundation to law: change management and ambiguity](../SPEC_METHOD.md#foundation-to-law-change-management-and-ambiguity): 19848; family-table rows F11-R3, F11-R5 and F11-R7 of 10.
-17. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5556.
-18. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 783.
+17. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5614.
+18. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 790.
 
 Read first: routes 1, 4 and 10; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15790 bytes). Acquire the rest when material.
 
@@ -54,7 +54,7 @@ Read first: routes 1, 4 and 10; once, on first adopting any shipped frame, the [
 
 ## Invariants
 
-- Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 10353 bytes).
+- Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 10736 bytes).
 - Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34105 bytes).
 
 [Common lines](../README.md#invariants).
@@ -69,7 +69,7 @@ Read first: routes 1, 4 and 10; once, on first adopting any shipped frame, the [
 
 ## Capability Envelope
 
-Bytes: routes 275760; read first 19402; bound outside the routes 44458.
+Bytes: routes 277286; read first 19402; bound outside the routes 44841.
 
 [Common lines](../README.md#capability-envelope).
 

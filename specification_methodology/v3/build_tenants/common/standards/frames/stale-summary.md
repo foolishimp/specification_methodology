@@ -31,9 +31,9 @@ Routes, in bytes:
 3. [ACTIVATION, Transitions](../ACTIVATION.md#transitions): 5068.
 4. [ACTIVATION, Construction availability](../ACTIVATION.md#construction-availability): 3042.
 5. [ACTIVATION, Effects](../ACTIVATION.md#effects): 3679.
-6. [ACTIVATION, Work state and restart](../ACTIVATION.md#work-state-and-restart): 20322.
-7. [ACTIVATION, The workspace and an actor's account](../ACTIVATION.md#the-workspace-and-an-actors-account): 3832, within route 6.
-8. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5556.
+6. [ACTIVATION, Work state and restart](../ACTIVATION.md#work-state-and-restart): 20366.
+7. [ACTIVATION, The workspace and an actor's account](../ACTIVATION.md#the-workspace-and-an-actors-account): 3858, within route 6.
+8. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5614.
 9. [TICKETS, Execution and verification authority separation (UP-007)](../TICKETS.md#execution-and-verification-authority-separation-up-007): 3534.
 10. [TICKETS, Recorded judgment and owner-ruling continuity](../TICKETS.md#recorded-judgment-and-owner-ruling-continuity): 5923.
 11. [TICKETS, Condition-based closure and reuse](../TICKETS.md#condition-based-closure-and-reuse): 2538.
@@ -44,7 +44,7 @@ Routes, in bytes:
 16. [TICKETS, Foundation to law: work carriers](../TICKETS.md#foundation-to-law-work-carriers): 23327; family-table rows F13-R1, F13-R2, F13-R3, F13-R8, F13-R9 and F13-R11 of 11.
 17. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
 18. [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
-19. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 783.
+19. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 790.
 
 Read first: routes 7, 8 and 14; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15790 bytes). Acquire the rest when material.
 
@@ -56,7 +56,7 @@ Read first: routes 7, 8 and 14; once, on first adopting any shipped frame, the [
 
 ## Invariants
 
-- Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 10353 bytes).
+- Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 10736 bytes).
 - Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34105 bytes).
 - Evidence reuse ([FOUNDATIONS, Change impact and evidence reuse](../FOUNDATIONS.md#change-impact-and-evidence-reuse); 4754 bytes).
 
@@ -74,7 +74,7 @@ Read first: routes 7, 8 and 14; once, on first adopting any shipped frame, the [
 
 ## Capability Envelope
 
-Bytes: routes 178161; read first 12897; bound outside the routes 44458.
+Bytes: routes 178378; read first 12981; bound outside the routes 44841.
 
 [Common lines](../README.md#capability-envelope).
 

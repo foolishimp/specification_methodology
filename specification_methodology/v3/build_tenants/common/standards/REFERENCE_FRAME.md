@@ -128,7 +128,7 @@ context construction of
 [ACTIVATION, Context construction under an envelope](ACTIVATION.md#context-construction-under-an-envelope);
 and the frame objects, authority kinds, disjointness and independence and
 frame tuple of [FOUNDATIONS, Frame objects](FOUNDATIONS.md#frame-objects). A rule in
-another member is marked "outside this member" in the third column; the
+another member is marked "outside this member" in its column "Rule in this member that states it"; the
 table owns none of the rules it names. Its instance premises are: (a) a
 workspace holds more material than one actor's capability envelope (its
 competence, context capacity, tools and access) can evaluate at once; (b)
@@ -188,11 +188,11 @@ RF-012, and the mapping of the outcomes of [Method functions](#method-functions)
 [Workspace coverage](#workspace-coverage) into the core, apply the core result algebra and its refinement rule;
 they are traced in family F3 at
 [FOUNDATIONS, Results](FOUNDATIONS.md#results), and the rows above trace
-only what those rules decide about frames. Claim 9 of [Core claims](#core-claims) and item 8 of [Violations](#violations)
+only what those rules decide about frames. Claim 9 of [Core claims](#core-claims) and V-8 of [Violations](#violations)
 state RF-012 and go with it to F3. [Core claims](#core-claims) states ten core claims that the rules
 named in the rows, or RF-012, make precise; it adds no rule of its own. [Violations](#violations)
 lists violations, each of the rule it cites, and each is traced in that
-rule's row or, for item 8, in F3. [Closure](#closure) states when a project operates under this member: when the
+rule's row or, for V-8, in F3. [Closure](#closure) states when a project operates under this member: when the
 rules named in the rows hold for its frame set, with no frame machinery,
 global context, universal completeness or domain authority inferred from
 adopting the member.
@@ -206,7 +206,7 @@ its own locus:
 - F1-R3, scope: [PRODUCT_DEFINITION, Semantic-resolution conformance cases](PRODUCT_DEFINITION.md#semantic-resolution-conformance-cases), whose `Frame` case keeps a same-spelled runtime carrier outside this context.
 - F1-R4, imports: no separate consumer applies. The declaration binds this member alone; its rule is [FOUNDATIONS, Imports between members](FOUNDATIONS.md#imports-between-members), traced in family F12, and the sections of this member use the imported concepts under it.
 - F1-R5, the frame as a finite specification: [ACTIVATION, Configuration](ACTIVATION.md#configuration), for the active frame configuration; the other objects the row names are used by this member's own sections, which the rows below trace.
-- F1-R6, evaluation relativity: [Revision actions](#revision-actions), through question 1 of the diagnostic order; the [EXECUTIVE_BASELINE family table](EXECUTIVE_BASELINE.md#foundation-to-law), whose row for specialist frames applies the declaration requirement.
+- F1-R6, evaluation relativity: [Revision actions](#revision-actions), through DO-1 of the diagnostic order; the [EXECUTIVE_BASELINE family table](EXECUTIVE_BASELINE.md#foundation-to-law), whose row for specialist frames applies the declaration requirement.
 - F1-R7, finite attention and the size measurement: [ACTIVATION, The step](ACTIVATION.md#the-step); [CONFORMANCE, Construction trials](CONFORMANCE.md#construction-trials); [SPEC_METHOD, Build-tenant binding](SPEC_METHOD.md#build-tenant-binding); [EVALUATION, Frame qualification](EVALUATION.md#frame-qualification); [EXECUTIVE_BASELINE, The three duties](EXECUTIVE_BASELINE.md#the-three-duties).
 - F1-R8, material sufficiency: [IDENTITY Boundaries and sufficiency claims](IDENTITY.md#boundaries-and-sufficiency-claims); [CONFORMANCE, Discriminator coverage](CONFORMANCE.md#discriminator-coverage), discriminator J26.
 - F1-R9, irrelevance exclusion: [CONFORMANCE, Discriminator coverage](CONFORMANCE.md#discriminator-coverage), discriminator J26; otherwise no separate consumer applies, because exclusion is performed inside the context construction the row names.
@@ -231,7 +231,7 @@ its own locus:
 - F1-R28, interaction and authority coverage: [ASSURANCE, Combinatorial coverage and testing value](ASSURANCE.md#combinatorial-coverage-and-testing-value); [EXECUTIVE_BASELINE, Coverage application](EXECUTIVE_BASELINE.md#coverage-application).
 - F1-R29, failure coverage: [ASSURANCE, Combinatorial coverage and testing value](ASSURANCE.md#combinatorial-coverage-and-testing-value).
 - F1-R30, high-risk separately activated coverage: no separate consumer applies. Which evaluations require it is human authority's choice, recorded in the frame-set declaration of [Frame-set declaration](#frame-set-declaration) and audited under [Workspace coverage](#workspace-coverage); a profile that activates a separate assessor, such as [EXECUTIVE_BASELINE, Derived Reviewer frame](EXECUTIVE_BASELINE.md#derived-reviewer-frame) and [EXECUTIVE_BASELINE, Actor binding and independence](EXECUTIVE_BASELINE.md#actor-binding-and-independence), does so under the independence law of [EVALUATION, Independent assessment](EVALUATION.md#independent-assessment) and names this section nowhere.
-- F1-R31, operational full coverage: [EXECUTIVE_BASELINE, Coverage application](EXECUTIVE_BASELINE.md#coverage-application); [ASSURANCE, Testing evidence composition](ASSURANCE.md#testing-evidence-composition), item 6.
+- F1-R31, operational full coverage: [EXECUTIVE_BASELINE, Coverage application](EXECUTIVE_BASELINE.md#coverage-application); [ASSURANCE, Testing evidence composition](ASSURANCE.md#testing-evidence-composition), which applies OC-6.
 - F1-R32, missing-frame signals and diagnostic order: [EXECUTIVE_BASELINE, Empirical revision boundary](EXECUTIVE_BASELINE.md#empirical-revision-boundary), [EXECUTIVE_BASELINE, Coverage application](EXECUTIVE_BASELINE.md#coverage-application), [EXECUTIVE_BASELINE, Missing-frame and re-entry application](EXECUTIVE_BASELINE.md#missing-frame-and-re-entry-application) and [EXECUTIVE_BASELINE, Failure classification](EXECUTIVE_BASELINE.md#failure-classification); [Revision actions](#revision-actions).
 - F1-R33, acquisition: [ACTIVATION, The workspace and an actor's account](ACTIVATION.md#the-workspace-and-an-actors-account); [AXIOMATIC_CALCULUS Constraint surfaces](AXIOMATIC_CALCULUS.md#constraint-surfaces); [ODD, Conforming agentic development](ODD.md#conforming-agentic-development) and [ODD, Canonical compression](ODD.md#canonical-compression), and the [ODD family table](ODD.md#foundation-to-law), whose row imports F1 for acquisition; [TICKETS, From carrier to execution](TICKETS.md#from-carrier-to-execution); [UX, Carrier binding](UX.md#carrier-binding).
 - F1-R34, activation: [Method functions](#method-functions), where `activate` returns `out_of_frame` itself; [CONFORMANCE, Discriminator coverage](CONFORMANCE.md#discriminator-coverage), discriminator J37.
@@ -412,8 +412,8 @@ conversational or historical context (P0 with the actor-change premise).
 
 Frame adequacy includes actor usability. When the material manifold
 exceeds an actor's capability envelope, the remedies are those of
-[ACTIVATION, Context construction under an envelope](ACTIVATION.md#context-construction-under-an-envelope)
-step 3, which owns the list: among them selecting another actor, refining
+[ACTIVATION, Context construction under an envelope](ACTIVATION.md#context-construction-under-an-envelope),
+its Fit step, which owns the list: among them selecting another actor, refining
 the frame into steps, sequencing activations and a lawful compression
 (RF-017). Choosing among them is human authority's, exercised directly or
 in advance through the grant; [ACTIVATION, Context construction under an envelope](ACTIVATION.md#context-construction-under-an-envelope) says which of them a step
@@ -541,9 +541,9 @@ revise(frame_set, new_evidence, failures, capability_change, topology_change)
 
 `declare` is [Frame-set declaration](#frame-set-declaration); `activate` and `evaluate` are [ACTIVATION, The step](ACTIVATION.md#the-step) and [ACTIVATION, Context construction under an envelope](ACTIVATION.md#context-construction-under-an-envelope);
 `evaluate` returns its result under RF-012, and the closed result is
-returned and reused under [ACTIVATION, Closed result and reuse](ACTIVATION.md#closed-result-and-reuse); `conjoin` and `translate` are §6;
-`audit_coverage` is §8, which maps the statuses of its ledger to the core;
-`revise` is §10. [EVALUATION, Qualification of frames and of the method](EVALUATION.md#qualification-of-frames-and-of-the-method) qualifies each.
+returned and reused under [ACTIVATION, Closed result and reuse](ACTIVATION.md#closed-result-and-reuse); `conjoin` and `translate` are [Frames in conjunction](#frames-in-conjunction);
+`audit_coverage` is [Workspace coverage](#workspace-coverage), which maps the statuses of its ledger to the core;
+`revise` is [Discovery and revision](#discovery-and-revision). [EVALUATION, Qualification of frames and of the method](EVALUATION.md#qualification-of-frames-and-of-the-method) qualifies each.
 
 The outcomes of `activate`, `conjoin` and `translate` form a refinement of
 the core algebra, stated under the refinement rule of
@@ -742,9 +742,9 @@ and with the status, whose meaning stays here (P5, P6):
 |---|---|---|
 | `covered` | a capable frame of S evaluates it on the tuple, with no unresolved conflict among what covers it | `satisfied` |
 | `separately_covered` | separately activated frames of S each evaluate it on the tuple, with no unresolved conflict among them (High-risk separately activated coverage) | `satisfied` |
-| `excluded_by_authority` | the governing authority the row cites excludes the evaluation from the claim (Operational full coverage, item 7) | `satisfied` |
+| `excluded_by_authority` | the governing authority the row cites excludes the evaluation from the claim ([Operational full coverage](#operational-full-coverage), OC-7) | `satisfied` |
 | `conditionally_covered` | a capable frame of S covers it only under a condition the audit has not established; the residual names the condition and the evidence that would decide it | `indeterminate` |
-| `conflicted` | the frames, results or authorities that cover it conflict, and the conflict is unresolved; the conflict is the counterexample and stays unresolved for the decision authority (Operational full coverage, item 6) | `falsified` |
+| `conflicted` | the frames, results or authorities that cover it conflict, and the conflict is unresolved; the conflict is the counterexample and stays unresolved for the decision authority ([Operational full coverage](#operational-full-coverage), OC-6) | `falsified` |
 | `uncovered` | no capable frame of S evaluates it, and no cited authority excludes it; that absence is the counterexample | `falsified` |
 | `unknown` | the admissible evidence cannot decide whether a capable frame of S covers it, as where the actor capability or the materiality is unknown | `indeterminate` |
 
@@ -799,20 +799,20 @@ neither relation (P6).
 A frame set has operational full coverage for its declared tuple when
 :
 
-1. every known material evaluation is covered by at least one capable
-   frame;
-2. every material interaction has a declared evaluation, conjunction,
-   translation or composition relation;
-3. every evaluation has semantic and decision authority, and every
-   material operation has its inherited operation authority;
-4. every mandatory claim has an admissible evidence path and a refusal
-   path;
-5. the required independently activated overlaps and
-   assurance-independence conditions are present;
-6. no unresolved frame-result conflict is hidden by aggregation;
-7. excluded evaluations cite their governing authority; and
-8. uncovered and unknown residuals are explicit and compatible with the
-   claim.
+- OC-1: every known material evaluation is covered by at least one capable
+  frame;
+- OC-2: every material interaction has a declared evaluation, conjunction,
+  translation or composition relation;
+- OC-3: every evaluation has semantic and decision authority, and every
+  material operation has its inherited operation authority;
+- OC-4: every mandatory claim has an admissible evidence path and a refusal
+  path;
+- OC-5: the required independently activated overlaps and
+  assurance-independence conditions are present;
+- OC-6: no unresolved frame-result conflict is hidden by aggregation;
+- OC-7: excluded evaluations cite their governing authority; and
+- OC-8: uncovered and unknown residuals are explicit and compatible with the
+  claim.
 
 Operational full coverage is relative to its tuple. It is not a claim that
 no undiscovered evaluation exists (P6; P0 with the open-world premise).
@@ -868,13 +868,13 @@ Diagnosis asks, in this order (P2):
 7. DO-7: Is the evaluation family itself wrong or incomplete?
 8. DO-8: Is another frame required?
 
-Question 1 is answered by family inclusion, not by set membership. An
+DO-1 is answered by family inclusion, not by set membership. An
 evaluation is within a frame's family when the question it decides is one
 the frame's declared evaluation family states, at the frame's declared
 coordinates (RF-001). Membership of the frame in the frame set, the frame's
 name, a role label or similar wording of the question does not place an
 evaluation in the frame's family; an activation of a frame on an evaluation
-outside its family answers question 1 no, whatever the frame's standing in
+outside its family answers DO-1 no, whatever the frame's standing in
 the set (P2, the evaluations determine the attention surface; P1, a name
 carries no meaning; the material relation drawn is evaluation-to-family
 inclusion).
