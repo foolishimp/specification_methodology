@@ -383,6 +383,9 @@ BREACHES = [
     ("It meets obligation 23 and conditions 1 and 2.", [("ordinal", "obligation 23"), ("ordinal", "conditions 1")]),
     ("It states claim 9 and the third case.", [("ordinal", "claim 9"), ("ordinal", "third case")]),
     ("Its tag page is releases/tag/stdo%2Fv3.3.0-rc.7 today.", [("release-version", "v3.3.0-rc.7")]),
+    ("REQ-ALG-007 acceptance 3 and law 2 hold.", [("ordinal", "acceptance 3"), ("ordinal", "law 2")]),
+    ("It needs git 2.38 or later, since merge-tree came with 2.38.", [("release-version", "2.38"), ("release-version", "2.38")]),
+    ("The basis, for example 1.0.0-rc.2, is bound once.", [("release-version", "1.0.0-rc.2")]),
     ("The claim rests on lines 10-20.", [("line-range", "lines 10-20")]),
     ("Its warning is at GETTING_STARTED.md:864.", [("line-range", "GETTING_STARTED.md:864")]),
 ]
@@ -420,6 +423,10 @@ LAWFUL = [
     "It took 3.5 times as long, 0.75 of a run at 2.25 per call, by 14:05; Python 3.12 runs it.",
     "The word deadbeefcafebabe has no digit; the cut the release record names follows.",
     "See [the ruling](#2026-12-01-owner-ruling) and [the frame](#rf-002-finite-attention).",
+    "REQ-ALG-007-A3 and REQ-ALG-007-S2 hold, as L2 and law L5 of the calculus state.",
+    "A score of 0.8 or higher passes; 2.5 seconds or longer is slow.",
+    "Git gives its version, such as `2.50.1`, on its first line; a digest such as `" + "ab12" * 16 + "` is long.",
+    "A name such as `stdo-v2.0.0-manifest.json` puts a version in a name, e.g. `policy-v1`.",
 ]
 
 
@@ -767,6 +774,177 @@ class PlacesByKind(unittest.TestCase):
                 check_references(definition, [root / ".ai-workspace"])
 
 
+# A basis that carries the rule: a cut after the last one without it.
+AFTER_RULE = "stdo://releases/v3.3.0/"
+
+
+def on_basis(definition: Path, uri: str) -> None:
+    document = json.loads(definition.read_text(encoding="utf-8"))
+    document["constitution"]["stdo"]["basis"]["uri"] = uri
+    write(definition, json.dumps(document, indent=2) + "\n")
+
+
+def with_tenant(definition: Path, **fields: object) -> None:
+    document = json.loads(definition.read_text(encoding="utf-8"))
+    document["how"]["build_tenants"][0].update(fields)
+    write(definition, json.dumps(document, indent=2) + "\n")
+
+
+class ExamplesAndBindings(unittest.TestCase):
+    def test_an_example_of_a_form_is_not_a_copy_unless_it_equals_a_binding(self) -> None:
+        """A version, digest or versioned name shown as an example of a form ("such as",
+        "for example", "for instance", "e.g.") binds nothing. The same value is a copy where
+        it equals the basis or a value a binding place holds, or where no example introduces it."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            src = root / "build_tenants/main/src"
+            write(src / "package.json", '{"name": "main", "version": "1.2.3", "dependencies": {"effect": "4.1.4"}}\n')
+            write(
+                src / "git.ts",
+                "// Git's version, as `git --version` gives it, such as `2.50.1`.\n"
+                "// Effect, for example 4.1.4, is pinned.\n"
+                "// It reads `git version 2.34.1` first.\n",
+            )
+            write(
+                root / "build_tenants/main/design/README.md",
+                "# Design\n\nThe basis, e.g. `stdo://releases/v1.0.0/`, and a digest such as `" + "0" * 64 + "`.\n"
+                "A version such as 9.9.9 or the line, such as STDO 1.0, and a short id such as `5ed628cde`.\n",
+            )
+            self.assertEqual(
+                lines_of(check_references(definition)),
+                [
+                    ("build_tenants/main/design/README.md", 3, "version-in-name", "stdo://releases/v1.0.0/"),
+                    ("build_tenants/main/design/README.md", 3, "content-digest", "0" * 64),
+                    ("build_tenants/main/design/README.md", 4, "release-version", "STDO 1.0"),
+                    ("build_tenants/main/src/git.ts", 2, "release-version", "4.1.4"),
+                    ("build_tenants/main/src/git.ts", 3, "release-version", "2.34.1"),
+                ],
+            )
+
+
+class CheckFixtures(unittest.TestCase):
+    TEXT = "Simulated: git version 2.34.1 at " + "ab" * 32 + ", under section 4 at step 2.\n"
+
+    def test_a_breach_on_purpose_passes_only_where_the_definition_declares_check_fixtures(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            with_tenant(definition, fixtures=["./build_tenants/main/src/fixtures/"])
+            write(root / "build_tenants/main/src/fixtures/git.txt", self.TEXT)
+            write(root / "build_tenants/main/src/fixtures/stdo_default.json", definition.read_text())
+            write(root / "build_tenants/main/src/inline.txt", self.TEXT)
+            report = check_references(definition)
+            self.assertEqual({path for path, *_ in lines_of(report)}, {"build_tenants/main/src/inline.txt"})
+            self.assertEqual(report["totals"]["content-digest"], 1)
+            self.assertEqual(
+                report["places"]["check-fixture"],
+                ["build_tenants/main/src/fixtures/git.txt", "build_tenants/main/src/fixtures/stdo_default.json"],
+            )
+            self.assertEqual(report["fixtures"], ["build_tenants/main/src/fixtures"])
+            # a fixture outside the Product is refused like any other reference
+            with_tenant(definition, fixtures=["../elsewhere/"])
+            with self.assertRaises(StdoError):
+                check_references(definition)
+
+    def test_a_definition_declaring_check_fixtures_verifies_against_the_shipped_schema(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            project, definition, store = new_project(Path(temporary), lawful_templates())
+            with_tenant(definition, fixtures=["./build_tenants/main/tests/fixtures/"])
+            code, text = run_main("--store", str(store.root), "status", "--definition", str(definition))
+            self.assertEqual(code, 0, text)
+            self.assertEqual(json.loads(text)["failures"], [])
+            with_tenant(definition, fixtures="./build_tenants/main/tests/fixtures/")
+            code, text = run_main("--store", str(store.root), "status", "--definition", str(definition))
+            self.assertEqual(code, 1, text)
+
+
+class GeneratedByDeclaration(unittest.TestCase):
+    def test_a_file_the_product_declares_generated_and_a_lock_file_are_records(self) -> None:
+        """A file is a generated record where the Product's attribute files mark it
+        `linguist-generated`, or where its name is a lock file's; the nearest attribute
+        file and the last matching line decide, as for any attribute."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            src = root / "build_tenants/main/src"
+            text = "Built from 3.3.0-rc.7 at " + "ab" * 32 + ", under section 4.\n"
+            for name in (
+                "indexes/one/INDEX.json",
+                "indexes/one/source/standards/A.md",
+                "indexes/CATALOG.json",
+                "indexes/kept.md",
+                "views/page.gen.md",
+                "GROUNDS.lock.json",
+                "grounds-lock.yaml",
+                "notes.md",
+            ):
+                write(src / name, json.dumps({"note": text}) + "\n" if name.endswith(".json") else text)
+            write(
+                root / ".gitattributes",
+                "# generated records\n"
+                "build_tenants/main/src/indexes/** linguist-generated\n"
+                "*.gen.md linguist-generated=true\n",
+            )
+            write(src / "indexes/.gitattributes", "kept.md -linguist-generated\n")
+            report = check_references(definition)
+            self.assertEqual(
+                sorted({path for path, *_ in lines_of(report)}),
+                ["build_tenants/main/src/indexes/kept.md", "build_tenants/main/src/notes.md"],
+            )
+            self.assertEqual(
+                report["places"]["generated-record"],
+                [
+                    "build_tenants/main/src/GROUNDS.lock.json",
+                    "build_tenants/main/src/grounds-lock.yaml",
+                    "build_tenants/main/src/indexes/.gitattributes",
+                    "build_tenants/main/src/indexes/CATALOG.json",
+                    "build_tenants/main/src/indexes/one/INDEX.json",
+                    "build_tenants/main/src/indexes/one/source/standards/A.md",
+                    "build_tenants/main/src/views/page.gen.md",
+                ],
+            )
+
+
+class Adoption(unittest.TestCase):
+    def test_a_basis_earlier_than_the_rule_is_measured_and_its_breaches_do_not_fail(self) -> None:
+        """SPEC_METHOD, Reference binding, Adoption: on a basis earlier than the rule, the
+        rule is no predicate over the Product's pages until its adoption work item closes.
+        The check still reports every breach, says it measures, and exits 0 for them."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            write(root / "specification/GOALS.md", "# Goals\n\nFinish step 3.\n")
+            for uri, standing in (
+                ("stdo://releases/v1.0.0/", "measure"),
+                ("stdo://releases/v3.0.4/", "measure"),
+                ("stdo://releases/v3.3.0-rc.7/", "measure"),
+                ("stdo://releases/v3.3.0-rc.8/", "predicate"),
+                ("stdo://releases/v3.3.0/", "predicate"),
+                ("stdo://releases/v9.8.7/", "predicate"),
+            ):
+                on_basis(definition, uri)
+                report = check_references(definition)
+                self.assertEqual((report["breach_count"], report["standing"]), (1, standing), uri)
+                self.assertEqual(report["basis"], uri)
+                self.assertFalse(report["valid"])
+                code, text = run_main("check-references", "--definition", str(definition))
+                self.assertEqual(code, 0 if standing == "measure" else 1, uri)
+                self.assertEqual(text.splitlines()[0], "specification/GOALS.md:3: ordinal: step 3: " + KINDS["ordinal"])
+                self.assertEqual("measure: " in text, standing == "measure", text)
+                code, text = run_main("check-references", "--definition", str(definition), "--json")
+                self.assertEqual(json.loads(text)["standing"], standing)
+            on_basis(definition, "stdo://releases/v3.0.4/")
+            # a Product whose adoption work item has closed says so; its breaches then fail
+            code, text = run_main("check-references", "--definition", str(definition), "--adopted")
+            self.assertEqual(code, 1, text)
+            self.assertEqual(check_references(definition, adopted=True)["standing"], "predicate")
+            # no breach: exit 0 on either side
+            write(root / "specification/GOALS.md", "# Goals\n\nFinish the step Admission.\n")
+            code, text = run_main("check-references", "--definition", str(definition))
+            self.assertEqual(code, 0, text)
+
+
 class CommandLine(unittest.TestCase):
     def run_main(self, *arguments: str) -> tuple[int, str]:
         output = io.StringIO()
@@ -778,6 +956,7 @@ class CommandLine(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             definition = product(root)
+            on_basis(definition, AFTER_RULE)
             code, text = self.run_main("check-references", "--definition", str(definition))
             self.assertEqual(code, 0)
             self.assertTrue(text.startswith("0 breaches in 0 of "))

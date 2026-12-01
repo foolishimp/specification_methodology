@@ -15,6 +15,8 @@ the files, never from a list of files:
 - Record roots the definition declares (tickets, their lanes, comments,
   sprints) are records, not pages, and are never walked; nor are the
   directories the manager's discovery skips, nor symlinks.
+- Check fixtures a build tenant declares (`fixtures`) hold breaches on
+  purpose, as test inputs; they are not authored pages and are not checked.
 - Places are exempt by kind:
   - a binding place (a Product Definition, a package manifest) and a release's
     record (the release note the manager's manifest designates) hold versions,
@@ -24,10 +26,11 @@ the files, never from a list of files:
     with a fragment, only that section) holds the exact versions, release URIs
     and digests of what it binds, never the basis's own; its line names,
     versioned names and positional references still count;
-  - a generated record (the installed-release manifest, a lockfile), a page a
-    generator record lists as its output (a frame manifest's frames), and a
-    marker-bounded generated region (the bootstrap block in a declared target,
-    the frame generator's README regions) are exempt for every kind;
+  - a generated record (the installed-release manifest, a lock file by its
+    name, a file the Product's attribute files mark `linguist-generated`), a
+    page a generator record lists as its output (a frame manifest's frames),
+    and a marker-bounded generated region (the bootstrap block in a declared
+    target, the frame generator's README regions) are exempt for every kind;
   - the generator-written digest fields of a frame manifest are generated; its
     other strings are authored;
   - text kept verbatim from a third party, such as a licence, is not an
@@ -40,6 +43,14 @@ the files, never from a list of files:
   or `enum` in a subschema may be cited anywhere. A value in an example, a
   default or an annotation is not fixed, and a release version stays a
   breach whatever fixes it.
+- An example of a form binds nothing: a version, digest or versioned name
+  that "such as", "for example", "for instance" or "e.g." introduces is not
+  reported, unless it equals the basis or a value a binding place among the
+  checked files holds, which makes it a copy.
+- The Adoption clause of the rule: on a basis earlier than the first
+  release that carries the rule, the report is a measure, and its breaches
+  do not fail the check until the Product's adoption work item closes,
+  which the caller states with `adopted`.
 
 The check reads files only; it needs no store and resolves no `stdo:` URI.
 """
@@ -61,7 +72,8 @@ from .constants import (
     PRODUCT_DEFINITION_KIND,
 )
 from .errors import StdoError
-from .product_definition import _SKIP_DIRECTORIES
+from .git_source import cut_coordinates
+from .product_definition import _SKIP_DIRECTORIES, basis_cut
 
 REPORT_KIND = "stdo.reference-binding-check"
 
@@ -86,7 +98,13 @@ PLACE_EXEMPTIONS: dict[str, frozenset[str]] = {
     "release-record": EXACT_VALUE_KINDS,
     "generator-record": frozenset(),
 }
-SKIPPED_PLACES = ("generated-record", "generated-page", "third-party-text")
+SKIPPED_PLACES = ("generated-record", "generated-page", "third-party-text", "check-fixture")
+
+# The Adoption clause of Reference binding: a Product governed on a basis
+# earlier than the rule adopts it by its own work item, and until that item
+# closes the rule is not a predicate over its pages. The rule entered the
+# method after this cut, the last one without it; every later cut carries it.
+LAST_CUT_WITHOUT_RULE = ("3.3.0", 7)
 
 FRAME_MANIFEST_KIND = "reference_frame_declarations"
 GENERATED_REGION_MARKERS = (
@@ -107,6 +125,11 @@ _LOCKFILES = frozenset(
         "go.sum",
     }
 )
+# A lock file by its name: `yarn.lock`, `GROUNDS.lock.json`, `pnpm-lock.yaml`.
+_LOCK_NAME = re.compile(r"^[^.].*?(?:\.lock|[.-]lock\.[A-Za-z]+)$")
+# A file the Product's attribute files mark generated (`.gitattributes`).
+_ATTRIBUTES_FILE = ".gitattributes"
+_GENERATED_ATTRIBUTE = "linguist-generated"
 _PACKAGE_MANIFESTS = frozenset({"package.json", "pyproject.toml", "Cargo.toml"})
 _PLUGIN_DIRECTORIES = frozenset({".claude-plugin", ".codex-plugin"})
 # A release's record: the release note the manager's installed-release
@@ -134,14 +157,29 @@ _LINE_NAME = re.compile(
     r"\b(?:STDO|[Ll]ine|[Rr]elease|[Vv]ersion|[Bb]asis)\s+v?\d+\.\d+(?![.\d])"
 )
 # A two-part version names a release only as one: with a `v` ("v3.3"), as a
-# series ("3.3.x"), or before a release word ("the 3.1 corrective cut", "3.3
-# candidates"). A decimal ("1.5 seconds", "3.5 times"), a time and a dotted
-# date are not versions; nor is a language version ("Python 3.12").
+# series ("3.3.x"), before a release word ("the 3.1 corrective cut", "3.3
+# candidates"), before "or later", "or newer", "or earlier" or "or older"
+# ("git 2.38 or later"), or after a word that a release came with or went
+# with ("came with 2.38", "introduced in 2.36"). A decimal ("1.5 seconds",
+# "3.5 times", "0.8 or higher"), a time and a dotted date are not versions;
+# nor is a language version ("Python 3.12"), nor a bare two-part number that
+# no such word places.
 _TWO_PART = re.compile(
-    r"(?<![\w.§%/-])(?:v\d+\.\d+(?![.\d\w])|\d+\.\d+\.x\b|\d+\.\d+(?![.\d\w])(?="
-    r"(?:\s+(?:corrective|stable|native|public|final|successor|minor|major|patch|development))*"
+    r"\b(?:came|introduced|added|shipped|removed|dropped|deprecated) (?:with|in) (?P<after>\d+\.\d+)(?!\.?\w)"
+    r"|(?<![\w.§%/-])(?P<version>v\d+\.\d+(?!\.?\w)|\d+\.\d+\.x\b|\d+\.\d+(?!\.?\w)(?="
+    r"\s+(?:or|and) (?:later|newer|earlier|older)\b"
+    r"|(?:\s+(?:corrective|stable|native|public|final|successor|minor|major|patch|development))*"
     r"\s+(?:cuts?|candidates?|releases?|lines?|series|bas(?:is|es)|constitutions?|distributions?|tags?|installs?)\b))"
 )
+# An example of a form: the words that introduce one, then at most two words
+# ("such as `git version 2.50.1`") and an opening quote before the value.
+_EXAMPLE_BEFORE = re.compile(
+    r"(?:\bsuch as|\bfor example,?|\bfor instance,?|\be\.g\.,?)\s+(?:[`'\"(]?[\w./:-]+\s+){0,2}[`'\"(]?$",
+    re.IGNORECASE,
+)
+# The exact values a binding place holds, for telling an example from a copy.
+_HELD_VERSION = re.compile(r"(?<![\w.])v?(\d+\.\d+\.\d+(?:-rc\.\d+)?)(?![\w]|\.\d)")
+_HELD_DIGEST = re.compile(r"(?<![0-9a-fA-F])(?:[0-9a-f]{64}|[0-9a-f]{40})(?![0-9a-fA-F])")
 # A release's URI, which names an exact version.
 _RELEASE_URI = re.compile(r"(?:^|[/:])releases/(v?\d+\.\d+\.\d+(?:-rc\.\d+|rc\d+)?)/$")
 # A version inside a file, index, artifact or identifier name, or a release URI.
@@ -194,7 +232,8 @@ _BARE_ANCHOR = re.compile(r"(?<![\w/.-])([\w./-]*\.md)#(\d[\w-]*)")
 _NUMBERED_PART = re.compile(
     r"\b(?:[Ss]teps?|[Ii]tems?|[Rr]ows?|[Rr]outes?|[Rr]ules?|[Pp]aragraphs?|[Cc]lauses?|[Qq]uestions?|"
     r"[Cc]riteri(?:on|a)|[Pp]arts?|[Dd]iscriminators?|[Ss]tages?|[Pp]hases?|[Oo]bligations?|"
-    r"[Cc]onditions?|[Pp]atterns?|[Cc]olumns?|[Bb]ullets?|[Ss]entences?|[Cc]laims?|[Cc]ases?)\s+\d+\b"
+    r"[Cc]onditions?|[Pp]atterns?|[Cc]olumns?|[Bb]ullets?|[Ss]entences?|[Cc]laims?|[Cc]ases?|"
+    r"[Aa]cceptances?|[Ll]aws?)\s+\d+\b"
 )
 # An ordinal word names a position only with a part of a page or table. With
 # a step, route or line it describes an order of work ("once its first step
@@ -225,6 +264,8 @@ class Surfaces:
     bootstrap_targets: frozenset[Path]
     located: tuple[tuple[Path, str], ...] = ()
     basis_values: frozenset[str] = frozenset()
+    fixtures: tuple[Path, ...] = ()
+    basis: str = ""
 
 
 def _local_reference(reference: Any, root: Path, where: str) -> Path | None:
@@ -289,6 +330,7 @@ def definition_surfaces(path: Path | str) -> Surfaces:
         add("specification", reference)
     for reference in how.get("common") or []:
         add("how-common", reference)
+    fixtures: list[Path] = []
     for tenant in how.get("build_tenants") or []:
         if not isinstance(tenant, dict):
             continue
@@ -296,6 +338,10 @@ def definition_surfaces(path: Path | str) -> Surfaces:
             add("design", reference)
         for reference in tenant.get("implementation") or []:
             add("implementation", reference)
+        for reference in tenant.get("fixtures") or []:
+            resolved = _local_reference(reference, root, "check fixture")
+            if resolved is not None and resolved not in fixtures:
+                fixtures.append(resolved)
     for basis in document.get("reference_frame_bases") or []:
         if isinstance(basis, dict):
             add("reference-frame-basis", basis.get("uri"))
@@ -349,8 +395,28 @@ def definition_surfaces(path: Path | str) -> Surfaces:
                 records.append(resolved)
     return Surfaces(
         definition, root, tuple(surfaces), tuple(records), frozenset(targets),
-        tuple(sorted(located)), frozenset(basis_values),
+        tuple(sorted(located)), frozenset(basis_values), tuple(sorted(fixtures)),
+        str(stdo_basis.get("uri", "")),
     )
+
+
+def standing(basis: str, adopted: bool = False) -> str:
+    """`predicate` where the rule binds the Product's pages, else `measure`.
+
+    The rule binds a Product whose basis carries it, and a Product on an
+    earlier basis once its adoption work item has closed (`adopted`). A basis
+    the check cannot place is held to the rule.
+    """
+    if adopted:
+        return "predicate"
+    try:
+        version, ordinal = cut_coordinates(basis_cut(basis))
+    except (StdoError, ValueError):
+        return "predicate"
+    last_version, last_ordinal = LAST_CUT_WITHOUT_RULE
+    key = (tuple(int(part) for part in version.split(".")), ordinal is None, ordinal or 0)
+    last = (tuple(int(part) for part in last_version.split(".")), False, last_ordinal)
+    return "measure" if key <= last else "predicate"
 
 
 # --- Walking -------------------------------------------------------------
@@ -387,6 +453,77 @@ def _walk(surface: Path, records: tuple[Path, ...]) -> Iterable[Path]:
             candidate = here / name
             if not candidate.is_symlink() and candidate.is_file():
                 yield candidate
+
+
+class _Attributes:
+    """The `linguist-generated` attribute the Product's attribute files give a file.
+
+    Attribute files (`.gitattributes`) under product.source_project are read as
+    git reads them: a pattern without a slash matches a file's name at any
+    depth below its attribute file, one with a slash matches the path relative
+    to it; a deeper attribute file and a later line take precedence.
+    """
+
+    def __init__(self, root: Path) -> None:
+        self.root = root
+        self.rules: dict[Path, list[tuple[re.Pattern[str], bool, bool | None]]] = {}
+
+    @staticmethod
+    def _pattern(glob: str) -> tuple[re.Pattern[str], bool]:
+        anchored = "/" in glob.rstrip("/")
+        glob = glob.lstrip("/")
+        out, index = "", 0
+        while index < len(glob):
+            if glob.startswith("**/", index):
+                out, index = out + "(?:.*/)?", index + 3
+            elif glob.startswith("/**", index) and index + 3 == len(glob):
+                out, index = out + "/.*", index + 3
+            elif glob[index] == "*":
+                out, index = out + "[^/]*", index + 1
+            elif glob[index] == "?":
+                out, index = out + "[^/]", index + 1
+            elif glob[index] == "[" and "]" in glob[index + 2 :]:
+                end = glob.index("]", index + 2)
+                body = glob[index + 1 : end]
+                out += "[" + ("^" + body[1:] if body[:1] == "!" else body).replace("\\", "\\\\") + "]"
+                index = end + 1
+            else:
+                out, index = out + re.escape(glob[index]), index + 1
+        return re.compile(out + r"\Z"), anchored
+
+    def _load(self, directory: Path) -> list[tuple[re.Pattern[str], bool, bool | None]]:
+        if directory not in self.rules:
+            rules: list[tuple[re.Pattern[str], bool, bool | None]] = []
+            path = directory / _ATTRIBUTES_FILE
+            text = _read_text(path) if path.is_file() and not path.is_symlink() else None
+            for line in (text or "").splitlines():
+                fields = line.split()
+                if not fields or fields[0].startswith("#") or fields[0].startswith("!"):
+                    continue
+                for attribute in fields[1:]:
+                    name, _, value = attribute.partition("=")
+                    state: bool | None
+                    if name in (_GENERATED_ATTRIBUTE, "-" + _GENERATED_ATTRIBUTE):
+                        state = not name.startswith("-") and value.lower() not in {"false", "0", "no"}
+                    elif name == "!" + _GENERATED_ATTRIBUTE:
+                        state = None
+                    else:
+                        continue
+                    regex, anchored = self._pattern(fields[0])
+                    rules.append((regex, anchored, state))
+            self.rules[directory] = rules
+        return self.rules[directory]
+
+    def generated(self, path: Path) -> bool:
+        directories = [self.root, *(self.root / Path(*path.relative_to(self.root).parts[:depth])
+                                    for depth in range(1, len(path.relative_to(self.root).parts)))]
+        state: bool | None = None
+        for directory in directories:
+            relative = path.relative_to(directory).as_posix()
+            for regex, anchored, value in self._load(directory):
+                if regex.match(relative if anchored else path.name):
+                    state = value
+        return bool(state)
 
 
 def _read_text(path: Path) -> str | None:
@@ -515,9 +652,32 @@ def _region_lines(lines: list[str], markers: Iterable[tuple[str, str]]) -> set[i
     return inside
 
 
-def _scan_segment(text: str, protocol_ids: frozenset[str] = frozenset()) -> list[tuple[str, str]]:
-    """(kind, text) for each breach in one line or one JSON string."""
-    found: list[tuple[str, str]] = []
+def _copies_held(kind: str, value: str, held: frozenset[str]) -> bool:
+    """Whether an exact value equals one a binding place holds (the basis included)."""
+    if kind == "content-digest":
+        head = value.split("…")[0]
+        return any(known.startswith(head) for known in held if len(known) >= 40)
+    versions = [
+        re.sub(r"-?rc\.?(\d+)$", r"-rc.\1", found.replace("_", "."))
+        for found in re.findall(r"\d+[._]\d+[._]\d+(?:-?rc\.?\d+)?", value)
+    ]
+    if versions:
+        return any(version in held for version in versions)
+    two = re.search(r"(\d+)\.(\d+)", value)
+    if two:
+        return any(known.startswith(f"{two[1]}.{two[2]}.") for known in held)
+    return False
+
+
+def _scan_segment(
+    text: str, protocol_ids: frozenset[str] = frozenset(), held: frozenset[str] = frozenset()
+) -> list[tuple[str, str]]:
+    """(kind, text) for each breach in one line or one JSON string.
+
+    An exact value that an example of a form introduces is not reported unless
+    it equals a value in `held`, the values the basis and the binding places hold.
+    """
+    found: list[tuple[str, str, int]] = []
     taken: list[tuple[int, int]] = []
     for pattern in (_NAME_WITH_VERSION, _KEBAB_WITH_VERSION):
         for match in pattern.finditer(text):
@@ -525,26 +685,27 @@ def _scan_segment(text: str, protocol_ids: frozenset[str] = frozenset()) -> list
                 if pattern is _KEBAB_WITH_VERSION and match.group(0) in protocol_ids:
                     taken.append(match.span())
                     continue
-                found.append(("version-in-name", match.group(0)))
+                found.append(("version-in-name", match.group(0), match.start()))
                 taken.append(match.span())
     for match in _VERSION.finditer(text):
         if any(start <= match.start() < end for start, end in taken):
             continue
         if _DOTTED_DATE.match(match.group(0)):
             continue
-        found.append(("release-version", match.group(0)))
+        found.append(("release-version", match.group(0), match.start()))
     line_names = [match.span() for match in _LINE_NAME.finditer(text)]
     for match in _LINE_NAME.finditer(text):
-        found.append(("release-version", match.group(0)))
+        found.append(("release-version", match.group(0), match.start()))
     for match in _TWO_PART.finditer(text):
-        if not any(start <= match.start() < end for start, end in taken + line_names):
-            found.append(("release-version", match.group(0)))
+        group = "after" if match.group("after") else "version"
+        if not any(start <= match.start(group) < end for start, end in taken + line_names):
+            found.append(("release-version", match.group(group), match.start(group)))
     masked = _UUID.sub(lambda match: "-" * len(match.group(0)), text)
     long_digests = [match.span() for match in _DIGEST64.finditer(masked)]
     for match in _DIGEST64.finditer(masked):
-        found.append(("content-digest", match.group(0)))
+        found.append(("content-digest", match.group(0), match.start()))
     for match in _COMMIT40.finditer(masked):
-        found.append(("content-digest", match.group(0)))
+        found.append(("content-digest", match.group(0), match.start()))
     for match in _SHORT_HEX.finditer(masked):
         value = match.group(0)
         if (
@@ -552,20 +713,28 @@ def _scan_segment(text: str, protocol_ids: frozenset[str] = frozenset()) -> list
             and re.search(r"[a-f]", value)
             and not any(start <= match.start() < end for start, end in long_digests)
         ):
-            found.append(("content-digest", value))
+            found.append(("content-digest", value, match.start()))
     for pattern in (_SECTION_SIGN, _SECTION_WORD):
         for match in pattern.finditer(text):
-            found.append(("section-number", match.group(0)))
+            found.append(("section-number", match.group(0), match.start()))
     for pattern in (_NUMBERED_PART, _ORDINAL):
         for match in pattern.finditer(text):
-            found.append(("ordinal", match.group(0)))
+            found.append(("ordinal", match.group(0), match.start()))
     for match in _LINES.finditer(text):
         if not any(start <= match.start() < end for start, end in line_names):
-            found.append(("line-range", match.group(0)))
+            found.append(("line-range", match.group(0), match.start()))
     for pattern in (_LINE_ANCHOR, _PATH_LINE):
         for match in pattern.finditer(text):
-            found.append(("line-range", match.group(0)))
-    return found
+            found.append(("line-range", match.group(0), match.start()))
+    return [
+        (kind, value)
+        for kind, value, start in found
+        if not (
+            kind in EXACT_VALUE_KINDS
+            and _EXAMPLE_BEFORE.search(text[:start])
+            and not _copies_held(kind, value, held)
+        )
+    ]
 
 
 def scan_page(
@@ -580,9 +749,11 @@ def scan_page(
     protocol_ids: frozenset[str] = frozenset(),
     basis_values: frozenset[str] = frozenset(),
     binding_lines: set[int] | None = None,
+    held: frozenset[str] | None = None,
 ) -> list[Breach]:
     """Every breach in one page's text, after its place's exemptions."""
     exempt = PLACE_EXEMPTIONS[place]
+    held = basis_values if held is None else held
     skip = skip_lines or set()
     anchors = anchors or _Anchors()
     lines = text.splitlines()
@@ -610,9 +781,9 @@ def scan_page(
                     value = json.loads('"' + token.group(1) + '"')
                 except ValueError:
                     value = token.group(1)
-                found.extend(_scan_segment(value, protocol_ids))
+                found.extend(_scan_segment(value, protocol_ids, held))
         else:
-            found.extend(_scan_segment(line, protocol_ids))
+            found.extend(_scan_segment(line, protocol_ids, held))
             if is_markdown and not in_code:
                 heading = _HEADING.match(line)
                 if heading and _NUMBERED_TITLE.match(heading[2]):
@@ -707,11 +878,21 @@ def _schema_protocol_ids(document: Any) -> set[str]:
 
 
 def _place(
-    path: Path, text: str, document: Any, frame_pages: set[Path], located: tuple[tuple[Path, str], ...] = ()
+    path: Path,
+    text: str,
+    document: Any,
+    frame_pages: set[Path],
+    located: tuple[tuple[Path, str], ...] = (),
+    fixtures: tuple[Path, ...] = (),
+    attributes: _Attributes | None = None,
 ) -> str:
+    if any(_within(path.resolve(), fixture) for fixture in fixtures):
+        return "check-fixture"
     if _THIRD_PARTY_NAME.match(path.name):
         return "third-party-text"
-    if path.name in _LOCKFILES:
+    if path.name in _LOCKFILES or _LOCK_NAME.match(path.name):
+        return "generated-record"
+    if attributes is not None and attributes.generated(path.resolve()):
         return "generated-record"
     if isinstance(document, dict) and document.get("kind") == MANIFEST_KIND:
         return "generated-record"
@@ -732,10 +913,20 @@ def _place(
     return "authored"
 
 
+def _held_values(text: str) -> set[str]:
+    """The exact versions and digests one binding place holds."""
+    held = {match[1] for match in _HELD_VERSION.finditer(text)}
+    return held | {match.group(0) for match in _HELD_DIGEST.finditer(text)}
+
+
 def check_references(
-    definition: Path | str, paths: Iterable[Path | str] = ()
+    definition: Path | str, paths: Iterable[Path | str] = (), adopted: bool = False
 ) -> dict[str, Any]:
-    """The reference-binding report for one Product Definition's authored pages."""
+    """The reference-binding report for one Product Definition's authored pages.
+
+    `adopted` states that the Product's work item adopting the rule has
+    closed; on a basis earlier than the rule the report is otherwise a measure.
+    """
     bound = definition_surfaces(definition)
     selected = [Path(value).resolve() for value in paths]
     for value in selected:
@@ -744,14 +935,34 @@ def check_references(
 
     files: dict[Path, str] = {}
     protocol_ids: set[str] = set()
+    # The values the basis and the binding places hold: an example of a form
+    # that equals one of them is a copy of it.
+    held: set[str] = set(bound.basis_values)
+    definition_text = _read_text(bound.definition)
+    held |= _held_values(definition_text or "")
     for label, surface in bound.surfaces:
         for path in _walk(surface, bound.records):
             resolved = path.resolve()
-            if path.suffix == ".json":
-                # every schema of the Product binds its ids, whichever paths are checked
+            if any(_within(resolved, fixture) for fixture in bound.fixtures):
+                pass
+            elif path.suffix == ".json" or path.name in _PACKAGE_MANIFESTS or any(
+                resolved == page for page, _ in bound.located
+            ):
+                # every binding place and schema of the Product binds, whichever paths are checked
                 text = _read_text(path)
                 if text is not None:
-                    protocol_ids |= _schema_protocol_ids(_json_document(path, text))
+                    document = _json_document(path, text)
+                    protocol_ids |= _schema_protocol_ids(document)
+                    place = _place(path, text, document, set(), bound.located)
+                    if place == "binding-place":
+                        held |= _held_values(text)
+                    elif place == "located-binding-place":
+                        fragments = {fragment for page, fragment in bound.located if page == resolved}
+                        lines = text.splitlines()
+                        inside = None if "" in fragments else _section_lines(lines, fragments)
+                        held |= _held_values(
+                            "\n".join(line for number, line in enumerate(lines, 1) if inside is None or number in inside)
+                        )
             if selected and not any(_within(resolved, value) for value in selected):
                 continue
             files.setdefault(resolved, label)
@@ -772,11 +983,12 @@ def check_references(
             frame_pages |= _frame_pages(path, document, bound.root)
 
     anchors = _Anchors()
+    attributes = _Attributes(bound.root)
     breaches: list[Breach] = []
     places: dict[str, list[str]] = {}
     for path, text in texts.items():
         shown = path.relative_to(bound.root).as_posix()
-        place = _place(path, text, documents[path], frame_pages, bound.located)
+        place = _place(path, text, documents[path], frame_pages, bound.located, bound.fixtures, attributes)
         places.setdefault(place, []).append(shown)
         if place in SKIPPED_PLACES:
             continue
@@ -800,6 +1012,7 @@ def check_references(
                 protocol_ids=frozenset(protocol_ids),
                 basis_values=bound.basis_values,
                 binding_lines=binding_lines,
+                held=frozenset(held),
             )
         )
 
@@ -817,6 +1030,10 @@ def check_references(
             {"surface": label, "path": path.relative_to(bound.root).as_posix() or "."}
             for label, path in bound.surfaces
         ],
+        "fixtures": [path.relative_to(bound.root).as_posix() for path in bound.fixtures],
+        "basis": bound.basis,
+        "adopted": adopted,
+        "standing": standing(bound.basis, adopted),
         "valid": not breaches,
         "files_checked": sum(
             len(value) for key, value in places.items() if key not in SKIPPED_PLACES
@@ -831,7 +1048,7 @@ def check_references(
 
 
 def render_text(report: dict[str, Any]) -> str:
-    """One line per breach, then the summary by kind."""
+    """One line per breach, then the summary by kind, then the standing of a measure."""
     lines = [
         f"{item['path']}:{item['line']}: {item['kind']}: {item['text']}: {item['instead']}"
         for item in report["breaches"]
@@ -849,4 +1066,14 @@ def render_text(report: dict[str, Any]) -> str:
     lines.append(
         "by kind: " + ", ".join(f"{kind} {count}" for kind, count in report["totals"].items())
     )
+    if report.get("standing") == "measure":
+        lines.append(
+            "measure: the basis is earlier than the rule and no adoption work item is stated "
+            "closed; these breaches do not fail the check"
+        )
     return "\n".join(lines)
+
+
+def exit_status(report: dict[str, Any]) -> int:
+    """0 where the pages keep the rule or the report is a measure, else 1."""
+    return 0 if report["valid"] or report.get("standing") == "measure" else 1

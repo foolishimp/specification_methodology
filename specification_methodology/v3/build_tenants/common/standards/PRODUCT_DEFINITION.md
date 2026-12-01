@@ -481,14 +481,15 @@ a refusal for missing acceptance as one for a defective basis (P5, P6).
 
 ### Reference check
 
-`check-references --definition <definition> [--json] [<path> ...]` checks
+`check-references --definition <definition> [--json] [--adopted] [<path> ...]` checks
 the authored pages of one Product against
 [SPEC_METHOD, Reference binding](SPEC_METHOD.md#reference-binding). It
 reports each breach as `<path>:<line>: <kind>: <text found>: <what the
 rule asks instead>`, then a summary by kind; `--json` gives the same report
-as data. It exits 0 when it finds no breach, 1 when it finds one, and 2
-when the definition cannot be read. It reads files only: it writes
-nothing, needs no store and resolves no `stdo:` URI (P5, P3).
+as data. It exits 0 when it finds no breach or its report is a measure, 1
+when it finds a breach the rule binds, and 2 when the definition cannot be
+read. It reads files only: it writes nothing, needs no store and resolves
+no `stdo:` URI (P5, P3).
 
 The command learns what to read from the Product Definition and from
 properties of the files, and keeps no list of waived files (P6, P3):
@@ -498,6 +499,9 @@ properties of the files, and keeps no list of waived files (P6, P3):
   root is its territory, not a surface), reference-frame bases and agent
   bootstrap targets, with any URI fragment dropped; a `<path>` narrows the
   check to the surfaces under it;
+- a build tenant's `fixtures` locate its check fixtures, the test inputs
+  that hold a breach on purpose; the report lists them and does not check
+  them, and a breach in a test input anywhere else counts;
 - the ticket, comment and sprint roots the definition declares are records
   and are not read, nor are the directories that discovery prunes, nor a
   symlink;
@@ -511,7 +515,9 @@ properties of the files, and keeps no list of waived files (P6, P3):
   exact versions, release URIs and digests of what it binds, never the
   basis's version or digest; its line names, versioned names and positional
   references still count;
-- a generated record (an installed-release manifest or a lockfile), a page
+- a generated record (an installed-release manifest, a lock file by its
+  name, or a file the Product's attribute files, `.gitattributes`, mark
+  `linguist-generated`), a page
   a frame manifest records as generated, the frame generator's marked
   regions and the bootstrap block in a declared target are not checked; the
   same block anywhere else, such as the setup template it is generated
@@ -523,16 +529,35 @@ properties of the files, and keeps no list of waived files (P6, P3):
 The kinds of breach are a release or version name, a content digest, a
 version inside a file, index, artifact or identifier name, a section
 number, a link to a numbered heading's anchor, a heading that carries a
-number, an ordinal position (a numbered step, row, item, condition or
-other part, or an ordinal word that names one) and a line or line range.
-The check knows an id by its form, a token of letters and digits, and a
-UUID as an id, not a digest. It reads a versioned identifier, such as the
-release profile `stable-v1`, as a schema-fixed id of the rule where a JSON
-Schema among the Product's authored surfaces fixes it with `const` or
-`enum` in a subschema, and reports a release version wherever it stands.
-For a Product governed on a basis
-earlier than the rule, the report is a measurement until that Product's
-adoption work item closes (P5, P6).
+number, an ordinal position (a numbered step, row, item, acceptance, law,
+condition or other part, or an ordinal word that names one) and a line or
+line range. The check knows an id by its form, a token of letters and
+digits, such as a requirement's acceptance id, and a UUID as an id, not a
+digest. It reads a two-part number as a version only where a word places
+it as one: a leading `v`, a series, a release word, "or later" or "or
+earlier", or a release it came or went with; a bare one is a decimal. It
+reads a versioned identifier, such as the release profile `stable-v1`, as a
+schema-fixed id of the rule where a JSON Schema among the Product's
+authored surfaces fixes it with `const` or `enum` in a subschema, and
+reports a release version wherever it stands.
+
+A third party's version that the Product depends on, such as the version
+of a tool it runs, is an exact identity like any other: its binding place
+is a package manifest or a page the definition locates, and a copy
+elsewhere counts. A version, digest or versioned name that "such as", "for
+example", "for instance" or "e.g." introduces is an example of a form and
+binds nothing; the check reports it only where it equals the basis or a
+value a binding place holds, which makes it a copy. Positional references
+count wherever they stand. A test input that holds a breach on purpose,
+such as a simulated tool's output, is a check fixture (P3, P6).
+
+The check reads the basis from `constitution.stdo.basis`. For a Product
+governed on a basis earlier than the first release that carries the rule,
+the report is a measure until that Product's adoption work item closes: it
+lists every breach, states that it is a measure, in its text and as
+`standing` in its data, and exits 0 for those breaches. `--adopted` states
+that the adoption work item has closed, and the report is then a predicate
+that fails on a breach (P5, P6).
 
 ## Bounded-context semantic resolution
 
@@ -813,7 +838,8 @@ specification may cite more than one requirement or specification surface
 
 The Tenant Registry is the canonical `how.build_tenants` collection for the
 product's independent HOW realisations. Each entry has stable identity and
-locates its root, design and implementation surfaces; the tenant's
+locates its root, design and implementation surfaces, and may locate its
+check fixtures ([Reference check](#reference-check)); the tenant's
 binding, which those surfaces declare, is governed by [SPEC_METHOD, Build-tenant binding](SPEC_METHOD.md#build-tenant-binding).
 The Common Build-Tenant Surface is the realisation law bound by `how.common` and
 explicitly adopted across more than one tenant. A separate

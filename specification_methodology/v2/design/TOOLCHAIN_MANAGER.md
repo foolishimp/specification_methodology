@@ -161,12 +161,18 @@ exact basis.
   view and the verified STDO inventory to the same checks.
 - `reference_binding.py` reads the authored surfaces one Product Definition
   declares, prunes its record roots and the discovery prune list, classifies
-  each file's place by kind (binding place, a page the definition locates by
-  a field as a binding place, release record, generated record, generated
-  page or region, third-party text, authored) and reports each copied
-  release, digest or position by kind. A located page holds the exact
-  versions, release URIs and digests of what it binds, not the basis's. It
-  reads files only.
+  each file's place by kind (check fixture, binding place, a page the
+  definition locates by a field as a binding place, release record,
+  generated record, generated page or region, third-party text, authored)
+  and reports each copied release, digest or position by kind. A located
+  page holds the exact versions, release URIs and digests of what it binds,
+  not the basis's. A generated record is known by the installed-release
+  manifest's kind, a lock file's name or the `linguist-generated` attribute
+  of the Product's `.gitattributes` files. An example of a form ("such as",
+  "for example") is no copy unless it equals a value the basis or a binding
+  place holds. The basis the definition binds decides the standing: earlier
+  than the first cut carrying the rule, the report is a measure until the
+  caller states the adoption closed. It reads files only.
 - `cli.py` exposes singular and fleet operations without creating another
   authority surface.
 
@@ -251,7 +257,8 @@ special entries without following them; every undeclared entry is damage.
   resolved `product.source_project`; every target is preflighted before writes.
 - `check-references` reports each breach of Reference binding in the authored
   pages of one definition, as text or with `--json` as data, and exits 1 on
-  any breach; optional paths narrow it. It needs no store.
+  any breach the rule binds; a measure exits 0, and `--adopted` makes the
+  report a predicate. Optional paths narrow it. It needs no store.
 - `fleet` discovers `stdo_<label>.json` files recursively while excluding VCS,
   dependency, generated, and managed-store directories. Every fleet write
   requires `--all`; adoption also requires its aggregate accepted plan digest,

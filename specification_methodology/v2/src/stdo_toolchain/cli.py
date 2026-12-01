@@ -14,7 +14,7 @@ from .composition import verify_fleet_composition
 from .errors import StdoError
 from .git_source import GitSnapshot
 from .manifest import build_manifest, manifest_sha256
-from .reference_binding import check_references, render_text
+from .reference_binding import check_references, exit_status, render_text
 from .product_definition import (
     adopt_definition,
     basis_cut,
@@ -123,6 +123,11 @@ def _parser() -> argparse.ArgumentParser:
     check.add_argument("--definition", type=Path, required=True)
     check.add_argument(
         "--json", action="store_true", help="Print the machine-readable report"
+    )
+    check.add_argument(
+        "--adopted",
+        action="store_true",
+        help="State that the Product's work item adopting the rule has closed",
     )
     check.add_argument(
         "paths",
@@ -292,8 +297,8 @@ def _run_fleet(arguments: argparse.Namespace, store: Store) -> tuple[Any, int]:
 
 def run(arguments: argparse.Namespace) -> tuple[Any, int]:
     if arguments.command == "check-references":
-        report = check_references(arguments.definition, arguments.paths)
-        return report, 0 if report["valid"] else 1
+        report = check_references(arguments.definition, arguments.paths, arguments.adopted)
+        return report, exit_status(report)
     store = Store(arguments.store)
     if arguments.command == "install":
         installed = store.install(
