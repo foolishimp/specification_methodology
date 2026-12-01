@@ -3,7 +3,8 @@
 This realizes [CS-01–09](../../specification/requirements/COORDINATED_SKILLS.md)
 for the five native plugin skills. It adds no standard law or independent
 Skills Product adoption. The implementation is an interaction projection of
-the exact Product-selected method, with 3.0.3 as the conservation subject.
+the exact Product-selected method, with its native predecessor, which the
+[release record](../../.ai-workspace/work/STDO304_DELIVERY/RELEASED.md) names, as the conservation subject.
 
 The later [review-flow design](REVIEW_FLOW.md) is a separately selected candidate
 methodology amendment. Its new owner clauses and skill projections do not
@@ -93,5 +94,5 @@ Behavioral trials state model/host, supplied context, acquired support and
 unavailable observations. The work return binds the resulting evidence.
 
 The native plugin member inventory will include the added reference in the
-3.0.4 release. Until that separate release operation, candidate edits do not
-alter the published 3.0.3 plugin or claim published-install qualification.
+release T-007 names. Until that separate release operation, candidate edits do not
+alter the published plugin of its native predecessor or claim published-install qualification.

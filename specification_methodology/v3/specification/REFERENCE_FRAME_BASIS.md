@@ -6,16 +6,12 @@
 |---|---|
 | Declaration | urn:stdo-3:reference-frame-basis:builder-3.0.4 |
 | Product | urn:stdo:product-definition:stdo-3 |
-| Governing method | stdo://releases/v3.0.4/ |
-| Manifest SHA256 | 102817a3f4bea4dca1d6fa0fc634b94404dd2ba82ba6d8c38b273402dda9f95b |
+| Governing method | the basis, bound with its manifest SHA-256 at the [Product Definition](../stdo_3.json) |
 | Adopting authority | Owner's exact [builder-adoption instruction](../.ai-workspace/work/STDO304_BUILDER_ADOPTION/INTAKE.json), projected by [Product](PRODUCT.md#current-development-basis) |
 | Subject | Future work in this source project, within each exact current grant |
 
-The adopted [REFERENCE_FRAME](stdo://releases/v3.0.4/standards/REFERENCE_FRAME.md),
-[ACTIVATION](stdo://releases/v3.0.4/standards/ACTIVATION.md),
-[EVALUATION](stdo://releases/v3.0.4/standards/EVALUATION.md) and
-[EXECUTIVE_BASELINE](stdo://releases/v3.0.4/standards/EXECUTIVE_BASELINE.md)
-now supply the governing frame, activation, evaluation and coordination law.
+The basis's adopted REFERENCE_FRAME, ACTIVATION, EVALUATION and
+EXECUTIVE_BASELINE now supply the governing frame, activation, evaluation and coordination law.
 The [versioned guide](../development/STDO_3_0_4.md) routes verified native skills
 and tools. No mutable source or historical frame replaces these owners.
 
@@ -36,7 +32,7 @@ result consumer and durable evidence surface. A role grants no operation.
 Common meaning and acceptance remain with the Product owner. An existing exact
 owner instruction can admit its bounded implementation without another approval
 round. Work-carrier selection follows installed
-[TICKETS §5](stdo://releases/v3.0.4/standards/TICKETS.md#5-from-carrier-to-execution).
+TICKETS, From carrier to execution.
 Applicable obligations and closed results use the selected release's law;
 missing authority, uncertain applicability, subject drift and unavailable
 required capabilities withhold the dependent action or claim. The current
@@ -45,7 +41,7 @@ acquisition gate or clean-room boundary.
 
 This adoption carries forward these generic responsibilities only. Original
 C3 concrete operations, six-criterion acceptance, trials and evidence keep
-their historical basis below. Their reuse under 3.0.4 needs task-specific
+their historical basis below. Their reuse under the basis needs task-specific
 applicability and any required deterministic-operation classification; no
 blanket compatibility, renewed qualification or new method acceptance follows.
 
@@ -56,18 +52,20 @@ and its [ticket/context continuation](../../../.ai-workspace/work/TICKET_CONTEXT
 select the existing-law [SDLC default projection](../build_tenants/common/standards/SDLC_DEFAULTS.md#selected-default-flow)
 for current work in this Product. Its exact SHA-256 is recorded below. The
 projection's deciding owners are resolved in this Product's verified
-`stdo://releases/v3.0.4/` basis, not by promoting mutable source into installed
+basis, not by promoting mutable source into installed
 law. This selection changes no installed method, historical C3 basis, Product
 gate or numeric policy. A material projection change needs refreshed identity,
 applicability and its owning adoption decision before reliance.
 
 Projection SHA-256: `a04335fe75f38c665055c8272f6707fe9e244b7fece5bed936332d0c82e1aac8`.
 
-This authorized continuation supersedes the selected projection
-`47d851a4ed1c6b1a97ed67759d5217415470cdf16d5843ad5d44d3a0480003a3`.
+This authorized continuation supersedes the earlier selected projection, whose
+SHA-256 the 3.1 release assessment's [source conservation record](../../../.ai-workspace/work/STDO_3_1_RELEASE_2026-11-15/assessment/final/SOURCE_CONSERVATION.json) holds.
 Its explicit work-reference, context and resumption bindings apply installed
-TICKETS §1/§2/§5/§7 and ACTIVATION §2/§5/§7 without changing their law.
-The development clarification in TICKETS §5 is an application of those owners,
+TICKETS, Work carriers; TICKETS, Layout and authority; TICKETS, From carrier to execution;
+TICKETS, Authority, judgment, closure and state; ACTIVATION, Context construction under an envelope;
+ACTIVATION, Work state and restart; and ACTIVATION, Closed result and reuse, without changing their law.
+The development clarification in TICKETS, From carrier to execution, is an application of those owners,
 not a replacement installed basis. No new carrier, effect grant, generic
 measurement gate or Executive mandate follows from selecting the projection.
 
@@ -90,7 +88,7 @@ Each activation distinguishes incremental QA, bounded repair/work closure and
 named acceptance/qualification/release claims. Apply the projection's four
 causal routes, frame/capability diagnosis, changed-scope owner re-entry,
 evidence reuse and bounded stopping. For this adopted Executive basis, use
-installed §12 QA cadence and its four independent recheck triggers. Mechanical
+installed EXECUTIVE_BASELINE, QA cadence and repair rechecks, and its four independent recheck triggers. Mechanical
 tests may close a repair when those triggers and other required conditions do
 not require more. Technical severity remains evidence; the Product owner or
 authorized Executive retains priority, boundary effect and disposition.
@@ -100,7 +98,7 @@ receives a new bounded disposition; it does not extend the old activation.
 ## Historical C3 Scope
 
 The remainder preserves the original reconstruction configuration on
-2.5.1-rc.2. It locates old contracts and evidence and does not activate future
+the reconstruction predecessor. It locates old contracts and evidence and does not activate future
 work or override the current declaration. Historical actor assignments and
 acceptance standing are unchanged.
 
@@ -110,12 +108,11 @@ acceptance standing are unchanged.
 |---|---|
 | Declaration | urn:stdo-3:reference-frame-basis:bootstrap-v1 |
 | Product | urn:stdo:product-definition:stdo-3 |
-| Governing method | stdo://releases/v2.5.1-rc.2/ |
-| Manifest SHA256 | 3d860ff4c1746f06ac25295a9e205cffb8e7725869615ac77cf2304b70ff2782 |
+| Governing method | the reconstruction predecessor, whose URI and manifest SHA-256 [PREDECESSOR_CLAIMS](requirements/PREDECESSOR_CLAIMS.md) records |
 | Construction authority | [Product](PRODUCT.md#construction-authority) |
 | Subject | This source project, and only tenant territory, or the territory of a test case, that is explicitly selected |
 
-The installed [Reference Frame Method](stdo://releases/v2.5.1-rc.2/standards/REFERENCE_FRAME_METHOD.md#reference-frame-laws) and its [baseline](stdo://releases/v2.5.1-rc.2/standards/STDO_REFERENCE_FRAME_BASELINE.md#canonical-compression) supply the roles and the rules for evaluation. This binding copies no profile and creates no runtime.
+The installed Reference Frame Method, REFERENCE_FRAME_METHOD, Reference Frame Laws, and its baseline, STDO_REFERENCE_FRAME_BASELINE, Canonical Compression, supply the roles and the rules for evaluation. This binding copies no profile and creates no runtime.
 
 ## Historical C3 Activations And Owners
 
@@ -128,7 +125,7 @@ The rows bind the installed baseline frames under the [C3 Construction Contract]
 | C3 ledger Writer | The C3 tickets. Opens each with the triage the Executive performed. Records each closed Writer result, Reviewer result, triage, Executive disposition and next authorised activation as the Executive decided it. | The common pen (Codex), as a Writer activation in common territory. Writes tickets only, with no authority over candidates, tenants or decisions. |
 | C3 Writer | One member or declared frontier cone. Produces text, dispositions, interpretation, frames and measured activations. Returns the installed closed evaluation plus its work-result variant (`candidate_ready`, `refused`, `incomplete` or `re_entry_requested`). A bounded return identifies the exact artifacts and evidence without requiring their full bodies in Executive context. | The tenant's own model family, in its own territory only. It may read the peer candidate under [Porting reads](PRODUCT.md#development-isolation). Its context, wall-time and spend limits are declared in the activation, and acquisition is measured within its stated boundary. |
 | C3 Reviewer | A frozen member, cone or integrated candidate at a named commit, with predecessor source and independent expectations. A ported contribution also binds its frozen source under [Cross-Synthesis](PRODUCT.md#cross-synthesis). Returns one closed installed evaluation with one overall result, judgments for all six member criteria, applicability reasons for conditional obligations, findings and limits under [Construction Authority's conjunction](PRODUCT.md#construction-authority); no repair. An integrated assessment additionally covers the candidate-wide closure obligations. | Independent of material authorship under the C3 contract. Different model family by default; a same-family nonauthor review is a declared exception with its reason and limits. Writes only its review under `.ai-workspace/comments/<reviewer>/`. Ported contributions receive the nonauthor assessment allocated by Cross-Synthesis; a donor reading its own contribution is supplementary. Exact acceptance-review activations remain recorded in the ticket. |
-| C3 fresh actor | One frame, its subject and its declared acquisition routes and tools. Produces actual-use evidence for acceptance criterion 4. | Any model family. Starts without prior private context or unselected repository instructions. Criterion-4 use is standalone under Product's [audiences, tasks and limits](PRODUCT.md#c3-construction-contract). Supplied bytes, cumulative acquisition and active retained context are reported separately within declared boundaries. |
+| C3 fresh actor | One frame, its subject and its declared acquisition routes and tools. Produces actual-use evidence for the frame-use acceptance criterion. | Any model family. Starts without prior private context or unselected repository instructions. Frame-use criterion use is standalone under Product's [audiences, tasks and limits](PRODUCT.md#c3-construction-contract). Supplied bytes, cumulative acquisition and active retained context are reported separately within declared boundaries. |
 
 Common preparation is assigned to Codex; the exact review activation and the product owner's ratification are recorded in T-001. Tenant activations bind their own ratified input and admission. The common [comparison contract](PRODUCT.md#candidate-comparison) governs the subsequent shared tasks; an actor's model family, material authorship and task-context freshness are separate facts. A fresh task actor supplies actual-use evidence; a nonauthor assessor judges it against independently fixed expectations. A donor's participation in the competing line is disclosed even where it did not author the receiving part.
 

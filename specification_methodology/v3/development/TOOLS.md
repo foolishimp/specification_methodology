@@ -13,7 +13,7 @@ host skills and visual documentation. See the repository
 - [Representation Tools](../../../a_c/README.md) owns the separately inventoried
   visual runtime. STDO Representation and Axiom Indexer provide their declared
   visual documentation/conversion capabilities.
-- [STDO 3.0.4 binding](STDO_3_0_4.md) still selects the exact installed native method
+- The [builder binding](STDO_3_0_4.md) still selects the exact installed native method
   and workflow. Current source adds the [SDLC default](../build_tenants/common/standards/SDLC_DEFAULTS.md),
   [examples](../build_tenants/common/standards/examples/SDLC_DEFAULTS.md), a
   [frame-template selection](../build_tenants/common/standards/templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md#sdlc-default-selection)
@@ -31,9 +31,9 @@ retain their own conditions. The guide introduces no numeric policy or new gate.
 Purpose Context exposes two distinct useful purposes: `sdlc-workflow/1` for
 workflow decisions and `python-pure-refactor/2` for its narrower construction
 constraints. The release cohort binds their applicable indexes to the actual
-final native 3.1.0-rc.3 cut and manifest. Preserved development/earlier-release
+final native cut and manifest that the root activation below names. Preserved development/earlier-release
 entries retain their original standing. Match the caller's actual source,
-purpose, scope and adoption; do not use a Product's 3.0.4 construction basis as a
+purpose, scope and adoption; do not use a Product's construction basis as a
 substitute for the index's semantic target.
 
 Install Skills from its independently selected distribution with the actual
@@ -58,6 +58,6 @@ receipts retain their original coordinates and hashes. Use the original exact
 release/source tree when reproducing those operations; relocation alone does not
 rebind their dependencies to current Products. Released ZIPs, native payloads,
 installed packages and their method law remain unchanged. Historical tooling
-and generated proof/documentation remain in exact `stdo://releases/v3.0.5-rc.1/`
-and preserved source. The current native [reading guide](../build_tenants/common/standards/documentation/README.md)
+and generated proof/documentation remain in the exact five-Product release cut, which its
+[release record](../.ai-workspace/work/STDO305_RC_RESET/RELEASED.md) names, and preserved source. The current native [reading guide](../build_tenants/common/standards/documentation/README.md)
 routes the separate Products; it imports no retired runtime or old proof verdict.

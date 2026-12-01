@@ -8,7 +8,7 @@ The product owner owns the common specification (the WHAT) and its decisions. Co
 
 ## Current Entry
 
-Future v3 work uses the [adopted 3.0.4 builder and released tools](../development/STDO_3_0_4.md),
+Future v3 work uses the [adopted builder and released tools](../development/STDO_3_0_4.md),
 [current frame configuration](../specification/REFERENCE_FRAME_BASIS.md#activations-and-owners)
 and exact current grant in [Goals](../specification/GOALS.md). The historical
 tenant admissions below keep their subjects and original construction basis.
@@ -18,10 +18,10 @@ builder law. Common routing maintenance is carried by the common pen on
 
 ## Historical Common Task
 
-The preceding common-tenant task was [T-004](../.ai-workspace/tickets/active/T-004-STDO-3.0.1-delivery.md):
-the bounded [3.0.1 amendment](../specification/requirements/STDO_3_0_1.md),
-targeting `3.0.1-rc.1` from exact native `3.0.0-rc.1` in the isolated
-`codex/stdo-3.0.1-delivery` worktree. Its design route is
+The preceding common-tenant task was T-004:
+the bounded [amendment](../specification/requirements/STDO_3_0_1.md),
+targeting the release candidate T-004 names from the exact native predecessor it names, in the isolated
+worktree it records. Its design route is
 [common-design](common-design/README.md), outside the installed `common/`
 payload; its construction records are under
 `../.ai-workspace/work/STDO301_DELIVERY/`. Source repair, independent review,
@@ -31,13 +31,13 @@ waives inherited release gates.
 
 ### Earlier common construction
 
-The owner admits a third concrete tenant, `common/`, under [T-003](../.ai-workspace/tickets/active/T-003-COMMON-standalone-v3-construction.md). Codex holds the pen for a standalone package based on the frozen Claude candidate and the unified enhancement register. Its construction records live outside the package in `.ai-workspace/common-build/`. This explicit tenant identity is distinct from the Product Definition's `how.common` shared references. Its branch, worktree, exact inputs, contribution limits and review conditions are bound by T-003. The two original candidate lines remain preserved.
+The owner admits a third concrete tenant, `common/`, under T-003. Codex holds the pen for a standalone package based on the frozen Claude candidate and the unified enhancement register. Its construction records live outside the package in `.ai-workspace/common-build/`. This explicit tenant identity is distinct from the Product Definition's `how.common` shared references. Its branch, worktree, exact inputs, contribution limits and review conditions are bound by T-003. The two original candidate lines remain preserved.
 
-Its first candidate is committed at `494451522072ec34381c644f1ccfa2331f2b1e27` on `tenant/common/standalone-v3`. The [handoff](../.ai-workspace/comments/codex/20261018T160429Z_COMMON_FIRST_BUILD_CHECKPOINT.md) locates the package, reviewable proposals and evidence. No candidate merge, acceptance or release is implied.
+Its first candidate is committed on the branch T-003 binds, at the commit T-003 records. The [handoff](../.ai-workspace/comments/codex/20261018T160429Z_COMMON_FIRST_BUILD_CHECKPOINT.md) locates the package, reviewable proposals and evidence. No candidate merge, acceptance or release is implied.
 
 ### Earlier admissions
 
-The product owner ratifies [C3-I5-06](../.ai-workspace/tickets/active/T-001-common-definition-and-checkpoints.md#iteration-5-ratification) at `4c340f7`. Codex begins its successor under [EC-CODEX-I5-01](../.ai-workspace/tickets/active/T-002-CODEX-c3-successor-construction.md#current-iteration-5-contract); Claude retains its separate admission boundary. Each tenant keeps its own preceding implementation and design, repairs supported findings, and evaluates useful peer contributions within the shared [work map](../.ai-workspace/tickets/active/T-002-c3-successor-construction.md#iteration-5-consolidated-work). Construction and [assurance](../specification/requirements/ASSURANCE.md) obligations are realized at each candidate's own owners and consumers. A common requirement alone repairs no implementation or accepts a member. Historical inputs and evidence retain their original subjects.
+The product owner ratifies [C3-I5-06](../.ai-workspace/tickets/active/T-001-common-definition-and-checkpoints.md#iteration-5-ratification) at the commit recorded there. Codex begins its successor under [EC-CODEX-I5-01](../.ai-workspace/tickets/active/T-002-CODEX-c3-successor-construction.md#current-iteration-5-contract); Claude retains its separate admission boundary. Each tenant keeps its own preceding implementation and design, repairs supported findings, and evaluates useful peer contributions within the shared [work map](../.ai-workspace/tickets/active/T-002-c3-successor-construction.md#iteration-5-consolidated-work). Construction and [assurance](../specification/requirements/ASSURANCE.md) obligations are realized at each candidate's own owners and consumers. A common requirement alone repairs no implementation or accepts a member. Historical inputs and evidence retain their original subjects.
 
 I4 proceeds in three stages under [T-001](../.ai-workspace/tickets/active/T-001-common-definition-and-checkpoints.md#iteration-4-common-specification) and [T-002](../.ai-workspace/tickets/active/T-002-c3-successor-construction.md#iteration-4-staging):
 
@@ -45,7 +45,7 @@ I4 proceeds in three stages under [T-001](../.ai-workspace/tickets/active/T-001-
 2. Each tenant rebinds to that ratified input and synthesises its own candidate with selected contributions from its peer, under [Cross-Synthesis](../specification/PRODUCT.md#cross-synthesis).
 3. The two frozen candidates receive the shared comparison and the product owner selects the next basis.
 
-I4 common input C3-I4-03 at `3c4c503` is ratified, as recorded in T-001. Each tenant proceeds under its separate admitted contract. The closed I3 input and historical contracts remain evidence for their own subjects. The current candidate and donor coordinates, supported repairs and unresolved decisions are in T-002; no live working-tree read substitutes for a named peer commit.
+I4 common input C3-I4-03 is ratified, at the commit recorded in T-001. Each tenant proceeds under its separate admitted contract. The closed I3 input and historical contracts remain evidence for their own subjects. The current candidate and donor coordinates, supported repairs and unresolved decisions are in T-002; no live working-tree read substitutes for a named peer commit.
 
 The tenant tickets are [Claude](../.ai-workspace/tickets/active/T-002-CLAUDE-c3-successor-construction.md) and [Codex](../.ai-workspace/tickets/active/T-002-CODEX-c3-successor-construction.md). Each new contract names the common input, own preceding candidate, donor, tasks, actors and resource envelopes. A draft contract starts no work. Common ratification and construction admission accept no tenant candidate or predecessor replacement.
 
@@ -86,4 +86,4 @@ A tenant's self-check is not acceptance. One reviewer's GO cannot close the peer
 
 ## Initial Principles Task
 
-C1's task was each tenant's own `design/PRINCIPLES.md`. C1 closed on 2026-10-11, and its outcome is recorded in [PRINCIPLES](../specification/requirements/PRINCIPLES.md#c1-disposition). The task contract is this file at commit `8a77d02`.
+C1's task was each tenant's own `design/PRINCIPLES.md`. C1 closed on 2026-10-11, and its outcome is recorded in [PRINCIPLES](../specification/requirements/PRINCIPLES.md#c1-disposition). The task contract is this file at the commit T-001 records.

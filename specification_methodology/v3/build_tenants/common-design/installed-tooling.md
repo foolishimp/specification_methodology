@@ -13,8 +13,8 @@ treating imported historical Markdown references as current standards routes.
 It preserves the original relative source layout; no runtime API is changed.
 
 The explicit [selection](../../.ai-workspace/work/PURPOSE_CONTEXT_ALIGNMENT_2026-11-12/archive/common-tools/tooling-selection.json) binds 191 regular
-files and their Git modes, blobs, sizes and SHA-256 identities at
-`9c9626ffd20ea88a75ac8143802c13f4f828ec1c`: current Graphify and Lean tenants,
+files and their Git modes, blobs, sizes and SHA-256 identities at the snapshot commit the
+[release record](../../.ai-workspace/work/STDO303_DELIVERY/RELEASED.md) records: current Graphify and Lean tenants,
 both Skills packages, their common contract/provider files, and the native STDO
 license. Vendored renderer licenses/notices are preserved. Historical work
 records, private origin, caches, virtual environments and binaries are excluded.

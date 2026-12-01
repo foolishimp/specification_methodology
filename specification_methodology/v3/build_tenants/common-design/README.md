@@ -7,23 +7,22 @@ not amend conceptual method law or any immutable native payload.
 
 
 The [coordinated skills design](COORDINATED_SKILLS.md) binds the selected
-3.0.4 native plugin increment under T-007. It adds one shared issue/receive/return
+native plugin increment under T-007, for the release T-007 names. It adds one shared issue/receive/return
 procedure to the five skills; that increment conserved method law.
 The later [review-flow design](REVIEW_FLOW.md) selects a bounded candidate
 methodology amendment for QA cadence, linked findings and explicit acceptance
 gates. Published releases and the installed construction basis remain unchanged.
 
 The [installed documentation design](installed-documentation.md) binds the
-3.0.3 constraint-explorer distribution under T-006. Its maintained bundler and
+constraint-explorer distribution under T-006, for the release T-006 names. Its maintained bundler and
 verification command live in `../../.ai-workspace/work/PURPOSE_CONTEXT_ALIGNMENT_2026-11-12/archive/common-tools/documentation.py`; the output
 is part of the normal native payload and installed manifest.
 
 This design route is outside the installed payload in `../common/`. It binds
-the common native realisation of the selected [3.0.1 amendment](../../specification/requirements/STDO_3_0_1.md)
-under [T-004](../../.ai-workspace/tickets/active/T-004-STDO-3.0.1-delivery.md).
-The installed 2.5.1 RC2 release remains the builder. The native predecessor is
-3.0.0 RC1 at `0a04feb788c080183b58cf4a162e88372be1d87e`, manifest
-`069285ad5a79d59ca2dd835e34a54b3e537b0eeef99c29994b18c339dbe62232`.
+the common native realisation of the selected [amendment](../../specification/requirements/STDO_3_0_1.md)
+under T-004.
+The installed reconstruction predecessor remains the builder. The native predecessor is
+the release candidate T-004 names, at the commit and with the manifest T-004 records.
 
 The source owners remain `AXIOMATIC_CALCULUS` for the deterministic kind and
 operation profiles, `FOUNDATIONS` for observation sufficiency and formal

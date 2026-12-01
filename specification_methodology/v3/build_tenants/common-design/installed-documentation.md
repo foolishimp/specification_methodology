@@ -32,7 +32,7 @@ an explicit contract change. The verifier
 checks embedded data, the finite local link closure, required member set and
 hashes independently of the import route. It accepts a package root or a
 complete installed release root. The local qualification uses the unchanged
-manager through a synthetic stable 3.0.3 tag in an isolated repository, then
+manager through a synthetic stable tag of the distribution's version in an isolated repository, then
 opens the result from the disposable store. That tag is not a release tag in
 the main repository.
 
@@ -47,7 +47,7 @@ territory; moving code does not widen that permission.
 
 Native release construction must run the documentation check before freezing its payload.
 The release manifest then covers these documentation files normally, and
-installed verification detects their deletion or modification. The 3.0.3
+installed verification detects their deletion or modification. The distribution's
 asset set requires the exact native manifest and manager wheel, with generated
 checksums. A separately supplied supplemental archive is optional; installed
 documentation has no such download dependency. The tag describes installed

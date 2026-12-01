@@ -1,7 +1,7 @@
 # Review flow owner and projection design
 
 This realizes [QF-01–09](../../specification/requirements/REVIEW_FLOW.md) in the
-native 3.0.4 candidate. It changes methodology meaning deliberately; it is not
+native candidate that the review-flow contract names. It changes methodology meaning deliberately; it is not
 a conservation claim over the automatic re-review sentence in the predecessor.
 The [contract](../../.ai-workspace/work/STDO304_SKILLS/review-flow-001/CONTRACT.md)
 binds source screenshots, scope and unsettled choices.
@@ -18,8 +18,8 @@ are rebuilt from those sections with the existing generator.
 
 | Predecessor determination | Proposed successor disposition |
 |---|---|
-| EXECUTIVE_BASELINE §12 automatically reactivates affected review after repair | Superseded by named recheck triggers and condition-based test verification. Changed candidate/results still invalidate where material. |
-| No separately named landing/closure/release projection in EVALUATION §5 | Extended with distinct operations/claims; existing acceptance and release requirements conserved. |
+| EXECUTIVE_BASELINE, Complete engagement transition, automatically reactivates affected review after repair | Superseded by named recheck triggers and condition-based test verification. Changed candidate/results still invalidate where material. |
+| No separately named landing/closure/release projection in EVALUATION, Acceptance | Extended with distinct operations/claims; existing acceptance and release requirements conserved. |
 | Product-selected scales and boundary cutoff | Conserved; the later selected 1–5 review-flow severity convention has its own identity and evidence criteria, with no silent historical translation. Optional P0–P5 response policy remains a separate explicit selection. |
 | TICKETS uses existing durable carriers, state is not proof | Conserved and refined with linked report/items and actual verification provenance, no compulsory duplicate ticket. |
 | Reviewer does not edit candidate or direct repair | Conserved; exact report-artifact effects may be granted without candidate mutation or extra reads. |
@@ -79,7 +79,7 @@ Old installed bases keep their old semantics until explicitly migrated.
 Mechanical checks cover generated source identity, package links and skill
 shape. Independent source-first cases assess the decisions. Any native scenario
 must bind the exact unreleased candidate as its declared evaluation premise,
-separate from the actual installed builder; it cannot claim a published 3.0.4
+separate from the actual installed builder; it cannot claim the candidate's published release
 or silently substitute candidate owners into an older installed basis.
 
 The first source-use campaign remains bound to its preserved first candidate.
