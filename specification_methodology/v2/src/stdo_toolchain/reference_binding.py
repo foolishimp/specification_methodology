@@ -24,7 +24,10 @@ the files, never from a list of files:
     record (the release note the manager's manifest designates) and an
     evidence record (a file the Product's attribute files mark
     `stdo-evidence`) hold versions, digests and versioned names; their
-    positional references still count;
+    positional references still count, except in a quotation an evidence
+    record binds by its digest (a JSON string whose sibling `<field>_sha256`
+    is the SHA-256 of its text, alone or with a line end), which is text
+    kept verbatim;
   - a page the definition locates by a field as the binding place of an exact
     identity it depends on (a composition's contract, a reference-frame basis,
     a third-party dependency's page under `what.dependencies`; with a
@@ -49,6 +52,16 @@ the files, never from a list of files:
   or `enum` in a subschema may be cited anywhere. A value in an example, a
   default or an annotation is not fixed, and a release version stays a
   breach whatever fixes it.
+- An id is never renamed, so a declared id keeps its name even where the
+  name carries a version: an identifier that a declaring place holds as an
+  id (an `id` or `*_id` field of a Product Definition, a package manifest
+  or a generated JSON record, such as an index catalog, or a `urn:` name a
+  binding place or a page the definition locates holds) is masked wherever
+  it is cited as a whole token. Only an id that would otherwise be reported
+  as a version is declared; a bare version, a release URI and a path are
+  never ids, and an authored JSON file or a check fixture declares nothing.
+  The check cannot tell a new id from an old one: that a new id names its
+  purpose and carries no version is the author's duty under the rule.
 - An example of a form binds nothing: a version, digest or versioned name
   that "such as", "for example", "for instance" or "e.g." introduces is not
   reported, unless it equals the basis or a value a binding place among the
@@ -63,6 +76,7 @@ The check reads files only; it needs no store and resolves no `stdo:` URI.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -162,8 +176,10 @@ _NUMBERED_TITLE = re.compile(r"^(?:\d+(?:\.\d+)+[A-Z]?[.)]?|\d+[A-Z]?[.)]|\d+)\s
 _VERSION = re.compile(r"(?:(?<=%2F)|(?<![\w.§]))v?\d+\.\d+\.\d+(?:-rc\.\d+|rc\d+)?(?!\w)(?!\.\d)")
 _EXACT_TWO_PART = re.compile(r"v?\d+\.\d+")
 _DOTTED_DATE = re.compile(r"^(?:\d{1,2}\.\d{1,2}\.\d{4}|\d{4}\.\d{1,2}\.\d{1,2})$")
+# A line name ends at a sentence's full stop ("built on STDO 2.5."); a third
+# part makes it an exact version, which `_VERSION` reports.
 _LINE_NAME = re.compile(
-    r"\b(?:STDO|[Ll]ine|[Rr]elease|[Vv]ersion|[Bb]asis)\s+v?\d+\.\d+(?![.\d])"
+    r"\b(?:STDO|[Ll]ine|[Rr]elease|[Vv]ersion|[Bb]asis)\s+v?\d+\.\d+(?!\.?\d)"
 )
 # A two-part version names a release only as one: with a `v` ("v3.3"), as a
 # series ("3.3.x"), before a release word ("the 3.1 corrective cut", "3.3
@@ -268,6 +284,13 @@ _PATH_LINE = re.compile(
 )
 _JSON_STRING = re.compile(r'"((?:[^"\\]|\\.)*)"')
 _JSON_KEY = re.compile(r'^\s*"((?:[^"\\]|\\.)*)"\s*:')
+# A declared id: a `urn:` name, and the field names under which a declaring
+# JSON document holds an id. A masked id is replaced by a character that is
+# neither a word character nor white space, so no pattern reads into it.
+_URN = re.compile(r"(?<![\w.:/-])urn:[A-Za-z0-9][A-Za-z0-9-]{0,31}:[^\s`'\"|<>()\[\]{}]+")
+_ID_FIELD = re.compile(r"^(?:id|[A-Za-z0-9]+(?:_[A-Za-z0-9]+)*_id)$")
+_MASK = "⁠"
+DECLARING_PLACES = frozenset({"binding-place", "located-binding-place", "generated-record"})
 
 
 # --- Definition ----------------------------------------------------------
@@ -712,13 +735,19 @@ def _copies_held(kind: str, value: str, held: frozenset[str]) -> bool:
 
 
 def _scan_segment(
-    text: str, protocol_ids: frozenset[str] = frozenset(), held: frozenset[str] = frozenset()
+    text: str,
+    protocol_ids: frozenset[str] = frozenset(),
+    held: frozenset[str] = frozenset(),
+    declared: re.Pattern[str] | None = None,
 ) -> list[tuple[str, str]]:
     """(kind, text) for each breach in one line or one JSON string.
 
     An exact value that an example of a form introduces is not reported unless
     it equals a value in `held`, the values the basis and the binding places hold.
+    A declared id that `declared` matches as a whole token is masked first.
     """
+    if declared is not None:
+        text = declared.sub(lambda match: _MASK * len(match.group(0)), text)
     found: list[tuple[str, str, int]] = []
     taken: list[tuple[int, int]] = []
     for pattern in (_NAME_WITH_VERSION, _KEBAB_WITH_VERSION):
@@ -799,8 +828,14 @@ def scan_page(
     binding_lines: set[int] | None = None,
     held: frozenset[str] | None = None,
     two_part_lines: set[int] = frozenset(),
+    declared: re.Pattern[str] | None = None,
+    quoted: frozenset[str] = frozenset(),
 ) -> list[Breach]:
-    """Every breach in one page's text, after its place's exemptions."""
+    """Every breach in one page's text, after its place's exemptions.
+
+    `declared` masks the declared ids; `quoted` holds the JSON strings an
+    evidence record binds by their digest, which are not checked.
+    """
     exempt = PLACE_EXEMPTIONS[place]
     held = basis_values if held is None else held
     skip = skip_lines or set()
@@ -830,9 +865,11 @@ def scan_page(
                     value = json.loads('"' + token.group(1) + '"')
                 except ValueError:
                     value = token.group(1)
-                found.extend(_scan_segment(value, protocol_ids, held))
+                if place == "evidence-record" and value in quoted:
+                    continue
+                found.extend(_scan_segment(value, protocol_ids, held, declared))
         else:
-            found.extend(_scan_segment(line, protocol_ids, held))
+            found.extend(_scan_segment(line, protocol_ids, held, declared))
             if is_markdown and not in_code:
                 heading = _HEADING.match(line)
                 if heading and _NUMBERED_TITLE.match(heading[2]):
@@ -934,6 +971,90 @@ def _schema_protocol_ids(document: Any) -> set[str]:
     return {value for value in values if _KEBAB_WITH_VERSION.fullmatch(value)}
 
 
+def _carries_version(value: str) -> bool:
+    """Whether a candidate id is one the check would otherwise report as a version.
+
+    A bare version, a release URI, a path and text with white space are never
+    ids; nor is a name with no version, which needs no exemption.
+    """
+    if not value or any(character.isspace() for character in value):
+        return False
+    if _VERSION.fullmatch(value) or _RELEASE_URI.search(value) or "://" in value:
+        return False
+    if "/" in value and not value.startswith("urn:"):
+        return False
+    return any(kind in {"release-version", "version-in-name"} for kind, _ in _scan_segment(value))
+
+
+def _urns(text: str) -> set[str]:
+    return {match.group(0).rstrip(".,;:") for match in _URN.finditer(text)}
+
+
+def _declared_ids(document: Any, text: str, place: str) -> set[str]:
+    """The version-bearing ids one declaring place holds.
+
+    A Product Definition, a package manifest and a generated JSON record, such
+    as an index catalog, declare the string values of their `id` and `*_id`
+    fields; a binding place, and a page the definition locates, declare the
+    `urn:` names it holds (the caller passes only the located section's text).
+    """
+    if place not in DECLARING_PLACES:
+        return set()
+    values: set[str] = set()
+    if place in {"binding-place", "located-binding-place"}:
+        values |= _urns(text)
+    pending: list[Any] = [document]
+    while pending:
+        node = pending.pop()
+        if isinstance(node, dict):
+            for key, value in node.items():
+                if isinstance(value, str) and _ID_FIELD.match(key):
+                    values.add(value)
+                elif isinstance(value, (dict, list)):
+                    pending.append(value)
+        elif isinstance(node, list):
+            pending.extend(node)
+    return {value for value in values if _carries_version(value)}
+
+
+def _declared_pattern(ids: Iterable[str]) -> re.Pattern[str] | None:
+    """One pattern matching any declared id as a whole token.
+
+    A token continues through letters, digits, `_`, `-` and `:`, and through a
+    dot followed by a letter or digit, so a longer name that contains a declared
+    id, such as a file named after it, is not the id.
+    """
+    ordered = sorted(set(ids), key=lambda value: (-len(value), value))
+    if not ordered:
+        return None
+    return re.compile(
+        r"(?<![A-Za-z0-9_.:-])(?:" + "|".join(re.escape(value) for value in ordered) + r")(?![A-Za-z0-9_:-]|\.[A-Za-z0-9])"
+    )
+
+
+def _quoted_strings(document: Any) -> set[str]:
+    """The strings a JSON record binds by their digest: a field whose sibling
+    `<field>_sha256` is the SHA-256 of its text, alone or followed by a line end."""
+    quoted: set[str] = set()
+    pending: list[Any] = [document]
+    while pending:
+        node = pending.pop()
+        if isinstance(node, dict):
+            for key, value in node.items():
+                if isinstance(value, str):
+                    expected = node.get(key + "_sha256")
+                    if isinstance(expected, str) and expected in {
+                        hashlib.sha256(value.encode("utf-8")).hexdigest(),
+                        hashlib.sha256((value + "\n").encode("utf-8")).hexdigest(),
+                    }:
+                        quoted.add(value)
+                elif isinstance(value, (dict, list)):
+                    pending.append(value)
+        elif isinstance(node, list):
+            pending.extend(node)
+    return quoted
+
+
 def _place(
     path: Path,
     text: str,
@@ -1017,6 +1138,13 @@ def check_references(
     held: set[str] = set(bound.basis_values)
     definition_text = _read_text(bound.definition)
     held |= _held_values(definition_text or "")
+    # The ids the declaring places hold: a citation of one keeps its name.
+    attributes = _Attributes(bound.root)
+    try:
+        definition_document = json.loads(definition_text or "")
+    except ValueError:
+        definition_document = None
+    declared: set[str] = _declared_ids(definition_document, definition_text or "", "binding-place")
     for label, surface in bound.surfaces:
         for path in _walk(surface, bound.records):
             resolved = path.resolve()
@@ -1025,21 +1153,26 @@ def check_references(
             elif path.suffix == ".json" or path.name in _PACKAGE_MANIFESTS or any(
                 resolved == page for page, _ in bound.located
             ):
-                # every binding place and schema of the Product binds, whichever paths are checked
+                # every binding place, schema and declaring place of the Product binds, whichever paths are checked
                 text = _read_text(path)
                 if text is not None:
                     document = _json_document(path, text)
                     protocol_ids |= _schema_protocol_ids(document)
                     place = _place(path, text, document, set(), bound.located)
+                    declaring = _place(path, text, document, set(), bound.located, (), attributes)
+                    if declaring in {"binding-place", "generated-record"}:
+                        declared |= _declared_ids(document, text, declaring)
                     if place == "binding-place":
                         held |= _held_values(text)
                     elif place == "located-binding-place":
                         fragments = {fragment for page, fragment in bound.located if page == resolved}
                         lines = text.splitlines()
                         inside = None if "" in fragments else _section_lines(lines, fragments)
-                        held |= _held_values(
-                            "\n".join(line for number, line in enumerate(lines, 1) if inside is None or number in inside)
+                        section = "\n".join(
+                            line for number, line in enumerate(lines, 1) if inside is None or number in inside
                         )
+                        held |= _held_values(section)
+                        declared |= _declared_ids(document, section, place)
                         depends = _two_part_lines(lines, resolved, bound.dependencies)
                         held |= _held_values(
                             "\n".join(line for number, line in enumerate(lines, 1) if number in depends), two_part=True
@@ -1064,7 +1197,7 @@ def check_references(
             frame_pages |= _frame_pages(path, document, bound.root)
 
     anchors = _Anchors()
-    attributes = _Attributes(bound.root)
+    declared_pattern = _declared_pattern(declared)
     breaches: list[Breach] = []
     places: dict[str, list[str]] = {}
     for path, text in texts.items():
@@ -1097,6 +1230,8 @@ def check_references(
                 binding_lines=binding_lines,
                 held=frozenset(held),
                 two_part_lines=two_part_lines,
+                declared=declared_pattern,
+                quoted=frozenset(_quoted_strings(documents[path])) if place == "evidence-record" else frozenset(),
             )
         )
 
@@ -1115,6 +1250,7 @@ def check_references(
             for label, path in bound.surfaces
         ],
         "fixtures": [path.relative_to(bound.root).as_posix() for path in bound.fixtures],
+        "declared_ids": sorted(declared),
         "basis": bound.basis,
         "adopted": adopted,
         "standing": standing(bound.basis, adopted),

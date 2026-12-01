@@ -173,7 +173,11 @@ exact basis.
   required. A generated record is known by the installed-release
   manifest's kind, a lock file's name or the `linguist-generated` attribute
   of the Product's `.gitattributes` files; an evidence record by their
-  `stdo-evidence` attribute. An example of a form ("such as",
+  `stdo-evidence` attribute, and a quotation in it by the digest of its
+  text beside it. A declared id keeps its name: the `id` and `*_id` values
+  of a Product Definition, a package manifest or a generated JSON record,
+  and the `urn:` names a binding place or located page holds, are masked
+  as whole tokens before the scan. An example of a form ("such as",
   "for example") is no copy unless it equals a value the basis or a binding
   place holds. The basis the definition binds decides the standing: earlier
   than the first cut carrying the rule, the report is a measure until the

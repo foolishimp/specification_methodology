@@ -8,6 +8,7 @@ block and pages, and the places exempt by kind.
 from __future__ import annotations
 
 import contextlib
+import hashlib
 import io
 import json
 import subprocess
@@ -422,6 +423,8 @@ BREACHES = [
     ("`GIT_NEEDED` (`workspace.ts`) is `2.38`; `minNodeVersion` = `v24.1`.", [("release-version", "v24.1"), ("release-version", "2.38")]),
     ("The claim rests on lines 10-20.", [("line-range", "lines 10-20")]),
     ("Its warning is at GETTING_STARTED.md:864.", [("line-range", "GETTING_STARTED.md:864")]),
+    ("It was built on STDO 2.5.", [("release-version", "STDO 2.5")]),
+    ("It was built on STDO 2.5.1 and moved on.", [("release-version", "2.5.1")]),
 ]
 
 # The nearest lawful text to each breach; none is a breach.
@@ -1050,6 +1053,125 @@ class EvidenceByDeclaration(unittest.TestCase):
                     "build_tenants/main/src/evidence/.gitattributes",
                     "build_tenants/main/src/evidence/IMPACT.md",
                     "build_tenants/main/src/evidence/REVIEW.json",
+                ],
+            )
+
+
+class EvidenceQuotations(unittest.TestCase):
+    def test_a_quotation_an_evidence_record_binds_by_its_digest_is_kept_verbatim(self) -> None:
+        """An evidence record quotes its subject's text with the text's digest beside it
+        (`text` and `text_sha256`, over the text alone or with its line end); that text is
+        the subject's, kept verbatim, and is not checked. A quotation whose digest does
+        not match, the record's own words and an unmarked file still count."""
+        quoted = "32. Is it confirmed against the chain of SPEC_METHOD §2?"
+        rows = [
+            {"text": quoted, "text_sha256": hashlib.sha256((quoted + "\n").encode()).hexdigest()},
+            {"text": "Plain §3 quote.", "text_sha256": hashlib.sha256("Plain §3 quote.".encode()).hexdigest()},
+            {"text": "Altered §4 quote.", "text_sha256": hashlib.sha256(b"The original quote.\n").hexdigest()},
+            {"note": "The reviewer judged §5 again.", "note_sha256": None},
+        ]
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            src = root / "build_tenants/main/src"
+            write(src / "evidence/REVIEW.json", json.dumps({"rows": rows}, indent=2) + "\n")
+            write(src / "notes.json", json.dumps({"rows": rows[:1]}, indent=2) + "\n")
+            write(root / ".gitattributes", "build_tenants/main/src/evidence/** stdo-evidence\n")
+            report = check_references(definition)
+            self.assertEqual(
+                [(path, kind, text) for path, _, kind, text in lines_of(report)],
+                [
+                    ("build_tenants/main/src/evidence/REVIEW.json", "section-number", "§4"),
+                    ("build_tenants/main/src/evidence/REVIEW.json", "section-number", "§5"),
+                    ("build_tenants/main/src/notes.json", "section-number", "§2"),
+                    ("build_tenants/main/src/notes.json", "content-digest", rows[0]["text_sha256"]),
+                ],
+            )
+
+
+class DeclaredIds(unittest.TestCase):
+    def test_an_id_a_declaring_place_holds_keeps_its_name_and_an_undeclared_one_is_reported(self) -> None:
+        """An id is never renamed: an `id` or `*_id` value of a generated JSON record, such
+        as an index catalog, may be cited by its name although it carries a version, as a
+        whole token, in a link path or in a `urn:` name. A name the catalog does not
+        declare, a longer token or file name containing a declared id, a release URI and a
+        bare version still count, and an authored JSON file or a check fixture declares
+        nothing."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            document = json.loads(definition.read_text())
+            document["how"]["build_tenants"][0]["fixtures"] = ["./build_tenants/main/src/fixtures/"]
+            write(definition, json.dumps(document, indent=2) + "\n")
+            src = root / "build_tenants/main/src"
+            write(
+                src / "indexes/CATALOG.json",
+                json.dumps({"entries": [{
+                    "id": "corpus-3.1.0-rc.2-index-v2",
+                    "subject_id": "urn:acme:corpus:2.0.1:closure",
+                    "purpose_id": "python/2",
+                    "source_id": "standards/release-3.1.0.md",
+                    "release_id": "3.1.0",
+                    "plain_id": "index-plain",
+                }]}, indent=2) + "\n",
+            )
+            write(src / "data.json", '{"id": "authored-2.0.0-v9"}\n')
+            write(src / "fixtures/CATALOG.json", '{"id": "fixture-1.0.0-v1"}\n')
+            write(root / ".gitattributes", "build_tenants/main/src/indexes/CATALOG.json linguist-generated\n"
+                  "build_tenants/main/src/fixtures/CATALOG.json linguist-generated\n")
+            write(
+                root / "build_tenants/main/design/README.md",
+                "# Design\n\n"
+                "Use `corpus-3.1.0-rc.2-index-v2`; its [record](../src/indexes/corpus-3.1.0-rc.2-index-v2/RECORD.json)"
+                " binds urn:acme:corpus:2.0.1:closure.\n"
+                "Not `corpus-3.1.0-rc.3-index-v2`, `corpus-3.1.0-rc.2-index-v2-extra` or corpus-3.1.0-rc.2-index-v2.json.\n"
+                "Not `authored-2.0.0-v9`, `fixture-1.0.0-v1`, `stdo://releases/v3.1.0/` or release 3.1.0.\n",
+            )
+            report = check_references(definition)
+            self.assertEqual(
+                report["declared_ids"], ["corpus-3.1.0-rc.2-index-v2", "urn:acme:corpus:2.0.1:closure"]
+            )
+            # line 3 cites the declared ids only; each other name is reported in
+            # the parts the check reads in it
+            self.assertEqual(
+                lines_of(report),
+                [
+                    ("build_tenants/main/design/README.md", 4, "version-in-name", "corpus-3.1.0-rc.2-index-v2.json"),
+                    ("build_tenants/main/design/README.md", 4, "version-in-name", "3-index-v2"),
+                    ("build_tenants/main/design/README.md", 4, "version-in-name", "2-index-v2"),
+                    ("build_tenants/main/design/README.md", 4, "release-version", "3.1.0-rc.3"),
+                    ("build_tenants/main/design/README.md", 4, "release-version", "3.1.0-rc.2"),
+                    ("build_tenants/main/design/README.md", 5, "version-in-name", "stdo://releases/v3.1.0/"),
+                    ("build_tenants/main/design/README.md", 5, "version-in-name", "0-v9"),
+                    ("build_tenants/main/design/README.md", 5, "version-in-name", "0-v1"),
+                    ("build_tenants/main/design/README.md", 5, "release-version", "2.0.0"),
+                    ("build_tenants/main/design/README.md", 5, "release-version", "1.0.0"),
+                    ("build_tenants/main/design/README.md", 5, "release-version", "3.1.0"),
+                    ("build_tenants/main/src/data.json", 1, "version-in-name", "0-v9"),
+                    ("build_tenants/main/src/data.json", 1, "release-version", "2.0.0"),
+                ],
+            )
+
+    def test_a_urn_a_binding_place_holds_is_an_id_even_with_the_basis_version(self) -> None:
+        """A frame basis the definition locates declares its own identity as a `urn:`
+        name; the name keeps the version it was given, here the basis's, while the
+        basis's version alone in the same section still counts."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            write(
+                root / "specification/PRODUCT.md",
+                "# Product\n\n## Frames\n\n| Declaration | urn:test:frame-basis:builder-1.0.0 |\n\n"
+                "Not 1.0.0 alone.\n\n## Scope\n\nThe frames of urn:test:frame-basis:builder-1.0.0 apply;"
+                " urn:test:frame-basis:other-2.0.0 is not declared.\n",
+            )
+            report = check_references(definition)
+            self.assertEqual(report["declared_ids"], ["urn:test:frame-basis:builder-1.0.0"])
+            self.assertEqual(
+                lines_of(report),
+                [
+                    ("specification/PRODUCT.md", 7, "release-version", "1.0.0"),
+                    ("specification/PRODUCT.md", 11, "release-version", "2.0.0"),
                 ],
             )
 

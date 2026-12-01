@@ -511,7 +511,10 @@ properties of the files, and keeps no list of waived files (P6, P3):
   manifest designates or a changelog, and an evidence record, a file the
   Product's attribute files mark `stdo-evidence`, such as a recorded
   assessment or disposition, may hold versions, digests and versioned
-  names; their positional references still count;
+  names; their positional references still count, except in a quotation
+  that an evidence record binds by its digest, a JSON string whose sibling
+  `<field>_sha256` is the SHA-256 of its text, alone or with a line end,
+  which is text kept verbatim;
 - a page the Product Definition locates by a field as the binding place of
   an exact identity the Product depends on, a composition's contract, a
   reference-frame basis or a third-party dependency's page under
@@ -545,8 +548,19 @@ version, needed or required and whose value it is, both in backticks, such
 as a constant `GIT_NEEDED`; a bare one is a decimal. It
 reads a versioned identifier, such as the release profile `stable-v1`, as a
 schema-fixed id of the rule where a JSON Schema among the Product's
-authored surfaces fixes it with `const` or `enum` in a subschema, and
-reports a release version wherever it stands.
+authored surfaces fixes it with `const` or `enum` in a subschema.
+
+An id is never renamed, so an id that a declaring place holds keeps its
+name where the name carries a version: the value of an `id` or `*_id`
+field of a Product Definition, a package manifest or a generated JSON
+record, such as an index catalog, and a `urn:` name that a binding place
+or a page the definition locates holds. A citation of a declared id as a
+whole token is not reported. A longer name that contains one, an id that
+only an authored JSON file or a check fixture holds, a bare version, a
+release URI and a path are not declared ids. A new id names its purpose
+and carries no version; the check cannot tell a new id from an old one,
+so that part of the rule binds the author. Outside a declared id the
+check reports a release version wherever it stands.
 
 A third party's version that the Product depends on, such as the version
 of a tool it runs, is an exact identity like any other: its binding place
