@@ -126,28 +126,6 @@
     ],
     "build_tenants": [
       {
-        "id": "urn:stdo-3:build-tenant:codex",
-        "root": "./build_tenants/codex/",
-        "design": [
-          "./build_tenants/codex/design/"
-        ],
-        "implementation": [
-          "./build_tenants/codex/successor/",
-          "./build_tenants/codex/a_c/"
-        ]
-      },
-      {
-        "id": "urn:stdo-3:build-tenant:claude",
-        "root": "./build_tenants/claude/",
-        "design": [
-          "./build_tenants/claude/design/"
-        ],
-        "implementation": [
-          "./build_tenants/claude/standards/",
-          "./build_tenants/claude/a_c/"
-        ]
-      },
-      {
         "id": "urn:stdo-3:build-tenant:common",
         "root": "./build_tenants/common/",
         "design": [

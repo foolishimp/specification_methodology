@@ -1,6 +1,6 @@
 # Independent Build Tenants
 
-The two build tenants, [Codex](codex/README.md) and [Claude](claude/README.md), each build their own candidate of the common [Product](../specification/PRODUCT.md) as documents. Their designs, prose organisation, a_c encodings and proofs may differ, within the shared meaning the common specification defines.
+The common tenant's `common/` is the release payload of the common [Product](../specification/PRODUCT.md), built from the design in `common-design/`. The trees of the two build tenants [Codex](codex/README.md) and [Claude](claude/README.md) are the records of their candidates of that Product as documents, not current HOW. Their designs, prose organisation, a_c encodings and proofs differ within the shared meaning the common specification defines.
 
 Each candidate's Spec Method implements the [build-tenant binding requirement](../specification/requirements/README.md#build-tenant-binding-requirement): requirements are realised through a computational calculus bound to a concrete technology stack, human process or mixed environment. Each candidate applies that requirement to its own realisation. Codex and Claude identify the authors; their names alone select no execution environment for the method they express.
 
