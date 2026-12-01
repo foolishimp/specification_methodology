@@ -3,7 +3,7 @@
  * `ps` cannot be started, a run is refused before any step, starts no session
  * and commits nothing, and says in one sentence that `ps` was not found, and
  * what to install; an answer is then refused in the same words; neither names
- * a process (REQ-FLOW-003 step 1, REQ-FLOW-006). The machine with no `ps` is a
+ * a process (REQ-FLOW-003-S1, REQ-FLOW-006). The machine with no `ps` is a
  * PATH that holds a link to every program of the system's PATH but `ps`, as a
  * clean Debian machine has no `ps` until the package procps is installed.
  *

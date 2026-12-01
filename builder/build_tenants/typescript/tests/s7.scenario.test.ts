@@ -51,7 +51,7 @@ describe("S7 A session writes outside its vector", () => {
     expect(shown.code).toBe(0)
   })
 
-  it("the run read no verdict, ran no check, committed nothing of the step and ended waiting for the user's ruling (REQ-FLOW-005 step 3)", () => {
+  it("the run read no verdict, ran no check, committed nothing of the step and ended waiting for the user's ruling (REQ-FLOW-005-S3)", () => {
     expect(waited.code).toBe(0)
     expect(waited.out).toContain("waits for your ruling on what changed while the session on write-build worked")
     const run = log.slice(fromWaited, nextFrom)
@@ -76,7 +76,7 @@ describe("S7 A session writes outside its vector", () => {
     expect(ruled.code).toBe(0)
   })
 
-  it("neither file was put back: the framework puts nothing right (REQ-ALG-008 law 4)", () => {
+  it("neither file was put back: the framework puts nothing right (REQ-ALG-008-L4)", () => {
     expect(readFileSync(ws.path("specification", "requirements", "HELLO.md"), "utf8")).toBe(CHANGED)
     expect(readFileSync(ws.path("scratch", "notes.txt"), "utf8")).toBe(SCRATCH)
   })

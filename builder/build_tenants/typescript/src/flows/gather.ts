@@ -252,7 +252,7 @@ const resolutionsOf = (ws: Workspace, here: Here, lines: readonly TicketLine[]):
           return on === undefined || moved.has(`${f.l.at} ${f.l.commit}`) ? [] : [{ at: f.l.at, by: f.l.by, g: givenOf(f.l, on, f.ticket, f.path) }]
         })
         const of = (at: string, by: "evaluation" | "user"): Given | undefined => given.find((x) => x.at === at && x.by === by)?.g
-        // At each node, the last resolution of the branch's own ticket, of either kind, where it is a no (REQ-FLOW-005 step 1, D263).
+        // At each node, the last resolution of the branch's own ticket, of either kind, where it is a no (REQ-FLOW-005-S1, D263).
         const ownLast = new Map(lines.flatMap((l) => (l.line === "resolved" && l.at !== first?.name ? [[l.at, l] as const] : [])))
         const refused = new Map([...ownLast].flatMap(([at, l]): readonly (readonly [string, Refused])[] => {
           const on = onOf.get(`${l.commit} ${here.name ?? ""}`)
@@ -311,7 +311,7 @@ const asideOf = (ws: Workspace, here: Here): readonly string[] => [...apart(ws.g
 /**
  * The reading of the folder, `snapshot` of CALCULUS section 5; with `stepping`, `snapshot(v)` for a step on that vector. Its checks are done where `counts` says (L3).
  * With `opening`, it is the step's first reading: for a vector of the ticket's confirmed term it holds main's content where the ticket's branch and main last
- * met (`base`), which the rule of what the step does first reads (REQ-FLOW-005 step 1, D263).
+ * met (`base`), which the rule of what the step does first reads (REQ-FLOW-005-S1, D263).
  */
 export const gather = (ws: Workspace, here: Here, stepping?: string, opening?: true): Flow<Snapshot, Fault> =>
   using(Files, (files) =>

@@ -1,5 +1,5 @@
 /**
- * Scenario S14, case 1: the governing graph gives the induction's session one
+ * Scenario S14, S14-C1: the governing graph gives the induction's session one
  * minute, and the script runs longer than its time. When its time is over the
  * framework ends every process of the session, and only then goes on.
  *
@@ -38,7 +38,7 @@ beforeAll(async () => {
 
 afterAll(clean)
 
-describe("S14 case 1: the script runs longer than its time", () => {
+describe("S14-C1: the script runs longer than its time", () => {
   it("the session fails as having run longer than allowed, and no process of it is alive past it", () => {
     const failed = log.find((e) => e.event === "session failed")
     expect(failed?.why, ran.out).toContain("ran longer than allowed")

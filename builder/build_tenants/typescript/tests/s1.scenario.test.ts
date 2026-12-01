@@ -77,7 +77,7 @@ describe(`S1 Set up and build the smallest product, on ${on}`, () => {
     else expect(found).toBe(join(ws.bin, "stdo-builder"))
   })
 
-  it("REQ-FLOW-010 acceptance 4: the settings record the release the product was installed from, and no run is refused for its release", () => {
+  it("REQ-FLOW-010-A4: the settings record the release the product was installed from, and no run is refused for its release", () => {
     const recorded = (JSON.parse(ws.git(["show", "main:.stdo-builder/settings.json"])) as { readonly builder?: unknown }).builder
     expect(recorded).toEqual(installedFrom === undefined
       ? "unreleased build"
@@ -86,7 +86,7 @@ describe(`S1 Set up and build the smallest product, on ${on}`, () => {
     expect(said.every((s) => !s.out.includes("record-release"))).toBe(true)
   })
 
-  it("REQ-FLOW-002 acceptance 1: the method's own verification of the definition file passes", () => {
+  it("REQ-FLOW-002-A1: the method's own verification of the definition file passes", () => {
     expect(methodVerifies(ws)).toEqual({ valid: true, failures: [] })
   }, 60_000)
 
@@ -152,7 +152,7 @@ describe(`S1 Set up and build the smallest product, on ${on}`, () => {
     expect(ws.git(["rev-list", "--merges", "main"]).trim().split("\n")).toHaveLength(1)
   })
 
-  it("REQ-ALG-007 acceptance 1: every brief after the induction says the asset holds what the ticket's work needs and no part the ticket does not ask for, and that such a part is a ground for no", () => {
+  it("REQ-ALG-007-A1: every brief after the induction says the asset holds what the ticket's work needs and no part the ticket does not ask for, and that such a part is a ground for no", () => {
     const folder = ws.path(".stdo-builder", "local", "briefs")
     const briefs = readdirSync(folder).filter((f) => f.endsWith(".md")).sort()
     const graph = methodGraph()
@@ -166,7 +166,7 @@ describe(`S1 Set up and build the smallest product, on ${on}`, () => {
     }
   })
 
-  it("REQ-ALG-007 acceptance 5: every brief is an activation packet that holds each part, and every working brief each check of its vector in its form", () => {
+  it("REQ-ALG-007-A5: every brief is an activation packet that holds each part, and every working brief each check of its vector in its form", () => {
     const folder = ws.path(".stdo-builder", "local", "briefs")
     const definition = (JSON.parse(readFileSync(join(ws.root, ".stdo-builder", "settings.json"), "utf8")) as { definition: string }).definition
     const release = (JSON.parse(execFileSync("stdo", ["resolve", RELEASE.uri], { env: ws.env, encoding: "utf8" })) as { path: string }).path
@@ -181,7 +181,7 @@ describe(`S1 Set up and build the smallest product, on ${on}`, () => {
           expect(said, `${b}: ${heading}`).toContain(heading)
         }
         const frame = kind === "work" ? v.frames?.work : v.frames?.evaluation
-        // On the release the framework verified in the run, every frame is the graph's, adopted on it (REQ-ALG-007 acceptance 26, D267).
+        // On the release the framework verified in the run, every frame is the graph's, adopted on it (REQ-ALG-007-A26, D267).
         expect(said, b).toContain(`- frame: ${frame?.name ?? ""}, revision ${frame?.revision ?? 0}, declared in the graph for this session; this packet activates it as the frame this session adopts, on the method release below, which the framework verified in this run.`)
         expect(said, b).toContain(`- definition: ${definition}`)
         // Only a frame that names terms of the method gives where the release is, and the call of the method's reader that gives each of those sections, and admits those sections alone (D103, D104, D269).
@@ -195,7 +195,7 @@ describe(`S1 Set up and build the smallest product, on ${on}`, () => {
         expect(starts("- do not read: ")[0], b).toMatch(named ? /; nor anything of the method but the sections named in this packet\.$/ : /; nor anything of the method\.$/)
         expect(starts("- what changed: ")[0], b).toContain(definition)
         expect(starts("- write: "), b).toHaveLength(1)
-        // Every brief declares no capability envelope; every evaluating brief maps its verdict into the method's core values (REQ-ALG-007 acceptance 27, D267).
+        // Every brief declares no capability envelope; every evaluating brief maps its verdict into the method's core values (REQ-ALG-007-A27, D267).
         expect(starts("- write: ")[0], b).toMatch(/ No capability envelope, and so no context capacity, is declared for this session\.$/)
         if (kind === "evaluation") expect(starts("- verdict: ")[0], b).toMatch(/; yes, no and cannot are the method's core values satisfied, falsified and indeterminate\.$/)
         expect(starts("- decision: "), b).toHaveLength(1)

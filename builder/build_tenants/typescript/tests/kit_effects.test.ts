@@ -62,7 +62,7 @@ describe("C1 content addressing", () => {
     expect(await on(sha256Of(bytes("abd")))).not.toBe(await on(sha256Of(bytes("abc"))))
   })
 
-  it("REQ-ALG-001 acceptance 1: a file changed by one byte has another identity; changed back, it has the first again", async () => {
+  it("REQ-ALG-001-A1: a file changed by one byte has another identity; changed back, it has the first again", async () => {
     const f = await repository()
     writeFileSync(join(f, "a.txt"), "hello\n")
     const first = (await assets(f, ["a.txt"])).identities.get("a.txt")
@@ -75,7 +75,7 @@ describe("C1 content addressing", () => {
     expect(third).toBe(first)
   })
 
-  it("REQ-ALG-001 law 1: two contents have the same identity only when they are the same; a folder's identity covers all it holds", async () => {
+  it("REQ-ALG-001-L1: two contents have the same identity only when they are the same; a folder's identity covers all it holds", async () => {
     const f = await repository()
     mkdirSync(join(f, "x"))
     mkdirSync(join(f, "y"))

@@ -4,10 +4,10 @@
   "cases": [
     {
       "covers": [
-        "REQ-ALG-012 law 1",
-        "REQ-ALG-012 law 3",
-        "REQ-ALG-012 acceptance 1",
-        "REQ-ALG-012 acceptance 7"
+        "REQ-ALG-012-L1",
+        "REQ-ALG-012-L3",
+        "REQ-ALG-012-A1",
+        "REQ-ALG-012-A7"
       ],
       "says": "Work by the six single-asset functions, with the intent and the product definition accepted and the requirements delivered for the user's decision. Without an event log: what the board, the tickets and git give, and the log was not found. In the graph's own names, the ticket waits for the user's answer on the requirements, as the ticket shows, with when it was asked.",
       "given": {
@@ -99,7 +99,7 @@
     },
     {
       "covers": [
-        "REQ-ALG-012 acceptance 2"
+        "REQ-ALG-012-A2"
       ],
       "says": "After two tickets are done: for each, the assets it changed and no others.",
       "given": {
@@ -205,7 +205,7 @@
     },
     {
       "covers": [
-        "REQ-ALG-012 acceptance 1"
+        "REQ-ALG-012-A1"
       ],
       "says": "Scenario S5: the code step's working session was started twice and failed the same check. The ticket shows no question; from the log, the ticket is held up, with the vector of the last step, the check that said no there and where what it found is kept, with when the last run ended; how that run ended and the sessions so far.",
       "given": {
@@ -360,7 +360,7 @@
     },
     {
       "covers": [
-        "REQ-ALG-012 law 2"
+        "REQ-ALG-012-L2"
       ],
       "says": "A ticket just pulled, not yet inducted: it waits to be inducted, as its ticket shows, and no record of a run's reading is read.",
       "given": {
@@ -405,7 +405,7 @@
     },
     {
       "covers": [
-        "REQ-ALG-012 law 2"
+        "REQ-ALG-012-L2"
       ],
       "says": "The same ticket, once inducted and confirmed at the design: the ticket shows no question and a confirmation that stands, and the log shows its last step on the design, under way: it is in build, with the design, as the log shows. A ticket with a branch that is not on the board is withdrawn.",
       "given": {
@@ -564,7 +564,7 @@
     },
     {
       "covers": [
-        "REQ-ALG-012 acceptance 3"
+        "REQ-ALG-012-A3"
       ],
       "says": "The design's evaluation said that it cannot judge: the log shows the ticket held up on the verdict. The sessions reported their cost and their calls, one of them in an older form: each session's is given, a number to the cent and the older form as reported, and the sums of those that are numbers.",
       "given": {
@@ -920,7 +920,7 @@
     },
     {
       "covers": [
-        "REQ-ALG-012 acceptance 4"
+        "REQ-ALG-012-A4"
       ],
       "says": "A session reported a cost of 0.6511950000000001 with the unit USD, and on another ticket one reported it with no unit: each is given to the cent, as 0.65 with USD and as 0.65 with none, and so is each ticket's sum.",
       "given": {
@@ -1032,7 +1032,7 @@
     },
     {
       "covers": [
-        "REQ-ALG-012 acceptance 5"
+        "REQ-ALG-012-A5"
       ],
       "says": "Three sessions each reported a cost of 0.334 with the unit USD: each is given as 0.33, and the ticket's sum, of the costs as reported, as 1.00.",
       "given": {
@@ -1151,7 +1151,7 @@
     },
     {
       "covers": [
-        "REQ-ALG-012 acceptance 9"
+        "REQ-ALG-012-A9"
       ],
       "says": "A run ended waiting for the user's ruling on what changed while a session worked, and the requirements were delivered for the user's decision before: the ticket waits on that ruling first, read from the identities kept from the session's start, with the same question, file by file.",
       "given": {
@@ -1246,7 +1246,7 @@
     },
     {
       "covers": [
-        "REQ-ALG-012 acceptance 12"
+        "REQ-ALG-012-A12"
       ],
       "says": "A ruling on what changed is awaited on a ticket whose file the user removed on main, and the folder is on the ticket's branch, whose board holds it in the active lane: it waits on that ruling, with the question; its file is given as removed on main, the branch it left, named as that branch; and it is not withdrawn.",
       "given": {
@@ -1324,7 +1324,7 @@
     },
     {
       "covers": [
-        "REQ-ALG-012 acceptance 12"
+        "REQ-ALG-012-A12"
       ],
       "says": "The same where the user moved its file to the backlog, and the board read is main's, which holds it there: it is given as an active one, waiting on the ruling, its file moved to the backlog on main.",
       "given": {
@@ -1403,7 +1403,7 @@
     },
     {
       "covers": [
-        "REQ-ALG-012 acceptance 12"
+        "REQ-ALG-012-A12"
       ],
       "says": "The same where main holds its file no longer and the board read is main's: the ticket has a branch and is not on that board, and it is not withdrawn, since its ruling is owed.",
       "given": {
@@ -1470,43 +1470,43 @@
   "elsewhere": [
     {
       "covers": [
-        "REQ-ALG-012 acceptance 8"
+        "REQ-ALG-012-A8"
       ],
       "in": "setup_inside_repository.scenario.test.ts",
       "says": "In S13, files changed outside the workspace's folder on main are named for no ticket by show, and the code's count of lines is that of the folder's file alone. A second workspace inside a larger repository has the user commit files outside the folder on the active ticket's branch, one at the code's place from the repository's top: show, read while the ticket is active, names neither, and the code's count of lines is that of the folder's file alone."
     },
     {
       "covers": [
-        "REQ-ALG-012 acceptance 6"
+        "REQ-ALG-012-A6"
       ],
       "in": "show_runs_no_check.scenario.test.ts",
       "says": "A run ends waiting for the user's answer, and the code in the workspace's folder is then deleted: show gives that the ticket waits for the user's answer on that vector, as the ticket shows, with when the question was asked."
     },
     {
       "covers": [
-        "REQ-ALG-012 acceptance 4",
-        "REQ-ALG-012 acceptance 5"
+        "REQ-ALG-012-A4",
+        "REQ-ALG-012-A5"
       ],
       "in": "show_cost.scenario.test.ts",
       "says": "Sessions of S1 report their cost by what the stand-in prints, and show prints each to the cent, with its unit or with none, and the ticket's sum."
     },
     {
       "covers": [
-        "REQ-ALG-012 acceptance 7"
+        "REQ-ALG-012-A7"
       ],
       "says": "With the event log deleted after a run ends waiting for the user's answer, show gives the question from the ticket and says the log was not found.",
       "in": "one_log.scenario.test.ts"
     },
     {
       "covers": [
-        "REQ-ALG-012 acceptance 10"
+        "REQ-ALG-012-A10"
       ],
       "in": "one_folder_cases.scenario.test.ts",
       "says": "After show, every file under the framework's local folder, git's index and git's store are as they were."
     },
     {
       "covers": [
-        "REQ-ALG-012 acceptance 11"
+        "REQ-ALG-012-A11"
       ],
       "in": "one_folder.scenario.test.ts",
       "says": "With a ticket active and the folder on another branch, show answers, names both branches, and says a run and an answer are refused until the folder is back on the ticket's branch."

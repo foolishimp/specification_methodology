@@ -1,6 +1,6 @@
 /**
  * A run says what it commits as the user's change by hand, and on which
- * branch, before it says anything else (REQ-FLOW-003 step 1, REQ-FLOW-007,
+ * branch, before it says anything else (REQ-FLOW-003-S1, REQ-FLOW-007,
  * REQ-PARAM-001; the ticket 261126-021425-37e0). Every session is started by
  * the agent's command as a process of its own, the fixture agent of
  * `script_agent.ts`, which writes S1's fixtures; each workspace is a
@@ -270,7 +270,7 @@ afterAll(() => {
   clean()
 })
 
-describe("REQ-FLOW-003 step 1: while a ticket is active, the user adds a file, changes one and removes one, and starts a run", () => {
+describe("REQ-FLOW-003-S1: while a ticket is active, the user adds a file, changes one and removes one, and starts a run", () => {
   it("the run's first words say it committed them as the user's change by hand, on the ticket's branch, and how many files", () => {
     const line = first(active.ran)
     expect(line, active.ran.out).toContain(SAID)
@@ -309,7 +309,7 @@ describe("REQ-FLOW-003 step 1: while a ticket is active, the user adds a file, c
   })
 })
 
-describe("REQ-FLOW-003 step 1: nothing lies uncommitted in the folder", () => {
+describe("REQ-FLOW-003-S1: nothing lies uncommitted in the folder", () => {
   it("the run says nothing of a commit of the user's change by hand, and makes none", () => {
     expect(active.clearBefore).toBe(true)
     expect(active.nothing.out).not.toContain(SAID)
@@ -318,7 +318,7 @@ describe("REQ-FLOW-003 step 1: nothing lies uncommitted in the folder", () => {
   })
 })
 
-describe("REQ-FLOW-003 step 1: the same three while no ticket is active", () => {
+describe("REQ-FLOW-003-S1: the same three while no ticket is active", () => {
   it("the run's first words name main, the branch the folder is on, and the three files, each as added, changed or removed", () => {
     const line = first(none.ran)
     expect(line, none.ran.out).toContain(SAID)
@@ -335,7 +335,7 @@ describe("REQ-FLOW-003 step 1: the same three while no ticket is active", () => 
   })
 })
 
-describe("REQ-FLOW-003 step 1, REQ-PARAM-001: more files lie uncommitted than a run may name", () => {
+describe("REQ-FLOW-003-S1, REQ-PARAM-001: more files lie uncommitted than a run may name", () => {
   it("the words name as many as a run may name, and say how many there are", () => {
     const line = first(many.ran)
     expect(line, many.ran.out).toContain(SAID)
@@ -352,7 +352,7 @@ describe("REQ-FLOW-003 step 1, REQ-PARAM-001: more files lie uncommitted than a 
   })
 })
 
-describe("REQ-FLOW-003 step 1, REQ-FLOW-001: a folder that was under no git and holds .env is set up, and a run is started", () => {
+describe("REQ-FLOW-003-S1, REQ-FLOW-001: a folder that was under no git and holds .env is set up, and a run is started", () => {
   it("the run's first words name .env among the files it committed as the user's change by hand, on main", () => {
     const line = first(unversioned.ran)
     expect(line, unversioned.ran.out).toContain(SAID)
@@ -368,7 +368,7 @@ describe("REQ-FLOW-003 step 1, REQ-FLOW-001: a folder that was under no git and 
   })
 })
 
-describe("REQ-FLOW-003 step 1: a run commits by hand, and its session is then not over", () => {
+describe("REQ-FLOW-003-S1: a run commits by hand, and its session is then not over", () => {
   it("the run is cut off, and its first words say what it committed by hand, on main, before the words of its cut", () => {
     const { ran, ticket } = notOver
     expect(ran.code, ran.out).toBe(1)
@@ -388,7 +388,7 @@ describe("REQ-FLOW-003 step 1: a run commits by hand, and its session is then no
   })
 })
 
-describe("REQ-FLOW-003 step 1: a run commits by hand, and receives the interrupt signal while its session works", () => {
+describe("REQ-FLOW-003-S1: a run commits by hand, and receives the interrupt signal while its session works", () => {
   it("the run is cut off, and its first words say what it committed by hand, on the ticket's branch", () => {
     const { ran, ticket } = interrupted
     expect(ran.code, ran.out).toBe(130)
@@ -411,7 +411,7 @@ const notedIn = (log: readonly LogEntry[], commit: string): { readonly at: numbe
   return { at, ...(at < 0 ? {} : { entry: log[at] }), ended: log.findIndex((e) => e.event === "run ended") }
 }
 
-describe("REQ-FLOW-003 step 1, REQ-FLOW-007: inside a larger repository, git refuses the staging in the folder's own index that follows the commit by hand, once the branch is moved", () => {
+describe("REQ-FLOW-003-S1, REQ-FLOW-007: inside a larger repository, git refuses the staging in the folder's own index that follows the commit by hand, once the branch is moved", () => {
   it("the run ends refused on git's refusal, and its first words say what it committed by hand, on main, before git's words", () => {
     const { ran } = staging
     expect(ran.code, ran.out).toBe(2)
@@ -446,7 +446,7 @@ describe("REQ-FLOW-003 step 1, REQ-FLOW-007: inside a larger repository, git ref
   })
 })
 
-describe("REQ-FLOW-003 step 1, REQ-FLOW-007: at the repository's top, git refuses the end of the merge that the commit by hand completes, once the branch is moved", () => {
+describe("REQ-FLOW-003-S1, REQ-FLOW-007: at the repository's top, git refuses the end of the merge that the commit by hand completes, once the branch is moved", () => {
   it("the run ends refused on git's refusal, and its first words say what it committed by hand, on main, and that it completes the merge", () => {
     const { ran } = quitting
     expect(ran.code, ran.out).toBe(2)

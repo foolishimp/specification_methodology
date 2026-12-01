@@ -96,7 +96,7 @@ describe("REQ-FLOW-004: a ticket is confirmed and merged, and a new ticket is th
     expect(next.out).not.toContain("Is the ticket inducted as you want it?")
   })
 
-  it("REQ-ALG-004 acceptance 4: the new ticket, which changes the code alone, finds the intent, the product definition, the requirements, the design and the tests accepted by the resolutions of the done ticket", () => {
+  it("REQ-ALG-004-A4: the new ticket, which changes the code alone, finds the intent, the product definition, the requirements, the design and the tests accepted by the resolutions of the done ticket", () => {
     for (const name of ["intent", "product", "requirements"]) expect(resolvedOnMain(ws, name).map((r) => r.ticket), name).toEqual([`.ai-workspace/tickets/completed/${earlier}.md`])
     for (const name of ["design", "tests"]) expect(resolvedOnMain(ws, name, "evaluation").map((r) => r.ticket), name).toEqual([`.ai-workspace/tickets/completed/${earlier}.md`])
     // No session ran on what the done ticket's resolutions accept, and the user was asked on the code alone.

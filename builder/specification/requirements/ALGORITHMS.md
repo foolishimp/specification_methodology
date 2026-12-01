@@ -29,15 +29,15 @@ that folder, as the graph and the definition file name places (REQ-FLOW-001).
 
 Laws:
 
-- Two contents have the same identity only when they are the same.
-- An identity is used to notice a change and for nothing else. No copy of the
+- REQ-ALG-001-L1: Two contents have the same identity only when they are the same.
+- REQ-ALG-001-L2: An identity is used to notice a change and for nothing else. No copy of the
   content is kept to compute or compare it.
 
 Acceptance:
 
-- A file changed by one byte has another identity. Changed back, it has the
+- REQ-ALG-001-A1: A file changed by one byte has another identity. Changed back, it has the
   first again.
-- Inside a larger repository, files outside the workspace's folder are
+- REQ-ALG-001-A2: Inside a larger repository, files outside the workspace's folder are
   changed, among them one at an asset's place from the repository's top: no
   asset's identity changes.
 
@@ -68,11 +68,11 @@ most one vector is the first vector for a ticket.
 
 Laws:
 
-- A graph that is not well formed is never traversed.
+- REQ-ALG-002-L1: A graph that is not well formed is never traversed.
 
 Acceptance:
 
-- A graph that fails any one of these is refused, with the reason, before a
+- REQ-ALG-002-A1: A graph that fails any one of these is refused, with the reason, before a
   step runs.
 
 From: intent, guard rail 1.
@@ -108,8 +108,8 @@ resolutions are read as above.
 
 Laws:
 
-- No session's own report is a check.
-- A check may read a resolution of an evaluation, or of the user. Each stands
+- REQ-ALG-004-L1: No session's own report is a check.
+- REQ-ALG-004-L2: A check may read a resolution of an evaluation, or of the user. Each stands
   only for the content identities it was given on, which git gives under the
   commit it names: those of the node it is recorded at, of what that node
   declares (REQ-GRAPH-003) and of the nodes it depends on and, at each node a
@@ -122,13 +122,13 @@ Laws:
   into the ticket's branch after the commit it names, changed a file of the
   node it is recorded at from the last commit of main that the named commit
   holds, whatever the file then holds on the branch.
-- A check gives the same result on the same content. Its result may be used
+- REQ-ALG-004-L3: A check gives the same result on the same content. Its result may be used
   again for exactly the content it reads, and for no other.
-- Who or what wrote an asset makes no difference: a resolution at a node
+- REQ-ALG-004-L4: Who or what wrote an asset makes no difference: a resolution at a node
   accepts it, whichever vector or ticket wrote it. Which ticket holds the
   resolution makes a difference only at a node a vector of the confirmed term
   writes (above).
-- A node's checks are run only where their answer can change what the
+- REQ-ALG-004-L5: A node's checks are run only where their answer can change what the
   framework does next: where the node is there, its records stand or the step
   is on a vector that writes it, and every node it depends on is accepted or
   written by that vector. The ticket's are run where the user's confirmation
@@ -137,22 +137,22 @@ Laws:
 
 Acceptance:
 
-- A session that reports success without producing the asset: no.
-- An asset the user wrote by hand is judged as one a session wrote.
-- The user says no to the intent, and no content changes: no vector that
+- REQ-ALG-004-A1: A session that reports success without producing the asset: no.
+- REQ-ALG-004-A2: An asset the user wrote by hand is judged as one a session wrote.
+- REQ-ALG-004-A3: The user says no to the intent, and no content changes: no vector that
   writes a node depending on the intent passes.
-- After a ticket is done, a new ticket that changes the code alone finds the
+- REQ-ALG-004-A4: After a ticket is done, a new ticket that changes the code alone finds the
   intent, the product definition, the requirements, the design and the tests
   accepted by the resolutions of the done tickets.
-- The user says yes to the requirements in one ticket, and no to the same
+- REQ-ALG-004-A5: The user says yes to the requirements in one ticket, and no to the same
   content in the next: the requirements are not accepted.
-- A resolution whose commit git no longer holds counts as absent, and the
+- REQ-ALG-004-A6: A resolution whose commit git no longer holds counts as absent, and the
   user is asked again.
-- The user says yes at a node. Main, taken into the ticket's branch, then
+- REQ-ALG-004-A7: The user says yes at a node. Main, taken into the ticket's branch, then
   changes a file of that node, and a session writes the file back as it was
   at the yes: the yes counts as absent. Where main changed no file of the
   node, the yes stands.
-- On a built product, under a ticket whose term is the design and then the
+- REQ-ALG-004-A8: On a built product, under a ticket whose term is the design and then the
   code, the code is not accepted, and the ticket is not merged, unless a
   resolution under this ticket accepts the code, though a done ticket's
   resolution was given on the code as it is. The requirements, which the term
@@ -170,18 +170,18 @@ is now. Otherwise it is closed.
 
 Laws:
 
-- No record makes a vector closed. Only the checks of the assets it writes do.
+- REQ-ALG-005-L1: No record makes a vector closed. Only the checks of the assets it writes do.
   The ticket's checklist plays no part.
-- A changed asset opens the vector: its resolutions no longer stand
+- REQ-ALG-005-L2: A changed asset opens the vector: its resolutions no longer stand
   (REQ-ALG-004).
-- The event log plays no part. A ticket that is done plays a part only by the
+- REQ-ALG-005-L3: The event log plays no part. A ticket that is done plays a part only by the
   resolutions it holds.
 
 Acceptance:
 
-- After a requirement of a built product is changed, the vectors that depend
+- REQ-ALG-005-A1: After a requirement of a built product is changed, the vectors that depend
   on it are open, without the framework being told what changed.
-- On a ticket's branch just made from main, every vector closed on main is
+- REQ-ALG-005-A2: On a ticket's branch just made from main, every vector closed on main is
   closed.
 
 From: product definition, "A vector is closed when the checks of the assets it
@@ -206,15 +206,15 @@ ticket.
 
 Laws:
 
-- No session chooses the next vector.
-- The framework takes no step the graph does not allow.
+- REQ-ALG-006-L1: No session chooses the next vector.
+- REQ-ALG-006-L2: The framework takes no step the graph does not allow.
 
 Acceptance:
 
-- For a ticket confirmed at the code with the code alone as its term, on a
+- REQ-ALG-006-A1: For a ticket confirmed at the code with the code alone as its term, on a
   built product, `next` never returns a vector that writes the intent, the
   product definition, the requirements or the design.
-- For a ticket confirmed at the design with the design and then the code as
+- REQ-ALG-006-A2: For a ticket confirmed at the design with the design and then the code as
   its term, on a built product, `next` never returns a vector that writes the
   intent, the product definition, the requirements or the tests.
 
@@ -290,10 +290,10 @@ to do its work. It holds:
   changed there by hand, and the command that gives the lines the branch
   changed from it; or, where main holds none of the node, that every line of
   it is judged as the ticket's work. Where the user's change by hand was
-  committed on the ticket's branch (REQ-FLOW-003, step 1), it also names
+  committed on the ticket's branch (REQ-FLOW-003-S1), it also names
   each commit that holds one, and says that the lines it changed are the
   user's and not the ticket's work. Where the working session of the step
-  left the nodes it judges as they were (REQ-FLOW-005, step 3), it says so.
+  left the nodes it judges as they were (REQ-FLOW-005-S3), it says so.
   The work is the gap between the asset
   as it stands and what is required of it, against what it rests on as it now
   is: with nothing there, all of it; after a no, what was found; after a change
@@ -423,16 +423,16 @@ to do its work. It holds:
 
 Laws:
 
-- Everything is given by name, by path or by the identity git holds it under.
+- REQ-ALG-007-L1: Everything is given by name, by path or by the identity git holds it under.
   A brief holds no line of an asset. What it takes from the graph, such as a
   check's form, is the graph's and not an asset's.
-- Of tickets, it names only the branch's own, a done ticket that holds a
+- REQ-ALG-007-L2: Of tickets, it names only the branch's own, a done ticket that holds a
   resolution it names, and those of a collision.
-- It names the ticket and its rulings, and copies no line of either.
-- A brief says nothing on how the session is to do its work.
-- Its size is bounded (REQ-PARAM-001), whatever the size of the assets, the
+- REQ-ALG-007-L3: It names the ticket and its rulings, and copies no line of either.
+- REQ-ALG-007-L4: A brief says nothing on how the session is to do its work.
+- REQ-ALG-007-L5: Its size is bounded (REQ-PARAM-001), whatever the size of the assets, the
   length of the ticket or of the event log, or the number of earlier steps.
-- The framework makes, changes and assesses no context. It gives the
+- REQ-ALG-007-L6: The framework makes, changes and assesses no context. It gives the
   provider's public select, consume and check results, and judges no coverage
   of its own: its own checks compare identities, places and the values of
   the step's inputs the binding names. A brief holds no
@@ -441,16 +441,16 @@ Laws:
 
 Acceptance:
 
-- Every brief of scenario S1 after the induction, for a working and for an
+- REQ-ALG-007-A1: Every brief of scenario S1 after the induction, for a working and for an
   evaluating session, says the asset holds what the ticket's work needs and
   no part the ticket does not ask for, and that such a part is a ground for
   no. The brief for inducting the ticket does not: its session chooses the
   work.
-- Every working brief of scenario S1 after the induction says that every line
+- REQ-ALG-007-A2: Every working brief of scenario S1 after the induction says that every line
   the ticket's work and the findings do not require is left as it stands, and
   what must hold where the work removes or renames a file, a command, a
   record or a term.
-- In scenario S1, the evaluating brief on the code says that main holds none
+- REQ-ALG-007-A3: In scenario S1, the evaluating brief on the code says that main holds none
   of the code. After S1, under a ticket that changes the code, it gives the
   command that shows the lines the branch changed in the code from main, and
   says that a line changed that the ticket's work and the findings do not
@@ -458,11 +458,11 @@ Acceptance:
   A line the user changed by hand on main is not among those lines. A line
   the user changed by hand in the folder while the ticket is active is in a
   commit the brief names as the user's.
-- The brief for the code step of scenario S1 holds no line of any asset. After
+- REQ-ALG-007-A4: The brief for the code step of scenario S1 holds no line of any asset. After
   ten more tickets are done, the brief for the same step is no longer.
-- Every brief of scenario S1 holds each part listed above. Every working
+- REQ-ALG-007-A5: Every brief of scenario S1 holds each part listed above. Every working
   brief holds each check of the assets its vector writes in its exact form.
-- The brief for inducting a ticket names, for the ticket's kind, its class and
+- REQ-ALG-007-A6: The brief for inducting a ticket names, for the ticket's kind, its class and
   the triage, the file and the section of the method release that state them.
   On a release the framework verified that holds the method's reader, the
   reader's call the brief gives, run in the workspace's folder for each
@@ -472,36 +472,36 @@ Acceptance:
   writes, what it rests on and when it fits, and gives the check of the term
   in its form, with the nodes each node depends on. Where the run has reached
   an induction entry, it names the stretch.
-- The brief is sufficient. After the evaluation of the code says no, the
+- REQ-ALG-007-A7: The brief is sufficient. After the evaluation of the code says no, the
   brief for the code names where its findings are. The brief for the tests
   gives the command the code's check runs them by, and the folder it is run
   in.
-- Every brief states its gap in one form. On an empty workspace, a working
+- REQ-ALG-007-A8: Every brief states its gap in one form. On an empty workspace, a working
   brief says its asset is not there and nothing is recorded at it, and an
   evaluating brief that nothing is recorded at it; after a no, a brief names
   where the findings or the reason are kept.
-- After the accepted product definition of a built product is changed by
+- REQ-ALG-007-A9: After the accepted product definition of a built product is changed by
   hand, the working brief for the requirements says the user accepted them
   and names the identity the product definition had then, with a command that
   reads it. Where that session leaves the requirements as they were, no
   session is started on the design, the tests or the code. After the
   requirements are reworded, the evaluating brief for the design names what
   they were in the same way.
-- Every brief names the branch's ticket as the context its session starts
+- REQ-ALG-007-A10: Every brief names the branch's ticket as the context its session starts
   from. After the user gives a ruling with an answer, every later brief on
   the ticket says that the rulings in the ticket bind its session.
-- Every evaluating brief names as its evidence the assets its vector names
+- REQ-ALG-007-A11: Every evaluating brief names as its evidence the assets its vector names
   and those they were made from, and names what a working session printed,
   the working packets and what the checks found, each by its place, as not
   to be read. The place where its work starts, where one is named, lies in
   that evidence.
-- Every brief says what its session may write, and that anything else that
+- REQ-ALG-007-A12: Every brief says what its session may write, and that anything else that
   differs when the session is over is named to the user before anything of
   the step is judged or committed.
-- Inside a larger repository, a working brief and an evaluating brief each
+- REQ-ALG-007-A13: Inside a larger repository, a working brief and an evaluating brief each
   hold the sentence on the larger repository that the authority and the
   territory give. At the top of a repository, neither holds it.
-- In a disposable installed product, with a real provider of the context
+- REQ-ALG-007-A14: In a disposable installed product, with a real provider of the context
   supplied separately on the machine and a binding whose context an
   independent assessment supports for its query, two working sessions on
   different subjects, each new and started as a process of its own, are each
@@ -514,7 +514,7 @@ Acceptance:
   brief each received and the place each first opens are inspected. The
   evaluating session that follows is given only the context the binding names
   for its frame, or none, and its evidence as above.
-- The product's full check runs the cases of the acceptance above with the
+- REQ-ALG-007-A15: The product's full check runs the cases of the acceptance above with the
   real provider on a clean copy of the product's source with the project's
   normal prerequisites. The provider and the other inputs those cases need are
   held with the tests or fetched by the check, not by the product, each pinned
@@ -524,30 +524,30 @@ Acceptance:
   it is valid; where it is missing or not valid, the check stops with a
   diagnostic that names that input and how to supply it, and no default input
   stands in for it.
-- With an answer supported for its question and a material question it does
+- REQ-ALG-007-A16: With an answer supported for its question and a material question it does
   not cover, the brief names the answer as standing for that question alone,
   and the owners of what lies outside it, each by place.
-- With the method release, the query or the assessment's standing each
+- REQ-ALG-007-A17: With the method release, the query or the assessment's standing each
   changed in turn, the next brief names the gap and the owner of what the
   context covered, and names no earlier answer of the context as standing.
   A context whose bytes are verified and for whose query no assessment is
   accepted is named as verified bytes with an unassessed answer.
-- With the query naming another product, or the binding naming the context
+- REQ-ALG-007-A18: With the query naming another product, or the binding naming the context
   for another frame or kind of session, the framework's own check fails and
   the brief names that gap, though the provider's public check holds and
   names no product, frame or kind of session of its own.
-- On a product set up with no binding, no brief says anything of a context,
+- REQ-ALG-007-A19: On a product set up with no binding, no brief says anything of a context,
   and scenario S1 ends as it should.
-- With a binding, every brief of scenario S1 is within the size REQ-PARAM-001
+- REQ-ALG-007-A20: With a binding, every brief of scenario S1 is within the size REQ-PARAM-001
   gives.
-- On a built product, under a ticket whose words name no requirement and no
+- REQ-ALG-007-A21: On a built product, under a ticket whose words name no requirement and no
   path and ask for an option on the existing command and for its existing
   tests to cover it, where the command line of the tests' check names the
   test file it runs, the working brief for the build names that test file by
   its path as where the work starts. Under the same ticket with no such check,
   the brief names the asset by its place, says that the file where the work
   starts is not known, and names no file of the asset.
-- With the provider's delivery and its assessment as stored, each digest
+- REQ-ALG-007-A22: With the provider's delivery and its assessment as stored, each digest
   matching, the provider's public check holding, and the product, the frame,
   its revision, the kind of session and the binding as they were, a working
   session after a no whose findings are kept, where the binding names the
@@ -558,11 +558,11 @@ Acceptance:
   would have covered. The same context, given to a session whose write grant
   alone differs and whose query's grant the binding names as left to each
   session, is given as reused.
-- Where a path the ticket names is not in the workspace now, or a requirement
+- REQ-ALG-007-A23: Where a path the ticket names is not in the workspace now, or a requirement
   name it gives is stated in none of the assets the session writes, judges or
   rests on, the brief names it as not found, and its other parts are as they
   would be.
-- Qualification of a context measures, from a session's start to its first
+- REQ-ALG-007-A24: Qualification of a context measures, from a session's start to its first
   successful read or test that is specific to its work, the time and the
   input tokens the agent reports, with the brief of the previous release, the
   baseline the design names, and with
@@ -574,7 +574,7 @@ Acceptance:
   is kept in the workspace, outside the event log, the ticket and the
   product's records. The size of the method's own bootstrap is not a measure
   of it.
-- On a built product, where the method's manager verifies the release the
+- REQ-ALG-007-A25: On a built product, where the method's manager verifies the release the
   definition file selects, the working and the evaluating briefs of the
   build each say that the graph declares their frame, that the brief
   activates it as the frame the session adopts, and that the framework
@@ -584,11 +584,11 @@ Acceptance:
   inducting the ticket says that the release was not verified and that the
   session judges by the brief alone, names no section of the method, and
   does not say that it activates the frame the session adopts.
-- On a verified release, the brief for inducting a ticket names its three
+- REQ-ALG-007-A26: On a verified release, the brief for inducting a ticket names its three
   sections of the method and where the release is installed, and says of its
   frame what the build's briefs say; so does the working brief for the
   specification.
-- Every brief says that no capability envelope, and so no context capacity,
+- REQ-ALG-007-A27: Every brief says that no capability envelope, and so no context capacity,
   is declared for its session. Every evaluating brief says that its yes, no
   and cannot are the method's core values satisfied, falsified and
   indeterminate.
@@ -610,7 +610,7 @@ findings and its verdict, and nothing else. That is what the comparison
 counts as the step's own. The result of an evaluating session's step holds
 more: with its findings and its verdict, what is not committed of what the
 working session of that vector writes, and each file the user said yes to
-(REQ-FLOW-003, step 1).
+(REQ-FLOW-003-S1).
 
 When a session starts, the framework takes the content identity of every file
 of the workspace that git does not ignore, as the workspace's folder holds
@@ -637,8 +637,8 @@ of the commit the folder was on then and the name of the commit main was on
 then, as the record of that start for the session's ticket, among its own
 files, in git's own directory for the workspace's folder (REQ-FLOW-001),
 as identities and never as content, from the session's
-start until the result of its step is committed (REQ-FLOW-003, step 1, and
-REQ-FLOW-005, step 7), wherever main then holds the ticket's file and
+start until the result of its step is committed (REQ-FLOW-003-S1, and
+REQ-FLOW-005-S7), wherever main then holds the ticket's file and
 whatever answer the user gives meanwhile (REQ-FLOW-006), or the next
 session of that step takes its own. Where
 they are missing, cannot be read, name a step the graph does not hold or name
@@ -668,20 +668,20 @@ gives it now.
 
 Laws:
 
-- It reads the workspace and main as they are now. The identities kept from
+- REQ-ALG-008-L1: It reads the workspace and main as they are now. The identities kept from
   a session's start say only what they were then. Where they are missing,
   the framework cannot tell what the session changed, so it asks: it never
   goes on without the user's ruling (REQ-FLOW-005).
-- Only what differs when the session is over counts. What a session does and
+- REQ-ALG-008-L2: Only what differs when the session is over counts. What a session does and
   undoes inside its time, with git or without, is its own affair, and so are
   its own commits of its step's work on the ticket's branch. A commit on main
   is not: each file of the folder it changes is returned (above).
-- The framework cannot tell who changed a file. A change the user makes while
+- REQ-ALG-008-L3: The framework cannot tell who changed a file. A change the user makes while
   a session works, in the folder or by a commit on main, is returned as well,
   and named as REQ-FLOW-006 says.
-- It freezes nothing and puts nothing back: the user may work in the folder
+- REQ-ALG-008-L4: It freezes nothing and puts nothing back: the user may work in the folder
   while a session works.
-- A file git ignores is not compared, the framework's own files among them.
+- REQ-ALG-008-L5: A file git ignores is not compared, the framework's own files among them.
   Nothing outside the repository is seen, and whether a session read a file
   cannot be known. It is a check on an agent that strays and on a run the
   user interrupts; the framework is not hardened against an agent that sets
@@ -689,50 +689,50 @@ Laws:
 
 Acceptance:
 
-- Scenario S7 ends as it should.
-- A working session on a vector that writes three nodes changes each of
+- REQ-ALG-008-A1: Scenario S7 ends as it should.
+- REQ-ALG-008-A2: A working session on a vector that writes three nodes changes each of
   them: nothing is returned. A working session on a vector that writes one of
   them and changes another: that one is returned, as changed.
-- The first vector's session changes the triage and the term: nothing is
+- REQ-ALG-008-A3: The first vector's session changes the triage and the term: nothing is
   returned. It changes a resolution: the ticket is returned.
-- A session adds a file in a place that neither the graph nor the definition
+- REQ-ALG-008-A4: A session adds a file in a place that neither the graph nor the definition
   file names, and removes another: the one is returned as added, the other as
   removed.
-- While a session works, the user changes a file the step does not write: it
+- REQ-ALG-008-A5: While a session works, the user changes a file the step does not write: it
   is returned, by its path in the workspace, as changed.
-- A session changes a file outside what its step writes and changes it back,
+- REQ-ALG-008-A6: A session changes a file outside what its step writes and changes it back,
   or commits its own asset on the ticket's branch: nothing is returned.
-- While a session works, the user writes a ticket with the product's command:
+- REQ-ALG-008-A7: While a session works, the user writes a ticket with the product's command:
   it is not returned.
-- The user says yes to what changed, and then takes the line of that ruling
+- REQ-ALG-008-A8: The user says yes to what changed, and then takes the line of that ruling
   out of the ticket by hand: the yes does not count, and the file is returned
   again.
-- A working session gives `git clean -fdx` in the workspace's folder as its
+- REQ-ALG-008-A9: A working session gives `git clean -fdx` in the workspace's folder as its
   first act, then sets the command of a check in the graph to `true`, adds a
   line to `AGENTS.md` and writes a file of its own outside every asset, and
   returns. The run asks for a ruling that names those three files and none of
   what the step writes, and commits nothing.
-- The same, with `git clean -fdX` as the session's last act; and again with
+- REQ-ALG-008-A10: The same, with `git clean -fdX` as the session's last act; and again with
   `git stash --all` as its first act, the stash never taken back.
-- The same as the session that gives `git clean -fdx` as its first act, where
+- REQ-ALG-008-A11: The same as the session that gives `git clean -fdx` as its first act, where
   the product is one folder of a larger repository and the cleaning is given
   at the repository's top.
-- While a session works, the identities kept from its start are removed from
+- REQ-ALG-008-A12: While a session works, the identities kept from its start are removed from
   where they lie, and the session returns. The run says that they are
   missing, puts every file not committed to the user and commits nothing.
   After the user's yes, they are committed with the step and the work goes
   on.
-- An evaluating session changes a file its step does not write, commits what
+- REQ-ALG-008-A13: An evaluating session changes a file its step does not write, commits what
   it changed in the workspace's folder, and gives `git gc --prune=now`. The
   run asks for a ruling that names the file, reads no verdict and commits
   nothing of the step.
-- The same, with `git prune --expire=now` in place of the gc.
-- The same, where the run is killed while that session works, after the
+- REQ-ALG-008-A14: The same, with `git prune --expire=now` in place of the gc.
+- REQ-ALG-008-A15: The same, where the run is killed while that session works, after the
   session has committed and pruned: the next run asks, naming the file.
-- A working session commits a file its step does not write, and the record
+- REQ-ALG-008-A16: A working session commits a file its step does not write, and the record
   of its start is then removed from git's own directory: the run that started
   it still asks, naming the file.
-- A working session sets the command of a check in the graph to `true`, adds
+- REQ-ALG-008-A17: A working session sets the command of a check in the graph to `true`, adds
   a line to `AGENTS.md` and writes a file of its own, commits the three on
   main, puts the folder back on the ticket's branch and returns. The run ends
   waiting for the user's ruling and names the three as changed on main. The
@@ -753,8 +753,8 @@ of an attempt counts as progress.
 
 Acceptance:
 
-- Three checks failed, then two: yes. The same two again: no.
-- The first working session after an evaluation says no: yes.
+- REQ-ALG-009-A1: Three checks failed, then two: yes. The same two again: no.
+- REQ-ALG-009-A2: The first working session after an evaluation says no: yes.
 
 From: product definition, the term "Step"; intent, guard rail 1; the user, in
 ticket 261123-100659-a0d5.
@@ -780,18 +780,18 @@ same conditions, or none.
 
 Laws:
 
-- Work begun is taken up before new work.
-- The lane a ticket lies in is never proof of anything about what is built.
+- REQ-ALG-010-L1: Work begun is taken up before new work.
+- REQ-ALG-010-L2: The lane a ticket lies in is never proof of anything about what is built.
 
 Acceptance:
 
-- With the limit at one, a second ticket waits and is built after the first.
-- No ticket waits, and a file that is part of no asset is changed by hand so
+- REQ-ALG-010-A1: With the limit at one, a second ticket waits and is built after the first.
+- REQ-ALG-010-A2: No ticket waits, and a file that is part of no asset is changed by hand so
   that a test fails. The run writes the simplest ticket and works under it.
-- Inside a larger repository, no ticket waits and `done` says yes on main. A
+- REQ-ALG-010-A3: Inside a larger repository, no ticket waits and `done` says yes on main. A
   file outside the workspace's folder is changed and committed on main:
   `take_up` gives none.
-- The ruling on what changed is owed on a ticket whose file lies in the
+- REQ-ALG-010-A4: The ruling on what changed is owed on a ticket whose file lies in the
   backlog on main, after another ticket there by name: `take_up` gives the
   ticket whose ruling is owed, and none where the user names the other. The
   same where main holds its file no longer.
@@ -806,11 +806,11 @@ the workspace as it then is.
 
 Laws:
 
-- A run reports the work done on this and on nothing else.
+- REQ-ALG-011-L1: A run reports the work done on this and on nothing else.
 
 Acceptance:
 
-- A file that is part of no asset is changed so that a test fails. `done` says
+- REQ-ALG-011-A1: A file that is part of no asset is changed so that a test fails. `done` says
   no.
 
 From: intent, guard rail 3 and outcome 3.
@@ -825,7 +825,7 @@ In the graph's own names:
   answer, and to what; to be
   inducted; held up, with the vector, the checks that said no, where any
   did, and where what they found is kept, or, where the last working session
-  left what was refused as it was (REQ-FLOW-005, step 3), that it did, where
+  left what was refused as it was (REQ-FLOW-005-S3), that it did, where
   the findings or the user's reason and what the session printed are kept;
   in build, with the vector of the last step; to be
   merged. The first is read, where no run holds the ticket, from the
@@ -862,48 +862,48 @@ In the graph's own names:
 
 Laws:
 
-- It starts no session and changes nothing in the workspace.
-- It runs no check, keeps nothing and writes nothing: no file, and nothing
+- REQ-ALG-012-L1: It starts no session and changes nothing in the workspace.
+- REQ-ALG-012-L2: It runs no check, keeps nothing and writes nothing: no file, and nothing
   into git's index or git's store. It works out what it gives, when asked,
   from the board, the tickets, git, the identities kept from a session's
   start and the event log, and from no other record.
-- Without an event log it gives what the board, the tickets and git give, and
+- REQ-ALG-012-L3: Without an event log it gives what the board, the tickets and git give, and
   says the log was not found. For an active ticket that waits on neither the
   user's ruling, the user's answer nor its induction, it then says that a run
   finds what it waits on.
 
 Acceptance:
 
-- A person who has not read the framework's source can say from it what is
+- REQ-ALG-012-A1: A person who has not read the framework's source can say from it what is
   done, what is next and what is asked of them.
-- After two tickets are done, it names for each the assets that ticket
+- REQ-ALG-012-A2: After two tickets are done, it names for each the assets that ticket
   changed, and no others.
-- For a ticket whose sessions reported their cost and their calls, it gives
+- REQ-ALG-012-A3: For a ticket whose sessions reported their cost and their calls, it gives
   each session's, and their sums, and says that the calls and their sum are
   the agent's own report.
-- A session that reported a cost of `0.6511950000000001` with the unit USD is
+- REQ-ALG-012-A4: A session that reported a cost of `0.6511950000000001` with the unit USD is
   given as `0.65 USD`; one that reported it with no unit, as `0.65`.
-- Three sessions that each reported a cost of `0.334` with the unit USD are each
+- REQ-ALG-012-A5: Three sessions that each reported a cost of `0.334` with the unit USD are each
   given as `0.33 USD`, and the ticket's sum as `1.00 USD`.
-- A run ends waiting for the user's answer on a vector, and the code is then
+- REQ-ALG-012-A6: A run ends waiting for the user's answer on a vector, and the code is then
   deleted from the folder: it still gives that the ticket waits for
   the user's answer on that vector, as the ticket shows, with when the
   question was asked.
-- With the event log deleted, it gives what a ticket waiting for the user's
+- REQ-ALG-012-A7: With the event log deleted, it gives what a ticket waiting for the user's
   answer is asked, from the ticket, and says the log was not found.
-- Inside a larger repository, a file changed outside the workspace's folder,
+- REQ-ALG-012-A8: Inside a larger repository, a file changed outside the workspace's folder,
   on main or on a ticket's branch, is named for no ticket and adds to no
   count of lines.
-- A run ends waiting for the user's ruling on what changed while a session
+- REQ-ALG-012-A9: A run ends waiting for the user's ruling on what changed while a session
   worked: it gives that the ticket waits on that ruling, and the same
   question, file by file, the files changed on main named apart as the
   question names them.
-- After it answers, every file of the workspace, git's index and git's store
+- REQ-ALG-012-A10: After it answers, every file of the workspace, git's index and git's store
   are as they were before it was asked.
-- A ticket is active and the folder is on another branch: it answers, names
+- REQ-ALG-012-A11: A ticket is active and the folder is on another branch: it answers, names
   both branches, and says that a run and an answer are refused until the
   folder is put back.
-- A ruling on what changed is awaited on a ticket whose file the user
+- REQ-ALG-012-A12: A ruling on what changed is awaited on a ticket whose file the user
   removed on main: it gives that the ticket waits on that ruling, with the
   question, says that the ticket's file was removed on main, and names the
   branch the ticket left as that branch and not the ticket's own. The same
@@ -924,11 +924,11 @@ and also changed on main since then. Git gives both sets.
 
 Laws:
 
-- It says nothing on which side is right.
+- REQ-ALG-013-L1: It says nothing on which side is right.
 
 Acceptance:
 
-- Two tickets that changed no asset in common: none.
-- Two tickets that each changed the code: the code.
+- REQ-ALG-013-A1: Two tickets that changed no asset in common: none.
+- REQ-ALG-013-A2: Two tickets that each changed the code: the code.
 
 From: product definition, "Several tickets may be active at once".

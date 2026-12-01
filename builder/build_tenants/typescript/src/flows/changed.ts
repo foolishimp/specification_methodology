@@ -1,6 +1,6 @@
 /**
  * What changed while a session worked (REQ-ALG-008, REQ-FLOW-001,
- * REQ-FLOW-003 step 1, REQ-FLOW-005, REQ-FLOW-006; D226, D227, D241, D260).
+ * REQ-FLOW-003-S1, REQ-FLOW-005, REQ-FLOW-006; D226, D227, D241, D260).
  *
  * When a session starts, the framework takes the identity of the whole of the
  * workspace's folder, where the session works, files git ignores left out, as
@@ -169,7 +169,7 @@ export interface StartedFrom {
  * later run's start, where that commit is not known or git does not hold it,
  * the tree of the commit the folder is on stands in, so each file not
  * committed is put to the user, the accepted limit; after a session it is not
- * reached, since `afterSession` fails first (REQ-FLOW-003 step 1,
+ * reached, since `afterSession` fails first (REQ-FLOW-003-S1,
  * REQ-FLOW-005, D241, D246, D255). Git is asked whether
  * it holds the commit before its tree is read, since `folderTreeAt` gives the
  * empty tree for one it does not hold. The parts of the ticket stand in as that commit holds it, so a line
@@ -235,7 +235,7 @@ export const noteRuling = (ws: Workspace, ticket: string, kept: Started, line: s
     ...(yes.length === 0 && kept.yes === undefined ? {} : { yes: { ...(kept.yes ?? {}), ...Object.fromEntries(yes.map((y) => [y.key, y.identity])) } })
   })}\n`))
 
-/** The one sentence where the identities of a commit stand in for those of a session's start: they are missing, so every file that differs from the commit the session started from is asked about, or, where the commit the folder is on stood in, every file not committed (REQ-FLOW-006 step 1, D246, D255). */
+/** The one sentence where the identities of a commit stand in for those of a session's start: they are missing, so every file that differs from the commit the session started from is asked about, or, where the commit the folder is on stood in, every file not committed (REQ-FLOW-006-S1, D246, D255). */
 export const missingWords = (vector: string, stood: Started["stood"]): string =>
   `The identities taken at the start of the session on ${vector} are missing, so the framework asks you about every file ${stood === "start" ? "that differs from the commit the session started from" : "not committed"}.`
 
@@ -338,7 +338,7 @@ export const compare = (ws: Workspace, here: Here, kept: Started): Flow<Compared
                   main
                 }
                 const got = trespass({ ...session, yes: yesCounted(kept, written ?? "") })
-                // A file differs on which a yes was given where the same comparison with no yes counted names more: the answer then says that the ruling is given, and otherwise that none is owed (REQ-FLOW-006 step 3, D260).
+                // A file differs on which a yes was given where the same comparison with no yes counted names more: the answer then says that the ruling is given, and otherwise that none is owed (REQ-FLOW-006-S3, D260).
                 const bare = trespass(session)
                 const given = bare.files.length + bare.main.length > got.files.length + got.main.length
                 return end({ changed: [...got.files, ...got.main], now: new Map([...now, ...[...main.end].map(([p, id]) => [`${LEFT}${p}`, id] as const)]), given })
@@ -353,7 +353,7 @@ export const yesOn = (changed: readonly Changed[], now: ReadonlyMap<string, stri
     return keys.map((key) => ({ key, identity: now.get(key) ?? "" }))
   })
 
-/** The paths a step's result is committed at: what its step writes, where nothing stands in for its identities, with, where they are an evaluating session's, what the working session of that vector writes, which lies uncommitted until the step's end; and each file of the folder the user said yes to, the ticket's parts by the ticket's path; none of the files changed on main, which are taken in with main (REQ-FLOW-003 step 1, REQ-ALG-008, REQ-FLOW-006, D257, D260). What the comparison counts as the step's own stays `writes` alone. */
+/** The paths a step's result is committed at: what its step writes, where nothing stands in for its identities, with, where they are an evaluating session's, what the working session of that vector writes, which lies uncommitted until the step's end; and each file of the folder the user said yes to, the ticket's parts by the ticket's path; none of the files changed on main, which are taken in with main (REQ-FLOW-003-S1, REQ-ALG-008, REQ-FLOW-006, D257, D260). What the comparison counts as the step's own stays `writes` alone. */
 export const resultPaths = (ws: Workspace, kept: Started, ticket: string | undefined): readonly string[] => {
   const v = vectors(ws).find((w) => w.name === kept.vector)
   const free = kept.stood !== undefined || v === undefined ? [] : [...writes(ws.graph, v, kept.kind, ticket), ...(kept.kind === "evaluation" ? writes(ws.graph, v, "work", ticket) : [])]
@@ -366,7 +366,7 @@ export const namedFiles = (changed: readonly Changed[], main?: string): readonly
   changed.map((c) => `${c.path} (${c.how}${c.on === "main" ? ` on ${main ?? "main"}` : ""})`)
 
 /**
- * The question on what changed while a session worked (REQ-FLOW-006 step 1);
+ * The question on what changed while a session worked (REQ-FLOW-006-S1);
  * where a commit's identities stood in for the session's, `stood` says which,
  * and it says so first, in one sentence (D246, D255). The files changed on
  * `main`, the branch the ticket left, it names apart, after those of the
@@ -425,7 +425,7 @@ export const stoodIn = (ws: Workspace, here: Here, ticket: string, vector: strin
 
 /**
  * After a session that returned or failed, what changed while it worked
- * (REQ-FLOW-005 steps 3 and 4, D246): the folder compared with the
+ * (REQ-FLOW-005-S3 and REQ-FLOW-005-S4, D246): the folder compared with the
  * identities kept from that session's start. Where they are missing, cannot
  * be read, are not that session's, name a step the graph does not hold or
  * name what git no longer holds, the identities of `from`, the commit the run
@@ -449,7 +449,7 @@ export const afterSession = (ws: Workspace, here: Here, ticket: string, vector: 
 
 /**
  * How the identities kept from a session's start on the ticket stand at the
- * start of a run or at an answer (REQ-FLOW-003 step 1, REQ-FLOW-006, D246):
+ * start of a run or at an answer (REQ-FLOW-003-S1, REQ-FLOW-006, D246):
  * kept, with what differs from them; to be stood in for, where they cannot be
  * read, name a step the graph does not hold or what git no longer holds, or
  * are missing where a run was cut off while the session worked (`cut`), with

@@ -1,6 +1,6 @@
 /**
  * The branch the folder is on, the active ticket and main (REQ-FLOW-001,
- * REQ-FLOW-003 step 1, REQ-FLOW-004 "Pull", REQ-FLOW-006, REQ-ALG-012; D239).
+ * REQ-FLOW-003-S1, REQ-FLOW-004 "Pull", REQ-FLOW-006, REQ-ALG-012; D239).
  *
  * A ticket is built in the workspace's own folder, on a branch of its own:
  * there is no second folder. When it is pulled, the ticket records the branch
@@ -155,16 +155,16 @@ export const offWords = (off: NonNullable<Active["off"]>): string =>
 /** What a run's look at the branch gives: main, where it may go on, with the folder on the active ticket's branch where one is active; or why it is refused. */
 export type TakenUp = { readonly main: string; readonly on: string } | { readonly refused: string }
 
-/** The words where the ticket's branch is checked out in another working tree: that tree, with the command that removes it (REQ-FLOW-003 step 1). */
+/** The words where the ticket's branch is checked out in another working tree: that tree, with the command that removes it (REQ-FLOW-003-S1). */
 const heldIn = (line: string, elsewhere: string): string =>
   `The ticket's branch, ${line}, is checked out in another working tree, a folder in which git has checked out a branch: ${elsewhere}. A checkout an earlier release left is the user's to remove; remove it with git worktree remove ${elsewhere} (add --force where it holds work you do not want), then start a run again`
 
-/** The words where git would not put the folder on a branch: the working tree that has it, with the command that removes it, or what git names (REQ-FLOW-003 step 1). */
+/** The words where git would not put the folder on a branch: the working tree that has it, with the command that removes it, or what git names (REQ-FLOW-003-S1). */
 const switchRefused = (line: string, s: { readonly refused: string; readonly elsewhere?: string }): string =>
   s.elsewhere !== undefined ? heldIn(line, s.elsewhere) : `git would not put the folder on the ticket's branch, ${line}: ${s.refused}`
 
 /**
- * A run's look at the branch the folder is on (REQ-FLOW-003 step 1), before
+ * A run's look at the branch the folder is on (REQ-FLOW-003-S1), before
  * anything is committed. Where a ticket is active and the folder is not on its
  * branch, the run is refused, naming both, but where it takes the branch up:
  * in a clone that has the ticket's branch only as a remote branch, it makes
@@ -221,7 +221,7 @@ export const takeUp = (root: string, placed: Placed, run: string): Flow<TakenUp,
  * Where the ruling on what changed was owed on a ticket whose file the branch
  * it left holds outside its active lane, and is now settled, with the step's
  * result committed on the ticket's branch and nothing left uncommitted
- * (REQ-FLOW-003 step 1, REQ-FLOW-004, REQ-FLOW-008 step 1, D258): nothing of
+ * (REQ-FLOW-003-S1, REQ-FLOW-004, REQ-FLOW-008-S1, D258): nothing of
  * that branch is taken in, and the folder is put on it. The words name the
  * ticket, where the branch it left holds its file, or that it holds it no
  * longer, and that the ticket's branch holds the work; where git would not
@@ -257,7 +257,7 @@ export const leave = (root: string, a: Active): Flow<string, Fault> =>
   })
 
 /**
- * Pulls a ticket (REQ-FLOW-004 step 1): records in it the branch the folder is
+ * Pulls a ticket (REQ-FLOW-004-S1): records in it the branch the folder is
  * on, as the branch it leaves, moves it to the active lane and commits both on
  * that branch, its main; makes the ticket's branch from that commit, or takes
  * up the branch it already has, and puts the folder on it. A branch made from

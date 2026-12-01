@@ -240,7 +240,7 @@ const endingWords = (workspace: string, e: Ending, printed: readonly string[], m
           `The work on the ticket ${e.ticket} is done. It lies in the done lane and its branch is merged into ${e.into}, the branch it left, at ${e.merged}.`,
           // Where the merge brought no change of an asset, the words say so (REQ-FLOW-003, D263).
           ...(e.unchanged === true ? ["The ticket's work changed no asset."] : []),
-          // Inside a larger repository, each file outside the workspace's folder the merge took in, at most as many as a run names, with how many there are (REQ-FLOW-008 step 2, REQ-PARAM-001, D256).
+          // Inside a larger repository, each file outside the workspace's folder the merge took in, at most as many as a run names, with how many there are (REQ-FLOW-008-S2, REQ-PARAM-001, D256).
           ...(e.outside === undefined || e.outside.length === 0 ? [] : [`The merge took these files outside the workspace's folder into ${e.into}, the branch the ticket left: ${atMost(e.outside)}.`]),
           ...kept
         ].join("\n")
@@ -275,7 +275,7 @@ const endingWords = (workspace: string, e: Ending, printed: readonly string[], m
         exitCode: 1,
         words: [
           `The run stopped on the ticket ${e.ticket}${e.vector === undefined ? "" : `, at ${e.vector}`}: ${e.why}.`,
-          // Where the last working session left what was refused as it was, the no still holds, and the words name where it is kept (REQ-FLOW-005 step 3, D263).
+          // Where the last working session left what was refused as it was, the no still holds, and the words name where it is kept (REQ-FLOW-005-S3, D263).
           ...(e.asWas === undefined ? [] : [e.asWas.by === "evaluation" ? `The evaluation's no still holds: its findings are at ${e.asWas.kept}.` : `Your no still holds: your reason is kept in the ticket at ${e.asWas.kept}.`]),
           ...(e.checks === undefined || e.checks.length === 0 ? [] : [`What did not pass: ${e.checks.join(", ")}.`]),
           ...(e.files === undefined || e.files.length === 0 ? [] : [`The files: ${e.files.join(", ")}.`]),

@@ -1,5 +1,5 @@
 /**
- * The agent command set-up writes as the default (REQ-FLOW-002 step 5), driven
+ * The agent command set-up writes as the default (REQ-FLOW-002-S5), driven
  * through the command-line program as a user sets a product up. A session is
  * one start of the agent (product definition, the term "Session"): the
  * default command limits the session to the tools it names, the agent's own
@@ -37,7 +37,7 @@ const instructed = (): { readonly agents: Readonly<Record<string, readonly strin
   return JSON.parse(text.slice(open, text.indexOf("```", open))) as { readonly agents: Readonly<Record<string, readonly string[]>> }
 }
 
-describe("REQ-FLOW-002 step 5: the default agent command limits a session to the tools it names", () => {
+describe("REQ-FLOW-002-S5: the default agent command limits a session to the tools it names", () => {
   let ws: Workspace
   let set: Said
   let command: readonly string[] = []

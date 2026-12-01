@@ -166,7 +166,7 @@ export const SettingsShape = record({
 const TOOLS = "Bash,Read,Write,Edit,Glob,Grep"
 
 /**
- * The settings set-up writes, which work as they are (REQ-FLOW-002 step 5).
+ * The settings set-up writes, which work as they are (REQ-FLOW-002-S5).
  * The default command makes only the tools it names available to the session
  * (`--tools`), so one session is one start of the agent, and lets the same
  * tools run without asking, since no one answers a session's question

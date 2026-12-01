@@ -34,11 +34,11 @@
   "cases": [
     {
       "covers": [
-        "REQ-ALG-007 law 1",
-        "REQ-ALG-007 law 2",
-        "REQ-ALG-007 law 3",
-        "REQ-ALG-007 acceptance 4",
-        "REQ-ALG-007 acceptance 8"
+        "REQ-ALG-007-L1",
+        "REQ-ALG-007-L2",
+        "REQ-ALG-007-L3",
+        "REQ-ALG-007-A4",
+        "REQ-ALG-007-A8"
       ],
       "says": "The packet for the code step of the first ticket: names, paths, the graph's statements of the result and each check in its form; no line of any asset, one ticket, and nothing on how to work. Its frame names no term of the method, so it names the release by its identity alone and admits nothing of the method.",
       "given": {
@@ -122,8 +122,8 @@
     },
     {
       "covers": [
-        "REQ-ALG-007 law 4",
-        "REQ-ALG-007 acceptance 4"
+        "REQ-ALG-007-L4",
+        "REQ-ALG-007-A4"
       ],
       "says": "The same step, ten tickets later, on larger assets: the packet is no longer, line for line.",
       "given": {
@@ -271,7 +271,7 @@
     },
     {
       "covers": [
-        "REQ-ALG-007 acceptance 8"
+        "REQ-ALG-007-A8"
       ],
       "says": "The user said no to the requirements, with a reason: the line on the requirements as it stands names the no and where the reason is kept, and that nothing it was given on has changed since.",
       "given": {
@@ -360,9 +360,9 @@
     },
     {
       "covers": [
-        "REQ-ALG-007 acceptance 8",
-        "REQ-ALG-007 acceptance 11",
-        "REQ-ALG-007 acceptance 12"
+        "REQ-ALG-007-A8",
+        "REQ-ALG-007-A11",
+        "REQ-ALG-007-A12"
       ],
       "says": "The evaluating session for the code: its frame, what to judge, against what, where to write, and the exact content of its verdict, which may say that it cannot judge.",
       "given": {
@@ -439,7 +439,7 @@
     },
     {
       "covers": [
-        "REQ-ALG-007 acceptance 6"
+        "REQ-ALG-007-A6"
       ],
       "says": "The first vector's working session inducts the ticket. Its packet names the file and the section of the method release that state the kinds of ticket, the classes of change and the triage, gives each field check with the line it is read from, lists each entry of the registry with the nodes it writes, what it rests on and when it fits, and gives the check of the term in its form. It gives where the release is installed and the call of the method's reader that gives each of those sections, and admits of the method those sections alone.",
       "given": {
@@ -509,7 +509,7 @@
     },
     {
       "covers": [
-        "REQ-ALG-007 acceptance 6"
+        "REQ-ALG-007-A6"
       ],
       "says": "Where the run has reached an induction entry over the design to the code, the induction's working packet is bound to that stretch: one line more names it and says the field term is the confirmed term with that entry alone replaced, every other line as the user confirmed it, the ticket so confirmed named by its blob in git, and the check of the term holds the term in that entry's place to the work from the design to the code. The line on the ticket as it stands names the user's yes, and that the ticket has not changed since.",
       "given": {
@@ -678,8 +678,8 @@
     },
     {
       "covers": [
-        "REQ-ALG-007 acceptance 7",
-        "REQ-ALG-007 acceptance 8"
+        "REQ-ALG-007-A7",
+        "REQ-ALG-007-A8"
       ],
       "says": "The evaluation of the code said no, and that verdict stands: the line on the code as it stands in the next working packet names the no and where its findings are.",
       "given": {
@@ -780,7 +780,7 @@
     },
     {
       "covers": [
-        "REQ-ALG-007 acceptance 7"
+        "REQ-ALG-007-A7"
       ],
       "says": "The packet for writing the tests gives the form of the code's check that runs them: the command, and the folder it is run in.",
       "given": {
@@ -944,9 +944,9 @@
     },
     {
       "covers": [
-        "REQ-ALG-007 acceptance 8",
-        "REQ-ALG-007 acceptance 11",
-        "REQ-ALG-007 acceptance 12"
+        "REQ-ALG-007-A8",
+        "REQ-ALG-007-A11",
+        "REQ-ALG-007-A12"
       ],
       "says": "The code is at two paths, and one was changed by hand since the evaluation and the user said yes to it, as were the requirements. The evaluating packet's line on the code as it stands names both records, and of what changed only the path that differs, each by the identity git holds it under as it was, with the command that shows it.",
       "given": {
@@ -1068,8 +1068,8 @@
     },
     {
       "covers": [
-        "REQ-ALG-007 law 5",
-        "REQ-ALG-007 acceptance 10"
+        "REQ-ALG-007-L5",
+        "REQ-ALG-007-A10"
       ],
       "says": "After the user gave a ruling with an answer, the packet names the branch's ticket as the context the session starts from and says that the rulings in it bind the session; it copies no line of the ticket or of a ruling.",
       "given": {
@@ -1154,7 +1154,7 @@
     },
     {
       "covers": [
-        "REQ-ALG-007 acceptance 13"
+        "REQ-ALG-007-A13"
       ],
       "says": "Inside a larger repository, the working packet for the code says in one sentence, under the authority and the territory, that the folder lies inside a larger git repository, that the files outside it are the user's and no part of the step, and that a git command given without a path acts on the whole repository. The packet for the same step at the top of a repository, the first case, does not.",
       "given": {
@@ -1267,7 +1267,7 @@
     },
     {
       "covers": [
-        "REQ-ALG-007 acceptance 13"
+        "REQ-ALG-007-A13"
       ],
       "says": "Inside a larger repository, the evaluating packet for the code says the same sentence under the authority and the territory. The packet for the same evaluation at the top of a repository, the fifth case, does not.",
       "given": {
@@ -1373,8 +1373,8 @@
     },
     {
       "covers": [
-        "REQ-ALG-007 acceptance 26",
-        "REQ-ALG-007 acceptance 27"
+        "REQ-ALG-007-A26",
+        "REQ-ALG-007-A27"
       ],
       "says": "On a release the framework verified, the specification's working packet, whose session writes the intent, the product definition and the requirements, says of its frame what the build's packets say: the graph declares it, and the packet activates it as the frame the session adopts, on the release the framework verified in the run. Its frame names no term of the method, so it names the release by its identity alone and admits nothing of the method. It says no capability envelope is declared, and has as many lines as it had before D267.",
       "given": {
@@ -1444,7 +1444,7 @@
     },
     {
       "covers": [
-        "REQ-ALG-007 acceptance 27"
+        "REQ-ALG-007-A27"
       ],
       "says": "The framework did not verify the method release: the build's evaluating packet says so on its frame line, with that the session judges by the packet alone, and does not say that it activates the frame the session adopts. Its frame names no term of the method, so the release is named by its identity alone, as on a verified release. It says no capability envelope is declared, and that its verdict's yes, no and cannot are the method's core values satisfied, falsified and indeterminate; it has as many lines as it had before D267.",
       "given": {
@@ -1558,7 +1558,7 @@
     },
     {
       "covers": [
-        "REQ-ALG-007 acceptance 6"
+        "REQ-ALG-007-A6"
       ],
       "says": "On a verified release that holds no reader of a section at the method's place, the induction's packet says on the release's line where each section it names ends, and names no reader.",
       "given": {
@@ -1655,7 +1655,7 @@
     },
     {
       "covers": [
-        "REQ-ALG-007 acceptance 6"
+        "REQ-ALG-007-A6"
       ],
       "says": "On a verified release that holds the method's reader, the induction's packet gives the reader's call on the release's line, with the reader's path and the packet's definition file, for the file and the section each term line names.",
       "given": {
@@ -1755,122 +1755,122 @@
   "elsewhere": [
     {
       "covers": [
-        "REQ-ALG-007 acceptance 2",
-        "REQ-ALG-007 acceptance 3"
+        "REQ-ALG-007-A2",
+        "REQ-ALG-007-A3"
       ],
       "in": "four_findings.scenario.test.ts",
       "says": "The working packets of S1 and of the next ticket say that every line the work and the findings do not require is left as it stands; S1's evaluating packet on the code says main holds none of it, and the next ticket's gives the command that shows the one line the branch changed in the code from main, run in the workspace's folder."
     },
     {
       "covers": [
-        "REQ-ALG-007 acceptance 1"
+        "REQ-ALG-007-A1"
       ],
       "in": "s1.scenario.test.ts",
       "says": "Every brief S1 writes after the induction says the asset holds what the ticket's work needs and no part the ticket does not ask for, and that such a part is a ground for no; the test reads the briefs in the workspace's folder."
     },
     {
       "covers": [
-        "REQ-ALG-007 acceptance 5"
+        "REQ-ALG-007-A5"
       ],
       "in": "s1.scenario.test.ts",
       "says": "Every packet S1 leaves in the workspace's folder holds each part of an activation packet, and every working packet each check of its vector in its form."
     },
     {
       "covers": [
-        "REQ-ALG-007 acceptance 9"
+        "REQ-ALG-007-A9"
       ],
       "in": "gap.scenario.test.ts",
-      "says": "On the workspace S1 left, whose graph is the method's and declares no check of the requirements, the user changes the product definition: the user is asked on it and then on the requirements as they stand, and no session is started, since no gap is known at them (REQ-FLOW-005 step 1, D263); the requirements are left as they were and no session is started below them. Then the user rewords the requirements: the evaluating packet for the design names the evaluation's yes at its node and the requirements as they were, and the command it names reads them in the workspace's folder."
+      "says": "On the workspace S1 left, whose graph is the method's and declares no check of the requirements, the user changes the product definition: the user is asked on it and then on the requirements as they stand, and no session is started, since no gap is known at them (REQ-FLOW-005-S1, D263); the requirements are left as they were and no session is started below them. Then the user rewords the requirements: the evaluating packet for the design names the evaluation's yes at its node and the requirements as they were, and the command it names reads them in the workspace's folder."
     },
     {
       "covers": [
-        "REQ-ALG-007 acceptance 9"
+        "REQ-ALG-007-A9"
       ],
       "in": "one_rule.scenario.test.ts",
       "says": "On the product S1 built, whose own graph declares a check of the requirements against a promise of the product definition, every session started by the agent's command as a process of its own: the user accepts the requirements under a ticket from the requirements to the code, then adds the promise to the product definition on main, and the ticket enters again at the product definition. At the requirements the check says no, so a working session is started on them with no question first and no no of the user's; its brief says the user said yes to them, in this ticket on the commit its yes names, and that the product definition changed since, with `git show` of its identity then, which gives those bytes in the workspace's folder. The sessions leave the requirements as they were: the run stops at them, and no session is started on the design, the tests or the code."
     },
     {
       "covers": [
-        "REQ-ALG-007 acceptance 13"
+        "REQ-ALG-007-A13"
       ],
       "in": "committed_outside.scenario.test.ts",
       "says": "In a product inside a larger repository, with sessions started by the agent's command, the working and the evaluating packets hold the sentence on the larger repository; in a product at the top of a repository, neither does."
     },
     {
       "covers": [
-        "REQ-ALG-007 law 6",
-        "REQ-ALG-007 acceptance 14",
-        "REQ-ALG-007 acceptance 16",
-        "REQ-ALG-007 acceptance 20",
-        "REQ-ALG-007 acceptance 22"
+        "REQ-ALG-007-L6",
+        "REQ-ALG-007-A14",
+        "REQ-ALG-007-A16",
+        "REQ-ALG-007-A20",
+        "REQ-ALG-007-A22"
       ],
       "in": "context_provider.scenario.test.ts",
       "says": "With a real provider of the context, supplied apart from the product and pinned (STDO_CONTEXT_PROVIDER where it is named, else the canonical Purpose Context provider of the Purpose Context archive the product binds), and an independently assessed query on the HelloCli ticket for the option --name (STDO_CONTEXT_TRIAL where it is named, else tests/fixtures/context), prepared once through the provider's bind and consume: on the product S1 built, under that ticket, which the binding names for the query's task, the working sessions on the specification and the build, with different write grants and each started by the agent's command as a process of its own, are each given the context as reused, by the same place and content identity, with their own subject, authority and start, and the owners of what lies outside the query's question by place; the binding's trace shows only the provider's public select and check for each brief, and the preparation before the first; the evaluation, whose frame the binding names a working session's context under, is given none of it; after the user's no with a reason, the build's working brief gives it as verified bytes whose answer does not stand, naming the fact on findings with both values; every brief of S1 and the next ticket is within 100 lines and holds no line of the context; the event log and the ticket hold nothing of it. Where an input cannot be provided, the cases fail; none is skipped."
     },
     {
       "covers": [
-        "REQ-ALG-007 acceptance 17",
-        "REQ-ALG-007 acceptance 18"
+        "REQ-ALG-007-A17",
+        "REQ-ALG-007-A18"
       ],
       "in": "context_provider.scenario.test.ts",
       "says": "With the real provider, under the --name ticket the binding names: the method release the definition file selects (3.1.0-rc.2), the query, the assessment's standing (a trial delivery with no assessment), the product, the kind of session and the revision the binding names, each the only condition changed; each brief names the gap and the owners and no earlier answer as standing. S1's ticket under the same binding faces another question, the task. Where an input cannot be provided, the cases fail; none is skipped."
     },
     {
       "covers": [
-        "REQ-ALG-007 acceptance 15"
+        "REQ-ALG-007-A15"
       ],
       "in": "context_inputs.test.ts",
       "says": "The full check, run.sh, runs the real-provider cases on every run from inputs held with the tests or fetched by the check, each pinned and verified before use (D262): with nothing named, the canonical provider, verified by its pin, and the tests' own trial are there; STDO_CONTEXT_PROVIDER, STDO_CONTEXT_TRIAL or STDO_CONTEXT_PRODUCTS naming a missing or invalid input stops the check with a diagnostic naming it and how to supply it, prints no input, and, with an empty cache, fetches and keeps nothing, so the default does not stand in; a valid provider and trial named are used. The count of those cases, read from vitest's report, fails where their file is not found, a group is skipped or missing, or a case failed, and gives the counts by group apart."
     },
     {
       "covers": [
-        "REQ-ALG-007 acceptance 19"
+        "REQ-ALG-007-A19"
       ],
       "in": "context.scenario.test.ts",
       "says": "With no provider: with no binding the settings record none and no brief says anything of a context; a binding changed after set-up, and an evaluating frame named for a working session, each give no place, no leave to read and no call of the provider; a binding recorded and removed in the settings by hand is read as it stands."
     },
     {
       "covers": [
-        "REQ-ALG-007 acceptance 17",
-        "REQ-ALG-007 acceptance 18",
-        "REQ-ALG-007 acceptance 22"
+        "REQ-ALG-007-A17",
+        "REQ-ALG-007-A18",
+        "REQ-ALG-007-A22"
       ],
       "in": "context.test.ts",
       "says": "The standing of a context from what the provider said, against the session's inputs: a method release other than the definition file's, an unassessed answer, an unresolved fact, a differing fact, a constant that is not the query's value, another product, revision or kind of session and a changed binding each give no coverage; a grant left to each session lets a session whose grant alone differs be given it as reused."
     },
     {
       "covers": [
-        "REQ-ALG-007 acceptance 21",
-        "REQ-ALG-007 acceptance 23"
+        "REQ-ALG-007-A21",
+        "REQ-ALG-007-A23"
       ],
       "in": "context.scenario.test.ts",
       "says": "On the product S1 built, under a ticket for the option --name that names a file of the code, a test file not held, a requirement S1 states and one none states, the build's working brief names the file of the code, the test file the last findings name and the line that states the requirement, and names the other two as not found. Under the same ticket naming no path and no requirement, context_provider.scenario.test.ts, with the real provider, gives the test file as where the work starts. With no such check, context.test.ts: the file where the work starts is not known, and no file of the asset is named."
     },
     {
       "covers": [
-        "REQ-ALG-007 acceptance 25"
+        "REQ-ALG-007-A25"
       ],
       "in": "worker_context.scenario.test.ts",
       "says": "On the product S1 built, under the ticket for the option --name, with a stand-in for the method's manager that verifies the release, the build's working and evaluating packets each say that the graph declares their frame and that the packet activates it as the frame the session adopts, on the release the framework verified in the run; neither names a section of the method or the place the manager gave, and each has as many lines as before ticket 261201-083214-d257. With the manager's report missing, wrong, for another digest or URI, not valid or not readable, the induction's packet says the release was not verified and the session judges by the packet alone, names no section, and does not say it activates the frame the session adopts."
     },
     {
       "covers": [
-        "REQ-ALG-007 acceptance 26"
+        "REQ-ALG-007-A26"
       ],
       "in": "worker_context.scenario.test.ts",
       "says": "With the real manager and with a stand-in whose report holds, the induction's packet gives the frame line of a verified release, the three sections of the method and where the release is installed."
     },
     {
       "covers": [
-        "REQ-ALG-007 acceptance 26"
+        "REQ-ALG-007-A26"
       ],
       "in": "induction.scenario.test.ts",
       "says": "On S1 inducted with the specification and the build, the specification's working packet and the build's two packets give the frame line of the release the framework verified, alike."
     },
     {
       "covers": [
-        "REQ-ALG-007 acceptance 26",
-        "REQ-ALG-007 acceptance 27"
+        "REQ-ALG-007-A26",
+        "REQ-ALG-007-A27"
       ],
       "in": "s1.scenario.test.ts",
       "says": "Every packet S1 leaves gives the frame line of the release the framework verified and says no capability envelope is declared; every evaluating packet maps yes, no and cannot to the method's core values."
@@ -1879,7 +1879,7 @@
   "skips": [
     {
       "covers": [
-        "REQ-ALG-007 acceptance 24"
+        "REQ-ALG-007-A24"
       ],
       "why": "The qualification measure of time and input tokens to the first task-specific read or test, against the brief of the baseline D262 names, STDO Builder 3.2.1, needs real agent sessions and is kept in the workspace outside the product's records; no test of the suite makes it."
     }

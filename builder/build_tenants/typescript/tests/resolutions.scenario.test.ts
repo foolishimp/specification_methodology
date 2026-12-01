@@ -28,7 +28,7 @@ const byHand = (ws: Workspace, ticket: string, change: (text: string) => string)
   write(path, change(readFileSync(path, "utf8")))
 }
 
-describe("REQ-ALG-004 acceptance 6: a resolution whose commit git no longer holds counts as absent, and the user is asked again", () => {
+describe("REQ-ALG-004-A6: a resolution whose commit git no longer holds counts as absent, and the user is asked again", () => {
   let ws: Workspace
   let again: Said
   let log: readonly LogEntry[] = []
@@ -50,7 +50,7 @@ describe("REQ-ALG-004 acceptance 6: a resolution whose commit git no longer hold
   })
 })
 
-describe("REQ-ALG-004 acceptance 5: the user says yes to the requirements in one ticket, and no to the same content in the next: the requirements are not accepted", () => {
+describe("REQ-ALG-004-A5: the user says yes to the requirements in one ticket, and no to the same content in the next: the requirements are not accepted", () => {
   let ws: Workspace
   let later = ""
   let ran: Said

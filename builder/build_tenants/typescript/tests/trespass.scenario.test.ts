@@ -6,7 +6,7 @@
  * is named to the user and the run waits for the ruling. A run refused meanwhile only adds to
  * the event log, which git ignores and is not named (S1).
  *
- * REQ-FLOW-005 step 3, REQ-FLOW-006: the framework puts nothing back; the next
+ * REQ-FLOW-005-S3, REQ-FLOW-006: the framework puts nothing back; the next
  * run without a ruling asks again, and after a yes commits what stands.
  *
  * @uses C14 C5 C6
@@ -98,7 +98,7 @@ describe("what changed while a session worked, in the workspace's folder (REQ-AL
     expect(refused).toEqual(["held"])
   })
 
-  it("the next run, before the user has ruled, asks again and commits nothing on the ticket's branch or on main (REQ-FLOW-003 step 1, C-2, C-18)", () => {
+  it("the next run, before the user has ruled, asks again and commits nothing on the ticket's branch or on main (REQ-FLOW-003-S1, C-2, C-18)", () => {
     expect(next.code, next.out).toBe(0)
     expect(next.out).toContain("waits for your ruling on what changed while the session on write-build worked")
     expect(next.out).toContain(".stdo-builder/graph.json (changed)")

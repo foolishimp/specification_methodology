@@ -207,38 +207,39 @@ Tests REQ-FLOW-009, which is deferred.
   script, started as a process of its own, that starts a further process in
   a session of processes of its own. That process writes into the
   workspace's folder again and again until it is ended. It is a program whose
-  environment the system shows. For the first case, the governing graph gives
-  the session a short time.
+  environment the system shows. For S14-C1, the governing graph gives the
+  session a short time.
 - The user: starts a run. In each case one of these follows:
-  1. the script runs longer than its time;
-  2. the script returns and leaves the further process behind;
-  3. the script exits with 1;
-  4. while the session is at work, the user sends the run the interrupt
+  1. S14-C1: the script runs longer than its time;
+  2. S14-C2: the script returns and leaves the further process behind;
+  3. S14-C3: the script exits with 1;
+  4. S14-C4: while the session is at work, the user sends the run the interrupt
      signal;
-  5. as 4, with the terminate signal;
-  6. as 4, with the hang-up signal;
-  7. while the session is at work, the user kills the run, then starts a run;
-  8. as 1, 4 and 7, and the further process is a shell, one of the system's
+  5. S14-C5: as S14-C4, with the terminate signal;
+  6. S14-C6: as S14-C4, with the hang-up signal;
+  7. S14-C7: while the session is at work, the user kills the run, then starts a run;
+  8. S14-C8: as S14-C1, S14-C4 and S14-C7, and the further process is a shell, one of the system's
      own programs, whose environment the system does not show;
-  9. as 2, and the further process is such a shell, started in the script's
+  9. S14-C9: as S14-C2, and the further process is such a shell, started in the script's
      own process group;
-  10. as 2, and the further process is such a shell, started in a session of
+  10. S14-C10: as S14-C2, and the further process is such a shell, started in a session of
       processes of its own, with the workspace's folder as its current
       folder. The user then ends the shell and starts a run;
-  11. as 7, and before the user kills the run, the script changes the
+  11. S14-C11: as S14-C7, and before the user kills the run, the script changes the
       settings file and the governing graph and writes a file of its own in
       the workspace's folder.
-- At the end: in cases 1 to 9, no process of the session is alive when the
-  framework goes on: past the session in cases 1 to 3 and 9, when the run has
-  ended in cases 4 to 6, and in case 7 before the next run does anything else
-  on the ticket; in case 8 as in the case it repeats. Nothing such a process
-  writes afterwards is in the workspace. In case 10 the framework cannot place
-  the shell: it ends no process, the run is cut off and names the shell by its
+- At the end: in S14-C1, S14-C2, S14-C3, S14-C4, S14-C5, S14-C6, S14-C7,
+  S14-C8 and S14-C9, no process of the session is alive when the framework
+  goes on: past the session in S14-C1, S14-C2, S14-C3 and S14-C9, when the run
+  has ended in S14-C4, S14-C5 and S14-C6, and in S14-C7 before the next run
+  does anything else on the ticket; in S14-C8 as in the case it repeats.
+  Nothing such a process writes afterwards is in the workspace. In S14-C10 the
+  framework cannot place the shell: it ends no process, the run is cut off and names the shell by its
   number, and nothing is committed, judged or started on the ticket while the
   shell is alive. The run the user starts after ending it goes on. In each
   case where a run goes on past the session, it names to the user what the
   further process wrote into the workspace's folder, and judges and commits
-  nothing of the step before the user has ruled. In case 11, once the session's
+  nothing of the step before the user has ruled. In S14-C11, once the session's
   processes are ended, the next run commits nothing: it names the settings
   file and the governing graph as changed and the script's file as added,
   each as changed while the session worked, and ends waiting for the user's

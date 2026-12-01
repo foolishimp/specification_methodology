@@ -101,7 +101,7 @@ import { addLines, agentFor, at, foundPath, frameworkPlaces, markOf, nodes, PLAC
 
 /** How a run ends: in exactly one of four ways (REQ-FLOW-003). */
 export type Ending =
-  /** The work done; inside a larger repository, with each file outside the workspace's folder the merge took in (REQ-FLOW-003, REQ-FLOW-008 step 2, D256); `unchanged` where the merge brought no change of an asset (D263). */
+  /** The work done; inside a larger repository, with each file outside the workspace's folder the merge took in (REQ-FLOW-003, REQ-FLOW-008-S2, D256); `unchanged` where the merge brought no change of an asset (D263). */
   | { readonly ending: "done"; readonly ticket: string; readonly merged: string; readonly into: string; readonly outside?: readonly string[]; readonly unchanged?: true }
   /** Waiting for the user's answer; or, with `ruling`, for the user's ruling on what changed while a session worked, with how many files were named (REQ-FLOW-006). */
   | { readonly ending: "waiting"; readonly ticket: string; readonly vector: string; readonly question: string; readonly ruling?: number }
@@ -115,7 +115,7 @@ export type Ending =
     readonly found?: string
     /** Where what the last working session of the vector printed is kept, for a vector that could not close (D97). */
     readonly printed?: string
-    /** The last working session left what was refused as it was: whose no, and where its findings or the user's reason are kept (REQ-FLOW-005 step 3, D263). */
+    /** The last working session left what was refused as it was: whose no, and where its findings or the user's reason are kept (REQ-FLOW-005-S3, D263). */
     readonly asWas?: AsWas
   }
   | {
@@ -175,7 +175,7 @@ export interface On {
   readonly release?: Release
 }
 
-/** Where a working session left what was refused as it was: whose no it was, and where its findings, or the ticket that holds the user's reason, are kept, from the workspace's folder (REQ-FLOW-005 step 3, D263). */
+/** Where a working session left what was refused as it was: whose no it was, and where its findings, or the ticket that holds the user's reason, are kept, from the workspace's folder (REQ-FLOW-005-S3, D263). */
 export interface AsWas {
   readonly by: "evaluation" | "user"
   readonly kept: string
@@ -240,7 +240,7 @@ type Ran =
   | { readonly failed: string }
   /** Files that changed while the session worked, outside what its step writes: the question on them, and how many (REQ-ALG-008). */
   | { readonly changed: string; readonly count: number }
-  /** The folder was found on another branch than the ticket's (REQ-FLOW-005 step 3). */
+  /** The folder was found on another branch than the ticket's (REQ-FLOW-005-S3). */
   | { readonly elsewhere: string }
   | { readonly returned: true; readonly wroteVerdict: boolean }
   | { readonly faulted: Fault }
@@ -330,10 +330,10 @@ const session = (on: On, v: Vector, kind: "work" | "evaluation", s: Snapshot, st
                   const said = ended.ended === "failed"
                     ? note(ws.root, { event: "session failed", run, ticket, vector: v.name, kind, agent: named, seconds: ended.seconds, why: ended.why, printed, ...spent })
                     : note(ws.root, { event: "session returned", run, ticket, vector: v.name, kind, agent: named, seconds: ended.seconds, printed, ...spent })
-                  // The folder on a branch that is not the ticket's: the run names it and goes no further on the ticket (REQ-FLOW-005 step 3).
+                  // The folder on a branch that is not the ticket's: the run names it and goes no further on the ticket (REQ-FLOW-005-S3).
                   const noted = notedWords(v.name, ws.main, notedBefore, notedAfter)
                   if (branch !== here.line) return sequence(said, end({ ran: { elsewhere: branch ?? "no branch" }, noted }))
-                  // Where the identities taken at the session's start are missing, cannot be read, are not its own, name a step the graph does not hold or name what git no longer holds, those of the commit the session started from stand in, and each file that differs from it is put to the user; where git no longer holds that commit, the flow fails (REQ-ALG-008, REQ-FLOW-005 step 3, D246, D255).
+                  // Where the identities taken at the session's start are missing, cannot be read, are not its own, name a step the graph does not hold or name what git no longer holds, those of the commit the session started from stand in, and each file that differs from it is put to the user; where git no longer holds that commit, the flow fails (REQ-ALG-008, REQ-FLOW-005-S3, D246, D255).
                   return decide(afterSession(ws, here, ticket, v.name, kind, from), ({ kept, changed }): Flow<{ readonly ran: Ran; readonly noted: readonly string[] }, Fault> => {
                       // The session wrote its verdict where the file is there now and is not the one that was there at its start, by its writing (N7).
                       const wrote = v.evaluation?.verdict !== undefined && stampAfter !== undefined &&
@@ -388,7 +388,7 @@ const leftBy = (on: On, v: Vector, ran: Ran, state: RunState, session: "working 
   if ("faulted" in ran) return end({ end: { step: "fault", fault: ran.faulted }, state })
   if ("limit" in ran) return keeping(state, sequence(commitStep(on, v, "a limit of the run was reached"), end(stepped({ step: "stopped", why: ran.limit }, state))))
   if ("failed" in ran) return keeping(state, sequence(commitStep(on, v, `${how} failed`), end(stepped({ step: "failed", why: ran.failed }, state))))
-  // What changed while the session worked, outside what its step writes, is put to the user: no verdict is read, no check is run and nothing of the step is committed until the user has ruled (REQ-FLOW-005 step 3, REQ-FLOW-006).
+  // What changed while the session worked, outside what its step writes, is put to the user: no verdict is read, no check is run and nothing of the step is committed until the user has ruled (REQ-FLOW-005-S3, REQ-FLOW-006).
   if ("changed" in ran) {
     return keeping(state, sequence(
       note(on.ws.root, { event: "user asked", run: on.run, ticket: on.ticket, vector: v.name, why: "what changed while a session worked", named: ran.count }),
@@ -523,7 +523,7 @@ const evaluating = (on: On, v: Vector, first: Snapshot, read: Snapshot, worked: 
     if (left !== undefined) return left
     // A verdict stands only for content this session judged: where it wrote none, no resolution is added, and the last one in the ticket stays on the commit it names (D203).
     // It is given at each node the vector writes that an evaluation accepts, for that node, what it declares and the nodes it depends on, so that it is read alike whoever wrote the node (D164, D168).
-    // A yes or a no is the evaluation's resolution, added to the ticket with the commit that holds what it judged (REQ-FLOW-005 step 4, D203).
+    // A yes or a no is the evaluation's resolution, added to the ticket with the commit that holds what it judged (REQ-FLOW-005-S4, D203).
     const given: Flow<{ readonly cannot?: string; readonly no?: true }, Fault> = "returned" in ran && ran.wroteVerdict
       ? using(Files, (files) =>
         decide(files.read(at(here.folder, evaluation.verdict)), (text): Flow<{ readonly cannot?: string; readonly no?: true }, Fault> => {
@@ -546,7 +546,7 @@ const assetThere = (ws: Workspace, v: Vector, s: Snapshot): boolean => v.first =
 /**
  * The step that started on a no, whose working session left every node the vector writes as it was: the no still holds, so no evaluation is made and
  * the user is not asked again. What the step left is committed, and the run ends as stopped, naming where the no's findings, or the ticket that holds
- * the user's reason, and what the session printed are kept (REQ-FLOW-005 step 3, D263).
+ * the user's reason, and what the session printed are kept (REQ-FLOW-005-S3, D263).
  */
 const refusedAsItWas = (on: On, v: Vector, gap: Extract<Gap, { gap: "no" }>, state: RunState): Flow<Stepped, Fault> => {
   const { ws, run, ticket } = on
@@ -560,7 +560,7 @@ const refusedAsItWas = (on: On, v: Vector, gap: Extract<Gap, { gap: "no" }>, sta
   )
 }
 
-/** One attempt at one vector: what it does first, by one rule (REQ-FLOW-005 step 1, D263), then what its working session left is judged where it was delivered (step 3). */
+/** One attempt at one vector: what it does first, by one rule (REQ-FLOW-005-S1, D263), then what its working session left is judged where it was delivered (REQ-FLOW-005-S3). */
 export const step = (on: On, v: Vector, state: RunState): Flow<Stepped, Fault> =>
   decide(gather(on.ws, on.here, v.name, true as const), (s): Flow<Stepped, Fault> => {
     const p = passes(on.ws.graph, v, s)
@@ -569,13 +569,13 @@ export const step = (on: On, v: Vector, state: RunState): Flow<Stepped, Fault> =
     if (cannot.length > 0) {
       return end({ end: { step: "stopped", why: `a check of ${v.name} could not be run: ${cannot.map((o) => `${o.name} (${o.found ?? ""})`).join("; ")}` }, state })
     }
-    // Where a gap is known, the step starts with a working session; otherwise with judgement (REQ-FLOW-005 step 1).
+    // Where a gap is known, the step starts with a working session; otherwise with judgement (REQ-FLOW-005-S1).
     const gap = gapAt(on.ws.graph, v, s, p)
     if (gap === undefined) return evaluating(on, v, s, s, false, state)
     return decide(working(on, v, s, state), (w): Flow<Stepped, Fault> => {
       if ("end" in w) return end(w)
       return keeping(w.worked, decide(gather(on.ws, on.here, v.name), (now): Flow<Stepped, Fault> => {
-        // Only delivered work is judged: whether the session left every node the vector writes as it was when it started (REQ-FLOW-005 step 3).
+        // Only delivered work is judged: whether the session left every node the vector writes as it was when it started (REQ-FLOW-005-S3).
         const asItWas = v.first !== true && placedOf(on.ws.graph, v).writes.every((n) => now.identities.get(n) === s.identities.get(n))
         const failing = !assetThere(on.ws, v, now) || passes(on.ws.graph, v, now).outcomes.some((o) => o.source === "check" && o.result === "no")
         if (!asItWas || failing) return evaluating(on, v, s, now, true, w.worked)

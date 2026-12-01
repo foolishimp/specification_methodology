@@ -5,7 +5,7 @@
  * file module and by create if absent (C15). It never deletes a file.
  *
  * Set-up's one write outside the workspace, installing and verifying the
- * method release (REQ-FLOW-002 step 2), is the method's own release manager,
+ * method release (REQ-FLOW-002-S2), is the method's own release manager,
  * started through the supervised child (C12). A run asks the same manager,
  * once, where it keeps that release, for the activation packets (D89); what it
  * prints is read through C14.

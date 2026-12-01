@@ -1,7 +1,6 @@
 /**
  * The stand-in agent of the scenarios: a second layer of the sessions service
- * that writes fixed files and uses no language model (REQ-FLOW-001,
- * acceptance 1). No flow changes when it is used. Its fixed files are given to
+ * that writes fixed files and uses no language model (REQ-FLOW-001-A1). No flow changes when it is used. Its fixed files are given to
  * it as a folder, which holds, for a vector and a kind of session:
  *
  * - `<vector>/<kind>/files/...`: files written into the workspace's folder at the same

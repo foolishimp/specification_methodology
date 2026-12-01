@@ -48,7 +48,7 @@
       "expect": { "no": [{ "rule": "terms", "where": "vectors[0].decision.when" }] }
     },
     {
-      "covers": ["REQ-ALG-002 law 1", "REQ-ALG-002 acceptance 1"],
+      "covers": ["REQ-ALG-002-L1", "REQ-ALG-002-A1"],
       "says": "A vector carries out no graph function of the registry, so it writes no node: refused, and there is no graph to traverse.",
       "given": {
         "graph": {
@@ -66,7 +66,7 @@
       "expect": { "no": [{ "rule": "writes", "where": "vector 'make'" }] }
     },
     {
-      "covers": ["REQ-ALG-002 acceptance 1"],
+      "covers": ["REQ-ALG-002-A1"],
       "says": "A vector's graph function writes no node.",
       "given": {
         "graph": {
@@ -88,7 +88,7 @@
       "expect": { "no": [{ "rule": "writes", "where": "vector 'make'" }] }
     },
     {
-      "covers": ["REQ-ALG-002 acceptance 1"],
+      "covers": ["REQ-ALG-002-A1"],
       "says": "A vector's graph function writes a given node, which no graph function writes.",
       "given": {
         "graph": {
@@ -110,7 +110,7 @@
       "expect": { "no": [{ "rule": "writes", "where": "vector 'make'" }] }
     },
     {
-      "covers": ["REQ-ALG-002 acceptance 1"],
+      "covers": ["REQ-ALG-002-A1"],
       "says": "One asset's place lies inside another's: refused. A place that only begins with the same letters does not lie inside it.",
       "given": {
         "graph": {
@@ -133,7 +133,7 @@
       "expect": { "no": [{ "rule": "places", "where": "nodes 'spec' and 'part'" }] }
     },
     {
-      "covers": ["REQ-ALG-002 acceptance 1"],
+      "covers": ["REQ-ALG-002-A1"],
       "says": "A check does not say what runs it.",
       "given": {
         "graph": {
@@ -154,7 +154,7 @@
       "expect": { "no": [{ "rule": "checks", "where": "nodes[0].checks[0].run" }] }
     },
     {
-      "covers": ["REQ-ALG-002 acceptance 1"],
+      "covers": ["REQ-ALG-002-A1"],
       "says": "Two nodes declare a check of one name: a check's name is used twice in the graph, and is refused.",
       "given": {
         "graph": {
@@ -176,7 +176,7 @@
       "expect": { "no": [{ "rule": "checks", "where": "check 'it is kept'" }] }
     },
     {
-      "covers": ["REQ-ALG-002 acceptance 1"],
+      "covers": ["REQ-ALG-002-A1"],
       "says": "A check is run by something the graph language does not have.",
       "given": {
         "graph": {
@@ -197,7 +197,7 @@
       "expect": { "no": [{ "rule": "checks", "where": "nodes[0].checks[0].run" }] }
     },
     {
-      "covers": ["REQ-ALG-002 acceptance 1"],
+      "covers": ["REQ-ALG-002-A1"],
       "says": "A graph function is named that is not in the registry.",
       "given": {
         "graph": {
@@ -218,7 +218,7 @@
       "expect": { "no": [{ "rule": "registry", "where": "reference 'nowhere'" }] }
     },
     {
-      "covers": ["REQ-ALG-002 acceptance 1"],
+      "covers": ["REQ-ALG-002-A1"],
       "says": "A term the graph language does not have: two sessions at once.",
       "given": {
         "graph": {
@@ -235,7 +235,7 @@
       "expect": { "no": [{ "rule": "terms", "where": "vectors[0].function" }] }
     },
     {
-      "covers": ["REQ-ALG-002 acceptance 1"],
+      "covers": ["REQ-ALG-002-A1"],
       "says": "A key the graph language does not know.",
       "given": {
         "graph": {
@@ -250,7 +250,7 @@
       "expect": { "no": [{ "rule": "terms", "where": "nodes[0].colour" }] }
     },
     {
-      "covers": ["REQ-ALG-002 acceptance 1"],
+      "covers": ["REQ-ALG-002-A1"],
       "says": "Two vectors are the first vector for a ticket.",
       "given": {
         "graph": {
@@ -270,7 +270,7 @@
       "expect": { "no": [{ "rule": "first", "where": "vector 'place', vector 'place-again'" }] }
     },
     {
-      "covers": ["REQ-ALG-002 acceptance 1"],
+      "covers": ["REQ-ALG-002-A1"],
       "says": "The vectors of a graph with no default term, declared against the order of the edges, are taken in that order (C7): well formed.",
       "given": {
         "graph": {
@@ -294,7 +294,7 @@
       "expect": { "yes": true }
     },
     {
-      "covers": ["REQ-ALG-002 acceptance 1"],
+      "covers": ["REQ-ALG-002-A1"],
       "says": "Two vectors of a graph with no default term each rest on a node the other writes: the edges give them no order, and the graph is refused.",
       "given": {
         "graph": {
@@ -319,7 +319,7 @@
       "expect": { "no": [{ "rule": "terms", "where": "the vectors of the graph, its default term" }] }
     },
     {
-      "covers": ["REQ-ALG-002 acceptance 1"],
+      "covers": ["REQ-ALG-002-A1"],
       "says": "A node depends on itself through another node: refused, as a cycle.",
       "given": {
         "graph": {
@@ -335,7 +335,7 @@
       "expect": { "no": [{ "rule": "cycle", "where": "node 'a', node 'b'" }] }
     },
     {
-      "covers": ["REQ-ALG-002 acceptance 1"],
+      "covers": ["REQ-ALG-002-A1"],
       "says": "A vector writes two nodes, neither of which depends on the other: it is well formed (D164).",
       "given": {
         "graph": {
@@ -357,7 +357,7 @@
       "expect": { "yes": true }
     },
     {
-      "covers": ["REQ-ALG-002 acceptance 1"],
+      "covers": ["REQ-ALG-002-A1"],
       "says": "A graph function whose definition leads back to itself.",
       "given": {
         "graph": {
@@ -378,7 +378,7 @@
       "expect": { "no": [{ "rule": "cycle", "where": "graph function 'again'" }] }
     },
     {
-      "covers": ["REQ-ALG-002 acceptance 1"],
+      "covers": ["REQ-ALG-002-A1"],
       "says": "A graph function no vector carries out names a term that does not write what the entry writes (T2): refused.",
       "given": {
         "graph": {
@@ -403,7 +403,7 @@
       "expect": { "no": [{ "rule": "registry", "where": "registry entry 'both'" }] }
     },
     {
-      "covers": ["REQ-ALG-002 acceptance 1"],
+      "covers": ["REQ-ALG-002-A1"],
       "says": "Two registry entries have the same name.",
       "given": {
         "graph": {
@@ -421,7 +421,7 @@
       "expect": { "no": [{ "rule": "registry", "where": "registry entry 'twice'" }] }
     },
     {
-      "covers": ["REQ-ALG-002 acceptance 1"],
+      "covers": ["REQ-ALG-002-A1"],
       "says": "A reference in the graph, or in a registry entry's definition, names a stretch, which only an induction entry of a ticket's term names: refused, once for each.",
       "given": {
         "graph": {
@@ -445,7 +445,7 @@
       "expect": { "no": [{ "rule": "terms", "where": "the graph" }, { "rule": "terms", "where": "registry entry 'outer'" }] }
     },
     {
-      "covers": ["REQ-ALG-002 acceptance 1"],
+      "covers": ["REQ-ALG-002-A1"],
       "says": "A reference names where its stretch enters and not where it ends: refused as it is read.",
       "given": {
         "graph": {
@@ -466,13 +466,13 @@
       "expect": { "no": [{ "rule": "terms", "where": "reference 'inner'" }] }
     },
     {
-      "covers": ["REQ-ALG-002 acceptance 1"],
+      "covers": ["REQ-ALG-002-A1"],
       "says": "Text that is not data at all.",
       "given": { "graphText": "nodes: intent, code", "registry": { "entries": [] } },
       "expect": { "no": [{ "rule": "terms", "where": "the whole" }] }
     },
     {
-      "covers": ["REQ-ALG-002 acceptance 1"],
+      "covers": ["REQ-ALG-002-A1"],
       "says": "Two inner workflows each declare a vector named polish: a vector's name is used twice in the graph, inner workflows included, and is refused (D10).",
       "given": {
         "graph": {
@@ -503,7 +503,7 @@
       "expect": { "no": [{ "rule": "terms", "where": "vector 'polish'" }] }
     },
     {
-      "covers": ["REQ-ALG-002 acceptance 1"],
+      "covers": ["REQ-ALG-002-A1"],
       "says": "A graph function no vector carries out has an empty definition, which writes none of what the entry writes (T2): refused.",
       "given": {
         "graph": {
@@ -528,7 +528,7 @@
       "expect": { "no": [{ "rule": "registry", "where": "registry entry 'alias-empty'" }] }
     },
     {
-      "covers": ["REQ-ALG-002 acceptance 1"],
+      "covers": ["REQ-ALG-002-A1"],
       "says": "A graph function no vector carries out names, in its definition, an entry the registry does not have (T2): refused.",
       "given": {
         "graph": {
@@ -553,7 +553,7 @@
       "expect": { "no": [{ "rule": "registry", "where": "registry entry 'alias-unknown'" }] }
     },
     {
-      "covers": ["REQ-ALG-002 acceptance 1"],
+      "covers": ["REQ-ALG-002-A1"],
       "says": "A graph function no vector carries out, whose definition composes from what the entry rests on and writes what it writes, is well formed (T2).",
       "given": {
         "graph": {
@@ -578,7 +578,7 @@
       "expect": { "yes": true }
     },
     {
-      "covers": ["REQ-ALG-002 acceptance 1"],
+      "covers": ["REQ-ALG-002-A1"],
       "says": "An inner vector declares an evaluation at a node its outer vector writes: its verdict is recorded at that node and accepts it, whichever vector's evaluation gave it, and the graph is well formed (D164).",
       "given": {
         "graph": {
@@ -604,7 +604,7 @@
       "expect": { "yes": true }
     },
     {
-      "covers": ["REQ-ALG-002 acceptance 1"],
+      "covers": ["REQ-ALG-002-A1"],
       "says": "A vector declares a decision, and no node it writes is accepted by one: its answer would be recorded nowhere, and it is refused, the outer vector and the inner one alike.",
       "given": {
         "graph": {
@@ -630,7 +630,7 @@
       "expect": { "no": [{ "rule": "writes", "where": "vector 'make-final'" }, { "rule": "writes", "where": "vector 'polish'" }] }
     },
     {
-      "covers": ["REQ-ALG-002 acceptance 1"],
+      "covers": ["REQ-ALG-002-A1"],
       "says": "A vector of the governing graph writes a node a decision accepts, and declares none: the node could not be accepted, and it is refused.",
       "given": {
         "graph": {
@@ -656,7 +656,7 @@
       "expect": { "no": [{ "rule": "writes", "where": "vector 'make-final'" }] }
     },
     {
-      "covers": ["REQ-ALG-002 acceptance 1"],
+      "covers": ["REQ-ALG-002-A1"],
       "says": "An inner vector may declare an evaluation and a decision where a node it writes is accepted by them, and may declare neither: the vector of the governing graph that holds it declares each that a node it writes is accepted by.",
       "given": {
         "graph": {

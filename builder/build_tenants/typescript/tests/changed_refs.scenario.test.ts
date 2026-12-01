@@ -162,7 +162,7 @@ describe("in a repository of its own (REQ-FLOW-001, G-9)", () => {
     expect(own.refusedLog.some((e) => e.event === "session started" || e.event === "commit made")).toBe(false)
   })
 
-  it("the workspace's folder switched to another branch while a session works: the run names it and stops, and commits nothing of the step (REQ-FLOW-005 step 3)", () => {
+  it("the workspace's folder switched to another branch while a session works: the run names it and stops, and commits nothing of the step (REQ-FLOW-005-S3)", () => {
     const { switched, switchedLog } = own
     expect(switched.code, switched.out).toBe(1)
     expect(switched.out).toContain("switched-while-it-worked")
@@ -234,7 +234,7 @@ describe("S13 inside a larger repository (R-12, G-9)", () => {
     expect(inside.cut.out).toContain("cannot tell what changed then among the repository's branches, tags and stash, nor outside the workspace's folder")
   })
 
-  it("REQ-FLOW-008 step 2: the words that say the ticket is done name the file the user committed while the session worked as taken into main, and not the one main held already, the one left uncommitted or the one stashed", () => {
+  it("REQ-FLOW-008-S2: the words that say the ticket is done name the file the user committed while the session worked as taken into main, and not the one main held already, the one left uncommitted or the one stashed", () => {
     const { done } = inside
     expect(done.code, done.out).toBe(0)
     expect(done.out).toContain(`The work on the ticket ${inside.c.ticket} is done`)

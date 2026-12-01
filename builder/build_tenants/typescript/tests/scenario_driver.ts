@@ -448,7 +448,7 @@ export function seenGraph(ws: Workspace, definition?: string): WellFormed {
   return has ? methodGraph(definition) : without(methodGraph(definition), "references")
 }
 
-/** What the method's own verification says of the workspace's definition file (REQ-FLOW-002 acceptance 1). */
+/** What the method's own verification says of the workspace's definition file (REQ-FLOW-002-A1). */
 export function methodVerifies(ws: Workspace): { readonly valid: boolean; readonly failures: readonly string[] } {
   const out = execFileSync("stdo", ["status", "--definition", ws.path("stdo_hello.json")], { env: ws.env, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] })
   const said = JSON.parse(out) as { valid: boolean; failures: string[] }

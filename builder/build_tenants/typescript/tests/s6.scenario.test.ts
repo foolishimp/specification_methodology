@@ -5,7 +5,7 @@
  * not in its registry and starts a run, whose refusal names where the release
  * keeps the method's own graph and registry (D176), then puts the first copy
  * in place and starts a run. One vector of the graph is carried out through an
- * inner workflow, a graph function of the registry (REQ-FLOW-005 step 2). Each line
+ * inner workflow, a graph function of the registry (REQ-FLOW-005-S2). Each line
  * of "At the end" is one test; REQ-GRAPH-006's acceptance is shown on the
  * same graph.
  *

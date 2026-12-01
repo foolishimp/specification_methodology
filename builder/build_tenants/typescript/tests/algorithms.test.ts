@@ -148,7 +148,7 @@ const adapters: Record<string, Adapter> = {
     },
     compare: (actual, expected) => {
       if (expected.yes === true) return equal(actual, expected)
-      // A graph that is not well formed gives nothing to traverse (REQ-ALG-002 law 1).
+      // A graph that is not well formed gives nothing to traverse (REQ-ALG-002-L1).
       equal(actual, { ...expected, traversable: false })
     }
   },
@@ -299,7 +299,8 @@ for (const { file, data } of files) {
     // A line shown by a test elsewhere: that test names each line it covers.
     for (const e of (data.elsewhere ?? []) as J[]) {
       it(`${e.covers.join("; ")}: ${e.says} (${e.in})`, () => {
-        for (const tag of e.covers as string[]) expect(text("tests", e.in), `${e.in} names no test of ${tag}`).toContain(tag)
+        // An id is named whole: REQ-ALG-007-A2 is not named by REQ-ALG-007-A25.
+        for (const tag of e.covers as string[]) expect(new RegExp(`${tag}(?![0-9])`).test(text("tests", e.in)), `${e.in} names no test of ${tag}`).toBe(true)
       })
     }
   })
@@ -468,7 +469,7 @@ describe("REQ-METHOD-006 the ticket's term is well formed, as the first vector's
     // The work from the design to the code holds no tests: after the requirements, a stretch from the design needs the tests before it.
     expect(composes(method, on(of(...FOUR, induct("design", "code"))), empty())).toEqual(found(needs("induct-ticket", "tests", "tests is not in the workspace; enter at intent"), ...covers("intent to code", "tests")))
   })
-  it("acceptance 13: the induction without a stretch, a stretch on another entry, a stretch over the whole work and one that is no stretch of the graph: no", () => {
+  it("REQ-METHOD-006-A13: the induction without a stretch, a stretch on another entry, a stretch over the whole work and one that is no stretch of the graph: no", () => {
     expect(composes(method, on(seq("induct-ticket", "write-specification", "write-build")), empty()).found).toMatch(
       /^the term names induct-ticket, the graph function of the first vector for a ticket, with no stretch: an induction entry names the node it enters at and the node it ends at/
     )
@@ -755,27 +756,32 @@ describe("REQ-ALG-007: the user's change by hand on the ticket's branch, in the 
 
 describe("every law and acceptance line of the algorithms has a case or a named skip", () => {
   const spec = text("..", "..", "specification", "requirements", "ALGORITHMS.md").split("\n")
+  // Each law and acceptance line is named by the id written at its start, `<REQ-ID>-L<k>` or `<REQ-ID>-A<k>`; the ids
+  // are never renumbered, so they are read, not counted.
   const lines: string[] = []
+  const unnamed: string[] = []
   let section: string | undefined
   let mode: "law" | "acceptance" | undefined
-  const count = { law: 0, acceptance: 0 }
   for (const line of spec) {
     const heading = /^### (REQ-ALG-\d+)/.exec(line)
     if (heading !== null) {
       section = heading[1]
       mode = undefined
-      count.law = 0
-      count.acceptance = 0
     } else if (line === "Laws:") mode = "law"
     else if (line === "Acceptance:") mode = "acceptance"
-    else if (mode !== undefined && line.startsWith("- ")) lines.push(`${section} ${mode} ${++count[mode]}`)
-    else if (line.trim() !== "" && !line.startsWith("  ")) mode = undefined
+    else if (mode !== undefined && line.startsWith("- ")) {
+      const id = new RegExp(`^- (${section}-${mode === "law" ? "L" : "A"}\\d+): `).exec(line)?.[1]
+      if (id === undefined) unnamed.push(`${section} ${mode}: ${line}`)
+      else lines.push(id)
+    } else if (line.trim() !== "" && !line.startsWith("  ")) mode = undefined
   }
   const deferred = new Set(["REQ-ALG-013"])
   const covered = new Set(files.flatMap(({ data }) => [...data.cases, ...(data.skips ?? []), ...(data.elsewhere ?? [])].flatMap((c: J) => c.covers as string[])))
-  const due = lines.filter((tag) => !deferred.has(tag.split(" ")[0] ?? ""))
-  it("reads the laws and acceptance lines", () => {
+  const due = lines.filter((tag) => !deferred.has(/^REQ-ALG-\d+/.exec(tag)?.[0] ?? ""))
+  it("reads the laws and acceptance lines, each named by its own id", () => {
     expect(due.length).toBeGreaterThan(20)
+    expect(unnamed, "a law or acceptance line with no id of its own").toEqual([])
+    expect(lines.filter((id, i) => lines.indexOf(id) !== i), "an id given twice").toEqual([])
   })
   for (const tag of due) {
     it(tag, () => {

@@ -41,7 +41,7 @@ export class Hold extends Context.Service<Hold, {
   readonly left: (file: string) => Effect.Effect<Left | undefined>
   /** The live processes of the sessions on a ticket, known by their mark and from there by their parents and groups, and those the framework cannot place, where it is given when the cut-off run started (D222, D223); why not, where it cannot tell: the process table cannot be read. */
   readonly alive: (sought: Sought) => Effect.Effect<Alive | Cannot>
-  /** Reads the table of processes once: none where it can be read; why not, where it cannot (REQ-FLOW-003 step 1, D249). */
+  /** Reads the table of processes once: none where it can be read; why not, where it cannot (REQ-FLOW-003-S1, D249). */
   readonly table: () => Effect.Effect<Cannot | undefined>
   /** Ends every live process it knows to be of the sessions on a ticket: how many, and, where one is still alive or it finds one it cannot place, why, naming each (D213, D215, D223). */
   readonly end: (sought: Sought) => Effect.Effect<Ended>

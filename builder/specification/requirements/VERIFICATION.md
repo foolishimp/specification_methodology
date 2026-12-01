@@ -15,7 +15,7 @@ accepted while S1 does not end as it should.
 
 Acceptance:
 
-- The history of this product shows both.
+- REQ-VERIFY-001-A1: The history of this product shows both.
 
 From: goals, "First build".
 
@@ -36,7 +36,7 @@ inputs to the scenarios and no part of this product.
 
 Acceptance:
 
-- Scenario S1 is run a second time, by a driver that has not seen the first
+- REQ-VERIFY-002-A1: Scenario S1 is run a second time, by a driver that has not seen the first
   run, and ends as it should.
 
 From: intent, outcome 5.
@@ -53,7 +53,7 @@ places a marker beforehand.
 
 Acceptance:
 
-- A second person, given only that workspace and what the driver recorded,
+- REQ-VERIFY-003-A1: A second person, given only that workspace and what the driver recorded,
   reaches the same verdict.
 
 From: intent, outcome 3.
@@ -67,8 +67,8 @@ product.
 
 Acceptance:
 
-- For each algorithm there is at least one such test for each of its laws.
-- The tests name nothing of the technology stack.
+- REQ-VERIFY-004-A1: For each algorithm there is at least one such test for each of its laws.
+- REQ-VERIFY-004-A2: The tests name nothing of the technology stack.
 
 From: intent, guard rail 1; [how work is done](../REFERENCE_FRAME_BASIS.md),
 "How the product is specified and built".

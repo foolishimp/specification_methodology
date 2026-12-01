@@ -9,7 +9,7 @@
  *
  * The commit of the user's change by hand gives each file it holds, so the
  * run's first words name them, also where git refuses what follows once the
- * branch is moved (REQ-FLOW-003 step 1, D259).
+ * branch is moved (REQ-FLOW-003-S1, D259).
  *
  * @uses C13 C17 H1
  * @is REQ-FLOW-001 REQ-FLOW-003 REQ-FLOW-005
@@ -21,14 +21,14 @@ import { Git, GitRefused, type Committed, type Happened } from "../services/git.
 import type { Flow } from "../services/services.js"
 import { at, LOCAL, PLACES, type Fault } from "./workspace.js"
 
-/** The message of the commit that holds what the user left uncommitted in the folder, the user's change by hand, and nothing else; an evaluating packet finds those commits by it (REQ-FLOW-003 step 1, REQ-ALG-007, D244). */
+/** The message of the commit that holds what the user left uncommitted in the folder, the user's change by hand, and nothing else; an evaluating packet finds those commits by it (REQ-FLOW-003-S1, REQ-ALG-007, D244). */
 export const BY_HAND = "what the user changed by hand"
 
 /**
  * What a run committed as the user's change by hand: the commit, the branch it
  * is on, each file that differs between the commit the folder was on and it,
  * by its name in the run's words, and whether it completes a merge in progress
- * (REQ-FLOW-003 step 1, D259).
+ * (REQ-FLOW-003-S1, D259).
  */
 export interface ByHand {
   readonly commit: string
@@ -64,7 +64,7 @@ export const commitOf = (on: OnLine, message: string, paths?: readonly string[],
 export const namedFrom = (within: string, files: readonly string[]): readonly string[] =>
   files.map((f) => (within === "" ? f : covers(within, f) ? f.slice(within.length + 1) : `${f} (from the repository's top, outside the workspace's folder)`))
 
-/** Commits on the folder's line the file at `path` as `text` gives it, and nothing else the folder holds (REQ-FLOW-006 step 3, D227). Gives the new commit, none where the line holds that text there already. */
+/** Commits on the folder's line the file at `path` as `text` gives it, and nothing else the folder holds (REQ-FLOW-006-S3, D227). Gives the new commit, none where the line holds that text there already. */
 export const committedText = (on: OnLine, message: string, path: string, text: string): Flow<string | undefined, Fault> =>
   using(Files, (files) =>
     using(Git, (git) =>

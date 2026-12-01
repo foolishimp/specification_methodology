@@ -3,7 +3,7 @@
   "requirement": "REQ-ALG-011",
   "cases": [
     {
-      "covers": ["REQ-ALG-011 law 1"],
+      "covers": ["REQ-ALG-011-L1"],
       "says": "On main after the first build: every vector that applies passes, and the first vector takes no part. Done.",
       "given": {
         "fixture": "method",
@@ -25,7 +25,7 @@
       "expect": { "done": "yes" }
     },
     {
-      "covers": ["REQ-ALG-011 law 1", "REQ-ALG-011 acceptance 1"],
+      "covers": ["REQ-ALG-011-L1", "REQ-ALG-011-A1"],
       "says": "The same workspace, after a file that is part of no asset was changed so that a test fails. No asset's identity changed, but the check runs on the workspace as it is: done says no, and names the vector and the check.",
       "given": {
         "fixture": "method",

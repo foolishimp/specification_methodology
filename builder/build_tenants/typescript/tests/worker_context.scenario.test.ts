@@ -63,13 +63,13 @@ describe("ordinary Worker dispatch", () => {
     // The run says once, after its ending, where the release it names was not verified in this run, and goes on (D89, D270).
     const unverified = `The method release ${basis.uri} was not verified in this run, so each session's packet says so and names none of its sections. The framework runs the program stdo first on your PATH`
     expect(part(brief, "- method release:")).toContain(basis.uri)
-    // The frame line says whether the framework verified the release in this run (REQ-ALG-007 acceptance 25, REQ-ALG-007 acceptance 26, D267).
+    // The frame line says whether the framework verified the release in this run (REQ-ALG-007-A25, REQ-ALG-007-A26, D267).
     if (mode === "real matching") {
       expect(part(brief, "- frame:")).toBe(verifiedFrame("induct-ticket"))
       expect(ran.out).not.toContain(unverified)
       expect(part(brief, "- method release:")).toContain('installed at "/')
       expect(part(brief, "- method term")).toContain("triage")
-      // The method's reader, called as the packet gives it, in the product's folder, returns each section the packet names, checked (REQ-ALG-007 acceptance 6, D269).
+      // The method's reader, called as the packet gives it, in the product's folder, returns each section the packet names, checked (REQ-ALG-007-A6, D269).
       const call = /: (python3 -B "[^"]+" read .+)$/.exec(part(brief, "- method release:"))?.[1] ?? "no call"
       const read = [...brief.matchAll(/^- method term \S+: section "([^"]+)" of (\S+) in the method release\.$/gm)].map(([, section = "", file = ""]) => {
         const r = spawnSync("sh", ["-c", call.replace("<file>", file).replace("<section>", section)], { cwd: ws.root, env: ws.env, encoding: "utf8" })
@@ -97,7 +97,7 @@ describe("ordinary Worker dispatch", () => {
     }
   }, 120_000)
 
-  it("on a built product, with a manager that verifies the release, the build's working and evaluating packets adopt the graph's frame on the verified release, name no section of the method, declare no capability envelope, and keep their number of lines (REQ-ALG-007 acceptance 25, REQ-ALG-007 acceptance 27, ticket 261201-083214-d257)", async () => {
+  it("on a built product, with a manager that verifies the release, the build's working and evaluating packets adopt the graph's frame on the verified release, name no section of the method, declare no capability envelope, and keep their number of lines (REQ-ALG-007-A25, REQ-ALG-007-A27, ticket 261201-083214-d257)", async () => {
     const ws = new Workspace(cli)
     await s1Whole(ws, S1_FIXTURES)
     const settings = JSON.parse(readFileSync(ws.path(".stdo-builder", "settings.json"), "utf8"))

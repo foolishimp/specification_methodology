@@ -3,7 +3,7 @@
   "requirement": "REQ-ALG-010",
   "cases": [
     {
-      "covers": ["REQ-ALG-010 law 1", "REQ-ALG-010 acceptance 1"],
+      "covers": ["REQ-ALG-010-L1", "REQ-ALG-010-A1"],
       "says": "With the limit at one, a ticket is active and no run holds it, and a second waits in the backlog: the active one is taken up.",
       "given": {
         "fixture": "method",
@@ -15,7 +15,7 @@
       "expect": { "take": "ticket", "name": "261119-a", "lane": "active" }
     },
     {
-      "covers": ["REQ-ALG-010 acceptance 1"],
+      "covers": ["REQ-ALG-010-A1"],
       "says": "While a run holds the first ticket, the second waits: none, since a run already works on every active ticket.",
       "given": {
         "fixture": "method",
@@ -27,7 +27,7 @@
       "expect": { "take": "none", "why": "held" }
     },
     {
-      "covers": ["REQ-ALG-010 acceptance 1"],
+      "covers": ["REQ-ALG-010-A1"],
       "says": "Once the first is done, the second is built after it.",
       "given": {
         "fixture": "method",
@@ -63,7 +63,7 @@
       "expect": { "take": "ticket", "name": "261120-b", "lane": "backlog" }
     },
     {
-      "covers": ["REQ-ALG-010 law 2", "REQ-ALG-010 acceptance 2"],
+      "covers": ["REQ-ALG-010-L2", "REQ-ALG-010-A2"],
       "says": "No ticket waits; every ticket lies in the done lane, but a file that is part of no asset was changed so that a test fails and done says no on main. The lanes prove nothing: the simplest ticket.",
       "given": {
         "fixture": "method",
@@ -162,7 +162,7 @@
       "expect": { "take": "ticket", "name": "261119-s", "lane": "active" }
     },
     {
-      "covers": ["REQ-ALG-010 acceptance 4"],
+      "covers": ["REQ-ALG-010-A4"],
       "says": "The ruling on what changed is owed on a ticket whose file lies in the backlog on main, after another ticket there by name: the ticket whose ruling is owed is taken up, as an active one, and is not pulled.",
       "given": {
         "fixture": "method",
@@ -175,7 +175,7 @@
       "expect": { "take": "ticket", "name": "261119-b", "lane": "active" }
     },
     {
-      "covers": ["REQ-ALG-010 acceptance 4"],
+      "covers": ["REQ-ALG-010-A4"],
       "says": "The same, where the user names the other ticket: none, since the ticket whose ruling is owed counts among the active tickets and the limit is reached.",
       "given": {
         "fixture": "method",
@@ -189,7 +189,7 @@
       "expect": { "take": "none", "why": "limit" }
     },
     {
-      "covers": ["REQ-ALG-010 acceptance 4"],
+      "covers": ["REQ-ALG-010-A4"],
       "says": "The same where main holds the file of the ticket whose ruling is owed no longer: that ticket is taken up.",
       "given": {
         "fixture": "method",
@@ -202,7 +202,7 @@
       "expect": { "take": "ticket", "name": "261119-b", "lane": "active" }
     },
     {
-      "covers": ["REQ-ALG-010 acceptance 4"],
+      "covers": ["REQ-ALG-010-A4"],
       "says": "The same where main holds its file no longer, and the user names the other ticket: none.",
       "given": {
         "fixture": "method",
@@ -216,7 +216,7 @@
       "expect": { "take": "none", "why": "limit" }
     },
     {
-      "covers": ["REQ-ALG-010 law 1"],
+      "covers": ["REQ-ALG-010-L1"],
       "says": "While a run holds the ticket whose ruling is owed, whose file main holds no longer: none, since a run already works on every active ticket; the ticket in the backlog is not pulled.",
       "given": {
         "fixture": "method",
@@ -230,6 +230,6 @@
     }
   ],
   "elsewhere": [
-    {"covers": ["REQ-ALG-010 acceptance 3"], "in": "setup_inside_repository.scenario.test.ts", "says": "In S13, after the merge no ticket waits; a file outside the workspace's folder is changed and committed on main, and the run finds nothing to build."}
+    {"covers": ["REQ-ALG-010-A3"], "in": "setup_inside_repository.scenario.test.ts", "says": "In S13, after the merge no ticket waits; a file outside the workspace's folder is changed and committed on main, and the run finds nothing to build."}
   ]
 }

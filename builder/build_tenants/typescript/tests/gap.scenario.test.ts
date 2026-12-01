@@ -2,7 +2,7 @@
  * The gap in one form (REQ-ALG-007, D177). On the workspace S1 left, the user
  * changes the accepted product definition by hand and starts a run, accepts
  * the change, and a run judges what depends on it: the user is asked on the
- * requirements as they stand, with no session first (REQ-FLOW-005 step 1).
+ * requirements as they stand, with no session first (REQ-FLOW-005-S1).
  * Then the user rewords the requirements and does the same. Every packet states, for each node its
  * session writes or judges, the node as it stands, what is recorded at it and
  * what that was given on that differs now, by the identity git holds it under
@@ -73,7 +73,7 @@ beforeAll(async () => {
 
 afterAll(clean)
 
-describe("REQ-ALG-007 acceptance 8: on an empty workspace, every packet states the gap in its one form", () => {
+describe("REQ-ALG-007-A8: on an empty workspace, every packet states the gap in its one form", () => {
   it("the working packet for the specification has each node not there, with nothing recorded at it", () => {
     const lines = packet(first, "write-specification.work.md")
     expect(lines.some((l) => l.startsWith("- gap: the work is the gap between each asset as it stands"))).toBe(true)
@@ -87,13 +87,13 @@ describe("REQ-ALG-007 acceptance 8: on an empty workspace, every packet states t
   })
 })
 
-describe("REQ-ALG-007 acceptance 9, on the method's graph, which declares no check of the requirements, so the step on them starts with judgement (D263; the working packet under a graph that declares one is in one_rule): a change flows through what depends on it, and the design's packet carries the accepted base", () => {
+describe("REQ-ALG-007-A9, on the method's graph, which declares no check of the requirements, so the step on them starts with judgement (D263; the working packet under a graph that declares one is in one_rule): a change flows through what depends on it, and the design's packet carries the accepted base", () => {
   it("each run and answer after the product definition changed ended well, and the ticket was merged", () => {
     expect(said.slice(0, 5).map((s) => s.code), said.slice(0, 5).map((s) => s.out).join("\n---\n")).toEqual([0, 0, 0, 0, 0])
     expect(tickets[0]).not.toBe("")
   })
 
-  it("REQ-FLOW-005 step 1: the user was asked on the product definition and then on the requirements as they stood, and no session was started", () => {
+  it("REQ-FLOW-005-S1: the user was asked on the product definition and then on the requirements as they stood, and no session was started", () => {
     expect(asked(logs[0] ?? [])).toEqual(["write-product", "write-requirements"])
     expect(sessions(logs[0] ?? [])).toEqual([])
     expect(existsSync(ws.path(".stdo-builder", "local", "briefs", "write-requirements.work.md"))).toBe(false)

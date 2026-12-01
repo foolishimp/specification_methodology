@@ -18,7 +18,7 @@
  *   and the user wrote a file the step does not write: the next run asks on
  *   the user's file alone and, after the yes, commits both as the step's
  *   result; with that session's identities removed, it asks on both, and
- *   commits neither as the user's change by hand (REQ-FLOW-003 step 1).
+ *   commits neither as the user's change by hand (REQ-FLOW-003-S1).
  * - The user says yes to a file a session wrote, and then takes the ruling's
  *   line out of the ticket: the next run names the file again (bug item 8);
  *   and `show` writes nothing (bug item 9).
@@ -30,14 +30,14 @@
  *   for a file outside the folder; the user resolves it and stages it, and the
  *   next run completes that merge with both parents (REQ-FLOW-008); its first
  *   words say so, and name the file from the repository's top, outside the
- *   folder (REQ-FLOW-003 step 1).
+ *   folder (REQ-FLOW-003-S1).
  * - Inside a larger repository, a run starts while the user has a merge of
  *   their own under way, of a branch that changed a file outside the folder:
  *   on main with no ticket active, merged and not committed, or left unmerged;
  *   and on the active ticket's branch, left unmerged. The run goes on, the
  *   merge stays under way as the user left it, and no commit of the
  *   framework's completes it or changes a file outside the folder
- *   (REQ-FLOW-001, REQ-FLOW-003 step 1).
+ *   (REQ-FLOW-001, REQ-FLOW-003-S1).
  *
  * @uses C13 C14
  * @is REQ-FLOW-001 REQ-FLOW-003 REQ-FLOW-006 REQ-FLOW-008 REQ-ALG-008 REQ-ALG-012 REQ-VERIFY-002
@@ -315,7 +315,7 @@ beforeAll(async () => {
 
 afterAll(clean)
 
-describe("bug item 6, R-16: a checkout release 3.2.0 left holds the active ticket's branch (REQ-FLOW-003 step 1)", () => {
+describe("bug item 6, R-16: a checkout release 3.2.0 left holds the active ticket's branch (REQ-FLOW-003-S1)", () => {
   it("the run is refused, names the checkout and gives the command that removes it", () => {
     expect(earlier.refused.code, earlier.refused.out).toBe(2)
     expect(earlier.refused.out).toContain(earlier.place)
@@ -340,7 +340,7 @@ describe("bug item 6, R-16: a checkout release 3.2.0 left holds the active ticke
   })
 })
 
-describe("the ticket's branch checked out in another working tree, the folder on the branch it left (REQ-FLOW-003 step 1)", () => {
+describe("the ticket's branch checked out in another working tree, the folder on the branch it left (REQ-FLOW-003-S1)", () => {
   it("the run is refused, names both branches and that working tree, and gives the command that removes it", () => {
     expect(held.refused.code, held.refused.out).toBe(2)
     expect(held.refused.out).toContain(`stdo/${held.ticket}`)
@@ -365,7 +365,7 @@ describe("two products in one repository (REQ-FLOW-001)", () => {
   })
 })
 
-describe("REQ-FLOW-003 step 1: a run killed while the build's session works, after it wrote its files and the user wrote a file the step does not write", () => {
+describe("REQ-FLOW-003-S1: a run killed while the build's session works, after it wrote its files and the user wrote a file the step does not write", () => {
   const stepOf = (k: typeof killed[number], path: string): string => k.ws.git(["log", "-1", "--format=%H %s", `stdo/${k.ticket}`, "--", path]).trim()
   it("the next run asks on the user's file alone, and after the user's yes commits both as the step's result, and neither as the user's change by hand", () => {
     const k = killed[0]
@@ -397,13 +397,13 @@ describe("REQ-FLOW-003 step 1: a run killed while the build's session works, aft
 })
 
 describe("bug items 8 and 9 (REQ-ALG-008, REQ-ALG-012)", () => {
-  it("REQ-ALG-008 acceptance 8: the user says yes to a file a session wrote, then takes the ruling's line out of the ticket: the next run names the file again", () => {
+  it("REQ-ALG-008-A8: the user says yes to a file a session wrote, then takes the ruling's line out of the ticket: the next run names the file again", () => {
     expect(unruled.first.out, unruled.first.out).toContain("stray.txt (added)")
     expect(unruled.again.code, unruled.again.out).toBe(0)
     expect(unruled.again.out).toContain("stray.txt (added)")
     expect(unruled.again.out).toContain("waits for your ruling")
   })
-  it("REQ-ALG-012 acceptance 10: show writes nothing: no file, and nothing into git's index or store", () => {
+  it("REQ-ALG-012-A10: show writes nothing: no file, and nothing into git's index or store", () => {
     expect(unruled.showWroteNothing).toBe(true)
   })
 })
@@ -422,7 +422,7 @@ describe("REQ-FLOW-008: a ticket merged inside a larger repository while the use
   })
 })
 
-describe("REQ-FLOW-008, REQ-FLOW-003 step 1: inside a larger repository, main taken into the ticket's branch, where git could not merge a file outside the folder that the user then resolved and staged, and did not commit", () => {
+describe("REQ-FLOW-008, REQ-FLOW-003-S1: inside a larger repository, main taken into the ticket's branch, where git could not merge a file outside the folder that the user then resolved and staged, and did not commit", () => {
   it("the run stopped, and the next run completes the merge, as the user's change by hand, with the ticket's branch and main as its parents, and goes on", () => {
     expect(takenIn.stopped.code, takenIn.stopped.out).toBe(1)
     expect(takenIn.stopped.out).toContain("other/c.md (from the repository's top, outside the workspace's folder)")
@@ -446,7 +446,7 @@ describe("REQ-FLOW-008, REQ-FLOW-003 step 1: inside a larger repository, main ta
   })
 })
 
-describe("REQ-FLOW-001, REQ-FLOW-003 step 1, REQ-FLOW-008: inside a larger repository, a run starts while the user has a merge of their own under way, of a branch that changed a file outside the workspace's folder", () => {
+describe("REQ-FLOW-001, REQ-FLOW-003-S1, REQ-FLOW-008: inside a larger repository, a run starts while the user has a merge of their own under way, of a branch that changed a file outside the workspace's folder", () => {
   for (const how of ["clean", "unmerged", "on the ticket's branch"] as const) {
     const m = (): UsersMerge => {
       const found = usersMerges.find((u) => u.how === how)

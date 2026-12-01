@@ -207,7 +207,7 @@ async function endsOnItsBranch(o: Ended, how: Move, outside: boolean): Promise<v
   expect(o.sessions).toBe(o.sessionsBefore)
 }
 
-/** What the question says a yes means where main no longer holds the ticket's file in its active lane: main is not taken in, and the step's result stays on the ticket's branch alone (REQ-FLOW-006 step 1). */
+/** What the question says a yes means where main no longer holds the ticket's file in its active lane: main is not taken in, and the step's result stays on the ticket's branch alone (REQ-FLOW-006-S1). */
 function yesKeepsItOnItsBranch(asked: Said): void {
   expect(asked.out).toContain("Since main then no longer holds the ticket's file in its active lane, the run takes nothing of main in: the step's result stays on the ticket's branch alone, nothing more is judged on the ticket, and the run puts the folder on main, the branch the ticket left.")
   expect(asked.out).not.toContain("the run takes it into the ticket's branch")
@@ -229,7 +229,7 @@ describe("REQ-FLOW-004, REQ-FLOW-001: a ticket withdrawn or put back while its s
     expect(named(asked)).toEqual([`- ${activeFile(c)} (removed on main)`])
   })
 
-  it("REQ-FLOW-006 step 1: the question says that a yes takes nothing of main in, keeps the step's result on the ticket's branch alone and puts the folder on main, since main no longer holds the ticket's file in its active lane", () => {
+  it("REQ-FLOW-006-S1: the question says that a yes takes nothing of main in, keeps the step's result on the ticket's branch alone and puts the folder on main, since main no longer holds the ticket's file in its active lane", () => {
     yesKeepsItOnItsBranch(theCase("removed").asked)
     yesKeepsItOnItsBranch(theCase("backlog").asked)
   })
@@ -266,7 +266,7 @@ describe("REQ-FLOW-004, REQ-FLOW-001: a ticket withdrawn or put back while its s
     expect(o.mainFiles).toContain(backlogFile(c))
   })
 
-  it("REQ-FLOW-004 acceptance, REQ-FLOW-005 step 1: pulled again, its step's result is judged, as an asset that is there already, and the ticket is built to its end", () => {
+  it("REQ-FLOW-004 acceptance, REQ-FLOW-005-S1: pulled again, its step's result is judged, as an asset that is there already, and the ticket is built to its end", () => {
     const { c, done, sessions } = theCase("backlog")
     expect(done?.code, done?.out).toBe(0)
     expect(done?.out).toContain(`The work on the ticket ${c.ticket} is done`)

@@ -11,30 +11,30 @@
  *   nothing; the next run's is killed, having written nothing: each next run
  *   starts a working session on the design, and no evaluation is made before
  *   one returns. After the design's yes, the same holds of the code, though
- *   S1's resolution stands for it as it is (REQ-FLOW-005 acceptance 6).
+ *   S1's resolution stands for it as it is (REQ-FLOW-005-A14).
  * - The killed session had changed the design: the next run starts no working
- *   session first, and judges the design as it stands (acceptance 7).
+ *   session first, and judges the design as it stands (REQ-FLOW-005-A15).
  * - The working sessions change no asset: the design's evaluation is made, its
  *   packet says the session left the design as it was, a working session is
  *   started on the code though S1's resolution stands for it, the ticket
  *   waits unmerged for the user's answer on the code, and once it is done the
- *   words say that no asset changed (acceptance 8, REQ-ALG-004 acceptance 8,
+ *   words say that no asset changed (REQ-FLOW-005-A16, REQ-ALG-004-A8,
  *   REQ-FLOW-003).
  * - The evaluation says no to the design and the next working session leaves
  *   it as it was: no second evaluation, the run stops and says so
- *   (acceptance 9).
+ *   (REQ-FLOW-005-A17).
  * - A requirement is changed by hand while the requirements wait for the
  *   user's answer: the next run asks again, with no session first
- *   (acceptance 11). The user then says no, and the next working session
+ *   (REQ-FLOW-005-A19). The user then says no, and the next working session
  *   leaves them as they were: one session, the run stops, and its words and
- *   `show` name the user's reason and no check (acceptance 10, REQ-ALG-012).
+ *   `show` name the user's reason and no check (REQ-FLOW-005-A18, REQ-ALG-012).
  * - Under a ticket of the requirements alone, the working session leaves them
  *   as they were: the run's question says so, and `show` then gives the same
  *   question. After a requirement is changed by hand, the next run asks with
  *   no session first, and neither its question nor `show`'s says so
- *   (REQ-FLOW-006 step 1, REQ-ALG-012).
+ *   (REQ-FLOW-006-S1, REQ-ALG-012).
  * - On main with no ticket, the intent is changed by hand and accepted: the
- *   run asks about the product definition before any session (acceptance 12).
+ *   run asks about the product definition before any session (REQ-FLOW-005-A20).
  * - The user edits the words of an active ticket whose requirements were
  *   accepted, and confirms the induction again: the next run asks about the
  *   requirements, with no session first (REQ-FLOW-004).
@@ -47,9 +47,9 @@
  *   and no no of the user's; its brief names this ticket's yes and the
  *   product definition's identity then, and `git show` of it gives those
  *   bytes. The sessions leave the requirements as they were: the run stops
- *   there, and no session is started below them (REQ-ALG-007 acceptance 9).
+ *   there, and no session is started below them (REQ-ALG-007-A9).
  *   The same on the method's graph, which declares no such check: the user
- *   is asked on the requirements, with no session first (REQ-FLOW-005 step 1).
+ *   is asked on the requirements, with no session first (REQ-FLOW-005-S1).
  *
  * @uses C14 C5 C6
  * @is REQ-VERIFY-002 REQ-FLOW-003 REQ-FLOW-004 REQ-FLOW-005 REQ-FLOW-006 REQ-ALG-004 REQ-ALG-007 REQ-ALG-012
@@ -408,18 +408,18 @@ beforeAll(async () => {
 afterAll(clean)
 
 describe("on a built product, under a ticket whose term is the design and then the code", () => {
-  it("REQ-FLOW-005 step 1: the first working session on the design fails twice, having written nothing, and the run stops", () => {
+  it("REQ-FLOW-005-S1: the first working session on the design fails twice, having written nothing, and the run stops", () => {
     ran("failed")
     expect(failedSessions).toEqual(["write-design work", "write-design work"])
     expect(failedRun.code, failedRun.out).toBe(1)
   })
 
-  it("REQ-FLOW-005 step 1: after the sessions that failed, the next run starts a working session on the design, and no evaluation is made before one returns", () => {
+  it("REQ-FLOW-005-S1: after the sessions that failed, the next run starts a working session on the design, and no evaluation is made before one returns", () => {
     ran("failed")
     expect(afterFailure).toEqual(["write-design work"])
   })
 
-  it("REQ-FLOW-005 step 1: after the run killed while its session had written nothing, the next run starts a working session on the design, and no evaluation is made before one returns", () => {
+  it("REQ-FLOW-005-S1: after the run killed while its session had written nothing, the next run starts a working session on the design, and no evaluation is made before one returns", () => {
     ran("failed")
     const sessions = sessionsIn(afterEmptyKill)
     expect(sessions[0]).toBe("write-design work")
@@ -429,25 +429,25 @@ describe("on a built product, under a ticket whose term is the design and then t
     expect(evaluated).toBeGreaterThan(returned)
   })
 
-  it("REQ-FLOW-005 step 1: after the design's yes, the code's first working session fails twice, having written nothing: the next run starts a working session on the code, and no evaluation is made before one returns", () => {
+  it("REQ-FLOW-005-S1: after the design's yes, the code's first working session fails twice, having written nothing: the next run starts a working session on the code, and no evaluation is made before one returns", () => {
     ran("failed")
     expect(sessionsIn(afterEmptyKill)).toEqual(["write-design work", "write-design evaluation", "write-code work", "write-code work"])
     expect(codeFailedRun.code, codeFailedRun.out).toBe(1)
     expect(afterCodeFailure.slice(0, 2)).toEqual(["write-code work", "write-code evaluation"])
   })
 
-  it("REQ-FLOW-005 step 1: after the run killed while its session had changed the design, the next run starts no working session first, and judges the design as it stands", () => {
+  it("REQ-FLOW-005-S1: after the run killed while its session had changed the design, the next run starts no working session first, and judges the design as it stands", () => {
     ran("changed")
     expect(afterChangedKill[0]).toBe("write-design evaluation")
   })
 
-  it("REQ-FLOW-005 step 3, REQ-ALG-007: the working session on the design leaves it as it was; the evaluation is made, and its packet says the session left the design as it was", () => {
+  it("REQ-FLOW-005-S3, REQ-ALG-007: the working session on the design leaves it as it was; the evaluation is made, and its packet says the session left the design as it was", () => {
     ran("unchanged")
     expect(unchangedSessions.slice(0, 2)).toEqual(["write-design work", "write-design evaluation"])
     expect(unchangedBrief).toContain("- as it was: the working session of this step left design as it was when it started; it is judged as it stands.")
   })
 
-  it("REQ-FLOW-005 step 1, REQ-ALG-004: after the design's yes a working session is started on the code, and the ticket is not merged until a resolution under it accepts the code", () => {
+  it("REQ-FLOW-005-S1, REQ-ALG-004: after the design's yes a working session is started on the code, and the ticket is not merged until a resolution under it accepts the code", () => {
     ran("unchanged")
     expect(unchangedSessions.slice(2)).toEqual(["write-code work", "write-code evaluation", "write-code asked"])
     expect(unchangedRun.out, unchangedRun.out).toContain("waits for your answer on write-code")
@@ -466,7 +466,7 @@ describe("on a built product, under a ticket whose term is the design and then t
     expect(doneRun.out).toContain("The ticket's work changed no asset.")
   })
 
-  it("REQ-FLOW-005 step 3: an evaluation says no to the design and the next working session leaves it as it was: no second evaluation is made, the run ends as stopped and says so", () => {
+  it("REQ-FLOW-005-S3: an evaluation says no to the design and the next working session leaves it as it was: no second evaluation is made, the run ends as stopped and says so", () => {
     ran("refused")
     expect(refusedSessions).toEqual(["write-design work", "write-design evaluation", "write-design work"])
     expect(refusedRun.code, refusedRun.out).toBe(1)
@@ -477,13 +477,13 @@ describe("on a built product, under a ticket whose term is the design and then t
 })
 
 describe("on a built product, under a ticket of the requirements alone", () => {
-  it("REQ-FLOW-005 step 1: a requirement changed by hand while the requirements wait for the user's answer: the next run asks the user to accept them as they stand, and starts no session first", () => {
+  it("REQ-FLOW-005-S1: a requirement changed by hand while the requirements wait for the user's answer: the next run asks the user to accept them as they stand, and starts no session first", () => {
     ran("requirements")
     expect(byHandSessions).toEqual(["write-requirements asked"])
     expect(byHandRun.out).toContain("waits for your answer on write-requirements")
   })
 
-  it("REQ-FLOW-005 step 3: the user says no to the requirements and the next working session leaves them as they were: one working session, the run ends as stopped, naming the user's reason and no check", () => {
+  it("REQ-FLOW-005-S3: the user says no to the requirements and the next working session leaves them as they were: one working session, the run ends as stopped, naming the user's reason and no check", () => {
     ran("requirements")
     expect(userNoSessions).toEqual(["write-requirements work"])
     expect(userNoRun.code, userNoRun.out).toBe(1)
@@ -501,18 +501,18 @@ describe("on a built product, under a ticket of the requirements alone", () => {
 })
 
 describe("on a built product, under a ticket of the requirements alone whose working session leaves them as they were", () => {
-  it("REQ-FLOW-005 step 3, REQ-FLOW-006 step 1: the run's question on the requirements says the working session left them as they were", () => {
+  it("REQ-FLOW-005-S3, REQ-FLOW-006-S1: the run's question on the requirements says the working session left them as they were", () => {
     ran("asked as it was")
     expect(asWasRun.out, asWasRun.out).toContain("waits for your answer on write-requirements")
     expect(runQuestion(asWasRun.out)).toContain(AS_WAS)
   })
 
-  it("REQ-FLOW-006 step 1, REQ-ALG-012: show then gives the same question, with that sentence", () => {
+  it("REQ-FLOW-006-S1, REQ-ALG-012: show then gives the same question, with that sentence", () => {
     ran("asked as it was")
     expect(shownQuestion(asWasShown.out), asWasShown.out).toEqual(runQuestion(asWasRun.out))
   })
 
-  it("REQ-FLOW-006 step 1, REQ-ALG-012: after a requirement is changed by hand, the next run asks with no session first, and neither its question nor show's says the session left them as they were", () => {
+  it("REQ-FLOW-006-S1, REQ-ALG-012: after a requirement is changed by hand, the next run asks with no session first, and neither its question nor show's says the session left them as they were", () => {
     ran("asked as it was")
     expect(askedAgainSessions).toEqual(["write-requirements asked"])
     const question = runQuestion(askedAgainRun.out)
@@ -523,13 +523,13 @@ describe("on a built product, under a ticket of the requirements alone whose wor
 })
 
 describe("on a built product, on main with no ticket", () => {
-  it("REQ-FLOW-005 step 1: the intent is changed by hand and accepted: the run asks the user about the product definition as it stands before any session works on it", () => {
+  it("REQ-FLOW-005-S1: the intent is changed by hand and accepted: the run asks the user about the product definition as it stands before any session works on it", () => {
     ran("main")
     expect(productSessions).toEqual(["write-product asked"])
     expect(productRun.out).toContain("waits for your answer on write-product")
   })
 
-  it("REQ-FLOW-005 step 1, REQ-FLOW-008: the requirements, whose answer the changed intent no longer lets stand, are asked on as they stand; the design, the tests and the code, whose resolutions stand, are not judged again; no session is started, and the work is done", () => {
+  it("REQ-FLOW-005-S1, REQ-FLOW-008: the requirements, whose answer the changed intent no longer lets stand, are asked on as they stand; the design, the tests and the code, whose resolutions stand, are not judged again; no session is started, and the work is done", () => {
     ran("main")
     expect(restSessions).toEqual(["write-requirements asked"])
     expect(restRuns[0]?.out).toContain("waits for your answer on write-requirements")
@@ -541,7 +541,7 @@ describe("on a built product, on main with no ticket", () => {
 describe("on a built product, under a ticket from the requirements to the code whose requirements the user accepted, after the user changes the product definition on main and the ticket enters again at it", () => {
   const BEFORE = ["induct-ticket work", "induct-ticket asked", "write-product work", "write-product asked"]
 
-  it("REQ-FLOW-005 step 1: where the workspace's own graph declares a check of the requirements against the product definition, the check says no before any session works on them, so a working session is started on them, with no question on them first and no no of the user's", () => {
+  it("REQ-FLOW-005-S1: where the workspace's own graph declares a check of the requirements against the product definition, the check says no before any session works on them, so a working session is started on them, with no question on them first and no no of the user's", () => {
     ran("declared check")
     expect(sessionsIn(declared.log)).toEqual([...BEFORE, "write-requirements work", "write-requirements work"])
     expect(declared.atStart).toBe("no")
@@ -549,7 +549,7 @@ describe("on a built product, under a ticket from the requirements to the code w
     expect(declared.ticketText).not.toContain("resolved user no at requirements")
   })
 
-  it("REQ-ALG-007 acceptance 9: the first working brief for the requirements says the user accepted them, in this ticket on the commit its yes names, and names the identity the product definition had then, with a command that reads it", () => {
+  it("REQ-ALG-007-A9: the first working brief for the requirements says the user accepted them, in this ticket on the commit its yes names, and names the identity the product definition had then, with a command that reads it", () => {
     ran("declared check")
     expect(declared.yes).toMatch(/^[0-9a-f]{40}$/)
     const line = declared.brief.split("\n").find((l) => l.startsWith("- as it stands, requirements:")) ?? ""
@@ -557,20 +557,20 @@ describe("on a built product, under a ticket from the requirements to the code w
     expect(line).toContain(`product (as it was: \`git show ${declared.productId}\`)`)
   })
 
-  it("REQ-ALG-007 acceptance 9: that command, run in the workspace's folder, gives the product definition as the user accepted it, byte for byte", () => {
+  it("REQ-ALG-007-A9: that command, run in the workspace's folder, gives the product definition as the user accepted it, byte for byte", () => {
     ran("declared check")
     expect(declared.productWas).not.toContain(PROMISE)
     expect(declared.shown).toBe(declared.productWas)
   })
 
-  it("REQ-ALG-007 acceptance 9: where the sessions leave the requirements as they were, the run stops at them, and no session is started on the design, the tests or the code, which the ticket's term goes on to", () => {
+  it("REQ-ALG-007-A9: where the sessions leave the requirements as they were, the run stops at them, and no session is started on the design, the tests or the code, which the ticket's term goes on to", () => {
     ran("declared check")
     expect(declared.run.code, declared.run.out).toBe(1)
     expect(declared.run.out).toContain(COVERS)
     expect(sessionsIn(declared.log).some((s) => /^write-(design|tests|code|build) /.test(s))).toBe(false)
   })
 
-  it("REQ-FLOW-005 step 1: on the method's graph, which declares no check of the requirements, no gap is known at them: the user is asked on them as they stand, with no session first", () => {
+  it("REQ-FLOW-005-S1: on the method's graph, which declares no check of the requirements, no gap is known at them: the user is asked on them as they stand, with no session first", () => {
     ran("no declared check")
     expect(sessionsIn(plain.log)).toEqual([...BEFORE, "write-requirements asked"])
     expect(plain.run.out).toContain("waits for your answer on write-requirements")

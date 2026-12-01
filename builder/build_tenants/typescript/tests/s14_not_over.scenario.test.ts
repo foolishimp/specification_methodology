@@ -1,7 +1,7 @@
 /**
  * A session is not over where a process the framework knows to be of it is
  * still alive after it has tried to end it, or it finds one it cannot place
- * (REQ-FLOW-005; REQ-FLOW-003 step 1; REQ-FLOW-006). The agent is the script
+ * (REQ-FLOW-005; REQ-FLOW-003-S1; REQ-FLOW-006). The agent is the script
  * of `script_agent.ts`. Each case in a new folder:
  *
  * - its further process outlives every round of ending it;
@@ -126,7 +126,7 @@ describe("a session whose processes cannot all be ended is not over", () => {
     expect(answered.code, answered.out).toBe(2)
     expect(answered.out).toContain(sentence)
     expect(answered.out).not.toMatch(/the process \d+, started/)
-    // So is the next run, which reads the table before anything else and before any session: it ends nothing and starts nothing (REQ-FLOW-003 step 1).
+    // So is the next run, which reads the table before anything else and before any session: it ends nothing and starts nothing (REQ-FLOW-003-S1).
     const at = ws.log().length
     const second = await ws.run("")
     expect(second.code, second.out).toBe(2)
@@ -209,7 +209,7 @@ describe("a session whose processes cannot all be ended is not over", () => {
     expect(alive(further)).toBe(true)
     expect(tip(ws, ticket)).toBe(from)
     agent.present("unplaced")
-    // Nor can the next run: it ends nothing and starts nothing, and names the hold and the process (REQ-FLOW-003 step 1).
+    // Nor can the next run: it ends nothing and starts nothing, and names the hold and the process (REQ-FLOW-003-S1).
     const at = ws.log().length
     const second = await ws.run("")
     expect(second.code, second.out).toBe(2)

@@ -101,7 +101,7 @@ describe("show runs no check (QA-08)", () => {
     expect(Date.parse(at)).toBeLessThanOrEqual(Date.parse(runTo))
   })
 
-  it("BDR-03, REQ-ALG-012 acceptance 6: with the code deleted in the workspace's folder, show still gives that the ticket waits for the answer, as the ticket shows, with when it was asked", () => {
+  it("BDR-03, REQ-ALG-012-A6: with the code deleted in the workspace's folder, show still gives that the ticket waits for the answer, as the ticket shows, with when it was asked", () => {
     expect(deleted.code, deleted.out).toBe(0)
     expect(readAt(deleted), deleted.out).toBe(readAt(shown[0] ?? deleted))
   })

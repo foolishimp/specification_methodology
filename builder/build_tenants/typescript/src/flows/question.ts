@@ -114,7 +114,7 @@ export function questionFor(ws: Workspace, v: Vector, s: Snapshot, ticketText: s
     `${one ? "It is" : "They are"} to be what the graph says of ${one ? "it" : "them"}: ${results.join(" ")}`,
     `${one ? "It rests" : "They rest"} on ${rests.length === 0 ? "the ticket" : rests.map(seen).join(", ")}.`,
     ...(counted === undefined ? [] : countedWords(counted, (p) => p)),
-    // Where the working session of the step left the nodes as they were, the question says so (REQ-FLOW-005 step 3, D263).
+    // Where the working session of the step left the nodes as they were, the question says so (REQ-FLOW-005-S3, D263).
     ...(asWas === true ? [`The working session of this step left ${one ? "it" : "them"} as ${one ? "it was" : "they were"} when it started.`] : []),
     "Yes: the run goes on from here when you start it again.",
     `No: give your reason; ${listed(writes)} ${one ? "is" : "are"} written again, and the session is told where your reason is kept.`
@@ -193,13 +193,13 @@ export type AnswerGiven = Answered | Exclude<Opened, { readonly root: string }> 
 const answerOn = (ws: Workspace, ticket: string, says: "yes" | "no", reason: string | undefined, ruling: string | undefined): Flow<Answered, Fault> => {
   const folder = ws.root
   const notAsked: Answered = { refused: `Nothing is asked on the ticket ${ticket} as it now stands. Start a run, and you are asked again.` }
-  // Where the identities from a session's start are kept and no file differs on which no yes was given, the answer writes nothing and leaves them kept, whatever it says and whatever ruling it gives, so the next run commits the step's result: it says that the ruling is given, where a file differs and a yes was given on each, or that none is owed (REQ-FLOW-006 step 3, D260).
+  // Where the identities from a session's start are kept and no file differs on which no yes was given, the answer writes nothing and leaves them kept, whatever it says and whatever ruling it gives, so the next run commits the step's result: it says that the ruling is given, where a file differs and a yes was given on each, or that none is owed (REQ-FLOW-006-S3, D260).
   const noneAsked = (vector: string, given: boolean): Answered => ({
     refused: `${given
       ? `Your ruling on what changed on the ticket ${ticket} is given: you said yes to each file that differs.`
       : `No ruling on what changed is owed on the ticket ${ticket}: outside what the step on ${vector} writes, no file differs from what it was when the session started, in the folder or on ${ws.main}.`} Nothing is written. Start a run: it commits the step's result on the ticket's branch.`
   })
-  // Where a file differs from the identities kept from a session's start on which no yes was given, the answer is the user's ruling on what changed: for that session's step, a yes on each file that then differs, as it then is. Only its line is committed, onto the ticket as the branch holds it, and nothing it is given on (REQ-FLOW-006 step 3, D227).
+  // Where a file differs from the identities kept from a session's start on which no yes was given, the answer is the user's ruling on what changed: for that session's step, a yes on each file that then differs, as it then is. Only its line is committed, onto the ticket as the branch holds it, and nothing it is given on (REQ-FLOW-006-S3, D227).
   const ruled = (here: Here, path: string, kept: Started, changed: readonly Changed[], now: ReadonlyMap<string, string>): Flow<Answered, Fault> =>
     using(Files, (files) => using(Git, (git) =>
       decide(files.read(at(here.folder, path)), (written) =>
@@ -220,7 +220,7 @@ const answerOn = (ws: Workspace, ticket: string, says: "yes" | "no", reason: str
             )
           })))))
   // Where a run's start would put the commit's identities in place of a session's, which `standing` says alike for both, the answer is refused and writes nothing: a run asks the user on every file that differs from the commit that stands in (REQ-FLOW-006, D246, D255).
-  // Only where no identities from a session's start are kept is the answer for a delivery; where they are kept it never settles them (REQ-FLOW-006 step 3, D260). Where a file differs and the branch holds no ticket to write the ruling in, nothing is written, and a run asks again.
+  // Only where no identities from a session's start are kept is the answer for a delivery; where they are kept it never settles them (REQ-FLOW-006-S3, D260). Where a file differs and the branch holds no ticket to write the ruling in, nothing is written, and a run asks again.
   const inHold = (cut: boolean): Flow<Answered, Fault> => decide(hereOf(ws, ticket), (here) =>
     decide(standing(ws, here, ticket, cut), (s): Flow<Answered, Fault> =>
       "standIn" in s

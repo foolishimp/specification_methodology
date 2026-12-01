@@ -114,7 +114,7 @@ beforeAll(async () => {
       const from = c.ws.log().length
       const running = c.ws.start(["run", c.ws.root])
       await until(() => c.agent.waiting("write-specification.work"), 60)
-      // The tips once the session is at work (REQ-FLOW-005 step 2).
+      // The tips once the session is at work (REQ-FLOW-005-S2).
       const tipsBefore = tips(c)
       writeFileSync(c.ws.path("notes-of-the-user.md"), "what I noted while it worked\n")
       c.agent.open("write-specification.work")
@@ -256,7 +256,7 @@ describe("a working session writes a ticket into the backlog and a scratch file,
     expect(edited.tipsAgain).toBe(edited.tipsNo)
   })
 
-  it("the no commits its own line alone, and nothing it is given on (REQ-FLOW-006 step 3)", () => {
+  it("the no commits its own line alone, and nothing it is given on (REQ-FLOW-006-S3)", () => {
     const { c } = edited
     const [mainWaited, branchWaited] = edited.tipsWaited.split("\n")
     const [mainNo, branchNo] = edited.tipsNo.split("\n")
@@ -300,7 +300,7 @@ describe("a session writes lines of the framework's part, a yes of the user amon
     expect(run.filter((e) => e.event === "user asked").map((e) => e.vector)).toEqual(["write-specification"])
   })
 
-  it("after the user's no, with the ticket left as it is, the next run names the ticket again, commits nothing and waits for the ruling (REQ-FLOW-006 step 1)", () => {
+  it("after the user's no, with the ticket left as it is, the next run names the ticket again, commits nothing and waits for the ruling (REQ-FLOW-006-S1)", () => {
     const { waited, noOne, again, againFrom, c } = refused
     expect(waited.out).toContain(`.ai-workspace/tickets/active/${c.ticket}.md (changed)`)
     expect(noOne.code, noOne.out).toBe(0)
@@ -333,7 +333,7 @@ describe("a session writes lines of the framework's part, a yes of the user amon
   })
 })
 
-describe("the identities taken at a session's start are missing (REQ-ALG-008, REQ-FLOW-005 step 3)", () => {
+describe("the identities taken at a session's start are missing (REQ-ALG-008, REQ-FLOW-005-S3)", () => {
   it("the run says so in one sentence, puts every file that differs from the commit the session started from to the user, what the step writes among them, and waits for the ruling", () => {
     const { ran, c } = missing
     expect(ran.code, ran.out).toBe(0)

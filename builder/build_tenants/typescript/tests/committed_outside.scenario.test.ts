@@ -183,7 +183,7 @@ describe("REQ-PARAM-001: the files committed outside the folder while a session 
   })
 })
 
-describe("REQ-FLOW-008 step 2: the words that say the ticket is done name what the merge took in outside the folder", () => {
+describe("REQ-FLOW-008-S2: the words that say the ticket is done name what the merge took in outside the folder", () => {
   it("REQ-FLOW-008 acceptance: a ticket built to its end in which sessions committed files outside the folder: the words that say it is done name each of them as taken into the branch the ticket left", () => {
     const done = measured.runs[3] ?? { code: -1, out: "" }
     expect(done.code, done.out).toBe(0)
@@ -212,7 +212,7 @@ describe("REQ-FLOW-008 step 2: the words that say the ticket is done name what t
 })
 
 describe("REQ-ALG-007: the packet says what of a larger repository is the user's", () => {
-  it("REQ-ALG-007 acceptance 13: inside a larger repository, a working packet and an evaluating packet each hold the sentence on the larger repository; at the top of a repository, neither does", () => {
+  it("REQ-ALG-007-A13: inside a larger repository, a working packet and an evaluating packet each hold the sentence on the larger repository; at the top of a repository, neither does", () => {
     for (const at of ["write-build.work", "write-build.evaluation"]) {
       expect(none.c.agent.brief(at)?.split("\n"), at).toContain(LARGER)
       expect(atTop.c.agent.brief(at), at).toBeDefined()

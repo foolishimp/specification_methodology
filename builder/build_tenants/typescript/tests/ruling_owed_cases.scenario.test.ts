@@ -365,7 +365,7 @@ describe("REQ-FLOW-003, REQ-FLOW-001: while the ruling is awaited, the folder is
 })
 
 describe("REQ-FLOW-003, REQ-FLOW-004: once the ruling is settled, the run's ending says what the user can do next", () => {
-  it("REQ-FLOW-004, REQ-FLOW-003 step 1: a session moves its ticket's file to the done lane on main and the user says yes: the run commits the step's result on the ticket's branch, puts the folder on main, and says that main holds the file in the done lane though nothing of the work is merged, and that no run takes it there", () => {
+  it("REQ-FLOW-004, REQ-FLOW-003-S1: a session moves its ticket's file to the done lane on main and the user says yes: the run commits the step's result on the ticket's branch, puts the folder on main, and says that main holds the file in the done lane though nothing of the work is merged, and that no run takes it there", () => {
     const { c, asked, yes, ended } = doneYes
     expect(asked.out).toContain("waits for your ruling")
     expect(asked.out).toContain(`- ${doneFile(c)} (added on main)`)
@@ -392,7 +392,7 @@ describe("REQ-FLOW-003, REQ-FLOW-004: once the ruling is settled, the run's endi
     for (const f of BUILT) expect(c.ws.git(["ls-tree", "-r", "--name-only", "main"]).split("\n"), f).toContain(f)
   })
 
-  it("REQ-FLOW-003 step 1 and laws: where git will not put the folder on main, the branch the ticket left, because another working tree has it, the ending names that tree, says the folder stays on the ticket's branch and a run is refused while it is, and says how to free main and put the folder on it", () => {
+  it("REQ-FLOW-003-S1 and laws: where git will not put the folder on main, the branch the ticket left, because another working tree has it, the ending names that tree, says the folder stays on the ticket's branch and a run is refused while it is, and says how to free main and put the folder on it", () => {
     const { c, tree, asked, yes, ended } = gitRefused
     expect(asked.out).toContain("waits for your ruling")
     expect(yes.code, yes.out).toBe(0)
@@ -405,7 +405,7 @@ describe("REQ-FLOW-003, REQ-FLOW-004: once the ruling is settled, the run's endi
     expect(gitRefused.clean).toBe("")
   })
 
-  it("REQ-FLOW-003 step 1: while the folder stays there, a run is refused, as that ending says; once the user frees main and puts the folder on it, the next run is not refused for the folder's branch and does not take up the withdrawn ticket", () => {
+  it("REQ-FLOW-003-S1: while the folder stays there, a run is refused, as that ending says; once the user frees main and puts the folder on it, the next run is not refused for the folder's branch and does not take up the withdrawn ticket", () => {
     const { c, refused, mainAt, next } = gitRefused
     expect(refused.code, refused.out).toBe(2)
     expect(refused.out).toContain(`The folder is on the branch ${branch(c)}, which the framework made for the ticket ${c.ticket}, and no ticket is active`)
@@ -416,7 +416,7 @@ describe("REQ-FLOW-003, REQ-FLOW-004: once the ruling is settled, the run's endi
     expect(next.out).not.toContain(`The ticket ${c.ticket}`)
   })
 
-  it("REQ-FLOW-003 step 1 and laws, REQ-FLOW-001: inside a larger repository, where git will not put the folder on main, the branch the ticket left, over the user's uncommitted change to a file outside the folder, the ending names what git names, says the folder stays on the ticket's branch and a run is refused while it is, and says how to put the folder on main and what to do next; the user's change is left as it is", () => {
+  it("REQ-FLOW-003-S1 and laws, REQ-FLOW-001: inside a larger repository, where git will not put the folder on main, the branch the ticket left, over the user's uncommitted change to a file outside the folder, the ending names what git names, says the folder stays on the ticket's branch and a run is refused while it is, and says how to put the folder on main and what to do next; the user's change is left as it is", () => {
     const { c, asked, yes, ended } = changesHeld
     expect(asked.out).toContain("waits for your ruling")
     expect(yes.code, yes.out).toBe(0)
@@ -435,7 +435,7 @@ describe("REQ-FLOW-003, REQ-FLOW-004: once the ruling is settled, the run's endi
     expect(changesHeld.outsideAfter).toBe("the user's change, not committed\n")
   })
 
-  it("REQ-FLOW-003 step 1: once the user clears what git names and puts the folder on main, as that ending says, the next run is not refused for the folder's branch and does not take up the withdrawn ticket", () => {
+  it("REQ-FLOW-003-S1: once the user clears what git names and puts the folder on main, as that ending says, the next run is not refused for the folder's branch and does not take up the withdrawn ticket", () => {
     const { c, mainAt, next } = changesHeld
     expect(mainAt).toBe("main")
     expect(next.code, next.out).toBe(0)

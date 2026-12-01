@@ -61,7 +61,7 @@ describe("REQ-ALG-012: show reads the event log, the ticket and the workspace, a
     expect(withoutLog.out).toContain("not found")
     expect(withoutLog.out).toContain("a run finds what it waits on")
   })
-  it("REQ-ALG-012 acceptance 7: with the event log deleted, it gives what a ticket waiting for the user's answer is asked, from the ticket, with when it was asked", () => {
+  it("REQ-ALG-012-A7: with the event log deleted, it gives what a ticket waiting for the user's answer is asked, from the ticket, with when it was asked", () => {
     expect(asked.out).toContain("waits for your answer on write-build")
     expect(askedWithoutLog.out).toContain("waits for your answer on write-build, as the ticket shows (written at ")
     expect(askedWithoutLog.out).toContain("asked:")

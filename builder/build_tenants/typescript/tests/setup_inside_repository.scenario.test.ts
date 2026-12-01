@@ -186,7 +186,7 @@ describe("S13 A product inside a larger repository", () => {
     }
   })
 
-  it("REQ-FLOW-008 step 2, REQ-FLOW-003: the words that say the ticket is done name each file outside the folder the merge took into main, read from the two commits: the files the user committed on the ticket's branch between two runs, and not the one main held already", () => {
+  it("REQ-FLOW-008-S2, REQ-FLOW-003: the words that say the ticket is done name each file outside the folder the merge took into main, read from the two commits: the files the user committed on the ticket's branch between two runs, and not the one main held already", () => {
     expect(merged.out).toContain(`The work on the ticket ${ticket} is done`)
     const taken = merged.out.split("\n").find((l) => l.startsWith("The merge took these files outside the workspace's folder into main, the branch the ticket left: ")) ?? ""
     for (const path of ["lib/later.md", "specification/INTENT.md", "build_tenants/main/code/hello.sh"]) expect(taken, merged.out).toContain(`${path} (changed)`)
@@ -225,7 +225,7 @@ describe("S13 A product inside a larger repository", () => {
     }
   })
 
-  it("REQ-ALG-012 acceptance 8: a file changed outside the folder is named for no ticket and adds to no count of lines", () => {
+  it("REQ-ALG-012-A8: a file changed outside the folder is named for no ticket and adds to no count of lines", () => {
     expect(shown.code, shown.out).toBe(0)
     const code = readFileSync(join(S1_FIXTURES, "write-build", "work", "files", "build_tenants", "main", "code", "hello.sh"), "utf8").split("\n").filter((l) => l !== "").length
     expect(shown.out).toMatch(new RegExp(`code \\(${code} lines\\)`))
@@ -243,7 +243,7 @@ describe("S13 A product inside a larger repository", () => {
     expect(existsSync(ws.path(".stdo-builder", "local", "commit.index"))).toBe(true)
   })
 
-  it("REQ-ALG-010 acceptance 3, REQ-ALG-001 acceptance 2: with no ticket waiting, files changed and committed outside the folder, at the assets' places from the repository's top among them, change no asset's identity: done says yes on main and they give no ticket", () => {
+  it("REQ-ALG-010-A3, REQ-ALG-001-A2: with no ticket waiting, files changed and committed outside the folder, at the assets' places from the repository's top among them, change no asset's identity: done says yes on main and they give no ticket", () => {
     expect(last.code, last.out).toBe(2)
     expect(last.out).toContain("there is nothing to build")
     expect(ws.board().backlog).toEqual([])
@@ -306,7 +306,7 @@ describe("S13, files committed outside the folder on the active ticket's branch"
     mergedHere = await inner.run(S1_FIXTURES)
   }, 300_000)
 
-  it("REQ-ALG-012 acceptance 8: while the ticket is active, files changed outside the folder on its branch are named for no ticket and add to no count of lines", () => {
+  it("REQ-ALG-012-A8: while the ticket is active, files changed outside the folder on its branch are named for no ticket and add to no count of lines", () => {
     expect(shownActive.code, shownActive.out).toBe(0)
     expect(shownActive.out).toContain(t)
     expect(shownActive.out).toMatch(new RegExp(`code \\(${codeLines()} lines\\)`))
@@ -326,7 +326,7 @@ describe("S13, files committed outside the folder on the active ticket's branch"
     expect(atTop(["ls-tree", "-r", "--name-only", "main", "--", "other"]).trim()).toBe("other/branch-only.md")
     expect(existsSync(join(at, "other", "branch-only.md"))).toBe(true)
     expect(onMain(inner)).toEqual(expect.arrayContaining(S1_ASSETS))
-    // The words that say the ticket is done name what the merge took in outside the folder, read from main before it and the merge's commit: the file only the branch had, and not the one the user resolved to main's (REQ-FLOW-008 step 2).
+    // The words that say the ticket is done name what the merge took in outside the folder, read from main before it and the merge's commit: the file only the branch had, and not the one the user resolved to main's (REQ-FLOW-008-S2).
     const taken = mergedHere.out.split("\n").find((l) => l.startsWith("The merge took these files outside the workspace's folder into main")) ?? ""
     expect(taken, mergedHere.out).toContain("other/branch-only.md (added)")
     expect(taken).not.toContain("hello.sh")

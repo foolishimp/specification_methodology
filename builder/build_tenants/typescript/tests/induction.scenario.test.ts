@@ -82,7 +82,7 @@ describe("REQ-METHOD-006 S1, inducted with the specification and then the build:
     log = ws.log()
   }, 180_000)
 
-  it("acceptance 1: four sessions are started, the induction, the specification, the build and its evaluation", () => {
+  it("REQ-METHOD-006-A1: four sessions are started, the induction, the specification, the build and its evaluation", () => {
     expect(said.map((s) => s.code), said.map((s) => s.out).join("\n---\n")).toEqual([0, 0, 0, 0, 0, 0, 0, 0, 0])
     expect(sessionsIn(log)).toEqual(["induct-ticket work", "write-specification work", "write-build work", "write-build evaluation"])
     expect(log.filter((e) => e.event === "user asked").map((e) => e.vector)).toEqual(["induct-ticket", "write-specification", "write-build"])
@@ -99,7 +99,7 @@ describe("REQ-METHOD-006 S1, inducted with the specification and then the build:
     expect(strays(`${text}${planted}\n`, inForceAt(ws.root))).toHaveLength(1)
   })
 
-  it("acceptance 1: every check of the design, the tests and the code passes, and a run started after the merge is refused, with nothing to build", () => {
+  it("REQ-METHOD-006-A1: every check of the design, the tests and the code passes, and a run started after the merge is refused, with nothing to build", () => {
     // The graph as the run saw it: with the design's reference check where the manager has one (D272).
     const graph = seenGraph(ws)
     const build = graph.graph.vectors.find((v) => v.name === "write-build")
@@ -121,7 +121,7 @@ describe("REQ-METHOD-006 S1, inducted with the specification and then the build:
     }
   })
 
-  it("acceptance 10: both packets of the build name the design, the tests and the code and every check of them; the working one lets its session write all three", () => {
+  it("REQ-METHOD-006-A10: both packets of the build name the design, the tests and the code and every check of them; the working one lets its session write all three", () => {
     const places = new Map([...placesIn(ws)].map(([name, paths]) => [name, paths.join(", ")]))
     const graph = seenGraph(ws)
     const build = graph.graph.vectors.find((v) => v.name === "write-build")
@@ -136,7 +136,7 @@ describe("REQ-METHOD-006 S1, inducted with the specification and then the build:
     }
     expect(lineOf(work, "- frame: ")).toBe(adopted("write-build"))
     expect(lineOf(work, "- write: ")).toBe(`- write: ${places.get("design") ?? ""}, ${places.get("tests") ?? ""}, ${places.get("code") ?? ""} and .gitignore. Work in this folder only.${NO_ENVELOPE}`)
-    // Anything else that differs when the session is over is named to the user (REQ-ALG-007 acceptance 12).
+    // Anything else that differs when the session is over is named to the user (REQ-ALG-007-A12).
     expect(lineOf(work, "- what changed: ")).toContain("is named to the user, who rules on it before anything of the step is judged or committed")
     expect(lineOf(work, "- what changed: ")).not.toContain(places.get("code") ?? "")
     expect(lineOf(judge, "- frame: ")).toBe(adopted("judge-build"))
@@ -144,12 +144,12 @@ describe("REQ-METHOD-006 S1, inducted with the specification and then the build:
     expect(lineOf(judge, "- findings: ")).toBe("- findings: write why at build_tenants/main/evaluations/build/findings.md.")
   })
 
-  it("acceptance 10: the evaluating packet names, among the results, the ground on the tests", () => {
+  it("REQ-METHOD-006-A10: the evaluating packet names, among the results, the ground on the tests", () => {
     const ground = briefOf("write-build.evaluation.md").filter((l) => l.startsWith("- result: ") && l.includes("not bent to fit the code"))
     expect(ground).toHaveLength(1)
   })
 
-  it("the specification's packet names the intent, the product definition and the requirements, lets its session write the three, and adopts its frame on the verified release as the build's does (REQ-ALG-007 acceptance 26, D267)", () => {
+  it("the specification's packet names the intent, the product definition and the requirements, lets its session write the three, and adopts its frame on the verified release as the build's does (REQ-ALG-007-A26, D267)", () => {
     const places = new Map([...placesIn(ws)].map(([name, paths]) => [name, paths.join(", ")]))
     const spec = briefOf("write-specification.work.md")
     expect(lineOf(spec, "- frame: ")).toBe(adopted("write-specification"))
@@ -159,7 +159,7 @@ describe("REQ-METHOD-006 S1, inducted with the specification and then the build:
   })
 })
 
-describe("REQ-METHOD-006 acceptance 2: a term of the six single-asset functions takes them one by one", () => {
+describe("REQ-METHOD-006-A2: a term of the six single-asset functions takes them one by one", () => {
   let ws: Workspace
   let said: Said[] = []
   let log: LogEntry[] = []
@@ -186,7 +186,7 @@ describe("REQ-METHOD-006 acceptance 2: a term of the six single-asset functions 
   })
 })
 
-describe("REQ-METHOD-006 acceptance 3: a term that ends at the specification starts no session after it, and the next run builds what is missing", () => {
+describe("REQ-METHOD-006-A3: a term that ends at the specification starts no session after it, and the next run builds what is missing", () => {
   let ws: Workspace
   let said: Said[] = []
   let log: LogEntry[] = []
@@ -288,7 +288,7 @@ describe("CALCULUS L3, D188: where the build writes no code, the code's checks a
   })
 })
 
-describe("REQ-METHOD-006 acceptance 4: a no from the one evaluation reopens the build with the findings named", () => {
+describe("REQ-METHOD-006-A4: a no from the one evaluation reopens the build with the findings named", () => {
   let ws: Workspace
   let ticket = ""
   let ran: Said
@@ -313,7 +313,7 @@ describe("REQ-METHOD-006 acceptance 4: a no from the one evaluation reopens the 
     expect(brief.filter((l) => l.startsWith("- as it stands, ")).some((l) => l.includes("the evaluation said no to it (in the ticket ") && l.includes(", with its findings at build_tenants/main/evaluations/build/findings.md"))).toBe(true)
   })
 
-  it("the working session after the no leaves the build as it was: the no still holds, no second evaluation is made, and the run stops on the build, naming the findings (REQ-FLOW-005 step 3)", () => {
+  it("the working session after the no leaves the build as it was: the no still holds, no second evaluation is made, and the run stops on the build, naming the findings (REQ-FLOW-005-S3)", () => {
     expect(ran.code, ran.out).toBe(1)
     expect(ran.out).toContain("at write-build: the working session left what was refused as it was.")
     expect(ran.out).toContain("The evaluation's no still holds: its findings are at build_tenants/main/evaluations/build/findings.md.")
@@ -321,7 +321,7 @@ describe("REQ-METHOD-006 acceptance 4: a no from the one evaluation reopens the 
   })
 })
 
-describe("REQ-METHOD-006 acceptance 5, D161: a term of the design and the code, entering at the design, starts no session on the specification or the tests", () => {
+describe("REQ-METHOD-006-A5, D161: a term of the design and the code, entering at the design, starts no session on the specification or the tests", () => {
   let ws: Workspace
   let second = ""
   let log: LogEntry[] = []
@@ -346,7 +346,7 @@ describe("REQ-METHOD-006 acceptance 5, D161: a term of the design and the code, 
     log = ws.log().slice(from)
   }, 180_000)
 
-  it("the ticket is built by the induction, the design and the code, whose first step starts its working session (REQ-FLOW-005 step 1); the tests stand as they are, and the user is asked twice", () => {
+  it("the ticket is built by the induction, the design and the code, whose first step starts its working session (REQ-FLOW-005-S1); the tests stand as they are, and the user is asked twice", () => {
     expect(said.at(-2)?.out).toContain(`The work on the ticket ${second} is done`)
     expect(sessionsIn(log)).toEqual(["induct-ticket work", "write-design work", "write-design evaluation", "write-code work", "write-code evaluation"])
     expect(log.filter((e) => e.event === "user asked").map((e) => e.vector)).toEqual(["induct-ticket", "write-code"])
@@ -360,7 +360,7 @@ describe("REQ-METHOD-006 acceptance 5, D161: a term of the design and the code, 
   })
 })
 
-describe("REQ-METHOD-006 acceptance 6: a ticket whose term the user edits is inducted again", () => {
+describe("REQ-METHOD-006-A6: a ticket whose term the user edits is inducted again", () => {
   let ws: Workspace
   let said: Said[] = []
   let log: LogEntry[] = []
@@ -407,7 +407,7 @@ async function toInductionEntry(ws: Workspace): Promise<{ readonly said: Said[];
   return { said, ticket }
 }
 
-describe("REQ-METHOD-006 acceptance 11: a nested induction chooses the requirements and the build when the run reaches it, and the ticket is built to the merge", () => {
+describe("REQ-METHOD-006-A11: a nested induction chooses the requirements and the build when the run reaches it, and the ticket is built to the merge", () => {
   let ws: Workspace
   let ticket = ""
   let said: Said[] = []
@@ -467,7 +467,7 @@ describe("REQ-METHOD-006 acceptance 11: a nested induction chooses the requireme
 /** What a stretch session that changes a line other than the term is found to have done (R1). */
 const OTHER_LINE = "a line of the ticket other than its term is not as the user confirmed it, and the session writes only the term in the entry's place; the ticket the user confirmed is held by the commit "
 
-describe("REQ-METHOD-006 acceptance 12: a term in the induction entry's place is refused where it does not compose on the stretch, changes the rest of the term, or inducts the same or a larger stretch; and so is a session that changes another line of the ticket", () => {
+describe("REQ-METHOD-006-A12: a term in the induction entry's place is refused where it does not compose on the stretch, changes the rest of the term, or inducts the same or a larger stretch; and so is a session that changes another line of the ticket", () => {
   const cases: readonly (readonly [string, Term, string, string?])[] = [
     ["does not compose on the stretch", sequence([...TO_PRODUCT, reference("write-requirements"), reference("write-design"), reference("write-code")]), "write-code rests on tests, which is neither accepted nor written before it"],
     ["changes the rest of the term", sequence([reference("write-specification"), reference("write-build")]), "the term is not the one the user confirmed with the induction entry over requirements to code alone replaced; the ticket the user confirmed is held by the commit "],
@@ -506,7 +506,7 @@ describe("REQ-METHOD-006 acceptance 12: a term in the induction entry's place is
   }
 })
 
-describe("REQ-METHOD-006 acceptance 14, R1: while the run waits at an induction entry, the user edits the ticket's term: the edit is the user's, and binds no stretch", () => {
+describe("REQ-METHOD-006-A14, R1: while the run waits at an induction entry, the user edits the ticket's term: the edit is the user's, and binds no stretch", () => {
   const edited = async (term: Term, goOn: boolean): Promise<{ readonly said: Said[]; readonly log: readonly LogEntry[]; readonly text: string }> => {
     const ws = new Workspace(program())
     const { ticket } = await toInductionEntry(ws)
@@ -614,7 +614,7 @@ describe("REQ-FLOW-004, D165: the stretch is bound before its session starts and
       running.kill()
       await running.ended
     } else await ws.run(NESTED_FIXTURES(CHOSEN))
-    // After the kill, the run commits what the session wrote, says it cannot tell what changed among the branches while the session worked, and asks on the term (REQ-FLOW-003 step 1, D228).
+    // After the kill, the run commits what the session wrote, says it cannot tell what changed among the branches while the session worked, and asks on the term (REQ-FLOW-003-S1, D228).
     const ruling = kill ? await ws.run(NESTED_FIXTURES(CHOSEN, TRIAGE)) : undefined
     // The folder is then clean: the user puts it on main, adds the sentence and commits it there, and puts it back on the ticket's branch (D239).
     ws.onMain(() => {

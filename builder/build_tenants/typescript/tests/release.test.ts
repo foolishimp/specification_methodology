@@ -46,7 +46,7 @@ const GUIDE = "GETTING_STARTED.md"
  * the sessions and the costs of the two tickets and of the change by hand.
  * That run rebuilt the product definition and the requirements after the
  * change by hand; the guide says so of that run, and says without a figure
- * that this release asks on them as they stand (REQ-FLOW-005 step 1).
+ * that this release asks on them as they stand (REQ-FLOW-005-S1).
  * Wherever the guide names a version of the product, it names the release it
  * ships in.
  */

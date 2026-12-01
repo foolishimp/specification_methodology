@@ -30,7 +30,7 @@
  * At each node a vector of the ticket's confirmed term writes, a record stands
  * on the ticket without its term too (`termWrites`). What a step does first is
  * one rule, `gapAt`, over the term, the resolutions the ticket holds, the
- * content as it is and main's content (REQ-FLOW-005 step 1, D263).
+ * content as it is and main's content (REQ-FLOW-005-S1, D263).
  *
  * @uses C2 C3 C5 C6 C7 C14
  * @is REQ-ALG-004 REQ-METHOD-006 REQ-FLOW-004 REQ-FLOW-005 REQ-METHOD-003
@@ -522,7 +522,7 @@ export function passes(graph: WellFormed, vector: Vector, snapshot: Snapshot): P
  * confirmation of the induction stands with a yes, each vector the ticket's
  * term names, with every vector of the inner workflows of each; none for the
  * simplest ticket, on main, or where the confirmation does not stand
- * (REQ-ALG-004, REQ-FLOW-005 step 1, D263).
+ * (REQ-ALG-004, REQ-FLOW-005-S1, D263).
  */
 export function confirmedTerm(graph: WellFormed, snapshot: Snapshot): ReadonlySet<string> {
   const ticket = snapshot.ticket
@@ -541,8 +541,8 @@ export function termWrites(graph: WellFormed, snapshot: Snapshot): ReadonlySet<s
 }
 
 /**
- * Nothing has been delivered by the vector under the ticket (REQ-FLOW-005
- * step 1, D263): it is of the ticket's confirmed term, and each node it writes
+ * Nothing has been delivered by the vector under the ticket (REQ-FLOW-005-S1,
+ * D263): it is of the ticket's confirmed term, and each node it writes
  * is as main holds it where the ticket's branch and main last met (`base`),
  * and the ticket holds no resolution at it given on the node's content as it
  * is. Only a step's first reading holds `base`, so every later reading of the
@@ -559,7 +559,7 @@ export function undelivered(graph: WellFormed, v: Vector, snapshot: Snapshot): b
   })
 }
 
-/** Why a gap is known at a vector, which starts its step with a working session (REQ-FLOW-005 step 1, D263). */
+/** Why a gap is known at a vector, which starts its step with a working session (REQ-FLOW-005-S1, D263). */
 export type Gap =
   | { readonly gap: "not there" }
   | { readonly gap: "check" }
@@ -570,7 +570,7 @@ export type Gap =
   | { readonly gap: "induction refused" }
 
 /**
- * The one rule of what a step does first (REQ-FLOW-005 step 1, D263): the
+ * The one rule of what a step does first (REQ-FLOW-005-S1, D263): the
  * gap known at the vector, or none, where the step starts with judgement. It
  * reads the term, the resolutions the ticket holds, the content as it is and
  * main's content, and no line of the checklist. The first vector for a

@@ -110,7 +110,7 @@ export interface Ran {
   readonly printed: readonly string[]
   /** What changed among the branches, tags and stash, and outside the workspace's folder, while a session worked, or that the run cannot tell, in its words (D228). */
   readonly noted?: readonly string[]
-  /** What the run committed as the user's change by hand, which its first words name (REQ-FLOW-003 step 1, D259). */
+  /** What the run committed as the user's change by hand, which its first words name (REQ-FLOW-003-S1, D259). */
   readonly byHand?: ByHand
 }
 
@@ -138,7 +138,7 @@ const withSaid = (said: readonly string[], f: Flow<Built, Fault>): Flow<Built, F
  * first: the branch, how many files the commit holds and each by its path in
  * the workspace's folder, as added, changed or removed, at most as many as a
  * run names, with how many there are; and where it completes a merge in
- * progress, that it does (REQ-FLOW-003 step 1, REQ-PARAM-001, D259).
+ * progress, that it does (REQ-FLOW-003-S1, REQ-PARAM-001, D259).
  */
 export const byHandWords = (h: ByHand): string => {
   const n = h.files.length
@@ -152,7 +152,7 @@ export const byHandWords = (h: ByHand): string => {
  * kept with how the run ends, and with the fault where one ends it. From the
  * commit on, its words are what the run says first wherever it goes no
  * further, cut off by a signal or with its session not over, and until it
- * ends (REQ-FLOW-003 step 1, REQ-FLOW-007, D259).
+ * ends (REQ-FLOW-003-S1, REQ-FLOW-007, D259).
  */
 const withByHand = (root: string, run: string, h: ByHand | undefined, f: Flow<Built, Fault>): Flow<Built, Fault> =>
   h === undefined
@@ -323,7 +323,7 @@ const runOpened = (root: string, on: string | undefined, within: string, named: 
       const heldNow = (board: Board): Flow<readonly string[]> =>
         decide(holdsNow(board), (files) => end(board.active.filter((t) => files.some((f) => f.file === holdOf(notes, t.name))).map((t) => t.name)))
       const seen = (t: string): string => holdOf(notes, t)
-      // Before anything else on an active ticket no live run holds: where a run cut off on it left its hold, or a process the framework knows to be of a session on it is alive, every process it knows to be of that session is ended, and the log holds how many; where one is still alive after that, or, where a run was cut off, a process it cannot place started after that run did, nothing is started; where it cannot read the process table, it ends nothing and starts nothing. Each refuses the run, naming what it found (REQ-FLOW-003 step 1, REQ-FLOW-005, D215, D223).
+      // Before anything else on an active ticket no live run holds: where a run cut off on it left its hold, or a process the framework knows to be of a session on it is alive, every process it knows to be of that session is ended, and the log holds how many; where one is still alive after that, or, where a run was cut off, a process it cannot place started after that run did, nothing is started; where it cannot read the process table, it ends nothing and starts nothing. Each refuses the run, naming what it found (REQ-FLOW-003-S1, REQ-FLOW-005, D215, D223).
       type Found = { readonly cannot: string; readonly table?: boolean } | { readonly alive: string } | undefined
       const leftOver: Flow<Ending | undefined, Fault> = decide(boardOf(root), (board) =>
         decide(each(board.active.map((t) => t.name), (t): Flow<Found, Fault> =>
@@ -349,7 +349,7 @@ const runOpened = (root: string, on: string | undefined, within: string, named: 
           const alive = all.flatMap((f) => (f !== undefined && "alive" in f ? [f.alive] : []))
           return end(cannot.length > 0 ? { ending: "refused", why: "cannot tell", fault: [...cannot, ...alive].join("; ") } satisfies Ending : alive.length > 0 ? { ending: "refused", why: "alive", fault: alive.join("; ") } satisfies Ending : undefined)
         }))
-      // Where a run was cut off while its session worked, the next run cannot tell what changed among the branches, tags and stash, nor outside the workspace's folder: the note was held by that run alone (REQ-FLOW-003 step 1, D228). The tickets a run was cut off on are kept for the comparison.
+      // Where a run was cut off while its session worked, the next run cannot tell what changed among the branches, tags and stash, nor outside the workspace's folder: the note was held by that run alone (REQ-FLOW-003-S1, D228). The tickets a run was cut off on are kept for the comparison.
       type Cut = { readonly said: readonly string[]; readonly cut: readonly string[] }
       const cutOff: Flow<Cut, Fault> = decide(boardOf(root), (board) =>
         decide(each(board.active.map((t) => t.name), (t) =>
@@ -366,10 +366,10 @@ const runOpened = (root: string, on: string | undefined, within: string, named: 
               note(root, { event: "run cut off", run, ticket: t, why: "this run found the hold the cut-off run left; a session it started that neither returned nor failed was cut off with it" }),
               decide(held(hold, holdOf(notes, t), end(undefined)), () => end(undefined))
             ))), () => end(undefined)))
-      // The table of processes is read once before anything else on a ticket and before any session is started; where it cannot be read, the run starts nothing and is refused, in the one sentence of D249 (REQ-FLOW-003 step 1).
+      // The table of processes is read once before anything else on a ticket and before any session is started; where it cannot be read, the run starts nothing and is refused, in the one sentence of D249 (REQ-FLOW-003-S1).
       const tableRead: Flow<Ending | undefined, Fault> = decide(hold.table(), (t) => end(t === undefined ? undefined : { ending: "refused", why: "ps", fault: t.cannot } satisfies Ending))
       return decide(decide(tableRead, (t): Flow<Ending | undefined, Fault> => t !== undefined ? end(t) : leftOver), (cannot): Flow<Built, Fault> => cannot !== undefined ? end(built(cannot)) : decide(cutOff, (cut): Flow<Built, Fault> => decide(sequence(cutOffNoted, placedOf(root, on, within)), (placed): Flow<Built, Fault> =>
-        // Then, before anything is committed, the branch the folder is on is looked at, and taken up where the run can (REQ-FLOW-003 step 1, D239). The ticket whose ruling is owed is the active one, wherever main holds its file (D258).
+        // Then, before anything is committed, the branch the folder is on is looked at, and taken up where the run can (REQ-FLOW-003-S1, D239). The ticket whose ruling is owed is the active one, wherever main holds its file (D258).
         decide(takeUp(root, placed, run), (up): Flow<Built, Fault> => {
           if ("refused" in up) return withSaid(cut.said, end(built({ ending: "refused", why: "branch", fault: up.refused })))
           const ws: Workspace = { ...found, main: up.main, on: up.on }
@@ -378,7 +378,7 @@ const runOpened = (root: string, on: string | undefined, within: string, named: 
             t0.refused !== undefined ? fault(t0.refused) : t0.ending !== undefined ? end(built(t0.ending)) : decide(a?.owed === true ? recordOf(ws, a.name) : end(undefined), (r): Flow<Built, Fault> => {
             // Still owed where another run holds the ticket, so nothing was compared or committed.
             const owed = a !== undefined && r !== undefined && ("kept" in r || "unreadable" in r) ? a.name : undefined
-            // Once the ruling on a ticket whose file has left main's active lane is settled, and the step's result committed on its branch, nothing of main is taken in and nothing is judged on it: the folder is put on main, and the run is refused before any step (REQ-FLOW-003 step 1, REQ-FLOW-004, REQ-FLOW-008 step 1, D258).
+            // Once the ruling on a ticket whose file has left main's active lane is settled, and the step's result committed on its branch, nothing of main is taken in and nothing is judged on it: the folder is put on main, and the run is refused before any step (REQ-FLOW-003-S1, REQ-FLOW-004, REQ-FLOW-008-S1, D258).
             if (a !== undefined && a.off !== undefined && owed === undefined) return decide(leave(root, a), (words) => end(built({ ending: "refused", why: "left", fault: words })))
             return decide(boardAt(root, ws.main), (board) =>
               // The hold of the ticket whose ruling is owed is read too, wherever main holds its file.
@@ -409,7 +409,7 @@ const runOpened = (root: string, on: string | undefined, within: string, named: 
 /**
  * In the one folder, what a session left told from what the user left, by the
  * identities kept from the session's start and what its step writes, and by
- * nothing else (REQ-FLOW-003 step 1, REQ-ALG-008, D227, D241). Where those
+ * nothing else (REQ-FLOW-003-S1, REQ-ALG-008, D227, D241). Where those
  * identities cannot be read, name a step the graph does not hold or name what
  * git no longer holds, or where a run was cut off on the ticket while its
  * session worked and they are missing, the tree of the commit the session

@@ -85,7 +85,7 @@ export interface BranchTicket {
   readonly ruled?: true
 }
 
-/** The last resolution under the branch's ticket at a node, where it is a no: of an evaluation or of the user, with what it was given on (REQ-FLOW-005 step 1, D263). */
+/** The last resolution under the branch's ticket at a node, where it is a no: of an evaluation or of the user, with what it was given on (REQ-FLOW-005-S1, D263). */
 export interface Refused extends Given {
   readonly by: "evaluation" | "user"
   /** For an evaluation's no, where its findings are. */
@@ -108,11 +108,11 @@ export interface Snapshot {
    * and, by node, each commit on the branch since then that holds the user's change by hand there (D244).
    */
   readonly main?: { readonly commit: string; readonly holds: readonly string[]; readonly byHand?: ReadonlyMap<string, readonly string[]> }
-  /** By node, the last resolution under the branch's ticket at it, where that is a no (REQ-FLOW-005 step 1, D263). */
+  /** By node, the last resolution under the branch's ticket at it, where that is a no (REQ-FLOW-005-S1, D263). */
   readonly refused?: ReadonlyMap<string, Refused>
   /**
    * On a step's first reading, for a vector of the ticket's confirmed term: the identity of each node as main holds it where the ticket's
-   * branch and main last met, by its name; a node main holds none of there has none (REQ-FLOW-005 step 1, D263).
+   * branch and main last met, by its name; a node main holds none of there has none (REQ-FLOW-005-S1, D263).
    */
   readonly base?: ReadonlyMap<string, string>
 }
@@ -266,7 +266,7 @@ export function bindingOf(lines: readonly TicketLine[]): { readonly bound: Extra
 /**
  * The vector whose work the checklist shows delivered for the user's decision
  * with no answer of the user after it, with the commit that delivery names
- * (REQ-FLOW-006 step 3). `names` gives the names a vector's answer is kept
+ * (REQ-FLOW-006-S3). `names` gives the names a vector's answer is kept
  * under.
  */
 export function awaiting(lines: readonly TicketLine[], names: (vector: string) => readonly string[]): Extract<TicketLine, { line: "delivered" }> | undefined {

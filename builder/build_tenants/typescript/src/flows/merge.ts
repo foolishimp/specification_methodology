@@ -147,7 +147,7 @@ export type Merged = { readonly merged: string; readonly into: string; readonly 
  * named. Inside a larger repository, the files outside the folder the merge
  * took in are read from the commit main was on before the merge and the
  * merge's commit, by their names alone, and not from what was noted after
- * each session (REQ-FLOW-008 step 2, D256).
+ * each session (REQ-FLOW-008-S2, D256).
  */
 export const mergeIntoMain = (ws: Workspace, ticket: string, run: string): Flow<Merged, Fault> =>
   using(Git, (git) =>

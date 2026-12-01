@@ -46,25 +46,25 @@ needs.
 
 Acceptance:
 
-- For the first build: scenario S1 ends as it should driven from the command
+- REQ-INTERFACE-001-A1: For the first build: scenario S1 ends as it should driven from the command
   line, and the command-line program's code holds nothing but the passing of
   commands to the library.
-- Each command, given in each way the product then offers on the same
+- REQ-INTERFACE-001-A2: Each command, given in each way the product then offers on the same
   workspace, gives the same result.
-- Adding the second and the third way changes no line of the library.
-- The code of the first three holds no check, no decision and no step of a run.
-- A small application that holds the library and nothing else of the product
+- REQ-INTERFACE-001-A3: Adding the second and the third way changes no line of the library.
+- REQ-INTERFACE-001-A4: The code of the first three holds no check, no decision and no step of a run.
+- REQ-INTERFACE-001-A5: A small application that holds the library and nothing else of the product
   sets a product up and starts a run.
-- A session the framework started gives each command on the workspace it
+- REQ-INTERFACE-001-A6: A session the framework started gives each command on the workspace it
   works for and on a folder inside it: each is refused, says why and changes
   nothing.
-- The product's own tests, which start the product on workspaces of their
+- REQ-INTERFACE-001-A7: The product's own tests, which start the product on workspaces of their
   own, pass when they are run from inside a session that builds this product.
-- A script named `git`, first on the PATH, answers `--version` with a version
+- REQ-INTERFACE-001-A8: A script named `git`, first on the PATH, answers `--version` with a version
   older than REQ-PARAM-001 gives and passes every other command on to git:
   each command that works in a workspace is refused, names in one sentence
   the version found and the version needed, and changes nothing.
-- A command that is not known, an answer that is neither yes nor no and a
+- REQ-INTERFACE-001-A9: A command that is not known, an answer that is neither yes nor no and a
   ticket with no words each print the usage and end with the code the
   instructions give for a command not given what it needs.
 
@@ -85,7 +85,7 @@ treats the two alike.
 
 Acceptance:
 
-- Scenario S1 ends as it should on a workspace on a mounted file system.
+- REQ-INTERFACE-002-A1: Scenario S1 ends as it should on a workspace on a mounted file system.
 
 From: product definition, "Its workspace is named by a URI"; intent, guard
 rails 2 and 5.
@@ -112,7 +112,7 @@ user has staged elsewhere in the repository then is in it (REQ-FLOW-008), and
 that the user commits that merge first, or unstages what is not to go with
 it. They
 say what a run commits as the user's own change, and, in the same place,
-that the run's first words name those files (REQ-FLOW-003, step 1), that
+that the run's first words name those files (REQ-FLOW-003-S1), that
 the framework's commits run no hook of the repository and are not signed,
 and that the first run over a folder that was under no git commits every
 file there that git does not ignore, so a file that is not to be committed
@@ -121,7 +121,7 @@ session worked, outside what its step writes, is named to the user, and the
 run waits for the user's ruling before it judges or commits anything of the
 step; what a yes and a no then mean (REQ-FLOW-006); and when a run stops.
 Where they say how an answer is given to that ruling, they say that an
-answer given again before the run writes nothing (REQ-FLOW-006, step 3).
+answer given again before the run writes nothing (REQ-FLOW-006-S3).
 Where they say what changed while a session worked, and what a run notes
 among the branches, they say that each file of the folder that main, the
 branch the ticket left, gained while a session's identities were kept is put
@@ -211,22 +211,22 @@ to the instructions instead of restating them.
 
 Acceptance:
 
-- A person who has only the instructions installs the product and completes
+- REQ-INTERFACE-003-A1: A person who has only the instructions installs the product and completes
   scenario S1.
-- The installation page and the instructions each name the getting-started
+- REQ-INTERFACE-003-A2: The installation page and the instructions each name the getting-started
   guide.
-- The guide names the date of the run it is written from, and each figure it
+- REQ-INTERFACE-003-A3: The guide names the date of the run it is written from, and each figure it
   states is one that run gave, as the user records it in ticket
   261123-054924-2092. Wherever it names a version of the product, it names
   the release it ships in.
-- A person who has never used the product reads the guide in ten minutes. It
+- REQ-INTERFACE-003-A4: A person who has never used the product reads the guide in ten minutes. It
   takes the parts above in their order, gives each command and what the
   product printed, and leaves every detail to the instructions.
-- Each line the guide gives as printed is printed when its commands are run
+- REQ-INTERFACE-003-A5: Each line the guide gives as printed is printed when its commands are run
   on the installed release. A guide that gives a line the release does not
   print, such as a version in another form than the release prints, fails the
   cut, which names the line.
-- The release holds the binding example the instructions name, and the
+- REQ-INTERFACE-003-A6: The release holds the binding example the instructions name, and the
   instructions name the provider it needs.
 
 From: goals, "First build"; intent, outcome 5; the user, in tickets
@@ -336,60 +336,60 @@ the statements of fact alone.
 
 Acceptance:
 
-- A release cut with the version given as V carries V in its manifest. The
+- REQ-INTERFACE-004-A1: A release cut with the version given as V carries V in its manifest. The
   release command given no version cuts no release.
-- The manifest names its profile as `stdo-builder.release-package/1`, the
+- REQ-INTERFACE-004-A2: The manifest names its profile as `stdo-builder.release-package/1`, the
   product, the version, the entry points and the version of the runtime
   needed, and gives every file of the release but the manifest itself as
   `path`, `bytes` and `sha256`. The release holds no file other than the
   manifest that the manifest does not name.
-- The release holds an installation page, a getting-started guide, a release
+- REQ-INTERFACE-004-A3: The release holds an installation page, a getting-started guide, a release
   note, the product's own licence and the licence of each thing it ships that
   the product depends on.
-- Of what the product depends on, the release holds no map from built code to
+- REQ-INTERFACE-004-A4: Of what the product depends on, the release holds no map from built code to
   its source, no declaration of types and no source that code was built from.
-- Where one file of a release is changed, removed or added after the release
+- REQ-INTERFACE-004-A5: Where one file of a release is changed, removed or added after the release
   is cut, the install refuses and writes nothing where it would install.
-- A cut ends with an install from its own download, unpacked with every
+- REQ-INTERFACE-004-A6: A cut ends with an install from its own download, unpacked with every
   member kept as a file, and the installed product gives the version V.
-- A cut in which any one step is made to fail fails, names that step and
+- REQ-INTERFACE-004-A7: A cut in which any one step is made to fail fails, names that step and
   leaves no download.
-- A file of the bundle that carries attributes of the file system it was cut
+- REQ-INTERFACE-004-A8: A file of the bundle that carries attributes of the file system it was cut
   on adds no member to the download. No member of the download names the
   person who cut it. Read back member by member, the download holds exactly
   the files the bundle's manifest names and the manifest.
-- The bundle's manifest names a profile of its own, the product, the version,
+- REQ-INTERFACE-004-A9: The bundle's manifest names a profile of its own, the product, the version,
   every file of the bundle but itself as `path`, `bytes` and `sha256`, and the
   release of each part with the sha256 of that part's own manifest.
-- The bundle's install, where the runtime is missing or older than the
+- REQ-INTERFACE-004-A10: The bundle's install, where the runtime is missing or older than the
   product needs, makes and copies nothing. Given a bundle with one file
   changed, added or removed, it installs nothing. Each of its failures leaves
   nothing it made and ends with a code its installation page lists.
-- Given a folder that cannot be made, the bundle's install says in one
+- REQ-INTERFACE-004-A11: Given a folder that cannot be made, the bundle's install says in one
   sentence that the folder cannot be made, ends with the code its page lists
   for a folder that cannot be used, and leaves nothing it made.
-- A bundle cut with no history page given holds none.
-- The bundle's note names exactly the requirements that the requirement files
+- REQ-INTERFACE-004-A12: A bundle cut with no history page given holds none.
+- REQ-INTERFACE-004-A13: The bundle's note names exactly the requirements that the requirement files
   mark as put off.
-- Where what the requirement files mark as put off, or the release of the
+- REQ-INTERFACE-004-A14: Where what the requirement files mark as put off, or the release of the
   standards that set-up installs where the user names none, changes, the
   note of the next cut names what is then put off and the release of the
   standards its bundle then holds, with no change to the release command.
-- The bundle holds the release of the method's standards that set-up installs
+- REQ-INTERFACE-004-A15: The bundle holds the release of the method's standards that set-up installs
   where the user names none, and its note names that release.
-- That release is stated in one place in the product. Changed there and
+- REQ-INTERFACE-004-A16: That release is stated in one place in the product. Changed there and
   nowhere else, it is the release set-up then installs where the user names
   none and the release the next cut's bundle holds.
-- The release command takes the standards only from where the method keeps
+- REQ-INTERFACE-004-A17: The release command takes the standards only from where the method keeps
   its releases, once the method's own command has verified them; no input of
   the release command names a folder they are taken from. Where that
   verification fails, the cut fails, names the bundle's step and leaves no
   download.
-- A cut given a file of the words of the person who cuts holds those words in
+- REQ-INTERFACE-004-A18: A cut given a file of the words of the person who cuts holds those words in
   its note as given, beside the statements of fact. A cut given none holds a
   note of the statements of fact alone, with none of the words given to an
   earlier cut. The release command holds no such words.
-- The cut pushes nothing and uploads nothing.
+- REQ-INTERFACE-004-A19: The cut pushes nothing and uploads nothing.
 
 From: the user, in tickets 261122-210140-bf19, 261123-054924-2092,
 261124-055459-1851 and 261124-220448-c7ab; product definition, "The library is published with the
@@ -405,9 +405,9 @@ licence, which the release holds beside it.
 
 Acceptance:
 
-- The product's source, each release and each bundle hold the Apache License
+- REQ-INTERFACE-005-A1: The product's source, each release and each bundle hold the Apache License
   2.0.
-- Each release note names what is under the Apache License 2.0 and says that
+- REQ-INTERFACE-005-A2: Each release note names what is under the Apache License 2.0 and says that
   each library the release ships keeps its own licence. The release holds
   each of those licences.
 

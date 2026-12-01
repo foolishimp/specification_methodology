@@ -1,6 +1,6 @@
 /**
  * The inputs of the full check's cases with a real provider of the context,
- * and their count (REQ-ALG-007 acceptance 15; D262). Each case runs
+ * and their count (REQ-ALG-007-A15; D262). Each case runs
  * `scripts/context_inputs.mjs` as `run.sh` and the cases themselves do.
  *
  * The defaults are first shown to be there and valid on this machine: the
@@ -48,7 +48,7 @@ const empty = (folder: string): boolean => !existsSync(folder) || readdirSync(fo
 let defaults: { provider: string; pin: string; trial: string; zip: string }
 let tree: string
 
-describe("an input named for the real-provider cases (REQ-ALG-007 acceptance 15)", () => {
+describe("an input named for the real-provider cases (REQ-ALG-007-A15)", () => {
   beforeAll(() => {
     const out = temporary("stdo-builder-inputs-")
     const ran = inputs({}, [out])
@@ -59,13 +59,13 @@ describe("an input named for the real-provider cases (REQ-ALG-007 acceptance 15)
 
   afterAll(clean)
 
-  it("REQ-ALG-007 acceptance 15: with nothing named, the defaults are there: the canonical provider, verified by its pin, and the tests' own trial", () => {
+  it("REQ-ALG-007-A15: with nothing named, the defaults are there: the canonical provider, verified by its pin, and the tests' own trial", () => {
     expect(defaults.pin).toBe(CANONICAL)
     expect(defaults.trial).toBe(FIXTURE)
     expect(existsSync(defaults.provider)).toBe(true)
   })
 
-  it("REQ-ALG-007 acceptance 15: STDO_CONTEXT_PROVIDER naming no file stops the check, naming it and how to supply it; the default provider does not stand in, and nothing is fetched or written", () => {
+  it("REQ-ALG-007-A15: STDO_CONTEXT_PROVIDER naming no file stops the check, naming it and how to supply it; the default provider does not stand in, and nothing is fetched or written", () => {
     const missing = join(temporary("stdo-builder-inputs-"), "context.py")
     const cache = temporary("stdo-builder-cache-")
     const out = join(temporary("stdo-builder-inputs-"), "out")
@@ -80,7 +80,7 @@ describe("an input named for the real-provider cases (REQ-ALG-007 acceptance 15)
     expect(empty(out)).toBe(true)
   })
 
-  it("REQ-ALG-007 acceptance 15: STDO_CONTEXT_PROVIDER naming a provider whose manifest is no accepted pin, or one with a file changed, stops the check", () => {
+  it("REQ-ALG-007-A15: STDO_CONTEXT_PROVIDER naming a provider whose manifest is no accepted pin, or one with a file changed, stops the check", () => {
     const other = temporary("stdo-builder-provider-")
     mkdirSync(join(other, "skills", "stdo-context", "scripts"), { recursive: true })
     writeFileSync(join(other, "skills", "stdo-context", "scripts", "context.py"), "print('{}')\n")
@@ -98,7 +98,7 @@ describe("an input named for the real-provider cases (REQ-ALG-007 acceptance 15)
     expect(ran.err).toContain("STDO_CONTEXT_PROVIDER names a provider whose file skills/stdo-context/scripts/context_core.py is missing or not the one its manifest names")
   })
 
-  it("REQ-ALG-007 acceptance 15: STDO_CONTEXT_TRIAL naming no folder, or one whose query or assessment is changed, stops the check, though the tests' own trial is there", () => {
+  it("REQ-ALG-007-A15: STDO_CONTEXT_TRIAL naming no folder, or one whose query or assessment is changed, stops the check, though the tests' own trial is there", () => {
     expect(existsSync(join(FIXTURE, "hello", "query.json"))).toBe(true)
     const missing = join(temporary("stdo-builder-trial-"), "none")
     const cache = temporary("stdo-builder-cache-")
@@ -126,7 +126,7 @@ describe("an input named for the real-provider cases (REQ-ALG-007 acceptance 15)
     expect(reassessed.err).toContain(`not the ${productBinding().context.trial["hello/assessment.json"] ?? "pending: no independent assessment of the query is accepted yet (D265)"} of the query and the assessment the check accepts`)
   })
 
-  it("REQ-ALG-007 acceptance 15: STDO_CONTEXT_PRODUCTS naming no file stops the check; with an empty cache, nothing is fetched", () => {
+  it("REQ-ALG-007-A15: STDO_CONTEXT_PRODUCTS naming no file stops the check; with an empty cache, nothing is fetched", () => {
     const missing = join(temporary("stdo-builder-zip-"), ARCHIVE)
     const cache = temporary("stdo-builder-cache-")
     const ran = inputs({ STDO_CONTEXT_PRODUCTS: missing, STDO_CONTEXT_CACHE: cache }, [temporary("stdo-builder-inputs-")])
@@ -136,7 +136,7 @@ describe("an input named for the real-provider cases (REQ-ALG-007 acceptance 15)
     expect(empty(cache)).toBe(true)
   })
 
-  it("REQ-ALG-007 acceptance 15: a valid provider and trial each named are used, not the defaults", () => {
+  it("REQ-ALG-007-A15: a valid provider and trial each named are used, not the defaults", () => {
     const trial = temporary("stdo-builder-trial-")
     cpSync(FIXTURE, trial, { recursive: true })
     const program = join(tree, "skills", "stdo-context", "scripts", "context.py")
@@ -149,7 +149,7 @@ describe("an input named for the real-provider cases (REQ-ALG-007 acceptance 15)
     expect(got.trial).toBe(trial)
   })
 
-  it("REQ-ALG-007 acceptance 15: a valid provider and a valid Purpose Context archive named together: the provider named is used, and the archive is kept in the cache", () => {
+  it("REQ-ALG-007-A15: a valid provider and a valid Purpose Context archive named together: the provider named is used, and the archive is kept in the cache", () => {
     const zip = join(temporary("stdo-builder-zip-"), ARCHIVE)
     cpSync(defaults.zip, zip)
     const cache = temporary("stdo-builder-cache-")
@@ -165,7 +165,7 @@ describe("an input named for the real-provider cases (REQ-ALG-007 acceptance 15)
   })
 })
 
-describe("the count of the real-provider cases (REQ-ALG-007 acceptance 15)", () => {
+describe("the count of the real-provider cases (REQ-ALG-007-A15)", () => {
   const GROUPS = [
     "on the product S1 built, under the --name ticket the assessment admits (REQ-ALG-007 acceptance, Done when 1)",
     "under the same ticket, each deciding condition changed in turn (REQ-ALG-007 acceptance)",
@@ -183,14 +183,14 @@ describe("the count of the real-provider cases (REQ-ALG-007 acceptance 15)", () 
 
   afterAll(clean)
 
-  it("REQ-ALG-007 acceptance 15: every case of every group passed: the count is given apart, by group, and holds", () => {
+  it("REQ-ALG-007-A15: every case of every group passed: the count is given apart, by group, and holds", () => {
     const ran = inputs({}, ["--count", report([["passed", "passed"], ["passed"], ["passed"]])])
     expect(ran.code).toBe(0)
     expect(ran.out).toContain("run.sh: the real-provider cases of tests/context_provider.scenario.test.ts: 4 passed, 0 skipped or not run, 0 failed; by group:")
     expect(ran.out).toContain(`"${GROUPS[0]?.split(" (")[0]}" 2 of 2`)
   })
 
-  it("REQ-ALG-007 acceptance 15: the file not found, a group skipped, a group not there and a case failed each fail the count", () => {
+  it("REQ-ALG-007-A15: the file not found, a group skipped, a group not there and a case failed each fail the count", () => {
     for (const statuses of [undefined, [["passed"], ["skipped", "skipped"], ["passed"]], [["passed"], [], ["passed"]], [["passed"], ["passed"], ["failed"]]]) {
       const ran = inputs({}, ["--count", report(statuses)])
       expect(ran.code, JSON.stringify(statuses)).toBe(1)

@@ -1,5 +1,5 @@
 /**
- * REQ-FLOW-005 step 1 and REQ-FLOW-006, on a built product: S1 is run whole,
+ * REQ-FLOW-005-S1 and REQ-FLOW-006, on a built product: S1 is run whole,
  * with requirements of 100 lines. The user writes a ticket that changes one
  * line of them, and its induction gives the term the requirements and then
  * the build. The first step on each starts its working session: the user is
@@ -70,19 +70,19 @@ beforeAll(async () => {
 afterAll(clean)
 
 describe("on a built product, under a ticket whose term is the requirements and then the build", () => {
-  it("REQ-FLOW-005 step 1: the first step on the requirements starts its working session; the user is not asked before it", () => {
+  it("REQ-FLOW-005-S1: the first step on the requirements starts its working session; the user is not asked before it", () => {
     expect(sessionsIn(afterInduction)).toEqual(["write-requirements work", "write-requirements asked"])
     expect(requirementsRun.code, requirementsRun.out).toBe(0)
     expect(requirementsRun.out).toContain("waits for your answer on write-requirements")
   })
 
-  it("REQ-FLOW-005 step 1: the first step on the build starts its working session; no evaluation is made and the user is not asked before it", () => {
+  it("REQ-FLOW-005-S1: the first step on the build starts its working session; no evaluation is made and the user is not asked before it", () => {
     expect(sessionsIn(afterRequirements)).toEqual(["write-build work", "write-build evaluation", "write-build asked"])
     expect(buildRun.code, buildRun.out).toBe(0)
     expect(buildRun.out).toContain("waits for your answer on write-build")
   })
 
-  it("REQ-FLOW-005 step 1: the checklist holds the step's resolutions and no line that the work of a step began: what a step does first is read from the workspace", () => {
+  it("REQ-FLOW-005-S1: the checklist holds the step's resolutions and no line that the work of a step began: what a step does first is read from the workspace", () => {
     const text = ws.read(".ai-workspace", "tickets", "active", `${ticket}.md`) ?? ""
     expect(text).toContain("resolved user yes at requirements")
     expect(text).toContain("resolved evaluation")

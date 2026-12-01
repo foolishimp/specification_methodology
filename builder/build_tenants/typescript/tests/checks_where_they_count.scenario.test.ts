@@ -1,6 +1,6 @@
 /**
  * A check is run only where its answer can change what the framework does
- * next, and its result is kept for what it reads (REQ-ALG-004 law 5, CALCULUS
+ * next, and its result is kept for what it reads (REQ-ALG-004-L5, CALCULUS
  * L2 and L3, D180, D181). The workspace holds an existing system: the tests'
  * run.sh is on main before the first run, and each time it is run it adds a
  * line to a file outside the workspace, which says whether the code was
@@ -69,7 +69,7 @@ beforeAll(async () => {
 
 afterAll(clean)
 
-describe("REQ-ALG-004 law 5: a check is run only where its answer can change what the framework does next, and once for what it reads (D180, D181)", () => {
+describe("REQ-ALG-004-L5: a check is run only where its answer can change what the framework does next, and once for what it reads (D180, D181)", () => {
   it("the runs up to the user's answer on the specification ask about the induction and then the specification", () => {
     expect(said.map((s) => s.code), said.map((s) => s.out).join("\n---\n")).toEqual([0, 0, 0, 0, 0, 0])
     expect(said[2]?.out).toContain("waits for your answer on induct-ticket")

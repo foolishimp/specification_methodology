@@ -275,7 +275,7 @@ describe("the folder not on the active ticket's branch (REQ-FLOW-001, REQ-FLOW-0
     expect(off.written.code).toBe(2)
     both(off.written)
   })
-  it("REQ-ALG-012 acceptance 11: show still answers, and says so", () => {
+  it("REQ-ALG-012-A11: show still answers, and says so", () => {
     expect(off.show.code).toBe(0)
     both(off.show)
     expect(off.show.out).toContain(`A run and an answer are refused, and so is every command that writes in the workspace, until the folder is back on stdo/${off.ticket}`)
@@ -323,7 +323,7 @@ describe("bug item 4, G-5: a clone of a workspace whose active ticket waits for 
   })
 })
 
-describe("R-9, REQ-ALG-004 acceptance 7: an answer main changed the node of, taken in after it", () => {
+describe("R-9, REQ-ALG-004-A7: an answer main changed the node of, taken in after it", () => {
   it("no longer stands: the user is asked again on write-specification", () => {
     expect(r9.run.code, r9.run.out).toBe(0)
     expect(r9.run.out).toContain("The run waits for your answer on write-specification")

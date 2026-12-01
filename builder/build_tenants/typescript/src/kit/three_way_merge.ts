@@ -291,7 +291,7 @@ export const commit = (folder: string, index: string, line: string, message: str
 /**
  * Commits on `line` the file at `path`, from the folder, as `text` gives it,
  * and nothing else: what the folder holds of that file or of any other is not
- * staged (REQ-FLOW-006 step 3, D227). The commit's own index at `index` is
+ * staged (REQ-FLOW-006-S3, D227). The commit's own index at `index` is
  * read from the line's tip; the folder's own index then holds the file as the
  * commit does. None where the text is what the tip holds.
  */
@@ -321,7 +321,7 @@ export const commitText = (folder: string, index: string, line: string, message:
  * The lines of work the repository has as remote branches, by the name each
  * has below its remote (`refs/remotes/<remote>/<name>`), named one of `names`
  * or below one, each with the full name of the first remote that has it: what
- * a clone holds of the lines its origin had (REQ-FLOW-003 step 1).
+ * a clone holds of the lines its origin had (REQ-FLOW-003-S1).
  */
 export const remoteLines = (folder: string, names: readonly string[]): Effect.Effect<ReadonlyMap<string, string>, LineRefused, Spawner> =>
   must(folder, ["for-each-ref", "--format=%(refname)", "refs/remotes"]).pipe(
@@ -458,7 +458,7 @@ const inTheWay = (folder: string, from: string, to: string): Effect.Effect<reado
 
 /**
  * Takes the line `from` into the line `line`, which the folder has checked
- * out, in the folder (REQ-FLOW-008 step 1). Where `from` is held already,
+ * out, in the folder (REQ-FLOW-008-S1). Where `from` is held already,
  * nothing is done. Git makes the merge apart from the index first
  * (`merge-tree --write-tree`), so a file the user staged anywhere in the
  * repository is no refusal; where `line` holds nothing `from` lacks, the
@@ -508,7 +508,7 @@ export const takeInto = (folder: string, line: string, from: string, message: st
   })
 
 /**
- * Merges the line `from` into the line `line` (REQ-FLOW-008 step 2): `line`
+ * Merges the line `from` into the line `line` (REQ-FLOW-008-S2): `line`
  * is an ancestor of `from`, so the merge's content is `from`'s own. Git makes
  * the merge commit from `from`'s whole tree with both lines as its parents
  * (`commit-tree`), moves `line` to it (`update-ref`, from the tip it read) and

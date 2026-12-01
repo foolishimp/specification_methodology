@@ -8,13 +8,13 @@
  *   packet names main's content of each node it judges, or that main holds
  *   none of it. The user changes another line of the code by hand on main
  *   after the ticket's branch is made, and the command the packet gives does
- *   not show it (REQ-ALG-007 acceptance 2 and 3). The user adds a line to the
+ *   not show it (REQ-ALG-007-A2 and REQ-ALG-007-A3). The user adds a line to the
  *   code by hand in the folder while the ticket is active: the evaluating
- *   packet names the commit that holds it as the user's (REQ-ALG-007
- *   acceptance 3, D244).
+ *   packet names the commit that holds it as the user's (REQ-ALG-007-A3,
+ *   D244).
  * - The first step: under a confirmed term, the first step on a vector
  *   starts its working session, and the checklist holds no line that its work
- *   began: the step reads the workspace (REQ-FLOW-005 step 1). Under the
+ *   began: the step reads the workspace (REQ-FLOW-005-S1). Under the
  *   requirements and then the build: `requirements_then_build.scenario.test.ts`.
  * - The attempts: an attempt is a no of the evaluation; sessions that fail
  *   end the run at the second failure in a row (REQ-FLOW-005, REQ-PARAM-003).
@@ -90,13 +90,13 @@ describe("a ticket that changes one line of the built code", () => {
 
   const packet = (t: string, name: string): string => readFileSync(ws.path(".stdo-builder", "local", "briefs", name), "utf8")
 
-  it("REQ-ALG-007 acceptance 2: every working packet after the induction says that every line the work and the findings do not require is left as it stands, and what holds where the work removes or renames something", () => {
+  it("REQ-ALG-007-A2: every working packet after the induction says that every line the work and the findings do not require is left as it stands, and what holds where the work removes or renames something", () => {
     for (const name of ["write-specification.work.md", "write-build.work.md"]) expect(packet(earlier, name)).toContain(UNCHANGED_WORK)
     expect(packet(ticket, "write-code.work.md")).toContain(UNCHANGED_WORK)
     expect(packet(ticket, "induct-ticket.work.md")).not.toContain("- unchanged:")
   })
 
-  it("REQ-ALG-007 acceptance 3: in S1 the evaluating packet on the code says main holds none of it; under the next ticket it gives the command that shows the lines the branch changed in the code from main, and that such a line is a ground for no; the line the user changed by hand on main is not among them", () => {
+  it("REQ-ALG-007-A3: in S1 the evaluating packet on the code says main holds none of it; under the next ticket it gives the command that shows the lines the branch changed in the code from main, and that such a line is a ground for no; the line the user changed by hand on main is not among them", () => {
     expect(packet(earlier, "write-build.evaluation.md")).toContain("- as main holds it, code: main holds none of it, so every line of it is judged as the ticket's work.")
     const evaluating = packet(ticket, "write-code.evaluation.md")
     expect(evaluating).toContain(UNCHANGED_EVALUATION)
@@ -113,7 +113,7 @@ describe("a ticket that changes one line of the built code", () => {
     ])
   })
 
-  it("REQ-FLOW-005 step 1: the first step on the code under the confirmed term starts its working session; the checklist holds no line that its work began", () => {
+  it("REQ-FLOW-005-S1: the first step on the code under the confirmed term starts its working session; the checklist holds no line that its work began", () => {
     expect(sessionsIn(log)[0]).toBe("write-code work")
     const text = ws.read(".ai-workspace", "tickets", "active", `${ticket}.md`) ?? ""
     expect(text).toContain("resolved evaluation")
@@ -129,7 +129,7 @@ describe("a ticket that changes one line of the built code", () => {
   })
 })
 
-describe("REQ-ALG-007 acceptance 3: a line the user changed by hand in the folder while the ticket is active", () => {
+describe("REQ-ALG-007-A3: a line the user changed by hand in the folder while the ticket is active", () => {
   /** The file the user adds to the code by hand, in the folder, on the ticket's branch. */
   const NOTE = ["build_tenants", "main", "code", "NOTE.txt"] as const
   let ws: Workspace
@@ -171,7 +171,7 @@ describe("REQ-FLOW-005 and REQ-PARAM-003: what counts as an attempt", () => {
     const fixtures = fixturesLike((f) => {
       write(join(f, "write-build", "evaluation", "files", "build_tenants", "main", "evaluations", "build", "verdict.json"), "{\"verdict\": \"no\"}\n")
     })
-    // Each session is started by the fixture agent's command, as a process of its own; each working session on the build leaves the design with a line of its own more, so each is judged (REQ-FLOW-005 step 3).
+    // Each session is started by the fixture agent's command, as a process of its own; each working session on the build leaves the design with a line of its own more, so each is judged (REQ-FLOW-005-S3).
     await ws.setup()
     const agent = fixtureAgent(ws, fixtures)
     agent.each("write-build.work", "printf 'Written by the session %s.\\n' \"$$\" >> build_tenants/main/design/DESIGN.md\n")

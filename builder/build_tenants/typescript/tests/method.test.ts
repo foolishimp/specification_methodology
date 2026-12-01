@@ -163,7 +163,7 @@ describe("REQ-METHOD-006 induction chooses the graph functions", () => {
     expect(placedOf(method, vector("write-build")).writes).toEqual(["design", "tests", "code"])
   })
 
-  it("REQ-METHOD-006 acceptance 15, D164: acceptance of a node is acceptance of that node whoever wrote it: on main, a product the specification and the build wrote is done under the six, and one the six wrote is done under the specification and the build", () => {
+  it("REQ-METHOD-006-A15, D164: acceptance of a node is acceptance of that node whoever wrote it: on main, a product the specification and the build wrote is done under the six, and one the six wrote is done under the specification and the build", () => {
     expect(done(method, built(method, "simplest", {}, ["write-specification", "write-build"]))).toEqual({ done: "yes" })
     expect(next(method, built(method, "simplest", {}, ["write-specification", "write-build"]))).toBeUndefined()
     const registry = JSON.parse(registryText) as Record<string, unknown>
@@ -233,7 +233,7 @@ describe("REQ-METHOD-006 induction chooses the graph functions", () => {
     ]))
   })
 
-  it("REQ-GRAPH-002 acceptance 2: a vector that writes the code and ends in no decision is refused, and so is one that writes only the design and ends in one", () => {
+  it("REQ-GRAPH-002-A2: a vector that writes the code and ends in no decision is refused, and so is one that writes only the design and ends in one", () => {
     const g = JSON.parse(graphText) as { vectors: { name: string; decision?: unknown }[] }
     const decision = g.vectors.find((v) => v.name === "write-code")?.decision
     const changed = (name: string, f: (v: { name: string; decision?: unknown }) => object): string =>

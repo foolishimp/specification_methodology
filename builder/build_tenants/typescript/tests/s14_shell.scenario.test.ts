@@ -1,12 +1,12 @@
 /**
- * Scenario S14, cases 8 to 10: the further process is a shell, one of the
+ * Scenario S14, S14-C8, S14-C9 and S14-C10: the further process is a shell, one of the
  * system's own programs, whose environment the system does not show
  * (REQ-FLOW-001: the framework knows a process of a session by its parent,
  * by its group and by its mark, the agent's own process first, and knows it
  * until it has ended; a process it cannot place it does not end, and names).
  * The agent the settings name is the script of `script_agent.ts`; its further
  * shell takes no notice of the terminate signal and writes into the ticket's
- * the workspace's folder every 30 ms. Case 8 as case 4 and as case 7 is here; as case 1, in
+ * the workspace's folder every 30 ms. S14-C8 as S14-C4 and as S14-C7 is here; as S14-C1, in
  * `s14_shell_time.scenario.test.ts`. A last case has a shell as the agent
  * itself, whose own process the framework knows from its start. Each case
  * waits for what it expects within a bound, and judges nothing after a fixed
@@ -47,8 +47,8 @@ const lastWritten = (ws: Workspace, ticket: string, n: number): number => Math.m
 
 const tip = (ws: Workspace, ticket: string): string => ws.git(["rev-parse", `stdo/${ticket}`]).trim()
 
-describe("S14 cases 8 to 10: the further process is a shell", () => {
-  it("case 8, as case 4: the run receives the interrupt signal while the session is at work; the shell, which loses its parent while it is being ended, is still ended, and no process of the session is alive when the run has ended", async () => {
+describe("S14-C8, S14-C9 and S14-C10: the further process is a shell", () => {
+  it("S14-C8, as S14-C4: the run receives the interrupt signal while the session is at work; the shell, which loses its parent while it is being ended, is still ended, and no process of the session is alive when the run has ended", async () => {
     const { ws, agent, ticket } = await before()
     agent.does("shell-wait")
     const running = ws.start(["run", ws.root])
@@ -64,7 +64,7 @@ describe("S14 cases 8 to 10: the further process is a shell", () => {
     expect(lastWritten(ws, ticket, 1)).toBeLessThanOrEqual(time(stopped[0]))
   }, 120_000)
 
-  it("case 8, as case 7: the user kills the run while the session is at work, then starts a run; it ends the agent, known by its mark, and the shell, known by its parent, before anything else on the ticket", async () => {
+  it("S14-C8, as S14-C7: the user kills the run while the session is at work, then starts a run; it ends the agent, known by its mark, and the shell, known by its parent, before anything else on the ticket", async () => {
     const { ws, agent, ticket } = await before()
     agent.does("shell-wait")
     const running = ws.start(["run", ws.root])
@@ -86,7 +86,7 @@ describe("S14 cases 8 to 10: the further process is a shell", () => {
     expect(lastWritten(ws, ticket, 1)).toBeLessThanOrEqual(time(log[1]))
   }, 120_000)
 
-  it("case 9: the script returns and leaves the shell behind in its own process group; the framework knows the shell by its group, ends it, counts it, and only then goes on", async () => {
+  it("S14-C9: the script returns and leaves the shell behind in its own process group; the framework knows the shell by its group, ends it, counts it, and only then goes on", async () => {
     const { ws, agent, ticket } = await before(true)
     agent.does("shell-group,fail")
     const ran = await ws.run("")
@@ -105,7 +105,7 @@ describe("S14 cases 8 to 10: the further process is a shell", () => {
     expect(lastWritten(ws, ticket, 1)).toBeLessThanOrEqual(time(log[stopped]))
   }, 120_000)
 
-  it("case 10: the script returns and leaves the shell in a session of its own, working in the workspace's folder; the framework cannot place it, ends no process, names it, and the run is cut off; nothing is committed, judged or started while it is alive; once the user ends it, a run goes on", async () => {
+  it("S14-C10: the script returns and leaves the shell in a session of its own, working in the workspace's folder; the framework cannot place it, ends no process, names it, and the run is cut off; nothing is committed, judged or started while it is alive; once the user ends it, a run goes on", async () => {
     const { ws, agent, ticket } = await before(true)
     ws.env.PATH = `${agent.bin}:${ws.env.PATH}`
     writeFileSync(join(agent.state, "session-mark"), `STDO_BUILDER_SESSION_${ticket.replace(/[^A-Za-z0-9]/g, "_")}=${encodeURIComponent(ws.root)}\n`)
@@ -128,7 +128,7 @@ describe("S14 cases 8 to 10: the further process is a shell", () => {
     expect(log.slice(at + 1)).toEqual([])
     const from = log[at]?.commit ?? ""
     expect(tip(ws, ticket)).toBe(from)
-    // A run and an answer are refused while it is alive, and name it (REQ-FLOW-003 step 1, REQ-FLOW-006).
+    // A run and an answer are refused while it is alive, and name it (REQ-FLOW-003-S1, REQ-FLOW-006).
     const before2 = ws.log().length
     const second = await ws.run("")
     expect(second.code, second.out).toBe(2)

@@ -201,7 +201,7 @@ export const differenceNow = (folder: string, index: string, from: string): Effe
     })
   )
 
-/** The tree of the folder in `commit`, from the folder: what the identities of the commit the folder is on are, as a tree; the empty tree where the commit holds no file under the folder (REQ-FLOW-003 step 1, D241). */
+/** The tree of the folder in `commit`, from the folder: what the identities of the commit the folder is on are, as a tree; the empty tree where the commit holds no file under the folder (REQ-FLOW-003-S1, D241). */
 export const folderTreeAt = (folder: string, commit: string): Effect.Effect<string, IdentityRefused, ChildProcessSpawner.ChildProcessSpawner> =>
   asks(folder, ["rev-parse", "--verify", "--quiet", `${commit}:./`]).pipe(
     Effect.map((out) => out.trim()),

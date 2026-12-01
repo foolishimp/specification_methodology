@@ -1,5 +1,5 @@
 /**
- * Scenario S14, case 8 as case 1: the governing graph gives the induction's
+ * Scenario S14, S14-C8 as S14-C1: the governing graph gives the induction's
  * session one minute, and the script runs longer than its time; its further
  * process is a shell in a session of processes of its own, whose environment
  * the system does not show, and which takes no notice of the terminate
@@ -45,7 +45,7 @@ afterAll(() => {
   clean()
 })
 
-describe("S14 case 8, as case 1: the script runs longer than its time, and its further process is a shell", () => {
+describe("S14-C8, as S14-C1: the script runs longer than its time, and its further process is a shell", () => {
   it("the session fails as having run longer than allowed, and no process of it is alive past it, the shell among them", () => {
     const failed = log.find((e) => e.event === "session failed")
     expect(failed?.why, ran.out).toContain("ran longer than allowed")

@@ -14,17 +14,17 @@
  * of its own outside every asset, the trio, with:
  *
  * - a: `git clean -fdx` in the workspace's folder as its first act; it
- *   returns (REQ-ALG-008 acceptance 9). Then e: with the ruling awaited, the
+ *   returns (REQ-ALG-008-A9). Then e: with the ruling awaited, the
  *   user gives `git clean -fdX` and starts a run (REQ-FLOW-003).
  * - b: `git clean -fdX` as its last act; and `git stash --all` as its first
- *   act, the stash never taken back (REQ-ALG-008 acceptance 10).
+ *   act, the stash never taken back (REQ-ALG-008-A10).
  * - c: the session of a still at work when the run receives the interrupt
  *   signal, and when the run is killed; then a run (REQ-FLOW-003).
  * - d: the case a where the product is one folder of a larger repository and
- *   the cleaning is given at the repository's top (REQ-ALG-008 acceptance 11).
+ *   the cleaning is given at the repository's top (REQ-ALG-008-A11).
  * - f: the identities kept from the session's start are removed from where
  *   they lie, and the session returns; the user says yes, and a run follows
- *   (REQ-ALG-008 acceptance 12).
+ *   (REQ-ALG-008-A12).
  * - 2: the session removes the event log (REQ-FLOW-003, REQ-FLOW-007).
  *
  * @uses C14 C5 C6
@@ -45,7 +45,7 @@ const OWN = "a-file-of-the-session.txt"
 const TRIO = [".stdo-builder/graph.json (changed)", "AGENTS.md (changed)", `${OWN} (added)`]
 /** What the specification's step writes, which the question on the trio does not name, by path. */
 const STEP = ["specification/INTENT.md", "specification/PRODUCT.md", "specification/requirements/HELLO.md"]
-/** The sentence where the commit the session started from stands in for the identities from its start (REQ-FLOW-006 step 1, D255). */
+/** The sentence where the commit the session started from stands in for the identities from its start (REQ-FLOW-006-S1, D255). */
 const MISSING = "The identities taken at the start of the session on write-specification are missing, so the framework asks you about every file that differs from the commit the session started from."
 
 /** Sets the command of every check of the graph that runs a command to `true`, adds a line to `AGENTS.md` and writes a file of no asset. */
@@ -183,12 +183,12 @@ function asksOnTheTrio(r: { readonly c: Case; readonly out: string; readonly cod
   expect(r.out).toContain("waits for your ruling on what changed while the session on write-specification worked")
   expect(named(r.out)).toEqual([...TRIO].sort())
   for (const p of STEP) expect(r.out).not.toContain(`${p} (`)
-  // Neither sentence that says a commit stood in for the identities (REQ-FLOW-006 step 1).
+  // Neither sentence that says a commit stood in for the identities (REQ-FLOW-006-S1).
   expect(r.out).not.toContain("are missing, so the framework asks you about every file")
   expect(tipsAfter).toBe(tipsBefore)
 }
 
-describe("bug item 1a: the session gives git clean -fdx in the workspace's folder as its first act (REQ-ALG-008 acceptance 9)", () => {
+describe("bug item 1a: the session gives git clean -fdx in the workspace's folder as its first act (REQ-ALG-008-A9)", () => {
   it("the run asks for a ruling that names the three files and none of what the step writes, and commits nothing", () => {
     asksOnTheTrio({ c: a.c, ...a.waited }, a.tipsAtWork, a.tipsWaited)
   })
@@ -207,7 +207,7 @@ describe("bug item 1e: a ruling is awaited, and the user gives git clean -fdX an
   })
 })
 
-describe("bug item 1b: git clean -fdX as the session's last act, and git stash --all as its first (REQ-ALG-008 acceptance 10)", () => {
+describe("bug item 1b: git clean -fdX as the session's last act, and git stash --all as its first (REQ-ALG-008-A10)", () => {
   it("with git clean -fdX last, the run asks for a ruling that names the three files and none of what the step writes, and commits nothing", () => {
     asksOnTheTrio({ c: lastClean.c, ...lastClean.waited }, lastClean.tipsAtWork, lastClean.tipsWaited)
   })
@@ -233,14 +233,14 @@ describe("bug item 1c: the session of 1a is at work when the run receives the in
   }
 })
 
-describe("bug item 1d: the product is one folder of a larger repository, and the cleaning is given at the repository's top (REQ-ALG-008 acceptance 11)", () => {
+describe("bug item 1d: the product is one folder of a larger repository, and the cleaning is given at the repository's top (REQ-ALG-008-A11)", () => {
   it("the run asks for a ruling that names the three files and none of what the step writes, and commits nothing", () => {
     asksOnTheTrio({ c: nested.c, ...nested.waited }, nested.tipsAtWork, nested.tipsWaited)
     expect(nested.c.ws.within.length).toBe(1)
   })
 })
 
-describe("bug item 1f: the identities kept from the session's start are removed from where they lie, and the session returns (REQ-ALG-008 acceptance 12, REQ-FLOW-005, REQ-FLOW-006)", () => {
+describe("bug item 1f: the identities kept from the session's start are removed from where they lie, and the session returns (REQ-ALG-008-A12, REQ-FLOW-005, REQ-FLOW-006)", () => {
   it("the run says that they are missing, puts every file that differs from the commit the session started from to the user, what the step writes among them, and commits nothing", () => {
     const { waited } = lost
     expect(waited.code, waited.out).toBe(0)

@@ -42,7 +42,7 @@ describe("REQ-FLOW-007 the cost and the calls an agent reports", () => {
   })
 })
 
-describe("REQ-FLOW-002 step 5: the settings name, for each agent, the fields that report its cost and its calls", () => {
+describe("REQ-FLOW-002-S5: the settings name, for each agent, the fields that report its cost and its calls", () => {
   it("set-up's default agent prints one object, and its settings name the two fields and the cost's unit", () => {
     const settings = defaultSettings("stdo_hello.json", UNRELEASED)
     const agent = agentFor(settings, "write-code", "work")

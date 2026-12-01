@@ -5,7 +5,7 @@
  * and writes into the workspace's folder again and again until it is ended.
  * What the script then does is read, at each start, from `<state>/case`:
  * `over` (it waits until it is ended, on its first start), `return`, `fail`
- * (it exits with 1), `wait` (it waits until it is ended), `trespass` (it changes the settings file and the governing graph and writes a file, in the workspace's folder, and waits until it is ended, S14 case 11), `inside` (it gives
+ * (it exits with 1), `wait` (it waits until it is ended), `trespass` (it changes the settings file and the governing graph and writes a file, in the workspace's folder, and waits until it is ended, S14-C11), `inside` (it gives
  * the product's commands on the workspace, on the product set up at `inner`
  * inside it and on a folder inside that, then on a workspace of its own, and
  * returns), `survive` (it returns, and its
@@ -23,7 +23,7 @@
  * `/usr/bin/perl -e sleep 300 CC=cc two`). With `shell-` before `over`, `wait`, `group` or
  * `place`, its further process is a shell, one of the system's own programs,
  * whose environment the system does not show, that takes no notice of the
- * terminate signal (S14 cases 8 to 10): for `over` and `wait`, in a session of
+ * terminate signal (S14-C8, S14-C9 and S14-C10): for `over` and `wait`, in a session of
  * processes of its own, and the script does as for `over` and `wait`; for
  * `group`, in the script's own process group, and the script returns; for
  * `place`, in a session of processes of its own, working in the

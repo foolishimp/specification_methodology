@@ -108,14 +108,14 @@ describe("REQ-FLOW-010 set-up records the release that builds the product", () =
     ranLog = onBuild.log()
   }, 180_000)
 
-  it("acceptance 1: set-up from a release records that release's version and the sha256 of its manifest, in the settings it commits", () => {
+  it("REQ-FLOW-010-A1: set-up from a release records that release's version and the sha256 of its manifest, in the settings it commits", () => {
     expect(fromRelease.code, fromRelease.out).toBe(0)
     expect(settingsOf(onRelease).builder).toEqual(released)
     expect((JSON.parse(onRelease.git(["show", "main:.stdo-builder/settings.json"])) as Record<string, unknown>).builder).toEqual(released)
     expect(fromRelease.out).toContain(`The settings record ${releaseWords(released.version, released.manifest_sha256)} as the one that builds this product.`)
   })
 
-  it("acceptance 1: set-up from a build that is no release records an unreleased build, and a run from such a build is not refused for its release", () => {
+  it("REQ-FLOW-010-A1: set-up from a build that is no release records an unreleased build, and a run from such a build is not refused for its release", () => {
     expect(fromBuild.code, fromBuild.out).toBe(0)
     expect(settingsOf(onBuild).builder).toBe("unreleased build")
     expect(fromBuild.out).toContain(`The settings record ${UNRELEASED_WORDS} as the one that builds this product.`)
@@ -124,7 +124,7 @@ describe("REQ-FLOW-010 set-up records the release that builds the product", () =
     expect(ranLog.filter((e) => e.event === "run ended" && e.why === "release")).toEqual([])
   })
 
-  it("REQ-FLOW-002 step 7: set-up writes the command to record the release into the agent instruction files, beside the other commands", () => {
+  it("REQ-FLOW-002-S7: set-up writes the command to record the release into the agent instruction files, beside the other commands", () => {
     for (const file of ["AGENTS.md", "CLAUDE.md"]) {
       const block = onRelease.read(file) ?? ""
       for (const command of ["ticket .", "run .", "answer .", "show .", "registry .", "record-release ."]) expect(block, `${file}: ${command}`).toContain(`\`stdo-builder ${command}`)
@@ -215,7 +215,7 @@ describe("REQ-FLOW-010 a run by another release than the one recorded, or with n
     leftNothing(byNonsense)
   })
 
-  it("acceptance 2: a run where nothing is recorded starts no session, commits nothing and is refused, saying that nothing is recorded and what is running", () => {
+  it("REQ-FLOW-010-A2: a run where nothing is recorded starts no session, commits nothing and is refused, saying that nothing is recorded and what is running", () => {
     refusedAsSaid(byNone, "no release of STDO Builder", releaseWords(released.version, released.manifest_sha256))
     leftNothing(byNone)
   })
@@ -241,7 +241,7 @@ describe("REQ-FLOW-010 a run by another release than the one recorded, or with n
     expect(recordedAgain.out).toContain("already record")
   })
 
-  it("acceptance 3: after the user gives the command to record the release, a run by the release that gave it is not refused for its release, and commits the record as the user's change on main", () => {
+  it("REQ-FLOW-010-A3: after the user gives the command to record the release, a run by the release that gave it is not refused for its release, and commits the record as the user's change on main", () => {
     expect(ranAfter.code, ranAfter.out).toBe(0)
     expect(ranAfter.out).toContain("waits for your answer on induct-ticket")
     expect((JSON.parse(mainAfter) as Record<string, unknown>).builder).toEqual(released)
@@ -298,7 +298,7 @@ describe("REQ-FLOW-010 a run by another release than the one recorded, and the c
     byHandAfterEdit = ws.git(["log", "--format=%s", "--name-only", "-1", "--grep=what the user changed by hand", "main"]).split("\n").filter((l) => l !== "")
   }, 360_000)
 
-  it("acceptance 2: a run by another release than the one recorded starts no session, commits nothing and is refused, saying what is recorded and what is running", () => {
+  it("REQ-FLOW-010-A2: a run by another release than the one recorded starts no session, commits nothing and is refused, saying what is recorded and what is running", () => {
     expect(bySecond.said.code, bySecond.said.out).toBe(2)
     expect(bySecond.said.out).toContain("The run is refused before any step")
     expect(bySecond.said.out).toContain(`the settings record ${releaseWords(released.version, released.manifest_sha256)} as the one that builds this product, and this is ${releaseWords(second.version, second.manifest_sha256)}.`)
@@ -324,7 +324,7 @@ describe("REQ-FLOW-010 a run by another release than the one recorded, and the c
     expect(afterRecord.entries).toBe(beforeRecord.entries + 1)
   })
 
-  it("acceptance 3: after the user gives the command, a run by the release that gave it is not refused for its release, and commits the record as the user's change on main; a run by the first is now refused", () => {
+  it("REQ-FLOW-010-A3: after the user gives the command, a run by the release that gave it is not refused for its release, and commits the record as the user's change on main; a run by the first is now refused", () => {
     expect(ranSecond.code, ranSecond.out).toBe(0)
     expect(ranSecond.out).toContain("waits for your answer on induct-ticket")
     expect((JSON.parse(mainAfter) as Record<string, unknown>).builder).toEqual(second)

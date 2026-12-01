@@ -8,7 +8,7 @@
  * content its question was asked on, so it is refused and nothing is written.
  * The next run asks again. The user answers yes, and the answer is written in
  * the ticket in the workspace's folder, as a `resolved user` line that names a commit
- * (REQ-FLOW-006 step 3, D202). Neither
+ * (REQ-FLOW-006-S3, D202). Neither
  * answer runs the tests' run.sh. The run after it ends with the work done.
  *
  * @uses C14 C5 C6

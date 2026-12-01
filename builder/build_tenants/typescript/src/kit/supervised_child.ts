@@ -193,7 +193,7 @@ export const processes = (): Effect.Effect<readonly Process[], CannotTell, Spawn
     return all
   })
 
-/** Whether the table of processes can be read: none where it can, and otherwise why, in the one sentence `psSentence` gives (REQ-FLOW-003 step 1, D249). */
+/** Whether the table of processes can be read: none where it can, and otherwise why, in the one sentence `psSentence` gives (REQ-FLOW-003-S1, D249). */
 export const tableRead = (): Effect.Effect<CannotTell | undefined, never, Spawner> =>
   Effect.match(table(false), { onFailure: (e) => e, onSuccess: () => undefined })
 
@@ -420,7 +420,7 @@ const notOver = (alive: readonly Process[], unknown: readonly Process[], folder:
     ].join("; and ")
   })
 
-/** What the framework finds of a session, ending nothing (REQ-FLOW-003 step 1, REQ-FLOW-006): the processes it knows to be of it that are alive, and those it cannot place (D222, D223). */
+/** What the framework finds of a session, ending nothing (REQ-FLOW-003-S1, REQ-FLOW-006): the processes it knows to be of it that are alive, and those it cannot place (D222, D223). */
 export interface Found {
   readonly alive: readonly Process[]
   readonly unplaced: readonly Process[]

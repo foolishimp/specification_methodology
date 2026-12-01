@@ -73,7 +73,7 @@ describe("REQ-ALG-012 show gives a cost reported as a number to the cent, then i
     expect(costs(noUnit.log())).toEqual([["induct-ticket work", "0.6511950000000001"], ["write-specification work", "0.6511950000000001"]])
   })
 
-  it("REQ-ALG-012 acceptance 5: three sessions that each reported 0.334 in USD are each given as 0.33 USD, and the ticket's sum as 1.00 USD", () => {
+  it("REQ-ALG-012-A5: three sessions that each reported 0.334 in USD are each given as 0.33 USD, and the ticket's sum as 1.00 USD", () => {
     for (const vector of ["induct-ticket", "write-specification", "write-build"]) {
       expect(shownUsd.out, vector).toMatch(new RegExp(`${vector} work returned( [\\d.]+s)?, cost 0\\.33 USD(?=;|\\n|$)`))
     }
@@ -82,7 +82,7 @@ describe("REQ-ALG-012 show gives a cost reported as a number to the cent, then i
     expect(shownUsd.out).not.toMatch(/cost 0\.99/)
   })
 
-  it("REQ-ALG-012 acceptance 4: a session that reported 0.6511950000000001 in USD is given as 0.65 USD; one that reported it with no unit, as 0.65", () => {
+  it("REQ-ALG-012-A4: a session that reported 0.6511950000000001 in USD is given as 0.65 USD; one that reported it with no unit, as 0.65", () => {
     expect(shownNoUnit.out).toMatch(/induct-ticket work returned( [\d.]+s)?, cost 0\.65 USD(?=;|\n|$)/)
     expect(shownNoUnit.out).toMatch(/write-specification work returned( [\d.]+s)?, cost 0\.65(?=;|\n|$)/)
     expect(shownNoUnit.out).not.toContain("0.6511950000000001")

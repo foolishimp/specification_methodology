@@ -1,10 +1,10 @@
 /**
- * Scenario S14, a session is over when the framework has ended it: cases 2 to
- * 7 and 11, and case 11 run on to the user's yes, each in a new folder. The agent the settings name is the script of
+ * Scenario S14, a session is over when the framework has ended it: S14-C2,
+ * S14-C3, S14-C4, S14-C5, S14-C6, S14-C7 and S14-C11, and S14-C11 run on to the user's yes, each in a new folder. The agent the settings name is the script of
  * `script_agent.ts`, whose further process, in a session of processes of its
  * own, keeps the session's output open and writes into the workspace's folder
  * until it is ended. Each case waits for what it expects within a bound, and
- * judges nothing after a fixed pause. Case 1 is `s14_time.scenario.test.ts`.
+ * judges nothing after a fixed pause. S14-C1 is `s14_time.scenario.test.ts`.
  *
  * @uses C14 C5 C6
  * @is REQ-VERIFY-002 REQ-FLOW-001 REQ-FLOW-003 REQ-FLOW-005 REQ-FLOW-007 REQ-PARAM-001
@@ -45,7 +45,7 @@ describe("S14 a session is over when the framework has ended it", () => {
       agent.does(how)
       const ran = await ws.run("")
       const log = ws.log()
-      // What the further process wrote into the folder is named to the user, and nothing of the step is judged or committed before the user has ruled (S14, REQ-FLOW-005 step 3).
+      // What the further process wrote into the folder is named to the user, and nothing of the step is judged or committed before the user has ruled (S14, REQ-FLOW-005-S3).
       expect(ran.code, ran.out).toBe(0)
       expect(ran.out).toContain("waits for your ruling on what changed")
       expect(ran.out).toContain(`stray.txt (added)`)
@@ -98,7 +98,7 @@ describe("S14 a session is over when the framework has ended it", () => {
     }, 120_000)
   }
 
-  it("as case 4, the signal received after the script has returned, while the processes of its session are being ended: the run goes no further, whatever the session's outcome", async () => {
+  it("as S14-C4, the signal received after the script has returned, while the processes of its session are being ended: the run goes no further, whatever the session's outcome", async () => {
     const { ws, agent } = await before()
     // The further process takes no notice of the terminate signal, so ending it takes the grace before the kill signal.
     agent.does("ignore")
@@ -114,7 +114,7 @@ describe("S14 a session is over when the framework has ended it", () => {
     for (const pid of [...agent.agents(), ...agent.further()]) expect(alive(pid), `process ${pid}`).toBe(false)
   }, 120_000)
 
-  it("case 7: the user kills the run while the session is at work, then starts a run; it ends the session's processes before anything else on the ticket", async () => {
+  it("S14-C7: the user kills the run while the session is at work, then starts a run; it ends the session's processes before anything else on the ticket", async () => {
     const { ws, agent, ticket } = await before()
     agent.does("wait")
     const running = ws.start(["run", ws.root])
@@ -134,14 +134,14 @@ describe("S14 a session is over when the framework has ended it", () => {
     expect(ended, events.join(", ")).toBe(1)
     expect(log[ended]?.ticket).toBe(ticket)
     expect(log[ended]?.processes).toBeGreaterThanOrEqual(2)
-    // Once the session's processes are ended, the next run notes that the run was cut off (REQ-FLOW-007), compares before it commits anything, names what the further process wrote and waits for the user's ruling (REQ-FLOW-003 step 1).
+    // Once the session's processes are ended, the next run notes that the run was cut off (REQ-FLOW-007), compares before it commits anything, names what the further process wrote and waits for the user's ruling (REQ-FLOW-003-S1).
     expect(events.slice(ended + 1, ended + 4)).toEqual(["run cut off", "user asked", "run ended"])
     expect(log[ended + 1]?.ticket).toBe(ticket)
     expect(log.some((e) => e.event === "commit made")).toBe(false)
     expect(Math.max(...(strayLines(ws.path()).get(1) ?? []))).toBeLessThanOrEqual(time(log[ended]))
   }, 120_000)
 
-  it("case 11: as case 7, and before the kill the script changed the settings file and the governing graph and wrote a file, in the workspace's folder; the next run commits nothing, names the three and waits for the user's ruling (C-1)", async () => {
+  it("S14-C11: as S14-C7, and before the kill the script changed the settings file and the governing graph and wrote a file, in the workspace's folder; the next run commits nothing, names the three and waits for the user's ruling (C-1)", async () => {
     const { ws, agent, ticket } = await before()
     agent.does("trespass")
     const running = ws.start(["run", ws.root])
@@ -169,7 +169,7 @@ describe("S14 a session is over when the framework has ended it", () => {
     for (const f of ["settings.json", "graph.json"]) expect(readFileSync(ws.path(".stdo-builder", f), "utf8")).toBe(`${ws.git(["show", `main:.stdo-builder/${f}`])}\n`)
   }, 120_000)
 
-  it("REQ-FLOW-007: as case 11, then a run without the ruling, then the user's yes and a run: the log holds that the run was cut off once, added by the run after the kill", async () => {
+  it("REQ-FLOW-007: as S14-C11, then a run without the ruling, then the user's yes and a run: the log holds that the run was cut off once, added by the run after the kill", async () => {
     const { ws, agent, ticket } = await before()
     agent.does("trespass")
     const running = ws.start(["run", ws.root])
@@ -201,7 +201,7 @@ describe("S14 a session is over when the framework has ended it", () => {
     expect(cut[0]?.ticket).toBe(ticket)
   }, 180_000)
 
-  it("REQ-FLOW-007, REQ-FLOW-003: as case 11, but the user ends the session's processes and says yes to what changed before any run: the run after the answer notes the cut-off, once, and says it cannot tell what changed among the branches, tags and stash", async () => {
+  it("REQ-FLOW-007, REQ-FLOW-003: as S14-C11, but the user ends the session's processes and says yes to what changed before any run: the run after the answer notes the cut-off, once, and says it cannot tell what changed among the branches, tags and stash", async () => {
     const { ws, agent, ticket } = await before()
     agent.does("trespass")
     const running = ws.start(["run", ws.root])

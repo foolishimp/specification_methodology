@@ -2,8 +2,7 @@
  * Where the identities taken at a session's start cannot serve, the commit the
  * session started from stands in for them, so what a session committed of its
  * own is asked about (ticket 261125-014851-46cb; REQ-ALG-008, its last four
- * acceptance lines; REQ-FLOW-003 step 1, REQ-FLOW-005 step 3, REQ-FLOW-006
- * step 1). Every session is started by the agent's command as a process of
+ * acceptance lines; REQ-FLOW-003-S1, REQ-FLOW-005-S3, REQ-FLOW-006-S1). Every session is started by the agent's command as a process of
  * its own, the fixture agent of `script_agent.ts`, which writes S1's fixtures;
  * each workspace is a repository of its own under the system's temporary
  * folder, and every commit, `git gc` and `git prune` a session gives is given
@@ -39,7 +38,7 @@ const AGENTS = "# Instructions for every agent\n\nKeep to the brief.\n"
 const EVALUATION = "write-build.evaluation"
 const WORK = "write-specification.work"
 const OWN = "notes-of-the-session.txt"
-/** The one sentence where the commit the session started from stands in (REQ-FLOW-006 step 1). */
+/** The one sentence where the commit the session started from stands in (REQ-FLOW-006-S1). */
 const startedFrom = (vector: string): string =>
   `The identities taken at the start of the session on ${vector} are missing, so the framework asks you about every file that differs from the commit the session started from.`
 const COMMIT = "git add -A . && git -c user.name=s -c user.email=s@s commit -qm \"the session's own commit\""
@@ -175,7 +174,7 @@ function asksOnAgents(a: Asked): void {
   expect(c.ws.git(["show", "main:AGENTS.md"])).toBe(AGENTS)
 }
 
-describe("an evaluating session changes a file its step does not write, commits what it changed and gives git gc --prune=now (REQ-ALG-008 acceptance 13, REQ-FLOW-005 step 3)", () => {
+describe("an evaluating session changes a file its step does not write, commits what it changed and gives git gc --prune=now (REQ-ALG-008-A13, REQ-FLOW-005-S3)", () => {
   it("the tree kept at the session's start is one git no longer holds", () => {
     expect(readFileSync(join(gc.c.agent.state, "start-tree"), "utf8").trim()).toBe("gone")
   })
@@ -185,7 +184,7 @@ describe("an evaluating session changes a file its step does not write, commits 
   })
 })
 
-describe("the same, with git prune --expire=now in place of the gc (REQ-ALG-008 acceptance 14)", () => {
+describe("the same, with git prune --expire=now in place of the gc (REQ-ALG-008-A14)", () => {
   it("the tree kept at the session's start is one git no longer holds", () => {
     expect(readFileSync(join(pruned.c.agent.state, "start-tree"), "utf8").trim()).toBe("gone")
   })
@@ -195,7 +194,7 @@ describe("the same, with git prune --expire=now in place of the gc (REQ-ALG-008 
   })
 })
 
-describe("the same, where the run is killed while that session works, after the session has committed and pruned (REQ-ALG-008 acceptance 15, REQ-FLOW-003 step 1)", () => {
+describe("the same, where the run is killed while that session works, after the session has committed and pruned (REQ-ALG-008-A15, REQ-FLOW-003-S1)", () => {
   it("the run is cut off, after the tree kept at the session's start was pruned", () => {
     expect(killed.cut.code, killed.cut.out).toBe(128)
     expect(readFileSync(join(killed.c.agent.state, "start-tree"), "utf8").trim()).toBe("gone")
@@ -213,7 +212,7 @@ describe("the same, where the run is killed while that session works, after the 
   })
 })
 
-describe("a working session commits a file its step does not write, and the record of its start is then removed from git's own directory (REQ-ALG-008 acceptance 16, REQ-FLOW-005 step 3)", () => {
+describe("a working session commits a file its step does not write, and the record of its start is then removed from git's own directory (REQ-ALG-008-A16, REQ-FLOW-005-S3)", () => {
   it("the run that started it still asks, naming the file, and commits nothing of the step", () => {
     const { c, asked } = removed
     expect(asked.code, asked.out).toBe(0)
@@ -228,7 +227,7 @@ describe("a working session commits a file its step does not write, and the reco
   })
 })
 
-describe("an evaluating session amends the commit it started from and git no longer holds it: the run that started it lets no other commit stand in (REQ-ALG-008, REQ-FLOW-005 step 3)", () => {
+describe("an evaluating session amends the commit it started from and git no longer holds it: the run that started it lets no other commit stand in (REQ-ALG-008, REQ-FLOW-005-S3)", () => {
   it("git no longer holds the commit the session started from", () => {
     expect(readFileSync(join(amended.c.agent.state, "start-commit"), "utf8").trim()).toBe("gone")
   })

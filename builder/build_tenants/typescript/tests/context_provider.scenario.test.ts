@@ -353,7 +353,7 @@ describe("with a real provider of the context and the trial, as the full check p
       expect(settings.context?.identity).toBe(sha256(join(traced.folder, "built.binding.json")))
     })
 
-    it("REQ-ALG-007 acceptance 14: the specification's and the build's working briefs, with different write grants, each give the context as reused, by the same place and content identity, for the question of its query and no other", () => {
+    it("REQ-ALG-007-A14: the specification's and the build's working briefs, with different write grants, each give the context as reused, by the same place and content identity, for the question of its query and no other", () => {
       for (const brief of [built.spec, built.work]) {
         expect(lineOf(brief, "- context standing:"), brief).toContain("- context standing: reused. Its bytes are verified, and the assessment accepted for its exact query supports its answer, for the question of the query builder322-hello-writer-carrier-intake and no other.")
       }
@@ -364,7 +364,7 @@ describe("with a real provider of the context and the trial, as the full check p
       expect(lineOf(built.work, "- context:")).toBe(reference)
     })
 
-    it("REQ-ALG-007 acceptance 16: the ticket asks for an option of the command, a question of the product's law the query, on workflow constraints, does not cover; the build's brief names the answer as standing for the query's question alone, and the owners of what lies outside it, each by place", () => {
+    it("REQ-ALG-007-A16: the ticket asks for an option of the command, a question of the product's law the query, on workflow constraints, does not cover; the build's brief names the answer as standing for the query's question alone, and the owners of what lies outside it, each by place", () => {
       expect(lineOf(built.work, "- context standing:")).toContain("for the question of the query builder322-hello-writer-carrier-intake and no other")
       const owners = lineOf(built.work, "- context owners:")
       expect(owners).toContain(`the prepared result lists 0 gaps, at ${join(traced.folder, "delivery", "CONTEXT.json")}.`)
@@ -373,7 +373,7 @@ describe("with a real provider of the context and the trial, as the full check p
       expect(owners).toContain("the context's own standing to the provider's public check, at .stdo-builder/local/context/write-build.work.json")
     })
 
-    it("REQ-ALG-007 acceptance 14: the second brief consumes the result prepared once, before the first: the trace holds one bind and the consumes before any brief, none after, and through the binding, for each brief, only the provider's public select and check, which the brief names as the checks made for it", () => {
+    it("REQ-ALG-007-A14: the second brief consumes the result prepared once, before the first: the trace holds one bind and the consumes before any brief, none after, and through the binding, for each brief, only the provider's public select and check, which the brief names as the checks made for it", () => {
       expect(built.prepared).toEqual(["bind", "consume", "consume"])
       expect(traced.calls()).toEqual(built.prepared)
       expect(built.specCalls).toEqual(["select", "check"])
@@ -385,7 +385,7 @@ describe("with a real provider of the context and the trial, as the full check p
       expect(lineOf(built.work, "- context standing:")).toContain("the framework's own: the product the query names against the definition file's, the frame, its revision, the kind of session, the binding against the identity the settings record, the context's place, where the session may read: each holds")
     })
 
-    it("REQ-ALG-007 acceptance 14, 21: each brief gives its own subject, authority and start, the build's the test file its check runs; the file each working session first reads is the one its brief names, a file when the session began", () => {
+    it("REQ-ALG-007-A14, REQ-ALG-007-A21: each brief gives its own subject, authority and start, the build's the test file its check runs; the file each working session first reads is the one its brief names, a file when the session began", () => {
       expect(lineOf(built.spec, "- produce:")).not.toBe(lineOf(built.work, "- produce:"))
       expect(lineOf(built.work, "- start:")).toBe("- start: build_tenants/main/tests/run.sh (the last findings name it and a check's command names it).")
       expect(lineOf(built.work, "- write:")).toContain("A context, whatever it says, adds nothing to what this session may write.")
@@ -396,7 +396,7 @@ describe("with a real provider of the context and the trial, as the full check p
       expect(built.opened.some((l) => l.endsWith(" missing"))).toBe(false)
     })
 
-    it("REQ-ALG-007 acceptance 14: the evaluating session that follows, whose frame the binding names a working session's context under, is given none of it: no place, no leave to read it and no call of the provider; its start lies in its evidence", () => {
+    it("REQ-ALG-007-A14: the evaluating session that follows, whose frame the binding names a working session's context under, is given none of it: no place, no leave to read it and no call of the provider; its start lies in its evidence", () => {
       expect(built.evaluation).toBeDefined()
       expect(lineOf(built.evaluation, "- context:")).toBe("- context: the binding names, under this frame's name, a context for a working session of revision 1; it is not given to this session, its provider is not run, and it is no evidence.")
       expect(built.evaluation).not.toContain("CONTEXT.md")
@@ -418,7 +418,7 @@ describe("with a real provider of the context and the trial, as the full check p
       expect(lineOf(purpose.brief, "- do not read:")).not.toContain("the context named here may be read")
     })
 
-    it("REQ-ALG-007 acceptance 22: after the user's no with a reason, the build's working brief gives the context as verified bytes whose answer does not stand, naming the fact on findings with its value in the query and in the session's inputs, and the owners", () => {
+    it("REQ-ALG-007-A22: after the user's no with a reason, the build's working brief gives the context as verified bytes whose answer does not stand, naming the fact on findings with its value in the query and in the session's inputs, and the owners", () => {
       const standing = lineOf(built.again, "- context standing:")
       expect(standing).toContain("- context standing: no coverage, whatever the standing of its bytes: its bytes are verified, and its answer does not stand for this work.")
       expect(standing).toContain("finding_present differs (in the query false; in this session's inputs true, as findings kept)")
@@ -426,7 +426,7 @@ describe("with a real provider of the context and the trial, as the full check p
       expect(lineOf(built.again, "- context owners:")).toContain("falls to its owner, each by its place: the method's law to the sections of the method release this packet names")
     })
 
-    it("REQ-ALG-007 acceptance 20, REQ-PARAM-001: with a binding, every brief of scenario S1 and of the next ticket is within the size REQ-PARAM-001 gives, and holds no line of the context", () => {
+    it("REQ-ALG-007-A20, REQ-PARAM-001: with a binding, every brief of scenario S1 and of the next ticket is within the size REQ-PARAM-001 gives, and holds no line of the context", () => {
       const context = readFileSync(join(traced.folder, "delivery", "CONTEXT.md"), "utf8").split("\n").filter((l) => l.length > 40)
       expect(built.s1Briefs.map((b) => b.split("\n")[0])).toEqual(["induct-ticket.work.md", "write-build.evaluation.md", "write-build.work.md", "write-specification.work.md"])
       expect(built.s1Briefs.filter((b) => b.includes("- context standing:")).length).toBeGreaterThan(0)
@@ -436,7 +436,7 @@ describe("with a real provider of the context and the trial, as the full check p
       }
     })
 
-    it("REQ-ALG-007 law 6: no context, its checks or a measure of a session is in the event log or the ticket", () => {
+    it("REQ-ALG-007-L6: no context, its checks or a measure of a session is in the event log or the ticket", () => {
       const log = built.p.ws.read(".stdo-builder", "local", "events.log") ?? ""
       expect(log).not.toContain("CONTEXT")
       expect(log).not.toContain("context standing")
@@ -449,7 +449,7 @@ describe("with a real provider of the context and the trial, as the full check p
     /** The standing line of a variant's brief. */
     const failing = (brief: string | undefined): string => lineOf(brief, "- context standing:")
 
-    it("REQ-ALG-007 acceptance 17: with the method release the definition file selects not the one the provider's index is bound to, the brief names the gap and the owner, and no earlier answer as standing", () => {
+    it("REQ-ALG-007-A17: with the method release the definition file selects not the one the provider's index is bound to, the brief names the gap and the owner, and no earlier answer as standing", () => {
       const standing = failing(variants["method"])
       expect(standing).toContain("- context standing: no coverage")
       expect(standing).toContain("the method release against the definition file's: fails")
@@ -459,7 +459,7 @@ describe("with a real provider of the context and the trial, as the full check p
       expect(lineOf(variants["method"], "- context owners:")).toContain("what the context would have covered falls to its owner")
     })
 
-    it("REQ-ALG-007 acceptance 17: with the query changed, the brief names the gap and the owner, and no earlier answer as standing", () => {
+    it("REQ-ALG-007-A17: with the query changed, the brief names the gap and the owner, and no earlier answer as standing", () => {
       const standing = failing(variants["query"])
       expect(standing).toContain("- context standing: no coverage")
       expect(standing).toContain("boundary_kind differs")
@@ -468,7 +468,7 @@ describe("with a real provider of the context and the trial, as the full check p
       expect(lineOf(variants["query"], "- context owners:")).toContain("what the context would have covered falls to its owner")
     })
 
-    it("REQ-ALG-007 acceptance 17: a context whose bytes are verified and for whose query no assessment is accepted is named as verified bytes with an unassessed answer, and no earlier answer stands", () => {
+    it("REQ-ALG-007-A17: a context whose bytes are verified and for whose query no assessment is accepted is named as verified bytes with an unassessed answer, and no earlier answer stands", () => {
       const standing = failing(variants["unassessed"])
       expect(standing).toContain("its bytes are verified, with an unassessed answer")
       expect(standing).toContain("the assessment accepted for the exact query: fails")
@@ -476,7 +476,7 @@ describe("with a real provider of the context and the trial, as the full check p
       expect(standing).toContain("No earlier answer of this context stands for this work.")
     })
 
-    it("REQ-ALG-007 acceptance 18: with the query naming another product, the framework's own check fails, though the provider's public check holds", () => {
+    it("REQ-ALG-007-A18: with the query naming another product, the framework's own check fails, though the provider's public check holds", () => {
       const standing = failing(variants["product"])
       expect(standing).toContain("the product the query names against the definition file's: fails")
       expect(standing).toContain("target_product differs (in the query \"urn:stdo:product-definition:hellocli\"; in this session's inputs \"urn:stdo:product-definition:hello\", as product definition)")
@@ -485,13 +485,13 @@ describe("with a real provider of the context and the trial, as the full check p
       expect(standing).not.toContain("task differs")
     })
 
-    it("REQ-ALG-007 acceptance 18: with the binding naming the context for another kind of session, the framework's own check of the kind fails alone, and the brief names that gap", () => {
+    it("REQ-ALG-007-A18: with the binding naming the context for another kind of session, the framework's own check of the kind fails alone, and the brief names that gap", () => {
       const standing = failing(variants["kind"])
       expect(standing).toContain("the assessment accepted for the exact query: each holds; the framework's own: the kind of session: fails")
       expect(standing).not.toContain("differs")
     })
 
-    it("REQ-ALG-007 acceptance 18: with the binding naming the context for another revision of the frame, the framework's own check of the revision fails alone, and the brief names that gap", () => {
+    it("REQ-ALG-007-A18: with the binding naming the context for another revision of the frame, the framework's own check of the revision fails alone, and the brief names that gap", () => {
       const standing = failing(variants["revision"])
       expect(standing).toContain("the assessment accepted for the exact query: each holds; the framework's own: its revision: fails")
       expect(standing).not.toContain("differs")

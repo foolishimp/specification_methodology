@@ -27,7 +27,7 @@ two sessions at once.
 
 Acceptance:
 
-- The method's graph is written in these terms, with nothing left to the
+- REQ-GRAPH-001-A1: The method's graph is written in these terms, with nothing left to the
   framework's code.
 
 From: product definition, the terms "Graph function", "Graph language" and
@@ -62,11 +62,11 @@ vector writes, such as a ticket the user writes.
 
 Acceptance:
 
-- A graph that declares each of these for a vector is read and written back
+- REQ-GRAPH-002-A1: A graph that declares each of these for a vector is read and written back
   without loss.
-- A vector of the method's graph that writes the code and ends in no decision
+- REQ-GRAPH-002-A2: A vector of the method's graph that writes the code and ends in no decision
   is refused, and so is one that writes only the design and ends in one.
-- A frame for the evaluating session of a vector that declares no evaluation
+- REQ-GRAPH-002-A3: A frame for the evaluating session of a vector that declares no evaluation
   is refused.
 
 From: product definition, the terms "Step", "Evaluation" and "Check".
@@ -89,11 +89,11 @@ other nodes.
 
 Acceptance:
 
-- For each node, the framework lists the files in the workspace that the node
+- REQ-GRAPH-003-A1: For each node, the framework lists the files in the workspace that the node
   covers.
-- The same graph, over two definition files that give different paths to the
+- REQ-GRAPH-003-A2: The same graph, over two definition files that give different paths to the
   code, covers the files each one names.
-- In the method's graph the user's yes accepts the intent, the product
+- REQ-GRAPH-003-A3: In the method's graph the user's yes accepts the intent, the product
   definition and the requirements; an evaluation's yes accepts the design and
   the tests; and both accept the code.
 
@@ -109,8 +109,8 @@ rule about a particular node, vector, asset or governed product.
 
 Acceptance:
 
-- Scenario S6 ends as it should with no change to the framework.
-- The code that traverses a graph names no node, vector or asset of the
+- REQ-GRAPH-004-A1: Scenario S6 ends as it should with no change to the framework.
+- REQ-GRAPH-004-A2: The code that traverses a graph names no node, vector or asset of the
   method's graph.
 
 From: intent, model, "The graph carries the method."
@@ -134,10 +134,10 @@ and read each entry, with what it rests on.
 
 Acceptance:
 
-- No two entries have the same name.
-- An entry that writes what is no node of the governing graph is refused,
+- REQ-GRAPH-005-A1: No two entries have the same name.
+- REQ-GRAPH-005-A2: An entry that writes what is no node of the governing graph is refused,
   before a step runs.
-- From the list alone, a person can say what each graph function is for.
+- REQ-GRAPH-005-A3: From the list alone, a person can say what each graph function is for.
 
 From: product definition, the terms "Graph function" and "Registry"; intent,
 outcome 5.
@@ -145,13 +145,13 @@ outcome 5.
 ### REQ-GRAPH-006 An outer vector is closed only by the nodes it writes
 
 Where a vector's graph function is a sequence or a workflow, each step of its
-inner vectors appears in the event log as any other (REQ-FLOW-005, step 2).
+inner vectors appears in the event log as any other (REQ-FLOW-005-S2).
 The outer vector is still closed only by the checks and the acceptance of the
 nodes it writes (REQ-ALG-004).
 
 Acceptance:
 
-- Where a check of a node the outer vector writes says no, the inner vector
+- REQ-GRAPH-006-A1: Where a check of a node the outer vector writes says no, the inner vector
   that writes the node does not close, and neither does the outer vector.
 
 From: intent, guard rail 3.

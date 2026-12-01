@@ -10,7 +10,7 @@
  * so the run writes the build, its evaluation says no, and the build is
  * written again, with one line more each time: the third session. Those
  * sessions are started by the fixture agent's command, as processes of their
- * own, so each can leave the design changed (REQ-FLOW-005 step 3).
+ * own, so each can leave the design changed (REQ-FLOW-005-S3).
  *
  * @uses C14 C5 C6
  * @is REQ-VERIFY-002 REQ-FLOW-005 REQ-PARAM-003
@@ -96,7 +96,7 @@ describe("REQ-PARAM-003 limits on a step and on a run", () => {
     const no = fixturesLike((f) => write(join(f, "write-build", "evaluation", "files", "build_tenants", "main", "evaluations", "build", "verdict.json"), '{"verdict": "no"}\n'))
     await w.setup()
     const agent = fixtureAgent(w, no)
-    // Each working session on the build leaves the design with a line of its own more (REQ-FLOW-005 step 3).
+    // Each working session on the build leaves the design with a line of its own more (REQ-FLOW-005-S3).
     agent.each("write-build.work", "printf 'Written by the session %s.\\n' \"$$\" >> build_tenants/main/design/DESIGN.md\n")
     await w.ticket(S1_TICKET)
     for (let n = 0; n < 2; n++) {

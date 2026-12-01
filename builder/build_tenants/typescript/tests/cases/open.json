@@ -3,7 +3,7 @@
   "requirement": "REQ-ALG-005",
   "cases": [
     {
-      "covers": ["REQ-ALG-005 law 1"],
+      "covers": ["REQ-ALG-005-L1"],
       "says": "A standing verdict of yes does not close the design while its check says no.",
       "given": {
         "fixture": "method",
@@ -21,7 +21,7 @@
       "expect": { "open": true }
     },
     {
-      "covers": ["REQ-ALG-005 law 2", "REQ-ALG-005 acceptance 1"],
+      "covers": ["REQ-ALG-005-L2", "REQ-ALG-005-A1"],
       "says": "A requirement of a built product was changed (r1 to r2). The design, which needs the requirements, is open; nothing told it what changed.",
       "given": {
         "fixture": "method",
@@ -39,7 +39,7 @@
       "expect": { "open": true }
     },
     {
-      "covers": ["REQ-ALG-005 acceptance 1"],
+      "covers": ["REQ-ALG-005-A1"],
       "says": "The same change opens the code, which needs the requirements too.",
       "given": {
         "fixture": "method",
@@ -57,7 +57,7 @@
       "expect": { "open": true }
     },
     {
-      "covers": ["REQ-ALG-005 acceptance 1"],
+      "covers": ["REQ-ALG-005-A1"],
       "says": "The same change leaves the intent, which does not depend on the requirements, closed.",
       "given": {
         "fixture": "method",
@@ -71,7 +71,7 @@
       "expect": { "open": false }
     },
     {
-      "covers": ["REQ-ALG-005 law 3"],
+      "covers": ["REQ-ALG-005-L3"],
       "says": "On main, the code was entered by a ticket now done (t1). Neither that ticket nor any log is an input, and the code is closed.",
       "given": {
         "fixture": "method",
@@ -94,7 +94,7 @@
       "expect": { "open": false }
     },
     {
-      "covers": ["REQ-ALG-005 acceptance 2"],
+      "covers": ["REQ-ALG-005-A2"],
       "says": "A ticket's branch just made from main for a new ticket, not yet inducted: the design, closed on main, is closed.",
       "given": {
         "fixture": "method",
@@ -161,7 +161,7 @@
       "expect": { "open": true }
     },
     {
-      "covers": ["REQ-GRAPH-006 acceptance 1"],
+      "covers": ["REQ-GRAPH-006-A1"],
       "says": "Every record make-final declares stands, but a check of the final text, which its inner polish writes, says no: the outer vector is open.",
       "given": {
         "fixture": "small",
@@ -179,7 +179,7 @@
       "expect": { "open": true }
     },
     {
-      "covers": ["REQ-METHOD-005 acceptance 1"],
+      "covers": ["REQ-METHOD-005-A1"],
       "says": "A requirement with no test: the tests' tracing check says no, and the vector that produces the tests is open though its verdict stands.",
       "given": {
         "fixture": "method",
@@ -197,7 +197,7 @@
       "expect": { "open": true }
     },
     {
-      "covers": ["REQ-METHOD-005 acceptance 2"],
+      "covers": ["REQ-METHOD-005-A2"],
       "says": "Code that names a requirement which does not exist: the code's tracing check says no, and the vector that produces the code is open.",
       "given": {
         "fixture": "method",

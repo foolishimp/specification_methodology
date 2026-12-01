@@ -32,7 +32,7 @@ beforeAll(async () => {
 
 afterAll(clean)
 
-describe("QA-03, REQ-METHOD-006 acceptance 7: the induction does not close on a term that does not compose", () => {
+describe("QA-03, REQ-METHOD-006-A7: the induction does not close on a term that does not compose", () => {
   it("the induction is not closed, the user is not asked, and no other vector runs", () => {
     expect(ticket).not.toBe("")
     expect(log.some((e) => e.event === "vector closed" && e.ticket === ticket)).toBe(false)

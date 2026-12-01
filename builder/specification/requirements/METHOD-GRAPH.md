@@ -19,9 +19,9 @@ session (REQ-GRAPH-002).
 
 Acceptance:
 
-- Set-up puts this graph in place for a governed product without the user
+- REQ-METHOD-001-A1: Set-up puts this graph in place for a governed product without the user
   writing a graph.
-- Every vector of the graph declares the frame of each of its sessions.
+- REQ-METHOD-001-A2: Every vector of the graph declares the frame of each of its sessions.
 
 From: product definition, "Product boundary"; intent, purpose.
 
@@ -38,9 +38,9 @@ the kinds of ticket, the classes of change and the triage.
 
 Acceptance:
 
-- After the first step for a ticket, the ticket holds each of the five and
+- REQ-METHOD-002-A1: After the first step for a ticket, the ticket holds each of the five and
   the term.
-- The file and the section the frame names for the kind, the class and the
+- REQ-METHOD-002-A2: The file and the section the frame names for the kind, the class and the
   triage are there in the method release the product selects.
 
 From: product definition, the term "Ticket"; intent, purpose, "specification,
@@ -55,13 +55,13 @@ before the user has accepted the requirements as they stand.
 
 Acceptance:
 
-- On a built product whose requirements changed after the user accepted
+- REQ-METHOD-003-A1: On a built product whose requirements changed after the user accepted
   them, a term that enters at the design or at the tests does not compose,
   and says to enter at the requirements; with no ticket, the requirements are
   asked for again before the design.
-- A ticket whose term names the intent, the product definition and the
+- REQ-METHOD-003-A2: A ticket whose term names the intent, the product definition and the
   requirements one by one waits for the user at each of the three.
-- In scenario S1, where no vector fails and the user says yes each time, the
+- REQ-METHOD-003-A3: In scenario S1, where no vector fails and the user says yes each time, the
   user is asked three times: to confirm the ticket, to accept the
   specification and to accept the built product.
 
@@ -83,12 +83,12 @@ judges the three (REQ-METHOD-006).
 
 Acceptance:
 
-- In a term that names the tests and the code each on its own, the vector
+- REQ-METHOD-004-A1: In a term that names the tests and the code each on its own, the vector
   that writes the code does not run before the tests exist and have been
   evaluated.
-- The vector that writes the tests rests on the requirements alone: neither
+- REQ-METHOD-004-A2: The vector that writes the tests rests on the requirements alone: neither
   the design nor the code is among what it rests on.
-- A run does not end as done before the user's last decision is recorded.
+- REQ-METHOD-004-A3: A run does not end as done before the user's last decision is recorded.
 
 From: product definition, the term "Evaluation"; intent, purpose, "have an LLM
 agent build it reliably".
@@ -109,14 +109,14 @@ requirements have cannot be run.
 
 Acceptance:
 
-- A requirement with no test leaves the vector that writes the tests open.
-- Code that names a requirement which does not exist leaves the vector that
+- REQ-METHOD-005-A1: A requirement with no test leaves the vector that writes the tests open.
+- REQ-METHOD-005-A2: Code that names a requirement which does not exist leaves the vector that
   writes the code open.
-- The tests name requirements of another product, of a family that the check
+- REQ-METHOD-005-A3: The tests name requirements of another product, of a family that the check
   of the tests declares to be another product's. Those names do not make that
   check say no. Without the declaration, they leave the vector that writes
   the tests open.
-- A check that declares a family the requirements have to be another
+- REQ-METHOD-005-A4: A check that declares a family the requirements have to be another
   product's cannot be run.
 
 From: product definition, "Build", "until the two agree"; the method's rule
@@ -229,54 +229,54 @@ the term written in an induction entry's place inducts the whole ticket again.
 
 Acceptance:
 
-- In scenario S1, where no vector fails and the user says yes each time, the
+- REQ-METHOD-006-A1: In scenario S1, where no vector fails and the user says yes each time, the
   term is the specification and then the build, and four sessions are
   started: the induction, the specification, the build and its evaluation.
   Every check of the design, the tests and the code passes, and a run started
   after the merge is refused, with nothing to build.
-- A term of the six, one by one, starts one session on each and none on the
+- REQ-METHOD-006-A2: A term of the six, one by one, starts one session on each and none on the
   specification or the build.
-- A term that ends at the specification starts no session after it. The
+- REQ-METHOD-006-A3: A term that ends at the specification starts no session after it. The
   ticket is done, and the next run builds what is missing.
-- The evaluation of the build says no: the next working session on the build
+- REQ-METHOD-006-A4: The evaluation of the build says no: the next working session on the build
   is told where the findings are.
-- A term of the design and then the code, entering at the design, starts no
+- REQ-METHOD-006-A5: A term of the design and then the code, entering at the design, starts no
   session on the specification or the tests.
-- The user edits the ticket's term: the next run asks the user to confirm the
+- REQ-METHOD-006-A6: The user edits the ticket's term: the next run asks the user to confirm the
   induction again, and the run after it works by the new term.
-- A term that does not write the node at which the work enters is not well
+- REQ-METHOD-006-A7: A term that does not write the node at which the work enters is not well
   formed: the induction does not close, and the run stops on it, saying why.
-- A term with a gap, as the requirements and then the code, one against the
+- REQ-METHOD-006-A8: A term with a gap, as the requirements and then the code, one against the
   edges, as the code and then the tests, and one that writes past where the
   work ends, as the specification and the build ending at the design, are not
   well formed, and each finding names the entry and the node.
-- A term of the specification alone whose session leaves no requirements
+- REQ-METHOD-006-A9: A term of the specification alone whose session leaves no requirements
   does not close, and the ticket is not merged.
-- Both packets of the build name the design, the tests and the code and every
+- REQ-METHOD-006-A10: Both packets of the build name the design, the tests and the code and every
   check of them. The working one lets its session write all three,
   and the evaluating one names, among the results, the ground on the tests
   above.
-- A term of the intent and the product definition one by one, and then an
+- REQ-METHOD-006-A11: A term of the intent and the product definition one by one, and then an
   induction entry from the requirements to the code, is built to the merge.
   When the run reaches the entry, its session chooses the requirements and
   then the build, the user confirms the term with the entry so replaced, and
   seven sessions are started: the induction, the two, the induction on the
   stretch, the requirements, the build and its evaluation.
-- In an induction entry's place, a term that is not well formed as the work
+- REQ-METHOD-006-A12: In an induction entry's place, a term that is not well formed as the work
   of the stretch, one that changes anything else of the confirmed term, and
   one that holds an induction entry over the same or a larger stretch are
   each a no, with what was found; so is a session that changes any other line
   of the ticket. The induction does not close, and the user is not asked.
-- An induction entry that names no stretch, one over the whole work, one that
+- REQ-METHOD-006-A13: An induction entry that names no stretch, one over the whole work, one that
   is the term's first entry, and a stretch named on any other entry are not
   well formed.
-- While the run waits at an induction entry, before or after its session,
+- REQ-METHOD-006-A14: While the run waits at an induction entry, before or after its session,
   the user edits the ticket's term: the next run holds the edit as the
   user's, binds no stretch, and asks the user to confirm the induction of the
   whole ticket again, with no session where the term is well formed. Where it
   is not, the induction runs again on the whole ticket, and the question says
   so.
-- A product built by the specification and then the build is done on main
+- REQ-METHOD-006-A15: A product built by the specification and then the build is done on main
   under the six, and one built by the six is done under the two.
 
 From: product definition, "Ask", "at which node it enters the graph", and the
@@ -301,14 +301,14 @@ is as it would be without the check.
 
 Acceptance:
 
-- A session that writes requirements that cite a section of the method by its
+- REQ-METHOD-007-A1: A session that writes requirements that cite a section of the method by its
   number leaves the vector that writes the requirements open, and the check
   names the line; once the page names the section by its heading, that check
   passes.
-- The packet of a session that writes one of these assets says, in the line
+- REQ-METHOD-007-A2: The packet of a session that writes one of these assets says, in the line
   of that check, that the pages name what they cite by a stable name and that
   the framework checks it.
-- With a manager that has no reference check, a run says so once, runs no
+- REQ-METHOD-007-A3: With a manager that has no reference check, a run says so once, runs no
   such check, gives no packet a line of it, and closes each step as it would
   without the check.
 

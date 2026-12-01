@@ -74,7 +74,7 @@ export class Git extends Context.Service<Git, {
   readonly tipOf: (folder: string, name: string) => Effect.Effect<string | undefined, GitRefused>
   /** Commits what the folder holds, or only `paths`, on the line named `line`, staging where it must in an index of the commit's own at `index`, in a place git ignores within the folder; none where nothing changed, and the files where git could not merge them. Below the top of a repository, a merge in progress is completed only where it takes in what the line `taken` holds (D240). */
   readonly commit: (folder: string, index: string, line: string, message: string, paths?: readonly string[], taken?: string) => Effect.Effect<Committed, GitRefused>
-  /** Commits on `line` the file at `path` as `text` gives it, and nothing else the folder holds; none where the line's tip holds that text there (REQ-FLOW-006 step 3, D227). */
+  /** Commits on `line` the file at `path` as `text` gives it, and nothing else the folder holds; none where the line's tip holds that text there (REQ-FLOW-006-S3, D227). */
   readonly commitText: (folder: string, index: string, line: string, message: string, path: string, text: string) => Effect.Effect<string | undefined, GitRefused>
   /** Puts the file at `path` as the line `from` has it in the folder, by git. */
   readonly takeFrom: (folder: string, from: string, path: string) => Effect.Effect<void, GitRefused>

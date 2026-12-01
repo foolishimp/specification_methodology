@@ -231,7 +231,7 @@ describe("an answer given again before the run writes nothing", () => {
       expect(k?.again.said.out).toMatch(/run[^.]*commits the step's result/)
     })
 
-    it(`REQ-FLOW-006 acceptance, REQ-FLOW-003 step 1: after the second ${second}, the run commits what the step writes and the file said yes to as the step's result, and makes no commit of the user's change by hand`, () => {
+    it(`REQ-FLOW-006 acceptance, REQ-FLOW-003-S1: after the second ${second}, the run commits what the step writes and the file said yes to as the step's result, and makes no commit of the user's change by hand`, () => {
       const k = again.get(second)
       const result = k?.next.onBranch.find((m) => m.subject === "the result of the step on write-specification")
       expect(result, JSON.stringify(k?.next.onBranch)).toBeDefined()
@@ -251,7 +251,7 @@ describe("an answer given again before the run writes nothing", () => {
     expect(a.said.out).toMatch(/run[^.]*commits the step's result/)
   })
 
-  it("REQ-FLOW-006 acceptance, REQ-FLOW-003 step 1: the run then commits what the step writes as the step's result, and makes no commit of the user's change by hand", () => {
+  it("REQ-FLOW-006 acceptance, REQ-FLOW-003-S1: the run then commits what the step writes as the step's result, and makes no commit of the user's change by hand", () => {
     const { next, c } = putBack
     const result = next.onBranch.find((m) => m.subject === "the result of the step on write-specification")
     expect(result, JSON.stringify(next.onBranch)).toBeDefined()

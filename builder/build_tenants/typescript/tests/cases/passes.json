@@ -4,8 +4,8 @@
   "cases": [
     {
       "covers": [
-        "REQ-ALG-004 law 1",
-        "REQ-ALG-004 acceptance 1"
+        "REQ-ALG-004-L1",
+        "REQ-ALG-004-A1"
       ],
       "says": "The session reported success but wrote no design. Its report is no input: the design it writes is not there, its check says no and no verdict stands.",
       "given": {
@@ -78,7 +78,7 @@
     },
     {
       "covers": [
-        "REQ-ALG-004 law 2"
+        "REQ-ALG-004-L2"
       ],
       "says": "The verdict was given when the requirements were r1; they are r2 now. On changed content it counts as absent.",
       "given": {
@@ -155,7 +155,7 @@
     },
     {
       "covers": [
-        "REQ-ALG-004 law 2"
+        "REQ-ALG-004-L2"
       ],
       "says": "The ticket's confirmed term writes the design. The verdict was not given on this ticket's words, so it counts as absent.",
       "given": {
@@ -245,8 +245,8 @@
     },
     {
       "covers": [
-        "REQ-ALG-004 law 2",
-        "REQ-ALG-004 law 3"
+        "REQ-ALG-004-L2",
+        "REQ-ALG-004-L3"
       ],
       "says": "The same verdict, with a ticket that enters at the code: the design is not the entry vector, the ticket is not among what the verdict stands for, and the verdict is used again for exactly its content.",
       "given": {
@@ -328,7 +328,7 @@
     },
     {
       "covers": [
-        "REQ-ALG-004 law 3"
+        "REQ-ALG-004-L3"
       ],
       "says": "A verdict given at the entry vector of a ticket now done, on main: the ticket it was given on is no longer what it stands for, and on the same content it is used again.",
       "given": {
@@ -450,7 +450,7 @@
     },
     {
       "covers": [
-        "REQ-ALG-004 law 2"
+        "REQ-ALG-004-L2"
       ],
       "says": "The user's answer on the requirements was given when the product definition was p1; it is p2 now.",
       "given": {
@@ -510,8 +510,8 @@
     },
     {
       "covers": [
-        "REQ-ALG-004 law 4",
-        "REQ-ALG-004 acceptance 2"
+        "REQ-ALG-004-L4",
+        "REQ-ALG-004-A2"
       ],
       "says": "The user wrote the design by hand, as d9, and it was judged on d9: it is judged as one a session wrote. Nothing in the inputs says who wrote it.",
       "given": {
@@ -663,7 +663,7 @@
     },
     {
       "covers": [
-        "REQ-ALG-004 law 2"
+        "REQ-ALG-004-L2"
       ],
       "says": "The first vector: the user confirmed the ticket as t1, then edited it to t2. The confirmation no longer stands.",
       "given": {
@@ -831,7 +831,7 @@
     },
     {
       "covers": [
-        "REQ-ALG-004 acceptance 3"
+        "REQ-ALG-004-A3"
       ],
       "says": "The user said no to the intent, and no content changed: the design's own checks and verdict stand, and it does not pass, since the requirements it rests on depend on an intent that is not accepted.",
       "given": {
@@ -913,7 +913,7 @@
     },
     {
       "covers": [
-        "REQ-ALG-004 law 5"
+        "REQ-ALG-004-L5"
       ],
       "says": "Every asset is there and nothing is recorded, so the intent is not accepted, and no check of the code was done: each says neither yes nor no, and that no answer of it can change what is done next, and the code does not pass.",
       "given": {
@@ -982,42 +982,42 @@
   "elsewhere": [
     {
       "covers": [
-        "REQ-ALG-004 law 5"
+        "REQ-ALG-004-L5"
       ],
       "in": "checks_where_they_count.scenario.test.ts",
       "says": "The tests' run.sh is in the workspace's folder from the first run on, and the code's check that runs it is not run while the code is not there; it is then run once before the user is asked about the build, and once in the run that merges."
     },
     {
       "covers": [
-        "REQ-ALG-004 acceptance 4"
+        "REQ-ALG-004-A4"
       ],
       "in": "new_ticket.scenario.test.ts",
       "says": "After S1's ticket is done, a new ticket that changes the code alone finds the intent, the product definition, the requirements, the design and the tests accepted by the resolutions of the done ticket: no session runs on them and the user is asked on the code alone."
     },
     {
       "covers": [
-        "REQ-ALG-004 acceptance 5"
+        "REQ-ALG-004-A5"
       ],
       "in": "resolutions.scenario.test.ts",
       "says": "After S1's ticket is done with the user's yes to the requirements, the next ticket holds the user's no on the same content: the requirements are not accepted, and the code, which rests on them, is not built."
     },
     {
       "covers": [
-        "REQ-ALG-004 acceptance 6"
+        "REQ-ALG-004-A6"
       ],
       "in": "resolutions.scenario.test.ts",
       "says": "The user's yes to the requirements names a commit git does not hold: it counts as absent, and the run asks the user again on the specification."
     },
     {
       "covers": [
-        "REQ-ALG-004 acceptance 7"
+        "REQ-ALG-004-A7"
       ],
       "in": "one_folder.scenario.test.ts",
       "says": "Main, taken into the ticket's branch after the user's yes, changed a file of the node to what the branch holds: the yes counts as absent, and the user is asked again."
     },
     {
       "covers": [
-        "REQ-ALG-004 acceptance 8"
+        "REQ-ALG-004-A8"
       ],
       "in": "one_rule.scenario.test.ts",
       "says": "On a built product, under a ticket whose term is the design and then the code, whose sessions change no asset: a working session is started on the code though S1's resolution stands for it as it is, and the ticket waits for the user's answer on the code, unmerged, until a resolution under it accepts the code."
