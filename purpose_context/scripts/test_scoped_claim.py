@@ -1,0 +1,299 @@
+#!/usr/bin/env python3
+"""Controls for scoped claims: a claim stands until text its query's answer rests on changes.
+
+usage: test_scoped_claim.py --development-root DIR [unittest arguments]
+
+DIR is a method source tree holding `standards/`. Every control copies the
+selected members and the authored sources into a temporary directory; the
+Product's own files are never written. The claims and the whole-index
+assessment here are control fixtures: the assessment's status is `unknown`,
+its evaluator names it a fixture, and no semantic judgment is made.
+"""
+from __future__ import annotations
+
+import argparse
+import contextlib
+import io
+import json
+from pathlib import Path
+import shutil
+import sys
+import tempfile
+import unittest
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import build_indexes as build  # noqa: E402
+import scoped_claim as scoped  # noqa: E402
+
+core = build.core
+catalog = build.catalog
+
+parser = argparse.ArgumentParser(add_help=False)
+parser.add_argument("--development-root", type=Path, required=True)
+args, unittest_args = parser.parse_known_args()
+
+SOURCE = ["--development-uri", "urn:stdo:development-source:scoped-claim-control",
+          "--predecessor-uri", "stdo://releases/v0.0.0-control/",
+          "--predecessor-manifest-sha256", "0" * 64]
+INDEX = "stdo-sdlc-workflow"
+QUERY = build.PRODUCT / "authoring/sdlc-workflow/queries/ordinary-repair.json"
+FIXTURE = "control fixture: no semantic assessment is made"
+PARAGRAPH = "A paragraph the control inserts outside every ground.\n\n"
+
+
+def quiet(function, argv):
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+        code = function(argv)
+    return code, (json.loads(out.getvalue()) if out.getvalue() else None)
+
+
+class ScopedClaims(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory(prefix="scoped-claim-control-")
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name).resolve()
+        shutil.copytree(args.development_root / "standards", self.root / "method/standards")
+        shutil.copytree(build.PRODUCT / "authoring", self.root / "authoring",
+                        ignore=shutil.ignore_patterns("release-targets", "sdlc-workflow"))
+        self.saved = build.AUTHORING
+        build.AUTHORING = self.root / "authoring"
+        self.addCleanup(setattr, build, "AUTHORING", self.saved)
+        self.method = ["--development-root", str(self.root / "method"), *SOURCE]
+        self.serial = 0
+
+    # helpers
+
+    def bind(self, *members):
+        self.serial += 1
+        out = self.root / f"claim-{self.serial}.json"
+        extra = [item for member in members for item in ("--member", member)]
+        code, result = quiet(scoped.main, ["bind", *self.method, "--index", INDEX, "--query", str(QUERY), "--out", str(out), *extra])
+        self.assertEqual((code, result["status"]), (0, "bound"))
+        return out, core.read_json(out)
+
+    def verify(self, claim_path):
+        return quiet(scoped.main, ["verify", *self.method, "--claim", str(claim_path)])
+
+    def built(self):
+        """The current index built from the copies: (directory, source root)."""
+        self.serial += 1
+        code, reports = quiet(build.main, [*self.method, "--index", INDEX, "--output", str(self.root / f"built-{self.serial}")])
+        self.assertEqual((code, reports[0]["status"]), (0, "built"))
+        directory = self.root / f"built-{self.serial}" / INDEX
+        return directory, directory / "source"
+
+    def grounds(self):
+        return core.read_json(self.built()[0] / "GROUNDS.json")["rules"]
+
+    def member_path(self, member):
+        path = next(row["path"] for row in build.authored(INDEX)["rules"]["members"] if row["id"] == member)
+        return self.root / "method" / path
+
+    def extents(self, rules, member):
+        return [(row["start_line"], row["end_line"]) for ident in rules for row in rules[ident] if row["source"] == member]
+
+    def prose_line(self, member, inside, outside):
+        """A prose line of the member, numbered from 1, inside one of `inside`, outside all of `outside`
+        and in no quotation a rule carries; None when there is none."""
+        quoted = " ".join(build.plain(q) for r in build.authored(INDEX)["rules"]["rules"] for q in r.get("quotes", []))
+        lines = self.member_path(member).read_text().splitlines()
+        for number, line in enumerate(lines, 1):
+            if (any(a <= number <= b for a, b in inside) and not any(a <= number <= b for a, b in outside)
+                    and " the " in line and not line.lstrip().startswith(("#", "|", "-", "*", "`", "<", ">"))
+                    and build.plain(line) not in quoted):
+                return number
+        return None
+
+    def edit_line(self, member, number):
+        path = self.member_path(member)
+        lines = path.read_text().splitlines(keepends=True)
+        lines[number - 1] = lines[number - 1].replace(" the ", " this ", 1)
+        path.write_text("".join(lines))
+
+    def insert_outside_grounds(self, member, rules):
+        """Insert a paragraph after a remainder paragraph of the member; returns its line number."""
+        spans = self.extents(rules, member)
+        lines = self.member_path(member).read_text().splitlines(keepends=True)
+        for n in range(len(lines) - 1):
+            number = n + 1
+            text = lines[n]
+            if (text.strip() and not lines[n + 1].strip() and not any(a <= number <= b for a, b in spans)
+                    and not any(a <= number + 1 <= b for a, b in spans)
+                    and not text.lstrip().startswith(("#", "|", "-", "*", "`", "<", ">", " ")) and text[0].isalpha()):
+                lines.insert(n + 2, PARAGRAPH)
+                self.member_path(member).write_text("".join(lines))
+                return number + 2
+        self.fail("no remainder paragraph in " + member)
+
+    def accept_marked(self):
+        code, reports = quiet(build.main, [*self.method, "--index", INDEX, "--check"])
+        marked = sorted(reports[0]["marked_for_review"])
+        self.serial += 1
+        accepts = [item for rule in marked for item in ("--accept", rule)]
+        code, reports = quiet(build.main, [*self.method, "--index", INDEX, "--output", str(self.root / f"accepted-{self.serial}"), *accepts])
+        self.assertEqual((code, reports[0]["status"]), (0, "built"))
+        return marked
+
+    # what a claim binds
+
+    def test_a_claim_binds_query_selection_grounds_and_remainders_and_carries_no_judgment(self):
+        _, claim = self.bind()
+        rules = self.grounds()
+        query = core.read_json(QUERY)
+        self.assertEqual((claim["query"], claim["query_sha256"]), (query, core.digest(query)))
+        self.assertEqual(list(claim["rules"]), claim["selection"]["selected"])
+        self.assertLess(len(claim["rules"]), len(rules), "the control query must leave some rules unselected")
+        for ident, bound in claim["rules"].items():
+            self.assertEqual(bound["grounds"], {scoped.G.name_of(row): row["sha256"] for row in rules[ident]})
+        held = {row["source"] for ident in claim["rules"] for row in rules[ident]}
+        self.assertEqual(set(claim["covered_members"]), held)
+        self.assertEqual(set(claim["remainders"]), held)
+        self.assertFalse(claim["complete"])
+        self.assertFalse({"status", "evaluator", "evidence", "covered"} & set(claim))
+
+    def test_remainder_is_the_nonblank_text_outside_every_ground(self):
+        text = "# M\n\nkept one\n\n## G\n\nin a ground\n\nkept two\n"
+        self.assertEqual(scoped.remainder(text, [(5, 7)]), ["# M", "kept one", "kept two"])
+        self.assertEqual(scoped.remainder(text, []), ["# M", "kept one", "## G", "in a ground", "kept two"])
+
+    def test_a_claim_covering_every_member_is_complete(self):
+        members = [row["id"] for row in build.authored(INDEX)["rules"]["members"]]
+        _, claim = self.bind(*members)
+        self.assertTrue(claim["complete"])
+        self.assertEqual(claim["covered_members"], members)
+
+    def test_a_covered_member_outside_the_closure_refuses(self):
+        code, _ = quiet(scoped.main, ["bind", *self.method, "--index", INDEX, "--query", str(QUERY),
+                                      "--out", str(self.root / "outside.json"), "--member", "NOT_A_MEMBER"])
+        self.assertEqual(code, 2)
+        self.assertFalse((self.root / "outside.json").exists())
+
+    def test_a_claim_whose_query_differs_from_its_digest_refuses(self):
+        path, claim = self.bind()
+        claim["query"]["id"] = claim["query"]["id"] + "-altered"
+        path.write_bytes(build.encoded(claim))
+        code, _ = self.verify(path)
+        self.assertEqual(code, 2)
+
+    def test_unchanged_source_stands(self):
+        path, _ = self.bind()
+        code, result = self.verify(path)
+        self.assertEqual((code, result["status"], result["changes"]), (0, "stands", []))
+
+    # the controls of PC-G09
+
+    def test_an_edit_to_an_unselected_rules_ground_leaves_the_claim_standing_once_accepted(self):
+        path, claim = self.bind()
+        rules = self.grounds()
+        selected = set(claim["selection"]["selected"])
+        chosen = None
+        for ident in rules:
+            if ident in selected:
+                continue
+            for row in rules[ident]:
+                if row["source"] in claim["covered_members"]:
+                    outside = self.extents({r: rules[r] for r in selected}, row["source"])
+                    number = self.prose_line(row["source"], [(row["start_line"], row["end_line"])], outside)
+                    if number:
+                        chosen = (ident, row["source"], number)
+                        break
+            if chosen:
+                break
+        self.assertIsNotNone(chosen, "an unselected ground in a covered member, disjoint from every selected ground")
+        ident, member, number = chosen
+        self.edit_line(member, number)
+        code, result = self.verify(path)
+        self.assertEqual((code, result["status"]), (1, "pending re-entry"))
+        self.assertIn(ident, result["marked_for_review"])
+        self.assertFalse(set(result["marked_for_review"]) & selected)
+        self.accept_marked()
+        code, result = self.verify(path)
+        self.assertEqual((code, result["status"], result["changes"]), (0, "stands", []))
+        sys.stderr.write(f"\n  unselected ground: {member} line {number} in {ident}'s ground; pending, then stands after acceptance\n")
+
+    def test_an_edit_to_a_selected_rules_ground_voids_the_claim_even_after_acceptance(self):
+        path, claim = self.bind()
+        rules = self.grounds()
+        ident, row, number = next((ident, row, number) for ident in claim["selection"]["selected"] for row in rules[ident]
+                                  for number in [self.prose_line(row["source"], [(row["start_line"], row["end_line"])], [])]
+                                  if number)
+        self.edit_line(row["source"], number)
+        code, result = self.verify(path)
+        self.assertEqual((code, result["status"]), (1, "pending re-entry"))
+        self.assertIn(ident, result["marked_for_review"])
+        self.accept_marked()
+        code, result = self.verify(path)
+        self.assertEqual((code, result["status"]), (1, "void"))
+        self.assertIn({"what": "ground", "rule": ident, "ground": scoped.G.name_of(row)}, result["changes"])
+        self.assertFalse([c for c in result["changes"] if c["what"] == "remainder"])
+        sys.stderr.write(f"\n  selected ground: {row['source']} line {number} in {ident}'s ground; void after acceptance\n")
+
+    def test_new_text_in_a_covered_members_remainder_voids_the_claim_and_names_the_member(self):
+        path, claim = self.bind()
+        rules = self.grounds()
+        member = next(m for m in claim["covered_members"]
+                      if self.member_path(m).read_text().count("\n\n") > 2)
+        number = self.insert_outside_grounds(member, rules)
+        code, reports = quiet(build.main, [*self.method, "--index", INDEX, "--check"])
+        self.assertEqual((reports[0]["status"], reports[0]["marked_for_review"]), ("current", {}))
+        code, result = self.verify(path)
+        self.assertEqual((code, result["status"], result["changes"]), (1, "void", [{"what": "remainder", "member": member}]))
+        sys.stderr.write(f"\n  covered remainder: paragraph at {member} line {number}; no rule marked; void, naming {member}\n")
+
+    def uncovered_edit(self, claim):
+        rules = self.grounds()
+        member = next(row["id"] for row in build.authored(INDEX)["rules"]["members"]
+                      if row["id"] not in claim["covered_members"])
+        return member, self.insert_outside_grounds(member, rules)
+
+    def test_an_edit_to_a_member_the_claim_does_not_cover_leaves_it_standing(self):
+        path, claim = self.bind()
+        complete_path, complete = self.bind(*[row["id"] for row in build.authored(INDEX)["rules"]["members"]])
+        self.assertTrue(complete["complete"])
+        member, number = self.uncovered_edit(claim)
+        code, result = self.verify(path)
+        self.assertEqual((code, result["status"], result["changes"]), (0, "stands", []))
+        # the same edit voids a claim that covers every member
+        code, result = self.verify(complete_path)
+        self.assertEqual((code, result["status"], result["changes"]), (1, "void", [{"what": "remainder", "member": member}]))
+        sys.stderr.write(f"\n  uncovered member: paragraph at {member} line {number}; the claim stands; a complete claim is void\n")
+
+    def test_the_whole_index_assessment_behaves_as_before_on_the_same_edit(self):
+        directory, root = self.built()
+        index, purpose, sources = (core.read_json(directory / name) for name in ("INDEX.json", "PURPOSE.json", "SOURCES.json"))
+        manifest = catalog.source_binding({"sources": sources}, root, sources["method"])
+        query = core.read_json(QUERY)
+        checked = core.validate_index(index, manifest, purpose)
+        fixture = {"index_sha256": checked["index_sha256"], "corpus_sha256": checked["corpus_sha256"],
+                   "query_sha256": core.digest(query), "status": "unknown", "evaluator": FIXTURE, "evidence": [FIXTURE]}
+        before = core.compile_context(index, query, manifest, purpose, fixture)["payload"]
+        self.assertEqual((before["semantic_coverage"]["status"], before["covered"]), ("unknown", False))
+        path, claim = self.bind()
+        self.uncovered_edit(claim)
+        directory, root = self.built()
+        index, purpose, sources = (core.read_json(directory / name) for name in ("INDEX.json", "PURPOSE.json", "SOURCES.json"))
+        manifest = catalog.source_binding({"sources": sources}, root, sources["method"])
+        with self.assertRaisesRegex(core.Refusal, "assessment exact subject differs"):
+            core.compile_context(index, query, manifest, purpose, fixture)
+        self.assertEqual(self.verify(path)[1]["status"], "stands")
+
+    def test_a_changed_guard_of_an_unselected_rule_that_joins_the_selection_voids_the_claim(self):
+        path, claim = self.bind()
+        doc_path = self.root / "authoring" / INDEX / "RULES.json"
+        doc = core.read_json(doc_path)
+        selected = claim["selection"]["selected"]
+        facts = claim["query"]["facts"]
+        root = next(rule for rule in doc["rules"] if rule["id"] in selected and core.evaluate_guard(rule["when"], facts) == "true")
+        outsider = next(rule for rule in doc["rules"] if rule["id"] not in selected)
+        outsider["when"] = json.loads(json.dumps(root["when"]))
+        doc_path.write_bytes(build.encoded(doc))
+        code, result = self.verify(path)
+        self.assertEqual((code, result["status"]), (1, "void"))
+        self.assertIn(outsider["id"], [c for c in result["changes"] if c["what"] == "selection"][0]["added"])
+        self.assertFalse([c for c in result["changes"] if c["what"] in {"ground", "remainder"}])
+
+
+if __name__ == "__main__":
+    unittest.main(argv=[sys.argv[0], *unittest_args], verbosity=2)

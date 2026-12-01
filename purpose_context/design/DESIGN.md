@@ -238,3 +238,32 @@ unit containing it, and a rule resting on it is marked by any edit in that unit.
 copy of the selected method source and authored sources. The delivered context
 still cites the resolved interval of each ground. An assessment still binds the
 whole index and corpus: digests decide the author's re-entry only.
+
+### Scoped claims
+
+`scripts/scoped_claim.py` realises PC-G06 to PC-G09 beside the build and leaves
+the core, catalog and delivery unchanged. It takes the build's method source.
+`bind` and `verify` first run the build's check: a marked rule makes the claim
+pending re-entry and nothing is built. Otherwise the index is built into a
+temporary directory and the claim is computed from that build: the core's
+`compile_context` over the claim's query gives the selection and gaps,
+`GROUNDS.json` gives each selected ground's digest by name and every rule's
+extents, and each covered member's remainder is its non-blank lines, without
+line numbers, outside the union of all those extents. Remainders take every
+rule's extents, not only the selected rules', so an edit inside an unselected
+ground never reaches a covered member's remainder; that edit marks its own
+rule, and once the rule is accepted the claim stands again. A rule's content is
+bound without `source_refs`, because an accepted re-entry or a moved line
+rewrites intervals without changing what the rule says. The claim binds no
+index, corpus or method digest, so a new cut whose grounds and covered
+remainders are unchanged keeps it standing.
+
+`verify` recomputes the claim with its own query and covered members and
+compares every bound value, naming each difference. The claim is the subject of
+an external judgment, which binds it by digest outside this Product; the tool
+writes and simulates no judgment, and its controls mark their fixtures as
+fixtures. A delivery's `covered` reads the whole-index assessment alone; a
+delivery that reads a judgment of a scoped claim needs a change to the core and
+to the Product's assessment binding, which is not made here.
+`scripts/test_scoped_claim.py` runs the controls of PC-G09 on a copy of the
+selected method source and authored sources.
