@@ -136,9 +136,11 @@ T-001 section would pin it.
 Payload check 0 breaches in 80 files; check_links 6,583 links; generator
 `--check` clean; frame tests 128 pass; check_frames 15 declarations within
 limits; package check 97 members valid; manager suite under the rc.7 manager
-environment, run at `bafa7f3ed` (later commits touch only specification pages and
-the README), 237 tests, the same two failures as at step 4 (an old release
-installed under the home directory).
+environment, run again at `89fd432e1` (the later builder-guide commit touches no
+file the suite reads), 237 tests, the same two failures as at step 4 (an old
+release installed under the home directory). The payload, link, generator,
+frame and package checks were rerun at `f0f763ef0` with the same results; no
+later commit touches the payload.
 
 ## PRODUCT.md, references only (commit 801c543a0)
 
