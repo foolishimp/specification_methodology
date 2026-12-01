@@ -294,10 +294,11 @@ class EachKind(unittest.TestCase):
         self.assertEqual({kind for _, found in BREACHES for kind, _ in found}, set(KINDS))
 
     def test_one_breach_of_each_kind_fails_with_exactly_those_lines(self) -> None:
+        """The new Product of the steel thread, with one breach of each kind added."""
         with tempfile.TemporaryDirectory() as temporary:
-            definition = product(Path(temporary))
+            project, definition, _ = new_project(Path(temporary), lawful_templates())
             self.assertTrue(check_references(definition)["valid"])
-            page = Path(temporary) / "specification/requirements/README.md"
+            page = project / "specification/requirements/README.md"
             base = len(page.read_text().splitlines())
             page.write_text(
                 page.read_text() + "".join(line + "\n" for line, _ in BREACHES)
@@ -320,8 +321,8 @@ class EachKind(unittest.TestCase):
 
     def test_the_nearest_lawful_text_passes(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
-            definition = product(Path(temporary))
-            page = Path(temporary) / "specification/requirements/README.md"
+            project, definition, _ = new_project(Path(temporary), lawful_templates())
+            page = project / "specification/requirements/README.md"
             page.write_text(page.read_text() + "".join(line + "\n" for line in LAWFUL))
             report = check_references(definition)
             self.assertEqual(report["breaches"], [])
