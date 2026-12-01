@@ -154,6 +154,10 @@
         },
         "specification": {
           "$ref": "#/$defs/nonEmptyReferences"
+        },
+        "dependencies": {
+          "$ref": "#/$defs/references",
+          "description": "Dependency binding places: the pages, each with an optional fragment naming one section, that hold the exact versions of the third-party tools and libraries the Product depends on, such as the least version of a tool it runs. The reference check reads each as the binding place of those versions; a copy elsewhere counts."
         }
       },
       "additionalProperties": false

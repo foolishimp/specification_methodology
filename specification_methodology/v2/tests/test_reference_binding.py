@@ -419,6 +419,7 @@ BREACHES = [
     ("REQ-ALG-007 acceptance 3 and law 2 hold.", [("ordinal", "acceptance 3"), ("ordinal", "law 2")]),
     ("It needs git 2.38 or later, since merge-tree came with 2.38.", [("release-version", "2.38"), ("release-version", "2.38")]),
     ("The basis, for example 1.0.0-rc.2, is bound once.", [("release-version", "1.0.0-rc.2")]),
+    ("`GIT_NEEDED` (`workspace.ts`) is `2.38`; `minNodeVersion` = `v24.1`.", [("release-version", "v24.1"), ("release-version", "2.38")]),
     ("The claim rests on lines 10-20.", [("line-range", "lines 10-20")]),
     ("Its warning is at GETTING_STARTED.md:864.", [("line-range", "GETTING_STARTED.md:864")]),
 ]
@@ -460,6 +461,7 @@ LAWFUL = [
     "A score of 0.8 or higher passes; 2.5 seconds or longer is slow.",
     "Git gives its version, such as `2.50.1`, on its first line; a digest such as `" + "ab12" * 16 + "` is long.",
     "A name such as `stdo-v2.0.0-manifest.json` puts a version in a name, e.g. `policy-v1`.",
+    "`TIMEOUT` is `1.5` and `ratio` = `0.75`; `GIT_NEEDED` (`workspace.ts`) names the least version.",
 ]
 
 
@@ -672,6 +674,53 @@ class PlacesByKind(unittest.TestCase):
                 report["places"]["located-binding-place"],
                 ["specification/PRODUCT.md", "specification/requirements/DEP.md"],
             )
+
+    def test_a_dependency_page_holds_a_third_party_version_and_a_copy_elsewhere_counts(self) -> None:
+        """`what.dependencies` locates the binding place of a third party's exact version,
+        two-part ones included; the same version on any other page is a copy, as is an
+        example that equals it, while another example binds nothing. The basis's line and
+        a line name stay breaches on the located page."""
+        needs = "It needs git 2.38 or later; `GIT_NEEDED` is `2.38`.\n"
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            document = json.loads(definition.read_text(encoding="utf-8"))
+            document["what"]["dependencies"] = ["./specification/requirements/GIT.md#least-version"]
+            write(definition, json.dumps(document, indent=2) + "\n")
+            write(
+                root / "specification/requirements/GIT.md",
+                "# Git\n\n## Least version\n\n" + needs + "Not the v1.0 line, nor STDO 2.5 either.\n\n"
+                "## Other\n\n" + needs,
+            )
+            write(
+                root / "specification/requirements/README.md",
+                "# Requirements\n\n" + needs
+                + "A version such as 2.38 or later is a copy; such as 2.40 or later is not.\n",
+            )
+            report = check_references(definition)
+            self.assertEqual(
+                lines_of(report),
+                [
+                    ("specification/requirements/GIT.md", 6, "release-version", "STDO 2.5"),
+                    ("specification/requirements/GIT.md", 6, "release-version", "v1.0"),
+                    ("specification/requirements/GIT.md", 10, "release-version", "2.38"),
+                    ("specification/requirements/GIT.md", 10, "release-version", "2.38"),
+                    ("specification/requirements/README.md", 3, "release-version", "2.38"),
+                    ("specification/requirements/README.md", 3, "release-version", "2.38"),
+                    ("specification/requirements/README.md", 4, "release-version", "2.38"),
+                ],
+            )
+            self.assertIn("specification/requirements/GIT.md", report["places"]["located-binding-place"])
+            # a frame basis binds STDO releases, whose two-part number is a line, not an exact version
+            write(root / "specification/PRODUCT.md", "# Product\n\n## Frames\n\nThe 3.1 release; git 2.38 or later.\n")
+            self.assertEqual(
+                [item for item in lines_of(check_references(definition)) if item[0] == "specification/PRODUCT.md"],
+                [("specification/PRODUCT.md", 5, "release-version", "3.1"), ("specification/PRODUCT.md", 5, "release-version", "2.38")],
+            )
+            # without the field the page is authored and its versions are breaches
+            del document["what"]["dependencies"]
+            write(definition, json.dumps(document, indent=2) + "\n")
+            self.assertEqual(check_references(definition)["totals"]["release-version"], 10)
 
     def test_a_value_a_schema_fixes_is_a_protocol_id_and_other_versioned_names_are_not(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
@@ -893,6 +942,20 @@ class CheckFixtures(unittest.TestCase):
                     check_references(definition)
             with_tenant(definition, fixtures=["./build_tenants/main/tests/fixtures/"])
             self.assertEqual(check_references(definition)["totals"]["content-digest"], 1)
+
+    def test_a_definition_declaring_dependency_places_verifies_against_the_shipped_schema(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            project, definition, store = new_project(Path(temporary), lawful_templates())
+            document = json.loads(definition.read_text(encoding="utf-8"))
+            document["what"]["dependencies"] = ["./specification/requirements/README.md#tools"]
+            write(definition, json.dumps(document, indent=2) + "\n")
+            code, text = run_main("--store", str(store.root), "status", "--definition", str(definition))
+            self.assertEqual(code, 0, text)
+            self.assertEqual(json.loads(text)["failures"], [])
+            document["what"]["dependencies"] = "./specification/requirements/README.md"
+            write(definition, json.dumps(document, indent=2) + "\n")
+            code, text = run_main("--store", str(store.root), "status", "--definition", str(definition))
+            self.assertEqual(code, 1, text)
 
     def test_a_definition_declaring_check_fixtures_verifies_against_the_shipped_schema(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:

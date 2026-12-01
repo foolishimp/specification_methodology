@@ -24,9 +24,11 @@ the files, never from a list of files:
     record (the release note the manager's manifest designates) hold versions,
     digests and versioned names; their positional references still count;
   - a page the definition locates by a field as the binding place of an exact
-    identity it depends on (a composition's contract, a reference-frame basis;
-    with a fragment, only that section) holds the exact versions, release URIs
-    and digests of what it binds, never the basis's own; its line names,
+    identity it depends on (a composition's contract, a reference-frame basis,
+    a third-party dependency's page under `what.dependencies`; with a
+    fragment, only that section) holds the exact versions, release URIs and
+    digests of what it binds, never the basis's own, and a dependency's page
+    also a two-part version, such as a tool's least version; its line names,
     versioned names and positional references still count;
   - a generated record (the installed-release manifest, a lock file by its
     name, a file the Product's attribute files mark `linguist-generated`), a
@@ -154,6 +156,7 @@ _NUMBERED_TITLE = re.compile(r"^(?:\d+(?:\.\d+)+[A-Z]?[.)]?|\d+[A-Z]?[.)]|\d+)\s
 # version-line name such as "release 3.3". A date written with dots is not one.
 # A version after a URL-encoded slash, as in a release tag `name%2Fv3.3.0`, is one.
 _VERSION = re.compile(r"(?:(?<=%2F)|(?<![\w.§]))v?\d+\.\d+\.\d+(?:-rc\.\d+|rc\d+)?(?!\w)(?!\.\d)")
+_EXACT_TWO_PART = re.compile(r"v?\d+\.\d+")
 _DOTTED_DATE = re.compile(r"^(?:\d{1,2}\.\d{1,2}\.\d{4}|\d{4}\.\d{1,2}\.\d{1,2})$")
 _LINE_NAME = re.compile(
     r"\b(?:STDO|[Ll]ine|[Rr]elease|[Vv]ersion|[Bb]asis)\s+v?\d+\.\d+(?![.\d])"
@@ -173,6 +176,15 @@ _TWO_PART = re.compile(
     r"|(?:\s+(?:corrective|stable|native|public|final|successor|minor|major|patch|development))*"
     r"\s+(?:cuts?|candidates?|releases?|lines?|series|bas(?:is|es)|constitutions?|distributions?|tags?|installs?)\b))"
 )
+# A bare two-part number in backticks is a version where a code name beside it
+# marks it as one: a name whose words say version or what a tool needs, such
+# as "`GIT_NEEDED` (`workspace.ts`) is `2.38`" or "`minNodeVersion` = `24.1`".
+# "`TIMEOUT` is `1.5`" is a decimal.
+_NAMED_VALUE = re.compile(
+    r"`(?P<name>[A-Za-z_][A-Za-z0-9_.-]*)`(?:\s*\(`[^`]*`\))?\s*(?:is|=|:|equals)\s*`(?P<value>v?\d+\.\d+)`"
+)
+_VERSION_NAME_WORDS = frozenset({"version", "versions", "ver", "needed", "required", "release"})
+_IDENTIFIER_WORD = re.compile(r"[A-Z]+(?=[A-Z][a-z])|[A-Z]?[a-z]+|[A-Z]+")
 # An example of a form: the words that introduce one, then at most two words
 # ("such as `git version 2.50.1`") and an opening quote before the value.
 _EXAMPLE_BEFORE = re.compile(
@@ -268,6 +280,7 @@ class Surfaces:
     basis_values: frozenset[str] = frozenset()
     fixtures: tuple[Path, ...] = ()
     basis: str = ""
+    dependencies: tuple[tuple[Path, str], ...] = ()
 
 
 def _local_reference(reference: Any, root: Path, where: str) -> Path | None:
@@ -364,8 +377,15 @@ def definition_surfaces(path: Path | str) -> Surfaces:
 
     # Pages the definition locates by a field as an exact identity's binding
     # place, each with its fragment ("" for the whole page): each composition's
-    # contracts and each reference-frame basis.
+    # contracts, each reference-frame basis and each third-party dependency's
+    # binding place.
     located: set[tuple[Path, str]] = set()
+    dependencies: set[tuple[Path, str]] = set()
+    for reference in what.get("dependencies") or []:
+        resolved = _local_reference(reference, root, "dependency binding place")
+        if resolved is not None:
+            dependencies.add((resolved, unquote(urlparse(reference).fragment)))
+    located |= dependencies
     references = [
         (reference, "composition contract")
         for relation in document.get("composition") or []
@@ -405,7 +425,7 @@ def definition_surfaces(path: Path | str) -> Surfaces:
     return Surfaces(
         definition, root, tuple(surfaces), tuple(records), frozenset(targets),
         tuple(sorted(located)), frozenset(basis_values), tuple(sorted(fixtures)),
-        str(stdo_basis.get("uri", "")),
+        str(stdo_basis.get("uri", "")), tuple(sorted(dependencies)),
     )
 
 
@@ -674,7 +694,7 @@ def _copies_held(kind: str, value: str, held: frozenset[str]) -> bool:
         return any(version in held for version in versions)
     two = re.search(r"(\d+)\.(\d+)", value)
     if two:
-        return any(known.startswith(f"{two[1]}.{two[2]}.") for known in held)
+        return any(known == f"{two[1]}.{two[2]}" or known.startswith(f"{two[1]}.{two[2]}.") for known in held)
     return False
 
 
@@ -709,7 +729,13 @@ def _scan_segment(
         group = "after" if match.group("after") else "version"
         if not any(start <= match.start(group) < end for start, end in taken + line_names):
             found.append(("release-version", match.group(group), match.start(group)))
-    masked = _UUID.sub(lambda match: "-" * len(match.group(0)), text)
+    for match in _NAMED_VALUE.finditer(text):
+        words = {word.lower() for word in _IDENTIFIER_WORD.findall(match.group("name"))}
+        if words & _VERSION_NAME_WORDS and not any(
+            start == match.start("value") for _, _, start in found
+        ):
+            found.append(("release-version", match.group("value"), match.start("value")))
+    masked =_UUID.sub(lambda match: "-" * len(match.group(0)), text)
     long_digests = [match.span() for match in _DIGEST64.finditer(masked)]
     for match in _DIGEST64.finditer(masked):
         found.append(("content-digest", match.group(0), match.start()))
@@ -759,6 +785,7 @@ def scan_page(
     basis_values: frozenset[str] = frozenset(),
     binding_lines: set[int] | None = None,
     held: frozenset[str] | None = None,
+    two_part_lines: set[int] = frozenset(),
 ) -> list[Breach]:
     """Every breach in one page's text, after its place's exemptions."""
     exempt = PLACE_EXEMPTIONS[place]
@@ -811,7 +838,7 @@ def scan_page(
                 place != "located-binding-place"
                 or (
                     (binding_lines is None or number in binding_lines)
-                    and _exact_identity(kind, value, basis_values)
+                    and _exact_identity(kind, value, basis_values, number in two_part_lines)
                 )
             )
             if not allowed:
@@ -837,8 +864,9 @@ def _section_lines(lines: list[str], fragments: set[str]) -> set[int]:
     return inside
 
 
-def _exact_identity(kind: str, value: str, basis_values: frozenset[str]) -> bool:
-    """An exact version, release URI or digest other than the basis's own."""
+def _exact_identity(kind: str, value: str, basis_values: frozenset[str], two_part: bool = False) -> bool:
+    """An exact version, release URI or digest other than the basis's own; on a
+    third-party dependency's binding place (`two_part`), a two-part version too."""
     if kind == "content-digest":
         head = value.split("…")[0]
         return not any(known.startswith(head) for known in basis_values if len(known) == 64)
@@ -851,7 +879,14 @@ def _exact_identity(kind: str, value: str, basis_values: frozenset[str]) -> bool
         version = match[1]
     else:
         return False
-    return bool(_VERSION.fullmatch(version)) and version.removeprefix("v") not in basis_values
+    if _VERSION.fullmatch(version):
+        return version.removeprefix("v") not in basis_values
+    # A two-part version, such as a tool's minimum `2.38`, unless it names the
+    # basis's own line.
+    if two_part and _EXACT_TWO_PART.fullmatch(version):
+        line = version.removeprefix("v") + "."
+        return not any(known.startswith(line) for known in basis_values)
+    return False
 
 
 # --- The check -----------------------------------------------------------
@@ -922,10 +957,28 @@ def _place(
     return "authored"
 
 
-def _held_values(text: str) -> set[str]:
-    """The exact versions and digests one binding place holds."""
+def _held_values(text: str, two_part: bool = False) -> set[str]:
+    """The exact versions and digests one binding place holds; a dependency's
+    binding place also holds the two-part versions it places, such as a tool's
+    least version."""
     held = {match[1] for match in _HELD_VERSION.finditer(text)}
+    if two_part:
+        held |= {
+            value.removeprefix("v")
+            for kind, value in _scan_segment(text)
+            if kind == "release-version" and _EXACT_TWO_PART.fullmatch(value)
+        }
     return held | {match.group(0) for match in _HELD_DIGEST.finditer(text)}
+
+
+def _two_part_lines(lines: list[str], page: Path, dependencies: tuple[tuple[Path, str], ...]) -> set[int]:
+    """The lines of `page` that a third-party dependency's binding place covers."""
+    fragments = {fragment for located, fragment in dependencies if located == page}
+    if not fragments:
+        return set()
+    if "" in fragments:
+        return set(range(1, len(lines) + 1))
+    return _section_lines(lines, fragments)
 
 
 def check_references(
@@ -972,6 +1025,10 @@ def check_references(
                         held |= _held_values(
                             "\n".join(line for number, line in enumerate(lines, 1) if inside is None or number in inside)
                         )
+                        depends = _two_part_lines(lines, resolved, bound.dependencies)
+                        held |= _held_values(
+                            "\n".join(line for number, line in enumerate(lines, 1) if number in depends), two_part=True
+                        )
             if selected and not any(_within(resolved, value) for value in selected):
                 continue
             files.setdefault(resolved, label)
@@ -1006,9 +1063,11 @@ def check_references(
         if path in bound.bootstrap_targets:
             skip |= _region_lines(lines, [(BOOTSTRAP_START, BOOTSTRAP_END)])
         binding_lines = None
+        two_part_lines: set[int] = set()
         if place == "located-binding-place":
             fragments = {fragment for page, fragment in bound.located if page == path}
             binding_lines = None if "" in fragments else _section_lines(lines, fragments)
+            two_part_lines = _two_part_lines(lines, path, bound.dependencies)
         breaches.extend(
             scan_page(
                 text,
@@ -1022,6 +1081,7 @@ def check_references(
                 basis_values=bound.basis_values,
                 binding_lines=binding_lines,
                 held=frozenset(held),
+                two_part_lines=two_part_lines,
             )
         )
 

@@ -511,11 +511,13 @@ properties of the files, and keeps no list of waived files (P6, P3):
   manifest designates or a changelog, may hold versions, digests and
   versioned names; their positional references still count;
 - a page the Product Definition locates by a field as the binding place of
-  an exact identity the Product depends on, a composition's contract or a
-  reference-frame basis (with a fragment, only that section), may hold the
+  an exact identity the Product depends on, a composition's contract, a
+  reference-frame basis or a third-party dependency's page under
+  `what.dependencies` (with a fragment, only that section), may hold the
   exact versions, release URIs and digests of what it binds, never the
-  basis's version or digest; its line names, versioned names and positional
-  references still count;
+  basis's version or digest, and a dependency's page also a two-part
+  version, such as a tool's least version, other than the basis's line;
+  its line names, versioned names and positional references still count;
 - a generated record (an installed-release manifest, a lock file by its
   name, or a file the Product's attribute files, `.gitattributes`, mark
   `linguist-generated`), a page
@@ -536,7 +538,9 @@ line range. The check knows an id by its form, a token of letters and
 digits, such as a requirement's acceptance id, and a UUID as an id, not a
 digest. It reads a two-part number as a version only where a word places
 it as one: a leading `v`, a series, a release word, "or later" or "or
-earlier", or a release it came or went with; a bare one is a decimal. It
+earlier", a release it came or went with, or a code name whose words say
+version, needed or required and whose value it is, both in backticks, such
+as a constant `GIT_NEEDED`; a bare one is a decimal. It
 reads a versioned identifier, such as the release profile `stable-v1`, as a
 schema-fixed id of the rule where a JSON Schema among the Product's
 authored surfaces fixes it with `const` or `enum` in a subschema, and
@@ -544,7 +548,7 @@ reports a release version wherever it stands.
 
 A third party's version that the Product depends on, such as the version
 of a tool it runs, is an exact identity like any other: its binding place
-is a package manifest or a page the definition locates, and a copy
+is a package manifest or the page `what.dependencies` locates, and a copy
 elsewhere counts. A version, digest or versioned name that "such as", "for
 example", "for instance" or "e.g." introduces is an example of a form and
 binds nothing; the check reports it only where it equals the basis or a
@@ -835,7 +839,9 @@ more than one independent realisation (P3, P2).
 `what.intent`, `what.product` and `what.specification` locate the current
 constitutional WHAT. Intent and Product each have one canonical entrypoint;
 specification may cite more than one requirement or specification surface
-(P3).
+(P3). The optional `what.dependencies` locates the pages, or sections by
+fragment, that bind the exact versions of the third-party tools and
+libraries the Product depends on ([Reference check](#reference-check)).
 
 The Tenant Registry is the canonical `how.build_tenants` collection for the
 product's independent HOW realisations. Each entry has stable identity and
