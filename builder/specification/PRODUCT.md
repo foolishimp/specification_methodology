@@ -113,10 +113,8 @@ The library is published with the product.
 
 This product uses the graph terms of the method's outcome-driven development
 standard, from its section "Graph model", and nothing else from that standard.
-The rest of
-it describes a runtime by name and makes a ledger the judge of the work.
-Neither binds this product. The intent's guard rails govern, and in
-particular:
+The rest of that standard does not bind this product. The intent's guard rails
+govern, and in particular:
 
 - A vector is closed when the checks of the assets it writes pass against the
   workspace as it is now.
