@@ -7,3 +7,8 @@ skills/stdo-context/indexes/*/PROVENANCE.json linguist-generated
 skills/stdo-context/indexes/*/SOURCE-DELTA.json linguist-generated
 skills/stdo-context/indexes/*/GROUNDS.json linguist-generated
 skills/stdo-context/indexes/*/source/** linguist-generated
+# Evidence and disposition records beside them: recorded assessments that keep the exact values they bind.
+skills/stdo-context/indexes/*/COVERAGE-STANDING.json stdo-evidence
+skills/stdo-context/indexes/*/REVIEW-DISPOSITIONS.json stdo-evidence
+skills/stdo-context/indexes/*/GAP-DISPOSITIONS.json stdo-evidence
+skills/stdo-context/indexes/*/SOURCE-IMPACT.md stdo-evidence
