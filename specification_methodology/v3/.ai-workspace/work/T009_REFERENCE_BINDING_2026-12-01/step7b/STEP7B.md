@@ -47,8 +47,17 @@ of 3.1.0-rc.3 and each successor, with `--retitles ../RETITLES.json`; then
 
 - Purpose Context: the DESIGN_MODULE repair marks rule D01 of
   `stdo-python-pure-refactor` for review (its ground is DESIGN_MODULE's
-  lead); the index build refuses until it is re-entered and accepted. Not
-  accepted here.
+  lead, whose edit removes the repeated words "and retrospective work");
+  the index build refuses until it is re-entered and accepted with
+  `build_indexes.py` on the development binding, `--index
+  stdo-python-pure-refactor --output <new directory> --accept D01`, which
+  writes the rule's ground digests to
+  `authoring/stdo-python-pure-refactor/GROUNDS.lock.json`. Not accepted
+  here.
+- The cut sets the release note's title to the cut's version
+  (`STDO <version>-rc.<n>` for a candidate): Getting Started, New Project
+  sets `STDO_VERSION` from it. The cut also measures the Size table on its
+  own source; the table here is this branch's.
 - Purpose Context: 156 breaches stay in four evidence and disposition
   records of historical indexes; the rule calls evidence records records, and
   the check has no property that marks them.
