@@ -27,14 +27,14 @@ The owning sections for ontology-first design, design sequencing and decision co
 
 Routes, in bytes:
 
-1. [DESIGN_MODULE, Ontology-first design](../DESIGN_MODULE.md#ontology-first-design): 37415.
-2. [DESIGN_MODULE, Proportional design sequencing](../DESIGN_MODULE.md#proportional-design-sequencing): 3952, within route 1.
+1. [DESIGN_MODULE, Ontology-first design](../DESIGN_MODULE.md#ontology-first-design): 37435.
+2. [DESIGN_MODULE, Proportional design sequencing](../DESIGN_MODULE.md#proportional-design-sequencing): 3972, within route 1.
 3. [DESIGN_MODULE, Decision-complete symbolic design](../DESIGN_MODULE.md#decision-complete-symbolic-design): 2367, within route 1.
 4. [DESIGN_MODULE, Capability and foundation selection (UP-023)](../DESIGN_MODULE.md#capability-and-foundation-selection-up-023): 7515, within route 1.
 5. [DESIGN_MODULE, Prime semantic atoms and admitted domain](../DESIGN_MODULE.md#prime-semantic-atoms-and-admitted-domain): 1587, within route 1.
 6. [DESIGN_MODULE, Whole-family Prime contraction](../DESIGN_MODULE.md#whole-family-prime-contraction): 1427, within route 1.
 7. [DESIGN_MODULE, Recursive Prime and root conservation (UP-003)](../DESIGN_MODULE.md#recursive-prime-and-root-conservation-up-003): 1248, within route 1.
-8. [DESIGN_MODULE, Ontology and three-view design gate](../DESIGN_MODULE.md#ontology-and-three-view-design-gate): 24461.
+8. [DESIGN_MODULE, Ontology and three-view design gate](../DESIGN_MODULE.md#ontology-and-three-view-design-gate): 24534.
 9. [DESIGN_MODULE, Ontology evidence](../DESIGN_MODULE.md#ontology-evidence): 854, within route 8.
 10. [DESIGN_MODULE, Gate and retrospective work](../DESIGN_MODULE.md#gate-and-retrospective-work): 4485, within route 8.
 11. [ACTIVATION, Disposition](../ACTIVATION.md#disposition): 2415.
@@ -42,8 +42,8 @@ Routes, in bytes:
 13. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 41977; family-table rows F3-R2, F3-R9, F3-R10, F3-R11, F3-R12, F3-R13 and F3-R17 of 18.
 14. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3509, within route 13.
 15. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6991.
-16. [DESIGN_MODULE, Foundation to law](../DESIGN_MODULE.md#foundation-to-law): 43659; family-table rows F17-R5, F17-R6, F17-R7, F17-R8, F17-R10, F17-R11, F17-R13, F17-R14, F17-R22, F17-R24 and F17-R25 of 26.
-17. [SPEC_METHOD, Foundation to law: change management and ambiguity](../SPEC_METHOD.md#foundation-to-law-change-management-and-ambiguity): 19754; family-table rows F11-R1, F11-R3 and F11-R5 of 10.
+16. [DESIGN_MODULE, Foundation to law](../DESIGN_MODULE.md#foundation-to-law): 44584; family-table rows F17-R5, F17-R6, F17-R7, F17-R8, F17-R10, F17-R11, F17-R13, F17-R14, F17-R22, F17-R24 and F17-R25 of 26.
+17. [SPEC_METHOD, Foundation to law: change management and ambiguity](../SPEC_METHOD.md#foundation-to-law-change-management-and-ambiguity): 19848; family-table rows F11-R1, F11-R3 and F11-R5 of 10.
 18. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
 19. [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
 20. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5531.
@@ -78,7 +78,7 @@ Read first: routes 2, 3, 9, 10 and 14; once, on first adopting any shipped frame
 
 ## Capability Envelope
 
-Bytes: routes 239583; read first 15167; bound outside the routes 44377.
+Bytes: routes 240695; read first 15187; bound outside the routes 44377.
 
 [Common lines](../README.md#capability-envelope).
 

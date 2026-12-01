@@ -52,7 +52,7 @@ Routes, in bytes:
 14. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3509, within route 13.
 15. [PRODUCT_DEFINITION, Foundation to law: binding a project to the method](../PRODUCT_DEFINITION.md#foundation-to-law-binding-a-project-to-the-method): 21939; family-table rows F12-R1, F12-R2, F12-R4, F12-R7 and F12-R9 of 10.
 16. [REFERENCE_FRAME, Foundation to law](../REFERENCE_FRAME.md#foundation-to-law): 54110; family-table rows F1-R5, F1-R7, F1-R8, F1-R9, F1-R10, F1-R11, F1-R12, F1-R18, F1-R19, F1-R20, F1-R21, F1-R24, F1-R33, F1-R34, F1-R35 and F1-R36 of 36.
-17. [SPEC_METHOD, Foundation to law: chain, outcome and build-tenant binding](../SPEC_METHOD.md#foundation-to-law-chain-outcome-and-build-tenant-binding): 22720; family-table rows F10-R4 and F10-R8 of 13.
+17. [SPEC_METHOD, Foundation to law: chain, outcome and build-tenant binding](../SPEC_METHOD.md#foundation-to-law-chain-outcome-and-build-tenant-binding): 23468; family-table rows F10-R4, F10-R7 and F10-R8 of 13.
 18. [FOUNDATIONS, Assertions and observation](../FOUNDATIONS.md#assertions-and-observation): 5995.
 19. [FOUNDATIONS, Parallel derivation and mutual assurance](../FOUNDATIONS.md#parallel-derivation-and-mutual-assurance): 3355.
 20. [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
@@ -87,7 +87,7 @@ Read first: the orientation above and the [common parts](../README.md#common-par
 
 ## Capability Envelope
 
-Bytes: routes 290330; read first 0; bound outside the routes 31779.
+Bytes: routes 291078; read first 0; bound outside the routes 31779.
 
 [Common lines](../README.md#capability-envelope).
 
