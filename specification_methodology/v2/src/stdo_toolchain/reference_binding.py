@@ -29,10 +29,12 @@ the files, never from a list of files:
     authored page.
   The bootstrap block in any file that is not a declared target, such as the
   setup template it is generated from, is authored and checked.
-- A protocol id is an id, not a versioned name: a value that any JSON Schema
-  among the Product's authored surfaces fixes with `const` or `enum`, such as
-  the release profile `stable-v1`, may be cited anywhere. The schema is its
-  binding place.
+- A protocol or scheme identifier that a schema fixes is an id, as the rule
+  states: a versioned identifier, such as the release profile `stable-v1`,
+  that a JSON Schema among the Product's authored surfaces fixes with `const`
+  or `enum` in a subschema may be cited anywhere. A value in an example, a
+  default or an annotation is not fixed, and a release version stays a
+  breach whatever fixes it.
 
 The check reads files only; it needs no store and resolves no `stdo:` URI.
 """
@@ -137,11 +139,24 @@ _NAME_WITH_VERSION = re.compile(
 # camelCase keyword of another language, such as `stateDiagram-v2`, is not
 # the Product's identifier.
 _KEBAB_WITH_VERSION = re.compile(r"(?<![A-Za-z0-9_])[a-z0-9]+(?:-[a-z0-9]+)*-v\d+(?![\w.])")
-# A value that a JSON Schema of the Product fixes with `const` or `enum`, such
-# as the release profile `stable-v1`, is a protocol id: the schema is its
-# binding place and its version is part of what it identifies, so citing it
-# is citing the id, not naming a thing by a version.
+# The rule: a protocol or scheme identifier that a schema fixes, as a field's
+# only value or one of its closed set of values, is an id, and the schema is
+# its binding place. The check reads a versioned identifier, such as the
+# release profile `stable-v1`, as one where a JSON Schema of the Product fixes
+# it with `const` or `enum` in a subschema; a value in an example, a default or
+# an annotation is not fixed, and a release version is never an identifier.
 _SCHEMA_DIALECT = re.compile(r"^https?://json-schema\.org/")
+# Keywords whose value is a subschema, a list of subschemas or a map of them.
+_SUBSCHEMA = frozenset(
+    {
+        "additionalProperties", "contains", "else", "if", "items", "not",
+        "propertyNames", "then", "unevaluatedItems", "unevaluatedProperties",
+    }
+)
+_SUBSCHEMA_LISTS = frozenset({"allOf", "anyOf", "oneOf", "prefixItems"})
+_SUBSCHEMA_MAPS = frozenset(
+    {"$defs", "definitions", "dependentSchemas", "patternProperties", "properties"}
+)
 # Content digests: 64-hex, 40-hex, and an abbreviated identity of 7 to 12
 # lowercase hex characters holding a digit and a letter. A UUID is an
 # identifier, not a digest.
@@ -566,23 +581,31 @@ def scan_page(
 
 
 def _schema_protocol_ids(document: Any) -> set[str]:
-    """The versioned ids a JSON Schema fixes with `const` or `enum`."""
+    """The versioned identifiers a JSON Schema fixes with `const` or `enum`.
+
+    Only the schema's own subschemas are read: a value under `examples`,
+    `default`, a description or another annotation is instance data or prose,
+    not a value the schema fixes.
+    """
     if not (isinstance(document, dict) and _SCHEMA_DIALECT.match(str(document.get("$schema", "")))):
         return set()
     values: set[str] = set()
     pending: list[Any] = [document]
     while pending:
         node = pending.pop()
-        if isinstance(node, dict):
-            for key, value in node.items():
-                if key == "const" and isinstance(value, str):
-                    values.add(value)
-                elif key == "enum" and isinstance(value, list):
-                    values.update(item for item in value if isinstance(item, str))
-                else:
-                    pending.append(value)
-        elif isinstance(node, list):
-            pending.extend(node)
+        if not isinstance(node, dict):
+            continue
+        for key, value in node.items():
+            if key == "const" and isinstance(value, str):
+                values.add(value)
+            elif key == "enum" and isinstance(value, list):
+                values.update(item for item in value if isinstance(item, str))
+            elif key in _SUBSCHEMA:
+                pending.extend(value if isinstance(value, list) else [value])
+            elif key in _SUBSCHEMA_LISTS and isinstance(value, list):
+                pending.extend(value)
+            elif key in _SUBSCHEMA_MAPS and isinstance(value, dict):
+                pending.extend(value.values())
     return {value for value in values if _KEBAB_WITH_VERSION.fullmatch(value)}
 
 

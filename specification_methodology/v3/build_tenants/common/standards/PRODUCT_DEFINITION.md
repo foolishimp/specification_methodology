@@ -518,12 +518,12 @@ version inside a file, index, artifact or identifier name, a section
 number, a link to a numbered heading's anchor, a heading that carries a
 number, an ordinal position (a numbered step, row, item, condition or
 other part, or an ordinal word that names one) and a line or line range.
-An id is one token of letters and digits assigned to one element, such as
-a requirement or decision id, and is lawful by its form; a UUID is an id,
-not a digest. A protocol or scheme id is an id too: a value that a JSON
-Schema among the Product's authored surfaces fixes with `const` or
-`enum`, such as the release profile `stable-v1`, may be cited anywhere,
-and the schema is its binding place. For a Product governed on a basis
+The check knows an id by its form, a token of letters and digits, and a
+UUID as an id, not a digest. It reads a versioned identifier, such as the
+release profile `stable-v1`, as a schema-fixed id of the rule where a JSON
+Schema among the Product's authored surfaces fixes it with `const` or
+`enum` in a subschema, and reports a release version wherever it stands.
+For a Product governed on a basis
 earlier than the rule, the report is a measurement until that Product's
 adoption work item closes (P5, P6).
 

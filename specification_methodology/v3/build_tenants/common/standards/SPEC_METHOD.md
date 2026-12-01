@@ -681,9 +681,12 @@ digest or a position. It cites a member or page by its name, a section by
 its heading, and a requirement, decision, scenario or other element by
 its id. An id is one token assigned to one element, such as a requirement
 or decision id; a part cited by its number in a list or table, such as a
-step or row number, is an ordinal position. It cites nothing by section
-number, ordinal position or line range, and a heading names its section
-without a number; a reader computes a position when it reads (P3, P0).
+step or row number, is an ordinal position. A protocol or scheme
+identifier that a schema fixes, as a field's only value or one of its
+closed set of values, is an id, and the schema is its binding place. It
+cites nothing by section number, ordinal position or line range, and a
+heading names its section without a number; a reader computes a position
+when it reads (P3, P0).
 
 The release a Product stands on is bound once, at the Product
 Definition's `constitution.stdo.basis`. Every other authored page refers

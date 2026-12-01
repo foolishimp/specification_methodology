@@ -486,6 +486,53 @@ class PlacesByKind(unittest.TestCase):
             narrowed = check_references(definition, [root / "build_tenants/main/design"])
             self.assertEqual(lines_of(narrowed), expected[:2])
 
+    def test_only_a_subschema_fixes_an_id_and_a_release_version_is_never_one(self) -> None:
+        """The rule: a protocol or scheme identifier that a schema fixes is an id.
+
+        An identifier in a closed set (`enum`) of a nested subschema is fixed;
+        one that stands only in an example, a default or an annotation is not;
+        and a release version is not an identifier, whatever fixes it.
+        """
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            src = root / "build_tenants/main/src"
+            write(
+                src / "schemas/profile.schema.json",
+                json.dumps(
+                    {
+                        "$schema": "https://json-schema.org/draft/2020-12/schema",
+                        "$defs": {"channel": {"anyOf": [{"enum": ["edge-v2", "lts-v1"]}]}},
+                        "properties": {
+                            "profile": {
+                                "$ref": "#/$defs/channel",
+                                "default": "legacy-v3",
+                                "examples": [{"enum": ["sample-v4"]}],
+                            },
+                            "release": {"enum": ["3.3.0"]},
+                        },
+                    },
+                    indent=2,
+                )
+                + "\n",
+            )
+            write(
+                root / "build_tenants/main/design/README.md",
+                "# Design\n\nFollow `edge-v2` or `lts-v1`.\n"
+                "Not `legacy-v3` nor `sample-v4`, and not release 3.3.0.\n",
+            )
+            self.assertEqual(
+                lines_of(check_references(definition)),
+                [
+                    ("build_tenants/main/design/README.md", 4, "version-in-name", "legacy-v3"),
+                    ("build_tenants/main/design/README.md", 4, "version-in-name", "sample-v4"),
+                    ("build_tenants/main/design/README.md", 4, "release-version", "3.3.0"),
+                    ("build_tenants/main/src/schemas/profile.schema.json", 18, "version-in-name", "legacy-v3"),
+                    ("build_tenants/main/src/schemas/profile.schema.json", 22, "version-in-name", "sample-v4"),
+                    ("build_tenants/main/src/schemas/profile.schema.json", 29, "release-version", "3.3.0"),
+                ],
+            )
+
     def test_records_tenant_roots_and_undeclared_trees_are_not_walked(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
