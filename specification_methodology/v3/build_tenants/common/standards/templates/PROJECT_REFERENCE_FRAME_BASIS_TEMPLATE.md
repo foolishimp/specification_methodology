@@ -16,8 +16,9 @@ work, or release authorities that own its decisions.
 
 ## Exact Method And Optional Profile Basis
 
-- complete selected STDO cut and inventory: `<immutable identity>`
-- REFERENCE_FRAME member identity: `<exact member identity>`
+- complete selected STDO cut and inventory: the basis the Product
+  Definition binds, and the installed release's manifest
+- REFERENCE_FRAME member identity: its entry in that manifest
 - adopted optional profile or project-defined configuration:
   `<identity or explicit none>`
 - source-acquisition and basis-verification route: `<exact route>`
@@ -38,7 +39,8 @@ an unadmitted template selects nothing. It requires no new Product-local
 workflow law and does not itself select the optional Executive configuration.
 
 - selected projection: `standards/SDLC_DEFAULTS.md` in the exact method basis
-  above, or `<exact separately admitted projection and digest>`;
+  above, or `<separately admitted projection, by name; its digest in the
+  admitting record>`;
 - existing-law owners: the projection's exact linked owners in that basis;
 - alternative or refinement, if selected: `<identity, owner and affected scope,
   or none; retain the default otherwise>`;

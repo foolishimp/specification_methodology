@@ -10,7 +10,7 @@ This template grants no authority and creates no acceptance standing (P6).
 - Relation identity and revision: [identity].
 - Source and target Product identities/roles: [exact definitions].
 - Consumed contracts: [resolvable interface/capability/data/evidence references].
-- Selected exact or moving basis: [actual bytes/version and advancement policy].
+- Selected exact or moving basis: [the binding that holds it, such as the target definition's basis, and advancement policy].
 - Local and composed outcomes; standalone entry/environment: [scope].
 - Material joins and encapsulated dependencies: [reliance and adequate boundary].
 
