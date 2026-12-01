@@ -170,6 +170,14 @@ class ScopedClaims(unittest.TestCase):
         self.assertEqual(code, 2)
         self.assertFalse((self.root / "outside.json").exists())
 
+    def test_a_claim_carrying_a_judgment_field_refuses(self):
+        path, claim = self.bind()
+        for field in ("status", "evaluator", "evidence"):
+            with self.subTest(field=field):
+                path.write_bytes(build.encoded({**claim, field: FIXTURE}))
+                code, _ = self.verify(path)
+                self.assertEqual(code, 2)
+
     def test_a_claim_whose_query_differs_from_its_digest_refuses(self):
         path, claim = self.bind()
         claim["query"]["id"] = claim["query"]["id"] + "-altered"
