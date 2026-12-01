@@ -17,7 +17,7 @@ host skills and visual documentation. See the repository
   and workflow. Current source adds the [SDLC default](../build_tenants/common/standards/SDLC_DEFAULTS.md),
   [examples](../build_tenants/common/standards/examples/SDLC_DEFAULTS.md), a
   [frame-template selection](../build_tenants/common/standards/templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md#sdlc-default-selection)
-  and native work/review guidance. The [3.1 release relation](../.ai-workspace/work/RELEASE_RECORDS/SIX_PRODUCT_RELEASE.md)
+  and native work/review guidance. The [six-Product release relation](../.ai-workspace/work/RELEASE_RECORDS/SIX_PRODUCT_RELEASE.md)
   selects their successor publication; the installed construction payload and
   existing consumer bases remain unchanged.
 

@@ -60,7 +60,7 @@ applicability and its owning adoption decision before reliance.
 Projection SHA-256: `a04335fe75f38c665055c8272f6707fe9e244b7fece5bed936332d0c82e1aac8`.
 
 This authorized continuation supersedes the earlier selected projection, whose
-SHA-256 the 3.1 release assessment's [source conservation record](../../../.ai-workspace/work/STDO_3_1_RELEASE_2026-11-15/assessment/final/SOURCE_CONSERVATION.json) holds.
+SHA-256 the six-Product release assessment's [source conservation record](../../../.ai-workspace/work/STDO_3_1_RELEASE_2026-11-15/assessment/final/SOURCE_CONSERVATION.json) holds.
 Its explicit work-reference, context and resumption bindings apply installed
 TICKETS, Work carriers; TICKETS, Layout and authority; TICKETS, From carrier to execution;
 TICKETS, Authority, judgment, closure and state; ACTIVATION, Context construction under an envelope;
