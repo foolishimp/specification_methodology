@@ -510,11 +510,16 @@ where it applies the rules (P2, P6). A family table first states its
 instance premises: the conditions of the situations the family governs,
 which the commitments do not supply. They are labelled as instance
 premises, never as commitments. The table then has one row per
-consequence, in five columns:
+consequence, in six columns:
 
-| Premises, with standing | Consequence that follows | Rule in this member that states it | Added domain or policy choice, and its owner | Pillar |
-|---|---|---|---|---|
+| Id | Premises, with standing | Consequence that follows | Rule in this member that states it | Added domain or policy choice, and its owner | Pillar |
+|---|---|---|---|---|---|
 
+- Id: the row's stable id, the family's ID in the index below, `-R` and
+  a number, such as F2-R5. A row keeps its id when other rows are added,
+  moved or removed; a new row takes the next number its family has not
+  used, and a removed row's id is not reused. Other text cites a row by
+  its id, never by its position in the table.
 - Premises, with standing: the commitments the row rests on, each with its
   standing from the table of commitments above, and the instance premises
   it uses. A profile's table also names the families it imports, under
@@ -541,7 +546,7 @@ consequence, in five columns:
   it is not a premise, adds no standing to the row, owns no choice, and does not
   claim that a pillar is an axiom or follows from finite capacity.
 
-Consumers. After the table, a paragraph names, for each row, the sections
+Consumers. After the table, a paragraph names, for each row by its id, the sections
 in this or other members that apply the rule where an actor enters it,
 each linked to the consumer's own locus, or states that no separate
 consumer applies and

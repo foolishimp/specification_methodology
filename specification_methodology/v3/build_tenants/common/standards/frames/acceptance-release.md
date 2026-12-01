@@ -28,16 +28,16 @@ Routes, in bytes:
 1. [EVALUATION, Review results](../EVALUATION.md#review-results): 5239.
 2. [EVALUATION, Acceptance](../EVALUATION.md#acceptance): 6755.
 3. [ACTIVATION, Disposition](../ACTIVATION.md#disposition): 2415.
-4. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 41949; family-table rows 2, 6, 9, 10, 11, 12 and 13 of 18.
+4. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 41949; family-table rows F3-R2, F3-R6, F3-R9, F3-R10, F3-R11, F3-R12 and F3-R13 of 18.
 5. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3509, within route 4.
 6. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6991.
 7. [TICKETS, Condition-based closure and reuse](../TICKETS.md#condition-based-closure-and-reuse): 2538.
 8. [RELEASE, Acceptance](../RELEASE.md#acceptance): 2026.
 9. [RELEASE, Successor baseline conservation (STDO-UP-015)](../RELEASE.md#successor-baseline-conservation-stdo-up-015): 7698.
-10. [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 33041; family-table rows 5, 6, 11, 14, 15 and 17 of 17.
-11. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 21513; family-table rows 5, 6 and 13 of 13.
-12. [RELEASE, Foundation to law: release and successor conservation](../RELEASE.md#foundation-to-law-release-and-successor-conservation): 24037; family-table rows 7, 11 and 12 of 12.
-13. [TICKETS, Foundation to law: work carriers](../TICKETS.md#foundation-to-law-work-carriers): 23325; family-table rows 2, 8, 9 and 11 of 11.
+10. [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 33041; family-table rows F6-R5, F6-R6, F6-R11, F6-R14, F6-R15 and F6-R17 of 17.
+11. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 21513; family-table rows F7-R5, F7-R6 and F7-R13 of 13.
+12. [RELEASE, Foundation to law: release and successor conservation](../RELEASE.md#foundation-to-law-release-and-successor-conservation): 24037; family-table rows F15-R7, F15-R11 and F15-R12 of 12.
+13. [TICKETS, Foundation to law: work carriers](../TICKETS.md#foundation-to-law-work-carriers): 23325; family-table rows F13-R2, F13-R8, F13-R9 and F13-R11 of 11.
 14. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
 15. [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
 16. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5531.

@@ -39,11 +39,11 @@ Routes, in bytes:
 10. [DESIGN_MODULE, Gate and retrospective work](../DESIGN_MODULE.md#gate-and-retrospective-work): 4485, within route 8.
 11. [ACTIVATION, Disposition](../ACTIVATION.md#disposition): 2415.
 12. [SPEC_METHOD, Change classes](../SPEC_METHOD.md#change-classes): 2448.
-13. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 41949; family-table rows 2, 9, 10, 11, 12, 13 and 17 of 18.
+13. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 41949; family-table rows F3-R2, F3-R9, F3-R10, F3-R11, F3-R12, F3-R13 and F3-R17 of 18.
 14. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3509, within route 13.
 15. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6991.
-16. [DESIGN_MODULE, Foundation to law](../DESIGN_MODULE.md#foundation-to-law): 43674; family-table rows 5, 6, 7, 8, 10, 11, 13, 14, 22, 24 and 25 of 26.
-17. [SPEC_METHOD, Foundation to law: change management and ambiguity](../SPEC_METHOD.md#foundation-to-law-change-management-and-ambiguity): 19753; family-table rows 1, 3 and 5 of 10.
+16. [DESIGN_MODULE, Foundation to law](../DESIGN_MODULE.md#foundation-to-law): 43674; family-table rows F17-R5, F17-R6, F17-R7, F17-R8, F17-R10, F17-R11, F17-R13, F17-R14, F17-R22, F17-R24 and F17-R25 of 26.
+17. [SPEC_METHOD, Foundation to law: change management and ambiguity](../SPEC_METHOD.md#foundation-to-law-change-management-and-ambiguity): 19753; family-table rows F11-R1, F11-R3 and F11-R5 of 10.
 18. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
 19. [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
 20. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5531.

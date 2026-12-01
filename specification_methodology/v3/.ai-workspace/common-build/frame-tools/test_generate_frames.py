@@ -892,24 +892,33 @@ class RowSelection(unittest.TestCase):
     TEXT = (
         '# M\n\n## Entry\n\ntext\n\n## Foundation to law\n\npreamble\n\n'
         '| Instance premise | Standing |\n|---|---|\n| I1 | adopted |\n\n'
-        '| Premises, with standing | Consequence that follows | Rule in this member that states it | Added choice | Pillar |\n'
-        '|---|---|---|---|---|\n'
-        '| P1 | by P1 so a | [Entry](#entry) | none | 1 |\n'
-        '| P2 | by P2 so b | [Other](#other) | none | 2 |\n'
-        '| P3 | by P3 so c | [Y, Yy](Y.md#yy); [Entry](#entry) | none | 3 |\n'
-        '| P4 | by P4 so d | (#entry) in code `[x](#entry)` | none | 4 |\n\n'
+        '| Id | Premises, with standing | Consequence that follows | Rule in this member that states it | Added choice | Pillar |\n'
+        '|---|---|---|---|---|---|\n'
+        '| F1-R1 | P1 | by P1 so a | [Entry](#entry) | none | 1 |\n'
+        '| F1-R2 | P2 | by P2 so b | [Other](#other) | none | 2 |\n'
+        '| F1-R4 | P3 | by P3 so c | [Y, Yy](Y.md#yy); [Entry](#entry) | none | 3 |\n'
+        '| F1-R3 | P4 | by P4 so d | (#entry) in code `[x](#entry)` | none | 4 |\n\n'
         'after the table\n\n## Other\n\nz\n')
 
-    def test_names_cited_rows_by_number(self):
+    def test_names_cited_rows_by_id(self):
         m = member(self.TEXT, 'standards/M.md')
         start, end, _ = m.section('foundation-to-law')
         rows, total = gf.select_rows(m, start, end, 'standards/M.md', {'M.md': {'entry'}, 'Y.md': set()})
-        self.assertEqual((rows, total), ([1, 3], 4))   # P4's bare (#entry) and its code span are not links
+        # a row is named by its id, not its place: F1-R4 stands third; P4's bare (#entry) and code span are not links
+        self.assertEqual((rows, total), (['F1-R1', 'F1-R4'], 4))
+
+    def test_family_table_without_ids_is_refused(self):
+        text = self.TEXT.replace('| Id ', '').replace('|---|---|---|---|---|---|', '|---|---|---|---|---|')
+        text = re.sub(r'\| F1-R\d ', '', text)
+        m = member(text, 'standards/M.md')
+        start, end, _ = m.section('foundation-to-law')
+        with self.assertRaises(gf.Refusal):
+            gf.select_rows(m, start, end, 'standards/M.md', {'M.md': {'entry'}})
 
     def test_cross_member_link_counts_when_that_owner_route_is_carried(self):
         m = member(self.TEXT, 'standards/M.md')
         start, end, _ = m.section('foundation-to-law')
-        self.assertEqual(gf.select_rows(m, start, end, 'standards/M.md', {'Y.md': {'yy'}}), ([3], 4))
+        self.assertEqual(gf.select_rows(m, start, end, 'standards/M.md', {'Y.md': {'yy'}}), (['F1-R4'], 4))
 
     def test_build_names_rows_and_records_them(self):
         tree = TempTree({'M.md': self.TEXT, 'Y.md': '# Y\n\n## yy\n\nq\n'},
@@ -923,18 +932,19 @@ class RowSelection(unittest.TestCase):
             out = gf.build(tree.root, tree.inputs)
             page = out[tree.root / 'standards/frames/f.md'].decode()
             manifest = json.loads(out[tree.inputs].decode())
-            self.assertIn('; family-table rows 1 and 3 of 4.', page)
+            self.assertIn('; family-table rows F1-R1 and F1-R4 of 4.', page)
             self.assertNotIn('| P1 |', page)
             self.assertNotIn('preamble', page)
             self.assertEqual(manifest['frames'][0]['routes'][1]['rows'],
-                             {'mode': 'frame-anchors', 'rows': [1, 3], 'total': 4})
+                             {'mode': 'frame-anchors', 'rows': ['F1-R1', 'F1-R4'], 'total': 4})
         finally:
             tree.close()
 
     def test_row_names(self):
         self.assertEqual(gf.name_rows([], 13), 'no family-table row of 13')
-        self.assertEqual(gf.name_rows([5], 17), 'family-table row 5 of 17')
-        self.assertEqual(gf.name_rows([5, 6, 8], 13), 'family-table rows 5, 6 and 8 of 13')
+        self.assertEqual(gf.name_rows(['F2-R5'], 17), 'family-table row F2-R5 of 17')
+        self.assertEqual(gf.name_rows(['F2-R5', 'F2-R6', 'F2-R8'], 13),
+                         'family-table rows F2-R5, F2-R6 and F2-R8 of 13')
 
 
 class Bindings(unittest.TestCase):
@@ -1563,10 +1573,10 @@ class CommonRoutes(unittest.TestCase):
 
     M = ('# M\n\n## A\n\nalpha\n\n## C\n\ncommon text\n\n### C1\n\ncommon sub\n\n## D\n\ndelta\n\n'
          '## Foundation to law\n\n'
-         '| Premises, with standing | Consequence that follows | Rule in this member that states it | Added choice | Pillar |\n'
-         '|---|---|---|---|---|\n'
-         '| P1 | by P1 so a | [C](#c) | none | 1 |\n'
-         '| P2 | by P2 so b | [D](#d) | none | 2 |\n\n## E\n\nepsilon\n')
+         '| Id | Premises, with standing | Consequence that follows | Rule in this member that states it | Added choice | Pillar |\n'
+         '|---|---|---|---|---|---|\n'
+         '| F1-R1 | P1 | by P1 so a | [C](#c) | none | 1 |\n'
+         '| F1-R2 | P2 | by P2 so b | [D](#d) | none | 2 |\n\n## E\n\nepsilon\n')
     README = Parts.MEMBERS['README.md']
     COMMON = {'material_manifold': [{'key': 'senses', 'text': 'Senses: [terms](#reference-frames).'}]}
     ROUTES = [{'owner': 'standards/M.md', 'anchor': 'c', 'variable': 'what the common section decides'},
@@ -1636,7 +1646,7 @@ class CommonRoutes(unittest.TestCase):
         try:
             self.assertEqual(tree.run(), 0)
             route = json.loads(tree.inputs.read_text())['frames'][0]['routes'][1]
-            self.assertEqual(route['rows'], {'mode': 'frame-anchors', 'rows': [1], 'total': 2})
+            self.assertEqual(route['rows'], {'mode': 'frame-anchors', 'rows': ['F1-R1'], 'total': 2})
             self.assertEqual(tree.check(), [f for f in tree.check() if 'has no link' in f])
         finally:
             tree.close()

@@ -48,8 +48,8 @@ route's section; the page then says which route it lies within. Two routes
 to the same section are refused. A route may carry
 `"rows": {"mode": "frame-anchors"}`: its section holds one family table
 (a table whose header has a `Consequence` column), and the declaration
-names, by the owner's own row numbering (the `Row N` of its consumers
-list), the rows whose link destinations (`#anchor` or `MEMBER.md#anchor`)
+names, by the ids of the table's `Id` column (FOUNDATIONS, Foundation to
+law), the rows whose link destinations (`#anchor` or `MEMBER.md#anchor`)
 name an anchor that another route of the same frame carries in that member.
 `select_rows` below is the one implementation and has a test.
 
@@ -391,14 +391,15 @@ LINK_DESTINATION = re.compile(r'\]\(([^)\s]+)\)')
 
 def select_rows(member: Member, start: int, end: int, owner: str, anchors_by_owner: dict):
     """The rows of the one family table in the extent [start, end) that cite a section
-    this frame carries: (row numbers, family rows total).
+    this frame carries: (row ids, family rows total).
 
-    A family table is a table whose header has a `Consequence` column; its rows are
-    numbered from 1 in order, as the owner's consumers list numbers them (`Row N`). A row
-    is named when one of its link destinations, outside inline code, is `#anchor` (this
+    A family table is a table whose header has a `Consequence` column; its first column
+    is `Id`, and a row is named by its id there, as the owner's consumers list cites it. A
+    row is named when one of its link destinations, outside inline code, is `#anchor` (this
     member) or `MEMBER.md#anchor` and that anchor is a route of this frame in that member.
-    An extent with no family table or with several is refused."""
-    tables, rows, total, row_number = 0, [], 0, 0
+    An extent with no family table or with several, and a family table without its `Id`
+    column, are refused."""
+    tables, rows, total = 0, [], 0
     state = None  # None outside a table; then 'header', then ('rows', is_family)
     for i in range(start, end):
         raw = bare(member.lines[i]).lstrip(' ')
@@ -410,6 +411,8 @@ def select_rows(member: Member, start: int, end: int, owner: str, anchors_by_own
             state = ('header', 'Consequence' in text)
             if state[1]:
                 tables += 1
+                if cells(text)[0] != 'Id':
+                    raise Refusal(owner, i + 1, 'a family table needs its Id column first')
             continue
         if state[0] == 'header':
             state = ('rows', state[1])
@@ -417,18 +420,23 @@ def select_rows(member: Member, start: int, end: int, owner: str, anchors_by_own
         if not state[1]:
             continue
         total += 1
-        row_number += 1
+        row_id = cells(text)[0]
         for destination in LINK_DESTINATION.findall(re.sub(r'`[^`]*`', '', text)):
             path, _, anchor = destination.partition('#')
             if not anchor or path.startswith(('http', 'stdo:', '/', 'mailto:')):
                 continue
             target = Path(owner).name if path == '' else Path(path).name
             if anchor in anchors_by_owner.get(target, set()):
-                rows.append(row_number)
+                rows.append(row_id)
                 break
     if tables != 1:
         raise Refusal(owner, start + 1, f'a rows route needs exactly one family table in its section; found {tables}')
     return rows, total
+
+
+def cells(row: str) -> list:
+    """A table row's cells, stripped."""
+    return [c.strip() for c in row.strip().strip('|').split('|')]
 
 
 def link_path(owner: str) -> str:
