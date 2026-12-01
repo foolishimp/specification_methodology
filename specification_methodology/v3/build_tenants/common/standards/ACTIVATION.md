@@ -1069,9 +1069,9 @@ candidate's fitness or acceptance ([FOUNDATIONS, Results](FOUNDATIONS.md#results
 to `indeterminate`. The step's evaluations keep their own results: each
 evaluation it performed returns its core value, `indeterminate` where the
 admissible evidence could not decide; each evaluation it planned and did
-not perform has no result, and its work state ([Work state and restart](#work-state-and-restart)) carries it as a
+not perform has no result, and its work state (Work state and restart) carries it as a
 residual with the capability or the execution left unfinished
-([FOUNDATIONS, Results](FOUNDATIONS.md#results), Out of frame or indeterminate, its case of a declared capability not exercised). An evaluation
+(FOUNDATIONS, Results, Out of frame or indeterminate, its case of a declared capability not exercised). An evaluation
 not performed thus stays distinct from one whose evidence cannot decide
 (P5, P6).
 
@@ -1083,7 +1083,7 @@ availability concerns its own output, never the subject under assessment
 The cause of a re-entry request is part of its value, because a re-entry
 request without its cause would map to `out_of_frame` or to
 `invalid_basis` according to that cause, and a refined value maps to
-exactly one core value ([FOUNDATIONS, Results](FOUNDATIONS.md#results), Refinements). A stop
+exactly one core value (FOUNDATIONS, Results, Refinements). A stop
 with both causes records both and takes `re_entry_requested(basis)`,
 because a decision cannot be taken on a basis that cannot support it (P5,
 P3).
@@ -1800,7 +1800,7 @@ adopted contributions included ([EVALUATION, Independent assessment](EVALUATION.
 the changed realisation paths, the authority paths added or removed, the
 retained and open seams, the focused proof, any required integration
 proof, the explicit non-changes, and any assessor's recommended
-disposition, with the decision owner's beside it once one is made ([Step results and disposition](#step-results-and-disposition)).
+disposition, with the decision owner's beside it once one is made (Step results and disposition).
 Consumers choose the representation. Transition evidence is a read
 model; it does not become specification, design or admission authority
 (P6, P4b).
@@ -1808,7 +1808,7 @@ model; it does not become specification, design or admission authority
 Construction uses the cheapest focused proof capable of falsifying the
 active relation. Expensive whole-candidate qualification occurs at a
 declared candidate boundary rather than after every local edit, unless the
-affected risk makes whole-candidate proof necessary ([Cost and proportionality](#cost-and-proportionality)). A durable or
+affected risk makes whole-candidate proof necessary (Cost and proportionality). A durable or
 reconstructable authority claim is not established solely by a same-process
 proof when loss of incidental process state is a material counterexample:
 the proof destroys or excludes the incidental authority and compares the

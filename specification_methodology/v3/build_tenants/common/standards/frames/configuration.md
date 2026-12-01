@@ -28,8 +28,8 @@ Routes, in bytes:
 1. [ACTIVATION, Transitions](../ACTIVATION.md#transitions): 5068.
 2. [ACTIVATION, Configuration](../ACTIVATION.md#configuration): 7646.
 3. [ACTIVATION, Roles and delegation](../ACTIVATION.md#roles-and-delegation): 4541.
-4. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5614.
-5. [ACTIVATION, Construction availability](../ACTIVATION.md#construction-availability): 3090.
+4. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5552.
+5. [ACTIVATION, Construction availability](../ACTIVATION.md#construction-availability): 3011.
 6. [ACTIVATION, Effects](../ACTIVATION.md#effects): 3679.
 7. [REFERENCE_FRAME, RF-002 Finite attention](../REFERENCE_FRAME.md#rf-002-finite-attention): 737.
 8. [REFERENCE_FRAME, RF-009 No assumed hierarchy](../REFERENCE_FRAME.md#rf-009-no-assumed-hierarchy): 1172.
@@ -40,8 +40,8 @@ Routes, in bytes:
 13. [EXECUTIVE_BASELINE, The executive configuration](../EXECUTIVE_BASELINE.md#the-executive-configuration): 6130.
 14. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
 15. [FOUNDATIONS, Disjointness and independence](../FOUNDATIONS.md#disjointness-and-independence): 969.
-16. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42071; family-table rows F3-R2, F3-R7, F3-R9, F3-R10, F3-R11, F3-R12 and F3-R13 of 18.
-17. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3509, within route 16.
+16. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 41963; family-table rows F3-R2, F3-R7, F3-R9, F3-R10, F3-R11, F3-R12 and F3-R13 of 18.
+17. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3401, within route 16.
 18. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6991.
 19. [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 33592; family-table rows F6-R5, F6-R6, F6-R7, F6-R8, F6-R9, F6-R10 and F6-R15 of 17.
 20. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 22256; family-table rows F7-R5 and F7-R6 of 13.
@@ -49,7 +49,7 @@ Routes, in bytes:
 22. [REFERENCE_FRAME, Foundation to law](../REFERENCE_FRAME.md#foundation-to-law): 54128; family-table rows F1-R7, F1-R8, F1-R9, F1-R10, F1-R11, F1-R12, F1-R14, F1-R15, F1-R16, F1-R18, F1-R19, F1-R20, F1-R21, F1-R24, F1-R33, F1-R34, F1-R35 and F1-R36 of 36.
 23. [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
 
-Read first: routes 2, 7, 10, 11 and 17; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15790 bytes). Acquire the rest when material.
+Read first: routes 2, 7, 10, 11 and 17; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15319 bytes). Acquire the rest when material.
 
 [Common lines](../README.md#material-manifold).
 
@@ -76,7 +76,7 @@ Read first: routes 2, 7, 10, 11 and 17; once, on first adopting any shipped fram
 
 ## Capability Envelope
 
-Bytes: routes 299663; read first 15917; bound outside the routes 44843.
+Bytes: routes 299414; read first 15809; bound outside the routes 44843.
 
 [Common lines](../README.md#capability-envelope).
 

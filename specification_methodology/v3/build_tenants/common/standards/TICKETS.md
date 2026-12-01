@@ -521,11 +521,11 @@ project may add `blocked`, `cancelled` or other explicit local states; the
 base method starts with the three (P5, P3).
 
 The ticket statuses, any local state a project adds, the lanes below, the
-sprint statuses of [Sprint rules](#sprint-rules) and the `migration_strategy` and `library_usage`
-values of [Implementation migration](#implementation-migration) are declared states of their carriers, not results, and map
+sprint statuses of Sprint rules and the `migration_strategy` and `library_usage`
+values of Implementation migration are declared states of their carriers, not results, and map
 to no core value; the recorded `change_class` is a declared state under
 [SPEC_METHOD, Change classes](SPEC_METHOD.md#change-classes). The close
-classifications and debt-entry outcomes of [Sprint rules](#sprint-rules)
+classifications and debt-entry outcomes of Sprint rules
 Close review are results, mapped there. An evaluation that reads a
 declared state returns its own core value with its predicate under
 [FOUNDATIONS, Results](FOUNDATIONS.md#results). Purpose and material
@@ -1329,7 +1329,7 @@ ticket-method defect. A test that predates a lawful ticket repricing is
 updated or removed only after naming the governing ticket and the authority
 change that superseded the old expectation. If the ticket is stale,
 ambiguous or missing the authority needed to decide the expectation, the
-work re-enters triage ([Ticket rules](#ticket-rules)) before either the code or the test is treated as
+work re-enters triage (Ticket rules) before either the code or the test is treated as
 correct. A passing test is closure evidence only when its expectation
 traces back to the admitted ticket and its governing authority chain (P6,
 P4b). The general test authority law is [ASSURANCE, Test authority](ASSURANCE.md#test-authority); this clause is its

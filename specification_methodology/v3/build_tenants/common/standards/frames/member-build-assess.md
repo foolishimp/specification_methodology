@@ -27,8 +27,8 @@ Routes, in bytes:
 1. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
 2. [FOUNDATIONS, Imports between members](../FOUNDATIONS.md#imports-between-members): 3101.
 3. [FOUNDATIONS, Foundation to law](../FOUNDATIONS.md#foundation-to-law): 13364.
-4. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42071; family-table row F3-R8 of 18.
-5. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3509, within route 4.
+4. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 41963; family-table row F3-R8 of 18.
+5. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3401, within route 4.
 6. [EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment): 4657.
 7. [EVALUATION, Review results](../EVALUATION.md#review-results): 5239.
 8. [RELEASE, Successor baseline conservation (STDO-UP-015)](../RELEASE.md#successor-baseline-conservation-stdo-up-015): 7733.
@@ -37,10 +37,10 @@ Routes, in bytes:
 11. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 22256; family-table rows F7-R5, F7-R6, F7-R11 and F7-R13 of 13.
 12. [RELEASE, Foundation to law: release and successor conservation](../RELEASE.md#foundation-to-law-release-and-successor-conservation): 24479; family-table rows F15-R11 and F15-R12 of 12.
 13. [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
-14. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5614.
+14. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5552.
 15. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 790.
 
-Read first: routes 2, 3 and 5; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15790 bytes). Acquire the rest when material.
+Read first: routes 2, 3 and 5; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15319 bytes). Acquire the rest when material.
 
 [Common lines](../README.md#material-manifold).
 
@@ -66,7 +66,7 @@ Read first: routes 2, 3 and 5; once, on first adopting any shipped frame, the [c
 
 ## Capability Envelope
 
-Bytes: routes 262122; read first 19974; bound outside the routes 46054.
+Bytes: routes 261952; read first 19866; bound outside the routes 46054.
 
 Independence: where the member's assessment must be independent, its author's self-review is construction output and cannot stand in for it ([EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment)).
 

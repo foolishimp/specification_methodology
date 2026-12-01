@@ -752,7 +752,7 @@ directly or as a refined value mapped into it (P5):
 This core is the only one. Results of constraints, judgments, frame
 evaluations, stops, work steps and effects are stated in it or in a
 refinement mapped into it, so that results from any members combine under
-one rule ([Conjunction of results](#conjunction-of-results)). Purpose and
+one rule (Conjunction of results). Purpose and
 material relation: no combination can report success while a failure, an
 undecided question, an unperformed evaluation or an uncertain effect
 remains, and none of these can be mistaken for another (P5, P6).
@@ -765,7 +765,7 @@ value keeps it, and a consumer that needs the domain distinction reads the
 domain outcome, never the core value alone (P1, P6).
 
 Standing. The standing of a result is what it establishes about its
-predicate; it is distinct from the standing of a commitment ([Vocabulary of standing](#vocabulary-of-standing)). Only
+predicate; it is distinct from the standing of a commitment (Vocabulary of standing). Only
 `satisfied` establishes the predicate. `falsified` establishes that the
 predicate fails and names the counterexample. `indeterminate`,
 `out_of_frame` and `invalid_basis` establish neither, and each names what
@@ -794,9 +794,9 @@ the declared result algebra and returns its own value under it, never
 `satisfied`, and a missing result, being no result, enters every
 conjunction over it as a gap: a planned assessment without a closed result
 where an assessment was planned, and uncovered coverage where none was.
-[REFERENCE_FRAME, RF-012 Closed results](REFERENCE_FRAME.md#rf-012-closed-results) states
+[REFERENCE_FRAME](REFERENCE_FRAME.md#rf-012-closed-results) states
 RF-012 as a law over frames and
-[AXIOMATIC_CALCULUS, AC-007 Constraint and refusal](AXIOMATIC_CALCULUS.md#ac-007-constraint-and-refusal)
+[AXIOMATIC_CALCULUS](AXIOMATIC_CALCULUS.md#ac-007-constraint-and-refusal)
 states AC-007 as a law over constraints; each uses this core and neither
 defines it again.
 
