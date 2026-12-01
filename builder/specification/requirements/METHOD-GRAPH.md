@@ -281,3 +281,37 @@ Acceptance:
 
 From: product definition, "Ask", "at which node it enters the graph", and the
 terms "Step" and "Registry"; the method's REFERENCE_FRAME standard, RF-017.
+
+### REQ-METHOD-007 A page names what it cites by a stable name
+
+In the method's graph the intent, the product definition, the requirements
+and the design each declare a check that their pages name what they cite by a
+stable name, such as a file and a heading, an id or a role, and never by a
+copy of a release version, a content digest or a position, such as a section
+number, an ordinal or a line, where the method's rule of reference binding
+does not admit it. The framework runs the check, never the agent: it is the
+method's own reference check, run by the method's manager over the asset's
+pages against the definition file. A page that breaks the rule is the check's
+no, which names each line by its path, its line and its kind.
+
+Whether the manager has that check is read from the manager itself, once in a
+run, before any check, and no version is read. Where it has none, the run
+says so once, runs no such check and gives no packet a line of it; all else
+is as it would be without the check.
+
+Acceptance:
+
+- A session that writes requirements that cite a section of the method by its
+  number leaves the vector that writes the requirements open, and the check
+  names the line; once the page names the section by its heading, that check
+  passes.
+- The packet of a session that writes one of these assets says, in the line
+  of that check, that the pages name what they cite by a stable name and that
+  the framework checks it.
+- With a manager that has no reference check, a run says so once, runs no
+  such check, gives no packet a line of it, and closes each step as it would
+  without the check.
+
+From: product definition, the term "Check"; intent, the guard rails "The
+framework is deterministic" and "Everything the agent does is in the
+workspace"; the method's rule of reference binding.

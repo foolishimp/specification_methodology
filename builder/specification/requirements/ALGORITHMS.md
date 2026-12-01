@@ -379,8 +379,11 @@ to do its work. It holds:
   the value it must have or must not have, where the graph gives one. For
   `ticket_kept`, what is compared. For `traced`, the pattern, the places it
   reads from and into, the word that marks a requirement as deferred, and the
-  families of another product. For the first vector's working session, also
-  that the ticket's term composes (REQ-METHOD-006).
+  families of another product. For `references`, the places it reads, that
+  each page there names what it cites by a stable name, and that the
+  framework checks it (REQ-METHOD-007); a run whose method manager has no
+  reference check gives no line of it. For the first vector's working
+  session, also that the ticket's term composes (REQ-METHOD-006).
 - **The authority and the territory.** That no capability envelope, and so
   no context capacity, is declared for the session. What the session may
   write: a working session its asset and the workspace's own `.gitignore`,
