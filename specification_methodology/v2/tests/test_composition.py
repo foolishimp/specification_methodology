@@ -308,6 +308,29 @@ class CompositionTests(unittest.TestCase):
         self.assert_failure("unresolved_installed_reference")
         self.assertFalse((self.store.releases_root / "v1.0.0-rc.99").exists())
 
+    def test_definitions_naming_their_schema_by_identity_compose(self) -> None:
+        """A `urn:` `$schema` resolves in each definition's own basis; another identity fails closed."""
+        urn = "urn:stdo:schema:product-definition:3"
+        schema = self.fixture.project_root / "specification/standards/schemas/product-definition.schema.json"
+        value = json.loads(schema.read_text())
+        value["$id"] = urn
+        schema.write_text(json.dumps(value) + "\n")
+        self.fixture.add_rc2(advance_selector=False)
+        installed = self.store.install(str(self.fixture.repository), "v1.0.0-rc.2")
+        for path in (self.a, self.b):
+            doc = json.loads(path.read_text())
+            doc["$schema"] = urn
+            doc["constitution"]["stdo"]["basis"] = {"uri": installed.uri, "manifest_sha256": installed.manifest_sha256}
+            self.write(path, doc)
+        report, status = self.cli()
+        self.assertEqual(status, 0, report)
+        self.assertTrue(report["valid"])
+        doc = json.loads(self.b.read_text())
+        doc["$schema"] = "urn:stdo:schema:product-definition:4"
+        self.write(self.b, doc)
+        report = self.assert_failure("invalid_target_definition")
+        self.assertFalse(self.source(report, self.a)["valid"])
+
     def test_target_own_schema_and_basis_are_required(self) -> None:
         doc = json.loads(self.b.read_text())
         doc["constitution"]["stdo"]["basis"]["manifest_sha256"] = "0" * 64

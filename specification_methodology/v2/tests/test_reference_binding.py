@@ -328,6 +328,39 @@ class NewProjectSteelThread(unittest.TestCase):
                 " ".join(json.loads(text)["failures"]),
             )
 
+    def test_a_dry_run_reports_the_schema_identity_its_target_does_not_ship(self) -> None:
+        """A real adoption refuses a target whose definition schema has another identity;
+        the dry run reports the same refusal, and neither installs nor writes."""
+        with tempfile.TemporaryDirectory() as temporary:
+            project, definition, store = new_project(Path(temporary), lawful_templates())
+            stdo = json.loads(definition.read_text(encoding="utf-8"))["constitution"]["stdo"]
+            repository = Path(stdo["source"]["repository"])
+            schema = repository / "specification/standards/schemas/product-definition.schema.json"
+            shipped = json.loads(schema.read_text(encoding="utf-8"))
+            shipped["$id"] = "urn:stdo:schema:product-definition:4"
+            write(schema, json.dumps(shipped, indent=2) + "\n")
+            run_git(repository, "add", ".")
+            run_git(repository, "commit", "-qm", "release three")
+            run_git(repository, "tag", "-a", "v1.0.0-rc.3", "-m", "RC3")
+            run_git(repository, "tag", "-fa", "v1.0.0", "-m", "line three")
+            before = definition.read_bytes()
+            code, text = run_main("--store", str(store.root), "adopt", "--definition", str(definition), "--dry-run")
+            self.assertEqual(code, 2, text)
+            self.assertIn(
+                "names schema 'urn:stdo:schema:product-definition:3', but "
+                "stdo://releases/v1.0.0-rc.3/standards/schemas/product-definition.schema.json has identity "
+                "'urn:stdo:schema:product-definition:4'",
+                json.loads(text)["error"],
+            )
+            code, text = run_main(
+                "--store", str(store.root), "adopt", "--definition", str(definition),
+                "--accept-plan-sha256", "0" * 64,
+            )
+            self.assertEqual(code, 2, text)
+            self.assertIn("has identity 'urn:stdo:schema:product-definition:4'", json.loads(text)["error"])
+            self.assertFalse(store.is_installed("v1.0.0-rc.3"))
+            self.assertEqual(definition.read_bytes(), before)
+
 
 def run_main(*arguments: str) -> tuple[int, str]:
     output = io.StringIO()

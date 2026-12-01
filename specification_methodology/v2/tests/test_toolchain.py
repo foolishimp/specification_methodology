@@ -54,7 +54,7 @@ def installed_payloads(root: Path) -> dict[str, bytes]:
 
 
 class ReleaseFixture:
-    def __init__(self, root: Path, *, project_prefix: str = ""):
+    def __init__(self, root: Path, *, project_prefix: str = "", schema_id: str | None = None):
         self.repository = root / "repository"
         self.repository.mkdir()
         self.project_root = (
@@ -92,6 +92,7 @@ class ReleaseFixture:
             json.dumps(
                 {
                     "$schema": "https://json-schema.org/draft/2020-12/schema",
+                    **({"$id": schema_id} if schema_id else {}),
                     "type": "object",
                     "required": ["kind", "constitution"],
                     "properties": {

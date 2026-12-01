@@ -26,7 +26,7 @@ from .git_source import (
     normalize_version_line,
     resolve_channel,
 )
-from .manifest import build_manifest, manifest_sha256
+from .manifest import STANDARDS_SOURCE_ROOT, build_manifest, manifest_sha256
 from .store import Store
 from .util import (
     atomic_write,
@@ -446,7 +446,7 @@ def sync_definition(
             "dry_run": dry_run,
         }
 
-    manifest, digest = _planned_manifest(binding.repository, binding.cut)
+    manifest, digest, _ = _planned_manifest(binding.repository, binding.cut)
     if digest != binding.manifest_sha256:
         raise StdoError(
             f"Remote cut {binding.cut} differs from the Product Definition basis "
@@ -485,10 +485,21 @@ def sync_definition(
     }
 
 
-def _planned_manifest(repository: str, cut: str) -> tuple[dict[str, Any], str]:
+def _planned_manifest(
+    repository: str, cut: str
+) -> tuple[dict[str, Any], str, Any]:
+    """The cut's manifest, its digest and the `$id` of the definition schema it ships."""
     with GitSnapshot(repository, cut) as snapshot:
         manifest = build_manifest(snapshot)
-    return manifest, manifest_sha256(manifest)
+        source = f"{STANDARDS_SOURCE_ROOT}/{DEFINITION_SCHEMA_MEMBER.removeprefix('standards/')}"
+        identity = None
+        if snapshot.path_exists(source):
+            try:
+                schema = json.loads(snapshot.read_file(source))
+            except (UnicodeDecodeError, json.JSONDecodeError):
+                schema = None
+            identity = schema.get("$id") if isinstance(schema, dict) else None
+    return manifest, manifest_sha256(manifest), identity
 
 
 def adopt_definition(
@@ -502,7 +513,7 @@ def adopt_definition(
     validate_definition_document(binding.document, binding.path, store)
     resolution = resolve_channel(binding.repository, binding.version_line)
     ensure_channel_not_downgrade(binding.cut, resolution.cut)
-    manifest, digest = _planned_manifest(binding.repository, resolution.cut)
+    manifest, digest, target_schema = _planned_manifest(binding.repository, resolution.cut)
 
     release = manifest["release"]
     if release["commit"] != resolution.commit:
@@ -516,6 +527,14 @@ def adopt_definition(
 
     new_uri = Store.release_uri(resolution.cut)
     changed = new_uri != binding.basis_uri or digest != binding.manifest_sha256
+    reference = binding.document.get("$schema")
+    if changed and urlparse(str(reference)).scheme == "urn" and target_schema != reference:
+        # The adopted definition would name a schema its new basis does not
+        # ship: refuse in the plan, before anything is installed or written.
+        raise StdoError(
+            f"Adoption refused: the definition names schema {reference!r}, but "
+            f"{new_uri}{DEFINITION_SCHEMA_MEMBER} has identity {target_schema!r}: {binding.path}"
+        )
     acceptance = {
         "kind": "stdo.adoption-plan",
         "schema_version": 1,

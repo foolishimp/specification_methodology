@@ -244,7 +244,9 @@ special entries without following them; every undeclared entry is damage.
   never follows the selector and never edits the definition.
 - `adopt --dry-run` resolves and reports the exact latest selector target plus a
   digest over current definition bytes, cut, annotated tag, commit, tree, and
-  manifest; a lagging selector or same-line downgrade fails closed.
+  manifest; a lagging selector or same-line downgrade fails closed, as does a
+  target whose definition schema has another identity than a `urn:` `$schema`
+  names, so the plan refuses what adoption would refuse, before any install.
 - mutating `adopt` requires that externally accepted digest, re-derives it,
   installs only the bound target, rechecks the definition bytes, then atomically
   changes only `constitution.stdo.basis`, and a `$schema` that is a locator

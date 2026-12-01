@@ -48,8 +48,8 @@ of this profile's two refinements, each mapped where it is defined: the
 reconstruction decisions of [Invariant reconstruction sufficiency (UP-018)](#invariant-reconstruction-sufficiency-up-018) and
 the axiom verdicts of [Cross-view axiom evaluation](#cross-view-axiom-evaluation). The Ontology verdict
 and the design verdict are dispositions under
-[ACTIVATION, Disposition](ACTIVATION.md#disposition), as [Gate and retrospective work](#gate-and-retrospective-work) and
-retrospective work states. The profile's other closed vocabularies are
+[ACTIVATION, Disposition](ACTIVATION.md#disposition), as [Gate and retrospective work](#gate-and-retrospective-work)
+states. The profile's other closed vocabularies are
 entries of the design record, which a design author declares and an
 assessment examines; they are not results and map to no core value: the
 function-derivation dispositions and the entries of the entity-lifecycle

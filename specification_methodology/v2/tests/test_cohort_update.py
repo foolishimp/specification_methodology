@@ -25,12 +25,15 @@ def write_json(path: Path, value: object) -> None:
     path.write_text(json.dumps(value, indent=2) + "\n")
 
 
+SCHEMA_URN = "urn:stdo:schema:product-definition:3"
+
+
 class CohortFixture:
     """Two exact published companions and an independently existing consumer."""
 
-    def __init__(self, root: Path):
+    def __init__(self, root: Path, *, schema_id: str | None = None):
         self.root = root
-        fixture = ReleaseFixture(root, project_prefix="specification_methodology")
+        fixture = ReleaseFixture(root, project_prefix="specification_methodology", schema_id=schema_id)
         self.repository = fixture.repository
         self.store = Store(root / "stdo-store")
         old = self.store.install(str(self.repository), "v1.0.0-rc.1")
@@ -57,6 +60,8 @@ class CohortFixture:
         self.consumer.mkdir()
         self.definition = self.consumer / "stdo.json"
         self.document = definition_document(self.repository, old.uri, old.manifest_sha256)
+        if schema_id:
+            self.document["$schema"] = schema_id
         self.document["composition"] = []
         self.document["unrelated"] = {"keep": "local work"}
         self.names = ["axiom_indexer", "stdo_representation"]
@@ -251,6 +256,21 @@ class CohortUpdateTests(unittest.TestCase):
             self.assertTrue((f.consumer / row["links"][1]["path"] / "SKILL.md").read_text().startswith("# Exact"))
             self.assertTrue((f.root / "historical" / row["product"] / "skills" / row["product"] / "SKILL.md").exists())
         self.assertEqual(before, (f.consumer / "map.json").read_bytes())
+        self.assertTrue(definition_status(f.definition, f.store, verify=True)["valid"])
+
+    def test_a_definition_naming_its_schema_by_identity_updates_and_keeps_it(self):
+        """A `urn:` `$schema` names the schema's identity and no release: the update
+        moves the basis, keeps `$schema` as written, and the result verifies."""
+        root = Path(self.temporary.name).resolve() / "urn"
+        root.mkdir()
+        f = CohortFixture(root, schema_id=SCHEMA_URN)
+        self.assertTrue(definition_status(f.definition, f.store, verify=True)["valid"])
+        result = f.apply(f.plan())
+        self.assertTrue(result["complete"])
+        updated = json.loads(f.definition.read_text())
+        self.assertEqual(updated["$schema"], SCHEMA_URN)
+        self.assertEqual(updated["constitution"]["stdo"]["basis"],
+                         {"uri": Store.release_uri("v1.0.0-rc.2"), "manifest_sha256": f.digest})
         self.assertTrue(definition_status(f.definition, f.store, verify=True)["valid"])
 
     def test_acceptance_is_required_and_cannot_survive_definition_drift(self):
