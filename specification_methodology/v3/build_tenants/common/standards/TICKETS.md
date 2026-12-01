@@ -484,7 +484,7 @@ absent (P6).
 
 The re-entry rule is [SPEC_METHOD, Change management](SPEC_METHOD.md#change-management)'s: the
 [change classes](SPEC_METHOD.md#change-classes) with their re-entry
-points, and the smallest lawful re-entry that step 4 of
+points, and the smallest lawful re-entry that the Rule-determined treatment step of
 [Computed classification and treatment](SPEC_METHOD.md#computed-classification-and-treatment)
 exposes, with the paragraph after the four steps: a candidate's public
 violation does not select a new contract, and the governing owner is
@@ -637,20 +637,20 @@ commitments in [FOUNDATIONS, Commitments](FOUNDATIONS.md#commitments) states it.
 
 The standing of these consequences is stated in
 [FOUNDATIONS, Foundation to law](FOUNDATIONS.md#foundation-to-law).
-The table accounts for §1 to §9, and for [POSTING_GUIDE, Boundary](POSTING_GUIDE.md#boundary), [POSTING_GUIDE, Discussion state and mutability](POSTING_GUIDE.md#discussion-state-and-mutability) and [POSTING_GUIDE, Ratification](POSTING_GUIDE.md#ratification),
+The table accounts for every section of this member, and for [POSTING_GUIDE, Boundary](POSTING_GUIDE.md#boundary), [POSTING_GUIDE, Discussion state and mutability](POSTING_GUIDE.md#discussion-state-and-mutability) and [POSTING_GUIDE, Ratification](POSTING_GUIDE.md#ratification),
 which have no family table of their own.
 
 Consumers of these rows, where an actor enters them ([FOUNDATIONS, Commitments](FOUNDATIONS.md#commitments)
 Foundation to law, Consumers), one list per row, each consumer linked to
 its own locus:
 
-- F13-R1, the carrier for a lifetime: [SPEC_METHOD, Carriers](SPEC_METHOD.md#carriers), which selects a change's carrier for its required lifetime and takes the smallest lawful carrier from Carrier selection; [PRODUCT_DEFINITION, WHAT, HOW and work carriers](PRODUCT_DEFINITION.md#what-how-and-work-carriers), which binds where each carrier kind lives and selects none; [CONFORMANCE, Discriminator coverage](CONFORMANCE.md#discriminator-coverage), discriminator J41, where a proposed change to work carriers is judged under Carrier selection; [Recorded judgment and owner-ruling continuity](#recorded-judgment-and-owner-ruling-continuity), whose record lives in the carrier selected under §5.
+- F13-R1, the carrier for a lifetime: [SPEC_METHOD, Carriers](SPEC_METHOD.md#carriers), which selects a change's carrier for its required lifetime and takes the smallest lawful carrier from Carrier selection; [PRODUCT_DEFINITION, WHAT, HOW and work carriers](PRODUCT_DEFINITION.md#what-how-and-work-carriers), which binds where each carrier kind lives and selects none; [CONFORMANCE, Discriminator coverage](CONFORMANCE.md#discriminator-coverage), discriminator J41, where a proposed change to work carriers is judged under Carrier selection; [Recorded judgment and owner-ruling continuity](#recorded-judgment-and-owner-ruling-continuity), whose record lives in the carrier selected under [From carrier to execution](#from-carrier-to-execution).
 - F13-R2, execution under admitted authority: [ACTIVATION, Admission](ACTIVATION.md#admission), where a contract carries the states this section names and a carrier's presence, lane or label is never admission; the [ODD family table](ODD.md#foundation-to-law), whose row for the manual walkthrough imports F13 for admission against deterministic criteria.
-- F13-R3, one authority chain and its projections: [PRODUCT_DEFINITION, WHAT, HOW and work carriers](PRODUCT_DEFINITION.md#what-how-and-work-carriers), whose `ticketing` bindings locate the carriers and keep the work wave with goals, ticket state with the ticket and commentary outside authority; [Recommended shapes](#recommended-shapes), where another shape is bound under §2 only with the same fields.
-- F13-R4, sprints as batches: [SPEC_METHOD, Sprint execution boundary](SPEC_METHOD.md#sprint-execution-boundary), whose close review takes its mechanics, escrow and classifications from §3, and [Change classes](SPEC_METHOD.md#change-classes), where a close classification that names a layer is a result mapped at §3 and carries the class at which the work re-enters; [UX, UX sprint compliance escrow](UX.md#ux-sprint-compliance-escrow), where each finding takes one of the six close classifications, [UX, Results of this profile](UX.md#results-of-this-profile), which maps none of them again, and the [UX family table](UX.md#foundation-to-law), whose row for scaffold, exemption and escrow imports F13; [CONFORMANCE, Discriminator coverage](CONFORMANCE.md#discriminator-coverage), discriminator J48, where a sprint status or classification decides no admission, compliance or closure; [Status](#status), where the sprint statuses are declared states and the close classifications are results mapped at §3; [Condition-based closure and reuse](#condition-based-closure-and-reuse), where sprint-close law still applies to a result recorded without review; [Recommended shapes](#recommended-shapes), whose sprint manifest carries the fields of §3.
-- F13-R5, the triage a ticket records and the upward walk: [SPEC_METHOD, Change classes](SPEC_METHOD.md#change-classes), which has the class recorded on the carrier under §4 Change class; [Sprint admission](#sprint-admission), whose included tickets still record their triage metadata; [Carrier selection](#carrier-selection), whose ticket-shaped contract carries the required fields of §4; [Recommended shapes](#recommended-shapes), whose ordinary ticket carries the required fields and triage metadata.
+- F13-R3, one authority chain and its projections: [PRODUCT_DEFINITION, WHAT, HOW and work carriers](PRODUCT_DEFINITION.md#what-how-and-work-carriers), whose `ticketing` bindings locate the carriers and keep the work wave with goals, ticket state with the ticket and commentary outside authority; [Recommended shapes](#recommended-shapes), where another shape is bound under [Layout and authority](#layout-and-authority) only with the same fields.
+- F13-R4, sprints as batches: [SPEC_METHOD, Sprint execution boundary](SPEC_METHOD.md#sprint-execution-boundary), whose close review takes its mechanics, escrow and classifications from [Sprint rules](#sprint-rules), and [Change classes](SPEC_METHOD.md#change-classes), where a close classification that names a layer is a result mapped at [Sprint rules](#sprint-rules) and carries the class at which the work re-enters; [UX, UX sprint compliance escrow](UX.md#ux-sprint-compliance-escrow), where each finding takes one of the six close classifications, [UX, Results of this profile](UX.md#results-of-this-profile), which maps none of them again, and the [UX family table](UX.md#foundation-to-law), whose row for scaffold, exemption and escrow imports F13; [CONFORMANCE, Discriminator coverage](CONFORMANCE.md#discriminator-coverage), discriminator J48, where a sprint status or classification decides no admission, compliance or closure; [Status](#status), where the sprint statuses are declared states and the close classifications are results mapped at [Sprint rules](#sprint-rules); [Condition-based closure and reuse](#condition-based-closure-and-reuse), where sprint-close law still applies to a result recorded without review; [Recommended shapes](#recommended-shapes), whose sprint manifest carries the fields of [Sprint rules](#sprint-rules).
+- F13-R5, the triage a ticket records and the upward walk: [SPEC_METHOD, Change classes](SPEC_METHOD.md#change-classes), which has the class recorded on the carrier under [Ticket rules](#ticket-rules), Change class; [Sprint admission](#sprint-admission), whose included tickets still record their triage metadata; [Carrier selection](#carrier-selection), whose ticket-shaped contract carries the required fields of [Ticket rules](#ticket-rules); [Recommended shapes](#recommended-shapes), whose ordinary ticket carries the required fields and triage metadata.
 - F13-R6, tenant-local lifecycles: [SPEC_METHOD, Build-tenant binding](SPEC_METHOD.md#build-tenant-binding), Development of several tenants, where the independence of each tenant's ticket lifecycle and the review of its tickets are this section's; [PRODUCT_DEFINITION, WHAT, HOW and work carriers](PRODUCT_DEFINITION.md#what-how-and-work-carriers), which names the multi-build-tenant work-item relation in the build-tenancy context and whose tenant registry supplies tenant identity.
-- F13-R7, migration tickets: [DESIGN_MODULE, Recurrence extraction](DESIGN_MODULE.md#recurrence-extraction), which refines the recurrence rule of Recurring realisation and library declaration as a design-review obligation for a Product that adopts that profile; [Status](#status), where `migration_strategy` and `library_usage` are declared states of their carriers; [Recommended shapes](#recommended-shapes), whose migration ticket carries the declaration and checklist of §6.
+- F13-R7, migration tickets: [DESIGN_MODULE, Recurrence extraction](DESIGN_MODULE.md#recurrence-extraction), which refines the recurrence rule of Recurring realisation and library declaration as a design-review obligation for a Product that adopts that profile; [Status](#status), where `migration_strategy` and `library_usage` are declared states of their carriers; [Recommended shapes](#recommended-shapes), whose migration ticket carries the declaration and checklist of [Implementation migration](#implementation-migration).
 - F13-R8, authority to author, to verify and to rule: [EVALUATION, Independent assessment](EVALUATION.md#independent-assessment), which takes from UP-007 the boundaries at which independent assessment is required and relabels no self-review in a fresh context; [EXECUTIVE_BASELINE, Derived Reviewer frame](EXECUTIVE_BASELINE.md#derived-reviewer-frame), [EXECUTIVE_BASELINE, Executive evaluates the work result](EXECUTIVE_BASELINE.md#executive-evaluates-the-work-result) and [EXECUTIVE_BASELINE, Actor binding and independence](EXECUTIVE_BASELINE.md#actor-binding-and-independence), and the [EXECUTIVE_BASELINE family table](EXECUTIVE_BASELINE.md#foundation-to-law), whose row for the Reviewer imports F13 for when independent assessment is required; [SPEC_METHOD, Computed classification and treatment](SPEC_METHOD.md#computed-classification-and-treatment), where the recorded J and O continuity rules are Recorded judgment and owner-ruling continuity's; [Recurring realisation and library declaration](#recurring-realisation-and-library-declaration), where a repricing input blocks no bounded claim unless the owning authority admits the follow-up.
 - F13-R9, closure by condition and test authority: [SPEC_METHOD, Consistency gate](SPEC_METHOD.md#consistency-gate), which applies the closure condition as the gate over a change span and the ticket-local test-case rule to a code and test mismatch, and [SPEC_METHOD, Evidence of claims](SPEC_METHOD.md#evidence-of-claims), which names the evidence the condition requires for a realisation claim; [EXECUTIVE_BASELINE, Closure](EXECUTIVE_BASELINE.md#closure), where a work item closes by this condition, and the [EXECUTIVE_BASELINE family table](EXECUTIVE_BASELINE.md#foundation-to-law), whose row for qualification and closure imports F13 for the closure condition; [ASSURANCE, Test authority](ASSURANCE.md#test-authority), where the derivation of each test case from admitted work authority is Test case authority's; [Milestones and phase-scoped truth (UP-006)](#milestones-and-phase-scoped-truth-up-006), where each milestone is a work claim under the closure condition.
 - F13-R10, term binding: no separate consumer applies. The resolution law a ticket's terms resolve under is [PRODUCT_DEFINITION, Bounded-context semantic resolution](PRODUCT_DEFINITION.md#bounded-context-semantic-resolution)'s, as the choice column states; the block on admission and closure acts inside Execution contract admission and Condition-based closure and reuse of this member, and no section of another member names this binding.
@@ -666,8 +666,9 @@ artifact effects distinct, and P2 avoids an empty report or redundant ticket.
 One report per finding-bearing review, the item fields and the three item
 states are explicit carrier choices of [Ticket rules](#ticket-rules). Verification still uses EVALUATION
 and the applicable cadence rather than treating a state label as proof. The
-consumers are [EVALUATION, Review results](EVALUATION.md#review-results)'s report effect, [EXECUTIVE_BASELINE, Profile terms](EXECUTIVE_BASELINE.md#profile-terms)/§12's triage
-and repair decisions, §7's closure and §8's ticket shape.
+consumers are [EVALUATION, Review results](EVALUATION.md#review-results)'s report effect, [EXECUTIVE_BASELINE, Profile terms](EXECUTIVE_BASELINE.md#profile-terms) and
+[EXECUTIVE_BASELINE, Complete engagement transition](EXECUTIVE_BASELINE.md#complete-engagement-transition)'s triage
+and repair decisions, [Authority, judgment, closure and state](#authority-judgment-closure-and-state)'s closure and [Recommended shapes](#recommended-shapes)'s ticket shape.
 
 ### Carrier selection
 
@@ -759,8 +760,7 @@ carrier under [SPEC_METHOD, Build-tenant binding](SPEC_METHOD.md#build-tenant-bi
 is [ACTIVATION, The step](ACTIVATION.md#the-step).
 
 Admission validates a contract against its cited product outcome,
-prerequisite or experiment basis and does not admit that basis (ACTIVATION
-§1). Admission or renewal of the basis belongs to the authority owning the
+prerequisite or experiment basis and does not admit that basis ([ACTIVATION, The step](ACTIVATION.md#the-step)). Admission or renewal of the basis belongs to the authority owning the
 selected goals work wave, or its explicitly bounded proxy, and stays
 durably legible in the existing goals or ticket authority
 ([SPEC_METHOD, Outcome conservation](SPEC_METHOD.md#outcome-conservation)). A ticket's
@@ -851,7 +851,7 @@ The ticket carries at least this checklist in live markdown form:
 - [ ] ticket wording, product wording, and proof claims are reconciled before closure
 ```
 
-Where no excluded or disjoint scope exists, the second item is satisfied by
+Where no excluded or disjoint scope exists, the item on excluded or disjoint scopes is satisfied by
 declaring that absence explicitly, as the migration example of [Recommended shapes](#recommended-shapes) writes
 it; silence does not satisfy it (P6).
 
@@ -893,7 +893,7 @@ satisfied; its `active` status renews none of the accepted slice's
 exhausted growth authority; and removal, demotion and closure-proof work
 may continue within the bound [SPEC_METHOD, Migration](SPEC_METHOD.md#migration) states, further material
 producer or consumer growth requiring another basis admitted under
-[SPEC_METHOD, Outcome conservation](SPEC_METHOD.md#outcome-conservation) (P2, P6; §1, Milestones).
+[SPEC_METHOD, Outcome conservation](SPEC_METHOD.md#outcome-conservation) (P2, P6; [Milestones and phase-scoped truth (UP-006)](#milestones-and-phase-scoped-truth-up-006)).
 
 ### Strategy requirements
 

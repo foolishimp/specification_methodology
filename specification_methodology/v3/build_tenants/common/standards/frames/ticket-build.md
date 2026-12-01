@@ -40,7 +40,7 @@ Routes, in bytes, each with what it decides:
 11. [SDLC_DEFAULTS, Work reference, context and continuation](../SDLC_DEFAULTS.md#work-reference-context-and-continuation): 2579; which reference and context the work rests on.
 12. [SDLC_DEFAULTS, Verification and stopping](../SDLC_DEFAULTS.md#verification-and-stopping): 2736; when the work claim closes, and where the step stops.
 13. [TICKETS, Ticket records](../TICKETS.md#ticket-records): 383; which record governs the work.
-14. [TICKETS, Execution contract admission](../TICKETS.md#execution-contract-admission): 1472; where the admitted contract is recorded.
+14. [TICKETS, Execution contract admission](../TICKETS.md#execution-contract-admission): 1504; where the admitted contract is recorded.
 15. [TICKETS, Execution and verification authority separation (UP-007)](../TICKETS.md#execution-and-verification-authority-separation-up-007): 3534; whether the result needs independent review.
 16. [TICKETS, Recorded judgment and owner-ruling continuity](../TICKETS.md#recorded-judgment-and-owner-ruling-continuity): 5923; how a judgment or owner ruling is recorded.
 17. [ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation): 10736; what completion must show.
@@ -86,7 +86,7 @@ Read first: routes 1, 2, 3, 4, 5, 6, 7, 8, 9 and 10; once, on first adopting any
 
 ## Capability Envelope
 
-Bytes: routes 173358; read first 20627; bound outside the routes 34105.
+Bytes: routes 173557; read first 20627; bound outside the routes 34105.
 
 Independence: none claimed; where the boundary requires it, the work result goes to an evaluation independent of its author ([TICKETS UP-007](../TICKETS.md#execution-and-verification-authority-separation-up-007)).
 
