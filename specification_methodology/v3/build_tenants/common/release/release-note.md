@@ -1,11 +1,12 @@
-# STDO 3.3.0-rc.7
+# STDO 3.3.0
 
-This candidate cut belongs to public line **STDO 3.3.0**. Its immutable tag is
-`specification_methodology/v3.3.0-rc.7`; the logical cut is
-`stdo://releases/v3.3.0-rc.7/`. Its exact native predecessor is the immutable
-cut `specification_methodology/v3.1.0-rc.3` (commit
-`b2e21ad0a2bab04e59afd5246b990da992417047`), which the version-line selector
-`specification_methodology/v3.1.0` names. Earlier releases remain immutable.
+This release belongs to public line **STDO 3.3.0**; the title names the
+version of its immutable cut. The release record of the cut names its tag,
+commit and manifest digest and each asset with its digest. Its exact native
+predecessor is the immutable cut `specification_methodology/v3.1.0-rc.3`
+(commit `b2e21ad0a2bab04e59afd5246b990da992417047`), which the version-line
+selector `specification_methodology/v3.1.0` names. Earlier releases remain
+immutable.
 
 ## Frames are declarations
 
@@ -16,9 +17,10 @@ its twelve parts, in that order, are each filled by links to the owning
 sections. A declaration copies no section and states no rule; the owning
 sections decide. The manifest `standards/frames/FRAME_INPUTS.json` records
 the path, digest and size of each section a declaration routes to, binds or
-links, and every page is generated from it.
+links, and no digest of a whole member, so an edit outside every named
+section leaves every declaration current. Every page is generated from it.
 
-The cut ships 15 frames. The 13 frames of 3.1.0 remain, each as a
+The release ships 15 frames. The 13 frames of 3.1.0 remain, each as a
 declaration. Two are added, as slices over existing sections with no new
 rule: [`ticket-build`](../standards/frames/ticket-build.md), for building
 one admitted ticket, and
@@ -45,23 +47,22 @@ each with what its section decides. Its generated
 [frame index](../standards/README.md#frame-index) lists each declaration
 with its task, the size of its read-first set, its total size, the bytes to
 adopt it alone and its qualification standing, and states what adopting
-`candidate-evaluate` adds to `ticket-build` and the reverse. The index
-states each declaration's qualification standing.
+`candidate-evaluate` adds to `ticket-build` and the reverse.
 
 ## How an actor reads the method, since 3.1.0
 
 - A frame of 3.1.0 held the copied text of its sections, and an actor read
-  the frame. A frame of this cut is a page of routes. To adopt one, an actor
-  reads the README common parts once, then the frame's page and the routes
-  it marks to read first, and acquires each other route only when the task
-  makes it material. The manifest bounds each read-first set at 20,000
-  bytes and the bytes to adopt a frame alone at 44,000; the frame index
-  gives each frame's figures.
+  the frame. A frame of this release is a page of routes. To adopt one, an
+  actor reads the README common parts once, then the frame's page and the
+  routes it marks to read first, and acquires each other route only when
+  the task makes it material. The manifest bounds each read-first set at
+  20,000 bytes and the bytes to adopt a frame alone at 44,000; the frame
+  index gives each frame's figures.
 - The bootstrap block's item that loads the bootstrap entrypoint, in the setup templates
   [`AGENTS_TEMPLATE.md`](../standards/templates/AGENTS_TEMPLATE.md) and
   [`CLAUDE_TEMPLATE.md`](../standards/templates/CLAUDE_TEMPLATE.md), which
   `stdo bootstrap` writes into the `AGENTS.md` and `CLAUDE.md` of a Product
-  that pins this cut, now ends: "when your packet names the frame to adopt
+  that pins this release, now ends: "when your packet names the frame to adopt
   on an exact basis its assigning authority verified, adopt that frame
   instead of the entrypoint, unless the procedure that governs your work
   requires the entrypoint, as [SPEC_METHOD, Procedures](../standards/SPEC_METHOD.md#procedures) does when
@@ -78,14 +79,63 @@ states each declaration's qualification standing.
   transition evidence, core values, the work result, ticket status and
   lanes; `candidate-evaluate` reads first [EVALUATION, Separation](../standards/EVALUATION.md#separation), [EVALUATION, Independent assessment](../standards/EVALUATION.md#independent-assessment) and [EVALUATION, Review results](../standards/EVALUATION.md#review-results), RF-007, the
   minimal evaluation result, recording before return and core values.
+- A page cites a section by its member and heading, such as
+  [SPEC_METHOD, Procedures](../standards/SPEC_METHOD.md#procedures), and an
+  element by its id. Headings carry no numbers, and no page of the release
+  cites a section by number, a part by its position or a line by its
+  number.
 
-## Breaking change
+## Pages bind by name
 
-A frame file no longer contains the text of the sections it names. A
-consumer, tool or index that read section text out of a frame file must
-follow the frame's routes to the owning sections of the same cut. No
-compatibility copy is shipped. A frame's earlier qualification does not
-carry over to its declaration.
+[SPEC_METHOD, Reference binding](../standards/SPEC_METHOD.md#reference-binding)
+is new law for every authored page of a governed Product. A page depends on
+a stable name, never on a release version, a content digest or a position:
+it cites a member or page by its name, a section by its heading and an
+element by its id. The Product Definition binds the basis once, at
+`constitution.stdo.basis`, and every other page calls it the basis. Each
+other exact identity the Product depends on has one binding place that the
+definition holds or locates, such as a package manifest. Exact values
+appear otherwise only in records a tool generates, in evidence and in a
+release's record. An id is never renumbered or reused, and a repetition a
+reader needs is generated from its binding place.
+
+Adoption: a Product that enters on this release keeps the rule from its
+first page. A Product governed on an earlier basis adopts it by its own
+admitted work item; until that item closes, the rule is not a predicate
+over that Product's existing pages. The bootstrapping procedure, the routes
+for writing a specification artifact, the `bootstrap` and `ticket-build`
+frames and Getting Started's New Project route to the rule.
+
+The method keeps the rule in its own payload:
+
+- Headings lose their numbers, and every section reference of the
+  standards, the plugin and the templates names the member and the heading.
+  SPEC_METHOD's section Evidence is retitled Evidence of claims.
+- Each row of a family table carries an id in a first Id column, and its
+  consumers cite the row by that id. CONFORMANCE's discriminators are cited
+  by their ids, J1 to J52, and the ten pillar contributions take the ids
+  PL-1 to PL-10.
+- The templates ask for the binding, not a copied value: the frame-basis
+  template names the basis the Product Definition binds and the member's
+  entry in the installed release's manifest, and the composition contract
+  template names the binding that holds the selected basis.
+- Getting Started's New Project recipe takes the release from one variable,
+  `STDO_VERSION`, set to the version this note's title names, and derives
+  the tag, the asset names and the directories from it. The documentation
+  pages, HOST_BINDING, IDENTITY and RELEASE name no exact release; IDENTITY's
+  and RELEASE's examples use placeholders.
+
+## Breaking changes
+
+- A frame file no longer contains the text of the sections it names. A
+  consumer, tool or index that read section text out of a frame file must
+  follow the frame's routes to the owning sections of the same cut. No
+  compatibility copy is shipped. A frame's earlier qualification does not
+  carry over to its declaration.
+- A heading's anchor no longer starts with its number. A link or tool that
+  named a section of 3.1.0 by a numbered anchor must name it by the anchor
+  of its heading, and one that cited a family-table row, discriminator or
+  list item by its position must cite its id.
 
 ## Changes to the standards
 
@@ -97,6 +147,8 @@ carry over to its declaration.
   change that makes it stale under that law, as is a route or bind that no
   longer resolves, and it must be regenerated or explicitly re-accepted
   before an installation treats it as current."
+- [PRODUCT_DEFINITION, Reference check](../standards/PRODUCT_DEFINITION.md#reference-check)
+  is new: it states the manager's check of Reference binding, below.
 - [FOUNDATIONS, Results](../standards/FOUNDATIONS.md#results) gains five
   subheadings, from [Core values](../standards/FOUNDATIONS.md#core-values)
   to the foundation-to-law table.
@@ -106,9 +158,8 @@ carry over to its declaration.
   [Hard stops](../standards/ACTIVATION.md#hard-stops) and Reconfiguration.
   [SDLC_DEFAULTS](../standards/SDLC_DEFAULTS.md) gains two,
   [Recording before return](../standards/SDLC_DEFAULTS.md#recording-before-return)
-  and [Resuming work](../standards/SDLC_DEFAULTS.md#resuming-work). No
-  sentence of FOUNDATIONS or SDLC_DEFAULTS changes, and ACTIVATION changes
-  only as the next three items say; a declaration routes to these parts.
+  and [Resuming work](../standards/SDLC_DEFAULTS.md#resuming-work); a
+  declaration routes to these parts.
 - [ACTIVATION, Construction steps](../standards/ACTIVATION.md#construction-steps),
   Fit, records the fit measurement, the capacity and the comparison
   before the read on the durable result and evidence surface the admitted
@@ -133,17 +184,7 @@ carry over to its declaration.
   the assessor record its expectations on the durable result and evidence
   surface of its admitted contract before it opens the candidate.
 - [SPEC_METHOD, Reference binding](../standards/SPEC_METHOD.md#reference-binding)
-  is new law for every authored page of a governed Product. A page depends
-  on a stable name, never on a release version, a content digest or a
-  position; the Product Definition is the one place that binds the basis;
-  exact values live only in binding places, generated records, evidence
-  and a release's record; ids are never
-  renumbered or reused; and a repetition a reader needs is generated. A
-  Product entering on this release keeps the rule from its first page, and
-  a Product governed on an earlier basis adopts it by its own admitted work
-  item. The bootstrapping procedure, the routes for writing a specification
-  artifact, the `bootstrap` and `ticket-build` frames and Getting Started's
-  New Project route to it.
+  is new, as above.
 - [RELEASE, Coordinated release-matched asset cohorts](../standards/RELEASE.md#coordinated-release-matched-asset-cohorts)
   says that generated frame declarations route to their exact owners and
   are not independent semantic authorities.
@@ -162,7 +203,8 @@ carry over to its declaration.
   [PRODUCT_DEFINITION, Recursive discovery and explicit composition](../standards/PRODUCT_DEFINITION.md#recursive-discovery-and-explicit-composition) and is a declaration, not automatic permission or
   semantic sufficiency.
 - The setup templates `AGENTS_TEMPLATE.md` and `CLAUDE_TEMPLATE.md` change
-  their bootstrap block's entrypoint item, as above.
+  their bootstrap block's entrypoint item, as above. The Product Definition
+  template names its schema by identity, as below.
 
 ## Changes to the plugin
 
@@ -200,27 +242,57 @@ carry over to its declaration.
   `stdo-project` route comes from a Skills distribution only where that
   distribution binds the selected cut.
 
-Two requirements of this method's source project change. SDLC-08 requires
+Three requirements of this method's source project change. SDLC-08 requires
 each shipped frame to be a declaration with the parts of the minimal frame
 declaration, whose every route, bind and link resolves to an owning section
 of the same release, which copies none, and whose recorded digests and
 sizes match the frame manifest. QF-08 says that the skills project the
 single owners and that the generated frames are declarations routing to
-them.
+them. The new Reference Binding Requirement asks the method to state at one
+owning section how an authored page refers to what it depends on, and to
+keep that rule in its own payload.
 
 ## Changes to the manager
+
+`stdo check-references --definition <definition> [--json] [--adopted] [<path> ...]`
+is new. It reports each breach of Reference binding in the authored pages
+of one Product, one line each with what the rule asks instead, then a
+summary by kind; `--json` gives the same report as data. It reads files
+only and needs no store. It learns what to read from the Product Definition
+and from properties of the files, and keeps no list of waived files: a
+build tenant's `fixtures` locate the test inputs that hold a breach on
+purpose; an installed-release manifest, a lock file and a file the
+Product's `.gitattributes` mark `linguist-generated` are generated records;
+and a value that "such as" or "for example" introduces is an example of a
+form unless it equals a value the basis or a binding place holds. On a
+basis earlier than this release, the report is a measure until the
+Product's adoption work item closes: it lists every breach, says it is a
+measure, and exits 0 for them; `--adopted` states that the item has closed.
+
+The template's `$schema` is now `urn:stdo:schema:product-definition:3`, the
+schema's own identity, which names no release. The manager resolves it to
+the definition schema of the basis the definition binds and refuses the
+definition when that schema's `$id` differs, in validation, composition
+and cohort update. Existing definitions keep verifying: a
+`stdo://releases/<cut>/standards/schemas/product-definition.schema.json`
+locator must still name the basis's cut, and `stdo adopt` and cohort
+update still rewrite a locator and leave an identity alone, so adoption
+changes only the basis. `stdo adopt --dry-run` refuses a target whose
+definition schema has another identity than the one a definition names, as
+`stdo adopt` does, before anything is installed. The schema gains one
+optional field, a build tenant's `fixtures`.
 
 `stdo bootstrap` takes the bootstrap block from the Product's own basis. It
 verifies the installed release that the Product Definition pins against the
 definition's manifest digest, then writes the block of that release's setup
 templates, `templates/AGENTS_TEMPLATE.md` and `templates/CLAUDE_TEMPLATE.md`,
-into the Product's `AGENTS.md` and `CLAUDE.md`. A Product that pins this cut
-receives this cut's block, with the new entrypoint item: where its two files carry
-the block of 3.1.0, `stdo bootstrap --dry-run` reports that it would update
-both. A Product on an earlier basis receives that release's block, and this
-cut's wording only when it adopts this cut. On 3.1.0, where the files hold
-the block the 3.1.0 manager wrote, which is that release's block, the dry
-run reports both files unchanged. Some 2.4 and 2.5
+into the Product's `AGENTS.md` and `CLAUDE.md`. A Product that pins this
+release receives its block, with the new entrypoint item: where its two
+files carry the block of 3.1.0, `stdo bootstrap --dry-run` reports that it
+would update both. A Product on an earlier basis receives that release's
+block, and this release's wording only when it adopts this release. On
+3.1.0, where the files hold the block the 3.1.0 manager wrote, which is that
+release's block, the dry run reports both files unchanged. Some 2.4 and 2.5
 releases, among them v2.5.0-rc.4, carry an earlier block: where a Product on
 such a basis holds the block the 3.1.0 manager wrote, the dry run reports
 that it would update both files, and `stdo bootstrap` writes that release's
@@ -232,11 +304,23 @@ refuses setup templates with malformed markers or two different blocks. It
 still replaces only the text between the block's markers, and its result
 names the block's source and digest.
 
-`stdo verify` accepts the release URI, such as
-`stdo://releases/v3.3.0-rc.7/`, as `stdo resolve` does, beside the cut
-name, and reports the same result for both. It refuses a URI that names a
-member below the release root or carries a query or fragment; a Product
-Definition whose basis URI carries a query or fragment is refused too.
+`stdo verify` accepts the release URI, `stdo://releases/<cut>/`, as
+`stdo resolve` does, beside the cut name, and reports the same result for
+both. It refuses a URI that names a member below the release root or
+carries a query or fragment; a Product Definition whose basis URI carries a
+query or fragment is refused too.
+
+## Purpose Context indexes ground by heading
+
+Purpose Context's indexes of this release name each rule's grounds by
+source member and heading words, and hold a rule's standing in a generated
+review lock: an edit outside a rule's grounds changes no standing, and an
+edit inside one marks exactly the rules resting on it for review. Their
+index ids state purpose and no release: `stdo-sdlc-workflow`, for the
+purpose `sdlc-workflow/1`, and `stdo-python-pure-refactor`, for
+`python-pure-refactor/2`. The method release binds them through the method
+source the build selects and appears only in their generated records.
+Earlier indexes keep their ids and recipes.
 
 ## Changes to the documentation
 
@@ -254,34 +338,36 @@ Definition whose basis URI carries a query or fragment is refused too.
 
 ## Size
 
-Markdown words of the cut's payload, counted with
+Markdown words of the payload, counted with
 `find <root> -type f -name '*.md' -print0 | LC_ALL=C sort -z | xargs -0 cat | LC_ALL=C wc -w`:
 
-| Tree | 3.1.0, `b2e21ad0a` | 3.3.0-rc.7 |
+| Tree | 3.1.0, `b2e21ad0a` | This release |
 |---|---|---|
-| whole payload | 456,324 words, 77 files | 298,401 words, 79 files |
-| `standards/` | 438,528 words, 65 files | 278,006 words, 67 files |
-| `standards/frames/` | 173,168 words, 13 frames | 9,018 words, 15 frames |
+| whole payload | 456,324 words, 77 files | 307,386 words, 79 files |
+| `standards/` | 438,528 words, 65 files | 285,622 words, 67 files |
+| `standards/frames/` | 173,168 words, 13 frames | 8,962 words, 15 frames |
 
 ## Distribution
 
-The cut holds the standards, templates, default guidance, frame
+The release holds the standards, templates, default guidance, frame
 declarations, the [reading page](../standards/documentation/index.html) and
-the workflow plugin `plugins/spec` with its five skills. The release ships
-seven assets: the native manifest `stdo-v3.3.0-rc.7-manifest.json`, the
-manager wheel `stdo_toolchain-3.3.0rc7-py3-none-any.whl`, its constraints
-`stdo-manager-constraints-v3.3.0-rc.7-python313.txt`, its offline runtime
-`stdo-manager-runtime-v3.3.0-rc.7-macos-arm64-cp313.zip`, the Purpose Context
-archive `stdo-purpose-context-v3.3.0-rc.7.zip`, the STDO Skills archive
-`stdo-skills-v3.3.0-rc.7.zip`, and the cohort record
-`cohort-release-v3.3.0-rc.7.json`. The manager behaves as in 3.1.0
-under its own version, 3.3.0rc7, except that `stdo bootstrap` writes the
-block of the verified basis the Product pins and `stdo verify` accepts the
-release URI; its third-party wheels and constraints are those of 3.1.0.
+the workflow plugin `plugins/spec` with its five skills. It ships seven
+assets, each named with the version of this note's title, `<version>`, and
+listed with its digest in the release record: the native manifest
+`stdo-v<version>-manifest.json`; the manager wheel
+`stdo_toolchain-<wheel version>-py3-none-any.whl`, where `<wheel version>`
+spells a candidate's `-rc.<n>` as `rc<n>`; its constraints
+`stdo-manager-constraints-v<version>-python313.txt`; its offline runtime
+`stdo-manager-runtime-v<version>-macos-arm64-cp313.zip`; the Purpose Context
+archive `stdo-purpose-context-v<version>.zip`; the STDO Skills archive
+`stdo-skills-v<version>.zip`; and the cohort record
+`cohort-release-v<version>.json`. The manager behaves as in 3.1.0 under its
+own version, the wheel version, except as Changes to the manager says; its
+third-party wheels and constraints are those of 3.1.0.
 
-Purpose Context and STDO Skills ship with this cut, each in its own archive,
-where 3.1.0 shipped one archive of five Products; the cohort record binds
-each to this cut. Representation Tools, STDO Representation and Axiom
+Purpose Context and STDO Skills ship with this release, each in its own
+archive, where 3.1.0 shipped one archive of five Products; the cohort record
+binds each to this cut. Representation Tools, STDO Representation and Axiom
 Indexer stay separately available from the 3.1.0 release. Combined tooling,
 generated explorers, the ABI example, Lean sources, the proof reader, results
 and original receipts remain on the historical cut
@@ -291,17 +377,13 @@ for the installation.
 
 ## Evidence boundaries
 
-Package identity, the frame and link checks and a private installation test
-show that this cut operates; they qualify neither the method nor any frame.
-Before the cut, two rounds of cold actors used earlier private builds of the
-entry frame and two other frames, each on its own task, under
-[EVALUATION, Frame qualification](../standards/EVALUATION.md#frame-qualification);
-none earned qualification. Those frames were repaired after the runs, and no
-cold actor has used the repaired text. No frame is qualified; the frame index
-states each as not qualified in this form. Indexes and summaries built on an
-earlier cut transfer no coverage to this one. Human exact-cut acceptance
-and existing consumer adoption remain separate. The session controls that
+Package identity and the frame, link and reference checks that the release
+record names show that this cut operates; they qualify neither the method
+nor any frame. No frame is qualified; the frame index states each as not
+qualified in this form. Indexes and summaries built on an earlier cut
+transfer no coverage to this one. Human exact-cut acceptance and existing
+consumer adoption remain separate. The session controls that
 `plugins/spec/references/HOST_BINDING.md` describes were inspected on Claude
-Code 2.1.306 and Codex 0.164.0. Installing the candidate
-changes no global installation or existing consumer selection.
+Code 2.1.306 and Codex 0.164.0. Installing the release changes no global
+installation or existing consumer selection.
 The [licence](../LICENSE) and third-party notices apply.
