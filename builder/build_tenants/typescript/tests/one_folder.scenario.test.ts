@@ -159,7 +159,7 @@ beforeAll(async () => {
     const run = await there.run(S1_FIXTURES)
     const tip = (name: string): string => there.git(["rev-parse", name]).trim()
     const remote = tip(`origin/stdo/${ticket}`)
-    // A branch made from main, as release 3.2.0 made one, does not hold the remote branch's commit.
+    // A branch made from main, as an earlier release made one, does not hold the remote branch's commit.
     const fromMain = (await there.gitSays(["merge-base", "--is-ancestor", remote, `stdo/${ticket}`])) !== 0
     // A clone with main alone: the repository has no branch of the ticket, local or remote.
     const bare = new Workspace(cli)

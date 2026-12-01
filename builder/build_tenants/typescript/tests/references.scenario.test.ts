@@ -25,7 +25,7 @@ import { afterAll, describe, expect, it } from "vitest"
 import { declarationsOf } from "../src/flows/workspace.js"
 import { declaredAt, declares, without } from "../src/algorithms/well_formed.js"
 import { fixtureAgent } from "./script_agent.js"
-import { build, clean, methodGraph, S1_FIXTURES, S1_TICKET, temporary, Workspace, write } from "./scenario_driver.js"
+import { build, clean, tenant, methodGraph, S1_FIXTURES, S1_TICKET, temporary, Workspace, write } from "./scenario_driver.js"
 
 afterAll(clean)
 const cli = build()
@@ -35,8 +35,8 @@ const lines = (text: string, prefix: string): readonly string[] => text.split("\
 const NONE = "The method's manager has no reference check, so this run checked no page for how it cites what it names."
 /** The packet's line of the requirements' reference check (REQ-ALG-007, D272). */
 const LINE = `- check "the requirements name what they cite by a stable name": yes where each page in specification/requirements names what it cites by a stable name`
-/** A line that cites a section of the method by its number, which the first session that writes the specification adds to the requirements: the one line of the product that breaks the rule on purpose, a fixture of the check. */
-const CITES = "As the method gives it in its section 5."
+/** A line that cites a section of the method by its number, which the first session that writes the specification adds to the requirements: it breaks the rule on purpose, so it is kept among the fixtures (D273). */
+const CITES = readFileSync(join(tenant, "tests", "fixtures", "references", "cites.txt"), "utf8").trimEnd()
 const PAGE = "specification/requirements/HELLO.md"
 /** The line the first session adds: the one after the fixture's last. */
 const AT = readFileSync(join(S1_FIXTURES, "write-specification", "work", "files", PAGE), "utf8").split("\n").length

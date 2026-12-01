@@ -8,7 +8,7 @@ provided, the check stops; where a group of those cases is skipped or not found,
 ## What it needs
 
 - Node.js 24 or later, and pnpm;
-- git 2.38 or later, and `ps`;
+- git at the version the product needs, `GIT_NEEDED` in `src/flows/workspace.ts`, or later, and `ps`;
 - python3, which runs the provider and reads the Purpose Context archive;
 - the method's release manager, `stdo`, on the PATH, with the method release the library binds installed:
   `binding.method_release` in the tenant's `package.json`, the one place that names it (D271). If it is not,

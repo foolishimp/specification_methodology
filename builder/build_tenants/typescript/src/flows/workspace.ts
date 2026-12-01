@@ -394,7 +394,7 @@ export interface Workspace {
   readonly basis: ReadonlyMap<string, string>
 }
 
-/** The version of git the product needs, for every product: 2.38 or later, as `git --version` gives it (REQ-PARAM-001, D248). */
+/** The least version of git the product needs, for every product, as `git --version` gives it: the one place the code and the release's pages take it from (REQ-PARAM-001, D248, D273). */
 export const GIT_NEEDED = "2.38"
 
 /** Which method manager the framework runs and in which store, and where the instructions say how to bind them: said where set-up could not install or verify the method release, or a run could not verify it (D270). */

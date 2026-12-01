@@ -6,7 +6,7 @@
  * session printed is kept. The line is there, in the workspace, and is neither
  * in the event log nor in the history. Each session's line is in a file of its
  * own, which that session's entry names (finding C-13 of the review of
- * release 3.2.0).
+ * an earlier release).
  *
  * @uses C14 C5 C6
  * @is REQ-VERIFY-002 REQ-FLOW-001

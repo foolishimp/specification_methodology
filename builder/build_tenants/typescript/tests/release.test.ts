@@ -21,6 +21,7 @@ import { createHash } from "node:crypto"
 import { cpSync, existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, readlinkSync, realpathSync, rmSync, statSync, writeFileSync } from "node:fs"
 import { basename, dirname, isAbsolute, join, relative, resolve } from "node:path"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
+import { GIT_NEEDED } from "../src/flows/workspace.js"
 import { clean, installCommand, installed, productBinding, RELEASE_VERSION, temporary, tenant, type Installed } from "./scenario_driver.js"
 
 interface Manifest {
@@ -203,6 +204,13 @@ describe("REQ-INTERFACE-003 the product is installed from a release, with instru
     expect(readFileSync(join(kept, GUIDE), "utf8")).toBe(guide)
   })
 
+  it("the installation page and the instructions name the version of git the product needs, as the code states it once (D273)", () => {
+    for (const text of [readFileSync(join(made.release, "INSTALL.md"), "utf8"), instructions]) {
+      expect(text).toContain(`git ${GIT_NEEDED} or later`)
+      expect(text).not.toContain("<the least git version>")
+    }
+  })
+
   it("where the instructions say what a run commits as the user's own change, they say in the same place that the run's first words name those files, that the framework's commits run no hook and are not signed, and that the first run over a folder that was under no git commits every file git does not ignore, so a file not to be committed is named in .gitignore before it (ticket 261126-021425-37e0)", () => {
     const said = instructions.replace(/\s+/g, " ")
     const at = said.indexOf("What you change by hand in the folder and leave uncommitted, a run commits as your change")
@@ -268,7 +276,7 @@ describe("REQ-INTERFACE-003 the product is installed from a release, with instru
 
   it("the guide names the date of the run it is written from, each figure it states is one that run gave, and each version it names is the release's own", () => {
     expect(guide).toContain(RUN.date)
-    // The guide of 3.2.0 named another release, and a version line in a form the product does not print (R-23).
+    // An earlier release's guide named another release, and a version line in a form the product does not print (R-23).
     expect(guide).not.toContain("<version>")
     expect(guide).toContain(`stdo-builder v${RELEASE_VERSION}`)
     const found = (pattern: RegExp): string[] => [...guide.matchAll(pattern)].map((m) => m[1] ?? "")
@@ -489,15 +497,16 @@ describe("REQ-INTERFACE-004 the product is released as its sibling products are"
     expect(whole.status, whole.stderr).toBe(0)
     expect(existsSync(join(whole.target, "bin", "stdo-builder"))).toBe(true)
 
-    const program = "lib/src/programs/cli.js"
+    // The file of the release that holds its version, which the program reads (D273).
+    const versioned = "lib/package.json"
     const cases: readonly (readonly [string, string, (copy: string) => void])[] = [
       // The same size, other content: only the sha256 tells.
-      ["changed in content", program, (copy) => {
-        const text = readFileSync(join(copy, program), "utf8")
+      ["changed in content", versioned, (copy) => {
+        const text = readFileSync(join(copy, versioned), "utf8")
         const changed = text.replace(RELEASE_VERSION, RELEASE_VERSION.replace(/.$/, (c) => (c === "1" ? "2" : "1")))
         expect(changed.length).toBe(text.length)
         expect(changed).not.toBe(text)
-        writeFileSync(join(copy, program), changed)
+        writeFileSync(join(copy, versioned), changed)
       }],
       ["changed in size", "INSTRUCTIONS.md", (copy) => writeFileSync(join(copy, "INSTRUCTIONS.md"), "\n", { flag: "a" })],
       ["removed", "lib/src/method/graph.json", (copy) => rmSync(join(copy, "lib", "src", "method", "graph.json"))],
@@ -524,7 +533,7 @@ describe("REQ-INTERFACE-005 a release holds the product's own licence", () => {
   const APACHE = (text: string): boolean => /^\s*Apache License\s*\n\s*Version 2\.0, January 2004/.test(text)
 
   it("the product's source and the release hold the Apache License 2.0, the licence of the method's standards", () => {
-    // The note of 3.2.0 granted a licence no file of Builder's source named (R-7).
+    // An earlier release's note granted a licence no file of Builder's source named (R-7).
     expect(APACHE(readFileSync(join(tenant, "packaging", "LICENSE"), "utf8"))).toBe(true)
     expect(readFileSync(join(made.release, "LICENSE"), "utf8")).toBe(readFileSync(join(tenant, "packaging", "LICENSE"), "utf8"))
     expect(manifest.files.some((f) => f.path === "LICENSE")).toBe(true)

@@ -6,7 +6,7 @@ release note, `RELEASE_NOTE.md`, gives the version and what it ships.
 To install it you need Node.js 24 or later on your PATH. To use it you also
 need, on your PATH:
 
-- git 2.38 or later, for every product;
+- git <the least git version> or later, for every product;
 - `ps`, which reads the table of processes; on Debian and Ubuntu it comes
   with the package procps, which a clean machine may lack;
 - the method's release manager `stdo`, as a program, bound to the store that

@@ -29,11 +29,23 @@ import type { Node, Vector, Workflow } from "../src/graph/terms.js"
 import { inPlace, vectorsOf } from "../src/graph/walk.js"
 import { declarationsOf } from "../src/flows/workspace.js"
 import { acceptedOn, built, confirmed, inducted } from "./built_workspace.js"
+import { productBinding } from "./scenario_driver.js"
 
 type J = any
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..")
 const text = (...path: string[]): string => readFileSync(join(root, ...path), "utf8")
+
+/**
+ * A file of cases, with the method release the cases are worked out on written in where they name it by its role:
+ * its URI, its manifest and its folder in a store, as the package manifest binds it for the tests (D271, D273).
+ */
+const CASE_RELEASE = productBinding().tests.case_release
+const caseText = (file: string): string =>
+  text("tests", "cases", file)
+    .replaceAll("<case release uri>", CASE_RELEASE.uri)
+    .replaceAll("<case release manifest>", CASE_RELEASE.manifest)
+    .replaceAll("<case release folder>", /releases\/([^/]+)\/$/.exec(CASE_RELEASE.uri)?.[1] ?? "<case release folder>")
 
 /** The paths the definition file set-up writes for a new product gives the method's named places (REQ-GRAPH-003). */
 export const NEW_PRODUCT: ReadonlyMap<string, readonly string[]> = new Map([
@@ -275,7 +287,7 @@ const plain = (value: unknown): string =>
   JSON.stringify(value, (_key, v: unknown) => (v instanceof Map ? [...v.entries()] : v))
 
 const caseFiles = readdirSync(join(root, "tests", "cases")).filter((f) => f.endsWith(".json")).sort()
-const files = caseFiles.map((f) => ({ file: f, data: JSON.parse(text("tests", "cases", f)) as J }))
+const files = caseFiles.map((f) => ({ file: f, data: JSON.parse(caseText(f)) as J }))
 
 for (const { file, data } of files) {
   describe(`${data.algorithm} (${data.requirement})`, () => {
@@ -745,7 +757,7 @@ describe("acceptance stands on what it means and on what it judges against (D168
 
 describe("REQ-ALG-007: the user's change by hand on the ticket's branch, in the evaluating packet (D244)", () => {
   it("where two commits on the branch hold the user's change by hand at the node judged, the line names each, and its command shows the lines of each", () => {
-    const data = JSON.parse(text("tests", "cases", "brief.json")) as J
+    const data = JSON.parse(caseText("brief.json")) as J
     const g = { ...data.shared, ...(data.cases as J[]).find((c) => c.given.vector === "write-code" && c.given.kind === "evaluation" && c.given.named !== undefined).given }
     const graph = fixture(g.fixture, g.named)
     const snapshot: Snapshot = { ...snapshotOf(g.snapshot), main: { commit: "m1", holds: ["code"], byHand: new Map([["code", ["h1", "h2"]]]) } }

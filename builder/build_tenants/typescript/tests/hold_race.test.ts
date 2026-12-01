@@ -52,7 +52,7 @@ beforeAll(() => {
 
 afterAll(clean)
 
-describe("C11 tells its own run from another process given the same number (finding G-13 of the review of release 3.2.0)", () => {
+describe("C11 tells its own run from another process given the same number (finding G-13 of the review of an earlier release)", () => {
   it("a hold whose file names a live process that started at another time is held by none, and is taken", async () => {
     const folder = temporary("stdo-builder-hold-")
     const file = join(folder, "t")
@@ -63,7 +63,7 @@ describe("C11 tells its own run from another process given the same number (find
     expect(await run(holding(file, Effect.succeed("taken")).pipe(Effect.provide(NodeServices.layer)))).toEqual({ done: "taken" })
   })
 
-  it("a hold file of the form release 3.2.0 wrote, the number alone, names a live process that started after the file was written: it is held by none, and is taken", async () => {
+  it("a hold file of the earlier form, the number alone, names a live process that started after the file was written: it is held by none, and is taken", async () => {
     const folder = temporary("stdo-builder-hold-")
     const file = join(folder, "t")
     // A killed run wrote its number; the system then gave that number to this process, which started later.

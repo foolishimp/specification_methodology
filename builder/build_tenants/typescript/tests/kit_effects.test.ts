@@ -21,6 +21,7 @@ import { createIfAbsent } from "../src/kit/create_if_absent.js"
 import { held, holding, keeping, left } from "../src/kit/exclusive_hold.js"
 import { supervise } from "../src/kit/supervised_child.js"
 import * as Lines from "../src/kit/three_way_merge.js"
+import { tenant } from "./scenario_driver.js"
 
 const on = <A, E>(effect: Effect.Effect<A, E, NodeServices.NodeServices>): Promise<A> => Effect.runPromise(effect.pipe(Effect.provide(NodeServices.layer)))
 
@@ -56,8 +57,10 @@ const assets = (f: string, places: readonly string[]) => {
 describe("C1 content addressing", () => {
   it("REQ-FLOW-010: the sha256 of a file's bytes, by which the record names a release's manifest, is the value worked out by hand for FIPS 180-2's examples (D197)", async () => {
     const bytes = (text: string): Uint8Array => new Uint8Array([...text].map((c) => c.charCodeAt(0)))
-    expect(await on(sha256Of(bytes("abc")))).toBe("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")
-    expect(await on(sha256Of(bytes("")))).toBe("e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855")
+    // The two values, worked out by hand, are digests on purpose, so they are kept among the fixtures (D273).
+    const known = JSON.parse(readFileSync(join(tenant, "tests", "fixtures", "digests", "sha256.json"), "utf8")) as Record<string, string>
+    expect(Object.keys(known).sort()).toEqual(["", "abc"])
+    for (const [text, digest] of Object.entries(known)) expect(await on(sha256Of(bytes(text))), text).toBe(digest)
     // Equal identity, equal content: one byte changed gives another.
     expect(await on(sha256Of(bytes("abd")))).not.toBe(await on(sha256Of(bytes("abc"))))
   })

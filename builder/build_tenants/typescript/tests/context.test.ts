@@ -8,10 +8,17 @@
  * @uses C14 H1 H4
  * @is REQ-ALG-007
  */
+import { readFileSync } from "node:fs"
+import { join } from "node:path"
 import { describe, expect, it } from "vitest"
 import { contextLines, delivered, standing, startLines, wanted, type ContextGiven } from "../src/algorithms/context.js"
+import { productBinding, tenant } from "./scenario_driver.js"
 
-const METHOD = { uri: "stdo://releases/v3.1.0-rc.3/", manifest: "2b3a7391dfb731219e64240199fe2e1b2736b9d5a44d030602fe7f07dd6c7a9a" }
+/** Words that name a path with a line after it, which the packet must take as the path: they cite a line on purpose, so they are kept among the fixtures (D273). */
+const WITH_LINES = JSON.parse(readFileSync(join(tenant, "tests", "fixtures", "context", "wanted.json"), "utf8")) as { readonly ticket: string; readonly findings: string }
+
+/** The method release the cases are worked out on, as the package manifest binds it for the tests (D271, D273). */
+const METHOD = productBinding().tests.case_release
 const SESSION = { frame: "write-build", revision: 1, kind: "work" as const, method: METHOD }
 const MATCHES = { binding: true, catalog: true, family: "true", method: true, public_manifest: true, purpose: true, query_purpose: true, source: true }
 
@@ -175,13 +182,13 @@ describe("where the work starts (REQ-ALG-007)", () => {
   })
 
   it("a path the ticket names outside what the session may open is not taken; a requirement name is looked for where the traced check reads from", () => {
-    const w = wanted({ may, ticket: "See `src/flows/step.ts` and build_tenants/main/code/hello.sh:12, for REQ-HELLO-001.", commands: [], single: [], traced: [{ pattern: "REQ-[A-Z]+-[0-9]+", from: ["specification/requirements"] }] })
+    const w = wanted({ may, ticket: WITH_LINES.ticket, commands: [], single: [], traced: [{ pattern: "REQ-[A-Z]+-[0-9]+", from: ["specification/requirements"] }] })
     expect(w.paths).toEqual([{ path: "build_tenants/main/code/hello.sh", by: ["ticket"] }])
     expect(w.names).toEqual([{ name: "REQ-HELLO-001", in: ["specification/requirements"] }])
   })
 
   it("preserves explicit spaced and Unicode findings and rejects traversal in a check argument", () => {
-    const w = wanted({ may: ["src"], findings: "Worker's finding: 'src/read me.ts', src/other\\ file.ts:17 and src/résumé.ts.", commands: [["sh", "src/../outside", "src/tests.sh"]], single: [], traced: [] })
+    const w = wanted({ may: ["src"], findings: WITH_LINES.findings, commands: [["sh", "src/../outside", "src/tests.sh"]], single: [], traced: [] })
     expect(w.paths.map((p) => p.path)).toEqual(["src/read me.ts", "src/other file.ts", "src/résumé.ts", "src/tests.sh"])
   })
 

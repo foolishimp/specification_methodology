@@ -14,7 +14,7 @@ gives the details.
 You need:
 
 - Node.js 24 or later on your PATH;
-- git 2.38 or later on your PATH, for every product;
+- git <the least git version> or later on your PATH, for every product;
 - `ps` on your PATH, which reads the table of processes; on Debian and Ubuntu
   it comes with the package procps, which a clean machine may lack;
 - the method's release manager, `stdo`, on your PATH as a program, bound to

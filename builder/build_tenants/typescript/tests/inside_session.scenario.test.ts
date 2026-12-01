@@ -4,7 +4,7 @@
  * changes nothing; given on a workspace of its own, it works, a run among
  * them, which starts sessions, holds its ticket and ends its sessions'
  * processes, as the product's own tests do (REQ-INTERFACE-001; finding G-3 of
- * the review of release 3.2.0). The session is the script of
+ * the review of an earlier release). The session is the script of
  * `script_agent.ts`, started by the command the settings name. The folder
  * inside the workspace is a product the user set up there, `inner`, so each
  * command, were it not refused, would write there: a ticket, a log entry, a

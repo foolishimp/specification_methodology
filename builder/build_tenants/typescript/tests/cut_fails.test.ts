@@ -5,10 +5,10 @@
  * build; the method's release manager does not verify the standards, in a
  * store of the test's own (STDO_STORE); a history page has a name the
  * download cannot hold; the getting-started guide gives as printed a line the
- * release does not print, the version in the form of 3.2.0's guide
- * (REQ-INTERFACE-003, R-23); the guide gives a command the release refuses,
- * and not the refusal. 3.2.0's bundle and download were made by no
- * command that failed at all (R-4).
+ * release does not print, the version in the form an earlier release's guide
+ * gave it (REQ-INTERFACE-003, R-23); the guide gives a command the release
+ * refuses, and not the refusal. That release's bundle and download were made
+ * by no command that failed at all (R-4).
  *
  * @uses C14
  * @is REQ-INTERFACE-004 REQ-INTERFACE-003
@@ -19,7 +19,7 @@ import { homedir } from "node:os"
 import { join } from "node:path"
 import { afterAll, describe, expect, it } from "vitest"
 import { RELEASE } from "../src/library/library.js"
-import { clean, committed, cut, temporary, tenantCopy } from "./scenario_driver.js"
+import { clean, committed, CUT, cut, temporary, tenantCopy } from "./scenario_driver.js"
 
 // The store's copy is made writable as it is made, so that it is removed with the other folders.
 afterAll(clean)
@@ -39,7 +39,7 @@ describe("REQ-INTERFACE-004 a cut in which any one step is made to fail fails, n
   it("the release of the product: the source does not build", () => {
     const copy = tenantCopy((c) => writeFileSync(join(c, "src", "library", "broken.ts"), "export const broken: number = \"not a number\"\n"))
     const out = temporary("stdo-builder-fail1-")
-    failedAt(cut(["9.8.7-fail.1", out], { from: copy }), out, "the release of the product")
+    failedAt(cut([`${CUT.version}-fail.1`, out], { from: copy }), out, "the release of the product")
   }, 240_000)
 
   it("the bundle: the method's release manager does not verify the standards, in a store of the test's own", () => {
@@ -56,7 +56,7 @@ describe("REQ-INTERFACE-004 a cut in which any one step is made to fail fails, n
     writeFileSync(standard, `${readFileSync(standard, "utf8")}\nA line the method's release does not hold.\n`)
 
     const out = temporary("stdo-builder-fail2-")
-    const r = cut(["9.8.7-fail.2", out], { store })
+    const r = cut([`${CUT.version}-fail.2`, out], { store })
     failedAt(r, out, "the bundle")
     expect(r.said).toContain("SPEC_METHOD.md")
   }, 240_000)
@@ -65,11 +65,11 @@ describe("REQ-INTERFACE-004 a cut in which any one step is made to fail fails, n
     const long = `${"h".repeat(120)}.md`
     const repo = committed({ [long]: "# History\n" })
     const out = temporary("stdo-builder-fail3-")
-    failedAt(cut(["9.8.7-fail.3", out, "--history", join(repo, long)]), out, "the download")
+    failedAt(cut([`${CUT.version}-fail.3`, out, "--history", join(repo, long)]), out, "the download")
   }, 240_000)
 
   it("an install from the download: the guide gives as printed a line the release does not print, and the cut names the line", () => {
-    // 3.2.0's guide gave the version as `v0.1.0-rc.5`, in a form the product does not print (R-23).
+    // That release's guide gave the version with a `v` before it, in a form the product does not print (R-23).
     const copy = tenantCopy((c) => {
       const guide = join(c, "packaging", "GETTING_STARTED.md")
       const text = readFileSync(guide, "utf8")
@@ -77,9 +77,9 @@ describe("REQ-INTERFACE-004 a cut in which any one step is made to fail fails, n
       writeFileSync(guide, text.replace("\nstdo-builder v<version>\n", "\nv<version>\n"))
     })
     const out = temporary("stdo-builder-fail4-")
-    const r = cut(["9.8.7-fail.4", out], { from: copy })
+    const r = cut([`${CUT.version}-fail.4`, out], { from: copy })
     failedAt(r, out, "an install from the download")
-    expect(r.said).toContain("  v9.8.7-fail.4\n")
+    expect(r.said).toContain(`  v${CUT.version}-fail.4\n`)
   }, 240_000)
 
   it("an install from the download: the guide gives a command the release refuses, and not the refusal, and the cut names the command and its line", () => {
@@ -98,7 +98,7 @@ describe("REQ-INTERFACE-004 a cut in which any one step is made to fail fails, n
       writeFileSync(guide, lines.join("\n"))
     })
     const out = temporary("stdo-builder-fail4-")
-    const r = cut(["9.8.7-fail.5", out], { from: copy })
+    const r = cut([`${CUT.version}-fail.5`, out], { from: copy })
     failedAt(r, out, "an install from the download")
     expect(r.said).toContain(`at its line ${at}, the command\n  stdo-builder answer repo/hello yes\nwhich the release refused`)
     expect(r.said).toContain("No ticket is active, so nothing is asked.")

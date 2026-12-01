@@ -352,7 +352,7 @@ beforeAll(async () => {
       const from = c.ws.log().length
       productRun = await c.ws.run("")
       productSessions = sessionsIn(since(c.ws.log(), from))
-      // Built to its end: what rests on the changed intent is judged again, and what does not stands (the ruling on 3392c08).
+      // Built to its end: what rests on the changed intent is judged again, and what does not stands (the user's ruling on the requirements of ticket 261128-192335-897c).
       await c.ws.answer("yes")
       const fromProduct = c.ws.log().length
       restRuns = [await c.ws.run("")]

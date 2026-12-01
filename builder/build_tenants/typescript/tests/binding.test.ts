@@ -70,4 +70,11 @@ describe("REQ-INTERFACE-004 each identity the product gives or tests on is bound
       expect(stating(value, files), value).toEqual([MANIFEST])
     }
   })
+
+  it("each release the binding gives the tests, by its URI and its manifest, is stated only in the package manifest (D273)", () => {
+    const t = bound.tests
+    for (const value of [t.other_release.uri, t.other_release.manifest, t.case_release.uri, t.case_release.manifest]) {
+      expect(stating(value, files), value).toEqual([MANIFEST])
+    }
+  })
 })

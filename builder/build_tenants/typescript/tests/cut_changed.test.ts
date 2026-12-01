@@ -25,7 +25,7 @@ import { clean, cut, productBinding, temporary, tenant, tenantCopy } from "./sce
 
 /** The release of the standards the copy states: the tests' other basis, which the method's release manager installs into the test's own store. */
 const OTHER = productBinding().tests.other_release
-const VERSION = "9.8.7-changed.1"
+const VERSION = `${productBinding().tests.cut.version}-changed.1`
 const PATH = `${join(homedir(), ".local", "bin")}:${process.env.PATH ?? ""}`
 
 let copy = ""

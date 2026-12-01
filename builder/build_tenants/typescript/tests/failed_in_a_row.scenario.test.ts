@@ -1,7 +1,7 @@
 /**
  * A session that returns breaks a row of failed sessions (REQ-FLOW-005, "unless
  * the session before it on the vector in this run failed too"; finding C-11 of
- * the review of release 3.2.0). S1 up to the build, then a run whose agent is
+ * the review of an earlier release). S1 up to the build, then a run whose agent is
  * the script of `script_agent.ts`: the build's first working session fails;
  * the second writes the stand-in's files and returns; the evaluation fails.
  * That is no second failure in a row, so the evaluation is made again; it

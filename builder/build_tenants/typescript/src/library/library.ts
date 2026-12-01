@@ -63,6 +63,9 @@ export const NOT_GIVEN = 2
 /** The method release set-up names where the user names none: the release this build was tested on, as the package manifest binds it, its one place (D271). */
 export const RELEASE: Release = { uri: manifest.binding.method_release.uri, manifest: manifest.binding.method_release.manifest }
 
+/** The version of STDO Builder that is running, as its package manifest gives it: the tenant's own in the source, the version given at the cut in a release, whose `lib/package.json` holds it (D271, D273). */
+export const VERSION: string = manifest.version
+
 export interface Options {
   /** A folder of the stand-in agent's fixtures; sessions are then started by the stand-in. */
   readonly standIn?: string

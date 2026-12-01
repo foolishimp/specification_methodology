@@ -31,7 +31,7 @@ import { createHash } from "node:crypto"
 import { readFileSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
-import { build, clean, installed, RELEASE_VERSION, S1_FIXTURES, S1_TICKET, Workspace, type LogEntry, type Said } from "./scenario_driver.js"
+import { build, clean, CUT, installed, RELEASE_VERSION, S1_FIXTURES, S1_TICKET, Workspace, type LogEntry, type Said } from "./scenario_driver.js"
 
 afterAll(clean)
 
@@ -48,7 +48,7 @@ let released: { readonly version: string; readonly manifest_sha256: string }
 let second: { readonly version: string; readonly manifest_sha256: string }
 
 /** The version of the second release, cut from the same source. */
-const SECOND_VERSION = "9.8.8-test.2"
+const SECOND_VERSION = `${CUT.second_release}-test.2`
 const sha256Of = (file: string): string => createHash("sha256").update(readFileSync(file)).digest("hex")
 
 const settingsOf = (ws: Workspace): Record<string, unknown> => JSON.parse(ws.read(...SETTINGS) ?? "{}") as Record<string, unknown>
@@ -140,7 +140,7 @@ describe("REQ-FLOW-010 set-up records the release that builds the product", () =
 })
 
 describe("REQ-FLOW-010 a run by another release than the one recorded, or with none recorded, is refused", () => {
-  const other = { version: "0.0.1-other", manifest_sha256: "0".repeat(64) }
+  const other = { version: `${CUT.unrecorded_release}-other`, manifest_sha256: "0".repeat(64) }
   let byBuild: Refused
   let byOther: Refused
   let byNone: Refused

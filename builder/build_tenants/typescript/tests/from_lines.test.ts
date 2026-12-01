@@ -2,7 +2,7 @@
  * A requirement's "From" line cites the product definition only in words it
  * holds. REQ-METHOD-006's cited "and whether it is small work", which the
  * owner struck from the product definition's "Ask" (finding C-21 of the
- * review of release 3.2.0).
+ * review of an earlier release).
  *
  * @uses C14
  * @is REQ-METHOD-006

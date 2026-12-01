@@ -184,12 +184,8 @@ function cutRelease() {
   }
   writeFileSync(join(lib, "package.json"), `${JSON.stringify(libPackage, null, 2)}\n`)
 
-  // The program reports the release's version: the source states the tenant's own, which the release replaces.
+  // The program reports the release's version: it reads it from lib/package.json, through the library (D273).
   const cli = join(lib, libPackage.bin[pkg.name])
-  const stated = `{ version: ${JSON.stringify(pkg.version)} }`
-  const program = readFileSync(cli, "utf8")
-  if (program.split(stated).length !== 2) throw new Error(`the program does not state its version once as ${stated}, so the release cannot give it ${version}`)
-  writeFileSync(cli, program.replace(stated, `{ version: ${JSON.stringify(version)} }`))
 
   // The packages the product depends on, through any others, each from where this tenant's install keeps it. Of
   // each, the release holds its code and the package.json files that govern that code, under lib/node_modules/, and
@@ -214,7 +210,16 @@ function cutRelease() {
 
   cpSync(join(tenant, "packaging", "install.sh"), join(stage, "install.sh"))
   chmodSync(join(stage, "install.sh"), 0o755)
-  for (const f of ["INSTALL.md", "INSTRUCTIONS.md", "LICENSE"]) cpSync(join(tenant, "packaging", f), join(stage, f))
+  // The installation page and the instructions name the least version of git the product needs, which the code
+  // states once, as `GIT_NEEDED` (REQ-PARAM-001, D248, D273); the cut writes it in where each says <the least git version>.
+  const gitNeeded = /^export const GIT_NEEDED = "([^"]+)"$/m.exec(readFileSync(join(tenant, "src", "flows", "workspace.ts"), "utf8"))?.[1]
+  if (gitNeeded === undefined) throw new Error("src/flows/workspace.ts states no GIT_NEEDED, so the pages cannot name the version of git the product needs")
+  for (const f of ["INSTALL.md", "INSTRUCTIONS.md"]) {
+    const page = readFileSync(join(tenant, "packaging", f), "utf8")
+    if (!page.includes("<the least git version>")) throw new Error(`packaging/${f} does not name the version of git the product needs as <the least git version>`)
+    writeFileSync(join(stage, f), page.replaceAll("<the least git version>", gitNeeded))
+  }
+  cpSync(join(tenant, "packaging", "LICENSE"), join(stage, "LICENSE"))
   // The example binding names the canonical provider's pin and its index as the product binds them, written in at the cut (D268, D271).
   writeFileSync(join(stage, "CONTEXT_BINDING.example.json"), exampleBinding(readFileSync(join(tenant, "packaging", "CONTEXT_BINDING.example.json"), "utf8"), pkg.binding.context))
   // The guide names the release it ships in wherever it names a version (REQ-INTERFACE-003).

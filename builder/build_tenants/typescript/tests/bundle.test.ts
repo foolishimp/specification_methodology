@@ -8,8 +8,8 @@
  * unpacked with every member kept as a file, as tar does on Linux. The
  * licence of the bundle is REQ-INTERFACE-005's.
  *
- * Each test of a bug item of ticket 261124-055459-1851 fails on the way
- * release 3.2.0 was cut: its download held two side files and named the
+ * Each test of a bug item of ticket 261124-055459-1851 fails on the way an
+ * earlier release was cut: its download held two side files and named the
  * cutter on each member (R-4, R-22), its bundle carried the standards the
  * method's own release had replaced (R-6), its note granted a licence "for the
  * whole bundle" (R-7) and named as put off what no requirement file marked
@@ -25,7 +25,7 @@ import { cpSync, existsSync, lstatSync, readdirSync, readFileSync, rmSync, write
 import { dirname, join } from "node:path"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import { RELEASE } from "../src/library/library.js"
-import { clean, committed, cut, installed, RELEASE_VERSION, temporary, tenant, type Cut } from "./scenario_driver.js"
+import { clean, committed, CUT, cut, installed, RELEASE_VERSION, temporary, tenant, type Cut } from "./scenario_driver.js"
 
 interface Bundle {
   readonly profile: string
@@ -44,8 +44,8 @@ interface Member {
   readonly gname: string
 }
 
-const VERSION = "9.8.7-words.1"
-const WORDS = "What changed since the last release: the words of one cut, f3c1a9e7.\n\nWhat is known and left: nothing more.\n"
+const VERSION = `${CUT.version}-words.1`
+const WORDS = "What changed since the last release: the words of one cut, marked qwordsmark.\n\nWhat is known and left: nothing more.\n"
 const HISTORY = "history.md"
 const sha256 = (data: Buffer | string): string => createHash("sha256").update(data).digest("hex")
 
@@ -143,7 +143,7 @@ describe("REQ-INTERFACE-004 one command cuts the whole release: the release of t
   })
 
   it("a file of the bundle that carries attributes of the file system it was cut on adds no member to the download", () => {
-    // A copy of the bundle whose history page carries an extended attribute, as both of 3.2.0's did (R-4).
+    // A copy of the bundle whose history page carries an extended attribute, as both of that release's did (R-4).
     const copy = join(temporary("stdo-builder-xattr-"), `stdo-${VERSION}`)
     cpSync(given.bundle, copy, { recursive: true })
     const page = join(copy, "history", HISTORY)
@@ -157,7 +157,7 @@ describe("REQ-INTERFACE-004 one command cuts the whole release: the release of t
       writeFileSync(process.argv[1], pack(ofBundle(process.argv[2], process.argv[3]), 0))
     `, download, copy, `stdo-${VERSION}`])
     expect(members(download).map((m) => m.name).sort()).toEqual([...manifestOf(copy).files.map((f) => `stdo-${VERSION}/${f.path}`), `stdo-${VERSION}/manifest.json`].sort())
-    // The way 3.2.0's download was made, macOS tar, writes a side file for the page, which a reader that keeps every member finds.
+    // The way that release's download was made, macOS tar, writes a side file for the page, which a reader that keeps every member finds.
     if (process.platform === "darwin") {
       const tarred = join(dirname(copy), "tarred.tar.gz")
       const env = { ...process.env }
@@ -195,7 +195,7 @@ describe("REQ-INTERFACE-004 one command cuts the whole release: the release of t
   it("the bundle's note names exactly the requirements that the requirement files mark as put off", () => {
     const named = [...note(given.bundle).split("## Put off")[1]?.matchAll(/^- (REQ-[A-Z]+-[0-9]+) /gm) ?? []].map((m) => m[1] ?? "").sort()
     expect(named).toEqual(putOff(join(tenant, "..", "..", "specification", "requirements")))
-    // The note of 3.2.0 named three things put off that no requirement file marked (R-8); these four are now marked.
+    // That release's note named three things put off that no requirement file marked (R-8); these four are now marked.
     for (const name of ["REQ-INTERFACE-001", "REQ-VERIFY-002", "REQ-VERIFY-003"]) expect(named).toContain(name)
     expect(note(given.bundle)).toContain("Model Context Protocol")
   })
@@ -203,9 +203,9 @@ describe("REQ-INTERFACE-004 one command cuts the whole release: the release of t
   it("a cut given the words of the person who cuts holds them in its note as given, beside the statements of fact; one given none holds none of them; the release command holds no such words", () => {
     expect(note(given.bundle)).toContain(WORDS.trimEnd())
     expect(note(given.bundle)).toContain("## Put off")
-    expect(note(plain.bundle)).not.toContain("f3c1a9e7")
+    expect(note(plain.bundle)).not.toContain("qwordsmark")
     expect(note(plain.bundle)).not.toContain("From the person who cut")
-    for (const f of readdirSync(join(tenant, "scripts"))) expect(readFileSync(join(tenant, "scripts", f), "utf8"), f).not.toContain("f3c1a9e7")
+    for (const f of readdirSync(join(tenant, "scripts"))) expect(readFileSync(join(tenant, "scripts", f), "utf8"), f).not.toContain("qwordsmark")
   })
 
   it("a bundle holds a history page only where the person who cuts gives one for that cut", () => {
@@ -217,7 +217,7 @@ describe("REQ-INTERFACE-004 one command cuts the whole release: the release of t
     const loose = temporary("stdo-builder-loose-")
     writeFileSync(join(loose, "words.md"), "Words under no version control.\n")
     const out = temporary("stdo-builder-refused-")
-    const r = cut(["9.8.7-loose.1", out, "--words", join(loose, "words.md")])
+    const r = cut([`${CUT.version}-loose.1`, out, "--words", join(loose, "words.md")])
     expect(r.status).toBe(2)
     expect(r.said).toContain("under no version control")
     expect(readdirSync(out)).toEqual([])
@@ -250,7 +250,7 @@ describe("REQ-INTERFACE-004 one command cuts the whole release: the release of t
       expect(existsSync(r.target), how).toBe(false)
       ends.push(r.status ?? -1)
     }
-    // A folder the install cannot use: what it made is taken away (3.2.0's left an empty folder, R-22).
+    // A folder the install cannot use: what it made is taken away (that release's left an empty folder, R-22).
     const quoted = join(temporary("stdo-builder-quote-"), "it's")
     const q = spawnSync("sh", [join(plain.bundle, "install.sh"), quoted], { encoding: "utf8" })
     expect(q.status).not.toBe(0)

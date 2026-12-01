@@ -44,6 +44,16 @@ const NAME_TICKET = "Add an option --name to the existing hello command. Preserv
 /** The same ticket, naming a file of the code, a test file the workspace does not hold, a requirement S1 states and one none states. */
 const NAMED_TICKET = `${NAME_TICKET} Start from build_tenants/main/code/hello.sh and build_tenants/main/tests/name.test.sh, for REQ-HELLO-001 and REQ-HELLO-009.`
 
+/**
+ * Where the requirements page the named ticket's workspace holds states REQ-HELLO-001, as the brief names it: the
+ * line of its heading, read from the page the stand-in writes, so the test copies no line number.
+ */
+const HELLO_001_AT = ((): string => {
+  const page = "specification/requirements/HELLO.md"
+  const text = readFileSync(join(S1_FIXTURES, "..", "s1-name", "write-requirements", "work", "files", page), "utf8")
+  return `${page}:${text.split("\n").findIndex((l) => l.startsWith("### REQ-HELLO-001 ")) + 1}`
+})()
+
 /** A folder of the test's own holding a provider that writes each call to a trace and prints nothing. */
 function recorder(): { readonly folder: string; readonly calls: () => readonly string[] } {
   const folder = temporary("stdo-builder-context-recorder-")
@@ -272,7 +282,7 @@ describe("where no context is given (REQ-ALG-007, REQ-FLOW-002)", () => {
 
 describe("where the work starts, from the ticket's words (REQ-ALG-007 acceptance)", () => {
   it("REQ-ALG-007-A21: on the product S1 built, under a ticket that names a file of the code and a requirement S1 states, the build's working brief names each as where the work starts, the requirement by the line that states it, beside the test file that what the checks last found names", () => {
-    expect(lineOf(named.work, "- start:")).toBe("- start: build_tenants/main/code/hello.sh (the ticket names it); build_tenants/main/tests/run.sh (the last findings name it and a check's command names it); REQ-HELLO-001 at specification/requirements/HELLO.md:3.")
+    expect(lineOf(named.work, "- start:")).toBe(`- start: build_tenants/main/code/hello.sh (the ticket names it); build_tenants/main/tests/run.sh (the last findings name it and a check's command names it); REQ-HELLO-001 at ${HELLO_001_AT}.`)
   })
 
   it("REQ-ALG-007-A21: on the product S1 built, under a ticket whose words name no requirement and no path and ask for an option on the existing command and for its existing tests to cover it, the build's working brief names the test file the command line of the tests' check runs as where the work starts", () => {

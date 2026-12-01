@@ -1,10 +1,10 @@
 /**
  * More cases of a ticket built in the workspace's own folder, each driven
  * through the command-line program with the stand-in agent, as the user would
- * (REQ-FLOW-001, REQ-FLOW-003, REQ-ALG-008, REQ-ALG-012). Each is one release
- * 3.2.0, which built a ticket in a checkout of its own, did otherwise.
+ * (REQ-FLOW-001, REQ-FLOW-003, REQ-ALG-008, REQ-ALG-012). Each is one an
+ * earlier release, which built a ticket in a checkout of its own, did otherwise.
  *
- * - A checkout release 3.2.0 left holds the active ticket's branch, which
+ * - A checkout that release left holds the active ticket's branch, which
  *   records no branch it left: the run is refused, names the checkout and
  *   gives the command that removes it; once the user has removed it, the next
  *   run goes on (R-16); so too where the user deleted the
@@ -102,7 +102,7 @@ const timesUnder = (top: string): string =>
 
 beforeAll(async () => {
   const cli = build()
-  /** The state release 3.2.0 left: the ticket moved to the active lane on main, its branch made there, and checked out in a checkout of its own; with `gone`, the user deleted the checkout's folder and git still records it. */
+  /** The state that release left: the ticket moved to the active lane on main, its branch made there, and checked out in a checkout of its own; with `gone`, the user deleted the checkout's folder and git still records it. */
   const earlierCheckout = async (gone: boolean) => {
     const ws = new Workspace(cli)
     await ws.setup()
@@ -316,7 +316,7 @@ beforeAll(async () => {
 
 afterAll(clean)
 
-describe("R-16: a checkout release 3.2.0 left holds the active ticket's branch (REQ-FLOW-003-S1)", () => {
+describe("R-16: a checkout an earlier release left holds the active ticket's branch (REQ-FLOW-003-S1)", () => {
   it("the run is refused, names the checkout and gives the command that removes it", () => {
     expect(earlier.refused.code, earlier.refused.out).toBe(2)
     expect(earlier.refused.out).toContain(earlier.place)

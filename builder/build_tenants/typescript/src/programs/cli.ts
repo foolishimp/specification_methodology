@@ -72,7 +72,7 @@ const recordRelease = Command.make("record-release", { workspace }, (c) => say((
 const program = Command.make("stdo-builder").pipe(Command.withSubcommands([setup, ticket, run, answer, show, registry, recordRelease]))
 
 // A command that is not known, or is not given what it needs, has had the usage printed by the time it fails here; it ends with 2, the code the instructions give for it (REQ-INTERFACE-001, D251).
-Command.run(program, { version: "0.0.0" }).pipe(
+Command.run(program, { version: Library.VERSION }).pipe(
   Effect.catchIf(CliError.isCliError, () => Effect.sync(() => {
     process.exitCode = Library.NOT_GIVEN
   })),

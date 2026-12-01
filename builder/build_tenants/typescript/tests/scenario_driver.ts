@@ -39,8 +39,14 @@ export interface ProductBinding {
     readonly trial: Readonly<Record<string, string | null>>
     readonly baseline: { readonly release: string; readonly manifest: string }
   }
-  /** A second method release the tests set a product up on, installed by the method's release manager. */
-  readonly tests: { readonly other_release: { readonly uri: string; readonly manifest: string } }
+  readonly tests: {
+    /** A second method release the tests set a product up on, installed by the method's release manager. */
+    readonly other_release: { readonly uri: string; readonly manifest: string }
+    /** The method release the cases of the packet and of the context are worked out on, by hand; no test installs it. */
+    readonly case_release: { readonly uri: string; readonly manifest: string }
+    /** The versions the tests give the release command (`version`) and name releases by: a second release cut from the same source, and one no workspace recorded. */
+    readonly cut: { readonly version: string; readonly second_release: string; readonly unrecorded_release: string }
+  }
 }
 
 /** The binding of the tenant at `at`, this one where none is given, read from its package manifest (D271). */
@@ -184,8 +190,11 @@ export function installCommand(instructions: string): readonly string[] {
   return line.split(" ")
 }
 
+/** The versions the tests give the release command and name releases by, from the binding (D271, D273). */
+export const CUT = productBinding().tests.cut
+
 /** The version the tests give the release command, as the person who cuts a release gives one (REQ-INTERFACE-004). */
-export const RELEASE_VERSION = "9.8.7-test.1"
+export const RELEASE_VERSION = `${CUT.version}-test.1`
 
 /**
  * Cuts the release from the source by its one script, given its version

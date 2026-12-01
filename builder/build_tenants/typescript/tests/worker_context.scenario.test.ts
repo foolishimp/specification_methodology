@@ -117,7 +117,7 @@ describe("ordinary Worker dispatch", () => {
     }
     const work = agent.brief("write-build.work") ?? ""
     const judge = agent.brief("write-build.evaluation") ?? ""
-    // The number of lines each had before this ticket, read on 5ed628cde, which adds none: the frame line is rewritten.
+    // The number of lines each had before this ticket, which adds none: the frame line is rewritten.
     for (const [b, frame, before] of [[work, "write-build", 51], [judge, "judge-build", 57]] as const) {
       expect(b.split("\n").length - 1, `${frame}: lines`).toBe(before)
       expect(part(b, "- frame:"), frame).toBe(verifiedFrame(frame))

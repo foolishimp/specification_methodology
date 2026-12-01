@@ -2,7 +2,7 @@
  * The runtime identifies a process at reporting time without using either
  * ownership-table command string for display. Actual isolated children and a
  * fabricated process table exercise run, answer, show and event-log paths.
- * The 3.2.2 owner ruling omits unverified arguments, including ordinary operands.
+ * The owner's ruling of 30 November 2026 omits unverified arguments, including ordinary operands.
  * @uses C12 C14 C5 C6
  * @is REQ-FLOW-001 REQ-FLOW-003 REQ-FLOW-005 REQ-FLOW-006 REQ-PARAM-001
  */
